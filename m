@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874905;
-	b=5OXFXk7hRDhidHpuNxxpLvuYc7BNN7oMINd4O1sRHglyG9HNp37RE/counRyr8HZizPO
-	 b2SDNrjhen8LyYlse2kaFekK4cRX2jVFHo04A8T/jt1aqL+nYEphZC7iRxYtV50aiPljb
-	 OUNnpbellhZuInv7nYFe4qv+U3kLf+a7jTOdM028hsf+PXtJMFMC/05glEHEavrki/3nE
-	 aaY/UQFaroY+e9ITBwaIp3tSceSqFsGZiIb0zSXP/fTuBfEsNo49blSFD8UXGgYqIPjVb
-	 mKCjg8lAYgHt+J7D0w13/K3USDraaKaanTRc2vfhtO+ZIb5Hjb9CDycJyKxVC4NBOtw==
+	t=1797874907;
+	b=xlz6B/RUh0Mrs+HlKBhChRLqma94cQq4GMqZGu/Kg+cEE9Zpvc3hhvY+E1RSDOLNPOcz
+	 sjkBV7fRmZY8APErdDl7/3O+dXRa+LoKhrO9IsLp+r8BhYmDlOSLeCDo6stPeSrCV+CwJ
+	 NWSUcgGBvz3+L4QeXlWdwbEuzMnVSZal+Cnk7TkBQFYU7JOGVQI3ggUIBsHn32sumRuOK
+	 9qUljcIPiXsAc4paunw2yV+/NiUIqUMm6MFQLRig2o0GW1YLz3cTm3vu7FXX/ORoPoL4M
+	 i1QdU2TO0efwTvW2ccylHNarkxzFCja9BlGLdgjMnbYqh1nFV0OA8VbSwEIcvhT42Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874907;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=31FP25+yL2u8yDWBbadEAM7vVSniNaGJCd0HLAOdCIY=;
-	b=S9wf+bJa4pAoOqbGV9fxMRIYV7p0mJJT+rMDRmQn+GX0hEva3ji5AfcPZePkWcruff/w
-	 XUmA7QrreecJE9l4wtqLBY6kpm68nBcGUTREyZzTzbRB5a9pYXEvEitradirzBCUz/Cu5
-	 xSt6Gbs4FNArlhZZ0fdLwaV9H0SV6q5JJ+C7yenkxHjJkLayP5w04kFPG3uJDBkORcv/W
-	 Z+L5zHmiculMDNWC0vaXr8DmzTk85vC2yEZrVvSlyzDlVDF8CRlVGh7X0asZjKoWdMxxC
-	 1aN1h8wz5//zcepHjhvjjxE38pbzH9tRlNTylaFaxFUpEy8PEDtGtpcTTAVZ8hm5z8A==
+	bh=6SKDCj4Ac70bb8tWDhsSOaCBF/JBJiMFFYTbRkwej0Q=;
+	b=xq/dcxES58ychlJQJPvYkn0xrErqLML5dUIHzvQ1yutEGuB4RDagNL236uOpLnq5FY29
+	 4GlsvKnfFHjsteaTv7b9NzLFigAUTY0cmShqcv2C/mTnTCpbwhUJ0ZPS8Zvb/Obzio/lt
+	 +0PMlmP1bSxjt7N+Fi4xbm27zRnBgRrflsjrdABaB0QTPNbsRYh/k0EhCPx9LRJBm7e4I
+	 uBkp/hZMXOf6jeYtIHgnFkfwkHTs4PwZ6T7/nuDU2oDzrVEhB+Zpl9iiFspqeK2x2elkI
+	 ojhD0Zgo4nNmk1hgngwCMhjZXoN1J+EA7M4Ba9RpFRbdkH57sF/tYCKYyyOIo4rjblA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiMiYBQy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky6bEXE+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A069615E56A;
-	Mon, 21 Dec 2026 17:41:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B51608555B;
+	Mon, 21 Dec 2026 17:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiMiYBQy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07B8D1F000DA;
-	Mon, 21 Dec 2026 17:41:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky6bEXE+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EB11F008B4;
+	Mon, 21 Dec 2026 17:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874905;
-	bh=31FP25+yL2u8yDWBbadEAM7vVSniNaGJCd0HLAOdCIY=;
+	s=k20260515; t=1797874907;
+	bh=6SKDCj4Ac70bb8tWDhsSOaCBF/JBJiMFFYTbRkwej0Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UiMiYBQy+K/eklBubkDXQzYoYVDlCwVO9fEQgkKKJXIQRGgAtrv96ZIKR8sYMowNr
-	 xdA2oWRM0xxTKv/2B79R1998wdn4U7mAJJka7EMybaw/NcDkp8DSEnErdzyMUNdkJ1
-	 LKsz9jUu4WthOw+15hn6YTkML4YJGpeb5ZKSCXdk/rkKZVfLUft6mztC8V903VHSZd
-	 0akgOpVZsDO4pGW8xC8Fm6Hdms8vKKdHr7KbZjoMJp+0PWKmxzoKEm44QJ0wTqQzT8
-	 hxfkTjSwlh2ezx1i0Wu+vBQh6UDGmK4KlZfK6twYAU+ynMDWJOY/WdoaPBNmXDNeQP
-	 IxtQ2eDhAcNOA==
+	b=ky6bEXE+waguCQqMB63WUNtZ6lU1IBRoOsp8T2kgzC8o/8Ic1uPJdOvtS86YrTbi8
+	 1KkyPOJCCJD8JHeB8+Gy7h2EDBdIZ/XzcYT5xhOZB1jUN3TnV7XdmbvsegUzO96uZf
+	 /l1U24QsPmExyi0p1JYIcrzqhNprh1eds+6rNr4ZKLzFr3awE/EViKZfdfi71QXD+l
+	 /1V99hefCyNvHViczWQ9rm/6ngeclrWql6Wjz54jNHQJ2lLBQ8FYXxlygGYMmNNqvg
+	 5nn5vpfX31btLQ3NHtyWD/bzXYPb/ZOJMz9JgjYm+cVbFQHzO8yyHC1PuIhIz0nEtM
+	 JVbyn0jA97eLg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kuba Pawlak <kuba.pawlak@canonical.com>,
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
-	shuah@kernel.org,
+	corbet@lwn.net,
 	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] selftests: net: Skip so_incoming_cpu on single-CPU systems
-Date: Mon, 21 Dec 2026 12:04:04 -0500
-Message-ID: <20261221171316.1184659-929-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: networking: radiotap: Fix bracket
+Date: Mon, 21 Dec 2026 12:04:05 -0500
+Message-ID: <20261221171316.1184659-930-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,318 +75,267 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kuba Pawlak <kuba.pawlak@canonical.com>
+From: Manuel Ebner <manuelebnerli@mailbox.org>
 
-[ Upstream commit 5bb36cd12006500fe6b96c17c2fbe870ae89eb96 ]
+[ Upstream commit 49969c37035bb6c22cd9d0b32a4e2bfa4b2c86fc ]
 
-The test requires at least two CPUs to exercise the distribution of
-connections between per-CPU listeners.  It currently enforces this
-prerequisite with an assertion, causing all test cases to fail on
-single-vCPU systems even though no kernel functionality was tested.
+Remove needless ')' from code.
 
-Report the unsupported environment as a skip instead.  Check the
-prerequisite before setting up the network namespace so skipped tests do
-not make unnecessary system changes.
-
-Link: https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546
-
-Signed-off-by: Kuba Pawlak <kuba.pawlak@canonical.com>
-Link: https://patch.msgid.link/20260904140334.562593-1-kuba.pawlak@canonical.com
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260916123458.314458-8-manuelebnerli@mailbox.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5bb36cd12006` to the checked-out v7.3.6 tree.** On one vCPU,
-I reproduced all 12 false failures with the local selftest. With the
-patch, all 12 reported `SKIP` and the binary exited successfully. On two
-vCPUs, all 12 tests exercised the socket behavior and passed both before
-and after the change. The patch applies cleanly.
+Backport `49969c37035b` to the checked-out **Linux v7.3.6** tree. The
+radiotap guide contains an unmatched `)` in the antenna assignment. I
+extracted that statement and checked it with a C compiler. The local
+version fails, the corrected version passes, and the upstream patch
+applies cleanly. The benefit is modest and concrete for developers using
+the example. The change affects one character in documentation and
+qualifies under the requested documentation-fix exception. [Local
+example](/home/sasha/linux-cve/Documentation/networking/radiotap-
+headers.rst:136)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `selftests: net` is the subsystem. `Skip` is the action.
-The intent is to report that a single-CPU system cannot exercise
-distribution between per-CPU listeners. |
-| 1.2 Tags | The commit has two `Link:` entries and two `Signed-off-by:`
-entries. The signers are Kuba Pawlak `<kuba.pawlak@canonical.com>` and
-Jakub Kicinski `<kuba@kernel.org>`. There are no `Fixes:`, `Reported-
-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:`
-trailers. The links point to the [Ubuntu bug
-report](https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546) and
-the [original submission](https://patch.msgid.link/20260904140334.562593
--1-kuba.pawlak@canonical.com). |
-| 1.3 Body | The author describes a fixture assertion that fails every
-case when only one CPU is online. Execution stops before any listener
-distribution is tested. The proposed fix checks the prerequisite before
-network namespace setup. The message names no affected release. |
-| 1.4 Hidden fix | The reporting bug is explicit. The additional
-practical benefit is that a skipped case avoids creating a namespace,
-bringing up loopback, and writing two sysctls. |
+- **1.1 Record:** A path-limited subject search identified
+  `49969c37035b`. `git show` gives the subsystem as `docs: networking:
+  radiotap`, the action as “Fix,” and the intent as removing a stray
+  closing parenthesis.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Manuel Ebner
+  <manuelebnerli@mailbox.org>`, `Acked-by: Randy Dunlap
+  <rdunlap@infradead.org>`, the `Link` below, and `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>`. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, or stable `Cc` trailers. [Commit’s Link tr
+  ailer](https://patch.msgid.link/20260916123458.314458-8-
+  manuelebnerli@mailbox.org)
+- **1.3 Record:** The body identifies the extra `)` as the cause. It
+  gives no affected version, user report, or crash. The compiler
+  diagnostic was verified independently in Phase 2.
+- **1.4 Record:** The subject describes the defect directly. Inspection
+  of the full diff found only the documentation correction.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, one hunk, four lines added and three
-removed. Only `FIXTURE_SETUP(so_incoming_cpu)` changes. [Local fixture
-source](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:82) |
-| 2.2 Before and after | The old setup creates the network namespace,
-calls `get_nprocs()`, then asserts `2 <= nr_server`. The patch reads the
-same count first and returns through `SKIP` if it is below two. Counts
-of two or more proceed to namespace setup, listener allocation, and the
-original tests. |
-| 2.3 Mechanism | This is a selftest result-classification bug. A valid
-machine configuration produces a failing TAP result before the test
-reaches its socket checks. The patch records `KSFT_SKIP` with a reason.
-|
-| 2.4 Quality and risk | The early return is safe even though
-`self->servers` has not been allocated. The local harness checks the
-setup exit code before it enables teardown or enters the test body. The
-fixture’s close loop therefore cannot run on the skipped path. [Skip
-macro](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:133) · [Fixture
-wrapper](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:435) |
+- **2.1 Record:** `git show --stat --patch` and `git diff --numstat`
+  show one hunk in `Documentation/networking/radiotap-headers.rst`,
+  **+1/−1**. It edits the illustrative `MyFunction()` under “Using the
+  Radiotap Parser.”
+- **2.2 Record:** In the `IEEE80211_RADIOTAP_ANTENNA` switch case,
+  `antenna = *iterator.this_arg);` becomes `antenna =
+  *iterator.this_arg;`. The example still reads the antenna value and
+  breaks from the case. [Switch case](/home/sasha/linux-
+  cve/Documentation/networking/radiotap-headers.rst:134)
+- **2.3 Record:** This is a C syntax error. I extracted the assignment
+  from `HEAD` and from the candidate into otherwise identical minimal
+  functions. `cc -fsyntax-only` returned **1** for `HEAD`, reporting
+  `expected ‘;’ before ‘)’ token`, and **0** for the candidate.
+- **2.4 Record:** The correction also matches the field semantics.
+  `this_arg` is an `unsigned char *`, and the parser defines the antenna
+  field as one byte. The test establishes correctness of the edited
+  statement. The surrounding example independently passes three
+  arguments to an initializer whose local prototype requires four, so
+  the full example still needs adaptation. [Iterator
+  declaration](/home/sasha/linux-cve/include/net/cfg80211.h:7657) ·
+  [Antenna field size](/home/sasha/linux-cve/net/wireless/radiotap.c:29)
+  · [Example call](/home/sasha/linux-
+  cve/Documentation/networking/radiotap-headers.rst:109) · [Local
+  prototype](/home/sasha/linux-cve/include/net/cfg80211.h:7670)
 
-### Phase 3 — Git history
+### Phase 3 — Git history and prerequisites
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | Blame attributes the current assertion to
-`97de5a15edf2d`, which changed the variable to `nr_server` and placed
-namespace setup first. Inspecting the original test shows that
-`6df96146b2025` already had `ASSERT_LE(2, self->nproc)`. The behavior
-first shipped in v6.2. |
-| 3.2 `Fixes:` target | No target was supplied. I checked both history-
-derived commits with `git merge-base --is-ancestor`. Both are ancestors
-of this checkout. |
-| 3.3 Related changes | The local file history contains the original
-test, `3ff1617450ece` correcting the affinity return-value assertion,
-`97de5a15edf2d` addressing port reuse, and `e6fbd1759c9ec` centralizing
-the harness include. None corrects the single-CPU result. |
-| 3.4 Author | The author-filtered networking-selftest history returned
-only this patch at the candidate revision and no entries at local
-`HEAD`. The listed networking maintainer who signed and committed the
-patch is Jakub Kicinski. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:19014) |
-| 3.5 Dependencies | The CPU-count call, namespace helper, and harness
-skip support are all present locally. The candidate introduces no helper
-or prerequisite commit. |
+- **3.1 Record:** Plain `git blame` attributes the current line to the
+  2020 reStructuredText conversion, `66d495d0a5aec`. `git blame -w`
+  traces the typo through that conversion to Andy Green’s
+  `179f831bc3310`, “cfg80211: Radiotap parser.” `git show` confirms the
+  original added line already had the `)`. Ancestry checks place the
+  introduction after v2.6.22, by v2.6.23-rc1, and in the local `HEAD`.
+  Its first final release was **v2.6.23**.
+- **3.2 Record:** There is no `Fixes` target to follow. The original
+  diff and ancestry check independently establish the introducing
+  commit.
+- **3.3 Record:** Path-limited `git log -20` and rename-following
+  history show the parser example’s introduction and the later markup
+  conversion. The local `.rst` history contains no intervening
+  correction to the assignment.
+- **3.4 Record:** Path-limited author searches found Manuel Ebner’s
+  contemporaneous ethtool and DSA documentation corrections,
+  `35a4b983c5112` and `a0afc297a048c`. The local `MAINTAINERS` file
+  identifies Randy Dunlap as a documentation reviewer and Jakub Kicinski
+  as a networking maintainer. Ebner is the patch contributor.
+  [Documentation reviewers](/home/sasha/linux-cve/MAINTAINERS:7793) ·
+  [Networking maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
+- **3.5 Record:** A path-limited history search for the sample function,
+  iterator, and bracket fix found no prerequisite. The candidate changes
+  no declaration or implementation. The identical file contents and
+  clean application check in Phase 6 establish that it can stand alone.
 
-### Phase 4 — Mailing list and bug report
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
-found one revision, v1, posted September 4, 2026. The retrieved thread
-contains the submission, an automated Sashiko review, and a Patchwork
-notification. The review raised a CPU-affinity limitation and two
-trailer questions. I found no NAK or explicit stable nomination in the
-thread. [Submission](https://patch.msgid.link/20260904140334.562593-1-
-kuba.pawlak@canonical.com) · [Review](https://lore.kernel.org/netdev/178
-897343132.219967.15956418454562518941@kernel.org/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
-netdev, linux-kselftest, linux-kernel, the networking maintainers,
-kselftest maintainer Shuah Khan, and original test author Kuniyuki
-Iwashima. The thread contains no human review or testing trailer. |
-| 4.3 Bug report | Andrei Gherzan supplied a 12-failure log from
-Ubuntu’s AWS `a1.medium` and reported a pass on `c3.xlarge`. Po-Hsu Lin
-subsequently reported the issue on Azure `Standard_B1ms`, including the
-current `nr_server (1)` assertion. Launchpad lists one affected-person
-vote, zero duplicates, and undecided importance. The total affected
-population is unknown. [Ubuntu bug
-2023546](https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546) |
-| 4.4 Series | `b4 dig -a` identified a standalone `[PATCH net-next]`.
-The author-and-file archive search returned the same thread. |
-| 4.5 Stable discussion | Direct lore web searches returned HTTP 403.
-The indexed `b4` searches worked. I found older stable discussions of
-the affinity return-value and port-reuse fixes, and no stable-specific
-request or objection for this candidate. That finding is limited to the
-retrieved results. |
+- **4.1 Record:** `b4 dig -c 49969c37035b` matched the submitted patch
+  by patch ID. `b4 dig -a` grouped differently titled DSA, ethtool,
+  radiotap, and SCSI postings as apparent revisions. Checking message
+  IDs, subjects, the author’s archive results, and the `b4 dig -m`
+  mailbox identified one radiotap submission. Its direct replies were
+  Randy Dunlap’s acknowledgment and the netdev patchwork notification.
+  Neither raised an objection or requested stable inclusion. [Submission
+  ](https://lore.kernel.org/all/20260916123458.314458-8-
+  manuelebnerli@mailbox.org/) · [Dunlap’s
+  acknowledgment](https://lore.kernel.org/all/239ec20e-103b-4dbe-
+  add5-61241fad7e19@infradead.org/)
+- **4.2 Record:** `b4 dig -w` lists networking maintainers David Miller,
+  Eric Dumazet, Jakub Kicinski, and Paolo Abeni, along with Simon
+  Horman, Jonathan Corbet, Shuah Khan, Randy Dunlap, and the `netdev`,
+  `linux-doc`, and `linux-kernel` lists. The mailbox verifies Dunlap’s
+  acknowledgment specifically.
+- **4.3 Record:** The commit link leads to the patch submission. The
+  matched thread contains no separate bug report, test report, or
+  affected-user count. The number of readers who encountered the typo is
+  **unverified**.
+- **4.4 Record:** The archive search and `b4` output identify sibling
+  documentation edits in other files. The radiotap mail contains its
+  complete one-line correction. No sibling patch is needed to apply it.
+- **4.5 Record:** Direct web fetches were inaccessible, and direct HTTP
+  searches returned 403. `b4` recovered the thread. Independent `lei`
+  searches found the original submission in the general archive and
+  returned no stable-list matches for the radiotap/bracket subject or
+  the filename plus “bracket.” No stable-specific discussion was found
+  in those searches.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed function | The fixture setup is the sole modified
-function. |
-| 5.2 Callers | The harness-generated wrappers call setup once for each
-test and variant. Three `TEST_F` bodies and four fixture variants give
-12 executions. This runs in a userspace test process.
-[Variants](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:31) · [Test
-bodies](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:235) |
-| 5.3 Callees | Setup reads `get_nprocs()`. On the supported path,
-`setup_netns()` calls `unshare(CLONE_NEWNET)`, brings up loopback, and
-writes `ip_local_port_range` and `tcp_tw_reuse`. Setup then allocates
-the server array. [Namespace helper](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:69) |
-| 5.4 Reachability | The net selftest Makefile registers the binary. Its
-harness runs fixture setup before `create_servers()`,
-`create_clients()`, and `verify_incoming_cpu()`. Those functions create
-per-CPU listeners, pin clients, and verify accepted sockets with
-`getsockopt(SO_INCOMING_CPU)`. The old one-CPU assertion precedes all
-three. [Build entry](/home/sasha/linux-
-cve/tools/testing/selftests/net/Makefile:198) · [Socket
-verification](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:209) |
-| 5.5 Similar patterns | Other local networking fixtures already use
-`SKIP(return, ...)` for unmet prerequisites. One example checks
-privileges at the beginning of fixture setup. [Sibling
-selftest](/home/sasha/linux-
-cve/tools/testing/selftests/net/af_unix/scm_rights_denial_lsm.c:62) |
+- **5.1 Record:** Semcode was unavailable. Hunk and source inspection
+  identified one edited example function, `MyFunction()`.
+- **5.2 Record:** `git grep` across tracked C sources, headers, and
+  networking documentation found `MyFunction` only in the guide. There
+  is no compiled caller of the edited example.
+- **5.3 Record:** The sample calls `ieee80211_radiotap_iterator_init()`
+  and `ieee80211_radiotap_iterator_next()`. The edited assignment itself
+  has no callee. The parser implementation explicitly directs readers to
+  this document for example code. [Parser’s example
+  reference](/home/sasha/linux-cve/net/wireless/radiotap.c:85)
+- **5.4 Record:** Following the sample shows iterator initialization,
+  advancement, field-index dispatch, then the antenna assignment. The
+  defect is encountered when compiling code copied from the guide. There
+  is no syscall, interrupt, or packet-processing path into the
+  documentation.
+- **5.5 Record:** The neighboring transmit-power case already uses `pwr
+  = *iterator.this_arg;`. An exact-pattern search found the malformed
+  antenna assignment only in the guide among the networking
+  documentation, wireless core, and mac80211 paths searched.
+  [Neighboring case](/home/sasha/linux-
+  cve/Documentation/networking/radiotap-headers.rst:139)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile confirms 7.3.6. The working file contains
-the failing assertion at line 87. [Local assertion](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:87) |
-| 6.2 Backport difficulty | **Clean apply.** The working file, `HEAD`
-blob, and candidate parent blob all hash to
-`4740701f1a9ac840001c9044d7011bf25be7497d`. `git apply --check
---verbose` succeeded with the upstream diff. |
-| 6.3 Equivalent fix | Direct source inspection, path-limited history,
-and the reproduced 12 failures establish that the checkout still has the
-bug. No adjustment is needed. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, `HEAD` is
+  `1a0388846138`, and the Makefile confirms version 7.3.6. Line 136
+  contains the original defective assignment. [Local
+  version](/home/sasha/linux-cve/Makefile:2) · [Affected
+  line](/home/sasha/linux-cve/Documentation/networking/radiotap-
+  headers.rst:136)
+- **6.2 Record:** `git rev-parse` returned the identical blob
+  `1a1bd1ec065002df5a0f58b741046955ab060db0` for the local file and the
+  candidate’s parent file. Piping the upstream diff to `git apply
+  --check --verbose` succeeded. **Clean application, no adjustments
+  required.**
+- **6.3 Record:** The path-limited related-fix search returned no match.
+  Direct inspection of the line rules out an equivalent local
+  correction. The path-specific worktree status was clean before and
+  after verification.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | Networking kselftests. **Peripheral to kernel
-runtime**, with direct impact on distribution test results. The entire
-diff is under `tools/testing/selftests/net/`. |
-| 7.2 Activity | The directory is actively maintained. Its latest 20
-local history entries include November 2026 fixes to checksum handling,
-test return values, and other selftests. This individual file has only
-four commits in local history. |
+- **7.1 Record:** The networking documentation index includes the guide,
+  and `MAINTAINERS` covers the path under networking and documentation.
+  **PERIPHERAL** for this change’s impact, which is confined to
+  developers consulting the wireless parser example. [Networking
+  index](/home/sasha/linux-cve/Documentation/networking/index.rst:103)
+- **7.2 Record:** `git log -20 HEAD -- Documentation/networking` shows
+  recent activity through November 23, 2026. The history of this
+  specific guide is sparse, with the 2020 conversion its latest local
+  edit.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | People and CI systems running this selftest on
-single-CPU machines or VMs. Ubuntu documented the failure in both AWS
-and Azure validation. |
-| 8.2 Trigger | A run with `get_nprocs() == 1` deterministically hits
-the old assertion once namespace setup succeeds. That setup requires
-`CAP_SYS_ADMIN` in the relevant user namespace. The patched one-CPU skip
-happens before that privilege check. [Namespace permission
-check](/home/sasha/linux-cve/kernel/nsproxy.c:211) |
-| 8.3 Severity | **Medium for validation.** A single invocation reports
-12 failures and exits 1, even though it exercised none of the socket
-behavior. The observed failure is confined to test reporting. |
-| 8.4 Benefit and risk | **High benefit for affected test runners, very
-low regression risk.** One-vCPU runs gain an accurate result, and two-
-vCPU runs retained all 12 passing checks. The review correctly
-identifies a scope limit. The test still counts online CPUs and iterates
-numeric CPU IDs, so the patch does not address sparse CPU IDs or cpuset
-restrictions. Those configurations were not runtime-tested here. [CPU
-iteration](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:184) |
+- **8.1 Record:** The affected population is developers reading or
+  reusing the radiotap example. The documentation index and the
+  reference from the parser establish how readers encounter it.
+- **8.2 Record:** Compiling the copied assignment triggers the
+  diagnostic deterministically. This requires no privileges, hardware,
+  kernel configuration, or timing condition. Frequency of real-world
+  encounters is **unverified**.
+- **8.3 Record:** **LOW severity.** The demonstrated failure is a
+  compiler error in a copied example. The one-file diff and caller
+  search establish that the installed kernel has no runtime exposure to
+  this typo.
+- **8.4 Record:** **Modest benefit, negligible regression risk.** The
+  patch removes a verified obstacle for readers of the example. Its one-
+  character scope, correct field type, and identical local file context
+  make the trade-off favorable.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For backporting:** a distribution-reported bug
-reproduced with the local source, a verified safe skip, passing two-CPU
-coverage, and an exact preimage match. **Against:** the impact is
-limited to selftest users. **Unresolved:** prevalence beyond the reports
-and behavior under restricted CPU masks. Neither is needed to establish
-the single-vCPU failure. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** Both sides of
-the CPU-count check were exercised. **2. Real user bug — PASS.** Ubuntu
-supplied failing logs. **3. Important issue — PASS for validation
-impact.** Every case falsely fails on an affected runner. The local
-rules include real problems that bother users. **4. Small and contained
-— PASS.** One hunk, +4/−3. **5. No new feature or API — PASS.** The
-fixture uses existing skip semantics. **6. Local applicability — PASS.**
-Exact preimage and successful apply check. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exceptions | None of the listed device-ID, quirk, DT, build, or
-documentation exceptions applies. This qualifies as a directly verified
-selftest correctness fix. |
-| 9.4 Decision | Backport the upstream commit as written to the local
-v7.3.6 tree. |
+- **9.1 Record:** Evidence for backporting is the local defect, the
+  before-and-after compiler result, the documentation reviewer’s
+  acknowledgment, and clean standalone application. The limiting factors
+  are low severity and the example’s separate outdated initializer call.
+  Reader incidence and independent testing by a submitter or reviewer
+  remain unverified. Neither is needed to establish the syntax error.
+- **9.2 Record:** The checklist below uses the local stable rules and
+  the requested documentation exception. The local rules exclude trivial
+  edits without user benefit. The compiler result establishes a specific
+  benefit here. An ancestry check also verified the candidate in a
+  mainline release-candidate tag. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
 
-### Verification
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The extracted statement fails
+  before the edit and passes afterward. |
+  | Fixes a real user-facing defect | PASS | The guide publishes invalid
+  C in the antenna case. |
+  | Fixes a serious stability issue | FAIL | Low-severity documentation
+  defect with no runtime failure. |
+  | Small and contained | PASS | One character in one line of one `.rst`
+  file. |
+  | No new feature or API | PASS | Only punctuation in an example
+  changes. |
+  | Applies to this checkout | PASS | Identical preimage and successful
+  `git apply --check`. |
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject to
-`5bb36cd12006500fe6b96c17c2fbe870ae89eb96` with a path-limited upstream
-search. Read the full commit message and checked the tags against the
-supplied text. |
-| 2 | Inspected `git show --numstat --patch`, the entire fixture, and
-the local `SKIP`, wrapper, and teardown implementations. Confirmed one
-changed setup hunk and a safe early exit. |
-| 3 | Blamed the changed lines at `HEAD` and the candidate parent. Read
-the originating and intervening commits. Ancestry checks placed the
-original test after v6.1 and in v6.2-rc1, v6.2, and local `HEAD`. Ran
-file-, function-, and author-limited history searches and checked
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read all three
-archived messages. Retrieved the Launchpad page, bug record, comments,
-and task importance. Direct web access to lore failed, so I used the
-indexed archive. A broad stable search returned 904 messages, which I
-filtered for the candidate subject, hash, and bug number. No candidate-
-specific discussion was found. |
-| 5 | Semcode was unavailable. Used source reads and `git grep` to trace
-registration, wrappers, setup, test bodies, teardown, and sibling skip
-usage. |
-| 6 | Checked `git describe`, Makefile version fields, blob hashes,
-path-limited local history, working-file status, and `git apply
---check`. The source matches the upstream preimage and the check passed.
-|
-| 7 | Read the networking and kselftest maintainer entries and the 20
-most recent commits under `tools/testing/selftests/net/`. |
-| 8 | Built the before-and-after binaries with the **v7.3.6 checkout’s
-harness** and ran them in one- and two-vCPU QEMU guests. The guest
-kernel was Debian `7.3.4+deb14-amd64`. On one vCPU, the baseline
-recorded 12 CPU-count assertions and exit 1. The patched binary recorded
-12 TAP skips with the stated reason and exit 0. On two vCPUs, both
-binaries recorded 12 socket verifications, 12 passes, and exit 0. [One-
-vCPU log](/tmp/so-incoming-cpu-review.MpN5FMUk/guest-1.log) · [Two-vCPU
-log](/tmp/so-incoming-cpu-review.MpN5FMUk/guest-2.log) |
-| 9 | Checked the verdict against the local stable rules, the observed
-test results, and upstream ancestry. The recommendation relies on the
-verified single-vCPU behavior and clean local applicability. |
+- **9.3 Record:** The applicable exception is **correction of incorrect
+  documentation**. The edit repairs C syntax in an example that the
+  parser source directs developers to use.
+- **9.4 Record:** The verified documentation benefit and clean, one-
+  character change justify backporting to **v7.3.6** under that
+  exception.
 
 **YES**
 
- tools/testing/selftests/net/so_incoming_cpu.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ Documentation/networking/radiotap-headers.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/so_incoming_cpu.c b/tools/testing/selftests/net/so_incoming_cpu.c
-index 4740701f1a9ac..1b73442386aef 100644
---- a/tools/testing/selftests/net/so_incoming_cpu.c
-+++ b/tools/testing/selftests/net/so_incoming_cpu.c
-@@ -81,10 +81,11 @@ static int nr_client_per_server, nr_server, nr_client;
+diff --git a/Documentation/networking/radiotap-headers.rst b/Documentation/networking/radiotap-headers.rst
+index 1a1bd1ec06500..aadc7bc6b43b8 100644
+--- a/Documentation/networking/radiotap-headers.rst
++++ b/Documentation/networking/radiotap-headers.rst
+@@ -133,7 +133,7 @@ its prototypes available in include/net/cfg80211.h.  You use it like this::
  
- FIXTURE_SETUP(so_incoming_cpu)
- {
--	setup_netns(_metadata);
--
- 	nr_server = get_nprocs();
--	ASSERT_LE(2, nr_server);
-+	if (nr_server < 2)
-+		SKIP(return, "requires at least two CPUs");
-+
-+	setup_netns(_metadata);
+ 		    case IEEE80211_RADIOTAP_ANTENNA:
+ 			    /* radiotap uses 0 for 1st ant */
+-			    antenna = *iterator.this_arg);
++			    antenna = *iterator.this_arg;
+ 			    break;
  
- 	if (NR_CLIENT_PER_SERVER_DEFAULT * nr_server < NR_PORT)
- 		nr_client_per_server = NR_CLIENT_PER_SERVER_DEFAULT;
+ 		    case IEEE80211_RADIOTAP_DBM_TX_POWER:
 -- 
 2.53.0
 
