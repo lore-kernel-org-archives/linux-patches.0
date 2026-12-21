@@ -1,55 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873951;
-	b=hNUc0XiwK48gv84v65B6peWEFBB1NFbqDDXcn8T6u8OUX2duJk5chjSlm3iFAs5+IcP0
-	 mnlGlmXQ8wPXBPLdLk5c7B1UX/rJvUiW6X/0SZKJidUJ4AFeBox+YL/5UDaUtW/4ir2Ko
-	 IBI8uz5jtLfYe6Lo/H6ceIvLuDJcDamtV56UqEkl/xPKHjR8zrrBFTakSK6C6lSeuI8vK
-	 1Vl2LqXLOr6ROQNKhcuL8KuKMh4MFvg2DWPG0yZuvZNe1Jb9IvIihTjMXrEcgv8kiCKsV
-	 wJbMEd4owhtn3bMUBmx8xrr4mKR0HbtXaHfKxy/rq2o0+ERcOW55JpNMuJjNeKqeulQ==
+	t=1797873954;
+	b=fRlGOW06UayjmPn1muq12NpAYwcxOpcZUz0FFxnVETV15W8cYwMLhE69igKWp3ptAm57
+	 FD4fqHhku/l8x9LAgsXRwGnCtAggrxm7i3e1cwdLDRJgkVd6bfadEtsIAYpXm+pAS6g9Q
+	 zRIbOPigUSTsG07KLkZVfCWzBaQUvmB2Z5jqLOA4KpRJqpRoerAxVUlNAeGcyD4QVpDTF
+	 rJevJ4zRMX6g6Bc3YXGsW2DAM84FJ5pGraXYafdQOTGYjIeAR5g+3ZS4TFgYVtOKaL7Vh
+	 H/oQi7+AulgaitZLaczryFcshpfyyndVk/B4atfVPe/qbUMnohineH9Qa8o8hsnVHrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873954;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=MOP6nIT0N5lk/oCPTpouXDgudbzTER5MJnk6k5Tbn6E=;
-	b=zRCK2oOVgxDCgUDvOAGno7lUYuZafemfBKycTluQcmQZvq4qiMNEnXej88ZdgQIJikSj
-	 /KFEUWCYZWA9VA6Jyg29VQH9I87jU0QYhHXpcNb/1ghJ2J3y/0w4g8eirSwn54jry5+dP
-	 MlywfXFdnGxeDu9qqSfsdHoXHB1e/VM1spi8+eZQ7YTCgsInRHybeaNgWLMbUojTs+reN
-	 zCB+WhgJaaoUT+WcWG4qCNQf7OILqZ+MyTrTqM+va+Zl6hEb30gHp6IgaYnVCjz+3Di1s
-	 t6M53+I8mimMitb/8buh4jGHSV3Oa0x0Parp4WTJaFULlcGs/RqvVm2usmOBtM7uLDw==
+	bh=NFePdN0DfdLKtOR6YKBoKgP/cXPZS0bcEErufleZ1BU=;
+	b=3iIbJH3MTKrYD8G2vymGFs35T/GUm2MfTqITx49cZTSbthY/mIACBasKLXTbmeL7F0LO
+	 SQsHe6IbLepwLqf4gNZT517wUJ05bKEn3NCLW03zETr4vBxXIdHuSgq+O28RJLfSTdhJI
+	 XA7O7w/QnliEhFB3RBtpf+U59bNFQ8kfbGXST1gwW1Bxsmp9OptLGM2q4u0KS3VIhCuIZ
+	 5uqZGPKC+aLT4viW5qTG4RwkaR20wsylhIQ0Z0d+i5OR7vfvWDJuZWNvLslvi7w2NaL/Y
+	 8NWpTLTKc3sxb658B1vwPRIQWtO3/br2VYHikk7lx5eZSbh+jxKawofxvf9PqePgw6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWlWu3Vj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNRBsvfz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979A3608A8EA;
-	Mon, 21 Dec 2026 17:25:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E33606AB26;
+	Mon, 21 Dec 2026 17:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWlWu3Vj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03611F000DD;
-	Mon, 21 Dec 2026 17:25:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNRBsvfz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ABC81F000DB;
+	Mon, 21 Dec 2026 17:25:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873951;
-	bh=MOP6nIT0N5lk/oCPTpouXDgudbzTER5MJnk6k5Tbn6E=;
+	s=k20260515; t=1797873954;
+	bh=NFePdN0DfdLKtOR6YKBoKgP/cXPZS0bcEErufleZ1BU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IWlWu3Vj5tPYOr7D2X5RSJnXFpQrLTP87Rp5ULhapf1/75ab+hnQWKY9fmU8uNDOD
-	 39QnmzFw0cXuTgMX/g9GCbMfC5umRXn3Civo0l+tnD753QApv/XxkKnY3fS8t2J5AR
-	 4rG3kiBCGhJvFLufl+MGN6/0Oes3RZnws/N2Gs2Z4olLjAbXGWBXvVG7/Zg+W8qaAo
-	 og3JmIfBGi8Qlwv/h0vJrWA8Fm49XJNZDZnLB0/PrfAuPx/S9ppjd1GyYGtoVV5ezh
-	 FU9FdpuPXIsTPDlI7zb9y1Gv9e8z3Y4Crh1h0uAjyvw8NgHCaIQqSW+8xY8TqLFW6S
-	 H/vg5KiERcAmg==
+	b=ZNRBsvfzKuTEMfRIDwS365pN45z4DM7kLrjqA/T5AKguH21r6IJRzTxsDG7kNLkv8
+	 G/lOTYbPBm9G4KpQU9N3ObHvHD7X6VXySvkj3E+HuSxhmwP99T+9n1uXD8galiOD6x
+	 bwuOS3fJpEitopaRpmZ2NdiUcid39e6fIeYWIoMK59pl15aukonJos6M53deJPO+0I
+	 +H1ZdXvG0uJGR5F4ytxdMz3C3LODZLX3jaNOVE1+NMvnoSU3H8vkoJGjsouOj+0gJ9
+	 KUBz+P/So0od6pzcIZi8KsXl/Ts5DymCRcOxAkBY59Oqv7iOw6X3dUr7karHc7kAX/
+	 pgJj7yS0I6c5g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+Cc: Alvin Lee <Alvin.Lee2@amd.com>,
+	Wenjing Liu <wenjing.liu@amd.com>,
+	Chenyu Chen <chen-yu.chen@amd.com>,
+	Daniel Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	dinguyen@kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] nios2: check the signal frame address before writing to it
-Date: Mon, 21 Dec 2026 11:55:19 -0500
-Message-ID: <20261221171316.1184659-404-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Return success status from check_mode_supported
+Date: Mon, 21 Dec 2026 11:55:20 -0500
+Message-ID: <20261221171316.1184659-405-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,218 +80,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Alvin Lee <Alvin.Lee2@amd.com>
 
-[ Upstream commit 1d82db25c9b6c9ada9629edd95e2ae8eeebc1cc2 ]
+[ Upstream commit 636417afb038849157b2a5dc55d75e63d19557bd ]
 
-setup_rt_frame() never checks that the signal frame it builds is in
-user space.  The frame address comes from the user stack pointer (or
-the alternate signal stack), and nios2's __put_user() is a plain store
-with no address check.  The kernel runs in supervisor mode above
-TASK_SIZE, so those stores succeed.
+[Description]
+dml21_top_utm_check_mode_supported must return the success status from
+the mode support result otherwise the caller will believe that mode
+support always returns true. This can cause issues where mode support
+returns true, where mode programming returns false.
 
-The errors are OR-ed together and the frame setup carries on, so even
-though copy_siginfo_to_user() fails its own check, the ucontext header
-and every saved register are still written.  A task that points its
-stack pointer at kernel memory and takes a signal gets its own register
-values written there.
-
-Check the whole frame with access_ok() before writing any of it, as the
-sigreturn side already does.  This goes back to the original nios2
-signal code in commit b53e906d255d ("nios2: Signal handling support").
-
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Reviewed-by: Wenjing Liu <wenjing.liu@amd.com>
+Signed-off-by: Alvin Lee <Alvin.Lee2@amd.com>
+Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
+Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: nios2: check the signal frame address before writing to it
-(upstream 1d82db25c9b6c)
+**Backport `636417afb0388` to the checked-out Linux v7.3.6 tree.** Its
+AMD DCN 6.0 display path can tell a compositor that a configuration
+passed validation even after the driver determined it was unsupported.
+The caller uses the Boolean return value, so the correct result already
+stored in `is_supported` never reaches it. The one-line patch applies
+cleanly and fixes that discrepancy. [UTM support
+check](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21
+/src/dml2_top/dml2_top_utm.c:287) · [Caller](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/dml21_wrapper_fpu.c:221)
 
-**Tree:** v7.3.6 (`git describe HEAD` = v7.3.6, Makefile 7/3/6).
+### Phase 1 — Commit message
 
-**Recommendation: backport.** This closes a kernel-memory write that any
-unprivileged nios2 user can trigger. It is two lines and applies cleanly
-to this tree.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/amd/display`, verb **Return**. The stated
+intent is to return the outcome of display-mode validation. |
+| 1.2 Tags | `Reviewed-by: Wenjing Liu
+<wenjing.liu@amd.com>`<br>`Signed-off-by: Alvin Lee
+<Alvin.Lee2@amd.com>`<br>`Signed-off-by: Chenyu Chen <chen-
+yu.chen@amd.com>`<br>`Tested-by: Daniel Wheeler
+<daniel.wheeler@amd.com>`<br>`Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`<br>These are all the trailers. |
+| 1.3 Body | The author describes a support check that returns true even
+when mode programming rejects the configuration. The message gives no
+affected version, hardware configuration, crash trace, or reproduction
+steps. |
+| 1.4 Hidden fix | The subject describes the implementation. The body
+explicitly identifies the functional bug, and the local caller confirms
+it. |
 
-### Phase 1: Commit message
-- **1.1 Subject:** `nios2:`, verb "check". It adds a missing user-
-  address check to the signal frame setup.
-- **1.2 Tags:** only `Signed-off-by: Linus Torvalds`. There are no
-  Reported-by, Tested-by, Reviewed-by, Link or Cc: stable tags. The body
-  names the origin commit b53e906d255d ("nios2: Signal handling
-  support") in prose, not as a `Fixes:` tag.
-- **1.3 Body:**
-  - `setup_rt_frame()` builds the frame at an address taken from user
-    `sp` or the sigaltstack, and never checks that address.
-  - nios2 `__put_user()` is a plain store, and the kernel runs in
-    supervisor mode, so stores to kernel addresses succeed.
-  - The errors are OR-ed together, so the stores keep happening even
-    after `copy_siginfo_to_user()` fails its own check.
-  - **Symptom:** a task that points `sp` at kernel memory and takes a
-    signal gets its register values written there.
-- **1.4:** This is an explicit security fix, not a disguised one.
+### Phase 2 — Diff
 
-### Phase 2: Diff
-- **2.1:** One file, `arch/nios2/kernel/signal.c`, +2/-0, in
-  `setup_rt_frame()`.
-- **2.2:**
-  - **Before:** unchecked `__put_user` stores (uc_flags, uc_link,
-    `__save_altstack`, and about 29 gregs in `rt_setup_ucontext`) go to
-    whatever address `get_sigframe()` returned.
-  - **After:** if the whole frame fails `access_ok()`, the function
-    jumps to `give_sigsegv` before writing anything.
-- **2.3 Category:** memory safety, a missing bounds check on a user
-  pointer. The result is a kernel write whose target and contents the
-  user controls.
-- **2.4 Quality:** obviously correct. It mirrors the `access_ok(frame,
-  sizeof(*frame))` that `do_rt_sigreturn()` already does. The only
-  behaviour change is that a bad frame now gets SIGSEGV without the
-  stray writes; before, it got SIGSEGV after them. Regression risk is
-  negligible.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/gpu/drm/amd/display/dc/dml2_0/dml21
+/src/dml2_top/dml2_top_utm.c`. One hunk, one insertion, one deletion, in
+`dml2_top_utm_check_mode_supported()`. |
+| 2.2 Before and after | The function validates the worksheet and sets
+`in_out->is_supported = (status == DML2_STATUS_OK)`. The old return is
+always `true`. The new return uses the same comparison as the output
+field. Only non-OK results change. |
+| 2.3 Mechanism | Incorrect status propagation. The validator can report
+a concrete resource failure, including display-pipe demand exceeding the
+available pipe count. The old return discards that failure. |
+| 2.4 Quality | The patch reuses the result already computed by the
+driver. It adds no calculation, locking, allocation, or interface
+change. Full mode programming still performs additional checks that can
+independently fail. |
 
-### Phase 3: Git history
-- **3.1:** `setup_rt_frame()` dates from b53e906d255d7 (`git describe
-  --contains` → `pm+acpi-3.19-rc1`), so the bug has been present since
-  v3.19 and is in this tree.
-- **3.2:** The origin commit b53e906d255d7 is an ancestor of HEAD.
-- **3.3:** The last changes to signal.c in this tree are 411a76b721955
-  and 2d631bd58fe0e from 2022. There is no churn.
-  - Upstream, the fix is followed by 939e5a481a881 ("nios2: use scoped
-    user access for the signal frame"), a cleanup with no fix content.
-    It is not needed.
-  - Both arrived through merge 22a78a25438d2 ("Merge __{get,put}_user()
-    removal branch"), which went into v7.4-rc1.
-- **3.4:** The author is Linus Torvalds, as part of his
-  `__{get,put}_user()` removal series. That series has sibling fixes
-  such as 0a4e3e979b5ec ("ARM: signal: check the FDPIC function
-  descriptor address").
-- **3.5:** No dependencies. `access_ok()` comes from `asm-
-  generic/access_ok.h`, which `arch/nios2/include/asm/uaccess.h:21`
-  already includes.
+### Phase 3 — Git history
 
-### Phase 4: Mailing list
-- `b4 dig -c 1d82db25c9b6c` returned "Server returned an error" on every
-  lookup, so it found nothing.
-- `lei` searches did not find the original submission either. The commit
-  came through Linus's own branch, and the merge message describes the
-  series.
-- The stable list search found no earlier request for, or discussion of,
-  this fix.
-- I could not look at review discussion.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame` attributes the unconditional return to
+`7f7d7ea1fa515`, **drm/amd/display: Add new sources for DCN6**. Ancestry
+checks place its first mainline release in v7.3. It was present by
+v7.3-rc1 and is an ancestor of this checkout. |
+| 3.2 Fixes target | No `Fixes:` trailer. Blame and the file-creation
+diff independently identify the introducing commit. |
+| 3.3 Related changes | The local file history contains only its
+introduction. The candidate’s upstream history also contains
+`489b83bbba5a3`, which corrected a spelling error in an assertion
+message elsewhere in the file. |
+| 3.4 Author | Alvin Lee is a recurring AMD display contributor. Local
+history includes `d434acd1ca8d8`, a DCN6 bandwidth change. `MAINTAINERS`
+lists Austin Zheng and Jun Lei for DML and final signer Alex Deucher for
+AMDGPU. |
+| 3.5 Dependencies | The status variable, enum constant, validator, and
+caller are present locally. The spelling change and other patches in the
+submission are unnecessary for this fix. |
 
-### Phase 5: Code semantics
-- **Call chain:** `entry.S` → `do_notify_resume()` → `do_signal()` →
-  `handle_signal()` → `setup_rt_frame()`. This runs on every signal
-  delivery to userspace.
-- **Callees:**
-  - `__put_user` in this tree is the unchecked `__put_user_common` asm
-    store.
-  - `__save_altstack()` in `kernel/signal.c:4545` also uses
-    `__put_user`.
-  - `copy_siginfo_to_user` and `copy_to_user` do check, but by then the
-    other stores have already landed.
-- **Reachability:** any unprivileged process can do this. It sets `sp`
-  to a kernel address, or calls `sigaltstack()` with a kernel `ss_sp`
-  (`do_sigaltstack` has no `access_ok`), and then raises a signal.
-- **5.5:** The same pattern was fixed in sibling architectures in the
-  same series.
+### Phase 4 — Mailing-list evidence
 
-### Phase 6: Local tree
-- **6.1:** The buggy code is present and identical. The local blob
-  `a5b93a30c6eb2` matches the patch's preimage index exactly.
-- **6.2:** `git apply --check` passes cleanly.
-- **6.3:** No related fix is already in this tree. `git log v7.3..HEAD
-  -- arch/nios2/` shows only the `__mulsi3` export change.
+| Step | Record: |
+|---|---|
+| 4.1 Original and revisions | `b4 dig` and `b4 dig -a` encountered
+archive server errors. A direct archive search found the September 8
+posting. Its patch ID matches the Git commit exactly. The subject search
+found one posting, and the archived thread shows zero direct replies to
+patch 59. I found no later revision, objection, or patch-specific stable
+nomination. [Original posting](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260908113338.2433445-60-chen-yu.chen@amd.com/) |
+| 4.2 Review and testing | `b4 dig -w` encountered the same error. The
+raw email confirms it went to `amd-gfx` and copied Display Core
+maintainers Harry Wentland and Leo Li, reviewer Wenjing Liu, and tester
+Daniel Wheeler. Wheeler reported series testing on two APU and two
+discrete-GPU systems. The report does not identify a targeted DCN 6.0
+failure-case test. [Original recipients](https://lore-
+kernel.gnuweeb.org/amd-gfx/20260908113338.2433445-60-chen-
+yu.chen@amd.com/) · [Test report](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151294.html) |
+| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
+archive searches did not identify a separate incident report or
+affected-user count. |
+| 4.4 Series | This was patch **59/66** of the September 14 DC batch.
+Patch 58 concerned IRQ register updates and patch 60 concerned MALL
+calculations. The local apply and behavior checks establish that patch
+59 stands alone. [Series thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260908113338.2433445-60-chen-yu.chen@amd.com/T/) |
+| 4.5 Stable discussion | The stable-list mirror search returned no
+exact-subject match. The canonical stable archive returned HTTP 403, so
+its coverage could not be verified. |
 
-### Phase 7: Subsystem
-- nios2 architecture, a peripheral platform: Altera/Intel FPGA soft-
-  core, embedded use.
-- Low activity, so this is a long-standing bug in mature code.
+### Phase 5 — Code semantics and reachability
 
-### Phase 8: Impact and risk
-- **Who is affected:** everyone running nios2 Linux, which is MMU-only
-  (`config MMU def_bool y`).
-- **Trigger:** any unprivileged user, deterministic, no race.
-- **Severity: critical.** It is a kernel write with user-chosen address
-  and contents (the saved registers), which allows privilege escalation.
-- **Risk:** very low (two lines, an early-exit check).
-- **Benefit:** high for nios2 users.
+| Step | Record: |
+|---|---|
+| 5.1 Function | The only changed function is
+`dml2_top_utm_check_mode_supported()`. |
+| 5.2 Callers | `utm_funcs.check_mode_supported` points to it.
+`dml2_check_mode_supported()` forwards its return value.
+`dml21_check_mode_support()` tests that Boolean directly and never reads
+the output field. [Dispatch](/home/sasha/linux-cve/drivers/gpu/drm/amd/d
+isplay/dc/dml2_0/dml21/src/dml2_top/dml2_top_interfaces.c:35) ·
+[Consumer](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/dml21_wrapper_fpu.c:221)
+|
+| 5.3 Callees | `dml2_top_build_and_validate_unoptimized_worksheet()`
+propagates failures from initial validation and mandatory optimization
+stages. The DCN6 project uses a sanity check that explicitly returns a
+failure when pipe demand exceeds capacity. [Worksheet
+validator](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/d
+ml21/src/dml2_top/dml2_top_utm.c:140) · [Pipe-capacity
+failure](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml
+21/src/dml2_pmo/dml2_pmo_dcn5.c:378) |
+| 5.4 User reachability | A DRM atomic test can reach
+`amdgpu_dm_atomic_check()`, which requests `DC_VALIDATE_MODE_ONLY`.
+Global validation calls the DCN6 bandwidth callback, then
+`dml2_validate()`, `dml21_validate()`, and the support check above. A
+propagated failure becomes `DC_FAIL_BANDWIDTH_VALIDATE` and then
+`-EINVAL`. Connector mode probing also uses mode-only validation.
+[Atomic check](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6548) · [Bandwidth
+result](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/dc
+n401/dcn401_resource.c:1829) · [Connector validation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2225) |
+| 5.5 Siblings | UTM mode programming already returns `status ==
+DML2_STATUS_OK`. The sibling SOC15 support check also incorporates
+support failure into its Boolean return. [UTM
+programming](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0
+/dml21/src/dml2_top/dml2_top_utm.c:321) · [SOC15 support
+check](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21
+/src/dml2_top/dml2_top_soc15.c:839) |
 
-### Phase 9: Synthesis
-**For:**
-- Unprivileged write to kernel memory.
-- Two-line fix that copies the existing check on the sigreturn side.
-- Written by Linus.
-- The bug has existed since v3.19 and is present here.
-- Applies cleanly.
+### Phase 6 — Local applicability
 
-**Against:** a niche architecture. That is not a reason to leave a
-privilege escalation open.
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile agrees. Line 293 in the checkout still says
+`return true;`. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
+exact upstream diff. No adjustment is required. |
+| 6.3 Equivalent fixes | The local file history and current caller show
+no equivalent correction. The output field remains correct while the
+caller receives the unconditional return. |
 
-**Unresolved:** no review thread was found, and there was no runtime
-test on nios2.
+### Phase 7 — Subsystem context
 
-**Stable rules:**
-1. Obviously correct: PASS (identical to `do_rt_sigreturn`'s check).
-2. Real bug: PASS (`__put_user` here does no address check).
-3. Important: PASS (security, kernel memory write).
-4. Small: PASS (+2 lines).
-5. No new features: PASS.
-6. Applies to this tree: PASS (`git apply --check` is clean, preimage
-   blob matches).
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, driver-specific. This is AMD Display
+Core’s DML 2.1 validation path. The local hardware mapping selects the
+affected UTM implementation for DCN 6.0. [Hardware
+mapping](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml
+21/dml21_translation_helper.c:54) |
+| 7.2 Activity | The latest 20 local AMD display commits include fixes
+to DCN6 writeback, display timing, and tracing. The affected file itself
+has had no local churn since its introduction. |
 
-**Exception category:** none needed.
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of the DCN 6.0 path with AMD Display Core
+and its floating-point DML code enabled. The DCN6 driver defaults enable
+DML2 and DML2.1. The workspace’s `.config` has AMDGPU disabled, so the
+local behavioral test was isolated from hardware. |
+| 8.2 Trigger | A nonempty display configuration reaches mode-only
+validation, passes preceding checks, and fails worksheet validation. The
+false positive is deterministic under those conditions. A userspace
+modesetting client can reach it through the atomic ioctl, which requires
+DRM master access. Field frequency is unknown. |
+| 8.3 Severity | **MEDIUM.** A client can receive a successful
+validation for a configuration the driver subsequently rejects when
+building mode programming. That makes the modeset test unreliable. The
+evidence establishes a functional display bug. No crash, corruption, or
+security impact was verified. |
+| 8.4 Trade-off | **Clear benefit for affected users, very low
+regression risk.** Valid worksheets still return true. Rejected
+worksheets reach the caller’s existing failure path. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for backporting is the live local caller, a
+concrete validation failure it can lose, an exact clean apply,
+independent review, and testing. The limits are the hardware-specific
+scope and the absence of a documented end-user incident or targeted
+hardware reproduction.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The return matches the
+validator. An isolated before-and-after test verified the change, and
+AMD reported series testing. |
+| Fixes a real user-facing bug | PASS | DRM mode-only validation can
+report success after DML rejects the configuration. |
+| Important issue | PASS | Reliable acceptance or rejection is part of
+the modesetting interface. A false acceptance can defer failure until
+programming. |
+| Small and contained | PASS | One return expression in one static
+function. |
+| No new feature or API | PASS | Existing signature, status, and
+rejection path. |
+| Applies to this tree | PASS | Exact upstream diff passed the local
+apply check. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+driver correctness fix under the [local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9).
+
+**9.4 Record:** Recommend the upstream change as written for v7.3.6.
 
 ### Verification
-- [Phase 1] `git show 1d82db25c9b6c`: only Linus's SoB; the body names
-  b53e906d255d in prose.
-- [Phase 2] Diff: +2 lines adding `access_ok(frame, sizeof(*frame))` →
-  `give_sigsegv` in `setup_rt_frame()`.
-- [Phase 2] `arch/nios2/include/asm/uaccess.h`: `__put_user` →
-  `__put_user_common`, a plain `stw`/`sth`/`stb` with an extable entry
-  and no `access_ok`. `put_user` does check.
-- [Phase 2] `include/asm-generic/access_ok.h`: the limit is `TASK_SIZE`
-  (nios2 0x7FFF0000), applied when MMU is on and there is no alternate
-  address space. nios2 Kconfig has `MMU def_bool y` and no
-  `ALTERNATE_USER_ADDRESS_SPACE`.
-- [Phase 3] b53e906d255d7 is an ancestor of HEAD and was first in
-  v3.19-rc1.
-- [Phase 3] 1d82db25c9b6c and 939e5a481a881 are in origin/master
-  (v7.4-rc5) through merge 22a78a25438d2.
-- [Phase 3] `git log v7.3..HEAD -- arch/nios2/`: only 7723e8cc03768.
-- [Phase 4] `b4 dig`: lore returned server errors, no match. `lei`
-  searches did not find the submission or any stable discussion of this
-  patch.
-- [Phase 5] Callers: `do_notify_resume` (entry.S:317) → `do_signal` →
-  `handle_signal` → `setup_rt_frame`.
-- [Phase 5] `kernel/signal.c:4545`: `__save_altstack` uses the unchecked
-  `__put_user`.
-- [Phase 6] Local blob `a5b93a30c6eb2` equals the patch's preimage
-  index, and `git apply --check` succeeds on v7.3.6.
-- UNVERIFIED: no runtime reproduction on nios2 hardware or QEMU. That
-  supervisor-mode stores to kernel addresses succeed is inferred from
-  the uaccess implementation and the commit message.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit by exact subject in path-limited upstream
+history. `git show` verified the author, message, and five trailers. |
+| 2 | `git show --numstat --patch --full-index` verified the supplied
+blob IDs and the single `+1/−1` hunk. |
+| 3 | Line-limited blame, file and author history, `git show` of the
+introduction and spelling change, `MAINTAINERS`, and ancestry checks
+verified provenance, contributor roles, and the release boundary. |
+| 4 | Ran `b4 dig` in default, revision, and recipient modes. After
+server errors, fetched the original raw email and thread from a mirror.
+`git patch-id --stable` returned
+`0f1dcebbfa68ff5de0607f9f722cf6d00e6c7307` for both the email and
+commit. Checked the series test reply and searched for revisions,
+incident reports, and stable discussion. |
+| 5 | Traced the callback registration, wrapper, validator, resource
+callback, connector probe, DRM atomic dispatch, and programming path in
+local source. Read the pipe-limit check and both sibling return paths. |
+| 6 | Checked `HEAD`, Makefile version, file history, and the absence of
+working-tree changes under AMD display. Dry-ran the original patch
+successfully. |
+| 7 | Read the DCN revision mapping, DCN6 driver defaults, build rules,
+maintainer entries, and latest 20 path-limited subsystem commits. |
+| 8 | Compiled the local function before and after applying the patch to
+a temporary copy. A stub supplied each of the **29 declared status
+values**. Both versions accepted `OK`. The original accepted all **28
+non-OK** values, while the patched function accepted **zero**. The
+output field was correct in both runs. This tests status propagation in
+isolation. |
+| 9 | Compared the verified behavior and scope with the checked-out
+stable rules and confirmed upstream ancestry. **Unverified:** field
+incidence, a specific DCN 6.0 hardware reproduction, and exhaustive
+stable-list coverage. |
 
 **YES**
 
- arch/nios2/kernel/signal.c | 2 ++
- 1 file changed, 2 insertions(+)
+ .../drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/nios2/kernel/signal.c b/arch/nios2/kernel/signal.c
-index a5b93a30c6eb2..73a99c348158d 100644
---- a/arch/nios2/kernel/signal.c
-+++ b/arch/nios2/kernel/signal.c
-@@ -186,6 +186,8 @@ static int setup_rt_frame(struct ksignal *ksig, sigset_t *set,
- 	int err = 0;
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
+index ab9cadaf5a603..a23aaccf6b4ca 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
+@@ -290,7 +290,7 @@ static bool dml2_top_utm_check_mode_supported(struct dml2_check_mode_supported_i
+ 	DML_LOG_INFO("%s exit with %s\n", __func__, dml2_status_str(status));
+ 	DML_LOG_TOP_IF_EXIT();
  
- 	frame = get_sigframe(ksig, regs, sizeof(*frame));
-+	if (!access_ok(frame, sizeof(*frame)))
-+		goto give_sigsegv;
+-	return true;
++	return status == DML2_STATUS_OK;
+ }
  
- 	if (ksig->ka.sa.sa_flags & SA_SIGINFO)
- 		err |= copy_siginfo_to_user(&frame->info, &ksig->info);
+ static bool dml2_top_utm_build_mode_programming(struct dml2_build_mode_programming_in_out *in_out)
 -- 
 2.53.0
 
