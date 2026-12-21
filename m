@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874248;
-	b=A1x+11lLCce/34EcbqNHjURpYUNRx4oEDC4ZQ9aWLiDaxDzoBhT8UCd6791Ku2Hu4kkY
-	 Ynq8nuIvR3bQTZXHbjaDVm5ucjVSk7l7FUYxVMNRMte55XWDAqfc6zed+O3GBqHrajXgu
-	 8dpGZDxxNVZhR5UjM86W5fGc99ye6utI4M+JkGMuNXwaKSZwoZ7X5QyRtVJmqt8ZgpDmo
-	 Qn7zyDERCBqUihWbCSDnvKHFoGAY1vyX9ntwNQ5XYjkDJxwfjjGA0O0Sb7DwibpgOJbC0
-	 m7LYj2Rb/oBtxyoSsFD0QPI/LH2/aIwi1lZwgMTAXe/gYCxyDKlSDlfJ6zPNt4ol2hg==
+	t=1797874250;
+	b=CdXb9Fgwdli31aecokxhRUCcRxjARSI8nxMP5LnTbHrHMr0iR3C5WuzETj3qV6BDYRrs
+	 niA8xTvlm+Pxwb97VxKwaFlmt4n79i2O+nH8mVKsfkAR2wX9xYttLQ8cAGfdyGiWwroO2
+	 STAqDzDUhAafCd+dZrdWhOGmT0zsxyhmr9Gfmd+8WF7o4QS3pkBr9av9qAvi9ffuZXky3
+	 F8dyaK8SnOFXJ+iOFsNgee/hgy1qmHv989PrIeI88o6nUxkvTJyHibG7oUiPBWIUlk1P+
+	 FcNdf+ovNYf4ggPW2/3oO/4BR5AFBxOAcLOMaRLm31gdDSoIOHd8wjI6oMYlV5qOC1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874250;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=kH0h7YYwYN4jv8YE0JPsT6nSQWHgWXXMp1aOKAQ3cNA=;
-	b=OHhw0/E3yJN+Roqr3n6fmk1qUA7yxw7mRtDvn791Y8Q6pqbZ+/A86ruz5J/ii14DDhEX
-	 dYeSRlk0MDRm/zhIvWOEtkcV+El1ffI7vatRS6RYVd7VD2cQuprHbnc0KO6kBS2u8jw6A
-	 CpCiiOdXpiK6+c3Kp6jfruCIXwHx9xeeUSN+AAW93BopIRZCD1NpWlfyzCg+bzxUajzGx
-	 /eFUM4Hub3QbVRu0EWKGboc6AcAZ06Am+3gNqq/mRFNYOv3ow95XFVKUguhHUk+temVLN
-	 t0LSk4sIBjssldAXX6kPBKFB7rcyCo7/hapEKXTvXb7QvojErjHIhs+mq1IWpqvgw8A==
+	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
+	b=qCw96lsZRrV8YXZGLuycZ+UU1T1OPwPw8AbT2BL/pJdC1Oew6IbPG1S0gEKVIHVL0Lo4
+	 omRtCBQbNMgrs2BWDHQ6Efjwq9HLQDVuhq9QUPrtXZ3cLE7bOkqTyUmS6BA+eUZRd2ma4
+	 5wS08fHgy5gPw01KHhhFmDlDu+1TlJOyCfzMQavjmrLlkC/oUiyfDOAiIUSZtKPLRPe8F
+	 9Pu8QfPtf5JY8gWZ4fgkymziF5QkJe3N9B7QkL+s0PgefoDp5ELlmnfLUnCfQFY4oB0RP
+	 KHck27ClQd/fPByUYcyTTLfE8txtDp4xlYp9GSmVzOXeswnzqSkmQWLyiYlVqV9udcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isc3j6ev;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DB060987C6;
-	Mon, 21 Dec 2026 17:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F4560FD2EE;
+	Mon, 21 Dec 2026 17:30:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isc3j6ev
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6002A1F000D9;
-	Mon, 21 Dec 2026 17:30:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFF641F000D9;
+	Mon, 21 Dec 2026 17:30:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874248;
-	bh=kH0h7YYwYN4jv8YE0JPsT6nSQWHgWXXMp1aOKAQ3cNA=;
+	s=k20260515; t=1797874250;
+	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=isc3j6evN2twzfT+uXcjAGdyyVQC0+2YZW9lic3uiUIsemilCJ5TkVtjEOwkNNd6M
-	 IG7B5tLDKTxx7Ixma6ql6Q8h3neuOFj4gNBDNh8RMq2CUHfgijU8+dDebUUZOMqFqq
-	 E7Fs5BSEtOQhvznYwvzUBGVzQTEV0QNHMFXlRYYlkjgz3KbkW7RjQYMN+iJMUuW6hT
-	 0QHxrneS3M3SZ4ofdhB4Vhyc9Hx+RvhyFi4BiOCPv2ffMZENwiSSYmPo3dP9YnNQG4
-	 YcxauV+aiyouRCYVNn9eaDVxaVmDJeGXUjI0dSDP9k8aOU4GHEFQIL4sJRtrSJ8ySW
-	 aerciM9ud0LNQ==
+	b=iYUA1QGezC5Lx5dgN72anO7sRW11FtpgN4XiO7ENh2ziP3ruQIacNzxDfMO6Du+Y4
+	 ak/rAQPLfADByU4s1w1NKd4LQztlQQwdde/8Lduql6vpcSwAG+InvpHcudMf7EpkQs
+	 S40gTh4c87M6eBJWGcEheMbwbdCxiGcjWr9EWOQIOzLMmSb5PYFVAJ8w+cUR1KXBHB
+	 vGvs+lDms4ycwO7+YK5LSO5WWSbbFriTzKxswuWUxvAlJBhsvEW7cm7OPtPw4X/08o
+	 9zllOtbOEIWDxsStCdK/o7i+bA+WqdMyDeQAOvpyhhqlxoMTw+BmW2afwpMFrRQfWS
+	 3/pHyyeU3ozkw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Heyang Tan <thy15333007817@163.com>,
+	Jeff Chen <jeff.chen_1@nxp.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
 	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] wifi: ieee80211: fix FTM bufferable check
-Date: Mon, 21 Dec 2026 11:57:56 -0500
-Message-ID: <20261221171316.1184659-561-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: validate monitor RX extra-header length
+Date: Mon, 21 Dec 2026 11:57:57 -0500
+Message-ID: <20261221171316.1184659-562-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,296 +75,323 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Heyang Tan <thy15333007817@163.com>
 
-[ Upstream commit 94fe252cd763c3e09399dea3fd28e555090599f5 ]
+[ Upstream commit e7c7c4ca5c41c38bcd6bb08ab57f6ce53f4ed0df ]
 
-The FTM action frames don't have a protected dual, in
-fact their numbers are assigned otherwise. Remove the
-wrong check.
+nxpwifi_recv_packet_to_monif() assumes that rxpd_extra_info fits
+between the rxpd header and the start of the 802.11 frame.  It ensures
+that rx_pkt_offset is at least sizeof(*rxpd), but the following check
+only proves that sizeof(struct ieee80211_hdr) bytes starting at
+rx_pkt_offset are present.
 
-Link: https://patch.msgid.link/20260916120232.d3c05305173e.I3855653e49311b0752b9fcdf9d5c6373408a14da@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+If a malformed descriptor sets RXPD_FLAG_EXTRA_HEADER with a
+rx_pkt_offset below sizeof(*rxpd) + sizeof(ext), the 32-byte copy from
+rxpd + 1 can extend past the descriptor-reported end of the frame.  For
+example, when rx_pkt_offset is sizeof(*rxpd), skb->len can be only
+sizeof(*rxpd) + sizeof(struct ieee80211_hdr), while the extra-header
+copy reads through offset sizeof(*rxpd) + sizeof(ext) - 1.
+
+Reject such descriptors before copying rxpd_extra_info.  A single check
+next to the existing flag extraction also covers the HE copy site.
+
+The normal skb allocation has enough slack that the over-read stays
+within the allocation, so this is a defensive bounds fix.
+
+Signed-off-by: Heyang Tan <thy15333007817@163.com>
+Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `94fe252cd763` to the checked-out v7.3.6 tree.** The local
-kernel misclassifies two Protected Dual action codes as non-bufferable
-Fine Timing Measurement (FTM) frames. That decision makes mac80211
-bypass a sleeping station’s transmit buffer. On the MT7603 power-save
-loopback path, it can cause the driver to discard the frame. The
-upstream patch applies cleanly, and testing the compiled helper
-confirmed that only the intended classifications change.
+**Backport `e7c7c4ca5c41c` to the checked-out Linux v7.3.6 tree.** Its
+nxpwifi driver accepts a monitor RX descriptor whose claimed metadata
+overlaps the 802.11 frame. That can produce incorrect radiotap
+timestamps or channel flags. In the shortest packet the existing checks
+accept, the 32-byte metadata copy can also read two bytes past
+`skb->len`. The four-line fix applies cleanly, compiles, and uses an
+error path that already frees the packet. [Local
+parser](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/util.c:590) · [Caller and error
+handling](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:194)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `wifi: ieee80211`. Action verb `fix`. The
-  stated intent is to restrict the FTM buffering exception to Public
-  action frames.
-- **1.2 Record:** The complete trailers are `Link:` to the [original
-  patch submission](https://patch.msgid.link/20260916120232.d3c05305173e
-  .I3855653e49311b0752b9fcdf9d5c6373408a14da@changeid) and `Signed-off-
-  by: Johannes Berg <johannes.berg@intel.com>`. There are no other
-  trailers.
-- **1.3 Record:** Berg explains that FTM Request and Response have no
-  protected dual and that their numeric values have other assignments in
-  that category. The message gives no affected version, incident report,
-  reproducer, or crash trace.
-- **1.4 Record:** This is an explicit protocol-correctness fix. The
-  removed condition determines how callers handle a frame.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `wifi: nxpwifi` is the subsystem. The verb is
+`validate`. The stated intent is to check that the optional RX metadata
+fits before the frame starts. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Heyang Tan
+<thy15333007817@163.com>` and `Signed-off-by: Jeff Chen
+<jeff.chen_1@nxp.com>`. There are no other trailers. |
+| 1.3 Body | The author identifies a missing lower bound on
+`rx_pkt_offset`, describes the conditional over-read, and says the
+normal skb allocation has sufficient slack. The message gives no
+affected version, crash trace, or field report. |
+| 1.4 Hidden fix | The subject describes the fix directly. The
+underlying bug is accepting an inconsistent descriptor and interpreting
+frame bytes as receive metadata. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff and correctness
 
-- **2.1 Record:** One hunk changes `ieee80211_is_bufferable_mmpdu()` in
-  `include/linux/ieee80211.h`, with one insertion and two deletions.
-- **2.2 Record:** Before the patch, both Public category 4 and Protected
-  Dual category 9 reached the FTM action-code comparison. After the
-  patch, only Public frames reach it. For a sufficiently long Action
-  frame, the complete behavior change is:
-
-  | Category | Action code | v7.3.6 | With patch |
-  |---|---:|---|---|
-  | Public | 32 or 33 | Non-bufferable | Non-bufferable |
-  | Protected Dual | 32 or 33 | Non-bufferable | Bufferable |
-
-- **2.3 Record:** The bug is a category-dependent interpretation error.
-  The code used the Public meanings of action codes 32 and 33 while
-  examining a different category. The IEEE assigned-numbers database
-  confirms the two Public assignments. [IEEE 802.11 assigned-numbers
-  database, `PublicActionFrames`
-  sheet](https://mentor.ieee.org/802.11/dcn/11/11-11-0270-81-0000-ana-
-  database.xls)
-- **2.4 Record:** The change is surgical. I compiled the original and
-  patched helpers against the local headers and compared 16,777,216
-  inputs. Exactly four results differed: the two affected action codes,
-  each with the frame-control Protected bit clear and set. All results
-  matched expectations, including frames one byte short of the action-
-  code boundary.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `drivers/net/wireless/nxp/nxpwifi/util.c`,
+one function, four lines added including a blank line, zero removed. |
+| 2.2 Before and after | Previously, the parser checked that the base
+descriptor fit before the frame and that an 802.11 header fit after the
+offset. It then copied the extension whenever its flag was set. The new
+guard returns `-EINVAL` if the flagged extension does not fit before the
+frame. It executes before both the initial copy and the later High
+Efficiency (HE) copy. |
+| 2.3 Mechanism | The local types measure 48 bytes for `struct rxpd`, 32
+for `struct rxpd_extra_info`, and 30 for `struct ieee80211_hdr`. The
+existing frame-length check therefore leaves a possible two-byte logical
+over-read. Even with ample skb data, overlapping the frame makes the
+metadata interpretation wrong. |
+| 2.4 Quality | Combined with the existing `rx_pkt_offset <= skb->len`
+check, the new lower bound proves that the complete extension lies
+inside the skb and ends by the frame start. Equality is accepted, the
+guard is inactive for unflagged descriptors, and the caller frees a
+rejected skb. Regression risk is very low. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` attributes the category condition to
-  `2c9abe653bc5`, “wifi: ieee80211: correctly mark FTM frames non-
-  bufferable.” Its diff introduced both the intended Public FTM
-  exception and the erroneous Protected Dual check. Ancestry checks
-  place its first mainline release at v6.4 and confirm it is in local
-  `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes:` trailer to follow. I
-  inspected the blame-identified introducing commit directly.
-- **3.3 Record:** Local header history includes `08e6183ed256`, which
-  moved the action-code field, and `ac798f757d64`, which changed
-  association-frame transmit queue handling. Neither corrected this
-  predicate. The candidate is a standalone patch.
-- **3.4 Record:** `MAINTAINERS` lists Johannes Berg for both 802.11 and
-  mac80211. His path-limited history includes the original FTM buffering
-  change and other mac80211 transmit fixes. He authored and committed
-  this correction. [802.11 maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:112)
-- **3.5 Record:** No missing prerequisite surfaced. The local header is
-  byte-for-byte identical to the candidate’s parent header, and the diff
-  uses only existing fields and constants.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both copy sites and the original checks trace to
+`73b01e57ed3e3`, Jeff Chen’s addition of the IW61x driver. Ancestry
+checks place its first mainline release at v7.3 and confirm it is in
+local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
+inspected the introducing commit identified by blame and its subsequent
+local file history. |
+| 3.3 File history | The two later local `util.c` commits are
+`00c786a7581e6` (static-analysis fixes) and `ff9b465ddb95d` (station-
+list locking). Neither changed the blamed checks or copies. |
+| 3.4 Author | Heyang Tan also authored `93a443bb4e911` and
+`5033daff1534a`, two nxpwifi debug-output bounds fixes. `MAINTAINERS`
+lists Jeff Chen, the candidate’s committer and second signatory, as
+driver maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:19769) |
+| 3.5 Prerequisites | The flag, types, variables, and error handling all
+exist locally. Comparing local `util.c` to the candidate’s parent showed
+differences only in the unrelated debug-output function. The fix stands
+alone. |
 
-### Phase 4 — Mailing list and external research
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. `b4
-  dig -a` found only v1. The retrieved thread contained one message, the
-  patch itself, with no reviewer reply, objection, or stable nomination.
-  [Original submission](https://patch.msgid.link/20260916120232.d3c05305
-  173e.I3855653e49311b0752b9fcdf9d5c6373408a14da@changeid)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Berg as
-  sender, `linux-wireless@vger.kernel.org` as recipient, and Berg’s
-  Intel address on Cc. The appropriate subsystem list received it. No
-  independent reviewer is recorded.
-- **4.3 Record:** The link leads to the patch. I found no separate user
-  or syzbot bug report establishing field incidence. Syzbot **CI**
-  independently records passing patched KASAN build, boot, and fuzz
-  checks, with no findings. [CI results for this patch](https://ci.syzbo
-  t.org/series/611f4d51-cd20-4bcd-b772-55fe9c3f4371)
-- **4.4 Record:** The submission contains one patch. The broader archive
-  search also found the older series that introduced FTM buffering,
-  which the local tree already contains.
-- **4.5 Record:** No stable-specific technical discussion surfaced in
-  the broader archive search. Direct stable-inbox queries returned HTTP
-  403 or 404, so I could not independently verify the absence of a
-  separate discussion.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched v2 by patch ID. It found
+v1 on October 29 and v2 on November 1, 2026. Jeff Chen questioned when
+the copy could exceed `skb->len` and suggested using the sizes of the
+actual objects. V2 addressed both points. The retrieved thread contained
+no NAK or stable nomination. [Maintainer
+review](https://lore.kernel.org/linux-
+wireless/20261030113042.3895883-1-jeff.chen_1@oss.nxp.com/) · [V2 and
+author response](https://lore.kernel.org/linux-
+wireless/20261101073039.589-1-thy15333007817@163.com/) |
+| 4.2 Recipients | `b4 dig -w` listed Jeff Chen, designated reviewer
+Francesco Dolcini, Johannes Berg, `linux-wireless`, and `linux-kernel`,
+as well as the author. The retrieved review reply was from Chen. |
+| 4.3 Bug report | V1 says static analysis found the issue and the
+author confirmed it with a KASAN reproducer. The retrieved thread
+contains no KASAN trace, independent test result, affected-user count,
+or production failure report. [Original
+submission](https://lore.kernel.org/linux-
+wireless/20261029032957.1422-1-thy15333007817@163.com/) |
+| 4.4 Series | Both revisions were single patches. Searches by author,
+function, and extra-header terminology returned v1, Chen’s reply, and
+v2. No companion patch or later revision appeared. |
+| 4.5 Stable discussion | Searches of the stable archive by subject and
+by driver plus extra-header terminology returned no matches. |
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The only modified function is
-  `ieee80211_is_bufferable_mmpdu()`. [Local
-  implementation](/home/sasha/linux-cve/include/linux/ieee80211.h:2401)
-- **5.2 Record:** A checkout-wide `git grep` found eight call sites in
-  seven functions:
+| Step | Record: |
+|---|---|
+| 5.1 Function | Only `nxpwifi_recv_packet_to_monif()` changes. |
+| 5.2 Callers | Its sole local call site is
+`nxpwifi_process_sta_rx_packet()`, gated by `enable_net_mon` and packet
+type `PKT_TYPE_802DOT11`. The caller’s earlier length checks do not
+validate the optional metadata region. [Station RX
+path](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:166) |
+| 5.3 Callees and output | The parser uses extension fields for radiotap
+data including timestamp and channel flags, removes the RX descriptor
+with `skb_pull()`, makes room with `skb_cow_head()`, prepends radiotap,
+and hands the skb to `netif_rx()`. The new rejection occurs before those
+operations. [Radiotap construction](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/util.c:633) |
+| 5.4 Reachability | SDIO receive or deaggregation, directly or through
+the RX workqueue, reaches `nxpwifi_handle_rx_packet()`, then station RX,
+then the monitor parser. Userspace can configure monitor operation. The
+descriptor comes from the device RX path. I found no evidence that an
+unprivileged user can directly choose its offset or flags. [SDIO
+dispatch](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:983) · [RX
+dispatch](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/txrx.c:18) |
+| 5.5 Similar patterns | The second copy is under `format ==
+NXPWIFI_RATE_FORMAT_HE && has_ext`, so the same guard covers it.
+Searching nxpwifi and the neighboring mwifiex driver found no additional
+parser using this extension type or flag. [HE copy](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/util.c:831) |
 
-  | Local caller | How it uses the result |
-  |---|---|
-  | mac80211 `ieee80211_tx_h_unicast_ps_buf` | Sets
-  `IEEE80211_TX_CTL_NO_PS_BUFFER` and bypasses the sleeping station’s
-  queue on a false result. |
-  | mac80211 `ieee80211_get_txq` | Uses the result at two sites when
-  choosing a station or interface management transmit queue. |
-  | iwlwifi `iwl_mvm_get_ctrl_vif_queue` and `iwl_mld_get_tx_queue_id` |
-  Uses the classification in AP/ad-hoc transmit queue selection. |
-  | mt76 `mt76_txq_schedule_pending_wcid` | Uses the classification when
-  selecting `MT_TXQ_PSD`. |
-  | MT7603 `mt7603_rx_loopback_skb` | A false result reaches
-  `dev_kfree_skb()`. A bufferable management frame proceeds to the
-  station’s power-save queue. |
-  | Morse Micro `mm81x_tx_h_fill_info` | Uses a false result to set the
-  firmware no-power-save-buffer flag. |
+### Phase 6 — Local applicability
 
-- **5.3 Record:** The helper reads frame control, checks management
-  subtype and minimum length, then reads category and action code. It
-  performs no allocation, locking, I/O, or packet mutation. [Helper and
-  guards](/home/sasha/linux-cve/include/linux/ieee80211.h:2401)
-- **5.4 Record:** I traced an on-channel userspace management
-  transmission from `NL80211_CMD_FRAME` through
-  `cfg80211_mlme_mgmt_tx()`, mac80211’s `ieee80211_mgmt_tx()`, and the
-  transmit handlers to `ieee80211_tx_h_unicast_ps_buf()`. For an AP
-  sending this category, the path checks for a known destination
-  station. The netlink operation requires `CAP_NET_ADMIN` in the
-  applicable namespace. [Netlink operation](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20205) · [AP station
-  check](/home/sasha/linux-cve/net/mac80211/offchannel.c:865) · [Power-
-  save decision](/home/sasha/linux-cve/net/mac80211/tx.c:443)
-- **5.5 Record:** Two sibling helpers corroborate the correction.
-  `ieee80211_is_protected_dual_of_public_action()` explicitly excludes
-  both FTM codes, and `ieee80211_is_ftm()` requires a Public action
-  frame. [Protected-dual check](/home/sasha/linux-
-  cve/include/linux/ieee80211.h:2511) · [FTM response
-  check](/home/sasha/linux-cve/include/linux/ieee80211.h:2714)
-
-### Phase 6 — Applicability to this checkout
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. The faulty comparison is present
-  at [ieee80211.h line 2424](/home/sasha/linux-
-  cve/include/linux/ieee80211.h:2424).
-- **6.2 Record:** `git apply --check --verbose` succeeded. Local `HEAD`
-  and the upstream parent both have header blob
-  `26e67403886542ae03a6fc810ecd377f8ce3e089`. I also compiled the local
-  `net/mac80211/tx.c` with each header successfully. No backport
-  adjustment is needed.
-- **6.3 Record:** The local predicate, its active callers, and the path-
-  limited history show that this tree still makes the erroneous
-  buffering decision.
+| Step | Record: |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138`. The Makefile agrees. Direct inspection confirmed both
+unchecked copies in this checkout. |
+| 6.2 Application | `git apply --check --verbose` succeeded with a
+seven-line offset and no conflict. I applied the exact diff to a
+temporary copy of the local driver and compiled the patched `util.o`
+against this checkout. No backport adjustment was needed. |
+| 6.3 Equivalent fix | Inspection of the parser and caller, local file
+history, and a path-limited history search found no equivalent guard in
+this tree. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT.** The affected code is shared 802.11
-  management-frame handling used by mac80211 and multiple wireless
-  drivers. [mac80211 configuration](/home/sasha/linux-
-  cve/net/mac80211/Kconfig:2)
-- **7.2 Record:** The latest 20 local `net/mac80211/` commits show
-  active maintenance, including transmit queue scheduling, encryption
-  tailroom, and transmit-status fixes. Blame independently establishes
-  that this particular condition dates to 2023.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in the requested classification. The
+affected code belongs to the NXP IW61x wireless driver’s monitor receive
+path. Its SDIO configuration depends on CFG80211 and MMC. [Driver
+Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:12) |
+| 7.2 Activity | The latest 20 local driver commits show active
+maintenance, including beacon-length validation, RX reorder fixes, and
+SDIO error handling. Blame independently establishes the age of this
+particular bug. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is Wi-Fi configurations that
-  transmit these Protected Dual actions through a caller that uses the
-  buffering decision. An AP delivering management traffic to a power-
-  saving station is a verified example.
-- **8.2 Record:** Misclassification requires a complete Action header
-  with category 9 and code 32 or 33. The mac80211 buffer bypass
-  additionally requires a station in a relevant power-save state. Field
-  frequency and an unprivileged trigger are unverified.
-- **8.3 Record:** **MEDIUM.** The verified consequences are incorrect
-  queue handling and, on the MT7603 loopback branch, disposal of an
-  affected management frame. This is a functional delivery failure. I
-  found no evidence of a crash, corruption, or security impact. [MT7603
-  classification and drop path](/home/sasha/linux-
-  cve/drivers/net/wireless/mediatek/mt76/mt7603/dma.c:81)
-- **8.4 Record:** **Targeted benefit, very low regression risk.** The
-  patch restores buffering eligibility where callers can use it. The
-  compiled comparison bounds the behavior change to two category/action
-  combinations, and the local transmit code builds with the correction.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users capturing monitor traffic with the affected
+driver. The current checkout’s saved `.config` disables NXPWIFI and MMC,
+so a kernel built with that configuration would not exercise the path. |
+| 8.2 Trigger | Monitor reception must be enabled, and the device must
+supply an 802.11 RX descriptor claiming an extension with insufficient
+space before the frame. Field frequency and unprivileged control of the
+descriptor are unverified. |
+| 8.3 Severity | **LOW for demonstrated operational impact.** Code
+inspection establishes incorrect capture metadata and a source-level
+copy extending up to two bytes beyond logical packet data. The SDIO path
+allocates aligned buffers and trims packets to their logical length,
+consistent with the author’s account of normal allocation slack. I found
+no demonstrated crash, disclosure, or corruption of kernel memory. [RX
+allocation](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/util.c:1122) |
+| 8.4 Trade-off | The benefit is specific: malformed input is discarded
+before it can produce a misleading capture record. The cost is one
+guarded comparison, with existing ownership and cleanup rules. That
+favors backporting even with limited field-impact evidence. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Stable rules and decision
 
-- **9.1 Record:** Evidence for backporting includes the live local bug,
-  a concrete frame-discard path, agreement with sibling helpers, an
-  exact preimage match, focused test coverage, and passing upstream CI.
-  The limiting evidence is narrow exposure and no verified hardware
-  incident or affected-user count.
-- **9.2 Record:** Applying the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8):
+**9.1 Record:** The evidence for inclusion is the demonstrably incorrect
+parser bound, its presence in v7.3.6, maintainer review, and clean
+application and compilation. The limiting evidence is the narrow
+monitor-only path, normal allocation slack, and lack of a field report.
+The outstanding questions concern frequency and runtime consequences.
+Neither is needed to establish the parsing error.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Sibling helpers, compiled
-  classification test, and passing CI agree. |
-  | Fixes a real bug affecting users | PASS | A reachable transmit
-  decision bypasses buffering, and a driver path discards the frame. |
-  | Important issue | PASS | Preventable management-frame loss meets the
-  rule for a real functional problem. Severity is medium. |
-  | Small and contained | PASS | One condition in one helper, `+1/−2`. |
-  | No new feature or API | PASS | Only the category predicate changes.
-  |
-  | Applies to this tree | PASS | Exact preimage match, clean apply
-  check, and successful caller compilation. |
+**9.2 Record:** I applied the six requested criteria using the
+checkout’s stable rules, which also allow concrete correctness problems
+below crash severity. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary correctness fix.
-- **9.4 Record:** The verified delivery consequence and tightly bounded
-  change justify backporting it to v7.3.6.
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | The bounds follow from
+the local types. The patched object built, and five compile-time
+boundary checks passed. Hardware runtime testing remains unverified. |
+| 2. Fixes a real user-affecting bug | **PASS** | The monitor output
+path consumes frame bytes as radiotap metadata when the regions overlap.
+|
+| 3. Important enough for stable | **PASS** | A concrete packet-boundary
+violation affects capture correctness. This judgment does not depend on
+a security or crash claim. |
+| 4. Small and contained | **PASS** | Four added lines in one driver
+function. |
+| 5. No new feature or API | **PASS** | The sole change rejects an
+inconsistent descriptor through an existing error return. |
+| 6. Applies to this tree | **PASS** | The exact upstream diff applied
+and the changed translation unit compiled against v7.3.6. |
+
+**9.3 Record:** No exception category is needed. This is a receive-
+parser bounds fix.
+
+**9.4 Record:** The technical merits support inclusion in this checkout.
+The guard enforces the layout the parser already assumes, covers both
+copies, and has a verified cleanup path.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | `git show` verified the subject, author, body, and two trailers. |
-| 2 | `git show --numstat -p`, header inspection, and the IEEE Public
-action table verified the hunk and constants. The compiled comparison
-covered all category/code byte pairs, all frame type/subtype
-combinations, both Protected-bit states, and lengths at and immediately
-below the action-code boundary. All 16,777,216 cases passed after
-correcting the temporary harness’s include path. |
-| 3 | Line-limited `git blame`, `git show`, tag ancestry checks, and
-path-limited file and author logs verified the introducing commit, first
-release, later field move, and author history. `git merge-base --is-
-ancestor` confirmed the correction is in mainline. |
-| 4 | `b4 dig -c`, `-a`, and `-w` verified patch identity, revision, and
-recipients. The first mbox download returned HTTP 503. A retry
-succeeded, and parsing it yielded one message. Broader archive searches
-and the patch-specific CI page supplied the remaining review and test
-evidence. Direct stable-list search remained inconclusive. |
-| 5 | Full-tree symbol search and inspection of each caller verified the
-eight sites. Reading nl80211, cfg80211, mac80211, and generic-netlink
-permission handling verified the transmit path and capability check. |
-| 6 | `git describe`, Makefile inspection, blob comparison, `git apply
---check`, and compilation of both versions of the local mac80211
-transmit object verified the target and clean applicability. |
-| 7 | `MAINTAINERS`, Kconfig, and the 20-entry subsystem log verified
-ownership, configuration scope, and maintenance activity. |
-| 8 | Reading both the mac80211 power-save branch and the MT7603
-queue/free branches verified the consequences. Over-the-air behavior on
-hardware and deployment frequency remain unverified. |
-| 9 | Compared the verified behavior, scope, tests, and local
-applicability with `Documentation/process/stable-kernel-rules.rst`. |
+- **Phase 1** — Matched the subject in path-limited git history. `git
+  show` confirmed the full message, author, committer, and both
+  trailers.
+- **Phase 2** — Read the full function, diff, and type definitions. `git
+  show --numstat` confirmed `+4/−0`. Kernel compile-time assertions
+  verified the 48-, 32-, and 30-byte sizes. Five assertions using the
+  patch’s predicate checked the flag-clear case and the lower, exact,
+  and above-boundary cases.
+- **Phase 3** — Blamed both copy sites, inspected the introducing
+  commit, ran release-tag and `HEAD` ancestry checks, and searched path-
+  limited file and author histories. Checked roles in `MAINTAINERS`.
+- **Phase 4** — Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Read all three archived messages. Direct web opens and GET
+  searches failed, but the thread mbox and lore’s POST search interface
+  succeeded. The stable archive explicitly returned “No results found”
+  for both queries.
+- **Phase 5** — With no semcode tool available, used `git grep` and
+  direct reads of SDIO, RX workqueue, dispatch, station RX, monitor
+  configuration, and radiotap code. These established the caller, gates,
+  packet ownership, and both copy sites.
+- **Phase 6** — Checked `git describe`, the Makefile, local source,
+  candidate ancestry, parent diff, and local history. Dry-ran and
+  applied the diff, built `util.o` in a temporary directory, and
+  confirmed the resulting object contains the changed function. The
+  tracked driver files remained clean.
+- **Phase 7** — Read the driver Kconfig, maintainer entry, and the
+  latest 20 path-limited driver commits.
+- **Phase 8** — Checked the saved configuration, RX buffer allocation
+  and trimming, descriptor fields consumed, and monitor delivery.
+  **Unverified:** hardware runtime behavior, field frequency, direct
+  unprivileged control, and production crash or disclosure. The KASAN
+  result is the author’s report.
+- **Phase 9** — Compared the verified scope, failure mode, test
+  coverage, and apply result with the local stable rules. The decision
+  rests on capture correctness and the bounded change.
 
 **YES**
 
- include/linux/ieee80211.h | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/util.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/include/linux/ieee80211.h b/include/linux/ieee80211.h
-index 26e6740388654..7fbc51f873ff1 100644
---- a/include/linux/ieee80211.h
-+++ b/include/linux/ieee80211.h
-@@ -2421,8 +2421,7 @@ static inline bool ieee80211_is_bufferable_mmpdu(struct sk_buff *skb)
+diff --git a/drivers/net/wireless/nxp/nxpwifi/util.c b/drivers/net/wireless/nxp/nxpwifi/util.c
+index cf94fba22f791..7dd122f3c7f58 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/util.c
++++ b/drivers/net/wireless/nxp/nxpwifi/util.c
+@@ -623,6 +623,10 @@ int nxpwifi_recv_packet_to_monif(struct nxpwifi_private *priv,
  
- 	/* action frame - additionally check for non-bufferable FTM */
+ 	has_ext = rxpd->flags & RXPD_FLAG_EXTRA_HEADER;
  
--	if (mgmt->u.action.category != WLAN_CATEGORY_PUBLIC &&
--	    mgmt->u.action.category != WLAN_CATEGORY_PROTECTED_DUAL_OF_ACTION)
-+	if (mgmt->u.action.category != WLAN_CATEGORY_PUBLIC)
- 		return true;
++	if (has_ext &&
++	    rx_pkt_offset < sizeof(*rxpd) + sizeof(ext))
++		return -EINVAL;
++
+ 	if (has_ext)
+ 		memcpy((void *)&ext, (void *)(rxpd + 1), sizeof(ext));
  
- 	if (mgmt->u.action.action_code == WLAN_PUB_ACTION_FTM_REQUEST ||
 -- 
 2.53.0
 
