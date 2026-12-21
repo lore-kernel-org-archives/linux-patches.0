@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873546;
-	b=VoY966HPAxn/USjzi/39zB4UABVxmnOOf1yArv7GKpqPDpl7qYeqFp6okS1yHkCAxpTk
-	 +k7jzNM6l7GLC/kmdwQG2Yeut8Gyint1A9xLco0mlwaTTGoynytrWL6m5TyXAF5dzi+t2
-	 UU/7M2L9Pz4c0CbvNSp1u43hbGu0XoDMKL0jiWDXYlPA0h2Rp3d5L5n8wABFRXvkoXtQj
-	 +7Arqz5wryb1eBnaUDM/2Iu0vyQaf2OQZxAb0GGww55X7Wv9EWdSFGHciWtFqu2LK/nzX
-	 HydiWX5QMpJg9EEn5q+gN232oPkkMZDNk41CntDsRRAQswR4O/NZZMmlvUt4IBDsBHw==
+	t=1797873548;
+	b=vnyw+M+HZ4XwY5aPAj8oIWaz5ArMcCi2yTRbRA7OGU7mC5EcAdQGDk+DgepSPb8MrlKV
+	 WvjZOckzLquQcV1clLfJVjlJoVi413EURc4e9ir83N8iehu4RIxca5OcbGe9ilDi4qBrH
+	 uLmXjp/PmkNbaHXXcLp+rj0GCgyBHH16QYP+/dXDkUuIgiA9ZxpxumBu3ANLV+dqdK+NN
+	 YHX5zNrL57uIlRwv8boqPfyofMPeQxQzvsFNFXGFngthBHWMIdbThYkI1tTDStu5JIRTD
+	 8wtIJbshcUJu4/nrU/ia9x38Y38OolXqX0/isdWJ+d33aB2y4PqZcb9FWOvGJ3ovA9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873548;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=0y4iuJ/PIkzqzEZm6KJcRak0WZoCd422ydHwjJnqhwg=;
-	b=eJlj3ISSAZq+CbwTn4wo+1iLdH+wmM4fQegMO0Xd6Vo6ptHshw86BvsegbnXuLElMK6S
-	 9r8kfgKxaz3HuwUFOOyzanNOoYu8HIVPSAwfruKmtPJ0g8jALjr347zHAbcsO5de1ilfM
-	 6t7gHg38g4QBDKfdwnXkAun+M8bXrpQa6V3JeFxglsMwIiqULnp1wNLoG9L+UqUMMtsjV
-	 kiMd54i+1BANhu32zsVSZojd+0bU3tLsITqrxyhaqI/eieY1AbbO9PBoIfON1L7kYYiuT
-	 YiHdeBADuUo+ke10t6rFNXuXho7U0GUC6c8bgqORkswaeVYPXnJv2mDFMB4cgDjWOsA==
+	bh=J+E1fUfZ4IF01qEIb3AhIIVJO0a2ZM5Sp3oDasofWkM=;
+	b=GrigRv6LziPLIDV1yHNp2tzgv5GX1Q4iGTHpSCX5qDajG0EE+JGJwSZyJUwHLevI/VR3
+	 U/LHkNYTTYGwpxOMT09xNa+R5wux2Q91BeTS5TilC6odBEU3nwv6IYNLimySeyZuL7wpN
+	 o2H4jpfWiVQRoUELIdK+ZvEKx7AxQPPNcXtd1x9wgU2J9dbQGmsNBh3jdkhgG2SBaXAIT
+	 HXWd2ndeqKXAmlLcR7kMCAkGSjspwXhZL4dvue+INcrZkiuY1ctAmr3t3aoyBfqqznG5U
+	 YuW44Juv5PpXVHOSQatZ4L+0j6k93XDueVoA3qI5i5Vj3Q9+VJ7Kb6MY2OyTOAAU75w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fn/7TD1c";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hG+vSIYj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7116606C898;
-	Mon, 21 Dec 2026 17:19:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B1B606C89E;
+	Mon, 21 Dec 2026 17:19:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fn/7TD1c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38D91F000D9;
-	Mon, 21 Dec 2026 17:19:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hG+vSIYj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D021F008B5;
+	Mon, 21 Dec 2026 17:19:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873546;
-	bh=0y4iuJ/PIkzqzEZm6KJcRak0WZoCd422ydHwjJnqhwg=;
+	s=k20260515; t=1797873548;
+	bh=J+E1fUfZ4IF01qEIb3AhIIVJO0a2ZM5Sp3oDasofWkM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fn/7TD1cqT5Dguq7K1JyrThxdentj2fKtR+WdAh4yyAER3K4Cm0TKWVg+nDitufRQ
-	 TBENY9bzGF4YEltIw5Ft54Pvo+8r5TeTWBnkxaOecT0IjwJQOa5P3LMHEMpjTnIqwY
-	 KEAx4uXG5rkQBWu33fNE+McsRB8rPnlLB3aN4u/U8O2ohqCDImvFueQYhGJJzoQFgZ
-	 VJQixaj3wZAj9djUuOhADNDKro943pSsuN1f8SrG+ih4qXXMWMqYievKZ4DocCXBBU
-	 Cm6Qk8S3y650Ve7mZ460NvCr7lvwT0rcHeMA9eBH0uEV+2mhC7JkU/QVN9c4yevXPp
-	 eW3oWTbcQCbtg==
+	b=hG+vSIYjE2/mpDpkrRaSlP5/4zdMgoefXDHLTFdg3oEU3Cb3zVtggANTsSUT9IhIT
+	 EuyqU7tn7jX+2p5ek/liIAT2EvN5dfSSStSUh3XYHVhSELpTaeeC3vRa0V8i6auGAN
+	 q4N5X41WsbZ7f0ZcIL3cxXvowGcOhEUj0OnmTboQ12d4yQsjL5pgkDeOCK5bqqCMWo
+	 7HysHsnEOzgiOgLz+mFIqLxn+z+OTtqDkj6h7qgvpsa2LEedWWCcHjHne0pk/WfNqJ
+	 p96Leh0arb+BIfn6p/qA9RwOHd1/dHqmMu3aCx4uNexdeMGiMChjJnPgs4rhAMeyE+
+	 4b8435zsMKT4Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Martin George <martinus.gpy@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Martin George <marting@netapp.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	axboe@fb.com,
+	sagi@grimberg.me,
+	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: mvm: validate BAID from FW
-Date: Mon, 21 Dec 2026 11:51:43 -0500
-Message-ID: <20261221171316.1184659-188-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] nvme-sysfs: serialize DH-HMAC-CHAP secret updates
+Date: Mon, 21 Dec 2026 11:51:44 -0500
+Message-ID: <20261221171316.1184659-189-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,218 +74,465 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shahar Tzarfati <shahar.tzarfati@intel.com>
+From: Martin George <martinus.gpy@gmail.com>
 
-[ Upstream commit 5c0c0c189bc74c599cb6ed4a7ad8651c75994ecc ]
+[ Upstream commit bdd56686afbc4e84eebff90ae7be7c1c62e21c49 ]
 
-The BAID from the ADD_STA response is used to access mvm->baid_map[]
-without an upper bound check.
-Check and reject an invalid value.
+dhchap_secret_store() and dhchap_ctrl_secret_store() free/replace the
+stored secret and swap ctrl->host_key / ctrl->ctrl_key, but hold
+dhchap_auth_mutex only around the key assignment; the free/replace and
+the show handlers run unlocked. Concurrent writes to the same attribute
+can thus double-free the secret or the old key, and a concurrent show()
+can read the secret as it is freed (use-after-free).
 
-Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
-Link: https://patch.msgid.link/20260923160318.22624c6dfa10.I9a99a140ab72cb1790a03a130ae7c8aa93cfac01@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Hold dhchap_auth_mutex across the whole update, and in the show handlers.
+Keep nvme_auth_stop() outside the mutex, since it waits for
+dhchap_auth_work, which itself takes dhchap_auth_mutex.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261116100244.7824-1-marting@netapp.com?part=1
+Signed-off-by: Martin George <marting@netapp.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: wifi: iwlwifi: mvm: validate BAID from FW (upstream
-5c0c0c189bc74) for the v7.3.6 tree
+The DH-HMAC-CHAP sysfs handlers in this 7.3.6 tree free and replace
+secrets outside `dhchap_auth_mutex`. That is a real double-free and use-
+after-free, and the fix is small enough to backport.
 
-**Phase 1: Commit message**
-- 1.1 Record: subsystem `wifi: iwlwifi: mvm`; verb "validate"; intent is
-  to bound-check the BAID that firmware returns in the ADD_STA response
-  before it is used to index `mvm->baid_map[]`.
-- 1.2 Record: tags are the author's SoB (Shahar Tzarfati, Intel), Link:
-  to the patch.msgid, and the SoB of iwlwifi maintainer Miri Korenblit.
-  There is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- 1.3 Record: the bug is that the BAID from the ADD_STA response indexes
-  `baid_map[]` without an upper bound check. No crash trace or version
-  information is given.
-- 1.4 Record: this is not hidden; it is plainly a bounds-check fix for
-  an out-of-bounds index.
+## Phase 1: Commit message forensics
 
-**Phase 2: Diff**
-- 2.1 Record: one file, `mvm/sta.c`, +6/-2 (two of those lines are the
-  copyright year). It touches only `iwl_mvm_fw_baid_op_sta()`. It is a
-  single-function surgical change.
-- 2.2 Record: before the patch, `return u32_get_bits(status,
-  IWL_ADD_STA_BAID_MASK)` could return 0..127. After it, the value is
-  stored in `ret`, and if `start && ret >= ARRAY_SIZE(mvm->baid_map)`
-  the function prints a rate-limited `IWL_FW_CHECK` error and returns
-  -EINVAL.
-- 2.3 Record: this is an out-of-bounds fix.
-  - `IWL_ADD_STA_BAID_MASK` is 0x7F00 (`fw/api/sta.h:199`), so values up
-    to 127 are possible.
-  - `baid_map` is `[IWL_MAX_BAID]`, which is 32 (`mvm.h:1225`,
-    `datapath.h:494`).
-  - In `iwl_mvm_sta_rx_agg()` an out-of-range BAID reaches
-    `baid_data->rcu_ptr = &mvm->baid_map[baid]`,
-    `WARN_ON(rcu_access_pointer(mvm->baid_map[baid]))` and
-    `rcu_assign_pointer(mvm->baid_map[baid], baid_data)`. That is an OOB
-    read plus an OOB pointer write into the fields of `struct iwl_mvm`
-    after the array: `drop_bcn_ap_mode`, then `cs_tx_unblock_dwork`, a
-    `delayed_work` that holds a function pointer and a timer.
-  - The stop path later reads and frees `baid_map[baid]` with the same
-    bad index.
-- 2.4 Record: the fix is obviously correct. It mirrors the identical
-  existing check in sibling `iwl_mvm_fw_baid_op_cmd()` (`baid >=
-  ARRAY_SIZE(mvm->baid_map)` at sta.c:2853). The -EINVAL return goes
-  through the existing `baid < 0` → `out_free` path, which frees the
-  preallocated `baid_data`, so nothing leaks.
-  - Small residual risk: the check also applies to old-RX-API devices on
-    start. If their firmware ever set BAID bits ≥ 32 on success, BA
-    sessions would now be refused. I could not verify this; mainline
-    carries the same risk.
+**Step 1.1**
+Record: [nvme-sysfs] [serialize] [hold `dhchap_auth_mutex` across DH-
+HMAC-CHAP secret updates and shows]. The verb is “serialize”; the
+message describes a concurrency bug, not a feature.
 
-**Phase 3: Git history**
-- 3.1 Record: blame points to 0f3a4e480c6ab5 ("iwlwifi: mvm: refactor
-  iwl_mvm_sta_rx_agg()", in v5.19 per `git describe --contains`). The
-  unchecked BAID use goes back to the original new-RX-API reorder code,
-  so it has been in this tree for many releases.
-- 3.2 Record: there is no Fixes: tag. The functional origin is
-  0f3a4e480c6ab5, which is present here.
-- 3.3 Record: the patch is 14/15 of an iwlwifi-next series, "updates -
-  2026-09-23". Sibling "validate from FW" hardening patches in that
-  series include `ce9a74d575297` (mpdu len) and `e8fa92f169ff5` (TAS).
-  None of them is a prerequisite; this patch is standalone.
-- 3.4 Record: the author is an Intel iwlwifi developer, and the patch
-  was applied by the iwlwifi maintainer.
-- 3.5 Record: the only dependency is `IWL_FW_CHECK` with format args
-  (568db7fd27fad), which is present in `fw/dbg.h:339`. `git apply
-  --check` on v7.3.6 reports APPLIES.
+**Step 1.2**
+Record:
+- Reported-by: Sashiko <sashiko-bot@kernel.org>
+- Closes: https://sashiko.dev/#/patchset/20261116100244.7824-1-
+  marting@netapp.com?part=1
+- Signed-off-by: Martin George <marting@netapp.com>
+- Reviewed-by: Christoph Hellwig <hch@lst.de>
+- Signed-off-by: Keith Busch <kbusch@kernel.org>
+- No Fixes: tag and no Cc: stable@vger.kernel.org (expected for this
+  review)
+- One reporter, an automated bot. The maintainer review is the stronger
+  signal.
 
-**Phase 4: Mailing list**
-- 4.1 Record: `b4 dig -a` finds only v1, [PATCH iwlwifi-next 14/15]. The
-  `lei` thread query returned only the series patches, with no review
-  replies, NAKs or stable discussion.
-- 4.2 Record: the patch went to linux-wireless via the iwlwifi
-  maintainer.
-- 4.3 Record: not applicable; there is no bug report.
-- 4.4 Record: other series members are features or independent hardening
-  patches, and none is needed.
-- 4.5 Record: no stable-specific discussion found.
+**Step 1.3**
+Record: `dhchap_secret_store()` and `dhchap_ctrl_secret_store()` free
+and replace the stored secret and swap `ctrl->host_key` /
+`ctrl->ctrl_key`, but the mutex covers only the pointer assignment. Show
+handlers read the secret with no lock. Concurrent stores can double-free
+the secret or the old key. A concurrent show can read the secret while
+it is freed. `nvme_auth_stop()` stays outside the mutex because it waits
+for `dhchap_auth_work`, and that work takes the same mutex. No kernel
+version range is named. No stack trace is included.
 
-**Phase 5: Semantics**
-- 5.1 Record: `iwl_mvm_fw_baid_op_sta()` is modified.
-- 5.2 Record: the call chain is `iwl_mvm_fw_baid_op()` →
-  `iwl_mvm_sta_rx_agg()` → mac80211's AMPDU RX start. That runs every
-  time a peer starts an RX block-ack session, a routine part of
-  802.11n/ac/ax traffic. The STA path is taken when firmware lacks
-  `BAID_ML_SUPPORT`.
-- 5.3 Record: the callee is `iwl_mvm_send_cmd_pdu_status`, and the
-  response status comes from firmware.
-- 5.4 Record: the trigger is a firmware response (a bug or a compromised
-  device), not a direct userspace input.
-- 5.5 Record: the RX paths already bound-check BAID (`rxmq.c:655` has
-  `WARN_ONCE(baid >= IWL_MAX_BAID)`), as does the cmd path. The ADD_STA
-  path was the only unchecked consumer.
+**Step 1.4**
+Record: This is an explicit memory-safety fix, not a cleanup disguised
+as one.
 
-**Phase 6: Local tree**
-- 6.1 Record: the tree is v7.3.6. The buggy code is present, identical
-  to mainline's parent (sta.c:2795).
-- 6.2 Record: the patch applies cleanly.
-- 6.3 Record: there is no prior BAID fix in this tree (the BAID grep
-  over v7.2..HEAD came back empty).
+## Phase 2: Diff analysis
 
-**Phase 7: Subsystem**
-- 7.1 Record: Intel WiFi driver; IMPORTANT tier, given widely deployed
-  laptop hardware.
-- 7.2 Record: actively developed, with an ongoing firmware-input
-  hardening effort.
+**Step 2.1**
+Record: `drivers/nvme/host/sysfs.c`, +26/−8. Functions:
+`dhchap_secret_show`, `dhchap_secret_store`, `dhchap_ctrl_secret_show`,
+`dhchap_ctrl_secret_store`. Single-file, surgical. Both attributes are
+`DEVICE_ATTR_ADMIN_RW` (mode 0600).
 
-**Phase 8: Impact and risk**
-- 8.1 Record: affects users of iwlmvm devices (9000/22000-class hardware
-  and older firmware without `BAID_ML_SUPPORT`).
-- 8.2 Record: the trigger is firmware returning BAID ≥ 32. It is rare,
-  and an unprivileged user cannot cause it directly.
-- 8.3 Record: the failure is a kernel memory write past the array into a
-  `delayed_work`, i.e. memory corruption. Severity is HIGH when it
-  triggers.
-- 8.4 Record: benefit is medium (hardening against memory corruption).
-  Risk is very low (a 4-line check mirroring existing code). Precedent
-  supports it: the analogous iwlwifi firmware-input OOB fixes (SMEM lmac
-  parsing, and the mld "validate sta_mask before ffs()" fix that became
-  CVE-2026-64255) were treated as stable/CVE material.
+**Step 2.2**
+Record:
+- Show handlers: previously returned `sysfs_emit()` of
+  `opts->dhchap_secret` or `opts->dhchap_ctrl_secret` with no lock.
+  After the change they copy the string into the sysfs buffer while
+  `dhchap_auth_mutex` is held, then unlock and return.
+- Store handlers: previously called `nvme_auth_stop()`, then `strcmp`,
+  `kfree_sensitive` of the old secret, pointer replace, and a snapshot
+  of `host_key`/`ctrl_key` all unlocked. The mutex covered only
+  `ctrl->host_key = key` / `ctrl->ctrl_key = key`. After the change,
+  `nvme_auth_stop()` is still first, then the mutex covers compare,
+  parse, free/replace, and the key snapshot/swap. The old key is freed
+  after unlock. Every error and same-secret path unlocks before return.
 
-**Phase 9: Synthesis**
-- For backporting:
-  - It is a real OOB write path.
-  - It is tiny and mirrors the existing check in the sibling function.
-  - It applies cleanly.
-  - The buggy code has been here since v5.19.
-- Against backporting:
-  - The trigger needs firmware misbehaviour.
-  - Nobody has reported hitting it.
-- Unresolved: whether old firmware ever sets the high BAID bits (I
-  consider it unlikely).
-- Stable rules checklist:
-  1. Obviously correct: PASS.
-  2. Real bug: PASS, an unchecked index into a 32-entry array with a
-     7-bit value.
-  3. Important: PASS, memory corruption when triggered.
-  4. Small: PASS.
-  5. No new features: PASS.
-  6. Applies: PASS.
-- Exception category: none applies; it stands as a plain bug fix.
+**Step 2.3**
+Record: Synchronization fix for a double-free and a use-after-free. Two
+stores can both observe the same secret pointer and the same key
+pointer, then both free them. A show can be inside `sysfs_emit()` on
+that string while a store frees it. Moving the snapshot and the
+free/replace under the same mutex the show path takes closes those
+windows. `nvme_auth_transform_key()` copies key bytes into a new object,
+and the auth work calls it only while holding `dhchap_auth_mutex`
+(`nvme_auth_dhchap_setup_host_response` /
+`nvme_auth_dhchap_setup_ctrl_response`). Freeing the old key after the
+swap and unlock is consistent with that.
 
-**Verification**
-- [Phase 1] Parsed tags from `git show 5c0c0c189bc74`. There is no
-  Reported-by, Fixes or stable tag.
-- [Phase 2] Confirmed the mask is 0x7F00 in `fw/api/sta.h:199`,
-  `baid_map[IWL_MAX_BAID]` at `mvm.h:1225`, and `IWL_MAX_BAID` = 32.
-  Read the OOB write sites in `iwl_mvm_sta_rx_agg()` and the fields
-  after `baid_map`.
-- [Phase 3] `git blame`: the line comes from 0f3a4e480c6ab5 (v5.19).
-  `IWL_FW_CHECK` exists in `fw/dbg.h`. `git apply --check` succeeds on
-  v7.3.6.
-- [Phase 4] `b4 dig -a`: single v1, patch 14/15. The `lei` thread query
-  found no replies or objections.
-- [Phase 5] Read `rxmq.c`: the RX paths already bound-check BAID, and
-  the cmd path does too (sta.c:2853).
-- [Phase 6] `git describe HEAD` = v7.3.6; no related BAID fix found in
-  v7.2..HEAD.
-- [Phase 8] Precedent comes from the memory index: the iwlwifi SMEM OOB
-  and mld sta_mask (CVE-2026-64255) records.
-- UNVERIFIED: whether pre-9000 firmware sets BAID bits ≥ 32 in
-  successful ADD_STA responses, which would be a regression trigger.
-  Mainline has the same exposure.
+**Step 2.4**
+Record: The fix is obvious from the handlers. Lock is not held across
+`nvme_auth_stop()` (`cancel_work_sync` of work that takes this mutex),
+so the change does not add that deadlock. `nvme_auth_parse_key()` can
+sleep on `GFP_KERNEL`; a mutex allows that, and the parser does not take
+`dhchap_auth_mutex`. No new API, no data-structure change. Residual risk
+is low: the mutex is held a bit longer during key parse.
 
-The fix is a 4-line bounds check that closes an out-of-bounds pointer
-write into `struct iwl_mvm`. It matches the checks already on the other
-BAID consumers and applies cleanly to this tree.
+## Phase 3: Git history
+
+**Step 3.1**
+Record: On the v7.3.6 tag, the unlocked show and the narrow mutex are
+attributed to `942e21c042e6f7` (“nvme: move sysfs code to a dedicated
+sysfs.c file”, 2023-06-12). The secret store itself comes from
+`f50fff73d620c` (“nvme: implement In-Band authentication”, 2022-08-02).
+Both commits are ancestors of v7.3.6. The narrow lock has been in this
+tree’s baseline since the sysfs move.
+
+**Step 3.2**
+Record: No Fixes: tag. Not applicable. The buggy pattern is the code at
+v7.3.6, confirmed by reading that version of
+`drivers/nvme/host/sysfs.c`.
+
+**Step 3.3**
+Record: Recent history on this file includes `3982d186cd1eb` (“nvme-
+sysfs: use kfree_sensitive() for DH-HMAC-CHAP secrets”), which only
+changes the free function. The locking fix does not depend on it for
+correctness. No later commit touches these four handlers. Standalone,
+not a “patch X/Y” series.
+
+**Step 3.4**
+Record: Martin George has several recent NVMe auth and fabrics fixes.
+Christoph Hellwig and Keith Busch are listed maintainers of NVM EXPRESS
+DRIVER in `MAINTAINERS`. Hannes Reinecke maintains NVM EXPRESS FABRICS
+AUTHENTICATION. The patch was reviewed by Hellwig and committed by
+Busch.
+
+**Step 3.5**
+Record: Needs `struct nvme_ctrl`’s `dhchap_auth_mutex`, the four sysfs
+handlers, and `nvme_auth_stop()`. All of those exist at v7.3.6.
+`nvme_auth_parse_key()` is already what the tag’s store path calls
+(`0beeca72cf21c7`). The exact upstream diff context says
+`kfree_sensitive()`; v7.3.6 still has `kfree()` on those lines. The
+logic backports with a context adjustment if that earlier free change is
+absent. No missing helper.
+
+## Phase 4: Mailing list
+
+**Step 4.1**
+Record: `b4 dig` matched upstream
+`bdd56686afbc4e84eebff90ae7be7c1c62e21c49` to
+https://lore.kernel.org/all/20261118100347.14832-1-marting@netapp.com/.
+Only v1. Christoph Hellwig replied “Looks good” and gave Reviewed-by:
+https://lore.kernel.org/all/20261120172742.GA1055@lst.de/. No NAK, no
+requested rewrite, no stable nomination in the replies.
+
+**Step 4.2**
+Record: To linux-nvme@lists.infradead.org. Cc: hch@lst.de,
+kbusch@kernel.org, sagi@grimberg.me, hare@kernel.org. Those are the NVMe
+and auth maintainers.
+
+**Step 4.3**
+Record: Reported by Sashiko and closed against a sashiko.dev patchset
+URL. The lore copy did not include a crash log or a reproducer. The race
+is visible in the v7.3.6 source, so the report is not the only evidence.
+
+**Step 4.4**
+Record: Single patch, not a multi-patch series. `b4 dig -a` shows only
+v1.
+
+**Step 4.5**
+Record: The stable-list search URL returned 404. No stable discussion
+was retrieved.
+
+## Phase 5: Code semantics
+
+**Step 5.1**
+Record: `dhchap_secret_show`, `dhchap_secret_store`,
+`dhchap_ctrl_secret_show`, `dhchap_ctrl_secret_store`.
+
+**Step 5.2**
+Record: These are device-attribute callbacks. `sysfs_kf_seq_show()`
+calls `ops->show`, and `sysfs_kf_write()` calls `ops->store`. kernfs
+locks `of->mutex` on that open file only, so two opens of the same
+attribute run concurrently. Callers are root (mode 0600) reads and
+writes of the controller `dhchap_secret` and `dhchap_ctrl_secret`
+attributes. Process context, not IRQ.
+
+**Step 5.3**
+Record: Store calls `nvme_auth_stop()` (`cancel_work_sync` of
+`dhchap_auth_work`), `nvme_auth_parse_key()`, `kfree_sensitive`/`kfree`,
+`nvme_auth_free_key()`, and `queue_work` of `dhchap_auth_work`. The work
+takes `dhchap_auth_mutex` around host and controller response setup.
+Show calls `sysfs_emit()`.
+
+**Step 5.4**
+Record: Reachable from userspace sysfs on a live NVMe controller when
+`CONFIG_NVME_HOST_AUTH` is set and a secret is already installed. Store
+returns `-EINVAL` when the corresponding secret pointer is NULL, so this
+path is secret rotation, not first-time provisioning. An admin reader
+during a rotation is enough for the use-after-free. Two overlapping
+writes are enough for the double-free.
+
+**Step 5.5**
+Record: The same hole is duplicated for the host secret and the
+controller secret, and the patch fixes both. Target configfs has its own
+secret handling and is not this host sysfs path.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: Checkout is `v7.3.6-9106-gd1461b6bd0c5b`. `Makefile` is `VERSION
+= 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. At the v7.3.6 tag, both show
+handlers emit the secret with no lock, and both store handlers free and
+replace it before taking `dhchap_auth_mutex` only for the key pointer
+write. The bug is in this tree. It dates from the 2022–2023 auth sysfs
+code, which is contained in v7.3.6.
+
+**Step 6.2**
+Record: The handlers, mutex, and `nvme_auth_stop()` match what the patch
+expects. Against the v7.3.6 tag the hunk context differs where that tag
+still uses `kfree()` and the submitted diff uses `kfree_sensitive()`.
+That is a trivial context fix. On the branch state that already contains
+the `kfree_sensitive()` conversion, the diff matches.
+
+**Step 6.3**
+Record: No other commit in this tree’s history of
+`drivers/nvme/host/sysfs.c` widens this mutex. The v7.3.6 tag does not
+contain the fix (`git merge-base --is-ancestor` of the fix against
+`v7.3.6` is false).
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: NVMe host sysfs / in-band DH-HMAC-CHAP authentication.
+Criticality: IMPORTANT for NVMe-oF hosts that use authentication,
+peripheral for everyone else. Gated by `CONFIG_NVME_HOST_AUTH`.
+
+**Step 7.2**
+Record: `drivers/nvme/host/sysfs.c` is still changing (timeouts, diag
+attributes, auth permissions). The buggy lock scope itself has been
+stable since 2023.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Config-specific and driver-specific. NVMe controllers with host
+authentication enabled. Attributes are mode 0600, so the actor is root.
+
+**Step 8.2**
+Record: Trigger is a concurrent read and write, or two writes, of
+`dhchap_secret` or `dhchap_ctrl_secret` while a secret is already set.
+Ordinary sysfs concurrency, not a single-instruction race. Not reachable
+by an unprivileged user in this tree.
+
+**Step 8.3**
+Record: Double-free of the secret string or the old `nvme_dhchap_key`,
+and use-after-free of the secret string in `sysfs_emit()`. Failure mode
+is kernel memory corruption and a likely oops. Severity: HIGH.
+
+**Step 8.4**
+Record: Benefit is high for hosts that rotate or display these secrets:
+it removes a memory-corruption crash in the auth control path. Risk is
+low: one file, lock scope extended, deadlock with `cancel_work_sync`
+left unchanged. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: real double-free and use-after-free; code is in v7.3.6; fix is
+small and local; maintainer reviewed it as “Looks good”; Keith Busch
+applied it; deadlock with the auth work is explicitly preserved; both
+secret attributes are fixed together.
+
+Against: root-only and `CONFIG_NVME_HOST_AUTH` only; trigger needs
+overlapping sysfs operations on an existing secret; the bot report has
+no public crash dump in the thread; exact patch context needs `kfree`
+versus `kfree_sensitive` adjusted if applied to the plain v7.3.6 tag.
+
+Unresolved: stable-list archive search returned 404, so prior stable
+discussion was not confirmed. That does not change the code-level
+finding.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. The lock movement matches the
+   race, and an NVMe maintainer reviewed it. No separate Tested-by tag.
+2. Fixes a real bug that affects users? PASS. Concurrent admin sysfs
+   access corrupts memory on the v7.3.6 handlers.
+3. Important issue? PASS. Double-free and use-after-free, severity HIGH.
+4. Small and contained? PASS. +26/−8, one file, four functions.
+5. No new features or APIs? PASS. Same attributes and same mutex.
+6. Can apply to the local tree? PASS. Handlers and mutex exist at
+   v7.3.6. Context adjustment only if `kfree_sensitive()` is not already
+   in the file.
+
+**Step 9.3**
+Record: No device-ID, quirk, devicetree, build, or documentation
+exception. It qualifies as a normal memory-safety bugfix.
+
+**Step 9.4**
+This should be backported to this 7.3.6 tree. The unlocked free/replace
+is present here, the mutex it needs is already here, and the patch only
+closes that race.
+
+Verification:
+- [Phase 1] Parsed the supplied message: Reported-by Sashiko, Closes
+  sashiko.dev, Reviewed-by Christoph Hellwig, Signed-off-by Martin
+  George and Keith Busch. No Fixes: tag and no Cc: stable.
+- [Phase 2] Diff is `drivers/nvme/host/sysfs.c`, +26/−8. Show paths take
+  `dhchap_auth_mutex` around `sysfs_emit`. Store paths take it around
+  compare, parse, free/replace, and key swap, and still call
+  `nvme_auth_stop()` before the lock.
+- [Phase 2] Read current handlers at `drivers/nvme/host/sysfs.c` lines
+  816–946 and `nvme_auth_stop()` at `drivers/nvme/host/auth.c` lines
+  1075–1078. `nvme_auth_stop()` is
+  `cancel_work_sync(&ctrl->dhchap_auth_work)`.
+- [Phase 2] Auth work uses `ctrl->host_key` / `ctrl->ctrl_key` only
+  inside `dhchap_auth_mutex` (`auth.c` 826–828 and 873–885).
+  `nvme_auth_transform_key()` copies into a new key
+  (`drivers/nvme/common/auth.c` 320–350). `nvme_auth_parse_key()` does
+  not take this mutex (`auth.c` 488–510).
+- [Phase 3] `git blame` on v7.3.6: unlocked show/store and the narrow
+  mutex come from `942e21c042e6f7`. Original store added in
+  `f50fff73d620c` (2022-08-02). Both are ancestors of `v7.3.6`.
+- [Phase 3] `git show v7.3.6:drivers/nvme/host/sysfs.c`: show has no
+  lock; store frees the secret and snapshots the key before `mutex_lock`
+  / assignment / `mutex_unlock` / `nvme_auth_free_key`.
+- [Phase 3] `git log --oneline -30 -- drivers/nvme/host/sysfs.c`:
+  `3982d186cd1eb` is the `kfree_sensitive()` change only. No follow-up
+  locking fix after this change on that file.
+- [Phase 3] `MAINTAINERS` NVM EXPRESS DRIVER: Keith Busch, Jens Axboe,
+  Christoph Hellwig, Sagi Grimberg. Fabrics auth: Hannes Reinecke.
+- [Phase 4] `b4 dig -c bdd56686afbc4e84eebff90ae7be7c1c62e21c49` found h
+  ttps://lore.kernel.org/all/20261118100347.14832-1-marting@netapp.com/.
+  `b4 dig -a`: v1 only. `b4 dig -w`: linux-nvme plus hch, kbusch, sagi,
+  hare.
+- [Phase 4] Fetched Christoph’s reply: “Looks good” and Reviewed-by. No
+  NAK.
+- [Phase 4] Stable-list query URL returned 404. UNVERIFIED: whether
+  stable@ discussed this patch.
+- [Phase 5] `fs/sysfs/file.c`: `sysfs_kf_seq_show` calls `ops->show`,
+  `sysfs_kf_write` calls `ops->store`. kernfs locks per-open-file
+  `of->mutex` (`fs/kernfs/file.c`), so separate opens are concurrent.
+- [Phase 5] `DEVICE_ATTR_ADMIN_RW` is mode 0600
+  (`include/linux/device.h` lines 255–262). In v7.3.6 these attributes
+  use that macro (`d13aa384a56ed`).
+- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `7.3.6`. `dhchap_auth_mutex` exists in
+  `v7.3.6:drivers/nvme/host/nvme.h`. Fix commit is not an ancestor of
+  tag `v7.3.6`.
+- [Phase 8] Failure mode from the v7.3.6 store/show code: double-free
+  and use-after-free on admin sysfs access. Severity HIGH.
+- UNVERIFIED: no runtime reproducer was executed in this tree, and the
+  sashiko report body was not fetched.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/mvm/sta.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/nvme/host/sysfs.c | 34 ++++++++++++++++++++++++++--------
+ 1 file changed, 26 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/sta.c b/drivers/net/wireless/intel/iwlwifi/mvm/sta.c
-index 2d0811be73462..a66128a62546b 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/sta.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/sta.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
- /*
-- * Copyright (C) 2012-2015, 2018-2025 Intel Corporation
-+ * Copyright (C) 2012-2015, 2018-2026 Intel Corporation
-  * Copyright (C) 2013-2015 Intel Mobile Communications GmbH
-  * Copyright (C) 2016-2017 Intel Deutschland GmbH
-  */
-@@ -2792,7 +2792,11 @@ static int iwl_mvm_fw_baid_op_sta(struct iwl_mvm *mvm,
- 		if (WARN_ON(start && iwl_mvm_has_new_rx_api(mvm) &&
- 			    !(status & IWL_ADD_STA_BAID_VALID_MASK)))
- 			return -EINVAL;
--		return u32_get_bits(status, IWL_ADD_STA_BAID_MASK);
-+		ret = u32_get_bits(status, IWL_ADD_STA_BAID_MASK);
-+		if (IWL_FW_CHECK(mvm, start && ret >= ARRAY_SIZE(mvm->baid_map),
-+				 "invalid BAID %d from FW\n", ret))
-+			return -EINVAL;
-+		return ret;
- 	case ADD_STA_IMMEDIATE_BA_FAILURE:
- 		IWL_WARN(mvm, "RX BA Session refused by fw\n");
- 		return -ENOSPC;
+diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+index e26ef4d44de2e..b9a4b8f4b2d8a 100644
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -817,10 +817,16 @@ static ssize_t dhchap_secret_show(struct device *dev,
+ {
+ 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+ 	struct nvmf_ctrl_options *opts = ctrl->opts;
++	int ret;
+ 
++	mutex_lock(&ctrl->dhchap_auth_mutex);
+ 	if (!opts->dhchap_secret)
+-		return sysfs_emit(buf, "none\n");
+-	return sysfs_emit(buf, "%s\n", opts->dhchap_secret);
++		ret = sysfs_emit(buf, "none\n");
++	else
++		ret = sysfs_emit(buf, "%s\n", opts->dhchap_secret);
++	mutex_unlock(&ctrl->dhchap_auth_mutex);
++
++	return ret;
+ }
+ 
+ static ssize_t dhchap_secret_store(struct device *dev,
+@@ -842,24 +848,27 @@ static ssize_t dhchap_secret_store(struct device *dev,
+ 		return -ENOMEM;
+ 	memcpy(dhchap_secret, buf, count);
+ 	nvme_auth_stop(ctrl);
++	mutex_lock(&ctrl->dhchap_auth_mutex);
+ 	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
+ 		struct nvme_dhchap_key *key, *host_key;
+ 		int ret;
+ 
+ 		ret = nvme_auth_parse_key(dhchap_secret, &key);
+ 		if (ret) {
++			mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 			kfree_sensitive(dhchap_secret);
+ 			return ret;
+ 		}
+ 		kfree_sensitive(opts->dhchap_secret);
+ 		opts->dhchap_secret = dhchap_secret;
+ 		host_key = ctrl->host_key;
+-		mutex_lock(&ctrl->dhchap_auth_mutex);
+ 		ctrl->host_key = key;
+ 		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		nvme_auth_free_key(host_key);
+-	} else
++	} else {
++		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		kfree_sensitive(dhchap_secret);
++	}
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+@@ -874,10 +883,16 @@ static ssize_t dhchap_ctrl_secret_show(struct device *dev,
+ {
+ 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+ 	struct nvmf_ctrl_options *opts = ctrl->opts;
++	int ret;
+ 
++	mutex_lock(&ctrl->dhchap_auth_mutex);
+ 	if (!opts->dhchap_ctrl_secret)
+-		return sysfs_emit(buf, "none\n");
+-	return sysfs_emit(buf, "%s\n", opts->dhchap_ctrl_secret);
++		ret = sysfs_emit(buf, "none\n");
++	else
++		ret = sysfs_emit(buf, "%s\n", opts->dhchap_ctrl_secret);
++	mutex_unlock(&ctrl->dhchap_auth_mutex);
++
++	return ret;
+ }
+ 
+ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+@@ -899,24 +914,27 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+ 		return -ENOMEM;
+ 	memcpy(dhchap_secret, buf, count);
+ 	nvme_auth_stop(ctrl);
++	mutex_lock(&ctrl->dhchap_auth_mutex);
+ 	if (strcmp(dhchap_secret, opts->dhchap_ctrl_secret)) {
+ 		struct nvme_dhchap_key *key, *ctrl_key;
+ 		int ret;
+ 
+ 		ret = nvme_auth_parse_key(dhchap_secret, &key);
+ 		if (ret) {
++			mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 			kfree_sensitive(dhchap_secret);
+ 			return ret;
+ 		}
+ 		kfree_sensitive(opts->dhchap_ctrl_secret);
+ 		opts->dhchap_ctrl_secret = dhchap_secret;
+ 		ctrl_key = ctrl->ctrl_key;
+-		mutex_lock(&ctrl->dhchap_auth_mutex);
+ 		ctrl->ctrl_key = key;
+ 		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		nvme_auth_free_key(ctrl_key);
+-	} else
++	} else {
++		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		kfree_sensitive(dhchap_secret);
++	}
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
 -- 
 2.53.0
 
