@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875121;
-	b=vKkwYiVxL1L1hDDZur6O7iINdehbr9kmJx1IHZqDKPsX61tzSrDeiZMXTiPYvkDhEAcp
-	 16KtnKFV3QyWJnu/3AlqJ4WM5WTVbGI8KDoWxL9k/LUInQ7djvtTV513KC157H0+mgMGP
-	 Ei7bms6XkHLWid1KmiUSE1snnWHqOFtRfO218Um8q9KppjuxpbsyAKuh3ftuQIiAPQkDo
-	 R+QZNrOwAqNk64BkJvAYRz2oYWvtDMDuMmiBDsjx5pGgh9xbtLKt92SGKUnjwOEP5IpY4
-	 W5NascVHcK8w8/wyojZVAMoYD7yXwm8x7JGG13sVFHWEvrG/zqvMfSjkV4O9JnoWifg==
+	t=1797875122;
+	b=H/M5Bbe9wEn18bHaLn4HR9R1u9cb72o/zdaPA979lGjyYLQasJVDrA/HERDKFRkr+CXT
+	 4yuUDZ7fsQrfs59+UcSokP8BCo0V83CX0MXu9ScHmXo/MOV4OLPuZQDO8T/rWRUSfifon
+	 q87i3rAmkPefNklaY3O0oJGdJ7sFaf464iuuFiO4DAy9pTeERt/vp2GKuR0lMQsDw5fwe
+	 Sis6FEY282Bhrob17wVTUqJneeyJy0ba6hrmXKG8DmRUNpfDdcCg3mhwqhUXPV2UxrvYQ
+	 1DX9TjXNF4W6oJNMkuzcdD1cbXi9nQ3SYp+o1r6hxy1VudUoWKziWAk+7tyv4W0e6YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875122;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=F4j6Kg/zlIV0Rv/ZoFJwTSqE8M3h99cvZT/k8gLohlE=;
-	b=oVN2+xkub66zrkNz0RhR9l9FTBRx7zOOvF4j45sSxcYx0T44fE+/PuC/Gp4l6rVN26iz
-	 ZZuWQJUTdrbHQjgjUk7HkTbpChJHFPHjy7ZQXB79i1q1bvEZRJ3Gw6btUbTLncnp0peG2
-	 hxgWUo31ffcdbmBwJss1HyAaTR0kr8lwOT7xM8UDyv539NW9zLnzjCVIzBCJFX6mUqbfm
-	 mvvbK/viJtVky7Vg9LZY6F876icRuDl6yvCb9gTh6u1lXOn/QPk0mPsRBipo9ug834gxa
-	 DJZ4tEbCbTW8vqJjZwJH3t8sV3U1FRckp0Mj74s0X4wev6z3eM7e5NImSQJ5FfyNcTA==
+	bh=dg44d1JZQDGQV3W5OZ7MurmWe4CK3MeTZTUhDv3uG1A=;
+	b=4h8UYdiNblFLOoBeULFWxevAX/p12ihP8wAj2plogu8qDKqaWoVL6agNUMGo3I4H9d0K
+	 dVGEasl/S0RTb7kOZ9X8VTtf+gnNGs5C96SyteZ4mQ5EwXv9Ss79F90u9RDf8bqwPmGcg
+	 ws/wSi5EquEJViSst2dud4JxWuAT0J7w999b8xxIfBphZwXhjdQSXNHRIZJgcL032hAM8
+	 FQUT+jLuthL/xdEwQWLIS0ZWzIZfYIczpDuMlmIwXK8vdDirYfvbd433ms4adWMjtkyXQ
+	 3+H+rXwSvQkY5lsIOymtcFtm8IjF2ICF7WZ2wtQ/PqZv56B8UA5f7LRHGqRNSpxc/Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpFjLETY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTDMwDVq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325B660CCAB5;
-	Mon, 21 Dec 2026 17:45:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A19C260895F8;
+	Mon, 21 Dec 2026 17:45:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpFjLETY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C255C1F000DC;
-	Mon, 21 Dec 2026 17:45:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTDMwDVq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80A461F000DA;
+	Mon, 21 Dec 2026 17:45:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875120;
-	bh=F4j6Kg/zlIV0Rv/ZoFJwTSqE8M3h99cvZT/k8gLohlE=;
+	s=k20260515; t=1797875122;
+	bh=dg44d1JZQDGQV3W5OZ7MurmWe4CK3MeTZTUhDv3uG1A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KpFjLETYAzHNskTfFqNHJls9FWbmbTuRPcfGiwqEOAIsn/Qsa4A+BAHIQSaEGEENN
-	 o32R356katHJ2/sImbyo41puhXFO4y/gQYYLcHhtUkEor8iUD/XaTvX7nDABazJtxJ
-	 JKQBzFJwTaqDGjsiDUZeM1zB5Lm9/DhlX8iEHamO8Lt6HA13IPrD/i3IwWxtfO0Xei
-	 YV8Ycv2IB4iaEc3FJYgaeSOdhC6o/O4lz9fSlEtwkIrFI34Fxzq9Pb3p1j8eMlr+m8
-	 53Pld2xEFA6sZxYBg/WxRqQaGLQNRZsXgm8Lehd+2jAClaZeVStuzo2yV1LdbIfQcy
-	 +rofxZpEOZzsQ==
+	b=QTDMwDVqC5OD6e9dh5CjeUdddVh46uOEHB9kHSGPJklUm0re7bqXN31xSIx4Zib6a
+	 c0Xsyhamj8Yx/9MKWXihqEWLF5EW7Cj5WJBzGw8wE9A0oUQkGwCkEeRPKusfI5eCxu
+	 K31uYFBzIIjAgpPEiYeZBRoKOFRbneIYqWhqrxa3UI/S5eupx7633yGAh2KTr0AgID
+	 1FbtB96oRj1UBJmuoFf2Hj6zrUQo9gCW2lQCcqSUQbuw+YmQQEXbY3cVdnlzCDvigf
+	 ZRQLlzqHr4hDbkLOy/4tbCxF/zDa91s8NqMxEHo7YGyMrjUOhyPGmt3uNhSFFOUbTD
+	 v99rhg4viY3Ag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shirong Zhao <shxzhaosr@163.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
+Cc: Cen Zhang <zzzccc427@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	gor@linux.ibm.com,
-	agordeev@linux.ibm.com,
-	linux-s390@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] s390/fs3270: Return -ENOTTY for unknown ioctls in fs3270_ioctl()
-Date: Mon, 21 Dec 2026 12:06:08 -0500
-Message-ID: <20261221171316.1184659-1053-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: pcm: Drain proc callbacks at device disconnect
+Date: Mon, 21 Dec 2026 12:06:09 -0500
+Message-ID: <20261221171316.1184659-1054-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,281 +71,429 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shirong Zhao <shxzhaosr@163.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 74a31be974dde1d12ed9db131b413c519f8fc429 ]
+[ Upstream commit d74eb09af56beda9cbe310e9f6554ff1f35f280f ]
 
-fs3270_ioctl() initializes rc to 0 and its cmd switch has no default
-branch, so an unrecognized ioctl command returns success without doing
-anything. Follow the ioctl convention and reject unknown commands with
--ENOTTY.
+Disconnecting an individual PCM leaves its proc files accessible until
+snd_pcm_free_stream(). HDA codec-only sysfs unbind can take this path
+while the controller and card remain registered. An open proc file pins
+the card module, but does not hold a codec PCM reference.
 
-[hca@linux.ibm.com: shortened commit description]
+With CONFIG_SND_VERBOSE_PROCFS, a prealloc write is buffered until file
+release. Without an attached PCM runtime, its release can replace the
+DMA buffer after final PCM cleanup has already freed the preallocation:
 
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
-Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+  HDA codec unbind                  prealloc file release
+  ----------------                  ---------------------
+  hda_codec_driver_remove()
+    snd_hda_codec_disconnect_pcms()
+      snd_device_disconnect()
+        snd_pcm_dev_disconnect()
+        /* proc nodes remain */
+    snd_hda_codec_cleanup_for_unbind()
+      codec_release_pcms()
+        snd_device_free()
+          snd_pcm_free()
+            free preallocated buffer
+                                    snd_info_text_entry_release()
+                                      snd_pcm_lib_preallocate_proc_write()
+                                        replace DMA buffer
+            remove stream proc nodes
+            free substream
+
+The later proc rundown can itself invoke this buffered write and leave
+the replacement allocation without a final free. A concurrent release
+can also overlap the earlier buffer cleanup.
+
+Extract snd_info_disconnect_entry() from snd_info_free_entry() to remove
+proc nodes and drain callbacks without freeing the info entry objects.
+Use it for both stream directions at PCM disconnect. Finish the existing
+PCM state and device disconnection under open_mutex, then drop that lock
+before proc rundown: even an otherwise idle proc file can run its
+buffered release callback, which takes open_mutex, during proc_remove().
+
+Keep entry ownership and final cleanup unchanged, including the saved
+OSS child entries. As with existing info entry teardown, callers must
+serialize registration with disconnection and release.
+
+Suggested-by: Takashi Iwai <tiwai@suse.de>
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Link: https://patch.msgid.link/pm-pmb-2439c851f82c443c3600-v7-2774a482b7f03e1fef60@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `74a31be974dd` to the checked-out v7.3.6 tree
-(`1a0388846138`).** The driver reports success for an ioctl it never
-handled. `FIONREAD` gives a concrete example. The VFS forwards it to
-this character driver, and the current handler returns `0` without
-writing the byte count. I verified that behavior in a function-level
-s390x test. With the patch, the handler returns `-ENOTTY`, and all five
-supported commands pass the same checks. The three-line patch applies
-cleanly. [VFS dispatch](/home/sasha/linux-cve/fs/ioctl.c:549) · [Local
-driver](/home/sasha/linux-cve/drivers/s390/char/fs3270.c:322) ·
-[Documented ioctl convention](/home/sasha/linux-
-cve/Documentation/driver-api/ioctl.rst:68)
+I recommend backporting this commit to 7.3.6. It fixes a real use-after-
+free/double-free and leak in the ALSA PCM core, applies cleanly, and the
+companion fixes from the same cleanup work are already in this tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
+- **1.1 Record:** subsystem `ALSA: pcm` (sound/core). The verb is
+  "Drain", which here means flushing pending proc callbacks during
+  disconnect. That is a teardown-ordering fix.
+- **1.2 Record:** tags are Suggested-by: Takashi Iwai (the ALSA
+  maintainer), Assisted-by: LLM, Signed-off-by: Cen Zhang (author),
+  Link: patch.msgid.link/…-v7-…, and Signed-off-by: Takashi Iwai
+  (committer). There is no Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Record:**
+  - **Bug:** an HDA codec-only sysfs unbind disconnects one PCM while
+    the card stays registered. The PCM's proc files stay live until
+    `snd_pcm_free_stream()`.
+  - **Mechanism:** with `CONFIG_SND_VERBOSE_PROCFS`, a write to
+    `subN/prealloc` is buffered and only applied on file release.
+    `snd_pcm_free()` frees the preallocated DMA buffers first and
+    removes the proc nodes afterwards. A release in that window runs
+    `snd_pcm_lib_preallocate_proc_write()`, which allocates and installs
+    a new DMA buffer that is then never freed.
+  - **Concurrent case:** a release running alongside
+    `snd_pcm_lib_preallocate_free_for_all()` can overlap the free, which
+    risks a double free or use-after-free on `dma_buffer`.
+  - The message includes a two-column interleaving diagram. No crash log
+    or kernel version is given.
+- **1.4 Record:** this is a memory-safety and leak fix, described in
+  terms of teardown ordering.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `s390/fs3270`. Action verb “Return”. The stated intent
-is to reject unknown ioctl commands with `-ENOTTY`. |
-| 1.2 | Complete trailers, in order: `Signed-off-by: Shirong Zhao
-<shxzhaosr@163.com>`, `Reviewed-by: Heiko Carstens <hca@linux.ibm.com>`,
-`Signed-off-by: Heiko Carstens <hca@linux.ibm.com>`. The bracketed note
-credits Carstens with shortening the description. The commit has no
-other trailers. |
-| 1.3 | The author identifies both the cause and the symptom. `rc`
-starts at zero, the switch has no `default`, and an unmatched command
-returns success without performing an operation. The committed body
-names no affected version and gives no crash trace or field report. |
-| 1.4 | This is an explicit correctness fix. The subject describes the
-return-value change and the body explains why callers need it. |
+## Phase 2: Diff analysis
+- **2.1 Record:** 3 files, 53 lines added and 28 removed.
+  - `include/sound/info.h`: +2 (prototype and stub).
+  - `sound/core/info.c`: the existing 5-line proc_remove/clear block
+    moves into a new exported `snd_info_disconnect_entry()`, and
+    `snd_info_free_entry()` now calls it.
+  - `sound/core/pcm.c`: adds the `snd_pcm_stream_proc_disconnect()`
+    helper. In `snd_pcm_dev_disconnect()`, `guard(open_mutex)` becomes
+    `scoped_guard`, mostly a re-indent, and a proc-disconnect loop runs
+    after the scope.
+  - Scope: a surgical change in the core.
+- **2.2 Record:**
+  - `snd_info_free_entry`: behaviour is identical; the old code was
+    extracted, not changed.
+  - `snd_pcm_dev_disconnect`: same steps under `open_mutex` as before.
+    After `open_mutex` is dropped (`register_mutex` is still held), it
+    now calls `proc_remove()` on both stream proc roots. That waits for
+    in-flight users and runs pending release callbacks before disconnect
+    returns, i.e. before `snd_pcm_free()` can touch the buffers.
+- **2.3 Record:** this is teardown-ordering, use-after-free and
+  resource-leak fixing. Proc nodes are removed at disconnect, so
+  buffered prealloc writes can no longer run after the preallocation is
+  freed.
+- **2.4 Record:** the fix reuses the existing proc teardown code.
+  `snd_info_clear_entries()` already returns early when `entry->p` is
+  NULL, so the later `snd_info_card_disconnect()` and
+  `snd_info_free_entry()` become safe no-ops on the subtree. The lock
+  drop is deliberate:
+  - The hw_params, sw_params and status read callbacks
+    (pcm.c:376/411/439) and the prealloc write take `open_mutex`.
+  - No callback under the per-stream subtree takes `register_mutex`. Its
+    only users in pcm.c are the control ioctl, register, notify and the
+    global `/proc/asound/pcm` read.
+  - The OSS `oss` child entry's write takes only `oss.setup_mutex`.
+  - So I found no new deadlock. Regression risk is low.
 
-### Phase 2 — Diff
+## Phase 3: Git history
+- **3.1 Record:** blame puts the `snd_pcm_free()` ordering
+  (preallocate_free_for_all before free_stream) at `^1da177e4c3f41`
+  (v2.6.12-rc2). The disconnect function is from 2005–2008. The bug is
+  long-standing.
+- **3.2 Record:** there is no Fixes: tag to follow.
+- **3.3 Record:** in origin/master the commit sits in a cluster of fixes
+  to `sound/core/pcm.c` and `info.c`. Four of them are already
+  backported to 7.3.6:
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/s390/char/fs3270.c`; one function,
-`fs3270_ioctl()`; one hunk, **+3/−0**. |
-| 2.2 | Before the patch, an unmatched command reaches `mutex_unlock()`
-and returns the initial zero. The added `default` sets `rc = -ENOTTY`
-and reaches the same unlock. The five named cases each have their own
-`break`. |
-| 2.3 | The bug is a false success at the userspace interface. For an
-unsupported output query, the caller receives a success indication even
-though the driver supplied no result. |
-| 2.4 | The fix follows the documented ioctl convention and preserves
-the common unlock path. The compatibility exposure is confined to
-callers that observe the old success return for an unsupported command.
-|
+  | Upstream | Subject | In 7.3.6 as |
+  |---|---|---|
+  | d5dd05c1f72a9 | Remove channel-map controls before freeing
+  substreams | da3978f322368 |
+  | 680be9f82d497 | Protect the unregister notifier traversal |
+  c4149fef114f2 |
+  | 91d0048a97e0f | Add refcount for races between drain and unlink |
+  bac6a5a3c9623 |
+  | a3e8eec7692ea | Fix memory leak at card removal | 94b93c64b5ef0 |
 
-### Phase 3 — Git history
+  The later commit 9017bc3d13da0 is unrelated (OSS O_APPEND). The patch
+  is standalone, not part of a series.
+- **3.4 Record:** Cen Zhang already has two related PCM teardown fixes
+  in 7.3.6 (the first two rows above). The maintainer suggested this
+  approach.
+- **3.5 Record:** no prerequisites. It needs only `guard`,
+  `scoped_guard` (already used in pcm.c:859) and `proc_remove`, all
+  present here.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces `rc = 0`, the switch, its closing brace, and
-`return rc` to `1da177e4c3f41`, the **v2.6.12-rc2** initial Git import.
-Inspection of that snapshot confirms the same behavior. Its precise pre-
-Git origin is unknown. |
-| 3.2 | There is no `Fixes:` target to follow. An ancestry check
-confirms the initial import is in the local tree’s history. |
-| 3.3 | Relevant file history includes `8e0b986c59c67` removing s390
-compat support and `bf4afc53b77ae` changing allocation syntax. Neither
-implements unknown-command handling. Local and candidate-parent file
-history agree on the last change to the file. |
-| 3.4 | An author-filtered search of `drivers/s390` found no commit by
-Shirong Zhao at local `HEAD` and only this candidate in its upstream
-history. `MAINTAINERS` lists reviewer Heiko Carstens as an s390
-maintainer covering `drivers/s390/`. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:24076) |
-| 3.5 | The candidate references no prerequisite commit. Its parent and
-local `HEAD` contain the identical driver blob, `f8e2cc17ac53b`. The
-added branch needs no other change. |
+## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig` found v2 and v3 (both 2026-10-22); v3 is the
+  one applied. In the v3 thread:
+  - **sashiko-bot** raised a residual concern. If another codec on the
+    same card registers while the unbinding codec waits in
+    `snd_refcount_sync()`, `snd_info_register()` could republish the
+    disconnected subtree.
+  - **Takashi Iwai** replied: "Applied now. Although we still may have
+    some issues about the concurrent codec release and probe, this
+    should be treated better in the upper layer."
+  - There is no NAK and no stable nomination.
+  - Assessment of the concern: it is about an incomplete fix, not a
+    regression. A republished subtree ends up exactly as it is without
+    the patch, and `snd_info_free_entry()` still removes it.
+- **4.2 Record:** sent To perex and tiwai, Cc linux-sound and LKML;
+  applied by the maintainer.
+- **4.3 Record:** no bug report or reporter; the bug was found by code
+  analysis.
+- **4.4 Record:** single patch, not a series.
+- **4.5 Record:** the lore stable search returned 403 and `lei` timed
+  out. UNVERIFIED.
 
-### Phase 4 — Mailing-list evidence
+## Phase 5: Semantic analysis
+- **5.1 Record:** functions touched are `snd_info_disconnect_entry`
+  (new), `snd_info_free_entry`, `snd_pcm_stream_proc_disconnect` (new)
+  and `snd_pcm_dev_disconnect`.
+- **5.2 Record:** `snd_pcm_dev_disconnect` is reached through
+  `snd_device_disconnect()` and `snd_device_disconnect_all()`. That
+  covers every PCM on card disconnect, and per-PCM in the HDA codec
+  unbind path: `hda_codec_driver_remove()` →
+  `snd_hda_codec_disconnect_pcms()` → `snd_device_disconnect()`
+  (bind.c:174, codec.c:726).
+- **5.3 Record:** `snd_info_text_entry_release()` (info.c:385) calls
+  `c.text.write` on release when a write buffer exists.
+  `snd_pcm_lib_preallocate_proc_write()` (pcm_memory.c:180) takes
+  `open_mutex`, finds no runtime, and allocates and replaces
+  `dma_buffer`.
+- **5.4 Record:** reaching the bug needs root to write
+  `/proc/asound/cardX/pcmYp/subZ/prealloc` (mode 0644|0200) and to
+  unbind an HDA codec through sysfs. It is a privileged but real path.
+- **5.5 Record:** whole-card disconnect is already safe.
+  `snd_card_disconnect()` calls `snd_info_card_disconnect()`
+  (init.c:558), but only after `snd_device_disconnect_all()`
+  (init.c:553). The per-PCM disconnect path had no equivalent until this
+  patch.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by exact patch ID. It found one
-revision, v1. The three-message thread contains the submission, an
-automated review reporting no issue, and Carstens’s acceptance. No reply
-raises an objection, requests a revision, or nominates the patch for
-stable. [Original thread](https://lore.kernel.org/all/20261005055825.20-
-1-shxzhaosr@163.com/) · [Maintainer reply](https://lore.kernel.org/all/2
-0261005083807.10967B78-hca@linux.ibm.com/) |
-| 4.2 | `b4 dig -w` lists Carstens, Vasily Gorbik, Alexander Gordeev,
-Christian Borntraeger, Sven Schnelle, `linux-s390`, and `linux-kernel`,
-along with the author. Carstens’s review is also recorded in the commit.
-|
-| 4.3 | The submission describes a source audit against Linux 7.3-rc6.
-The thread and targeted archive searches yielded no separate user
-report, affected-user count, or hardware test result. |
-| 4.4 | `b4 dig -a` and the author/subject archive search identify a
-standalone `[PATCH]`. No companion patch or later revision surfaced. |
-| 4.5 | A stable-list search returned two unrelated release messages.
-Inspection found no discussion of this fix, stable nomination, or
-technical objection in those results. |
+## Phase 6: Local tree
+- **6.1 Record:** the tree is v7.3.6. All the buggy code is present: the
+  disconnect function at pcm.c:1095, `snd_pcm_free` at pcm.c:854 and the
+  HDA unbind path in `sound/hda/common/bind.c`.
+- **6.2 Record:** `git apply --check` is clean, with only a 2-line
+  offset in hunk 3 of pcm.c.
+- **6.3 Record:** there is no other fix for this in the tree.
 
-### Phase 5 — Code semantics and reachability
+## Phase 7: Subsystem
+- **7.1 Record:** ALSA PCM core. It is IMPORTANT, since it affects every
+  PCM device, and HDA is the most common audio hardware.
+- **7.2 Record:** the area is actively getting hardening fixes, several
+  of which have already gone to 7.3.y.
 
-| Step | Record: |
-|---|---|
-| 5.1 | `fs3270_ioctl()` is the only modified function. |
-| 5.2 | `fs3270_fops.unlocked_ioctl` points to it. The driver registers
-those operations for the `3270/tub` multiplexer and per-device
-`3270/tub%d` nodes. This is a process-context file operation.
-[Registration](/home/sasha/linux-cve/drivers/s390/char/fs3270.c:506) |
-| 5.3 | The handler takes `fs3270_mutex`. The two setters assign command
-fields, the two command getters use `put_user()`, and `TUBGETMOD` uses
-`copy_to_user()`. The unknown-command branch requires only an error
-assignment. |
-| 5.4 | On a successfully opened device, `ioctl()` checks the file
-security hook and invokes `do_vfs_ioctl()`. For a character device, its
-`FIONREAD` case calls `vfs_ioctl()`, which invokes `.unlocked_ioctl`.
-The driver’s success or `-ENOTTY` propagates to the syscall.
-[Syscall](/home/sasha/linux-cve/fs/ioctl.c:583) · [Callback
-dispatch](/home/sasha/linux-cve/fs/ioctl.c:44) |
-| 5.5 | Nearby s390 drivers confirm the convention. `sclp_ctl_ioctl()`
-returns `-ENOTTY` in its default case, while `kbd_ioctl()` returns
-`-ENOIOCTLCMD`, which `vfs_ioctl()` translates to `-ENOTTY`.
-[SCLP](/home/sasha/linux-cve/drivers/s390/char/sclp_ctl.c:99) ·
-[Keyboard](/home/sasha/linux-cve/drivers/s390/char/keyboard.c:572) |
+## Phase 8: Impact and risk
+- **8.1 Record:** affects users with `CONFIG_SND_VERBOSE_PROCFS`, which
+  is enabled by default and in most distro configs (unverified). It
+  matters for HDA codec unbind, and potentially for other per-PCM
+  disconnects.
+- **8.2 Record:** the trigger is an open-and-written prealloc proc file
+  racing with codec unbind. Root is required, and the timing is racy.
+- **8.3 Record:** consequences are a leaked DMA buffer, and in the
+  concurrent case a double free or use-after-free on `dma_buffer`.
+  Severity is HIGH.
+- **8.4 Record:** benefit is medium: it fixes memory corruption on a
+  privileged teardown path. Risk is low: the logic change is small, most
+  of the diff is re-indentation, and the maintainer suggested and
+  applied it. Benefit outweighs risk.
 
-### Phase 6 — Local applicability
+## Phase 9: Synthesis
+- **For:**
+  - A real use-after-free/double-free and leak in the ALSA core, with a
+    concrete interleaving.
+  - Suggested and applied by the subsystem maintainer.
+  - Applies cleanly.
+  - Four sibling teardown fixes (two by the same author) are already in
+    7.3.6.
+  - Bug dates back to 2.6.12.
+- **Against:**
+  - Triggering requires root.
+  - No reported crash.
+  - Sashiko notes a residual republish race; the maintainer deferred it
+    to the upper layer, and it is not a regression.
+- **Stable rules:**
+  1. Correct: PASS (maintainer-reviewed; `info.c` change is an exact
+     extraction).
+  2. Real bug: PASS.
+  3. Important: PASS (memory-safety issue).
+  4. Small: PASS (about 25 lines of logic).
+  5. No new feature: PASS (internal export only).
+  6. Applies: PASS.
+- **Exception category:** none.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` reports **v7.3.6**. The local handler
-initializes `rc` to zero at line 333 and reaches the end of the switch
-at line 358 without a default case. [Affected code](/home/sasha/linux-
-cve/drivers/s390/char/fs3270.c:333) |
-| 6.2 | `git apply --check --index` passed against the local index and
-working tree. No context adjustment is needed. |
-| 6.3 | Local file history and direct inspection found no equivalent
-correction. The before-patch test independently confirmed the false
-success. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** in reach. This is the s390 fullscreen character
-driver for IBM 3270 terminals. `CONFIG_TN3270_FS` depends on
-`CONFIG_TN3270` and controls compilation of `fs3270.o`.
-[Kconfig](/home/sasha/linux-cve/drivers/s390/char/Kconfig:12) ·
-[Makefile](/home/sasha/linux-cve/drivers/s390/char/Makefile:28) |
-| 7.2 | The latest 20 local `drivers/s390/char` commits show active
-maintenance, including vmcp and console changes. The fs3270 ioctl fall-
-through itself dates to at least the initial Git import. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected callers are processes using the fullscreen 3270 device
-on s390 with the driver enabled. |
-| 8.2 | The failure is deterministic whenever an unsupported command
-reaches the handler with valid private data. An unprivileged process
-with a permitted open descriptor can reach it, subject to the ioctl
-security hook. Deployment permissions and trigger frequency are
-unverified. |
-| 8.3 | **MEDIUM functional severity.** In the s390x handler test,
-`FIONREAD` returned `0` and left the output integer at its sentinel
-value of `123`. The patched handler returned `-ENOTTY`. This
-demonstrates a misleading syscall result without relying on a crash or
-security claim. |
-| 8.4 | The benefit is reliable error detection for affected callers.
-Regression risk is very low. Tests of all five supported commands, the
-`-EFAULT` paths, and the missing-private-data `-ENODEV` path passed
-before and after the change. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 | **For inclusion:** a demonstrated user-visible error, maintainer
-review, identical local preimage, clean application, and passing
-before/after tests. **Against inclusion:** narrow hardware scope and a
-change to a longstanding observable return value. **Unresolved:** field
-prevalence, whether an application relies on the false success, and
-behavior on physical 3270 hardware. |
-| 9.2 | The six requested criteria are assessed below. |
-| 9.3 | No exception category applies. This qualifies as a driver
-correctness fix under the ordinary stable rules. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.4 | The demonstrated error and clean, three-line correction justify
-inclusion in v7.3.6. |
-
-| Stable criterion | Result and evidence |
-|---|---|
-| Obviously correct and tested | **PASS** — documented errno, maintainer
-review, and s390x function-level tests. |
-| Fixes a real bug affecting users | **PASS** — an unsupported output
-query reports success without producing output. |
-| Important issue | **PASS** — a caller cannot trust success to mean its
-query completed. The demonstrated impact is functional and scoped to
-this device. |
-| Small and contained | **PASS** — three added lines in one switch. |
-| No new feature or API | **PASS** — existing ioctl error semantics,
-with the same five supported commands. |
-| Applies to the local tree | **PASS** — identical preimage and
-successful index/worktree apply check. |
-
-### Verification
-
-- **Phase 1.** Located the subject in path-limited upstream history.
-  `git show` verified the hash, author, committer, body, and all
-  trailers. The initial local `master` search had no match. The upstream
-  search and ancestry check succeeded.
-- **Phase 2.** `git show --numstat` and the full-context diff verified
-  the single hunk, line count, command cases, and shared unlock. Read
-  the local ioctl documentation for the expected errno.
-- **Phase 3.** Ran line-limited blame, inspected the initial-import
-  function and version, checked ancestry, and searched path-limited
-  file, function, and author histories. Compared the local and upstream-
-  parent blob IDs and checked the s390 maintainer entry.
-- **Phase 4.** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` individually
-  after the combined options were rejected. Read all three messages from
-  the matched mbox. Direct web access to lore failed, but the archive
-  queries through `liblore` succeeded. Inspected the two stable-list
-  hits for relevance.
-- **Phase 5.** No semcode tool was available. Source searches and direct
-  reads verified device registration, open, the file-operations
-  callback, VFS dispatch, all five UAPI commands, and sibling handlers.
-- **Phase 6.** Verified the version with `git describe` and the
-  Makefile, checked the exact file against `HEAD`, searched local
-  history for an equivalent fix, and ran the patch application check.
-  The driver file remained unmodified.
-- **Phase 7.** Read the driver Kconfig and Makefile and inspected the 20
-  most recent path-limited subsystem commits.
-- **Phase 8.** Cross-compiled the exact before/after function bodies and
-  ran both under `qemu-s390x`, using the s390 UAPI command definitions
-  and test substitutes for locking and user copies. Both runs passed.
-  This was a handler test; physical-device and full-kernel runtime
-  results are **unverified**.
-- **Phase 9.** Compared the reproduced behavior, diff, review, and local
-  applicability with `Documentation/process/stable-kernel-rules.rst`.
-  The decision relies on the verified return-value defect.
+## Verification
+- [Phase 1] Parsed tags: Suggested-by Iwai, signed off by Iwai; no
+  Reported-by, Fixes: or Cc: stable.
+- [Phase 2] Upstream d74eb09af56be: 3 files, +53/−28; `info.c` change is
+  a pure extraction.
+- [Phase 3] Blame: `snd_pcm_free` ordering from v2.6.12-rc2. Four
+  sibling fixes confirmed in HEAD by subject match.
+- [Phase 4] `b4 dig -a`: v2 and v3, v3 applied. Thread mbox read:
+  sashiko republish concern; Iwai "Applied now", no NAK.
+- [Phase 5] Read `pcm_memory.c:180-225` (`open_mutex`, runtime check,
+  DMA buffer replace), `info.c:379-398` (write on release),
+  `pcm.c:854-869` (free ordering), `bind.c:174-181`, `codec.c:726`,
+  `init.c:553/558`, and the `register_mutex`/`open_mutex` users in
+  `pcm.c` and the OSS proc callbacks.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: clean.
+- UNVERIFIED: discussion on the stable list (lore returned 403, `lei`
+  timed out). No compile test was run; clean apply plus existing
+  `guard`/`scoped_guard` users make a build problem unlikely. Distro
+  defaults for `CONFIG_SND_VERBOSE_PROCFS` not checked.
 
 **YES**
 
- drivers/s390/char/fs3270.c | 3 +++
- 1 file changed, 3 insertions(+)
+ include/sound/info.h |  2 ++
+ sound/core/info.c    | 23 ++++++++++++++----
+ sound/core/pcm.c     | 56 ++++++++++++++++++++++++++------------------
+ 3 files changed, 53 insertions(+), 28 deletions(-)
 
-diff --git a/drivers/s390/char/fs3270.c b/drivers/s390/char/fs3270.c
-index f8e2cc17ac53b..25f0a85d92fa7 100644
---- a/drivers/s390/char/fs3270.c
-+++ b/drivers/s390/char/fs3270.c
-@@ -355,6 +355,9 @@ static long fs3270_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
- 		if (copy_to_user(argp, &iocb, sizeof(struct raw3270_iocb)))
- 			rc = -EFAULT;
- 		break;
-+	default:
-+		rc = -ENOTTY;
-+		break;
+diff --git a/include/sound/info.h b/include/sound/info.h
+index adbc506860d65..f216291e5c41a 100644
+--- a/include/sound/info.h
++++ b/include/sound/info.h
+@@ -117,6 +117,7 @@ struct snd_info_entry *snd_info_create_module_entry(struct module *module,
+ struct snd_info_entry *snd_info_create_card_entry(struct snd_card *card,
+ 					     const char *name,
+ 					     struct snd_info_entry *parent);
++void snd_info_disconnect_entry(struct snd_info_entry *entry);
+ void snd_info_free_entry(struct snd_info_entry *entry);
+ 
+ int snd_info_card_create(struct snd_card *card);
+@@ -164,6 +165,7 @@ static inline int snd_info_get_line(struct snd_info_buffer *buffer, char *line,
+ static inline char *snd_info_get_str(char *dest, char *src, int len) { return NULL; }
+ static inline struct snd_info_entry *snd_info_create_module_entry(struct module *module, const char *name, struct snd_info_entry *parent) { return NULL; }
+ static inline struct snd_info_entry *snd_info_create_card_entry(struct snd_card *card, const char *name, struct snd_info_entry *parent) { return NULL; }
++static inline void snd_info_disconnect_entry(struct snd_info_entry *entry) { }
+ static inline void snd_info_free_entry(struct snd_info_entry *entry) { ; }
+ 
+ static inline int snd_info_card_create(struct snd_card *card) { return 0; }
+diff --git a/sound/core/info.c b/sound/core/info.c
+index c4d57d0809adf..023b4736aa6de 100644
+--- a/sound/core/info.c
++++ b/sound/core/info.c
+@@ -737,6 +737,23 @@ static void snd_info_clear_entries(struct snd_info_entry *entry)
+ 	entry->p = NULL;
+ }
+ 
++/**
++ * snd_info_disconnect_entry - remove proc nodes and drain their callbacks
++ * @entry: root of the info entry subtree
++ *
++ * Retains the info entries for snd_info_free_entry().  Callers must serialize
++ * registration and destruction, and must not hold locks needed by callbacks.
++ */
++void snd_info_disconnect_entry(struct snd_info_entry *entry)
++{
++	if (entry && entry->p) {
++		proc_remove(entry->p);
++		guard(mutex)(&info_mutex);
++		snd_info_clear_entries(entry);
++	}
++}
++EXPORT_SYMBOL(snd_info_disconnect_entry);
++
+ /**
+  * snd_info_free_entry - release the info entry
+  * @entry: the info entry
+@@ -749,11 +766,7 @@ void snd_info_free_entry(struct snd_info_entry * entry)
+ 
+ 	if (!entry)
+ 		return;
+-	if (entry->p) {
+-		proc_remove(entry->p);
+-		guard(mutex)(&info_mutex);
+-		snd_info_clear_entries(entry);
+-	}
++	snd_info_disconnect_entry(entry);
+ 
+ 	/* free all children at first */
+ 	list_for_each_entry_safe(p, n, &entry->children, list)
+diff --git a/sound/core/pcm.c b/sound/core/pcm.c
+index 7e2874cf2ff27..6c8274414c226 100644
+--- a/sound/core/pcm.c
++++ b/sound/core/pcm.c
+@@ -520,6 +520,11 @@ static int snd_pcm_stream_proc_init(struct snd_pcm_str *pstr)
+ 	return 0;
+ }
+ 
++static void snd_pcm_stream_proc_disconnect(struct snd_pcm_str *pstr)
++{
++	snd_info_disconnect_entry(pstr->proc_root);
++}
++
+ static int snd_pcm_stream_proc_done(struct snd_pcm_str *pstr)
+ {
+ 	snd_info_free_entry(pstr->proc_root);
+@@ -580,6 +585,7 @@ static int snd_pcm_substream_proc_init(struct snd_pcm_substream *substream)
+ 
+ #else /* !CONFIG_SND_VERBOSE_PROCFS */
+ static inline int snd_pcm_stream_proc_init(struct snd_pcm_str *pstr) { return 0; }
++static inline void snd_pcm_stream_proc_disconnect(struct snd_pcm_str *pstr) { }
+ static inline int snd_pcm_stream_proc_done(struct snd_pcm_str *pstr) { return 0; }
+ static inline int snd_pcm_substream_proc_init(struct snd_pcm_substream *substream) { return 0; }
+ #endif /* CONFIG_SND_VERBOSE_PROCFS */
+@@ -1096,33 +1102,37 @@ static int snd_pcm_dev_disconnect(struct snd_device *device)
+ 	int cidx;
+ 
+ 	guard(mutex)(&register_mutex);
+-	guard(mutex)(&pcm->open_mutex);
+-	wake_up(&pcm->open_wait);
+-	list_del_init(&pcm->list);
+-
+-	for_each_pcm_substream(pcm, cidx, substream) {
+-		snd_pcm_stream_lock_irq(substream);
+-		if (substream->runtime) {
+-			if (snd_pcm_running(substream))
+-				snd_pcm_stop(substream, SNDRV_PCM_STATE_DISCONNECTED);
+-			/* to be sure, set the state unconditionally */
+-			__snd_pcm_set_state(substream->runtime,
+-					    SNDRV_PCM_STATE_DISCONNECTED);
+-			wake_up(&substream->runtime->sleep);
+-			wake_up(&substream->runtime->tsleep);
++	scoped_guard(mutex, &pcm->open_mutex) {
++		wake_up(&pcm->open_wait);
++		list_del_init(&pcm->list);
++
++		for_each_pcm_substream(pcm, cidx, substream) {
++			snd_pcm_stream_lock_irq(substream);
++			if (substream->runtime) {
++				if (snd_pcm_running(substream))
++					snd_pcm_stop(substream, SNDRV_PCM_STATE_DISCONNECTED);
++				/* to be sure, set the state unconditionally */
++				__snd_pcm_set_state(substream->runtime,
++						    SNDRV_PCM_STATE_DISCONNECTED);
++				wake_up(&substream->runtime->sleep);
++				wake_up(&substream->runtime->tsleep);
++			}
++			snd_pcm_stream_unlock_irq(substream);
+ 		}
+-		snd_pcm_stream_unlock_irq(substream);
+-	}
+ 
+-	for_each_pcm_substream(pcm, cidx, substream)
+-		snd_pcm_sync_stop(substream, false);
++		for_each_pcm_substream(pcm, cidx, substream)
++			snd_pcm_sync_stop(substream, false);
+ 
+-	pcm_call_notify(pcm, n_disconnect);
+-	for (cidx = 0; cidx < 2; cidx++) {
+-		if (pcm->streams[cidx].dev)
+-			snd_unregister_device(pcm->streams[cidx].dev);
+-		free_chmap(&pcm->streams[cidx]);
++		pcm_call_notify(pcm, n_disconnect);
++		for (cidx = 0; cidx < 2; cidx++) {
++			if (pcm->streams[cidx].dev)
++				snd_unregister_device(pcm->streams[cidx].dev);
++			free_chmap(&pcm->streams[cidx]);
++		}
  	}
- 	mutex_unlock(&fs3270_mutex);
- 	return rc;
++	/* Proc rundown can run release callbacks which take open_mutex. */
++	for (cidx = 0; cidx < 2; cidx++)
++		snd_pcm_stream_proc_disconnect(&pcm->streams[cidx]);
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
