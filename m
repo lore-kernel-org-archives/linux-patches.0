@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869889;
-	b=s/twEAKShh50buWYm3SPYdLt1EpKbuGinsdfUKns1j9KTqC3+J3O2U9HFin8JPqjZkXc
-	 jqBP9Ede1xfJEIxoN2Sz4ZfFK/agsExeR5lXfPpWDAZ1Sh4VWJXSvo5i2+lxehzjiT21k
-	 wHhR1TwFJUUJp4AzK6nsF01flwK/wWfiGLU6AtVcQwiNlP00xIGDv2I6ESpR9WnDvzPf0
-	 GY55azNppn4/PYXlL4gA5rli4mvq7OTgYq+R73yVYi6xbmr6RFkhbIJwRTsMxe/rIBDkJ
-	 FdYliQefNhXeLXT7zMQjcjywV7m6zevLPlmUfI3FL15JOwGuhZCtQXiJ+SdEzKzX31A==
+	t=1797869892;
+	b=pEPNmu4u4CqDJz/ktO0ujKnirJgrtclkfTozDcN41frgggVfps9aD/61BviMknEgqZf4
+	 j2fKr68whDp9TwUsu77cdqLwxyTZUzCducCKh87PcwhZ5+x9QRJwmvAR2DUa+JAIyIT6f
+	 TXSUlOsG2M4xDgdYRDTm/o9pWagCBartN2Y6xpBZOEBykHZqY5+0g3SBzDTcOIQYAhvPr
+	 hwE6iuDjpPluaT0rFmgyE4+S2AFVxNKyCEBHC0GQYPoy92BusDfC2er9xYHh0ZxfroZu0
+	 idx6YGzAKDS3khtHG0dHk7OL/73U0bjhYg//rmh+IBcSbc2B0Tv8qa0rLMrikUI6TIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869892;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1XBWVsWNr2Jza4wCbUyKaCgoX2j97KG1ExBTECAEh58=;
-	b=QMYpd9IRRudTG3cTs+oHOoh8L2dLrrDyTVGS262GQlz5RS9nzkZDq7TjSp21oaX//jen
-	 Nc3mp8xNEVd79HHYd71OD0kpWoI4OtuRX0XkXYP4k6O2NOIT2FwJXs7zsKdzk3Qx2RdP2
-	 nXAmYc//sYux5mcbt8BQwK6EDxsg6ohsJ3C/oTLAOjBYV+43EPtaikW4KB0Tk1Zn1qwDE
-	 6JhuiJu9VOWDZ6d8MHIQleG5QDoZidzRyu0rep+EbCy2xjmcsMX02la2kn0A6UjQb4+pI
-	 F+SPwwkyUkB5C9n/4Mmwxr1JFT1DWDsaQwk1E35JkOVosEb0Y0NVTIVCw5VwOxqG0iA==
+	bh=cuP0r4E7O22hW6hwhAnfWh3FPlHBVH48m6rXq9zy3eE=;
+	b=tuT/zviZNn1pJ1aYQwt9bvRG4WX54U92MRL87fAvzME6SiwR9Ph3NOO3ioLgkICiH37o
+	 wNaoGc8V67cfi55h+s4nPYnqPvih8G6tqeiIlEH83HgiU6ji8VZR8POu29FaIKmrIAql1
+	 SkFdV0qzjkKJFewcTmTYR+ehDQyOFPWLPYwdVHNp9FYjpJhOBI+PsMfdTDbTKC789r1Jb
+	 u8WO4V0lmN4BkE5IklsoD5lNsua4nMJcprFaX0TFw6YmX+fut9g88TQk4FQsConELy/mb
+	 DBJi/48+5AGM1jbeLj39ZgypYSIE8oev/mUhYbpTc6uwC7gDZIDBQifMEDgozCM5+Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJcMHYz8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FL07tSqC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA7F2606A333;
-	Mon, 21 Dec 2026 16:18:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC11606A31A;
+	Mon, 21 Dec 2026 16:18:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJcMHYz8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A3F71F000D9;
-	Mon, 21 Dec 2026 16:18:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FL07tSqC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11C21F000D9;
+	Mon, 21 Dec 2026 16:18:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869889;
-	bh=1XBWVsWNr2Jza4wCbUyKaCgoX2j97KG1ExBTECAEh58=;
+	s=korg; t=1797869892;
+	bh=cuP0r4E7O22hW6hwhAnfWh3FPlHBVH48m6rXq9zy3eE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EJcMHYz8rf/ChwmuHXhVpxThfuaTw1oMbtyUrMXlh2yPbunFYEpgUtkZmEgfcDL3Q
-	 5+sKkF3Kn8x2nyVtaWs8oWb+dM/C7a2RtmjLNuiOvqCQca0vBUGcjY1+NRSQ8kVOru
-	 6GRpRWaTpheLax6pcrKq58GVK3urHICTjagvgOU8=
+	b=FL07tSqC5Xb1yILpS5F4b4nq/z6Ni9Qz9dL/Nw1yQFFDjrqK0WhAsQlCSweJT7tZ7
+	 colBcf0F3gZ1VX4sCaSdkAbyrqHV1f553Rj34rDFA5e50QYLdvgT9AzhFzDIRqtFkF
+	 JAPrAcKuJeYNSk1HdPWaXbKQmci2WtLBE0lT/jGM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qingfang Deng <dqfext@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Guillaume Nault <gnault@redhat.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 215/336] pppoe: remove kernel-mode relay support
-Date: Mon, 21 Dec 2026 16:52:36 +0100
-Message-ID: <20261221155108.374051637@linuxfoundation.org>
+	Jiale Yao <yaojiale02@163.com>,
+	Inki Dae <inki.dae@samsung.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 216/336] drm/exynos: fimd: handle runtime resume failure for DP clock
+Date: Mon, 21 Dec 2026 16:52:37 +0100
+Message-ID: <20261221155108.397073192@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,216 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qingfang Deng <dqfext@gmail.com>
+From: Jiale Yao <yaojiale02@163.com>
 
-commit 15c9ed1d8286dc0297f01347dc74f5a8cbc173de upstream.
+[ Upstream commit d98911757cba1977e0ac435ad5eeb4e0f6961708 ]
 
-The kernel-mode PPPoE relay feature and its two associated ioctls
-(PPPOEIOCSFWD and PPPOEIOCDFWD) are not used by any existing userspace
-PPPoE implementations. The most commonly-used package, RP-PPPoE [1],
-handles the relaying entirely in userspace.
+fimd_dp_clock_enable() ignores runtime resume failures and still writes
+the DP clock register and updates dp_clk_enabled. This can access an
+unavailable device, record a state that was not applied to hardware,
+and later drop a runtime PM reference that was never acquired.
 
-This legacy code has remained in the driver since its introduction in
-kernel 2.3.99-pre7 for over two decades, but has served no practical
-purpose.
+Return without changing the clock state when runtime resume fails.
 
-Remove the unused relay code.
-
-[1] https://dianne.skoll.ca/projects/rp-pppoe/
-
-Signed-off-by: Qingfang Deng <dqfext@gmail.com>
-Acked-by: Arnd Bergmann <arnd@arndb.de>
-Reviewed-by: Guillaume Nault <gnault@redhat.com>
-Link: https://patch.msgid.link/20260224015053.42472-1-dqfext@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 5d91394f2361 ("drm/exynos: fimd: Guard display clock control with runtime PM calls")
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Signed-off-by: Inki Dae <inki.dae@samsung.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ppp/pppoe.c       |   79 ------------------------------------------
- drivers/net/ppp/pppox.c       |    3 -
- include/linux/if_pppox.h      |    6 ---
- include/uapi/linux/if_pppox.h |   10 -----
- 4 files changed, 98 deletions(-)
+ drivers/gpu/drm/exynos/exynos_drm_fimd.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
---- a/drivers/net/ppp/pppoe.c
-+++ b/drivers/net/ppp/pppoe.c
-@@ -235,25 +235,6 @@ static inline struct pppox_sock *get_ite
- 	return po;
- }
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+index ba3ff13d7d02a..2ec3a40612d20 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+@@ -1048,12 +1048,18 @@ static void fimd_dp_clock_enable(struct exynos_drm_clk *clk, bool enable)
+ 	struct fimd_context *ctx = container_of(clk, struct fimd_context,
+ 						dp_clk);
+ 	u32 val = enable ? DP_MIE_CLK_DP_ENABLE : DP_MIE_CLK_DISABLE;
++	int ret;
  
--static inline struct pppox_sock *__get_item_by_addr(struct net *net,
--						    struct sockaddr_pppox *sp)
--{
--	struct net_device *dev;
--	struct pppoe_net *pn;
--	struct pppox_sock *pppox_sock = NULL;
--
--	int ifindex;
--
--	dev = dev_get_by_name_rcu(net, sp->sa_addr.pppoe.dev);
--	if (dev) {
--		ifindex = dev->ifindex;
--		pn = pppoe_pernet(net);
--		pppox_sock = __get_item(pn, sp->sa_addr.pppoe.sid,
--					sp->sa_addr.pppoe.remote, ifindex);
--	}
--	return pppox_sock;
--}
--
- static void delete_item(struct pppoe_net *pn, struct pppox_sock *po)
- {
- 	spin_lock(&pn->hash_lock);
-@@ -366,7 +347,6 @@ static struct notifier_block pppoe_notif
- static int pppoe_rcv_core(struct sock *sk, struct sk_buff *skb)
- {
- 	struct pppox_sock *po = pppox_sk(sk);
--	struct pppox_sock *relay_po;
+ 	if (enable == ctx->dp_clk_enabled)
+ 		return;
  
- 	/* Backlog receive. Semantics of backlog rcv preclude any code from
- 	 * executing in lock_sock()/release_sock() bounds; meaning sk->sk_state
-@@ -375,17 +355,6 @@ static int pppoe_rcv_core(struct sock *s
+-	if (enable)
+-		pm_runtime_resume_and_get(ctx->dev);
++	if (enable) {
++		ret = pm_runtime_resume_and_get(ctx->dev);
++		if (ret < 0) {
++			dev_warn(ctx->dev, "failed to enable FIMD device: %d\n", ret);
++			return;
++		}
++	}
  
- 	if (sk->sk_state & PPPOX_BOUND) {
- 		ppp_input(&po->chan, skb);
--	} else if (sk->sk_state & PPPOX_RELAY) {
--		relay_po = __get_item_by_addr(sock_net(sk),
--					      &po->pppoe_relay);
--		if (relay_po == NULL)
--			goto abort_kfree;
--
--		if ((sk_pppox(relay_po)->sk_state & PPPOX_CONNECTED) == 0)
--			goto abort_kfree;
--
--		if (!__pppoe_xmit(sk_pppox(relay_po), skb))
--			goto abort_kfree;
- 	} else {
- 		if (sock_queue_rcv_skb(sk, skb))
- 			goto abort_kfree;
-@@ -664,7 +633,6 @@ static int pppoe_connect(struct socket *
- 
- 		po->pppoe_ifindex = 0;
- 		memset(&po->pppoe_pa, 0, sizeof(po->pppoe_pa));
--		memset(&po->pppoe_relay, 0, sizeof(po->pppoe_relay));
- 		memset(&po->chan, 0, sizeof(po->chan));
- 		po->next = NULL;
- 		po->num = 0;
-@@ -793,53 +761,6 @@ static int pppoe_ioctl(struct socket *so
- 		err = 0;
- 		break;
- 
--	case PPPOEIOCSFWD:
--	{
--		struct pppox_sock *relay_po;
--
--		err = -EBUSY;
--		if (sk->sk_state & (PPPOX_BOUND | PPPOX_DEAD))
--			break;
--
--		err = -ENOTCONN;
--		if (!(sk->sk_state & PPPOX_CONNECTED))
--			break;
--
--		/* PPPoE address from the user specifies an outbound
--		   PPPoE address which frames are forwarded to */
--		err = -EFAULT;
--		if (copy_from_user(&po->pppoe_relay,
--				   (void __user *)arg,
--				   sizeof(struct sockaddr_pppox)))
--			break;
--
--		err = -EINVAL;
--		if (po->pppoe_relay.sa_family != AF_PPPOX ||
--		    po->pppoe_relay.sa_protocol != PX_PROTO_OE)
--			break;
--
--		/* Check that the socket referenced by the address
--		   actually exists. */
--		rcu_read_lock();
--		relay_po = __get_item_by_addr(sock_net(sk), &po->pppoe_relay);
--		rcu_read_unlock();
--		if (!relay_po)
--			break;
--
--		sk->sk_state |= PPPOX_RELAY;
--		err = 0;
--		break;
--	}
--
--	case PPPOEIOCDFWD:
--		err = -EALREADY;
--		if (!(sk->sk_state & PPPOX_RELAY))
--			break;
--
--		sk->sk_state &= ~PPPOX_RELAY;
--		err = 0;
--		break;
--
- 	default:
- 		err = -ENOTTY;
- 	}
---- a/drivers/net/ppp/pppox.c
-+++ b/drivers/net/ppp/pppox.c
-@@ -143,9 +143,6 @@ EXPORT_SYMBOL(pppox_ioctl);
- #ifdef CONFIG_COMPAT
- int pppox_compat_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- {
--	if (cmd == PPPOEIOCSFWD32)
--		cmd = PPPOEIOCSFWD;
--
- 	return pppox_ioctl(sock, cmd, (unsigned long)compat_ptr(arg));
- }
- 
---- a/include/linux/if_pppox.h
-+++ b/include/linux/if_pppox.h
-@@ -25,8 +25,6 @@ struct pppoe_opt {
- 	struct net_device      *dev;	  /* device associated with socket*/
- 	int			ifindex;  /* ifindex of device associated with socket */
- 	struct pppoe_addr	pa;	  /* what this socket is bound to*/
--	struct sockaddr_pppox	relay;	  /* what socket data will be
--					     relayed to (PPPoE relaying) */
- 	struct work_struct      padt_work;/* Work item for handling PADT */
- };
- 
-@@ -56,7 +54,6 @@ struct pppox_sock {
- #define pppoe_dev	proto.pppoe.dev
- #define pppoe_ifindex	proto.pppoe.ifindex
- #define pppoe_pa	proto.pppoe.pa
--#define pppoe_relay	proto.pppoe.relay
- 
- static inline struct pppox_sock *pppox_sk(struct sock *sk)
- {
-@@ -84,14 +81,11 @@ void pppox_wait_purge(struct pppox_sock
- extern int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg);
- extern int pppox_compat_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg);
- 
--#define PPPOEIOCSFWD32    _IOW(0xB1 ,0, compat_size_t)
--
- /* PPPoX socket states */
- enum {
-     PPPOX_NONE		= 0,  /* initial state */
-     PPPOX_CONNECTED	= 1,  /* connection established ==TCP_ESTABLISHED */
-     PPPOX_BOUND		= 2,  /* bound to ppp device */
--    PPPOX_RELAY		= 4,  /* forwarding is enabled */
-     PPPOX_DEAD		= 16  /* dead, useless, please clean me up!*/
- };
- 
---- a/include/uapi/linux/if_pppox.h
-+++ b/include/uapi/linux/if_pppox.h
-@@ -103,16 +103,6 @@ struct sockaddr_pppol2tpv3in6 {
- 	struct pppol2tpv3in6_addr pppol2tp;
- } __packed;
- 
--/*********************************************************************
-- *
-- * ioctl interface for defining forwarding of connections
-- *
-- ********************************************************************/
--
--#define PPPOEIOCSFWD	_IOW(0xB1 ,0, size_t)
--#define PPPOEIOCDFWD	_IO(0xB1 ,1)
--/*#define PPPOEIOCGFWD	_IOWR(0xB1,2, size_t)*/
--
- /* Codes to identify message types */
- #define PADI_CODE	0x09
- #define PADO_CODE	0x07
+ 	ctx->dp_clk_enabled = enable;
+ 	writel(val, ctx->regs + DP_MIE_CLKCON);
+-- 
+2.53.0
+
 
 
