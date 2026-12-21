@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869842;
-	b=3Qq/k+IDKNmC9rRf0eT7okL05Yt+5uD6rHplgL4E2C/Q6EKzjCdmT/dd7au86HIPtXEN
-	 Ai3pB+ZTRJEzMuEhIhZpMekCxu9BH18P9HkSxArMGQbOMGZxfCiphNrtoAskgTR1RTkxQ
-	 saWVh1eAXD5JP8JtacN/AHIP8IHbSSM1atndbPnbxlsLPwaMjCC4wLhOsW2bh//Cr+x1l
-	 fpJ+kgivTNFlWHGpUG71claryRWh+lV9QFAerZKwBhxc9Auw4Jwhp86FSiIFKm55bw6vF
-	 TD1bUJ+WY8pwepMHgJMVMisAVofiJczLQBaBaVgjYi4dmPdUisItCIBICTyHthObxjg==
+	t=1797869845;
+	b=qeNEdlumtIg8Ul2d0/1k23MUm50naxs724xJObOTHG313DEG+yxRctVntKQowE+EPSD6
+	 wYS2NaG+RiBUQ99gdDaibi701trngAcd79/G5YjC1FNO/7EmAst/jFDQd7oASXXmWuMam
+	 ucY8rXtnOMTcOvrje+yPEG8m14+gKTX2Z2HwzjI2iptFCl99hhdqD362L6TbJJZbhr5cC
+	 Bf5Aei+8RMRFPCGOd3ga3CPqLX5iwYRF1+Z7lISKfhdPpCHaJ7WmTKLHuVWt5Lat5d1G0
+	 xvvG4BSMwtuLcegEAwZ2h7Dymrr+Mo4y6owoYMZo8w99yJAriQNJ1swsNzK0PKNHExQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869845;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G4r02mKAFykyXVIPUhSIlyAPh4Fa0UYQLWvgh6fwPZk=;
-	b=vqR3NphxGRgysuSr2q4kiGRAyibQipsOWYACpfE5u27OmZB4rB/xEEKt/ug7ZiFAKKhR
-	 A1h/VkUt4+C/LWaTGbQ+Tmi/dlXTfjz4GoKbExuNHb/FQw/mm47oMK39mOm5xgyoOqpFQ
-	 tPcU7kH4/qu3W8wAbVPbyk0XTkBVArMtZXQ+qgFnqTeh2F6MwfRGLgM7MiOr9O68OUBlk
-	 VQqkFJZScrT1IA7acYQWugtiD/c9rXyKr2V45ajxexRosEUgjvPIErBzrWPn+bvuBFbK0
-	 52tVz709zPxXl6bfmuArYSk/4eoraBaT3vkwB1/k3h3maDQvY3reFzPJaQBeQ4WYDBw==
+	bh=DSSjqWq/rIBYbnpQYOa1zVthwilvNuu1q/72WquTpBM=;
+	b=E+saOuZlGUoiUsbHDKRVI5Pab9XyyYmrcunanV+EcPMUZQEkKRPtkkVNbAbupQV8eUPn
+	 D/TWuNrH98eFbnQY+IEx3EtSKq0v5vMqmySnQqwkJjCFxnAiCaEiWIu6XtEK/w2MSE7Bx
+	 E16D1xtlSFBJNi2GGnuQwTRuzTdfUEd+nnY5+6Zll4HiaP/tl1gMVr0eIZ8/+hc5e3ihd
+	 gVGi7rSpiVYMMmp3ck2fy2vgYhZklUWtk+SwhntnnuDmYSrKrxH4oFK4SXHTkiWmAmkrN
+	 /lQRNA4LUbw4Gn8zoXYsR619EsQu1kcW6bKDkWOAE2x/m9eZhI9aDq91O/kU5zC5jyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cj5W4MmG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ec64fxiD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96DB1606A31A;
-	Mon, 21 Dec 2026 16:17:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197AF606A31A;
+	Mon, 21 Dec 2026 16:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cj5W4MmG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 059DE1F000D9;
-	Mon, 21 Dec 2026 16:17:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ec64fxiD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C09D1F000D9;
+	Mon, 21 Dec 2026 16:17:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869842;
-	bh=G4r02mKAFykyXVIPUhSIlyAPh4Fa0UYQLWvgh6fwPZk=;
+	s=korg; t=1797869845;
+	bh=DSSjqWq/rIBYbnpQYOa1zVthwilvNuu1q/72WquTpBM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cj5W4MmG1LbKJFRAFZPgCefhjbSQivSHLRYaj/MMhlxIxxcmmfPsjXH7+cTNg8YIi
-	 ICY/Homa6UAfZcrHxsai1AZKKmkw+dYgXLur4OmEfIicQRu+BwAD14brKLmB/O0qvx
-	 uugP9fMbAPrNWVH9sfCB3AYjJNNT8/068bvbsUTQ=
+	b=Ec64fxiDrGV8oSJPMyMPqzHJw7ILqFHh3vtb8IIPaa7ULuN5von1nvmbAYBBFEGz/
+	 i83eXpyb7Rk+tBlVWGByGPK0d/t2JTs/qMy3HYY5M82k6WMNfOB6C6bCL9O9nc5CPJ
+	 BuiQsSL0T2wsk6dwxED0FKptJayonjug2OgcagL4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Patrick Lister <patrick.lister.dev@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Russell King <rmk+kernel@armlinux.org.uk>
-Subject: [PATCH 6.18 198/336] ARM: 9527/1: nwfpe: use task_pt_regs() to find user registers
-Date: Mon, 21 Dec 2026 16:52:19 +0100
-Message-ID: <20261221155107.973005820@linuxfoundation.org>
+	Kyeongmin Kim <hareh4ru@gmail.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Subject: [PATCH 6.18 199/336] KVM: x86: Dont fall back to hrtimer when switching from hrtimer to hv timer
+Date: Mon, 21 Dec 2026 16:52:20 +0100
+Message-ID: <20261221155107.996190109@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,55 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Patrick Lister <patrick.lister.dev@gmail.com>
+From: Sean Christopherson <seanjc@google.com>
 
-commit d2000735150e3eddc510075dec7b4e84d764fc76 upstream.
+commit b627ad50646383ca9305ca7b2e97bff6580ca448 upstream.
 
-NWFPE locates the trapping process's saved registers relative to
-current_thread_info(), assuming thread_info sits at the bottom of the
-kernel stack. Since ARM moved thread_info into task_struct, that
-expression points past the end of the task_struct instead.
+When switching KVM's local APIC timer from hrtimer *back* to the hypervisor
+timer, never fall back to an hrtimer as the hrtimer is already running with
+the desired/correct expiry.  KVM explicitly switches to the hv timer only
+when scheduling in a vCPU that was blocking and was using the hv timer
+prior to its task being scheduled out.  Because the hv timer runs only when
+in the guest, KVM switches to the hrtimer before scheduling out the vCPU,
+and so either the hrtimer (and vCPU's local APIC timer) has expired, or it
+already is programmed correctly.
 
-This breaks FPA instruction emulation, as the user registers are
-never read or written and causes out-of-bounds reads and writes of
-kernel memory beyond the task_struct. Any unprivileged process can
-trigger this.
+Attempting to reprogram the *running* hrtimer is especially problematic if
+the timer expires while the vCPU is being scheduled back in, and the guest
+is using the APIC timer in periodic mode.  If apic_timer_fn() races with
+start_sw_timer() and specifically the handling of HRTIMER_RESTART, then KVM
+can effectively corrupt hrtimer's tree. Because hrtimers processes timers
+in sorted order, timers "behind" KVM's timer won't run until KVM's expiry
+is reached.  If KVM's "bad" expiry is in the distant future, it can stall
+hrtimers long enough to trigger the NMI watchdog and panic the host.
 
-Fix by using task_pt_regs(current), which finds the registers on the
-stack.
+Duplicate the early check for a pending timer even though it's tempting to
+add a helper, as there are multiple related cleanups that can and will be
+done on top.
 
-The bug was found with assistance from Claude Code (Anthropic), model
-Claude Opus 5.5 (claude-opus-5-5).
-
-Fixes: 18ed1c01a7dd ("ARM: smp: Enable THREAD_INFO_IN_TASK")
-Fixes: 9c46929e7989 ("ARM: implement THREAD_INFO_IN_TASK for uniprocessor systems")
-Cc: stable@vger.kernel.org # 5.16+
-Signed-off-by: Patrick Lister <patrick.lister.dev@gmail.com>
-Reviewed-by: Arnd Bergmann <arnd@arndb.de>
-Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Fixes: a749e247f745 ("KVM: lapic: reorganize restart_apic_timer")
+Cc: stable@vger.kernel.org
+Reported-by: Kyeongmin Kim <hareh4ru@gmail.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261216154456.93771-2-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm/nwfpe/fpa11.h |    7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ arch/x86/kvm/lapic.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/arch/arm/nwfpe/fpa11.h
-+++ b/arch/arm/nwfpe/fpa11.h
-@@ -13,13 +13,12 @@
- #define GET_FPA11() ((FPA11 *)(&current_thread_info()->fpstate))
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -2401,7 +2401,14 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_lapic
  
- /*
-- * The processes registers are always at the very top of the 8K
-- * stack+task struct.  Use the same method as 'current' uses to
-- * reach them.
-+ * The process's registers are saved at the top of its kernel stack.
-  */
--#define GET_USERREG() ((struct pt_regs *)(THREAD_START_SP + (unsigned long)current_thread_info()) - 1)
-+#define GET_USERREG() task_pt_regs(current)
+ void kvm_lapic_switch_to_hv_timer(struct kvm_vcpu *vcpu)
+ {
+-	restart_apic_timer(vcpu->arch.apic);
++	struct kvm_lapic *apic = vcpu->arch.apic;
++
++	guard(preempt)();
++
++	if (!apic_lvtt_period(apic) && atomic_read(&apic->lapic_timer.pending))
++		return;
++
++	start_hv_timer(apic);
+ }
  
- #include <linux/thread_info.h>
-+#include <linux/sched/task_stack.h>
- 
- /* includes */
- #include "fpsr.h"		/* FP control and status register definitions */
+ void kvm_lapic_switch_to_sw_timer(struct kvm_vcpu *vcpu)
 
 
