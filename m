@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873726;
-	b=t/JLu8lO+MId4H+BoP6Hx9x6tn/t84Ug947/JDn/VBuY+r9luRGLq5BeOpdt+dPAs8T6
-	 CQVaLGC02NFWPSv7yWUinnhqBi00p8aSCJ4guoiTnopjmCRVw3K8Bi0rY60aro1Nfqetf
-	 lDmEHT/OkQPsDYM2l+ZpRRNHz4pWrprSIV3uusqy+fwPzlGpd7gBfoEPObhlxOqgWVXl1
-	 b9nf+XuaaHyBi2+j5QZB+PGh3k1lgvshypmXcF2RFdhZAfDbAMnP6sxWFqqUslFVHAv2H
-	 b8P6szCOh9TQo/5q5PLMJJmpe7EAimjvmreaV5P6EhHbWaMTRlkCGPmrBQ5eMy5tQgw==
+	t=1797873727;
+	b=QCz0x6li001+5TxBzXd4yxYHwTUryqsuGtDsaShJDqPEenX3+VmTzSlNWwH3qYDsPqmR
+	 Jp+YdOnVRh6wDF+x8vOzcSuXA6yeQlyq5qmp7GoxCoHYz3yo/6wOc5iIX6h6t7hQkbOZE
+	 HbNmjCPBFb5q6brgStWoEdbXMy9S8yVF6PwkYn9hOC86xdt0nvYyYLhZI+7M13Uq6i3LC
+	 /hB5VtV9nquG+VrAgyb9JX3rNTvU6qE/LsyuiVjxdBvGGb1+cpPlf/fqWrbHwaFIXd+aK
+	 OYsY+cjnsW2cbux2dHrx/loM+LIgWONcdQYKCZvAwxuxKAlTIvabEzLbIHvBfAvw6OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873727;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=qOWNp0S64Vl3GWiCKV6NzOVIijwPaNP0xnVltYOlH3A=;
-	b=2IJNMtLteyeBPtwd6ld5uEaE4ksknGCLNwQH9JspzWnf3lDSyNIUKKGfjTL1sjrF0+Ly
-	 ja9hGFR8VQDizVe+F51a7VUVd39EoAM/+m1nL4CB5zsn0RoqVsoo8KZh0qNhhideOBX1+
-	 yFW+ctk1H9OvhVPiPUFSxAcPu3ZI8U318FSG+f+zRfIhkbFOdPdkv5+NG+r68Q98BvS6y
-	 dX5KjiOvc4nUnGoJ9BnZE/5ei2adTzsyBA15ZEauyjmlP36fIHKecs/oOfElMwYzrMw4U
-	 3rrlMIs7ZSqy13I1IEgp9MRxaTrS776GnGwApm8++yd19ua17uQklpoU1/ttyfnG12A==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=VSuw+Gsgs8EzVzRm7Sb44C0TlALQ25B4Xz/ss08+Sjs=;
+	b=mtlLeMUJozDDRe4Ft/12aUMdV9duxOE/khSDt5CGGn7lvM/Rix4K+dYSKq7zqahwRi0/
+	 7HGhEQHivXwglAyy28ZLhb5ijPr55SH493XqV/pmGnc73NM7eKGqHBmNIdDQveIJgQZvP
+	 5GoouE0Ll6ZWcEvjX+0EeIF/wu1STbayjJVexbDAxOeUGnTS5krphq/ikxDmkMnAAXQbG
+	 Urm8XmZC1pkqaUrRoaILBPjRV2bI2S0zQd7kIARTKffz4sRcA8H92+PkzrdWoRrbwTtdc
+	 FJFpF1GePRk5Kx/MH9LMvgkw0UseXcz9KV4rQU2W521NKbyot2vNUfcXqN7417JFuFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXDY01c9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMNO4rjJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC23606F651;
-	Mon, 21 Dec 2026 17:22:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C41607FD43;
+	Mon, 21 Dec 2026 17:22:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXDY01c9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F56C1F000DC;
-	Mon, 21 Dec 2026 17:22:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMNO4rjJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DB0F1F000DC;
+	Mon, 21 Dec 2026 17:22:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873726;
-	bh=qOWNp0S64Vl3GWiCKV6NzOVIijwPaNP0xnVltYOlH3A=;
+	s=k20260515; t=1797873727;
+	bh=VSuw+Gsgs8EzVzRm7Sb44C0TlALQ25B4Xz/ss08+Sjs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FXDY01c9S70Jxc3muihhwn11/xzgqXCrudvr4jHqzZ0wVD+lC8Xlca51noOYQV+Ky
-	 mdzjZsGR4QgdLqWQtaJkTEjnzkLPxSM025fO0dtktvFSQRsdqGrRytLmLCIiX95qO7
-	 UkmMpT0WxT+O+GAN3Oy+vn0E9n/VhdWyig/i8HHsr4Hx9t+YUXm9FLRWgYspoKuB0n
-	 G+HUgDmJLxVLk2XEUuHS9izECsVavpyoNkcoEsIkqYqTMtKcbqkSbUlVW+WcSpdFmS
-	 8tAlSlypNH/dVa+TSjGYN5eVfQJapEV3Y26mpuH/N0RURMJSvKAnhv04u5zhxS4Fiu
-	 8/xzWIoza7/nQ==
+	b=AMNO4rjJ1uxfqAmugmqQfNo46ZfwJrEmcJuTcaBCAocWM7qYAZDbOt28iSpBRU28e
+	 Swy7GTcnhADERrwGdlZohURbym+/00qptIn1QeoU7pR9Wp3163liC+z2/rj+aWtVZw
+	 JqbHzRVNra6cf4LAv8MddGMPRvMbZPE5djGnOXtm6Ykx6KAydYUZprDiQTdu+YXdOF
+	 qPxCGADTnlwRy7slNeaKKPTt60+UBkdY2A0JJLbtrU27eqx3K11xl9TmyjWaRo6nOU
+	 lR6qX7nEjKKzK53JWhkmwDAmcrkJWYC1mMrXtIxtKnpia8x4uh9YFxEjR8rlgaCEmZ
+	 htwP66nuJp3nw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vidhu Sarwal <vidhu.linux@gmail.com>,
-	syzbot+57f9327d593d301ce2a2@syzkaller.appspotmail.com,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ntfs3@lists.linux.dev,
+	linux-spi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] fs/ntfs3: prevent positive E_NTFS_NONRESIDENT from reaching writeback error handling
-Date: Mon, 21 Dec 2026 11:53:23 -0500
-Message-ID: <20261221171316.1184659-288-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] spi: cadence-qspi: Prevent SPI NAND continuous reads
+Date: Mon, 21 Dec 2026 11:53:24 -0500
+Message-ID: <20261221171316.1184659-289-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,249 +66,275 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vidhu Sarwal <vidhu.linux@gmail.com>
+From: Miquel Raynal <miquel.raynal@bootlin.com>
 
-[ Upstream commit 2727ac2ba87af3d5469a17648207fcfd72f6be7f ]
+[ Upstream commit 3716c71d1c7783c6d731092403eb9f44c2a3a995 ]
 
-attr_data_write_resident() returns the internal positive status code
-E_NTFS_NONRESIDENT when the DATA attribute becomes non-resident.
-ntfs_writepages() propagates this value into generic writeback error
-handling, which expects a standard negative errno and triggers
-WARN_ON_ONCE(err > 0).
+TI AM62Ax errata i2351, entitled "OSPI: Direct Access Controller (DAC)
+does not support Continuous Read mode with NAND Flash", explains that
+the CS can be deasserted almost at any time during a transfer (basically
+there is an interconnect arbitration every 1023 byte). This is an
+expected internal behaviour of the controller, but this leads to
+spurious CS deasserts. These are totally forbidden during SPI NAND
+continuous read transfers, because they indicate an end of transfer and
+the continuous read is then stopped on the flash side.
 
-Translate positive E_NTFS_* status codes to -EIO before recording
-the writeback error. This prevents positive internal status codes from
-reaching generic writeback code while preserving the existing behaviour
-of treating this path as a writeback error.
+I initially tried to query the flash type and geometry to decide whether
+to apply a spi message size limit (there is a spi helper for that) but
+we cannot reliably get up to the MTD structure to discriminate if it is
+a NOR or a NAND we are playing with (it is not relevant to limit SPI NOR
+transfers, they are not affected). If we actually take this path, what
+limitation shall we enforce? The errata mentions 1023B, this is super
+low, less than a typical page size (about 2k or 4k, for most of them),
+so this is not usable. On my side, I only observed this problem on a
+2-page read in octal DTR mode with more than 12 dummy cycles. The
+writesize summed with the oobsize could be a relevant boundary, but it
+is still quite arbitrary. Hence, I opted for implementing a controller
+capability flag, which then is used to decide whether the SPI NAND
+continuous read feature can be enabled.
 
-Reported-by: syzbot+57f9327d593d301ce2a2@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=57f9327d593d301ce2a2
-Signed-off-by: Vidhu Sarwal <vidhu.linux@gmail.com>
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://patch.msgid.link/20261001-winbond-v7-0-rc1-cadence-cont-read-v2-1-703e040b2d07@bootlin.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The answer is YES for this tree (v7.3.6). It is a two-line fix for a
-WARNING that syzbot can reproduce with a plain `write()` on ntfs3, the
-bug is in this tree, and the patch applies cleanly.
+## Backport analysis: spi: cadence-qspi: Prevent SPI NAND continuous
+reads (upstream 3716c71d1c778, merged for v7.4)
 
-**Upstream commit:** 2727ac2ba87af ("fs/ntfs3: prevent positive
-E_NTFS_NONRESIDENT from reaching writeback error handling"), first in
-v7.4-rc1.
+**Local tree:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6)
 
-## Phase 1: Commit message
+### Phase 1: Commit message forensics
+- **1.1** Subsystem `spi: cadence-qspi`. Verb "Prevent". It works around
+  a hardware erratum: SPI NAND continuous reads must not run on TI AM6x
+  OSPI.
+  Record: [spi/cadence-qspi] [prevent] [disable SPI NAND continuous read
+  on TI am654-ospi because of erratum i2351]
+- **1.2 Tags:**
+  - Signed-off-by Miquel Raynal (the MTD/NAND maintainer; he applies to
+    nand/next and created the `mtd/spi-mem-cont-read-for-7.2` tag).
+  - Signed-off-by Mark Brown (SPI maintainer).
+  - Link to the v2 posting.
+  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+- **1.3 Bug:**
+  - TI erratum i2351 says the OSPI DAC "does not support Continuous Read
+    mode with NAND Flash".
+  - The controller can drop CS during interconnect arbitration, roughly
+    every 1023 bytes.
+  - A CS deassert ends a SPI NAND continuous read, so the host then
+    reads garbage.
+  - The author reproduced it with a W35N chip on this controller in
+    8D-8D-8D mode with extended dummy cycles: the first 6144 of 8192
+    bytes were correct and the rest read as 0xFF.
+  - Failure mode: silently wrong read data.
+- **1.4** This is not a hidden fix. It is an explicit hardware-erratum
+  workaround.
 
-- **1.1** Record: subsystem `fs/ntfs3`. The verb is "prevent", so it is
-  a bug fix: stop an internal positive status code from reaching the
-  generic writeback error handling.
-- **1.2** Record: Reported-by syzbot+57f9327d593d301ce2a2, Closes: link
-  to the syzkaller report. Author Vidhu Sarwal, committed by Konstantin
-  Komarov (ntfs3 maintainer). No Fixes:, Cc: stable, Tested-by or
-  Reviewed-by.
-- **1.3** Record: `attr_data_write_resident()` returns
-  `E_NTFS_NONRESIDENT` (556, positive) when the DATA attribute has
-  become non-resident. `ntfs_writepages()` passes it to
-  `mapping_set_error()` and `writeback_iter()`, which only expect 0 or a
-  negative errno. The visible symptom is a kernel WARNING. No kernel
-  versions are named.
-- **1.4** Record: not disguised; it says plainly that it fixes a WARN on
-  a bad error value.
+### Phase 2: Diff analysis
+- **2.1** One file, `drivers/spi/spi-cadence-quadspi.c`, +8/-0.
+  - Adds a new const `cqspi_am654_mem_caps`.
+  - Adds a compatible check in `cqspi_probe()`.
+  - Scope: single-file, surgical.
+- **2.2** Before: every Cadence instance got `{dtr, per_op_freq}`.
+  After: `ti,am654-ospi` instances get the same two plus
+  `no_cs_assertion = true`. Probe path only.
+- **2.3** Category (h), a hardware workaround or quirk.
+  - The flag has exactly one consumer in this tree:
+    `spinand_cont_read_init()` at `drivers/mtd/nand/spi/core.c:998`.
+  - With the flag set, that function no longer sets
+    `cont_read_possible`.
+  - SPI NAND then falls back to ordinary page-by-page reads.
+- **2.4** The fix is obviously correct: `dtr` and `per_op_freq` are
+  copied unchanged, so only the new flag differs. Regression risk is
+  very low.
+  - SPI NOR is unaffected because only the spinand core reads the flag.
+  - The only cost is losing the continuous-read speed-up on TI SoCs.
 
-## Phase 2: Diff
+### Phase 3: Git history
+- **3.1** What exposes the bug is the continuous-read support, not the
+  line being changed:
+  - Core continuous read: 631cfdd0520d1, nand/for-6.12.
+  - Macronix: 11813857864f4, 6.12.
+  - Winbond W35NxxJW: 5e85bff62bccf, 7.2.
+  - Winbond W25NxxJW: e1ff8802ac57a, 7.2.
+  - The capability itself is 38fbe4b3f66e5 (`mtd/spi-mem-cont-read-
+    for-7.2`) and its spinand consumer is 9e3997d3ab661 (nand/for-7.2).
+    Both are in this tree.
+- **3.2** No Fixes: tag. Functionally, this completes 38fbe4b3f66e5 and
+  9e3997d3ab661, which are present here.
+- **3.3** This was v1 patch 4/4 of the March 2026 series. Patches 1–3
+  landed in 7.2. Patch 4 fell through the cracks:
+  - Mark said "they don't apply to even v7.3-rc1".
+  - It was resent as v2 on 2026-10-01 and applied for v7.4.
+  - Without it, 7.2 and 7.3 ship the flag with no controller setting it
+    (`grep` finds no setter in `drivers/spi`).
+- **3.4** The author is the NAND maintainer and wrote the whole series.
+- **3.5** All prerequisites (struct field,
+  `spi_mem_controller_is_capable()` check in spinand) are present. `git
+  apply --check` succeeds cleanly on v7.3.6.
 
-- **2.1** Record: one file, `fs/ntfs3/inode.c`, +9/-0 (two lines of
-  code, the rest is a comment), all inside `ntfs_writepages()`. Single-
-  file surgical change.
-- **2.2** Record: the only change is in the resident-writeback error
-  branch.
-  - Before: `err2 = 556` went to `mapping_set_error()` and into `err`.
-    From there it reached `writeback_iter()` and was returned to the
-    caller.
-  - After: any positive value becomes `-EIO` first.
-- **2.3** Record: logic bug (wrong sign of error code). The failure
-  chain:
-  - `mapping_set_error(556)` calls `errseq_set()`. There, `WARN(err == 0
-    || (unsigned)-err > MAX_ERRNO)` fires on every occurrence (it is a
-    plain WARN, not WARN_ONCE).
-  - The next `writeback_iter()` call fires `WARN_ON_ONCE(*error > 0)`.
-  - The positive value is returned through `do_writepages()`.
-    `filemap_write_and_wait_range()` returns a non-zero `err` unchanged,
-    and `ntfs_file_fsync()` passes that back. So the positive value can
-    reach userspace from fsync / O_SYNC writes. That last step is my own
-    reading of the code; I did not observe it.
-- **2.4** Record: obviously correct. All 556 did was trigger WARNs and
-  record nothing in errseq, so treating it as `-EIO` is the safe choice.
-  Regression risk is minimal: only this error path changes, and it
-  already counted as a failure. One limitation: this does not fix the
-  underlying race (the folio loses its dirty bit without being written).
-  That data loss happens with or without the patch.
+### Phase 4: Mailing list
+- **4.1**
+  - `b4 dig -a` found v1 (2026-03-26, 4-patch series) and v2
+    (2026-10-01, this patch alone).
+  - The code in v1 4/4 matches v2.
+  - Mark Brown applied v2 on 2026-10-13. No NAKs.
+  - On 2026-09-28 Miquel warned: "Without these, people using this
+    controller with continuous read capable devices may observe spurious
+    issues hard to debug".
+- **4.2** Santhosh Kumar K of TI pinged on 2026-06-10 asking why it had
+  not been picked up, so the SoC vendor wants it. Michael Walle reviewed
+  patch 1 of v1.
+- **4.3** The bug comes from the TI erratum (sprz544c) plus the author's
+  own reproduction. There is no external user report.
+- **4.4** Patches 1–3 are already in this tree. This is the last piece.
+- **4.5** A lei search found no stable-list discussion of this patch.
 
-## Phase 3: Git history
+### Phase 5: Semantic analysis
+- **5.1** Touches `cqspi_probe()` and a new const struct.
+- **5.2** Effect path: `cqspi_probe` → `host->mem_caps` → spinand probe
+  → `spinand_cont_read_init()` → `spinand_use_cont_read()` on every
+  multi-page MTD read (UBI/UBIFS, `mtd_read`).
+- **5.3** No new callees beyond `of_device_is_compatible()`, which the
+  same function already uses for jh7110 and rzn1.
+- **5.4** Ordinary filesystem or MTD reads of more than one page trigger
+  it on affected boards. No special privilege is needed beyond normal
+  file access.
+- **5.5** The `ti,am654-ospi` compatible appears in AM62, AM62A,
+  AM62P/J722S, AM64, AM65, J7200, J721E, J721S2 and J784S4 DTSI files.
+  - `k3-am62a7-sk.dts` puts a `spi-nand` octal flash on OSPI.
+  - The 7.3 W35N01JW entry has `cont_read_cache_octal_variants` starting
+    with the 8D-8D-8D/24-dummy variant, which is the configuration the
+    author saw corrupt.
 
-- **3.1** Record: blame puts the current loop in 65bd5da999eff
-  ("fs/ntfs3: fold resident writeback into writepages loop"), first in
-  v7.2-rc1. The `ntfs_resident_writepage()` it replaced also called
-  `mapping_set_error(mapping, ret)` with the same positive value, so the
-  bug is older than that commit.
-- **3.2** Record: no Fixes: tag. The effective origin, 65bd5da999eff, is
-  an ancestor of HEAD.
-- **3.3** Record: the fix stands alone and is not part of a series. The
-  v7.3..HEAD ntfs3 history in this tree has no related fix.
-- **3.4** Record: the author is a mentee-program contributor; the
-  subsystem maintainer applied the patch.
-- **3.5** Record: no prerequisites. Applied with `git apply --check` to
-  v7.3.6, it applies cleanly.
+### Phase 6: Local tree
+- **6.1** The buggy combination exists here: Winbond continuous read
+  (7.2), the capability (7.2) and the TI DTs. Macronix exposure exists
+  since 6.12.
+- **6.2** Applies cleanly (`git apply --check` passed). No conflicting
+  churn.
+- **6.3** No other fix for this is present. No driver sets
+  `no_cs_assertion` in v7.3.6.
 
-## Phase 4: Mailing list
+### Phase 7: Subsystem
+- **7.1** SPI controller and SPI NAND storage. Peripheral to important:
+  it affects TI K3 embedded platforms, which are widely used in
+  industrial products.
+- **7.2** The driver is actively maintained. It received many fixes in
+  7.2 and 7.3.
 
-- **4.1** Record: `b4 dig` found one revision, "[RFC PATCH]" at
-  20260713084140.249515-1-vidhu.linux@gmail.com.
-  - Jori Koolstra asked whether `-EFSCORRUPTED` would fit better.
-  - The author replied that the cause is a race between `is_resident()`
-    and `attr_make_nonresident()`, not corruption, so `-EIO` is right.
-  - Konstantin Komarov replied "Your patch was applied". There were no
-    NAKs.
-- **4.2** Record: the ntfs3 maintainer, the ntfs3 list, linux-fsdevel
-  and LKML were all on Cc.
-- **4.3** Record: the syzbot report is "WARNING in errseq_set (2)",
-  prio:high, with C and syz reproducers.
-  - 68 crashes, all on upstream; the last was 2026/09/25.
-  - The trace is `errseq_set` (err = 556), `ntfs_writepages`,
-    `do_writepages`, `write_inode_now`, `ntfs_file_fsync`,
-    `generic_write_sync`, `vfs_write`, `ksys_write`.
-  - A predecessor bug, "WARNING in errseq_set", had 33 crashes and was
-    auto-obsoleted in 2024.
-- **4.4** Record: single patch, no series.
-- **4.5** Record: a lore search for `E_NTFS_NONRESIDENT` since 2026-07
-  found only the RFC thread, with nothing on the stable list.
+### Phase 8: Impact and risk
+- **8.1** Affected: TI K3 SoC users (`ti,am654-ospi`) with a continuous-
+  read-capable SPI NAND (Winbond W35N/W25N, Macronix, GigaDevice).
+- **8.2** Trigger: multi-page reads, a normal operation. It is timing-
+  and arbitration-dependent, and was reproduced reliably in octal DTR
+  with extended dummy cycles.
+- **8.3** Failure: reads return 0xFF instead of the stored data. That is
+  data corruption on read, which can break UBI/UBIFS and boot or rootfs
+  on NAND. Severity HIGH.
+- **8.4** Benefit is high for affected users. Risk is very low: an
+  8-line probe-time flag that falls back to the pre-7.2 read path.
 
-## Phase 5: Code semantics
+### Phase 9: Synthesis
+**For backporting:**
+- It is the missing final patch of a 7.2 series whose infrastructure is
+  already in 7.3.6 but has no effect without it.
+- Continuous reads on TI OSPI were newly exposed for Winbond in 7.2.
+- It works around a documented vendor erratum, and the SoC vendor asked
+  for it.
+- It is tiny, applies cleanly, and the fallback is the conservative read
+  path.
 
-- **5.1** Record: only `ntfs_writepages()` changes.
-- **5.2** Record: its caller is the `->writepages` hook: background
-  writeback, `write_inode_now`, fsync and O_SYNC writes.
-- **5.3** Record: the relevant callees are `attr_data_write_resident()`,
-  `mapping_set_error()` and `writeback_iter()`.
-- **5.4** Record: the race is reachable from userspace.
-  - `is_resident()` reads `NI_FLAG_RESIDENT` without `ni_lock`.
-  - `attr_make_nonresident()` clears that flag under the lock when a
-    file grows past the MFT record.
-  - So writeback that starts on a resident file and loses the race hits
-    the error path. syzbot reaches it through `write(2)`.
-- **5.5** Record: `E_NTFS_NONRESIDENT` is returned in exactly one place
-  (`attrib.c:1438`), and this is its only caller.
+**Against:** no external user bug report, and the trigger is
+configuration-dependent. It also gives up a performance feature on TI
+SoCs, but that only reverts to the behaviour that applied before
+continuous-read support for these chips.
 
-## Phase 6: This tree
+**Unresolved:**
+- I did not confirm which NAND part ships on AM62A7-SK.
+- I did not reproduce the failure myself.
 
-- **6.1** Record: the tree is v7.3.6 and contains the exact buggy code.
-  The syzbot trace line `inode.c:1231` matches this tree's layout. The
-  fix is not in the tree.
-- **6.2** Record: applies cleanly.
-- **6.3** Record: no other fix for this bug is present.
+**Stable rules:**
+1. Obviously correct and tested: PASS (the author tested on a W35N with
+   this controller).
+2. Fixes a real bug: PASS (erratum plus reproduction).
+3. Important issue: PASS (silent read corruption).
+4. Small and contained: PASS (+8 lines).
+5. No new features or APIs: PASS (sets an existing capability).
+6. Applies to the local tree: PASS (clean).
 
-## Phase 7: Subsystem
+**Exception category:** hardware quirk or erratum workaround.
 
-- **7.1** Record: fs/ntfs3, a filesystem driver: IMPORTANT, widely used
-  for Windows interoperability.
-- **7.2** Record: very active; many fixes since v7.3.
+### Verification
+- [Phase 1] Read the full commit message of 3716c71d1c778. Tags: two
+  SoBs and a Link only.
+- [Phase 2] Diff: +8 lines, one new const caps struct and a compatible
+  check. `dtr`/`per_op_freq` unchanged.
+- [Phase 3] `git describe --contains`:
+  - 38fbe4b3f66e5 → `mtd/spi-mem-cont-read-for-7.2`.
+  - 9e3997d3ab661 → nand/for-7.2.
+  - 5e85bff62bccf and e1ff8802ac57a → nand/for-7.2.
+  - 631cfdd0520d1 and 11813857864f4 → nand/for-6.12.
+- [Phase 3] `grep no_cs_assertion`: defined at `include/linux/spi/spi-
+  mem.h:402`, consumed only at `drivers/mtd/nand/spi/core.c:998`. No
+  setter in `drivers/spi` in v7.3.6.
+- [Phase 3] Checked upstream (origin/master, v7.4-rc5): no later commit
+  references 3716c71d1c778 as fixed.
+- [Phase 4] `b4 dig -a` found v1 4/4 (2026-03-26) and v2 (2026-10-01).
+  Read both threads: Mark's "don't apply to v7.3-rc1", Miquel's warning
+  about hard-to-debug issues, TI's ping, Mark's apply notice. No
+  objections.
+- [Phase 4] lei search turned up no stable-list discussion.
+- [Phase 5] `git grep ti,am654-ospi`: nine K3 DTSI files.
+  `k3-am62a7-sk.dts` has an octal `spi-nand` on OSPI.
+- [Phase 5] `winbond.c`: W35N01JW has `cont_read_cache_octal_variants`
+  with 8D-8D-8D/24 dummy first.
+- [Phase 6] `git apply --check` of the upstream patch on v7.3.6: clean.
+- UNVERIFIED: the exact NAND part on AM62A7-SK; whether other Cadence
+  integrations (non-TI) are affected (the patch deliberately limits the
+  flag to TI).
 
-## Phase 8: Impact and risk
-
-- **8.1** Record: affects ntfs3 users.
-- **8.2** Record: triggered by writeback racing a resident-to-non-
-  resident conversion, for example O_SYNC writes or fsync while the file
-  grows. An unprivileged user with write access to a mounted ntfs3 file
-  can trigger it. There is a C reproducer.
-- **8.3** Record: a WARNING splat, which is a panic on `panic_on_warn`
-  systems; the writeback error is not recorded properly; and a positive
-  return can leak to callers. Severity: MEDIUM-HIGH.
-- **8.4** Record: benefit is medium (a reproducible WARN reachable by
-  syscall). Risk is very low (two lines on an error path). The trade-off
-  clearly favours backporting.
-
-## Phase 9: Synthesis
-
-- **9.1** For backporting: syzbot report with a C reproducer and 68
-  crashes, the maintainer applied it, the buggy code is in this tree,
-  the fix is two lines, it applies cleanly and has no follow-up fixes.
-  Against: it suppresses the symptom, not the underlying race, but the
-  patch does not make that race worse.
-- **9.2** Stable rules checklist:
-  1. Obviously correct and tested: PASS (trivial errno translation; the
-     syzbot instances running it show the bug as patched).
-  2. Fixes a real bug: PASS (syzbot, 68 crashes).
-  3. Important issue: PASS (a WARN reachable by syscall, a panic under
-     `panic_on_warn`, and a bad error value reaching callers).
-  4. Small and contained: PASS (+9 lines, one function).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (`git apply --check` succeeds on
-     v7.3.6).
-- **9.3** Record: no exception category applies; it qualifies on its own
-  as a fix.
-- **9.4** Decision: YES.
-
-## Verification
-
-- [Phase 1] Read the upstream commit 2727ac2ba87af with `git show`: tags
-  as listed in 1.2; contained in v7.4-rc1.
-- [Phase 2] Read `attr_data_write_resident()` (`attrib.c:1424`; returns
-  `E_NTFS_NONRESIDENT` = 556), `errseq_set()` (`lib/errseq.c`, WARN on a
-  positive err), `writeback_iter()` (`mm/page-writeback.c:2498`,
-  WARN_ON_ONCE on `*error > 0`) and `filemap_write_and_wait_range()` (a
-  positive err propagates).
-- [Phase 3] `git blame`: the loop comes from 65bd5da999eff (v7.2-rc1).
-  `git show 65bd5da999eff`: the replaced helper also passed 556 to
-  `mapping_set_error`. `merge-base --is-ancestor`: 65bd5da999eff is in
-  HEAD and 2727ac2ba87af is not.
-- [Phase 3] `git log --grep=2727ac2ba87a` on origin/master and linux-
-  next/master over fs/ntfs3: no follow-up fixes.
-- [Phase 4] `b4 dig -a`: one RFC revision. `b4 dig -w`: maintainer and
-  lists on Cc. `b4 dig -m`: read the four-message thread (Jori's errno
-  question, the author's race explanation, Konstantin's "applied").
-- [Phase 4] syzkaller page fetched: title, crash count, C repro, trace
-  through `ntfs_writepages`, `ntfs_file_fsync` and `ksys_write`, fix
-  commit 2727ac2ba87a.
-- [Phase 4] `lei q` on lore: only the RFC thread, nothing on stable.
-- [Phase 5] `is_resident()` reads the flag without a lock.
-  `attr_make_nonresident()` clears `NI_FLAG_RESIDENT` (`attrib.c:358`).
-  `E_NTFS_NONRESIDENT` has one producer and one consumer.
-- [Phase 6] `git describe` / Makefile: v7.3.6. `git apply --check` of
-  the upstream diff: applies cleanly.
-- NOT VERIFIED: I did not build the patched `fs/ntfs3/inode.o` or run
-  the syzbot reproducer on this tree.
-- NOT VERIFIED: that the positive value actually reaches userspace as an
-  fsync return. This comes from reading the code only and does not drive
-  the decision.
+The patch is a small, low-risk erratum workaround. It completes a fix
+series already in this tree, and it prevents silent read corruption on
+TI K3 boards with continuous-read-capable SPI NAND, a combination this
+tree already enables.
 
 **YES**
 
- fs/ntfs3/inode.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/spi/spi-cadence-quadspi.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index 70dc0a63c870c..6a1db7d57cc8b 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -1232,6 +1232,15 @@ static int ntfs_writepages(struct address_space *mapping,
+diff --git a/drivers/spi/spi-cadence-quadspi.c b/drivers/spi/spi-cadence-quadspi.c
+index c31e225f240a8..d272b43d298f6 100644
+--- a/drivers/spi/spi-cadence-quadspi.c
++++ b/drivers/spi/spi-cadence-quadspi.c
+@@ -1741,6 +1741,12 @@ static const struct spi_controller_mem_caps cqspi_mem_caps = {
+ 	.per_op_freq = true,
+ };
  
- 			folio_unlock(folio);
- 			if (err2) {
-+				/*
-+				 * attr_data_write_resident() can return the
-+				 * positive internal code E_NTFS_NONRESIDENT;
-+				 * both mapping_set_error() and writeback_iter()
-+				 * need a negative errno and warn on a positive
-+				 * value.
-+				 */
-+				if (err2 > 0)
-+					err2 = -EIO;
- 				mapping_set_error(mapping, err2);
- 				if (!err)
- 					err = err2;
++static const struct spi_controller_mem_caps cqspi_am654_mem_caps = {
++	.dtr = true,
++	.per_op_freq = true,
++	.no_cs_assertion = true,
++};
++
+ static int cqspi_setup_flash(struct cqspi_st *cqspi)
+ {
+ 	struct platform_device *pdev = cqspi->pdev;
+@@ -1798,6 +1804,8 @@ static int cqspi_probe(struct platform_device *pdev)
+ 	host->mode_bits = SPI_RX_QUAD | SPI_RX_DUAL;
+ 	host->mem_ops = &cqspi_mem_ops;
+ 	host->mem_caps = &cqspi_mem_caps;
++	if (of_device_is_compatible(pdev->dev.of_node, "ti,am654-ospi"))
++		host->mem_caps = &cqspi_am654_mem_caps;
+ 
+ 	cqspi = spi_controller_get_devdata(host);
+ 	if (of_device_is_compatible(pdev->dev.of_node, "starfive,jh7110-qspi"))
 -- 
 2.53.0
 
