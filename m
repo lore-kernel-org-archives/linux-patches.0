@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873382;
-	b=QIecm1d9rxcAAZ07F1/sw1ZALscWEdAPHUVD1/McjIEbyF/dZH+GafXJc02mmfplBfhu
-	 UIMv6OunQFPmP98rj5Guia76T+WLDwZxZ778mupcbRUPDIsMDsGPzKQDEgyvvY7vaRmQR
-	 CRtRSx3IpYrH/PoNjOXZWMUY8s1UOfWakrh5CIWC0ZLTZ59sz+WP/T1pyiCmTyoCHdafK
-	 BLzj1oPlWvvQRiVHQ/RbebjDY/rRKevRTTHX24eopg3MbGscl31LM9xMCVs8lQJZ2qjmT
-	 kCiQ1HFYbMbsjXMMBrk3UxFW86Ccih/YJ5n0sIvS+x7UgDiATSHnZP88M65JJpD/1Lw==
+	t=1797873384;
+	b=suMuw6SKQslUvBFuvdBcGNpk6c7SMMjeV+NsHbQ9plfJiHsAY9zwZugXOoeWwDDpHPN4
+	 o5ccMthBrDFag3DHhOdNoDhS0dtdUmDHa29R9yIwiWqE3v9iDrB6+57OlenoD89nDI7/k
+	 yG80jBuBttkSkBXaBcSotKbi+1m/TzhBJPM3zTGjPuOaLvdeZkGs5oep+THB5Ge/PpAGV
+	 qbWx6KorLYU9BqZF3dLmu/GsSdmi7d1/M2R/flCmiDDH/fkYJVf8A/ukGWszW0gclDtNC
+	 8dVmPHEwYSJpIIGcmfOz4lPkRzhQttSruNbLmUSbmeTCIiAh9YZH9ZrzMQvc2ZXfNFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873384;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=b1Sn7N3JSsAUps8zsevA8YeZXifpAARP44GgBiezq0Y=;
-	b=HkOveV0vEdj76QIYDV6hHhxqvZmomplSLKZS+ArdAlNwuTNsFAulZfasBL04C37L+zz0
-	 8YLxqLTh8KRa3lCh6lIOHgFFG6jl4uSGUE6RuOcwpRAL7/qFFbRvMDca7BhCvvMeTRDea
-	 zsl/1ii1JDsHeND79D1nU9yfmc54H05wgB1vnZ30kAm3kDgvki2azjRRkhCSiKVsSp+hy
-	 cFApmjGYVR81+5WjqqG5mVYuz+qbdh+/FLYLggjKcyzwcNj80ovq0S3hhQOyVGS8kZPjv
-	 i3msg/IJvI+JLrGsJxnLWO5fRPHTJsAKLTt6YJUQvaq3M8jVJWVXHCnJ1BFy/xGF+ww==
+	bh=LbGCViy8RDLoLOAsXdQxTIMqJhud+U70pvDGHg1eYNM=;
+	b=DETPgbAXrKh//7w683V8QAMD1DkKCUGw9qwxGBqgpVPyoMDnutDMgRH1Fm+ZaK1l+XPm
+	 7gGsDJ3YNSxy4WgllF8OQEPL34B9goHiZejMMjvtwsy8L8FyiAWUxCgenCn/dLSW5VMoF
+	 /cwImqMSd98rYtnsmJP7NaYo1QaBrNLKTZ3Om3Ok0H5EdVvXRAtqGFgVLHxHru+nA2JJs
+	 39edRtwlcJj+lOVbmevF3z4Q6G1ijj5FxfKGHbS/Qe03CNVSngxKd3rB18TG4BgA/6FIL
+	 SRgxJ4LuOXJY+Xf+i/QzLhN0t2VKA9aACzE7mN947hKSfVh41n1C1GiBLq+W0+W1Emg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1WV+uwN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3sSlXKx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FA0606BA5A;
-	Mon, 21 Dec 2026 17:16:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F296606DA57;
+	Mon, 21 Dec 2026 17:16:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1WV+uwN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2794B1F000D9;
-	Mon, 21 Dec 2026 17:16:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3sSlXKx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4AB1F00ACA;
+	Mon, 21 Dec 2026 17:16:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873382;
-	bh=b1Sn7N3JSsAUps8zsevA8YeZXifpAARP44GgBiezq0Y=;
+	s=k20260515; t=1797873384;
+	bh=LbGCViy8RDLoLOAsXdQxTIMqJhud+U70pvDGHg1eYNM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o1WV+uwNbZZGw/EUg42dx8P2qh6C1ZwbOBFQxLWdMSbYib1dHoSLPGCcMlXYUDL+T
-	 E/fdxiBfB+Y920ZQ36V4CYtBAtz0Z00UVJCuQoxGHz1Y/NCz8B4qwXuXlgpcDPaxoC
-	 Z0cxyWl1xTipT+NzDxSoGD9Do/LNitwG/L/UD+3n6OEN8lfYyRZNND88XgjermcfdU
-	 JbRMHNbXupAoL8qNYQS474Rox6hCM44+3Zk3Gb6bA0sdKEVjOtRrTNVjEeS8k31HzM
-	 6Abe9l8WjYgp5Kq8s/3yzEZio0x0hMCqwztC89KVeDbC9qBuLM3q5kk1CBpxIz+BEs
-	 PHgbzKvxsiSyw==
+	b=j3sSlXKx+M3PQSl+83L17Cn7ZeHA3c20Yn1peYTp+uvL+/hHvyqsypWwakk/mrDTr
+	 UinuTnyPku06M3IR8gHQwn/j/B0xUhnMw4S8WpZvVO3VX92NCJ8/QdxyIvpwQcnENy
+	 Z6Hqo5cQO/44EETe0t5wuiXScC0kT/bRAbWZSewHpADm8ZkdTpDqLupP6XMLpUMWCX
+	 QHJn5jfCYioSIVbQDeRFjV9cs8/IBsFG8BwhSQL9GTfQzxlHZ7m2T1+V78TeTPnHAw
+	 A2Pfl7SAhxL93HXfOdb8b5hy+gVMR1R8ijplEuejMBlPkcsmyYKQNIgosnGsBiFoh+
+	 H8L1vEE7nOfXg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kyle Smith <kyles@hpe.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>,
-	axboe@fb.com,
-	sagi@grimberg.me,
-	linux-nvme@lists.infradead.org,
+	kadlec@netfilter.org,
+	fw@strlen.de,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] nvme: Fix potential gendisk leak in nvme_alloc_ns
-Date: Mon, 21 Dec 2026 11:50:16 -0500
-Message-ID: <20261221171316.1184659-101-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] netfilter: nfnetlink: use GFP_KERNEL_ACCOUNT
+Date: Mon, 21 Dec 2026 11:50:17 -0500
+Message-ID: <20261221171316.1184659-102-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,351 +76,391 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kyle Smith <kyles@hpe.com>
+From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-[ Upstream commit 1e1d36e7610fc2c2c425ea246caf8ea0380d5fd6 ]
+[ Upstream commit ef2344e67c0cfa4add7edba89881e9ccddad31c0 ]
 
-Multiple BUGs were seen after the following sequence:
-1) ctrl A in subsys A allocs ns nvmeAcAn1 and ns_head nvmeAn1 and sets
-   both as live
-2) ctrl B in subsys A allocs ns nvmeAcBn1 under ns_head nvmeAn1, but is
-   interrupted or stalled between nvme_init_ns_head and healthy return
-3) the namespace is removed from subsystem, triggering rescan
-4) nvmeAcAn1 completes nvme_ns_remove
-5) nvmeAcBn1 allocation returns through an error pathway in nvme_alloc_ns
+GFP_KERNEL_ACCOUNT is preferred these days for memcg, replace
+GFP_KERNEL by GFP_KERNEL_ACCOUNT.
 
-In this sequence, when nvmeAcBn1 returns, it is the last path and has the
-responsibility of shutting down the live ns_head, but does not call
-nvme_mpath_shutdown_disk. Failure to call nvme_mpath_shutdown_disk leaves
-the gendisk active in sysfs/devfs while components around it are freed.
-The result is that a new nvme_ns_head with the same namespace number
-cannot be created in sysfs and freed memory can be accessed through
-remaining userspace files. Most observed panics were seen from paths
-utilizing nvme_find_path, such as nuse_show or blkdev_ioctl, though
-occasionally corruption of the dpm list was detected as well.
+Use GFP_KERNEL_ACCOUNT for objects that are created from nfnetlink
+subsystems.
 
-Fix here is to simply keep ns_head cleanup the same as nvme_ns_remove.
-This ensures we don't break delayed removal and that we clean up the
-gendisk when appropriate.
-
-Signed-off-by: Kyle Smith <kyles@hpe.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `1e1d36e7610f` to the checked-out Linux `v7.3.6` tree
-(`1a0388846138`).** When a failed namespace allocation removes the last
-path to a live NVMe multipath disk, this tree drops the namespace-head
-reference without unregistering the disk. The author observed kernel
-panics and failed namespace recreation. The patch uses the same teardown
-helper as normal removal, applies without edits, and passed focused
-local checks. [Allocation error path](/home/sasha/linux-
-cve/drivers/nvme/host/core.c:4363) · [Normal removal](/home/sasha/linux-
-cve/drivers/nvme/host/core.c:4413) · [Author’s
-report](https://lists.openwall.net/linux-kernel/2026/11/05/4075)
+**Backport `ef2344e67c0c` to the checked-out Linux v7.3.6 tree.** A
+process can create persistent Netfilter objects whose slab memory
+escapes its memory cgroup’s accounting. On this tree, the patch adds the
+accounting flag at all six affected allocations, applies without
+adjustment, and compiles with all four affected subsystems enabled. The
+reason to backport is enforcement of an existing resource limit. I found
+no report of a host crash or OOM attributable to these sites.
 
 ### Phase 1 — Commit message
 
-| Step | Record |
-|---|---|
-| 1.1 Subject | Record: `nvme` · `Fix` · Correct last-path gendisk
-cleanup in `nvme_alloc_ns()`. |
-| 1.2 Tags | Record: `Signed-off-by: Kyle Smith <kyles@hpe.com>`,
-`Reviewed-by: Christoph Hellwig <hch@lst.de>`, `Signed-off-by: Keith
-Busch <kbusch@kernel.org>`. These are the complete trailers. |
-| 1.3 Body | Record: One controller had made the shared head live. A
-second controller attached a path but failed to finish allocation.
-Removing the first path left the second controller’s error handler
-responsible for teardown. Smith reported a stale disk, failure to
-recreate the same namespace number, panics in path lookup, and
-occasional device power-management list corruption. The message gives no
-affected version or stack trace. |
-| 1.4 Hidden fix | Record: The fix is explicit. “Leak” understates the
-impact because the surviving disk registration exposes callbacks after
-teardown has begun. |
+- **1.1 Record:** Subsystem `netfilter: nfnetlink`. Action `use`. The
+  stated intent is to charge allocations made on behalf of nfnetlink
+  requests to the active memory cgroup.
+- **1.2 Record:** The sole trailer is `Signed-off-by: Pablo Neira Ayuso
+  <pablo@netfilter.org>`. The commit has no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer.
+- **1.3 Record:** The author describes a preference for
+  `GFP_KERNEL_ACCOUNT` and identifies the allocations to change. The
+  message gives no affected version, observed symptom, reproducer, or
+  test result.
+- **1.4 Record:** The understated wording covers a correctness fix. The
+  local allocator skips the cgroup charge for ordinary unaccounted slab
+  allocations. Several of these objects survive the request that created
+  them, so their memory stays outside the requesting cgroup’s limit.
+  [Allocation guidance](/home/sasha/linux-cve/Documentation/core-
+  api/memory-allocation.rst:53) · [Slab charge
+  decision](/home/sasha/linux-cve/mm/slub.c:2507)
 
 ### Phase 2 — Diff
 
-| Step | Record |
-|---|---|
-| 2.1 Inventory | Record: One file, `drivers/nvme/host/core.c`, one
-function, `nvme_alloc_ns()`, **4 additions and 12 deletions**. |
-| 2.2 Before and after | Record: At `out_unlink_ns`, the old code always
-unlinked an empty head from the subsystem and marked it as the last path
-only if it had a disk. The patch honors the existing queue-if-no-path
-policy before unlinking and records every last path. After the existing
-SRCU grace period, it replaces the extra `nvme_put_ns_head()` with
-`nvme_mpath_remove_disk()`. The namespace still drops its own head
-reference. |
-| 2.3 Mechanism | Record: This is a disk-registration lifetime bug.
-`device_add_disk()` publishes the head disk. A reference drop alone
-skips its matching `del_gendisk()`. The removal helper handles immediate
-or delayed teardown and drops the disk’s head reference when removal
-completes. [Disk registration contract](/home/sasha/linux-
-cve/block/genhd.c:795) |
-| 2.4 Quality | Record: The helper runs after the subsystem mutex is
-released. It handles a missing disk, rechecks the path list under the
-mutex, and uses the live flag to decide whether to unregister the disk.
-This preserves the existing delayed-removal policy and the single
-reference drop for diskless heads. Regression risk is low. [Removal
-helper](/home/sasha/linux-cve/drivers/nvme/host/multipath.c:1383) ·
-[Final teardown](/home/sasha/linux-
-cve/drivers/nvme/host/multipath.c:694) |
+**2.1 Record:** Four files, five functions, six allocations, **9
+insertions and 6 deletions**. All changes are in Netfilter.
+
+**2.2 Record:** Each hunk changes a normal control-plane allocation from
+explicit or default `GFP_KERNEL` to `GFP_KERNEL_ACCOUNT`.
+
+| File | Function | Before → after |
+|---|---|---|
+| [nfnetlink_acct.c](/home/sasha/linux-
+cve/net/netfilter/nfnetlink_acct.c:115) `+1/−1` | `nfnl_acct_new` |
+Charges a newly created named counter, including its optional quota
+storage. The counter is linked into the network namespace’s list. |
+| [nfnetlink_cthelper.c](/home/sasha/linux-
+cve/net/netfilter/nfnetlink_cthelper.c:338) `+2/−1` |
+`nfnl_cthelper_update_policy_all` | Charges the temporary expectation-
+policy array. The handler validates entries before updating the helper
+and frees the array before returning. |
+| [nfnetlink_cttimeout.c](/home/sasha/linux-
+cve/net/netfilter/nfnetlink_cttimeout.c:74) `+5/−3` across both hunks |
+`ctnl_timeout_parse_policy` | Charges the temporary attribute table used
+to parse a timeout policy. The parser frees it before returning. |
+| Same file | `cttimeout_new_timeout` | Charges both the named timeout
+wrapper and its separately allocated protocol policy. Both survive
+successful creation. |
+| [nfnetlink_osf.c](/home/sasha/linux-
+cve/net/netfilter/nfnetlink_osf.c:328) `+1/−1` | `nfnl_osf_add_callback`
+| Charges the fingerprint allocation. The handler frees a duplicate and
+retains a new entry on the fingerprint list. |
+
+- **2.3 Record:** The bug is missing resource accounting.
+  `GFP_KERNEL_ACCOUNT` adds exactly `__GFP_ACCOUNT`. With kernel-memory
+  accounting active, the allocator uses the current object cgroup and
+  charges non-root usage. [Flag definition](/home/sasha/linux-
+  cve/include/linux/gfp_types.h:372) · [Object
+  charge](/home/sasha/linux-cve/mm/memcontrol.c:3617)
+- **2.4 Record:** The fix is surgical. Sizes, zeroing, locking,
+  ownership and cleanup are preserved. A charge can now fail under
+  cgroup pressure, and every changed allocation already handles failure
+  with `-ENOMEM` or the appropriate unwind. A before-and-after
+  preprocessor check confirmed that the accounting bit was the only GFP
+  bit added at each site.
 
 ### Phase 3 — Git history
 
-| Step | Record |
-|---|---|
-| 3.1 Blame and origin | Record: `5396fdac56d8`, first present in
-`v5.14-rc3`, moved live-disk shutdown into normal last-path removal
-while allocation unwind still only put the head. Blame traces the exact
-extra put in this checkout to `ba806c900379`, first present in
-`v6.16-rc5`. That change addressed reference accounting for a head that
-might never become live. |
-| 3.2 Fixes target | Record: The candidate has no `Fixes:` trailer. The
-attribution above comes from blame, historical diffs, and release-tag
-ancestry. |
-| 3.3 Related history | Record: `62188639ec16` introduced delayed head
-removal. `ef248d5de446` added the SRCU grace period in this error path.
-Both are ancestors of the target. The grace period protects readers
-already traversing the path list, but leaves the head disk registered. |
-| 3.4 Author | Record: The path-limited author search found this
-candidate in its upstream history and no earlier NVMe-host commit under
-Kyle Smith’s name in the target history. The local `MAINTAINERS` lists
-reviewer Christoph Hellwig and signatory Keith Busch as NVMe
-maintainers. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:19580)
-|
-| 3.5 Prerequisites | Record: The target has the queue policy, removal
-helper, delayed worker, and cancellation handling. `9e221d8cf90b`
-explains the naming difference between `nvme_mpath_shutdown_disk()` in
-the commit message and `nvme_mpath_remove_disk()` in the diff. No
-prerequisite backport was identified. |
+- **3.1 Record:** Blame and originating diffs distinguish the age of the
+  allocations from the age of the accounting rule. The OS fingerprint
+  allocation originated in `11eeef41d5f6` (v2.6.31), the counter in
+  `9413902796f5` (v3.3), and the named timeout in `50978462300f` (v3.4).
+  The quota-sized counter dates to `683399eddb9f` (v3.16). Memcg adopted
+  opt-in `__GFP_ACCOUNT` in `a9bb7e620efd` (v4.5). The helper and
+  timeout scratch arrays moved from stack to heap in `1446385904ad` and
+  `8039ab43eeac` (both v4.17). The timeout wrapper and policy became
+  separate allocations in `7d6a9cdb8d3a` (v7.2). All these commits are
+  ancestors of local `HEAD`.
+- **3.2 Record:** No `Fixes` target was supplied. The originating diffs
+  above establish the relevant history independently.
+- **3.3 Record:** Recent changes include allocator spelling conversions,
+  a timeout module-unload fix (`fec9b1de0d02`), and a helper
+  expectation-limit fix (`278296b69fae`). The candidate was submitted in
+  a series, but its six flag changes stand alone.
+- **3.4 Record:** Pablo Neira Ayuso is a listed Netfilter maintainer and
+  a regular author in the local subsystem history. He also authored the
+  adjacent x_tables accounting change, `ba100f6f2a02`. [Netfilter
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:18837)
+- **3.5 Record:** No prerequisite backport is needed. The typed
+  allocators accept explicit GFP flags in this checkout, and the four
+  local file blobs exactly match the candidate’s parent.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
-| Step | Record |
-|---|---|
-| 4.1 Original discussion | Record: `b4 dig` matched the submission by
-patch ID. Its revision search found one v1. Hellwig reviewed it and
-Busch confirmed the upstream commit. The three-message thread contains
-no objection, requested change, stable nomination, or post-fix test
-result. [Original submission](https://lore.kernel.org/linux-nvme/DM4PR84
-MB1590C08CB556D28CBA707E74A0772@DM4PR84MB1590.NAMPRD84.PROD.OUTLOOK.COM/
-) · [Full review thread](https://lore.landau.one/lkml/179398160956.36510
-19.17847243207833237031.b4-ty@kernel.org/T/) |
-| 4.2 Recipients | Record: `b4 dig -w` identified LKML, linux-nvme,
-Keith Busch, Jens Axboe, Christoph Hellwig, and Sagi Grimberg. Hellwig
-supplied the review. |
-| 4.3 Bug report | Record: The original email adds an observation absent
-from the commit body. Smith’s setup had a faulty target and a namespace
-Identify command timed out in `nvme_update_ns_info_block()`. One
-reporting setup is documented. The number of affected users is unknown.
-[Original report](https://lists.openwall.net/linux-
-kernel/2026/11/05/4075) |
-| 4.4 Series | Record: The archive search found the submission and its
-two replies. Busch identified it as patch `1/1`. |
-| 4.5 Stable discussion | Record: Searches of the stable-list archive by
-exact subject and by bug terms returned no matches. I found no stable-
-specific technical objection or nomination. |
+- **4.1 Record:** `b4 dig` matched the September 11 net-next submission
+  by patch ID. `b4 dig -a` found that submission only. A broader archive
+  search found the earlier August 21, September 3 and September 7 nf-
+  next revisions. Those three have identical patch IDs. The final
+  submission adapts the timeout-wrapper hunk to the intervening
+  `kzalloc_obj()` conversion. I found no later revision or objection to
+  this patch in the retrieved threads. [First
+  posting](https://lore.kernel.org/netfilter-
+  devel/20260821143827.183963-2-pablo@netfilter.org/) ·
+  [v2](https://lore.kernel.org/netfilter-
+  devel/20260903113413.1122606-2-pablo@netfilter.org/) ·
+  [v3](https://lore.kernel.org/netfilter-
+  devel/20260907185552.1422008-2-pablo@netfilter.org/) · [Final
+  submission](https://lore.kernel.org/netfilter-
+  devel/20260911084437.1838161-4-pablo@netfilter.org/)
+- **4.2 Record:** `b4 dig -w` showed both `netfilter-devel` and
+  `netdev`, Netfilter co-maintainer Florian Westphal, and networking
+  maintainers among the recipients. The retrieved thread contains an
+  automated application notice. It supplies no independent review or
+  test endorsement for this patch.
+- **4.3 Record:** Neither the commit nor the retrieved discussions
+  identify a reporter, affected deployment, or incident count. The user
+  impact follows from the allocation and charging code.
+- **4.4 Record:** The final posting was patch 3/8. The cover letter
+  describes a broader memcg accounting effort across x_tables,
+  nfnetlink, nf_tables, synproxy, sysctl, NAT and conncount. The other
+  patches are unnecessary to charge these six allocations. [Series cover
+  letter](https://lore.kernel.org/netfilter-
+  devel/20260911084437.1838161-1-pablo@netfilter.org/)
+- **4.5 Record:** Stable-archive searches by subject and commit ID found
+  no nomination, objection, or reason to withhold the patch. An
+  independent query for the v7.3.6 release returned results from the
+  same archive.
 
 ### Phase 5 — Code semantics
 
-| Step | Record |
-|---|---|
-| 5.1 Changed functions | Record: Only `nvme_alloc_ns()` changes. |
-| 5.2 Callers | Record: Its sole direct caller is `nvme_scan_ns()`,
-reached through sequential scanning or asynchronous namespace-list
-scanning. `nvme_scan_work()` takes a per-controller scan mutex, so scans
-on different controllers can overlap. [Scan caller](/home/sasha/linux-
-cve/drivers/nvme/host/core.c:4513) |
-| 5.3 Callees | Record: `nvme_init_ns_head()` links the path before
-namespace update and disk registration finish. An update error, a frozen
-controller, or failed path-disk registration can unwind through the
-changed block. On the fixed path, the removal helper rechecks whether
-the head is empty and either removes it, schedules delayed removal, or
-leaves it for a returning path. |
-| 5.4 Reachability | Record: A controller namespace-change notification
-queues scan work. On the userspace side, the head’s `nuse` attribute and
-block-device ioctl handler both reach `nvme_find_path()`. This
-corroborates the author’s reported crash locations. [Notification
-handler](/home/sasha/linux-cve/drivers/nvme/host/core.c:4926) · [Sysfs
-reader](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:187) · [NVMe
-ioctl](/home/sasha/linux-cve/drivers/nvme/host/ioctl.c:745) |
-| 5.5 Sibling pattern | Record: A search of the NVMe host driver found
-the corresponding last-path test in `nvme_ns_remove()`. It already uses
-the queue-policy check and `nvme_mpath_remove_disk()` that the patch
-brings to allocation unwind. |
+- **5.1 Record:** The five modified functions are listed in Phase 2. The
+  patch adds no function.
+- **5.2 Record:** The accounting, timeout-create and fingerprint-add
+  functions are registered Netfilter netlink callbacks. The helper
+  update reaches `nfnl_cthelper_update_policy_all` through
+  `nfnl_cthelper_new` → `nfnl_cthelper_update` →
+  `nfnl_cthelper_update_policy`. Both `cttimeout_new_timeout` and
+  `cttimeout_default_set` call the timeout parser. The affected
+  operations use `NFNL_CB_MUTEX` dispatch. [Netfilter
+  dispatcher](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:281)
+- **5.3 Record:** Counter, timeout and fingerprint creation publish
+  retained objects with `list_add_tail_rcu`. The helper update calls
+  `nfnl_cthelper_update_policy_one` before copying validated values. The
+  timeout parser calls `nla_parse_nested_deprecated` and the protocol’s
+  `nlattr_to_obj`. Both scratch allocations have matching `kfree` calls.
+- **5.4 Record:** Userspace netlink sends reach the kernel receiver
+  through `netlink_unicast_kernel`, then `nfnetlink_rcv` dispatches the
+  request. The receiver checks `CAP_NET_ADMIN` in the network
+  namespace’s owning user namespace. Helper updates and OS fingerprint
+  additions also require that capability in the initial user namespace.
+  Accounting and named timeouts are therefore relevant to delegated
+  network administrators. [Netlink capability check](/home/sasha/linux-
+  cve/net/netlink/af_netlink.c:899) · [Netfilter receive
+  gate](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:650) · [Initial-
+  namespace check](/home/sasha/linux-cve/kernel/capability.c:413)
+- **5.5 Record:** The local helper-create path already uses
+  `GFP_KERNEL_ACCOUNT` for its two persistent allocations. This patch
+  extends charging to that helper’s temporary update array. [Existing
+  helper allocations](/home/sasha/linux-
+  cve/net/netfilter/nfnetlink_cthelper.c:233)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-| Step | Record |
-|---|---|
-| 6.1 Local bug | Record: The final checkout was exactly `v7.3.6`,
-`1a0388846138`. Its allocation unwind still calls the bare
-`nvme_put_ns_head()` at line 4384. The shared checkout moved during
-review, so I repeated the relevant source and history checks against
-this pinned commit and reconfirmed `HEAD` before answering. [Affected
-line](/home/sasha/linux-cve/drivers/nvme/host/core.c:4384) |
-| 6.2 Application | Record: `git apply --check --verbose` succeeded at
-line 4364 with a 14-line offset. The original patch also applied to an
-isolated copy of the pinned source and compiled without adaptation. |
-| 6.3 Equivalent fixes | Record: The local SRCU fix protects list
-readers. The local cdev reference fix addresses failure of
-`cdev_device_add()`. Inspection of the allocation unwind confirms the
-head-disk unregister operation is still missing. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile confirms `7.3.6`. All six original
+  allocation expressions are present.
+- **6.2 Record:** The upstream diff passed `git apply --check` on the
+  checkout. In a temporary copy of local `HEAD`, the unmodified patch
+  applied and all four affected x86-64 objects compiled with
+  `CONFIG_MEMCG=y` and the four affected Netfilter options enabled.
+- **6.3 Record:** The original expressions, identical parent blobs and
+  scoped history show that this checkout has no equivalent fix at the
+  six sites.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record |
-|---|---|
-| 7.1 Criticality | Record: **IMPORTANT**. This is NVMe host multipath
-block-device lifetime management. The failure affects storage hosts with
-a live multipath namespace head. |
-| 7.2 Activity | Record: The last 20 local NVMe-host commits include
-namespace-list synchronization, cdev lifetime, and PCI, TCP, and RDMA
-fixes. The subsystem is active. |
+- **7.1 Record:** **IMPORTANT**, configuration-specific networking code.
+  These allocations serve Netfilter administration. Packet processing
+  does not perform the six changed allocations.
+- **7.2 Record:** The subsystem is active. The 20 most recent local
+  `net/netfilter` history entries include November fixes to nfnetlink,
+  conntrack, flowtable and nftables. The allocation history in Phase 3
+  establishes that the accounting gap predates that activity.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record |
-|---|---|
-| 8.1 Affected population | Record: Hosts using native NVMe multipath
-with a live head disk. The reported case involved multiple controllers
-sharing a namespace. |
-| 8.2 Trigger | Record: Timing-dependent overlap between path removal
-and a failed allocation on another controller. The author observed it
-after an Identify timeout. Local source exposes `nuse` read-only with
-mode `0444`. An ordinary reader can therefore encounter the stale head
-where sysfs permissions allow access. Unprivileged ability to create the
-underlying device condition and its field frequency are unverified. |
-| 8.3 Severity | Record: **CRITICAL** for a host that encounters it. The
-author reported kernel panics, failed namespace recreation, and
-occasional power-management list corruption. The verdict does not depend
-on assuming privilege escalation or on-disk data loss. |
-| 8.4 Trade-off | Record: **High benefit, low regression risk.** The
-patch addresses an observed host crash in a narrow error path, reuses
-exercised removal logic, and passed checks for immediate removal,
-delayed removal, a diskless head, and a surviving path. |
+- **8.1 Record:** The affected population is workloads in memory cgroups
+  using one or more of `CONFIG_NETFILTER_NETLINK_ACCT`,
+  `CONFIG_NF_CT_NETLINK_HELPER`, `CONFIG_NF_CT_NETLINK_TIMEOUT`, or
+  `CONFIG_NETFILTER_NETLINK_OSF`. The checkout’s existing `.config`
+  disables `CONFIG_MEMCG`. I enabled it in the isolated test build
+  because the verdict covers configurations supported by the tree.
+  [Netfilter build mappings](/home/sasha/linux-
+  cve/net/netfilter/Makefile:27)
+- **8.2 Record:** The trigger is an authorized create, update, or
+  default-policy operation that reaches an affected allocation. It
+  requires no race. A caller lacking the applicable capability fails the
+  receive check. Deployment frequency is unverified.
+- **8.3 Record:** **HIGH for workloads relying on memory-limit
+  enforcement.** Persistent objects occupy kernel memory after the
+  request completes, while their allocation cost is excluded from the
+  requesting cgroup’s charge. The two temporary arrays have a smaller,
+  request-lifetime impact. A host OOM, crash, or privilege escalation is
+  unverified and carries no weight in the verdict. [Cgroup hard-limit
+  semantics](/home/sasha/linux-cve/Documentation/admin-
+  guide/cgroup-v2.rst:1403)
+- **8.4 Record:** The benefit outweighs the low regression risk. The
+  patch brings retained object memory under the configured limit. The
+  principal behavior change is that a request can encounter memory
+  pressure or fail when the cgroup cannot pay the charge. The handlers
+  already implement those failure paths.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for backporting is the observed panic,
-confirmed teardown mismatch, maintainer review, clean application,
-successful builds, and focused cleanup tests. The remaining uncertainty
-is hardware validation of the patched kernel and how often the overlap
-occurs in production.
-
-**9.2 Record:** I applied the six requested criteria against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
+- **9.1 Record:** Evidence for backporting includes the verified charge
+  omission, persistent object lifetimes, namespace-delegated
+  reachability, exact applicability, and successful targeted build. The
+  qualifications are limited configuration scope, capability checks, and
+  the smaller benefit for scratch buffers. Runtime accounting
+  measurements, deployment incidence and independent testing remain
+  unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Matches normal removal.
-Patched objects compiled in both configurations and six isolated cleanup
-cases passed. Hardware validation remains unverified. |
-| Fixes a real user-visible bug | **PASS** | The author observed panics
-and failure to recreate a namespace. |
-| Important issue | **PASS** | Kernel panic in a storage-device lifetime
-path. |
-| Small and contained | **PASS** | One error path in one function,
-`+4/−12`. |
-| No new feature or API | **PASS** | Uses existing internal teardown and
-queue-policy helpers. |
-| Applies to the local tree | **PASS** | Clean application and
-successful object builds against pinned `v7.3.6`. |
+| Obviously correct and tested | PASS | All six preprocessed allocations
+gained only the accounting bit. All four patched objects compiled.
+Testing was compile-time. |
+| Fixes a real user-affecting bug | PASS | Persistent allocations are
+omitted from the requesting cgroup’s charge. |
+| Important issue | PASS | The omission weakens enforcement of a
+configured memory limit. |
+| Small and contained | PASS | Four related files, `+9/−6`, 72 diff
+lines with standard context and headers. |
+| No new feature or API | PASS | Uses the existing memory controller and
+allocation flag. |
+| Applies to the local tree | PASS | Exact preimage, clean application
+and successful object builds. |
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-crash fix.
-
-**9.4 Record:** The missing unregister operation is present in the local
-source, the failure was observed, and the established teardown
-implementation is available on this tree. Those findings support
-backporting the candidate as written.
+- **9.3 Record:** No exception category applies. This qualifies as a
+  resource-accounting fix.
+- **9.4 Record:** Backport the candidate as submitted to v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Located the exact upstream commit with a file-scoped
-  history search. `git show` and `git interpret-trailers --parse`
-  confirmed the subject, body, authorship, and three trailers.
-- **Phase 2.** `git show --numstat -p` and `git show --check` confirmed
-  the diff and scope. Compared the allocation unwind, normal removal,
-  disk registration, final reference release, and block-layer unregister
-  contract.
-- **Phase 3.** Ran line-range blame, path-limited file and author
-  histories, historical `git show`, and `git merge-base --is-ancestor`
-  checks against the target and release tags. These established the
-  shutdown split, the later extra put, the helper rename, and the
-  prerequisites.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  all three archived messages. Direct browser access to the canonical
-  Lore message failed and direct archive-feed requests returned HTTP
-  403. The `b4` mailbox, archive-query interface, and web mirrors
-  supplied the thread and search results. [Archived discussion](https://
-  lore.landau.one/lkml/179398160956.3651019.17847243207833237031.b4-
-  ty@kernel.org/T/)
-- **Phase 5.** Semcode was unavailable. Used `git grep` and pinned
-  source reads to trace both scan paths, the per-controller lock, head
-  publication and removal, sysfs access, and ioctl dispatch.
-- **Phase 6.** Verified the exact tag, Makefile version, and source
-  match. Checked patch application in the checkout and applied it in an
-  isolated snapshot. Built x86-64 `core.o` with `CONFIG_NVME_MULTIPATH`
-  enabled and disabled, plus `multipath.o` when enabled. The initial
-  isolated build lacked an objtool makefile. Restoring the build support
-  files from the same commit resolved it, and both builds completed.
-- **Phase 7.** Checked the pinned `MAINTAINERS`, Kconfig, driver
-  Makefile, and the last 20 path-limited NVMe-host commits.
-- **Phase 8.** Checked attribute permissions and the controller-rescan
-  privilege check. Ran six isolated tests using the patched cleanup
-  block and actual removal-helper bodies with mocked kernel primitives.
-  All passed, covering diskless, never-live, immediate, delayed, and
-  surviving-path cases.
-- **Phase 9.** Checked the local stable rules and confirmed upstream
-  ancestry. **Unverified:** post-fix hardware behavior, production
-  incidence, and independent crash traces. The focused tests establish
-  cleanup decisions and reference handling under their mocks.
+| Phase | Verification action and result |
+|---|---|
+| 1 | Located the candidate by exact subject in path-limited history.
+Read `git show -s --format=fuller` and checked its body and sole trailer
+against the submitted mail. |
+| 2 | Compared `git show --numstat`, the function-context diff and the
+standard-context diff. Read the GFP definitions, slab cache selection,
+charge failure handling and each allocation’s unwind path. |
+| 3 | Blamed all six sites, inspected originating and conversion diffs,
+and checked release boundaries and local ancestry with `git merge-base
+--is-ancestor`. Inspected path-limited file, function and author
+histories and `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient and mbox modes.
+Direct web fetches failed with HTTP 403. The `b4` and `liblore` archive
+queries recovered the threads. Compared the earlier patch IDs and diffed
+v3 against the final posting. Stable-list searches returned no match,
+and the release query verified the index answered. |
+| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
+the netlink receiver, callback registrations, helper and parser callers,
+capability gates, list insertion, deletion and scratch frees. |
+| 6 | Checked `git describe HEAD`, the Makefile, all four Git blob IDs,
+the working-tree diff and `git apply --check`. Initial scratch-build
+attempts omitted build-support files. After adding those files from the
+same `HEAD`, the build succeeded. Confirmed all four outputs were x86-64
+ELF objects. |
+| 7 | Read Netfilter Kconfig and Makefile mappings and examined the 20
+most recent path-limited subsystem commits. |
+| 8 | Followed the slab charge through `current_obj_cgroup()` and
+`obj_cgroup_charge_pages()` to the memory counter. Compared the local
+cgroup documentation, capability checks, and persistent and temporary
+object lifetimes. |
+| 9 | Compared baseline and patched preprocessor output at each
+allocation, verified the six flag assertions, rebuilt the patched
+objects, and checked the local stable rules. No patched kernel was
+booted. |
 
 **YES**
 
- drivers/nvme/host/core.c | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+ net/netfilter/nfnetlink_acct.c      | 2 +-
+ net/netfilter/nfnetlink_cthelper.c  | 3 ++-
+ net/netfilter/nfnetlink_cttimeout.c | 8 +++++---
+ net/netfilter/nfnetlink_osf.c       | 2 +-
+ 4 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 0c4423d98f32e..8b15ec0604c12 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -4396,24 +4396,16 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
- 	mutex_lock(&ctrl->subsys->lock);
- 	list_del_rcu(&ns->siblings);
- 	if (list_empty(&ns->head->list)) {
--		list_del_init(&ns->head->entry);
--		/*
--		 * If multipath is not configured, we still create a namespace
--		 * head (nshead), but head->disk is not initialized in that
--		 * case.  As a result, only a single reference to nshead is held
--		 * (via kref_init()) when it is created. Therefore, ensure that
--		 * we do not release the reference to nshead twice if head->disk
--		 * is not present.
--		 */
--		if (ns->head->disk)
--			last_path = true;
-+		if (!nvme_mpath_queue_if_no_path(ns->head))
-+			list_del_init(&ns->head->entry);
-+		last_path = true;
+diff --git a/net/netfilter/nfnetlink_acct.c b/net/netfilter/nfnetlink_acct.c
+index 8ff1e0ad5cb0d..1a366fbd81332 100644
+--- a/net/netfilter/nfnetlink_acct.c
++++ b/net/netfilter/nfnetlink_acct.c
+@@ -112,7 +112,7 @@ static int nfnl_acct_new(struct sk_buff *skb, const struct nfnl_info *info,
+ 		size += sizeof(u64);
  	}
- 	mutex_unlock(&ctrl->subsys->lock);
  
- 	/* guarantee not available in head->list */
- 	synchronize_srcu(&ns->head->srcu);
- 	if (last_path)
--		nvme_put_ns_head(ns->head);
-+		nvme_mpath_remove_disk(ns->head);
- 	nvme_put_ns_head(ns->head);
-  out_cleanup_disk:
- 	put_disk(disk);
+-	nfacct = kzalloc(sizeof(struct nf_acct) + size, GFP_KERNEL);
++	nfacct = kzalloc(sizeof(struct nf_acct) + size, GFP_KERNEL_ACCOUNT);
+ 	if (nfacct == NULL)
+ 		return -ENOMEM;
+ 
+diff --git a/net/netfilter/nfnetlink_cthelper.c b/net/netfilter/nfnetlink_cthelper.c
+index 5b6a09f46903f..a09b2fdbf9b4e 100644
+--- a/net/netfilter/nfnetlink_cthelper.c
++++ b/net/netfilter/nfnetlink_cthelper.c
+@@ -335,7 +335,8 @@ static int nfnl_cthelper_update_policy_all(struct nlattr *tb[],
+ 	struct nf_conntrack_expect_policy *policy;
+ 	int i, ret = 0;
+ 
+-	new_policy = kmalloc_objs(*new_policy, helper->expect_class_max + 1);
++	new_policy = kmalloc_objs(*new_policy, helper->expect_class_max + 1,
++				  GFP_KERNEL_ACCOUNT);
+ 	if (!new_policy)
+ 		return -ENOMEM;
+ 
+diff --git a/net/netfilter/nfnetlink_cttimeout.c b/net/netfilter/nfnetlink_cttimeout.c
+index e751f2b9c51d4..c667a29d92f1d 100644
+--- a/net/netfilter/nfnetlink_cttimeout.c
++++ b/net/netfilter/nfnetlink_cttimeout.c
+@@ -71,7 +71,8 @@ ctnl_timeout_parse_policy(void *timeout,
+ 	struct nlattr **tb;
+ 	int ret = 0;
+ 
+-	tb = kzalloc_objs(*tb, l4proto->ctnl_timeout.nlattr_max + 1);
++	tb = kzalloc_objs(*tb, l4proto->ctnl_timeout.nlattr_max + 1,
++			  GFP_KERNEL_ACCOUNT);
+ 
+ 	if (!tb)
+ 		return -ENOMEM;
+@@ -150,14 +151,15 @@ static int cttimeout_new_timeout(struct sk_buff *skb,
+ 		goto err_proto_put;
+ 	}
+ 
+-	timeout = kzalloc_obj(*timeout);
++	timeout = kzalloc_obj(*timeout, GFP_KERNEL_ACCOUNT);
+ 	if (timeout == NULL) {
+ 		ret = -ENOMEM;
+ 		goto err_proto_put;
+ 	}
+ 
+ 	timeout->timeout = kzalloc(sizeof(*timeout->timeout) +
+-				   l4proto->ctnl_timeout.obj_size, GFP_KERNEL);
++				   l4proto->ctnl_timeout.obj_size,
++				   GFP_KERNEL_ACCOUNT);
+ 	if (!timeout->timeout) {
+ 		ret = -ENOMEM;
+ 		goto err;
+diff --git a/net/netfilter/nfnetlink_osf.c b/net/netfilter/nfnetlink_osf.c
+index 92002079f8eab..e4835b0f4bb1a 100644
+--- a/net/netfilter/nfnetlink_osf.c
++++ b/net/netfilter/nfnetlink_osf.c
+@@ -325,7 +325,7 @@ static int nfnl_osf_add_callback(struct sk_buff *skb,
+ 	    !memchr(f->version, 0, MAXGENRELEN))
+ 		return -EINVAL;
+ 
+-	kf = kmalloc_obj(struct nf_osf_finger);
++	kf = kmalloc_obj(struct nf_osf_finger, GFP_KERNEL_ACCOUNT);
+ 	if (!kf)
+ 		return -ENOMEM;
+ 
 -- 
 2.53.0
 
