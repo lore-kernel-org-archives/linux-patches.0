@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873909;
-	b=XWw4Ty1/bg6gkEebVx6Twk7KkvE+PZzxe7iXyXAvB5y4VKP8NbUmfk3pw1ct01P1lCjr
-	 JZPhsoNGoYdCWwgEBgcNsTDpZtM/oEkRlNuZZNkOCs8HO0fc6wm9GaUwTKbo3mfhKmuZM
-	 f8zA8DoQ/8y1bUTkMpu07No1Uc1xroWWyXZdcADNxwTrDk9oBB7RyzsZFjVvLnRFO1i3V
-	 IaMJAfWTyKLbnyj/Cp46rgUGcPIrXi1NCuaOvLIlMs8BMw1G2nmeoPp9+m6adGgAqV5//
-	 278t0aDa1bqjGhYaK1FS//Q06OJJoKbZl75KEdd8ooRyIOoPyFdzjKEjiBKLRaVXF3Q==
+	t=1797873910;
+	b=K0cRmGAPseIEix3ggJDE7thGJ6+T80IeoLAJh/1H9W0ZO8bfdC9QxVOkGRPP2WG92+1/
+	 qCWehVRDeKHONqMWvO7oC2Bqil3jwiPf9dvYLvo/jCxiDvc6r+FR7uucHRu7xYG8Y5VyS
+	 PYOO49OL580zFLqMcKDHBGWav06C7V9q0RyDojuAqlWX1wqNjZioXPFuvpT6HWNeFva5e
+	 t0joWNxoxJL98heeaYFmg9etiG6f3H4gHc43JF6qFF/PEBpiyHV58hl0Aq1/BfpmSBxB4
+	 agvWeptPtuLEdO9oiNzHw1ozQA8k/MaPmIuj0ko6gwlTHAm0YCjwBFPTh1cWWaRKVZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873910;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=31AmJOLpY66BU2eVjKi6xosm9lHaUojOegx1vI4gc6g=;
-	b=z7w2HlVlTHCMlWqhRMLadHHpQhwlkmshuz9BTBgdS/O7NsxpC5r2flI/YGrPvAaWfyM1
-	 fvGP214J6wwoNlra88+j/pMa9gR5GO/+otWoZ5giP4Zo62nzyudd+OKn2Grv18fFjOKIo
-	 JQxieYqz50WATc3icz9uuAtKzofV9XxfvlkZNwcts5k74DG/Cej7cenu7ThQUcIqkdSAU
-	 7/X5AR7W+nSxoImYdsBfcuAzh1Mc0sgMjkJjTJgrmztNpzG/xetfRYrk9odI0kfRO0EoF
-	 a67CwqkbYI6YcFf4uy7IdbkW2Zq9uLoDdUd6XaFnHmlLNp+NlCq/cXMYfq0eDEVZSaw==
+	bh=69l38VD6VcK65JIyp3Dpre4vk865dRUt7EsGAluMlK8=;
+	b=HR/++KAq1uwMBlbQ0Q63UVzaV6QMPG9lUT6G1r9dbRtuMPTIHpxQeZ8Q3atXs/fLwReV
+	 bqpj6BqHG1qPnL+XLV9BWmO2nk0EQnej+bsD1U8YoIuWylIXlA6Xs/Z2lFO4zPeB3q7sj
+	 /42eBaQUvJpqDvBK/TW16y7mk2lJuJ8YnLhHRGXm/0eBOxY+W2ABQHzOZUJpP9zQ+vg7n
+	 xb1L6ocvO6LIT12dFqeA8usvE4qH1lM+mlc1zAIknLLjdTGsJbDXh13ONeN9j/IR6DOxa
+	 nFF9WJy690Cp6QZvsHAtqLkPKbJrzUFSsV8wEIzIwE3Ts+RHIpYGjArd+YkQ+qxupUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MD//igBA";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2GlW4mP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5DA6073537;
-	Mon, 21 Dec 2026 17:25:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18576073526;
+	Mon, 21 Dec 2026 17:25:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MD//igBA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE081F000D9;
-	Mon, 21 Dec 2026 17:25:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2GlW4mP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D15A1F000E8;
+	Mon, 21 Dec 2026 17:25:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873908;
-	bh=31AmJOLpY66BU2eVjKi6xosm9lHaUojOegx1vI4gc6g=;
+	s=k20260515; t=1797873910;
+	bh=69l38VD6VcK65JIyp3Dpre4vk865dRUt7EsGAluMlK8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MD//igBAmIrzRd8Kw5A4NUYMvAD0KST3NosVrMW4jlPYqGX85+LojMuMKpXmzl2QX
-	 BEUGMfm3dJpDUiXhwCzpiLrAMbu6DN8V/Hdy/J8nvdyNzajKGSJNRo2Awz1ohkMDW2
-	 tGODsO55BVfVL6gGqmWJz0WMZJVAWlM2LLbQMi/B+Y4+hLg+4SAJVsCpeXMrvYJMiD
-	 0I0uDYo7xEvbgbiUVHlNHoWKf2q5EZ0PKGClxErO+2BUY2aveKWFWtxHMq5M5K+IyB
-	 c5HWJPcCcWH9lpoUN53TIlwdnqCkiYFc1N3ftllwiOUeingC89IYR8TCtopgq18TU+
-	 dC8finODvEUKw==
+	b=m2GlW4mPZft3+KdAlZ6kgkhPKzE8kuU3bacIttRSif/C6TLCs7WOGG2HeRVXEEBJN
+	 f4yvQfQ/mn9RyMBp6e/j9f73QCZU1EkHdwTWgonwQGOBq9UKUiW5+DOwAstXPxx1WL
+	 Kg2tvE12IeGeQVu14/9gNHCfJNIjJCguIis1BLEHaD0Zr2yiY18WQ0fxHDqR9WPI0N
+	 uy5HoJCTompyz/E4/V2TlXmeVPWgGQt4WaKpatnzEILLqhMp19GW0k2uwKUgrWa4H0
+	 DRje1qogVJj/N5rVGUf6hOLoQNEB2U3AdK7++ilqrECRXXLuW4kAFlj+2oE9x9FKDY
+	 7Pl/NCr9iXDiQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tinoy Thomas <yo@t69.dev>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Lu Baolu <baolu.lu@linux.intel.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Joerg Roedel <joerg.roedel@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corentin.chary@gmail.com,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	acpi4asus-user@lists.sourceforge.net,
-	platform-driver-x86@vger.kernel.org,
+	dwmw2@infradead.org,
+	joro@8bytes.org,
+	will@kernel.org,
+	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: asus-wmi: add tablet-mode switch quirk for ASUS ProArt PX13
-Date: Mon, 21 Dec 2026 11:54:59 -0500
-Message-ID: <20261221171316.1184659-384-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] iommu/vt-d: Use old domain parameter when attaching the blocking domain
+Date: Mon, 21 Dec 2026 11:55:00 -0500
+Message-ID: <20261221171316.1184659-385-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,323 +73,244 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Tinoy Thomas <yo@t69.dev>
+From: Lu Baolu <baolu.lu@linux.intel.com>
 
-[ Upstream commit aa5e0d0fa3cce4e5e54e51b68676ce659a6fd156 ]
+[ Upstream commit 91b55eb171cb72c9d0bb8c5bb1dfb32606a2cca7 ]
 
-The ProArt PX13 (HN7306WV) is a 360-degree convertible. It exposes no
-dedicated SW_TABLET_MODE input switch, but the firmware implements the
-ASUS WMI lid-flip query (DSTS dev_id 0x00060062): it returns 0x10000
-with the lid open and 0x10001 when the screen is folded back, and the
-0xfa (NOTIFY_LID_FLIP) WMI event fires on every fold/unfold transition.
+blocking_domain_attach_dev() drops the old domain’s iopf reference using
+info->domain, but that value may already be cleared by
+device_block_translation().
 
-Add a DMI quirk selecting the lid-flip dev-id so the driver registers
-SW_TABLET_MODE on the "Asus WMI hotkeys" input device and reports the
-hinge state, matching the existing UX360 behavior.
+On attach failure fallback paths, this can cause the function to drop a
+NULL-domain ref instead of @old, leaking the real old-domain reference.
+Repeated leaks grow info->iopf_refcount, keep the device stuck on the
+iopf queue, and can trigger WARN_ON(info->iopf_refcount) when PRI is
+disabled.
 
-Signed-off-by: Tinoy Thomas <yo@t69.dev>
-Link: https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Use the core-provided @old parameter directly. It always identifies the
+correct domain to release and matches other attach paths.
+
+Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
+Reviewed-by: Kevin Tian <kevin.tian@intel.com>
+Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `aa5e0d0fa3cce` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138e`). On the ASUS ProArt PX13 HN7306WV, the current driver
-maps a hinge transition to `KEY_PROG2` and exposes no tablet-mode switch
-under the default configuration. The patch selects an existing, tested
-path that reports the initial hinge position and subsequent transitions
-through `SW_TABLET_MODE`. It applies cleanly, and the patched driver
-object compiled against this checkout.
+Recommendation: backport. It's a one-line fix, it applies cleanly to
+this tree (v7.3.6), and 7.3.y has every other patch of the same 9-patch
+pull request except this one. Two of those (patches 7 and 8) left the
+tree with a reference leak that this patch fixes.
 
-The one concrete regression concern is the panel backlight. The new
-quirk also clears a flag set by the default quirk, which can suppress a
-firmware call at probe. The code change is verified. Its physical effect
-on the PX13 remains unverified.
+## Phase 1: Commit message
 
-### Phase 1. Commit message
+- **1.1 Subject:** `iommu/vt-d`, verb "Use". It changes
+  `blocking_domain_attach_dev()` to drop the IOPF reference through the
+  `@old` argument instead of `info->domain`.
+- **1.2 Tags:** Author is Lu Baolu (VT-d maintainer). Reviewed-by Kevin
+  Tian, committed by Joerg Roedel. There is no Fixes:, Cc: stable,
+  Reported-by or Link:, which is expected for this pipeline.
+- **1.3 Body:** `info->domain` may already be NULL because
+  `device_block_translation()` cleared it. On the attach-failure
+  fallback paths the function then drops nothing (a NULL domain) and
+  leaks the real old domain's IOPF reference. Each leak raises
+  `info->iopf_refcount`, which keeps the device on the IOPF queue and
+  triggers `WARN_ON(info->iopf_refcount)` when PRI is disabled.
+- **1.4 Hidden fix?** No. It openly describes a reference-count leak.
 
-| Step | Record: |
+## Phase 2: Diff
+
+- **2.1:** One file, `drivers/iommu/intel/iommu.c`, +1/−3 lines, one
+  function (`blocking_domain_attach_dev`).
+- **2.2:**
+  - Before: `iopf_for_domain_remove(info->domain ? &info->domain->domain
+    : NULL, dev)`.
+  - After: `iopf_for_domain_remove(old, dev)`.
+- **2.3:** Reference-count leak (a missing put).
+- **2.4:** The change is obviously correct.
+  - In the normal case `old` and `info->domain` name the same domain, so
+    nothing changes.
+  - When the old domain is the identity domain, `info->domain` is NULL
+    and `old` has no `iopf_handler`. Both versions do nothing.
+  - On first probe `old` is NULL, and `iopf_for_domain_remove()` returns
+    early for NULL.
+  - It differs only when `info->domain` was NULLed but the old domain's
+    reference is still held, which is exactly the leak case.
+
+## Phase 3: Git history
+
+- **3.1 Blame:** The `info->domain` lookup came from 17fce9d2336d ("Put
+  iopf enablement in domain attach path", v6.16 cycle). The `old`
+  parameter came from fd714986e4e46e (2025). Both are in v7.3.
+- **3.2 No Fixes: tag.** The leak path became real through 236dd58fabd2e
+  ("Fix iopf_refcount leak on RID domain replacement", in v7.3). After
+  it, `intel_iommu_attach_device()` puts the old domain's reference back
+  on failure, after `device_block_translation()` has already cleared
+  `info->domain`.
+- **3.3 Series:** Mainline 91b55eb171cb7 is patch 6/9 of Lu Baolu's v7.4
+  VT-d pull request. The original posting was patch 5/7 of "iommu/vt-d:
+  Fix issues reported by Sashiko". `git log v7.3..HEAD --
+  drivers/iommu/intel/` shows the other patches already in 7.3.6:
+  - 1/9: 3ec31b7d4836f
+  - 2/9: 675c262914630
+  - 3/9: c4ea4386c808c
+  - 4/9: 84a99c4bf8cda
+  - 5/9: d9ea309f76d4a
+  - 7/9 "Fix iopf refcount leak in nested attach": 689d18e8e2510
+  - 8/9 "Drop old iopf ref only after attach succeeds": 23a6748ee12e6
+  - 9/9: b7fafd14c6f5e
+
+  Patch 6/9 is the only one missing.
+- **3.4 Author:** VT-d maintainer.
+- **3.5 Dependencies:** None. The `old` parameter already exists here.
+
+## Phase 4: Mailing list
+
+- **4.1:** `b4 dig` found the pull-request copy,
+  `20260928032722.2868623-7-baolu.lu@linux.intel.com`. `lei` found the
+  original, `20260909075106.738691-6-baolu.lu@linux.intel.com`, which
+  matches the committed diff.
+- **4.2:** Sent to Joerg Roedel, Will Deacon, Robin Murphy, Jason
+  Gunthorpe and Kevin Tian, Cc iommu@ and LKML. Kevin Tian gave
+  "Reviewed-by for entire series". Baolu replied "Queued for
+  iommu/next."
+- **4.3:** The cover letter says the bugs were found by Sashiko review.
+  There is no user report.
+- **4.4:** Patches 6 and 7 of the original posting (7/9 and 8/9 in the
+  pull request) are the ones that make nested and identity attach keep
+  the old reference until success. That design relies on this patch to
+  release the reference on the blocking fallback.
+- **4.5:** No NAKs. Patch 1/7 had Cc: stable; this one didn't.
+
+## Phase 5: Code semantics
+
+- **Callers:** The core's `__iommu_device_set_domain()` falls back on
+  failure with `IOMMU_SET_DOMAIN_MUST_SUCCEED` and calls
+  `__iommu_attach_device(group->blocking_domain, dev, old_domain)`.
+  Release also calls it:
+  `release_domain->ops->attach_dev(release_domain, dev, group->domain)`,
+  since `intel_iommu_ops.release_domain = &blocking_domain`.
+- **Leak scenarios in this tree:**
+  - **Paging attach fails:** `intel_iommu_attach_device()` clears
+    `info->domain`, `dmar_domain_attach_device()` fails, and
+    `iopf_for_domain_replace(old, domain)` restores the old reference.
+    The blocking fallback then removes NULL, so the reference leaks.
+  - **Identity attach fails (made reachable by 23a6748 in 7.3.6):**
+    pass-through setup fails and the old reference is now kept. The
+    blocking fallback leaks it. Before 23a6748 the identity path dropped
+    the reference early, so this case did not leak.
+  - **Nested attach fails:** same pattern after 689d18e8e2510.
+- **Consequence:** At device release, `intel_iommu_disable_iopf` / PRI
+  disable hits `WARN_ON(info->iopf_refcount)` at
+  `drivers/iommu/intel/iommu.c:923`, and the device stays on the IOPF
+  queue.
+
+## Phase 6: This tree
+
+- `git describe HEAD` = v7.3.6. The buggy line is at
+  `drivers/iommu/intel/iommu.c:2904`, unchanged from mainline.
+- `git apply --check` of the mainline patch succeeds.
+- No other fix for this is present.
+
+## Phases 7–8: Impact
+
+- **Who:** Intel VT-d systems using IOPF-capable domains (iommufd fault
+  hwpt, nested). Peripheral but real.
+- **Trigger:** A domain attach has to fail (ENOMEM, or pass-
+  through/PASID setup failure) while the old domain holds an IOPF
+  reference. That is rare.
+- **Severity:** MEDIUM. A refcount leak, a stuck IOPF queue membership
+  and a WARN_ON on release. With `panic_on_warn` the WARN becomes a
+  crash.
+- **Risk:** Very low. It's one line, and it is a no-op wherever the old
+  and new lookups agree.
+
+## Phase 9: Synthesis
+
+**For:**
+- It's a real refcount bug in the error-recovery path.
+- The fix is trivial, obviously correct, and reviewed by Kevin Tian.
+- The tree already has patches 7/9 and 8/9, which depend on the blocking
+  path using `old`. With 23a6748 present, the identity-failure fallback
+  now leaks where it didn't before, so leaving this out keeps the series
+  inconsistent.
+- It applies cleanly.
+
+**Against:**
+- The trigger is rare, it was found by code review (no user report), and
+  the visible symptom is a WARN rather than a crash.
+
+**Stable rules checklist:**
+
+| Rule | Result |
 |---|---|
-| 1.1 Subject | Subsystem `platform/x86: asus-wmi`. Action `add`. The
-stated intent is to select the existing lid-flip switch for the PX13. |
-| 1.2 Tags | `Signed-off-by: Tinoy Thomas <yo@t69.dev>` · `Link:
-https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev` · `Reviewed-
-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>` · `Signed-off-by:
-Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>`. These are the complete
-trailers. |
-| 1.3 Body | The author reports that WMI device `0x00060062` returns
-`0x10000` open and `0x10001` folded, and that event `0xfa` fires in both
-directions. With no dedicated switch, userspace lacks the hinge state.
-The message gives a model and observed readings, with no affected kernel
-release or crash report. |
-| 1.4 Hidden fix | This is a hardware reporting fix described as an
-addition. A momentary key event cannot tell an input consumer whether
-the machine is currently folded, particularly if it was already folded
-at probe. |
+| 1. Obviously correct | PASS |
+| 2. Real bug | PASS |
+| 3. Important issue | PASS (moderate: refcount leak plus WARN, and it
+completes a backported series) |
+| 4. Small and contained | PASS (1 line) |
+| 5. No new features | PASS |
+| 6. Applies to this tree | PASS |
 
-### Phase 2. Diff and fix quality
+No exception category applies.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/platform/x86/asus-nb-wmi.c`, **13 additions,
-0 deletions**, two data hunks. No function body changes. |
-| 2.2 Before and after | Hunk 1 adds `quirk_asus_proart_px13` with
-`.tablet_switch_mode = asus_wmi_lid_flip_devid`. Hunk 2 adds a DMI entry
-before the table terminator. Vendor must contain `ASUSTeK COMPUTER INC.`
-and product must contain `HN7306WV`. On a match, normal probe selects
-the new entry in place of `quirk_asus_unknown`. |
-| 2.3 Mechanism | The default mode is `asus_wmi_no_tablet_switch`.
-Selecting lid-flip mode enables the existing device query, initial
-switch report, and `0xfa` event handler. The handler consumes that event
-before the generic keymap reaches `KEY_PROG2`. |
-| 2.4 Quality and risk | The device ID, event, and switch polarity agree
-with the reported hardware readings. One other field matters:
-`quirk_asus_unknown` and the UX360 quirk set
-`wmi_backlight_set_devstate` to true. The new PX13 entry leaves it
-false. If ACPI selects a non-vendor backlight, probe therefore skips
-`asus_wmi_set_devstate(ASUS_WMI_DEVID_BACKLIGHT, 2, NULL)` on the
-matched machine. [Default quirk](/home/sasha/linux-
-cve/drivers/platform/x86/asus-nb-wmi.c:91) · [Backlight
-branch](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:5302) |
+## Verification
 
-### Phase 3. Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `ea856ec266c1` introduced the UX360 lid-flip
-implementation in v5.11. `00aa846955fb` introduced the current enum
-representation in v6.1. Both are ancestors of local `HEAD`. These date
-the infrastructure. An omitted PX13 table entry has no identifiable
-introducing line or first affected release. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. The original UX360
-commit explains why an allowlist is necessary: the firmware device ID
-also appears on laptops without a convertible hinge. |
-| 3.3 Related history | `73fcbad69111` selected the same lid-flip path
-for the TP200s. The recent PX13 commit `6303451189a6` maps the separate
-ProArt button, event `0x8b`. It does not handle the hinge. |
-| 3.4 Author | Path-limited author history found this candidate on its
-upstream ancestry and no Tinoy Thomas commits under
-`drivers/platform/x86` at local `HEAD`. `MAINTAINERS` lists Ilpo
-Järvinen, the reviewer, as an x86 platform-driver maintainer. |
-| 3.5 Prerequisites | The DMI callback, enum, firmware ID, notification
-handler, and input switch all exist locally. The candidate introduces no
-helper or dependency on a companion patch. |
-
-### Phase 4. Mailing list and hardware evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` found the August 5 submission by
-author and subject after its patch-ID query returned a server error.
-`-a` found v1 only. The retrieved thread contains the submission and
-Ilpo’s September 16 reply, with no objection, requested change, or
-stable nomination in either message. [Original
-submission](https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev)
-· [Maintainer reply](https://lore.kernel.org/all/178951448930.41627.6418
-065202371869211.b4-ty@b4/) |
-| 4.2 Recipients and review | `b4 dig -w` and the original headers
-agree: the patch went to `platform-driver-x86@vger.kernel.org`, with the
-author on Cc. Ilpo replied and supplied the review recorded in Git.
-[Subsystem maintainers](/home/sasha/linux-cve/MAINTAINERS:29629) |
-| 4.3 Hardware report | The Linux submitter supplied the raw DSTS
-readings. Independently, an HN7306WV owner reported WMI event 250
-(`0xfa`) on transitions under Windows. Their attached scans show device
-`00060062` changing from `0` to `1`. This corroborates the firmware
-behavior. The number of affected Linux users and an independent on-
-device test of the patched kernel remain unknown. [Owner’s report and
-scans](https://github.com/seerge/g-helper/issues/4001) |
-| 4.4 Series | The maintainer’s reply identifies the patch as `[1/1]`.
-The diff and revision search agree that it stands alone. |
-| 4.5 Stable discussion | Direct stable-list searches returned HTTP 403.
-Searches through b4’s configured archive returned 404. No separate
-stable-list discussion could be verified. |
-
-### Phase 5. Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The two changed objects are the quirk
-definition and the `asus_quirks[]` table. |
-| 5.2 Callers | `asus_nb_wmi_init()` registers the driver.
-`asus_wmi_probe()` calls `asus_wmi_add()`, which invokes
-`asus_nb_wmi_quirks()` through `detect_quirks`, then calls
-`asus_wmi_input_init()`. The existing `tablet_mode_sw` override still
-takes precedence over the DMI selection. [Quirk
-selection](/home/sasha/linux-cve/drivers/platform/x86/asus-nb-wmi.c:568)
-|
-| 5.3 Callees | `asus_wmi_tablet_sw_init()` queries the device, checks
-the result, enables `EV_SW/SW_TABLET_MODE`, reports the initial state,
-and records the device and event IDs. The state helper checks presence
-and reads bit 0. A failed query does not register the switch. [State
-decoding](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:629) ·
-[Switch initialization](/home/sasha/linux-cve/drivers/platform/x86/asus-
-wmi.c:715) |
-| 5.4 Reachability | A physical fold invokes `asus_wmi_notify()` →
-`asus_wmi_handle_event_code()` → `asus_wmi_tablet_mode_get_state()` →
-`input_report_switch()` and `input_sync()`. Resume and hibernation
-restore also refresh the state. Userspace receives the switch through
-the existing `Asus WMI hotkeys` input device. [Event
-dispatch](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:4740) |
-| 5.5 Similar patterns | The local UX360 and E205SA entries select the
-same device ID and event. Keyboard-dock models use a separate, inverted
-path. The PX13 selects the non-inverted path, consistent with its folded
-reading of `1`. [Existing model entries](/home/sasha/linux-
-cve/drivers/platform/x86/asus-nb-wmi.c:473) |
-
-### Phase 6. Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` and the Makefile identify
-**v7.3.6**. Its ASUS notebook DMI table has no HN7306WV entry. A source-
-based matching check selected the default quirk for a representative
-PX13 DMI string and the new quirk after the patch. |
-| 6.2 Backport difficulty | **Clean apply.** The local driver file and
-the candidate’s parent have the identical Git blob `aeb461b1644dd`. `git
-apply --check --verbose` passed. An isolated copy of the patched source
-compiled as an x86-64 driver object against the checkout’s prepared
-headers. |
-| 6.3 Equivalent fixes | Local source and path-limited history show the
-ProArt key mapping and the manual tablet-mode override. Neither provides
-automatic PX13 hinge detection. |
-
-### Phase 7. Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** The change is in the ASUS x86
-notebook platform driver. Its DMI selection limits the behavior change
-to matching machines. |
-| 7.2 Activity | The latest 20 commits under `drivers/platform/x86`
-include fixes across several drivers. The ASUS notebook file’s own
-recent history includes model quirks and key mappings. The lid-flip
-implementation predates that recent activity. |
-
-### Phase 8. Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | HN7306WV systems using `CONFIG_ASUS_NB_WMI`, which
-depends on `CONFIG_ASUS_WMI`, under the default tablet-mode setting.
-[Driver configuration](/home/sasha/linux-
-cve/drivers/platform/x86/Kconfig:301) |
-| 8.2 Trigger | The omission is visible at input-device registration and
-on ordinary fold/unfold transitions. A person physically moving the
-hinge needs no kernel privilege. The traced trigger is a firmware
-notification. |
-| 8.3 Severity | **MEDIUM functional impact.** Input consumers lack a
-reliable current tablet/laptop state on this convertible. The evidence
-establishes an input-reporting failure, with no reported crash,
-corruption, or security impact. |
-| 8.4 Trade-off | **High benefit for affected machines, low overall
-regression risk.** The patch enables initial and ongoing state reporting
-with a narrow model match. The specific residual risk is the conditional
-panel-backlight call identified in step 2.4. |
-
-### Phase 9. Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** observed firmware behavior, independently
-corroborated polarity and event, established local implementation,
-maintainer review, clean application, and passing build and focused
-checks. **Against:** the extra backlight flag change. **Unresolved:**
-its physical effect, end-to-end testing on a PX13 running patched
-v7.3.6, the first affected PX13 release, and separate stable-list
-discussion. |
-| 9.2 Rules | **1. Correct and tested — PASS** for the hinge mapping,
-with firmware evidence, compilation, DMI checks, and a host-side test of
-the driver helpers. **2. Real user-visible bug — PASS. 3. Important
-issue — PASS** as a hardware quirk correcting a missing input state.
-**4. Small and contained — PASS**, 13 added lines in one file. **5. No
-new API or feature infrastructure — PASS**, the switch and handler
-already exist. **6. Applies locally — PASS**, verified directly. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exception | **Hardware-specific quirk for an existing driver.**
-The local stable rules explicitly include hardware quirks. |
-| 9.4 Decision | Backport to the checked-out v7.3.6 tree. The verified
-hinge-reporting benefit outweighs the model-specific backlight
-uncertainty. |
-
-### Verification
-
-- **Phase 1** — Located the candidate by subject in path-limited
-  history. `git show -s --format=fuller` verified the author, committer,
-  body, dates, and four trailers.
-- **Phase 2** — `git show --numstat` and the diff verified both hunks
-  and the line count. Read the default, UX360, and candidate
-  initializers, the DMI matching implementation, the keymap, and the
-  backlight flag consumer.
-- **Phase 3** — Range-limited `git blame`, `git show`, path-limited file
-  and author logs, and `git merge-base --is-ancestor` verified the
-  historical commits, release boundaries, local prerequisites, and
-  upstream ancestry.
-- **Phase 4** — Ran `b4 dig -c`, `-a`, and `-w`. Retrieved and decoded
-  the two-message thread mbox when the web view failed. Checked the
-  independent owner report and downloaded both firmware scans directly.
-  Archive errors limited the broader stable-list search.
-- **Phase 5** — Semcode was unavailable. Traced registration, quirk
-  selection, input setup, notification, resume, and restore directly in
-  source. A host-side test compiled the checkout’s state-decoding and
-  switch helpers with stubbed WMI and input endpoints. It passed initial
-  open, folded, reopened, saved event `0xfa`, and missing-presence
-  cases.
-- **Phase 6** — Verified the release with Git and the Makefile, compared
-  the file blobs, ran the patch application check, and compiled the
-  patched object. DMI fixtures covered the target, a different product
-  suffix, a different vendor, and the existing UX360 case. The reviewed
-  source files matched `HEAD` afterward.
-- **Phase 7** — Read both relevant `MAINTAINERS` entries and the latest
-  20 path-limited subsystem and driver-file commits.
-- **Phase 8** — Checked Kconfig, the default module parameter, the
-  existing input ABI, the firmware constants, and event dispatch. The
-  host identifies as Lenovo, so neither physical hinge operation nor
-  panel-backlight behavior was tested locally on a PX13.
-- **Phase 9** — Checked the local `stable-kernel-rules.rst` against the
-  diff, hardware evidence, build, and test results. The initial sandbox
-  mount failed because `/tmp` had exhausted its inodes. The checkout
-  checks and isolated tests subsequently completed.
+- [Phase 1] Read the commit message of mainline 91b55eb171cb7. Tags are
+  Reviewed-by Kevin Tian and SoBs from Baolu and Joerg; no Fixes:, Cc:
+  stable or Reported-by.
+- [Phase 2] The diff removes the `info->domain` lookup and passes `old`.
+  I read `iopf_for_domain_remove()` in `iommu.h:1279`; it returns early
+  for NULL or a domain with no `iopf_handler`.
+- [Phase 3] `git blame` on lines 2898–2907 shows 35a99c54dd60,
+  fd714986e4e4 and 17fce9d2336d. `git merge-base --is-ancestor`
+  confirmed 17fce9d and 236dd58 are in v7.3.
+- [Phase 3] `git log v7.3..HEAD -- drivers/iommu/intel/` shows the other
+  series patches backported. `git show 23a6748ee12e6` and
+  `689d18e8e2510` confirmed the upstream SHAs 5fbb0fa7327667 and
+  83871c3ae10e3.
+- [Phase 3] `git log stable/master -- drivers/iommu/intel/iommu.c` shows
+  mainline order 91b55eb → 83871c3 → 5fbb0fa.
+- [Phase 4] `b4 dig -c` found the pull-request message. `lei q` for
+  `m:20260909075106.738691-6` fetched the original thread (10 messages):
+  the cover letter, Kevin's Reviewed-by for the whole series, and
+  Baolu's "Queued for iommu/next". No objections.
+- [Phase 5] Read `__iommu_device_set_domain()`
+  (`drivers/iommu/iommu.c:2396`), which falls back to the blocking
+  domain with `old_domain`. Read the release path (`iommu.c:587`), and
+  `intel_iommu_attach_device()`, `identity_domain_attach_dev()` and
+  `intel_nested_attach_dev()` in this tree. All call
+  `device_block_translation()` first, which clears `info->domain`, and
+  keep the old reference on failure.
+- [Phase 5] Confirmed `WARN_ON(info->iopf_refcount)` at
+  `drivers/iommu/intel/iommu.c:923` and `.release_domain =
+  &blocking_domain` at line 4067.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  mainline patch says APPLIES.
+- UNVERIFIED: how often attach failures happen in the field (the bug
+  came from code review, not a reported crash).
 
 **YES**
 
- drivers/platform/x86/asus-nb-wmi.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/iommu/intel/iommu.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/drivers/platform/x86/asus-nb-wmi.c b/drivers/platform/x86/asus-nb-wmi.c
-index aeb461b1644dd..5f8cdd92aa59d 100644
---- a/drivers/platform/x86/asus-nb-wmi.c
-+++ b/drivers/platform/x86/asus-nb-wmi.c
-@@ -137,6 +137,10 @@ static struct quirk_entry quirk_asus_use_lid_flip_devid = {
- 	.tablet_switch_mode = asus_wmi_lid_flip_devid,
- };
- 
-+static struct quirk_entry quirk_asus_proart_px13 = {
-+	.tablet_switch_mode = asus_wmi_lid_flip_devid,
-+};
-+
- static struct quirk_entry quirk_asus_tablet_mode = {
- 	.wmi_backlight_set_devstate = true,
- 	.tablet_switch_mode = asus_wmi_lid_flip_rog_devid,
-@@ -562,6 +566,15 @@ static const struct dmi_system_id asus_quirks[] = {
- 		},
- 		.driver_data = &quirk_asus_z13,
- 	},
-+	{
-+		.callback = dmi_matched,
-+		.ident = "ASUS ProArt PX13",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "HN7306WV"),
-+		},
-+		.driver_data = &quirk_asus_proart_px13,
-+	},
- 	{},
- };
- 
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index fddb624af7c17..e3ec7f3b78261 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -2899,9 +2899,7 @@ static int blocking_domain_attach_dev(struct iommu_domain *domain,
+ 				      struct device *dev,
+ 				      struct iommu_domain *old)
+ {
+-	struct device_domain_info *info = dev_iommu_priv_get(dev);
+-
+-	iopf_for_domain_remove(info->domain ? &info->domain->domain : NULL, dev);
++	iopf_for_domain_remove(old, dev);
+ 	device_block_translation(dev);
+ 	return 0;
+ }
 -- 
 2.53.0
 
