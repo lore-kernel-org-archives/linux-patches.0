@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873608;
-	b=c7p4MJhW1gBxmOqFMD2ZH001u+YT7UMtQi0vaENXD0id+TU7IM5O2c5bQCCaqITBgr1E
-	 XStEzOQqVTjGibBblLNN7irQP+X4gn4hd4hnP8EnxxVhIokzo3dMsLBWv76Y8CtUVVSXt
-	 5CWBcYQlIDNEkedZsBE1CtS8YGPE/6biCmmbekJpzJy/AeqkzveZaMMfbXoNarE2jWW51
-	 97IFXv2Pszw3AmK4Iv08K8iRSTl5Qjs3rVWRXHpKptmF9QySQaPIJRQuKq22w/H6ieIIE
-	 tcP3DrJ3+Cs6v9n0Ujf1yrYSjIVHimHk6vAhcm7an8DuX+tTPCQTpRC4YDn99a77Rrw==
+	t=1797873609;
+	b=k9iCFE7AMUqxeidgTbsmmNmX6Q8Mb3BRWLgzIT8MyTLIl0Bz5Z77E2gXAiUeVCSnAuGx
+	 SBqDw03VsmaNUUxvFS0knvW1VPeM2Boe3TgOUNudb0yaDdlOza9qjT1fDH3Mj+YT/oVNf
+	 HzzAEewdY3soGVFtPzFJYuzKxO0RIur0VlauyBn+MuB6JR1LtjXshnBjqRZ1DtDVPnwUP
+	 iBt2Uk3KSPgVNGIM+0Idauo4UGeAMcvbwETxnuuu8RfWdKuUJfsOKCHa/aiyuixBuipjh
+	 8aN/kJIIhbSs5/IjkZt94vHgRuncEMw/02w3uBzajztA9LUf1vm0lYXFai1g6pfPLug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873609;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=81f1AJ9UM+gS7KTTLxCJoP92SaVBbJJgVpqJ6I284V8=;
-	b=hYIDLbRFfwiWj6undh+8ESbdN9nCCAI97OxYHKW2GuVF2AN/ODhItOVTuFe/OG7aeLC+
-	 XScELlVNae9x75pU131gkMsi24NVmct9bFBz8ptOkROYH7vFI6+JQtEtD92u5LfE/oVvH
-	 rGpQwZisvL07i4lg/ZmplmaMe1CQu36Bh9rFFaGva1m+R9viv9W9smLZVRYyHPmCrFze3
-	 sILqK2fPibbGdArKjFoFGC26ggH4mKhF7gzvqb0hJr1uHiFDMYSYizBxO6HEZbWjkI9MZ
-	 f7H27SfOA5SK4iyvdiB4pDRKayKCUFWKDBMrSLNZbEKXXqMzp2xfYNb/TmkSir82f9g==
+	bh=To6iibx9hPvPbHKUZGb8qXIhVjECHf3UF4sKsde97eE=;
+	b=wNxDWW8WmPLWVNi0jsVLeQ0Vy12WVAe2ShYQnFBohzbYzrFGt6jWb42JxQj5Gv907Ght
+	 4escFd+tnbPKtq89uOWGjuEjjhXRBZqx+vCP2yh00iSXuqO6Usx6DYJgB4Yg7ZCDi3ztg
+	 IV2F7SnHLQ5tsGx+9PQHj3joy33oWVzk2gtsRbT7T+BcwvVQ2faEjvjiQT+pXSHBaawoe
+	 yHSdDOYgUv7esqr/igW+CRMxkXuS6BXiGAo2uq5T81dztT7XqtYS2G+wg7iTIoyAIwtuV
+	 XpfIfJN7j+MJhRw02H9lFgMI8FFB+iQDnkGkfclFcMZ5xoykMXk4OH/v9OHb4TXFupg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5N1ur5D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hIEfT/9c";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6136097328;
-	Mon, 21 Dec 2026 17:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4E060987C1;
+	Mon, 21 Dec 2026 17:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5N1ur5D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEDF51F000DD;
-	Mon, 21 Dec 2026 17:20:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIEfT/9c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430E61F000D9;
+	Mon, 21 Dec 2026 17:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873607;
-	bh=81f1AJ9UM+gS7KTTLxCJoP92SaVBbJJgVpqJ6I284V8=;
+	s=k20260515; t=1797873609;
+	bh=To6iibx9hPvPbHKUZGb8qXIhVjECHf3UF4sKsde97eE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j5N1ur5DGhLxBAOuSveR7ZwI/BmSXGCuZc4SUsZpv/7HMWk/mxJoM0WOSEi2FsdF0
-	 JtcnRBeGfvly3SW/77ppOYdXf8ImkqcZU3/7QB1xUTs6LMr/3gJv6EaChIxlrgNQY2
-	 6zBPvPCqj5s0KRSPqYLD69szMJ1wvoEH0VFWxcxvthIvzVUICIfTTl9wATZdjJpBpE
-	 4PkKOWLBuH1j8uBkHPSjzWF4LtUHySt2EpBKYXAimsxmtSDDvGKMMaKDfYISUt5l+K
-	 u3qtLDbbPJVQYwwtIhRd9TydnUTrsUGxkyMS5+HKY/kyNBxfVUhMWQTqAFPQ5/TTQg
-	 jCm6YSrS2d02A==
+	b=hIEfT/9ciHBRI9JKJIByQDR+3yG1erAxstXyIS2NU5mmnxX6GI271ELWoGjicv4G1
+	 lnLVAsOXmH5XNHAlGTrvVc1BG1d9dtbHTj1Je32rI1zfow2ddnH6+OtQ4LDaSiVGY2
+	 Vne1APQ14F7kj6PSl4BUHM9ayTmlNZ2jkR9recjtNJWq1JuneP/QV+WeQEAJhP7Qbu
+	 yfM77shkjh7M0L9o8ajEfNoxEKaUrau5C/qAAWteXeIsa8nZBi3psiqnpT/vnC/1rE
+	 SOGBdtgfRIBZsr8l39mpYb5WsS6q6fZQkZF/f9R2VMrEACqmpZ3SWeFLCH2opPBusK
+	 Z/2tqUiLIZ24A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Sasha Levin <sashal@kernel.org>,
+	andreas.noever@gmail.com,
+	michael.jamet@intel.com,
+	YehezkelShB@gmail.com,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: probe for sanitizer support in fchmodat2 and openat2
-Date: Mon, 21 Dec 2026 11:52:17 -0500
-Message-ID: <20261221171316.1184659-222-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] thunderbolt: Require complete DROM entry headers
+Date: Mon, 21 Dec 2026 11:52:18 -0500
+Message-ID: <20261221171316.1184659-223-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,360 +72,433 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ Upstream commit e00d0eb8e3e7cb0ce97f40225a3642d3f8118d02 ]
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-The fchmodat2 and openat2 tests are always built with -fsanitize=address
-and -fsanitize=undefined. Toolchains without the sanitizer runtimes,
-such as clang without the compiler-rt package, cannot link them and the
-tests fail to build:
+[ Upstream commit b946f490be576691c4c47998cf1d4e41d637fbfb ]
 
-  ld: cannot find /usr/lib/llvm-21/lib/clang/21/lib/x86_64-unknown-linux-gnu/libclang_rt.asan_static.a: No such file or directory
+tb_drom_parse_entries() checks for one byte remaining before reading a
+DROM entry header, but the header occupies two bytes. It also accepts a
+declared length of one byte.
 
-The same happens with USERLDFLAGS=-static, which AddressSanitizer does
-not support. KernelCI's clang builds fail this way on every
-architecture.
+A one-byte tail consequently makes the parser read entry->len outside
+the DROM. A one-byte generic string entry reaches the subtype parser and
+underflows its payload-length calculation.
 
-Link an empty program with the sanitizer flags first, and only add them
-when that works. With the runtimes available the tests are built as
-before.
+Require a complete entry header before reading it and require the
+declared entry length to cover that header. Use subtraction-based bounds
+checks so the firmware-provided length cannot overflow the DROM extent
+calculation.
 
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Link: https://patch.msgid.link/20261103142756.132111-1-sashal@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+While at it, use the actual const type instead of void * to make it
+clear we only read these.
+
+Assisted-by: Codex:gpt-5
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e00d0eb8e3e7` to the checked-out **v7.3.6** tree. I reproduced
-both reported build failures. With either static GCC linking or Clang
-missing its sanitizer runtimes, the original Makefiles produced **zero
-of five** selftest binaries. The patch produced **all five** in both
-configurations. Ordinary GCC and Clang builds retained both sanitizers.
+The local tree is Linux 7.3.6, and its Thunderbolt DROM parser still
+accepts a one-byte entry length. That length underflows the
+vendor/device name copy and reads past the DROM buffer when a device is
+enumerated.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `selftests`, verb `probe`. The patch checks
-whether the toolchain can link with sanitizers before enabling them for
-`fchmodat2` and `openat2`. |
-| 1.2 Tags | `Signed-off-by: Sasha Levin <sashal@kernel.org>` · `Link:`
-[original submission](https://patch.msgid.link/20261103142756.132111-1-
-sashal@kernel.org) · `Signed-off-by: Christian Brauner (Amutable)
-<brauner@kernel.org>`. These are the complete trailers. |
-| 1.3 Body | The author reports a missing Clang ASan archive and a
-second failure with `USERLDFLAGS=-static`. The symptom is a link error
-while building the tests. The message identifies Clang 21 and reports
-failures across KernelCI architectures. It gives no affected kernel-
-version range. [Commit](https://linux.googlesource.com/linux/kernel/git/
-torvalds/linux.git/+/e00d0eb8e3e7cb0ce97f40225a3642d3f8118d02) |
-| 1.4 Hidden fix | The build failure is explicit. The subject describes
-the remedy, and the body supplies the linker diagnostic. |
+**Step 1.1:** [thunderbolt] [Require] complete DROM entry headers before
+the parser reads or trusts them.
 
-### Phase 2 — Diff
+**Step 1.2:** Tags present:
+- Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn> (author)
+- Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+  (Thunderbolt maintainer)
+- Assisted-by: Codex:gpt-5
+- No Reported-by, Tested-by, Reviewed-by, Acked-by, Link, Fixes, or Cc:
+  stable in the commit text that was supplied
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | Two Makefiles, one hunk each, each **+13/−5**. Total
-**+26/−10**. No C functions change. [fchmodat2
-Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/fchmodat2/Makefile:3) · [openat2
-Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/filesystems/openat2/Makefile:3) |
-| 2.2 Before and after | Both hunks remove the unconditional sanitizer
-flags and include `lib.mk` before probing, so the probe sees the
-selected `CC` and `USERLDFLAGS`. `fchmodat2` retains its one program.
-`openat2` retains its four programs and its `helpers.h` dependency. |
-| 2.3 Mechanism | During Makefile evaluation, the compiler links a
-trivial `main` with ASan, UBSan and, on the non-LLVM path, `-static-
-libasan`. A successful link enables the flag set. A failed link leaves
-it out. The probe does not execute the resulting program. |
-| 2.4 Quality and risk | The probe tests the operation that failed,
-including the link step. I verified two limits on `fchmodat2`. First,
-the new flag order overrides an explicit `USERCFLAGS=-fno-sanitize=all`
-on a capable GCC build. Second, putting Clang’s runtime-directory
-override solely in `CPPFLAGS` makes the probe miss it and the real link
-still fail. The first is a behavior change. The second is a
-configuration the patch leaves unfixed. |
+The submitted v3 patch did carry `Fixes: cd22e73bdf5e ("thunderbolt:
+Read port configuration from eeprom.")`. Mika Westerberg dropped that
+tag when applying it, and wrote that he considered the change an
+improvement.
 
-### Phase 3 — Git history
+**Step 1.3:** The message describes two failures in
+`tb_drom_parse_entries()`:
+- The walker treats one leftover byte as enough to read a header, but
+  `struct tb_drom_entry_header` is two bytes, so a one-byte tail is
+  claimed to read `entry->len` past the DROM.
+- A generic string entry whose declared length is one byte reaches
+  `tb_drom_parse_entry_generic()`, and `header->len - sizeof(*header)`
+  underflows.
+- The replacement check refuses to read a header unless two bytes
+  remain, refuses a declared length shorter than the header, and
+  compares lengths by subtraction.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `openat2` required both sanitizers from its
-introduction in `b28a10aedcd4d`, first released in v5.6. `fchmodat2` did
-so from `4859c257d2959`, first released in v6.6. Both commits are
-ancestors of local `HEAD`. Blame identifies later edits to the current
-lines, but the original Makefiles establish when the requirement began.
-|
-| 3.2 Fixes target | There is no `Fixes:` trailer. The two introducing
-commits were verified directly. |
-| 3.3 Related changes | `c652df8a4a9d7` added static libasan linkage.
-`ed3994ac847e0` and `442b15a2d7a3f` later made `-static-libasan`
-conditional for Clang compatibility. Both Makefiles continued to require
-ASan and UBSan. The subsequent `openat2` directory move and
-`O_EMPTYPATH` addition are present locally. |
-| 3.4 Author | Sasha Levin also authored the nearby `mount_setattr`
-build fix `8fa19db00bf36` and `statmount` format fix `de48f2a93e4f2`.
-`MAINTAINERS` lists Shuah Khan for kselftest and Christian Brauner as a
-VFS maintainer. |
-| 3.5 Dependencies | The patch needs only the compiler selection, user
-flags, and link rules already in local `lib.mk`. Neither neighboring fix
-is required. The build succeeded with this patch alone. |
+No kernel version, crash log, or reproducer is in the message.
 
-### Phase 4 — Mailing list
+**Step 1.4:** This is a bounds fix, not a cleanup disguised as one. The
+`const` parameter changes do not alter behavior.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
-found one revision, v1, submitted November 3, 2026. The thread contains
-the submission and Brauner’s November 5 reply accepting it into
-`vfs.fixes`. It contains no objection, requested revision, or stable
-nomination. [Submission](https://patch.msgid.link/20261103142756.132111-
-1-sashal@kernel.org) · [Maintainer
-reply](https://lore.kernel.org/all/20261105-erlauben-zureden-
-fanartikel-4e2f6df8cb89@brauner/) |
-| 4.2 Recipients | Shuah Khan, Christian Brauner, Aleksa Sarai, John
-Hubbard, Nathan Chancellor, and the kselftest, fsdevel, LLVM, and kernel
-lists were included. Brauner replied. The commit carries no formal
-`Reviewed-by:` or `Tested-by:` trailer. [Original
-recipients](https://lists.openwall.net/linux-kernel/2026/11/03/2517) |
-| 4.3 Report and testing | The submission records x86-64 testing with
-GCC 16 and Clang 21, including successful fallback builds and matching
-test results. The archive search found the patch thread. Independent
-KernelCI job logs, the architecture count, and the number of affected
-users remain unverified. [Author’s test report](https://www.mail-
-archive.com/linux-kselftest%40vger.kernel.org/msg31423.html) |
-| 4.4 Series | Standalone patch. `b4 dig -a` found a single patch, and
-Brauner identified it as `[1/1]`. |
-| 4.5 Stable discussion | The stable archive returned “No results found”
-for both the exact subject and a query combining `fchmodat2`, `openat2`,
-and `compiler-rt`. |
+## Phase 2: Diff analysis
 
-### Phase 5 — Build-path analysis
+**Step 2.1:** One file, `drivers/thunderbolt/eeprom.c`. The behavioral
+edit is inside `tb_drom_parse_entries()`.
+`tb_drom_parse_entry_generic()` and `tb_drom_parse_entry_port()` only
+gain `const` on the header pointer and on the port-entry cast. Scope is
+a single-function bounds change plus type qualifiers.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The affected entry points are the two
-suite Makefiles. |
-| 5.2 Callers | The selftests Makefile lists both suites in `TARGETS`.
-Its `all` recipe invokes each suite’s Makefile. Direct per-suite builds
-use the same rules. [Target list](/home/sasha/linux-
-cve/tools/testing/selftests/Makefile:34) · [Recursive
-build](/home/sasha/linux-cve/tools/testing/selftests/Makefile:227) |
-| 5.3 Callees | `lib.mk` selects GCC or Clang, incorporates `USERCFLAGS`
-and `USERLDFLAGS`, and invokes `$(LINK.c)` for generated C programs.
-[Compiler selection](/home/sasha/linux-
-cve/tools/testing/selftests/lib.mk:3) · [Flags and link
-recipe](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:205) |
-| 5.4 Reachability | A user building either suite reaches the affected
-link step. I reproduced it as UID 1000. The failure occurs before any
-selftest syscall runs. |
-| 5.5 Siblings | A selftest Makefile search found the unconditional
-ASan/UBSan pair in these two suites. BPF gates ASan on `ASAN`, and
-nolibc probes a UBSan trap-mode compiler option. |
+**Step 2.2:**
+- Before, the loop forms the header pointer, then rejects the entry only
+  when `pos + 1 == drom_size`, `pos + entry->len > drom_size`, or
+  `entry->len == 0`.
+- After, it returns `-EIO` if fewer than `sizeof(struct
+  tb_drom_entry_header)` bytes remain, and only then reads the header.
+  It also returns `-EIO` when `entry->len < sizeof(*entry)` or
+  `entry->len > drom_size - pos`.
+- Affected path: every DROM entry during router enumeration. Error path
+  stays `-EIO` plus the existing `"DROM buffer overrun"` warning.
 
-### Phase 6 — Local applicability
+**Step 2.3:** Memory-safety / bounds fix.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. Both local Makefiles contain the unconditional sanitizer
-flags. Both failures reproduced here. |
-| 6.2 Backport difficulty | **Clean apply.** The local Makefile blobs
-exactly match the candidate’s parent in both paths. `git apply --check
---verbose` succeeded. No path or context adjustment is needed. |
-| 6.3 Equivalent fix | The local file histories and current recipes show
-the earlier Clang flag fix but no equivalent link probe. The pre-patch
-build results confirm the bug persists. |
+The header in this tree is packed and two bytes:
 
-### Phase 7 — Subsystem
+```245:250:drivers/thunderbolt/eeprom.c
+struct tb_drom_entry_header {
+        u8 len;
+        u8 index:6;
+        bool port_disabled:1; /* only valid if type is
+TB_DROM_ENTRY_PORT */
+        enum tb_drom_entry_type type:1;
+} __packed;
+```
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for kernel runtime impact. The
-changed files build userspace filesystem selftests. Their availability
-matters to people and CI systems validating the kernel. |
-| 7.2 Activity | The latest 20 local selftest changes show active
-maintenance across multiple suites. The narrower histories show four
-commits touching the `fchmodat2` Makefile and three touching the current
-`openat2` Makefile path. |
+`len` is a `u8`. A length of 0 was already rejected. A length of 1 was
+not. For vendor and device name entries the parser does:
 
-### Phase 8 — Impact and risk
+```333:336:drivers/thunderbolt/eeprom.c
+        case 1:
+                /* Length includes 2 bytes header so remove it before
+copy */
+                sw->vendor_name = kstrndup(entry->data,
+                        header->len - sizeof(*header), GFP_KERNEL);
+```
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Toolchain-specific. Affected users build either suite
-with unavailable sanitizer runtimes or an incompatible static-link
-configuration. |
-| 8.2 Trigger | An ordinary unprivileged build suffices. Both
-configurations failed on every attempted pre-patch binary in the local
-x86-64 check. |
-| 8.3 Severity | **MEDIUM.** The failure prevents five validation
-programs from building. Its demonstrated impact is lost test coverage. |
-| 8.4 Risk versus benefit | **High benefit for affected builders, low
-overall backport risk.** Both suites become buildable, and default
-sanitizer-capable builds retain instrumentation. The explicit opt-out
-regression is the principal downside. |
+`sizeof(*header)` is 2. With `len == 1`, usual arithmetic conversions
+turn that subtraction into `size_t` arithmetic. A standalone model of
+this packed struct produced `len - sizeof == 18446744073709551615`
+(`SIZE_MAX`). `kstrndup()` then calls `strnlen(s, max)` (`mm/util.c`),
+so the copy walks until a NUL, starting at `entry->data` (two bytes past
+the entry start). That is outside a one-byte entry and, when the entry
+sits at the end of the allocated DROM, past the allocation.
 
-### Phase 9 — Decision
+The one-byte-tail claim in the message does not match the C `||` rules.
+`pos + 1 == drom_size` is already true when one byte remains, so
+`entry->len` is not evaluated. A model of that condition rejected the
+one-byte tail and accepted `len == 1` when two bytes remained. The new
+pre-check makes the tail case explicit; the new `len < sizeof(*entry)`
+check is what stops the underflow.
 
-**9.1 Record:** The strongest evidence for backporting is the local
-before-and-after result across five binaries, the exact preimage match,
-and the preservation of instrumentation on ordinary builds. The evidence
-against is the changed precedence of `USERCFLAGS` and the incomplete
-probe for configurations that supply link-relevant options through
-`CPPFLAGS`. The decision does not depend on the unverified breadth of
-the KernelCI failures.
+`entry->len` cannot wrap `pos + entry->len` here. `data_len` is a 12-bit
+field, `TB_DROM_DATA_START` is 13, and `len` is a `u8`, so the sum stays
+far below 16 bits. The subtraction form is equivalent for those values.
 
-**9.2 Record:** The local stable rules explicitly include build errors.
-[Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8)
+**Step 2.4:** The new checks match the two-byte header and the comment
+that length includes that header. They do not change the success path
+for a spec-sized entry. Parse failure already returns `-EIO`. No new
+API, lock, or data structure. Regression risk is limited to DROMs that
+contain a declared length of 1, which cannot be a valid header.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Correct and tested for the reported failures | PASS | Both failures
-reproduced and cleared locally. Both sanitizer-capable controls retained
-instrumentation. The flag-handling limits are recorded in 2.4. |
-| 2. Fixes a real user-facing bug | PASS | Both suites failed to link
-with the original Makefiles. |
-| 3. Important issue | PASS | Reproducible build failure eliminates five
-selftest binaries. Build errors qualify under the local rules. |
-| 4. Small and contained | PASS | Two Makefiles, +26/−10, 68 diff lines
-including context and headers. |
-| 5. No new feature or API | PASS | Only build-time selection of
-existing compiler flags changes. |
-| 6. Applies to this tree | PASS | Exact preimages, successful apply
-check, successful local builds. |
+## Phase 3: Git history
 
-**9.3 Record:** Build-fix exception.
+**Step 3.1:** `git blame` puts the weak check at `cd22e73bdf5e` (Andreas
+Noever, 2014-06-19, “thunderbolt: Read port configuration from
+eeprom.”). The underflowing `kstrndup()` was added in `72ee33907b629`
+(Mika Westerberg, 2017-06-09, “thunderbolt: Read vendor and device name
+from DROM”). Both are ancestors of HEAD.
 
-**9.4 Record:** The reproducible recovery of both suites justifies the
-backport to v7.3.6. The observed flag-precedence issue narrows the claim
-that every previously working configuration behaves identically.
+**Step 3.2:** No Fixes tag remains on the applied commit. The original
+v3 submission used `cd22e73bdf5e`. That commit is in this tree. It
+introduced the one-byte check; the string underflow arrived later, with
+the name parser.
 
-### Verification
+**Step 3.3:** Recent history of `drivers/thunderbolt/eeprom.c` includes
+`d6764992f17b2` (“thunderbolt: Bound the DROM dual link port number
+before indexing sw->ports”, 2026-07-27), which is already in this tree.
+That patch is a different DROM bounds bug, marked `Fixes:` and `Cc:
+stable`, for a malicious or malformed device. No commit in this file has
+the subject “Require complete DROM entry headers”. This change is
+standalone. It was patch 1/2 of “thunderbolt: validate DROM entry
+extents”; patch 2/2 (USB4 product-descriptor size) is not part of this
+diff. The maintainer later dropped patch 2 after it failed on his
+hardware because `sizeof` the descriptor was larger than the on-wire
+entry.
 
-- **Phase 1.** Located the upstream commit with a path-limited subject
-  search and read its complete message and trailers with `git show`.
-- **Phase 2.** Inspected both hunks, `--numstat`, the common link
-  recipe, and the 68-line diff. Built `fchmodat2` before and after with
-  an explicit sanitizer opt-out and with a runtime-directory override in
-  `CPPFLAGS`. The verbose commands and binary symbols confirmed both
-  limitations.
-- **Phase 3.** Used line-limited blame, path-limited logs including the
-  former `openat2` path, original Makefile contents, author history, and
-  `MAINTAINERS`. `git merge-base --is-ancestor` against adjacent release
-  tags and `HEAD` confirmed both introduction versions and local
-  ancestry.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read both
-  messages in the resulting thread. Direct browser and generic HTTP
-  archive requests failed. The b4 archive interface retrieved the
-  discussion and returned explicit no-match responses for both stable
-  queries.
-- **Phase 5.** Traced the top-level kselftest target, suite recursion,
-  compiler selection, user flags, and final link command directly in the
-  Makefiles. Searched sibling Makefiles for sanitizer flags.
-- **Phase 6.** Checked `HEAD`, the version Makefile, preimage blob IDs,
-  candidate ancestry, and clean patch application. Used temporary
-  patched Makefiles with the checkout’s real sources and `lib.mk`. A
-  final targeted `git diff` confirmed the reviewed files stayed
-  unmodified.
-- **Phase 7.** Read the most recent 20 selftest changes and the
-  histories of both affected Makefiles.
-- **Phase 8.** Built as UID 1000 on x86-64 using GCC 16.2 and Clang
-  21.1.8. `nm` checked ASan and UBSan symbols in each binary. `file`
-  confirmed all five GCC static outputs were statically linked.
+**Step 3.4:** Pengpeng Hou has no thunderbolt commits in this tree. Mika
+Westerberg is a listed maintainer and signed off.
 
-  | Local configuration | Original v7.3.6 | With patch |
-  |---|---:|---:|
-  | GCC, normal | 5/5 with ASan and UBSan | 5/5 with ASan and UBSan |
-  | Clang, normal | 5/5 with ASan and UBSan | 5/5 with ASan and UBSan |
-  | GCC, `USERLDFLAGS=-static` | 0/5, incompatible ASan flag | 5/5
-  static, without sanitizers |
-  | Clang, resource directory containing headers but no runtimes | 0/5,
-  missing ASan archives | 5/5 without sanitizers |
+**Step 3.5:** The patch uses only types and helpers already in this file
+(`tb_drom_entry_header`, `tb_sw_warn`). It does not depend on patch 2/2.
+It applies to the current function body as written.
 
-- **Phase 9.** Compared the measured results and diff against the
-  checked-out stable rules. Local verification covered building and
-  linking. Runtime equivalence comes from the author’s test report.
-  Independent cross-architecture KernelCI results remain unverified.
+## Phase 4: Mailing list
+
+**Step 4.1:** The commit is not an object in this checkout, so `b4 dig
+-c <sha>` cannot be run. Lore search found the submission:
+
+- Series: `[PATCH v3 0/2] thunderbolt: validate DROM entry extents` (13
+  Aug 2026), message `<20260813152206.28059-1-pengpeng@iscas.ac.cn>`
+- This patch: `[PATCH v3 1/2] thunderbolt: require complete DROM entry
+  headers`, `<20260813152357.32379-1-pengpeng@iscas.ac.cn>`
+- Earlier revision: `[PATCH] thunderbolt: validate DROM entry lengths`
+  (6 Jul 2026)
+
+The cover letter says the series was reviewed statically and was not
+tested with a malformed DROM. Mika applied both patches to
+`thunderbolt.git/next` on 31 Aug 2026, dropped the Fixes tag (“more like
+improvements”), and added the `const` qualifiers that are in the commit
+under review. The same day he tested on hardware, reverted only patch 2,
+and kept this one. It was then included in the USB/Thunderbolt pull for
+7.4-rc1. No NAK of this patch showed up in the retrieved discussion.
+
+**Step 4.2:** v3 was sent to Mika Westerberg, Andreas Noever, Yehezkel
+Bernat, Greg Kroah-Hartman, and linux-usb. Those are the MAINTAINERS
+entries for the Thunderbolt driver.
+
+**Step 4.3:** No Reported-by, syzbot, or bugzilla link. The failure mode
+is from inspection of the parser, not a published crash report.
+
+**Step 4.4:** Patch 2/2 is not required for this fix and was reverted
+upstream because it broke a real device. This commit is the patch that
+remained.
+
+**Step 4.5:** No stable-list discussion of this subject was in the lore
+hits. The maintainer removed `Fixes:` rather than nominating it.
+
+## Phase 5: Code paths
+
+**Step 5.1:** Functions touched: `tb_drom_parse_entries`,
+`tb_drom_parse_entry_generic`, `tb_drom_parse_entry_port`.
+
+**Step 5.2:** `tb_drom_parse_entries()` is called from
+`tb_drom_parse_v1()` and `usb4_drom_parse()`, both from
+`tb_drom_parse()`, from `tb_drom_host_read()` / `tb_drom_device_read()`,
+from `tb_drom_read()`. `tb_drom_read()` runs in `tb_switch_add()` during
+domain setup and device scan (`tb_scan_port()` in `tb.c`, and the ICM
+equivalents). That is device discovery, before the switch is registered
+with the driver core. A CRC32 mismatch only logs and continues
+(`tb_drom_parse_v1()` / `usb4_drom_parse()`), so a bad checksum does not
+stop the walk.
+
+**Step 5.3:** The name path calls `kstrndup()` → `strnlen()`. Names are
+later emitted by `vendor_name_show()` and `device_name_show()`.
+
+**Step 5.4:** A connected Thunderbolt or USB4 router supplies the DROM
+(bit-bang EEPROM or USB4 DROM read). Enumeration calls the parser
+without a separate userspace request. `DEVICE_ATTR_RO` is mode `0444`
+(`include/linux/device.h`), so a copied name is world-readable. An
+unprivileged process cannot inject the DROM by a normal syscall; a
+device on the bus can.
+
+**Step 5.5:** The same file already bounds `header->index` and, after
+`d6764992f17b2`, `dual_link_port_nr`, before indexing `sw->ports[]`. The
+generic index-9 product descriptor is still copied without a full-
+structure length check. That was patch 2/2, which was reverted upstream,
+and this commit does not change it.
+
+## Phase 6: This tree
+
+**Step 6.1:** `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `tb_drom_parse_entries()` still has
+the pre-patch check (`pos + 1 == drom_size || pos + entry->len >
+drom_size || !entry->len`). The bug is in this tree. The length check
+dates from 2014; the underflowing name copy from 2017.
+
+**Step 6.2:** The hunk context matches this file, including the `const`
+edits against the current non-const signatures. Expected apply result:
+clean.
+
+**Step 6.3:** `git log --grep="Require complete DROM" --
+drivers/thunderbolt/eeprom.c` is empty. The dual-link bounds fix is a
+different check and is already present. Nothing else in this file
+rejects `len < 2`.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Thunderbolt driver (`drivers/thunderbolt/`). Important: it
+enumerates routers and publishes their identity, on a bus that accepts
+external devices. Not core mm/vfs, and not a staging driver.
+
+**Step 7.2:** The file is still actively maintained (bounds fix in July
+2026, USB4 DROM work earlier). The weak check itself has been stable
+since v3.17-era code.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Users with a Thunderbolt or USB4 host, when a router DROM
+is parsed (host router at setup, device router on connect). Config-
+specific to `CONFIG_USB4` / the thunderbolt driver.
+
+**Step 8.2:** Trigger is a DROM entry with `len == 1`, type generic, and
+index 1 or 2, while at least two bytes remain in the buffer. A device
+can present that image; checksum failure does not skip parsing. Ordinary
+spec-compliant entries use a length that includes the two-byte header
+and never hit the new rejection. Not a timing race.
+
+**Step 8.3:** `strnlen()` with a `SIZE_MAX` cap reads past the DROM
+allocation until a NUL. That is an out-of-bounds read. If a NUL exists
+in the following heap, the bytes are stored in `vendor_name` or
+`device_name` and exposed through mode-0444 sysfs. If the read leaves
+mapped memory, the scan path faults. Severity: HIGH.
+
+**Step 8.4:** Benefit is stopping that over-read on device enumeration.
+Risk is low: the added conditions are a few lines, maintainer-tested on
+real hardware, and a rejected entry takes the existing `-EIO` path.
+`tb_switch_add()` already warns and continues if `tb_drom_read()` fails,
+which is the same outcome as today’s overrun return. Benefit outweighs
+risk.
+
+## Phase 9: Synthesis
+
+**For:** Verified `len == 1` underflow to `SIZE_MAX` and an unbounded
+`strnlen` into a world-readable sysfs string; reachable from router
+enumeration of device-supplied DROM; CRC mismatch does not block
+parsing; same threat class as the DROM OOB fix already in this tree;
+small; no new ABI; maintainer kept it after a hardware test and it
+shipped toward 7.4; the buggy code is in 7.3.6 and the patch matches it.
+
+**Against:** No fuzzer or user report. The maintainer called it an
+improvement and removed `Fixes:`. The one-byte tail does not actually
+dereference `entry->len`, because `||` short-circuits. `pos + len`
+cannot wrap given a 12-bit `data_len` and a `u8` length. The author did
+not test a crafted DROM. Patch 2 of the same series was reverted after
+breaking hardware; this commit does not contain that check.
+
+**Unresolved:** No public crash report confirming a field oops. `b4 dig`
+was not possible without a local commit object. Lore was retrieved
+through mirrors after lore.kernel.org returned 403.
+
+Stable-rule checklist:
+1. Obviously correct and tested: PASS. The length check is direct; the
+   maintainer ran it on hardware. Malformed-DROM testing was static
+   only.
+2. Fixes a real bug that affects users: PASS. A one-byte generic string
+   entry over-reads on enumeration.
+3. Important: PASS. Out-of-bounds read, heap disclosure or fault, from
+   device-supplied firmware data. Severity HIGH.
+4. Small and contained: PASS. One function’s bounds check, plus `const`.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Pre-image matches 7.3.6.
+
+Exception category: none. This is a parser bounds fix, not a device ID,
+quirk, DT, build, or documentation change.
+
+The commit should be backported to this 7.3.6 tree. It closes a real
+DROM over-read that is still present, it is small, and the part of the
+series that broke hardware is not in this patch.
+
+Verification:
+- [Phase 1] Commit text parsed: no stable/Fixes/Reported-by in the
+  applied message; Assisted-by Codex; SOB from author and Mika
+  Westerberg
+- [Phase 2] Local `tb_drom_parse_entries()` still uses `pos + 1 ==
+  drom_size || pos + entry->len > drom_size || !entry->len`; header
+  struct is packed and `len` is `u8`
+- [Phase 2] `kstrndup()` in `mm/util.c` calls `strnlen(s, max)`; name
+  entries subtract `sizeof(*header)` from `header->len`
+- [Phase 2] Compiled a packed-header model: `sizeof == 2`, `len == 1`
+  yields `SIZE_MAX`; one-byte tail matches the old reject clause; `len
+  == 1` with two bytes left is accepted
+- [Phase 3] `git blame`: weak check from `cd22e73bdf5e` (2014), name
+  copy from `72ee33907b629` (2017); both `git merge-base --is-ancestor`
+  HEAD
+- [Phase 3] `git log --oneline -20` and `--grep="Require complete DROM"`
+  on `drivers/thunderbolt/eeprom.c`: fix absent; `d6764992f17b2` is a
+  different, already-applied DROM bounds fix with `Cc: stable`
+- [Phase 3] `4796efdd16a80` message confirms USB4 DROM CRC mismatch
+  warns and continues parsing
+- [Phase 4] Lore/patchew: v3 1/2 is this change; maintainer applied it,
+  dropped `Fixes:`, kept it after hardware testing, and reverted only
+  patch 2; listed in the 7.4-rc1 USB/Thunderbolt pull
+- [Phase 4] `b4 dig` not run: the commit object is not in this checkout.
+  lore.kernel.org fetch returned 403; thread content came from the
+  search index and patchew
+- [Phase 5] Call chain: `tb_scan_port` / domain init → `tb_switch_add` →
+  `tb_drom_read` → `tb_drom_parse_entries`; names shown from `switch.c`
+  `vendor_name_show` / `device_name_show`
+- [Phase 5] `__DEVICE_ATTR_RO` is mode `0444`
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`; buggy
+  lines present; patch context matches
+- [Phase 7] MAINTAINERS Thunderbolt driver: Mika Westerberg, Andreas
+  Noever, Yehezkel Bernat, linux-usb
+- [Phase 8] Failure mode: `strnlen` past the DROM allocation on router
+  scan; HIGH
+- UNVERIFIED: no field crash report; malformed DROM was not executed on
+  this machine
 
 **YES**
 
- tools/testing/selftests/fchmodat2/Makefile     | 18 +++++++++++++-----
- .../selftests/filesystems/openat2/Makefile     | 18 +++++++++++++-----
- 2 files changed, 26 insertions(+), 10 deletions(-)
+ drivers/thunderbolt/eeprom.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/tools/testing/selftests/fchmodat2/Makefile b/tools/testing/selftests/fchmodat2/Makefile
-index 4373cea79b794..21f6b0b0cdc8f 100644
---- a/tools/testing/selftests/fchmodat2/Makefile
-+++ b/tools/testing/selftests/fchmodat2/Makefile
-@@ -1,15 +1,23 @@
- # SPDX-License-Identifier: GPL-2.0-or-later
+diff --git a/drivers/thunderbolt/eeprom.c b/drivers/thunderbolt/eeprom.c
+index 2a13fa6888ba1..2acfe83928b6d 100644
+--- a/drivers/thunderbolt/eeprom.c
++++ b/drivers/thunderbolt/eeprom.c
+@@ -324,7 +324,7 @@ int tb_drom_read_uid_only(struct tb_switch *sw, u64 *uid)
+ }
  
--CFLAGS += -Wall -O2 -g -fsanitize=address -fsanitize=undefined $(KHDR_INCLUDES)
-+CFLAGS += -Wall -O2 -g $(KHDR_INCLUDES)
+ static int tb_drom_parse_entry_generic(struct tb_switch *sw,
+-		struct tb_drom_entry_header *header)
++		const struct tb_drom_entry_header *header)
+ {
+ 	const struct tb_drom_entry_generic *entry =
+ 		(const struct tb_drom_entry_generic *)header;
+@@ -360,7 +360,7 @@ static int tb_drom_parse_entry_generic(struct tb_switch *sw,
+ }
+ 
+ static int tb_drom_parse_entry_port(struct tb_switch *sw,
+-				    struct tb_drom_entry_header *header)
++				    const struct tb_drom_entry_header *header)
+ {
+ 	struct tb_port *port;
+ 	int res;
+@@ -386,11 +386,13 @@ static int tb_drom_parse_entry_port(struct tb_switch *sw,
+ 	type &= 0xffffff;
+ 
+ 	if (type == TB_TYPE_PORT) {
+-		struct tb_drom_entry_port *entry = (void *) header;
++		const struct tb_drom_entry_port *entry =
++			(const struct tb_drom_entry_port *)header;
 +
-+TEST_GEN_PROGS := fchmodat2_test
+ 		if (header->len != sizeof(*entry)) {
+ 			tb_sw_warn(sw,
+ 				"port entry has size %#x (expected %#zx)\n",
+-				header->len, sizeof(struct tb_drom_entry_port));
++				header->len, sizeof(*entry));
+ 			return -EIO;
+ 		}
+ 		port->link_nr = entry->link_nr;
+@@ -421,9 +423,16 @@ static int tb_drom_parse_entries(struct tb_switch *sw, size_t header_size)
+ 	int res;
+ 
+ 	while (pos < drom_size) {
+-		struct tb_drom_entry_header *entry = (void *) (sw->drom + pos);
+-		if (pos + 1 == drom_size || pos + entry->len > drom_size
+-				|| !entry->len) {
++		const struct tb_drom_entry_header *entry;
 +
-+include ../lib.mk
- 
- # gcc requires -static-libasan in order to ensure that Address Sanitizer's
- # library is the first one loaded. However, clang already statically links the
- # Address Sanitizer if -fsanitize is specified. Therefore, simply omit
- # -static-libasan for clang builds.
-+SANITIZER_CFLAGS := -fsanitize=address -fsanitize=undefined
- ifeq ($(LLVM),)
--    CFLAGS += -static-libasan
-+    SANITIZER_CFLAGS += -static-libasan
- endif
- 
--TEST_GEN_PROGS := fchmodat2_test
--
--include ../lib.mk
-+# Build without the sanitizers when the toolchain cannot link them.
-+ifeq ($(shell echo 'int main(void) { return 0; }' | $(CC) $(CFLAGS) \
-+	$(SANITIZER_CFLAGS) $(LDFLAGS) -x c - -o /dev/null >/dev/null 2>&1 && \
-+	echo y),y)
-+CFLAGS += $(SANITIZER_CFLAGS)
-+endif
-diff --git a/tools/testing/selftests/filesystems/openat2/Makefile b/tools/testing/selftests/filesystems/openat2/Makefile
-index d848aac96bded..2f712dfcbf75c 100644
---- a/tools/testing/selftests/filesystems/openat2/Makefile
-+++ b/tools/testing/selftests/filesystems/openat2/Makefile
-@@ -1,17 +1,25 @@
- # SPDX-License-Identifier: GPL-2.0-or-later
- 
- CFLAGS += $(KHDR_INCLUDES)
--CFLAGS += -Wall -O2 -g -fsanitize=address -fsanitize=undefined $(TOOLS_INCLUDES)
-+CFLAGS += -Wall -O2 -g $(TOOLS_INCLUDES)
- TEST_GEN_PROGS := openat2_test resolve_test rename_attack_test emptypath_test
- 
-+LOCAL_HDRS += helpers.h
++		if (drom_size - pos < sizeof(*entry)) {
++			tb_sw_warn(sw, "DROM buffer overrun\n");
++			return -EIO;
++		}
 +
-+include ../../lib.mk
-+
- # gcc requires -static-libasan in order to ensure that Address Sanitizer's
- # library is the first one loaded. However, clang already statically links the
- # Address Sanitizer if -fsanitize is specified. Therefore, simply omit
- # -static-libasan for clang builds.
-+SANITIZER_CFLAGS := -fsanitize=address -fsanitize=undefined
- ifeq ($(LLVM),)
--    CFLAGS += -static-libasan
-+    SANITIZER_CFLAGS += -static-libasan
- endif
- 
--LOCAL_HDRS += helpers.h
--
--include ../../lib.mk
-+# Build without the sanitizers when the toolchain cannot link them.
-+ifeq ($(shell echo 'int main(void) { return 0; }' | $(CC) $(CFLAGS) \
-+	$(SANITIZER_CFLAGS) $(LDFLAGS) -x c - -o /dev/null >/dev/null 2>&1 && \
-+	echo y),y)
-+CFLAGS += $(SANITIZER_CFLAGS)
-+endif
++		entry = (const struct tb_drom_entry_header *)(sw->drom + pos);
++		if (entry->len < sizeof(*entry) ||
++		    entry->len > drom_size - pos) {
+ 			tb_sw_warn(sw, "DROM buffer overrun\n");
+ 			return -EIO;
+ 		}
 -- 
 2.53.0
 
