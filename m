@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873758;
-	b=N5sUsiFydsXnhOUkyyCBLAjKAPxVrZXjzyYJtYC/RQ/JhTC/fMamNAVEa9ROdn/mMV4m
-	 hp1h/9jv80qA1nH1X/yO6HvWU55dyQMlOYIJ5Ih+rr2Djyzoefcm/rXrWcK4x/t7xFsU2
-	 DKpMzC+E7xwfxOnGNk4EISe28X/yKK5X4fRXMtdLgcQ3Ep3ym4vzVNZnlvNTIYU4KlPG8
-	 9ekksq7agoWRO40Crcfu8xWpdUaLxs7jFRnNsMeRli+NL596SuKMKUQLyFWbVbtFsDbOP
-	 n1PaJ76SJNvWHx2EKsFivPCetQHqATZyPa/updQNnSPeAw9JcprfqooUaOL5SI/2JHg==
+	t=1797873760;
+	b=1mMOM2ViB/5ms1qPsPxLH6v6qOlKqa+bQqNkQP/MxAZU8R92V6kVqdES5W8O16JYraGB
+	 /OVGEMDYHiAO6p+ZG0oDfScSiiXcyJ8H99J06BNGHPuI+2vYDyw6yf8zVrrLUTF0j4Cys
+	 jJbVoUvDYhkVCRaeFIalXzdSrBxHh/7aCfjurQe6xKjmLu7rAYfRnC/kKZ5hafGwVmoil
+	 ZUuynyu/rxvEvs9Y5rrqHnMHkrYAO+vtoJ/w3rE4jVAXR9FliQ1tdcXzL+7YtJMuk97Tp
+	 V+JXokdj5jR3qNFj8/5RCJpx0ZkWAO9daNnek2RaJ+98TCcQ3LkL5qKw5djUelA78vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873760;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IuNXI4e2N+54pCmXP5G8J6+mnQgwESIcGmukEaFljFs=;
-	b=kxOoSMsE+AWIpC8KEe0XKryYGqHP7JqmKw6TCBszpdZ9f7hdKyvBDR0d0NKc6mtCqUT3
-	 thEBLXM/48GLdbD+UW+TiJJ2aTd8MrRUK+xjUpfWIcZHOrtXL5syTlkfJtfETzdL5mnbs
-	 tHKrzQ2JQhJxaGdrth+7z7phoMou8spFFmGNFLoH30biWIdS96WIZJl/UK+dvRCQZa6jC
-	 vaT/RHvRU19di3oQDvBBeHSX3P9a3aUTRAL96UwJDDfGL68tybx+SslMuaj5vLnpZG7ot
-	 jCQBBu08xaDxs1bG7h+BytbCUW6JQHTz2NtpfC3YYroHBpLZVPy06rYc12jKP5/NrbA==
+	bh=UdslqIJ1OJZEadmT0fPjEwuy1qcQTvoAi6LZS9UxBkY=;
+	b=T9iKEhQRePVhEOHCpi6YxOd3fRozhY2uOr3XinHO5QlOCF5VHaR68sI4y5Mr+1Gs0hWY
+	 nLNmWq6UtHxOzXU+0zxAbIK4rjMmKYbaUvBVRa/GH7NawYO2B94YOc2YoCA6jMmJdRHmx
+	 nT7jZc6dK0m6FNNvwrFkurb4XWgP4R+QhpRCeJTyb9cTUmjAjK/OnuS49Ib5et145M1R4
+	 a6dZ9QQ9BCruCr7puTDfRKd0zcEt1fkFr+/H4d+i2Po91JXki5CR0ZloiIxpQ7KTi3X0a
+	 36yFtfR8ttRjjZhW3N19q5JPJXrtNReWXuzdq/YFkr0XDjweKP9M26SM8JUwUM5ENqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AUbRd/pz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SC3dllLV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B847960B27F9;
-	Mon, 21 Dec 2026 17:22:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCBF6081454;
+	Mon, 21 Dec 2026 17:22:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUbRd/pz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CC21F000DC;
-	Mon, 21 Dec 2026 17:22:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SC3dllLV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DD6C1F000D9;
+	Mon, 21 Dec 2026 17:22:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873758;
-	bh=IuNXI4e2N+54pCmXP5G8J6+mnQgwESIcGmukEaFljFs=;
+	s=k20260515; t=1797873760;
+	bh=UdslqIJ1OJZEadmT0fPjEwuy1qcQTvoAi6LZS9UxBkY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AUbRd/pzefJyWPWX3x4BzKtk0OjbZQsgMme/YxRGR003AIf7UKhwl5t/xYBrZGKsJ
-	 SqmYyQNP1ekbC58JfWcChCm/hEhy954owvf6cgm7xOlQD98/7Bja1XudniOlJRjVT1
-	 hkagjSSsNmDu7Pd7l+8Nqet1I8mTQK8T7qHFpSGhIrtkEEctbJ+EHA01897G1kuhh7
-	 tGfKp+eiTj142VXaj8B6ssNUkE6/t+fmlfeGxtYgdK9UO+Pxiodyyd3oBhGJCKCHB8
-	 u3Cpez7A/ykG2zi9e1K5mJZ+J328aAaB+X68Xa9neunpVaD9rfX2xEpLXVDlRIK/1C
-	 tpx5XTLu485ww==
+	b=SC3dllLV10680W85ttqNo+n0upGTYX25j569XGe+jhnY0JB4AmvDpnZzOnLWvxGsD
+	 jY2kT3IvKB0KXtpk1Q7dVYuWdam+BEyPbYBmCO4/cApw8puQfL9LEu7ycRWTrDWjpn
+	 xfKh7+O45rqB4UK1pYtxuMUeXXpfgTDswIPsRNcz0QJkvQiMhmR0tT3GZH5GJKJjzC
+	 FpibR3wExxxmbNv1VsYePjRl3OYA4BU857DDLlDeJhWrhRurIEdkkiaUxpuTU7pMdm
+	 EYnyeOpKfRoNIRGjQ0QABG7MuCJr3H8nXXE8XZIHrfjRvkYWnuUcWtrHEfdUVWYbIF
+	 LuXBUW9i6TLTA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
+Cc: Zhang Yi <zhangyi@everest-semi.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] iommufd/selftest: Skip when the mock device is not there
-Date: Mon, 21 Dec 2026 11:53:41 -0500
-Message-ID: <20261221171316.1184659-306-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: ES8326: issue about capture pop
+Date: Mon, 21 Dec 2026 11:53:42 -0500
+Message-ID: <20261221171316.1184659-307-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,376 +72,298 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+From: Zhang Yi <zhangyi@everest-semi.com>
 
-[ Upstream commit b1cf7f04c28ff3389559965dc95addbbd02f9138 ]
+[ Upstream commit 5541b1384d4c3ac781a774a0587d7aa78b4e37a9 ]
 
-Both iommufd tests need the mock device the iommufd module registers
-under CONFIG_IOMMUFD_TEST, and they open /dev/iommu in every fixture
-without checking, so on a kernel that does not provide it every case
-fails on the open.
+The original 40 ms setting did not work with all CPUs.
+To achieve better recording performance on most platforms,
+the 40 ms setting has been extended to 100 ms.
 
-Checking the open is not enough on its own. /dev/iommu appears as soon
-as the iommufd module is loaded, which says nothing about the mock
-device: the release config here is CONFIG_IOMMUFD=m with
-CONFIG_IOMMUFD_TEST unset, so the open succeeds and the tests fail later
-in the ioctls that drive the mock device instead. Only the debug config
-sets CONFIG_IOMMUFD_TEST.
-
-/sys/bus/iommufd_mock covers both, it exists only once the module is
-loaded and the kernel was built with CONFIG_IOMMUFD_TEST. Check for it
-once before handing over to the harness, rather than in each of the
-fixtures, and report a skip. test_harness_run() is what TEST_HARNESS_MAIN
-calls anyway, so the tests still run exactly as they did.
-
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Link: https://patch.msgid.link/20260908214825.2682078-2-eva.kurchatova@virtuozzo.com
-Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>
+Link: https://patch.msgid.link/20261119112647.6728-3-zhangyi@everest-semi.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `b1cf7f04c28f` to the checked-out **v7.3.6** tree. I reproduced
-a false failure in `iommufd.simple_close` with the mock bus absent. The
-patch applied cleanly, both binaries built, and the kselftest runner
-reported both as `SKIP`. This corrects a result that stable-kernel
-testers see, with changes confined to two userspace test entry points.
+**Backport `5541b1384d4c3` to the checked-out v7.3.6 tree.** The local
+ES8326 driver still schedules ADC unmute after 40 ms. The codec vendor
+reports that this is too early on some CPU platforms and leaves an
+audible pop at recording startup. The one-line change applies cleanly
+and the patched driver object compiles. Its trade-off is specific: all
+ES8326 capture paths using this callback schedule unmute a nominal 60 ms
+later. [Local capture path](/home/sasha/linux-
+cve/sound/soc/codecs/es8326.c:665) · [Vendor
+submission](https://lore.kernel.org/linux-
+sound/20261119112647.6728-3-zhangyi@everest-semi.com/)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `iommufd/selftest`, action `Skip`. The stated intent is
-to skip the two test programs when their mock bus is unavailable. |
-| 1.2 Tags | `Signed-off-by: Eva Kurchatova
-<eva.kurchatova@virtuozzo.com>`; `Link: https://patch.msgid.link/2026090
-8214825.2682078-2-eva.kurchatova@virtuozzo.com`; `Signed-off-by: Jason
-Gunthorpe <jgg@nvidia.com>`. These are the complete trailers. |
-| 1.3 Body | The author describes two configurations. An absent
-`/dev/iommu` causes an open failure. A loaded iommufd module with
-`CONFIG_IOMMUFD_TEST` unset provides `/dev/iommu`, but omits the mock
-ioctl used by the tests. The author observed the latter configuration in
-a release kernel. The message gives no affected kernel version or crash
-trace. [Original submission](https://lists.openwall.net/linux-
-kernel/2026/09/08/2946) |
-| 1.4 Hidden fix | The fix is explicit. One detail in the message needs
-qualification. The basic fixture **does** check `open()` with
-`ASSERT_NE(-1, self->fd)`. The bug is that it classifies a missing
-prerequisite as a failed test. [Fixture setup](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd.c:63) |
+- **1.1 Record:** The prefix is `ASoC: codecs: ES8326`. The subject
+  names the capture pop without an action verb. The body gives the
+  action as extending the delay from 40 to 100 ms.
+- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
+  Zhang Yi <zhangyi@everest-semi.com>`, `Link:
+  https://patch.msgid.link/20261119112647.6728-3-zhangyi@everest-
+  semi.com`, and `Signed-off-by: Mark Brown <broonie@kernel.org>`. There
+  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`,
+  or `Cc` trailers. [Upstream commit](https://git.kernel.org/linus/5541b
+  1384d4c3ac781a774a0587d7aa78b4e37a9)
+- **1.3 Record:** Zhang reports that 40 ms was insufficient on some
+  CPUs. The earlier patch explains that the pop occurs when the audio
+  frame clock, LRCK, becomes active. The November submission identifies
+  no CPU model, affected kernel version, measured settling time, or
+  reproduction procedure. [November
+  patch](https://lore.kernel.org/linux-
+  sound/20261119112647.6728-3-zhangyi@everest-semi.com/) · [Original
+  explanation](https://lore.kernel.org/linux-
+  sound/20260901104946.20114-1-zhangyi@everest-semi.com/)
+- **1.4 Record:** “Better recording performance” refers to an audible
+  defect. Both the subject and the series cover letter identify pop
+  suppression as the purpose of the delay changes. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20261119112647.6728-1-zhangyi@everest-semi.com/)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `tools/testing/selftests/iommu/iommufd.c` and
-`iommufd_fail_nth.c` each change by **+13/−1**, for **+26/−2** total.
-Both hunks replace `TEST_HARNESS_MAIN`. The PASID tests named in the
-hunk headers are context. |
-| 2.2 Flow | Both old entry points called `test_harness_run(argc, argv)`
-unconditionally. Each new `main()` first calls
-`iommufd_mock_available()`. A failed `access("/sys/bus/iommufd_mock",
-F_OK)` exits through `ksft_exit_skip()`. A successful check reaches the
-original harness call with the original arguments. |
-| 2.3 Mechanism | This is test-result correctness. The kernel registers
-the `iommu` misc device independently of the test option.
-`CONFIG_IOMMUFD_TEST` controls both the test ioctl and the code that
-registers the bus named `iommufd_mock`. That makes the bus a more
-specific prerequisite check than opening `/dev/iommu`. [Driver
-initialization](/home/sasha/linux-cve/drivers/iommu/iommufd/main.c:785)
-· [Ioctl registration](/home/sasha/linux-
-cve/drivers/iommu/iommufd/main.c:519) · [Mock bus
-registration](/home/sasha/linux-
-cve/drivers/iommu/iommufd/selftest.c:2207) |
-| 2.4 Quality and risk | The check is small and uses existing
-interfaces. Its main limitation is that any failed lookup, including a
-hidden sysfs path, produces a skip. It also precedes argument parsing. I
-verified that `iommufd -l` loses its test listing when the bus is
-absent. |
+- **2.1 Record:** One file, `sound/soc/codecs/es8326.c`, with one
+  insertion and one deletion in `es8326_mute()`. One integer literal
+  changes.
+- **2.2 Record:** On capture unmute, the driver sleeps for 300 ms,
+  applies the existing revision-dependent register settings, then queues
+  `capture_pop_work`. The patch changes that last delay from 40 to 100
+  ms. The worker clears the four low bits of `ES8326_ADC_MUTE`. [Capture
+  unmute](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:665) ·
+  [Worker](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:779)
+- **2.3 Record:** This is a hardware timing workaround. Deferring the
+  register write gives the reported startup transient more time to pass
+  while the ADC is muted. The code uses a timer and does not measure
+  clock readiness.
+- **2.4 Record:** The edit is confined to the existing deferred
+  operation. The concrete regression risk is a longer muted interval at
+  the beginning of capture on systems where 40 ms already sufficed. The
+  extra 60 ms is a nominal workqueue delay, not an additional
+  synchronous sleep in PCM prepare.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` traced both unconditional entry points and the
-basic fixture’s open assertion to `57f0988706fe` (`iommufd: Add a
-selftest`). That commit created both files. Ancestry checks place it in
-v6.2-rc1, outside v6.1, and in local `HEAD`. |
-| 3.2 Fixes target | The message has no `Fixes:` trailer. The
-introduction above was established independently by blame, file creation
-history, and ancestry. |
-| 3.3 Related history | `c4e496d41368` added explicit skips for
-inapplicable vIOMMU variants inside individual tests. It leaves the
-binary entry points unconditional. Recent boundary, PASID, and dirty-
-tracking changes also leave those entry points intact. |
-| 3.4 Author | The path-limited author search through the candidate
-found this contribution by Eva Kurchatova. The local `MAINTAINERS` entry
-lists Jason Gunthorpe and Kevin Tian for IOMMUFD. Jason signed and
-committed the change. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:13713) |
-| 3.5 Dependencies | The local tree supplies `ksft_exit_skip()`,
-`test_harness_run()`, and the named mock bus. Both binaries built with
-this patch alone. The other patch in the mail series is independent. |
+- **3.1 Record:** Blame attributes both the queue call and the 40 ms
+  value to `4cb4aead98380`, an earlier commit with the **same subject**.
+  Ancestry checks place that implementation first in v7.3-rc3 and
+  confirm it is in local `HEAD`. The recording-noise issue itself
+  predates that timer. [Original timer
+  change](https://git.kernel.org/linus/4cb4aead98380) · [Earlier
+  capture-noise fix](https://git.kernel.org/linus/8c99a0a607b5e)
+- **3.2 Record:** There is no `Fixes:` target. Following blame instead
+  showed that `4cb4aead98380` replaced an immediate ADC unmute with
+  delayed work. The two subsequent local file changes concern resume
+  error reporting and ALC recovery.
+- **3.3 Record:** Local history includes earlier capture-noise and mic-
+  bias fixes. The November candidate is patch 2 of 4. Its hunk uses the
+  existing worker and register path.
+- **3.4 Record:** Zhang Yi is a recurring Everest codec contributor and
+  authored the original delayed unmute. Local author history also shows
+  ES8326 ALC recovery and ES8389 fixes. `MAINTAINERS` lists Mark Brown
+  and Liam Girdwood for ASoC. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The required prerequisite is `4cb4aead98380`.
+  Inspection of the sibling diffs found no code dependency on their
+  clock-table, filter, or calibration changes. Applying and compiling
+  patch 2 alone confirms that conclusion for this checkout.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing lists
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` recovered the original `[PATCH
-2/2]` submission by message ID. `b4 dig -a` identified v1. The submitted
-and committed hunks use the same check and branch, with different
-wrapping of the diagnostic. Jason replied “Applied thanks.” The
-recovered thread contains neither an objection to patch 2 nor a stable
-nomination. Archive search errors limit claims about other revisions. [S
-ubmission](https://patch.msgid.link/20260908214825.2682078-2-
-eva.kurchatova@virtuozzo.com) · [Maintainer
-reply](https://lists.openwall.net/linux-kernel/2026/09/09/2308) |
-| 4.2 Recipients | `b4 dig -w` confirmed Jason Gunthorpe, Kevin Tian,
-Shuah Khan, and the IOMMU, kselftest, and Linux kernel lists. The thread
-verifies Jason’s response. Recipient status alone establishes no review
-or testing by the others. |
-| 4.3 Bug report | The linked submission is the author’s report of the
-release/debug configuration difference. It contains no separate bug
-tracker, sanitizer report, or count of affected users. [Author’s
-report](https://lists.openwall.net/linux-kernel/2026/09/08/2946) |
-| 4.4 Series | Patch 1 proposed suppressing a GCC warning in
-`_test_cmd_get_hw_info()`. Jason questioned that change in a separate
-reply. Patch 2 uses none of its changes, as the standalone build
-confirms. [Patch 1](https://lists.openwall.net/linux-
-kernel/2026/09/08/2890) · [Patch 1
-review](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/05082.html) |
-| 4.5 Stable discussion | The direct stable archive query returned HTTP
-403, including on retry. A targeted indexed search found no stable-
-specific discussion. Whether another request exists remains unverified
-and carries no weight in the verdict. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID. `b4 dig -a` found
+  v1. The six-message thread contains the cover letter, four patches,
+  and Mark Brown’s upstream application reply. It contains no NAK,
+  revision request, stable nomination, or independent test report.
+  [Patch thread](https://lore.kernel.org/linux-
+  sound/20261119112647.6728-1-zhangyi@everest-semi.com/T/)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that the
+  patch went to `linux-sound@vger.kernel.org` and Mark Brown, with
+  `tiwai@suse.com` and Zhang Yi copied. Brown signed and applied it.
+  [Maintainer reply](https://lore.kernel.org/linux-
+  sound/179511021913.116416.5542166973790534976.b4-ty@b4/)
+- **4.3 Record:** The candidate’s `Link:` leads to the patch itself. The
+  September RFC documents the original noise, and the November
+  submission reports the remaining platform dependence. I found no
+  independent reporter, recording, affected-user count, or hardware test
+  result for 100 ms. [September RFC](https://lore.kernel.org/linux-
+  sound/20260901104946.20114-1-zhangyi@everest-semi.com/)
+- **4.4 Record:** Patch 1 changes a clock coefficient, patch 3 changes
+  high-pass filter initialization, and patch 4 extends a calibration
+  wait. The series’ explicit test result concerns **200 ms in patch 4**.
+  It does not establish that the 100 ms capture delay was tested.
+  [Calibration patch](https://lore.kernel.org/linux-
+  sound/20261119112647.6728-5-zhangyi@everest-semi.com/)
+- **4.5 Record:** No stable-specific discussion was verified. Direct web
+  access to lore returned HTTP 403, and targeted stable-archive queries
+  returned HTTP 404. `b4` successfully retrieved both original sound-
+  list threads.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Each binary gains a private `iommufd_mock_available()`
-and an explicit `main()` in place of the macro-generated `main()`. |
-| 5.2 Callers | Each `main()` is the userspace executable entry point
-and the sole caller of its own helper. The selftest Makefile lists both
-executables in `TEST_GEN_PROGS`. [Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/Makefile:6) |
-| 5.3 Callees | The helper calls `access()`. The skip branch prints a
-zero-test skip plan and exits with `KSFT_SKIP` (4). The harness branch
-parses arguments, selects fixtures, and runs them. [Skip
-implementation](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest.h:438) ·
-[Harness](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:1265) |
-| 5.4 Reachability | Ordinary test execution reaches the bug. Even
-`iommufd.simple_close`, whose body is empty, opens `/dev/iommu` in setup
-and calls `teardown_iommufd()` afterward. With a valid fd, teardown
-reopens the device and expects the mock-only
-`IOMMU_TEST_OP_MD_CHECK_REFS` ioctl to succeed. This verifies why
-checking the open alone misses the second configuration.
-[Fixture](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd.c:63) · [Shared
-teardown](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd_utils.h:795) |
-| 5.5 Similar patterns | The s390 UV-device selftest likewise checks a
-device prerequisite in `main()`, calls `ksft_exit_skip()` on failure,
-and otherwise enters the harness. The local fail-nth suite separately
-checks fault-injection availability inside each test. [UV-device
-precedent](/home/sasha/linux-
-cve/tools/testing/selftests/drivers/s390x/uvdevice/test_uvdevice.c:260)
-· [Fail-nth guard](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd_fail_nth.c:176) |
+- **5.1 Record:** `es8326_mute()` is the only modified function.
+  `es8326_capture_pop_handler()` performs the deferred register write.
+- **5.2 Record:** The codec registers `es8326_mute` as its DAI
+  `.mute_stream` callback with `.no_capture_mute = 0`.
+  `snd_soc_dai_digital_mute()` dispatches to it. For this codec, ASoC
+  requests unmute during PCM prepare and mute during hardware cleanup.
+  [Codec operations](/home/sasha/linux-
+  cve/sound/soc/codecs/es8326.c:729) · [DAI dispatch](/home/sasha/linux-
+  cve/sound/soc/soc-dai.c:561) · [PCM prepare](/home/sasha/linux-
+  cve/sound/soc/soc-pcm.c:1082)
+- **5.3 Record:** The relevant calls are `queue_delayed_work()` and the
+  worker’s `regmap_update_bits()`. I²C probe initializes the worker.
+  Capture mute and codec suspend each call `cancel_delayed_work_sync()`.
+  [Capture mute](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:632) ·
+  [Suspend](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1165) ·
+  [Probe](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1317)
+- **5.4 Record:** An application with capture-device access can reach
+  this through `SNDRV_PCM_IOCTL_PREPARE`, the PCM prepare operation,
+  ASoC `__soc_pcm_prepare()`, and DAI mute dispatch. Dynamic PCM also
+  prepares its codec back end through `__soc_pcm_prepare()`. [ALSA
+  ioctl](/home/sasha/linux-cve/sound/core/pcm_native.c:3460) · [Dynamic
+  PCM back end](/home/sasha/linux-cve/sound/soc/soc-pcm.c:2621)
+- **5.5 Record:** A search of the ES83xx codec sources found
+  `capture_pop_work` only in ES8326. The neighboring ES8389 driver
+  clears its capture mute directly. [ES8389 capture
+  unmute](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:900)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local bug | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both target files still end in unconditional
-`TEST_HARNESS_MAIN`. [Functional test](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd.c:3616) · [Fail-nth
-test](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd_fail_nth.c:748) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted both hunks. Compared with the candidate’s parent,
-local `iommufd.c` differs only in dirty-bitmap test code. The fail-nth
-file matches the preimage. An isolated copy of `HEAD` built with the
-exact patch. |
-| 6.3 Equivalent fixes | The local source and path-limited history show
-no equivalent startup check. The existing variant and fault-injection
-skips address different prerequisites. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. The checked-out source passes `msecs_to_jiffies(40)`
+  to this worker. [Local timer](/home/sasha/linux-
+  cve/sound/soc/codecs/es8326.c:672)
+- **6.2 Record:** `git apply --check --verbose` succeeded with a
+  115-line offset and no edit required. I applied the upstream diff to a
+  temporary copy of the local source and compiled `es8326.o` against the
+  checkout’s prepared kernel headers.
+- **6.3 Record:** The local file contains earlier pop mitigations. Its
+  current timer, blame, and path-limited history establish that it still
+  uses the original 40 ms workaround.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL for this change.** The affected code is
-the userspace IOMMUFD validation suite. The diff touches neither the
-IOMMU driver nor a production kernel execution path. |
-| 7.2 Activity | The latest 20 path-limited commits show active
-development in IOMMUFD and its tests, including dirty logging, event
-queues, and test coverage. Blame establishes that the unconditional
-startup behavior predates those changes. |
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  change affects one ASoC codec. Its driver is built under
+  `CONFIG_SND_SOC_ES8326`, which depends on I²C. The Intel SOF machine
+  driver explicitly binds the `ESSX8326` device to its capture-capable
+  DAI. [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1293) ·
+  [Machine binding](/home/sasha/linux-
+  cve/sound/soc/intel/boards/sof_es8336.c:698)
+- **7.2 Record:** The codec subsystem is active. The latest 20 local
+  commits under `sound/soc/codecs` include clocking, power, control, and
+  codec-specific fixes. The age of this particular timer is established
+  by blame and release ancestry.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Affected users are people and CI systems running
-these selftests against a kernel or environment without the visible mock
-bus. The supplied selftest config requests `CONFIG_IOMMUFD_TEST=y`,
-while kernel Kconfig defaults that option off. [Selftest
-config](/home/sasha/linux-cve/tools/testing/selftests/iommu/config) ·
-[Kconfig](/home/sasha/linux-cve/drivers/iommu/iommufd/Kconfig:51) |
-| 8.2 Trigger | Running the test with its prerequisite absent is
-sufficient. I reproduced the functional-test failure as an unprivileged
-user. The fail-nth binary has an additional guard. On this host its
-baseline `basic` case already skipped because fault injection was
-unavailable to the process. |
-| 8.3 Severity | **MEDIUM for test reporting.** The original
-`simple_close` returned 1 and emitted `not ok` before its test body
-could exercise anything. Both patched programs returned 4, and the
-runner classified both as skipped. The demonstrated consequence is a
-false failure in kernel validation. |
-| 8.4 Risk–benefit | The benefit is a reliable distinction between a
-failed test and an unavailable prerequisite. Regression risk is low and
-confined to the test tools. The concrete costs are loss of the offline
-listing and the possibility of skipping when the sysfs view hides a
-usable bus. The documented kselftest rules explicitly require tests to
-handle an unconfigured feature without failing the top-level run.
-[Kselftest rules](/home/sasha/linux-cve/Documentation/dev-
-tools/kselftest.rst:243) |
+- **8.1 Record:** Users recording through an ES8326 are the affected
+  population. The vendor reports the defect on a subset of CPU platforms
+  but does not name them.
+- **8.2 Record:** The trigger is normal capture preparation on affected
+  hardware. A user with ordinary permission to record can reach it. The
+  frequency of audible pops on any particular machine is unverified.
+- **8.3 Record:** **MEDIUM** severity. The reported failure is an
+  audible artifact in captured audio at startup. That directly affects
+  the recording.
+- **8.4 Record:** **Moderate benefit, low implementation risk.** The
+  benefit is suppressing the vendor-reported pop. The cost is that valid
+  audio arriving early may remain muted longer. Actual lost audio
+  duration depends on when recording starts relative to the queued work
+  and was not measured.
 
 ### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** reproduced false failure, correct runner-level
-skip, matching kernel configuration guard, clean apply, successful
-standalone build, and maintainer acceptance. **Against:** an
-inaccessible sysfs path also causes a skip, including for `-l`.
-**Unverified:** execution with a live mock bus, a live run with
-`/dev/iommu` present and test support disabled, and exhaustive stable-
-list or revision history. |
-| 9.2 Stable rules | The six requested criteria are recorded below
-against the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9). |
-| 9.3 Exceptions | None of the listed device-ID, quirk, DT, build, or
-documentation exceptions applies. This qualifies on the demonstrated
-selftest bug. |
-| 9.4 Decision | Backport the commit as written to v7.3.6. The verified
-correction to automated test results outweighs the limited test-
-interface cost. |
+- **9.1 Record:** The case for backporting rests on the vendor’s report,
+  the exact 40 ms path in this tree, the established purpose of that
+  worker, and a clean one-line backport. The counterweight is the extra
+  mute time for every ES8326 capture unmute. The affected CPU models,
+  independent hardware validation, and measured improvement remain
+  unknown.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8).
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Both patched binaries built
-and produced the intended skip. Source inspection verified the bus-
-present branch delegates to the original harness. |
-| 2. Real bug affecting users | PASS | Reproduced an ordinary selftest
-reporting failure solely because its prerequisite was absent. |
-| 3. Important issue | PASS | A valid kernel configuration produces a
-false regression signal, contrary to the documented kselftest
-requirement. Severity is medium for validation. |
-| 4. Small and contained | PASS | Two userspace entry points, +26/−2. |
-| 5. No new feature or API | PASS | Uses existing sysfs, libc, and
-kselftest interfaces. |
-| 6. Applies to this tree | PASS | Exact patch passed `git apply
---check`, applied to an isolated copy of local `HEAD`, and built. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | FAIL | The code change is direct and
+  compiles. Functional verification of 100 ms on hardware was
+  unavailable. |
+  | Fixes a real user-visible bug | PASS | The codec vendor documents a
+  residual capture pop. |
+  | Important issue | PASS | Audible recording defect, medium severity,
+  covered by the hardware-workaround rule. |
+  | Small and contained | PASS | One literal in one codec callback. |
+  | No new feature or API | PASS | Only the existing workqueue delay
+  changes. |
+  | Applies to this tree | PASS | Clean apply check and successful
+  patched-object compilation. |
+
+- **9.3 Record:** The applicable exception is a **hardware timing
+  workaround** in an existing driver.
+- **9.4 Record:** The reported recording defect and the narrow, verified
+  local change justify backporting despite the gap in hardware test
+  evidence.
 
 ### Verification
 
-- **Phase 1.** Checked repository identity, Makefile version, and
-  candidate metadata. A path-limited subject lookup located
-  `b1cf7f04c28f` on `origin/master`. `git show` confirmed the message,
-  trailers, author, and committer.
-- **Phase 2.** Inspected both diff hunks, their preimage blobs, the
-  harness macro expansion, test exit implementation, driver Makefile,
-  Kconfig, and ioctl registration. These establish the scope and the
-  distinction between the device node and mock support.
-- **Phase 3.** Ran line-limited blame, creation and recent-history
-  queries, author and subject searches scoped to the affected paths,
-  `git show` on the introducing and variant-skip commits, and `merge-
-  base --is-ancestor` checks. These establish the introduction, release
-  boundary, maintainer role, and absence of an equivalent local startup
-  guard.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the recovered
-  four-message thread and checked the original submission, companion
-  patch, and maintainer replies against public list mirrors. Direct lore
-  searches returned errors. The message-ID lookup recovered the thread,
-  but exhaustive archive coverage remains unverified.
-- **Phase 5.** Semcode was unavailable. Source searches and direct reads
-  traced both entry points, fixture setup and teardown, ioctl dispatch,
-  bus registration, runner exit handling, and the sibling UV-device
-  pattern.
-- **Phase 6.** Compared local source with the candidate parent, checked
-  both hunks with `git apply --check --verbose`, and applied the patch
-  under `/tmp`. Initial builds exposed stale exported UAPI headers.
-  After exporting the checkout’s `iommufd.h` and `vfio.h`, both baseline
-  binaries and both patched binaries built successfully. The reviewed
-  working-tree paths remained clean.
-- **Phase 7.** Read the IOMMUFD and selftest `MAINTAINERS` entries and
-  the latest 20 commits scoped to the driver and tests.
-- **Phase 8.** Ran the v7.3.6-built binaries on the available
-  `7.3.4+deb14-amd64` host, where `/dev/iommu` and
-  `/sys/bus/iommufd_mock` were absent. Baseline `simple_close` failed
-  with exit 1. Baseline fail-nth `basic` reported its own per-case skip.
-  Both patched binaries exited 4. `make run_tests` printed two `# SKIP`
-  results. A separate `-l` comparison verified the listing regression.
-- **Phase 9.** Checked the conclusions against the local stable rules
-  and kselftest requirements. The positive path and the loaded-without-
-  test-support case were verified by source inspection only.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied blob IDs, subject, body, and trailers to
+`5541b1384d4c3` with `git log` and `git show`. Distinguished it from the
+September commit with the identical subject. |
+| 2 | Inspected the upstream blob diff, commit diff, `--numstat`, and
+local callback and worker. Confirmed one replacement and the ADC mute-
+register operation. `git diff --check` passed. |
+| 3 | Ran line-limited blame, inspected the original commit, checked
+release ancestry with `git merge-base --is-ancestor`, and read path-
+limited file, function, and author history. Confirmed the prerequisite
+and inspected all three sibling changes. |
+| 4 | Ran `b4 dig` with `-a`, `-w`, and `-m`, read both archived
+threads, checked recipients against `MAINTAINERS`, and searched by
+subject, author, and stable-list scope. An initial archive-library query
+needed configuration initialization. After retry, sound-list searches
+succeeded. The targeted stable searches returned 404. |
+| 5 | Traced the capture ioctl, PCM and dynamic PCM prepare paths, DAI
+dispatch and flags, work initialization, cancellation, and ADC unmute.
+Searched neighboring codec sources for the same pattern. |
+| 6 | Checked `git describe HEAD`, the Makefile version, and local
+source. Dry-ran the exact patch, compiled the patched temporary copy to
+an x86-64 relocatable object, and verified the checkout’s driver file
+remained clean. |
+| 7 | Read the ASoC maintainer entry, codec Kconfig and Makefile, Intel
+SOF binding, and the latest 20 codec-subsystem commits. |
+| 8 | Compared the author’s symptom report with the reachable capture
+branch and calculated the nominal 60 ms difference. No `/dev/snd` device
+was available for a recording test. |
+| 9 | Read the checked-out stable rules and confirmed the candidate is
+an ancestor of `origin/master`. **Unverified:** hardware effectiveness
+of 100 ms, affected CPU models and user count, measured leading-audio
+loss, and stable-list discussion outside the retrieved threads. |
 
 **YES**
 
- tools/testing/selftests/iommu/iommufd.c          | 14 +++++++++++++-
- tools/testing/selftests/iommu/iommufd_fail_nth.c | 14 +++++++++++++-
- 2 files changed, 26 insertions(+), 2 deletions(-)
+ sound/soc/codecs/es8326.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/iommu/iommufd.c b/tools/testing/selftests/iommu/iommufd.c
-index 22af28aef13b4..ca2b35e9d443a 100644
---- a/tools/testing/selftests/iommu/iommufd.c
-+++ b/tools/testing/selftests/iommu/iommufd.c
-@@ -3613,4 +3613,16 @@ TEST_F(iommufd_device_pasid, pasid_attach)
- 	test_cmd_mock_domain_replace(self->stdev_id, self->ioas_id);
- }
+diff --git a/sound/soc/codecs/es8326.c b/sound/soc/codecs/es8326.c
+index 78330b6799981..19a8e8e5ed9ed 100644
+--- a/sound/soc/codecs/es8326.c
++++ b/sound/soc/codecs/es8326.c
+@@ -670,7 +670,7 @@ static int es8326_mute(struct snd_soc_dai *dai, int mute, int direction)
+ 			}
  
--TEST_HARNESS_MAIN
-+static bool iommufd_mock_available(void)
-+{
-+	return access("/sys/bus/iommufd_mock", F_OK) == 0;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	if (!iommufd_mock_available())
-+		ksft_exit_skip(
-+			"no iommufd mock device, the tests need CONFIG_IOMMUFD_TEST=y and the iommufd module loaded\n");
-+
-+	return test_harness_run(argc, argv);
-+}
-diff --git a/tools/testing/selftests/iommu/iommufd_fail_nth.c b/tools/testing/selftests/iommu/iommufd_fail_nth.c
-index 25495d8dceb3d..1a31fff3f56cb 100644
---- a/tools/testing/selftests/iommu/iommufd_fail_nth.c
-+++ b/tools/testing/selftests/iommu/iommufd_fail_nth.c
-@@ -745,4 +745,16 @@ TEST_FAIL_NTH(basic_fail_nth, device)
+ 			queue_delayed_work(system_dfl_wq, &es8326->capture_pop_work,
+-				   msecs_to_jiffies(40));
++				   msecs_to_jiffies(100));
+ 		}
+ 	}
  	return 0;
- }
- 
--TEST_HARNESS_MAIN
-+static bool iommufd_mock_available(void)
-+{
-+	return access("/sys/bus/iommufd_mock", F_OK) == 0;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	if (!iommufd_mock_available())
-+		ksft_exit_skip(
-+			"no iommufd mock device, the tests need CONFIG_IOMMUFD_TEST=y and the iommufd module loaded\n");
-+
-+	return test_harness_run(argc, argv);
-+}
 -- 
 2.53.0
 
