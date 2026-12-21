@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874059;
-	b=fAvfIGQq3QkH4As8zkMe/dXWeyxUBz1nCy9Eo7/PyGpXE1WSv2uQ+9FqeyHgPS2l0bbu
-	 sOMPdgCMYha2D31Tur5rFwfEXkQdqdlEArA56+UlQozRgW0rG5NDv4zrPMKTNFuTaOUoG
-	 s0abekz7/6Nlxq6hPemlU70FckfEDhhrF5UsyleKQXodHJa9nrP0r1UxtR1RMFSRt0j3y
-	 619Uxg4IlBOJagTsPbvNJ6sVoEctRS7kmP6nVa484C1ejrnRaDYtjg/Bxmer0xVDKgkXi
-	 fUGGSig6x87vDIMpPXu7iQjRT1XkDB2YRZkW10XUTooagfxp39m1+rzmvpy+qMoTsQg==
+	t=1797874060;
+	b=fgkyKo1NOMB3Nh/8xhWv8k/oCqLVPAxkPewSH/zg7NvjTR3pStVcyUQd2HbYaJ7j+LD/
+	 /lnK6ZOjQvjNltLBzKZx4Aa7Iq5EEuqz36fTke0BvaFp3sB6JdMPQLcnkxJk++NC5UTX3
+	 xpgRuzdl+cFT4shQRP+0QO4lSTJ8XFPCs1RNQXNrv3LpQyxSfUSj5nkJYCZgvM2Vq011A
+	 Q5bZgkNpX29l1oNYPzQKtPS+ZfICd3SUbHAERfJi16He18ADE2QU/Jae3l/GFUUlZ3G6c
+	 Nm8F4as8zExvZ3RQDUGGJRfDYrqsB5iA7ooXM73ydIYXXDEARCB4p+dq/nAgXUgJffQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874060;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SOJkJkM0w0H3T7AjfnzH5jn5rTHHGM10BPkOqggLGNc=;
-	b=PDLJn+dx+Lx/ewhzIt0jvnd29vRfoyktxFqr0Z3jiNvlAlH3hURpfES70xBYqBcqHRkk
-	 dhj7y3M3P2QPfULEe+yzGyIdjib3cVsqEFMtjFZLJ1WwmW+zdSo5mMACOzobBUNiZz274
-	 HQ9cqp2bhIfUoHiP9rj8Z7DgOUo9ynf1j/mrNpASNw7x6xCk5WmcSyU4mFCo0KtV9TCNS
-	 Io6OWU6IJNMY/VWHcYqbDtR6NFjsbiV81CTQtcnk8w5bnP6B+pSGFSgB1AYbkhsmxNc5P
-	 nsO2IMwS9706me/i+p+jPHwMUNs429MH70TPvcPfUNSJjE5XUqY8p6de6ildCD/0LVw==
+	bh=K7GQpA7Vm96HWcodDdtHWFf3FSqICCSWMw9r0qiZQRA=;
+	b=cs39p/37I5CENtT8HCJMQzYc++9vthbfzguKgxX75APRv705Gg2g7lIYaUOpd5dXP4wq
+	 CUa76ccKsbXk7KB0Y2sjAsgQv/hVepskUwNkkGL5kFLq0o+hmR6BaAhOgeOi5fXAaxgbP
+	 hOfMw8Ey4kob+A3MuveWvgMjCEA1teQkls48gE19zjEtcAxACF7p0w41I9fIS7s60xKMC
+	 1dav9cVq5j2GcfOI9MbHtxmDr7cjS6Wd6xB7DNEVFEZSWPAuUy/29Q6l48a2oseswY8HQ
+	 IVffqSJ20FHvcYCKcFykM9BKTokX4Kygn6Del4quWZPx0lkZD1QuehKM8oylkuHmcyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxJ2rYqt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyipFzuh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435B4608FD1B;
-	Mon, 21 Dec 2026 17:27:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B434F607688E;
+	Mon, 21 Dec 2026 17:27:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxJ2rYqt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15E001F000D9;
-	Mon, 21 Dec 2026 17:27:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyipFzuh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8124A1F000DD;
+	Mon, 21 Dec 2026 17:27:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874059;
-	bh=SOJkJkM0w0H3T7AjfnzH5jn5rTHHGM10BPkOqggLGNc=;
+	s=k20260515; t=1797874060;
+	bh=K7GQpA7Vm96HWcodDdtHWFf3FSqICCSWMw9r0qiZQRA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VxJ2rYqtP9HeeWfluanRzDNTt5sr4+4gkcb2r7XmnievxY9QByfU4zr418L/G60N0
-	 nyp9UdM7vvj8Gwt9rpV/cky2WBIMnw4bEcF2M1JH394H8OcuVIFACwHp8JFlBErT0p
-	 xl573O+xWxRvxbjP7mNsg8pjA9FXe3uOOJq/PJgKFrajmVRiynxnIjFlF2f1WzVc97
-	 EdNDosOzIdptDCjx6b7epe3bQxlz0veEgmeTQIHz7k9buMJwKg0idRBHa0U91iNdc3
-	 lstfSNUXr9xvqWRtB3YiK59af8Fip0YprVhE40ROM3l+gEamWIGw8fXBVOpIpb/Q+f
-	 Go31PRD+aPGIQ==
+	b=TyipFzuhTf9lgsomqMmYj8abO4w6VnWY7PzleLFHWxwxex0FK6DWI+YgJnACO5c+5
+	 rdzTIaAsgd9SmBlWHRjnyfGh56dnuQoZ7P0FcJ1NhsAz7+eIQakvBndffIWozcnZaS
+	 5CGtZoJtD2zCUIsvl38+mMqUJGUH0mw3QvuX5nZWu++wU6rAj650ADR1RdoV/2aAhh
+	 w5syG8JhbCJpFVISpvb5tOGGAe6wLdxVL8/Run+U74nAFOMEMBzsFdMfJxvvGxabFW
+	 GbZ2R31kLVyqLbj2APtV1wd2KcggEv13qIoq8PtYDEyhKxA9ILKxxUilG9L5biggJ1
+	 7OVgTQzOaxgbw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Michael Schmitz <schmitzmic@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-doc@vger.kernel.org,
+	rostedt@goodmis.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: kernel-parameters: Drop the atarimouse= entry
-Date: Mon, 21 Dec 2026 11:56:12 -0500
-Message-ID: <20261221171316.1184659-457-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/ftrace: skip gcov symbols when picking a function to probe
+Date: Mon, 21 Dec 2026 11:56:13 -0500
+Message-ID: <20261221171316.1184659-458-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,303 +72,306 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-[ Upstream commit 11d447e9f26cd84f9a2478f4eb5bdfedb6b9722d ]
+[ Upstream commit 30af56a227e27b892d34bc44c23298b5274913e3 ]
 
-Nothing in the tree parses atarimouse=. drivers/input/mouse/atarimouse.c
-only takes a module parameter, and git log -S finds no __setup() for the
-boot parameter anywhere in the git history, so the entry has been stale
-since before it.
+kprobe_eventname.tc takes the last kallsyms entry whose name ends in
+vfs_read and puts a probe on it. On a kernel built with
+CONFIG_GCOV_PROFILE_ALL=y the counter symbol gcc emits for the function
+sorts after it:
 
-Drop the entry.
+  ffffffff819bd1e0 T vfs_read
+  ffffffff845013e0 t __gcov_.vfs_read
 
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Michael Schmitz <schmitzmic@gmail.com>
-Acked-by: Arnd Bergmann <arnd@arndb.de>
-Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260910013245.8619-2-kmehltretter@gmail.com>
+so the test picks __gcov_.vfs_read, which is not a function entry, and
+the write fails:
+
+  kprobe_eventname.tc: line 10: echo: write error: Invalid argument
+
+Leave those symbols out of the choice. The test then picks vfs_read and
+passes; without a coverage build nothing changes, as no such symbol
+exists there.
+
+This is the same class of problem as commit 23a4b108accc
+("tracing/selftests: Fix kprobe event name test for .isra. functions"),
+where a compiler-generated symbol was picked instead of a real function.
+
+Link: https://lore.kernel.org/r/20260925133558.3636030-1-eva.kurchatova@virtuozzo.com
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `11d447e9f26c` to the checked-out v7.3.6 tree.** Its
-administrator guide lists `atarimouse=`, but the kernel has no handler
-for that spelling. The Atari mouse driver exposes `mouse_threshold`
-instead. Removing the obsolete entry corrects advice a reader could act
-on, and the two-line deletion applies with standard Git context. [Local
-guide](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
-parameters.txt:590) · [Driver parameter](/home/sasha/linux-
-cve/drivers/input/mouse/atarimouse.c:54)
+Backport `30af56a227e2` to the checked-out **v7.3.6** tree. Its ftrace
+selftest still picks `__gcov_.vfs_read` from the reported symbol list
+and fails before checking any event name. I ran both versions of the
+selector against that input. The patched version picked `vfs_read`, and
+the patch passed `git apply --check --index` without adjustment. The
+full coverage-kernel test pass was reported by the author. My
+independent test covered symbol selection.
 
 ### Phase 1 — Commit message
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 1.1 | Record: Subsystem `docs: kernel-parameters`. Action `Drop`. The
-subject proposes removing the `atarimouse=` entry. |
-| 1.2 | Record: `Assisted-by: LLM`; `Signed-off-by: Karl Mehltretter
-<kmehltretter@gmail.com>`; `Reviewed-by: Michael Schmitz
-<schmitzmic@gmail.com>`; `Acked-by: Arnd Bergmann <arnd@arndb.de>`;
-`Reviewed-by: Randy Dunlap <rdunlap@infradead.org>`; `Signed-off-by:
-Jonathan Corbet <corbet@lwn.net>`; `Message-ID:
-<20260910013245.8619-2-kmehltretter@gmail.com>`. No `Fixes`, `Reported-
-by`, `Tested-by`, `Link`, or stable `Cc` trailer. |
-| 1.3 | Record: The author says the guide retained a boot option after
-its parser disappeared. The practical symptom is that supplying the
-documented option cannot configure the mouse. The message gives no
-affected release, crash trace, or user incident. |
-| 1.4 | Record: This is a documentation correctness fix. The subject
-describes a deletion, and the body identifies the false claim that
-deletion corrects. |
+| 1.1 | **`selftests/ftrace` · `skip`**. Exclude gcov symbols when
+selecting a function for the kprobe event-naming test. |
+| 1.2 | The four trailers are `Link:` to the original submission,
+`Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>`, `Acked-
+by: Masami Hiramatsu (Google) <mhiramat@kernel.org>`, and `Signed-off-
+by: Shuah Khan <skhan@linuxfoundation.org>`. There are no `Fixes`,
+`Reported-by`, `Tested-by`, `Reviewed-by`, or `Cc` trailers. [Original s
+ubmission](https://lore.kernel.org/r/20260925133558.3636030-1-
+eva.kurchatova@virtuozzo.com) |
+| 1.3 | On the reported GCC build with `CONFIG_GCOV_PROFILE_ALL=y`, both
+`T vfs_read` and the later `t __gcov_.vfs_read` satisfy the test’s
+pattern. The latter is a coverage counter. Selecting it makes the first
+write to `kprobe_events` fail with `Invalid argument`. The author
+reports that the test passes with the filter. The report gives no
+affected kernel version. |
+| 1.4 | This is an explicit test correctness fix. The commit supplies
+the triggering input, failing line, error, and result after the change.
+|
 
 ### Phase 2 — Diff
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 2.1 | Record: One file, `Documentation/admin-guide/kernel-
-parameters.txt`, +0/−2. One hunk, no functions. |
-| 2.2 | Record: Before the change, the guide lists `atarimouse=` between
-`ataflop=` and `atkbd.extra=`. The patch deletes the Atari mouse entry
-and its following blank line. |
-| 2.3 | Record: The defect is a documented parameter name with no
-registration. The patch corrects the list readers consult. |
-| 2.4 | Record: The candidate’s complete file postimage equals its
-parent with exactly those two lines removed. The same deletion preserves
-both neighboring entries locally. Runtime regression risk is negligible
-because the patch changes only guide text. |
+| 2.1 | One file, `kprobe_eventname.tc`, **+1/−1**. The only hunk
+changes the top-level `FUNC` assignment. It changes no function
+definition. [Local test, line 8](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc:8)
+|
+| 2.2 | Previously, `tail -n 1` selected the last text-symbol match
+ending in `vfs_read`. The added `grep -v __gcov` removes coverage
+matches before `tail` runs. The selected name feeds the automatic,
+explicit, and grouped event-name checks. |
+| 2.3 | **Selection logic error.** The suffix and symbol type do not
+distinguish the intended function from the counter in the reported
+input. The filter removes the counter while retaining the existing
+ordering among the other candidates. |
+| 2.4 | The fix is surgical. The filter excludes any candidate line
+containing `__gcov`. With only a counter present, it yields an empty
+result and the existing `exit_unresolved` guard runs. With no `__gcov`
+match, selection is unchanged. |
 
 ### Phase 3 — Git history
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 3.1 | Record: Blame traces the entry to the initial Git import,
-`1da177e4c3f41` (`Linux-2.6.12-rc2`). At that revision, the guide is the
-only tracked file containing `atarimouse=`. This is the earliest
-verified occurrence. The exact pre-Git introduction and removal dates
-are unverified. |
-| 3.2 | Record: There is no `Fixes` target. I checked the initial import
-directly and verified that it is an ancestor of local `HEAD`. |
-| 3.3 | Record: Local file history includes comparable corrections, such
-as `a19d4f9b8befd`, which removed documentation for obsolete
-`pata_legacy` parameters. The candidate belongs to a series of
-independent entry removals. |
-| 3.4 | Record: Karl Mehltretter has other documentation corrections in
-local history, including `00ceb9d0a16a3`, which removed obsolete AMD
-P-state documentation. Local `MAINTAINERS` lists Jonathan Corbet as
-documentation maintainer and Randy Dunlap as a reviewer. |
-| 3.5 | Record: No prerequisite surfaced. The Atari input driver was
-added by `c04cb856e20a8` with a `mouse_threshold` parameter. Blame
-attributes its current `module_param_array` declaration to
-`82547e9074a23`, an ancestor of local `HEAD`. The documentation deletion
-needs no driver change. |
+| 3.1 | Blame attributes the selector to `8cb0bc9e3f86`, which
+introduced the test in 2017. The file is absent from v4.12 and the exact
+selector is present in v4.13-rc1 and v4.13. This dates the selector. The
+first kernel build to exhibit the reported symbol layout is unverified.
+|
+| 3.2 | There is no `Fixes:` target. The body cites `23a4b108accc` as an
+analogy. Its diff handles duplicate `.isra.` names in `find_dot_func()`,
+a separate part of this test. That commit and its predecessor
+`604e3548236d` are both ancestors of local `HEAD`. |
+| 3.3 | Local file history contains six commits. The two earlier symbol-
+selection fixes changed the dotted-function subtest. The original
+`vfs_read` selector survived both. |
+| 3.4 | The path-limited author search found this candidate in its
+upstream history and no earlier Eva Kurchatova commit under
+`tools/testing/selftests/ftrace/` in local `HEAD`. Masami Hiramatsu, who
+authored the original test, is listed as a tracing and kprobes
+maintainer. Shuah Khan is listed as the kselftest maintainer. |
+| 3.5 | The fix stands alone. It adds one use of `grep`, which the same
+pipeline already invokes. It requires no kernel change or prerequisite
+patch. |
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 4.1 | Record: `b4 dig` matched the patch by patch ID to v3 1/8. The
-retrieved threads establish v1, v2, and v3. The v3 cover letter confirms
-the Atari diff was unchanged from v2. On v1, driver author Michael
-Schmitz recalled that the parser disappeared during conversion to input
-drivers and gave his review. I found no objection or stable nomination
-for this entry in the retrieved threads. [Patch](https://lore.kernel.org
-/r/20260910013245.8619-2-kmehltretter@gmail.com/) · [Schmitz’s review](h
-ttps://lore.kernel.org/r/762382f0-87cd-2148-9846-
-40448c7b1702@gmail.com/) |
-| 4.2 | Record: `b4 dig -w` identified documentation maintainer Jonathan
-Corbet, m68k maintainer Geert Uytterhoeven, input maintainer Dmitry
-Torokhov, and their lists as recipients. Schmitz and Dunlap reviewed the
-change. Bergmann acknowledged the series. [Dunlap’s review](https://lore
-.kernel.org/r/f241beab-4c83-4f18-bb02-9d6e3fd5ecc3@infradead.org/) ·
-[Bergmann’s acknowledgement](https://lore.kernel.org/r/693303da-350b-
-4295-b008-6fee8bb4c591@app.fastmail.com/) |
-| 4.3 | Record: The author found the discrepancy by auditing parameter
-registrations. No separate bug report or affected-user count was
-identified. |
-| 4.4 | Record: V3 contains eight patches, one per obsolete entry. This
-is the first. Its hunk does not depend on any of the other seven.
-[Series cover letter](https://lore.kernel.org/r/20260910013245.8619-1-
-kmehltretter@gmail.com/) |
-| 4.5 | Record: A separate stable-list discussion remains
-**unverified**. Direct archive queries failed and the indexed search
-returned no result. The verdict does not rely on a prior nomination. |
+| 4.1 | `b4 dig` matched the original patch by patch ID. `-a` found one
+revision, v1. In the three-message thread, Hiramatsu acknowledged the
+fix and requested that Khan take it through kselftest. Khan confirmed
+taking it upstream. Neither reply raised an objection, requested a
+revision, or nominated it for stable. [Hiramatsu’s review](https://lore.
+kernel.org/r/20260926213112.9f92e7958c2d12c946799a0f@kernel.org) ·
+[Khan’s reply](https://lore.kernel.org/r/c6427104-c510-41d0-8144-
+174c002d1dc9@linuxfoundation.org) |
+| 4.2 | `b4 dig -w` listed Steven Rostedt, Masami Hiramatsu, Mathieu
+Desnoyers, Shuah Khan, and the `linux-kernel`, `linux-trace-kernel`, and
+`linux-kselftest` lists. Hiramatsu supplied the explicit technical
+acknowledgement. |
+| 4.3 | The original submission is the first-hand failure report. An
+archive search for the test and counter names returned the submission
+and its two replies. The number of affected users is unknown. |
+| 4.4 | The submission was a single `[PATCH]`. The revision search and
+author/subject search identified no companion patch. |
+| 4.5 | Stable-list searches for the subject and symptom returned no
+matching discussion. A control query retrieved the v7.3.6 announcement
+from that list. I found no independent stable nomination or objection. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 5.1 | Record: No function is added or modified. The guide includes the
-edited text through an RST `include` directive. [Guide
-source](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
-parameters.rst:134) |
-| 5.2 | Record: There are no callers of changed code. For the underlying
-configuration, `atamouse_init()` registers `atamouse_open()` as the
-input device’s open callback. [Driver registration](/home/sasha/linux-
-cve/drivers/input/mouse/atarimouse.c:135) |
-| 5.3 | Record: `atamouse_open()` passes `mouse_threshold[0]` and `[1]`
-to `ikbd_mouse_thresh()`. The module name and parameter registration
-give the built-in command-line spelling `atarimouse.mouse_threshold=`.
-[Open callback](/home/sasha/linux-
-cve/drivers/input/mouse/atarimouse.c:89) · [Module
-name](/home/sasha/linux-cve/drivers/input/mouse/Makefile:10) ·
-[Parameter prefix](/home/sasha/linux-cve/include/linux/moduleparam.h:27)
+| 5.1 | Only top-level shell code changes. `find_dot_func()` runs later
+and has its own selector. |
+| 5.2 | The kselftest wrapper invokes `ftracetest`. The runner discovers
+`.tc` files, calls `run_test` and `__run_test`, checks the case’s
+requirements, and sources it from tracefs with `set -e`.
+[Wrapper](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/ftracetest-ktap:8) ·
+[Runner](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/ftracetest:442) |
+| 5.3 | The changed pipeline reads `/proc/kallsyms` using `grep`,
+`tail`, and `cut`. The script then writes the selected name to
+`kprobe_events`. The local tracefs write handler dispatches that command
+to the kprobe event code. [Write handler](/home/sasha/linux-
+cve/kernel/trace/trace_kprobe.c:1370) |
+| 5.4 | A privileged userspace test run reaches the selector. The runner
+requires UID 0, and this case requires `kprobe_events`. Failure of the
+first write exits the case before its first naming assertion. [Privilege
+check](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/ftracetest:66) · [First
+assertion](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc:10)
 |
-| 5.4 | Record: At boot, `start_kernel()` calls `parse_args()`. For an
-unrecognized, undotted `atarimouse=value`, the normal
-`unknown_bootoption()` path places the assignment in init’s environment.
-It does not set the driver threshold. This explains the consequence for
-someone following the guide. [Boot parser](/home/sasha/linux-
-cve/init/main.c:1026) · [Unknown-option handling](/home/sasha/linux-
-cve/init/main.c:513) |
-| 5.5 | Record: The obsolete spelling occurs once in local `HEAD`. The
-neighboring `atkbd.extra=` and `atkbd.reset=` entries have matching
-driver registrations. [Keyboard parameters](/home/sasha/linux-
-cve/drivers/input/keyboard/atkbd.c:38) |
+| 5.5 | The suffix selector occurs once in the local ftrace suite. A
+nearby kprobe test, `probepoint.tc`, likewise excludes compiler-
+generated `__pfx_` symbols when inspecting kallsyms. [Sibling
+test](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/test.d/kprobe/probepoint.tc:24) |
 
 ### Phase 6 — Local applicability
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 6.1 | Record: `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The stale entry is present at line 590. |
-| 6.2 | Record: The standard three-context-line patch passes `git apply
---check` with a four-line offset. The supplied 20-context-line form
-fails a strict check because v7.3.6 has an extra `arm64.nowfxt` entry
-nearby. That same hunk passes `git apply --check -C3`. No edit to the
-substance of the patch is needed. |
-| 6.3 | Record: The local guide still contains the entry, the literal
-search found no parser, and path-limited documentation history found no
-equivalent correction. |
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
+local script contains the original selector. The checkout defines both
+`GCOV_PROFILE_ALL` and `KPROBE_EVENTS`. [Coverage
+configuration](/home/sasha/linux-cve/kernel/gcov/Kconfig:40) · [Kprobe
+configuration](/home/sasha/linux-cve/kernel/trace/Kconfig:794) |
+| 6.2 | Local `HEAD`, the working copy, and the candidate’s parent have
+the identical file blob `ba19b81cef39`. `git apply --check --index`
+passed. No backport edit is needed. |
+| 6.3 | Inspection of line 8 and the path-limited history found no
+equivalent gcov fix. The earlier `.isra.` change leaves this lookup
+intact. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 7.1 | Record: Administrator-guide documentation for the Atari mouse
-driver. **PERIPHERAL** impact for this entry. `CONFIG_MOUSE_ATARI`
-depends on `ATARI`. [Driver configuration](/home/sasha/linux-
-cve/drivers/input/mouse/Kconfig:303) |
-| 7.2 | Record: The latest 20 local admin-guide commits include
-parameter corrections for AMD P-state, libata, and `pata_legacy`. The
-guide is actively maintained, while blame establishes the age of this
-particular line. |
+| 7.1 | **Peripheral in runtime scope.** The affected component is the
+ftrace kprobe selftest. The patch changes neither the kernel tracing
+implementation nor `vfs_read()`. |
+| 7.2 | The local ftrace selftest history shows active maintenance.
+Examples include `d22c3e0088e8`, which corrected a sibling test’s
+unique-symbol check, and `441f25128ec9`, which fixed a first-run error.
+|
 
 ### Phase 8 — Impact and risk
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 8.1 | Record: The affected readers are administrators consulting the
-guide to configure an Atari mouse. |
-| 8.2 | Record: The discrepancy matters when someone supplies the listed
-spelling on the boot command line. Reading the entry requires no driver
-operation. No unprivileged runtime trigger or frequency of occurrence
-was established. |
-| 8.3 | Record: **LOW severity.** The documented assignment cannot
-configure the driver. No crash, corruption, security issue, or hardware
-failure was reported for this discrepancy. |
-| 8.4 | Record: The benefit is modest and concrete: readers lose an
-ineffective configuration instruction. Risk is negligible because only
-the inaccurate entry and a blank line are deleted. |
+| 8.1 | Affected users are people running this checkout’s ftrace
+selftest against a kernel exposing the reported coverage-symbol layout.
+|
+| 8.2 | The trigger is deterministic for the supplied ordering. The gcov
+counter is the last matching entry when the test runs. The normal
+harness requires root. The prevalence of that layout across builds is
+unverified. |
+| 8.3 | **LOW runtime severity.** The observed failure is a false
+selftest failure. Its concrete validation impact is that none of the
+event-naming assertions run. |
+| 8.4 | **Targeted benefit, very low regression risk.** The affected
+configuration regains a meaningful test result. The patch changes one
+selection pipeline, preserves the result on ordinary input, and applies
+to the matching local file. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The local guide and parameter registration establish the
-error. The driver author confirmed the history, two reviewers endorsed
-the patch, and the deletion applies independently. The case for
-backporting is limited by low severity and the absence of a documented
-user incident. Historical user counts, exact pre-Git dates, and separate
-stable-list discussion remain unverified.
-
-**9.2 Record:** Against the six requested criteria and the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:6):
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Registration, exact resulting
-text, and patch applicability were checked. Verification was textual; no
-kernel build or hardware test was performed. |
-| Fixes a real user-facing bug | PASS | The shipped administrator guide
-advertises a spelling that cannot configure the driver. |
-| Important runtime issue | FAIL | Severity is low. The verified
-consequence is incorrect configuration guidance. |
-| Small and contained | PASS | Two lines deleted from one guide. |
-| No new feature or API | PASS | The entire diff is a text deletion. |
-| Applies to this checkout | PASS | Standard-context dry run succeeded
-on v7.3.6. |
-
-**9.3 Record:** The requested documentation-fix exception applies.
-Removing a nonexistent option gives readers a concrete benefit beyond
-spelling or formatting.
-
-**9.4 Record:** The verified documentation error, independent patch, and
-negligible regression risk justify the backport to v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** first-hand failure and pass report, independently
+verified selector behavior, maintainer acknowledgement, identical local
+preimage, and clean application. **Against:** benefit is confined to
+selftest users with the affected symbol layout. **Unresolved:**
+prevalence and an independent end-to-end run on a coverage-built v7.3.6
+kernel. |
+| 9.2 | **1. Correct and tested — PASS.** Author-reported full pass and
+independent selector checks. **2. Real user-visible bug — PASS.** The
+submission records the failed write. **3. Importance — PASS for stable
+validation.** The false failure prevents the entire case from testing
+its stated purpose on the reported configuration. The local stable rules
+admit concrete problems that bother users. **4. Small and contained —
+PASS.** One line replaced in one script. **5. No new feature or API —
+PASS.** **6. Applies locally — PASS.** Verified against the index.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:9) |
+| 9.3 | No listed exception applies. This qualifies on the merits of
+correcting an existing test. |
+| 9.4 | The local selector demonstrably makes the wrong choice on the
+reported input. Correcting it restores the naming checks for stable
+testers at very low cost. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, `git describe HEAD`, and Makefile
-version fields. Located the candidate with a date- and path-limited
-subject search, then checked its Git message, author, and trailers.
-Initial sandbox commands failed because `/tmp` had exhausted its inodes.
-The read-only checks succeeded outside that sandbox. The matching
-project directory had no memory directory. |
-| 2 | Compared the supplied blob IDs, inspected the commit diff and
-`--numstat`, and checked the neighboring lines. An in-memory comparison
-reproduced the candidate postimage exactly and confirmed the intended
-two-line local result. |
-| 3 | Ran line-limited blame, inspected the initial import and driver
-history, checked ancestry, and ran path-limited file, author, and
-parameter-history searches. The current driver path did not exist in the
-initial import; searching that snapshot directly found the literal only
-in its guide. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`, then retrieved the three revision
-threads and Schmitz’s reply with `b4 mbox`. Some archive requests
-returned HTTP errors, but b4 recovered the review mail. The separate
-stable-list query remained unresolved after direct, indexed, and b4
-searches. |
-| 5 | Semcode was unavailable. Used Git and source searches to inspect
-the RST include, input callback, threshold setter, module prefix, boot
-parser, and neighboring keyboard registrations. An initial search
-included nonexistent paths; a corrected search located the Atari setter
-and declaration. |
-| 6 | Checked exact-string results at `HEAD`, local file history,
-working-file differences, and patch whitespace. Tested normal context,
-strict 20-line context, and reduced context. Only the strict long-
-context check failed. |
-| 7 | Read `MAINTAINERS`, Atari mouse Kconfig and Makefile entries, and
-the latest 20 local admin-guide commits. |
-| 8 | Traced the documented spelling through unknown-option handling and
-the actual threshold through the driver. These establish the
-configuration consequence. The retrieved reports establish no incident
-count. |
-| 9 | Compared the measured scope, local applicability, review evidence,
-and user benefit with the checkout’s stable rules and the requested
-documentation exception. |
+- **Phase 1.** Located the candidate by exact subject in path-limited
+  history. `git show` confirmed the author, committer, body, cited
+  commit, and four trailers.
+- **Phase 2.** Inspected the complete candidate diff, its unrestricted
+  `--numstat`, and the full local script. Confirmed one changed
+  assignment, three uses of its result for naming tests, and the
+  existing empty-result guard.
+- **Phase 3.** Ran line-limited blame, inspected the introducing and
+  related commits, compared release-tag file contents, searched local
+  file and author history, and checked ancestry with `git merge-base
+  --is-ancestor`. Cross-checked maintainer roles in `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all
+  three messages. Direct web fetches failed and direct HTTP searches
+  returned 403. The b4 archive interface retrieved the thread. Its
+  stable-list subject and symptom queries returned 404, while the
+  control query returned two messages from the stable list.
+- **Phase 5.** With no semcode tool available, traced the wrapper,
+  runner, requirements check, shell case, and tracefs write handler in
+  source. Searched sibling tests for the same selector and related
+  filters.
+- **Phase 6.** Checked `git describe HEAD`, the Makefile version, local
+  source, blob identities, file history, and `git apply --check
+  --index`. Both script revisions passed `sh -n`.
+- **Phase 7.** Inspected the latest 20 commits scoped to
+  `tools/testing/selftests/ftrace/` and verified the sibling unique-
+  symbol fix touched a different test.
+- **Phase 8.** Executed the selectors extracted from both Git revisions
+  under `/bin/sh`. On the reported input, the result changed from
+  `__gcov_.vfs_read` to `vfs_read`. Both picked `vfs_read` on ordinary
+  input and on the host’s live kallsyms. Additional fixtures verified
+  dotted-symbol preservation, counter-only input, and no-match behavior.
+  **Unverified locally:** a full tracefs run on coverage-built v7.3.6.
+  The host ran `7.3.4+deb14-amd64` as UID 1000, without access to
+  `kprobe_events`.
+- **Phase 9.** Compared the observed failure, test results, patch scope,
+  and clean application with this checkout’s
+  `Documentation/process/stable-kernel-rules.rst`.
 
 **YES**
 
- Documentation/admin-guide/kernel-parameters.txt | 2 --
- 1 file changed, 2 deletions(-)
+ .../testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 6a72d63f37819..1205d617acd74 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -587,8 +587,6 @@ Kernel parameters
+diff --git a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc
+index ba19b81cef39a..0688a5c47d1ea 100644
+--- a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc
++++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc
+@@ -5,7 +5,7 @@
  
- 	ataflop=	[HW,M68k]
+ :;: "Add an event on function without name" ;:
  
--	atarimouse=	[HW,MOUSE] Atari Mouse
--
- 	atkbd.extra=	[HW] Enable extra LEDs and keys on IBM RapidAccess,
- 			EzKey and similar keyboards
- 
+-FUNC=`grep " [tT] .*vfs_read$" /proc/kallsyms | tail -n 1 | cut -f 3 -d " "`
++FUNC=`grep " [tT] .*vfs_read$" /proc/kallsyms | grep -v __gcov | tail -n 1 | cut -f 3 -d " "`
+ [ "x" != "x$FUNC" ] || exit_unresolved
+ echo "p $FUNC" > kprobe_events
+ PROBE_NAME=`echo $FUNC | tr ".:" "_"`
 -- 
 2.53.0
 
