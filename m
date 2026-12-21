@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874525;
-	b=X0TbO3+hu6azWCxmeqEBMeN/8zwdxMXMa+eI16EgX6Eq6+zKP99ykNwgzbIJSPdiUT36
-	 8vvsNstM2rnDhYyVKSno4DPlZ05ZBI620YfeuTgN4sK4RdCNzz93K+r/6KjHkhIT1VLwf
-	 ikCMMoDxZhyTn59r0xE3G5t4ETCB2pTmLmR0s6dX8ofCLOqyjANY407QQtsLOKIdRIYUK
-	 wcZpXDBk5QsHlOezUOIgZsBkc6r9qvCqDRjLel7Bf8a9OWQLim0UNQZEeDzLmlOJF3vt2
-	 P4DqPJFUXMGVb2hX86UNqQyN7ZYUl0Yckxe8e4Z4z098zVVKZYkUIIOyM3JUO+HZiRw==
+	t=1797874527;
+	b=y69JqBeD+C1W5BJC02OPweUq1SQ3QkAgwgUCV1PSP9Y9ylh41JDOavhZ7rpcN55fFX7O
+	 AJs4OnZgrwLQ0vjypV2K9JKJvUiZlk3rclrNj8mRmobtC2Cso1ueVqppdFXD7rnF54LGz
+	 Z2aVFEyD6ia+k0htRb+2OqN2ofsxIUfBLgfCg6vX27gx02lKLaw0hkrzJWgGmrqeZG35T
+	 i0tJUNTZ5UHp0rWE9bODdEaCaFpjtYlhMNMc7HR8+q9nY4Opk2NtOZwiiKQUikR2m3geQ
+	 tX4kck/MYXNM+TzA6D3jLo9RiuqfN0MhrKe9zDDoNvyKTeUD130NVffj8dFXEDtSluA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874527;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZmBn8gBFLsfBCh9wIo/MJLw1rFEmDugCmgbKMQE7hvQ=;
-	b=AsffNMKovlS9XK7egsXVOCbw7rbcXrH+ueig+lM5BijRWqoP6QXUcfIkUhn+DS9ua16F
-	 0SXKpX0uEYPZ2aFaVylHT9CKenwjuzEVPtr7IE7WUkL/qEOvOE7gaQgtJoeGFp9NFGMox
-	 Kg99/zNeRLdiYwchlxb8z/5XmF9gOJ/r0neoBcd08tjkisx7cJckjuTfnJXI7w4+sznOX
-	 kIkh5CQQhhFiGSpsi5yL4WXsVe3ZtSNBBmRArzHmxp4bVjZZNgdkM8aMa2Y21u5qGA0EE
-	 AxNkwm59ExNYDlOadkoKOc2FjwKtYRc3K1K7FNiDlHoDDsxcLfS9uA6Nt3oNnQUOlfQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=LbrA4qc9Qvj4xYCur5W01DpciMNHirQBdAPJvbZdX2I=;
+	b=mdQMEaRTl+P0BXbYZVQ9AWQpRKAydZliIxeSYhigsqjPn8cs/sLwWgObx8e+QdJynGAs
+	 yTFqm12p7vLj2zCA4wnY7ykFcTjv0bjsUi8TEuj0MgCiZCK7+OcjrhV+r1V98BICaHXUa
+	 ZE8Gv4HPzKLQS7QElOytvFn+s4zh0newrwSmgFAZQ37CwKI2KID4Xoj3S7guCUDL6pCHD
+	 aY4ihVwWg5Vo4BHic+tYx6723a9+K3e3MoX+oV5xjG8pTgqxl1iLhQ8lH5HOh6RwAZJc1
+	 DdSCp+iqSiIZd6EQ4+egzZUiFBJM84ESvlzD9ANh2AbrOLIJ+vdgN+lAa2GoJLlpNMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBUJUFNv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNXa9gkP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A96F61244AD;
-	Mon, 21 Dec 2026 17:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5C5607F8D1;
+	Mon, 21 Dec 2026 17:35:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBUJUFNv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1767C1F000DE;
-	Mon, 21 Dec 2026 17:35:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNXa9gkP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799561F000DD;
+	Mon, 21 Dec 2026 17:35:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874524;
-	bh=ZmBn8gBFLsfBCh9wIo/MJLw1rFEmDugCmgbKMQE7hvQ=;
+	s=k20260515; t=1797874526;
+	bh=LbrA4qc9Qvj4xYCur5W01DpciMNHirQBdAPJvbZdX2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FBUJUFNvooeZrNzoIfCuouU4el5r36A3Gim6hMvaixG96zmR2fbg4MKWagXxwiVjo
-	 YJb8tQkh8Flc9lxKW8LsrlNX5g5Xopw7B5mnAnoCWwO/iRMtmoKEfpZ3leYAItByCD
-	 1+GYoupudX25OueBrYS1wASqHlxcjjLwW1evtEM8oMf7xS9/Um/P4BfAAo7jiXxIGJ
-	 oN8wTobFuGow3O5DxDnCI2jUyz3TWynXnGZXi7lI0sDAjSSoIq/aULYGmIrNKeBo1x
-	 ymciWI6VMz5BwvHsUUX1q/zkivDDYCdejOnKhVXAAPV8eun9SnluvE+ndUsfDl2KaC
-	 sk8on4fN1wzLg==
+	b=LNXa9gkPniV33lypaROnCVV1IOMpd/5fpitPjyiko7HiWp0iFJcuFJ6ADScYVrM/w
+	 zfIJ/QBvFcXHLJYWTPmgZv0wlphQiBR+mMoOQ7vU/5OaK+W/hDZlPKxPkbmKwpB42x
+	 F8BVNWSATR//8tSDDfRSTkamIkqbsRHNfkjZlfu0z1S7IWW71Mu0NYau4lCSQ0RDGu
+	 wc1Ocwcy9z3DPF9Bvv2l6K7warR4rb56Ri7vwFzM+gwQZ7qtsu8D2ECDqPZBrv8ELV
+	 VWq1STLTlXZOYyljGw3jJ87jS/Tea6+c5NhxlEfUzzY+ziY8j/2a+perul6p3IT9lH
+	 EEawHg6Mf/IwA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: netdev: update doc for xsk tx-checksum and zc-max-segs
-Date: Mon, 21 Dec 2026 12:00:32 -0500
-Message-ID: <20261221171316.1184659-717-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86/amd/pmc: Add PMC driver support for AMD 1Ah Family DCh SoC
+Date: Mon, 21 Dec 2026 12:00:33 -0500
+Message-ID: <20261221171316.1184659-718-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,328 +66,218 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 
-[ Upstream commit 8050e0efd4cf6276605bc3cfa60ebd543896fecf ]
+[ Upstream commit 3d9d391f42ec3cd32e23b02c4b2443d7c3b3e9b8 ]
 
-Minor touch ups to the XSK-related doc strings in the netdev spec.
+Add the PCI root complex device ID (0x1b20) for AMD Family 1Ah model DCh
+to the PMC driver. This new model shares the same PMC configuration as
+the existing Family 1Ah model 80h, so reuse amd_1ah_m80_cpu_info for the
+device data.
 
-Tx checksum is (obviously?) Layer 4 (TCP/UDP), not Layer 3 (IP).
-
-The xdp_zc_max_segs change is more subtle, I guess, but to kernel devs
-saying "frags" may sound like the number of skb frags. The value includes
-the head in this case. The default of 1 means single buffer, XDP_USE_SG
-sockets are refused when it is 1. Let's use the word "buffer" instead
-of "frag".
-
-Link: https://patch.msgid.link/20260916021608.1702731-1-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Link: https://patch.msgid.link/20260929155317.1710272-1-Shyam-sundar.S-k@amd.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `8050e0efd4cf6` to the checked-out **v7.3.6** tree. Its netdev
-specification misidentifies AF_XDP transmit checksum offload as an L3
-operation and leaves the zero-copy buffer limit ambiguous. Both
-corrections match the local implementation. The patch applies cleanly,
-regenerates the expected headers, and leaves the generated kernel code
-byte-for-byte identical.
+## Analysis: platform/x86/amd/pmc: Add PMC driver support for AMD 1Ah
+Family DCh SoC
 
-### Phase 1 — Commit message
+**Recommendation: YES for 7.3.6.** This is a two-line PCI device-ID
+addition to a driver that already exists here. It reuses a config struct
+that is also already here and applies cleanly. Without it, the PMC
+driver refuses to probe on Family 1Ah model DCh systems, so s2idle can't
+reach S0i3 on that hardware.
 
-- **1.1 Record:** The subsystem is `netlink: specs: netdev`. The action
-  is `update`, specifically to correct two AF_XDP capability
-  descriptions.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>` and the `Link` to the [original submission
-  ](https://patch.msgid.link/20260916021608.1702731-1-kuba@kernel.org).
-- **1.3 Record:** The author identifies the checksum as transport-layer
-  TCP/UDP and explains that the segment limit includes the head buffer.
-  The message gives one concrete example: a limit of `1` means single-
-  buffer operation. It names no affected release and reports no crash or
-  failed application.
-- **1.4 Record:** “Minor touch ups” understates a factual documentation
-  fix. The checksum layer determines which packet field an application
-  expects the device to fill. Whether the head counts determines how to
-  interpret the advertised limit.
+### Phase 1: Commit message
+- **1.1 Record:** Subsystem `platform/x86/amd/pmc`. Verb is "Add". It
+  adds PCI root-complex ID 0x1b20 (Fam 1Ah model DCh) and maps it to the
+  existing `amd_1ah_m80_cpu_info`.
+- **1.2 Record:** Author is Shyam Sundar S K (AMD, maintainer of the AMD
+  PMC driver).
+  - Reviewed-by: Mario Limonciello (AMD) and Ilpo Järvinen (pdx86
+    maintainer).
+  - Link: patch.msgid.link/20260929155317.1710272-1-Shyam-
+    sundar.S-k@amd.com.
+  - No Reported-by, Fixes, Cc: stable or Tested-by.
+- **1.3 Record:** No bug text. DCh "shares the same PMC configuration
+  as" M80h.
+- **1.4 Record:** It isn't a hidden bug fix. It belongs to the device-ID
+  exception class.
 
-### Phase 2 — Diff
+### Phase 2: Diff
+- **2.1 Record:** Two lines added: one `PCI_DEVICE_DATA` entry in
+  `pmc_pci_ids[]` in pmc.c, and one `#define` in pmc.h. Single driver,
+  surgical.
+- **2.2 Record:** Before the change, `amd_pmc_set_cpu_info()` gets NULL
+  from `pci_match_id()` for root device 0x1b20 and returns `-ENODEV`, so
+  `amd_pmc_probe()` fails. After it, the device matches and gets
+  `amd_1ah_m80_cpu_info`.
+- **2.3 Record:** Category (h), a hardware device-ID addition.
+- **2.4 Record:** Obviously correct. Matching is on the full root device
+  ID, so no existing platform's behaviour changes.
 
-- **2.1 Record:** `Documentation/netlink/specs/netdev.yaml` changes by
-  +3/−2. `include/uapi/linux/netdev.h` and
-  `tools/include/uapi/linux/netdev.h` each change by +1/−1. Total
-  **+5/−4**, across four hunks. No function changes.
-- **2.2 Record:** The first YAML hunk changes `L3` to `L4`. The second
-  defines `xdp-zc-max-segs` as the maximum buffers **per packet,
-  including the head**. Each header hunk makes the matching checksum
-  comment correction. The attribute remains `u32` with minimum `1`, and
-  the checksum flag retains value `2`.
-- **2.3 Record:** The defect is in the description of an existing
-  userspace interface. The patch corrects how readers interpret two
-  values the kernel already reports.
-- **2.4 Record:** The changes are surgical. Comparing parsed YAML found
-  exactly two changed `doc` values. Both headers produced identical
-  preprocessor output before and after the patch.
+### Phase 3: Git history
+- **3.1 Record:** Blame shows the table entries come from c3a2521bcc8e49
+  (M20H/M60H) and 043af31c8d303 (M80H, v7.2 merge window). Both are in
+  this tree.
+- **3.2 Record:** No Fixes: tag, so there is nothing to follow.
+- **3.3 Record:** The upstream commit is 3d9d391f42ec3, merged for v7.4.
+  It is a standalone single patch.
+  - Related backports already here: a2b02a7870a04 (drops `scratch_reg`
+    from M80 info), d7d78fc750c15 and 6565df5ee31b8.
+  - Mainline 5013243b80341 (only create the idlemask debugfs file if
+    `scratch_reg` exists) is not here, but isn't needed.
+    `amd_pmc_idlemask_read()` in this tree already returns `-EINVAL`
+    when `scratch_reg` is 0 (pmc.c:488).
+- **3.4 Record:** The author is the AMD PMC/PMF maintainer and wrote the
+  M20H/M60H/M80H entries too.
+- **3.5 Record:** No dependencies. `amd_1ah_m80_cpu_info` exists here
+  (pmc.c:181).
 
-### Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1 Record:** `b4 dig -a` finds only v1 (2026-09-29). The thread has
+  Mario's Reviewed-by and Ilpo's "applied to review-ilpo-next"
+  (2026-10-12). No objections and no stable nomination.
+- **4.2 Record:** pdx86 maintainer Ilpo reviewed and applied it.
+- **4.3 Record:** No bug report exists; this is hardware enablement.
+- **4.4 Record:** A lore search on the subject returns the patch, the
+  review, the apply notice and the v7.4-1 pdx86 pull. The other two hits
+  are unrelated.
+- **4.5 Record:** No stable discussion found.
 
-- **3.1 Record:** Blame traces the checksum wording in all three files
-  to `48eb03dd26304`, first released in v6.8. The fragment wording comes
-  from `13ce2daa259a3`, first released in v6.6. Both introducing commits
-  are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer. Inspection of the two
-  blame commits independently confirmed that they introduced TX checksum
-  metadata and the zero-copy segment attribute, respectively.
-- **3.3 Record:** The related commit `e5c157f081abf` exposed `xdp-zc-
-  max-segs` in the YNL device reply and retained the fragment wording.
-  Recent changes to these files include page-pool and device-memory
-  work. None supplies a missing prerequisite.
-- **3.4 Record:** `MAINTAINERS` lists Jakub Kicinski under `NETWORKING
-  [GENERAL]`, covering `Documentation/netlink/`. His path-limited
-  history includes other netlink specification corrections, including
-  `496a3e469fe0f` and `d9a8d1dc40a65`.
-- **3.5 Record:** The candidate introduces no symbol or dependency. The
-  fields it describes and the header generator are present locally. The
-  patch works standalone.
+### Phase 5: Code semantics
+- **5.1 Record:** Only the data table changes. The consumer is
+  `amd_pmc_set_cpu_info()`.
+- **5.2 Record:** It is called only from `amd_pmc_probe()`. That runs
+  when the platform driver binds to an AMDI0005–AMDI000C ACPI device;
+  the root is fetched with `pci_get_domain_bus_and_slot(0,0,0)`.
+- **5.3 Record:** On success, probe:
+  - maps the PMC registers through SMN; `amd_smn_init` finds roots
+    generically with `pci_get_class(PCI_CLASS_BRIDGE_HOST)`, so no ID
+    list is needed there;
+  - registers the LPS0 s2idle handler;
+  - sends the OS hint (`MSG_OS_HINT_RN`) using M80H's SMU mailbox
+    registers.
+- **5.4 Record:** It is reached at boot on that hardware and on every
+  s2idle cycle afterwards.
+- **5.5 Record:** `amd_is_stb_supported()` has no M80H case and so
+  returns false for DCh, which is the same as M80H. Nothing else
+  switches on the M80H ID inside pmc/.
 
-### Phase 4 — Mailing-list evidence
+### Phase 6: Local tree (v7.3.6)
+- **6.1 Record:** The driver, the M80H entry and `amd_1ah_m80_cpu_info`
+  are all present.
+- **6.2 Record:** `git apply --check` succeeds; the pmc.c hunk applies
+  at a 1-line offset.
+- **6.3 Record:** Nothing in this tree covers 0x1b20.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. `-a` found one
-  revision, v1. The recovered thread contains the submission and a
-  Patchwork bot reply. It contains no human review comments, objection,
-  change request, or stable nomination. [Original thread](https://lore.k
-  ernel.org/netdev/20260916021608.1702731-1-kuba@kernel.org/T/)
-- **4.2 Record:** `b4 dig -w` confirmed that recipients included the
-  netdev and BPF lists, David Miller, Eric Dumazet, Paolo Abeni, Simon
-  Horman, and AF_XDP contributor Stanislav Fomichev. The thread records
-  no independent review or test endorsement.
-- **4.3 Record:** The commit link resolves through `b4` to the patch
-  submission. It supplies no separate bug report, reproducer, or
-  affected-user count.
-- **4.4 Record:** The archive shows a single unnumbered `[PATCH net-
-  next]` submission. There are no companion patches in the thread.
-- **4.5 Record:** Stable-list searches by subject and by the two
-  documentation issues found no matching discussion. Direct archive web
-  access failed, so a differently worded stable discussion remains
-  unverified.
+### Phase 7: Subsystem
+- **7.1 Record:** AMD laptop/desktop power management. Peripheral to
+  IMPORTANT, since it controls whether s2idle reaches S0i3 on AMD client
+  platforms.
+- **7.2 Record:** Actively maintained, with several fixes already
+  backported to 7.3.y.
 
-### Phase 5 — Code semantics
+### Phase 8: Impact and risk
+- **8.1 Record:** Only affects systems with root complex 0x1b20 (Fam 1Ah
+  model DCh).
+- **8.2 Record:** Every boot and every suspend on that hardware.
+- **8.3 Record:** Without the ID, probe fails with `-ENODEV` and no LPS0
+  handler is registered. Suspend-to-idle then never reaches S0i3, which
+  means high power draw in suspend on new AMD laptops. Severity is
+  MEDIUM-HIGH (functional hardware support).
+- **8.4 Record:** Benefit is high for owners of that hardware. Risk is
+  very low: two lines, and other platforms can't match the new ID.
 
-- **5.1 Record:** No function is added or modified. I traced the
-  existing reporting, checksum, and bind paths to verify the prose.
-- **5.2 Record:** The netdev `dev-get` single-device and dump handlers
-  both call `netdev_nl_dev_fill()`. Device notifications use the same
-  helper. It sets the checksum capability when the driver provides
-  `tmo_request_checksum` and reports `xdp_zc_max_segs` for zero-copy-
-  capable devices. [Netdev reporting code](/home/sasha/linux-
-  cve/net/core/netdev-genl.c:35)
-- **5.3 Record:** `xsk_tx_metadata_request()` passes `csum_start` and
-  `csum_offset` to the driver. The in-tree hardware metadata selftest
-  sets the start after the IP header and the destination to `struct
-  udphdr.check`, a concrete L4 example. The TX descriptor loop counts
-  the first descriptor toward the segment limit. [Checksum
-  dispatch](/home/sasha/linux-cve/include/net/xdp_sock_drv.h:311) · [UDP
-  example](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/xdp_hw_metadata.c:415) · [Descriptor
-  counting](/home/sasha/linux-cve/net/xdp/xsk_queue.h:285)
-- **5.4 Record:** Userspace can query both capabilities through `dev-
-  get`. On bind, `xsk_bind()` reaches `xp_assign_dev()`. With
-  `XDP_USE_SG` and a limit of `1`, forced zero-copy fails with
-  `-EOPNOTSUPP`. A bind that permits copy mode can fall back
-  successfully. This qualifies the commit message’s shorthand about
-  sockets being refused. [Bind check](/home/sasha/linux-
-  cve/net/xdp/xsk_buff_pool.c:223) · [Copy fallback](/home/sasha/linux-
-  cve/net/xdp/xsk_buff_pool.c:268)
-- **5.5 Record:** The local TX metadata guide already specifies L4. The
-  AF_XDP guide already explains that `1` means single-buffer zero-copy
-  and `>=2` permits multi-buffer operation. The patch brings the netlink
-  reference into agreement with both. [TX metadata
-  guide](/home/sasha/linux-cve/Documentation/networking/xsk-tx-
-  metadata.rst:50) · [AF_XDP capability guide](/home/sasha/linux-
-  cve/Documentation/networking/af_xdp.rst:739)
-
-### Phase 6 — Applicability to the checkout
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138e`. Both original descriptions are present in the local
-  specification, and both header copies contain the L3 comment.
-  [Checksum entry](/home/sasha/linux-
-  cve/Documentation/netlink/specs/netdev.yaml:83) · [Buffer-limit
-  entry](/home/sasha/linux-
-  cve/Documentation/netlink/specs/netdev.yaml:120)
-- **6.2 Record:** `git apply --check --verbose` passed for all three
-  files. Applying the patch to temporary copies and running the local
-  YNL generator reproduced both patched UAPI headers exactly. The
-  generated kernel source and header matched the checkout byte-for-byte.
-  No backport adjustment is needed.
-- **6.3 Record:** The older YNL change and the separate networking
-  guides provide related information. The two incorrect or ambiguous
-  descriptions remain in the local netdev reference.
-
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **IMPORTANT** — the affected interface is networking
-  capability discovery for AF_XDP applications and tools.
-- **7.2 Record:** The latest 20 commits under
-  `Documentation/netlink/specs` show active development, including
-  attribute validation and documentation changes. Blame establishes that
-  these particular descriptions date to 2023.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected readers are AF_XDP developers and users
-  of netdev capability information. The in-tree YNL test displays both
-  `xsk-features` and `xdp-zc-max-segs`. [Userspace
-  consumer](/home/sasha/linux-cve/tools/net/ynl/tests/netdev.c:49)
-- **8.2 Record:** The issue arises when interpreting a capability query
-  or consulting the headers. The `dev-get` operations require no
-  `CAP_NET_ADMIN` flag. Creating an AF_XDP socket separately checks
-  `CAP_NET_RAW` in the relevant user namespace. Frequency of actual
-  misinterpretation is unknown. [Query registration](/home/sasha/linux-
-  cve/net/core/netdev-genl-gen.c:147) · [Socket
-  creation](/home/sasha/linux-cve/net/xdp/xsk.c:2201)
-- **8.3 Record:** **LOW severity.** The verified failure is incorrect
-  interface guidance. The submission and thread document no runtime
-  incident attributable to it.
-- **8.4 Record:** The benefit is concrete and limited to readers of this
-  interface. Regression risk is very low: the corrected spec validates,
-  the UAPI declarations preprocess identically, and kernel code
-  generation is identical.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** In favor are two verifiable corrections to an existing
-  interface, a clean application, and successful generation checks. The
-  limiting evidence is low severity and the absence of a documented
-  application failure. Incident frequency and any differently worded
-  stable discussion remain unknown.
-- **9.2 Record:** The six requested criteria evaluate as follows.
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Local implementation, UDP
-  selftest source, schema validation, and header regeneration support
-  the wording. |
-  | Fixes a real user-facing bug | PASS | The specification names the
-  wrong checksum layer and leaves the unit of a published limit
-  ambiguous. |
-  | Important runtime issue | FAIL | The demonstrated defect has low
-  severity. |
-  | Small and contained | PASS | +5/−4 across one specification and its
-  two header copies. |
-  | No new feature or API | PASS | Only two documentation values and
-  their generated comments differ. |
-  | Applies to this tree | PASS | Clean application and exact
-  regeneration on v7.3.6. |
-
-- **9.3 Record:** The requested **documentation-fix exception** applies.
-  The local stable rules exclude trivial edits *without user benefit*.
-  Correctly identifying a checksum field and defining a capability’s
-  unit provide that benefit. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The technical case supports inclusion in v7.3.6 on
-  documentation merit. It requires neither a runtime failure claim nor a
-  prerequisite patch.
+### Phase 9: Synthesis
+- **9.1 Evidence for:** the device-ID exception applies, the patch is
+  trivial, it was reviewed by the maintainer and by AMD, and the config
+  it reuses already exists here. **Evidence against:** none. **Open
+  questions:** none of substance.
+- **9.2 Checklist:**
+  1. Correct: PASS.
+  2. Real issue: PASS, the driver doesn't bind on DCh.
+  3. Importance: PASS under the device-ID exception.
+  4. Small: PASS, 2 lines.
+  5. No new feature or API: PASS (exception class).
+  6. Applies to this tree: PASS.
+- **9.3 Record:** New device ID for an existing driver.
+- **9.4 Decision:** YES.
 
 ### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Path-limited subject searches located the upstream object through
-`v7.4-rc1`. `git show` and trailer extraction confirmed the subject,
-body, author, link, and sign-off. |
-| 2 | `git show --numstat --patch` verified every hunk and count.
-Parsed-YAML comparison isolated the two `doc` fields. `cc -E -P`
-comparisons verified identical declarations in both headers. |
-| 3 | Ran line-limited `git blame` on all three files, inspected the
-introducing commits and `e5c157f081abf`, and checked ancestry against
-`HEAD` and adjacent release tags. Path-limited file, subject, and author
-histories plus `MAINTAINERS` established the history and author role. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the two-message
-mbox. Direct web fetch failed and archive GETs returned HTTP 403,
-including a retry. A corrected `b4` archive query recovered the two
-subject matches. Stable-filtered queries returned the archive’s no-match
-HTTP 404. |
-| 5 | Semcode was unavailable. Source searches and direct reads traced
-netlink reporting, checksum dispatch, the UDP selftest, descriptor
-counting, and bind fallback. Stale sample and driver paths in initial
-searches were resolved against the checkout. |
-| 6 | Checked the Makefile, `git describe HEAD`, target lines, and path-
-limited history. Ran `git apply --check`, applied to temporary copies,
-regenerated the UAPI and kernel files, and compared outputs. The three
-checkout files remained clean. |
-| 7 | Checked subsystem ownership and the latest 20 path-limited
-specification commits. |
-| 8 | Inspected the YNL userspace consumer, Generic Netlink permission
-checks, AF_XDP socket creation, and the default segment limit of `1`.
-User incidence is **unverified**. |
-| 9 | Read the checkout’s stable rules and confirmed upstream ancestry.
-Validation covered documentation, code generation, and header
-preprocessing. No hardware test was run. |
+- [Phase 1] Read the upstream commit 3d9d391f42ec3 message and tags
+  (`git show`).
+- [Phase 2] Diff is 2 insertions across pmc.c and pmc.h (`git show
+  --stat`).
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] Blame of pmc.c:199-201 shows c3a2521bcc8e49 and
+  043af31c8d303; 043af31c8d303 is contained in platform-
+  drivers-x86-v7.2-1.
+- [Phase 3] `git log v7.3..HEAD -- pmc/` lists 4 backports, including
+  a2b02a7870a04.
+- [Phase 3] `git log v7.3..origin/master` (v7.4-rc5) shows 3d9d391f42ec3
+  and 5013243b80341.
+- [Phase 3] Read `amd_pmc_idlemask_read()`: it guards `!scratch_reg` at
+  pmc.c:488, so 5013243b80341 isn't needed.
+- [Phase 4] `b4 dig -a` shows a single v1. The `-m` mbox has Mario's
+  Reviewed-by and Ilpo's applied notice.
+- [Phase 4] `lei q` on the subject found 6 hits: the patch thread, the
+  v7.4-1 pull, and 2 unrelated messages. None is stable-related.
+- [Phase 5] Read `amd_pmc_set_cpu_info()` and `amd_pmc_probe()`: an
+  unmatched root returns `-ENODEV` before LPS0 registration.
+- [Phase 5] arch/x86/kernel/amd_node.c:227 finds SMN roots by PCI class,
+  so it needs no ID.
+- [Phase 5] `amd_is_stb_supported()` has no M80H case, so DCh behaves
+  the same as M80H.
+- [Phase 5] `git grep` on origin/master shows `1AH_MDCH`/0x1b20 used
+  only in the two lines this patch adds.
+- [Phase 6] `git apply --check` passes on v7.3.6 (1-line offset).
+- UNVERIFIED: real-world DCh hardware behaviour. This relies on AMD's
+  statement that DCh shares M80h's PMC configuration, which Mario
+  Limonciello (AMD) also reviewed.
 
 **YES**
 
- Documentation/netlink/specs/netdev.yaml | 5 +++--
- include/uapi/linux/netdev.h             | 2 +-
- tools/include/uapi/linux/netdev.h       | 2 +-
- 3 files changed, 5 insertions(+), 4 deletions(-)
+ drivers/platform/x86/amd/pmc/pmc.c | 1 +
+ drivers/platform/x86/amd/pmc/pmc.h | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/Documentation/netlink/specs/netdev.yaml b/Documentation/netlink/specs/netdev.yaml
-index 0562ba1f567aa..4303593e5003c 100644
---- a/Documentation/netlink/specs/netdev.yaml
-+++ b/Documentation/netlink/specs/netdev.yaml
-@@ -80,7 +80,7 @@ definitions:
-       -
-         name: tx-checksum
-         doc: >-
--          L3 checksum HW offload is supported by the driver.
-+          L4 checksum HW offload is supported by the driver.
-       -
-         name: tx-launch-time-fifo
-         doc: >-
-@@ -118,7 +118,8 @@ attribute-sets:
-         enum: xdp-act
-       -
-         name: xdp-zc-max-segs
--        doc: max fragment count supported by ZC driver
-+        doc: max buffer count per packet supported by ZC driver,
-+             including the head buffer
-         type: u32
-         checks:
-           min: 1
-diff --git a/include/uapi/linux/netdev.h b/include/uapi/linux/netdev.h
-index 35ff083221c71..9026e0414fbe0 100644
---- a/include/uapi/linux/netdev.h
-+++ b/include/uapi/linux/netdev.h
-@@ -58,7 +58,7 @@ enum netdev_xdp_rx_metadata {
-  * enum netdev_xsk_flags
-  * @NETDEV_XSK_FLAGS_TX_TIMESTAMP: HW timestamping egress packets is supported
-  *   by the driver.
-- * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L3 checksum HW offload is supported by the
-+ * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L4 checksum HW offload is supported by the
-  *   driver.
-  * @NETDEV_XSK_FLAGS_TX_LAUNCH_TIME_FIFO: Launch time HW offload is supported
-  *   by the driver.
-diff --git a/tools/include/uapi/linux/netdev.h b/tools/include/uapi/linux/netdev.h
-index 35ff083221c71..9026e0414fbe0 100644
---- a/tools/include/uapi/linux/netdev.h
-+++ b/tools/include/uapi/linux/netdev.h
-@@ -58,7 +58,7 @@ enum netdev_xdp_rx_metadata {
-  * enum netdev_xsk_flags
-  * @NETDEV_XSK_FLAGS_TX_TIMESTAMP: HW timestamping egress packets is supported
-  *   by the driver.
-- * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L3 checksum HW offload is supported by the
-+ * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L4 checksum HW offload is supported by the
-  *   driver.
-  * @NETDEV_XSK_FLAGS_TX_LAUNCH_TIME_FIFO: Launch time HW offload is supported
-  *   by the driver.
+diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
+index c2ca56ef3d4ee..07d8e6356cfc8 100644
+--- a/drivers/platform/x86/amd/pmc/pmc.c
++++ b/drivers/platform/x86/amd/pmc/pmc.c
+@@ -199,6 +199,7 @@ static const struct pci_device_id pmc_pci_ids[] = {
+ 	{ PCI_DEVICE_DATA(AMD, 1AH_M20H_ROOT, NULL) },
+ 	{ PCI_DEVICE_DATA(AMD, 1AH_M60H_ROOT, NULL) },
+ 	{ PCI_DEVICE_DATA(AMD, 1AH_M80H_ROOT, &amd_1ah_m80_cpu_info) },
++	{ PCI_DEVICE_DATA(AMD, 1AH_MDCH_ROOT, &amd_1ah_m80_cpu_info) },
+ 	{ }
+ };
+ 
+diff --git a/drivers/platform/x86/amd/pmc/pmc.h b/drivers/platform/x86/amd/pmc/pmc.h
+index 6973a639d7e31..4633abf2cca1c 100644
+--- a/drivers/platform/x86/amd/pmc/pmc.h
++++ b/drivers/platform/x86/amd/pmc/pmc.h
+@@ -194,6 +194,7 @@ void amd_mp2_stb_deinit(struct amd_pmc_dev *dev);
+ #define PCI_DEVICE_ID_AMD_1AH_M20H_ROOT		0x1507
+ #define PCI_DEVICE_ID_AMD_1AH_M60H_ROOT		0x1122
+ #define PCI_DEVICE_ID_AMD_1AH_M80H_ROOT		0x115b
++#define PCI_DEVICE_ID_AMD_1AH_MDCH_ROOT		0x1b20
+ #define PCI_DEVICE_ID_AMD_MP2_STB		0x172c
+ 
+ int amd_stb_s2d_init(struct amd_pmc_dev *dev);
 -- 
 2.53.0
 
