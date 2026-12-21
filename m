@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874337;
-	b=WZnAwqR0qo9qLu5QHlp0j0DaDDodzcjASZ68SRFqjYMW9BSvFz/XujDjx4STjdwxpFEm
-	 kIyRKNgCdeD0Kz+I/Bes+D2t9XiiSWo3Aq/pe7HFJVreRHC28BnNP9F0aVsTOsijXB9hc
-	 34cSfPufWGspgxa1ME6HnGm6iPbmJ+5Vu7CJKyxchZxJ97rmjy10XoSQ+XXI74L/AUVti
-	 2+64VFRnwIAp1ztS/g2X1NjLs2tejInT29sE13r1DAxeChYNABGSGYa3oQs+Ttw68KAdr
-	 UI29jkoeaUOKtwmW/fXNtNLw0AYYFy6bbKrfkff6fHJhPmHjFGwHuM8N0H7zdP1XJfw==
+	t=1797874339;
+	b=fY1tTAX6C19Hda1pM7zh92fWn9VsuQm8OqmcPuFX5ituA1EjVarPL8QJRgOV92xlg+UE
+	 vmArh5KN5B/qdA7kqMoYElr+AyC2eDng61u6IEZlq+NfSR4z2rjUhUZvRDFOtjWECgvG0
+	 OlbI9qYHBW7kQVzlXQYYBpGzb9ajPNpQ8yEyqfSS2vVoVbh5u2z8+YbPgNriuSQ0F7OPj
+	 nd0CHcyc8vjFT+HsbdQhuM5rQJdkDCIy/yduusMkxu/smx5OHNwDChJTtkdTZQ6Q4hdDl
+	 c7OyYU1N0YURBTxb5ZDmjIcwhGeonTnpUuN+myrun28A1HamiyIDKkMEsq/BsDWL2jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874339;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KpgeRTzMblwVpyFjBzqr6V5AN7BU/whIHMMFBpgxxhM=;
-	b=kxAoAb2rpe5ZUtsXATm629eZY6uA+tHIciwkrFan72DC1P9E502Nes241M5aBQJeX2Xo
-	 d+q3BplyuIyQbqlPK4pRZsMlTK/merbU5nEb0lurHHCt98bgkt61TcBrxWBYl0ICo+If7
-	 pNw5fZy2nxThppaLGPB5EeM8/ndEWj1iUnUw8m42ZTt0tpdoP994KhUn0Hu88+Xs3YtDc
-	 yCBF5tkV/fEq78RhjTe+Ueirn+nsX4XrGsEBeiOA4TzsQGJ0T0UHeBMar4BgYQhedP6ff
-	 EZvPRI55YJtLEhNsTAnqKZROPvXWy4ROSqJFzhrDV6hrpoCfsZ8MM9G3dqnT4MeEyIg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=Ws6XRo7gJKsbuBbm+JmsoaNNqQdWFy5UXDWjtPVVnHA=;
+	b=yJ4eRzyZTYzdNWoqYk+Fp7Z2eQ0LLoCwvXLirKu5UONyBbfFLgsaiRJKgvHhmiwWqwos
+	 B+Yj1zrVO9zXiQ2LUoIGfciHfKVw3HInOmREQG8W1/V8JeA3vpwM7pg8PEB3pRdIB5PKI
+	 6KbaS2QEyZWdobIk+qkhzMtiXmELgOad6RmrA5Axm7M7Ulx/2q+2yD7dkL0/SKBmwFDZr
+	 B11v/8wiNp3H3qwPKW4dQbtQW9oph5xxIWG4m25t3Uc8rEs1LpfPIPvQYkKrhkrocd6WT
+	 zK3vpBw2cxYZ6LC4PLg0ki8DZlYWRXnROzqRPGuqDJvrU1Ngiru9wbXb8l9mGqSkeMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mL/pS7p6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClHi2uAs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 141D0610A040;
-	Mon, 21 Dec 2026 17:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F9B609BFE4;
+	Mon, 21 Dec 2026 17:32:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL/pS7p6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 425071F000DC;
-	Mon, 21 Dec 2026 17:32:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClHi2uAs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79EF91F000DE;
+	Mon, 21 Dec 2026 17:32:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874336;
-	bh=KpgeRTzMblwVpyFjBzqr6V5AN7BU/whIHMMFBpgxxhM=;
+	s=k20260515; t=1797874339;
+	bh=Ws6XRo7gJKsbuBbm+JmsoaNNqQdWFy5UXDWjtPVVnHA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mL/pS7p6KLsTO1pMLUWF66mGXG8sWAw8TD0O0aJM3XF4fU0SKA6aMHFTsrLzKEJnP
-	 kXxSUOyRlK4NRBcliOwROKCgI8WiMMRGBBGDllGEp75EU55Sihgl/eMz69uiebvtVR
-	 BD0lBlMSFRyMOOZoZky8dmNU/TrH9KMyaf1qI6ZWl5kpw7OlYWTZbwPy4efaO9Ni6L
-	 L8Dm1SuWZUlP4dYG4BNa9jeXnEO98m3k2TkO21Rqn9YA7fPnJleWnu/SSndx6Gn1to
-	 nBIB/xzGzxXgzWn0bIOGP6w2Td5oZNXz/tejO/nQ6CSVND6pv0zL9yj+kzerZ1A3dW
-	 t0SexVzQq16jg==
+	b=ClHi2uAsWpRPomXgLHZAVo6z9tfIQDZT0wVz0NmKpcmoJOrtItwbNJ+XCqbUrQqe8
+	 9w5BrOMHXLSvYQXznoDGL+XaOUIYMuaonxcyBVAVaG/OL42hddi+mTRkVcXB1Ejjd1
+	 6sA8xrC6H+ZCr/rC3zRv0qHTif65n4Iu/kNcK1aLlioTwux8JFcxFMIdItFx7lzqXE
+	 qJfk8Bv8AEIVTEviBLBl9q6/HEoLO6Ld27k2q1/wPs8NdGuCaluFLLHQLj2MPFqxup
+	 JmeXgWj8utXDmnNb5ewJSMy1XFRL3nvboGR/E2xqSC2oqR6SN+Uy8utNmsxFYhFBFL
+	 4Fn5JRLKYiM0Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ayush Yaduvanshi <ayush37735@gmail.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jesse.brandeburg@intel.com,
-	anthony.l.nguyen@intel.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ice: dpll: fix kernel-doc parameter descriptions
-Date: Mon, 21 Dec 2026 11:58:41 -0500
-Message-ID: <20261221171316.1184659-606-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: use GNU make rwildcard instead of find
+Date: Mon, 21 Dec 2026 11:58:42 -0500
+Message-ID: <20261221171316.1184659-607-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,277 +71,343 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ayush Yaduvanshi <ayush37735@gmail.com>
+From: Hawking Zhang <Hawking.Zhang@amd.com>
 
-[ Upstream commit a72690652227ef7a5031268568f178bd3eee5585 ]
+[ Upstream commit 7b2007715830ff42717bbfe9e45fb70a499a646a ]
 
-Remove stale @count and @cgu parameter descriptions from
-ice_dpll_init_fwnode_pins() and ice_dpll_init_pins_e825().
+Replace external find calls with GNU Make’s $(rwildcard …)
+to collect files. Depending on ‘find’ can fail if it’s
+unavailable or returns no matches, which left CFLAGS_*
+unset. In that case, floating-point code was built
+with -mno-sse, leading to build failures.
 
-Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Link: https://patch.msgid.link/20260924232138.69492-1-ayush37735@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a72690652227` to the checked-out Linux v7.3.6 tree.** Both
-comments describe parameters their functions have never accepted. On the
-unmodified v7.3.6 file, `kernel-doc -none -Werror` exited **3**. With
-the two comment lines removed, the same check exited **0** with no
-diagnostics. The upstream commit applies cleanly with standard Git
-context. The benefit is specific to documentation readers and builds
-that enforce kernel-doc warnings.
+The checkout is Linux 7.3.6. This patch should be backported: it is a
+two-line build fix for AMD display, the buggy `find` logic is still in
+this tree, and a missing `find` leaves DML2 floating-point objects
+without FPU flags so `amdgpu` fails to build.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ice: dpll`. Action `fix`. The stated intent
-is to correct kernel-doc parameter descriptions. |
-| 1.2 Tags | `Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>` ·
-`Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The `Link` trailer
-points to the [original submission](https://patch.msgid.link/20260924232
-138.69492-1-ayush37735@gmail.com). These are all four trailers. |
-| 1.3 Body | The author identifies stale `@count` and `@cgu` entries.
-The message specifies neither an affected release nor a runtime symptom.
-The checker failure was verified locally. |
-| 1.4 Hidden fix | The documentation correction is explicit. Inspection
-of both hunks found no executable change. |
+**Step 1.1:** Record: [drm/amd/display] [use / replace] [collect DML2
+sources with GNU make `rwildcard` instead of an external `find`].
 
-### Phase 2 — Diff
+**Step 1.2:** Record: Tags present are only `Signed-off-by: Hawking
+Zhang <Hawking.Zhang@amd.com>` and `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. There is no `Fixes:`, `Reported-by:`,
+`Tested-by:`, `Reviewed-by:`, `Link:`, or `Cc: stable` on the committed
+text. That absence is expected for a candidate and is not treated as a
+negative signal. Alex Deucher is the amdgpu maintainer.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/ethernet/intel/ice/ice_dpll.c`,
-**0 additions and 2 deletions**. Each deletion is inside a kernel-doc
-block. |
-| 2.2 Hunk behavior | The first hunk removes `@count` from
-`ice_dpll_init_fwnode_pins(pf, pins, start_idx)`. The second removes
-`@cgu` from `ice_dpll_init_pins_e825(pf)`. All actual parameters retain
-their descriptions. [First declaration](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_dpll.c:3934) · [Second
-declaration](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_dpll.c:4037) |
-| 2.3 Mechanism | Kernel-doc diagnoses an excess parameter description
-in each block. The ordinary check emits warnings and succeeds. Promoting
-warnings to errors makes the check fail. |
-| 2.4 Quality | Each deletion corresponds exactly to a diagnostic. The
-corrected file passes the strict checker. The diff leaves both
-declarations, function bodies, and error paths intact. |
+**Step 1.3:** Record: If `find` is missing or returns no names,
+`DML2_C_FILES` is empty, the `CFLAGS_*` / `CFLAGS_REMOVE_*` loop never
+runs, and DML2 objects keep the kernel’s no-FPU flags (`-mno-sse` on
+x86, soft-float / general-regs-only elsewhere). Floating-point display
+code then fails to build. No stack trace and no version range are given
+in the message.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is a build fix stated as such, not a cleanup
+disguise. The failure mode is a hard build error of `amdgpu` when
+`CONFIG_DRM_AMD_DC_FP` is on.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `ad1df4f2d591e` (“ice: dpll: Support E825-C SyncE and
-dynamic pin discovery”) introduced both comments together with the
-mismatching declarations. Ancestry places the introduction in v7.0-rc1,
-first released in v7.0. The commit is an ancestor of local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes` trailer. Blame
-identified the introducing commit, and its diff directly confirmed the
-mismatch at introduction. |
-| 3.3 File history | Local history includes E825 TX clock support and
-DPLL error-path fixes. Upstream also added the neighboring TSPLL helper
-in `41dfc378867f0`. That helper explains a context difference in the
-displayed patch. |
-| 3.4 Author | A path-limited author search under
-`drivers/net/ethernet/intel` found only this patch through the candidate
-and no entry through local `HEAD`. The local Intel Ethernet maintainer
-entry lists Tony Nguyen and Przemek Kitszel.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:13104) |
-| 3.5 Dependencies | The message names no prerequisite. Applying the
-actual upstream diff to the local file confirmed that neither TSPLL
-support nor any other code change is required. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list
+**Step 2.1:** Record: One file,
+`drivers/gpu/drm/amd/display/dc/dml2_0/Makefile`. Net change is one
+added helper and one replaced assignment (`+2/-1` in the submitted
+diff). No C sources, no API, no behavior change at runtime. Scope:
+single-file build-system fix.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the exact patch ID. Its revision
-search found one standalone v1. The three-message thread contains the
-submission, Loktionov’s review, and the netdev patchwork notification.
-The reviewer supplied `Reviewed-by` without an objection, change
-request, or stable nomination. [Patch thread](https://patch.msgid.link/2
-0260924232138.69492-1-ayush37735@gmail.com) |
-| 4.2 Recipients | `b4 dig -w` confirmed that both listed Intel Ethernet
-maintainers, networking maintainer Jakub Kicinski, `intel-wired-lan`,
-`netdev`, and `linux-kernel` were included. Loktionov supplied the
-review. |
-| 4.3 Bug report | The linked message is the patch submission. The
-retrieved thread contains no separate incident report, affected-user
-count, or claim of hardware failure. |
-| 4.4 Series | The revision and author searches identified a single
-patch. There are no companion patches to take. |
-| 4.5 Stable discussion | The exact-subject archive query returned the
-same three netdev messages. Broader results yielded no nomination or
-objection specific to this correction. A separate stable-list-filtered
-query returned a server error, so the absence of discussion elsewhere is
-**unverified**. |
+**Step 2.2:** Record: Before, `DML2_C_FILES` comes from `$(shell find
+$(DML2_ABS_PATH) -name '*.c')`. After, a recursive `rwildcard` built
+from GNU make `wildcard`/`foreach`/`filter` lists the same `*.c` files,
+and the existing `foreach` still assigns `CFLAGS_$(AMDDALPATH)/…` and
+`CFLAGS_REMOVE_$(AMDDALPATH)/…`. The path anchor (`abspath` of this
+makefile) is unchanged. Affected path: makefile parse time for every
+DML2 object, not a runtime error path.
 
-### Phase 5 — Code semantics
+**Step 2.3:** Record: Build-correctness fix. Empty discovery skips FPU
+flags. On x86, `KBUILD_CFLAGS` includes `-mno-sse -mno-sse2`;
+`CC_FLAGS_FPU` is `-msse -msse2`. On arm64, `CC_FLAGS_NO_FPU` is
+`-mgeneral-regs-only`. Without the per-file override, DML2 float code is
+compiled as a non-FPU unit.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The two documented functions are
-`ice_dpll_init_fwnode_pins()` and `ice_dpll_init_pins_e825()`. Neither
-implementation changes. |
-| 5.2 Callers | Each has one direct caller in this tree.
-`ice_dpll_init_e825()` calls `ice_dpll_init_pins_e825()`, which calls
-`ice_dpll_init_fwnode_pins()`. |
-| 5.3 Callees | The firmware-node helper creates a workqueue and
-initializes pins using `pf->dplls.rclk.num_parents` as the loop bound.
-The E825 helper calls the firmware-node, RCLK, and TX clock pin
-initialization helpers. |
-| 5.4 Reachability | Driver probe and devlink reinitialization can reach
-`ice_load()` → `ice_init_features()` → `ice_dpll_init()` →
-`ice_dpll_init_e825()`. The documentation diagnostic is independently
-reproducible from userspace by checking the source file, without loading
-the driver. [Feature initialization](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_main.c:4721) |
-| 5.5 Similar patterns | The neighboring `ice_dpll_init_pins(struct
-ice_pf *pf, bool cgu)` legitimately documents `@cgu`. The candidate
-preserves that entry. [Neighboring helper](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_dpll.c:4070) |
+**Step 2.4:** Record: The helper is the usual GNU make recursive
+wildcard. On this tree it returns the same 56 `.c` files as `find`, with
+an empty diff. No symlinks under `dml2_0/`, so there is no symlink-loop
+risk. `rwildcard` is not used anywhere else in the tree. Regression risk
+is low: when `find` works, the file list is unchanged; when `find` is
+absent, flags are applied instead of silently skipped.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138e`. Both stale entries are present at local lines 3922 and
-4028. |
-| 6.2 Application | `git apply --check` passed for the upstream commit
-with standard context. The supplied 20-line-context rendering fails on
-hunk 2 because it includes the absent TSPLL helper. The same rendering
-passes with `git apply -C3 --check`. No edit to the fix is needed. |
-| 6.3 Equivalent fix | Both comments and both checker diagnostics remain
-in the unmodified checkout. A path-limited history search found no
-equivalent correction. |
+**Step 3.1:** Record: `git blame` shows the `find` line came from
+`18bcc49d879c8` (Prike Liang, 2026-07-23), “Fix DML file discovery for
+out-of-tree builds”, which is an ancestor of `HEAD`. The discovery loop
+itself was added by `4bb2f0721ed8a2` (Rafal Ostrowski, 2026-02-18),
+“Move FPU Guards From DML To DC - Part 2”, also an ancestor of `HEAD`.
+Both are in 7.3.6.
 
-### Phase 7 — Subsystem
+**Step 3.2:** Record: No `Fixes:` tag. The bug was introduced by
+switching FPU flags from an explicit object list to a generated file
+list in `4bb2f0721ed8a2`. Not applicable as a tag lookup.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for the affected code path, which is
-specific to Intel ICE E825 DPLL initialization. The documentation
-checker can run independently of hardware and driver configuration. |
-| 7.2 Activity | The last 20 commits under the local ICE driver include
-timestamping, queue statistics, and teardown fixes. The two stale
-descriptions still trace to the original E825 support commit. |
+**Step 3.3:** Record: Recent history of this makefile is frame-size
+limit tweaks (`fbc988f236a60`, `15814c01ac576`, `0fd5e9ddf362b`,
+`d03d1ac2b0089`) plus `18bcc49d879c8`. None of them replace `find`. The
+candidate is not “patch X/Y”. It sits on top of the absolute-path anchor
+that is already in this tree, and the surrounding lines match, so it
+applies as written.
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: Hawking Zhang is a long-time AMD display author
+(`drm/amd/display` and `drm/amd/dc` commits in this tree). Alex Deucher
+both signed off and sent the rebased patch. Recent Hawking commits in
+`dml2_0/` specifically were not found; his display commits elsewhere in
+the subsystem are present.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Readers of these helper descriptions and developers
-checking or building this file with kernel-doc diagnostics enabled. |
-| 8.2 Trigger | Checking the unmodified file consistently produced two
-distinct excess-parameter diagnostics, each printed twice. An
-unprivileged source check suffices. Local Kbuild invokes the checker for
-in-tree builds with extra warnings enabled and passes `KDOCFLAGS`
-through. [Kbuild rule](/home/sasha/linux-cve/scripts/Makefile.build:170)
-|
-| 8.3 Severity | **LOW** for ordinary builds and runtime. The concrete
-failure is confined to the strict documentation check. With `-Werror`,
-its exit status changed from 3 to 0 after the patch. |
-| 8.4 Trade-off | The benefit is narrow and reproducible. Regression
-risk is very low because only the two inaccurate descriptions are
-deleted. |
+**Step 3.5:** Record: Depends on the `DML2_C_FILES` loop from
+`4bb2f0721ed8a2` and the `THIS_MAKEFILE_PATH` anchor from
+`18bcc49d879c8`. Both are in this checkout. No new helper, config
+symbol, or header is required. GNU make 4.0 is already the documented
+minimum.
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** both defects exist locally, the strict check
-fails before and passes after, the patch was reviewed, and it applies
-independently. **Against:** the issue has low severity and no
-demonstrated runtime impact. **Unresolved:** the number of affected
-users and any discussion outside the retrieved archive results. Neither
-is needed to establish the checker failure. |
-| 9.2 Rules | **1. PASS** — both signatures were inspected and the
-checker was run before and after. **2. PASS** — the incorrect
-descriptions cause reproducible diagnostics. **3. FAIL** — no serious
-runtime issue was established. **4. PASS** — two lines in one file. **5.
-PASS** — no feature or API change. **6. PASS** — the upstream diff
-applies to v7.3.6. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6) |
-| 9.3 Exception | The requested **documentation-fix exception** applies.
-The correction also resolves an observed failure when kernel-doc
-warnings are treated as errors. |
-| 9.4 Decision basis | The demonstrated strict-check failure gives this
-two-line correction a concrete benefit on the checked-out tree. |
+**Step 4.1:** Record: `b4 dig` was not usable because the commit is not
+in this tree, so there is no local hash. Lore search found two
+submissions of the same subject:
 
-### Verification
+- v1, Hawking Zhang, 2026-04-16: https://lore.kernel.org/all/20260416125
+  412.29552-1-Hawking.Zhang@amd.com/ — replaces `find` while the path
+  was still `$(FULL_AMD_DISPLAY_PATH)`.
+- Rebase, Alex Deucher, 2026-08-21: https://lore.kernel.org/all/20260821
+  160207.751241-1-alexander.deucher@amd.com/ — same two-line change on
+  top of the absolute-path makefile. This matches the diff under review
+  (`index 5388bf094fbcd`).
 
-- **Phase 1.** Located the candidate by path-limited subject search on
-  `origin/master`. `git show` verified its author, subject, body, and
-  all four trailers. The project-specific memory location had no
-  `memory` directory.
-- **Phase 2.** `git show --numstat --patch` established the scope.
-  Reading both local declarations and bodies verified which descriptions
-  were stale.
-- **Phase 3.** Four line-limited blame checks covered both comments and
-  signatures. `git show ad1df4f2d591e` confirmed their origin. `git
-  merge-base --is-ancestor` checked local `HEAD` and the release
-  boundaries. File-, author-, and function-scoped logs checked related
-  history.
-- **Phase 4.** Ran `b4 dig` with the default, `-a`, `-w`, and `-m` modes
-  and read the saved thread. Direct web fetching failed, including HTTP
-  403 responses. The b4 archive interface recovered the thread,
-  revision, recipients, and subject-search results. Separate list-
-  filtered and exact-diagnostic queries returned server errors.
-- **Phase 5.** Semcode was unavailable. Scoped source searches and reads
-  of the ICE driver, devlink code, Kconfig, and Makefile verified the
-  call chain, configuration, loop bound, and neighboring `@cgu` entry.
-- **Phase 6.** `git describe`, the top-level Makefile, and the `HEAD`
-  decoration agreed on v7.3.6. Checked standard and extended patch
-  context separately, then applied the upstream patch to a temporary
-  copy of the `HEAD` file. The checkout’s driver file remained
-  unmodified.
-- **Phase 7.** Read the Intel Ethernet and networking-driver maintainer
-  entries and inspected the last 20 local ICE driver commits.
-- **Phase 8.** Ran the tree’s kernel-doc checker on the whole file
-  before and after, both normally and with `-Werror`. Verified Kbuild’s
-  invocation in `scripts/Makefile.build`. The test covered the checker
-  directly. A full kernel build and hardware test were not performed.
-- **Phase 9.** Compared the verified results with the local stable rules
-  and the documentation exception in the requested review criteria.
+No NAK and no newer revision. The subject is in Dave Airlie’s drm pull
+for 7.4-rc1 (2026-10-22), which is after Linux 7.3 (2026-10-18). No
+follow-up reverting or fixing `rwildcard` showed up on lore.
+
+**Step 4.2:** Record: v1 went to `amd-gfx`, Alex Deucher, and Harry
+Wentland. Carlos Llamas replied on 2026-05-19:
+https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/ with `Tested-
+by: Carlos Llamas <cmllamas@google.com>`. That tag is on the April
+patch, not copied onto the August rebase or the commit text you were
+given.
+
+**Step 4.3:** Record: Carlos wrote that after `4bb2f0721ed8` his build
+failed at modpost with unresolved soft-float helpers in `amdgpu.ko`
+(`__eqdf2`, `__adddf3`, `__mulsf3`, `__extendsfdf2`, and others; further
+warnings suppressed). He said this patch fixes that. His report is dated
+before `18bcc49d879c8`, so part of what he hit was the out-of-tree path
+bug that this tree already contains a fix for. The August rebase was
+still sent after that path fix, specifically to drop the `find`
+dependency.
+
+**Step 4.4:** Record: Standalone patch, not a series. The only related
+in-tree commit is the earlier path anchor, which this change keeps.
+
+**Step 4.5:** Record: No stable-list thread for this subject. The lore
+stable query returned nothing useful.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: No C function changes. The makefile symbols
+touched are `rwildcard`, `DML2_C_FILES`, and the existing `CFLAGS_*` /
+`CFLAGS_REMOVE_*` assignments driven by `DML2_RELATIVE_O_FILES`.
+
+**Step 5.2:** Record: `drivers/gpu/drm/amd/display/dc/Makefile` adds
+`dml2_0` to `DC_LIBS` only under `CONFIG_DRM_AMD_DC_FP`, then `include`s
+`dc/dml2_0/Makefile`. `drivers/gpu/drm/amd/display/Makefile` is included
+from `drivers/gpu/drm/amd/amdgpu/Makefile` when `CONFIG_DRM_AMD_DC` is
+set. The result is per-object `CFLAGS` on the `amdgpu` link.
+
+**Step 5.3:** Record: Callees are GNU make builtins (`wildcard`,
+`foreach`, `filter`, `patsubst`, `eval`). The external `find` process
+goes away.
+
+**Step 5.4:** Record: Reachable for any build with
+`CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
+`DRM_AMD_DC_FP` when `ARCH_HAS_KERNEL_FPU_SUPPORT` is set (x86 selects
+that unconditionally). This is a normal distro amdgpu build, not an
+obscure option.
+
+**Step 5.5:** Record: `dc/dml/Makefile` still sets FPU flags with an
+explicit object list and does not call `find`. The only `$(shell find
+…)` in the display driver is this one line. Other in-tree `find` uses
+(`usr/include`, DT bindings, firmware) are not on the amdgpu compile
+path.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. `Makefile` is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Line 65 is still
+`DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')`. The bug is
+present. It dates from February 2026 (`4bb2f0721ed8a2`), well before 7.3
+(2026-10-18).
+
+**Step 6.2:** Record: Clean apply. The August patch context
+(`THIS_MAKEFILE_PATH`, the `find` line, and the following `CFLAGS_`
+overrides) matches the current file. Later edits in this file only
+changed the frame-size limit block above that section (`fbc988f236a60`,
+2026-10-01).
+
+**Step 6.3:** Record: `18bcc49d879c8` is already here and fixes the out-
+of-tree case where `FULL_AMD_DISPLAY_PATH` made `find` look in the wrong
+directory. It does not remove the `find` dependency. Including this
+makefile from another directory with `find` on `PATH` still lists 56
+files. With `find` removed from `PATH`, make prints `find: No such file
+or directory` and `DML2_C_FILES` is empty (`FINDN=0`) even though
+`DML2_ABS_PATH` is correct. That empty list is the bug this patch still
+fixes in 7.3.6.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: DRM amdgpu display core
+(`drivers/gpu/drm/amd/display`). Criticality: IMPORTANT. `amdgpu` is the
+in-tree driver for current AMD GPUs, and DC is default-on. Not core
+mm/sched, and not a staging driver.
+
+**Step 7.2:** Record: The makefile is actively changing through 2026
+(DCN6 sources, FPU-flag rework, frame-limit fixes). The bug is in that
+new discovery logic, not in long-stable code from years ago, but the
+logic is already in this release.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Anyone building `CONFIG_DRM_AMD_DC_FP` (default
+when amdgpu DC is enabled and the arch has kernel FPU support). Runtime
+users are unaffected; the bug is compile-time.
+
+**Step 8.2:** Record: Trigger is “`find` is not on `PATH` during
+makefile parse”, or `find` returns no names. `findutils` is not listed
+in `Documentation/process/changes.rst`. A normal distro has `find`, so
+this is not every build. Hermetic or minimal `PATH` builds hit it every
+time. It is not a userspace-triggerable runtime bug.
+
+**Step 8.3:** Record: Build failure of `amdgpu.ko`. On soft-float arches
+the mailing list shows modpost undefined references (`__eqdf2` and the
+rest). On x86 the same missing flags leave objects under `-mno-sse`.
+Severity for affected builders: the driver does not build. Not a runtime
+oops.
+
+**Step 8.4:** Record: Benefit is high for those builds and zero at
+runtime. Risk is very low: two makefile lines, file list verified
+identical to `find` on this tree (56 files, empty `diff`), no lock or
+API change. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real build break of a default-on driver; mechanism
+reproduced on this makefile (`find` missing → 0 files → no `CFLAGS_*`);
+upstream maintainer sent it after the out-of-tree path fix and it landed
+in 7.4; Google `Tested-by` on the same approach with a concrete modpost
+failure; tiny and equivalent when `find` works; code and prerequisites
+are in 7.3.6; clean context match.
+
+Against: the May 2026 report predates `18bcc49d879c8`, so that
+particular out-of-tree miss is already fixed here; systems with `find`
+installed do not change behavior; no stable nomination and no second
+test of the August rebase. Those do not remove the remaining `find`-not-
+present failure.
+
+Unresolved: Carlos’s environment was not reproduced, so it is not proven
+that his May failure was “`find` missing” rather than the relative path.
+That does not weaken the failure mode reproduced here.
+
+**Step 9.2:**
+
+1. Obviously correct and tested? PASS. Same 56 files as `find` on this
+   tree. Carlos tested the April version; the August version is the same
+   discovery function on the path anchor this tree already has.
+2. Fixes a real bug that affects users? PASS. Empty discovery drops FPU
+   flags and the amdgpu build fails.
+3. Important issue? PASS as a build error (stable rules list build
+   errors explicitly). Not a runtime crash.
+4. Small and contained? PASS. One makefile, two lines of logic.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. The pre-change lines are present.
+
+**Step 9.3:** Record: Build fix. Not a device ID, quirk, DT update, or
+documentation change.
+
+**Step 9.4:** Backport it to this 7.3.6 tree. The out-of-tree path fix
+already here does not cover a missing `find`, and that case still strips
+FPU flags from every DML2 file.
+
+Verification:
+
+- [Phase 1] Commit text parsed: only two `Signed-off-by` lines; bug
+  described as unset `CFLAGS_*` and `-mno-sse` build failure.
+- [Phase 2] Diff is the `find` line in
+  `drivers/gpu/drm/amd/display/dc/dml2_0/Makefile` replaced by
+  `rwildcard`.
+- [Phase 2] Local `make` comparison: `find` and `rwildcard` both list 56
+  `.c` files, `diff` empty. No symlinks under `dml2_0/`.
+- [Phase 3] `git blame`: discovery loop from `4bb2f0721ed8a2`; absolute
+  path and current `find` line from `18bcc49d879c8`.
+- [Phase 3] `git merge-base --is-ancestor` for both commits against
+  `HEAD`: both are ancestors.
+- [Phase 4] Lore v1: https://lore.kernel.org/all/20260416125412.29552-1-
+  Hawking.Zhang@amd.com/
+- [Phase 4] Lore rebase matching this diff: https://lore.kernel.org/all/
+  20260821160207.751241-1-alexander.deucher@amd.com/
+- [Phase 4] Carlos Llamas `Tested-by` and modpost symbols:
+  https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/
+- [Phase 4] Subject appears in the drm 7.4-rc1 pull (2026-10-22). No
+  later lore fix for `rwildcard`. No stable-list hit.
+- [Phase 5] `dc/Makefile` includes `dml2_0` only under
+  `CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
+  `DRM_AMD_DC_FP` when the arch has kernel FPU support
+  (`arch/x86/Kconfig` selects `ARCH_HAS_KERNEL_FPU_SUPPORT`).
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Current makefile line 65 is
+  still `$(shell find ...)`.
+- [Phase 6] Including that makefile from another directory with `find`
+  on `PATH` yields `NFILES=56`. With `find` not on `PATH`: `make: find:
+  No such file or directory` and `FINDN=0` while `DML2_ABS_PATH` is
+  still the real source directory.
+- [Phase 6] `Documentation/process/changes.rst` does not list `find` as
+  a required tool. x86 `KBUILD_CFLAGS` adds `-mno-sse`; `CC_FLAGS_FPU`
+  is `-msse -msse2`.
+- [Phase 8] Failure mode is a build break, confirmed by the makefile
+  experiment and by the mailing-list modpost errors. A full `amdgpu`
+  rebuild with `find` removed was not run.
+- UNVERIFIED: Whether Carlos’s May 2026 failure was specifically a
+  missing `find` or the relative-path bug fixed later by
+  `18bcc49d879c8`.
 
 **YES**
 
- drivers/net/ethernet/intel/ice/ice_dpll.c | 2 --
- 1 file changed, 2 deletions(-)
+ drivers/gpu/drm/amd/display/dc/dml2_0/Makefile | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c b/drivers/net/ethernet/intel/ice/ice_dpll.c
-index 887cee304452c..70e3349f7d347 100644
---- a/drivers/net/ethernet/intel/ice/ice_dpll.c
-+++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
-@@ -3925,7 +3925,6 @@ ice_dpll_init_fwnode_pin(struct ice_dpll_pin *pin, const char *name)
-  * @pf: board private structure
-  * @pins: pointer to pins array
-  * @start_idx: starting index for pins
-- * @count: number of pins to initialize
-  *
-  * Initialize input pins for E825 RCLK support. The parent pins (rclk0, rclk1)
-  * are expected to be defined by the system firmware (ACPI). This function
-@@ -4031,7 +4030,6 @@ static int ice_dpll_init_txclk_pins(struct ice_pf *pf, int start_idx)
- /**
-  * ice_dpll_init_pins_e825 - init pins and register pins with a dplls
-  * @pf: board private structure
-- * @cgu: if cgu is present and controlled by this NIC
-  *
-  * Initialize directly connected pf's pins within pf's dplls in a Linux dpll
-  * subsystem.
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
+index 289bac08c82c1..edacc15dfc2ee 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
+@@ -62,7 +62,8 @@ subdir-ccflags-y += -I$(FULL_AMD_DISPLAY_PATH)/dc/dml2_0/dml21/src/dml2_cga/
+ THIS_MAKEFILE_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
+ DML2_ABS_PATH := $(patsubst %/,%,$(dir $(THIS_MAKEFILE_PATH)))
+ 
+-DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')
++rwildcard = $(foreach d,$(wildcard $1*),$(call rwildcard,$d/,$(2)) $(filter $(subst *,%,$(2)),$d))
++DML2_C_FILES := $(call rwildcard,$(DML2_ABS_PATH)/,*.c)
+ 
+ # FPU flags step 2: Convert to .o and make paths relative to $(AMDDALPATH)/dc/dml2_0/
+ DML2_RELATIVE_O_FILES := $(patsubst $(DML2_ABS_PATH)/%,dc/dml2_0/%,$(patsubst %.c,%.o,$(DML2_C_FILES)))
 -- 
 2.53.0
 
