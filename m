@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874468;
-	b=x3PVidBEObOsFSqcrwc3h4ugFb6H66Ck77t//XZ7X0HyD4EjVYCt+p6gTKqU+RbpHld9
-	 sRQ1q6pNLTWv9glN7Uuh8x2r6huCQ4E1k5VgZM7qvEls5M1zByyMCXH2WTXqiqqlNXLUO
-	 +0HIMnKy+Rv7ObKSJYBJ3+2IvYW7CFlr3S/yt4dAzr8Ok1y0zLidj1cvoCl242hpMEkaw
-	 WxMCCFuaXll8Prw7EIoHBOqhGOUpMI3dkMJbt2Rqwk0pkFjJJannnzf70gq+l9Er/M/0Y
-	 JcV4y8tuhnRfAVg7Egkkx7AOq/dQdWiMI4bc2dqvfX6j/FUOzEJpNzQghKHEHAI3gwQ==
+	t=1797874469;
+	b=sAPJBzX8x/UUQIKRnuTT9yBR+bmNBXYn0Ip8OjpNw+q2aUQTZ4K4clG+OW7aNwTuS7Ba
+	 cqKBb/7rB/WwHTmKgYLP3yykrgjL5PxzmyrKhnokbbmTDtvm5euZEv1rx/eZPFR9MJz3+
+	 p1Kcm6Fy37O0u/eW1uwjNXNpbUfblH5PhB4LJO09mApRuUv0embJU5KHICBkN5bkPmkok
+	 QTw1xE17+ZENByY82PC5QE0CcGrRx1ydLh6OwZU13LVif2yBgfmoq9MCLKmXT6xzqlgZh
+	 aPiSDdJyxFa9+4wyeGbjxaePITZdlO0MYUGuy86/Cq0V6UhvFlBFkrwIue/PO7KGWww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874469;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=T1Qjs4E04WdvQZFyzYIHgjB6z0ZlzbnG+pYyg+8AC+U=;
-	b=4NnXbFRtian2z8bm2pQCCDBdXytvTdukNAuOlUB2W4xYTyeuYgfSR7Fhbrkw/4nm96L9
-	 a08eJW5kj7dFHavWlDCnBIKrodW/maG8MXCMUpfu1WHT2mEGELfhIHXHm99WJuZHSlSm9
-	 wl9oU5wdtuVRsDhDYbjXfF1cSfLD39/JS69vSL2jfybF182JA0mEsi1SkvOSuzmGWHoec
-	 jxMEJvT9hUjkXA9Q7I/RGPjk1Px7PdJmJW6cLKODWFynQrBQcaUCLIKXwPYM3rV43zFgS
-	 KHTpihy3/Ngp2pwNq6fIayWjAmvoP2Gi99Fta+ucKsom7nzFIO7aBB4LrRoMNF851aA==
+	bh=MLjeA8B8vlj+HknBwy2GwMw+dyQgbAtxpwUwCwe/C4w=;
+	b=APXuW1EKHBYhG2WKPxnp0jMf4pwD/rDADTxhympT8mLEvtUOJ86opbg977ccacrcj59S
+	 h3HHZFIy3X08LiR/3xfPZSxqFNFj6diI7ms57XC7wse3TL8yBnEthbvuefcNfiGv5+ntT
+	 4B2Q/XNk5RLN/lMkNnLYe4Kh07I3l3o9Eb2sJdYvRUOJ4zugrQp7+/kYCjj5zWOZCXXB7
+	 5ZJmftZB1pXbKNOH2oVAsVI45Rd0ocXiU3i7dMF0l9GZLifUvrj1SWHU0FdNh+TCIQLo9
+	 OZS/uINX6ky6XInEnbFduFx+xxbr6tx4iNDlgX7tazkN3pBG88XdNJ3PVaxQ/oMlXfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9hqZNvY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4snuzxs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AF160A86E1;
-	Mon, 21 Dec 2026 17:34:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7BF60A8833;
+	Mon, 21 Dec 2026 17:34:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9hqZNvY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BBCC1F000DE;
-	Mon, 21 Dec 2026 17:34:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4snuzxs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBACB1F000DA;
+	Mon, 21 Dec 2026 17:34:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874468;
-	bh=T1Qjs4E04WdvQZFyzYIHgjB6z0ZlzbnG+pYyg+8AC+U=;
+	s=k20260515; t=1797874469;
+	bh=MLjeA8B8vlj+HknBwy2GwMw+dyQgbAtxpwUwCwe/C4w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B9hqZNvYgKt6U/TZ2BDm4MpwfeJLevYqvnqYoreSRynb71gv78pGLXop34MR4urqX
-	 gY0gJwi67XN5MrDkHc9iiQJ+b8Nk0eNjPuemrYqKqxsEMRKCnhtsLS13XaQUCB0nSz
-	 fyuAJRbbFiOldpGfj11FhYLXpVkienhEFbpXzMAO46ztiCCduivnShGIXrdHM+Uhr3
-	 LyQrBw8wCSMK7/qtT/JeOu59B52x7zxzJylcvdYe2RoGiiiMWbOc/Yk+QbOXesd6Bp
-	 OZgfn8jHxXG/i0ZeypEnxRCd+qVNFMzwX8PcD+nfpHZl62PHo7KbbvArPijm9jvnR9
-	 055/83Bh1LBQA==
+	b=B4snuzxsccS1n0lX3h8lqZlB7pRumNZpJQqfe5wissrnwrbLPcWfWE5Ya3KKLLueq
+	 BGr/WfJwieSp3tQx9NCPabZtvNgoHsjdW3JkPLtpdj0fgXMwkTdtQ42VojbOTbuQ3n
+	 x4pa2Rwi3QkEvJ2Ta1Y7HQQOYTGzV310fsc4nTgw2fVhwdrKVFMCMs+Fs+BAAU9uQf
+	 STLRYvHBsZbqLDnDGy2IaivKcELog5+OqXrf8n8UtplvqQvlwMW5VLtWwZlJhOvFEW
+	 nBfgjz90X8FsAYSzIOmMSzrZZ4z9zCM/foNYLcykgwq9mJ0w4Q0sAgeGauu1/t2MEF
+	 U5wLuUBBzljjw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Teshan Kannangara <tpk.teshan@gmail.com>,
-	Juergen Gross <jgross@suse.com>,
+Cc: Shuming Fan <shumingf@realtek.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sstabellini@kernel.org,
-	xen-devel@lists.xenproject.org,
+	yung-chuan.liao@linux.intel.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] xen/platform-pci: Disable device before releasing PCI regions
-Date: Mon, 21 Dec 2026 11:59:57 -0500
-Message-ID: <20261221171316.1184659-682-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] soundwire: intel_auxdevice: add rt766/rt767 codec to wake_capable_list
+Date: Mon, 21 Dec 2026 11:59:58 -0500
+Message-ID: <20261221171316.1184659-683-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,306 +70,295 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Teshan Kannangara <tpk.teshan@gmail.com>
+From: Shuming Fan <shumingf@realtek.com>
 
-[ Upstream commit 8fd530e85649c9cfb974605c8482aee5ff6d8091 ]
+[ Upstream commit 2e9eff8847a46530ab937696f340b9d5bea2e4ef ]
 
-   The probe error paths release the PCI regions before disabling the
-   device. Documentation/PCI/pci.rst specifies that drivers should disable
-   the device before releasing its regions to prevent devices from
-   colliding on the same address range.
+rt766/rt767 have wake capability. Add it to the wake_capable_list.
 
-   Track successfully requested BARs in a bitmask and use a common cleanup
-   path to disable the device before releasing those regions.
-
-Signed-off-by: Teshan Kannangara <tpk.teshan@gmail.com>
-Reviewed-by: Juergen Gross <jgross@suse.com>
-Signed-off-by: Juergen Gross <jgross@suse.com>
-Message-ID: <20261013053614.1337340-1-tpk.teshan@gmail.com>
+Signed-off-by: Shuming Fan <shumingf@realtek.com>
+Link: https://patch.msgid.link/20260929-rt766-wake-v3-1-09c0b82c72a6@realtek.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `8fd530e85649` to the checked-out **Linux
-v7.3.6** tree. On a failed Xen platform probe, this tree can make a PCI
-address range available for another claimant before calling
-`pci_disable_device()`. The patch keeps each successfully requested BAR
-reserved through that call. It applies cleanly, the patched driver
-builds, and a controlled test verified the cleanup order. An actual
-address collision in a Xen guest remains unverified.
+**Backport `2e9eff8847a4` to the checked-out v7.3.6 tree.** Its codec
+driver already recognizes RT766 and RT767, but its Intel SoundWire
+controller can enumerate either codec before the driver supplies its
+wake capability. In that order, the controller skips the device-number
+allocation and register programming needed to recognize the codec’s wake
+signal. I verified that a three-way apply produces exactly the two
+intended table entries, compiled the resulting driver object, and tested
+the affected callbacks. Physical wake from either codec remains
+unverified.
+
+## Phase 1 — Commit message
+
+- **1.1 Record:** Subsystem `soundwire: intel_auxdevice`, verb `add`.
+  The stated intent is to identify RT766 and RT767 as wake-capable
+  peripherals.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Shuming Fan
+  <shumingf@realtek.com>`, the `Link:` to the v3 submission, and
+  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
+  trailers. [Original submission](https://patch.msgid.link/20260929-
+  rt766-wake-v3-1-09c0b82c72a6@realtek.com)
+- **1.3 Record:** The author states that both codecs support wake. The
+  message gives no affected version, user report, test result, or
+  observed failure. The enumeration-order explanation comes from the
+  code and the commit that introduced the table.
+- **1.4 Record:** This is a hardware-correctness fix expressed as an ID
+  addition. The table determines how the controller assigns numbers and
+  configures wake routing. [Upstream commit](https://code.googlesource.c
+  om/linux/torvalds/linux/%2B/2e9eff8847a46530ab937696f340b9d5bea2e4ef)
+
+## Phase 2 — Diff
+
+- **2.1 Record:** One file, one hunk, two insertions, zero deletions.
+  Only the initializer for `wake_capable_list[]` in
+  `drivers/soundwire/intel_auxdevice.c` changes. No function body
+  changes.
+- **2.2 Record:** Before the patch, both Realtek IDs miss the lookup.
+  Afterward, manufacturer `0x025d` with part `0x766` or `0x767` matches.
+  When `slave->prop.wake_capable` is already true, the existing code
+  already takes the wake-capable path.
+- **2.3 Record:** The defect is hardware misclassification during
+  enumeration. Peripheral properties start zeroed, and `sdw_bus_probe()`
+  reads the codec properties after the driver’s probe succeeds. If
+  enumeration comes first, the table is what tells Intel to reserve a
+  system-unique number and program the controller. The core retains that
+  number for subsequent assignments. [Probe ordering](/home/sasha/linux-
+  cve/drivers/soundwire/bus_type.c:119) · [Device-number
+  assignment](/home/sasha/linux-cve/drivers/soundwire/bus.c:752)
+- **2.4 Record:** The two pairs agree with the existing codec driver’s
+  IDs. The lookup compares both fields, and allocation, programming, and
+  release use the same wake-capability test. The principal resource
+  constraint is the existing pool of six wake-capable numbers. [Codec
+  IDs](/home/sasha/linux-cve/sound/soc/codecs/rt766-sdca-sdw.c:234) ·
+  [Pool definition](/home/sasha/linux-
+  cve/include/linux/soundwire/sdw_intel.h:454)
+
+## Phase 3 — Git history
+
+- **3.1 Record:** Blame identifies `e66f91a2d10b` as the origin of the
+  table and lookup, first present in the v6.6 development cycle. Its
+  message explicitly documents enumeration preceding codec probe and the
+  need for a system-unique HDaudio address. The relevant omission for
+  these two codecs dates to their driver support in `b50ecf5873df`,
+  present by v7.3-rc1.
+- **3.2 Record:** There is no `Fixes:` target to follow. Ancestry checks
+  independently confirmed that the allocator, codec driver, and
+  subsequent codec ID update `60e73c07b3fc` are present in this
+  checkout.
+- **3.3 Record:** Recent history includes equivalent table additions for
+  RT721 (`8168dba757c0`) and CS42L44 (`d08e4d919739`). Upstream RT718
+  and TI codec additions account for the differing patch context.
+- **3.4 Record:** Shuming Fan authored the local RT766/RT767 driver and
+  its additional device IDs. His SoundWire history also includes stream
+  and debugfs changes. `MAINTAINERS` lists Vinod Koul and Bard Liao as
+  the SoundWire maintainers. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:25714)
+- **3.5 Record:** The candidate introduces no symbol or executable-code
+  dependency. The existing allocator, assignment callback, and release
+  callback are sufficient. The earlier series’ ASoC changes are
+  addressed below.
+
+## Phase 4 — Mailing-list investigation
+
+- **4.1 Record:** `b4 dig` identified v1 on September 23, v2 on
+  September 24, and standalone v3 on September 29. Mark Brown asked for
+  threading and a cover letter on v1. Vinod Koul confirmed application
+  of v3. The retrieved threads contain no technical objection, hardware
+  test report, or stable nomination. A newer-revision check found no
+  later submission. The v3 email contains a stray v4 changelog template,
+  whose alternate message ID returned 404. [v1
+  discussion](https://lore.kernel.org/r/arPHDk4C5U4xAonI@sirena.co.uk) ·
+  [v3 maintainer reply](https://lore.kernel.org/r/179101569832.158974.16
+  885332546336665063.b4-ty@kernel.org)
+- **4.2 Record:** `b4 dig -w` confirmed that v3 went to Vinod Koul and
+  copied the Linux sound and kernel lists, Oder Chiou, and other Realtek
+  recipients. Koul’s reply confirms upstream acceptance. It contains no
+  independent testing endorsement.
+- **4.3 Record:** The commit links to the submission. I found no
+  separate RT766/RT767 wake-failure report, reproduction, or affected-
+  user count.
+- **4.4 Record:** In v2 this was patch 1/3. Patch 2 added generic ASoC
+  machine-driver codec information and routes. Patch 3 changed codec
+  initialization. Brown took patches 2 and 3 separately. The local tree
+  lacks those upstream commits and the generic RT766/RT767 route
+  entries. Intel bus numbering operates independently of those routes,
+  so this candidate fixes enumeration on its own. Full generic sound-
+  card setup is a separate matter. [v2 cover letter and discussion](http
+  s://lore.kernel.org/r/20260924-rt766-v2-0-e0b63606a5e8@realtek.com)
+- **4.5 Record:** Direct stable-archive queries returned HTTP 403. Two
+  archive mirrors returned no matches for `rt766`. I could not establish
+  a stable-specific discussion or objection.
+
+## Phase 5 — Code semantics
+
+- **5.1 Record:** The changed object is `wake_capable_list[]`. Its only
+  lookup function is `is_wake_capable()`.
+- **5.2 Record:** The lookup has three callers.
+  `intel_get_device_num_ida()` selects the allocator,
+  `generic_new_peripheral_assigned()` validates the assigned number and
+  conditionally programs the controller, and
+  `intel_put_device_num_ida()` releases the number during removal.
+  [Intel callbacks](/home/sasha/linux-
+  cve/drivers/soundwire/intel_auxdevice.c:127)
+- **5.3 Record:** On a wake match, `ida_alloc_range()` reserves a
+  system-unique number from 6 through 11. On ACE2.x,
+  `intel_program_sdi()` sets the corresponding bit in the link’s
+  `LSDIID` register. Lunar Lake’s low-power wake check examines exactly
+  bits 6 through 11 of HDaudio `STATESTS`. [SDI
+  programming](/home/sasha/linux-
+  cve/drivers/soundwire/intel_ace2x.c:1118) · [Wake-status
+  filter](/home/sasha/linux-cve/sound/soc/sof/intel/lnl.c:136)
+- **5.4 Record:** The verified path is Cadence status work →
+  `sdw_handle_slave_status()` → `sdw_program_device_num()` →
+  `sdw_assign_device_num()` → Intel allocation and assignment callbacks.
+  This is normal hardware enumeration. It requires no userspace syscall.
+  On ACE2.x, SOF starts the bus during DSP probe, before its machine
+  check. [Status handling](/home/sasha/linux-
+  cve/drivers/soundwire/bus.c:1916) · [Intel startup](/home/sasha/linux-
+  cve/sound/soc/sof/intel/hda.c:923) · [SOF probe
+  ordering](/home/sasha/linux-cve/sound/soc/sof/core.c:375)
+- **5.5 Record:** RT721 and multiple Cirrus codecs use the same table
+  mechanism. The RT766/RT767 codec match table already contains both
+  manufacturer/part pairs for SoundWire device versions 3 and 4.
+
+## Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138e`. Both IDs are present in the codec driver and absent
+  from the local Intel wake table. [Local wake table](/home/sasha/linux-
+  cve/drivers/soundwire/intel_auxdevice.c:53)
+- **6.2 Record:** Plain `git apply --check` failed because neighboring
+  RT718 and TI entries differ. An isolated `git apply --3way --index`
+  succeeded without conflict. Its output was byte-for-byte identical to
+  the reviewed two-line backport and compiled successfully.
+- **6.3 Record:** A path-limited history search and direct inspection
+  found no equivalent local ID fix. The property-based path covers the
+  case where probing has already established wake capability. The early-
+  enumeration case remains exposed.
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT**, platform-specific. This is Intel
+  SoundWire peripheral enumeration and HDaudio wake routing.
+- **7.2 Record:** The last 20 local SoundWire changes show active
+  maintenance in enumeration, clock handling, bus validation, Intel
+  controller code, and hardware quirks. The wake table itself is an
+  established mechanism.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is systems that enumerate an
+  RT766 or RT767 through the Intel SoundWire driver. The verified
+  register-level wake example is Lunar Lake.
+- **8.2 Record:** The trigger is device-number assignment while
+  `slave->prop.wake_capable` is false. Probe ordering can produce that
+  state. I found no field data on its frequency or evidence of a direct
+  unprivileged software trigger.
+- **8.3 Record:** **MEDIUM**, functional loss. The controller can skip
+  the routing needed to recognize a low-power codec wake. The verified
+  failure is the omitted programming. A missed headset event on a
+  particular machine was not documented.
+- **8.4 Record:** **Favorable benefit-to-risk ratio.** The fix gives two
+  supported codecs the routing their hardware requires. Effects on
+  allocation are confined to the existing six-slot wake pool. A full
+  pool can return `-ENOSPC`, but I found no affected topology reporting
+  exhaustion. [Allocator behavior](/home/sasha/linux-cve/lib/idr.c:368)
+
+## Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting is the exact local ID match,
+  the documented probe-order problem, the verified wake-register path,
+  the successful three-way apply, and the passing object build and
+  callback tests. Limitations are the finite ID pool, absent generic
+  machine routes, and lack of a physical wake test or field report.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Exact codec IDs verified,
+  driver object compiled, lookup and callback tests passed. Test
+  coverage was software-only. |
+  | Real bug affecting users | PASS | Early enumeration skips wake
+  routing for hardware the codec driver recognizes. |
+  | Important issue | PASS | Loss of peripheral wake is a functional
+  hardware issue covered by the stable quirk rule. |
+  | Small and contained | PASS | Two initializer entries in one file. |
+  | No new feature or API | PASS | Both IDs select an existing
+  controller behavior. |
+  | Applies to this tree | PASS | Verified clean three-way application
+  with exactly two insertions. |
+
+- **9.3 Record:** The applicable exception is a hardware-specific
+  device-ID addition to an existing driver’s quirk table.
+- **9.4 Record:** The existing codec support and independently reachable
+  bus-level fix justify the backport to v7.3.6.
 
 ## Verification
 
-### Phase 1 — Commit message
-
-| Step | Record: |
+| Phase | Actions and results |
 |---|---|
-| 1.1 Subject | `xen/platform-pci` is the subsystem. **Disable** is the
-action. The stated intent is to disable the PCI device before releasing
-its regions on probe failure. |
-| 1.2 Tags | `git show` found `Signed-off-by: Teshan Kannangara
-<tpk.teshan@gmail.com>`, `Reviewed-by: Juergen Gross <jgross@suse.com>`,
-`Signed-off-by: Juergen Gross <jgross@suse.com>`, and `Message-ID:
-<20261013053614.1337340-1-tpk.teshan@gmail.com>`. There are no other
-trailers. |
-| 1.3 Body | The author identifies premature release as the defect and
-an address-range collision as the hazard. The body gives no incident,
-crash trace, reproducer, or affected version. The cited PCI guide does
-prescribe this exact ordering. [Local PCI
-documentation](/home/sasha/linux-cve/Documentation/PCI/pci.rst:246) |
-| 1.4 Hidden fix | The fix is explicit. The bitmask and common exit
-implement the ordering change while preserving which regions each
-failure path releases. |
-
-### Phase 2 — Diff and fix quality
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat` reports **7 insertions and 7
-deletions** in `drivers/xen/platform-pci.c`. All three hunks are in
-`platform_pci_probe()`. |
-| 2.2 Hunk behavior | The first hunk initializes an empty BAR mask. The
-second sets bit 1 after the BAR 1 request succeeds and bit 0 after the
-BAR 0 request succeeds. The third disables the device, then releases the
-recorded BARs. Missing resources or a failed BAR 1 request release
-nothing. A failed BAR 0 request releases only BAR 1. Later failures
-release BAR 0 followed by BAR 1. [Local probe](/home/sasha/linux-
-cve/drivers/xen/platform-pci.c:94) |
-| 2.3 Mechanism | This is a resource-lifetime ordering bug.
-`__release_region()` removes the busy reservation and drops
-`resource_lock` before returning. In the old probe, the subsequent
-disable call therefore runs after that reservation has ended. [Resource
-release](/home/sasha/linux-cve/kernel/resource.c:1409) |
-| 2.4 Quality | `pci_release_selected_regions()` iterates set bits in
-ascending BAR order and calls the same `pci_release_region()` helper the
-driver used directly. Inspection and the tests below verified the return
-codes, acquired resource sets, IRQ and grant cleanup, and successful
-probe behavior. Regression risk is low. [PCI helper](/home/sasha/linux-
-cve/drivers/pci/pci.c:3957) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `git blame` and `git show` trace release-
-before-disable to `183d03cc4ff39` (“xen: Xen PCI platform device
-driver.”). Its original cleanup released the I/O and memory regions
-before disabling. Ancestry checks place it in v2.6.36, outside v2.6.35,
-and in local `HEAD`. `00f28e4037c8d` later switched to PCI
-request/release helpers and retained the order. |
-| 3.2 Introducing tag | There is no `Fixes:` target to follow. The
-original driver and the helper conversion were independently verified
-from their diffs and ancestry. |
-| 3.3 File history | The path-limited 20-commit history includes
-`c53717e1e3f0d`, which added missing IRQ cleanup, and `74b94fc5bb7a5`,
-which simplified the device ID table. The candidate preserves the IRQ
-cleanup. Neither change supplies a missing prerequisite. |
-| 3.4 Author | A path-limited author search through the candidate found
-this commit as Teshan Kannangara’s only match under `drivers/xen`.
-`MAINTAINERS` lists reviewer Juergen Gross as a Xen hypervisor interface
-maintainer covering this file. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:29780) |
-| 3.5 Dependencies | The function-name history search, local helper
-declaration and implementation, and successful build establish that the
-candidate can stand alone. [PCI declaration](/home/sasha/linux-
-cve/include/linux/pci.h:1586) |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig -c 8fd530e85649` matched the
-October 13 submission by patch ID. `-a` identified v1. The `-m` thread
-contains the patch and Gross’s November 9 `Reviewed-by` reply. There was
-no objection, change request, test report, or stable nomination in that
-thread. [Original submission](https://lore.kernel.org/all/20261013053614
-.1337340-1-tpk.teshan@gmail.com/) · [Review
-reply](https://lists.xen.org/archives/html/xen-
-devel/2026-11/msg00776.html) |
-| 4.2 Recipients | `b4 dig -w` and the message headers identify Juergen
-Gross, Stefano Stabellini, Oleksandr Tyshchenko, `xen-devel`, and
-`linux-kernel`. Gross supplied the review. |
-| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
-retrieved discussion supplies no affected-user count or observed
-collision. |
-| 4.4 Series | The author-and-subsystem archive search returned two
-unnumbered October 13 postings. I fetched both and computed their patch
-IDs. Both are `937500455f9ba4d19a524cc1428ddd7e850d189c`. They contain
-the same diff. No companion patch or later revision surfaced. |
-| 4.5 Stable discussion | Direct archive HTML fetches failed. The
-public-inbox mailbox endpoint worked. Stable-list searches for the exact
-subject and for Xen platform PCI address-range collisions both returned
-“No results found.” |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Changed function | Hunk headers identify only
-`platform_pci_probe()`. No function is added. Semcode was unavailable,
-so I traced symbols in the checkout. |
-| 5.2 Callers | `platform_driver.probe` points to
-`platform_pci_probe()`. The PCI core invokes it through
-`local_pci_probe()` after matching a device. This is driver-binding
-context. [Driver registration](/home/sasha/linux-
-cve/drivers/xen/platform-pci.c:186) · [PCI callback
-invocation](/home/sasha/linux-cve/drivers/pci/pci-driver.c:354) |
-| 5.3 Callees | The probe enables PCI, requests BAR 1 then BAR 0,
-optionally sets up an IRQ and event callback, and sets up grant frames
-and the grant table. Verified failure returns include `-EBUSY` from a
-region request and `-ENOMEM` from grant setup. Both can reach cleanup
-after at least one successful BAR request. [PCI
-request](/home/sasha/linux-cve/drivers/pci/pci.c:3900) · [Grant
-setup](/home/sasha/linux-cve/drivers/xen/grant-table.c:819) |
-| 5.4 Reachability | Driver attach reaches `pci_device_probe()` →
-`__pci_device_probe()` → `pci_call_probe()` → `local_pci_probe()` → the
-Xen probe. Manual binding also enters through an owner-write-only sysfs
-attribute, mode `0200`. I found no direct unprivileged trigger. [PCI
-matching](/home/sasha/linux-cve/drivers/pci/pci-driver.c:467) · [Sysfs
-bind](/home/sasha/linux-cve/drivers/base/bus.c:258) |
-| 5.5 Similar code | A search under `drivers/xen` found the relevant
-BAR-release sequence in this driver. The local `hpsa` driver provides an
-independent example of disabling PCI before releasing regions. [hpsa
-teardown](/home/sasha/linux-cve/drivers/scsi/hpsa.c:7934) |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Target and defect | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile agrees. The checked-out probe releases BARs
-at lines 168 and 170 and disables at line 172. [Local
-teardown](/home/sasha/linux-cve/drivers/xen/platform-pci.c:167) |
-| 6.2 Backport difficulty | The working file, `HEAD` blob, and
-candidate-parent blob all hash to
-`f2438232518c2cc93572e18643ea53f6dab39ac7`. `git apply --check
---verbose` succeeded. No adjustment is needed. |
-| 6.3 Equivalent fixes | The local file history and cleanup body
-establish that the earlier IRQ fix is present and the BAR ordering
-defect persists. The candidate’s commit is outside local `HEAD`
-ancestry. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, platform-specific.** This built-in Xen
-guest driver handles event callback and grant-table setup for matching
-Xen platform PCI devices. Its build is gated by
-`CONFIG_XEN_PVHVM_GUEST`, which depends on Xen and PCI. [Build
-rule](/home/sasha/linux-cve/drivers/xen/Makefile:25) ·
-[Kconfig](/home/sasha/linux-cve/arch/x86/xen/Kconfig:53) |
-| 7.2 Activity | The local 20-commit Xen directory history shows active
-maintenance, including `gntdev` and `xen-pciback` fixes. The narrower
-file history and blame show that this specific teardown order dates back
-to the original driver. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Xen guests with this driver enabled and a
-matching platform device. The table contains the Xen platform and
-XenServer 6.1 platform device IDs. [Device table](/home/sasha/linux-
-cve/drivers/xen/platform-pci.c:176) |
-| 8.2 Trigger | Probe must fail after at least one BAR request has
-succeeded. The faulty order occurs deterministically on those exits. A
-competing claim during the interval would be timing-dependent. Its
-frequency is unknown. |
-| 8.3 Severity | **MEDIUM for the verified defect.** The driver
-surrenders its busy reservation before completing its PCI disable call.
-The PCI guide identifies overlapping use as the hazard. The generic
-disable path conditionally clears bus mastering and calls platform
-hooks. The x86 hook handles IRQ disable. Neither establishes that this
-patch turns off BAR decoding or that a guest experienced corruption.
-[Generic PCI disable](/home/sasha/linux-cve/drivers/pci/pci.c:2218) ·
-[x86 hook](/home/sasha/linux-cve/arch/x86/pci/common.c:703) |
-| 8.4 Benefit and risk | **Targeted benefit, low regression risk.** I
-compiled and ran the original and patched probe bodies with mocked
-PCI/Xen services across 20 cases each, covering partial acquisition,
-later failures, both callback modes, and success. Eight original cases
-released a BAR before disable. Zero patched cases did. All expected
-return values, resource sets, and teardown sequences passed. I also
-built the patched `platform-pci.o` against the local tree with x86-64,
-Xen PVHVM guest support, and PCI enabled. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | The documented ordering violation, reachable
-error exits, exact source match, maintainer review, successful build,
-and controlled tests favor inclusion. The benefit is confined to failed
-probes. **Unverified:** live Xen behavior, occurrence of a competing
-claim, and any resulting guest-visible damage. The recommendation rests
-on the verified reservation-lifetime defect. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** Driver-object
-build and 20 patched control-flow cases. **2. Real bug — PASS.**
-Reachable exits give up an acquired reservation prematurely. **3.
-Important issue — PASS.** Preserving ownership of I/O and MMIO ranges
-through teardown meets the local rules’ correctness threshold. **4.
-Small and contained — PASS.** One function, +7/−7. **5. No new feature
-or API — PASS.** Uses the existing PCI release helper. **6. Applies
-locally — PASS.** Identical preimage and successful dry-run application.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7) |
-| 9.3 Exceptions | No exception is needed. This is a driver error-path
-correction. |
-| 9.4 Decision | Backport the candidate unchanged to **v7.3.6**. |
+| 1 | Matched the subject in path-limited Git history. `git show`
+confirmed the author, message, trailers, and commit identity. |
+| 2 | Inspected the full diff, `--numstat`, local codec IDs, lookup,
+allocation, release, and assignment code. Confirmed one hunk and
+`+2/−0`. |
+| 3 | Ran line-limited blame, file and author histories,
+function/subject searches, `git show` on the introducing and related
+commits, and targeted ancestry checks. These established when the
+allocator and codec support appeared and which prerequisites are local.
+|
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 and v2
+mailboxes, and checked for newer revisions. Initial archive fetches
+returned 503. The retry recovered the matched thread. Read the replies
+and cover letter, followed the commit link, and searched for bug and
+stable discussion. The canonical stable search remained inaccessible. |
+| 5 | Traced callers and callees in the SoundWire core, codec probe,
+Intel controller, SOF startup, and Lunar Lake wake handler. Checked the
+register writer, status mask, pool constants, and analogous entries. |
+| 6 | Checked `HEAD`, Makefile version, relevant file contents and
+history, plain application, reduced-context application, and isolated
+three-way application. Compared the two successful outputs byte-for-
+byte. Kbuild produced an x86-64 `intel_auxdevice.o`. The checkout’s
+source file was untouched. |
+| 7 | Checked SoundWire and Realtek entries in `MAINTAINERS`, Intel
+driver Kconfig, and the last 20 path-limited SoundWire commits. |
+| 8 | Compiled the actual lookup before and after the change. Across all
+65,536 Realtek part IDs, only `0x766` and `0x767` changed. For those
+parts, every manufacturer ID was checked. All 12 before/after callback
+cases passed for the two codecs and an unlisted control, with the wake
+property both set and clear. ID allocation, release, and register
+programming used test doubles. |
+| 9 | Compared the evidence against the checkout’s stable rules.
+Physical wake behavior, field incidence, and the number of affected
+machines remain unverified. |
 
 **YES**
 
- drivers/xen/platform-pci.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/soundwire/intel_auxdevice.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/xen/platform-pci.c b/drivers/xen/platform-pci.c
-index f2438232518c2..a12ac57274a69 100644
---- a/drivers/xen/platform-pci.c
-+++ b/drivers/xen/platform-pci.c
-@@ -95,6 +95,7 @@ static int platform_pci_probe(struct pci_dev *pdev,
- 			      const struct pci_device_id *ent)
- {
- 	int i, ret;
-+	int requested_bars = 0;
- 	long ioaddr;
- 	long mmio_addr, mmio_len;
- 	unsigned int max_nr_gframes;
-@@ -115,16 +116,18 @@ static int platform_pci_probe(struct pci_dev *pdev,
- 	if (mmio_addr == 0 || ioaddr == 0) {
- 		dev_err(&pdev->dev, "no resources found\n");
- 		ret = -ENOENT;
--		goto pci_out;
-+		goto out;
- 	}
- 
- 	ret = pci_request_region(pdev, 1, DRV_NAME);
- 	if (ret < 0)
--		goto pci_out;
-+		goto out;
-+	requested_bars |= BIT(1);
- 
- 	ret = pci_request_region(pdev, 0, DRV_NAME);
- 	if (ret < 0)
--		goto mem_out;
-+		goto out;
-+	requested_bars |= BIT(0);
- 
- 	platform_mmio = mmio_addr;
- 	platform_mmiolen = mmio_len;
-@@ -165,11 +168,8 @@ static int platform_pci_probe(struct pci_dev *pdev,
- 	if (!xen_have_vector_callback)
- 		free_irq(pdev->irq, pdev);
- out:
--	pci_release_region(pdev, 0);
--mem_out:
--	pci_release_region(pdev, 1);
--pci_out:
- 	pci_disable_device(pdev);
-+	pci_release_selected_regions(pdev, requested_bars);
- 	return ret;
- }
- 
+diff --git a/drivers/soundwire/intel_auxdevice.c b/drivers/soundwire/intel_auxdevice.c
+index ece5fba7c6b76..608c3d792be76 100644
+--- a/drivers/soundwire/intel_auxdevice.c
++++ b/drivers/soundwire/intel_auxdevice.c
+@@ -73,6 +73,8 @@ static struct wake_capable_part wake_capable_list[] = {
+ 	{0x025d, 0x717},
+ 	{0x025d, 0x721},
+ 	{0x025d, 0x722},
++	{0x025d, 0x766},
++	{0x025d, 0x767},
+ 	{0x04b3, 0x9356},
+ 	{0x0102, 0x5572},
+ 	{0x0102, 0x5682},
 -- 
 2.53.0
 
