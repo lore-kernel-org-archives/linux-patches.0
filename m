@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873757;
-	b=Wm6qCSeSlImWqnqh873aAB7ivKEEGTykR+OYrgz5nMATK0wR4BrF4HhNhYTTMjYAyVxO
-	 XgLJNMuNYDnXE2Sv0rMqcnCyJMaCYV/q2F6JC1/J/QkdIG9HOGbzOkU0MC0kJNQLtU1bx
-	 h+iVFsv/kGdlgSGhcYi1DbD5l02TN7MPkVP9thiYWoxPClu9FVEFK3sGZB8klgfW5z6zF
-	 AhzKQLbh92pEZrxBVi5pIC2LVvIwFvoBbPZHmxuYvyYoRcNImf1dg4OJ9l1Mea3bDFtWt
-	 x7LwUwLgR2ZtBK3IlldC7xOxm/Wr2G5gGP8ouk94NLQK5MM+HGzi9iAZbCwwnpL1idg==
+	t=1797873758;
+	b=N5sUsiFydsXnhOUkyyCBLAjKAPxVrZXjzyYJtYC/RQ/JhTC/fMamNAVEa9ROdn/mMV4m
+	 hp1h/9jv80qA1nH1X/yO6HvWU55dyQMlOYIJ5Ih+rr2Djyzoefcm/rXrWcK4x/t7xFsU2
+	 DKpMzC+E7xwfxOnGNk4EISe28X/yKK5X4fRXMtdLgcQ3Ep3ym4vzVNZnlvNTIYU4KlPG8
+	 9ekksq7agoWRO40Crcfu8xWpdUaLxs7jFRnNsMeRli+NL596SuKMKUQLyFWbVbtFsDbOP
+	 n1PaJ76SJNvWHx2EKsFivPCetQHqATZyPa/updQNnSPeAw9JcprfqooUaOL5SI/2JHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873758;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/0gbuyYZ/bKbtAvm2FFcn4NK40lDqcY6ulnh/GDg8+k=;
-	b=ruQHNuoPJKdYPWb4cuTgghxQfiw48E6cFbj0hWTLQVko8NCsAK2znh5yecdRChnn3Ii0
-	 RqkcjXKvcs7EAJno9PYGe1zzgWRhqYpVueN1lMT//2DHIBWEWJWrT08XoaPPsnWEqdGw2
-	 VfFXDlt2ekwf6oNEShEyeWh26BXUdriotvjHjScrb2mIftHuUf8I7eDzGN2pIY41CZ8VF
-	 RzTE9thBuY/SKu1gO8CeZk890VdMenvlKhsQtK7u3Ftb4nQzzxaxtX0ZxDgMHRHSAw1Ec
-	 6QPWI47XJMgUHEZs4OdsuDOOQS5/YCVpRjIedPJGJZ72aqDiwqFm7PcE9n4t+Brz5QQ==
+	bh=IuNXI4e2N+54pCmXP5G8J6+mnQgwESIcGmukEaFljFs=;
+	b=kxOoSMsE+AWIpC8KEe0XKryYGqHP7JqmKw6TCBszpdZ9f7hdKyvBDR0d0NKc6mtCqUT3
+	 thEBLXM/48GLdbD+UW+TiJJ2aTd8MrRUK+xjUpfWIcZHOrtXL5syTlkfJtfETzdL5mnbs
+	 tHKrzQ2JQhJxaGdrth+7z7phoMou8spFFmGNFLoH30biWIdS96WIZJl/UK+dvRCQZa6jC
+	 vaT/RHvRU19di3oQDvBBeHSX3P9a3aUTRAL96UwJDDfGL68tybx+SslMuaj5vLnpZG7ot
+	 jCQBBu08xaDxs1bG7h+BytbCUW6JQHTz2NtpfC3YYroHBpLZVPy06rYc12jKP5/NrbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfZ58pBa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AUbRd/pz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C940606B87C;
-	Mon, 21 Dec 2026 17:22:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B847960B27F9;
+	Mon, 21 Dec 2026 17:22:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfZ58pBa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3DD71F000DA;
-	Mon, 21 Dec 2026 17:22:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUbRd/pz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CC21F000DC;
+	Mon, 21 Dec 2026 17:22:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873757;
-	bh=/0gbuyYZ/bKbtAvm2FFcn4NK40lDqcY6ulnh/GDg8+k=;
+	s=k20260515; t=1797873758;
+	bh=IuNXI4e2N+54pCmXP5G8J6+mnQgwESIcGmukEaFljFs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OfZ58pBa5R5C/tZVEGbI3kzWuRF2YNxdt/kZxg6qXNiU3H11kjyBwH9MmOTAaQIFx
-	 QRDUxXPd7zENpDJY3x9takucKEZjKSTsqBo6ZRWTbkRjAyp7YbOrbJW+Q+AUDpj1Tp
-	 s7OXWlQIpEwbfX7DVWrsLLaHehauLRwzy6YlT5e7cnA6PF7rULDDo7tuZyY2CWusmX
-	 xq2IpAPOkRxeD1RY959/fETcNswAsacCHFgEVSzfHPLTj2ZjtSLJ38f8FZnDMl+oCj
-	 IsxJmhYP0WmUctVwueOapGrHmED1nsV0dbtx65KqNtFO8kb1khM4mbsCpfHsIvsYTp
-	 A4f33AUDG0TRg==
+	b=AUbRd/pzefJyWPWX3x4BzKtk0OjbZQsgMme/YxRGR003AIf7UKhwl5t/xYBrZGKsJ
+	 SqmYyQNP1ekbC58JfWcChCm/hEhy954owvf6cgm7xOlQD98/7Bja1XudniOlJRjVT1
+	 hkagjSSsNmDu7Pd7l+8Nqet1I8mTQK8T7qHFpSGhIrtkEEctbJ+EHA01897G1kuhh7
+	 tGfKp+eiTj142VXaj8B6ssNUkE6/t+fmlfeGxtYgdK9UO+Pxiodyyd3oBhGJCKCHB8
+	 u3Cpez7A/ykG2zi9e1K5mJZ+J328aAaB+X68Xa9neunpVaD9rfX2xEpLXVDlRIK/1C
+	 tpx5XTLu485ww==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: set rf_combination in _update_wl_mlo_info()
-Date: Mon, 21 Dec 2026 11:53:40 -0500
-Message-ID: <20261221171316.1184659-305-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] iommufd/selftest: Skip when the mock device is not there
+Date: Mon, 21 Dec 2026 11:53:41 -0500
+Message-ID: <20261221171316.1184659-306-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,347 +70,376 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-[ Upstream commit 57dc6b251419a9bb57e4ef2a622bf8818fe22c4e ]
+[ Upstream commit b1cf7f04c28ff3389559965dc95addbbd02f9138 ]
 
-_update_wl_mlo_info() derives path_rf_band, link_mode, dbcc_en and
-other per-RF-path fields from the current MLO link_status, but never
-wrote mlo_info->rf_combination in any of the three link_status cases.
-The field stayed at its zero-initialized value, which aliases
-BTC_MLO_RF_2_PLUS_0.
+Both iommufd tests need the mock device the iommufd module registers
+under CONFIG_IOMMUFD_TEST, and they open /dev/iommu in every fixture
+without checking, so on a kernel that does not provide it every case
+fails on the open.
 
-_set_bind_info() and _set_coex_binding() both branch on
-rf_combination to decide how to bind WL RF-paths to BT devices for
-1+1, 2+2, 2+0 and 0+2 MLO combinations. With the field always zero,
-those branches silently treated every MLO combination as 2+0,
-producing an incorrect WL/BT binding whenever the real combination
-was 1+1, 2+2 or 0+2.
+Checking the open is not enough on its own. /dev/iommu appears as soon
+as the iommufd module is loaded, which says nothing about the mock
+device: the release config here is CONFIG_IOMMUFD=m with
+CONFIG_IOMMUFD_TEST unset, so the open succeeds and the tests fail later
+in the ioctls that drive the mock device instead. Only the debug config
+sets CONFIG_IOMMUFD_TEST.
 
-Set rf_combination to the matching BTC_MLO_RF_* value in each of the
-2+0, 0+2 and 1+1/2+2 branches so the binding logic sees the actual
-RF combination.
+/sys/bus/iommufd_mock covers both, it exists only once the module is
+loaded and the kernel was built with CONFIG_IOMMUFD_TEST. Check for it
+once before handing over to the harness, rather than in each of the
+fixtures, and report a skip. test_harness_run() is what TEST_HARNESS_MAIN
+calls anyway, so the tests still run exactly as they did.
 
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20261004034520.33695-16-pkshih@realtek.com
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Link: https://patch.msgid.link/20260908214825.2682078-2-eva.kurchatova@virtuozzo.com
+Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `57dc6b251419` to the checked-out v7.3.6 tree with one
-context adjustment.** On RTL8922D, the local driver can select 0+2 or
-1+1 while its Bluetooth coexistence code still interprets the RF paths
-as 2+0. In a focused test where Bluetooth overlapped Wi-Fi on hardware
-band 1, the original code selected hardware band 0. The adapted fix
-selected band 1. It builds against this checkout and applies without the
-rest of the upstream series. [Verified v7.3.6 backport
-patch](/tmp/rtw89-rf-review.l1TFm6K7/backport.patch)
+Backport `b1cf7f04c28f` to the checked-out **v7.3.6** tree. I reproduced
+a false failure in `iommufd.simple_close` with the mock bus absent. The
+patch applied cleanly, both binaries built, and the kselftest runner
+reported both as `SKIP`. This corrects a result that stable-kernel
+testers see, with changes confined to two userspace test entry points.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `wifi: rtw89: coex`. The verb is **set**. The intent
-is to record the active RF combination when updating Wi-Fi multi-link
-operation (MLO) state. |
-| 1.2 | The complete trailers are `Signed-off-by: Ching-Te Ku
-<ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-<pkshih@realtek.com>`, and the [Link trailer](https://patch.msgid.link/2
-0261004034520.33695-16-pkshih@realtek.com). There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
-trailers. |
-| 1.3 | The author describes a silent binding error. The driver updates
-the link status and per-path bands but leaves `rf_combination` at zero,
-the valid encoding for 2+0. The message gives no affected release, crash
-trace, or measured radio symptom. |
-| 1.4 | This is a correctness fix despite the neutral subject. Two
-existing binding routines make decisions from the omitted field. |
+| 1.1 Subject | `iommufd/selftest`, action `Skip`. The stated intent is
+to skip the two test programs when their mock bus is unavailable. |
+| 1.2 Tags | `Signed-off-by: Eva Kurchatova
+<eva.kurchatova@virtuozzo.com>`; `Link: https://patch.msgid.link/2026090
+8214825.2682078-2-eva.kurchatova@virtuozzo.com`; `Signed-off-by: Jason
+Gunthorpe <jgg@nvidia.com>`. These are the complete trailers. |
+| 1.3 Body | The author describes two configurations. An absent
+`/dev/iommu` causes an open failure. A loaded iommufd module with
+`CONFIG_IOMMUFD_TEST` unset provides `/dev/iommu`, but omits the mock
+ioctl used by the tests. The author observed the latter configuration in
+a release kernel. The message gives no affected kernel version or crash
+trace. [Original submission](https://lists.openwall.net/linux-
+kernel/2026/09/08/2946) |
+| 1.4 Hidden fix | The fix is explicit. One detail in the message needs
+qualification. The basic fixture **does** check `open()` with
+`ASSERT_NE(-1, self->fd)`. The bug is that it classifies a missing
+prerequisite as a failed test. [Fixture setup](/home/sasha/linux-
+cve/tools/testing/selftests/iommu/iommufd.c:63) |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `drivers/net/wireless/realtek/rtw89/coex.c`. Seven
-insertions, zero deletions, three hunks, all in `_update_wl_mlo_info()`.
-|
-| 2.2 | The first hunk records 2+0 for the MAC 0 cases and the default.
-The second records 0+2 for the MAC 1 cases. The third records 2+2 for
-`MLO_2_PLUS_2_2RF` and 1+1 for both 1+1 cases and `DBCC_LEGACY`. All
-three run during ordinary link-state updates. |
-| 2.3 | The bug is an omitted state update. `_reset_btc_var()` clears
-the coexistence state. Without a subsequent write, the binding routines
-map both RF paths to hardware band 0. On a 0+2 configuration both belong
-to band 1. On a split configuration the paths belong to different bands.
-[Reset](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:1134) · [Binding
-logic](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8341) |
-| 2.4 | The assignments match the existing switch and enum. Explicitly
-writing 2+0 also restores the correct value after a mode transition. The
-change adds no allocation, locking, interface, or structure-layout
-change. Regression risk is low. |
+| 2.1 Inventory | `tools/testing/selftests/iommu/iommufd.c` and
+`iommufd_fail_nth.c` each change by **+13/−1**, for **+26/−2** total.
+Both hunks replace `TEST_HARNESS_MAIN`. The PASID tests named in the
+hunk headers are context. |
+| 2.2 Flow | Both old entry points called `test_harness_run(argc, argv)`
+unconditionally. Each new `main()` first calls
+`iommufd_mock_available()`. A failed `access("/sys/bus/iommufd_mock",
+F_OK)` exits through `ksft_exit_skip()`. A successful check reaches the
+original harness call with the original arguments. |
+| 2.3 Mechanism | This is test-result correctness. The kernel registers
+the `iommu` misc device independently of the test option.
+`CONFIG_IOMMUFD_TEST` controls both the test ioctl and the code that
+registers the bus named `iommufd_mock`. That makes the bus a more
+specific prerequisite check than opening `/dev/iommu`. [Driver
+initialization](/home/sasha/linux-cve/drivers/iommu/iommufd/main.c:785)
+· [Ioctl registration](/home/sasha/linux-
+cve/drivers/iommu/iommufd/main.c:519) · [Mock bus
+registration](/home/sasha/linux-
+cve/drivers/iommu/iommufd/selftest.c:2207) |
+| 2.4 Quality and risk | The check is small and uses existing
+interfaces. Its main limitation is that any failed lookup, including a
+hidden sysfs path, produces a skip. It also precedes argument parsing. I
+verified that `iommufd -l` loses its test listing when the bus is
+absent. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame traces the switch and field to `ccd57356f311`, first
-present in v6.17. The binding decisions that make the omission
-consequential came from `564dd7a95047`, first present in v7.3. Both are
-ancestors of this checkout. |
-| 3.2 | There is no `Fixes` target. The introduction points above were
-established independently from blame, commit contents, and release
-ancestry. |
-| 3.3 | Local file history includes `af7f59e8e876`, which updated per-
-path role information, and subsequent Bluetooth binding-weight fixes.
-Upstream posted this candidate as patch 15/15. Its assignments use
-fields and constants already in v7.3.6. |
-| 3.4 | Ching-Te Ku authored both the original MLO switch and the
-binding consumers, as well as recent coexistence fixes. Ping-Ke Shih,
-the second signatory and committer, is the listed rtw89 maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:23044) |
-| 3.5 | Upstream commit `6e8e123df1d8` added the `dbcc_en = 1` line used
-as context by hunk 3. The RF assignments do not read `dbcc_en`. Placing
-them before the local dual-band branch’s `break` is sufficient. The
-earlier series conversion to per-band arrays is also unnecessary. |
+| 3.1 Blame | `git blame` traced both unconditional entry points and the
+basic fixture’s open assertion to `57f0988706fe` (`iommufd: Add a
+selftest`). That commit created both files. Ancestry checks place it in
+v6.2-rc1, outside v6.1, and in local `HEAD`. |
+| 3.2 Fixes target | The message has no `Fixes:` trailer. The
+introduction above was established independently by blame, file creation
+history, and ancestry. |
+| 3.3 Related history | `c4e496d41368` added explicit skips for
+inapplicable vIOMMU variants inside individual tests. It leaves the
+binary entry points unconditional. Recent boundary, PASID, and dirty-
+tracking changes also leave those entry points intact. |
+| 3.4 Author | The path-limited author search through the candidate
+found this contribution by Eva Kurchatova. The local `MAINTAINERS` entry
+lists Jason Gunthorpe and Kevin Tian for IOMMUFD. Jason signed and
+committed the change. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:13713) |
+| 3.5 Dependencies | The local tree supplies `ksft_exit_skip()`,
+`test_harness_run()`, and the named mock bus. Both binaries built with
+this patch alone. The other patch in the mail series is independent. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list investigation
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. `-a` found one revision,
-v1. The 17-message thread contains the cover letter, 15 patches, and a
-maintainer reply confirming application to `rtw-next`. It contains no
-patch-specific objection, test report, or stable nomination.
-[Patch](https://lore.kernel.org/linux-
-wireless/20261004034520.33695-16-pkshih@realtek.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-wireless/fa5509bf-e2f6-4480-a42b-
-72245c30c324@RTKEXHMBS06.realtek.com.tw/) |
-| 4.2 | `b4 dig -w` and the message headers identify Ping-Ke Shih as
-sender, `linux-wireless@vger.kernel.org` as recipient, and Ching-Te Ku
-on copy. The thread records maintainer acceptance. |
-| 4.3 | The `Link` points to the patch itself. Searching the binding-
-error description returned the submission thread. No independent bug
-report, affected-user count, or hardware measurement was verified. |
-| 4.4 | The broader series updates coexistence for newer firmware and
-dual Bluetooth. Patch 15 corrects state already consumed locally. The
-standalone build and binding tests below used none of the other 14
-patches. [Series cover letter](https://lore.kernel.org/linux-
-wireless/20261004034520.33695-1-pkshih@realtek.com/) |
-| 4.5 | Targeted stable-list searches returned no matches in the
-accessible index. Direct archive access was restricted and broader
-queries timed out, so stable-list coverage is incomplete. |
+| 4.1 Submission and review | `b4 dig` recovered the original `[PATCH
+2/2]` submission by message ID. `b4 dig -a` identified v1. The submitted
+and committed hunks use the same check and branch, with different
+wrapping of the diagnostic. Jason replied “Applied thanks.” The
+recovered thread contains neither an objection to patch 2 nor a stable
+nomination. Archive search errors limit claims about other revisions. [S
+ubmission](https://patch.msgid.link/20260908214825.2682078-2-
+eva.kurchatova@virtuozzo.com) · [Maintainer
+reply](https://lists.openwall.net/linux-kernel/2026/09/09/2308) |
+| 4.2 Recipients | `b4 dig -w` confirmed Jason Gunthorpe, Kevin Tian,
+Shuah Khan, and the IOMMU, kselftest, and Linux kernel lists. The thread
+verifies Jason’s response. Recipient status alone establishes no review
+or testing by the others. |
+| 4.3 Bug report | The linked submission is the author’s report of the
+release/debug configuration difference. It contains no separate bug
+tracker, sanitizer report, or count of affected users. [Author’s
+report](https://lists.openwall.net/linux-kernel/2026/09/08/2946) |
+| 4.4 Series | Patch 1 proposed suppressing a GCC warning in
+`_test_cmd_get_hw_info()`. Jason questioned that change in a separate
+reply. Patch 2 uses none of its changes, as the standalone build
+confirms. [Patch 1](https://lists.openwall.net/linux-
+kernel/2026/09/08/2890) · [Patch 1
+review](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/05082.html) |
+| 4.5 Stable discussion | The direct stable archive query returned HTTP
+403, including on retry. A targeted indexed search found no stable-
+specific discussion. Whether another request exists remains unverified
+and carries no weight in the verdict. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 | `_update_wl_mlo_info()` is the sole modified function. |
-| 5.2 | Its sole direct caller is `_update_wl_info()`, gated by
-`BTC_FEAT_MLO_SUPPORT`. `_ntfy_role_info()` invokes it on a role
-refresh, including station connection completion. [Feature
-gate](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7693) · [Role
-refresh](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:9221) |
-| 5.3 | The function queries both channel contexts with
-`rtw89_query_mr_chanctx_info()`, reads `rtwdev->mlo_dbcc_mode`, and
-calls `_update_wl_link_mode()`. All four RF-combination assignments
-derive from that same mode. [Local producer](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7251) |
-| 5.4 | The verified path starts at mac80211’s `BSS_CHANGED_ASSOC`
-callback, goes through station association and
-`rtw89_core_sta_link_assoc()`, then reaches the coexistence role
-notification. After refreshing state, the notification calls
-`_run_coex()`, which calls `_set_coex_binding()`. That function computes
-the overlap maps and calls `_set_bind_info()` for both time- and
-frequency-division binding. [Association callback](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/mac80211.c:709) · [Connection
-notification](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:5957) · [Binding
-calls](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8354) |
-| 5.5 | Both consumers have a separate `RTW89_MR_WTYPE_MLD2L1R_NONMLD`
-branch for firmware-driven switching. That branch uses the active
-hardware-band map. The demonstrated failure is in the ordinary
-`rf_combination` branch. [First consumer](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8163) · [Second
-consumer](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8333) |
+| 5.1 Functions | Each binary gains a private `iommufd_mock_available()`
+and an explicit `main()` in place of the macro-generated `main()`. |
+| 5.2 Callers | Each `main()` is the userspace executable entry point
+and the sole caller of its own helper. The selftest Makefile lists both
+executables in `TEST_GEN_PROGS`. [Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/iommu/Makefile:6) |
+| 5.3 Callees | The helper calls `access()`. The skip branch prints a
+zero-test skip plan and exits with `KSFT_SKIP` (4). The harness branch
+parses arguments, selects fixtures, and runs them. [Skip
+implementation](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest.h:438) ·
+[Harness](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:1265) |
+| 5.4 Reachability | Ordinary test execution reaches the bug. Even
+`iommufd.simple_close`, whose body is empty, opens `/dev/iommu` in setup
+and calls `teardown_iommufd()` afterward. With a valid fd, teardown
+reopens the device and expects the mock-only
+`IOMMU_TEST_OP_MD_CHECK_REFS` ioctl to succeed. This verifies why
+checking the open alone misses the second configuration.
+[Fixture](/home/sasha/linux-
+cve/tools/testing/selftests/iommu/iommufd.c:63) · [Shared
+teardown](/home/sasha/linux-
+cve/tools/testing/selftests/iommu/iommufd_utils.h:795) |
+| 5.5 Similar patterns | The s390 UV-device selftest likewise checks a
+device prerequisite in `main()`, calls `ksft_exit_skip()` on failure,
+and otherwise enters the harness. The local fail-nth suite separately
+checks fault-injection availability inside each test. [UV-device
+precedent](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/s390x/uvdevice/test_uvdevice.c:260)
+· [Fail-nth guard](/home/sasha/linux-
+cve/tools/testing/selftests/iommu/iommufd_fail_nth.c:176) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`. The local
-switch has all affected cases, the coexistence state is zeroed, and a
-driver-wide search found no writer to the live
-`wl.mlo_info.rf_combination` field. [Local switch](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7336) · [Enum
-values](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.h:311) |
-| 6.2 | `git apply --check --verbose` accepted upstream hunks 1 and 2
-and rejected hunk 3 at the absent `dbcc_en` context. The adapted seven-
-line patch passed `git apply --check`, and the complete adapted `coex.c`
-compiled to `coex.o` against this checkout. |
-| 6.3 | Path-limited history and inspection of the live producer found
-no equivalent local fix. The working-tree driver source matches `HEAD`.
-|
+| 6.1 Local bug | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Both target files still end in unconditional
+`TEST_HARNESS_MAIN`. [Functional test](/home/sasha/linux-
+cve/tools/testing/selftests/iommu/iommufd.c:3616) · [Fail-nth
+test](/home/sasha/linux-
+cve/tools/testing/selftests/iommu/iommufd_fail_nth.c:748) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted both hunks. Compared with the candidate’s parent,
+local `iommufd.c` differs only in dirty-bitmap test code. The fail-nth
+file matches the preimage. An isolated copy of `HEAD` built with the
+exact patch. |
+| 6.3 Equivalent fixes | The local source and path-limited history show
+no equivalent startup check. The existing variant and fault-injection
+skips address different prerequisites. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 | Realtek rtw89 Wi-Fi/Bluetooth coexistence. **PERIPHERAL** in
-scope, with a direct effect on binding policy for affected adapters. |
-| 7.2 | The last 20 local rtw89 commits show active development,
-including RTL8922DE enablement, coexistence updates, Bluetooth link-
-weight corrections, and driver fixes. |
+| 7.1 Criticality | **PERIPHERAL for this change.** The affected code is
+the userspace IOMMUFD validation suite. The diff touches neither the
+IOMMU driver nor a production kernel execution path. |
+| 7.2 Activity | The latest 20 path-limited commits show active
+development in IOMMUFD and its tests, including dirty logging, event
+queues, and test coverage. Blame establishes that the unconditional
+startup behavior predates those changes. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | The verified population is RTL8922D hardware served by
-`CONFIG_RTW89_8922DE`, including RTL8922DE/DE-VS. Its `para_ver` is
-`0x3ff`, which enables the required bit 4. [Chip
-configuration](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775) ·
-[Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/Kconfig:175) |
-| 8.2 | The local channel selector explicitly produces 0+2 for hardware
-band 1 alone and 1+1 for both bands. A normal association can therefore
-reach the faulty logic. A binding difference requires a relevant radio
-overlap. Trigger frequency and an independent unprivileged trigger were
-not established. The direct `NL80211_CMD_CONNECT` operation is
-permission-gated. [Mode selector](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/chan.c:478) · [Connect
-permissions](/home/sasha/linux-cve/net/wireless/nl80211.c:20115) |
-| 8.3 | **MEDIUM severity.** With mocked 2.4 GHz Bluetooth overlap on
-hardware band 1, the original code produced Wi-Fi hardware-band mask `1`
-(band 0). The adapted code produced mask `2` (band 1) and the expected
-Bluetooth binding. This establishes a functional coexistence error.
-Over-the-air throughput, audio quality, and disconnect rates were not
-measured. |
-| 8.4 | **Moderate, hardware-specific benefit and low regression risk.**
-The change corrects reachable binding decisions using an existing field.
-A focused test of the actual producer and both binding consumers passed
-**12/36** checks before the fix and **36/36** after it. |
+| 8.1 Population | Affected users are people and CI systems running
+these selftests against a kernel or environment without the visible mock
+bus. The supplied selftest config requests `CONFIG_IOMMUFD_TEST=y`,
+while kernel Kconfig defaults that option off. [Selftest
+config](/home/sasha/linux-cve/tools/testing/selftests/iommu/config) ·
+[Kconfig](/home/sasha/linux-cve/drivers/iommu/iommufd/Kconfig:51) |
+| 8.2 Trigger | Running the test with its prerequisite absent is
+sufficient. I reproduced the functional-test failure as an unprivileged
+user. The fail-nth binary has an additional guard. On this host its
+baseline `basic` case already skipped because fault injection was
+unavailable to the process. |
+| 8.3 Severity | **MEDIUM for test reporting.** The original
+`simple_close` returned 1 and emitted `not ok` before its test body
+could exercise anything. Both patched programs returned 4, and the
+runner classified both as skipped. The demonstrated consequence is a
+false failure in kernel validation. |
+| 8.4 Risk–benefit | The benefit is a reliable distinction between a
+failed test and an unavailable prerequisite. Regression risk is low and
+confined to the test tools. The concrete costs are loss of the offline
+listing and the possibility of skipping when the sysfs view hides a
+usable bus. The documented kselftest rules explicitly require tests to
+handle an unconfigured feature without failing the top-level run.
+[Kselftest rules](/home/sasha/linux-cve/Documentation/dev-
+tools/kselftest.rst:243) |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the reachable 0+2 and
-1+1 modes, the demonstrated wrong-band decision, the passing adapted
-build, and the corrected binding results. The costs are a small context
-adjustment and the limited hardware scope. Remaining uncertainties are
-field incidence, over-the-air effects, and hardware reachability of 2+2
-in this checkout. The recommendation rests on the verified 0+2 and 1+1
-paths.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** reproduced false failure, correct runner-level
+skip, matching kernel configuration guard, clean apply, successful
+standalone build, and maintainer acceptance. **Against:** an
+inaccessible sysfs path also causes a skip, including for `-l`.
+**Unverified:** execution with a live mock bus, a live run with
+`/dev/iommu` present and test support disabled, and exhaustive stable-
+list or revision history. |
+| 9.2 Stable rules | The six requested criteria are recorded below
+against the [local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9). |
+| 9.3 Exceptions | None of the listed device-ID, quirk, DT, build, or
+documentation exceptions applies. This qualifies on the demonstrated
+selftest bug. |
+| 9.4 Decision | Backport the commit as written to v7.3.6. The verified
+correction to automated test results outweighs the limited test-
+interface cost. |
 
-**9.2 Record:** Applying the [local stable-kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) gives the following results.
-
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Mapping matches the existing
-cases. The adapted driver object compiled and all 36 focused checks
-passed with mocked channel state. |
-| Fixes a real bug affecting users | PASS | The station-association path
-can compute the wrong hardware-band binding on a supported adapter. |
-| Important issue | PASS | A reachable configuration misses the actual
-Wi-Fi/Bluetooth overlap and selects the wrong coexistence binding. |
-| Small and contained | PASS | Seven insertions in one function. |
-| No new feature or API | PASS | Populates an existing field for
-existing consumers. |
-| Can apply to this tree | PASS | The context-adjusted backport passed
-the apply check and build. |
-
-**9.3 Record:** Ordinary driver logic fix. No device-ID, quirk, DT,
-build, or documentation exception is needed.
-
-**9.4 Record:** Backport the seven assignments and control-flow lines
-with the verified hunk-3 adjustment.
+| 1. Obviously correct and tested | PASS | Both patched binaries built
+and produced the intended skip. Source inspection verified the bus-
+present branch delegates to the original harness. |
+| 2. Real bug affecting users | PASS | Reproduced an ordinary selftest
+reporting failure solely because its prerequisite was absent. |
+| 3. Important issue | PASS | A valid kernel configuration produces a
+false regression signal, contrary to the documented kselftest
+requirement. Severity is medium for validation. |
+| 4. Small and contained | PASS | Two userspace entry points, +26/−2. |
+| 5. No new feature or API | PASS | Uses existing sysfs, libc, and
+kselftest interfaces. |
+| 6. Applies to this tree | PASS | Exact patch passed `git apply
+--check`, applied to an isolated copy of local `HEAD`, and built. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show` confirmed the author, body, trailers, and commit identity. |
-| 2 | `git show --numstat --patch` confirmed `+7/−0` and three hunks.
-Read the producer, reset, enum, and both consumers to check the mapping.
-|
-| 3 | Ran targeted `git blame`, inspected the introducing and context
-commits, checked release boundaries with `git merge-base --is-ancestor`,
-and read file- and author-limited history plus `MAINTAINERS`. These
-established provenance, contributor roles, and the missing context line.
-|
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the
-17-message mailbox and searched lore by subject, failure description,
-and stable list ID. Browser access failed and direct requests returned
-HTTP 403. The `b4` mailbox supplied the original discussion. Targeted
-stable-index queries returned no matches and broader checks timed out. |
-| 5 | Used source searches and function-body reads to trace association,
-role refresh, capability gating, mode selection, coexistence execution,
-and both binding consumers. Checked the firmware-driven special case
-separately. |
-| 6 | `git describe --exact-match HEAD`, the Makefile, and `git rev-
-parse HEAD` agreed on the target. Checked original and adapted patches,
-compiled the complete adapted driver object in a temporary directory,
-and verified the checkout’s driver source remained unchanged. |
-| 7 | Read the rtw89 maintainer entry, Kconfig, Makefile, chip
-configuration, and last 20 path-limited subsystem commits. |
-| 8 | Executed the local update and binding functions before and after
-adaptation with mocked channel data. The matrix covered eight named
-switch cases plus the default, both hardware-band arguments, and both
-binding mechanisms. An initial harness build omitted a file-local link-
-mode enum. Including the checkout’s enum resolved it. The original
-passed 12/36 checks and the adaptation passed 36/36. |
-| 9 | Compared the verified behavior, patch size, upstream provenance,
-applicability, and test results with the checked-out stable rules.
-Hardware testing, field impact, and exhaustive stable-list coverage
-remain unverified. |
+- **Phase 1.** Checked repository identity, Makefile version, and
+  candidate metadata. A path-limited subject lookup located
+  `b1cf7f04c28f` on `origin/master`. `git show` confirmed the message,
+  trailers, author, and committer.
+- **Phase 2.** Inspected both diff hunks, their preimage blobs, the
+  harness macro expansion, test exit implementation, driver Makefile,
+  Kconfig, and ioctl registration. These establish the scope and the
+  distinction between the device node and mock support.
+- **Phase 3.** Ran line-limited blame, creation and recent-history
+  queries, author and subject searches scoped to the affected paths,
+  `git show` on the introducing and variant-skip commits, and `merge-
+  base --is-ancestor` checks. These establish the introduction, release
+  boundary, maintainer role, and absence of an equivalent local startup
+  guard.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the recovered
+  four-message thread and checked the original submission, companion
+  patch, and maintainer replies against public list mirrors. Direct lore
+  searches returned errors. The message-ID lookup recovered the thread,
+  but exhaustive archive coverage remains unverified.
+- **Phase 5.** Semcode was unavailable. Source searches and direct reads
+  traced both entry points, fixture setup and teardown, ioctl dispatch,
+  bus registration, runner exit handling, and the sibling UV-device
+  pattern.
+- **Phase 6.** Compared local source with the candidate parent, checked
+  both hunks with `git apply --check --verbose`, and applied the patch
+  under `/tmp`. Initial builds exposed stale exported UAPI headers.
+  After exporting the checkout’s `iommufd.h` and `vfio.h`, both baseline
+  binaries and both patched binaries built successfully. The reviewed
+  working-tree paths remained clean.
+- **Phase 7.** Read the IOMMUFD and selftest `MAINTAINERS` entries and
+  the latest 20 commits scoped to the driver and tests.
+- **Phase 8.** Ran the v7.3.6-built binaries on the available
+  `7.3.4+deb14-amd64` host, where `/dev/iommu` and
+  `/sys/bus/iommufd_mock` were absent. Baseline `simple_close` failed
+  with exit 1. Baseline fail-nth `basic` reported its own per-case skip.
+  Both patched binaries exited 4. `make run_tests` printed two `# SKIP`
+  results. A separate `-l` comparison verified the listing regression.
+- **Phase 9.** Checked the conclusions against the local stable rules
+  and kselftest requirements. The positive path and the loaded-without-
+  test-support case were verified by source inspection only.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ tools/testing/selftests/iommu/iommufd.c          | 14 +++++++++++++-
+ tools/testing/selftests/iommu/iommufd_fail_nth.c | 14 +++++++++++++-
+ 2 files changed, 26 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index 28c02be94df90..dea43769e0e44 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -7358,6 +7358,7 @@ static void _update_wl_mlo_info(struct rtw89_dev *rtwdev, u8 hw_band)
- 		rf_band = wl->rf_band_map[RTW89_PHY_0];
- 		mlo_info->path_rf_band[BTC_RF_S0] = rf_band;
- 		mlo_info->path_rf_band[BTC_RF_S1] = rf_band;
-+		mlo_info->rf_combination = BTC_MLO_RF_2_PLUS_0;
- 		break;
- 	case MLO_0_PLUS_2_1RF: /* 0+2 */
- 	case MLO_0_PLUS_2_2RF:
-@@ -7370,6 +7371,7 @@ static void _update_wl_mlo_info(struct rtw89_dev *rtwdev, u8 hw_band)
- 		rf_band = wl->rf_band_map[RTW89_PHY_1];
- 		mlo_info->path_rf_band[BTC_RF_S0] = rf_band;
- 		mlo_info->path_rf_band[BTC_RF_S1] = rf_band;
-+		mlo_info->rf_combination = BTC_MLO_RF_0_PLUS_2;
- 		break;
- 	case MLO_1_PLUS_1_1RF: /* 1+1 */
- 	case MLO_1_PLUS_1_2RF: /* 1+1 */
-@@ -7406,6 +7408,11 @@ static void _update_wl_mlo_info(struct rtw89_dev *rtwdev, u8 hw_band)
- 		}
+diff --git a/tools/testing/selftests/iommu/iommufd.c b/tools/testing/selftests/iommu/iommufd.c
+index 22af28aef13b4..ca2b35e9d443a 100644
+--- a/tools/testing/selftests/iommu/iommufd.c
++++ b/tools/testing/selftests/iommu/iommufd.c
+@@ -3613,4 +3613,16 @@ TEST_F(iommufd_device_pasid, pasid_attach)
+ 	test_cmd_mock_domain_replace(self->stdev_id, self->ioas_id);
+ }
  
- 		wl_rinfo->dbcc_en = 1; /* two HW-band both active */
+-TEST_HARNESS_MAIN
++static bool iommufd_mock_available(void)
++{
++	return access("/sys/bus/iommufd_mock", F_OK) == 0;
++}
 +
-+		if (mlo_info->link_status == MLO_2_PLUS_2_2RF)
-+			mlo_info->rf_combination = BTC_MLO_RF_2_PLUS_2;
-+		else
-+			mlo_info->rf_combination = BTC_MLO_RF_1_PLUS_1;
- 		break;
- 	}
++int main(int argc, char **argv)
++{
++	if (!iommufd_mock_available())
++		ksft_exit_skip(
++			"no iommufd mock device, the tests need CONFIG_IOMMUFD_TEST=y and the iommufd module loaded\n");
++
++	return test_harness_run(argc, argv);
++}
+diff --git a/tools/testing/selftests/iommu/iommufd_fail_nth.c b/tools/testing/selftests/iommu/iommufd_fail_nth.c
+index 25495d8dceb3d..1a31fff3f56cb 100644
+--- a/tools/testing/selftests/iommu/iommufd_fail_nth.c
++++ b/tools/testing/selftests/iommu/iommufd_fail_nth.c
+@@ -745,4 +745,16 @@ TEST_FAIL_NTH(basic_fail_nth, device)
+ 	return 0;
+ }
  
+-TEST_HARNESS_MAIN
++static bool iommufd_mock_available(void)
++{
++	return access("/sys/bus/iommufd_mock", F_OK) == 0;
++}
++
++int main(int argc, char **argv)
++{
++	if (!iommufd_mock_available())
++		ksft_exit_skip(
++			"no iommufd mock device, the tests need CONFIG_IOMMUFD_TEST=y and the iommufd module loaded\n");
++
++	return test_harness_run(argc, argv);
++}
 -- 
 2.53.0
 
