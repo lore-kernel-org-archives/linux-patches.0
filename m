@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868488;
-	b=3Z5/UTIaenaZoT8CNZqch0R4/h8I2cUginmvDFd25omfmw0O8dZ06rgSxhUNwnIFAKxr
-	 OmYmuyNeFJcHx+PPujqt/9yoPAUaFs9wrq+ysQ/PoHFTQPr+/kXM+42Wd3HooErpYX77b
-	 j+oew8NhImlyITUtNFZjc9aU9RIE8xZ/UKWRRsXjlKI0RDROKojWH9ZuTNeIBtBuk3iTI
-	 aQhVjdacQtsccbVdTT69YuxjTb0o80RTkxw/UvbzPGsqvg+Q1ZMReid7YTfNX6cXmZaRH
-	 koPcz0T7v9OaraTouzJDxrAaqj2q/BXkJTLQS7QJ3PQH31k3U49GKtwp352UZ7YwEjw==
+	t=1797868491;
+	b=yt9xim00B7vcQL7osU/D3ojSchqafxnitAAeFRG0LuKyTEhZoDncTauEgSosSFlJPhHH
+	 DJibvIttztSsswE83LsBq52EVr8WOlMRpAzizgTRxk0DHYDmfFD9ZVEFu5s6BIsDTnSRm
+	 4tyZhe0un00lZBkcsctVx2jq1srnKaXTn+vc4rklKHJBkmBUUCQvp6RrMPo9PaDYdy97u
+	 b/CYnXUOV8xWwRzwUbYn+iH5bz6ZT9a/AYqSa90UyN4c5i7s8lga0AIGbjwraIcPp2UmI
+	 8AWV5UjYq+K5XA0tC6DBQdSb4VhCuBJc9Yo69q3elgFaTQN6sBciBJbaTHjz3TkoFCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868491;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HQLcWR3+FOXbVIhp6mnWALh5Pt63OgtWy5moCl31Xz8=;
-	b=TBZ8m81VRQFayxGTre8mqesKIbpQnw5vEA+7cCvnIG737d3aVbNbVuS6PMKMkNK/vF4n
-	 QGUYExwpc67mqAb4O+XNnRRrUyFXiIB21PqE3yRXkwcmxvY36lBxj2UHXfz4wGMJPbQT0
-	 ViXaJ2BX6Gd/YwmO6XxXXD6cmoV3El8TMrEuFqM2zoJvsKb5cPk4sLW6rpZfzJOu0x7tC
-	 ICMtfCwUEg0Lyxvdulc3vZJ9MzcoE/cVGUhjaQSdxsrYssNXNf92uS59KrAylyZUkiHv6
-	 v6TZZGUjwCvjAJybzXhxCFQ4UTt3td38YdyfL3JiDfz8WDq+1EweOXWNSmfvLtxWUFQ==
+	bh=kIbK56V6fPip7vUVQVGDZYuKswJEIs9bHzhRImxjzUE=;
+	b=0S5P9M6GWm6utsDmcaxdEmvW34KrdJiSWGFJDovo8nt5jwaERn70oSc649tCetuYZpZ8
+	 XZTY9wowH4Z1lfYMW5hFwJqIUhq7Pg0N1Bz/rAF3h9UY5fORlokswqH+sKtEXwCSTzVs/
+	 1OzDqMwJmoN1e0zrUj4KQNIhsi3HYBEFq4TCjSr6NEqskRxJ2zIOIv/nwFR9tpj48KcGv
+	 HHlfSQobqaDrvDMRwchpKR8zQYnRhwH4S46PB3De+lMKL1FSmknbM0s6XdISpLsUiYTNJ
+	 IQ3aakPp7aQMnb/oULRmSRRwWwUtx3GRPx/2hyxX8r1OIXIGJt8H7wLOilCd1cIVzGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GXi2Yi6L;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2TndC4OX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7307D606A333;
-	Mon, 21 Dec 2026 15:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F1A606A31A;
+	Mon, 21 Dec 2026 15:54:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GXi2Yi6L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D57AD1F000D9;
-	Mon, 21 Dec 2026 15:54:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2TndC4OX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56BE51F000D9;
+	Mon, 21 Dec 2026 15:54:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868488;
-	bh=HQLcWR3+FOXbVIhp6mnWALh5Pt63OgtWy5moCl31Xz8=;
+	s=korg; t=1797868490;
+	bh=kIbK56V6fPip7vUVQVGDZYuKswJEIs9bHzhRImxjzUE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GXi2Yi6LDnJPOgIz/mi4jSGcjHOFhRrDypp5SASn+MZzPn8DOr5/e1/g2qRiWSBJ/
-	 rs8BS5AaW+dRqpP2O5yL6SxdKFoPBkPKYZPcsLbmJxwWBSiAO3A+pFR7QUz5RKNuwB
-	 wy26teZ6ozyMGgzZ93W9cuI7NQMcVlKgzwn6m1rY=
+	b=2TndC4OXpQt9fOiwEkNl2/ZQvNxV3gubnERNNGSSr7shAlm5ENsLYNxZ5A+B5XuAH
+	 ZSGp079Y1QAaWg5feqiNZIa+nj8nijnaPoDnAk6rClqxnyVgchzLIt6P3hgZM2gEnO
+	 RF1QUrzpO4Y+hxwvFHRBioxZ23j2BasGQjg6i5cE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kameron Carr <kameroncarr@linux.microsoft.com>,
-	Jiale Yao <yaojiale02@163.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Hamza Mahfooz <hamza@kernel.org>
-Subject: [PATCH 7.3 018/359] Drivers: hv: vmbus: prevent duplicate dynamic IDs
-Date: Mon, 21 Dec 2026 16:48:38 +0100
-Message-ID: <20261221155106.430506420@linuxfoundation.org>
+	Yuho Choi <oss.patchbox@gmail.com>,
+	Wei Liu <wei.liu@kernel.org>
+Subject: [PATCH 7.3 019/359] mshv: Dont free overlay pages after a failed unmap
+Date: Mon, 21 Dec 2026 16:48:39 +0100
+Message-ID: <20261221155106.455054836@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -69,71 +67,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiale Yao <yaojiale02@163.com>
+From: Yuho Choi <oss.patchbox@gmail.com>
 
-commit 25a219e06073b9effb46d15f8efd52d37843ac25 upstream.
+commit 9af12366007691bfd3d47c0f1db20a06bf984c78 upstream.
 
-new_id_store() checks for an existing dynamic ID before calling
-vmbus_add_dynid(), but the check and insertion use separate critical
-sections. Two concurrent writers can therefore both observe that a GUID is
-absent and add duplicate entries. Removing the GUID once then leaves the
-duplicate active.
+On L1VH partitions where the VMM can provide overlay GPFNs, the kernel
+allocates the VP state and stats pages and supplies them to the
+hypervisor as overlay locations through hv_map_vp_state_page() and
+hv_map_stats_page(). The hypervisor may write intercept messages,
+register state, and statistics to these pages. Only a successful
+HVCALL_UNMAP_VP_STATE_PAGE or HVCALL_UNMAP_STATS_PAGE confirms that the
+corresponding overlay has been revoked.
 
-Move the duplicate check into vmbus_add_dynid() so it is performed under
-the same lock as the list insertion.
+hv_unmap_vp_state_page() and hv_unmap_stats_page() free the overlay
+page regardless of the hypercall result. If the unmap fails, revocation
+is unconfirmed, but dropping the driver's page reference may still
+allow the page to be returned to the allocator and reused. A subsequent
+hypervisor write through a retained overlay could then corrupt an
+unrelated kernel or user allocation.
 
-Fixes: fc76936d3ea5 ("vmbus: add support for dynamic device id's")
+Free an overlay page only after the unmap hypercall succeeds. On failure,
+leak the page rather than return memory that the hypervisor may still be
+able to access. This matches how the rest of drivers/hv handles pages
+whose state is unknown after a failed hypervisor operation; for example,
+hv_free_page() leaks a page that could not be re-encrypted. Log the
+leaked page in both helpers, as some of their callers discard the
+return value.
+
+Fixes: 19c515c27cee ("mshv: Allocate vp state page for HVCALL_MAP_VP_STATE_PAGE on L1VH")
+Fixes: d62313bdf596 ("mshv: Introduce new hypercall to map stats page for L1VH partitions")
 Cc: stable@vger.kernel.org
-Tested-by: Kameron Carr <kameroncarr@linux.microsoft.com>
-Reviewed-by: Kameron Carr <kameroncarr@linux.microsoft.com>
-Signed-off-by: Jiale Yao <yaojiale02@163.com>
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
-Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Signed-off-by: Wei Liu <wei.liu@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hv/vmbus_drv.c |   18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ drivers/hv/mshv_root_hv_call.c |   28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
---- a/drivers/hv/vmbus_drv.c
-+++ b/drivers/hv/vmbus_drv.c
-@@ -739,7 +739,7 @@ static const struct hv_vmbus_device_id *
-  */
- static int vmbus_add_dynid(struct hv_driver *drv, guid_t *guid)
+--- a/drivers/hv/mshv_root_hv_call.c
++++ b/drivers/hv/mshv_root_hv_call.c
+@@ -651,8 +651,18 @@ int hv_unmap_vp_state_page(u64 partition
  {
--	struct vmbus_dynid *dynid;
-+	struct vmbus_dynid *dynid, *existing;
+ 	int ret = hv_call_unmap_vp_state_page(partition_id, vp_index, type, input_vtl);
  
- 	dynid = kzalloc_obj(*dynid);
- 	if (!dynid)
-@@ -747,9 +747,16 @@ static int vmbus_add_dynid(struct hv_dri
- 
- 	dynid->id.guid = *guid;
- 
--	spin_lock(&drv->dynids.lock);
--	list_add_tail(&dynid->node, &drv->dynids.list);
--	spin_unlock(&drv->dynids.lock);
-+	scoped_guard(spinlock, &drv->dynids.lock) {
-+		list_for_each_entry(existing, &drv->dynids.list, node) {
-+			if (guid_equal(&existing->id.guid, guid)) {
-+				kfree(dynid);
-+				return -EEXIST;
-+			}
-+		}
-+
-+		list_add_tail(&dynid->node, &drv->dynids.list);
+-	if (mshv_use_overlay_gpfn() && state_page)
+-		__free_page(state_page);
++	if (mshv_use_overlay_gpfn() && state_page) {
++		/*
++		 * If the unmap failed, the hypervisor may still be using the
++		 * page as an overlay. Leak it rather than handing it back to
++		 * the page allocator.
++		 */
++		if (ret)
++			pr_err("%s: failed to unmap partition %llu vp %u state page type %u, leaking page: %d\n",
++			       __func__, partition_id, vp_index, type, ret);
++		else
++			__free_page(state_page);
 +	}
  
- 	return driver_attach(&drv->driver);
+ 	return ret;
  }
-@@ -782,9 +789,6 @@ static ssize_t new_id_store(struct devic
- 	if (retval)
- 		return retval;
+@@ -1003,8 +1013,18 @@ int hv_unmap_stats_page(enum hv_stats_ob
  
--	if (hv_vmbus_dynid_match(drv, &guid))
--		return -EEXIST;
--
- 	retval = vmbus_add_dynid(drv, &guid);
- 	if (retval)
- 		return retval;
+ 	ret = hv_call_unmap_stats_page(type, identity);
+ 
+-	if (mshv_use_overlay_gpfn() && page_addr)
+-		__free_page(virt_to_page(page_addr));
++	if (mshv_use_overlay_gpfn() && page_addr) {
++		/*
++		 * If the unmap failed, the hypervisor may still be updating the
++		 * overlay page. Leak it rather than handing it back to the page
++		 * allocator.
++		 */
++		if (ret)
++			pr_err("%s: failed to unmap stats page type %u, leaking page: %d\n",
++			       __func__, type, ret);
++		else
++			__free_page(virt_to_page(page_addr));
++	}
+ 
+ 	return ret;
+ }
 
 
