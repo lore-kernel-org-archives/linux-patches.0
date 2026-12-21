@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869750;
-	b=l+lE4eQ729sXr9RmAILKP7i2ONjTJesNC7GXkZnFnJ1fZGNcVGEfPP2Yy9aFTbKejVij
-	 vQb1Gut3LZNbnsHTmdIA7PFE2JhMBsCOqRuoMmwcaH55x7A8VhrXOaxyJP/azhHd6kkob
-	 eRgR38Fpr95pqPWR0Yy8DK2PIbd03DJhE3iuEfMdy8j91AA2HnV5annBBPKZOUCHlQk8y
-	 tpblfbv8by0dTrC4eGWLGFYBgoLwXQK8KBlWiPkMvgCwSyGuTd+XffduuxQYQDdMsNzXu
-	 n/fsvzhPl5dC0+j1t5v5ylhD90igfforufvt68airtmnXuSZAe8qFj4Xt/1zGwvXczA==
+	t=1797869753;
+	b=n/Df42C9bR/v8oxA5tqHmmIwZ8foXtPjp7CzCJVWEFmgSjs6K9/ehyMcY26XJwezGd+4
+	 YiFWavPSSSPlEtjBbK1kgAWTvywAcX43cWRiOEehWfjYV4CBR/bua0nxI5kOjHmxb2YKm
+	 OUXXitlwY8IAi3wxJVlas6FkgK6XLSv2so2slSzbgQpuVa3I82Mlf/nnkHAVkOOab50rN
+	 8gYbhnGRGHcnssJrFslxIQNZTAln4+KbecFo7BlJ5bmSRwBvwkjTaWHMD+rHnzts0fzsT
+	 EKxnZMNiN5l3BaPyRBA6wv5iaWQeJn5LhQMwiX5HJ3vSv295qdLhihNvVA3wvZeODhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869753;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ps9RfRrgSvCZkNHjNtnvFYJ3H+0/ZCLAt9knTLrBa0U=;
-	b=uuJJufSupeqms7qF7lYjU/OprpB14Xv7R3obVmDVaWd4OEkguaJmE9k6iT4tv3eIy4QZ
-	 Vu5b5/OK+XMPzpKePRQLzVsgEzdEVVZ3/TI+MfEqc97uhtqH3+APLf/ZijtlXZbuHZnD+
-	 wioyYWJQ8BqoDrjUljT0vvdTdpQYGnMMAlRreKaWfJteRSDU3HZbldHHhE6Fu16rXF17F
-	 fgJpVCL3WgLqfLekOtgxMGMpDd+aezi5eNWO2NY8wkWrMBfRIB26PkG+dQKkzPl3rGpOy
-	 n8R2bxKe61CS6Pzqj0j/bKQxmMnM0MfPKSoGO+jRTO8GU0n0Q3cueAFiy8FJBZs52qg==
+	bh=4AMqvjGBklBottCPZEYxHnc88xqHkFLk6fAuOln2iUQ=;
+	b=HqYIUM4AF0owx8Cpb1+ME/1+9lSW+Co3Ogm7h/VyPgQ3qkvZSyiDEEboiD0SAGZSgttr
+	 AOUKVm6acy+1kB+nggGKc/IkKJyWVfNk7K+zU47EM3F4KJul7H+FJZ3eSxm2HTaoK+jO/
+	 vpxuIEMBtT+at1L3btxFQJJPawTof+JORiSALgvrCOVme4gwM9hxhHd9v4nQCOkG7bids
+	 1iMDwxE28RbdFwpCsEa3NgGwLMxaogltq5Hbi/rH8EyNWduUtSB24nC+A3DnUYwK8dkX+
+	 2sW1Jo9HVWHnzh1mmdFZfcFB1C/1AKYOwVFuWiG+/0wDNapVKdvllHv4FM1uPKqLc+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N80BgLCQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QnrGzWWV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E95D606A31A;
-	Mon, 21 Dec 2026 16:15:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2392606A31A;
+	Mon, 21 Dec 2026 16:15:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N80BgLCQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04DC1F000D9;
-	Mon, 21 Dec 2026 16:15:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QnrGzWWV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60F331F000D9;
+	Mon, 21 Dec 2026 16:15:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869750;
-	bh=Ps9RfRrgSvCZkNHjNtnvFYJ3H+0/ZCLAt9knTLrBa0U=;
+	s=korg; t=1797869752;
+	bh=4AMqvjGBklBottCPZEYxHnc88xqHkFLk6fAuOln2iUQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N80BgLCQwVIG4Bpx2oIs/u73nj9XnQmzG6v1SlQpfDH9b2AzCi+DCOUFdITCUnQE+
-	 YahZDY5TkuKlju0Nx/DrjwZH3FvrGhu0ZADhsw5c1W8EzOZfpqIb2On6S0QLgj8qBI
-	 K7vCpgIdtd4wxduhP/UXEJKD5WxPaKHSg89cqTuE=
+	b=QnrGzWWVz03gBlr4vHSpyz6K85tyGycQixruvl7ryxb11IzgZVp81+M7e19S/Vs7y
+	 aU1v+gxw/PPAhGBt5/yhiEfDjMs1qcbupJWow6+4FmbhfjB4JApKQYGn7Zzjb+xL9h
+	 lvhvQmUGzvscinj/K2OVOYYUhOgOrE72Z/a/5UWY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haoyu Sun <shyliuli@aosc.io>,
+	George Guo <guodongtai@kylinos.cn>,
 	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 6.18 160/336] LoongArch: Avoid livelock when saving sctx_info in signal frame
-Date: Mon, 21 Dec 2026 16:51:41 +0100
-Message-ID: <20261221155107.060649107@linuxfoundation.org>
+Subject: [PATCH 6.18 161/336] LoongArch: BPF: Fix the offset of stptr.w and stptr.d stores
+Date: Mon, 21 Dec 2026 16:51:42 +0100
+Message-ID: <20261221155107.083556090@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,145 +67,114 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haoyu Sun <shyliuli@aosc.io>
+From: George Guo <guodongtai@kylinos.cn>
 
-commit 9c21493c183c3a7c948024ef34e64e29a2257157 upstream.
+commit 1e5833fa31cb4aa3934cf89416ff8e285a9bd821 upstream.
 
-In a LoongArch signal frame, each optional extended context (FPU, LSX,
-LASX, and LBT) is laid out with a 16-byte sctx_info header immediately
-preceding the context body:
+When testing bpf selftests "jit_insns" and "jit_insns_blinded", the
+"ldst_offsets" subtest fails for word and doubleword stores:
 
- struct extended_context {
-   struct sctx_info info;
-   struct {fpu,lsx,lasx,lbt}_context ctx;
- }
+  $ sudo ./test_progs -t jit_insns/ldst_offsets | grep FAIL | head -1
+  store_offsets:FAIL:stx size=0 base=r0 src=r1: byte at offset -16384
 
-Currently, protected_save_{fpu,lsx,lasx,lbt}_context() write info->magic
-and info->size inside the while (1) retry loop, after unlocking FPU/LBT
-ownership. When a page boundary falls between info and ctx, with info
-on an unwritable page and ctx on a writable page, saving ctx succeeds,
-__put_user() to info->magic fails with -EFAULT, and then the retry path
-only probes ctx on the writable page. That probe succeeds and resets err
-to 0, causing an infinite livelock in kernel mode.
+The JIT incorrectly treats the signed 14-bit immediate of stptr.w and
+stptr.d as a byte offset. For offsets outside the signed 12-bit range
+of st.w and st.d, it checks the byte offset with is_signed_imm14() and
+encodes it unchanged. However, the hardware scales the encoded immediate
+by 4 when calculating the memory address. For example, a store at offset
+-4096 writes at offset -16384 instead, outside the memory range checked
+by the verifier.
 
-While one could also touch info in the retry path, the retry loop only
-exists because saving the hardware context runs inside lock_{fpu,lbt}
-_owner() with page faults disabled, so resolvable page faults such as
-COW cannot be handled inline. Writing sctx_info, however, runs with page
-faults enabled: all resolvable page faults are handled transparently by
-do_page_fault(), so an -EFAULT here is already unrecoverable and should
-never be retried. Move the __put_user() calls for info->magic and info->
-size before the while (1) loop and return immediately on error.
+Pass the offset in units of 4 bytes when emitting stptr.w and stptr.d
+for both immediate and register stores. Use these instructions only for
+offsets that are multiples of 4 in the range [-32768, 32764], and keep
+the register-offset fallback for other offsets that don't fit the signed
+12-bit immediate of st.w or st.d.
 
-Found with a signal frame page-boundary scanner while investigating
-related LBT signal frame fault-handling issues:
+Before:
+  $ sudo ./test_progs -t jit_insns/ldst_offsets | tail -1
+  Summary: 0/0 PASSED, 0 SKIPPED, 2/2 FAILED
 
-https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aosc.io/
+After:
+  $ sudo ./test_progs -t jit_insns/ldst_offsets | tail -1
+  Summary: 2/2 PASSED, 0 SKIPPED, 0/0 FAILED
 
 Cc: stable@vger.kernel.org
-Fixes: b74baf4ad05b ("LoongArch: Add signal handling support")
-Fixes: 616500232e63 ("LoongArch: Add vector extensions support")
-Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
-Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
+Fixes: 5dc615520c4d ("LoongArch: Add BPF JIT support")
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
 Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/loongarch/kernel/signal.c |   36 ++++++++++++++++++++----------------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+ arch/loongarch/net/bpf_jit.c |   16 ++++++++--------
+ arch/loongarch/net/bpf_jit.h |    6 +++++-
+ 2 files changed, 13 insertions(+), 9 deletions(-)
 
---- a/arch/loongarch/kernel/signal.c
-+++ b/arch/loongarch/kernel/signal.c
-@@ -373,6 +373,11 @@ static int protected_save_fpu_context(st
- 	uint64_t __user *fcc	= &fpu_ctx->fcc;
- 	uint32_t __user *fcsr	= &fpu_ctx->fcsr;
+--- a/arch/loongarch/net/bpf_jit.c
++++ b/arch/loongarch/net/bpf_jit.c
+@@ -1109,8 +1109,8 @@ static int build_insn(const struct bpf_i
+ 			move_imm(ctx, t1, imm, is32);
+ 			if (is_signed_imm12(off)) {
+ 				emit_insn(ctx, stw, t1, dst, off);
+-			} else if (is_signed_imm14(off)) {
+-				emit_insn(ctx, stptrw, t1, dst, off);
++			} else if (is_aligned_signed_imm16(off)) {
++				emit_insn(ctx, stptrw, t1, dst, off >> 2);
+ 			} else {
+ 				move_imm(ctx, t2, off, is32);
+ 				emit_insn(ctx, stxw, t1, dst, t2);
+@@ -1120,8 +1120,8 @@ static int build_insn(const struct bpf_i
+ 			move_imm(ctx, t1, imm, is32);
+ 			if (is_signed_imm12(off)) {
+ 				emit_insn(ctx, std, t1, dst, off);
+-			} else if (is_signed_imm14(off)) {
+-				emit_insn(ctx, stptrd, t1, dst, off);
++			} else if (is_aligned_signed_imm16(off)) {
++				emit_insn(ctx, stptrd, t1, dst, off >> 2);
+ 			} else {
+ 				move_imm(ctx, t2, off, is32);
+ 				emit_insn(ctx, stxd, t1, dst, t2);
+@@ -1155,8 +1155,8 @@ static int build_insn(const struct bpf_i
+ 		case BPF_W:
+ 			if (is_signed_imm12(off)) {
+ 				emit_insn(ctx, stw, src, dst, off);
+-			} else if (is_signed_imm14(off)) {
+-				emit_insn(ctx, stptrw, src, dst, off);
++			} else if (is_aligned_signed_imm16(off)) {
++				emit_insn(ctx, stptrw, src, dst, off >> 2);
+ 			} else {
+ 				move_imm(ctx, t1, off, is32);
+ 				emit_insn(ctx, stxw, src, dst, t1);
+@@ -1165,8 +1165,8 @@ static int build_insn(const struct bpf_i
+ 		case BPF_DW:
+ 			if (is_signed_imm12(off)) {
+ 				emit_insn(ctx, std, src, dst, off);
+-			} else if (is_signed_imm14(off)) {
+-				emit_insn(ctx, stptrd, src, dst, off);
++			} else if (is_aligned_signed_imm16(off)) {
++				emit_insn(ctx, stptrd, src, dst, off >> 2);
+ 			} else {
+ 				move_imm(ctx, t1, off, is32);
+ 				emit_insn(ctx, stxd, src, dst, t1);
+--- a/arch/loongarch/net/bpf_jit.h
++++ b/arch/loongarch/net/bpf_jit.h
+@@ -43,13 +43,17 @@ do {										\
+ } while (0)
  
-+	err |= __put_user(FPU_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->fpu.size, &info->size);
-+	if (err)
-+		return err;
-+
- 	while (1) {
- 		lock_fpu_owner();
- 		if (is_fpu_owner())
-@@ -380,10 +385,6 @@ static int protected_save_fpu_context(st
- 		else
- 			err = copy_fpu_to_sigcontext(fpu_ctx);
- 		unlock_fpu_owner();
--
--		err |= __put_user(FPU_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->fpu.size, &info->size);
--
- 		if (likely(!err))
- 			break;
- 		/* Touch the FPU context and try again */
-@@ -442,6 +443,11 @@ static int protected_save_lsx_context(st
- 	uint64_t __user *fcc	= &lsx_ctx->fcc;
- 	uint32_t __user *fcsr	= &lsx_ctx->fcsr;
+ #define is_signed_imm12(val)	signed_imm_check(val, 12)
+-#define is_signed_imm14(val)	signed_imm_check(val, 14)
+ #define is_signed_imm16(val)	signed_imm_check(val, 16)
+ #define is_signed_imm26(val)	signed_imm_check(val, 26)
+ #define is_signed_imm32(val)	signed_imm_check(val, 32)
+ #define is_signed_imm52(val)	signed_imm_check(val, 52)
+ #define is_unsigned_imm12(val)	unsigned_imm_check(val, 12)
  
-+	err |= __put_user(LSX_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->lsx.size, &info->size);
-+	if (err)
-+		return err;
++static inline bool is_aligned_signed_imm16(int val)
++{
++	return !(val & 3) && is_signed_imm16(val);
++}
 +
- 	while (1) {
- 		lock_fpu_owner();
- 		if (is_lsx_enabled())
-@@ -452,10 +458,6 @@ static int protected_save_lsx_context(st
- 			err = copy_lsx_to_sigcontext(lsx_ctx);
- 		}
- 		unlock_fpu_owner();
--
--		err |= __put_user(LSX_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->lsx.size, &info->size);
--
- 		if (likely(!err))
- 			break;
- 		/* Touch the LSX context and try again */
-@@ -518,6 +520,11 @@ static int protected_save_lasx_context(s
- 	uint64_t __user *fcc	= &lasx_ctx->fcc;
- 	uint32_t __user *fcsr	= &lasx_ctx->fcsr;
- 
-+	err |= __put_user(LASX_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->lasx.size, &info->size);
-+	if (err)
-+		return err;
-+
- 	while (1) {
- 		lock_fpu_owner();
- 		if (is_lasx_enabled())
-@@ -530,10 +537,6 @@ static int protected_save_lasx_context(s
- 			err = copy_lasx_to_sigcontext(lasx_ctx);
- 		}
- 		unlock_fpu_owner();
--
--		err |= __put_user(LASX_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->lasx.size, &info->size);
--
- 		if (likely(!err))
- 			break;
- 		/* Touch the LASX context and try again */
-@@ -599,6 +602,11 @@ static int protected_save_lbt_context(st
- 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
- 	uint32_t __user *eflags	= (uint32_t *)&lbt_ctx->eflags;
- 
-+	err |= __put_user(LBT_CTX_MAGIC, &info->magic);
-+	err |= __put_user(extctx->lbt.size, &info->size);
-+	if (err)
-+		return err;
-+
- 	while (1) {
- 		lock_lbt_owner();
- 		if (is_lbt_owner())
-@@ -610,10 +618,6 @@ static int protected_save_lbt_context(st
- 		else
- 			err |= copy_ftop_to_sigcontext(lbt_ctx);
- 		unlock_lbt_owner();
--
--		err |= __put_user(LBT_CTX_MAGIC, &info->magic);
--		err |= __put_user(extctx->lbt.size, &info->size);
--
- 		if (likely(!err))
- 			break;
- 		/* Touch the LBT context and try again */
+ static inline int bpf2la_offset(int bpf_insn, int off, const struct jit_ctx *ctx)
+ {
+ 	/* BPF JMP offset is relative to the next instruction */
 
 
