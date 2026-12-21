@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873250;
-	b=pO1yv7CvvGnrjxgQnAY6rxVEj0wmI25ZLbXllBiUnGQkgP3gxNgKcMIcRXQW/6sxrbuE
-	 itO16I9nv2r7ECGbjgCVUFDTrn/rZ8zyKR0F7pUny0jm87+d0WDni56UWzDKrc1XMM5cx
-	 UkLi1DVjSfLu5dg8exnW1TknRMvt+S+ej2Vp0jIrxaH1oMJduCeF+kFRba6k62GGpNeT+
-	 8u+f2Hv2QPjhLRhD/G93aGuGLKRUkBl7BPaogLT3mZqhW3tWddWhawvW/gjKQpUE8K1C4
-	 2l0DSGdMBRFhK0/lurso5UvM+sFpqv6XG90dw5JrumVJAGY1T2LAeqkLAUmvTf4i8rw==
+	t=1797873252;
+	b=ulGabpjzysOSKOp05NOhp9BErQUfywVulVx+REBxT5FLfaJLVnAxAnkmSyCVuROfUB6I
+	 WMU4qR988ZmbctMRztMg1FW4555QWMQMf7oDUvyWwS+ZsoT0bn/cg5x0vKocM8N6yIf/s
+	 t7/DGq1U3oHv2acbIylHuzIZfNMX7vZhgBfEG91xaKfCJ/bpwu/zKLyb1ehexwTFxM0A4
+	 qWmr/z+nrpMw+V0PUMmZiTNKzZgg2WHlLRArG2oFzDG314Yfn3+0ahHIcGd1Cf7eUhpV8
+	 pqtMBhAr1EpMi+OPytVNb21+WOf0h8dTjMhO40uI7jmFJ+6RBEq1XG/vEaxDZi4aYFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873252;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=H/QCZeTDmwBfIxrjbGUp4Y5SwUO8/u9P48JFG2/aH68=;
-	b=Mg02rcqxTB+BADwqHShO+73LD7+kQ4n7GJmjmSzwEy5/YTH0mrnMXM8ZDNQvL7SUan+3
-	 IzbdmnF4HY2MH6jDyme/mDM3UwiWSvhasthn5gOVqNUGGfaZCsSWeEENKdG7679w4n3Rh
-	 rhoJELoxNjzKworBqqUFeEx58D+UFcfJ8k3wQWbVCfQdkraOtufXdCKIELVLVGlhumsTq
-	 dwliltr5xfElFOV+LV4v6fCYVYq7Dh/QbYTx7arwBaYOaVehHfSkNbEtpSq4hTUPlhjxa
-	 E0qUAkGZOTR0DYPaUORATkio++9Hpurhb5hPi261giryazqcH+jGTfcOk2TWOdJLNZA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=A3BEzUorGQlKb+u5EwYkrn8/vwFkYorPJFrEcm6uIlU=;
+	b=tt5ju7kls6+qUkUAOauaH2Tf4b80+RGPslCVK427l15y9y5jEYScVeO9Pjeb2ZNnTJEG
+	 qecv15sCMTZgn0OIvPRLixJz65v2/5nUcVVRTzWzgrBY75tbDvtI6F5wMtSLNk4WjYEQ2
+	 chXrw+ri1L7njXPDuPVhMhdWSza28UOqGUkzwOccG+f0i6NSZEHkN6F+DdcSMhoRnMMHE
+	 VWelb24QFUHr4t4k8iiC3lCO7+nWsH8vlzrWrxqnkOcKH94yFYnB7Sx6A5QqUhSERY17X
+	 +7cCOkPEEbHhemms8UjkR2pdlAOqZ8WCGRZlEJyd4Yu7KgKQ9Z6WubcclvExfrJ5GZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDRG5mpT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A28mA+wd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537CB60A2615;
-	Mon, 21 Dec 2026 17:14:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C6C606A330;
+	Mon, 21 Dec 2026 17:14:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDRG5mpT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81AB11F000E4;
-	Mon, 21 Dec 2026 17:14:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A28mA+wd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19E81F00AF0;
+	Mon, 21 Dec 2026 17:14:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873249;
-	bh=H/QCZeTDmwBfIxrjbGUp4Y5SwUO8/u9P48JFG2/aH68=;
+	s=k20260515; t=1797873251;
+	bh=A3BEzUorGQlKb+u5EwYkrn8/vwFkYorPJFrEcm6uIlU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EDRG5mpTUsdZTeAS0got5xoCwn5VOW9Qbmtjyg/RlxxTB7KZ8r5eayurP4aVQ1vTD
-	 YzcKxtkdeaB7ekr0KjXLrwW0TW9J8bIRdRYqeFaHWZrbHjTfCwOujeHgDzRZ8bPKrS
-	 dMsN3BKIBL7RvMIr+CyY5dTjIo0mK0PcgWOFK/FJLmXUQ48VWMRUD+4G62gXSLJNpC
-	 8AbNvVVxsB4c6YJEXObIiONghTlYEpW4pHhf7NbLly1b0Eyql5pBJNIMC1+E1YWr2I
-	 S7PxAwK7rSOfHRIU4QtfEQPzkHh9b6uNdYNxK7TpZCwNqmBC69BgnGZcERh6NVXCUm
-	 pC+5tx7Yd0/Ww==
+	b=A28mA+wdfuyS7KFnPN7/BShZ3NQurYoayLKRd4tYi0q99IhxNeYWetq+pfmb9VjRh
+	 xyrFXe0WWfTD6UcZWzxEU1j68FdMoZJN8noYzVod3u4y9+LkQwLk1cKR22ivhHjkNC
+	 8z3IO5gmeDnl/kn3ZFnwGQ9LNW9OOBj5ZSL3AxcfoIwmbYJDnKV41fmPmERx1Ey8Mp
+	 w+dcyI9bwr1iixjk/KNhl0OOhT9HK4NupH0xsJh2T7C0X05P4/B0T0pYfJyF10Dty2
+	 2o31A3bj6CJcpx2GlLbGwhvVkbQNLukGh1CYBsVyWzI5S8+eQM5XiToS2Q40eiuv1a
+	 3u6KnDu9BYF4A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Igor Velkov <iav@iav.lv>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+Cc: Ruzal Daminov <daminovruzal7@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	maz@kernel.org,
-	khilman@baylibre.com,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: [PATCH AUTOSEL 7.3-6.1] irqchip/meson-gpio: Allow the GPIO interrupts to wake the system
-Date: Mon, 21 Dec 2026 11:49:04 -0500
-Message-ID: <20261221171316.1184659-29-sashal@kernel.org>
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.6] platform/x86: huawei-wmi: add camera toggle keycode
+Date: Mon, 21 Dec 2026 11:49:05 -0500
+Message-ID: <20261221171316.1184659-30-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,341 +65,289 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Igor Velkov <iav@iav.lv>
+From: Ruzal Daminov <daminovruzal7@gmail.com>
 
-[ Upstream commit 5b6e2a46b80ddbc93e72eb4f01519b0c8c3e0ef0 ]
+[ Upstream commit 885b55bcd2336c578821b0788aac95c4679d68e3 ]
 
-meson_gpio_irq_chip has neither .irq_set_wake nor IRQCHIP_SKIP_SET_WAKE,
-so enable_irq_wake() fails with -ENXIO for every interrupt routed through
-it, and such an interrupt never gets IRQD_WAKEUP_STATE.
+Honor MagicBook laptops emit WMI event code 0x288 when pressing the
+camera e-shutter / privacy toggle key (Fn+F8 on Honor).
 
-That matters for suspend-to-idle. suspend_device_irqs() keeps only the
-wakeup interrupts enabled; the rest are suspended and masked by the flow
-handler when they first fire. A GPIO interrupt that fires during s2idle
-therefore brings a CPU out of idle once, gets masked, and the system
-sleeps on. For mem the firmware chooses the wakeup sources, and this
-flag changes nothing there.
+Add the missing 0x288 keycode to huawei_wmi_keymap[] in correct numerical
+order and map it to KEY_CAMERA_ACCESS_TOGGLE.
 
-Set IRQCHIP_SKIP_SET_WAKE, like the other hierarchical irqchips with a
-GIC parent. The GIC sets the same flag, so irq_chip_set_wake_parent()
-would end there anyway.
+Tested on Honor MagicBook X14 Plus (FMI-76, AMD Ryzen 8845HS).
 
-Tested on ODROID-HC4 with the PCF8563 alarm interrupt routed through this
-controller: with the flag the alarm wakes the board from s2idle 4/4, and
-/sys/power/pm_wakeup_irq names it; without the flag the board stayed in
-s2idle past the alarm until a power cycle (0/5).
-
-Signed-off-by: Igor Velkov <iav@iav.lv>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Assisted-by: LLM
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Link: https://patch.msgid.link/20261010-meson-gpio-wake-v2-1-790ecc6df792@iav.lv
+Signed-off-by: Ruzal Daminov <daminovruzal7@gmail.com>
+Link: https://patch.msgid.link/20260819083836.1410-1-daminovruzal7@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6. It's a one-line flag change that
-lets Amlogic GPIO interrupts wake the board from suspend-to-idle, and it
-applies cleanly. I couldn't delete my scratch directory `/tmp/meson-
-wake-lei` (two small lore mbox files); a safety check blocked the `rm
--r`, so you can remove it yourself.
+Backport `885b55bcd233` to the checked-out **Linux v7.3.6** tree. On the
+tested Honor MagicBook X14 Plus, Fn+F8 produces WMI scancode `0x288`.
+The local driver logs that scancode as unknown and drops it. The patch
+adds one keymap entry so userspace receives the existing
+`KEY_CAMERA_ACCESS_TOGGLE` event. It applies without adjustment, and the
+patched driver object builds against this checkout.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**Step 1.1:** Subsystem `irqchip/meson-gpio`. Verb: "Allow". It reads
-like a feature, but the body describes a broken behaviour: wakeup does
-not work.
-Record: [irqchip/meson-gpio] [allow] [let interrupts behind the Amlogic
-GPIO interrupt controller work as wakeup sources]
+- **1.1 Record:** Subsystem `platform/x86: huawei-wmi`, verb `add`. The
+  stated intent is to recognize the camera privacy key on Honor laptops.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ruzal
+  Daminov <daminovruzal7@gmail.com>`, `Link:` to the v2 submission
+  below, `Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>`,
+  and `Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>`.
+  The hardware test is in the body. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailers. [Original submission
+  and Link target](https://patch.msgid.link/20260819083836.1410-1-
+  daminovruzal7@gmail.com)
+- **1.3 Record:** The author identifies the firmware event, the missing
+  mapping, and the test machine, an Honor MagicBook X14 Plus, FMI-76,
+  with AMD Ryzen 8845HS. The message gives no affected kernel version or
+  crash report.
+- **1.4 Record:** Although the subject says “add,” the change corrects
+  an observable input failure. The existing driver receives the event
+  and returns before reporting the keypress. [Local event
+  handler](/home/sasha/linux-cve/drivers/platform/x86/huawei-wmi.c:826)
 
-**Step 1.2:** Tags:
-- Signed-off-by: Igor Velkov (author), Thomas Gleixner (irqchip
-  maintainer, through tip `irq/drivers`)
-- Reviewed-by: Neil Armstrong (Amlogic platform maintainer)
-- Assisted-by: LLM
-- Link: the v2 posting on patch.msgid.link
-- No Fixes:, Cc: stable, Reported-by: or Tested-by: in the commit itself
-  (expected for this review).
-- On lore there is also a Tested-by from Shigeaki Asai on a second
-  board, posted after the commit was applied.
+### Phase 2 — Diff
 
-Record: maintainer sign-off plus platform-maintainer review. A second
-tester exists on the list.
+- **2.1 Record:** One file, `drivers/platform/x86/huawei-wmi.c`,
+  **+1/−0**. The single hunk changes the static `huawei_wmi_keymap[]`
+  table. No function changes.
+- **2.2 Record:** Before the patch, the table jumps from `0x287` to
+  `0x289`. A lookup for `0x288` fails, the driver logs `Unknown key
+  pressed, code: 0x0288`, and it returns. With the entry present, setup
+  advertises the key and the existing normal reporting path emits a
+  press and automatic release. [Local keymap](/home/sasha/linux-
+  cve/drivers/platform/x86/huawei-wmi.c:75) · [Input
+  reporting](/home/sasha/linux-cve/drivers/input/sparse-keymap.c:234)
+- **2.3 Record:** This is a hardware input-mapping omission. The new
+  `KE_KEY` entry associates one firmware scancode with the input code
+  already defined for toggling camera access. [Input code
+  definition](/home/sasha/linux-cve/include/uapi/linux/input-event-
+  codes.h:627)
+- **2.4 Record:** The fix uses the same entry type as the neighboring
+  hotkeys and preserves their mappings. The residual risk is that the
+  driver shares this table across supported machines, while the author
+  documents testing on one model.
 
-**Step 1.3:** The chip has neither `.irq_set_wake` nor
-`IRQCHIP_SKIP_SET_WAKE`. So `enable_irq_wake()` returns -ENXIO for every
-interrupt routed through it, and `IRQD_WAKEUP_STATE` is never set.
-- During s2idle, `suspend_device_irqs()` therefore suspends these
-  interrupts.
-- When one fires, the flow handler masks it and the system stays asleep.
-- Test result: without the patch the board stayed in s2idle until a
-  power cycle (0/5). With it, the board woke 4/4.
-- The commit states mem suspend is unaffected, because the firmware
-  picks the wakeup sources there.
+### Phase 3 — Git history
 
-Record: the bug is that wakeup-enabled interrupts cannot wake the system
-from s2idle, so the device needs a power cycle. The root cause is a
-missing flag on the irq_chip, present since the driver was added.
+- **3.1 Record:** `git blame` attributes both flanking entries to
+  `bf4fb28c6e744`, the original Huawei WMI hotkey driver. It first
+  appeared in the v5.0 release. This dates the gap in the table. The
+  first hardware or firmware release to emit `0x288` is unverified.
+- **3.2 Record:** There is no `Fixes:` target to follow. The original
+  driver commit is an ancestor of local `HEAD`.
+- **3.3 Record:** Local commit `5c72329716d08` added the Honor
+  notification-center and print keys at `0x28b` and `0x28e`. It left
+  `0x288` unmapped. The final camera-key patch stands alone.
+- **3.4 Record:** The path-limited author search found this candidate in
+  the upstream subsystem history and no earlier commit by Ruzal Daminov
+  in the checked-out `drivers/platform/x86` history. Reviewer Ilpo
+  Järvinen is a listed x86 platform maintainer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:29629)
+- **3.5 Record:** `9f4211bf7f811` introduced `KEY_CAMERA_ACCESS_TOGGLE`
+  and is an ancestor of local `HEAD`. The driver already uses the
+  sparse-keymap lookup and reporting functions. No prerequisite backport
+  is needed.
 
-**Step 1.4:** This is a bug fix dressed as "Allow". `enable_irq_wake()`
-always failing, and drivers' wakeup-source setup silently doing nothing,
-is broken behaviour, not a missing feature.
-Record: a hidden bug fix (broken wakeup / missing chip capability flag).
+### Phase 4 — Mailing-list investigation
 
-## Phase 2: Diff analysis
+- **4.1 Record:** `b4 dig` matched the committed diff to **v2** by patch
+  ID. `b4 dig -a` found v1 and v2. Ilpo flagged duplicate mappings,
+  ordering, and formatting in v1. V2 removed the duplicates, placed
+  `0x288` in order, and changed its mapping from `KEY_CAMERA` to
+  `KEY_CAMERA_ACCESS_TOGGLE`. The retrieved thread contains no
+  outstanding objection or stable nomination. [Review of v1](https://lor
+  e.kernel.org/r/13b32041-0e33-367e-732a-1b8431c7628c@linux.intel.com) ·
+  [V2 submission](https://patch.msgid.link/20260819083836.1410-1-
+  daminovruzal7@gmail.com)
+- **4.2 Record:** `b4 dig -w` identified both listed maintainers, Ilpo
+  Järvinen and Hans de Goede, and the `platform-driver-x86` and `linux-
+  kernel` lists among the recipients. Ilpo supplied the recorded review.
+- **4.3 Record:** The author’s submission documents the hardware test.
+  The archive search found no separate affected-user report. One model
+  is confirmed by the author.
+- **4.4 Record:** V1 was numbered 2/2. Its companion concerned a Goodix
+  touchpad in HID. V2 was submitted on its own, and its one-line diff
+  uses no code from that companion. [V1 companion](https://lore.kernel.o
+  rg/r/20260814171247.16707-1-daminovruzal7@gmail.com)
+- **4.5 Record:** The stable archive search found no relevant
+  nomination, objection, or rationale for exclusion. The broader
+  scancode query returned two unrelated release messages.
 
-**Step 2.1:** One file, `drivers/irqchip/irq-meson-gpio.c`, +1/-1. Only
-the `meson_gpio_irq_chip` static initializer changes.
-Record: a one-line, single-file surgical change.
+### Phase 5 — Code semantics
 
-**Step 2.2:** Before the change, `.flags = IRQCHIP_SET_TYPE_MASKED`.
-After it, `IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE`. The only
-effect is in `set_irq_wake_real()` (`kernel/irq/manage.c:838-850`): it
-now returns 0 early instead of -ENXIO.
-Record: `enable_irq_wake()`/`disable_irq_wake()` on these interrupts now
-succeed and set or clear `IRQD_WAKEUP_STATE`.
+- **5.1 Record:** The only modified symbol is `huawei_wmi_keymap[]`.
+- **5.2 Record:** At probe, `huawei_wmi_probe()` calls
+  `huawei_wmi_input_setup()` for a matching event GUID. Setup passes the
+  table to `sparse_keymap_setup()`, registers the input device, and
+  installs `huawei_wmi_input_notify()` as the WMI callback.
+  [Probe](/home/sasha/linux-cve/drivers/platform/x86/huawei-wmi.c:893) ·
+  [Input setup](/home/sasha/linux-cve/drivers/platform/x86/huawei-
+  wmi.c:850)
+- **5.3 Record:** The callback passes an integer event to
+  `huawei_wmi_process_key()`. That function looks up the exact scancode
+  and calls `sparse_keymap_report_entry(idev, key, 1, true)` for a
+  recognized camera key. The helper emits the scan code, keypress, and
+  release. [Callback and lookup](/home/sasha/linux-
+  cve/drivers/platform/x86/huawei-wmi.c:801) · [Sparse-keymap
+  helper](/home/sasha/linux-cve/drivers/input/sparse-keymap.c:234)
+- **5.4 Record:** A physical keypress triggers the firmware
+  notification. ACPI dispatches notifications through its workqueue, WMI
+  invokes the registered Huawei callback, and the resulting input event
+  is available through evdev. The verified userspace effect is delivery
+  of the key event. Whether a particular desktop or firmware changes
+  camera state was not verified. [ACPI dispatch](/home/sasha/linux-
+  cve/drivers/acpi/osl.c:1140) · [WMI dispatch](/home/sasha/linux-
+  cve/drivers/platform/wmi/core.c:1448) · [evdev
+  interface](/home/sasha/linux-cve/Documentation/input/input.rst:254)
+- **5.5 Record:** The local LG laptop driver uses the same `KE_KEY` and
+  `KEY_CAMERA_ACCESS_TOGGLE` pairing for its own scancode. [LG
+  keymap](/home/sasha/linux-cve/drivers/platform/x86/lg-laptop.c:142)
 
-**Step 2.3:** This is a hardware-support/logic fix: a missing irqchip
-capability flag.
-- I checked `suspend_device_irq()` in `kernel/irq/pm.c`. When
-  `irqd_is_wakeup_set()` it sets `IRQD_WAKEUP_ARMED` and leaves the
-  interrupt enabled.
-- Otherwise it marks it `IRQS_SUSPENDED` and calls `__disable_irq()`.
-- So without the flag, no meson GPIO interrupt can ever be armed for
-  wakeup.
+### Phase 6 — Applicability to the checkout
 
-A related symptom: `irq_set_irq_wake(..., 0)` WARNs ("Unbalanced IRQ %d
-wake disable") when `wake_depth == 0`. Any driver that ignores the
-failed enable and then calls disable on resume would hit that WARN. I
-inferred this from the code and did not see it reported.
-Record: [missing chip flag] [wakeup arming impossible, so s2idle wake
-fails]
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The checked-out table lacks `0x288`, and its unknown-
+  key return is present.
+- **6.2 Record:** The local driver file and the candidate’s parent have
+  the **same Git blob**, `d6aaf14d66a5d`. `git apply --check --index`
+  passed. I applied the patch to a temporary copy, verified that the
+  result matched the upstream post-patch blob, and compiled `huawei-
+  wmi.o` against this checkout.
+- **6.3 Record:** Path-limited history searches found no equivalent
+  camera-key fix. Direct inspection confirms the omission remains in the
+  local driver.
 
-**Step 2.4:** The fix is obviously correct.
-- About 40 irqchips in this tree set `IRQCHIP_SKIP_SET_WAKE`. That
-  includes hierarchical GIC children such as `irq-ls-extirq.c`, with
-  exactly `IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE`, and `irq-
-  mtk-sysirq.c`.
-- The GIC parent sets the same flag (`irq-gic.c:892/909`, `irq-
-  gic-v3.c:1521/1540`).
-- Regression risk is very low. The only behaviour change is that
-  interrupts the drivers or DT deliberately marked as wakeup now
-  actually stay armed, which is the documented intent.
+### Phase 7 — Subsystem context
 
-Record: minimal and matches the established pattern. Very low regression
-risk.
+- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. This is the
+  Huawei WMI laptop hotkey driver, enabled by `CONFIG_HUAWEI_WMI`.
+  [Kconfig](/home/sasha/linux-cve/drivers/platform/x86/Kconfig:31)
+- **7.2 Record:** The latest 20 local `drivers/platform/x86` commits
+  show active maintenance, including WMI hotkey fixes. The Huawei file
+  history separately shows the earlier Honor key additions and an Fn-
+  lock update.
 
-## Phase 3: Git history
+### Phase 8 — Impact and risk
 
-**Step 3.1:** `git blame` shows the whole `meson_gpio_irq_chip`
-initializer comes from 215f4cc0fb2086 (Jerome Brunet, 2017-09, the
-original driver, around v4.15). The missing flag has been there since
-the driver was added.
-Record: the bug dates from the driver's introduction (around v4.15) and
-is present in this tree.
+- **8.1 Record:** The affected population is users of the Huawei WMI
+  driver on hardware that emits `0x288`. The X14 Plus FMI-76 is the
+  documented example. The checkout’s saved `.config` disables this
+  optional driver, so I compiled the object explicitly for verification.
+- **8.2 Record:** The trigger is an ordinary physical Fn+F8 press on the
+  tested laptop. A person at the keyboard needs no elevated privilege to
+  press it. The failure follows directly from the lookup and has no
+  timing dependency.
+- **8.3 Record:** **MEDIUM functional severity.** Every matching press
+  loses its camera privacy-key input event. The evidence establishes
+  that loss. A camera-access bypass, crash, or data loss was not
+  demonstrated.
+- **8.4 Record:** The benefit is concrete for affected users, and
+  regression risk is **very low**. One previously unrecognized scancode
+  gains a standard meaning. Other scancodes retain their entries. The
+  shared keymap and limited hardware coverage are the material caveats.
 
-**Step 3.2:** No Fixes: tag. The effective origin is 215f4cc0fb2086,
-which is in this tree.
+### Phase 9 — Synthesis
 
-**Step 3.3:** Recent file history is SoC additions (A9, S6/S7, A4/A5,
-C3, T7), one register fix (e8d3dcdf9f576) and treewide conversions. None
-of them touch the flags line.
-Record: standalone, no prerequisites.
+- **9.1 Record:** Evidence for backporting includes the confirmed local
+  omission, author-reported hardware test, maintainer review, existing
+  input code, exact source match, clean application, and successful
+  object build. The evidence against is limited to the narrow affected
+  population and single-model test coverage. Behavior on other models
+  and end-to-end camera state remain unverified.
+- **9.2 Record:** The six requested criteria give the following results
+  under the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9).
 
-**Step 3.4:** The author has no other commits in this area in the local
-tree. The patch was reviewed by the Amlogic maintainer (Neil Armstrong)
-and applied by the irqchip maintainer (Thomas Gleixner).
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Exact scancode mapping, author’s
+hardware test, maintainer review, local object build |
+| Fixes a real user-visible bug | PASS | The driver drops the tested
+laptop’s Fn+F8 input event |
+| Important enough for stable | PASS | Loss of a dedicated privacy-
+control key qualifies as a concrete hardware functionality issue |
+| Small and contained | PASS | One added table entry in one driver |
+| No new feature or API | PASS | Reuses an existing driver and defined
+input event code |
+| Applies to this tree | PASS | Identical pre-patch file, clean apply
+check, matching post-patch file |
 
-**Step 3.5:** No dependencies. `IRQCHIP_SKIP_SET_WAKE` has existed for
-many years.
+- **9.3 Record:** The applicable exception is a hardware-specific input
+  workaround in an existing driver. It adds a scancode mapping; the
+  device match table is untouched.
+- **9.4 Record:** The hardware benefit and verified clean application
+  justify backporting the commit as written to `v7.3.6`.
 
-## Phase 4: Mailing list
+### Verification
 
-**Step 4.1:** `b4 dig -a` found v1 (2026-10-08) and v2 (2026-10-10, the
-applied version, picked up by tip-bot2 into `irq/drivers` on
-2026-10-15). I read both threads through lei.
-- **v1 review:** Neil Armstrong said the code "sound[s] valid". He
-  questioned the test claim, because BL301 firmware picks the wake GPIOs
-  for mem suspend.
-- **Author's reply:** the test was s2idle, not mem. He explained the
-  genirq mechanism (interrupt suspended, then masked by the flow handler
-  on first fire, `pm_system_irq_wakeup()` never called). v2 reworded the
-  message accordingly and repeated the negative test 0/5.
-- **v2:** Neil gave Reviewed-by.
-- **Shigeaki Asai, 2026-10-19:** Tested-by on an ODROID-GO Ultra
-  (S922X). The RK818 RTC alarm woke the board from s2idle 4/4 and the
-  RK817 power key 3/3; neither woke it without the patch.
-- **sashiko-bot on v1:** suggested also adding
-  `IRQCHIP_MASK_ON_SUSPEND`. That concerns the existing handling of non-
-  wakeup interrupts, which this patch does not change. Nobody NAKed the
-  patch.
-
-Record: two revisions, the applied one is the latest. Maintainer review,
-two independent hardware tests on different boards, no objections.
-
-**Step 4.2:** Neil Armstrong (Amlogic) reviewed it and tglx applied it,
-so the right maintainers were involved.
-
-**Step 4.3:** No separate bug report. The reproduction is in the commit
-(HC4 0/5 vs 4/4) and in the GO Ultra test.
-
-**Step 4.4:** A single patch, not part of a series.
-
-**Step 4.5:** A lei search of the stable list by subject only returned
-unrelated release and review mails. There is no stable-specific
-discussion.
-
-## Phase 5: Code semantics
-
-**Step 5.1:** No function bodies change, only the `meson_gpio_irq_chip`
-flags.
-
-**Step 5.2:** The chip is used for every interrupt whose DT `interrupt-
-parent` is `&gpio_intc`. 36 Amlogic DT files do this (PHYs, PMICs, RTCs,
-keys, Wi-Fi and so on). Callers of `enable_irq_wake()` include
-`device_init_wakeup()`/`dev_pm_set_wake_irq()` users, gpio-keys, RTC
-drivers and PMIC drivers.
-
-**Step 5.3:** `set_irq_wake_real()` is the only consumer of the flag on
-this path.
-
-**Step 5.4:** The path is reachable from userspace: `echo freeze >
-/sys/power/state` (s2idle) with a device wakeup-enabled through sysfs or
-DT. The bug triggers on any s2idle attempt with such a device.
-
-**Step 5.5:** The same flag is used by many sibling GIC-child irqchips;
-meson-gpio was an outlier.
-
-## Phase 6: Local tree (v7.3.6)
-
-**Step 6.1:** `git describe` gives v7.3.6. The local file blob is
-`91a9c337fe6d9`, exactly the patch's pre-image index, and the buggy
-initializer is there unchanged.
-
-**Step 6.2:** `git apply --check` passes. It applies cleanly.
-
-**Step 6.3:** The flag is not set locally and no alternative fix exists.
-Upstream there are no follow-ups or reverts between 5b6e2a46b80dd and
-v7.4-rc5.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** `drivers/irqchip`, the Amlogic GPIO interrupt controller.
-It is platform-specific but used by many Amlogic SBCs, TV boxes and
-handhelds (ODROID C4/HC4/N2/GO Ultra, Khadas, and others).
-
-**Step 7.2:** The driver is moderately active (new SoC IDs). The
-irq_chip definition itself has not changed since 2017.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Users of Amlogic arm64/arm boards that use s2idle with a
-GPIO-routed wakeup source.
-
-**Step 8.2:** Triggered by entering s2idle with a wakeup-enabled device
-behind gpio_intc. It is deterministic, not a race. Root is needed to
-start the suspend.
-
-**Step 8.3:** The board does not wake from s2idle (RTC alarm, power key
-and the like are ignored) and needs a power cycle, according to the
-commit and the tester. That is effectively a hang, so HIGH severity for
-affected users. A possible "Unbalanced IRQ wake disable" WARN is a
-secondary, unverified effect.
-
-**Step 8.4:**
-- **Benefit:** medium to high for affected boards. Wake from s2idle
-  works only with this patch.
-- **Risk:** very low. One flag, the same as the GIC parent and dozens of
-  sibling chips. It only affects interrupts that are explicitly wakeup-
-  enabled, and it changes nothing for mem suspend.
-
-## Phase 9: Synthesis
-
-**Step 9.1:**
-- **For:** a real, reproducible bug (a board stuck in s2idle until power
-  cycle), verified on two different boards by two people. One line,
-  obviously correct, follows the established pattern, reviewed by the
-  platform maintainer and applied by the irqchip maintainer. The bug has
-  existed since about v4.15 and is present here, and the patch applies
-  cleanly.
-- **Against:** it can be read as enabling a capability, and it is
-  limited to one platform.
-- **Unresolved:** whether any in-tree driver hits the unbalanced wake-
-  disable WARN today. This does not affect the decision.
-
-**Step 9.2:**
-1. Obviously correct and tested: PASS (one flag; tested 4/4 vs 0/5 on
-   HC4, plus GO Ultra Tested-by)
-2. Fixes a real bug: PASS (s2idle wakeup silently broken)
-3. Important issue: PASS (system does not wake, needs power cycle; a
-   hang-equivalent for the user)
-4. Small and contained: PASS (+1/-1)
-5. No new features or APIs: PASS (no new API; it makes the existing
-   wakeup API work on this chip)
-6. Applies to the local tree: PASS (pre-image blob identical, `git apply
-   --check` clean)
-
-**Step 9.3:** Close to the hardware workaround/quirk category: a missing
-irqchip capability flag for existing hardware.
-
-**Step 9.4:** Backport it to 7.3.y.
-
-## Verification
-- [Phase 1] Read the commit through `git show 5b6e2a46b80dd` (upstream,
-  `git describe --contains` gives pm-7.4-rc1-2~10^2~15, so in 7.4-rc1).
-  Tags as listed above.
-- [Phase 2] Diff: one-line `.flags` change in `meson_gpio_irq_chip`.
-  `kernel/irq/manage.c:838-850` confirms the -ENXIO without the flag.
-  `irq_set_irq_wake()` read: WARN on unbalanced disable.
-- [Phase 2] `kernel/irq/pm.c` `suspend_device_irq()` read: only
-  `irqd_is_wakeup_set()` interrupts stay armed.
-- [Phase 2] grep: GIC (`irq-gic.c`, `irq-gic-v3.c`) and about 40
-  irqchips set `IRQCHIP_SKIP_SET_WAKE`; `irq-ls-extirq.c` uses the
-  identical flag combination.
-- [Phase 3] `git blame`: the initializer comes from 215f4cc0fb2086
-  (2017-09, original driver).
-- [Phase 3] `git log -- drivers/irqchip/irq-meson-gpio.c`: no
-  prerequisites, no conflicting changes. `git log
-  5b6e2a46b80dd..origin/master` on the file: no follow-ups or reverts up
-  to v7.4-rc5.
-- [Phase 4] `b4 dig -c 5b6e2a46b80dd -a`: v1 (2026-10-08), v2 applied
-  via tip `irq/drivers`.
-- [Phase 4] lei fetch of both threads: Neil's v1 concern answered, Neil
-  R-b on v2, Shigeaki Asai Tested-by on S922X, sashiko-bot's
-  MASK_ON_SUSPEND suggestion (concerns existing behaviour), no NAKs.
-- [Phase 4] lei search of the stable list by subject: only unrelated
-  release and review mails, no discussion of this patch.
-- [Phase 5] 36 Amlogic DT files use `interrupt-parent = <&gpio_intc>`.
-  The HC4 DT has the pcf8563 with `wakeup-source`.
-- [Phase 6] `git describe HEAD` = v7.3.6. Local blob `91a9c337fe6d9`
-  matches the patch pre-image. `git apply --check` is clean.
-- UNVERIFIED: whether a current in-tree driver on meson hits the
-  "Unbalanced IRQ wake disable" WARN; not used for the decision.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `git describe HEAD`, Makefile
+version, and commit message. The checkout-specific project directory had
+no `memory/` subdirectory. The upstream subject, body, and trailers
+match the supplied candidate. |
+| 2 | `git show --numstat --patch` confirmed one insertion. Read the
+keymap, handler, and UAPI definition to verify the before-and-after
+behavior. |
+| 3 | Ran line-limited `git blame`, inspected the original driver and
+related commits, checked ancestry and release boundaries, and searched
+path-limited file, author, and function history. These establish the
+table’s origin, the existing input-code prerequisite, and the absence of
+a prerequisite patch series. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both revisions and the
+maintainer replies. Direct web/raw and Atom requests encountered access
+errors, but the mboxes and public-inbox queries succeeded. Follow-up
+queries identified the Goodix companion and confirmed that the broad
+stable-search hits were unrelated. |
+| 5 | Semcode was unavailable. Used `git grep` and direct source
+inspection to trace probe, notification, workqueue dispatch, exact-match
+lookup, reporting, and the sibling LG mapping. |
+| 6 | Compared Git blobs, searched local history, ran `git apply --check
+--index`, and built the patched object from a temporary copy. The
+resulting source blob matched upstream `96ee9a97c9b8f`. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile rule, and the
+latest 20 subsystem commits to establish ownership, scope, and activity.
+|
+| 8 | Checked `.config`, the hardware test statement, and the unknown-
+key return. I did not run the driver on physical hardware. Other models,
+installed-base size, and actual camera state after a press remain
+unverified. |
+| 9 | Compared the findings with this checkout’s
+`Documentation/process/stable-kernel-rules.rst`, including its allowance
+for real hardware quirks and user-visible faults. |
 
 **YES**
 
- drivers/irqchip/irq-meson-gpio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/platform/x86/huawei-wmi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/irqchip/irq-meson-gpio.c b/drivers/irqchip/irq-meson-gpio.c
-index 91a9c337fe6d9..e0329ef5e4a21 100644
---- a/drivers/irqchip/irq-meson-gpio.c
-+++ b/drivers/irqchip/irq-meson-gpio.c
-@@ -538,7 +538,7 @@ static struct irq_chip meson_gpio_irq_chip = {
- #ifdef CONFIG_SMP
- 	.irq_set_affinity	= irq_chip_set_affinity_parent,
- #endif
--	.flags			= IRQCHIP_SET_TYPE_MASKED,
-+	.flags			= IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE,
- };
- 
- static int meson_gpio_irq_domain_translate(struct irq_domain *domain,
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index d6aaf14d66a5d..96ee9a97c9b8f 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -79,6 +79,7 @@ static const struct key_entry huawei_wmi_keymap[] = {
+ 	{ KE_KEY,    0x285, { KEY_VOLUMEDOWN } },
+ 	{ KE_KEY,    0x286, { KEY_VOLUMEUP } },
+ 	{ KE_KEY,    0x287, { KEY_MICMUTE } },
++	{ KE_KEY,    0x288, { KEY_CAMERA_ACCESS_TOGGLE } },
+ 	{ KE_KEY,    0x289, { KEY_WLAN } },
+ 	// Huawei |M| key
+ 	{ KE_KEY,    0x28a, { KEY_CONFIG } },
 -- 
 2.53.0
 
