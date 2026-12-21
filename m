@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870152;
-	b=rSulnB5aQoCF55TOX8fVOkkQpU0aYrHwIoh+txSLj3+k76Qt0DKXjy0t5mU6O2dq2+0/
-	 zHTtj6MXnfQioqwcFVejiDfR5iU4eVMt6uetjsnDgijcslvWG14yqDM26DyeTkhS6Ohf3
-	 MBIeEdbB1Hha2ONzkCLTV45R56ies3MYQQFS8K4m3/Ik0ZYKU2WXA8RpsYIYtka532Qwi
-	 VSHiNh3BdbKKi2xgME8JuSR+Xwla1p19VHIr2FE9Ju7iWF15gF3Az3c7PqKjlkZSdjay5
-	 6NjP868px7gbgk2HctfHERdKOJi6p+ltvMAkxh3dmFDK13WvBm0F/833X27hNRqMTnQ==
+	t=1797870155;
+	b=ee4X4mTvXoDjlVr07O5Ki6hYZXM+RXdpeTnBki123YAIs1WeRBFNybQdDI5xGGXuCEnB
+	 dWKCdVrQ/Wo+9gw2KH4a22LLaxslDKdwS00Mnm+9NnhStL5yd4KCj/kmhfztdliHlK2um
+	 BHAHBALmVJai4LKfBFHOh9h1N8xXpnqWJMnTEP2WmpA2nwJQNUu28EGj1Zt1J8aR29gZu
+	 VBB7LkjhBbjiZi59JzLRhT3KsCGiiiEic9OKtKtvauvOHrvSKsSIn2o9kGIFas8FdeUWf
+	 ioefqsG8ay2l3V/uOtKVZxNFY6QQjG1RpdUTOl+rXQLr18Efocm9fpl3OqRyA3U2Yxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870155;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4sYesici+tt6MDLKLwSL5rW26C0TtlYiwLbEwpUfjGM=;
-	b=ypR1ul6IzzbrtyXRADVsP64QU5EfjR/RBI+7ycZIfrW5of7eegaQQp9GxThFDHgMjVRh
-	 mdSVX5HCYFv75JfsitWlFMsKjBAgAG3a203cwLMvYS9A02tdqcKGOW7EIwGTWXYSTtTJK
-	 JvPr91HAhlzYELkjPglngzv2tFW8WtZl90s4tX2/vlBCGZYPu8pfgN+FVWoKFyuMSRSZa
-	 gKUXEaJmMeukXfjy8yE2TaSsh9nJz97N6sWpuk+FYBt6xyG57Cwg+a96w5/qe5wdxqd84
-	 TVLidd6VqP2T3bEMis1NzzRRWCqHUuXrUrIlOKwlOjFGG5IhPjyxVjcopsP6Wwy2Yng==
+	bh=W32sD/0Q7/6VJkpcaFTjrSTo+87ip1sbCdiVy4KtdDw=;
+	b=SL/+ZlXQwKBC2odr1pheRnzqSF4FuxY7NtCcy9O2Yhi4D/IdLKeA/LAM6imjrJG9ec3c
+	 Bmr1PqjTAoN3+Bo1rW9XdD8LLMFSRf0kT+xAxyf0Apv4VGWWDapm+tfwhfnOxpPWkVou3
+	 gw4n8HL+V97nCHoYKVyBf7bbLk7NsvJ+Wc9zdyNq+0+bTeJ3oWWsOerUakPkatMDpV7IC
+	 0RxEzcsjufMKm7x154EAT/jrrAYbfSJrtJDWzZVzOplLsRI2bZL+JMqjm9iUhLyoI4a9J
+	 sjWkffDOzBDc8c20xwbIUZFCOyLyVVldNqFe3d4Jh2LZ0rY9DL1QukDAes53rfaW9Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sR8rTifE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06QUzboh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04F9606A31A;
-	Mon, 21 Dec 2026 16:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49087606A31A;
+	Mon, 21 Dec 2026 16:22:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sR8rTifE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33C8F1F000D9;
-	Mon, 21 Dec 2026 16:22:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06QUzboh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8D8E1F000D9;
+	Mon, 21 Dec 2026 16:22:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870152;
-	bh=4sYesici+tt6MDLKLwSL5rW26C0TtlYiwLbEwpUfjGM=;
+	s=korg; t=1797870155;
+	bh=W32sD/0Q7/6VJkpcaFTjrSTo+87ip1sbCdiVy4KtdDw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sR8rTifE3Y+ZEJ+OyPIIgyzKIbDBmEWN8jwLrU2C8iBo838MqMUPhP7B6i0YAVCaC
-	 wg1jx0NzsmFPoD3Ldp28tTatWH0Hma5WK+lEx/i0aVWp61NCMcCq31m3Au2M1X2Axa
-	 zKB3ol6T10uzpXVJUm8M4WXtNbNhx7MMENlAuIrg=
+	b=06QUzbohYVsFsXhaB/oNCto1k7Bl6lGuMVW8qhWv699XMcJRjK42Yt8BKHmynKoJm
+	 oxgLWNSqYem9NLPJDTlkgtA2AxXc1yBm+BZ4d5a24dpvYex0riOmNZZF8hSL9xlvzW
+	 fUB16xxQf4yQrVpk0yzkStOzQnbiJwodsI5uApnw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
 	Gwanhyun Lee <gwanhyunlee@gmail.com>,
 	Junyoung Jang <graypanda.inzag@gmail.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 277/336] net: tun_vnet: validate hdr_len after skipping header padding
-Date: Mon, 21 Dec 2026 16:53:38 +0100
-Message-ID: <20261221155109.819803793@linuxfoundation.org>
+Subject: [PATCH 6.18 278/336] tap: clamp zero-copy copylen to remaining payload length
+Date: Mon, 21 Dec 2026 16:53:39 +0100
+Message-ID: <20261221155109.843560231@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -73,56 +72,53 @@ Content-Transfer-Encoding: 8bit
 
 From: Junyoung Jang <graypanda.inzag@gmail.com>
 
-[ Upstream commit 7ab556c66734f2f6c5cc0b67f214d4729990bb70 ]
+[ Upstream commit b8803d4874ac87bc98e5fd14392d472841c4507f ]
 
-__tun_vnet_hdr_get() checks hdr_len against iov_iter_count(from) before
-advancing past the configured virtio header padding. With a 512-byte
-header and a 14-byte Ethernet frame, hdr_len=256 passes because the
-iterator still includes header padding. After the advance, only
-14 bytes remain. tun_get_user() and tap_get_user() can then reserve a
-linear skb area larger than the frame and transmit uncopied bytes.
+tap_get_user() chooses GOODCOPY_LEN when the virtio hdr_len is zero,
+without limiting it to the payload remaining after the virtio header.
+A 246-byte padded header and a 14-byte Ethernet frame give vhost-net a
+260-byte TX descriptor, above its 256-byte zero-copy threshold. The
+128-byte skb head then contains only 14 copied bytes; the rest can be
+transmitted as stale kernel heap contents.
 
-Advance past the padding before comparing hdr_len with the remaining
-payload. Both callers return immediately on error and discard their
-iterator, so the cursor position on -EINVAL is not observable by them.
+The original macvtap zero-copy support introduced the copylen choice.
+Commit bab632d69ee4 ("vhost: vhost TX zero-copy support") connected
+the in-tree vhost-net caller, so this case predates the v6.15 header
+validation regression.
 
-The problem was identified during review of the tap zero-copy fix and
-reproduced with vhost-net in an x86-64 QEMU guest: a 14-byte input
-produced a 256-byte frame on both tun and tap. After the change, both
-drivers reject that input with -EINVAL. The new tun and tap selftests
-pass on the patched kernel.
+Clamp copylen to the remaining payload before allocating the skb. This
+also covers cases where the entire frame fits in the skb's linear area.
 
-Suggested-by: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
-Fixes: 2506251e81d1 ("tun: Decouple vnet handling")
-Fixes: 6a53fc5a8770 ("tap: Use tun's vnet-related code")
+An AI-assisted code review found this issue. An x86-64 QEMU/vhost-net
+reproducer observed a 128-byte frame from 14 input bytes, including a
+114-byte uncopied tail. The patched kernel delivered 14 bytes in the
+same test and in 400 repeated short-frame sends.
+
+Fixes: 97bc3633bec7 ("macvtap: macvtapTX zero-copy support")
 Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
 Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
 Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
 Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261119144241.360238-2-graypanda.inzag@gmail.com
+Link: https://patch.msgid.link/20261119144241.360238-3-graypanda.inzag@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tun_vnet.h | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/net/tap.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/tun_vnet.h b/drivers/net/tun_vnet.h
-index 7fff1ae89cacb..f60d194f00b19 100644
---- a/drivers/net/tun_vnet.h
-+++ b/drivers/net/tun_vnet.h
-@@ -138,11 +138,10 @@ static inline int __tun_vnet_hdr_get(int sz, unsigned int flags,
- 		hdr->hdr_len = cpu_to_tun_vnet16(flags, hdr_len);
- 	}
+diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+index 26b9c44516c7d..388ce4a6ff4fc 100644
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -615,6 +615,8 @@ static ssize_t tap_get_user(struct tap_queue *q, void *msg_control,
+ 		struct iov_iter i;
  
-+	iov_iter_advance(from, sz - parsed_size);
- 	if (hdr_len > iov_iter_count(from))
- 		return -EINVAL;
- 
--	iov_iter_advance(from, sz - parsed_size);
--
- 	return hdr_len;
- }
- 
+ 		copylen = clamp(hdr_len ?: GOODCOPY_LEN, ETH_HLEN, good_linear);
++		/* The remaining payload may be shorter than copylen. */
++		copylen = min_t(unsigned long, copylen, len);
+ 		linear = copylen;
+ 		i = *from;
+ 		iov_iter_advance(&i, copylen);
 -- 
 2.53.0
 
