@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869079;
-	b=kSMk3EJwxaN6jO0q7Gx9JNKqzLSdyEn3iYsdiJ8eJZEA5mD5+HN7j5U73J2qFFUJudpk
-	 5psTtP1bf26WKY1eYSs2p7hgqF0mLEdhzhg4pyqfibZi9dlLtk4USLgJHFeqGngYsBRVd
-	 hUlvJhKwkGn+sWxaa2lzr+3x4NFES+ceAHMk6Pmh46HDYWjKjZMudSPkvgJO2cLEmU39v
-	 aU3mtYWJPD5I4fS57ZVeqPFZ4Z00DB1C9LnOej8yDKRdK4hBTN1ZpdwS7gPeukrWLk+3p
-	 2Chr1rhzg8qn2Gms7Qc9vI4d/92xBz89A0ej7rSqg8k9OZOJ3wKiNUcM4d+CZsLzNyg==
+	t=1797869081;
+	b=1aLmsNVNqtRSAXb5aPTZIL0r4im5nvi2qCeT8sf/tXLhs2KaFQqXR/C2OfJP86wME5QF
+	 Rdn9cvV0U1QuBHL5W+6TrUNbKDB6z6eleOhcjMeZEI1qN/1B6+fxPpGcVbjQfGG7KybB9
+	 Bi2etsICaNAIf6icu4/jy3e3wB6n2IEN6TfjrJSscyYFhem5ruei+Cfi7ZxZnqqqq+RRE
+	 ch9vCMVdtAf4YWvcDI3Vzq7VeKy/PFo8vxSaw3geLkMvfHKQUin1G0r8xG94RLRZJZj+L
+	 WXUNKSYjbl7vCKb3QU8m3ynSP+TxGZeFi5wq08VAxMM0/KuRUDBK/n2u99LTuQIoHjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869081;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6vTBl7/Y7LvkR0rArg0hV5Kx85mUMmNJat5befzy5Y0=;
-	b=xzuHOefCncoi0T2xAQYdyRYbizN6jEkO8mUANESQx14fadDt8iHhPuquCRV2FCBrCAuZ
-	 fGsfCZJp+vA9YBLyPOy0GOGBVdeNHhNMdluXbeBxcsCZTURRaWozSDbT7zNLI6x8cjo22
-	 c/Pf4bgVX+Dc0LzJy4IA9F4P3i1Pd5uCoIm6YkZnaWSDBFdJy4BH6DshmN+dg8HqBioVX
-	 /FX+qPFhUzZco7bNxRYsyrEbaSbfxBi29an07iz3OpJXo4FAlzXkJXIly3dxB3GlsPwwB
-	 rGU7iHlAFOE8lilKl657IvmhbWyxNqEa1GaWFmeti/8OP89uunxeZ680J73w6rBeXVw==
+	bh=w8yru/Bd73MvTFM+XSrJZlODE28brVjr8siu0BqnmGs=;
+	b=kDsWabMlqtHiaPr1L8lRDuextoAJt9g1uVTs1MhsaSOIfDm87ot1tw6b5wSxVdfZgBZ/
+	 julsu3VNXyUCpQSWT1OzEE8u6oJrxnjXpdTNUT+jDAnKmfT+XxJEuGdLenP5m3fbgbDj0
+	 Yq+sNrYxO4dnAj2HRjdO1D6xATbicmrMIt50Kmb8mSJTx+evEgEvh3Ps6Lf1UCKs7QUd3
+	 gcCK+rKKNQlr+IU6INuJ7XFIbRDvJeRUJrGAI1DDdD+a6qql4xoFMjM1wrcu8Qm9eocJf
+	 KYc+eW6ckAwBu2ZzzspTSl5FePfIJrF2gYivlRxqgPPSon9dD9B5QMFnF90PcA2MILw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OydS1sjy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tq0iXMse;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D560606A31A;
-	Mon, 21 Dec 2026 16:04:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F05606A31A;
+	Mon, 21 Dec 2026 16:04:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OydS1sjy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F2D01F000D9;
-	Mon, 21 Dec 2026 16:04:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tq0iXMse
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3D741F000D9;
+	Mon, 21 Dec 2026 16:04:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869079;
-	bh=6vTBl7/Y7LvkR0rArg0hV5Kx85mUMmNJat5befzy5Y0=;
+	s=korg; t=1797869081;
+	bh=w8yru/Bd73MvTFM+XSrJZlODE28brVjr8siu0BqnmGs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OydS1sjy0S41AzxLezOLKKJ6s05fnyTYsMO9XHXGjantJsKV3uQRfLDkhCx0pQpSa
-	 wzOw0Nv7s2rseUcgxX1XZN5rmQ4scrCjcmVOOa2ebbFeIv6t8Gr2ULuaIxFNjuLQ65
-	 Cg48tVccJtD6ecq+YTgVQYBAcl/C+B/wmLJh5gFA=
+	b=Tq0iXMsepR/lmFVM3CvqBtCfWdMth9k/ftqMFYgc70LPC8GOhZ2KYde3Bde8dMZKb
+	 dLUpZfst1EUls+AkbCVVUHp1jxgiohQV12fbR9+Yc6/nGix+5r6PP6D25uTz5OJBaC
+	 OMjKVEnltz4BGDgxYTaS6G6DqVaTK5fBMm3jANck=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Ruben Hakobyan <hruben@meta.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 252/359] virtio_ring: add virtqueue_enable_cb_delayed_max
-Date: Mon, 21 Dec 2026 16:52:32 +0100
-Message-ID: <20261221155111.906589209@linuxfoundation.org>
+Subject: [PATCH 7.3 253/359] virtio_balloon: submit reported pages as individual buffers
+Date: Mon, 21 Dec 2026 16:52:33 +0100
+Message-ID: <20261221155111.929267749@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,231 +71,131 @@ Content-Transfer-Encoding: 8bit
 
 From: Michael S. Tsirkin <mst@redhat.com>
 
-[ Upstream commit 3b591299dc5aa054e0d5791010ae4aec00fc3c7d ]
+[ Upstream commit 94200c6ec30b190fe6b0867a93a3fe5b56b7f33a ]
 
-virtqueue_enable_cb_delayed places the used event at 3/4 of the
-currently queued buffers, so with VIRTIO_RING_F_EVENT_IDX the device
-interrupts early and often - this is a good fit for drivers that poll
-and process buffers as they trickle in, like virtio net.
+The virtio_balloon driver reports a scatter-gather list of free pages
+to the VMM so it may discard unused pages.
 
-Some drivers queue a batch of buffers and then sleep waiting for the
-whole batch to complete.  For these, an interrupt before the last
-buffer is used is pure waste.
+For an arm64 kernel with 64 KiB pages, the default reporting and
+allocation orders allow entries ranging from 2 MiB to 512 MiB. If the
+report contains a sufficient number of large entries, we will end up
+with a descriptor chain that represents over 4 GiB of memory. This
+violates virtio spec, which says:
+	Drivers MUST NOT add a descriptor chain longer than $2^{32}$ bytes in total;
 
-To fix, add virtqueue_enable_cb_delayed_max: same API, but the used
-event is placed at the last currently queued buffer, so the device
-only notifies us once it has used everything.
+Specifically, submitting $2^{32}$ or more breaks Rust-VMM.
 
+Submit each reported page as a separate virtqueue buffer instead of one
+buffer with an sg list of all pages.  This also avoids indirect
+descriptor allocation (kmalloc in the reporting path).
+
+To avoid multiple buffers causing interrupt storms, keep callbacks
+disabled while we wait for an event.
+
+TODO: as an alternative, keep using virtqueue_enable_cb_delayed
+but add buffers after there's space in the ring.
+
+Note: if the virtqueue is broken, wait_event on
+virtqueue_get_buf hangs.  This is a pre-existing issue:
+the old single-buffer code had the same hang.
+Besides, no one removed virtio balloon with surprise removal
+(which would trigger broken) anyway, no point.
+
+Reported-by: Ruben Hakobyan <hruben@meta.com>
 Tested-by: Ruben Hakobyan <hruben@meta.com>
+Fixes: b0c504f15471 ("virtio-balloon: add support for providing free page reports to host")
+Cc: Alexander Duyck <alexander.h.duyck@linux.intel.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <32e21059adb6cb1fd08c3f4426a313c77cf450ec.1793057483.git.mst@redhat.com>
-Stable-dep-of: 94200c6ec30b ("virtio_balloon: submit reported pages as individual buffers")
+Message-ID: <02257263433b001cd0a55a52486857df81dd4246.1793057483.git.mst@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/virtio/virtio_ring.c | 127 +++++++++++++++++++++++++++++++++++
- include/linux/virtio.h       |   2 +
- 2 files changed, 129 insertions(+)
+ drivers/virtio/virtio_balloon.c | 59 +++++++++++++++++++++++++--------
+ 1 file changed, 45 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index 122babb5b9868..c9197650282b7 100644
---- a/drivers/virtio/virtio_ring.c
-+++ b/drivers/virtio/virtio_ring.c
-@@ -180,6 +180,7 @@ struct virtqueue_ops {
- 	bool (*kick_prepare)(struct vring_virtqueue *vq);
- 	void (*disable_cb)(struct vring_virtqueue *vq);
- 	bool (*enable_cb_delayed)(struct vring_virtqueue *vq);
-+	bool (*enable_cb_delayed_max)(struct vring_virtqueue *vq);
- 	unsigned int (*enable_cb_prepare)(struct vring_virtqueue *vq);
- 	bool (*poll)(const struct vring_virtqueue *vq,
- 		     unsigned int last_used_idx);
-@@ -1169,6 +1170,43 @@ static bool virtqueue_enable_cb_delayed_split(struct vring_virtqueue *vq)
- 	return true;
- }
+diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
+index b30a0ca262926..eb84ed9d93cb5 100644
+--- a/drivers/virtio/virtio_balloon.c
++++ b/drivers/virtio/virtio_balloon.c
+@@ -205,25 +205,53 @@ static int virtballoon_free_page_report(struct page_reporting_dev_info *pr_dev_i
+ 	struct virtio_balloon *vb =
+ 		container_of(pr_dev_info, struct virtio_balloon, pr_dev_info);
+ 	struct virtqueue *vq = vb->reporting_vq;
+-	unsigned int unused, err;
++	unsigned int i, err = 0;
  
-+static bool virtqueue_enable_cb_delayed_max_split(struct vring_virtqueue *vq)
-+{
-+	u16 bufs;
-+
-+	START_USE(vq);
-+
-+	/* We optimistically turn back on interrupts, then check if there was
-+	 * more to do. */
-+	/* Depending on the VIRTIO_RING_F_USED_EVENT_IDX feature, we need to
-+	 * either clear the flags bit or point the event index at the next
-+	 * entry. Always update the event index to keep code simple. */
-+	if (vq->split.avail_flags_shadow & VRING_AVAIL_F_NO_INTERRUPT) {
-+		vq->split.avail_flags_shadow &= ~VRING_AVAIL_F_NO_INTERRUPT;
-+		if (!vq->event)
-+			vq->split.vring.avail->flags =
-+				cpu_to_virtio16(vq->vq.vdev,
-+						vq->split.avail_flags_shadow);
-+	}
-+	/* Point the used event one entry before the last queued buffer:
-+	 * the device signals when it passes the event, so this makes it
-+	 * notify us exactly once it has used everything. */
-+	bufs = (u16)(vq->split.avail_idx_shadow - vq->last_used_idx) - 1;
-+
-+	virtio_store_mb(vq->weak_barriers,
-+			&vring_used_event(&vq->split.vring),
-+			cpu_to_virtio16(vq->vq.vdev, vq->last_used_idx + bufs));
-+
-+	if (unlikely((u16)(virtio16_to_cpu(vq->vq.vdev, vq->split.vring.used->idx)
-+						- vq->last_used_idx) > bufs)) {
-+		END_USE(vq);
-+		return false;
-+	}
-+
-+	END_USE(vq);
-+	return true;
-+}
-+
- static void *virtqueue_detach_unused_buf_split(struct vring_virtqueue *vq)
- {
- 	unsigned int i;
-@@ -2395,6 +2433,68 @@ static bool virtqueue_enable_cb_delayed_packed(struct vring_virtqueue *vq)
- 	return true;
- }
+ 	/* We should always be able to add these buffers to an empty queue. */
+-	err = virtqueue_add_inbuf(vq, sg, nents, vb, GFP_NOWAIT);
++	for (i = 0; i < nents; i++) {
++		struct scatterlist one;
  
-+static bool virtqueue_enable_cb_delayed_max_packed(struct vring_virtqueue *vq)
-+{
-+	u16 used_idx, wrap_counter, last_used_idx;
-+	u16 bufs;
-+
-+	START_USE(vq);
-+
-+	/*
-+	 * We optimistically turn back on interrupts, then check if there was
-+	 * more to do.
-+	 */
-+
-+	if (vq->event) {
-+		/* Point the event one entry before the last queued buffer:
-+		 * the device signals when it passes the event, so this
-+		 * makes it notify us exactly once it has used everything. */
-+		bufs = vq->packed.vring.num - vq->vq.num_free - 1;
-+		last_used_idx = READ_ONCE(vq->last_used_idx);
-+		wrap_counter = packed_used_wrap_counter(last_used_idx);
-+
-+		used_idx = packed_last_used(last_used_idx) + bufs;
-+		if (used_idx >= vq->packed.vring.num) {
-+			used_idx -= vq->packed.vring.num;
-+			wrap_counter ^= 1;
-+		}
-+
-+		vq->packed.vring.driver->off_wrap = cpu_to_le16(used_idx |
-+			(wrap_counter << VRING_PACKED_EVENT_F_WRAP_CTR));
-+
+-	/*
+-	 * In the extremely unlikely case that something has occurred and we
+-	 * are able to trigger an error we will simply display a warning
+-	 * and exit without actually processing the pages.
+-	 */
+-	if (WARN_ON_ONCE(err))
+-		return err;
++		sg_init_table(&one, 1);
++		sg_set_page(&one, sg_page(&sg[i]), sg[i].length,
++			    sg[i].offset);
++		err = virtqueue_add_inbuf(vq, &one, 1, &sg[i], GFP_NOWAIT);
+ 
+-	virtqueue_kick(vq);
 +		/*
-+		 * We need to update event offset and event wrap
-+		 * counter first before updating event flags.
++		 * In the extremely unlikely case that something has occurred
++		 * and we are able to trigger an error we will simply display
++		 * a warning and exit without actually processing the pages.
 +		 */
-+		virtio_wmb(vq->weak_barriers);
++		if (WARN_ON_ONCE(err)) {
++			nents = i;
++			break;
++		}
++	}
+ 
+-	/* When host has read buffer, this completes via balloon_ack */
+-	wait_event(vb->acked, virtqueue_get_buf(vq, &unused));
++	if (nents) {
++		unsigned int unused;
+ 
+-	return 0;
++		virtqueue_kick(vq);
++
++		/* When host has read buffer, this completes via balloon_ack. */
++		i = 0;
++		wait_event(vb->acked, ({
++			for (;;) {
++				virtqueue_disable_cb(vq);
++				while (virtqueue_get_buf(vq, &unused))
++					i++;
++
++				/* Stop waiting if device used all that we added. */
++				if (i >= nents)
++					break;
++
++				if (virtqueue_enable_cb_delayed_max(vq))
++					break;
++			}
++			i >= nents;
++		}));
 +	}
 +
-+	if (vq->packed.event_flags_shadow == VRING_PACKED_EVENT_FLAG_DISABLE) {
-+		vq->packed.event_flags_shadow = vq->event ?
-+				VRING_PACKED_EVENT_FLAG_DESC :
-+				VRING_PACKED_EVENT_FLAG_ENABLE;
-+		vq->packed.vring.driver->flags =
-+				cpu_to_le16(vq->packed.event_flags_shadow);
-+	}
-+
-+	/*
-+	 * We need to update event suppression structure first
-+	 * before re-checking for more used buffers.
-+	 */
-+	virtio_mb(vq->weak_barriers);
-+
-+	last_used_idx = READ_ONCE(vq->last_used_idx);
-+	wrap_counter = packed_used_wrap_counter(last_used_idx);
-+	used_idx = packed_last_used(last_used_idx);
-+	if (is_used_desc_packed(vq, used_idx, wrap_counter)) {
-+		END_USE(vq);
-+		return false;
-+	}
-+
-+	END_USE(vq);
-+	return true;
-+}
-+
- static void *virtqueue_detach_unused_buf_packed(struct vring_virtqueue *vq)
- {
- 	unsigned int i;
-@@ -2717,6 +2817,7 @@ static const struct virtqueue_ops split_ops = {
- 	.kick_prepare = virtqueue_kick_prepare_split,
- 	.disable_cb = virtqueue_disable_cb_split,
- 	.enable_cb_delayed = virtqueue_enable_cb_delayed_split,
-+	.enable_cb_delayed_max = virtqueue_enable_cb_delayed_max_split,
- 	.enable_cb_prepare = virtqueue_enable_cb_prepare_split,
- 	.poll = virtqueue_poll_split,
- 	.detach_unused_buf = virtqueue_detach_unused_buf_split,
-@@ -2731,6 +2832,7 @@ static const struct virtqueue_ops packed_ops = {
- 	.kick_prepare = virtqueue_kick_prepare_packed,
- 	.disable_cb = virtqueue_disable_cb_packed,
- 	.enable_cb_delayed = virtqueue_enable_cb_delayed_packed,
-+	.enable_cb_delayed_max = virtqueue_enable_cb_delayed_max_packed,
- 	.enable_cb_prepare = virtqueue_enable_cb_prepare_packed,
- 	.poll = virtqueue_poll_packed,
- 	.detach_unused_buf = virtqueue_detach_unused_buf_packed,
-@@ -2745,6 +2847,7 @@ static const struct virtqueue_ops split_in_order_ops = {
- 	.kick_prepare = virtqueue_kick_prepare_split,
- 	.disable_cb = virtqueue_disable_cb_split,
- 	.enable_cb_delayed = virtqueue_enable_cb_delayed_split,
-+	.enable_cb_delayed_max = virtqueue_enable_cb_delayed_max_split,
- 	.enable_cb_prepare = virtqueue_enable_cb_prepare_split,
- 	.poll = virtqueue_poll_split,
- 	.detach_unused_buf = virtqueue_detach_unused_buf_split,
-@@ -2759,6 +2862,7 @@ static const struct virtqueue_ops packed_in_order_ops = {
- 	.kick_prepare = virtqueue_kick_prepare_packed,
- 	.disable_cb = virtqueue_disable_cb_packed,
- 	.enable_cb_delayed = virtqueue_enable_cb_delayed_packed,
-+	.enable_cb_delayed_max = virtqueue_enable_cb_delayed_max_packed,
- 	.enable_cb_prepare = virtqueue_enable_cb_prepare_packed,
- 	.poll = virtqueue_poll_packed,
- 	.detach_unused_buf = virtqueue_detach_unused_buf_packed,
-@@ -3282,6 +3386,29 @@ bool virtqueue_enable_cb_delayed(struct virtqueue *_vq)
++	return err;
  }
- EXPORT_SYMBOL_GPL(virtqueue_enable_cb_delayed);
  
-+/**
-+ * virtqueue_enable_cb_delayed_max - callback for all queued buffers
-+ * @_vq: the struct virtqueue we're talking about.
-+ *
-+ * Like virtqueue_enable_cb_delayed, but with VIRTIO_RING_F_EVENT_IDX
-+ * the used event is placed at the last currently queued buffer, so the
-+ * device only notifies us once it has used everything we queued.
-+ *
-+ * Returns "true" if the callback is armed and we can sleep waiting
-+ * for the notification, or "false" if some buffers were already used
-+ * and we should poll instead.
-+ */
-+bool virtqueue_enable_cb_delayed_max(struct virtqueue *_vq)
-+{
-+	struct vring_virtqueue *vq = to_vvq(_vq);
-+
-+	if (vq->event_triggered)
-+		data_race(vq->event_triggered = false);
-+
-+	return VIRTQUEUE_CALL(vq, enable_cb_delayed_max);
-+}
-+EXPORT_SYMBOL_GPL(virtqueue_enable_cb_delayed_max);
-+
- /**
-  * virtqueue_detach_unused_buf - detach first unused buffer
-  * @_vq: the struct virtqueue we're talking about.
-diff --git a/include/linux/virtio.h b/include/linux/virtio.h
-index f923e42cfd011..0e209190c391a 100644
---- a/include/linux/virtio.h
-+++ b/include/linux/virtio.h
-@@ -114,6 +114,8 @@ bool virtqueue_poll(struct virtqueue *vq, unsigned);
+ static void set_page_pfns(struct virtio_balloon *vb,
+@@ -655,8 +683,11 @@ static int init_vqs(struct virtio_balloon *vb)
+ 	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
+ 		vb->free_page_vq = vqs[VIRTIO_BALLOON_VQ_FREE_PAGE];
  
- bool virtqueue_enable_cb_delayed(struct virtqueue *vq);
+-	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_REPORTING))
++	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_REPORTING)) {
+ 		vb->reporting_vq = vqs[VIRTIO_BALLOON_VQ_REPORTING];
++		/* We re-enable callbacks after add, when we want them. */
++		virtqueue_disable_cb(vb->reporting_vq);
++	}
  
-+bool virtqueue_enable_cb_delayed_max(struct virtqueue *vq);
-+
- void *virtqueue_detach_unused_buf(struct virtqueue *vq);
- 
- unsigned int virtqueue_get_vring_size(const struct virtqueue *vq);
+ 	return 0;
+ }
 -- 
 2.53.0
 
