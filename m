@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875230;
-	b=yH8AXWXwNQppIQMtQePZB+wjYIbQfrocy8T36/vaX3BG7CZt9FnuEFCBmRimx4lPiewl
-	 bUeAdwmXj3dxhCH5xepcT1MmAKNIWz6/VzEImoZ3c+6NattCAjk8HX3ppD7JQ00TL31P9
-	 iLxV90/939uCfaI75eS3yXYebMYHvbXIrKWjIFYrIN+caguB40sR0RW8Uk5Fky/0Iv+AJ
-	 eGP8Uy9bsX8SgpTCGRolWAbSIiMvpoRVM3sZQL72NaVXbE7fTONhPdOIiNDasHZt93SOr
-	 Ig8PhW1m7YwRfq/22pG3yrsS4soTWQgxCjMqIPqE/U4Uzh7tM4jduQvz1/ZlmHOMrIw==
+	t=1797875226;
+	b=UYsnBPuzea4RTU7nsw7mznpr7A/GpFKDvQctKtry8hWebafN34Z8UYRNY43vJ92Ff77s
+	 zWAqjvS2HBixwb5EIEfMQX1OabMgqd5y7epXmx7U4WQWUmdeEr+e19eYvULlye/eVU1hi
+	 sdcawvt1klQ1QzQ+rWVzETj1hBKcbxCTSvwvVIgVAgBZVaGuUl2lsRqVUSc4KYjDz9UXg
+	 zMWd6Wg/vpIcAZMMyLqK0PtfOiZP2mpxSi0D/5Itl1vH9ZhERLZhKJxVpgVvJMvoYN4Fa
+	 gFR5VbSBwQxUq/4iZGhFV+9ZMFHliNrc2x77MUj2pDi6YHphSB8GpFN4wsKHAO8l09w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875226;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=W8NTI2mEdVDpiyFRkAKyPtzXl6I4qCh5oOhsZCTIcz4=;
-	b=iFE5ANOsCq7TuLX52gYW6UWiZtgZkvx+2F8j0M7CLIjtHDYlhNSi64au/8orYKz7kuTr
-	 nE0Pnu3qY+F7rcpZ3lS8uNfnL7/xwNHeCY1nKnpy9jBtJncWUl05N5AD8Gwr5+7j21Vtl
-	 kYTTtSiDHWgoRFCkHoZyPUF+0aB5gpaco8I6eRkBjr3R+Ga69bmlPxeJC/ST9OKwiQCcf
-	 N+QReQipJ6S/gudjCKqx3rwS5CSOr2x5gED2hheTzvtuzVKGQMjCmmCrbKjL9W1dFpYOv
-	 /j5nIjA2QBoOVGeVZP7hFTAVMEdtVjm3G7EQ5JLZeIAu1ZeLcaeF9CjYcRr3r+lMqxw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=yi34bLEqZ9VEpWziCZr54ZDQKw5lMN0oZtYXXsVi8Rk=;
+	b=WCUbgyM5mvA2a0Do9ISKyXaXp/V2ZEY/IP2UuIsxeLjT13XHfITdwqM6Gf464lNI/Kvw
+	 xS+xkUIcHsGG24owAS3bb7X6s9Ud2X5SjqJOPhbQlPJxzEPspMcwC/dDnprWo8zmhG1D/
+	 8GAfNNnJeee/8cHhFJsqRJ3qBgvm1Bo36EYuG2z9/kO3oOmbul/eMttY6hMNMUSqlmp1h
+	 FV7/Opy4lFlaLl36JTCV3cUh62LWnaXLF4JXanHq2JMOuC/0hsWKCMxlpl7nSDBten/Up
+	 UqRVBDU4d/a+vyKmjzf8HMOSoEbCAOUqICtVpBKADl+MBPAWIIyTc9IbrM7z+OeNEQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQgHnmS7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSksEdjd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4647060D1479;
-	Mon, 21 Dec 2026 17:47:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AFB619074A;
+	Mon, 21 Dec 2026 17:47:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQgHnmS7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B14061F000E4;
-	Mon, 21 Dec 2026 17:47:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSksEdjd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51DA91F00ACA;
+	Mon, 21 Dec 2026 17:47:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875229;
-	bh=W8NTI2mEdVDpiyFRkAKyPtzXl6I4qCh5oOhsZCTIcz4=;
+	s=k20260515; t=1797875226;
+	bh=yi34bLEqZ9VEpWziCZr54ZDQKw5lMN0oZtYXXsVi8Rk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IQgHnmS78qDFliiFbOZhwK0BPw9+LHAUjA84UwyCZMUS7lvTWWKt1yBTMCj/s5NdI
-	 oJoAe0sNoSrHfEcFpyh/uV7XshbCBVA2ebKQxfL+WusBtiK72+DyhhgkbX7rQ2rDv+
-	 mKJcnk3fmtaFw/HaRK1QpLCNBkoIJSqieJyYaYO6ao/Z5IQ085hTuUcBN+KljT31bs
-	 PE6v9JRvGLSv/Ibgfgw3q0Fb5muTVCMI3PjkTOpAonXomauGI6xk79efMl7VxHFj02
-	 qjN+B0Z75D6SOUIDLmQRMmDOOxO28gzkYsh63gz1ZfAnquG/LYiKJRm+of2MS2NLmb
-	 I1KKueJe5+eNA==
+	b=bSksEdjdc3IulYdejmmQV3uRcgv+exwvSy5oFfUKgFdgaIvapW+MaRNeqKV2/NusQ
+	 6Hu9cAHlwGJxalvgKk8jQPele9g29pngL+OGruEqZpi8NvU7cu3MVZshCuvnXNhl6o
+	 7B+4PQMdQoInk8GbiTr92I6rTskrxNdMGDsN4EAoPfPWg9vFYeGlq3yfvgqDufyof6
+	 RD2md7sDSFO36kynym10Y9wZ2JNjm9a6TrqPSSXFOCWhpQTaDm4szGmlNH+3OD+REX
+	 2BcbTx5YwU6qYb4HqRYaFkkw87t16vE0gR3AHJNrJ7mI5PsX7km4z7AIWflak8hApW
+	 3oBbPgOCBE9YA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Richard Nunley <richard.w.nunley@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: =?UTF-8?q?Mert=20Erdo=C4=9Fan?= <mrterdo75@gmail.com>,
+	=?UTF-8?q?Ege=20Kundak=C3=A7=C4=B1o=C4=9Flu?= <egekun67@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btusb: Add Realtek RTL8821CE device 13d3:3558
-Date: Mon, 21 Dec 2026 12:07:05 -0500
-Message-ID: <20261221171316.1184659-1110-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: hp-wmi: Add Victus 16-e0xxx board 88EE support
+Date: Mon, 21 Dec 2026 12:07:03 -0500
+Message-ID: <20261221171316.1184659-1108-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,216 +66,215 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Richard Nunley <richard.w.nunley@gmail.com>
+From: Mert Erdoğan <mrterdo75@gmail.com>
 
-[ Upstream commit ac043b566ac3e7e27a58a6c9a3411e59466a0658 ]
+[ Upstream commit ae4710d689c86029f6bea51fc444616c266190ce ]
 
-The IMC Networks Bluetooth controller with USB ID 13d3:3558 uses an
-RTL8821CE. Without BTUSB_REALTEK, btusb uses generic initialization and
-does not load the controller firmware. BLE connections then fail before
-pairing with HCI error 0x3e.
+The HP Victus 16-e0xxx (board 88EE) is not in any of the Omen or Victus
+board lists, so it falls back to the generic thermal profile handling
+and the GPU cTGP offset is never enabled.
 
-Add the device ID to the RTL8821CE table. This enables loading
-rtl_bt/rtl8821c_fw.bin and rtl_bt/rtl8821c_config.bin, after which a
-BLE HID keyboard pairs successfully.
+Its firmware handles HPWMI_SET_PERFORMANCE_MODE like the 8A26 one: the
+mode is stored in the EC register at offset 0x95, which is what the
+Victus path reads back, and cTGP is enabled in performance mode. Add
+88EE to victus_thermal_profile_boards and update the comment above the
+list, which only mentioned the Victus 16-d.
 
-Signed-off-by: Richard Nunley <richard.w.nunley@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Tested-by: Ege Kundakçıoğlu <egekun67@gmail.com>
+Assisted-by: claude-opus-5-5
+Signed-off-by: Mert Erdoğan <mrterdo75@gmail.com>
+Link: https://patch.msgid.link/20261015-hp-wmi-victus-8a26-v2-2-3a9e40e00e64@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Recommendation: YES.** This is a new USB device ID added to an
-existing driver, which the stable rules allow. It's two lines, it fixes
-a controller that doesn't work for its users, and it applies cleanly to
-the local 7.3.6 tree.
+I recommend **YES** for 7.3.6. The commit adds the DMI board name "88EE"
+(HP Victus 16-e0xxx) to `victus_thermal_profile_boards` in hp-wmi. It is
+a quirk/ID addition to a code path that already exists in this tree. It
+is not a crash fix.
 
-### Phase 1: Commit message
-- **1.1 Subject.** Record: subsystem `Bluetooth: btusb:`; verb "Add";
-  adds USB ID 13d3:3558 (IMC Networks, Realtek RTL8821CE) to the
-  RTL8821CE table.
-- **1.2 Tags.** Record: SoB from Richard Nunley (author) and Luiz
-  Augusto von Dentz (Bluetooth maintainer, who committed it). There are
-  no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Link: tags.
-- **1.3 Body.** Record:
-  - Without `BTUSB_REALTEK`, btusb uses generic initialization and never
-    loads the RTL8821C firmware or config.
-  - BLE connections then fail before pairing with HCI error 0x3e.
-  - The author says a BLE HID keyboard pairs once the ID is added, so
-    this was tested on real hardware.
-- **1.4 Hidden fix?** Record: no hidden fix. It is openly a device ID
-  addition that enables already-supported hardware.
+It does not apply cleanly here. Its context includes the "8A26" line
+from its sibling patch 42ae226dee4e5, which this tree lacks. Either pick
+that sibling first (also a one-line board addition, and then both apply
+cleanly) or apply this one with reduced context (`git apply -C1`
+succeeds).
 
-### Phase 2: Diff
-- **2.1 Changes.** Record: `drivers/bluetooth/btusb.c` (`btusb_main.c`
-  in this tree), +2/−0, one entry in the `quirks_table[]` array. One
-  file, surgical.
-- **2.2 Code flow.** Record:
-  - **Before:** 13d3:3558 matches only btusb's generic class entry
-    (wireless class 0xe0/0x01/0x01), so `hdev->setup` is not set to the
-    Realtek setup routine and no firmware is downloaded.
-  - **After:** `driver_info = BTUSB_REALTEK | BTUSB_WIDEBAND_SPEECH`.
-    Probe then sets `hdev->setup = btusb_setup_realtek` and `recv_event
-    = btusb_recv_event_realtek` (local tree, `btusb_main.c:4274` and
-    `:4453`), and btrtl loads `rtl_bt/rtl8821c_fw.bin`.
-- **2.3 Bug category.** Record: (h) hardware enablement through a device
-  ID table entry.
-- **2.4 Quality.** Record: obviously correct. It copies the sibling
-  entries 13d3:3529 and 13d3:3533 exactly. It only affects devices with
-  this VID:PID, so the regression risk is effectively zero.
+## Phase 1: Commit message
 
-### Phase 3: Git history
-- **3.1 Blame.** Record:
-  - The RTL8821CE table section exists here with 13d3:3529
-    (`1eec3b95b5ce7`, around v6.3) and 13d3:3533 (`525459da4bd62`,
-    around v6.19).
-  - RTL8821C support is in `btrtl.c` (`CHIP_ID_8821C`,
-    `rtl_bt/rtl8821c_fw`).
-- **3.2 Fixes: tag.** Record: none; not applicable to a device ID
-  addition.
-- **3.3 File history.** Record:
-  - In this tree, `btusb.c` was renamed to `btusb_main.c` by
-    `10ed5a995f9f8`, the stable backport of upstream `be58267a34ae`,
-    taken as a Stable-dep of `df5e35f1663a`.
-  - Upstream, this patch was made against the pre-rename `btusb.c`.
-    `origin/master` now also has `btusb_main.c`.
-  - The patch is standalone, not part of a series.
-- **3.4 Author.** Record: first-time contributor. The patch was applied
-  by Luiz von Dentz, the Bluetooth maintainer.
-- **3.5 Dependencies.** Record: none beyond the existing `BTUSB_REALTEK`
-  and btrtl 8821C support, which are both here.
+- **1.1** Subsystem `platform/x86: hp-wmi`. Verb "Add". It routes board
+  88EE to the Victus thermal-profile path so performance mode enables
+  the GPU's configurable power-limit offset (cTGP).
+- **1.2** Tags:
+  - Tested-by: Ege Kundakçıoğlu (the 88EE owner).
+  - Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
+  - Link: patch.msgid.link/20261015-hp-wmi-victus-8a26-v2-2-….
+  - No Fixes:, no Reported-by:, no Cc: stable.
+- **1.3** Without the patch, 88EE falls back to the generic thermal
+  profile. The Victus performance-mode WMI call
+  (`HPWMI_SET_PERFORMANCE_MODE`) is never sent, so cTGP stays off. The
+  firmware stores the mode in EC register 0x95, which is the register
+  the Victus path reads back.
+- **1.4** This is hardware enablement in the form of a board quirk. The
+  user-visible effect is that performance mode loses GPU power.
 
-### Phase 4: Mailing list
-- **4.1 Thread.** Record: `b4 dig` matched by patch-id to <https://patch
-  .msgid.link/20260809-master-v1-1-c62bc61debdd@gmail.com>. There was
-  only a v1. The thread has the patch, the BlueZ CI bot report and the
-  patchwork "applied to bluetooth-next" notice.
-- **4.2 Reviewers.** Record: no reviewer comments, NAKs or stable
-  nominations. The CI bot passed CheckPatch, BuildKernel, BuildKernel32,
-  CheckAllWarning and CheckSparse. Only GitLint failed, which is commit-
-  message style.
-- **4.3 Bug report.** Record: no separate report. The author is the
-  affected user.
-- **4.4 Series.** Record: none; single patch.
-- **4.5 Stable list.** Record: a `lei` search of lore for "13d3:3558"
-  found nothing.
+## Phase 2: Diff
 
-### Phase 5: Code semantics
-- **5.1 Functions.** Record: no function changed, only a table entry.
-- **5.2–5.4 Callers and reachability.** Record: `quirks_table` is used
-  by `btusb_probe()` (USB device enumeration). Plugging in or booting
-  with this module activates the Realtek setup path.
-- **5.5 Similar patterns.** Record: dozens of identical Realtek VID:PID
-  entries in the same table, including both siblings in this exact
-  section.
+- **2.1** One file, +2/−1: one comment line and one array entry. Scope
+  is one array.
+- **2.2** `is_victus_thermal_profile()` now matches 88EE. Two things
+  change for that board:
+  - `thermal_profile_setup()` registers `platform_profile_victus_ops`.
+  - `hp_wmi_init()` registers the power-source event handler, which re-
+    applies the profile when AC is plugged back in.
+- **2.3** Category: hardware quirk / board-ID table entry.
+- **2.4** The change is obviously correct and only affects machines
+  whose DMI board name is 88EE. One residual risk: if EC 0x95 held an
+  unknown value, `platform_profile_victus_get_ec()` would return
+  -EOPNOTSUPP and no platform profile would be registered. The cover
+  letter says 0x95 was checked on 88EE and follows the selected profile.
 
-### Phase 6: Local tree
-- **6.1 Code present?** Record: the tree is v7.3.6. The RTL8821CE
-  section is at `btusb_main.c:525-529`, and 0x3558 is not present yet.
-- **6.2 Apply.** Record:
-  - Rewriting the path from `btusb.c` to `btusb_main.c` makes `git apply
-    --check` pass cleanly.
-  - Cherry-pick rename detection should handle this as well.
-- **6.3 Already fixed?** Record: no. 0x3558 does not appear anywhere in
-  the file.
+## Phase 3: Git history
 
-### Phase 7: Subsystem
-- **7.1 Subsystem.** Record: Bluetooth USB driver, IMPORTANT. Realtek
-  combo cards are common in laptops.
-- **7.2 Activity.** Record: very active. ID additions like this go to
-  stable routinely.
+- **3.1** The list in 7.3.6 is {"88F8", "8A25"}. The Victus path is
+  long-standing and present in this tree.
+- **3.2** No Fixes: tag to follow.
+- **3.3** This is patch 2/2. Patch 1/2 is 42ae226dee4e5 (adds 8A26) and
+  is not in this tree. Functionally the patches are independent; the
+  only link is diff context. Later upstream hp-wmi commits
+  (e931e54edb0fa, 4dd10fbbeb9c3) are unrelated, and no follow-up fix
+  mentions 88EE.
+- **3.4** The author is an occasional contributor; the maintainer
+  reviewed and applied the patch.
+- **3.5** No code dependency, only the context line.
 
-### Phase 8: Impact and risk
-- **8.1 Who is affected.** Record: owners of the IMC Networks 13d3:3558
-  module, typically AzureWave/IMC RTL8821CE combo cards in laptops.
-- **8.2 Trigger.** Record: every boot or probe on that hardware.
-- **8.3 Failure mode.** Record: firmware is never loaded, and BLE
-  connect and pairing fails with HCI 0x3e. Severity is MEDIUM: Bluetooth
-  is unusable on that device, but nothing crashes.
-- **8.4 Benefit vs. risk.** Record: high benefit for the affected
-  hardware and near-zero risk, since the entry only matches this
-  VID:PID.
+## Phase 4: Mailing list
 
-### Phase 9: Synthesis
-- **For:**
-  - It falls under the device ID exception.
-  - It's 2 lines and identical to its neighbors.
-  - The author tested it on real hardware.
-  - The maintainer applied it.
-  - Driver support and firmware handling are already in this tree.
-  - It applies cleanly.
-- **Against:** nothing, apart from the trivial path change caused by the
-  rename.
-- **Unresolved:** none that affect the decision.
-- **Stable rules checklist:**
-  1. Correct and tested: PASS. The author tested on hardware and CI
-     built it.
-  2. Real bug: PASS. The controller is unusable for BLE without the
-     entry.
-  3. Important: PASS under the device ID and hardware enablement
+- **4.1** `b4 dig -a` finds v1 standalone (2026-10-10), then v2 2/2
+  (2026-10-15). The applied version is v2.
+- The cover letter gives nvidia-smi numbers for 88EE (RTX 3060):
+  performance mode goes from 80 W unpatched to 95 W patched. It also
+  confirms EC 0x95 follows the profile. Before the patch, users relied
+  on an acpi_call workaround.
+- There were no objections. Ilpo's b4-ty reply says it went to review-
+  ilpo-next, and it is in platform-drivers-x86-v7.4-1.
+- **4.2** Hans de Goede, Ilpo, platform-driver-x86 and LKML were all on
+  the patch.
+- **4.3** No bug report; the tester owns the hardware.
+- **4.4** The series is the 8A26 and 88EE board additions.
+- **4.5** No stable discussion of this patch. A related 88EE mute-LED
+  realtek quirk went to the 6.12 and 6.18 stable queues (2026-09-17), so
+  this machine has stable users.
+
+## Phase 5: Code semantics
+
+- **5.1** No functions change; the data table is consumed by
+  `is_victus_thermal_profile()`.
+- **5.2** Its callers are `thermal_profile_setup()`, the platform-
+  profile helpers, and `hp_wmi_init()`/`hp_wmi_exit()` (power-source
+  handler register/unregister).
+- **5.3** The resulting calls are the EC read of 0x95 and the WMI query
+  0x1A.
+- **5.4** It is reached at module load on that board and through the
+  sysfs platform_profile interface.
+- **5.5** Precedent: the 8A17 OMEN board addition was backported to this
+  tree as b49027f170171 (upstream d35a1ea827a2).
+
+## Phase 6: This tree
+
+- **6.1** 7.3.6 has the Victus path and the list, and 88EE appears
+  nowhere in hp-wmi.c.
+- **6.2** `git apply --check` fails on the missing "8A26" context line;
+  `-C1` applies.
+- **6.3** No earlier 88EE fix in this tree.
+
+## Phase 7: Subsystem
+
+- **7.1** HP laptop platform driver: peripheral, but used by real
+  laptops.
+- **7.2** The file is active, and board-list additions are routinely
+  backported to 7.3.y.
+
+## Phase 8: Impact and risk
+
+- **8.1** Only HP Victus 16-e0xxx owners are affected.
+- **8.2** It triggers on every boot and every profile selection on that
+  machine.
+- **8.3** Without it, performance mode leaves 15 W of GPU power
+  unavailable and the profile is not re-applied after an AC replug. No
+  crash. Severity is medium, as a hardware-enablement problem.
+- **8.4** Benefit is moderate for affected users. Risk is very low: one
+  DMI string, a path already used by 88F8 and 8A25, and testing on the
+  real hardware.
+
+## Phase 9: Synthesis
+
+- **For:** a board-quirk addition to an existing driver, tested on the
+  hardware, reviewed by the maintainer, two lines, with same-file
+  precedent in this tree.
+- **Against:** it fixes a performance limit rather than a crash, and it
+  needs a context adjustment or the 8A26 sibling.
+- **Stable rules:**
+  1. Obviously correct and tested: PASS.
+  2. Fixes a real bug: PASS (missing hardware support).
+  3. Important issue: FAIL on severity, but covered by the quirk
      exception.
-  4. Small: PASS, +2 lines.
-  5. No new features or APIs: PASS. It's an ID in an existing driver.
-  6. Applies to the local tree: PASS, cleanly against `btusb_main.c`.
-- **Exception category:** new device ID for an existing driver.
+  4. Small and contained: PASS.
+  5. No new features or APIs: PASS (table entry only).
+  6. Applies to this tree: PASS with fuzz or with the sibling patch.
+- **Exception category:** hardware quirk / board-ID addition.
 
-### Verification
-- [Phase 1] Read upstream commit `ac043b566ac3e` on `origin/master`:
-  author Richard Nunley, committer SoB Luiz von Dentz, no other tags.
-- [Phase 2] Diff is +2 lines in `quirks_table`, the same flags as
-  13d3:3529/3533. Confirmed the `BTUSB_REALTEK` probe path sets
-  `btusb_setup_realtek` and `btusb_recv_event_realtek`
-  (`btusb_main.c:4274`, `:4453`).
-- [Phase 2] The only 0x13d3 wildcard entry is
-  `USB_VENDOR_AND_INTERFACE_INFO(0x13d3, 0xff, ...)` for Broadcom
-  (`btusb_main.c:169-170`). It doesn't match a class-0xe0 Realtek
-  device, so without this entry the device gets the generic path.
-- [Phase 3] `git describe --contains`: 13d3:3529 entry `1eec3b95b5ce7`
-  is from the 6.3 cycle, and 13d3:3533 entry `525459da4bd62` is from
-  6.19.
-- [Phase 3] `10ed5a995f9f8` (backport of `be58267a34ae`) renamed
-  `btusb.c` to `btusb_main.c` in this tree.
-- [Phase 3] `btrtl.c` has `CHIP_ID_8821C`, `rtl_bt/rtl8821c_fw` and
-  `MODULE_FIRMWARE("rtl_bt/rtl8821c_fw.bin")`.
-- [Phase 4] `b4 dig -a`: single v1 at
-  patch.msgid.link/20260809-master-v1-1-c62bc61debdd@gmail.com.
-- [Phase 4] Thread mbox: BlueZ CI build checks pass (GitLint failed,
-  which is style only); patchwork-bot says "applied to
-  bluetooth/bluetooth-next.git"; no NAKs or reviewer comments.
-- [Phase 4] `lei` lore search for 13d3:3558: no other discussions found.
-- [Phase 6] `git describe HEAD` = v7.3.6. The RTL8821CE table is present
-  at `btusb_main.c:525`, and 0x3558 is absent.
-- [Phase 6] Path-rewritten `git apply --check` against `btusb_main.c`:
-  applies cleanly.
-- UNVERIFIED: the HCI 0x3e failure and successful keyboard pairing come
-  from the author's commit message. I couldn't test them, and they don't
-  affect the decision because ID additions qualify on their own.
+## Verification
+
+- [Phase 1] Read the full message of ae4710d689c86 and of its sibling
+  42ae226dee4e5.
+- [Phase 2] Read `is_victus_thermal_profile()`,
+  `platform_profile_victus_get_ec/set_ec()`, `thermal_profile_setup()`
+  and the `hp_wmi_init()`/`hp_wmi_exit()` power-source handler code in
+  this tree.
+- [Phase 3] `git merge-base --is-ancestor 42ae226dee4e5 HEAD`: not in
+  this tree. `git log ae4710d689c86..origin/master` and a grep for 88EE:
+  no follow-up fixes.
+- [Phase 3] b49027f170171 in this tree carries "[ Upstream commit
+  d35a1ea827a2… ]", the 8A17 precedent.
+- [Phase 4] `b4 dig -a`, `-w` and `-m`: found v1 and v2, read the cover
+  letter's test data and Ilpo's applied reply. No NAKs.
+- [Phase 4] `lei q` for 88EE: only this series and the realtek 88EE
+  quirk in the 6.12/6.18 stable queues.
+- [Phase 6] `git describe HEAD`: v7.3.6. `grep 88EE hp-wmi.c`: absent.
+  `git apply --check` fails, `-C1` succeeds.
+- Not verified: the cTGP and wattage behaviour on 88EE, which comes only
+  from the author's and tester's report. Nothing was built or run on the
+  hardware here.
 
 **YES**
 
- drivers/bluetooth/btusb_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/platform/x86/hp/hp-wmi.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 2cc28d4af2dbc..dc12898cf4fd3 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -527,6 +527,8 @@ static const struct usb_device_id quirks_table[] = {
- 						     BTUSB_WIDEBAND_SPEECH },
- 	{ USB_DEVICE(0x13d3, 0x3533), .driver_info = BTUSB_REALTEK |
- 						     BTUSB_WIDEBAND_SPEECH },
-+	{ USB_DEVICE(0x13d3, 0x3558), .driver_info = BTUSB_REALTEK |
-+						     BTUSB_WIDEBAND_SPEECH },
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 2ad694a0a8e1b..c2c093bc33f74 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -232,8 +232,9 @@ static const char * const omen_timed_thermal_profile_boards[] = {
+ 	"8BAD",
+ };
  
- 	/* Realtek 8822CE Bluetooth devices */
- 	{ USB_DEVICE(0x0bda, 0xb00c), .driver_info = BTUSB_REALTEK |
+-/* DMI Board names of Victus 16-d laptops */
++/* DMI Board names of Victus 16-d and 16-e laptops */
+ static const char * const victus_thermal_profile_boards[] = {
++	"88EE",
+ 	"88F8",
+ 	"8A25",
+ 	"8A26",
 -- 
 2.53.0
 
