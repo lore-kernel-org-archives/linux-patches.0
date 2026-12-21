@@ -1,50 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869613;
-	b=r4VxU0pF/QU9hv/ZsgnwAl1piTd6KUoDuvLxdQlf4E9yr/lCGGoz4QgENqpXNPj8cJL5
-	 GKOdnntdOJTQN925gBySv5GMNTLLTcXrHoDAELFft8EE7vMvr74FE4gHUYMtSYDeygvXT
-	 LncZ/sb2QvScH/inWwJJsypyuqsbThGL6SQXM3qcUxIurg7vUUliykoT4rE5L8T+YeAeB
-	 XM8XKZCHTTPn+ASNMwcjv2wNufKEN4DrL7zc/I44Y6ZdqCme0QtS4HNbtTyapQGSJHghy
-	 DppsO/ZeIOfOMm0jm4fWMBxQ6vmPtuVR46Q6bIGrYZp4sO4jl94i8P74dsZ1FiHTmkA==
+	t=1797869615;
+	b=tuc4LXNv6ZJ9i7ZJPxh/wsgVmtq7L5E1+kHU4vnCKcajMlPOp3x4sfTYtCCPeGbm6XPy
+	 1IKBUg+G86FKpC+Gk4CFFM2h2tCiuTcxZhMEqgjldRAn96zrumVTvXxjN06+vrl/4ISDP
+	 j8lPDip7j3r3svkeE0+w1vx3WDw3P+7akOEjhYG0U46FB0TYjbwB5/je8KNelf2JWrpdM
+	 WBFKumPV04HwHyceg8L9QEK0svxbW1Ro6W8eJi8Aw4wAQfibKzaXK4pRafZl/BZ7SYHGW
+	 tLM+4jW23eo4BvVLrVCKfZ/Ao3XgsdL5hhNtnbV6p4X3dthjUBKFCt/2O6lZwuFtE2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869615;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7iwExnuoQ1+un+UOblSKshmTHa4al/iQn9kmS5wOHmY=;
-	b=CF+GT9EH/e4qLcrI3J5yoCD97Bd2DFcXdt3EIQVTuTMZIfO5DfpdKEEuIUTovDAIZURR
-	 Bkimojb9oM+UdlzuJ9VUXFFaol5SxwyR+KWc9khz1/MyAr+h+3/oU6ubf2ltql+wRpghU
-	 0ZXrfvBal4wvy8pdmUKU6v8nIyzEQcLe0OhzKvUzU/x8BNbe1ShB4y0KqbCEB+MFs+f9/
-	 gbbRNwK8bS7/6ldkK5SVLqDbovZh/70xicBz7UPUWtsFCxLw/PN+9+rOH9cSk6gflF9tg
-	 9nisi8NjBZBoyp6/CVosWPgg6SVptHzQVczJGbepb/hZymi/LUFv7J9O/wN2Sf24puQ==
+	bh=SDO9KZcqYNXCUcFxLIs2ltfaHbkwPlfeKIGtphOa/l4=;
+	b=x1LJIJNjbWRVYaWc53z/mVCFLV3NktULUSVmeEkAtROpqOVj4XLM1LgwhOFacf1QnLiC
+	 uBYdYOFdzB1ur4wup24VzyznyQuLDu6vMdBCEARaE/91rfqjjX5TqvTSa6WSOheCpVyZw
+	 5yRFJuBd7hKe8RDvrcNOzVm8rGw2V3eu/46A2V+1j0H7k0abBP5BZyrx9Cs2JKR6KJii/
+	 1H/EX8U+FKiFEg+7ecmXBeZXHixvHx5HC6KQm+PHhq6dSBKVg63LtD2MIgfBHqkymP9sV
+	 SZ52nfj9AXzjtg6hB/a9eRzCioRsNpMzS9B8Wb255MXTZHLpCgIMqE+9eq4z4zU/HVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lgQc8Elm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mafe9A3+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E9A606A31A;
-	Mon, 21 Dec 2026 16:13:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADFE5606A31A;
+	Mon, 21 Dec 2026 16:13:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lgQc8Elm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96B5C1F000D9;
-	Mon, 21 Dec 2026 16:13:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mafe9A3+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208361F000D9;
+	Mon, 21 Dec 2026 16:13:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869613;
-	bh=7iwExnuoQ1+un+UOblSKshmTHa4al/iQn9kmS5wOHmY=;
+	s=korg; t=1797869615;
+	bh=SDO9KZcqYNXCUcFxLIs2ltfaHbkwPlfeKIGtphOa/l4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lgQc8ElmJpjZFZ3kQWWuU4g8pTdkhZ6gQ/ZDmtIe4SG466HgVwbVBHj/QmZZgdW05
-	 +5hk1xj75o89M1LL5fSB+xtsEUWmRllC437qE1XLefXc/rGZlEXAf9IwmnHYxW7aoL
-	 pQxFnIZ2HAZJ1Ekzgmbw1vJRc/Wdo4LyjawJZg7U=
+	b=Mafe9A3+8yCGiEs57N5WA8COAJSdVq4g5jVk8eJg0NOITdDm+SqvVsySmJsatjm7X
+	 p6bN2HkqIgzk8uEVKfxiJaQsYiTNedh2seyV21NkvVzbW+eJDJ7pkDR93lJzKPudwK
+	 nC2N7ke4YRMK12rNBBXnW1XEmXBtKGNYKtfTtyQ0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	David Howells <dhowells@redhat.com>,
+	Steve French <sfrench@samba.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Enzo Matsumiya <ematsumiya@suse.de>,
+	linux-cifs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Steve French <stfrench@microsoft.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 079/336] Revert "perf test: Skip failing perf test aslr test case"
-Date: Mon, 21 Dec 2026 16:50:20 +0100
-Message-ID: <20261221155105.167288024@linuxfoundation.org>
+Subject: [PATCH 6.18 106/336] cifs: Scripted clean up fs/smb/client/dfs_cache.h
+Date: Mon, 21 Dec 2026 16:50:47 +0100
+Message-ID: <20261221155105.797235268@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -66,34 +74,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-This reverts commit 0338b8a3abd165e0c95add4ba347957370753a06.
+From: David Howells <dhowells@redhat.com>
 
+[ Upstream commit fcc9f8cc812db02ab9c9fd41143c66d659dfc40c ]
+
+Remove externs, correct argument names and reformat declarations.
+
+Signed-off-by: David Howells <dhowells@redhat.com>
+cc: Steve French <sfrench@samba.org>
+cc: Paulo Alcantara <pc@manguebit.org>
+cc: Enzo Matsumiya <ematsumiya@suse.de>
+cc: linux-cifs@vger.kernel.org
+cc: linux-fsdevel@vger.kernel.org
+cc: linux-kernel@vger.kernel.org
+Acked-by: Enzo Matsumiya <ematsumiya@suse.de>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+Stable-dep-of: eaf10afc0cb3 ("smb: client: convert DFS prefix from cache charset on reconnect")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/tests/shell/inject_aslr.sh | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ fs/smb/client/dfs_cache.h | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/tools/perf/tests/shell/inject_aslr.sh b/tools/perf/tests/shell/inject_aslr.sh
-index 6ee4c8b5c8503..68911777f1059 100755
---- a/tools/perf/tests/shell/inject_aslr.sh
-+++ b/tools/perf/tests/shell/inject_aslr.sh
-@@ -134,14 +134,8 @@ test_callchain_aslr() {
-     echo "Callchain ASLR test [Failed - no noploop samples in original file]"
-     err=1
-   elif [ -z "$new_addr" ]; then
--    if perf evlist -v -i "${data}" | grep -q 'sample_type:.*STACK_USER'; then
--      echo "Dropping stack user sample as possible ASLR leak"
--      echo "Call-graph dwarf not supported with 'perf inject --aslr'"
--      echo "Callchain ASLR test [Skip]"
--    else
--      echo "Callchain ASLR test [Failed - could not find remapped address]"
--      err=1
--    fi
-+    echo "Callchain ASLR test [Failed - could not find remapped address]"
-+    err=1
-   elif [ "$orig_addr" = "$new_addr" ]; then
-     echo "Callchain ASLR test [Failed - addresses are not remapped]"
-     err=1
+diff --git a/fs/smb/client/dfs_cache.h b/fs/smb/client/dfs_cache.h
+index 18a08a2ca93ba..c99dc3546c700 100644
+--- a/fs/smb/client/dfs_cache.h
++++ b/fs/smb/client/dfs_cache.h
+@@ -37,17 +37,22 @@ int dfs_cache_init(void);
+ void dfs_cache_destroy(void);
+ extern const struct proc_ops dfscache_proc_ops;
+ 
+-int dfs_cache_find(const unsigned int xid, struct cifs_ses *ses, const struct nls_table *cp,
+-		   int remap, const char *path, struct dfs_info3_param *ref,
++int dfs_cache_find(const unsigned int xid, struct cifs_ses *ses,
++		   const struct nls_table *cp, int remap, const char *path,
++		   struct dfs_info3_param *ref,
+ 		   struct dfs_cache_tgt_list *tgt_list);
+ int dfs_cache_noreq_find(const char *path, struct dfs_info3_param *ref,
+ 			 struct dfs_cache_tgt_list *tgt_list);
+-void dfs_cache_noreq_update_tgthint(const char *path, const struct dfs_cache_tgt_iterator *it);
+-int dfs_cache_get_tgt_referral(const char *path, const struct dfs_cache_tgt_iterator *it,
++void dfs_cache_noreq_update_tgthint(const char *path,
++				    const struct dfs_cache_tgt_iterator *it);
++int dfs_cache_get_tgt_referral(const char *path,
++			       const struct dfs_cache_tgt_iterator *it,
+ 			       struct dfs_info3_param *ref);
+-int dfs_cache_get_tgt_share(char *path, const struct dfs_cache_tgt_iterator *it, char **share,
+-			    char **prefix);
+-char *dfs_cache_canonical_path(const char *path, const struct nls_table *cp, int remap);
++int dfs_cache_get_tgt_share(char *path,
++			    const struct dfs_cache_tgt_iterator *it,
++			    char **share, char **prefix);
++char *dfs_cache_canonical_path(const char *path, const struct nls_table *cp,
++			       int remap);
+ int dfs_cache_remount_fs(struct cifs_sb_info *cifs_sb);
+ void dfs_cache_refresh(struct work_struct *work);
+ 
 -- 
 2.53.0
 
