@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875160;
-	b=hVK6AvqoDN40Gu9O7eonSoYJ/Ox9HOGvr7y+OK+uWZBTkV/G2RcSgGOWwIb7v9SAU9hm
-	 fIt3gSTVz23rvYsizEcj1vtMhmWtbWdqd3/J9gWp2PzK0KbQR3E2jCak4dHC16At4P13l
-	 YnYG85VreUHNfKOx1UGwO0CQseuEEwc+QdZnkWkruKB6T4XJ0g6ymHbwiJqhtM33d/nrm
-	 kMWUGPqyWSGxfcG9sITwpJzWMSO7y67aKtmfffggV1vgp8OBGaNz4RLQ+6xWSQcTpMyPR
-	 HqUtg+rwvkFiL5J7dGXzcQjVUdoacGcyC20gGWA1TBccFOE7MnkcKPNN82JYMCfb+BQ==
+	t=1797875162;
+	b=jsw8TP3Tnpophj3TZGLTfxfhxy2QQC/kN1AZ84zB7TcWdR9HdQaT7KzkOaKzBXnbV+pj
+	 ZlQZn+CM5skn5wQVx9fTeBc8CDm1PKuZzAMwvWhhv4hyCHWuuYXQGJgjAW2L6JufFlSbs
+	 4lVf/LURXO7BUEzreplttdx5TBt5vc0j2MuS0KljsOOsWfj/sI0OMMXdA0Jz2cv20eXed
+	 fO/UEyCfzTSczJBwWRjczZbiIGMKy9NuVOodukYnkjmy1q9VyM7Pdz+IMRfD8wGm95OGO
+	 AnhAql88YIxiQtjvgTB4FoWOdJ3JDnkXHYXrCkFJcIvpmxV64SG2QUR/IfJSaOPbQ/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875162;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lyekqhHjy1LJBZ8B3PmjtyP3Sd5OnpZphHarus3OXvM=;
-	b=kEvKkXXVCSaAoSR0O6FaeuECioaAIpJsqpHk/IQcBFG9RCZq2HoHM277K2p5qP56wCrH
-	 D2CGyLpd/MjGDKJuc6QNOFVgHr6Niv9JUP4ISOt5+a5w9sWBp5Nug4EhUqNxFjUvfuPgs
-	 QYSPIx1GCgwlnalq7ykwboDvehoH+LhsgXrmBz3oF6ZpAHea4HQW575XQJNT9YfYb9RF/
-	 +GUUSDJ1GTlCJDiL2qhDRBTiobRwA5vG6RJmQ6Z+0poeZvDHlTYBHzAVxukBP8RTkUr1y
-	 OSZXKo1sTAMwtK8oiNenpXwrZiSaHeUbSW3H2oKkrDM66KTMZYIq8mj3lER/2s/Lecw==
+	bh=eXcFzR+vGtIroS7I4ZuLaObg7Km9dn9EGuqU4O+CqRo=;
+	b=f9AP9SKaXeyug9rL8hvSsAsDWDgs+coKrfwxku+i0K0BsvrRn5LItLQu7l3EFlfdjMTe
+	 Ge2F5tutcEZipcqsBmUDiaR0qkLDpUWBbbMCkJi+K9gpxcvdHdegRLH6/EC4N005wXOua
+	 4npsRZRqjfh7JU6lKNN5hL0SlanBgM2s6zzA0SBAIR+jdDhwXjdumeMN8cUOwHBCuXbY9
+	 gnMv+7z6mAimK6XxbaM372nlZodI/FGhEbFt8I2CdHNUOIOIvOKgyNdtj/MOgTQbJSWxE
+	 A74F/xxyo7B0IBOzFfnLQWHsRHGyIH61c34tZR/Oa7tCKFFuA8tW/CKG8FCM7+G0+Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etdKGuGe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhHd4tXz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5372B6186080;
-	Mon, 21 Dec 2026 17:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2C8B61860A2;
+	Mon, 21 Dec 2026 17:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etdKGuGe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F33EB1F000E4;
-	Mon, 21 Dec 2026 17:45:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhHd4tXz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1B411F00ACA;
+	Mon, 21 Dec 2026 17:46:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875160;
-	bh=lyekqhHjy1LJBZ8B3PmjtyP3Sd5OnpZphHarus3OXvM=;
+	s=k20260515; t=1797875161;
+	bh=eXcFzR+vGtIroS7I4ZuLaObg7Km9dn9EGuqU4O+CqRo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=etdKGuGedhnNgqeL1nJJDuOkUqnHdKftClYHvao348ZFuwGPD9vxXOYbs3Q5XRCy9
-	 Z7h7jbUrMQmBbZn98lsg/Ue9PIo7RVUqpNf0NSmsRNAbt8VYDnz1hWNYoks9jNTeG2
-	 q44mCLdmsDS/vGISgjuJIxGWJV8/plSrsH3He0+vlVbDCnkR9f4bk4sSjK0g+Yudxe
-	 YWpB+/kyan3Ikv4Wt6d6NRJ5jWAi86HG0N0T7kXcemjnAPBZ8IY72AroRubDAjwprO
-	 cjBlU1BrwMocpouOkqoe3izXSOrvikWO75Mef5DTClvXMy4pslstlskRxRxOL3sMPs
-	 5V8dyYCYS5mTQ==
+	b=MhHd4tXzzlHBxe2HwmbhqfqUTGkzZUiw3OcDeSDh1jpMWrCyZm4r2BXQ9bqMRMVWy
+	 t8BKPvsGn8VosYyzUkY0u+aXzZMo03vJCWxuEy2W/hYxuMpAaATU1PtK+QyrFIls56
+	 D9ffUIxJBZGY7r5Yiz7apqpNtrw0F3a96O6VKDBorCT66MJLF5pzJNpaEagbhElak8
+	 59g6x0YMbgRc19rcAqJ6WyEzEQfZEii5SdMrgJaR2r467mR+uj3AfWg49YkuLSqoGl
+	 kyC1vZIGvsyVrcXvlQUnffcHLiywwNpMMh9VBsp0WfPxvdp5yXEgJLi8RO17xLBK9D
+	 z3OEGJMlKQiqA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ian Lin <ian.lin@jetone.com.tw>,
+Cc: Josef Bacik <josef@toxicpanda.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	bjorn@mork.no,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
 	netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: usb: qmi_wwan: add Compal EXC-T1 support
-Date: Mon, 21 Dec 2026 12:06:29 -0500
-Message-ID: <20261221171316.1184659-1074-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: skbuff: don't BUG() on bad arguments to pskb_expand_head()
+Date: Mon, 21 Dec 2026 12:06:30 -0500
+Message-ID: <20261221171316.1184659-1075-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,288 +72,278 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ian Lin <ian.lin@jetone.com.tw>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 3bfa48d011fbf41b50480a12efa0e26990c43b36 ]
+[ Upstream commit c7d8bc3dd511dac309754543d3063f3950b364c2 ]
 
-The Compal EXC-T1 is a Qualcomm MDM9207-based LTE modem which reports
-"EXC-x1" as its USB product string. It exposes its QMI function on
-interface 5.
+pskb_expand_head() BUG()s if it is handed a negative nhead or a shared
+skb.  Both are bugs in the caller, and both keep getting hit: commit
+2cbb259ec4f8 ("bpf: Reject negative head_room in __bpf_skb_change_head")
+and commit 64e6a754d33d ("llc: do not use skb_get() before
+dev_queue_xmit()") each fixed a crash here that took down the whole box.
 
-Add a fixed-interface match for the QMI function.
+The function already returns an error that every caller has to handle,
+and at this point it hasn't touched the skb.  Return -EINVAL instead of
+crashing.  The warning is DEBUG_NET_WARN_ON_ONCE(), so debug kernels
+still point at the caller, while production kernels, including ones
+running with panic_on_warn, just fail the call.
 
-Tested on a Compal EXC-T1 modem using an Ubuntu kernel build. Interface
-5 bound to qmi_wwan and exposed cdc-wdm2 and wwan1.
-
-Signed-off-by: Ian Lin <ian.lin@jetone.com.tw>
-Link: https://patch.msgid.link/20260904075741.55778-1-ian.lin@jetone.com.tw
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261007-b4-skbuff-bug-on-v2-1-b9a5f732895b@toxicpanda.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3bfa48d011fb` to the checked-out Linux 7.3.6 tree.** I
-tested the local `qmi_wwan` ID table against all six USB interfaces
-reported for the Compal EXC-T1. Before the patch, none matched. After
-applying the upstream patch unchanged, only interface 5 matched. The
-author tested that interface on the modem and observed both `cdc-wdm2`
-and `wwan1`. This meets the local stable rules’ explicit device-ID
-exception. [Hardware test and submission](https://patch.msgid.link/20260
-904075741.55778-1-ian.lin@jetone.com.tw) · [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+# Backport review: c7d8bc3dd511 ("net: skbuff: don't BUG() on bad
+arguments to pskb_expand_head()") for 7.3.6
 
-### Phase 1 — Commit message
+**Summary:** On 7.3.6, `BUG_ON(skb_shared(skb))` in `pskb_expand_head()`
+can still be hit through driver bugs that aren't fixed here yet; the
+clearest is igb/igc. This 8-line change makes that a dropped packet
+instead of a kernel crash. It applies cleanly and needs no other
+commits. Recommendation: YES, even though upstream sent it as a
+hardening series without Cc: stable.
 
-- **1.1 Record:** Subsystem `net: usb: qmi_wwan`. Action `add`. The
-  intent is to bind the existing QMI driver to the EXC-T1’s QMI
-  interface.
-- **1.2 Record:** The commit has exactly three trailers, in order:
-  `Signed-off-by: Ian Lin <ian.lin@jetone.com.tw>`, `Link: https://patch
-  .msgid.link/20260904075741.55778-1-ian.lin@jetone.com.tw`, and
-  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The hardware test
-  is in the body. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Upstream commit](https:/
-  /kernel.googlesource.com/pub/scm/linux/kernel/git/netdev/net-
-  next.git/+/3bfa48d011fbf41b50480a12efa0e26990c43b36)
-- **1.3 Record:** The author identifies an MDM9207-based modem with
-  product string `EXC-x1` and QMI on interface 5. The stated remedy is a
-  fixed-interface match. The Ubuntu test gives the resulting device
-  names, but no kernel version, pre-patch trace, or data-session result.
-  [Original submission](https://patch.msgid.link/20260904075741.55778-1-
-  ian.lin@jetone.com.tw)
-- **1.4 Record:** The subject accurately describes device recognition.
-  The practical problem is that the local static table cannot bind
-  `qmi_wwan` to this modem automatically.
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1** Subsystem `net: skbuff:`. Action: "don't BUG()", which means
+  replacing a crash with an error return. Record: [net/core skbuff]
+  [don't BUG] [return -EINVAL instead of BUG() for negative nhead or a
+  shared skb]
+- **1.2** Tags: Josef Bacik SoB, Jakub Kicinski SoB (the maintainer who
+  applied it), Link to the v2 posting. There is no Reported-by, Tested-
+  by, Reviewed-by, Fixes: or Cc: stable. Record: author plus maintainer
+  SoB only, nothing unusual.
+- **1.3** The commit message says these two `BUG_ON`s "keep getting
+  hit". It names 2cbb259ec4f8 (bpf negative head_room) and 64e6a754d33d
+  (llc `skb_get()`); each crashed the whole box at this spot. The
+  function already has an error return that callers handle, and it
+  hasn't touched the skb at that point. Record: an unrecoverable BUG for
+  a caller error that can be recovered from; the symptom is a full
+  kernel crash.
+- **1.4** Record: it is a hidden fix in the sense of turning a reachable
+  crash into graceful failure. It does not fix any root-cause caller.
 
-- **2.1 Record:** `drivers/net/usb/qmi_wwan.c`, **+1/−0**, one hunk in
-  `products[]`. No function changes.
-- **2.2 Record:** The added row is `QMI_FIXED_INTF(0x04b7, 0x4d22, 5)`.
-  During normal USB probing, it selects the existing `qmi_wwan_info` for
-  that vendor, product, and interface number. The product string plays
-  no part in matching. [QMI macro](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:951) · [USB match
-  fields](/home/sasha/linux-cve/include/linux/usb.h:1077)
-- **2.3 Record:** This is a missing USB device ID. The existing Compal
-  entry has product `8217`. The existing MeiG entry has product `4d22`
-  and interface 5, but vendor `2dee`. Neither matches the EXC-T1. [Local
-  ID table](/home/sasha/linux-cve/drivers/net/usb/qmi_wwan.c:1451)
-- **2.4 Record:** Regression risk is very low. The new row matches only
-  one interface of one VID/PID pair. The existing probe also requires a
-  vendor-specific class for fixed-number matches and rejects two-
-  endpoint interfaces. The reported interface 5 is vendor-specific and
-  has three endpoints. [Probe checks](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:1537) · [Reported USB
-  descriptors](https://lkml.iu.edu/2609.0/09638.html)
+## Phase 2: Diff analysis
 
-### Phase 3 — Git history
+- **2.1** One file, `net/core/skbuff.c`, +8/-2. Only
+  `pskb_expand_head()` changes. Record: single-function surgical change.
+- **2.2** Before: `BUG_ON(nhead < 0)` and `BUG_ON(skb_shared(skb))`
+  crash the kernel. After: each one does `DEBUG_NET_WARN_ON_ONCE(1)` and
+  returns `-EINVAL`, before any allocation or change to the skb. Record:
+  entry checks only; no other path changes.
+- **2.3** Record: removes a reachable crash (DoS) by turning the BUG
+  into the function's existing error return.
+- **2.4** Callers of `pskb_expand_head()` already have to handle
+  `-ENOMEM` returned at this same point, before anything is touched.
+  `-EINVAL` therefore lands on a path that is already exercised under
+  normal GFP_ATOMIC failure. I checked every call site whose line starts
+  with `pskb_expand_head(`:
+  - All are inside `if (... ||` conditions except two.
+  - `netlink_trim()` handles a shared skb before its call.
+  - `skb_try_make_writable()` passes the return value up.
+  - Record: obviously correct. The only regression risk is a caller that
+    mishandles `-ENOMEM` already. The warning is silent without
+    `CONFIG_DEBUG_NET`, which only hides bugs and isn't a hazard.
 
-- **3.1 Record:** Blame attributes the fixed-interface macro to
-  `03304bcb5ec4` in 2012 and the neighboring Compal EXM-G1x row to
-  `08710f033e3e`. Neither introduced a regression in EXC-T1 support.
-  There is no identified first-bad release for this missing ID.
-- **3.2 Record:** No `Fixes` target exists to trace.
-- **3.3 Record:** The local file history includes the EXM-G1x addition
-  and the analogous MeiG SRM825L entry, `1ca645a2f74a`. The candidate is
-  a standalone table addition.
-- **3.4 Record:** Ian Lin also authored the EXM-G1x entry. The checkout
-  lists Bjørn Mork as QMI WWAN maintainer and Jakub Kicinski as a
-  networking-drivers maintainer. [QMI maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:28343) · [Networking
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:18896)
-- **3.5 Record:** The candidate uses an existing macro, driver-info
-  object, and probe path. It requires no prerequisite code change.
+## Phase 3: Git history
 
-### Phase 4 — Mailing lists
+- **3.1** Blame: `BUG_ON(nhead < 0)` comes from 4edd87ad5cad8e (2008).
+  `BUG_ON(skb_shared(skb))` comes from 9f77fad3c2e3b9 (2017). Record:
+  both have existed for a long time and are in this tree.
+- **3.2** No Fixes: tag. Both cited fixes, 2cbb259ec4f8e and
+  64e6a754d33d3, are already ancestors of HEAD. Record: those two
+  triggers are already closed here.
+- **3.3** It is patch 1/8 of "net: skbuff: replace most BUG_ON()s with
+  error returns" (v7.4-rc1). Patches 2-8 touch other functions and this
+  one doesn't depend on them. Record: standalone.
+- **3.4** Josef has many bpf/skbuff fixes in the 7.4 cycle. Jakub (net
+  maintainer) applied the series. Record: experienced contributor,
+  maintainer-applied.
+- **3.5** The only dependency is `DEBUG_NET_WARN_ON_ONCE`, defined in
+  `include/net/net_debug.h` and already used in skbuff.c here. Record:
+  no prerequisites.
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
-  one revision, v1. The retrieved thread contains the patch and a
-  Patchwork bot reply confirming upstream application. It contains no
-  reviewer objection, change request, or stable nomination. [Original
-  thread](https://lore-
-  kernel.gnuweeb.org/lkml/178900500887.1147948.5790523206837140758.git-
-  patchwork-notify%40kernel.org/T/)
-- **4.2 Record:** The patch went to Bjørn Mork and copied Andrew Lunn,
-  David S. Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni, `netdev`,
-  `linux-usb`, and `linux-kernel`. Kicinski signed the commit. The
-  thread contains no independent review or test reply. [Original
-  thread](https://lore-
-  kernel.gnuweeb.org/lkml/178900500887.1147948.5790523206837140758.git-
-  patchwork-notify%40kernel.org/T/)
-- **4.3 Record:** The linked message is the submission and first-hand
-  hardware test. I found one tester. The same author supplied the six-
-  interface `usb-devices` output in the companion serial submission.
-  [Hardware test](https://patch.msgid.link/20260904075741.55778-1-
-  ian.lin@jetone.com.tw) · [USB
-  descriptors](https://lkml.iu.edu/2609.0/09638.html)
-- **4.4 Record:** The serial patch is a separate submission. Local
-  commit `b51faf3f2e307` matches the EXC-T1’s serial protocols `01`
-  through `04` in `option`. The reported QMI interface uses protocol
-  `05`, so the two drivers’ entries do not compete for it. [Local serial
-  table](/home/sasha/linux-cve/drivers/usb/serial/option.c:2439)
-- **4.5 Record:** The stable archive mirror returned seven EXC-T1
-  subject matches, all for the serial driver. I found no stable-specific
-  nomination or objection for the QMI change in those results. [Stable
-  archive search](https://lore-
-  kernel.gnuweeb.org/stable/?q=s%3A%22EXC-T1%22)
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1** b4 dig: v1 was a 9-patch series posted 2026-10-06; v2 was 8
+  patches posted 2026-10-07 and applied 2026-10-16. Between v1 and v2,
+  `WARN_ON_ONCE` became `DEBUG_NET_WARN_ON_ONCE` at Willem's and
+  Fernando's request, so that panic_on_warn machines take the error
+  path. The author also split the real stale-bytes fix out and sent it
+  to net with Cc: stable. This patch went to net-next without a stable
+  tag. Record: no NAKs and no stable nomination; the committed version
+  is the latest.
+- **4.2** Sent to davem, Eric Dumazet, Jakub, Paolo and Horms; netdev
+  and bpf were on Cc. Willem de Bruijn reviewed v1 positively ("Good
+  idea… I was thinking of doing exactly this sweep"). Record: the right
+  maintainers saw it.
+- **4.3** A lore search for later commits that cite this one found
+  three:
+  - **ixgbe:** Eric Dumazet's "ixgbe: reserve TX timestamp after skb
+    preparation" (CVE-2026-99879, Cc: stable) describes `skb_get()`
+    before `skb_cow_head()` reaching this `BUG_ON` with a shared skb. It
+    is already in 7.3.6 as 185c817447feb.
+  - **igb and igc:** Paul Moses' net series (2026-10-26) describes the
+    same pattern. It isn't in mainline (7.4-rc5), linux-next (20261109)
+    or 7.3.6.
+  - Record: there are real-world triggers on common Intel NICs, and some
+    of them are still unfixed.
+- **4.4** Record: the sibling patches 2-8 are independent and I didn't
+  evaluate them here.
+- **4.5** Nothing for 7.3 in ~/stable-queue mentions this patch or
+  Willem's similar `sock_sendmsg_nosec` downgrade. Record: no earlier
+  stable discussion.
 
-- **5.1 Record:** `products[]` is the only modified object.
-  `qmi_wwan_driver` references it as `.id_table` and registers
-  `qmi_wwan_probe` as `.probe`. [Driver registration](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:1611)
-- **5.2 Record:** USB core consults the table in `usb_device_match()`
-  and `usb_probe_interface()`. On a successful static match, the latter
-  invokes the driver’s probe callback. [USB matching](/home/sasha/linux-
-  cve/drivers/usb/core/driver.c:906) · [Probe
-  dispatch](/home/sasha/linux-cve/drivers/usb/core/driver.c:399)
-- **5.3 Record:** `qmi_wwan_probe()` calls `usbnet_probe()`, which
-  invokes `qmi_wwan_bind()`. The bind path registers the QMI control
-  interface through `usb_cdc_wdm_register()`. On success,
-  `usbnet_probe()` registers the net device. [QMI control
-  registration](/home/sasha/linux-cve/drivers/net/usb/qmi_wwan.c:711) ·
-  [Network registration](/home/sasha/linux-
-  cve/drivers/net/usb/usbnet.c:1906)
-- **5.4 Record:** The path runs when USB core configures the device and
-  adds its interfaces. A user encounters the issue by connecting the
-  modem with the driver available. No userspace command or timing race
-  is required for automatic matching. [USB interface
-  registration](/home/sasha/linux-cve/drivers/usb/core/message.c:2275)
-- **5.5 Record:** The MeiG SRM825L uses the same fixed-interface
-  pattern. Testing the complete local table against the reported
-  interface descriptors confirmed that the new row selects interface 5
-  alone. [Comparable entry](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:1459)
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1** Function: `pskb_expand_head()`.
+- **5.2** 98 call sites across the tree, reached through `skb_cow*`,
+  `skb_ensure_writable`, `skb_unclone`, `skb_linearize` and so on.
+  Record: core networking, including xmit and rx hot paths.
+- **5.3** The two checks come before `kmalloc_reserve()`, and nothing
+  has been changed when they return. Record: confirmed.
+- **5.4** A live chain in 7.3.6
+  (`drivers/net/ethernet/intel/igb/igb_main.c`):
+  1. With TX hardware timestamping turned on for the device,
+     `igb_xmit_frame_ring()` takes `adapter->ptp_tx_skb = skb_get(skb)`
+     at line 6571.
+  2. It then calls `igb_tso()` at 6589.
+  3. `igb_tso()` calls `skb_cow_head()`, which calls
+     `pskb_expand_head()` when the header is cloned, for example by a
+     packet tap such as tcpdump.
+  4. `BUG_ON(skb_shared)` fires and the kernel crashes.
+  - With the patch the result is `-EINVAL`, then `out_drop`.
+  - s390 iucv (`afiucv_hs_rcv`, fixed upstream by f38bce9af9e2a) is also
+    unfixed in 7.3.6.
+  - Record: reachable on commonly deployed hardware. It needs PTP TX
+    timestamping and a tap.
+- **5.5** The same pattern was fixed in llc, tipc (syzbot), ixgbe and
+  the loopback selftests (stmmac, mlx5, generic). Record: a recurring
+  class of bug; this change closes the whole class.
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned
-  **`v7.3.6`**, commit `1a0388846138`. The driver and macro exist. The
-  unmodified local table matched none of the six EXC-T1 interfaces.
-- **6.2 Record:** `git apply --check --index --verbose` accepted the
-  upstream patch with a two-line offset. It also applied cleanly to a
-  temporary copy of the local file. No backport edits are needed.
-- **6.3 Record:** Local file history and the complete-table match test
-  show no equivalent QMI entry. The local `option` entries provide the
-  modem’s serial functions only.
+## Phase 6: This tree (v7.3.6)
 
-### Phase 7 — Subsystem context
+- **6.1** Both `BUG_ON`s are present at skbuff.c:2306 and 2308. Record:
+  the crash is present.
+- **6.2** `git apply --check` of the upstream diff succeeds cleanly.
+  Record: clean apply.
+- **6.3** No equivalent change is in this tree. The tipc, ixgbe and
+  loopback triggers are fixed here; igb, igc and iucv are not. The only
+  upstream commit that cites c7d8bc3dd511 is the ixgbe fix, which
+  doesn't change this function. Record: no follow-up fixes or reverts
+  needed.
 
-- **7.1 Record:** **PERIPHERAL** for this change. The affected path is
-  USB WWAN device recognition for a specific modem. The build option is
-  `CONFIG_USB_NET_QMI_WWAN`, which depends on `USB_USBNET` and selects
-  `USB_WDM`. [Kconfig](/home/sasha/linux-
-  cve/drivers/net/usb/Kconfig:530)
-- **7.2 Record:** The local USB networking history is active. Its latest
-  20 commits include November `usbnet` fixes. The QMI driver’s recent
-  history includes Rolling Wireless and Quectel device additions.
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1** net/core, which is CORE.
+- **7.2** Very active. 89 commits in the tree quote "kernel BUG at
+  net/core/skbuff.c", 31 of them since 2024 (from the cover letter).
+  Record: the bug class keeps recurring.
 
-- **8.1 Record:** The affected population is EXC-T1 users running the
-  QMI WWAN driver.
-- **8.2 Record:** The trigger is normal enumeration of the reported USB
-  configuration. The static match result is deterministic. There is no
-  privilege-sensitive syscall trigger to evaluate.
-- **8.3 Record:** **MEDIUM severity**, with loss of automatic QMI
-  control and network-device availability for the affected modem. The
-  evidence establishes interface binding and registration. It does not
-  establish a crash, data loss, or an end-to-end LTE session.
-- **8.4 Record:** **High benefit for affected owners, very low
-  regression risk.** The author observed both expected interfaces on
-  hardware. The local before-and-after check confirms that the other
-  five interfaces acquire no QMI match.
+## Phase 8: Impact and risk
 
-### Phase 9 — Synthesis
+- **8.1** Affects every networking user, plus specific drivers (igb,
+  igc, iucv) that have live triggers.
+- **8.2** Triggers are caller bugs. Some can be reached with
+  CAP_NET_ADMIN or CAP_NET_RAW, sometimes inside a user namespace,
+  according to the cover letter and similar fixes.
+- **8.3** Today the result is a kernel BUG and a crash of the whole
+  machine: CRITICAL. With the patch, the packet is dropped, or in igb's
+  checksum fallback path it is sent with an unfinished checksum.
+- **8.4** High benefit (no crash), very low risk (8 lines on an existing
+  error path).
 
-- **9.1 Record:** The hardware report, local descriptor-match test,
-  clean application, and existing driver support favor inclusion. The
-  benefit is confined to one model. Independent hardware testing and
-  end-to-end traffic remain unverified.
-- **9.2 Record:** The six requested stable checks are below.
+## Phase 9: Synthesis
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Author’s hardware test and
-local before-and-after match test agree on interface 5. |
-| Real user-visible issue | **PASS** | The local driver has no static
-match for the modem’s QMI function. |
-| Important issue | **PASS under the device-ID exception** | The modem
-gains automatic access to its QMI function. The local rule explicitly
-admits a device ID on its own. |
-| Small and contained | **PASS** | One line added to one existing table.
-|
-| No new feature or API | **PASS** | The entry selects the existing QMI
-driver behavior and interfaces. |
-| Applies to this tree | **PASS** | The exact upstream hunk applies
-unchanged to `v7.3.6`. |
+**For:**
+- It removes a reachable kernel crash in core networking.
+- Live triggers remain in 7.3.6 (igb, igc, iucv), and the igb/igc fixes
+  aren't even in mainline.
+- The bug class keeps recurring, and the ixgbe instance got a CVE.
+- It's 8 lines, obviously safe, applies cleanly, and needs nothing else.
 
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. [Local stable rule](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** Include the commit in this tree. The missing match and
-  the scope of the fix are both verified locally.
+**Against:**
+- Upstream sent it to net-next as hardening, without Cc: stable.
+- It doesn't fix any root cause.
+- On non-debug kernels the failure is silent.
 
-### Verification
+**Unresolved:** I didn't evaluate the sibling patches 2-8.
 
-| Phase | Verification action and result |
-|---|---|
-| 1 | Located the commit by path-limited subject search. Read `git show
---format=fuller` and checked its subject, body, author, committer, and
-three trailers against the supplied candidate. |
-| 2 | Read the upstream patch and `--numstat`, local table, match
-macros, and probe guards. Confirmed one insertion, exact
-vendor/product/interface matching, and default QMI driver info. |
-| 3 | Ran line-limited `git blame`, path-limited file and author
-histories, macro-name history search, and ancestry checks. Confirmed the
-named historical commits and maintainer roles. The upstream commit is
-reachable from `origin/master`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both messages in
-the saved thread. Direct lore web requests returned HTTP 403 and a
-narrowly filtered mirror query timed out. The mirror’s device-subject
-search succeeded, as did retrieval of the original discussion through
-`b4`. Wider stable correspondence is unverified. |
-| 5 | Semcode was unavailable. Traced the callbacks with `git grep`,
-`rg`, and source reads through USB core, `qmi_wwan`, `usbnet`, and CDC
-WDM. Compared the local serial entries with the descriptor dump in
-`b51faf3f2e307`. |
-| 6 | Checked the exact tag, Makefile version, file history, index, and
-working file. Dry-ran the upstream diff against the index and applied it
-to a temporary copy. Compiled the local USB match functions and both
-versions of the table in a host test. The first compile encountered
-unexported-header errors. The retry with exported USB descriptor headers
-passed: **before `0x00`, after `0x20`**, with bit 5 representing
-interface 5. |
-| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, and the latest
-20 path-limited USB networking commits to verify ownership,
-configuration, and activity. |
-| 8 | Compared the author’s test, the six reported descriptors, probe
-checks, and host-test results. I did not run a full kernel build, a
-physical-modem test, or an LTE traffic test. |
-| 9 | Read the checked-out `stable-kernel-rules.rst` and applied its
-device-ID provision to the verified one-line change. |
+**Stable rules:**
+1. Obviously correct: PASS.
+2. Real bug: PASS. A reachable BUG() remains in this tree.
+3. Important: PASS. It's a whole-system crash.
+4. Small: PASS. +8/-2.
+5. No new features: PASS.
+6. Applies: PASS.
+
+**Exception category:** none applies. It qualifies on its own merits as
+a fix for a crash.
+
+## Verification
+
+- [Phase 1] Read the full upstream commit c7d8bc3dd511d (v7.4-rc1): tags
+  are author SoB, Jakub SoB and Link only.
+- [Phase 2] Read `pskb_expand_head()` in 7.3.6. Both `BUG_ON`s come
+  before any allocation or change to the skb. Checked the call sites:
+  all handle the error, or are guarded (netlink_trim) or pass it up
+  (skb_try_make_writable).
+- [Phase 3] Blame: 4edd87ad5cad8e (2008) and 9f77fad3c2e3b9 (2017).
+  2cbb259ec4f8e and 64e6a754d33d3 are ancestors of HEAD.
+  `DEBUG_NET_WARN_ON_ONCE` is defined in
+  `include/net/net_debug.h:152/155`.
+- [Phase 4] b4 dig -a: v1 9/9 (2026-10-06), v2 8/8 (2026-10-07), applied
+  by patchwork-bot 2026-10-16. Read the v1 replies from Willem and
+  Fernando (asked for `DEBUG_NET_WARN_ON_ONCE`, no stable mention) and
+  the v2 cover letter (real fix split out with Cc: stable; this patch
+  not tagged).
+- [Phase 4] lei search: the ixgbe fix (CVE-2026-99879) and the Paul
+  Moses igb/igc patches cite this commit as the change that turns their
+  BUG into a dropped packet.
+- [Phase 5] Read igb in 7.3.6: `skb_get()` at 6571 comes before
+  `igb_tso()` at 6589; `igb_tso()` calls `skb_cow_head()`.
+- [Phase 6] `git describe` is v7.3.6. `git apply --check` is clean. The
+  igb, igc and iucv (f38bce9af9e2a) fixes are absent from 7.3.6. The
+  ixgbe (185c817447feb) and loopback-selftest fixes are present.
+- [Phase 6] The only upstream or linux-next commit that cites
+  c7d8bc3dd511 is the ixgbe fix; no Fixes: or Revert of this commit.
+- UNVERIFIED: whether syzbot or any other tree currently reports open
+  `pskb_expand_head` BUGs against 7.3.y. The decision doesn't depend on
+  it.
+
+I also added a one-line record of this verdict to the backport-review
+memory index, so the same commit gets a consistent call on other trees.
 
 **YES**
 
- drivers/net/usb/qmi_wwan.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/core/skbuff.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index a44d1b9756a1d..e9873dc1d531e 100644
---- a/drivers/net/usb/qmi_wwan.c
-+++ b/drivers/net/usb/qmi_wwan.c
-@@ -1448,6 +1448,7 @@ static const struct usb_device_id products[] = {
- 	{QMI_QUIRK_SET_DTR(0x2c7c, 0x0316, 3)},	/* Quectel RG255C */
- 	{QMI_QUIRK_SET_DTR(0x2cb7, 0x0104, 4)},	/* Fibocom NL678 series */
- 	{QMI_QUIRK_SET_DTR(0x2cb7, 0x0112, 0)},	/* Fibocom FG132 */
-+	{QMI_FIXED_INTF(0x04b7, 0x4d22, 5)},	/* Compal EXC-T1 */
- 	{QMI_QUIRK_SET_DTR(0x04b7, 0x8217, 8)},	/* Compal EXM-G1x */
- 	{QMI_FIXED_INTF(0x0489, 0xe0b4, 0)},	/* Foxconn T77W968 LTE */
- 	{QMI_FIXED_INTF(0x0489, 0xe0b5, 0)},	/* Foxconn T77W968 LTE with eSIM support*/
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 27639af8f4d26..80b9fc1623f05 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -2320,9 +2320,15 @@ int pskb_expand_head(struct sk_buff *skb, int nhead, int ntail,
+ 	long off;
+ 	u8 *data;
+ 
+-	BUG_ON(nhead < 0);
++	if (unlikely(nhead < 0)) {
++		DEBUG_NET_WARN_ON_ONCE(1);
++		return -EINVAL;
++	}
+ 
+-	BUG_ON(skb_shared(skb));
++	if (unlikely(skb_shared(skb))) {
++		DEBUG_NET_WARN_ON_ONCE(1);
++		return -EINVAL;
++	}
+ 
+ 	skb_zcopy_downgrade_managed(skb);
+ 
 -- 
 2.53.0
 
