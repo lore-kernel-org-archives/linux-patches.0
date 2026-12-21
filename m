@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873343;
-	b=g8TSzP86kG67REIED5EqFpVx5rfc5MTWJcGfDP9t5zeqWsH7f7Pq0Fsd88qK55wL0AXO
-	 VPix8tr/OuASfU0swDaQw6G3VB9/e4brbW+5CHdyKN9MEwv6Exd1QlpcxkDgSdRbePL0w
-	 2jyMv2AANEVwYvLXGPK3uKlPLYbf57Vur+q4bKW8tZ5TrOmOZ3cA92VcXz0wpoGjWksTP
-	 QK8hcTr/swTu1EVFlH/kJgQ8TGYj0HR8898+ljRyRpFUu2pWyXbW5QgSojZv1/4SJhI6R
-	 tfnNYOvz9eMVPJaS9H0VePWOjvt9WxqZ2nA0+qVXHMTKy0czKrDLBTdUorj6TjjmXxA==
+	t=1797873345;
+	b=HjGLu8n9UvlZC2Nnx0xkos02VpJiROvbgHcaRF98eat3c8GeJ5Joxs85vkFja4XySSvd
+	 8PTrOU5dWiRUldrvjaPiTZiQwAyV6tfoOS46LNhyxdpzSaX0pMHyoBmFCqDAIsmPv3sJT
+	 h1ZSFGKop4RqSDUa2UehtaMzRkDJlbx2vDIn9ZHccHBgiQA+74z5SI0SOr5XzS4h473cT
+	 WtSCi1rAt/1rTbzHT/WRlmN7dYNn6VJ6LqEIph2cVEMEHrFcGhTrjOVJ2NG2q8kDb0h8K
+	 v0SiIxEOu0oBYQPapSZxcsAas+A4GAdrCA7ATzuJ/V5FwlacrGBSVJ4rdmJW2/9K/7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873345;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BcBsRf0o3TPF1xo0eBInWsydI7FQKvj7Bf3bX7wC40c=;
-	b=Zz4FtcroHRKfHelwQSDktCF1zr8h+Ah5JhqBJ6dY8uB4eSobBz8oVNMJ+Md5g7tNf9zj
-	 ZB8knzx7FC/yGGupsUIw8dUGJoUmWR9C+1+7zauBvwoqqeTC5JX/voXBeGuN+rT2qbozh
-	 SnRE1Bn7vfiGGXJu+PHVG7pCpjDzASXB4htJVYC5Nwh2qTZu8kxFG5kjbErZioZ0Mu/fG
-	 LcmFU7gbI7hbRgXwoGUQwimtiLqaFAQTKV98CckMTxshzE05rGln2NGOdqnlu2coswfhB
-	 Kxf2inO8YM+ITJEdwQHOnDM+/sgQweAPCo+wbOK1ls1EG/VgkQzsM2UPKi0sdVhb+tw==
+	bh=CfLqFCPdDgmT3mnIs+iihpiL0wYxbL/c9A5xqEFtyoA=;
+	b=XxjiXFJ4f0aTa6dYJKrgCQOp2Mny8d7id5QPGOmNRm7J5r/TwO0O1mMTBq/hMUGTmxXV
+	 aDyGHLqKLAOGY9VnXUABZdm+cd3aVJ4NTQ+Xfvm1C5eJpwvFVW/aH77tqdtNvm+hAA6Mi
+	 8Nv1GEIVk4E4FSmSEftmhLvrVvW38htnX8h1T3cJht9GlAqPrLj0QhwV/LZPTviEeTY8L
+	 /5PlMcUlJCkHoiEYmavPZRCbLkv4+YmH5+ofoHtDKFWHm7shZzuCCqH+UUrRoNPuNhHo0
+	 kcvZyGSTUoKjrVkVXrewmpEg4gIKHl+rcaw8CBDg43kBZxCoNZwMJ6YziNIpN782tgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0P4TSe5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbuGcaOi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A594A60726D9;
-	Mon, 21 Dec 2026 17:15:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9353F60A262D;
+	Mon, 21 Dec 2026 17:15:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0P4TSe5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93D3E1F000DE;
-	Mon, 21 Dec 2026 17:15:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbuGcaOi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D31F1F000DA;
+	Mon, 21 Dec 2026 17:15:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873343;
-	bh=BcBsRf0o3TPF1xo0eBInWsydI7FQKvj7Bf3bX7wC40c=;
+	s=k20260515; t=1797873345;
+	bh=CfLqFCPdDgmT3mnIs+iihpiL0wYxbL/c9A5xqEFtyoA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l0P4TSe5HlvqH2HTUekp2e66cEmLU1NkB1kTyRA6Ad/kpklRUKWz6FieRer9xtEeg
-	 k6aofaJd8QKUHdST4WvE1bs36skkCtapw1Q0JVONSOUvA2PDLPeGfnXICGvqafVvTL
-	 eohBqEPSCFSsHzrTK3qlApsHxTKpOiFUkeaXYEmie0PSKYmJov5286cHabbSQFxqaq
-	 Sqnuj36R25Kd7xPvRh3yTAg5insKHKlfCkDU9x/QhsBSefClvu1d+xPMXQTueTmAtg
-	 zV7ZNup6SbmAADe3QRzy2MKLQLXOgXpkkvOeU7yloK3JFwK4Fx6A0+q/xMODQ7B4tp
-	 Yfd7CwbVwVkXw==
+	b=AbuGcaOirY2gY1j4HpmoSM9ZWU9WmuQ90PwKXhbHWdNaZ15qva7qP5cyPVrYOuWfB
+	 QbJKfNACH1NonaQl+KBlB+u/LJbERkFcLCY4qF8tAJirNBf63vpbBNKRbmUzFfa8JA
+	 qZQDzJtq6Yxe2tViFUX/lwx9lMYouPW3TH7oqYTp667UXNn3ybD540gdkiMfrtY8vT
+	 G2xmQNFOsQqaLnNloimwTU+iYKGc6dsMCrWH73JCVk6DmuKXCwonvPZIaEvxWLLXLv
+	 tEV4mrQxvfRkT0WzT7aod/VOwZNjv9VXVLpHqmU0CjgMu67DKBKBcpB68z4sNIH7B3
+	 1P7W0qDS7z2Aw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ray Lee <hburaylee@gmail.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	phillip@squashfs.org.uk,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] squashfs: fix inode number description in documentation
-Date: Mon, 21 Dec 2026 11:49:55 -0500
-Message-ID: <20261221171316.1184659-80-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] spi: spi-master: use literal blocks for commands
+Date: Mon, 21 Dec 2026 11:49:56 -0500
+Message-ID: <20261221171316.1184659-81-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,287 +68,260 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ray Lee <hburaylee@gmail.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit bfe240aab4a1be5270bb8560d6895fd9550b8719 ]
+[ Upstream commit 3c82e199d411af3a0fff00ca3c54baaf04abbbb3 ]
 
-The documentation incorrectly described the inode identifier as a
-48-bit number.  In reality it is a 64-bit integer where the upper 48
-bits hold the location of the compressed metadata block and the lower
-16 bits hold the byte offset into the uncompressed block.
+Use literal blocks for console I/O to separate it from the
+surrounding text. Otherwise the lines run together, without any
+clear break before or after the commands.
 
-Signed-off-by: Ray Lee <hburaylee@gmail.com>
-Link: https://patch.msgid.link/20260908130103.272230-1-hburaylee@gmail.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260921044713.93122-1-rdunlap@infradead.org
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bfe240aab4a1` to the checked-out v7.3.6 tree.** Its Squashfs
-format guide calls a packed inode reference a 48-bit number, but the
-root inode reference and export lookup entries each occupy **eight
-bytes** on disk. The patch corrects that distinction in three lines and
-applies cleanly. [Local format guide](/home/sasha/linux-
-cve/Documentation/filesystems/squashfs.rst:178) · [Superblock
-field](/home/sasha/linux-cve/fs/squashfs/squashfs_fs.h:253) · [Export
-lookup entry](/home/sasha/linux-cve/fs/squashfs/export.c:45)
-
-There is an implementation limit worth preserving in this assessment.
-The packed format assigns the high 48 bits to the block location and the
-low 16 to the offset within the decompressed block. In v7.3.6,
-`SQUASHFS_INODE_BLK()` narrows the shifted value to 32 bits, and
-directory entries supply a 32-bit block location. The patch accurately
-describes the **stored reference**. The local reader’s effective block-
-address width is narrower, and the inode number exposed through VFS
-comes from a separate 32-bit field. [Format
-description](https://github.com/AgentD/squashfs-tools-
-ng/blob/master/doc/format.adoc#22-packing-metadata) · [Local
-decoder](/home/sasha/linux-cve/fs/squashfs/squashfs_fs.h:130) ·
-[Directory lookup](/home/sasha/linux-cve/fs/squashfs/namei.c:193) · [VFS
-inode assignment](/home/sasha/linux-cve/fs/squashfs/inode.c:51)
-
-## Verification
+Backport `3c82e199d411` to the checked-out **v7.3.6** tree. I reproduced
+the defect in the generated SPI ABI reference. The three `new_device`
+commands render in one ordinary paragraph, and the `delete_device`
+command runs into its example label. With the patch, Sphinx emits two
+preformatted blocks and preserves all four commands exactly. The patch
+applies cleanly.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `squashfs`, verb `fix`. The claimed purpose is
-to correct the inode reference width in the filesystem documentation. A
-path-limited subject search located the commit on `origin/master`, and
-`git show` confirmed its identity and message. |
-| 1.2 Tags | `Signed-off-by: Ray Lee <hburaylee@gmail.com>` · `Link:
-https://patch.msgid.link/20260908130103.272230-1-hburaylee@gmail.com` ·
-`Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`.
-These are the complete trailers. |
-| 1.3 Body | The author identifies the error as describing the entire
-reference as 48 bits and explains the 48/16 packing. The message gives
-no affected version, crash, reproducer, or observed tooling failure.
-[Original submission](https://patch.msgid.link/20260908130103.272230-1-
-hburaylee@gmail.com) |
-| 1.4 Hidden fix | The fix is explicit. The commit contains only a prose
-change. |
+- **1.1 Record:** The subsystem is `spi: spi-master`. The action is “use
+  literal blocks” to preserve command boundaries in the rendered
+  documentation.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Randy Dunlap
+  <rdunlap@infradead.org>`, the `Link` to the submission, and `Signed-
+  off-by: Mark Brown <broonie@kernel.org>`. There are no reporter,
+  tester, reviewer, acknowledgment, `Fixes`, or stable-copy trailers.
+  [Submission link](https://patch.msgid.link/20260921044713.93122-1-
+  rdunlap@infradead.org)
+- **1.3 Record:** The author describes a visible symptom and its cause.
+  Ordinary paragraph formatting lets console lines run together. The
+  message gives no affected version, crash, or runtime failure.
+- **1.4 Record:** The subject describes the documentation fix directly.
+  The diff contains no hidden kernel behavior change.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --stat --numstat --patch` and `--name-
-status` found one file, `Documentation/filesystems/squashfs.rst`, with
-**3 additions and 3 deletions** in one hunk. No function changed. |
-| 2.2 Before and after | Section 3.2 previously gave one width, 48 bits,
-for the entire `<block, offset>` pair. The replacement gives the 64-bit
-storage width and the widths of its two components. |
-| 2.3 Mechanism | Documentation correctness. A reader determining the
-size of a serialized export entry needs eight bytes. The local lookup
-code reads `sizeof(__le64)`, and the table indexing macro uses
-`sizeof(u64)`. [Export reader](/home/sasha/linux-
-cve/fs/squashfs/export.c:39) · [Lookup indexing](/home/sasha/linux-
-cve/fs/squashfs/squashfs_fs.h:155) |
-| 2.4 Quality | The change is confined to the relevant paragraph. `git
-diff --check` passed. Docutils parsed both versions of section 3.2 as
-four paragraphs with zero diagnostics. The wording is accurate for the
-packed format, subject to the local decoder limit above. |
+- **2.1 Record:** One ABI document changes, with four insertions and two
+  deletions across two hunks. No function changes. [Affected
+  file](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-class-spi-
+  master:20)
+- **2.2 Record:** Each hunk changes `Example:` to `Example::` and
+  inserts a blank line. The first applies to three device-creation
+  examples, the second to one removal example.
+- **2.3 Record:** The defect is in documentation rendering. Before the
+  change, the HTML puts each label and its commands in a `<p>`.
+  Afterward, the label has its own paragraph and the commands occupy a
+  `<pre>` block.
+- **2.4 Record:** A focused before-and-after Sphinx build verified the
+  intended output. Both versions built successfully with warnings
+  treated as errors, and all four rendered command strings matched the
+  source. The edit is confined to the two example labels and their
+  spacing.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` traced all three original lines to Phillip
-Lougher’s `9eb425c046f4`, “Squashfs: documentation,” dated January 5,
-2009. Ancestry checks placed it after v2.6.28, in v2.6.29-rc1 and
-v2.6.29, and in the checked-out `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. `git
-show 9eb425c046f4` independently confirmed that the blamed commit added
-the original documentation file. |
-| 3.3 Related changes | Path-limited history found the ReST conversion
-`31771f45c8e4`, mount-option documentation `48aa137e5a94`, and
-documentation update `f2cad9850ede`. Blame shows the sentence survived
-all three. |
-| 3.4 Author | Author searches by name and email found this candidate as
-Ray Lee’s only matching change in the Squashfs code and guide through
-the candidate. `MAINTAINERS` lists Phillip Lougher for Squashfs and
-Christian Brauner for VFS. [Squashfs maintainership](/home/sasha/linux-
-cve/MAINTAINERS:25869) · [VFS maintainership](/home/sasha/linux-
-cve/MAINTAINERS:10061) |
-| 3.5 Prerequisites | The diff requires only the existing paragraph.
-Comparing the candidate’s parent with `HEAD` found identical guide,
-inode, directory-lookup, export, and format-header files. Path-limited
-follow-up history found no subsequent change to the examined guide or
-decoding files through `origin/master`. |
+- **3.1 Record:** Blame attributes both labels and their command lines
+  to `036d4b059be01`, “docs: spi: add documentation for userspace device
+  instantiation.” That commit entered with v7.3 and was present by
+  v7.3-rc1.
+- **3.2 Record:** There is no `Fixes` trailer to follow. An ancestry
+  check independently confirmed that the introducing commit is in local
+  `HEAD`.
+- **3.3 Record:** The file’s local history contains only its creation.
+  The upstream file history shows the candidate as the next change.
+- **3.4 Record:** `MAINTAINERS` lists Randy Dunlap as a documentation
+  reviewer. His history includes an SPI documentation formatting fix,
+  `afd2a4ae296d5`, and a contemporaneous PCI ABI literal-block fix,
+  `c6a6c48034b99`. [Documentation maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:7793)
+- **3.5 Record:** The documented sysfs interface was introduced by
+  `e0db3f62dbe6b`, which is in `HEAD`. The formatting change is
+  standalone and needs no parser or driver prerequisite.
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig -c bfe240aab4a1` matched the exact patch ID.
-`-a` found one revision, v1. `-m` retrieved three messages: Ray Lee’s
-submission, Christian Brauner’s upstream application notice, and Lee’s
-thanks. The thread contains no objection, technical revision request, or
-stable nomination. [Submission and thread](https://lore.kernel.org/all/2
-0260908130103.272230-1-hburaylee@gmail.com/) |
-| 4.2 Recipients and review | `b4 dig -w` and the mail headers confirmed
-that Phillip Lougher was addressed directly and that `squashfs-devel`
-and `linux-fsdevel` were copied. Brauner replied. The retrieved thread
-contains no review or test endorsement from Lougher. [Brauner’s
-reply](https://lore.kernel.org/all/20260910-bedrucken-wipfel-beraten-
-dca08f04b19c@brauner/) |
-| 4.3 Bug report | The `Link:` resolves to the patch submission. Neither
-it nor its replies identifies a broken tool, an affected deployment, or
-a separate bug report. The number of affected readers is unverified. |
-| 4.4 Series | Brauner identified the patch as `1/1`. The `b4` revision
-search and focused `lei` author and subject searches found no companion
-patch. |
-| 4.5 Stable discussion | Focused `lei` searches of the stable archive
-by subject and by the distinctive body terms returned no matches. Direct
-web access to lore and direct HTTP searches failed, and the first `lei`
-text-output attempt was rejected. The successful `b4` retrieval and JSON
-`lei` searches supplied the results above. |
+- **4.1 Record:** `b4 dig` found the submission by author and subject
+  after its patch-ID lookup returned a server error. It found one
+  revision, v1. The retrieved thread contains the patch and Mark Brown’s
+  acceptance reply, with no objection, requested revision, or stable
+  nomination. [Original submission](https://lore.kernel.org/linux-
+  spi/20260921044713.93122-1-rdunlap@infradead.org/) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  spi/178998119672.153388.4193614944500459208.b4-ty@b4/)
+- **4.2 Record:** Recipients included SPI maintainer Mark Brown,
+  original ABI author Vishwaroop A, Jonathan Corbet, Shuah Khan, and the
+  kernel, SPI, and documentation lists. Brown’s reply confirms
+  maintainer acceptance. [SPI maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25838)
+- **4.3 Record:** The commit links to the patch submission. The issue
+  search found the same two-message thread. An independent user report
+  and affected-user count are unverified.
+- **4.4 Record:** The maintainer identified the submission as `[1/1]`.
+  The revision and SPI-list searches found no companion patch.
+- **4.5 Record:** Stable-archive searches by subject and by filename
+  plus symptom returned no matches. The verdict does not depend on
+  mailing-list nomination.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | No functions changed. Semcode was unavailable, so I
-used source searches and inspected the local definitions and call sites.
-|
-| 5.2 Callers | `squashfs_fill_super()` passes the root reference to
-`squashfs_read_inode()`. Directory lookup and export lookup reach that
-reader through `squashfs_iget()` when it instantiates a new inode.
-[Mount path](/home/sasha/linux-cve/fs/squashfs/super.c:453) · [Directory
-path](/home/sasha/linux-cve/fs/squashfs/namei.c:200) · [Export
-path](/home/sasha/linux-cve/fs/squashfs/export.c:74) · [Inode
-instantiation](/home/sasha/linux-cve/fs/squashfs/inode.c:79) |
-| 5.3 Callees | `squashfs_read_inode()` extracts the relative block
-location and low-16-bit offset, adds the inode-table base, and calls
-`squashfs_read_metadata()`. That function applies the offset to the
-decompressed metadata. A C compile-time check against the checkout
-confirmed the eight-byte root field, four-byte directory block field,
-two-byte directory offset, and 32-bit result of block extraction. [Inode
-reader](/home/sasha/linux-cve/fs/squashfs/inode.c:107) · [Metadata
-reader](/home/sasha/linux-cve/fs/squashfs/cache.c:431) |
-| 5.4 Reachability and test | The representation is used during mount
-and pathname lookup. I also built an ordinary 320-file image with
-`mksquashfs` and checked it with `unsquashfs -s`. Reading its eight-byte
-root reference yielded `0x00000000025b0800`. Relative block **603** and
-decompressed offset **2048** located the root directory inode, whose
-separate inode number was **321**. This was a format test, without
-mounting the image. |
-| 5.5 Similar descriptions | A nearby search found the old “48-bit
-inode” description in `inode.c`. Blame traced it to `6545b246a2c8`. It
-is consistent with the 32+16 bits used by directory lookup. The
-squashfs-tools writer also packs its reference with a 16-bit shift and
-uses a narrower block field when writing directories. [Local
-comment](/home/sasha/linux-cve/fs/squashfs/inode.c:14) · [Image
-writer](https://raw.githubusercontent.com/plougher/squashfs-
-tools/master/squashfs-tools/mksquashfs.c) |
+- **5.1 Record:** No kernel or documentation-tool function is modified.
+- **5.2 Record:** No changed function has callers to trace. The consumer
+  of the edited text is the admin guide’s `kernel-abi:: testing`
+  directive. [ABI reference](/home/sasha/linux-cve/Documentation/admin-
+  guide/abi-testing.rst:21)
+- **5.3 Record:** The directive obtains the ABI parser’s generated
+  reStructuredText and passes it to Sphinx’s nested parser. This is the
+  rendering path exercised by the test. [Sphinx
+  extension](/home/sasha/linux-
+  cve/Documentation/sphinx/kernel_abi.py:127)
+- **5.4 Record:** Readers encounter the defect by opening the generated
+  ABI reference. Executing a command, accessing hardware, or entering a
+  kernel syscall path is unnecessary.
+- **5.5 Record:** The local SPI device-instantiation guide already uses
+  `Examples::` for commands addressing these same sysfs files. [SPI
+  guide](/home/sasha/linux-cve/Documentation/spi/instantiating-
+  devices.rst:56)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Target and preimage | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile independently reported `7.3.6`. The local
-guide still contains the old sentence at line 180.
-[Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
-paragraph](/home/sasha/linux-
-cve/Documentation/filesystems/squashfs.rst:180) |
-| 6.2 Application | The local document and the candidate’s parent have
-the same blob, `45653b3228f9`. `git apply --check --verbose` succeeded
-against the checkout. No adjustment is needed. |
-| 6.3 Equivalent fixes | Local file history, a path-limited subject
-search, and direct inspection of the paragraph found no equivalent
-correction. A scoped worktree status check was clean. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138e`. Both affected labels are present at lines 20 and 33.
+  [Local ABI entry](/home/sasha/linux-
+  cve/Documentation/ABI/testing/sysfs-class-spi-master:20)
+- **6.2 Record:** The local file and the candidate’s parent have the
+  identical blob ID `0a524fcd96d25`. `git apply --check` succeeded
+  without adjustment.
+- **6.3 Record:** The file history has no intervening fix, and the local
+  HTML render independently confirms that the defect persists.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, filesystem-specific. The affected
-artifact is the Squashfs on-disk design guide. The local Kconfig
-describes Squashfs as a compressed, read-only filesystem.
-[Kconfig](/home/sasha/linux-cve/fs/squashfs/Kconfig:1) |
-| 7.2 Activity | The last 20 commits under `fs/squashfs/` include
-metadata-offset validation (`fdb24a820a58`, `e300eb500292`) and cache
-wakeup changes (`f6f47a9ca82b`). The subsystem is maintained, while the
-particular documentation sentence dates to its original addition. |
+- **7.1 Record:** SPI userspace ABI documentation is subsystem-specific.
+  Its criticality is **PERIPHERAL** for this change because the affected
+  output is a reference page.
+- **7.2 Record:** The local SPI subsystem history shows active driver
+  maintenance, including DMA and interrupt fixes. The affected ABI file
+  has had one local commit since creation.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Readers using the v7.3.6 guide to interpret Squashfs
-images, particularly the root and export-table references. |
-| 8.2 Trigger | Consulting section 3.2 for the serialized reference
-width exposes the discrepancy. Privilege, timing, and kernel runtime
-configuration are immaterial to this documentation issue. |
-| 8.3 Severity | **LOW.** The verified failure is an inaccurate format
-description. The reviewed material establishes no crash, corruption,
-security effect, or reported application failure. |
-| 8.4 Trade-off | The benefit is modest and concrete: the guide gives
-the right storage width and offset layout. The patch changes only prose.
-Its main limitation is that a reader still needs the implementation
-detail about the narrower block address supported by this kernel. |
+- **8.1 Record:** The affected population is readers consulting the SPI
+  `new_device` and `delete_device` ABI examples. The underlying sysfs
+  handlers exist under `CONFIG_SPI_DYNAMIC`. [SPI
+  implementation](/home/sasha/linux-cve/drivers/spi/spi.c:302)
+- **8.2 Record:** Rendering and viewing the page exposes the issue
+  deterministically. Reading it requires no device access or elevated
+  privileges.
+- **8.3 Record:** Severity is **LOW**. The demonstrated failure is loss
+  of visual command boundaries. No runtime failure was reported in the
+  submission or observed in the documentation test.
+- **8.4 Record:** The benefit is modest and verified. Readers can
+  distinguish three alternative creation commands and the separate
+  removal command. Regression risk is very low given the exact preimage,
+  unchanged command text, and successful render.
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-**9.1 Record:** The 64-bit on-disk fields, the format description, the
-sample image, and the clean application support backporting. The
-narrower local decoder and the absence of a reported operational failure
-limit the claim to documentation accuracy. The number of readers
-affected and any independent testing by the submitter are unverified and
-carry no weight in the decision.
+- **9.1 Record:** Evidence favoring backporting is the reproduced
+  defect, verified output correction, standalone diff, and exact
+  applicability. The limiting factor is low severity. The number of
+  readers affected is unknown and carries no weight in the decision.
+- **9.2 Record:** The six requested criteria assess as follows. The
+  local stable rules exclude trivial edits *without user benefit*. The
+  render test establishes a concrete benefit here. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7)
 
-**9.2 Record:** I checked the six requested criteria against the diff,
-the tests above, and the local stable rules. The local rules exclude
-trivial edits without user benefit. Correcting the size of a serialized
-field has a specific benefit for a format reader. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Before-and-after Sphinx builds
+  verified both blocks |
+  | Fixes a real user-facing defect | PASS | Local HTML collapses
+  command boundaries |
+  | Important runtime or security issue | FAIL | Low-severity
+  documentation defect |
+  | Small and contained | PASS | One file, +4/−2 |
+  | No new feature or API | PASS | Only example markup changes |
+  | Applies to this tree | PASS | Identical preimage and successful
+  apply check |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | On-disk types, writer
-packing, compile-time checks, sample-image decoding, and ReST parsing
-support the format correction. |
-| Fixes a real user-facing bug | **PASS** | Section 3.2 gives the wrong
-storage width for references that occupy eight bytes. |
-| Fixes a serious runtime issue | **FAIL** | Documentation severity is
-low. |
-| Small and contained | **PASS** | One paragraph, +3/−3, one file. |
-| No new feature or API | **PASS** | The complete diff is prose. |
-| Applies to this tree | **PASS** | Identical preimage and successful
-`git apply --check`. |
+- **9.3 Record:** The documentation-fix exception applies. The change
+  corrects how existing ABI instructions are presented to readers.
+- **9.4 Record:** The verified readability improvement and very low
+  regression risk justify inclusion in this checkout.
 
-**9.3 Record:** The requested **documentation-fix exception** applies.
-The change corrects a format fact that readers can verify against an
-image.
+### Verification
 
-**9.4 Record:** Backport the candidate as submitted to **v7.3.6**.
+- **Phase 1:** Read the upstream commit subject, body, author, and
+  trailers with `git show` and compared them with the supplied message.
+- **Phase 2:** Inspected `git show --numstat`, both hunks, and the
+  numbered local file. Built isolated before-and-after HTML with the
+  checkout’s ABI extension. An initial single-page build warned about
+  the omitted ABI file index. Including both admin-guide pages resolved
+  those warnings. The final `sphinx -W` builds passed and HTML
+  inspection verified all four commands.
+- **Phase 3:** Ran line-range blame, inspected the introducing commit,
+  checked release and `HEAD` ancestry with `git merge-base --is-
+  ancestor`, and searched path-limited file and author history. Checked
+  Dunlap’s and Brown’s roles against `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Read both messages and compared the submitted hunks with the
+  commit. Direct web fetches returned access errors. Archive queries
+  through `liblore` recovered the SPI and issue-search results and
+  returned no matches for the two stable-list searches.
+- **Phase 5:** Semcode was unavailable. Inspected the directive, parser
+  call sites, SPI handlers, and companion guide using scoped source
+  searches.
+- **Phase 6:** Checked the version tag, Makefile, `HEAD`, local file
+  status, preimage blob, path history, `git diff --check`, and `git
+  apply --check`. The target file was clean and the patch applied in
+  check mode.
+- **Phase 7:** Read the SPI and documentation maintainer entries and
+  inspected the latest 20 path-limited SPI history entries alongside the
+  target file’s history.
+- **Phase 8:** Compared the actual HTML elements and command strings,
+  then checked the diff scope and driver configuration guard to
+  distinguish reader impact from runtime impact.
+- **Phase 9:** Compared the verified findings with the checkout’s stable
+  rules and the requested documentation exception. Independent user
+  incidence remains unverified.
 
 **YES**
 
- Documentation/filesystems/squashfs.rst | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ Documentation/ABI/testing/sysfs-class-spi-master | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/filesystems/squashfs.rst b/Documentation/filesystems/squashfs.rst
-index 45653b3228f97..d6397961d16ba 100644
---- a/Documentation/filesystems/squashfs.rst
-+++ b/Documentation/filesystems/squashfs.rst
-@@ -177,9 +177,9 @@ or if the compressed block was larger than the uncompressed block.
+diff --git a/Documentation/ABI/testing/sysfs-class-spi-master b/Documentation/ABI/testing/sysfs-class-spi-master
+index 0a524fcd96d25..4e1e8a7ca83c6 100644
+--- a/Documentation/ABI/testing/sysfs-class-spi-master
++++ b/Documentation/ABI/testing/sysfs-class-spi-master
+@@ -17,7 +17,8 @@ Description:	(WO) Instantiate a new SPI device on bus B, where B
+ 		with delete_device; platform and DT devices are not
+ 		affected.
  
- Inodes are packed into the metadata blocks, and are not aligned to block
- boundaries, therefore inodes overlap compressed blocks.  Inodes are identified
--by a 48-bit number which encodes the location of the compressed metadata block
--containing the inode, and the byte offset into that block where the inode is
--placed (<block, offset>).
-+by a 64-bit number: the upper 48 bits encode the location of the compressed
-+metadata block containing the inode, and the lower 16 bits give the byte offset
-+into that block where the inode is placed (<block, offset>).
+-		Example:
++		Example::
++
+ 		# echo spidev 0 > /sys/class/spi_master/spi0/new_device
+ 		# echo spidev 0 10000000 > /sys/class/spi_master/spi0/new_device
+ 		# echo spidev 0 10000000 3 > /sys/class/spi_master/spi0/new_device
+@@ -30,5 +31,6 @@ Description:	(WO) Remove a SPI device previously created via
+ 		new_device. Takes a single parameter: the chip select
+ 		number of the device to remove.
  
- To maximise compression there are different inodes for each file type
- (regular file, directory, device, etc.), the inode contents and length
+-		Example:
++		Example::
++
+ 		# echo 0 > /sys/class/spi_master/spi0/delete_device
 -- 
 2.53.0
 
