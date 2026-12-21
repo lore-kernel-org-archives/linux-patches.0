@@ -1,57 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874135;
-	b=XLe8v2Z9D+fY1P12nJVi46dCPJ8rcxwVFNhVrLa1VhhBXR7bJ0DNXM9aJTvWECi6lVb5
-	 mbHCvvUEsXXIBVUNrthGmGkZuj2Jp2tUmgqxWqp9aMSmaKGyk4UvUhHsjl6XgT5k0G3CN
-	 8C4FtEijnMUwVOFxtaERfJKkSUhQKxMWQdcUhnX5uhSd0l9ISPNfl7KKonxomPf0zxxmd
-	 PD+k90r4jc6Ku7ku1bXMALvXS2+N9TWn7XwCnsjHfEGXLjYYmIouDxLSqEbTjVUjg6bUV
-	 7/8p6x6W6PlN4I1Anxv9iEkR2C4dEYZAjDeUMHhODY5+npEAM8zOt/itlfp49HWR9pg==
+	t=1797874138;
+	b=sk1ZmP392DrLkKrsgCtPncWkL9+5w2icZMAhTyYo3EiH01AbXo5k4bDI3290tn7UaW+Q
+	 airsJvYUTGm40IiCGrxZjwVUlr0mAvG/k22UtmFAj8mESQKet3mlwUksE5IZqhU4XUKVz
+	 xHHLujtjEm9GjmgAKwfdN/w654Zslpy7EhYFAyB3Byn/5J5T8U+zH1/etqO5UZqSXkUzn
+	 fKEFF8Qq6oe/OF/IHjBVHm/VGtYgUVsyUUVznNU77HtoUIxD53H0k00HNeMpG+2+46C/Q
+	 2rtItP0DUfSatkbrJZ4jrRWdRXbkHJFGGvik7GCgURLYxHzGeyhQh0rzRjLaPdKOVew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874138;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GUX5+fAxN8i93BO6lyVCHWKJuoa9uptftgkhtEX1qgg=;
-	b=LGGoC6og2JnNx9HQplcE1KuwrAIA3PGt1eg4lvrI5Dp2fG/RPmSiGULL7NBWc7ZgwYwR
-	 PsoAdISMZuTl/uYUisrYhzoFMfgpuyI/VkJXLgHlK1j3J/5mMhk2CmhL253CqSzB5859O
-	 qaf9pMJfBDBN5iZ9lroZKA97EPZEkcuKBBcJt5acPI6GY/aLniN8R8GxvsSH+OttB6DmN
-	 QombfYSWzwvJ6nksFqnTsWrCn49VpatGTppZ6JHh3FckhhkvTzjLdmzG9sCnJeJfhXK4h
-	 jDpdC0XDFr21XAoeGmR92nzust2Z6JC4zU7ZPc6TCzVdfUKbVlH0gXtL136yQSOaHfQ==
+	bh=YWucGjdL2e1Jw5jBP1LZ2dZcGgUC+ehQsqtVwbv/CCg=;
+	b=TF7uvSmoEsjYsBY24TPt+fcXjdnf8iPIgpcY8oQi+UwTHuYqsXEwUkYKH9J+SRw8hlix
+	 jth9BlAZDM5a2v+ylnscmjQkj8bIUZXy8FgLT4vOF1Ezi1ttvd0gj5W1kRY4InP/ofto0
+	 P8Jj4z8wrkjWAuf8PP2mF1WwDR7FITS8kf8US3c0htmM2cmk9UBn4oUVc8DfPu4V2dWWD
+	 ZSYW4Bm4u8nl5R3WU+tldLLhGQ1HDlj3p+sCwjzMAZfDtQSlvcw/09cBRxv+j1q6Sryf4
+	 J5X69w8fqKadlpOIv/xrlo5kPwTWBc1d2TgTdu7zpJDTg6Gi5f78Ad2xQQXwsuwKJJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/X4EpkZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAHoUMDA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A029606A69C;
-	Mon, 21 Dec 2026 17:28:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211FD60777A2;
+	Mon, 21 Dec 2026 17:28:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/X4EpkZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573241F000DB;
-	Mon, 21 Dec 2026 17:28:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAHoUMDA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E685C1F000DB;
+	Mon, 21 Dec 2026 17:28:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874135;
-	bh=GUX5+fAxN8i93BO6lyVCHWKJuoa9uptftgkhtEX1qgg=;
+	s=k20260515; t=1797874137;
+	bh=YWucGjdL2e1Jw5jBP1LZ2dZcGgUC+ehQsqtVwbv/CCg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P/X4EpkZHlEGjE19C9E2iYXdSjxI8SJ4bEVuYgvwqu69HsSdeU/TmAZ74VrxpQgR9
-	 0TEcZeNurcUhh62f6qXUmwVY36dcIvF3ftWlqXzuH3T2q7BB4xi6qmsodx6GGSoqYp
-	 JUOFJqBD5qa65JMHPoXn9+pGqQ4fUTQu3RcZ4KNI61JNXZ1yws0NhSvfxRYgN/BhAA
-	 AnvbGIw6j8jwUnAqAMEpSDoIwQc1ZPHeQcoiJKkC0SKiUx+RVzjiiLpTb2GdTOrKKY
-	 egRIAWTIMjw4Aszc/Mks6eEt3qVEtbhOfJvHUVMi7vlQbdDm+POiTvy6lWfEcZx72T
-	 eNniU4CHiJp+Q==
+	b=JAHoUMDAal4o3kM0pqn3J+wSWGasmaS8kYYOnscMWy5hr/idWmTssiQm/elMDRiAf
+	 nOVhPbgDJ7+yjCk8CykWAYtnA5Zdg/q2iiAuPUKPtTrvr2q7kw4LTCxNEOED9wl5p6
+	 7UI5Du9gN/t3TgjDfkZ0+jotSK64tIjsIE6psOHGvPqihWs/VildGgjdICz7LzFa7g
+	 d7eBujG4dagkM6meI/BeSVMDPWU22YInxpxZA6LOPkPw2DfOU1/naMx8IIAb2xJv5A
+	 S6KYrp/fzDQ6wVqqTboWHX3AKPqpV4tgejLahv37Dff8ZIOC7Pzk5+Nw7WRntnmYxl
+	 hIiWsidVUdW8A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sven Peter <sven@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Ilya Bakoulin <Ilya.Bakoulin@amd.com>,
+	Alvin Lee <alvin.lee2@amd.com>,
+	Ray Wu <ray.wu@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-usb@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: typec: tipd: Disable mode control for CD321x
-Date: Mon, 21 Dec 2026 11:56:52 -0500
-Message-ID: <20261221171316.1184659-497-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix missing APG regs for DCN60 HDMI
+Date: Mon, 21 Dec 2026 11:56:53 -0500
+Message-ID: <20261221171316.1184659-498-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,312 +80,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sven Peter <sven@kernel.org>
+From: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
 
-[ Upstream commit 052024d03b263b7e649021f3e02098928aea249c ]
+[ Upstream commit 1bb5d7034166c5324ba8f045f6dc110d6c727583 ]
 
-Apple's CD321X firmware controls which alternate mode is entered and
-cannot be influenced from Linux. Set the no_mode_control capability to
-accurately reflect this to the typec subsystem.
+[Why & How]
+Add missing APG instance for HDMI stream encoder.
 
-Signed-off-by: Sven Peter <sven@kernel.org>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Link: https://patch.msgid.link/20260906-b4-tipd-mode-ctrl-v1-1-71032eaaa452@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Alvin Lee <alvin.lee2@amd.com>
+Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `052024d03b263` to the checked-out Linux v7.3.6 tree.** On
-Apple CD321x ports, userspace can write a DisplayPort or Thunderbolt
-`priority` and read the new value back, even though the controller
-firmware chooses the mode independently. The patch removes that
-misleading control. It applies cleanly, the patched driver object
-builds, and a focused before-and-after test confirmed that only CD321x
-loses the `priority` attribute. [Local priority write
-handler](/home/sasha/linux-cve/drivers/usb/typec/class.c:502) ·
-[Firmware behavior described by the
-author](https://lists.openwall.net/linux-kernel/2026/09/06/453)
+**Backport `1bb5d7034166c` to the checked-out `v7.3.6` tree.** Its DCN60
+HDMI Fixed Rate Link (FRL) encoder requests audio packet generator (APG)
+instance 4, but the driver allocates register descriptors only for
+instances 0–3. HDMI audio setup then reads past the table to obtain
+register addresses. The patch adds and initializes the missing
+descriptor. Both hunks apply cleanly, and the patched source file
+compiled against this checkout. [Local table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:289)
+· [HDMI instance selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:1455)
+· [APG register access](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:88)
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `usb: typec: tipd`. Action `Disable`. The
-  subject refers to Linux control over the choice of alternate mode on
-  CD321x.
-- **1.2 Record:** `Signed-off-by: Sven Peter <sven@kernel.org>`,
-  `Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>`,
-  `Link: https://patch.msgid.link/20260906-b4-tipd-mode-
-  ctrl-v1-1-71032eaaa452@kernel.org`, `Signed-off-by: Greg Kroah-Hartman
-  <gregkh@linuxfoundation.org>`. These are the complete commit trailers.
-- **1.3 Record:** The author explains that CD321x firmware decides which
-  alternate mode to enter. The driver omits the capability that tells
-  the Type‑C core about that restriction. The message gives no affected
-  version, crash, reproduction procedure, or user report. [Original
-  submission](https://lists.openwall.net/linux-kernel/2026/09/06/453)
-- **1.4 Record:** This is a user-visible correctness fix. The local code
-  supplies the symptom omitted from the subject: sysfs accepts a mode
-  preference the hardware cannot honor.
+- **1.1 Record:** Subsystem `drm/amd/display`, action `Fix`. The subject
+  identifies missing APG registers for DCN60 HDMI.
+- **1.2 Record:** The five trailers, in commit order, are `Reviewed-by:
+  Alvin Lee <alvin.lee2@amd.com>`, `Signed-off-by: Ilya Bakoulin
+  <Ilya.Bakoulin@amd.com>`, `Signed-off-by: Ray Wu <ray.wu@amd.com>`,
+  `Tested-by: Dan Wheeler <daniel.wheeler@amd.com>`, and `Signed-off-by:
+  Alex Deucher <alexander.deucher@amd.com>`. There is no `Fixes`,
+  `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The body identifies a missing HDMI encoder APG
+  instance. It gives no affected kernel version, observed audio symptom,
+  crash trace, or reproducer.
+- **1.4 Record:** This is an explicit bug fix. The detail established by
+  the code is that the missing instance leads to an out-of-bounds
+  descriptor read.
 
-## Phase 2 — Diff
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/usb/typec/tipd/core.c`, **3
-  insertions, 0 deletions**. One function changes,
-  `tps6598x_register_port()`. The other two hunks change a private
-  structure and a static device-data initializer.
-- **2.2 Record:** Hunk 1 gives `struct tipd_data` a `no_mode_control`
-  field. Hunk 2 copies it into the previously zero-initialized
-  `typec_cap` during normal port registration. Hunk 3 sets it to `true`
-  in `cd321x_data`. The other static variant initializers retain their
-  zero default.
-- **2.3 Record:** The bug is an inverted capability default. The class
-  computes `port->mode_control = !cap->no_mode_control`. The omitted
-  driver assignment therefore advertises OS control. Setting the flag
-  makes the class hide the port alternate-mode `priority` file.
-  [Capability consumer](/home/sasha/linux-
-  cve/drivers/usb/typec/class.c:2870) · [Attribute
-  visibility](/home/sasha/linux-cve/drivers/usb/typec/class.c:533)
-- **2.4 Record:** Regression risk is low. The patch adds no controller
-  command, locking, allocation, or error path. Its observable
-  compatibility effect is that software enumerating CD321x port modes
-  will no longer find `priority`.
+- **2.1 Record:** One file,
+  `drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c`, with
+  **3 insertions and 2 deletions**. The two hunks change a static array
+  declaration and `dcn60_apg_create()`.
+- **2.2 Record:** The first hunk grows `apg_regs` from four entries to
+  five. The second initializes index 4 alongside indices 0–3 before
+  passing `&apg_regs[inst]` to `apg31_construct()`. Both changes concern
+  normal resource initialization.
+- **2.3 Record:** The constructor stores the pointer. For instance 4,
+  forming that one-past-the-end pointer is legal. The invalid access
+  occurs later, when an audio callback reads a register offset through
+  it. The patch supplies both the storage and the values that those
+  callbacks require. [Constructor](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:105) · [HDMI
+  audio setup](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/hpo/
+  dcn60/dcn60_hpo_frl_stream_encoder.c:291)
+- **2.4 Record:** Regression risk is low. The existing initialization
+  macro fills all four fields of the descriptor, and the local DCN60
+  hardware header defines each APG4 offset and base index. The change is
+  confined to private driver data. [Initializer](/home/sasha/linux-cve/d
+  rivers/gpu/drm/amd/display/dc/resource/dcn32/dcn32_resource.h:259) ·
+  [APG4 register definitions](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_6_0_0_offset.h:13614)
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the zero-initialized registration
-  helper to `8f999ce60ea3d` and CD321x DisplayPort/Thunderbolt
-  registration to `7b1d318506839`, present by v6.18. The user-visible
-  `priority` mismatch dates to the v7.0 development cycle:
-  `dfd7b082c0a22` added the mode-control capability and `027b304ca3f69`
-  exposed alternate-mode priority. Both are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes:` target. I traced the relevant
-  commits through blame and checked their ancestry directly.
-- **3.3 Record:** Recent local changes include `e24e3370356bd`,
-  correcting CD321x Thunderbolt VDOs, and `88c7e458af53f`, initializing
-  a partner descriptor. Neither supplies the missing capability. The
-  candidate is standalone.
-- **3.4 Record:** Sven Peter is listed as an ARM/Apple maintainer. His
-  prior TIPD changes include registering the two CD321x port modes and
-  fixing their Thunderbolt VDOs. Heikki Krogerus, who reviewed this
-  patch, is the listed USB Type‑C class maintainer. [Apple
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:2620) · [Type‑C class
-  maintainer](/home/sasha/linux-cve/MAINTAINERS:28414)
-- **3.5 Record:** The required driver match data, shared registration
-  helper, public capability field, and class consumer all exist locally.
-  No prerequisite backport is needed.
+- **3.1 Record:** `git blame` attributes both the four-entry table and
+  the HDMI assignment `apg_inst = 4` to `7f7d7ea1fa515`,
+  *drm/amd/display: Add new sources for DCN6*. Ancestry checks place its
+  first mainline release in **v7.3**. It is an ancestor of `v7.3-rc1`
+  and local `HEAD`, and is absent from `v7.2`.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspecting the
+  introducing commit and its surviving lines independently established
+  the origin.
+- **3.3 Record:** The local file history has four commits. Subsequent
+  changes cover FFE defaults, color management, and allocation helpers.
+  Upstream `41eca7350d8a2`, *Fix audio test errors*, changes DisplayPort
+  encoder shift and mask tables. It supplies no dependency for APG4.
+- **3.4 Record:** Ilya Bakoulin is a recurring AMD display contributor.
+  His path-limited history includes DP link-training and display power-
+  management fixes. The local `MAINTAINERS` lists Harry Wentland and Leo
+  Li for AMD Display Core and final signer Alex Deucher for AMDGPU.
+  [Display Core maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) ·
+  [AMDGPU maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** The candidate references no prerequisite. The local
+  initializer, constructor, register definitions, and HDMI caller are
+  all present. The isolated object build confirmed that the patch stands
+  alone here.
 
-## Phase 4 — Mailing list
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. `-a` found one
-  standalone v1 dated September 6, 2026. The retrieved thread contained
-  the submission and Krogerus’s September 7 review. His reply gave
-  `Reviewed-by` without a change request, objection, test report, or
-  stable nomination. [Submission](https://lore.kernel.org/linux-
-  usb/20260906-b4-tipd-mode-ctrl-v1-1-71032eaaa452@kernel.org/) ·
-  [Review reply](https://lists.openwall.net/linux-
-  kernel/2026/09/07/1667)
-- **4.2 Record:** `b4 dig -w` and the message headers showed Heikki
-  Krogerus and Greg Kroah-Hartman as direct recipients. The Asahi, Linux
-  USB, and Linux kernel lists were copied, along with the author.
-- **4.3 Record:** The `Link:` points to the patch submission. The thread
-  and subject search yielded no separate incident report, measured
-  severity, or affected-user count.
-- **4.4 Record:** The separately posted Apple USB4/Thunderbolt series
-  includes work to publish partner alternate modes. The local CD321x
-  driver already registers the **port** modes that expose `priority`, so
-  that series is unnecessary for this fix. [Separate
-  series](https://lore.landau.one/lkml/20260906-b4-apple-soc-
-  tbt-v2-0-1f80085f93fb@kernel.org/T/) · [Local port-mode
-  registration](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:1287)
-- **4.5 Record:** Searches for CD321x mode control or alternate-mode
-  priority found no stable-specific nomination or objection. Direct Lore
-  web access returned HTTP 403. The stable-scoped public-inbox search
-  returned its no-match response. This establishes what the searches
-  found, not an exhaustive mailing-list history.
+- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
+  AMD-GFX archive mirror yielded Ray Wu’s September 2 submission,
+  **patch 19/40**. Its Git patch ID matches the candidate exactly. The
+  exact-subject search found one revision, and the thread showed no
+  patch-specific objection or stable nomination. [Original submission
+  and thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-20-ray.wu@amd.com/)
+- **4.2 Record:** The original message went to `amd-gfx`, with both
+  Display Core maintainers, reviewer Alvin Lee, and tester Dan Wheeler
+  copied. Wheeler reported testing the series on two APUs and two
+  discrete GPUs, including audio/video playback. His report does not
+  identify a direct DCN60 FRL audio test. [Original
+  recipients](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-20-ray.wu@amd.com/) · [Test
+  report](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg151054.html)
+- **4.3 Record:** The commit and submission link no bug report. The
+  archive search established neither a field failure nor an affected-
+  user count.
+- **4.4 Record:** The submission was part of a 40-patch display series.
+  A later, separate patch assigns DisplayPort HPO to APG instances 5–8.
+  Its diff starts with the five-entry table produced by this HDMI fix.
+  It is downstream of this correction, with no prerequisite role here.
+  [Series cover letter](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150486.html) · [Later DisplayPort
+  patch](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg155459.html)
+- **4.5 Record:** Exact-subject and `DCN60 APG HDMI` searches of the
+  stable-list mirror returned no results. I found no stable-specific
+  technical objection.
 
-## Phase 5 — Code semantics
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `tps6598x_register_port()` is the only modified
-  function. No function is added.
-- **5.2 Record:** During I²C probe, `apple,cd321x` selects
-  `cd321x_data`. Probe calls its `register_port` callback,
-  `cd321x_register_port()`, which calls the modified helper. TPS6598x
-  and TPS66993 use the helper directly. TPS25750 has a separate
-  registration function. [Probe dispatch](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:1887) · [Variant callbacks and match
-  table](/home/sasha/linux-cve/drivers/usb/typec/tipd/core.c:2022)
-- **5.3 Record:** The helper reads `TPS_REG_SYSTEM_CONF`, fills
-  `typec_cap`, and calls `typec_register_port()`. The CD321x wrapper
-  then registers DisplayPort and Thunderbolt alternate modes.
-  Separately, `cd321x_typec_update_mode()` configures the mux from
-  controller-reported status. [Registration helper](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:1236) · [Controller-status
-  handling](/home/sasha/linux-cve/drivers/usb/typec/tipd/core.c:675)
-- **5.4 Record:** Successful port-mode registration exposes `priority`
-  through `typec_altmode_attr_is_visible()`. A valid write reaches
-  `priority_store()` and `typec_mode_set_priority()`, updates the
-  class’s stored priority, and returns the write length. The CD321x
-  mode-handling path does not consume that priority. The patch hides
-  `priority`; the visibility rule for the port’s own `active` file still
-  returns its existing permissions. [Priority update and visibility
-  logic](/home/sasha/linux-cve/drivers/usb/typec/class.c:475)
-- **5.5 Record:** UCSI provides a local precedent. It sets
-  `no_mode_control` when its firmware lacks
-  `UCSI_CAP_ALT_MODE_OVERRIDE`. [UCSI capability
-  assignment](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:1897)
+- **5.1 Record:** `dcn60_apg_create()` is the only modified function.
+- **5.2 Record:** It has three direct callers, all encoder constructors.
+  The local resource pool creates four DIO encoders and four HPO
+  DisplayPort encoders, whose current mappings use indices 0–3. Its one
+  HPO FRL encoder passes **4** for `ENGINE_ID_HPO_0`. [Resource
+  counts](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/
+  dcn60/dcn60_resource.c:571) · [Constructor
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:519)
+- **5.3 Record:** `dcn60_apg_create()` allocates the APG object, fills
+  the register table, and calls `apg31_construct()`. The resulting APG
+  operations read the stored descriptor for audio setup, enable, and
+  disable. [APG operations](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:52)
+- **5.4 Record:** An AMDGPU atomic modeset can reach
+  `dc_commit_streams()` and DCN60 hardware programming. With an audio
+  resource on an FRL stream, `dcn60_apply_single_controller_ctx_to_hw()`
+  calls the FRL audio setup callback. That reaches
+  `hpo_enc60_hdmi_audio_setup()` and `apg31_se_audio_setup()`, which
+  reads the descriptor for register updates. [Atomic
+  commit](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5056) · [DCN60
+  audio dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c:194) ·
+  [FRL callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_frl.c:67)
+- **5.5 Record:** The sibling DCN42 and DCN42B constructors also
+  explicitly initialize APG table entry 4. [DCN42](/home/sasha/linux-cve
+  /drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:1243)
+  · [DCN42B](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resour
+  ce/dcn42b/dcn42b_resource.c:1312)
 
-## Phase 6 — Local applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138e`; the Makefile independently reports 7.3.6. This
-  checkout has the faulty driver default and the class code that exposes
-  `priority`.
-- **6.2 Record:** `git apply --check --verbose` passed. Two hunks moved
-  by line offsets of −2 and +1. The patch also applied to a temporary
-  copy of the driver from `HEAD`, where Kbuild produced `tps6598x.o`. No
-  backport edits were needed.
-- **6.3 Record:** The path-limited history search found no equivalent
-  TIPD fix. Direct inspection and the before-patch visibility test
-  confirmed that this checkout still exposes the attribute.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The checked-in source contains the four-entry table,
+  initializers 0–3, and the HDMI caller selecting 4.
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  line offsets of −3 and −7. No backport edits were needed. A temporary
+  copy of the patched translation unit compiled with AMD display support
+  enabled. `nm -S` showed `apg_regs` occupies `0x50` bytes, exactly five
+  16-byte descriptors.
+- **6.3 Record:** The candidate is not an ancestor of local `HEAD`.
+  Inspection of the table and its consumer confirms there is no
+  equivalent local correction.
 
-## Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
-  affected code is the Apple CD321x variant of the USB Type‑C TIPD
-  controller driver. The device-tree match and Apple board descriptions
-  identify the hardware population. [Driver match](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:2101) · [Example Apple
-  board](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/apple/t8112-j415.dts:79)
-- **7.2 Record:** The Type‑C subsystem is active. Its 20 most recent
-  local path-history entries include TIPD, UCSI, TCPM, and Type‑C port-
-  mapper fixes.
+- **7.1 Record:** **IMPORTANT**, with driver-specific scope. The
+  affected code is AMD Display Core’s DCN60 HDMI resource and audio
+  programming. Its resource-pool dispatch is gated by
+  `CONFIG_DRM_AMD_DC_FP`. [DCN60 dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:394)
+- **7.2 Record:** AMD display is active. The 20 most recent local
+  display commits include DCN6, HDMI, clock, and trace fixes. The
+  affected resource file itself has only four commits in local history.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users have a CD321x port bound to the TIPD
-  driver, built under `CONFIG_TYPEC_TPS6598X`.
-- **8.2 Record:** The misleading attribute appears on successful
-  registration of the port modes, without a cable event or timing race.
-  Ordinary users can see it. Its default `0644` permissions restrict
-  writes to the owner. [Attribute declaration](/home/sasha/linux-
-  cve/drivers/usb/typec/class.c:522) · [Permission
-  definition](/home/sasha/linux-cve/include/linux/device.h:210)
-- **8.3 Record:** **LOW severity.** Software can report a successful
-  preference change even though firmware retains the choice. The
-  evidence establishes an incorrect control interface. It establishes no
-  crash, data loss, security impact, or failed display connection.
-- **8.4 Record:** **Modest benefit, very low regression risk.** Removing
-  a demonstrably ineffective setting is worthwhile because the change is
-  confined to the affected hardware and uses the class’s existing
-  mechanism.
+- **8.1 Record:** The affected population is users of DCN60 hardware
+  running the AMD display driver and using HDMI FRL audio. The
+  workspace’s saved `.config` disables AMDGPU. The verdict concerns
+  builds supported by this source tree.
+- **8.2 Record:** Resource construction deterministically selects index
+  4. The out-of-bounds read occurs when the FRL audio callbacks use that
+  descriptor. A display client with modesetting authority can reach this
+  path. The atomic modeset ioctl requires `DRM_MASTER`. Field frequency
+  is unknown. [Ioctl authorization](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_ioctl.c:623) · [Atomic ioctl
+  registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
+- **8.3 Record:** **HIGH for the affected path.** The driver reads
+  outside a kernel array and uses the resulting values as register
+  addresses during audio programming. The precise hardware symptom is
+  unverified. The decision requires no assumption of a panic,
+  corruption, or security exploit.
+- **8.4 Record:** Benefit is high for the affected configuration.
+  Regression risk is low because the change supplies one verified
+  hardware mapping using the existing initializer.
 
-## Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes the observable sysfs
-  mismatch, the driver’s status-driven mode handling, subsystem-
-  maintainer review, clean application, successful compilation, and the
-  visibility test. Limiting factors are the narrow hardware population
-  and low failure severity. Physical CD321x testing and the number of
-  users who encountered the problem remain unverified.
-- **9.2 Record:** The six requested stable criteria are evaluated below.
-  The local rules expressly include hardware quirks among qualifying
-  problems. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+- **9.1 Record:** Evidence for backporting includes a reachable bounds
+  error in this tree, matching hardware definitions, independent review,
+  series testing, a clean apply, and a successful object build. The
+  limits are the hardware-specific scope and lack of a direct DCN60
+  runtime result. No dependency or conflicting local fix was found.
+- **9.2 Record:** The six requested criteria assess as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The flag matches documented
-firmware behavior. The patched object built, and the focused visibility
-test passed. |
-| Fixes a real user-visible bug | PASS | Sysfs accepts and displays a
-preference CD321x firmware cannot honor. |
-| Important enough for stable | PASS | A hardware-specific correction
-removes a false writable control. Severity is low. |
-| Small and contained | PASS | Three additions in one driver file. |
-| No new feature or API | PASS | Uses an existing Type‑C capability and
-existing visibility logic. |
-| Applies to this checkout | PASS | Clean application to v7.3.6 with
-line offsets only. |
+| Obviously correct and tested | PASS | Exact caller-to-table mismatch,
+APG4 definitions, tester sign-off, series testing, local object build |
+| Fixes a real bug affecting users | PASS | FRL audio setup consumes a
+descriptor past the end of the local table |
+| Important issue | PASS | Out-of-bounds read supplies hardware register
+addresses |
+| Small and contained | PASS | One private driver file, +3/−2 |
+| No new feature or API | PASS | Corrects the mapping for an encoder the
+driver already constructs |
+| Applies to the local tree | PASS | Both hunks apply cleanly and the
+patched file compiles |
 
-- **9.3 Record:** Hardware-specific capability correction for an
-  existing controller, within the hardware-quirk exception.
-- **9.4 Record:** The demonstrated userspace benefit and narrow, tested
-  effect justify backporting to v7.3.6.
+- **9.3 Record:** No exception is needed. This qualifies under the
+  ordinary driver correctness criteria.
+- **9.4 Record:** Backport the candidate on its own to `v7.3.6`.
 
-## Verification
+### Verification
 
-| Phase | Checks performed and results |
+| Phase | Actions and results |
 |---|---|
-| 1 | Matched the subject and supplied blob IDs to `052024d03b263`. Read
-the complete Git message and trailers. |
-| 2 | Inspected `git show --numstat`, all three hunks, each variant
-initializer, and the class flag consumers. Confirmed `+3/−0` and the
-polarity of the flag. |
-| 3 | Ran line-limited blame on the driver and class, inspected the
-originating commits, checked release and `HEAD` ancestry with `git
-merge-base --is-ancestor`, and reviewed path-limited file and author
-histories. These establish the v7.0-era mismatch and local
-prerequisites. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both mbox messages and
-the archived reviewer reply. Cross-checked the separate Apple series and
-searched for reports and stable discussion. Direct web archive access
-failed; `b4` retrieved the original thread. The stable-scoped search
-yielded no match. |
-| 5 | Used local source searches and function reads to trace I²C match
-data, registration, both port modes, sysfs visibility, the priority
-setter, firmware-status handling, and the UCSI precedent. |
-| 6 | Checked the tag, Makefile, local source, and file history. Dry-ran
-the upstream patch, applied it to a temporary `HEAD` copy, and compiled
-the patched x86-64 driver object against the prepared v7.3.6 headers
-with Type‑C and role-switch support enabled for the compile. `nm`
-confirmed both registration functions in the object. The reviewed source
-files remained clean. |
-| 7 | Checked `MAINTAINERS`, the driver Kconfig and Makefile, Apple
-device trees, and the last 20 local Type‑C commits. |
-| 8 | Checked the documented `priority` ABI, the `0644` permission
-definition, and the successful write path. A host-side test using the
-source capability assignments and actual class visibility callback, with
-device objects stubbed, returned `0644` before and hidden after for
-CD321x. TPS6598x, TPS66993, and TPS25750 returned `0644` in both runs. |
-| 9 | Compared those results with the checked-out stable rules and
-confirmed upstream ancestry. No physical CD321x runtime test or
-independently reported incident was verified. |
+| 1 | Located the exact subject on `origin/master`. Read the Git commit
+object and checked its body, identities, and all five trailers against
+the supplied message. |
+| 2 | Inspected `git show --stat --patch`, the descriptor type,
+initializer expansion, and all four APG4 offsets and base indices.
+Confirmed two hunks in one file. |
+| 3 | Ran range-limited blame, path-limited file and author histories,
+`git show` on the introducing and nearby audio commits, and ancestry
+checks against `HEAD` and release tags. Checked roles in `MAINTAINERS`.
+|
+| 4 | Tried the three `b4 dig` modes and retried the lookup. Canonical
+Lore returned access errors. Retrieved the original headers, diff,
+thread, test reply, and later DP patch from mirrors. Both the archived
+patch and commit produced patch ID
+`19505038e2da10e39ac74c0ab0e1cb14a74d063a`. Checked AMD-GFX revisions
+and stable-list results. |
+| 5 | Semcode was unavailable. Searched the local source for every APG
+constructor caller, traced modeset and audio callbacks, checked the
+Makefile selects the FRL implementation under `link/hwss/`, and compared
+sibling drivers. Searches that included nonexistent optional paths were
+resolved against the actual files. |
+| 6 | Checked the HEAD tag, Makefile version, ancestry, file history,
+and clean target-file status. Dry-applied the patch. The first isolated
+build lacked a DML include path. Repeating it with the driver’s DML
+include flags compiled the object successfully. Verified the symbol size
+with `nm -S`. |
+| 7 | Read display Kconfig, resource-pool dispatch, `MAINTAINERS`, and
+the 20-entry display history. |
+| 8 | Checked FRL resource assignment, audio callback guards, register
+accesses, DRM ioctl permissions, and the saved `.config`. Direct
+hardware behavior and incidence remain unverified. |
+| 9 | Compared the verified findings with the local stable rules. The
+conclusion rests on the bounds error, hardware mapping, and clean
+applicability. |
 
 **YES**
 
- drivers/usb/typec/tipd/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ .../gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c   | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-index 4835391851778..02539378ffeda 100644
---- a/drivers/usb/typec/tipd/core.c
-+++ b/drivers/usb/typec/tipd/core.c
-@@ -150,6 +150,7 @@ struct tipd_data {
- 	irq_handler_t irq_handler;
- 	u64 irq_mask1;
- 	size_t tps_struct_size;
-+	bool no_mode_control;
- 	void (*remove)(struct tps6598x *tps);
- 	int (*register_port)(struct tps6598x *tps, struct fwnode_handle *node);
- 	void (*unregister_port)(struct tps6598x *tps);
-@@ -1249,6 +1250,7 @@ tps6598x_register_port(struct tps6598x *tps, struct fwnode_handle *fwnode)
- 	typec_cap.driver_data = tps;
- 	typec_cap.ops = &tps6598x_ops;
- 	typec_cap.fwnode = fwnode;
-+	typec_cap.no_mode_control = tps->data->no_mode_control;
+diff --git a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
+index e22a6b638a9da..0a34f5d9d9e07 100644
+--- a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
++++ b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
+@@ -286,7 +286,7 @@ static const struct dcn31_vpg_mask vpg_mask = {
+ #define apg_regs_init(id)\
+ 	APG_DCN31_REG_LIST_RI(id)
  
- 	switch (TPS_SYSCONF_PORTINFO(conf)) {
- 	case TPS_PORTINFO_SINK_ACCESSORY:
-@@ -2025,6 +2027,7 @@ static const struct tipd_data cd321x_data = {
- 		     APPLE_CD_REG_INT_DATA_STATUS_UPDATE |
- 		     APPLE_CD_REG_INT_PLUG_EVENT,
- 	.tps_struct_size = sizeof(struct cd321x),
-+	.no_mode_control = true,
- 	.remove = cd321x_remove,
- 	.register_port = cd321x_register_port,
- 	.unregister_port = cd321x_unregister_port,
+-static struct dcn31_apg_registers apg_regs[4];
++static struct dcn31_apg_registers apg_regs[5];
+ 
+ static const struct dcn31_apg_shift apg_shift = {
+ 	DCN31_APG_MASK_SH_LIST(__SHIFT)
+@@ -1386,7 +1386,8 @@ static struct apg *dcn60_apg_create(
+ 	apg_regs_init(0),
+ 	apg_regs_init(1),
+ 	apg_regs_init(2),
+-	apg_regs_init(3);
++	apg_regs_init(3),
++	apg_regs_init(4);
+ 
+ 	apg31_construct(apg60, ctx, inst,
+ 			&apg_regs[inst],
 -- 
 2.53.0
 
