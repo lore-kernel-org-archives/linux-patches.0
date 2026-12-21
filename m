@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869307;
-	b=ciXjzMKhqApgC2UdJlPPjQTYXQNDbEsrOTH1lt49L3u7FtkxpHYd23elY8NhR6UFW9jO
-	 dYiaLaHZ+DPNxYUrrjwjAg5AhRZwDzzvgn76hKvHEQ0k2EdOmyL5dwS63DETBWKh/bUPL
-	 6l8EVADyOTU5qKbGnXmisKOAXDq6KhXtbAf9sCzDa3qCqTMZvCojLxfTlSPQz+y5hoZAi
-	 gTKnXq2JMWNu2AIJvqtQ62pr0c/+xsD/OLr600n1QJwWGH3evW5zFhmJKShY2ppXIRgWH
-	 8jit32CT1p74hSPlw7+qmP2AuCHB8jTof/ev5jUn6rL7D8z7Gdg4KtiSSP7UsbkDErg==
+	t=1797869310;
+	b=TylAdp93OTY51Vge+LbWzHgeph2rzy+2javqQiJ2faCjRSPLTpEa6wgjaXgphGAdkteY
+	 ohuMNck7e01CHQpdxBYXR1mkD4RV+o1MXgV8z7xalQ+KIr/z5dnq1yLPf+Nvbwi/yBDh6
+	 g6GyxnYlbgY7d5WbUavU+SyYfzFRxGzQoWqRlaEGIZlCtUuISCK5pvfZz58VjhChi2pcX
+	 5/l0DPzdYfC67AU2y0QqUfUeP6brVtjnz/hj5e2vpZXahsN4thX7aYBLLOjh9UHEmqWYX
+	 JyuqDnNAeWL9P90q9WYfYkoeb+LQQ3npcL3GQ2p3pghk4RWZUzsGsNxx1kEdfBD0AhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869310;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BPAv/MOmUv8kd1tEQuAfRp5bVp5zzxeOhdU2zHrTE18=;
-	b=lfOydr/x5dxw1seDjE3w4a7tWyGcBy0s98udjlod5kByiOxYjb+WARzVCrSe8LPkFPhJ
-	 3Cv3KSZZTFFYG3NdFkPk7v++rUved6LXODo0F4ZWB1dZW7OZTWdeOuD0GmVu4yUVAQnfB
-	 6Otlm4S8Js2dV49NLrw3jHaHVoKaYRLka14DHIj5cJASglKStcSul6CeynKwgU3iKI1RQ
-	 t6Nmdf6R7M/IfPPMIYeUvfXgQ/SHTKEfctbgRkizh4Qgyg2q4KjutB/QOFCrsRHK1EG0M
-	 1b4E44+EsycXJRIlBcalTA8g7xDG4q1rzA+m40e6BOlgCRm8U8LmI1VUqnRS5fZzRsQ==
+	bh=gfoztyizwC6Ji/YRreFyMg35xoDcfLI35AASr6lmPeI=;
+	b=Qy0VYFPzBZbbSE+/xT5tv5C/THbZ8tlESiihTCwJg7ZmpTpqqQGNSNr17h/qtkEo/R4N
+	 hCJ+Kk+6jDkfJz+gR/yYw3wdLhaws3IyoSRmh1A9bM3eIuelqVyjS4oY4JS9tHqkTz139
+	 ZDFJmoqq6DacxWPmqvn8USg7B2os0l1ZrkG7gt10sBhswh2uUgKubYvtdorKEX5Ls2RPh
+	 MeiWsYE8yPXg5wfQSUxxGL8h08ljnbKjPbLikLOlHtSm3tuhzGHYKNkmEUNqKNFpfTG5w
+	 CQY7BU1eEiW8XidpvKs8KkvdM0rhTocDl6rHUNaEukkc5U+H/zgLT49rASUHKcZNkog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tik4mqea;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QhUS5+y2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B270606A31A;
-	Mon, 21 Dec 2026 16:08:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8C5606A31A;
+	Mon, 21 Dec 2026 16:08:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tik4mqea
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 066071F000D9;
-	Mon, 21 Dec 2026 16:08:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QhUS5+y2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AA881F000D9;
+	Mon, 21 Dec 2026 16:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869307;
-	bh=BPAv/MOmUv8kd1tEQuAfRp5bVp5zzxeOhdU2zHrTE18=;
+	s=korg; t=1797869309;
+	bh=gfoztyizwC6Ji/YRreFyMg35xoDcfLI35AASr6lmPeI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tik4mqea+u6E/EOjeQV2bf7PGK5wQAeWb6slJye/bcMwgE8BEN+gQDu5loTEljc4K
-	 CarN1t67naSRmOKuvJaOR21jC9iK8q3qeuB+6ShOX9ulJtLfOc6hHMKnyTpSar8FVO
-	 fyXE9UmBm6K16V1AcU1IkqFwGiV34UPFzT24U+CY=
+	b=QhUS5+y2dCHQ3CzC7W3O4g/ErSUiOJc48w18GtPzgbbMVxO/UCKLtTnPpYroA4vRs
+	 mGJ3tRzujbfWJKb9SHf+CKwI34lTcHchq5zbJDXzra9qZBleypNYw4ndEQkbgEkEed
+	 7risMLL3VbN87RQwo4XVAhf6zMKMZPy2IS2UYrAI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Matt Fleming <matt@readmodwrite.com>,
-	Marek Kroemeke <mkroemeke@cloudflare.com>,
-	Simon Schippers <simon.schippers@tu-dortmund.de>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	Seth Langer <langerseth15@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 317/359] veth: order rx_notify_masked store before __napi_schedule()
-Date: Mon, 21 Dec 2026 16:53:37 +0100
-Message-ID: <20261221155113.394184763@linuxfoundation.org>
+Subject: [PATCH 7.3 344/359] kconfig: merge_config.sh: preserve mismatch warnings with -r
+Date: Mon, 21 Dec 2026 16:54:04 +0100
+Message-ID: <20261221155114.010143757@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -71,99 +68,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marek Kroemeke <mkroemeke@cloudflare.com>
+From: Seth Langer <langerseth15@gmail.com>
 
-[ Upstream commit 3eebbf8fa9964c7d1c197d62f6610ed6309dcbbe ]
+[ Upstream commit 45906a16c1b14b9fbddcdf6f754d58830c1f35cf ]
 
-__veth_xdp_flush() stores rx_notify_masked = true and then calls
-__napi_schedule(). With threaded NAPI, ____napi_schedule() sets
-NAPI_STATE_SCHED_THREADED with a relaxed set_bit() before
-wake_up_process(). An awake NAPI kthread in napi_thread_wait() sees the
-bit with test_bit(), without the barriers in wake_up_process().
+The -r option enables reporting of redundant configuration entries.
+However, the AWK-based configuration verification introduced an early
+return in warn_mismatch() when this option is enabled, suppressing
+warnings about requested configuration values that did not take effect.
 
-On weakly ordered CPUs such as ARM64, the rx_notify_masked store can
-become visible after the set_bit(). The kthread can then complete a
-full poll in between (masked is rq->rx_notify_masked):
+When -r and -s are used together, the script still exits with an error
+but fails to identify the configuration symbols responsible.
 
-  producer CPU                    NAPI kthread
-  ------------                    ------------
-  WRITE_ONCE(masked, true)
-  set_bit(SCHED_THREADED)
-                                  test_bit(SCHED_THREADED)
-                                  veth_poll()
-                                    napi_complete_done()
-                                    smp_store_mb(masked, false)
-  store masked = true lands, overwrites false
+Remove the early return and the unused warnoverride/warnredun arguments
+from the second AWK invocation, restoring mismatch diagnostics
+independently of redundant entry reporting.
 
-  any producer CPU, later
-  __veth_xdp_flush()
-    masked is true: skip NAPI
+ChatGPT assisted in identifying the regression. Codex assisted
+with implementation and automated regression testing.
 
-Now rx_notify_masked is true while NAPI is idle. __veth_xdp_flush()
-never schedules NAPI again, and the ring stays full. We saw this on
-ARM64 (Ampere Altra Max) with threaded NAPI and a qdisc on the veth:
-the TXQ stayed stopped for good. veth has no ndo_tx_timeout, so
-nothing recovers it.
-
-Without a qdisc, veth_xmit() drops the packet instead of stopping the
-TXQ. The stuck queue then silently drops all its packets, until the
-receiving veth goes down or the last of XDP and GRO is turned off on
-it. Kernels before commit dc82a33297fc ("veth: apply qdisc backpressure
-on full ptr_ring to reduce TX drops") drop in the same way, with or
-without a qdisc.
-
-Commit 68468d8c4cd4 ("veth: fix races around rq->rx_notify_masked")
-opened this window in v5.17, when it moved napi_schedule_prep(), a
-fully ordered atomic, before the store.
-
-Add smp_wmb() between the store and __napi_schedule(). It pairs with
-the kthread side: the test_bit() control dependency in
-napi_thread_wait() and the fully ordered try_cmpxchg() in
-napi_complete_done() order the later smp_store_mb() in veth_poll(). On
-x86_64 smp_wmb() is only a compiler barrier.
-
-The ordering gap is in the threaded NAPI handoff: ____napi_schedule()
-sets NAPI_STATE_SCHED_THREADED with a relaxed set_bit(). A barrier there
-would also cover other drivers with the same pattern. This patch fixes
-veth only, to keep the stable backport small. A core change can follow
-separately.
-
-Verified with herd7 7.58, with the LKMM of v6.18.65 and with herd7's
-arm64 model. Without smp_wmb(), every test reaches the bad state:
-rx_notify_masked is true while NAPI is idle. With smp_wmb() in
-__veth_xdp_flush(), the producer handoff tests report Never, also with
-two producers, with two polls by the kthread, and for arm64 with
-dmb ishst. The tests and results are here:
-
-  https://github.com/netoptimizer/veth-backpressure-performance-testing/tree/main/memory-model
-
-Fixes: 68468d8c4cd4 ("veth: fix races around rq->rx_notify_masked")
-Suggested-by: Matt Fleming <matt@readmodwrite.com>
-Signed-off-by: Marek Kroemeke <mkroemeke@cloudflare.com>
-Reviewed-by: Simon Schippers <simon.schippers@tu-dortmund.de>
-Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
-Link: https://patch.msgid.link/20261209135831.191149-2-hawk@kernel.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: dfc97e1c5da5 ("scripts: kconfig: merge_config.sh: use awk in checks too")
+Signed-off-by: Seth Langer <langerseth15@gmail.com>
+[nathan: Adjust commit message and remove warnoverride argument from
+         second awk invocation, as it is unused even indfc97e1c5da5]
+Link: https://patch.msgid.link/20261217204752.52581-1-langerseth15@gmail.com
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/veth.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ scripts/kconfig/merge_config.sh | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index 2b28448cf9a43..12455f915a068 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -306,6 +306,10 @@ static void __veth_xdp_flush(struct veth_rq *rq)
- 	if (!READ_ONCE(rq->rx_notify_masked) &&
- 	    napi_schedule_prep(&rq->xdp_napi)) {
- 		WRITE_ONCE(rq->rx_notify_masked, true);
-+		/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED.
-+		 * Pairs with try_cmpxchg() in napi_complete_done().
-+		 */
-+		smp_wmb();
- 		__napi_schedule(&rq->xdp_napi);
- 	}
+diff --git a/scripts/kconfig/merge_config.sh b/scripts/kconfig/merge_config.sh
+index ec242e03f509f..71c85cd5f19e1 100755
+--- a/scripts/kconfig/merge_config.sh
++++ b/scripts/kconfig/merge_config.sh
+@@ -295,9 +295,7 @@ make KCONFIG_ALLCONFIG=$TMP_FILE $OUTPUT_ARG $ALLTARGET
+ 
+ # Check all specified config values took effect (might have missed-dependency issues)
+ if ! "$AWK" -v prefix="$CONFIG_PREFIX" \
+-	-v warnoverride="$WARNOVERRIDE" \
+-	-v strict="$STRICT" \
+-	-v warnredun="$WARNREDUN" '
++	-v strict="$STRICT" '
+ BEGIN {
+ 	strict_violated = 0
+ 	cfg_regex = "^" prefix "[a-zA-Z0-9_]+"
+@@ -318,7 +316,6 @@ function get_cfg(line) {
  }
+ 
+ function warn_mismatch(cfg, merged, final) {
+-	if (warnredun == "true") return
+ 	if (final == "" && !(merged ~ / is not set$/ || merged ~ /=n$/)) {
+ 		print "WARNING: Value requested for " cfg " not in final .config"
+ 		print "Requested value: " merged
 -- 
 2.53.0
 
