@@ -1,62 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874376;
-	b=MWvajQz/Nz7rOV0/pBcR4HVmW6Vl1bNi+byqphucCgC5lVp0BQ7WtIyGNTCKu4T00/oq
-	 sEWhUG/DGuYKNIdcRvPrCaj8fY5LZOm3iRTCjvAAoh0PrTY7R9ZQP0hB6Z/iyjS8mdRhl
-	 Cee784KXiwF8frrX1xQmhzmMxPMBjMXQ/Wz7Rar5Hxx0nr4Fn8XslN97DS+5LB36aZa+k
-	 c1xzXR5QKBkYKuYiDuUpeDn/UKYVO860AoLyQPOtu+vFl/mix06hFkdOAmAtzjhEA8ZuX
-	 ZPMAojH3EudLU6LklGwz3OjVzqVTVLq+pw7EdrL9Kme+F79PcJ07U8/+lJpst1iGBNg==
+	t=1797874378;
+	b=f5W9uDi9NsxDipu1kGTlAdbVymrO9Pg87qVdcs7HndbebU6jzL4UNpg+VAfJrFfdx8SY
+	 xlyUVE1oQIPg6oV3ATj+g2uc5KQ8SM4w/5ataAvBa/3HRiO2JiQ8QMvAQL6mlIWMQoxMJ
+	 c6Zkm/iLKsDciqvvtODM5UQGv1h40WiZo1h9Cytq7lgJ0pCF79fEbyu4Iorr8JyE55iEG
+	 jy/2R4RpmQHDtpuIgJ9tJNBm5iwGMQveGrzWvu61uJ1VGyPCGf7dKLtYHnP2hz3dDtmPs
+	 VgMWsLY0GpztRNZMhnri/uUqFCFmIBnBoUILRc3L7cRK1OcTfvO2I1EoVUYf6Ew4bHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874378;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=sjmAnSRHgZljL4LUTRObCQ3Mg33+SMym/rx4HhvFQuM=;
-	b=yd5s7PmCvewokOLml2KdCyJjQdWrC8Ekya2458dRmQNtTyzsC18IQgYTO4CqF5/Uijtk
-	 aaNintGQMLrrTPHdNaCxU81MfcQoecExPrYvzmQijb34YBg1jG0EMoHB1QTGx4lqMhShl
-	 PSvgrXVYGOVi8hTS0NySo2uio2J/6NQDTO5rrYkMitt0B+UOE4gq340WPKFL8xvzDuOKK
-	 BVTCihnaHBu2HKOrwM09kFgl+6fm3lTPKwfWCu6yyMltIwdANyL7AD4GecPlzra0a1lcR
-	 czPBYPBxx7ZirupwE11NdXvSLKuT3Wz/FGR9tcBB+QPlqoljWOEfhVe2kK3qbAdfehQ==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=Z3Vvzh82mCucDFciNF1hH++vHsYeoNKYCudsQfZdw5c=;
+	b=nwvZgUHdrcKtfO9yXd3B7UEKE20/EJOL7pVhWgIbNuTb9+4Wig/JalJ5A8wIjFC/1t3Q
+	 zV6EuoSI3nUVBFCPdl97ZdfEEvp7vr6kPioRwkzlDNfiF4PaYRDGThgTR0MGkyUvykbiu
+	 SvLyPhQ1bWxq2AWBPPZHRZPTCfleXC8Yl30ly0c67SJQjtR7Jaz3eyt2jOdUaFn4NGELE
+	 1iAh3sKD1BFGRi7gi5ohk7ooCXuR6XoS8gOVS0Zo7DH7DsWfN+VSmq2rTnyFGI3T5xWtE
+	 cYuR2N+o8OqyHmBnNQ1YXyMQkd5oMgxz4lHK8BaAwRDu6wNB1CKAXkSvGOQDnd1wHSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKS3hOvS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtFFzTIz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2051E607C08E;
-	Mon, 21 Dec 2026 17:32:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37079606E131;
+	Mon, 21 Dec 2026 17:32:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKS3hOvS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5CD1F000DA;
-	Mon, 21 Dec 2026 17:32:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtFFzTIz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53B851F000DA;
+	Mon, 21 Dec 2026 17:32:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874375;
-	bh=sjmAnSRHgZljL4LUTRObCQ3Mg33+SMym/rx4HhvFQuM=;
+	s=k20260515; t=1797874378;
+	bh=Z3Vvzh82mCucDFciNF1hH++vHsYeoNKYCudsQfZdw5c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NKS3hOvSZLTqcR2AW4tdOQBs5xhxw4PJ9/k/udgnLS5AYDCkaqcYxyP1qkTnObCN7
-	 Siaw1tpqhZgFe1Mk+V+/TDt/HNlXVhUyDBHtJsW6YsIRbUNBOXyCXuhr0VXoHjh2vh
-	 LxhE7oyK4V33dA9j3kOYzBhTh4XkMVuU3xZCr0ocYiwvjDnnjv8Cy9GvAbdjG66w4H
-	 4eGWYX6C5pVKGDzArvcwX3UWJDJl7Dq0w1nTPLZdeaU5r86d5OWSi/YfSDEfG20cdO
-	 TnipLwEp2gCilQcxvRWTTbw3rcIaIXJcaNLUcI/+adK39sfbRKqERvKszp53P3VbXY
-	 0Z4g/NCJ44QxQ==
+	b=mtFFzTIz8Z6ln2MAIaEEJlpVHo5OSihm9+dyoahzAGp7DM22x960irIqwC9kKj6TU
+	 LtH6ZOeE1WLoMQNF+0oaLFMddk/2mnaj7NOVJti0tddKs3yeZbRZJyADNP1cnPkAo4
+	 7z719OO5PvoB63er5NH7CltKCGYvcgvNOJrP6k7v7zOuGswdTZxTyUFDJPuuseT15e
+	 TnPCHrKIpm7jipv2+YUZwCWos2FlRzauDmEY+/6Jvu4/uuOKPjXo0K7kflP9YGvWic
+	 HGXC9hRhPVfYqBivZafWpE5HX2o/rK/cnPlIFo8nDGTeR3ychevye3XnIl3bZtnO+B
+	 pCc9j8stvCklw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Svyatoslav Ryhel <clamor95@gmail.com>,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Thierry Reding <treding@nvidia.com>,
+Cc: John Hubbard <jhubbard@nvidia.com>,
+	Timur Tabi <ttabi@nvidia.com>,
+	Zhi Wang <zhiw@nvidia.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	corbet@lwn.net,
+	dri-devel@lists.freedesktop.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ARM: tegra: tf701t: Add core-supply to PMC node
-Date: Mon, 21 Dec 2026 11:59:03 -0500
-Message-ID: <20261221171316.1184659-628-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] gpu: nova-core: set MCTP transport header version to 1
+Date: Mon, 21 Dec 2026 11:59:04 -0500
+Message-ID: <20261221171316.1184659-629-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,185 +75,354 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Svyatoslav Ryhel <clamor95@gmail.com>
+From: John Hubbard <jhubbard@nvidia.com>
 
-[ Upstream commit abe9ba7d3808d6d82bb1a823902d43f43d54de3a ]
+[ Upstream commit 6f0bdccfff6c84bd33f0385517c6f1f331a5ea04 ]
 
-Add required core supply to Tegra PMC node.
+FSP, the GPU's Foundation Security Processor, receives the driver's
+messages as packets of MCTP, the Management Component Transport
+Protocol. It requires header version 1 in bits 3:0 of the MCTP transport
+header.
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+Nova-core left those bits at zero, so every Chain of Trust request and
+every Product Reconfiguration Control request that it sent carried an
+invalid transport header.
+
+Declare the version field and set it. Declare the destination endpoint
+ID field as well. The driver leaves that field at zero.
+
+Assisted-by: LLM
+Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+Reviewed-by: Timur Tabi <ttabi@nvidia.com>
+Reviewed-by: Zhi Wang <zhiw@nvidia.com>
+Link: https://patch.msgid.link/20260918010719.1176945-3-jhubbard@nvidia.com
+[acourbot: explicitly set deid field]
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "ARM: tegra: tf701t: Add core-supply to PMC node"
-(abe9ba7d3808d) go into 7.3.y?
+**Backport `6f0bdccfff6c` to the checked-out v7.3.6 tree.** Nova-core
+sends `0xc0000000` as the MCTP transport header on its Chain of Trust
+and Product Reconfiguration Control requests. The required value is
+`0xc0000001`. Both request paths are live in this checkout, and the
+patch applies cleanly. The malformed packet is verified. How often
+deployed firmware rejects it is unknown. [Local header
+constructor](/home/sasha/linux-cve/drivers/gpu/nova-core/mctp.rs:50) ·
+[DMTF MCTP Base Specification](https://www.dmtf.org/sites/default/files/
+standards/documents/DSP0236_1.3.pdf)
 
-Yes. Without this one line, PMC probe fails on the ASUS TF701T, and that
-breaks most devices on the board in 7.3.y.
+### Phase 1 — Commit message
 
-**The problem.** This tree (v7.3.6) has commit 4cc90d4c043e ("ARM:
-tegra: Configure Tegra114 power domains", in mainline since v7.2). It
-added a `core-domain` node to the Tegra114 PMC. The PMC driver then
-looks up a `core` regulator for that domain, and probe fails when the
-supply is missing. Mikko's follow-up fa9ac42208aa added `core-supply` to
-Dalmore, SHIELD and TN7, and is already in this tree as 5df65669c2b21.
-On the list, Mikko wrote: *"This skips TF701T since there is already a
-patch on the mailing list for it."* This candidate is that patch. In
-this tree, tf701t is the only Tegra114 board without `core-supply`.
+- **1.1 Record:** Subsystem `gpu: nova-core`. Action `set`. The subject
+  specifies the required MCTP transport-header version.
+- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
+  off-by: John Hubbard <jhubbard@nvidia.com>`, `Reviewed-by: Timur Tabi
+  <ttabi@nvidia.com>`, `Reviewed-by: Zhi Wang <zhiw@nvidia.com>`, the
+  `Link` below, and `Signed-off-by: Alexandre Courbot
+  <acourbot@nvidia.com>`. Courbot also records that he explicitly set
+  `deid`. There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
+  or stable `Cc` trailers. [Submission link from the commit](https://pat
+  ch.msgid.link/20260918010719.1176945-3-jhubbard@nvidia.com)
+- **1.3 Record:** The author identifies the failure at the firmware
+  interface. The constructor leaves bits 3:0 at zero on every outgoing
+  COT and PRC request. The message gives no affected kernel version,
+  observed boot failure, error log, or reproducer.
+- **1.4 Record:** This is an explicit protocol correctness fix. The
+  subject says “set,” and the body identifies both the invalid value and
+  the requests carrying it.
 
-## Phase 1: Commit message
-- **1.1 Subject.** Record: [ARM: tegra: tf701t] [Add] the required core-
-  supply to the PMC node. It reads like a feature, but it completes a
-  regression fix.
-- **1.2 Tags.** Record: SoB from Svyatoslav Ryhel (the board
-  maintainer), Reviewed-by from Mikko Perttunen (NVIDIA), SoB from
-  Thierry Reding (Tegra maintainer). No Fixes:, Reported-by:, Link: or
-  Cc: stable.
-- **1.3 Body.** Record: one line, "Add required core supply to Tegra PMC
-  node". It doesn't describe a symptom.
-- **1.4 Hidden fix?** Record: yes. It is the tf701t half of
-  fa9ac42208aa, which carries `Fixes: 4cc90d4c043e`.
+### Phase 2 — Diff
 
-## Phase 2: Diff
-- **2.1 Scope.** Record: one line added to one file, in the
-  `pmc@7000e400` node.
-- **2.2 Behavior change.** Record: before,
-  `devm_pm_opp_set_regulators(pmc->dev, {"core"})` fails because the OPP
-  core uses `regulator_get_optional()` (`drivers/opp/core.c:2262`) and
-  there is no supply. That fails `tegra_pmc_core_pd_add()`
-  (`drivers/soc/tegra/pmc.c:1476`), then `tegra_powergate_init()`, then
-  PMC probe (`pmc.c:3144-3146`). After, the supply resolves to
-  `vdd_core` (palmas smps45, defined at line 1457 of the same file).
-- **2.3 Bug type.** Record: a DT hardware-description fix for a missing
-  required property, which causes probe failure.
-- **2.4 Quality.** Record: obviously correct. It is identical in form to
-  fa9ac42208aa, and the label already exists. Regression risk is close
-  to zero and limited to one board.
+- **2.1 Record:** `drivers/gpu/nova-core/mctp.rs` changes by **+14/−2**.
+  `Documentation/gpu/nova/core/fsp.rst` changes by **+2/−0**. The only
+  hand-written function changed is `MctpHeader::single_packet()`. Total
+  scope is **+16/−2** within one driver and its documentation.
+- **2.2 Record:** The Rust hunk declares destination endpoint ID at bits
+  15:8 and version at bits 3:0. The constructor starts from zero, writes
+  version 1 and destination 0, and sets SOM and EOM. The documentation
+  hunk adds those two fields to the packet layout. [Local layout
+  documentation](/home/sasha/linux-
+  cve/Documentation/gpu/nova/core/fsp.rst:99)
+- **2.3 Record:** The bug is an omitted wire-format field on the normal
+  transmit path. Evaluating the old and new constructors gives an XOR of
+  `0x00000001`. Explicitly assigning destination zero contributes no
+  change to the transmitted value.
+- **2.4 Record:** Regression risk is low. The existing `u32` storage
+  accommodates both fields, the local bitfield macro checks constant
+  values against field width, and the diff leaves packet size and
+  receive validation intact. [Bitfield setter](/home/sasha/linux-
+  cve/rust/kernel/bitfield.rs:498)
 
-## Phase 3: Git history
-- **3.1 Blame.** Record: the pmc node is old. The breakage comes from
-  4cc90d4c043e, which is in v7.2 and v7.3, so in this tree.
-- **3.2 Fixes target.** Record: the implied target 4cc90d4c043e is in
-  this tree. The sibling fix fa9ac42208aa is also here as 5df65669c2b21.
-- **3.3 Related changes.** Record: this is patch 2/10 of "ARM: tegra:
-  tf701t: Add new features" v3. Patch 1/10 (dbfca36538f00, DFLL) is not
-  in this tree, but the two patches are independent.
-- **3.4 Author.** Record: Svyatoslav Ryhel wrote both 4cc90d4c043e and
-  the tf701t DT.
-- **3.5 Dependencies.** Record: none. `git apply --check` of
-  abe9ba7d3808d on v7.3.6 passes cleanly.
+### Phase 3 — Git history
 
-## Phase 4: Mailing list
-- **4.1 Thread.** Record: `b4 dig` found v1 (2026-06-04), v2
-  (2026-07-21) and v3 (2026-07-31). The applied patch is v3 02/10. No
-  NAKs; the author asked Thierry to pick the series.
-- **4.2 Reviewers.** Record: Mikko Perttunen reviewed it, and the DT
-  maintainers, the Tegra maintainers and the linux-tegra list were Cc'd.
-- **4.3 Bug report.** Record: the fa9ac42208aa thread confirms the
-  problem. Mikko says core-supply "is required" after 4cc90d4c043e and
-  that tf701t was skipped only because this patch was pending.
-  Svyatoslav tested it on TN7.
-- **4.4 Series.** Record: the other nine patches are new features (DFLL,
-  EMC, thermal and so on) and are not needed here.
-- **4.5 Stable list.** Record: my `lei` search for stable discussion
-  returned nothing relevant. The query was malformed, so this is
-  unverified.
+- **3.1 Record:** `944a0fedca7ed` introduced the constructor with the
+  version omitted. `d317e4585fa39` put it on the COT boot path. Both
+  first appeared in the v7.2 development cycle. Blame attributes the
+  current `Self::zeroed()` expression to `064375c89bd10`, a bitfield
+  conversion that preserved the original encoding. The adjacent
+  documentation came from `9b81ca3c96d21`.
+- **3.2 Record:** There is no `Fixes` target. I checked the original
+  constructor, its default implementation, the conversion diff, and
+  ancestry directly.
+- **3.3 Record:** `56006044df9c6` factored out the common FSP message
+  header. `29073113cf004` added the PRC vGPU-mode read. Both are
+  ancestors of local `HEAD`. The candidate was posted in a series but
+  has standalone value for these existing callers.
+- **3.4 Record:** John Hubbard is a regular contributor to this code.
+  His local history includes the MCTP types, FSP messaging, and
+  Hopper/Blackwell COT boot. The listed Nova-core maintainers are Danilo
+  Krummrich and Alexandre Courbot. [MAINTAINERS](/home/sasha/linux-
+  cve/MAINTAINERS:8373)
+- **3.5 Record:** The candidate needs the local bitfield macro and
+  existing constructor. Both are present. The neighboring NVDM
+  constructor already uses a generated `with_const_*` setter. No
+  additional commit is needed. [NVDM constructor](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/mctp.rs:75)
 
-## Phase 5: Code semantics
-- **5.1 Code involved.** Record: DT only. The consumer is
-  `tegra_pmc_core_pd_add()`.
-- **5.2 Callers.** Record: `tegra_powergate_init()` calls it from
-  `tegra_pmc_probe()`, so it runs on every boot.
-- **5.3 Callees.** Record: `devm_pm_opp_set_regulators()` calls
-  `regulator_get_optional()`.
-- **5.4 Reach.** Record: `tegra114.dtsi` has about 15 nodes with `power-
-  domains = <&pd_core>` (PWM, I2C, SPI and others), and the powergates
-  are registered after the core domain. If PMC probe fails, none of
-  those genpd providers exist.
-- **5.5 Similar cases.** Record: Dalmore, roth and tn7 were fixed the
-  same way. tf701t is the last one.
+### Phase 4 — Mailing list and external evidence
 
-## Phase 6: This tree
-- **6.1 Bug present?** Record: yes. Tree is v7.3.6, 4cc90d4c043e is
-  present, `tegra114_pmc_soc.supports_core_domain = true`, and tf701t
-  has no `core-supply`.
-- **6.2 Backport difficulty.** Record: applies cleanly with an offset.
-- **6.3 Already fixed?** Record: only the sibling boards
-  (5df65669c2b21). tf701t is still broken.
+- **4.1 Record:** The patch progressed from v1 **03/27**, through v2
+  **04/31**, to v3 **02/33**. Zhi Wang requested the documentation
+  update in v1. Courbot requested the explicit destination-zero
+  assignment in v3 and incorporated it. V3 was the latest revision
+  found. The patch-specific replies contain neither a NAK nor a stable
+  nomination. [v1
+  review](https://lore.kernel.org/all/20260820123819.20bc6289@inno-
+  dell/) · [v2 submission](https://lore.kernel.org/all/20260822015448.23
+  8214-5-jhubbard@nvidia.com/) · [v3 maintainer reply](https://lore.kern
+  el.org/all/DLLVM3MU2HNN.1XWJYDUX8954I@nvidia.com/)
+- **4.2 Record:** `b4 dig -w` and the original mail headers confirm that
+  both listed maintainers received the patch, along with the `nova-gpu`
+  and `linux-kernel` lists. Tabi and Wang supplied the review trailers.
+  [Original submission](https://lore.kernel.org/all/20260918010719.11769
+  45-3-jhubbard@nvidia.com/)
+- **4.3 Record:** The commit link leads to the submission. I found no
+  separate incident report or affected-user count. Hubbard reported
+  series testing on Turing, Ampere, and Blackwell, including an RTX PRO
+  6000 Blackwell. Blackwell exercises the relevant FSP boot
+  architecture. The report gives no isolated before-and-after test of
+  this patch. [Author’s test report](https://lore.kernel.org/all/2026091
+  8010719.1176945-1-jhubbard@nvidia.com/)
+- **4.4 Record:** The series moves Nova-core to the r000 firmware ABI at
+  patch 27. The author states that the earlier patches still boot r570.
+  Patch 2 corrects an existing packet constructor and uses none of the
+  later firmware interfaces. [Series cover letter](https://lore.kernel.o
+  rg/all/20260918010719.1176945-1-jhubbard@nvidia.com/)
+- **4.5 Record:** No stable-specific discussion surfaced in the
+  searches. Direct stable-list queries returned HTTP 403 or a server
+  error, so the archive-wide result is **unverified**. It carries no
+  weight in the decision.
 
-## Phase 7: Subsystem
-- **7.1** Record: ARM Tegra board DT. Peripheral, affects one device.
-- **7.2** Record: actively developed by the board maintainer.
+### Phase 5 — Code semantics and reachability
 
-## Phase 8: Impact and risk
-- **8.1 Who.** Record: ASUS TF701T owners.
-- **8.2 Trigger.** Record: every boot.
-- **8.3 Severity.** Record: PMC probe failure, which loses the core and
-  powergate power domains, so dependent devices never probe. HIGH for
-  that board; it's a boot-level regression that started in v7.2. The
-  exact list of devices lost on real hardware is unverified.
-- **8.4 Risk vs benefit.** Record: one DT line that only affects tf701t,
-  so risk is minimal. Benefit is high for that board.
+- **5.1 Record:** The modified function is
+  `MctpHeader::single_packet()`. `MctpHeader::is_single_packet()` is a
+  separate receive-side predicate.
+- **5.2 Record:** The constructor has one direct caller,
+  `FspMessageHeader::new()`. Both `FspCotMessage::new()` and
+  `FspPrcMessage::new()` call it. [Common
+  constructor](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:185) ·
+  [COT caller](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:291) ·
+  [PRC caller](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:328)
+- **5.3 Record:** The constructor calls only zero-initialization and
+  field setters. Downstream, `send_sync_fsp()` passes the message bytes
+  to `falcon.send_msg()`, which writes them to FSP memory and updates
+  the queue pointers. No later step supplies the missing version. [FSP
+  send path](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:442) ·
+  [Falcon queue writer](/home/sasha/linux-cve/drivers/gpu/nova-
+  core/falcon/fsp.rs:135)
+- **5.4 Record:** PCI probe calls `Gpu::new()`. For COT, GPU
+  initialization calls `Gsp::boot()`, the chipset boot method, then
+  `Fsp::boot_fmc()`. For PRC, `VgpuManager::new()` calls
+  `detect_state()`, which calls `Fsp::read_vgpu_mode()` on eligible
+  hardware. This is device-probe context. I found no direct unprivileged
+  syscall caller. [PCI probe](/home/sasha/linux-cve/drivers/gpu/nova-
+  core/driver.rs:70) · [GPU initialization](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/gpu.rs:369) · [COT boot](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/gsp/hal/gh100.rs:175) · [PRC
+  detection](/home/sasha/linux-cve/drivers/gpu/nova-core/vgpu.rs:57)
+- **5.5 Record:** The generic kernel MCTP transmitter sets version 1.
+  Nouveau’s GH100 COT sender also omits the version when constructing
+  its header. That is a separate implementation outside this candidate’s
+  scope. [Generic MCTP transmitter](/home/sasha/linux-
+  cve/net/mctp/route.c:1200) · [Nouveau COT sender](/home/sasha/linux-
+  cve/drivers/gpu/drm/nouveau/nvkm/subdev/fsp/gh100.c:214)
 
-## Phase 9: Synthesis
-- **For:** it completes a fix whose sibling is already in this tree, it
-  fixes a regression present in this tree, it is one line, the
-  maintainer reviewed it, it applies cleanly, and the DT-fix exception
-  covers it.
-- **Against:** the commit message doesn't describe the failure, and it
-  came in through a feature series.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Fixes a real bug: PASS.
-  3. Important: PASS (probe or boot failure on the board).
-  4. Small: PASS (1 line).
-  5. No new feature: PASS.
-  6. Applies: PASS.
-- **Exception category:** DT fix for existing hardware.
+### Phase 6 — Local applicability
 
-## Verification
-- [Phase 1] Read the upstream commit abe9ba7d3808d (on origin/master):
-  tags as listed above.
-- [Phase 2] `pmc.c:1461-1497`: a missing supply makes
-  `tegra_pmc_core_pd_add` fail through `dev_err_probe`. `pmc.c:3144`
-  propagates that to probe failure. `opp/core.c:2262` uses
-  `regulator_get_optional`.
-- [Phase 3] `git describe` shows v7.3.6. `merge-base` shows 4cc90d4c043e
-  is in v7.2 and v7.3. 5df65669c2b21 is the backport of fa9ac42208aa and
-  covers only dalmore, roth and tn7. dbfca36538f00 is not in this tree.
-- [Phase 4] `b4 dig -a`: v1, v2 and v3, applied version is v3 02/10. In
-  the fa9ac42208aa thread, Mikko says he skipped TF701T because of this
-  patch.
-- [Phase 5] `grep` in `tegra114.dtsi`: the `pd_core` consumers and the
-  `core-domain` node are present.
-- [Phase 6] `grep core-supply` on the tegra114 boards: only tf701t has
-  0. `vdd_core` is defined at line 1457. `git apply --check` passes.
-- UNVERIFIED: I didn't do a dtb build, the stable-list `lei` search was
-  malformed, and I couldn't confirm on hardware which devices fail.
+- **6.1 Record:** `git describe HEAD` reports **v7.3.6** at
+  `1a0388846138`. The Makefile agrees. The checked-out constructor still
+  sets only SOM and EOM. [Local constructor](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/mctp.rs:50)
+- **6.2 Record:** Both affected files are byte-identical to the
+  candidate parent’s versions. `git apply --check --verbose` succeeded
+  for both. Backport difficulty is **clean apply**, with no adjustment.
+- **6.3 Record:** Local path history, the constructor, and the send path
+  show no equivalent correction. The earlier bitfield conversion and
+  shared-header refactor still produce version zero.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT** for affected NVIDIA GPUs. This code
+  participates in GPU firmware boot. `CONFIG_NOVA_CORE` defaults off,
+  requires Rust and little-endian 64-bit PCI, and its Kconfig describes
+  the driver as work in progress. [Nova-core Kconfig](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/Kconfig:1)
+- **7.2 Record:** The subsystem is active. The latest 20 local path-
+  history entries include firmware loading, FSP changes, and
+  `6eaaa743e3cc8`, which corrected initial RPC ordering during GSP boot.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** COT affects Nova-core on Hopper and Blackwell FSP
+  paths. The local PRC query is narrower: vGPU capability is enabled for
+  Blackwell GB20x, and detection requires SR-IOV with at least two total
+  VFs. [FSP chipset selection](/home/sasha/linux-cve/drivers/gpu/nova-
+  core/fsp/hal.rs:29) · [vGPU chipset selection](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/vgpu/hal.rs:16)
+- **8.2 Record:** Every request that reaches either constructor gets the
+  wrong version. There is no timing window. Frequency of firmware
+  rejection is unverified.
+- **8.3 Record:** **HIGH device-level impact if firmware rejects COT:**
+  the boot error propagates through GPU construction and fails probe. A
+  PRC read error instead causes a warning and disables vGPU in the
+  driver’s detected state. The verified defect is the malformed
+  transmission. I found no report establishing a host crash, data loss,
+  or security impact. [COT error propagation](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/fsp.rs:535) · [PRC error
+  handling](/home/sasha/linux-cve/drivers/gpu/nova-core/vgpu.rs:44)
+- **8.4 Record:** The benefit is correcting every affected request at
+  its shared source. The regression risk is low because exactly one
+  transmitted bit changes to its specified value. That trade-off favors
+  backporting even without a measured rejection rate.
+
+### Phase 9 — Stable rules and decision
+
+**9.1 Record:** The protocol requirement, incorrect local encoding, live
+callers, hardware-tested series, maintainer review, and clean
+application support inclusion. The limiting evidence is the driver’s
+opt-in status and the absence of a reported failure tied specifically to
+version zero. The decision rests on the verified protocol defect.
+
+**9.2 Record:** I applied the six requested criteria against the local
+rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Specified encoding, one-bit
+numerical difference, reviewed patch, author-reported Blackwell series
+test |
+| Real bug affecting users | PASS | Existing device initialization sends
+malformed COT and eligible PRC requests |
+| Important issue | PASS | The incorrect field is on the required GPU
+firmware boot exchange |
+| Small and contained | PASS | +16/−2 across one driver source and its
+documentation |
+| No new feature or public API | PASS | Corrects serialization in an
+existing private constructor |
+| Applies to this tree | PASS | Exact preimages and successful `git
+apply --check` |
+
+**9.3 Record:** No exception is needed. The documentation accompanies a
+runtime protocol fix.
+
+**9.4 Record:** The individual commit is suitable for v7.3.6. It
+corrects the existing FSP exchange independently of the wider firmware
+series.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified `HEAD` with `git describe`, `rev-parse`, and the
+Makefile. Located the upstream candidate by path-limited subject search
+and read its full message and trailers. |
+| 2 | Inspected the patch, `--numstat`, both original files, and the
+setter implementation. A source-based encoding check produced
+`0xc0000000 → 0xc0000001`, XOR `1`. |
+| 3 | Blamed both changed regions, read the original constructor and
+macro conversion, checked release and `HEAD` ancestry, and searched file
+and author history. These established introduction, later consumers, and
+local prerequisites. |
+| 4 | Plain `b4 dig` timed out. The revision lookup succeeded on retry,
+and `-w` returned the v3 link and recipients. Read all three Lore thread
+mboxes, verified the reviews and cover-letter testing, and checked the
+DMTF specification. Direct web and stable-archive lookups had access
+errors. Separate indexed searches yielded no stable-specific discussion.
+|
+| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
+traced both request constructors through PCI probe and the firmware
+queue. Checked chipset dispatch, receive handling, generic MCTP, and
+Nouveau. |
+| 6 | Compared both candidate-parent blobs to `HEAD`, checked the
+working copies, searched local history for an equivalent fix, and ran
+the application and whitespace checks successfully. |
+| 7 | Read `MAINTAINERS`, Kconfig, and the latest 20 path-limited driver
+history entries to verify ownership, configuration, and activity. |
+| 8 | Traced COT error propagation and PRC fallback separately.
+**Unverified:** rejection frequency, affected-user count, and a direct
+unprivileged trigger. |
+| 9 | Read the checkout’s stable rules and confirmed candidate ancestry
+in the Torvalds remote. I did not build or hardware-test the patch
+locally. The hardware evidence comes from the author’s series report. |
 
 **YES**
 
- arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/gpu/nova/core/fsp.rst |  2 ++
+ drivers/gpu/nova-core/mctp.rs       | 16 ++++++++++++++--
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts b/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
-index e563beaa2bb1d..89f81642a0a79 100644
---- a/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
-+++ b/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
-@@ -1599,6 +1599,7 @@ pmc@7000e400 {
- 		nvidia,core-pwr-off-time = <2000>;
- 		nvidia,core-power-req-active-high;
- 		nvidia,sys-clock-req-active-high;
-+		core-supply = <&vdd_core>;
+diff --git a/Documentation/gpu/nova/core/fsp.rst b/Documentation/gpu/nova/core/fsp.rst
+index 52d618d22bb89..60c647181da03 100644
+--- a/Documentation/gpu/nova/core/fsp.rst
++++ b/Documentation/gpu/nova/core/fsp.rst
+@@ -106,6 +106,8 @@ All FSP messages share a common header format consisting of two 32-bit words:
+ - Bit 30: EOM (End of Message)
+ - Bits 29:28: Packet sequence number
+ - Bits 23:16: Source Endpoint ID
++- Bits 15:8: Destination Endpoint ID
++- Bits 3:0: MCTP header version (1)
  
- 		/* Clear DEV_ON bit in DEV_CTRL register of TPS65913 PMIC  */
- 		i2c-thermtrip {
+ **NVDM header** (NVIDIA Vendor Defined Message):
+ 
+diff --git a/drivers/gpu/nova-core/mctp.rs b/drivers/gpu/nova-core/mctp.rs
+index 90c642c91a724..f62e79f56b05a 100644
+--- a/drivers/gpu/nova-core/mctp.rs
++++ b/drivers/gpu/nova-core/mctp.rs
+@@ -42,13 +42,25 @@ bitfield! {
+         29:28 seq;
+         /// Source endpoint ID.
+         23:16 seid;
++        /// Destination endpoint ID.
++        15:8 deid;
++        /// MCTP header version.
++        3:0 version;
+     }
+ }
+ 
+ impl MctpHeader {
+-    /// Builds a single-packet MCTP header (`SOM=1`, `EOM=1`, `SEQ=0`, `SEID=0`).
++    /// The MCTP header version that this driver uses.
++    const VERSION: u32 = 1;
++
++    /// Builds the MCTP header of a message that fits in one packet: `SOM` and `EOM` set, the
++    /// version set, and every other field zero.
+     pub(crate) fn single_packet() -> Self {
+-        Self::zeroed().with_som(true).with_eom(true)
++        Self::zeroed()
++            .with_const_version::<{ Self::VERSION }>()
++            .with_const_deid::<0>()
++            .with_som(true)
++            .with_eom(true)
+     }
+ 
+     /// Returns whether this is a complete single-packet message (`SOM=1` and `EOM=1`).
 -- 
 2.53.0
 
