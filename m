@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869395;
-	b=ZeG6qqMXCtNVtLs40zQGnF6+qCIINFTETEdnx4/VdoGiZj3H623Q122KrAYvprWme8HV
-	 5IlW5BL+rSUW5ssM5uUGKQaSkyWf3wuJw+Cf50/6EBAxRLkb4ry4FNtMh/bac7ZaP40rj
-	 IPSekQXNnXTsHyyoGocSVNHe3ubtP7qjGs7UkK4dxI51zPzWu0QXDNej9yaB3Gw2KHExU
-	 9F3xICrsNVkEELrSr3uJGQ6VAmp5eVOMzQzp5ePlxdKd4NBi8726h7QsFnDQ3TWisoVeo
-	 lnxBwBH113lHp5Ncj/czpd6KmepRC1yWfJwYgapR78kBhFwhsqd2Fh+SyFv/6W5dnUg==
+	t=1797869397;
+	b=gVdJF0f1FkZrEzICbGKv3f/A5mGx0vnCW+NjJrvKNSKPEn+4/rTXjAYcpWtnUDD6SgP9
+	 k/TcB3It9jH0IOLiyrXiO0CWBZrqjfrdvdyzs7qr0uzPFWtNSRNUeV25wfC4jlulmZQbe
+	 MlvAkV31CjqfvMSH9z2zfvmUsBUfmry17UkrnIcycJdV+Wwp57w6YAGX/+w5DgRdgchV3
+	 KOO/J5MBeOQk1pgAguRLJsM/UjdWyRfAxKz64qPmisq4u9ySPMkgmerj3+iFGpVLWKsZB
+	 tz98L3+T/R2kC573gde8LYGkxXxL8N9OL9C/3xNaJyX/Mb4ZzaObVay4KV9Wu9BK9lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869397;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ucyq1xhUTUNoSjaIsw8Y+mXv8M3+HQujQHHGPPfRbXo=;
-	b=O0R7J+rwh8fNtz3kN+32qG7kdEMGvlMDVZLWDkCEzIMP/LRR9Bm/Dv9our2NvAOiE02U
-	 HBiNgyb7oEopq42LhQYEJt+vvQ++L7xmgfjdze5p+kz0WwCGWtnAKd1EWkx7x+dnceehL
-	 LTBhwuj+YKQHazHnYt0ehlr1WZNgl+kFz8xtFW7qjo+yCyoWu5pLM74DGGPLX3X7PvGDO
-	 ugbBoU1e2a/lAQiDIa8GkAGXcBFztoflAsrP60Uies5f6/ECCnIHE4BijV0J8tJMR/XkE
-	 o9fSXyDgX0kcZeDsStWIPIadvAbjT3UXUfwC/et+JbD/e+JIH20A0QB1a6rxB/Z6REg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8Ew4hcAYUQXdHUNGCsufKpHkrk34n/2bFsp1NaS8NJc=;
+	b=t4WXn1+fJDWhAGnF+drxPTgVQ8QA58qPqvAG0oURAG0gdVfmV89qIKUDXuiaEXawN46P
+	 UaikGQE2viKAWyc3Eeq40GKf+155ndx2OvCxPTvjCE8uuGb0WPI2oaTznTr5Ak7bcg42e
+	 bCU23kUGWXQ/vg0obIpaPqVpsW5PMt/vouRb+kXRx87uXKC2a+sJs4+RgsyAgQCh1iw1K
+	 tdfp6YuvDYQMa1oVJymgTDoI1mGt1llqGlkO7E/xGwrLA6UjwBNRydajXw3IM8U5Q6xQf
+	 5pcsXI/ibm95y143CUfsPjwKFYsEcbBhRMllhh+8EStNo3NFALR01rfzWdBFOb95e2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h5DXdGl3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AcvaDnlo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53348606A31A;
-	Mon, 21 Dec 2026 16:09:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB8B606A31A;
+	Mon, 21 Dec 2026 16:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h5DXdGl3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB891F000D9;
-	Mon, 21 Dec 2026 16:09:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AcvaDnlo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37D261F000D9;
+	Mon, 21 Dec 2026 16:09:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869395;
-	bh=Ucyq1xhUTUNoSjaIsw8Y+mXv8M3+HQujQHHGPPfRbXo=;
+	s=korg; t=1797869397;
+	bh=8Ew4hcAYUQXdHUNGCsufKpHkrk34n/2bFsp1NaS8NJc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h5DXdGl326UJjMNmX7UgSQRNR2xOKqDn+gPiIe9Z3YgZtYY2F5AOgKGb4kygmgDrF
-	 8OUlBCJnGcnsneaJyJ5mivPLI6wPn6+DgjOHsAhdi+YPy0Q4CYzXiq/+4pV6vFyXUS
-	 HpBFlQH6evIM43dGrRG5FZ0VGOQC5l6KnSvVT3Xs=
+	b=AcvaDnloliGaiArNa674VSj7vyElbIEUiK9xddwbaAW0u2Ol11KTPAuf8lZ/l03Mo
+	 QRsD6yccckFMX+YTDPiOaYoWGYkBiVI2QI4FBZ2PwQ8GLMnfSDsUVfZ5WGjBkz/7KG
+	 U5q4t6WlovKV+1GD7NhCiKkijYFs05c1khzCrq04=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 002/336] regulator: s2mps11: fix use-after-free in devm_of_regulator_put_matches()
-Date: Mon, 21 Dec 2026 16:49:03 +0100
-Message-ID: <20261221155103.367206130@linuxfoundation.org>
+	Luo Qiu <luoqiu@kylinsec.com.cn>,
+	Huacai Chen <chenhuacai@loongson.cn>
+Subject: [PATCH 6.18 020/336] platform/loongarch: laptop: Fix backlight device lifetime on unload
+Date: Mon, 21 Dec 2026 16:49:21 +0100
+Message-ID: <20261221155103.790538409@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -62,102 +61,98 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+From: Luo Qiu <luoqiu@kylinsec.com.cn>
 
-In mainline (v7.0+), commit 5b3c95739d67 ("regulator: s2mps11: update node
-parsing (allow -supply properties)") refactored s2mps11 to let the
-regulator core handle DT parsing, dropping rdata and of_regulator_match().
-Because that refactoring is a large feature change unsuitable for stable
-backporting, this is a minimal stable-only fix for 6.18.y.
+commit d80805f5e466fe4080aaa8e2889800aa519c3931 upstream.
 
-In s2mps11_pmic_probe(), rdata is allocated with kcalloc() + __free(kfree)
-and passed to s2mps11_pmic_dt_parse() -> of_regulator_match().
-of_regulator_match() registers devm_of_regulator_put_matches(), which
-stores the raw matches pointer (rdata) without copying the array. However,
-__free(kfree) frees rdata as soon as s2mps11_pmic_probe() returns.
+The driver registers a platform backlight device during module init but
+discards the returned pointer. Consequently, the backlight device is
+never unregistered when the module is removed, leaving its ops callbacks
+pointing into the freed module text. After module removal, reading the
+backlight's actual_brightness attribute can call the stale callback and
+crash the kernel. Registration failures are also silently ignored.
 
-When devres_release_all() later runs -- on probe failure or device
-unbind -- devm_of_regulator_put_matches() iterates over the freed rdata
-array and calls of_node_put() on stale pointers, causing a slab
-use-after-free:
+So store the returned pointer, use it for resume, and unregister it on
+module exit. Check and report backlight registration failures.
 
-  BUG: KASAN: slab-use-after-free in devm_of_regulator_put_matches+0x107/0x130
-  Read of size 8 at addr 000000006177a018 by task kworker/u4:1/16
-
-  Call Trace:
-   devm_of_regulator_put_matches+0x107/0x130
-   devres_release_all+0x194/0x2b0
-   device_unbind_cleanup+0x1a/0x240
-   really_probe+0x4ac/0x720
-
-  Allocated by task 16:
-   __kmalloc_noprof+0x187/0x3e0
-   s2mps11_pmic_probe+0x293/0xc20
-   platform_probe+0xaf/0x160
-
-  Freed by task 16:
-   kfree+0xe7/0x3d0
-   s2mps11_pmic_probe+0x666/0xc20
-   platform_probe+0xaf/0x160
-
-This is the same lifetime bug fixed for max20086 in commit 6b0cd72757c6
-("regulator: max20086: fix invalid memory access").
-
-Fix this by allocating rdata with devm_kcalloc() instead of kcalloc() +
-__free(kfree) and dropping the unused <linux/cleanup.h> include. Because
-rdata is added to devres before of_regulator_match(), LIFO teardown
-ensures devm_of_regulator_put_matches() runs before rdata is freed.
-
-Reproduced and verified on 6.18.y under ARCH=um with CONFIG_KASAN=y on
-both probe failure and normal device unbind paths.
-
-Fixes: 13b3fde808ed ("regulator: core: Use devres for releasing of_regulator_match of_nodes")
-Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Reviewed-by: André Draszik <andre.draszik@linaro.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: 6246ed09111f ("LoongArch: Add ACPI-based generic laptop driver")
+Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
+Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/regulator/s2mps11.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/platform/loongarch/loongson-laptop.c |   25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/regulator/s2mps11.c b/drivers/regulator/s2mps11.c
-index 04ae9c6150bd5..831fee7eed860 100644
---- a/drivers/regulator/s2mps11.c
-+++ b/drivers/regulator/s2mps11.c
-@@ -4,7 +4,6 @@
- //              http://www.samsung.com
+--- a/drivers/platform/loongarch/loongson-laptop.c
++++ b/drivers/platform/loongarch/loongson-laptop.c
+@@ -57,6 +57,7 @@ static acpi_handle hotkey_handle;
+ static struct key_entry hotkey_keycode_map[GENERIC_HOTKEY_MAP_MAX];
  
- #include <linux/bug.h>
--#include <linux/cleanup.h>
- #include <linux/err.h>
- #include <linux/gpio/consumer.h>
- #include <linux/slab.h>
-@@ -1205,6 +1204,7 @@ static const struct regulator_desc s2mpu05_regulators[] = {
- static int s2mps11_pmic_probe(struct platform_device *pdev)
+ static bool bl_powered;
++static struct backlight_device *backlight_dev;
+ static int loongson_laptop_backlight_update(struct backlight_device *bd);
+ 
+ /* 2. ACPI Helpers and device model */
+@@ -197,13 +198,12 @@ static int loongson_hotkey_resume(struct
  {
- 	struct sec_pmic_dev *iodev = dev_get_drvdata(pdev->dev.parent);
-+	struct of_regulator_match *rdata;
- 	struct regulator_config config = { };
- 	struct s2mps11_info *s2mps11;
- 	unsigned int rdev_num = 0;
-@@ -1259,8 +1259,7 @@ static int s2mps11_pmic_probe(struct platform_device *pdev)
- 	if (!s2mps11->ext_control_gpiod)
- 		return -ENOMEM;
+ 	int status = 0;
+ 	struct key_entry ke;
+-	struct backlight_device *bd;
  
--	struct of_regulator_match *rdata __free(kfree) =
--		kcalloc(rdev_num, sizeof(*rdata), GFP_KERNEL);
-+	rdata = devm_kcalloc(&pdev->dev, rdev_num, sizeof(*rdata), GFP_KERNEL);
- 	if (!rdata)
- 		return -ENOMEM;
+-	bd = backlight_device_get_by_type(BACKLIGHT_PLATFORM);
+-	if (bd) {
+-		loongson_laptop_backlight_update(bd) ?
+-		pr_warn("Loongson_backlight: resume brightness failed") :
+-		pr_info("Loongson_backlight: resume brightness %d\n", bd->props.brightness);
++	if (backlight_dev) {
++		loongson_laptop_backlight_update(backlight_dev) ?
++			pr_warn("Loongson_backlight: resume brightness failed") :
++			pr_info("Loongson_backlight: resume brightness %d\n",
++				 backlight_dev->props.brightness);
+ 	}
  
--- 
-2.53.0
-
+ 	/*
+@@ -411,6 +411,7 @@ static const struct backlight_ops backli
+ static int laptop_backlight_register(void)
+ {
+ 	int status = 0, ret;
++	struct backlight_device *bd;
+ 	struct backlight_properties props;
+ 
+ 	memset(&props, 0, sizeof(props));
+@@ -429,9 +430,12 @@ static int laptop_backlight_register(voi
+ 	props.power = BACKLIGHT_POWER_ON;
+ 	props.type = BACKLIGHT_PLATFORM;
+ 
+-	backlight_device_register("loongson_laptop",
+-				NULL, NULL, &backlight_laptop_ops, &props);
++	bd = backlight_device_register("loongson_laptop", NULL, NULL,
++				       &backlight_laptop_ops, &props);
++	if (IS_ERR(bd))
++		return PTR_ERR(bd);
+ 
++	backlight_dev = bd;
+ 
+ 	return 0;
+ }
+@@ -625,6 +629,11 @@ static void __exit generic_acpi_laptop_e
+ 				generic_subdriver_exit(&generic_sub_drivers[i]);
+ 		}
+ 	}
++
++	if (backlight_dev) {
++		backlight_device_unregister(backlight_dev);
++		backlight_dev = NULL;
++	}
+ }
+ 
+ module_init(generic_acpi_laptop_init);
 
 
