@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868661;
-	b=O8ipvIlx6k7MhoQ2RMaHqfELC1pIUWsKVMFHpfiQ8N9moiUUtG1/smeMdA0LmD0vBAO9
-	 mI/4T92969LjGr30fbSc2JMlMNMeDYVISI30clWq09dQOwVFtfbk5ZBazaxzTVxJNsIU4
-	 /LkYz211flia0jMszIQRF0h3vYHOA/Km9mM5uwalZLd53/wiNMj6UDVKm0Cf5Ya/B4eDz
-	 fNY2SxGz0ErcEdNl1iNAPxeWMI//aTNjn/IT0saMslztulM/rBOqTnzN8vHPxLs8UIhdH
-	 jVAiaq1+qIEi9B19AHIINC8b5nyHwd/a5E9AvOn8xdxRh/ejofeKaluIotc42B96b5g==
+	t=1797868663;
+	b=06UHevseYTVd4oxtUlW6f0PcisHM2jY8irEGKAMkvVkRyfdzREMt/aecbO1p4jYVXroV
+	 QKEiAS/4WT3i9IgAk4p3qIUSf4XJuRedLj+b1kGVsABBpKvo9iic1ai7a51srwekB7Z6H
+	 WaFMRuCBLkp+twp/Ggd0iQu8uvzrdSKGhghSShslHH7BjrGrsOlzWNj2xzzqaqfqIcNuM
+	 rEeTRy4KSqGQzNbAzbGp2frDMUvSmX4d1nxfVNrQF0j6ML+TlOHpi4Y3it32dehknx8vU
+	 dSpL2JtHkF00nJy/fR7g373Oiha2mWRr3xwkfkujFqEhhOb1XJIo24FCeOj3sk1P4CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868663;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=boJPY7/GUSqcC7fQ5dynYu6Nzz6uj0aj6Ig6Do4XENQ=;
-	b=WZ2h9tu6WEynNBzsCmsIevgV4OTZ5JhhX0jMub9hzV/gC39VAGjvZxaa2aGtTR7RN2a/
-	 Ago0BHLUFenbYrbTt/oiTPEundgZ0X1N3ar4CfyBFGFJ/Om+8gavvjWERsJ9RL8QaFnQk
-	 OnvxmC+tYEYXWtaEzHKVrtffvzplEajFe4nEMwbf/TFb7UXcYtFOq7qS9b4SDGWOc4nQQ
-	 Olk4pmm/o6p22nThEcmAEpP+1PUe+k/R+xKvlewED8zCU5yapRjFLZj0NimUo9Xgi6ePi
-	 72tq3zmQlsUEio7/8tgl1WE9Dgq/xsQ9d3tZMcEtdQh6nRFnf7AJWvewyp+ffbX3kXg==
+	bh=1N1A3BSarLm+KyDDnxCEfU7svyjINVkJOCiFaJlRCKo=;
+	b=Gq1jUb9glDq95ddyWds2C/yZlm9SoSBze3tWvPFD1BM3P6iZoXbJIwykL61RSpnHTh+K
+	 71B0HZL/7SE4b//y6vz+Q4R9lwrFMMHSGmn6zfxXdUZZjKx5gLwgiAuyeeS66PdLaEtXM
+	 FCJqdsjmMCTxSjBOJrku7eoM3otBaVWBGR4vNue7F8wWO4tAbzLEmgVciAdPCFmk+YZX1
+	 EolySOQU0oKrMn2TpJXQZogYAloiFPthLKm0gvKEXalcypp7L6bdTCVN7l/X4/jnjz9eI
+	 ao9rKqDwCUmWsFLb4XQ2J3a0fGGyPKx6Am5WKZbiEld5rXwLkM5kv3sIFUu7zy6+WNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0cj43GRY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="K03R6/7a";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49695606A31A;
-	Mon, 21 Dec 2026 15:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9408606A31A;
+	Mon, 21 Dec 2026 15:57:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0cj43GRY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A993A1F000D9;
-	Mon, 21 Dec 2026 15:57:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K03R6/7a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34CBF1F000D9;
+	Mon, 21 Dec 2026 15:57:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868661;
-	bh=boJPY7/GUSqcC7fQ5dynYu6Nzz6uj0aj6Ig6Do4XENQ=;
+	s=korg; t=1797868663;
+	bh=1N1A3BSarLm+KyDDnxCEfU7svyjINVkJOCiFaJlRCKo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0cj43GRY7aWRPs3GskTF/aKewhPbMXQf5OI1jc8FmnWP9nYLNBsHliXWhwc+/ik46
-	 3rehRTTtqYiCzuMcH8+sgM+uPsTaGZj3S8gEFO8zg+AOzS+NbkuXFlzuu5KOwUIIjY
-	 rZAWJqd3nPVG0QynekmMGyRaLeD+/AqvpEs3FTqE=
+	b=K03R6/7a0pXzPi9xWq2VlpAWOEwVEgUPqYw1oWkg9G0X5zdvvsuEF32qcRk58JyY5
+	 wL7Tz0qrTTfOm8zGmsAWOuwY8lIA4EpgAQD64jtCXr697oHRjHGurZTOIwObhbYkF1
+	 cEBckVrq5tEMSmkw7hlHSjSvq/yXZ8fX67FjaJSw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Austin Schuh <austin.linux@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Andrea Righi <arighi@nvidia.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	Cheng-Yang Chou <cheng-yang.chou@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 087/359] io_uring/futex: return a waits data to the cache when it fails to arm
-Date: Mon, 21 Dec 2026 16:49:47 +0100
-Message-ID: <20261221155108.068089237@linuxfoundation.org>
+Subject: [PATCH 7.3 088/359] sched_ext: Fix the stall watchdog testing and blaming the wrong sched under bypass
+Date: Mon, 21 Dec 2026 16:49:48 +0100
+Message-ID: <20261221155108.091202850@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,74 +70,135 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Austin Schuh <austin.linux@gmail.com>
+From: Tejun Heo <tj@kernel.org>
 
-Commit 02caa5922184e99da04b37fd3336066625ea8e2e upstream.
+commit 93b1512ca69fbe3da66bbd2bab76e9ed74277679 upstream.
 
-io_futex_wait() takes its io_futex_data from ctx->futex_cache, and a
-completed wait gives it back in io_futex_complete().  A wait that fails
-to arm kfree()s it instead.
+While a sched is bypassing, its tasks are run by its host, the nearest
+ancestor that isn't bypassing. check_rq_for_timeouts() tests a runnable task
+against its owner's timeout. Since 2c91169377f4 ("sched_ext: Blame the DSQ's
+owning scheduler for a runnable stall"), it ejects the sched owning the DSQ
+the task waits on. The sched tested, the sched ejected and the sched running
+the task can all differ.
 
-The usual failure is -EAGAIN from futex_wait_setup(): the futex word no
-longer holds the expected value.  That is routine for a waiter that
-re-arms with the value it last read, since the word changes whenever
-there is something to wake for.  Each such failure takes an object out
-of the cache for good, so the cache drains and from then on waits
-allocate.
+- Timeouts are per sched. A bypassing sub-scheduler with a 2s timeout under
+  a root with the default 30s has its tasks on the root's bypass DSQ. The
+  root, not bypassing itself, consumes that DSQ before calling
+  ops.dispatch() only on every other pass, and on the others only after
+  ops.dispatch() yields nothing. A task that waits 2s there ejects the root,
+  disabling all of sched_ext.
 
-The cache exists so that arming a wait doesn't have to go to the slab
-allocator, and that matters most to the waiters that re-arm the most:
-event loops, often real-time ones.  A kmalloc() or kfree() that misses
-the per-CPU slab takes the node's list_lock, shared with every other
-user of that kmalloc size on the system, and may go on to the page
-allocator.
+- A bypassing owner's task on the local DSQ is blamed on the owner, which
+  places nothing while bypassing. If the owner is already exiting, e.g.
+  during its own disable, the exit is a no-op and nothing is ejected. If the
+  host isn't running the task, the owner's disable, which waits on it, may
+  never finish.
 
-On PREEMPT_RT list_lock is a sleeping lock.  A real-time task that
-finds it held waits for the holder, which may be any task on any CPU,
-to get to run and release it.  Priority inheritance boosts the holder
-only up to the waiter's priority, so the waiter still sits behind
-whatever outranks that on the holder's CPU, such as threaded interrupt
-handlers.  Re-arming a futex wait should not depend on any of that.
+- The wait isn't restarted when bypass moves a task. The time it waited
+  under its owner counts against the host once it is on the host's bypass
+  DSQ, and its time there against the owner once bypass lifts.
 
-Put the data back in the cache on that path too, while the submit lock
-still protects it.
+The sched running a task is its owner, or the host while the owner is
+bypassing. Test the task against that sched's timeout and blame it. A bypass
+requeue can change the sched running a task, so restart the wait of every
+task scx_bypass() requeues except the root's own, which the root runs
+bypassing or not. Single-scheduler behavior is unchanged.
 
-In an event loop re-arming one IORING_OP_FUTEX_WAIT per message under
-load, 0.39 arms per message failed with -EAGAIN, and io_futex_wait() did
-0.39 kmalloc()s and kfree()s per message.  With this change, 100,000
-waits that all fail with -EAGAIN do one kmalloc() in total.
+A task that migrates while scx_bypass() works through the cpus, leaving one
+before its requeue and arriving on another after it, is requeued by neither
+and keeps its wait, which then counts against the sched now running it. That
+is what happened to every task before this patch. This might be worth
+addressing in the future, but the race is rare and the real-world
+implications should be limited.
 
-Fixes: 194bb58c6090 ("io_uring: add support for futex wake and wait")
-Assisted-by: LLM
-Signed-off-by: Austin Schuh <austin.linux@gmail.com>
-Link: https://patch.msgid.link/20261019231243.802569-1-austin.linux@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Fixes: 2c91169377f4 ("sched_ext: Blame the DSQ's owning scheduler for a runnable stall")
+Cc: stable@vger.kernel.org # v7.3+: 30fb2b1e4d41: sched_ext: Fix the running task keeping its protection into bypass
+Cc: stable@vger.kernel.org # v7.3+: 5809f749fbdb: sched_ext: Fix a bypassed task stalling on a cpu its scheduler has no caps on
+Cc: stable@vger.kernel.org # v7.3+
+Reported-by: Andrea Righi <arighi@nvidia.com>
+Link: https://lore.kernel.org/all/at4l0yXTk7T_ouk0@gpd4/
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+[ chengyang: no change from upstream, context differs only in line offsets ]
+Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/futex.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ kernel/sched/ext/ext.c | 38 +++++++++++++++++++++++---------------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
-diff --git a/io_uring/futex.c b/io_uring/futex.c
-index 8a85ae20964b3..615eaa9104b14 100644
---- a/io_uring/futex.c
-+++ b/io_uring/futex.c
-@@ -354,12 +354,16 @@ int io_futex_wait(struct io_kiocb *req, unsigned int issue_flags)
- 	}
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 5cb9f0f92b85b..4b2452c677d65 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -2261,7 +2261,8 @@ static void ops_dequeue(struct rq *rq, struct task_struct *p, u64 deq_flags)
+ 	/*
+ 	 * Don't reset runnable_at. If @p is waiting, the wait continues across
+ 	 * temporary dequeues, e.g. for a migration or an attribute change.
+-	 * scx_disable_task() ends it if @p leaves its scheduler.
++	 * scx_disable_task() ends it if @p leaves its scheduler. scx_bypass()
++	 * restarts it when its requeue can change the sched running @p.
+ 	 */
+ 	clr_task_runnable(p, false);
  
- done_unlock:
-+	if (ifd) {
-+		/* As in io_futex_complete(), or failed arms would drain it. */
-+		io_cache_free(&ctx->futex_cache, ifd);
-+		io_req_async_data_clear(req, 0);
-+	}
- 	io_ring_submit_unlock(ctx, issue_flags);
- done:
- 	if (ret < 0)
- 		req_set_fail(req);
- 	io_req_set_res(req, ret, 0);
--	io_req_async_data_free(req);
- 	return IOU_COMPLETE;
- }
+@@ -3992,24 +3993,17 @@ static bool check_rq_for_timeouts(struct rq *rq)
+ 		goto out_unlock;
+ 
+ 	list_for_each_entry(p, &rq->scx.runnable_list, scx.runnable_node) {
+-		struct scx_sched *sch = scx_task_sched(p);
++		/*
++		 * @p's owner schedules @p, or its host while the owner is
++		 * bypassing. Test @p against that sched's timeout and blame it.
++		 */
++		struct scx_sched *sch = scx_exec_sched(scx_task_sched(p), cpu_of(rq));
+ 		unsigned long last_runnable = p->scx.runnable_at;
+ 
+ 		if (unlikely(time_after(jiffies,
+ 					last_runnable + READ_ONCE(sch->watchdog_timeout)))) {
+-			struct scx_dispatch_q *dsq = READ_ONCE(p->scx.dsq);
+ 			u32 dur_ms = jiffies_to_msecs(jiffies - last_runnable);
+ 
+-			/*
+-			 * A task can be stuck on a DSQ that a sched other than
+-			 * its owner is responsible for draining, e.g. an
+-			 * ancestor's bypass DSQ while the owner is bypassing.
+-			 * Blame the drainer. The local DSQ is consumed by the
+-			 * cpu itself and keeps blame on the owner.
+-			 */
+-			if (dsq && dsq->sched && dsq->id != SCX_DSQ_LOCAL)
+-				sch = dsq->sched;
+-
+ 			__scx_exit(sch, SCX_EXIT_ERROR_STALL, 0, cpu_of(rq),
+ 				   "%s[%d] failed to run for %u.%03us",
+ 				   p->comm, p->pid, dur_ms / 1000,
+@@ -6730,12 +6724,26 @@ void scx_bypass(struct scx_sched *sch, bool bypass)
+ 		 */
+ 		list_for_each_entry_safe_reverse(p, n, &rq->scx.runnable_list,
+ 						 scx.runnable_node) {
+-			if (!scx_is_descendant(scx_task_sched(p), sch))
++			struct scx_sched *owner = scx_task_sched(p);
++
++			if (!scx_is_descendant(owner, sch))
+ 				continue;
+ 
+ 			/* cycling deq/enq is enough, see the function comment */
+ 			scoped_guard (sched_change, p, DEQUEUE_SAVE | DEQUEUE_MOVE) {
+-				/* nothing */ ;
++				/*
++				 * The requeue can change the sched running @p,
++				 * and the watchdog counts @p's wait against
++				 * that sched. Restart the wait unless @owner is
++				 * the root, which runs its own tasks bypassing
++				 * or not.
++				 *
++				 * A dispatch in flight writes p->scx.flags
++				 * without @p's rq lock. The dequeue waits it
++				 * out, so set the flag after it.
++				 */
++				if (scx_parent(owner))
++					p->scx.flags |= SCX_TASK_RESET_RUNNABLE_AT;
+ 			}
+ 		}
  
 -- 
 2.53.0
