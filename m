@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869352;
-	b=1zEepE8nryXCj3/W2JpDuVuij/+O5Iy1ZTY7JiQT6OQauWeIrG3HKm0XhAAiMyWb01Xh
-	 VQyvMMCeKBPWKjr5Cl/Bb8NIB/13FnMWEUKUasdkMhmBDAZm/o/ruzvAPFb0k8VXrcgWL
-	 Ev6m5o7rS04wxuU4DGk+7NsBNH8HZQgRdaNha+5fi3Q7iKUBrXCGbvh0Hf/b9NRLxz2Zr
-	 JCHTmeeprYZYwOAjs7EBw+JSYtrchF6S11ru5MpcItiIQZyoRYtFLNJruM6DhB5MPb843
-	 Oqtnyh6/3DlMbyqIrBA77QmWPAdsn3ETWkmsjV5XPNQznKLuaf3alN9QBybP44Sr6BQ==
+	t=1797869355;
+	b=lIIbCUCngDCwNVEYEmoD/FS1OodyROWI2J6k/haTiJcmQxYfMscPLYXJnWwI//VtKQzU
+	 BlElLjDhcC+rYFaV47/yQWBGHXtUbY+SRPrlOOF/XjI/6pJsxjn+8qmwyvhDEiW80em08
+	 uEzoDjRomvxIqBPzQb7yfqxTKagCfAwZPSmUhQOGGsj0urThXX7W+CdktRtG+bAQmJJFz
+	 gLieISkbBh8kNCVwlCCV0J0XZwGDpQdb8VDC76XDCkVhSxzGE4W8HMyo82FaKMfbK0GHD
+	 QEh2jYWldavub9xryjjzt+fI0zZeiaaqJy76u+aZGg5q+fxElLXyXijrcT1uaKi765g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869355;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h2Tapy2sbgS4bWCzyjQ2QxF2HB7QzZeCFKM4yYa0jL4=;
-	b=Tcv1tljWV2nsF5JUHmdZ2A3c6O8MG9Xl8X9lNLVThpzcQodTiwGpPi59rQAxOolSSI19
-	 x8s/WxjsR9So4HAQawc20uze9MiCw8XMoVk0HHzzsr1oNRR8+FykbCzCbBFcb2bKwVYrl
-	 LMCyiY+TCB+QmLa+II5n43AK9vfJNFbm5BVL8/LONgWYlQuj/xBh/+jLuIPu/35y6yk39
-	 QEdvkY9hvLvAwOch7WxzP4d+3JakT07EWgbNOtyLPKkrtWVaAOtKydxEmJm7nNw96f9Su
-	 uqPvb27Xuf2M/5rGv4F4ZAMURHcS0gepbaUswAIqCoabMOmxMxe4UW+8abBfm7SDUlA==
+	bh=ifE0wvuZ8HgEZ0vHZ4HvLMrz4nO5HKAQk0E2k3Qg9uo=;
+	b=ht8aK8MFm1o86/85yfht30LToftdJv8deqjhElZt9J06ZrLkTXRThvVUeLJxhPVM2YR/
+	 HjfDkWpCFOCV6+cSmZtyC+kGC/5MjTqCp1OgiGp81Y0Nk0YhL/yHMJX/TVrSwVuLJ3jGc
+	 +jp3b6KxFJuwsahg6pSKfOfqI5cQAJZGeqPmcH8efQIVE/8z5v0Swdj7KZhIe2ug85sjZ
+	 JUSBcbgC+SDBMNJ6Us4Nhk/mv8RNQ86xrlRnJtLMDj8qJ8heQ+1/82BTOz90+CStiVR9Z
+	 LIW5IImPy6FGsHEEhF/pJnj7Bb5uQVE/oZ8MlVkptJzpyCyzIVCM11jdjIi5BGQ5m8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WCNnBqiD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qjXNN5hf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71F6606A31A;
-	Mon, 21 Dec 2026 16:09:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B8D606A31A;
+	Mon, 21 Dec 2026 16:09:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WCNnBqiD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 342401F000D9;
-	Mon, 21 Dec 2026 16:09:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qjXNN5hf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA3A61F000D9;
+	Mon, 21 Dec 2026 16:09:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869352;
-	bh=h2Tapy2sbgS4bWCzyjQ2QxF2HB7QzZeCFKM4yYa0jL4=;
+	s=korg; t=1797869355;
+	bh=ifE0wvuZ8HgEZ0vHZ4HvLMrz4nO5HKAQk0E2k3Qg9uo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WCNnBqiD+JxBjlIkk2zUARbah9MmAN+XniVvSuKT5XJPrLgYKKPOYIu5S2uywu8Vo
-	 ehjNgEN9Mj8+JbuJ8BsFDab6NML/8QP5GL8k39M9Cgrg1Yl4ntOVJ+ligJvcLLKEci
-	 uA6Y1AvLSFW/m1mXn3/uHWGTWxwpKHwqprM3N+O0=
+	b=qjXNN5hfQU0T6+YzNZ0yqcfb5So6zwXaNJCSDYiDNtDCs6Ri0JKUVfEMhvHZE6Ify
+	 fmiuUs9rw1OmDQU1/2X9HiLjqDyC+nwA2+58Jj3GxjT1P7fP1i1Tjf5IDjGsFAcKuT
+	 n+R3N1akJxOTegyOUtJu53aId57I2uXB1axoblaM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ratheesh Kannoth <rkannoth@marvell.com>,
 	Willem de Bruijn <willemb@google.com>,
+	Kyuwon Cho <kyuwon.cho@skku.edu>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 319/359] octeontx2-af: cn20k: fix X2 rule in X4 slot matching all traffic
-Date: Mon, 21 Dec 2026 16:53:39 +0100
-Message-ID: <20261221155113.440197567@linuxfoundation.org>
+Subject: [PATCH 7.3 320/359] net/packet: reject MSG_SPLICE_PAGES in tpacket_snd()
+Date: Mon, 21 Dec 2026 16:53:40 +0100
+Message-ID: <20261221155113.462246252@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,41 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ratheesh Kannoth <rkannoth@marvell.com>
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-[ Upstream commit 888dd019ce958f2257393b3bbfd7080c828db621 ]
+[ Upstream commit a219d9ce3b857f5ee15fd9c410213d24e78a56e4 ]
 
-In dynamic profile, ntuple slots are X4 but an X2-sized rule is written
-into them with the key type ignored. This was applied to both banks, so
-bank 1 (KW4-KW7, all wildcard) could match on its own and steer every
-RX packet to the rule's action, ignoring channel and VLAN.
+With a TX ring, packet_sendmsg() hands the message to tpacket_snd(),
+which sends the frames queued in the ring instead of msg->msg_iter and
+returns the number of ring bytes it sent. That can be more than
+msg_data_left(msg).
 
-Ignore the key type only in bank 0 and keep the X4 key type in
-bank 1.
+splice() to such a socket goes through splice_to_socket(), which passes
+pipe pages to sock_sendmsg() with MSG_SPLICE_PAGES and then releases
+pipe buffers for as many bytes as sendmsg() reports. Splicing one byte
+to a socket with two 64-byte frames queued in its ring returns 128, and
+the loop releases an empty pipe buffer past the one it handed over:
 
-Fixes: 9000cada7aa9 ("octeontx2-af: npc: cn20k: Allocate MCAM entry for flow installation")
-Signed-off-by: Ratheesh Kannoth <rkannoth@marvell.com>
-Link: https://patch.msgid.link/20261210031941.1808953-1-rkannoth@marvell.com
+  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+  RIP: 0010:splice_to_socket (fs/splice.c:827)
+  Call Trace:
+   do_splice (fs/splice.c:863 fs/splice.c:1304)
+   __do_splice (fs/splice.c:1386)
+   __x64_sys_splice (fs/splice.c:1583 fs/splice.c:1565)
+
+MSG_SPLICE_PAGES is in MSG_INTERNAL_SENDMSG_FLAGS, so only in-kernel
+callers such as splice_to_socket() can set it, and the ring path never
+uses the pages they pass. Reject it with -EOPNOTSUPP. The non-ring
+packet_snd() path is unchanged.
+
+Fixes: 2dc334f1a63a ("splice, net: Use sendmsg(MSG_SPLICE_PAGES) rather than ->sendpage()")
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/179703552431.3535708.10498891985402384778@skku.edu
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/packet/af_packet.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
-index 2b67671a2bd8e..ff5a5f14c0bf6 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
-@@ -1005,7 +1005,8 @@ static void npc_cn20k_config_kw_x2(struct rvu *rvu, struct npc_mcam *mcam,
- 	 * req_kw_type will be x2, and kw_type will be x4.
- 	 * So in the case ignore kw bits in mcam.
- 	 */
--	if (kw_type == NPC_MCAM_KEY_X4 && req_kw_type == NPC_MCAM_KEY_X2) {
-+	if (kw_type == NPC_MCAM_KEY_X4 && req_kw_type == NPC_MCAM_KEY_X2 &&
-+	    bank == 0) {
- 		kw_type = 0;
- 		kw_type_mask = 0;
- 	}
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index 710e65c02ed2b..da1080dd83565 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -2791,6 +2791,9 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
+ 	int hard_header_len, hlen, tlen, copylen = 0;
+ 	long timeo;
+ 
++	if (msg->msg_flags & MSG_SPLICE_PAGES)
++		return -EOPNOTSUPP;
++
+ 	mutex_lock(&po->pg_vec_lock);
+ 
+ 	/* packet_sendmsg() check on tx_ring.pg_vec was lockless,
 -- 
 2.53.0
 
