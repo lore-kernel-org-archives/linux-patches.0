@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874279;
-	b=ROGkrsGpJpvoYz6H9Ht/qTF+zb8Ortdq1O9ULQDknWwnyBd4UvNZdJEh8pfBfrZhEpft
-	 zIfZBIpIx7aCL33hum0lYoeIuTUSdSQwYghcRCvvl4suloMoIqcSRzDQKB80IxCHIAPNC
-	 F8Hsq1A/cj0Mj2lMCRhTmeCG9MK4vdlDWJzyVWW/nv4tZjDNCGmMTZeJ51fEYO2RIAX1g
-	 wUyXqqTQJHPgSvsPQUldVCyb5CdWIUnPM1QjWBApFR5v7qdcstRVGJpmYuI9ojdIhTXn2
-	 KQw/7G4LX8KYwWtJyYDzQUp4d/dX04+lu58rpmVgfXzbzoKr6m10/CfJgSuCfeLHyGw==
+	t=1797874282;
+	b=PhyBM9DnuR36wV+euv1rRGO5GdwzDNJKBGVytx4t8/+uTejt8BRAGwoTuobADnteZote
+	 Y8B0XKbzcMdN31+HdDW4NrN73ZD17lipwD3CjtnKmEvZG7ojlLwSACGrbEliqXv43kWvN
+	 qgp/Htn6YvchJB8mwvT9UBpiX4EA3pHjeTk3npo5gUn07p8NpAcEdJWZw6h5cmjbLF/Js
+	 LuVpwar3E8YSPCBXCo2YmuKnDzMtv16BPOoT/rGvtaEA9laRl6/yxJwmgM5VTf4S8k+g+
+	 NsYZD6ijSDB2DsiJ9gxGOCSJvrisnb8/xektzeOm2bV9OI2bpTvPiCs5aJrkYPogdgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874282;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=PuE9C4dtW1z3sWa0bsx8fVqJWQuRxtnzngfB9sIDe9c=;
-	b=ZCgcJOKhzZkEf1qcFs2E2SL9fWy1CL+CKXFY/CDwnAQTsMgtjtBL15xaXqpVhBlluK7k
-	 ogiEeLoqq6h8TqXJkbkvW7/iW2RttyOtFMbJ4F+hsTRO95wVcF/GyBuNNXnZMUqB5b0Gg
-	 o4Qn2f2ok1u4ASL9OScQmqYnId+DO9ay37N8xsV77Gan+twK9c7vmm37VnDHHzwwRm3Dc
-	 dRfpfKka5dL1pXiUJYJn7EGL3FpKHvG1t//RtcHrPor13svL18QD9hptsSEcYwZpgab/h
-	 1YTfS5Z6dlwkLptOKa3tQ9OZEIt61M5U6bqoLMLAoTRWR+d9rhuUt0p9NAYrQX61cvw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=;
+	b=aZ6us8RJi1K+8SBc8n5+lbVvhBqi8amL1EWv1AR6XXqchOG6ZRA6PbCb2f5UmlFSMF+M
+	 5OPMEYvQRNPxy3MP9vug3+9RNDC1LEyA6td8Z1OYRnuTDtonH0/RRTNw75bQXhCDuYEHI
+	 1BAxDcWf9QWfiuQt/6TdrqN8sbo9dJZ4HwcH23mwB7H8P/mINdhYBM/x9zPURrzv3ZIQW
+	 4tOPihNEZIEHwaBbUB9kuugk+FvfrbGom60/eb4/WXeFVxsh5+HjzdvrUoMUB9B9f5qAD
+	 MRFcHEshfeEoDiuBmo6e7ZghV2bN614HzlnQ+kLJKDxfZ8cTEyd/SAOFVM/wz8HkreQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dupbPi6i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuoACjTU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87444606A65E;
-	Mon, 21 Dec 2026 17:31:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F896099C1E;
+	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dupbPi6i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B0081F000DD;
-	Mon, 21 Dec 2026 17:31:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuoACjTU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678A21F000E4;
+	Mon, 21 Dec 2026 17:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874279;
-	bh=PuE9C4dtW1z3sWa0bsx8fVqJWQuRxtnzngfB9sIDe9c=;
+	s=k20260515; t=1797874281;
+	bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dupbPi6id9EN/zdPB5N9KVkEGb40ipXUO3SqSymXYWfKhFSUakJn9X6VjoIlptqan
-	 Bx3f0uy7+GkOmqHGOBIfMF7QvseJ7yrl92n5E5zdd64H89R98FClJjZ3GZkVLCbwVF
-	 WqcZJJeNzK+DqNpldHlQkEFQeMdb6reWVeApKumUgOBytixP/9YFc0BdCY0UddYN7N
-	 Xb2vAzV8wu0HW2/C1lgeIkIEk74H2AmaIeY7OR1Plvc1wPfkq2ISAo9r0HoiAZH4Sv
-	 2/KxKQy5xUs5lA70EadJDOGtt7imoIh4cnhUppmcRE5935SCY+M0cjX1uGOf5SC8jy
-	 5xPcSyIh3LRbg==
+	b=OuoACjTUZykn5Jmj9eil87U/NKF6G8EBbvJ3YyltM/RHSbZ9TJxbRDg2OUgetvMIW
+	 IHPt34Jtl7twthUmTmSlkxn6k4sgqt9cJS8vyNfMjgUj1OMtUjles00WfIHL1ddYKF
+	 sgtUKXM89v0Kjtci7oqdSGQIZWv/jlXkK3HErqeB63tUkaiRkTY62OH56LrDiZ57i0
+	 DGq7iot0zT8uLwPZpuaU4anpgRtCt8BJloh4bo+ddD6RRBXfbexHG77LAL8FkLXcpG
+	 UoGoGEWf/92ABBxHFi1VI5BPi2/Fjk2XO8RXsZdkch327ruV/ivtsbSadka2NGzlcm
+	 FSqvPKhbOTpDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	matthias.bgg@gmail.com,
+	alsa-devel@alsa-project.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] platform/x86: yogabook: Switch to use acpi_bus_get_primary_device()
-Date: Mon, 21 Dec 2026 11:58:12 -0500
-Message-ID: <20261221171316.1184659-577-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8186: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 11:58:13 -0500
+Message-ID: <20261221171316.1184659-578-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,340 +70,331 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit 574799253d1598f7dec5f57a261a8773ac9179f9 ]
+[ Upstream commit 55be77e8a5fb677cb972c04598040590cf00edf4 ]
 
-Replace acpi_get_first_physical_node() that is slated for removal
-with acpi_bus_get_primary_device() that takes a reference to the
-device it is about to return.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-This addresses a potential use-after-free that may occur if the
-device returned by acpi_get_first_physical_node() is removed right
-after dropping its ACPI companion's physical_node_lock in that
-function.
-
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-Link: https://patch.msgid.link/1973238.CQOukoFCf9@rafael.j.wysocki
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-8-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `574799253d159` to the checked-out **Linux v7.3.6** tree. Both
-Yoga Book lookups take a device reference after the lock protecting the
-lookup has been released. The replacement helper already exists in this
-tree and takes the reference while holding that lock. The patch applies
-cleanly, and the patched driver object compiled against v7.3.6. Runtime
-behavior on Yoga Book hardware remains unverified.
+**Backport `55be77e8a5fb` to the checked-out v7.3.6 tree.** The MT8186
+audio driver leaves its reserved DMA pool attached after unbind or a
+later probe failure. On a Corsola board, a second probe of the same
+device then gets `-EBUSY` when it tries to attach the pool and switches
+to buffer preallocation. The one-line fix applies cleanly, its helper is
+present locally, and the patched arm64 driver builds. I verified the
+rebind behavior from source and the compiled board device tree. An on-
+hardware bind/unbind test remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `platform/x86: yogabook` · **Switch** · Use
-  `acpi_bus_get_primary_device()` for the keyboard and digitizer
-  lookups.
-- **1.2 Record:** `Signed-off-by` Rafael J. Wysocki
-  `<rafael.j.wysocki@intel.com>`. `Reviewed-by` Ilpo Järvinen
-  `<ilpo.jarvinen@linux.intel.com>`, Hans de Goede
-  `<johannes.goede@oss.qualcomm.com>`, and Mark Pearson `<mpearson-
-  lenovo@squebb.ca>`. The `Link` trailer points to the [original submiss
-  ion](https://patch.msgid.link/1973238.CQOukoFCf9@rafael.j.wysocki).
-  There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
-  stable `Cc` trailers.
-- **1.3 Record:** The author describes a potential use-after-free if the
-  physical device is removed after `acpi_get_first_physical_node()`
-  drops `physical_node_lock`. The message gives no affected version,
-  observed crash, stack trace, or reproducer.
-- **1.4 Record:** The subject reads like an API migration. The body
-  explicitly identifies the lifetime bug, and the helper implementations
-  confirm it.
+- **1.1 Record:** Subsystem `ASoC: mediatek: mt8186`. Action verb `Use`.
+  The stated intent is to release the reserved-memory assignment when
+  the audio device is removed.
+- **1.2 Record:** The four trailers are `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+  <liviu.dudau@arm.com>`, `Link: https://patch.msgid.link/20260902194712
+  .2003414-8-mukesh.ojha@oss.qualcomm.com`, and `Signed-off-by: Mark
+  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. Phase 4 qualifies the
+  scope of the review tag.
+- **1.3 Record:** The author identifies a missing release on device
+  removal. The message gives no affected version, user report, crash
+  trace, or reproducer. The additional failed-probe and rebind
+  consequences below come from the local code.
+- **1.4 Record:** The subject reads like a helper conversion, but the
+  old driver acquires a resource without arranging its release. This is
+  a lifetime bug.
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff and mechanism
 
-- **2.1 Record:** One file, one function, one hunk, **+2/−2**. Both
-  replacements are in `yogabook_wmi_probe()`. [Yoga Book
-  probe](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/yogabook.c:334)
-- **2.2 Record:** During probe, the `GDIX1001` keyboard/touchpad lookup
-  and the `WCOM0019` digitizer lookup each change from
-  `get_device(acpi_get_first_physical_node(...))` to
-  `acpi_bus_get_primary_device(...)`. Both still select the first
-  physical device. A missing device or driver still leads to
-  `-EPROBE_DEFER`. [Probe and error handling](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/yogabook.c:344)
-- **2.3 Record:** This is a reference-acquisition race. The old helper
-  returns a borrowed pointer as its mutex guard expires.
-  `acpi_unbind_one()` can then unlink that device under the same mutex
-  and drop the reference held by the ACPI binding. If teardown releases
-  the last reference before the probe calls `get_device()`, that call
-  accesses freed storage. The new helper performs `get_device()` inside
-  the guard. [Lookup implementations](/home/sasha/linux-
-  cve/drivers/acpi/bus.c:778) · [ACPI unbind](/home/sasha/linux-
-  cve/drivers/acpi/glue.c:324) · [Device unregister](/home/sasha/linux-
-  cve/drivers/base/core.c:3995)
-- **2.4 Record:** The new helper returns one owned reference per
-  successful lookup. The probe error path and `yogabook_wmi_remove()`
-  already release those references. The change adds no lock to the
-  caller and requires no cleanup adjustment. Regression risk is low.
-  [Error cleanup and removal](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/yogabook.c:376)
+- **2.1 Record:** One file, one hunk, `+1/−1`. The only function changed
+  is `mt8186_afe_pcm_dev_probe()`. [MT8186 probe](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
+- **2.2 Record:** Before the change, probe assigns the first `memory-
+  region` with `of_reserved_mem_device_init()`. Afterward, the managed
+  helper assigns the same region and registers a release callback on
+  success. If initialization returns an error, the driver still sets
+  `preallocate_buffers`. [Helper implementation](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:804)
+- **2.3 Record:** Successful assignment allocates a `struct
+  rmem_assigned_device` and links it into the OF assignment list.
+  Release removes the entry, calls the pool’s device-release callback,
+  and frees the entry. For the Corsola coherent pool, that callback
+  clears `dev->dma_mem`. The leak is the per-device assignment and its
+  bookkeeping. The physical pool stays reserved by design. [OF
+  assignment and release](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:704) · [Coherent-pool
+  callbacks](/home/sasha/linux-cve/kernel/dma/coherent.c:338)
+- **2.4 Record:** The cleanup order is correct. The driver registers the
+  ASoC component after attaching the pool, and devres releases in
+  reverse order, so component teardown precedes pool detachment. The
+  helper adds one small devres allocation. If it fails, the existing
+  fallback handles the error. I found no competing MT8186 release that
+  could cause double cleanup. [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540) · [ASoC component
+  cleanup](/home/sasha/linux-cve/sound/soc/soc-devres.c:12)
 
-### Phase 3 — Git history
+### Phase 3 — Git history and prerequisites
 
-- **3.1 Record:** Current-line blame points to `01d126ff33c30`, the 2023
-  probe split. Blaming its parent traces **both** expressions to
-  `c0549b72d99df`, the original driver. Release-tag ancestry places
-  their introduction in **v5.17**, and the introducing commit is an
-  ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  `c0549b72d99df` independently confirmed that both original call sites
-  used the vulnerable expression.
-- **3.3 Record:** Rename-aware file history shows the probe split,
-  driver rename, Lenovo directory move, style cleanup, and WMI callback
-  update. The current file still contains both original lookup
-  expressions. The candidate was submitted as patch **05/17**.
-- **3.4 Record:** Rafael J. Wysocki is the listed ACPI maintainer and
-  authored `72530e1f72b05`, which introduced the referenced lookup
-  helper. His nearby changes include the corresponding ACPI AMBA
-  conversion, `28bfd74601a4a`. [ACPI maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:278)
-- **3.5 Record:** `72530e1f72b05` is an ancestor of local `HEAD`. Series
-  patch 01, `e7280ab196ba4`, makes the ACPI bus header available with
-  `CONFIG_ACPI=n`. This driver requires `ACPI_WMI`, which requires
-  `ACPI`. Its supported configuration already sees the declaration, and
-  the standalone compile confirms that patch 01 is unnecessary here.
-  [Yoga Book Kconfig](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/Kconfig:224) · [WMI
-  Kconfig](/home/sasha/linux-cve/drivers/platform/wmi/Kconfig:6) ·
-  [Header inclusion](/home/sasha/linux-cve/include/linux/acpi.h:30)
+- **3.1 Record:** Blame identifies `ec4a10ca4a68`, “ASoC: mediatek: use
+  reserved memory or enable buffer pre-allocation,” as the introduction
+  of the unpaired call. Ancestry checks place it in the v6.17
+  development cycle and confirm it is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected
+  `ec4a10ca4a68` directly. It added both the assignment and the
+  fallback. The audio playback failures described in that older commit
+  concerned MT8173 and MT8183 under memory pressure, so they do not
+  establish a playback failure for this MT8186 bug.
+- **3.3 Record:** Only `b5e0fc69e42b` and `6f3658d6ee73` subsequently
+  changed this file in local history. They changed control access and
+  PCM callback naming, respectively. The older remove-path fix
+  `a93d2afd3f77` addressed clock teardown. None supplies the missing
+  pool release.
+- **3.4 Record:** Mukesh Ojha authored parallel MediaTek AFE
+  conversions, including MT8173, MT8183, MT8188, and MT8195. The local
+  ASoC maintainer entry names Liam Girdwood and Mark Brown. Brown signed
+  this commit as committer. [ASoC maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The one prerequisite is `b71ace1a003e`, which
+  introduced and exported `devm_of_reserved_mem_device_init()`. It is an
+  ancestor of local `HEAD`. The caller, declaration, implementation, and
+  disabled-configuration stub are present. No sibling conversion is
+  required. [Local header](/home/sasha/linux-
+  cve/include/linux/of_reserved_mem.h:43) · [Exported
+  implementation](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:837)
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1 05/17**.
-  Its revision search found only v1. The archived thread contains three
-  review replies to this patch. Each grants `Reviewed-by`; none requests
-  a change, objects, or nominates it for stable. [Patch and review threa
-  d](https://lore.kernel.org/all/1973238.CQOukoFCf9@rafael.j.wysocki/)
-- **4.2 Record:** `b4 dig -w` confirmed that the recipients included the
-  ACPI and platform-driver-x86 lists and all three reviewers. Local
-  `MAINTAINERS` lists Hans de Goede and Ilpo Järvinen for x86 platform
-  drivers and Mark Pearson for the Lenovo directory. [x86 platform
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:29629) · [Lenovo
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:14805)
-- **4.3 Record:** A targeted lore search for `yogabook` and
-  `physical_node_lock` returned the submission and its three review
-  replies. I found no independent crash report, sanitizer report,
-  hardware test, or affected-user count.
-- **4.4 Record:** The 17-patch series converts multiple callers and ends
-  by removing the old helper. The Yoga Book change needs only the
-  referenced lookup already in v7.3.6. The other caller conversions and
-  final removal are independent of this backport. [Series cover letter](
-  https://lore.kernel.org/all/7995179.EvYhyI6sBW@rafael.j.wysocki/)
-- **4.5 Record:** The stable-list archive query for Yoga Book and either
-  the new helper or `physical_node_lock` returned `No results found`. No
-  stable-specific objection or nomination surfaced in that search.
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. It appeared as
+  35/42 in July and v2 7/12 in September. The one-line MT8186 change is
+  the same in both postings. The v2 cover letter describes a rebase and
+  carried review credit. V2 was the latest revision found. The retrieved
+  thread contains no objection or stable nomination specific to 7/12.
+  [July posting](https://marc.info/?l=openbmc&m=178329459904456&w=4) ·
+  [September posting](https://patch.msgid.link/20260902194712.2003414-8-
+  mukesh.ojha@oss.qualcomm.com)
+- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, the
+  MediaTek maintainers, `linux-sound`, and `linux-mediatek` were
+  included. **Dudau’s public review explicitly named the HDLCD, Komeda,
+  and Mali-DP display drivers.** The committed trailer is genuine, but I
+  could not verify a personal MT8186 review from him. Brown’s maintainer
+  response expressly lists patch 7/12. [Dudau’s
+  review](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-July/109417.html) · [Brown’s
+  response](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-September/113608.html)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  MediaTek archive search found series discussion and no separate MT8186
+  incident report. User count, field frequency, and reporter-assessed
+  severity are unverified.
+- **4.4 Record:** The v2 series contains twelve driver conversions.
+  Patch 10/12 touches the separate MT8186 SOF driver. Brown’s request to
+  update an error message concerned that patch. Patch 7/12 can stand
+  alone. [Series thread](https://lore-kernel.gnuweeb.org/linux-
+  sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/)
+- **4.5 Record:** Direct lore requests returned HTTP 403 or 503. The
+  stable-list mirror returned no results for the exact subject or for
+  MT8186 with the helper name. I found no stable-specific technical
+  objection or nomination and give that search result no weight in the
+  verdict.
 
-### Phase 5 — Call paths
+### Phase 5 — Call paths and reachability
 
-- **5.1 Record:** `yogabook_wmi_probe()` is the only modified function.
-  No function is added.
-- **5.2 Record:** The Yoga Book WMI driver registers this function as
-  its `.probe` callback. The WMI bus invokes it through
-  `wmi_dev_probe()` on driver binding. The separate platform-driver
-  probe looks up its devices by I²C bus name. [WMI callback
+- **5.1 Record:** `mt8186_afe_pcm_dev_probe()` is the sole modified
+  function. The patch adds no function.
+- **5.2 Record:** The only local reference to the function outside its
+  definition is the platform driver’s `.probe` initializer. Platform
+  matching recognizes `mediatek,mt8186-sound`, and `platform_probe()`
+  invokes the callback during binding. [Driver
   registration](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/yogabook.c:409) · [WMI
-  dispatch](/home/sasha/linux-cve/drivers/platform/wmi/core.c:1041) ·
-  [Platform probe](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/yogabook.c:451)
-- **5.3 Record:** The probe allocates driver state, obtains references
-  to the two ACPI companions, looks up their physical devices, checks
-  driver presence, and calls `yogabook_probe()`. The companion and
-  physical-device references have separate owners and separate release
-  calls. [Probe](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/yogabook.c:340) · [ACPI companion
-  lookup contract](/home/sasha/linux-cve/drivers/acpi/utils.c:1045)
-- **5.4 Record:** Driver-core probe dispatch reaches `wmi_dev_probe()`
-  and then the Yoga Book callback. On the removal side, I²C client
-  unregistration reaches `device_unregister()`, `device_del()`, ACPI
-  removal notification, and `acpi_unbind_one()`. The I²C client release
-  callback frees the allocation. The driver core also supports an owner-
-  write-only manual bind. An unprivileged trigger is unverified. [Probe
-  dispatch](/home/sasha/linux-cve/drivers/base/dd.c:622) · [Manual
-  bind](/home/sasha/linux-cve/drivers/base/bus.c:258) · [I²C
-  unregistration](/home/sasha/linux-cve/drivers/i2c/i2c-core-
-  base.c:1055) · [I²C release](/home/sasha/linux-
-  cve/drivers/i2c/i2c-core-base.c:661)
-- **5.5 Record:** The same nested lookup appears in `serdev_helpers.h`.
-  Local ACPI scan and platform code already use
-  `acpi_bus_get_primary_device()`, providing examples of its ownership
-  contract in this checkout. [Serdev caller](/home/sasha/linux-
-  cve/drivers/platform/x86/serdev_helpers.h:78) · [ACPI
-  scan](/home/sasha/linux-cve/drivers/acpi/scan.c:2213) · [ACPI
-  platform](/home/sasha/linux-cve/drivers/acpi/acpi_platform.c:148)
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2982) · [Platform
+  probe](/home/sasha/linux-cve/drivers/base/platform.c:1481)
+- **5.3 Record:** After assigning the pool, probe can still fail during
+  register mapping, clock setup, IRQ setup, or component registration.
+  Driver core calls `device_unbind_cleanup()` after a failed probe and
+  during normal detach. Both paths therefore execute the new devres
+  callback. [Probe error paths](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2845) · [Driver-core
+  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+- **5.4 Record:** Automatic platform binding reaches the probe.
+  Userspace can also request driver bind and unbind through owner-write-
+  only sysfs attributes, mode `0200`. The affected function is a device-
+  lifecycle callback. I found no direct unprivileged PCM operation that
+  invokes it. [Bind and unbind handlers](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** Local MT8183 and MT8192 drivers already pair the same
+  assignment with an explicit devres cleanup action. Commits
+  `bee65e00c092` and `965e17ae6751` fixed those drivers and both
+  identify `ec4a10ca4a68` as the origin. They provide a direct
+  comparison for the intended MT8186 lifetime. [MT8183
+  cleanup](/home/sasha/linux-cve/sound/soc/mediatek/mt8183/mt8183-afe-
+  pcm.c:798) · [MT8192 cleanup](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both affected expressions are present at lines 356 and
-  362. The replacement helper is declared, implemented, and GPL-exported
-  in this checkout. [First affected lookup](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/yogabook.c:356) · [Second affected
-  lookup](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/yogabook.c:362) · [Helper and
-  export](/home/sasha/linux-cve/drivers/acpi/bus.c:801)
-- **6.2 Record:** **Clean application.** The local driver blob exactly
-  matches the candidate’s parent blob. `git apply --check` passed.
-  Applying the diff to a temporary copy produced the exact upstream
-  result blob, and Kbuild compiled `yogabook.o` against the checkout’s
-  v7.3.6 headers. The local `.config` disables `CONFIG_YOGABOOK`, so I
-  explicitly built the object. This was a compile test only.
-- **6.3 Record:** The local ACPI platform and scan conversions,
-  `a9ba4dd2f18bf` and `87ee7d704f69f`, fix their respective callers.
-  Inspection of the Yoga Book file and its path-limited history found no
-  equivalent fix for its two lookups.
+- **6.1 Record:** `git describe HEAD` reports `v7.3.6`, at
+  `1a0388846138`. The local driver calls the unmanaged initializer at
+  line 2839 and has no reserved-memory release action or `.remove`
+  callback. [Local call site](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
+- **6.2 Record:** The entire driver file at local `HEAD` has the same
+  Git blob as the candidate’s parent, `44a521c3a610`. `git apply
+  --check` passed without adjustments. In a disposable checkout of this
+  exact `HEAD`, the patched arm64 AFE object and OF helper object
+  compiled, and the complete AFE relocatable object linked.
+- **6.3 Record:** Path-limited history and a search of the MT8186 driver
+  found no equivalent local fix. The sibling cleanups operate on their
+  own devices.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** by reach. The modified code is the
-  Lenovo Yoga Book x86 platform driver’s WMI probe. The shared ACPI
-  helper is already part of the tree.
-- **7.2 Record:** The Lenovo platform directory is actively maintained.
-  Its 20 most recent local commits include November fixes to `ideapad-
-  laptop` and `lenovo-wmi-capdata`. The Yoga Book file’s own recent
-  changes left these lookup expressions intact.
+- **7.1 Record:** **PERIPHERAL** in the requested classification. The
+  change is confined to the MediaTek MT8186 ASoC audio front end.
+  `CONFIG_SND_SOC_MT8186` controls the driver.
+  [Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:187)
+- **7.2 Record:** The last 20 local MediaTek ASoC commits show active
+  work on probe, clock, IRQ, and runtime-PM error handling. The MT8186
+  file’s own history establishes the age of this particular bug.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is platform- and configuration-specific. The
-  driver identifies the WMI models as **Lenovo Yoga Book YB1-X91F/L**.
-  The relevant build option is `CONFIG_YOGABOOK`, with `ACPI_WMI`,
-  `INPUT`, and `I2C` dependencies. [Driver model
-  description](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/yogabook.c:3) · [Build
-  dependencies](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/Kconfig:224)
-- **8.2 Record:** The trigger requires WMI probe to overlap physical-
-  device teardown closely enough for the last reference to disappear
-  before the probe acquires its own. The source establishes both paths.
-  Frequency on hardware and unprivileged reachability are unknown.
-- **8.3 Record:** **HIGH** conditional severity. A completed removal can
-  leave `get_device()` operating on the embedded kobject of a freed
-  device. An actual Yoga Book crash or security exploit was not
-  established. [Device reference acquisition](/home/sasha/linux-
-  cve/drivers/base/core.c:3872)
-- **8.4 Record:** The benefit is preventing a kernel use-after-free on
-  the affected hardware. The regression risk is low because both lookups
-  retain their selection and ownership semantics, existing cleanup
-  balances the references, and the patch applies and compiles without
-  adaptation.
+- **8.1 Record:** The affected population is MT8186 systems whose audio
+  front end successfully attaches a reserved-memory pool. I built the
+  Google Starmie SKU0 device tree and checked the compiled phandles. Its
+  enabled audio controller points to the 1 MiB `shared-dma-pool`
+  declared by Corsola. [Board pool](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:169) · [AFE
+  connection](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:324)
+- **8.2 Record:** The trigger is a successful pool assignment followed
+  by unbind or a later probe failure. On rebind of the same device,
+  `dma_assign_coherent_memory()` sees the surviving `dev->dma_mem` and
+  returns `-EBUSY`. The driver then enables preallocation, and
+  `mtk_afe_pcm_new()` requests the maximum buffer size up front. This
+  follows directly from the code and requires no timing race. [DMA
+  assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87) ·
+  [PCM preallocation](/home/sasha/linux-
+  cve/sound/soc/mediatek/common/mtk-afe-platform-driver.c:136)
+- **8.3 Record:** **MEDIUM.** The confirmed consequences are a retained
+  assignment record, stale device attachment, and incorrect buffer
+  policy on reprobe. A crash, security impact, or loss of playback on
+  MT8186 remains unverified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  restores correct behavior for both teardown paths on a board
+  configuration present in this tree. It changes one call, uses the
+  existing release order, and preserves the driver’s fallback. The
+  additional devres allocation is the identifiable cost.
 
-### Phase 9 — Synthesis and stable criteria
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for inclusion is the verified lookup/removal
-  race, two affected local call sites, an existing helper with the
-  required lock scope, balanced cleanup, three maintainer reviews, clean
-  application, and a successful object build. The limiting evidence is
-  narrow hardware scope and the absence of a verified field failure or
-  runtime test.
-- **9.2 Record:** The six requested criteria assess as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:10)
+- **9.1 Record:** Evidence for backporting is the demonstrated lifetime
+  mismatch, concrete reprobe consequence, matching sibling fixes,
+  existing prerequisite, clean application, and successful arm64 build.
+  The limitations are platform-specific impact, unknown field frequency,
+  and lack of a hardware runtime test. None changes the verified
+  ownership error.
+- **9.2 Record:** Applying the requested checklist to this checkout
+  gives the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-| Criterion | Result | Evidence |
+| Criterion | Result | Basis |
 |---|---|---|
-| Obviously correct and tested | PASS | Lock scope and reference balance
-verified, three reviews, local compile test. Hardware runtime testing
-remains unverified. |
-| Fixes a real bug | PASS | The lookup can return a pointer whose last
-reference is released before the caller acquires one. |
-| Important issue | PASS | A kernel use-after-free is possible on the
-verified teardown path. |
-| Small and contained | PASS | Two substitutions in one probe, +2/−2. |
-| No new feature or API | PASS | Uses a helper already exported by
-v7.3.6. |
-| Applies to the local tree | PASS | Identical preimage, successful
-apply check, exact postimage, successful object build. |
+| 1. Obviously correct and tested | PASS | Acquisition and release match
+on both teardown paths. Patched arm64 code build-tested. Hardware
+runtime testing is unverified. |
+| 2. Fixes a real bug affecting users | PASS | A shipping-board device-
+tree configuration reaches the unpaired assignment and the incorrect
+reprobe fallback. |
+| 3. Important issue | PASS | Persistent driver state survives teardown
+and changes the next probe’s DMA-buffer policy. Severity is medium. |
+| 4. Small and contained | PASS | One call replacement, `+1/−1`, in one
+driver. |
+| 5. No new feature or API | PASS | Uses an existing exported helper. |
+| 6. Applies to the local tree | PASS | Identical preimage, successful
+apply check, and successful patched build. |
 
-- **9.3 Record:** No exception category is needed. This is a device-
-  lifetime fix.
-- **9.4 Record:** The technical evidence supports taking this commit
-  alone for the checked-out tree.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-lifetime fix.
+- **9.4 Record:** Recommend backporting this commit by itself to the
+  checked-out tree.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification actions and results |
 |---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show` confirmed commit `574799253d159`, its author, message, and
-trailers. |
-| 2 | `git show --numstat -p` confirmed one hunk and +2/−2. Read both
-helpers, ACPI bind/unbind, device get/put/unregister, probe cleanup, and
-driver removal to verify ownership and lock ordering. |
-| 3 | Ran scoped blame on the current file and the pre-split file.
-Inspected the original driver, probe split, helper introduction, and
-header-preparation commit. Ancestry checks confirmed the driver
-introduction and helper in `HEAD` and established v5.17 as the first
-release. Path-limited file, author, and helper histories supplied the
-related commits. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 38-message series
-archive, including all three Yoga Book review replies. The HTML fetches
-were inaccessible; the lore mbox download and search endpoint succeeded.
-Subject and bug searches returned the v1 patch and its replies; the
-targeted stable-list search returned no matches. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source
-inspection established probe registration and dispatch, manual-bind
-permissions, the physical-device removal and release paths, and sibling
-uses of both helpers. |
-| 6 | `git describe`, the Makefile, and generated release headers agreed
-on v7.3.6. Compared blob IDs, ran `git apply --check`, patched a
-temporary copy, and built `yogabook.o`. `nm -u` showed references to
-`acpi_bus_get_primary_device` and `put_device`. The tracked driver was
-unchanged by verification. |
-| 7 | Checked `MAINTAINERS`, the driver’s model description, and the
-last 20 path-limited commits in the Lenovo directory. |
-| 8 | Checked both Kconfig dependency chains, the probe’s ACPI IDs, and
-the physical-device release path. Severity is an assessment of the
-verified lifetime error. Field incidence, unprivileged triggering, and a
-runtime failure remain unverified. |
-| 9 | Compared the source, history, review, application, and compile
-evidence with the checked-out stable rules. The recommendation relies on
-the verified lifetime error and local applicability. |
+| 1 | Located the exact upstream subject by path-limited `git log`. `git
+show --format=fuller` confirmed the hash, author, committer, body, and
+four trailers. |
+| 2 | `git show --numstat --patch` confirmed the single replacement.
+Read the full probe, OF initializer and release routine, coherent-pool
+callbacks, ASoC component release, and reverse-order devres walk. |
+| 3 | Scoped `git blame`, `git show`, file and author logs, symbol
+history, and `git merge-base --is-ancestor` identified the introduction
+and prerequisite. The introducing commit is outside v6.16, present in
+v6.17-rc1 and v6.17, and ancestral to local `HEAD`. Checked
+`MAINTAINERS` and the intervening file changes. |
+| 4 | Ran `b4 dig` by hash, `-a`, `-w`, and `-m`. The revision lookup
+initially hit HTTP 503 and succeeded on retry. Read the saved v2 thread,
+July review, and archive searches. Direct lore access was intermittent.
+The stable mirror returned no exact match. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
+verified the platform callback, probe failures, driver-core cleanup,
+sysfs permissions, PCM policy, and sibling cleanup actions. |
+| 6 | `git describe`, Makefile version fields, and `git rev-parse`
+verified v7.3.6 and the matching file blobs. `git apply --check` passed.
+Cross-compiled with `CONFIG_SND_SOC_MT8186=m` and
+`CONFIG_OF_RESERVED_MEM=y`. `nm` confirmed the driver references the
+symbol defined by the OF object. Temporary-space and sparse-checkout
+build issues were resolved before the successful builds. The reviewed
+checkout’s driver file still matches `HEAD`. |
+| 7 | Read the driver Kconfig and Makefile, ASoC maintainer entry, and
+the last 20 path-limited subsystem commits. |
+| 8 | Built and decompiled the Starmie SKU0 DTB. The enabled audio
+controller’s `memory-region` phandle matched the coherent pool. Traced
+attachment, `-EBUSY`, preallocation, and release in local source.
+**Unverified:** hardware bind/unbind execution, field frequency,
+affected-user count, and playback failure. |
+| 9 | Read the checkout’s stable rules, confirmed the commit is in
+upstream history, and assessed the six criteria using the local code and
+build results. |
 
 **YES**
 
- drivers/platform/x86/lenovo/yogabook.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/mediatek/mt8186/mt8186-afe-pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/lenovo/yogabook.c b/drivers/platform/x86/lenovo/yogabook.c
-index 1a4b2ab1f35d6..8a91d440724b3 100644
---- a/drivers/platform/x86/lenovo/yogabook.c
-+++ b/drivers/platform/x86/lenovo/yogabook.c
-@@ -353,13 +353,13 @@ static int yogabook_wmi_probe(struct wmi_device *wdev, const void *context)
- 		goto error_put_devs;
- 	}
+diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
+index 44a521c3a6104..60576f885acdb 100644
+--- a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
++++ b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
+@@ -2836,7 +2836,7 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	afe_priv = afe->platform_priv;
+ 	afe->dev = &pdev->dev;
  
--	data->kbd_dev = get_device(acpi_get_first_physical_node(data->kbd_adev));
-+	data->kbd_dev = acpi_bus_get_primary_device(data->kbd_adev);
- 	if (!data->kbd_dev || !data->kbd_dev->driver) {
- 		r = -EPROBE_DEFER;
- 		goto error_put_devs;
- 	}
- 
--	data->dig_dev = get_device(acpi_get_first_physical_node(data->dig_adev));
-+	data->dig_dev = acpi_bus_get_primary_device(data->dig_adev);
- 	if (!data->dig_dev || !data->dig_dev->driver) {
- 		r = -EPROBE_DEFER;
- 		goto error_put_devs;
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret) {
+ 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
+ 		afe->preallocate_buffers = true;
 -- 
 2.53.0
 
