@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870010;
-	b=fH/HrcnpADLYvugryuVodGcG4aWi8oopcH4GpemZH/A0oJQMMyTIv+RDid3yQraW91QY
-	 hsrvOyMmX80rKRjP5ynnuNZjkVQ+nZ0APhxfPw6LTMj1VzJ95sB7aom3fvJQqtIOIhmz0
-	 bEaYz9/Iug9s2TTgRTdEeZFhMN4CnyQgot8r1Q0VRL2KGU5k3BkOpQSP0g89yWea5KP1a
-	 Ddhfo55vGK7sI1IwQUBabhDsUvQJZWl4/7THSi9uFgvrXcfeO97t3IQPAB0xazTP69F++
-	 yPoeLNLZnSuYeUoWp2TelOYykkp6iUXGd0BAjAs18JL3ExOOHqbrCRhNThhY3+wdG5w==
+	t=1797870012;
+	b=JQ3V2f9Cg7qyoVdN0g3uCuwKlbKhjyu0fEk9BwIeEwNvByNc0AQJ3C17ZdiAWtEADqXB
+	 VqLeqAmyrqvvaCUN+0FN+/WoMiR3l9bgEHnR58mCkDD0sf04sQsoZHv0o8fNT/RZmDQeW
+	 JuQe2tYPUW5Pwdlj/TflPyqQyYOq1ML2MjsnQQ/AYVJGIVxD2KjZwoRmhLW23T1KT1eJG
+	 kyEbwltaJYFzMuXSTgMWlqXYEnV93AILeE7YoHq8ncWWATCqModCI+Z2NIp1sao8y7Kw/
+	 yXnE0V/dcQXW+OBE9YySi7rpWk1aVtlnv73vOoy56SRu8rHex1k2D71g9ynPuxqp8Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870012;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oUjD0Jtm7SmPj9LtKWVytZbFVQ/UwG2Tt1iWKN4+IxA=;
-	b=2xr91E+uKoZYlQK9ByONADp+r131QU9Op1jmHcWTPLOH36wArtCb1nVX1qz4+APCgvNM
-	 h3bTC8iAmAVBm6FC1da4a/+ABt3Ebji0Pn7Zz8rL7UO79hDHbzeMT5ISPZBQMTYvLenmG
-	 6Wi52aVwsZNfmaY+S0HIWVy0/8Ffh5Vg4Rag6RivVZ4j/w8MyqfIHpnERv0EUXrBjFxd9
-	 nLh1PwK3yXX3v6gbXGcAbvN/AhcyxSgrtYeMKww1LcyoIylsTFSc5c2IYLN4gNBeuE6eY
-	 onmLLz3bd2s9q+JUQWZL79ct8sIVX8zCsu7Dg5oylzuSe92vb4gKp+4l1l+jWPNwfwA==
+	bh=LImAJBCRzqjwe3LRK7rtL703wH+sgTVosZVAOsDF5hU=;
+	b=wSCfa9r5v97luhuppyTI+K6qLQhGdeJD1wcxOfaxK52hBJ3+FOfXLEunM/GtgTDTj28G
+	 udlH7kPBeitdJqxTyfubFCZ3huj1NJy/z3a+W0uHEroOzHNRJREHW6mfdf9c3IQ/Egx/c
+	 CcbqHWNB1NDqaQRr+iavuPFY/Co/vObs/kmveqYGDeBCHz0HWbl75nfI7C1uH29560HbB
+	 cRXA6KHaIl7wednab1BaIZdktFjDidZCj9oWkicqvdInLxmD7NwCuXm0M9yTF35a9q7lo
+	 Os6mGflVSmBsiLEJNgqigQjIxutMYoo/5qZ/t6c1Mga1ylmCgSjoBvUgehylYOSokxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uYi67Elz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YUzD2nmy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092F5606A31A;
-	Mon, 21 Dec 2026 16:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B51F606A31A;
+	Mon, 21 Dec 2026 16:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uYi67Elz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9A81F000DA;
-	Mon, 21 Dec 2026 16:20:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YUzD2nmy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE4DC1F000D9;
+	Mon, 21 Dec 2026 16:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870009;
-	bh=oUjD0Jtm7SmPj9LtKWVytZbFVQ/UwG2Tt1iWKN4+IxA=;
+	s=korg; t=1797870012;
+	bh=LImAJBCRzqjwe3LRK7rtL703wH+sgTVosZVAOsDF5hU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uYi67Elzbwc3Erbm/unB4SzW7vVC29olEojkh9k0tvJhQN9Hs15ytE4mhh18YeFS+
-	 r8C57mGAlhXu56sl0Exe4oxfAkOlvjql0DbmxKMXiwgjEPi+oGLNd6uMb1yyDWmuym
-	 tfsHBH/QG4oASxHN8LIvwe+O3KJfnjClybx0H58w=
+	b=YUzD2nmyWnXOqbzF0o5hn3G5OIrT9PZkAkv3ZHZYvb3sMd0C7kjA46ERrPBE1GNdM
+	 Nd8nV8lkYPLyTySubGNX1wSb6tqmJLJKHk3W4Hf01va0EgRDKCLn4DF0z6nmmnG/ik
+	 hqiHfjcYPZxpR1F2OdXOtIYYtudBlODkXID4VR3s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gleb Chesnokov <gleb.chesnokov@scst.dev>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Kyuwon Cho <kyuwon.cho@skku.edu>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 263/336] block: drop the claim on a rejected write open by path
-Date: Mon, 21 Dec 2026 16:53:24 +0100
-Message-ID: <20261221155109.488781830@linuxfoundation.org>
+Subject: [PATCH 6.18 264/336] tracing: Fix double free of event probe data on registration failure
+Date: Mon, 21 Dec 2026 16:53:25 +0100
+Message-ID: <20261221155109.511763575@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,42 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gleb Chesnokov <gleb.chesnokov@scst.dev>
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-[ Upstream commit 9645b27aa1f24d7448a20e5512c46bfcb88da0c0 ]
+[ Upstream commit db29e94eb11396e6981f442777241dc66f65bfe2 ]
 
-bdev_file_open_by_path() checks whether the device is read-only after
-bdev_file_open_by_dev() has already claimed it for the caller's holder.
-On this error path, fput() can defer ->release() until after the caller
-gets -EACCES. A different holder can still get -EBUSY, and the block
-layer can still call ->mark_dead() after the caller has freed its holder
-state. The caller receives no file with which to release the claim.
+event_enable_func() hands a newly allocated event_probe_data to
+register_ftrace_function_probe(), and event_enable_init() takes a
+reference on it for each function it maps. If the update of the probe's
+filter hash then fails, register_ftrace_function_probe() calls the free
+callback for those functions. Dropping the last reference in
+free_probe_data() removes the soft mode, puts the event reference and
+frees the data, and the error path of event_enable_func() then does all
+three a second time.
 
-Use bdev_fput() to drop the claim acquired by this open before returning
--EACCES. The final file release can still be deferred.
+Let event_enable_func() hold its own reference on the data while the
+probe is registered and drop it once the registration succeeds. A failed
+registration can then no longer release the data, and the error path
+releases it once.
 
-Fixes: f3a608827d1f ("bdev: open block device as files")
-Signed-off-by: Gleb Chesnokov <gleb.chesnokov@scst.dev>
-Link: https://patch.msgid.link/b520c362-c26f-4796-847e-b982383582b0@scst.dev
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Link: https://patch.msgid.link/179703903735.1977124.4627732198425535429@skku.edu
+Fixes: 8d70725e452c ("ftrace: If the hash for a probe fails to update then free what was initialized")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/bdev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/trace_events.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/block/bdev.c b/block/bdev.c
-index 13eab5db53e9d..f3defcdcd67c5 100644
---- a/block/bdev.c
-+++ b/block/bdev.c
-@@ -1077,7 +1077,7 @@ struct file *bdev_file_open_by_path(const char *path, blk_mode_t mode,
- 	file = bdev_file_open_by_dev(dev, mode, holder, hops);
- 	if (!IS_ERR(file) && (mode & BLK_OPEN_WRITE)) {
- 		if (bdev_read_only(file_bdev(file))) {
--			fput(file);
-+			bdev_fput(file);
- 			file = ERR_PTR(-EACCES);
- 		}
- 	}
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 3b85273dc40c1..a342e24f35d73 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -4233,6 +4233,7 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+ 	data->enable = enable;
+ 	data->count = count;
+ 	data->file = file;
++	data->ref = 1;
+ 
+ 	ret = register_ftrace_function_probe(glob, tr, ops, data);
+ 	/*
+@@ -4242,8 +4243,10 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+ 	 */
+ 
+ 	/* Just return zero, not the number of enabled functions */
+-	if (ret > 0)
++	if (ret > 0) {
++		data->ref--;
+ 		return 0;
++	}
+ 
+ 	kfree(data);
+ 
 -- 
 2.53.0
 
