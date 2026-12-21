@@ -1,60 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874600;
-	b=a7YgCoY5UJJqsAIzWBK9AVOI+Z3k7cfIWjwvV1R0hAWR3m3+9hesA8KWLoNZ+OzwTH9d
-	 DgeWMpErKPCpCJI0mxg8/SwQCTRC6KZIA8qPbRQnt91y2bYil2ng4WgjG2Csciy+FJjjM
-	 AHqUupiR0TX2MxgXU6p5E0jmgaqqOGszy7wDuvWbE2ywcbUtgLnwAX0M8QEY9JScjHrQ4
-	 pSuDT2v7sVlXvCQLlSWGfDU7EiMWCb6XQ0efnDoGaVfQfhkC91S1mY1kOa6FPySgmUQRV
-	 at19q3IlwTGfRk+9kiNbD1YglehW4Ilj9mL/OHOVuWimCklELWITPgZb11FMMhfj3+g==
+	t=1797874602;
+	b=IgpGBY/nKmbGOZnt73L8k9BxRax68/fTwpS4iLuKlHhOIJoParBUuyDCJFQy+1RpIW5S
+	 SqklYWKA6w69sg29KkaeCqcHRtB/iKDFGLT0//x5B5zifkUeLjgs3BA9Vm8pAl7WC99sX
+	 jo1L4UeCuqKHqO7Bu4x6m2SPmU7JLzflHh+g3R3T5G0q3ZqZZQE/wZVdylpK8NSYaX501
+	 GUzX1XtBsfZlOqUt2AXHMwbP24e/Ny3+8BUdf8hjp3wZlcqjOsr+qpD4ELqskKOtcVWKZ
+	 DJhcH9Z1SSjdGc0WVRh5p7Iqn1ncvBpulQkCXxu30JGB0hxOqsCZvIEjHl6Q5UI4ngg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874602;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PRiY6a4vCgVpw+HLBvYB3W/5SkM3rQns6V+kZrxUKVo=;
-	b=pmXxsZStpG+mLXajLvItDF1Y6VyNJzINpepWw5SScpOpPUm6nO6w0RmmqTu7glO3fOMe
-	 tbELgOHon1+60MeKHCTKLjrXKx4RnEhV6muxm8O1MmxsqgrO8ipLCrn8rR2bK3k3hjsd5
-	 iIUJTYn1DmjgXS54GIr1ojuNP5NhJOkzyoI2NeQbfi4z7kGcbyg4iK+frbtwxgQs/MJwV
-	 gsVKborV3jg+K8phVYclclsnOoa/nDAS8jjsJEbG4wtwkGad/nSFIWRx+yl90HMAnqKeY
-	 TlkuijKmpYa5pgpdKnNRQVGl0bu5efSCJG3I2kJG/kM9PugQmhv2TQcBvzLxT8fwQwg==
+	bh=w5nNfaq/hSbqhGcka4M4NLZoRcyVQE87WccLM61AeMs=;
+	b=W2FAWekqfHOjwnVbxlcYQ1luDfw2vAIfZr5cJ1H7Y6pdbs/7IJlnoAbWT5QaetTlkgdM
+	 1UaOokYl40jEAOsFXr6trzw24d4vUK19tacRaGJez7UIfd1+l5jIsBvesEaer8q9MomHV
+	 MFm0V9/b2jGkOMzN2DGq5j2JGyeUdA7V1SdM4g8NOHYd/h8IU1fcf1V4nIw8PbVKorYgr
+	 l8Al0Yqo00iVoYbkamuwU0EBRdk5CRhjOV2oxgjy1pT/8FqGWcC4yOJZCQPQcSDwwJJdy
+	 gErd+tSrXJzB31GBSFFX11pJm8fkx+5R3Gl7mEQtUqYAFnIR/W6HQRQH1snPonfYHbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuXUlFIs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNN3wsNR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014266130B8E;
-	Mon, 21 Dec 2026 17:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342746130BA2;
+	Mon, 21 Dec 2026 17:36:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuXUlFIs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B0F11F008B5;
-	Mon, 21 Dec 2026 17:36:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNN3wsNR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42D0F1F000DA;
+	Mon, 21 Dec 2026 17:36:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874599;
-	bh=PRiY6a4vCgVpw+HLBvYB3W/5SkM3rQns6V+kZrxUKVo=;
+	s=k20260515; t=1797874602;
+	bh=w5nNfaq/hSbqhGcka4M4NLZoRcyVQE87WccLM61AeMs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OuXUlFIsLxEb7I5FyUeu0yjJQLxMnAvfD4tQ4l2RECDmuoTVJBTnSQmixiOopxaAN
-	 Tpr6CjvNrfs63NyoZj63ypMZRl8AYdlF4oW1ExRLJ/QBPe7gw3QQRjGKl5rWbTYMA4
-	 jWWBeVCItrbjGqvl2SNaWOxk2z+UYNOibNzcUOSBwnjsJT+6FB47n2gWFn6NZgdlof
-	 MCWVKFw47DUvGIG3rBYPTmHvvucRs1347Y+hZClvCIdn5HT1a/1hxkxBtYgt0jVMii
-	 XfrzEFS0/nD40xvIUc6OIcGhBF16qN8V9BDpjT5FGqi7g5wziVMEqnjx6pIkMbyhq7
-	 dlCxVWKx1cZyA==
+	b=dNN3wsNRU3bNRL7BhIbBXBiBQBJUmT+yNhCkYxBIAs6IAd1wSNL9C6bcuPxmOvbGd
+	 DdQpw/PL8bH/E/F5t4AeVeonovlTZ3NaJgZgHXj1XzZDJifUpJcQ2bncuR8bZx4OtN
+	 1zcnXPKcXFkkR7D0749rmtzlvWBn6krhzjIzRrwuka4tNvAkLr/Qe9QdzidFyb1jvv
+	 jDdm7er42pJrwnyOCWDz/NV8FEAZTbrvZe6mQpE9/nuz48wortD7G0N3BVfAqNiKtQ
+	 eqvrOnXIvOGsgICqVjcw4ZaAS2iJkUuWTQR8vzq4Ju6ETAHU2rvS2051cq0ZxmCLQb
+	 P9p9mxpFbjF8w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thierry Reding <treding@nvidia.com>,
+Cc: Fangzhi Zuo <jerry.zuo@amd.com>,
+	Harry Wentland <harry.wentland@amd.com>,
+	ChiaHsuan Chung <chiahsuan.chung@amd.com>,
+	Wayne Lin <wayne.lin@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] arm64: tegra: Fix up cooling map names on Tegra194
-Date: Mon, 21 Dec 2026 12:01:12 -0500
-Message-ID: <20261221171316.1184659-757-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Move HDMI FRL Polling Outside dc_lock
+Date: Mon, 21 Dec 2026 12:01:13 -0500
+Message-ID: <20261221171316.1184659-758-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,342 +80,342 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thierry Reding <treding@nvidia.com>
+From: Fangzhi Zuo <jerry.zuo@amd.com>
 
-[ Upstream commit 7a58d9c9d7c15ec804c7a3cacdc39b6a4b0b93fb ]
+[ Upstream commit 406a850b0dd28d969bdbff726d7841d25d770cb3 ]
 
-Cooling map nodes should be prefixed with map-, so make the necessary
-adjustments on Tegra194.
+[Why]
+amdgpu_dm_commit_streams() started or cancelled the self-rearming HDMI FRL
+poll under dm->dc_lock. cancel_delayed_work_sync() can wait for a worker
+that needs the same lock, creating a lock dependency that could deadlock.
 
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+[How]
+Release dm->dc_lock after dc_commit_streams() and the idle-optimization
+update, then scan the committed streams and start or stop FRL polling
+outside the lock.
+
+Cc: Harry Wentland <harry.wentland@amd.com>
+Reviewed-by: ChiaHsuan Chung <chiahsuan.chung@amd.com>
+Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
+Signed-off-by: Wayne Lin <wayne.lin@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 7a1807cd11a8c2bd26d48de6829d82ae62ad622d)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7a58d9c9d7c1` to the checked-out **Linux v7.3.6** tree. I
-compiled all three affected Jetson board DTBs before and after the
-change. The local thermal-zone schema reported four invalid cooling-map
-names on each original DTB and produced no diagnostics on any patched
-DTB. The decoded trees differed only in those four names. This is a
-verified Device Tree correction for existing hardware, with low
-regression risk.
+**Backport `7a1807cd11a8` to the checked-out v7.3.6 tree.** The display
+commit holds `dm->dc_lock` while waiting for the HDMI FRL poll worker to
+finish. That worker can be waiting for the same mutex to handle a link
+retrain. The patch breaks the circular wait, keeps the hardware commit
+and idle update under the mutex, and applies cleanly. [Commit
+path](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4624) · [Worker
+path](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3186)
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding |
-|---|---|
-| 1.1 Subject | Subsystem `arm64: tegra`. Action `Fix up`. The stated
-intent is to correct Tegra194 cooling-map node names. |
-| 1.2 Tags | The sole trailer is `Signed-off-by: Thierry Reding
-<treding@nvidia.com>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers. |
-| 1.3 Body | The author says cooling-map nodes should use the `map-`
-prefix. The message gives no affected version, runtime symptom, crash,
-or user report. The local schema and validation results establish the
-specific defect. |
-| 1.4 Hidden fix | The naming change fixes a reproducible schema
-violation. Inspection of the thermal driver found no dependency on the
-individual map names that would explain a fan-control failure. |
+- **1.1 Record:** Subsystem `drm/amd/display`, verb `Move`. The stated
+  intent is to move HDMI Fixed Rate Link (FRL) polling control outside
+  `dc_lock`.
+- **1.2 Record:** The commit has six trailers, in order:
 
-### Phase 2 — Diff analysis
+  | Trailer | Value |
+  |---|---|
+  | `Cc` | Harry Wentland `<harry.wentland@amd.com>` |
+  | `Reviewed-by` | ChiaHsuan Chung `<chiahsuan.chung@amd.com>` |
+  | `Signed-off-by` | Fangzhi Zuo `<jerry.zuo@amd.com>` |
+  | `Signed-off-by` | Wayne Lin `<wayne.lin@amd.com>` |
+  | `Tested-by` | Dan Wheeler `<daniel.wheeler@amd.com>` |
+  | `Signed-off-by` | Alex Deucher `<alexander.deucher@amd.com>` |
 
-| Step | Record: finding |
-|---|---|
-| 2.1 Inventory | `tegra194-p2972-0000.dts` and
-`tegra194-p3509-0000.dtsi` each change by `+4/−4`, for `+8/−8` total.
-There is one hunk per file. Both edit board data. No function changes. |
-| 2.2 Before and after | Each hunk renames `cpu-critical`, `cpu-hot`,
-`cpu-active`, and `cpu-passive` to their `map-*` equivalents. The four
-`trip` phandles still refer to the same trips, and the respective fan
-state pairs remain `3/3`, `2/2`, `1/1`, and `0/0`. |
-| 2.3 Mechanism | The local `cooling-maps` schema sets
-`additionalProperties: false` and defines map children with
-`^map[-a-zA-Z0-9]*$`. All four original names fail that expression. All
-four replacements match. |
-| 2.4 Quality and risk | The change is minimal. Comparing the complete
-decompiled DTBs confirmed that only the four node names changed per
-board. The compatibility consideration is software or an overlay that
-addresses a node by its old literal path. I found no such reference in
-the searched kernel sources. |
+  There is no `Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable-
+  address trailer. The supplied cherry-pick annotation identifies the
+  source commit.
+- **1.3 Record:** The author describes a possible deadlock during
+  synchronous cancellation of self-rearming work. The message gives the
+  lock dependency and proposed fix. It supplies no affected version,
+  hang trace, or field reproduction.
+- **1.4 Record:** The neutral subject understates the change. The body
+  explicitly identifies a deadlock, and both sides of the wait exist in
+  the checkout.
 
-### Phase 3 — Git history
+### Phase 2 — Diff
 
-| Step | Record: finding |
-|---|---|
-| 3.1 Blame and first release | On P2972, blame traces the names to
-`cfe3af19d958`, first released in v5.0. On P3509, current-file blame
-points to `1cab0a51f62a`, which moved existing data into the shared
-include in v5.12. Blaming the preceding board file traces the names to
-`3f9efbbe57bc`, first released in v5.9. The schema gained its explicit
-rejection of unmatched children in `e62fc1821363`, first released in
-v6.4. |
-| 3.2 `Fixes` target | No `Fixes` trailer was supplied. Blame and
-release-ancestry checks independently established the provenance above.
-|
-| 3.3 File history | `fe57ff5365c9` previously corrected thermal
-**zone** names. The current checkout still contains all eight old
-**map** names. The more recent board-file history includes interrupt-
-flag and whitespace changes. |
-| 3.4 Author | `MAINTAINERS` lists Thierry Reding and Jonathan Hunter
-for Tegra architecture support. Reding authored the original P2972
-thermal-zone commit and has recent NVIDIA DTS contributions in this
-checkout. |
-| 3.5 Prerequisites | Both local file blobs exactly match the upstream
-patch preimages. The patch applies independently of the other two
-submissions in its series. |
+- **2.1 Record:** One file,
+  `drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c`, with 6 insertions
+  and 4 deletions. Only `amdgpu_dm_commit_streams()` changes.
+- **2.2 Record:** The first upstream hunk places the headless, zero-
+  vblank idle update and `mutex_unlock()` immediately after
+  `dc_commit_streams()`. The second adds a blank line after the stream
+  scan. The third removes the former idle update and unlock below the
+  queue/cancel branch. The scan still starts polling if any committed
+  stream uses FRL and synchronously cancels it otherwise.
+- **2.3 Record:** This is a lock-order fix. The synchronous cancellation
+  waits for an executing worker. If that worker needs `dc_lock`, holding
+  the mutex across cancellation prevents both parties from completing.
+  Releasing it before cancellation lets the worker finish. [Workqueue
+  implementation](/home/sasha/linux-cve/kernel/workqueue.c:4552)
+- **2.4 Record:** The fix is narrow. The newly unlocked scan reads the
+  stream list supplied by the atomic transaction. DC state retains
+  references to those streams. Hardware programming and the idle
+  decision keep their existing mutex protection. [Stream list
+  source](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4483) · [Stream
+  retention](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_state.c:428)
 
-### Phase 4 — Mailing-list research
+### Phase 3 — History
 
-| Step | Record: finding |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-`b4 dig -a` found one revision, v1, posted September 2, 2026 as patch
-1/3. The retrieved thread contains the three submissions and Reding’s
-application acknowledgment. It contains no objection, requested
-revision, or stable nomination. [Original submission and thread](https:/
-/lore.kernel.org/all/20260902144240.766879-1-thierry.reding@kernel.org/)
-|
-| 4.2 Recipients and review | `b4 dig -w` identified Thierry Reding, Jon
-Hunter, and `linux-tegra@vger.kernel.org`. Both listed Tegra maintainers
-were included. The retrieved thread contains no independent review or
-test acknowledgment. |
-| 4.3 Bug report | The commit has no report link or reporter trailer,
-and the original thread describes no field failure. The schema
-diagnostic was independently reproduced locally. |
-| 4.4 Series | Patches 2/3 and 3/3 make analogous changes to Tegra186
-and Tegra210 in separate files. The Tegra194 validation test passed with
-patch 1/3 alone. |
-| 4.5 Stable discussion | The stable-inbox subject query and stable-
-recipient searches returned no matching messages. Direct web access to
-the archive was unavailable, so I also queried it with the public-inbox
-client used by `b4`. No stable-specific rationale was verified. |
+- **3.1 Record:** `git blame` attributes the queue/cancel block to
+  `5c9b8b27a883`, *Tie FRL support into amdgpu_dm*. Its diff introduced
+  both the synchronous cancellation and the worker’s mutex acquisition.
+  It is an ancestor of local `HEAD`. Release-tag ancestry dates its
+  first mainline appearance to v7.2-rc1.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspecting
+  `5c9b8b27a883` independently established the origin. `0e967e086e75`
+  later moved the worker into `amdgpu_dm_connector.c`, explaining the
+  different blame attribution there.
+- **3.3 Record:** Two relevant changes are present locally.
+  `df94112ceebf` made polling recognize an active FRL link by its link
+  rate. `2e8ff3ac79eb` shortened the workqueue name. Both leave the
+  circular wait intact.
+- **3.4 Record:** Fangzhi Zuo is a recurring AMD display contributor.
+  The author-filtered history includes the active-link-rate correction
+  and other HDMI fixes. `MAINTAINERS` lists Harry Wentland and Leo Li
+  for AMD Display Core and Alex Deucher for AMDGPU. [Display
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) · [AMDGPU
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** No missing prerequisite was found. The patch uses the
+  existing stream array, mutex and work item. It applies independently
+  of the later teardown change. An equivalent mainline commit,
+  `406a850b0dd2`, has the same stable patch ID.
+
+### Phase 4 — Mailing list
+
+- **4.1 Record:** `b4 dig -c`, `-a`, and `-w` returned server errors. A
+  manual archive search recovered Wayne Lin’s November 11 amd-gfx
+  submission, patch **08/74**. Its diff matches the candidate. The
+  archived entry shows zero direct replies. I found no NAK or requested
+  change for patch 08. The complete revision history remains unverified.
+  [Original patch](https://mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg155449.html) · [Series
+  thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20261111014100.3596072-9-Wayne.Lin@amd.com/T/)
+- **4.2 Record:** The recovered headers show `amd-gfx` as the recipient,
+  with display maintainers Harry Wentland and Leo Li copied, along with
+  Dan Wheeler and others. The committed trailers separately establish
+  ChiaHsuan Chung’s review and Wheeler’s testing. [Submission
+  headers](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20261111014100.3596072-9-Wayne.Lin@amd.com/T/)
+- **4.3 Record:** The candidate identifies no reporter or linked bug. I
+  could not verify a field occurrence or affected-user count for this
+  deadlock.
+- **4.4 Record:** Patch 10/74, `709b7a5aff3a`, stops polling during
+  driver teardown in `amdgpu_dm_fini()`. It addresses a different
+  lifetime issue. A later workqueue-lifetime series explicitly describes
+  rebasing over this lock fix. Neither supplies a prerequisite for patch
+  08. [DC series](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20261111014100.3596072-9-Wayne.Lin@amd.com/T/) · [Follow-up
+  series](https://lore-kernel.gnuweeb.org/amd-gfx/20261118-frl-polling-
+  wq-teardown-v2-1-957e61c0b698@protonmail.com/T/)
+- **4.5 Record:** Direct stable-archive queries failed, and fallback
+  searches did not establish a stable-specific nomination, objection, or
+  exclusion. This remains unverified and carries no weight in the
+  verdict.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: finding |
-|---|---|
-| 5.1 Modified functions | None. The relevant consumer is the existing
-OF thermal cooling-map parser in `drivers/thermal/thermal_of.c`. |
-| 5.2 Callers | During thermal zone or cooling-device registration,
-`__thermal_zone_cdev_bind()` invokes `tz->ops.should_bind` for each
-trip. The OF registration code assigns `thermal_of_should_bind()` to
-that callback. |
-| 5.3 Callees | `thermal_of_should_bind()` looks up the parent named
-`cooling-maps`. `thermal_of_cm_lookup()` walks its children and reads
-`trip`. `thermal_of_get_cooling_spec()` reads `cooling-device` and its
-state arguments. None of these functions matches the individual child by
-name. |
-| 5.4 Reachability | The Tegra BPMP thermal probe registers the zone,
-and the PWM fan probe registers the cooling device. The naming defect is
-directly observable when validating the board DTB. No unprivileged
-runtime trigger or cooling malfunction was established. |
-| 5.5 Similar patterns | The local Tegra186 and Tegra210 board sources
-also contain `cpu-*` map names. Their separate patches explain the
-series structure. Searches of the Tegra sources, thermal driver, and PWM
-fan driver found the old names only in board declarations. |
+- **5.1 Record:** The sole modified function is
+  `amdgpu_dm_commit_streams()`. The relevant worker is
+  `hdmi_frl_status_polling_work()`.
+- **5.2 Record:** The stream helper has one direct caller,
+  `amdgpu_dm_atomic_commit_tail()`, which calls it when the transaction
+  contains a new DM state with a DC context. The worker runs as delayed
+  work and requeues itself with a configured 200 ms delay.
+  [Caller](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5055) · [Worker
+  registration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3242)
+- **5.3 Record:** The changed region calls `dc_commit_streams()`,
+  conditionally calls `dc_allow_idle_optimizations()`, and controls the
+  poll with `queue_delayed_work()` or `cancel_delayed_work_sync()`. On
+  the worker side, a positive `dc_link_frl_poll_status_flag()` result
+  leads to `mutex_lock(&dm->dc_lock)` around `dc_link_detect(...,
+  DETECT_REASON_RETRAIN)`. [Commit operations](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4623) · [Retrain
+  branch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3183)
+- **5.4 Record:** A userspace atomic modeset can reach the helper
+  through `drm_mode_atomic_ioctl()`, DRM atomic commit,
+  `drm_atomic_helper_commit()`, and the AMD commit-tail callback. The
+  ioctl requires DRM master authority. A client authorized to modeset
+  can reach this path in normal display operation. [Ioctl
+  registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714) ·
+  [AMD callback registration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:2125)
+- **5.5 Record:** A search of the local display manager found one
+  synchronous cancellation of this particular FRL work item. Nearby HDMI
+  hotplug-debounce and HDCP cancellations operate on different work
+  items.
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-| Step | Record: finding |
-|---|---|
-| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both affected files contain all four original names, and
-this checkout’s binding rejects them. |
-| 6.2 Backport difficulty | Clean application. `git apply --check
---verbose` accepted both hunks. No context adjustment or prerequisite
-commit is needed. |
-| 6.3 Equivalent fix | The original DTBs still produced the diagnostic
-on all three boards. The earlier thermal-zone rename did not resolve
-this map-name violation. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
+  Makefile confirms 7.3.6. At this `HEAD`, the commit path takes the
+  mutex at line 4624, cancels at 4644, and unlocks at 4650. The worker
+  takes the same mutex at line 3188. [Commit-side
+  wait](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4644) · [Worker-
+  side wait](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3188)
+- **6.2 Record:** `git apply --check --index --verbose` accepted all
+  three upstream hunks with a line offset of −126. A second check with
+  30 lines of context also passed. No backport adjustment is needed.
+- **6.3 Record:** The path-limited history and current source show no
+  equivalent local repair. The earlier FRL polling changes leave the
+  synchronous wait inside `dc_lock`.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: finding |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** under the requested classification.
-The change is confined to arm64 NVIDIA Tegra194 board descriptions. |
-| 7.2 Activity | The last 20 local NVIDIA DTS commits include board
-additions, interrupt fixes, and Tegra194 and Tegra264 updates. The
-directory is active. Blame separately establishes the age of these
-particular mappings. |
+- **7.1 Record:** **IMPORTANT**, driver-specific. The affected code is
+  AMDGPU Display Manager’s atomic modesetting path for HDMI FRL.
+- **7.2 Record:** The local AMD display history is active. Its 20 most
+  recent entries include HDMI capability, writeback, clock and trace
+  fixes.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding |
-|---|---|
-| 8.1 Population | Three DTBs selected by `CONFIG_ARCH_TEGRA_194_SOC`
-consume these files: Jetson AGX Xavier Developer Kit, Jetson Xavier NX
-Developer Kit with SD card, and Jetson Xavier NX Developer Kit with
-eMMC. |
-| 8.2 Trigger | Validating any of the three original DTBs against the
-local thermal-zone binding reproduced the diagnostic. The check requires
-neither Tegra hardware nor a timing condition. |
-| 8.3 Severity | **LOW.** Each original DTB compiled successfully and
-generated one thermal-schema diagnostic listing the four invalid names.
-No runtime failure was verified. |
-| 8.4 Risk–benefit | The benefit is concrete for board maintainers and
-users validating these DTBs. Regression risk is low because the compiled
-cooling properties and the driver’s lookup inputs are preserved. Out-of-
-tree consumers of literal node paths remain unverified. |
+- **8.1 Record:** The affected population is AMD Display Core users with
+  active HDMI FRL polling. The local driver’s default feature mask omits
+  `DC_FRL_MASK`, which limits exposure. [Default
+  mask](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:220) · [FRL enable
+  check](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:567)
+- **8.2 Record:** The timing condition is a commit whose new
+  configuration has no FRL stream overlapping an already-running poll
+  that needs the mutex for retraining. A pending timer alone is
+  insufficient. The frequency in deployed systems is unknown.
+- **8.3 Record:** **CRITICAL for the affected display operation.** The
+  modeset and the poll worker can each wait indefinitely for the other.
+  The evidence establishes a display-commit deadlock. It does not
+  establish a kernel panic or whole-system freeze.
+- **8.4 Record:** **High benefit for exposed users, low regression
+  risk.** The change removes a concrete circular wait. The stream scan
+  uses transaction-owned state, the hardware operations remain
+  serialized, and the patch introduces no new work item, interface, or
+  polling policy.
 
 ### Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for backporting includes a reproduced local
-binding violation, a clean standalone application, and successful
-before-and-after tests on every affected DTB. The limiting consideration
-is low severity. Hardware fan operation and out-of-tree overlay
-compatibility were not tested, and neither is needed to establish the
-validation fix.
+- **9.1 Record:** Evidence for backporting includes both verified sides
+  of the deadlock in local code, a normal modesetting path, a reviewed
+  and tested upstream fix, and a clean application. The factors limiting
+  its benefit are the opt-in FRL configuration and the timing-dependent
+  trigger. Field frequency, exact test coverage, and complete mailing-
+  list history remain unknown.
+- **9.2 Record:**
 
-**9.2 Record:**
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Unlock precedes the
+  synchronous wait. Dan Wheeler supplied `Tested-by`. |
+  | Fixes a real, user-facing bug | PASS | A display commit can wait for
+  a worker blocked on its mutex. |
+  | Important issue | PASS | The affected modeset can deadlock. |
+  | Small and contained | PASS | One function, one file, +6/−4. |
+  | No new feature or API | PASS | The diff changes lock scope and
+  operation ordering. |
+  | Applies to this tree | PASS | Both indexed dry-runs passed on
+  v7.3.6. |
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | All three compiled DTBs passed
-the targeted thermal-schema check after the rename. |
-| Fixes a real bug affecting users | PASS | The validator identified the
-four invalid names on each affected board before the change. |
-| Fixes an important runtime issue | FAIL | The demonstrated impact is a
-schema diagnostic. No crash, corruption, hang, or hardware malfunction
-was established. |
-| Small and contained | PASS | Eight names across two board files,
-`+8/−8`. |
-| No new features or APIs | PASS | The change corrects existing node
-names and preserves the compiled property values. |
-| Applies to the local tree | PASS | Exact preimage matches and
-successful `git apply --check`. |
-
-**9.3 Record:** The applicable exception is a **Device Tree correction
-for existing hardware**. Ordinary DTB compilation already succeeded. The
-demonstrated improvement is conformance to the binding shipped in this
-tree.
-
-**9.4 Record:** The verified DT defect, low regression risk, and absence
-of prerequisite changes justify backporting this commit to v7.3.6.
+- **9.3 Record:** No exception is needed. A hang is an ordinary stable-
+  fix category. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.4 Record:** Backport the candidate unchanged to this checkout.
 
 ### Verification
 
-- **Phase 1.** Checked the repository root, Makefile version, `git
-  describe HEAD`, and commit identity. Path-limited subject searches
-  located the upstream commit on `origin/master`. `git show
-  --format=fuller` verified its author, body, and sole trailer. The
-  matching project directory had no memory index.
-- **Phase 2.** Inspected both Git hunks, their blob IDs, and the diff
-  statistics. Read the local map-name expression and its
-  `additionalProperties` constraint. [Thermal-zone
-  binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/thermal/thermal-zones.yaml:187)
-- **Phase 3.** Ran line-limited blame on both current files and the
-  P3509 predecessor. Inspected the introducing, move, binding, and
-  earlier zone-rename commits. Used `git merge-base --is-ancestor`
-  against release tags and `HEAD`, path-limited file and author
-  histories, and `MAINTAINERS` to verify release boundaries, local
-  ancestry, and ownership. [Tegra maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:26866)
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`, then read all four
-  messages in the saved thread. Direct archive web requests failed,
-  including HTTP 403 on the stable search. After correcting an initial
-  client-configuration error, the public-inbox subject search retrieved
-  the original thread and the stable-specific queries returned no
-  matches. [Patch thread](https://lore.kernel.org/all/20260902144240.766
-  879-1-thierry.reding@kernel.org/)
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection verified the probe, callback assignment, child
-  iteration, phandle comparisons, and state decoding. Searched for
-  sibling declarations and literal old paths. [Thermal core
-  binding](/home/sasha/linux-cve/drivers/thermal/thermal_core.c:906) ·
-  [OF map lookup](/home/sasha/linux-
-  cve/drivers/thermal/thermal_of.c:295)
-- **Phase 6.** Compared `HEAD` blobs with the upstream parent, searched
-  local file history for related fixes, and ran `git apply --check
-  --verbose`. Both preimages matched and both hunks passed. A final
-  scoped `git diff` confirmed the board sources were untouched.
-- **Phase 7.** Inspected the last 20 commits under
-  `arch/arm64/boot/dts/nvidia`, the board model properties, the P3509
-  include sites, and the three configured DTB targets. [NVIDIA DTB
-  targets](/home/sasha/linux-cve/arch/arm64/boot/dts/nvidia/Makefile:29)
-- **Phase 8.** Used the checkout’s `dtc` to compile the three DTBs
-  before and after in a temporary directory. Decompiled all six and
-  compared each pair. Normalizing exactly four child names made each
-  pair identical. Ran `dt-validate` with the checkout’s `thermal-
-  zones.yaml` and inspected its output: three diagnostics before, zero
-  after. This test covered the thermal binding. Hardware behavior and
-  external overlays remain unverified.
-- **Phase 9.** Compared those results with the checkout’s stable rules
-  and the requested existing-hardware DT exception. The decision rests
-  on the reproduced validation defect and measured patch scope. [Local
-  stable-kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the source commit with `git show -s --format=fuller` and
+compared it with the supplied message. Confirmed the author, intent and
+six trailers. |
+| 2 | Inspected the upstream diff and `--numstat`, then read the
+surrounding local function. Confirmed the hunk behavior, +6/−4 scope and
+mutex placement. |
+| 3 | Blamed both files, inspected the introducing and related commits,
+checked release and `HEAD` ancestry, and ran path-limited file, author
+and subject histories. Compared `7a1807cd11a8` and `406a850b0dd2` with
+`git patch-id --stable`. Both returned
+`e1bac256b768149e2acfbbddef276c7282a01975`. |
+| 4 | Tried `b4 dig` by commit, retried the lookup, and tried revision
+and recipient modes. Direct lore lookups failed. Archive mirrors
+supplied the posted patch, recipient headers, reply count, companion
+patch and later series context. Searches did not verify a stable-list
+disposition. |
+| 5 | Traced the DRM ioctl, permission check, blocking and nonblocking
+commit dispatch, AMD callback, worker registration, poll result and
+workqueue flush. Read DC state ownership and stream retention code, and
+searched sibling cancellation sites. |
+| 6 | Checked the repository root, `HEAD` (`1a0388846138`), release
+description, Makefile and source-file status. Inspected recent file
+history and ran both indexed application checks. The driver files match
+`HEAD`. |
+| 7 | Read the relevant `MAINTAINERS` entries and the latest 20 path-
+limited AMD display commits. |
+| 8 | Read the display Kconfig, feature-mask default, FRL enablement,
+worker filters and retrain branch. Severity and benefit are assessments
+of that verified wait cycle. Runtime frequency, affected-user count and
+hardware reproduction are **unverified**. |
+| 9 | Checked the local stable rules against the upstream diff, testing
+trailer and clean application. I did not build or hardware-test the
+patch locally. |
 
 **YES**
 
- arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts  | 8 ++++----
- arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi | 8 ++++----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts b/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-index 5462200f11767..478464464bcba 100644
---- a/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-+++ b/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-@@ -2450,22 +2450,22 @@ cpu_trip_passive: passive {
- 			};
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index efd50296863e6..9b8702ed56b59 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -4750,6 +4750,11 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
+ 	dc_exit_ips_for_hw_access(dm->dc);
+ 	WARN_ON(!dc_commit_streams(dm->dc, &params));
  
- 			cooling-maps {
--				cpu-critical {
-+				map-critical {
- 					cooling-device = <&fan 3 3>;
- 					trip = <&cpu_trip_critical>;
- 				};
++	/* Allow idle optimization when vblank count is 0 for display off */
++	if (dm->active_vblank_irq_count == 0 && amdgpu_dm_is_headless(dm->adev))
++		dc_allow_idle_optimizations(dm->dc, true);
++	mutex_unlock(&dm->dc_lock);
++
+ 	bool frl_stream_found = false;
  
--				cpu-hot {
-+				map-hot {
- 					cooling-device = <&fan 2 2>;
- 					trip = <&cpu_trip_hot>;
- 				};
+ 	for (i = 0; i < params.stream_count; i++) {
+@@ -4760,6 +4765,7 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
+ 			break;
+ 		}
+ 	}
++
+ 	if (frl_stream_found) {
+ 		if (queue_delayed_work(dm->hdmi_frl_status_polling_wq,
+ 				       &dm->hdmi_frl_status_polling_work,
+@@ -4769,10 +4775,6 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
+ 		if (cancel_delayed_work_sync(&dm->hdmi_frl_status_polling_work))
+ 			drm_dbg_kms(dev, "200ms frl status polling stops ...\n");
+ 	}
+-	/* Allow idle optimization when vblank count is 0 for display off */
+-	if ((dm->active_vblank_irq_count == 0) && amdgpu_dm_is_headless(dm->adev))
+-		dc_allow_idle_optimizations(dm->dc, true);
+-	mutex_unlock(&dm->dc_lock);
  
--				cpu-active {
-+				map-active {
- 					cooling-device = <&fan 1 1>;
- 					trip = <&cpu_trip_active>;
- 				};
- 
--				cpu-passive {
-+				map-passive {
- 					cooling-device = <&fan 0 0>;
- 					trip = <&cpu_trip_passive>;
- 				};
-diff --git a/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi b/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-index 6f4879c49da24..569d181b2ad2d 100644
---- a/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-@@ -2433,22 +2433,22 @@ cpu_trip_passive: passive {
- 			};
- 
- 			cooling-maps {
--				cpu-critical {
-+				map-critical {
- 					cooling-device = <&fan 3 3>;
- 					trip = <&cpu_trip_critical>;
- 				};
- 
--				cpu-hot {
-+				map-hot {
- 					cooling-device = <&fan 2 2>;
- 					trip = <&cpu_trip_hot>;
- 				};
- 
--				cpu-active {
-+				map-active {
- 					cooling-device = <&fan 1 1>;
- 					trip = <&cpu_trip_active>;
- 				};
- 
--				cpu-passive {
-+				map-passive {
- 					cooling-device = <&fan 0 0>;
- 					trip = <&cpu_trip_passive>;
- 				};
+ 	for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
+ 		struct amdgpu_crtc *acrtc = to_amdgpu_crtc(crtc);
 -- 
 2.53.0
 
