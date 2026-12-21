@@ -1,64 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875183;
-	b=bTSuYpz3n2Hqwss7KMdc4JriCwmMXl5AKtWZ28AvnDT1s4hZ/Z7wjnzWiRpZnXBPFULk
-	 cEB1FgBYJYT0nRF3EVOu+ZsoBxaw1w1MWEmUkEie9M3oCTSK5xqjKLQWW9V5JKCqy4btV
-	 haQmI+riFcHp11wBu9DnB92yUGVGusTEGTWCGEJ6pZoW9MivVA2ikCn6Kg+t9kHDyyJQy
-	 Kc13wuW4YgjTKVfp4l7DJpNngOkB5B+ewZTZwnjF+KaBKtUua1HZ6HRkoVT/LqeamXqHB
-	 F1oHlFsYNK7VwzbYbt6FQ8xKxKECyDPe0nm/nt11tH5wUlgkQVPn2WiPEka0NWlB1uQ==
+	t=1797875185;
+	b=pH6jcv/l0xRN05RbeIt/ki7Hyshw0MBc3s6BT48BbAaZqBvC2nlBNjgr38Xcke8HRhRa
+	 3jiOuGHK4pbwoOGLPP8XrRCs8oYdGu38gmtplJj/CNbtbao2p/hSakee+IvgeynPZJj3i
+	 x4O9F/echZphKWS59uwSnNyAlLHoOR610hL9yXebOKNXg/salCd/FcypyR+J/hc9PGxL5
+	 3y8ZS5tOUOy6JgjJ6nh4NUehSFW3eaq5dZZvzuzPo3jnzYIgx9+nbV80VMgDQ/mNvxXBR
+	 /mIo1TvPzF+azHs12YZF8NFmxQHOv3WxifC2c05AqoL0GYSs10AKK2qVjzOJ3n2HB9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875185;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=TMbsnsaxNVbvvW1AvoB4fj6pzc+7z+f3Mtksz6vEAvM=;
-	b=PIAJzEVwYNEhodfgpSctcGvEz7aqU/x0SehsVWYSn9yXGI49GxcJopET4CUvkIm03ve1
-	 ojSLSy470rJD6rPgHOgUQiNYMVi+bhXDm66o+BlRJaPYEO/CoefukMP0AlSBlAk5FLwyB
-	 n7tfhmhxXYy729533z1RX8fbffLwu1m8mrAgkA9ki+SJjDH57ki0/rdvIQkDul4/Om4VF
-	 Vo3OX8zbzrsFJF/fm8Z2WGCuZyxnKU0d7sMZdTgUQISR8odNDTjg1WgOu1qUaMcdZgVUw
-	 dPTMKbhljAoAjABT0HD5wymmQoDVyzTS/kd7DayaARvKJLnHpw3yRdozGD6gSAVhQCg==
+	bh=WUEDpbaK/Bg6raZdsg4yLS16Ld/r8AZSnKOrXTDZ3jk=;
+	b=TP4uAKil+koiE8R+93K07Dj1Ymh9Uh7Au2K8KAFnVE0x9+KZkUTCaVqVBmn5s0BSHyRP
+	 dSA4We9rSiC88dJFBJlfp9e+OXbiUjDE8fOMZgULYKRed8qEnfy9jCm8WisTEA5HzFZnW
+	 3jwvI7KKJ+fTN4j0A+gCuB8xh5vNy5Kynim8LwNBkW2rx4HJIpn3Dkvx82ZNl4B+Yxq3S
+	 dlF/JhGC18oTmFH51Iv+Q+PaRBlDEzfXsQDIpXqrgIMOYYMsI0XtXD1m2fzIfaQkZIlJs
+	 fhbuNbyBIeB6gqlfS9bmlBz549Zc5gJSPitHXH2eST4dAj+OattdRPm9s4ii8qddU6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FY8/igy+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0T6jZJJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACE76189286;
-	Mon, 21 Dec 2026 17:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7558618929E;
+	Mon, 21 Dec 2026 17:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FY8/igy+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8E21F000D9;
-	Mon, 21 Dec 2026 17:46:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0T6jZJJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9F651F000D9;
+	Mon, 21 Dec 2026 17:46:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875183;
-	bh=TMbsnsaxNVbvvW1AvoB4fj6pzc+7z+f3Mtksz6vEAvM=;
+	s=k20260515; t=1797875184;
+	bh=WUEDpbaK/Bg6raZdsg4yLS16Ld/r8AZSnKOrXTDZ3jk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FY8/igy+3buIU52WD/L4r02zl/hb0wTbXJa82EaJ/0L3ILyE26FRNmXGMv3L5McLx
-	 0AEga7NlAj3LMdALmuISobqqUwH6dztorHX/5yYp/nfOOruI7q80sS4ohLW+Cpx1IO
-	 diUsc5bblxMHym/vCQ7XDrnHXascX5MByXt0sPY6BrKSBhhtvAgvW4tLuFTD8hSH1X
-	 ylzDSRHYp/NElVmgz1gL+FPIhizLqdz09Z51zzqfpoRkqP6p9KPqfvBCzXQJHAZTby
-	 BziZ10g1zQVWVWKZgHSF2C8aCkcM+8m6jz3MAoECGNqGbeIhXoFxW3riR6Dq7eAzVO
-	 cTbPEFl4I89mQ==
+	b=h0T6jZJJyYCN2AXN2lApVO0qfG7pyQEEAsabwBrQqXu2o266j9qI5GEZBPhtsWuQE
+	 Ot0Nhyn/6Vug2eFxmVsk15P98LQEAtlV8TWmUMBbX41y++4OpCHpi2rYl0h1IFeWVB
+	 SWBxcw7y19H7huYRJ3LMvhKIcvJ8sXK4SXuH4YjvzlqLns444A1RPWQa0wujwxX/0H
+	 k6mlgV5Zs4s5aGxzuvkIbu+9SnQXbwWLDLF6BxBW/v+WX0+/OgvIF1zN72E0zRLNQu
+	 OPYcuinkbS/DUwAZAba3vJAATq3//iEPlBa/jhi5rB7ryk32tZXXhjgzUn5HTOyR3g
+	 R6F46ibUgqg/w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: bui duc phuc <phucduc.bui@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Suraj Gupta <suraj.gupta2@amd.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: kai zhang <zhangkai.cool@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
 	Sasha Levin <sashal@kernel.org>,
-	radhey.shyam.pandey@xilinx.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	michal.simek@xilinx.com,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	logang@deltatee.com,
+	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: xilinx: axienet: Fix IRQ error handling
-Date: Mon, 21 Dec 2026 12:06:42 -0500
-Message-ID: <20261221171316.1184659-1087-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] PCI/P2PDMA: Add Intel Xeon E3 v4/E5 v4/E7 v4 host bridge to allowlist
+Date: Mon, 21 Dec 2026 12:06:43 -0500
+Message-ID: <20261221171316.1184659-1088-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,346 +70,284 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+From: kai zhang <zhangkai.cool@gmail.com>
 
-[ Upstream commit bb2b71024976a39ed57d66bad8f9ca7e93bc3f33 ]
+[ Upstream commit e7b44579a6b4495c03720da49f2eeaf13a94ba69 ]
 
-irq_of_parse_and_map() returns 0 when parsing or mapping an IRQ fails,
-while platform_get_irq() returns a negative error code on failure.
+For P2P paths routed through a host bridge, the P2PDMA core consults an
+allowlist of known-good hardware. Add Intel 8086:6f00 with
+REQ_SAME_HOST_BRIDGE so the entry permits peers only below the same host
+bridge.
 
-Handle both failure cases appropriately: return -EINVAL when
-irq_of_parse_and_map() fails, and propagate the original error code
-returned by platform_get_irq() instead of returning -ENOMEM.
+The bridge was tested on a single-socket Intel Xeon E5-2697A v4 system
+with two PCIe GPUs below different Root Ports of the same host bridge.
+Without the allowlist entry, peer access was rejected before a transfer
+was issued. With the entry, 64 MiB peer transfers completed in both
+directions with data integrity verified while the IOMMU used translated
+mode.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-Reviewed-by: Suraj Gupta <suraj.gupta2@amd.com>
-Link: https://patch.msgid.link/20260909045450.16176-4-phucduc.bui@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: LLM
+Signed-off-by: kai zhang <zhangkai.cool@gmail.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Link: https://patch.msgid.link/20261007141558.59852-1-zhangkai.cool@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bb2b71024976a` to the checked-out v7.3.6 tree, with a
-context adjustment.** When a required DMA interrupt is not ready,
-`axienet_probe()` can turn `-EPROBE_DEFER` into `-ENOMEM`. The driver
-core can then leave the device unbound instead of retrying, and probe
-exits before registering the Ethernet interface. I verified that the
-required-IRQ fix applies independently of the other two patches in its
-series. [Local probe](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3034) · [Driver-
-core retry decision](/home/sasha/linux-cve/drivers/base/dd.c:893) ·
-[Checked v7.3.6 backport](/tmp/axienet-irq-
-review.V5vXDLfh/candidate-v7.3.6.patch)
+Backport `e7b44579a6b4` to the checked-out **Linux v7.3.6** tree. It
+adds the exact PCI ID `8086:6f00` to an existing allowlist. The author
+demonstrated that the current rejection blocks working GPU peer
+transfers. The patch applies cleanly, and the existing
+`REQ_SAME_HOST_BRIDGE` check confines the change to peers below one host
+bridge. [Hardware test report](https://lists.openwall.net/linux-
+kernel/2026/10/07/1245) · [Local matching code](/home/sasha/linux-
+cve/drivers/pci/p2pdma.c:612)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `net: xilinx: axienet`. Action `Fix`. The
-  stated intent is to return the correct error when either required DMA
-  IRQ lookup fails.
-- **1.2 Record:** The complete trailers, in order, are `Reviewed-by:
-  Simon Horman <horms@kernel.org>`, `Signed-off-by: bui duc phuc
-  <phucduc.bui@gmail.com>`, `Reviewed-by: Suraj Gupta
-  <suraj.gupta2@amd.com>`, the `Link` below, and `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link traile
-  r](https://patch.msgid.link/20260909045450.16176-4-
-  phucduc.bui@gmail.com)
-- **1.3 Record:** The body identifies two failure conventions.
-  `irq_of_parse_and_map()` returns zero, while `platform_get_irq()`
-  returns a negative errno. The driver reports `-ENOMEM` for both. The
-  message supplies no affected version, hardware report, reproducer, or
-  crash trace.
-- **1.4 Record:** This is an explicit bug fix. Its less obvious
-  consequence is loss of deferred probing. That consequence is
-  verifiable in the local IRQ and driver-core implementations. [OF IRQ
-  lookup](/home/sasha/linux-cve/drivers/of/irq.c:528) · [Deferred
-  probe](/home/sasha/linux-cve/drivers/base/dd.c:893)
+| Step | Record: |
+|---|---|
+| 1.1 | **PCI/P2PDMA**, verb **Add**. Recognize an Intel Xeon host
+bridge for peer DMA across Root Ports. |
+| 1.2 | All trailers are `Assisted-by: LLM`, `Signed-off-by: kai zhang
+<zhangkai.cool@gmail.com>`, `Signed-off-by: Bjorn Helgaas
+<bhelgaas@google.com>`, and `Link: https://patch.msgid.link/202610071415
+58.59852-1-zhangkai.cool@gmail.com`. There are no `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. |
+| 1.3 | On a single-socket Xeon E5-2697A v4, two GPUs sat below
+different Root Ports of the same host bridge. The author reported
+rejection before a transfer was issued. With the entry, 64 MiB transfers
+completed in both directions with data integrity verified and the IOMMU
+in translated mode. The report gives no test kernel version. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/10/07/1245) |
+| 1.4 | The subject describes the change accurately. Its practical
+effect is to correct a hardware-compatibility false negative with a
+documented user-visible symptom. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file,
-  `drivers/net/ethernet/xilinx/xilinx_axienet_main.c`, with **6
-  insertions and 2 deletions** in one hunk of `axienet_probe()`.
-- **2.2 Record:** Previously, either RX or TX IRQ being `<= 0` led to a
-  diagnostic and `-ENOMEM`. With the patch, a zero mapping produces the
-  diagnostic and `-EINVAL`. A negative RX error is returned first,
-  otherwise a negative TX error is returned. Two positive IRQs continue
-  to the existing probe sequence.
-- **2.3 Record:** This is an error-propagation bug. On the Ethernet-node
-  lookup path, `of_irq_get()` explicitly returns `-EPROBE_DEFER` if the
-  IRQ domain does not yet exist. `platform_get_irq()` preserves that
-  value. The AXI Ethernet check is where it is lost. [OF
-  implementation](/home/sasha/linux-cve/drivers/of/irq.c:528) ·
-  [Platform IRQ implementation](/home/sasha/linux-
-  cve/drivers/base/platform.c:185)
-- **2.4 Record:** The fix matches both helper contracts. RX and TX use
-  the same helper within each branch, and both fields are signed `int`.
-  The change is confined to probe failure handling. The separate-DMA-
-  node helper still cannot distinguish an unavailable IRQ domain from
-  other mapping failures because it returns zero for both. [IRQ
-  fields](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet.h:611) · [Mapping
-  failure](/home/sasha/linux-cve/kernel/irq/irqdomain.c:921)
+| Step | Record: |
+|---|---|
+| 2.1 | One hunk in `drivers/pci/p2pdma.c`, **+2/−0**. It adds a model
+comment and one initializer in `pci_p2pdma_whitelist[]`. No function
+changes. |
+| 2.2 | On the normal host-routed mapping path, the missing Intel ID
+yields `PCI_P2PDMA_MAP_NOT_SUPPORTED`. With the entry and matching host
+bridges, the result is `PCI_P2PDMA_MAP_THRU_HOST_BRIDGE`. A request
+spanning distinct host bridges still fails the flag check. [Mapping
+decision](/home/sasha/linux-cve/drivers/pci/p2pdma.c:783) |
+| 2.3 | Hardware identification is the entire mechanism. The new entry
+uses an exact vendor/device pair and the same restriction as the
+neighboring Xeon entries. |
+| 2.4 | The change is surgical. The remaining hardware risk is that the
+ID may occur in configurations beyond the one tested. The exact match
+and host-bridge identity check limit that exposure. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** The original driver, `8a3b7a252dca9`, already used
-  `-ENOMEM` for IRQ mapping failure and first appeared in v3.4. The
-  functional deferral bug dates to `28ef9ebdb64c6`, first released in
-  v5.3. It introduced `platform_get_irq()` for DMA IRQs on the Ethernet
-  node and retained the shared `-ENOMEM` exit. Later blame points to
-  `6b1b40f704fc3` for moving the check and `808d077f5b538` for
-  converting the error exit to a direct return.
-- **3.2 Record:** The committed message has no `Fixes` target. Earlier
-  submissions named `28ef9ebdb64c6`. Its diff confirms the introduction,
-  and `git merge-base --is-ancestor` confirms it is in local `HEAD`.
-  [Earlier submission](https://lore.kernel.org/netdev/20260903073252.339
-  250-4-phucduc.bui@gmail.com/)
-- **3.3 Record:** The upstream file history places this after
-  `90ab44517ee1f`, which propagates optional Ethernet-core IRQ errors,
-  and `2d2f18d492218`, which adjusts the optional-IRQ informational
-  check. Recent local changes include RX/TX buffer-release fixes. The
-  required-IRQ error exit is still present.
-- **3.4 Record:** The author’s path-limited upstream history returned
-  the three patches in this series. The local `MAINTAINERS` entry names
-  Radhey Shyam Pandey as AXI Ethernet maintainer. He explicitly
-  identified the earlier revision of patch 3 as a bug fix and reviewed
-  it. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:29879) ·
-  [Maintainer review](https://lore.kernel.org/netdev/a371aac8-2723-45d1-
-  a226-1f523cd3d881@amd.com/)
-- **3.5 Record:** Neither companion commit is an ancestor of local
-  `HEAD`. The first supplies trailing diff context missing locally.
-  Neither supplies a function, field, or behavior needed to correct the
-  required RX/TX IRQ returns. The isolated backport passed its
-  application and return-code checks.
+| Step | Record: |
+|---|---|
+| 3.1 | `52916982af48d` introduced P2PDMA’s conservative cross-Root-Port
+rejection in v4.20. `0f97da8310261` introduced the allowlist in v5.2.
+Blame attributes the neighboring Intel entries and
+`REQ_SAME_HOST_BRIDGE` to `494d63b0d5d0a`, first present in v5.4. All
+three are ancestors of local `HEAD`. This is a longstanding omission. |
+| 3.2 | No `Fixes` target to follow. The originating Intel allowlist
+commit explicitly anticipated adding further devices after hardware
+testing. |
+| 3.3 | Recent local file history includes other hardware IDs and
+`a77870df1b59b`, which gates the warning on verbosity. Upstream’s nearby
+Haswell ID addition, `0b9df403ddfa6`, affects a distinct entry. Neither
+is a prerequisite for this row. |
+| 3.4 | The author-email search under `drivers/pci/` found only this
+candidate on `origin/master` and no commits on local `HEAD`. The listed
+P2PDMA maintainers are Bjorn Helgaas and Logan Gunthorpe.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:21094) |
+| 3.5 | The local table, vendor constant, flag, and comparison logic
+supply every dependency. The patch stands alone. |
 
 ### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v6, patch
-  3/3**. The cover letter traces v1 through v6. Required platform IRQ
-  propagation appeared in v3, OF failure handling in v4, and `-EINVAL`
-  in v5. In v6 the author carried Simon Horman’s review and dropped the
-  historical `Fixes` trailer. Gupta had requested the more accurate OF
-  errno. Horman agreed that the OF helper’s inability to defer was pre-
-  existing. I found no later revision or outstanding NAK in the
-  retrieved threads. [Series history](https://lore.kernel.org/netdev/202
-  60909045450.16176-1-phucduc.bui@gmail.com/) · [Horman’s review](https:
-  //lore.kernel.org/netdev/20260908084944.GN40544@horms.kernel.org/)
-- **4.2 Record:** `b4 dig -w` identified Pandey, the networking
-  maintainers, Simon Horman, and the `netdev`, `linux-arm-kernel`, and
-  `linux-kernel` lists among the original recipients. Horman and Gupta
-  reviewed the final change. [Submission](https://lore.kernel.org/netdev
-  /20260909045450.16176-4-phucduc.bui@gmail.com/) · [Gupta’s review](htt
-  ps://lore.kernel.org/netdev/b2dfea6f-078d-4a8c-9b92-
-  db956e6cd18e@amd.com/)
-- **4.3 Record:** The author reported manual code inspection and compile
-  testing only. I found no board-level failure report or affected-user
-  count. A later Smatch report questioned the zero check. After the
-  author explained that zero comes from the OF helper, Dan Carpenter
-  agreed the code works. [Author’s testing statement](https://lore.kerne
-  l.org/netdev/20260909045450.16176-1-phucduc.bui@gmail.com/) · [Smatch
-  follow-up](https://lore.kernel.org/oe-kbuild-
-  all/arOIr1dTk46HVFFn@stanley.mountain/)
-- **4.4 Record:** Patches 1 and 2 concern `eth_irq`, the optional MAC
-  interrupt. Patch 3 concerns `rx_irq` and `tx_irq`, the required DMA
-  interrupts. The backport can carry patch 3’s behavior alone. [Series
-  and patch subjects](https://lore.kernel.org/netdev/20260909045450.1617
-  6-1-phucduc.bui@gmail.com/)
-- **4.5 Record:** No explicit stable nomination or objection appeared in
-  the retrieved review threads. The author left stable suitability to
-  the maintainer. A broader stable-list search found AXI Ethernet
-  **clock** deferral discussions. The exact-subject archive query
-  failed, so an exhaustive absence of stable discussion is unverified.
-  [Author’s stable comment](https://lore.kernel.org/netdev/CAABR9nEGBohT
-  LYGh9N7z5u2hMAwY3ZpU+zTpxi4_imLat8PgBA@mail.gmail.com/)
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` recovered the submission by message ID after its search
+endpoint returned errors. `-a` identified one v1, and the PCI archive
+search found the same submission. The posted patch has the identical
+functional initializer. The committed version adds the model comment.
+[Submission and replies](https://lore-kernel.gnuweeb.org/linux-
+pci/20261007215936.GA847773@bhelgaas/T/) |
+| 4.2 | `b4 dig -w` identified both P2PDMA maintainers as recipients,
+with `linux-pci` and `linux-kernel` copied. Helgaas replied that he
+applied it upstream. Sashiko reported no issues in an automated review.
+The three-message thread contains no objection or stable nomination.
+[Review thread](https://lore-kernel.gnuweeb.org/linux-
+pci/20261007215936.GA847773@bhelgaas/T/) |
+| 4.3 | The linked submission is the first-hand hardware report. It
+documents one system. The author/topology searches found no separate bug
+report or additional affected user. [Author’s
+report](https://lists.openwall.net/linux-kernel/2026/10/07/1245) |
+| 4.4 | The submission is a single, unnumbered patch. The retrieved
+thread and author search identified no companion patch or later
+revision. |
+| 4.5 | The stable archive mirror returned no results for `P2PDMA` and
+`6f00`. Direct lore queries were inaccessible, and additional mirror
+queries encountered an anti-bot page. No stable-specific endorsement or
+objection was verified. [Stable archive query](https://lore-
+kernel.gnuweeb.org/stable/?q=%22P2PDMA%22+%226f00%22) |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `axienet_probe()` is the sole modified function.
-- **5.2 Record:** `axienet_driver.probe` registers it as the platform
-  driver’s probe callback. `platform_probe()` invokes it during device
-  binding. Packet transmission, reception, and interrupt handling do not
-  call this check. [Driver registration](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3274) ·
-  [Platform callback](/home/sasha/linux-
-  cve/drivers/base/platform.c:1481)
-- **5.3 Record:** Without a `dmas` property, probe obtains both required
-  IRQs from the referenced DMA node using `irq_of_parse_and_map()`, or
-  directly from the Ethernet node using `platform_get_irq()`. Probe
-  validates the DMA register mapping before checking the IRQs. Core
-  reset and `register_netdev()` come later. [Resource
-  selection](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3003) ·
-  [Interface registration](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3191)
-- **5.4 Record:** On the automatic binding path, the driver core calls
-  the platform probe and examines its result. `driver_probe_device()`
-  queues deferral on `EPROBE_DEFER` in either sign convention. An
-  ordinary `ENOMEM` result misses that test. The core also has a best-
-  effort supplier mode that can independently convert a probe failure to
-  deferral, so loss of the retry is conditional. Userspace can request a
-  bind through an owner-writable sysfs attribute. [Core error
-  handling](/home/sasha/linux-cve/drivers/base/dd.c:707) · [Retry
-  queue](/home/sasha/linux-cve/drivers/base/dd.c:893) · [Bind
-  permissions](/home/sasha/linux-cve/drivers/base/bus.c:277)
-- **5.5 Record:** The sibling Xilinx EMAC Lite driver already returns a
-  negative `platform_get_irq()` result directly. AXI Ethernet’s
-  DMAengine branch also propagates optional IRQ errors other than the
-  documented absence case. [EMAC Lite](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_emaclite.c:1113) · [AXI
-  DMAengine branch](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3083)
+| Step | Record: |
+|---|---|
+| 5.1 | Only the static table changes. Its direct reader is
+`__host_bridge_whitelist()`. |
+| 5.2 | `host_bridge_whitelist()` calls that reader from
+`calc_map_type_and_dist()`. The calculation serves
+`pci_p2pdma_distance_many()` and, on a mapping-cache miss,
+`pci_p2pdma_map_type()`. These are device compatibility and DMA mapping
+paths. [Call sites](/home/sasha/linux-cve/drivers/pci/p2pdma.c:818) |
+| 5.3 | `pci_find_host_bridge()` identifies each endpoint’s host bridge.
+The outer helper compares their pointers. The inner helper obtains the
+root device through `pci_host_bridge_dev()`, checks vendor/device, and
+rejects a flagged entry when the pointers differ. [Host-bridge
+comparison](/home/sasha/linux-cve/drivers/pci/p2pdma.c:649) |
+| 5.4 | One verified userspace path is a DRM PRIME import between Xe
+devices. `xe_gem_prime_import()` attaches the DMA buffer, and
+`xe_dma_buf_attach()` checks P2P distance. A negative distance clears
+peer access. A second path is NVMe target namespace enable through
+configfs, where an incompatible explicitly selected provider produces
+`-EINVAL`. These are in-tree examples. The report does not identify the
+GPU driver used in the test. [Xe attachment](/home/sasha/linux-
+cve/drivers/gpu/drm/xe/xe_dma_buf.c:25) · [NVMe target
+check](/home/sasha/linux-cve/drivers/nvme/target/core.c:492) |
+| 5.5 | Local Intel IDs `3c00`, `3c01`, `2f00`, and `2f01` use the same
+flag. The table has no Intel wildcard that already covers `6f00`. [Local
+allowlist](/home/sasha/linux-cve/drivers/pci/p2pdma.c:542) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned **v7.3.6**,
-  commit `1a0388846138e`. The local source still returns `-ENOMEM` for
-  either nonpositive DMA IRQ. [Local error exit](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3034)
-- **6.2 Record:** The unmodified upstream diff failed `git apply
-  --check`, and a three-way file merge reported a conflict. Replacing
-  only the matching RX/TX validation block resolves it. The adjusted
-  patch passed `git apply --check`, and the adjusted driver source
-  compiled to an x86-64 object against this checkout. [Checked
-  backport](/tmp/axienet-irq-review.V5vXDLfh/candidate-v7.3.6.patch)
-- **6.3 Record:** Local file history and direct source inspection found
-  no equivalent required-IRQ fix. The existing error propagation in the
-  DMAengine branch handles a different interrupt and cannot correct this
-  exit.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138e`. The
+Makefile agrees. The checked-out file contains the rejecting code and
+lacks the candidate ID. |
+| 6.2 | `git apply --check --verbose` succeeded at line 543 with a one-
+line offset. The actual upstream diff also applied to a temporary copy
+of the file from `HEAD`. No backport edits are needed. |
+| 6.3 | Path-limited ID and commit-message searches found no equivalent
+local change. Inspection of the numeric constants behind the named Intel
+entries also ruled out an existing alias for `6f00`. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in tree-wide scope. This is the Xilinx
-  AXI Ethernet platform driver, selected by `CONFIG_XILINX_AXI_EMAC`.
-  [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/Kconfig:26)
-- **7.2 Record:** The subsystem is active. Its latest 20 local path-
-  limited commits include DMA buffer cleanup, descriptor handling, and
-  probe changes. The relevant error conversion nevertheless predates
-  those changes.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** — shared PCI peer-DMA infrastructure used by GPU
+and storage drivers. This change affects a specific host bridge and
+routing topology. |
+| 7.2 | The latest 20 commits under `drivers/pci/` show active
+maintenance, including four P2PDMA fixes. Blame shows that the same-host
+restriction itself dates to 2019. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is hardware- and
-  configuration-specific. The retry benefit applies to AXI Ethernet
-  devices whose required DMA IRQs are obtained from the Ethernet node.
-  The separate DMA-node path gains a more accurate failure code.
-  [Device-tree binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/net/xlnx,axi-ethernet.yaml:40)
-- **8.2 Record:** The functional trigger is probe reaching a required
-  platform IRQ lookup before its IRQ domain is ready. This is a device-
-  binding condition. I found no ordinary unprivileged network operation
-  that triggers it. Its frequency on deployed boards is unverified.
-- **8.3 Record:** **HIGH for the affected interface.** Probe exits
-  before `register_netdev()`, and a lost retry can leave that interface
-  unavailable after the IRQ provider becomes ready. The evidence
-  establishes a device availability failure. No crash, corruption, or
-  security impact was reported.
-- **8.4 Record:** The benefit is restoration of the normal retry
-  mechanism for affected devices. Regression risk is low because the
-  change is local to failure returns. Eleven isolated before-and-after
-  cases passed, covering valid IRQs, zero mappings, deferral on either
-  IRQ, other negative errors, and simultaneous failures. These tests
-  exercised the return logic without hardware.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users need `CONFIG_PCI_P2PDMA`, a matching `8086:6f00`
+bridge, and a workload requesting host-routed peer DMA. [Build
+configuration](/home/sasha/linux-cve/drivers/pci/Kconfig:206) |
+| 8.2 | The rejection is deterministic for the reported topology. A user
+with render-node access and a suitable DMA-buffer file descriptor can
+reach the Xe compatibility check through `DRM_IOCTL_PRIME_FD_TO_HANDLE`,
+which permits render clients. Deployment prevalence and the test
+author’s privileges are unverified. [DRM ioctl
+permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:681) |
+| 8.3 | **MEDIUM** — the requested hardware operation is unavailable.
+The report documents denial before DMA and gives no evidence of a crash,
+corruption, or security failure. |
+| 8.4 | **High benefit for affected workloads, low regression risk.** An
+isolated before/after test of the local matching functions exercised
+393,216 cases using stand-in host bridges. The sole changed result was
+acceptance of same-host Intel `6f00`. Pairing it with a distinct,
+allowlisted Intel `2030` bridge still yielded rejection. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The case for backporting is the verified loss of a
-  meaningful probe return code, its effect on interface registration,
-  maintainer review, and a small, tested adaptation. The limitations are
-  hardware-specific reach, no board reproduction, and a minor textual
-  conflict. The separate DMA-node helper’s inability to request deferral
-  remains a known limitation.
-- **9.2 Record:** The six requested stable-rule checks are below. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Matches both API contracts.
-Author compile-tested, local object compiled, and 11 return-code cases
-passed. |
-| Fixes a real bug affecting users | PASS | A required IRQ’s deferral
-can be lost before the interface registers. |
-| Important issue | PASS | An affected Ethernet interface can remain
-unavailable after its provider becomes ready. |
-| Small and contained | PASS | One hunk, one function, 6 additions and 2
-deletions. |
-| No new feature or API | PASS | Changes existing probe error returns
-only. |
-| Can apply to this tree | PASS | The context-adjusted backport passed
-`git apply --check`. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness fix.
-- **9.4 Record:** Apply the required RX/TX IRQ change with local
-  context. Its benefit is independent of the optional MAC IRQ changes.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** demonstrated hardware function, verified rejection in
+local code, exact ID, existing topology restriction, clean application,
+and an explicit stable-rule exception. **Against:** hardware coverage is
+limited to one reported configuration. **Unverified:** behavior on other
+systems sharing the ID, independent hardware replication, and the exact
+kernel used in the report. |
+| 9.2 | **1. Correct and tested — PASS.** Author’s bidirectional
+hardware test and local matcher comparison. **2. Real user impact —
+PASS.** Peer access was refused. **3. Serious failure — FAIL** under the
+crash/security/corruption/deadlock criterion. The demonstrated severity
+is functional. **4. Small and contained — PASS.** Two added lines in one
+table. **5. No new feature or API — PASS.** The existing mapping policy
+gains one device ID. **6. Local applicability — PASS.** The upstream
+diff applies cleanly. |
+| 9.3 | **Device-ID addition.** The checked-out stable rules explicitly
+admit a patch that adds a device ID as an independent ground for
+inclusion. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 | Recommend inclusion in **v7.3.6** on the device-ID exception,
+supported by the hardware result and the verified scope of the local
+behavior change. |
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Read the commit object with `git show` and checked its subject,
-body, author, committer, and all trailers against the supplied message.
-|
-| 2 | Read the complete diff and `--numstat`, then checked both IRQ
-helper implementations and the signed driver fields. Confirmed one hunk
-and the two failure conventions. |
-| 3 | Ran line-limited blame, inspected the introducing and refactoring
-diffs, and checked release-tag and `HEAD` ancestry with `merge-base
---is-ancestor`. File-, subsystem-, and author-limited histories
-identified the series and distinguished the functional introduction from
-later line movement. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web access failed
-and some revision queries returned HTTP errors. Retrieved the revision
-threads by message ID with `b4 mbox`, checked for newer revisions, and
-read the review and Smatch replies. Stable-list searches were only
-partially successful. |
-| 5 | Semcode was unavailable. Source searches and function reads traced
-the registered callback, IRQ providers, core retry decision, sysfs bind
-permissions, interface registration, and sibling handling. |
-| 6 | Checked the exact tag, Makefile version, and local driver
-contents. Tested the upstream diff and three-way merge, generated the
-local-context adaptation, checked its application, and compiled the
-adjusted translation unit. The tracked driver source was unchanged by
-verification. |
-| 7 | Checked `MAINTAINERS`, Kconfig, the driver Makefile, and the
-latest 20 local Xilinx Ethernet commits. |
-| 8 | Compiled and ran the original and adjusted validation blocks
-against 11 IRQ pairs. Read the driver-core supplier override and
-deferred-probe queue conditions to bound the impact claim. |
-| 9 | Compared the results with the checkout’s stable rules.
-**Unverified** items are board-level reproduction, field frequency,
-affected-user count, and exhaustive stable-list coverage. |
+| 1 | Located the exact subject on `origin/master`, read the commit body
+and every trailer, and confirmed mainline ancestry. |
+| 2 | Examined `git show --numstat --patch`, the complete local table,
+and the mapping decision. Confirmed one initializer and one comment. |
+| 3 | Ran line-limited blame, inspected the originating commits, checked
+release boundaries and local ancestry with `git merge-base --is-
+ancestor`, and searched path-limited file, function, and author history.
+Checked maintainer roles against `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+all three recovered messages, cross-checked public thread mirrors, and
+searched PCI and stable archives. Direct lore access and some search
+variants failed as recorded above. |
+| 5 | Traced readers, callers, and callees in PCI, DRM PRIME, Xe, DMA-
+BUF, and NVMe target code. Checked the neighboring IDs, flag handling,
+render permission, and configfs entry point. |
+| 6 | Checked the tag, Makefile, `HEAD` file, named PCI ID constants,
+and path-limited history. Compared upstream context, dry-ran the diff,
+and applied it to a temporary copy. |
+| 7 | Read the PCI/P2PDMA maintainer entry and the latest 20 local PCI
+commits. |
+| 8 | Checked Kconfig, object selection, and caller error handling.
+Compiled the original and patched matching functions and compared every
+16-bit device ID for Intel, Google, and NVIDIA in same-host and
+distinct-host cases. This exercised software policy only. I did not run
+a kernel build or repeat the physical DMA test. |
+| 9 | Compared the findings with the checked-out stable rules, including
+the separate device-ID provision. |
 
 **YES**
 
- drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/pci/p2pdma.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index f9b12a7ecb511..612d34350f442 100644
---- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-+++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -3031,10 +3031,14 @@ static int axienet_probe(struct platform_device *pdev)
- 			dev_err(&pdev->dev, "could not map DMA regs\n");
- 			return PTR_ERR(lp->dma_regs);
- 		}
--		if (lp->rx_irq <= 0 || lp->tx_irq <= 0) {
-+		if (!lp->rx_irq || !lp->tx_irq) {
- 			dev_err(&pdev->dev, "could not determine irqs\n");
--			return -ENOMEM;
-+			return -EINVAL;
- 		}
-+		if (lp->rx_irq < 0)
-+			return lp->rx_irq;
-+		if (lp->tx_irq < 0)
-+			return lp->tx_irq;
- 		if (lp->eth_irq < 0 && lp->eth_irq != -ENXIO)
- 			return lp->eth_irq;
- 
+diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+index 19dbc98c4cb9d..3efb334b08e9c 100644
+--- a/drivers/pci/p2pdma.c
++++ b/drivers/pci/p2pdma.c
+@@ -543,6 +543,8 @@ static const struct pci_p2pdma_whitelist_entry {
+ 	/* Intel Xeon E5/Core i7 */
+ 	{PCI_VENDOR_ID_INTEL,	0x3c00, REQ_SAME_HOST_BRIDGE},
+ 	{PCI_VENDOR_ID_INTEL,	0x3c01, REQ_SAME_HOST_BRIDGE},
++	/* Intel Xeon E7 v4/Xeon E5 v4/Xeon E3 v4/Xeon D */
++	{PCI_VENDOR_ID_INTEL,	0x6f00, REQ_SAME_HOST_BRIDGE},
+ 	/* Intel Xeon E7 v3/Xeon E5 v3/Core i7 */
+ 	{PCI_VENDOR_ID_INTEL,	0x2f00, REQ_SAME_HOST_BRIDGE},
+ 	{PCI_VENDOR_ID_INTEL,	0x2f01, REQ_SAME_HOST_BRIDGE},
 -- 
 2.53.0
 
