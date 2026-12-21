@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868761;
-	b=rLpnzMQKYakC8KeCNJY7zbD+z6psnVsTK5CDhjzttj1enW6MSQispBvaV6mv23NOBPEL
-	 T4dNFlqS9LvUnkbh4fV2LGTk0UeZ25s1PEwjhLq4zo1btz+QVe+TJMX6q1JRCf7cZmfNG
-	 RxQTEMfdE1fAo0M/PVAwpoqQzRi1pH1WieC9rKUcwVRMxPxc+7SxKtfC7kW9gS37QW83r
-	 TfOYrj44n3pZGgKKnRrLoyTbrPZCczE6hl/Eh4N6cWr2juR/LhWCXdfZTS7e8kmVLeOXT
-	 6+w0HzMRuhder4dYZNFcovCV+26bE6tBp1Psa7vYsyKQGbozS6crdGwNOx1Q3r4FwHA==
+	t=1797868764;
+	b=IJVyoRtHOst5zrOhdHAxCSyK85sJPDkYBDHHJMmWL4yi0lJdZiDYPW+40/TWmnM8SUfs
+	 P/FCdwF1waH3VN2U0WbrmmTMP0aIrr3S234frmw+gHqHq40Ow2EPYCuZW+OI2MZCFiKez
+	 czL7U/xhPVf9CWSUFly8nKUS7mr+zJrWT013QQVCW6YgdR85A1cz0RLGLOZFI2aSZyS/l
+	 r1vRKh839+QdXhav7hUhKQX7zQPPKWlbYhlGdmJQFklQh6K9Mlulft7ZGVu9aqUk/6trz
+	 nqG+xJHMVMBqRyO28Vlk4DjSSfvIGfiPJSeMCWdJFNg8SanlJ/wg2e822VWBeL+Ozqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868764;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=roAx0Ptr8U8WdwyH/KVlcgEA5hpAnmERHd3/OPLzmm0=;
-	b=mQIkFahelzVT3F9iY4EgApTb2RqhCNB+kvfscVy+auQz84fiBMCsojeLhAv/tOPLEktM
-	 LJrUeE4PY74zU9VLPmwTNrnWPjwBzyqqdgO9CBhZE4fIcg9uAnTrFsxqZDtEzyr+zBtoX
-	 BaqTcvlM8fsYVX4H1ZhLvzkjt02nCQeOPGJh+7ATRmmlU1cbX2PQrPJRsvWl+3SMm7DAn
-	 nLZ4x3AwWujIlpCNcZ/8wbe+LjrqylID66bo94AGscQq4vgUC9WRxcvZPqBgjo7kj0Wsi
-	 oEEkBAmwe1CmUNI9F3KAaS4NJVB5AoypWC9enwAkK3rXsIyOMzwmMxy0PLr5RcPdr0Q==
+	bh=O1JxihFmoa+BjDOWgaesi2+ujSmmCgtyk/3q35xxqUs=;
+	b=0sW4ALJuZ+eGH4/QHvG7wO+/C0mt3YIXThCqdP++IHFLqIqNmL+cCUoOGxa3Upyyo0y8
+	 Ya6e6Cvw3kaGHGXYf5vuk03hGvnKEjvayuBkPtln7zKxWtGZJddIq5Sr+urbpVif4hprS
+	 1FVyZI3ksSLwiENJb+zvhAPZe+gQEUHf4k9Khx5/RYdzSzXqtXU5RpUbGX/pc+/uPJZ5w
+	 NIh535/fFldNAVk70H4LVzI0PmwkbZJ7tw5Zf9YqFTHOz6Qyj5kIVg9G+oEwW2ImaK2Ur
+	 g4QiZtDADdCV5IkfHwmYF0sFJ0OOVzy4ktqN5rvLKbdBGmE+waDYTN5fw2zZOI0ulUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ZTf/j3x/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bTiGNsI1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B60C606A31A;
-	Mon, 21 Dec 2026 15:59:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0739606A31A;
+	Mon, 21 Dec 2026 15:59:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZTf/j3x/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7E81F000D9;
-	Mon, 21 Dec 2026 15:59:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bTiGNsI1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EC261F000D9;
+	Mon, 21 Dec 2026 15:59:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868761;
-	bh=roAx0Ptr8U8WdwyH/KVlcgEA5hpAnmERHd3/OPLzmm0=;
+	s=korg; t=1797868763;
+	bh=O1JxihFmoa+BjDOWgaesi2+ujSmmCgtyk/3q35xxqUs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZTf/j3x/HfvAWzbtIfnQvC1fIjKrvTzbWncVgdHmayTzF/62yOk+sH24f2BbL9qkM
-	 iRNnvR7VLFCMZMNJFJfX1ODe5UmvuXV9ReZIVOohGUt+YYfBR0DYn7vQC7Wo50KL2f
-	 ZqRdTSyC15xR1Zm9j5gkYWVEZqEUsNGcJ3jbepXo=
+	b=bTiGNsI1O8YpIvpyQ2QoBpsytNrA1lFK9TwASBO1DfKnFrGUHxmIRwZXF/zbsQLLu
+	 xyFINoR3hqmInvyNPtv6KHHge55XHSZ/+dXG91n7yWnIbG9RqtkTN8Jc4Y1S0pvmbA
+	 HXk/DrBmjT9DNg3i5LkGxO+orjT0Xp42rkf7CMI0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Carlier <devnexen@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 081/359] tracing/syscalls: Fix the user string argument of kexec_file_load
-Date: Mon, 21 Dec 2026 16:49:41 +0100
-Message-ID: <20261221155107.926881408@linuxfoundation.org>
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	chenglong ma <longpareto@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>
+Subject: [PATCH 7.3 082/359] vduse: dont set VM_IO on the domain file mapping
+Date: Mon, 21 Dec 2026 16:49:42 +0100
+Message-ID: <20261221155107.949653809@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,40 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: chenglong ma <longpareto@gmail.com>
 
-commit bc0a931e0dbc577a668a14e7fa02e261e81bb42a upstream.
+commit f3e12529c8f662d5b29e82615b66fc86ed73997d upstream.
 
-The cmdline pointer of kexec_file_load() is argument 3 and its length is
-argument 2, but the event was set up to read argument 4 (flags) as the
-pointer with argument 3 as the size. The read always faults, so the
-command line is never recorded.
+Commit bb2e6f166547 ("vduse: fix VA/PA confusion in the coherent page
+fault path") set VM_IO on the domain file mapping so that
+vhost_vdpa_va_map() would skip it.
 
-Cc: stable@vger.kernel.org
-Fixes: 011ea0501daa ("tracing: Display some syscall arrays as strings")
-Link: https://patch.msgid.link/20261213033725.29486-1-devnexen@gmail.com
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Commit 99fd6bf43d5d ("mm/vma: enforce that mm-managed mappings may not
+set VMA_IO_BIT") disallows VM_IO on mappings managed by the MM. On
+v7.4-rc2, mmap() on the VDUSE domain file triggers WARN_ON_ONCE() and
+returns -EINVAL, so VDUSE userspace cannot access the mapping.
+
+Drop VM_IO to restore mmap(). This relies on "vduse: reject imports
+backed by VDUSE domain files" to keep VDUSE domain files out of imported
+mappings. The coherent page fault handler checks that each entry is
+backed by the faulting domain's own file.
+
+Fixes: bb2e6f166547 ("vduse: fix VA/PA confusion in the coherent page fault path")
+Cc: stable@vger.kernel.org # requires "vduse: reject imports backed by VDUSE domain files"
+Reported-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Closes: https://lore.kernel.org/r/awWOpS3HR_2FTN3I@gremlin
+Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Signed-off-by: chenglong ma <longpareto@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <388b521bc7ce839edcabc01c0998fee0711e6e17.1796141756.git.longpareto@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_syscalls.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/vdpa/vdpa_user/iova_domain.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/kernel/trace/trace_syscalls.c
-+++ b/kernel/trace/trace_syscalls.c
-@@ -1087,10 +1087,10 @@ static void check_faultable_syscall(stru
- 		sys_data->user_arg_is_str = 1;
- 		break;
- #ifdef __NR_kexec_file_load
--	/* user arg 4 with size arg at 3 as string */
-+	/* user arg 3 with size arg at 2 as string */
- 	case __NR_kexec_file_load:
--		sys_data->user_mask = BIT(4);
--		sys_data->user_arg_size = 3;
-+		sys_data->user_mask = BIT(3);
-+		sys_data->user_arg_size = 2;
- 		sys_data->user_arg_is_str = 1;
- 		break;
- #endif
+--- a/drivers/vdpa/vdpa_user/iova_domain.c
++++ b/drivers/vdpa/vdpa_user/iova_domain.c
+@@ -588,7 +588,7 @@ static int vduse_domain_mmap(struct file
+ {
+ 	struct vduse_iova_domain *domain = file->private_data;
+ 
+-	vm_flags_set(vma, VM_IO | VM_DONTDUMP | VM_DONTEXPAND);
++	vm_flags_set(vma, VM_DONTDUMP | VM_DONTEXPAND);
+ 	vma->vm_private_data = domain;
+ 	vma->vm_ops = &vduse_domain_mmap_ops;
+ 
 
 
