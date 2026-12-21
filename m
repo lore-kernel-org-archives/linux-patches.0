@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869588;
-	b=0oZUrnGtSnDF4GIQ/JTMHsby7LZI6RUhIMLKt2KlVe7qALx/PBzaHVS33iFmn3Wnif4G
-	 yNfo8Afk44qu4HVI5BVBauc/OqKTahA9NbcBVgTlXktX3MCnxXV8eGvMuDWbpAJ8nK3il
-	 9rJjsKj/kN03FwmnyzHNnoV7ia85b4ghaFOpPhwkBhJ9jav7mL5tNoBTij/k23vysNOUy
-	 n3xIEGL4WrS/o3gXdq+5OmjTweA1Jv0WgQpegiB4FeA+qVh19n92RdNaplmhyCo6pU5P5
-	 1pJW9f0pvMNtWb4WgClKBRkC3GllaNBijgCHw9ua39RFTRCoDcYGqQQUV6cvdsW2hzA==
+	t=1797869590;
+	b=eTub7B/OD6FHjJryqpOkLTIiFg5OjyrPpeh9Kg++y2k0/Cg2PdxW9fEeZgro/TsN7Bs/
+	 Oqs7oUzE0Eby2ndc1XzGOr8twQO4IenQVM2DnmPXWda13CycM6VXwbm5Se4lRDHkMGo/P
+	 6UrcR2+Un/8TUdWKWImwZN9kjrvy8dbjpX1hb1n+aOFk/d+9NZ7mPPCZy9Y+PouswRKvL
+	 BOG6o1tu5yXKaodcpeqzUdcQZbksGbdtsArO7W4I72lgtExAiYDNYEAdGVCuW6K9V/0wx
+	 /o51vG0WC3ITRkK18tTqIMNuxTJ8W5H4ollMA8M87IhHOxqYMwXAEumS0c76mILQ1Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869590;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MbNUyfrBMMHwzrhiPDdj/FO60Qo6mOQdUa7woiAW4eI=;
-	b=BsGDvlYEuQGYKMv3AmfnY++4m5rE6glviFxGivCWyyc8BEJXEBQDXJtTWBJQ+dmH8A+q
-	 nhnKwtzj/tmid7y+2VuFYdl4SXluW1p/X10J2WtmsDNGT/3hY5t3mV1UyrYzwHo2ibmlI
-	 pZ2TWG7qtjEovZwOklYqPP2V75qPkXputeMblJHTfS51N1fg3jmg6XHFjyqdNFr/W/dwE
-	 oZ4m0nNOmUyQxzNUpzOgAdiHqWFWbXbZmZ2eIPk8ZXBYIbz84ZX610FiMSDLjiaUfgwFz
-	 eLK6wsQBGik+rcvvcL3Yxqwr2AH62yxXnBC38h9wlutKB5S3ODQyfKFQhmhvLK/ljgQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=pjzkArUM2jr2I/t5CvbbESn2UxQZkAmb1YAGhWeXu3Q=;
+	b=S/AFppxPcwhAudSBypgi2pJsgzCw2UjbQwoLaEWq4bNr5qV/zD5VKxJ9f5xizMSJMJ3r
+	 WB2Q70IyxLBwGr3EwDWOjNIhGt75A3hpHO67mDe28OF39zMlTmBCs8AOdgVxEjsPyB/Nh
+	 S2Ksv3ZZWKlPzlaPimVoSwwDsib3Vs5rjkxFq+hmd+QISmnavTh/DLtwrM5w7brhiQef0
+	 +iWGEj+5+FOYXFqNVHlmZ9nNbFK88uvOJs0gNfF78JxaFEc6n28stV1euJ90tIoY/oXYg
+	 tXL14fdGznBxI6+UTsBoc2scWGDVgbINAP7S4kDSmkP2uKmUJhsZCQ3DEK+Jla0dHAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pp5XIA0r;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MEdf3LGJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55680606A334;
-	Mon, 21 Dec 2026 16:13:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB3F8606A31A;
+	Mon, 21 Dec 2026 16:13:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pp5XIA0r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B827E1F000D9;
-	Mon, 21 Dec 2026 16:13:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MEdf3LGJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391CF1F000D9;
+	Mon, 21 Dec 2026 16:13:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869588;
-	bh=MbNUyfrBMMHwzrhiPDdj/FO60Qo6mOQdUa7woiAW4eI=;
+	s=korg; t=1797869590;
+	bh=pjzkArUM2jr2I/t5CvbbESn2UxQZkAmb1YAGhWeXu3Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pp5XIA0rquzmy5HgJGTIGcSBfF3pY69PVguQeeNSW/8IEAdpAQbDwZnO5qqeObDLm
-	 Iqu4K9Rh+TZqnzIGEQRA3+OktmEz0GVs/2Ncl9/Nt4/OkSmqYAQj4b+UCnaMlUtl3i
-	 fWyNVxL/DqsEjXtiPNbF+VTuK/ArRy5H45wVzdyo=
+	b=MEdf3LGJSPnmi8THAr+rmFMAu5aGIvgm23YrIegtALAUKB0ACGbUEWQ66GHjltbzY
+	 4hwNbvnVuP4QRQdddNy0rsYryUENO8hqAhVQVAE+GmBwEYh97SxjwuDjw8xTs34N3z
+	 AnsbeVMsKb0j+5zLWqaue2lKFLRFExJZsIHmmeVY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Austin Schuh <austin.linux@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	=?UTF-8?q?Nils=20B=C3=BCchner?= <nils@buechner.me>,
+	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 096/336] io_uring/futex: return a waits data to the cache when it fails to arm
-Date: Mon, 21 Dec 2026 16:50:37 +0100
-Message-ID: <20261221155105.565977816@linuxfoundation.org>
+Subject: [PATCH 6.18 097/336] pmdomain: mediatek: Dont power off default-off domains in probe cleanup
+Date: Mon, 21 Dec 2026 16:50:38 +0100
+Message-ID: <20261221155105.588264348@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -62,81 +62,78 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Austin Schuh <austin.linux@gmail.com>
+From: Nils Büchner <nils@buechner.me>
 
-Commit 02caa5922184e99da04b37fd3336066625ea8e2e upstream.
+[ Upstream commit 18aa3ee4772f621c77d049c7650092dd51e219dd ]
 
-io_futex_wait() takes its io_futex_data from ctx->futex_cache, and a
-completed wait gives it back in io_futex_complete().  A wait that fails
-to arm kfree()s it instead.
+scpsys_remove_one_domain() runs the power-off sequence for every domain
+that reads back as on. Domains with MTK_SCPD_KEEP_DEFAULT_OFF are
+registered with genpd as off and are never powered on by the driver
+before the provider is added, so their clocks are not enabled. When the
+bootloader left such a domain on and scpsys_probe() fails (typically
+-EPROBE_DEFER) after it was added, the cleanup disables those clocks
+anyway, triggering "already disabled"/"already unprepared" warnings from
+the clock core.
 
-The usual failure is -EAGAIN from futex_wait_setup(): the futex word no
-longer holds the expected value.  That is routine for a waiter that
-re-arms with the value it last read, since the word changes whenever
-there is something to wake for.  Each such failure takes an object out
-of the cache for good, so the cache drains and from then on waits
-allocate.
+Seen on MT8183 Juniper once the audio domain is KEEP_DEFAULT_OFF: six
+clk_core_disable/unprepare WARNs with backtraces on every boot.
 
-The cache exists so that arming a wait doesn't have to go to the slab
-allocator, and that matters most to the waiters that re-arm the most:
-event loops, often real-time ones.  A kmalloc() or kfree() that misses
-the per-CPU slab takes the node's list_lock, shared with every other
-user of that kmalloc size on the system, and may go on to the page
-allocator.
+Skip the power-off sequence for these domains; only drop the clock
+references.
 
-On PREEMPT_RT list_lock is a sleeping lock.  A real-time task that
-finds it held waits for the holder, which may be any task on any CPU,
-to get to run and release it.  Priority inheritance boosts the holder
-only up to the waiter's priority, so the waiter still sits behind
-whatever outranks that on the holder's CPU, such as threaded interrupt
-handlers.  Re-arming a futex wait should not depend on any of that.
+Runtime-tested on an Acer Chromebook Spin 311 (MT8183, juniper) with a
+7.0-based kernel (the hardware is not set up to boot mainline);
+build-tested on mainline with W=1. On the device with the audio
+domain marked MTK_SCPD_KEEP_DEFAULT_OFF: the six clk core warnings on
+the deferred first probe are gone and audio still works.
 
-Put the data back in the cache on that path too, while the submit lock
-still protects it.
+The change and this changelog were drafted with an AI coding assistant
+during a debugging session on the hardware; they were reviewed and
+tested by the submitter.
 
-In an event loop re-arming one IORING_OP_FUTEX_WAIT per message under
-load, 0.39 arms per message failed with -EAGAIN, and io_futex_wait() did
-0.39 kmalloc()s and kfree()s per message.  With this change, 100,000
-waits that all fail with -EAGAIN do one kmalloc() in total.
-
-Fixes: 194bb58c6090 ("io_uring: add support for futex wake and wait")
-Assisted-by: LLM
-Signed-off-by: Austin Schuh <austin.linux@gmail.com>
-Link: https://patch.msgid.link/20261019231243.802569-1-austin.linux@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Fixes: c1f3163d8ff3 ("soc: mediatek: pm-domains: Add default power off flag")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nils Büchner <nils@buechner.me>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+[ sashal: Kept the direct scpsys_power_off() call instead of upstream’s multiple power-off paths. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/futex.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/pmdomain/mediatek/mtk-pm-domains.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/io_uring/futex.c b/io_uring/futex.c
-index 5986ce2a121e0..25fa32ab10f1a 100644
---- a/io_uring/futex.c
-+++ b/io_uring/futex.c
-@@ -349,12 +349,16 @@ int io_futex_wait(struct io_kiocb *req, unsigned int issue_flags)
- 	}
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+index 5b3752043d8a5..f19df6dd54a7b 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+@@ -718,9 +718,21 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
+ 		dev_err(pd->scpsys->dev,
+ 			"failed to remove domain '%s' : %d - state may be inconsistent\n",
+ 			pd->genpd.name, ret);
++
++	/*
++	 * Domains with MTK_SCPD_KEEP_DEFAULT_OFF are registered as off and were
++	 * never powered on by this driver (nothing can use them before the
++	 * provider is added), so their clocks were never enabled. If the
++	 * bootloader left one on, running the power-off sequence here would
++	 * disable clocks that are not enabled.
++	 */
++	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
++		goto put_clocks;
++
+ 	if (scpsys_domain_is_on(pd))
+ 		scpsys_power_off(&pd->genpd);
  
- done_unlock:
-+	if (ifd) {
-+		/* As in io_futex_complete(), or failed arms would drain it. */
-+		io_cache_free(&ctx->futex_cache, ifd);
-+		io_req_async_data_clear(req, 0);
-+	}
- 	io_ring_submit_unlock(ctx, issue_flags);
- done:
- 	if (ret < 0)
- 		req_set_fail(req);
- 	io_req_set_res(req, ret, 0);
--	io_req_async_data_free(req);
- 	return IOU_COMPLETE;
++put_clocks:
+ 	clk_bulk_put(pd->num_clks, pd->clks);
+ 	clk_bulk_put(pd->num_subsys_clks, pd->subsys_clks);
  }
- 
 -- 
 2.53.0
 
