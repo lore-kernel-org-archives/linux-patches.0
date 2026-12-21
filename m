@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873297;
-	b=mvNrqZCftdIB9l0THF2+F/jMTBRoKseGxsrqwltnZfRnqJ2xw7PXq+ibsBGgDF+hOpnL
-	 +/hBH1mi6bgMWua59MS7GNm+v5c3N/+RuYU2G3r76LI+cvj1rGHcOc6RLraAibJijWtg2
-	 yQhNw9Cm7bmBGz0pYlLSw6EflqEK63Sna7Nzw/r+MDEgri7FxCDUhcRL4XWstAe0eAFRC
-	 T6PpkIODfcP3tJqQpoa4E610TZxcWBOF/LFz9sU2+sIxYTyUHozLZaGisZ4GiaHFq1qhN
-	 Us1QV+T+MStLsIQIBcbmkHHDPytzvYcvw7UZ75zoyYw3LC6xtHDFDHjYJWraKSC6rkQ==
+	t=1797873299;
+	b=FauOY1sov81nhNHVB8kW5ViwX9tFGdzFlFVRoxlQmCpPo2/29cRrHqZaUdhaf/L5WQkQ
+	 defGrpaZonQ5usvIwSmth9BR2OkadXLVpxCDU5eH2oFWtvHCuSnVyX0ZLPMzDYAt7NRGR
+	 FC868sT+LlP5I0GdafZ9Jo0EuYBNERPtzsHhE/pnolovmwoq36UgnSDuiy1t8pMLm7xM+
+	 XPnYbFYQJWu5CnA1gAi5/kNDidK+rJoDabWGWVM6NutS3ShUDiLRCKR77G372BsUK3hkY
+	 QMqEPstIY0VY3IQpXzsxCXEQIzjzljR9wsU0HCinkFm4pmATFlWKc5PWqOH1OoheRfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873299;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3Kv1WIBKe2xBNXZcs+kulBl6UkIqJ1W8B44/gNASvV4=;
-	b=YzJ5HH+xa4cTl30dtQbZY3XUZePJz7dmxJ4Z42CvXV5148ZZufp2Jejb7AjtjKstWJJI
-	 FkHKeOj+clM4TLChWpKuIOU9u9E3lt70OCccROjnx2bmQ4qhpg6pArO6dv40DxMPr7FjR
-	 /7Da0ztXhDJVDprLG7+WJ3z0CYj4a7C3AR5hkOln69Wf++v+45rykfmz1aqLiQvHBJVAR
-	 iS5ksefzLkhZ1PS8Xu+WydiOCBwOpdNFB09zlh50Bc03MVU6ZmBu5fHvf5DsTT4DYC8BG
-	 FX0j26Wz/sRdtppX+MJ82eS21TY3RtYWLjKF1ZvRk/GIGNNxNmSrhmu5lqzE/ZpeLQA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
+	b=Zuh8aTmzTfp8YBEFWzsM5d2BoSkfv7YJmQckiGw30e25LpL60/OqRjPNl5NO0zLPTIt3
+	 4ixm8urAKQ2HkKI/AyVAJCLg8FKfMcSB2PDJJ+AXEaejoxt5Cv5yAXhquowu8CJq9m/kG
+	 5ERaHRttMwjLyhw82uDs+ElshalMOTETH+DjBmOwAWmPIJBEehz458/kfSy61tfRu4/Qg
+	 wGaoM0VZ/fFh9GZeRrAZo1/3E7p/PAAISm+/4R99YBRcoAg9tc7tBltR29Cf4gTmeiWmG
+	 kq1g03ONemyMKptVhxMe9SsyYAXQl8VQ+mECgnhNW3lA97NN2zpgWBpniCaIexYxGlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcINp1cx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71189606BA71;
-	Mon, 21 Dec 2026 17:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C52A60A3807;
+	Mon, 21 Dec 2026 17:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcINp1cx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0841F000DB;
-	Mon, 21 Dec 2026 17:14:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA48C1F000D9;
+	Mon, 21 Dec 2026 17:14:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873297;
-	bh=3Kv1WIBKe2xBNXZcs+kulBl6UkIqJ1W8B44/gNASvV4=;
+	s=k20260515; t=1797873298;
+	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JcINp1cxnMbia1LHu+H0JmATFVBDNwxvppJC2E8CtV+7t/EpK8yUqC7d9d0oUcERj
-	 5WtqWaZUw1/zMmCmEw7S1n5nXfbU92OGRMCrn/GNNRRXO25aFdrA/2ZMvf0/rRxrCG
-	 2kDwdV2GPxv5K8Ygqhmdu3WHqqY1bVgkTcTdRbti9CZC9gUha+k67KGbkr2eo65ewX
-	 83hjIcwH3zCDQVLYjhfQ7IxaTJEDF2jtzruCB0ykuef/Ny3d1Fy78Yl56ylZizoJwK
-	 ZbhXXseilJX8yy51N27c3rskGkzs/JJStwSBraY9e+OUkZ5S/nx8lwhEmd0RNuBNuJ
-	 cvIXeN52xiYHw==
+	b=cXh0vA1V+J9fqFB6ePLUbU+ahNbeLRcNR1D13GPfKkFy7ya5EVkns3N4HE3lwypC+
+	 RVeMrwC/zHkhmmw37sgLl3IMsZsMm1buA5T7YBw6zo/TnpURnI2CLc39yD0NZjP1UX
+	 HfKuKXc1fgtm8WzNtUy+4de0nhjjgE/NXu/pZ1rMQAhVD0edgae9abwSvBl6/EfjLt
+	 bYrtO1JFxjgshzUlaDq48LmGwU2OcwBZqNdDFY8x3VvJyww2aq8teaAH+FUi9KmvvS
+	 1Jn2y/+fDiBKlJjpCaF45a5TywE1MM/QtIYLcViPtcN090UU/6l/9rWNa1k2+iIBn+
+	 rgRZcglDQpKug==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: wait for async dio before dirtying folio in btrfs_truncate_block()
-Date: Mon, 21 Dec 2026 11:49:29 -0500
-Message-ID: <20261221171316.1184659-54-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: x86-android-tablets: Use acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 11:49:30 -0500
+Message-ID: <20261221171316.1184659-55-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,376 +66,344 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Filipe Manana <fdmanana@suse.com>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 43a288219c8fdd0fe4f7537d78fcc9be5cc2eb10 ]
+[ Upstream commit 2058cd0f59caf475c8efad843b900a3119eb3a5c ]
 
-Sashiko reported that we race with async direct IO during fallocate and
-truncation (to a larger i_size). For example for the truncation case:
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-         CPU0                            CPU1
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
 
-  btrfs_setsize()
-    btrfs_cont_expand()
-      btrfs_truncate_block()
-        __filemap_get_folio()
-        btrfs_folio_set_dirty()
-                                  iomap_dio_complete()
-                                    kiocb_invalidate_post_direct_write()
-                                      invalidate_inode_pages2_range()
-                                      dio_warn_stale_pagecache()
-                                        --> calls errseq_set() on the
-                                            file's mapping
-                                        --> triggers a warning in syslog
-
-The warning is annoying to have in syslog/dmesg and it's something not
-expected, but having errseq_set() called on the file's mapping results
-in the next fsync to fails with -EIO (returned by the call to
-file_check_and_advance_wb_err() made by fsync).
-
-Fix this by having btrfs_truncate_block() call inode_dio_wait() when we
-need to zero out the head or tail of a folio.
-
-Sashiko reported this for fallocate and truncate and not for reflinking
-(for example) because we have already called inode_dio_wait() before,
-through the call to generic_remap_file_range_prep() from the VFS layer.
-
-Link: https://sashiko.dev/#/bug/linux-05440703-4fc3-41f8-a693-9ffe4d9f4426
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Link: https://patch.msgid.link/3912360.MHq7AAxBmi@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is 7.3.6 (`v7.3.6-9106-gd1461b6bd0c5b`). Expanding
-truncate, fallocate, punch hole, and zero-range on btrfs can race async
-direct IO, mark the address space with `-EIO`, and make the next fsync
-fail. The one-line wait belongs in this tree.
+I recommend backporting `2058cd0f59ca` to the checked-out **Linux
+v7.3.6** tree. The tablet probe dereferences a physical device before it
+owns a reference to it. The patch acquires that reference under the same
+mutex that protects device removal. It applies unchanged, and the
+patched driver object builds with `CONFIG_X86_ANDROID_TABLETS=m`. I
+verified the lifetime error in source. A crash on affected hardware
+remains unverified.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subsystem `btrfs`, action `wait`. The subject says
-`btrfs_truncate_block()` must wait for async direct IO before it dirties
-a partial-block folio.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `platform/x86: x86-android-tablets`. The verb is “Use.”
+The stated intent is to switch the tablet GPIO lookup to
+`acpi_bus_get_primary_device()`. |
+| 1.2 Tags | `Signed-off-by: Rafael J. Wysocki
+<rafael.j.wysocki@intel.com>`. `Reviewed-by: Ilpo Järvinen
+<ilpo.jarvinen@linux.intel.com>`. `Reviewed-by: Hans de Goede
+<johannes.goede@oss.qualcomm.com>`. The fourth and final trailer is the
+[Link to the submission](https://patch.msgid.link/3912360.MHq7AAxBmi@raf
+ael.j.wysocki). |
+| 1.3 Body | The author identifies a potential use-after-free if the
+physical device is removed after the old helper drops
+`physical_node_lock`. The message gives no affected version, crash
+trace, reproducer, or observed user symptom. |
+| 1.4 Hidden fix | The subject reads like an API migration. The body and
+diff establish an independent bug fix: the caller needs a live physical
+device between lookup and first use. |
 
-**Step 1.2.** Tags on upstream
-`43a288219c8fdd0fe4f7537d78fcc9be5cc2eb10`:
-- `Link:
-  https://sashiko.dev/#/bug/linux-05440703-4fc3-41f8-a693-9ffe4d9f4426`
-- `Reviewed-by: Qu Wenruo <wqu@suse.com>`
-- `Signed-off-by: Filipe Manana <fdmanana@suse.com>`
-- `Signed-off-by: David Sterba <dsterba@suse.com>` (btrfs maintainer; he
-  committed it on 10 Dec 2026)
-- No `Fixes:`, no `Cc: stable`, no `Tested-by`, no syzbot. That absence
-  is expected for this review.
+### Phase 2 — Diff and ownership
 
-**Step 1.3.** A user hit a race between async direct writes and
-fallocate or an expanding truncate. `btrfs_truncate_block()` dirties the
-partial head or tail folio. When the direct write later completes,
-`iomap_dio_complete()` → `kiocb_invalidate_post_direct_write()` →
-`invalidate_inode_pages2_range()` fails on that dirty folio and
-`dio_warn_stale_pagecache()` calls `errseq_set()` on the mapping. The
-kernel logs a critical stale-page-cache warning, and the next `fsync`
-returns `-EIO` from `file_check_and_advance_wb_err()`. Reflink is not in
-the report because `generic_remap_file_range_prep()` already calls
-`inode_dio_wait()`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/platform/x86/x86-android-
+tablets/core.c`, with two insertions and two deletions. Only
+`gpio_secondary_fwnode_init()` changes. |
+| 2.2 Before and after | The first edit removes the function-scope
+`phys_dev` declaration. The second makes `phys_dev` local to each loop
+iteration, initializes it with the reference-taking helper, and attaches
+`__free(put_device)`. This is the normal GPIO setup path. A missing
+physical device still returns `-ENODEV`. |
+| 2.3 Mechanism | Both helpers select the same first entry under
+`physical_node_lock`. The old helper returns its pointer without a
+reference. The caller then runs `set_secondary_fwnode()`, which
+dereferences `dev`, **before** its existing `get_device()` for teardown.
+The new helper takes a reference while it still holds the mutex. |
+| 2.4 Quality | The two references have distinct owners. The lookup
+reference lasts through the iteration, including early return. The
+existing reference passed to devres lasts until `gpio_secondary_unset()`
+clears the fwnode and calls `put_device()`. If action registration
+fails, `devm_add_action_or_reset()` invokes that cleanup immediately.
+Both paths balance. |
 
-**Step 1.4.** This is an explicit race fix, not a cleanup disguised as
-one.
+### Phase 3 — Git history and prerequisites
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame` identifies `dd519eb8f66e` as introducing the
+borrowed physical-device lookup. It corrected an earlier bug where the
+driver set the fwnode on the ACPI companion. Ancestry checks place it
+after `v7.3-rc2`, in `v7.3-rc3`, and in local `HEAD`. |
+| 3.2 `Fixes` target | The candidate has no `Fixes:` trailer. I
+inspected the introducing commit from blame and checked its path history
+through `HEAD`. There were no subsequent commits to this file in that
+range. |
+| 3.3 Related changes | `144113b0a70f` added the reference held for
+teardown. `aab060ec969c` parameterized the node group, and
+`7872c625cd83` added Crystal Cove support. The teardown reference is
+acquired too late to protect the initial dereference introduced by
+`dd519eb8f66e`. |
+| 3.4 Author | `MAINTAINERS` lists Rafael J. Wysocki as ACPI maintainer.
+His nearby platform/x86 commits include conversions of the Yoga Book
+driver (`574799253d15`) and serdev helpers (`790b502a4b01`). Both
+reviewers are listed x86 platform maintainers. |
+| 3.5 Dependencies | `72530e1f72b0`, which introduced and exported
+`acpi_bus_get_primary_device()`, is an ancestor of `HEAD`. The tablet
+driver also already uses `__free(put_device)`. No prerequisite backport
+is needed. |
 
-**Step 2.1.** One file, `fs/btrfs/inode.c`, function
-`btrfs_truncate_block()`. About 16 lines added: a comment and one call.
-Single-file surgical change.
+### Phase 4 — Mailing-list investigation
 
-**Step 2.2.** Before, once the function decided the head or tail block
-actually needed zeroing, it went straight to space reservation, folio
-allocation, and `btrfs_folio_set_dirty()`. After, it calls
-`inode_dio_wait(&inode->vfs_inode)` first. Early exits for fully aligned
-ranges are unchanged, so the wait runs only when a partial block will be
-zeroed and dirtied.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+**v1 08/17**, submitted September 21, 2026. Its revision search returned
+only v1. The two direct review replies endorsed the patch. Neither
+requested changes, raised an objection, or nominated it for stable.
+[Original thread](https://lore.kernel.org/all/3912360.MHq7AAxBmi@rafael.
+j.wysocki/) |
+| 4.2 Reviewers | `b4 dig -w` confirmed that both platform maintainers,
+`platform-driver-x86`, `linux-acpi`, and LKML were included. Ilpo
+Järvinen and Hans de Goede each sent a `Reviewed-by`. [Ilpo’s review](ht
+tps://lore.kernel.org/all/b5e7637d-e189-6ac7-6e47-
+9f4a21aab2ca@linux.intel.com/) · [Hans’s review](https://lore.kernel.org
+/all/e6d30881-c590-43db-8912-dbf03c459032@kernel.org/) |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+retrieved correspondence provided no separate tablet crash report,
+sanitizer finding, reproducer, or affected-user count. |
+| 4.4 Series context | Patch 01/17 makes the ACPI bus header available
+with `CONFIG_ACPI` disabled. That commit is absent locally, but this
+driver explicitly depends on `ACPI`, and the local ACPI-enabled header
+already exposes the helper. The isolated build confirmed that 08/17
+works alone. The sibling conversions and final removal of the old API
+are unnecessary for this backport. [Series cover letter](https://lore.ke
+rnel.org/all/7995179.EvYhyI6sBW@rafael.j.wysocki/) |
+| 4.5 Stable discussion | I found no stable-specific discussion in the
+retrieved thread or indexed search results. Direct stable-archive
+searches returned HTTP 403/404, so the existence of a separate stable
+discussion remains unverified and carries no weight in the verdict. |
 
-**Step 2.3.** Synchronization fix. In-flight async direct IO still owns
-`i_dio_count` until `iomap_dio_complete()` has tried to invalidate the
-page cache and then called `inode_dio_end()`. Waiting drops that count
-to zero before the folio is dirtied, so completion no longer fails
-invalidation and records `wb_err`.
+### Phase 5 — Code paths
 
-**Step 2.4.** The change matches the documented `inode_dio_wait()`
-contract: callers already hold `i_rwsem`. Shrinking truncate in
-`btrfs_setsize()` already uses the same wait. The new call sits before
-extent locks, folio locks, and transaction start.
-`btrfs_finish_ordered_extent()` only takes `ordered_tree_lock` and
-queues work; invalidation takes `address_space.i_mmap_rwsem`, which is
-not btrfs's own `i_mmap_lock`. A DSYNC `generic_write_sync()` runs after
-`inode_dio_end()`, so it blocks on the inode lock instead of nesting
-under the wait. Regression risk is low.
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | `gpio_secondary_fwnode_init()` is the sole
+modified function. |
+| 5.2 Callers | `x86_android_tablet_probe()` has both call sites. One
+handles the selected SoC GPIO group. The other handles Crystal Cove when
+the board data requests it. |
+| 5.3 Callees | `acpi_bus_find_device_by_name()` references the **ACPI
+companion**. The subsequent physical lookup returns a distinct `struct
+device`. `set_secondary_fwnode()` accesses that physical device, and
+`gpio_secondary_unset()` later clears its secondary node and releases
+the devres-held reference. |
+| 5.4 Reachability | Module initialization creates the platform bundle
+and invokes the probe. A DMI match and a configured GPIO group lead to
+the lookup. On the removal side, ACPI platform removal can unregister
+the physical device. `device_del()` reaches
+`acpi_device_notify_remove()` and `acpi_unbind_one()`, which unlinks the
+physical node under the same mutex and drops its binding reference.
+Device unregistration can then release the object when its last
+reference is dropped. I verified both paths in source. A direct
+unprivileged trigger was not established. |
+| 5.5 Similar patterns | Local `drivers/acpi/scan.c` already pairs
+`acpi_bus_get_primary_device()` with `__free(put_device)`. The local
+serdev helper has a separate borrowed lookup addressed by another series
+patch. Object inspection confirmed that the changed GPIO function itself
+calls the new helper. |
 
-## Phase 3: Git history
+### Phase 6 — Local-tree applicability
 
-**Step 3.1.** On `v7.3.6`, the insertion point is the fall-through after
-`need_truncate_head` / `need_truncate_tail`. That control flow comes
-from Qu Wenruo's `8e4f21f2b13d6c` (26 Apr 2025). Partial-block zeroing
-itself is much older (`btrfs_truncate_block()` dates to 2007). The
-missing wait is the bug, and that code is in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The borrowed lookup is at line 421, the fwnode
+dereference at line 427, and the later teardown reference at line 429.
+[Local probe code](/home/sasha/linux-
+cve/drivers/platform/x86/x86-android-tablets/core.c:421) |
+| 6.2 Backport difficulty | **Clean apply.** The local `core.c` blob
+matches the candidate’s parent exactly. `git apply --check --index`
+passed. In a temporary source tree, I applied the patch, verified that
+the resulting file matched the upstream postimage, and built the
+composite `x86-android-tablets.o` with the driver enabled as a module. |
+| 6.3 Alternative fix | File history, the current code, and a focused
+history search found the earlier teardown-reference fix. The local code
+still lacks a reference across lookup and first use. |
 
-**Step 3.2.** No `Fixes:` tag. The upstream commit is `43a288219c8f`,
-committed by David Sterba. `git merge-base --is-ancestor 43a288219c8f
-v7.3.6` is false, so 7.3.6 does not already contain it.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Recent `fs/btrfs/inode.c` history on this tree is
-unrelated btrfs fixes. Nothing else has to land first. v1 of the patch
-waited in `btrfs_cont_expand()`; v2, which was committed, moved the wait
-into `btrfs_truncate_block()` so punch hole and zero range are covered
-too. Standalone.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by affected population. The changed
+code belongs to the DMI-matched x86 Android tablet platform driver. The
+patch changes one consumer of the ACPI API. |
+| 7.2 Activity | The latest 20 commits under `x86-android-tablets`
+include recent GPIO fwnode matching, Crystal Cove support, teardown
+ownership, and the physical-device correction. This particular lookup
+dates to the v7.3 release cycle. |
 
-**Step 3.4.** Filipe Manana is a long-time btrfs developer. Qu Wenruo
-reviewed it. David Sterba (`MAINTAINERS`, BTRFS FILE SYSTEM) merged it.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** `inode_dio_wait()`, `iomap_dio_complete()`, and
-`file_check_and_advance_wb_err()` all exist on `v7.3.6`. The hunk
-context matches `v7.3.6:fs/btrfs/inode.c` exactly. No prerequisite
-commit.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_X86_ANDROID_TABLETS` with a
+matching board and a Bay Trail, Cherryview, or optional Crystal Cove
+GPIO node group. The local DMI and board tables identify Lenovo Yoga
+Tablet 2 models as concrete examples. |
+| 8.2 Trigger | Physical-device removal must overlap the brief interval
+during tablet probe before the caller has a physical-device reference.
+The code establishes the interval and removal path. Its frequency on
+deployed tablets and unprivileged reachability are unverified. |
+| 8.3 Severity | **HIGH, conditional on removal dropping the last
+reference.** The probe can then access freed kernel memory while
+assigning the secondary fwnode. No observed panic, exploitation, or data
+loss was verified. |
+| 8.4 Trade-off | The benefit is preventing that use-after-free on
+affected systems. Regression risk is low: the patch selects the same
+device, preserves the missing-device error, and balances the additional
+reference without extending the mutex across fwnode setup. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis and stable rules
 
-**Step 4.1.** `b4 dig` found the series:
-- v1 (19 Nov 2026): wait inside `btrfs_cont_expand()` — https://patch.ms
-  gid.link/a6b31fe34ababf35e0d9577589890ad637b09e20.1795104168.git.fdman
-  ana@suse.com
-- v2 (19 Nov 2026): wait moved to `btrfs_truncate_block()` — https://pat
-  ch.msgid.link/4881e4e5790a35e6e14af30198f4c83ae063dd6a.1795106352.git.
-  fdmanana@suse.com
+**9.1 Record:** The evidence for backporting is the local lifetime
+error, a removal path that can release the object, a two-line
+replacement, an available helper, two maintainer reviews, and a
+successful apply and build. The limiting evidence is the narrow probe-
+time overlap and the absence of verified hardware incidence or runtime
+testing. The source-level ownership error is sufficient to recommend the
+fix.
 
-v2 is what was committed. The commit subject was updated to name
-`btrfs_truncate_block()`. Qu Wenruo replied the next day with `Reviewed-
-by:` and no changes requested. No NAKs and no stable nomination in the
-thread.
+**9.2 Record:**
 
-**Step 4.2.** Recipients were the author and `linux-
-btrfs@vger.kernel.org`. The maintainer committed it.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Lock and reference ownership
+verified on success and failure, two maintainer reviews, patched driver
+compiled and linked into its composite object. Testing here was build-
+only. |
+| Fixes a real bug affecting users | **PASS** | A DMI-reachable probe
+uses a physical-device pointer after lookup protection ends and before
+taking a reference. |
+| Important issue | **PASS** | Potential kernel use-after-free with a
+concrete removal path. |
+| Small and contained | **PASS** | Two insertions and two deletions in
+one function. |
+| No new feature or API | **PASS** | Uses a helper already exported by
+v7.3.6. |
+| Applies to the local tree | **PASS** | Exact preimage, clean apply,
+and successful x86-64 driver-object build. |
 
-**Step 4.3.** The sashiko.dev link is a JavaScript app; the report body
-did not come back from a plain fetch. The failure mode in the message
-matches the code: `dio_warn_stale_pagecache()` in `mm/filemap.c` calls
-`errseq_set(&filp->f_mapping->wb_err, -EIO)` and logs "Possible data
-corruption due to collision with buffered I/O". `btrfs_sync_file()` on
-`v7.3.6` returns that error from `file_check_and_advance_wb_err()`.
+**9.3 Record:** No exception category is needed. This is a device-
+lifetime fix.
 
-**Step 4.4.** Two revisions, one patch. v2 is self-contained and is the
-merged version.
+**9.4 Record:** Backport `2058cd0f59ca` unchanged to this checkout.
 
-**Step 4.5.** No stable-list discussion showed up in the thread. Lore
-search via the page fetcher returned 403, so a separate stable-list
-search was not completed. Nothing in the review argues against a
-backport.
+### Verification
 
-## Phase 5: Call paths
-
-**Step 5.1.** The only modified function is `btrfs_truncate_block()`.
-
-**Step 5.2.** Callers on `v7.3.6`, all in process context and under
-`i_rwsem`:
-- `btrfs_cont_expand()` from expanding `btrfs_setsize()`
-  (`do_truncate()` holds `inode_lock`), extending writes
-  (`btrfs_write_check()`), fallocate, and clone
-- `btrfs_fallocate()` and `btrfs_punch_hole()` (`btrfs_inode_lock()`,
-  which takes `inode_lock`)
-- `btrfs_zero_range()` from fallocate, same lock
-- `btrfs_truncate()` for a shrinking truncate, which already called
-  `inode_dio_wait()` in `btrfs_setsize()` before this
-
-Reflink reaches `btrfs_cont_expand()` only after
-`btrfs_remap_file_range_prep()` → `generic_remap_file_range_prep()`,
-which already waits (`fs/remap_range.c`). A second wait there is
-redundant.
-
-**Step 5.3.** After the wait, the function reserves data and metadata
-space, gets and locks the folio, waits for writeback and ordered
-extents, then zeroes and dirties the partial block.
-
-**Step 5.4.** Reachable from `truncate`, `fallocate`
-(`FALLOC_FL_PUNCH_HOLE` and `FALLOC_FL_ZERO_RANGE` included), and
-extending writes. Any task that can write the file can race those with
-`O_DIRECT` `IOCB_NOWAIT`/async writes. `v7.3.6` `btrfs_dio_write()` uses
-`__iomap_dio_rw()` without `IOMAP_DIO_NO_INVALIDATE`. Async completion
-returns `-EIOCBQUEUED`, then `iomap_dio_complete()` invalidates and only
-then calls `inode_dio_end()`.
-
-**Step 5.5.** The same wait is already used for shrinking truncate and
-for reflink prep. This closes the expanding and hole-punch paths that
-were missing it.
-
-## Phase 6: This tree
-
-**Step 6.1.** `v7.3.6` `btrfs_truncate_block()` does not call
-`inode_dio_wait()`. Expanding `btrfs_setsize()` calls
-`btrfs_cont_expand()` with no direct-IO wait; the shrinking side does
-wait. `iomap_dio_complete()` and `dio_warn_stale_pagecache()` on this
-tag match the race. The bug is in this tree.
-
-**Step 6.2.** The pre-fix source at the tag matches the v2 hunk context.
-Clean apply. No conflicting local edit of this sequence.
-
-**Step 6.3.** No other commit on this tree adds that wait. Upstream
-`43a288219c8f` is not an ancestor of `v7.3.6`.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Filesystem, btrfs. Important: every btrfs user, not every
-kernel user.
-
-**Step 7.2.** Actively maintained through 7.3. The missing wait is in
-long-standing truncate/fallocate code, not in something added after
-7.3.6 branched.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Btrfs files that mix async direct writes with fallocate,
-an expanding truncate, punch hole, zero range, or an extending write
-that must zero a partial block. Databases and VM images do this.
-
-**Step 8.2.** Needs an unaligned head or tail block plus an in-flight
-async direct write whose completion invalidates that folio. A user who
-can write the file can trigger it. No extra privilege.
-
-**Step 8.3.** Failure is not an oops. It is a critical dmesg warning,
-`wb_err` set to `-EIO`, and the next fsync failing. Invalidation failed
-because the folio was dirty, which is the stale-page-cache collision the
-warning calls possible data corruption: a later writeback of the zeroed
-folio can overwrite the direct-IO data, or a buffered read can return
-the cache instead of what direct IO wrote. Severity: high.
-
-**Step 8.4.** Benefit is high for anyone who hits it: fsync stops
-returning a false I/O error and the page cache is not dirtied under an
-in-flight direct write. Risk is low: one wait, only on the partial-block
-path, under a lock the API already requires, same pattern as the shrink
-path already in this tree.
-
-## Phase 9: Synthesis
-
-For backporting: a real user-visible fsync `-EIO`, a stale-page-cache
-warning that documents data-corruption risk, a one-call fix, maintainer
-review, and the bug present on 7.3.6 with a clean context match.
-
-Against: no `Tested-by` tag, and the trigger is a race rather than every
-truncate. The race is the one the reporter hit, and the wait is the same
-primitive this filesystem already trusts for shrinking truncate.
-
-The bug-tracker page body itself was not readable (client-rendered). The
-kernel side of the report was checked in this tree.
-
-Stable rules:
-1. Obviously correct and tested: PASS. The wait covers
-   `inode_dio_end()`, which runs only after post-direct-write
-   invalidation. Reviewed by Qu Wenruo and merged by David Sterba. No
-   separate `Tested-by`.
-2. Fixes a real bug: PASS. Reported race; fsync returns `-EIO`.
-3. Important: PASS. False fsync failure and a failed page-cache
-   invalidation after direct IO (high).
-4. Small and contained: PASS. One call in one function.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. `v7.3.6` has the buggy function and the
-   same surrounding lines.
-
-Not a device-id, quirk, devicetree, build, or documentation exception.
-It is a straight filesystem race fix.
-
-`inode_dio_wait()` in `btrfs_truncate_block()` stops async direct IO
-completion from seeing a folio that this function just dirtied. On 7.3.6
-that race still turns the next fsync into `-EIO` and logs a stale-page-
-cache warning. The patch is small, uses a lock the callers already hold,
-and applies as written.
-
-Verification:
-- [Phase 1] `git show -s 43a288219c8f` and `4edd2c9ab94b`: subject,
-  Link, Reviewed-by Qu Wenruo, SOB Filipe Manana and David Sterba. No
-  Fixes, Cc stable, Tested-by, or syzbot.
-- [Phase 2] Diff is `inode_dio_wait(&inode->vfs_inode)` in
-  `btrfs_truncate_block()` after the head/tail alignment checks and
-  before `block_start` reservation. Working-tree lines 5066–5080 match
-  that.
-- [Phase 2] `mm/filemap.c` `dio_warn_stale_pagecache()` calls
-  `errseq_set(&filp->f_mapping->wb_err, -EIO)` and prints the stale-
-  page-cache critical message. `fs/btrfs/file.c` `btrfs_sync_file()`
-  returns `file_check_and_advance_wb_err()`.
-- [Phase 2] `fs/iomap/direct-io.c` `iomap_dio_complete()` invalidates,
-  then `inode_dio_end()`, then optional `generic_write_sync()`.
-  `inode_dio_wait()` documents that it must run under `i_rwsem`.
-- [Phase 3] `git blame -L 5088,5105 v7.3.6 -- fs/btrfs/inode.c`:
-  alignment logic from `8e4f21f2b13d6c` (2025), no dio wait. `git merge-
-  base --is-ancestor 43a288219c8f v7.3.6` exit 1.
-- [Phase 3] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6.
-- [Phase 4] `b4 dig -c 43a288219c8f -a`: v1 wait in
-  `btrfs_cont_expand()`, v2 wait in `btrfs_truncate_block()`. `b4 dig
-  -w`: To `linux-btrfs`. Mbox: Qu Wenruo `Reviewed-by`, no NAK.
-- [Phase 4] curl of the sashiko.dev URL returned only the app shell.
-  Report narrative not independently read.
-- [Phase 4] Lore page fetch returned 403. Stable-list search not
-  completed.
-- [Phase 5] `git grep btrfs_truncate_block v7.3.6 -- fs/btrfs/*.c`:
-  inode.c cont_expand and shrink truncate; file.c punch hole, zero
-  range, fallocate. `do_truncate()` takes `inode_lock` before
-  `notify_change`. `btrfs_inode_lock()` takes `inode_lock`.
-  `generic_remap_file_range_prep()` calls `inode_dio_wait()` before
-  clone.
-- [Phase 5] `v7.3.6` `fs/iomap/direct-io.c` has `inode_dio_begin` and
-  returns `-EIOCBQUEUED`. `v7.3.6` `fs/btrfs/direct-io.c` dio flags are
-  `IOMAP_DIO_PARTIAL | IOMAP_DIO_FSBLOCK_ALIGNED` plus optional
-  `IOMAP_DIO_BOUNCE`, not `IOMAP_DIO_NO_INVALIDATE`.
-- [Phase 6] `git show v7.3.6:fs/btrfs/inode.c` `btrfs_setsize()`: expand
-  path calls `btrfs_cont_expand()` with no `inode_dio_wait`; shrink path
-  calls `inode_dio_wait()` after `truncate_setsize()`.
-- [Phase 6] `v7.3.6` `btrfs_sync_file()` line with
-  `file_check_and_advance_wb_err` confirmed.
-- [Phase 7] `MAINTAINERS` BTRFS FILE SYSTEM maintainer is David Sterba.
-- [Phase 8] Failure mode checked in code: warning plus mapping `wb_err`
-  `-EIO` surfaced by fsync. Not a panic path.
-- UNVERIFIED: full text of the sashiko.dev report; any stable-list
-  thread beyond the linux-btrfs review.
+- **Phase 1.** A file-limited subject search located the upstream
+  commit. `git show` verified its author, subject, complete body, and
+  four trailers.
+- **Phase 2.** `git show --numstat`, the full diff, and `git diff
+  --check` verified the scope. I read both lookup implementations,
+  `get_device()`, `put_device()`, the scoped cleanup definition, the
+  fwnode setter, and the devres failure path. [ACPI lookup
+  implementations](/home/sasha/linux-cve/drivers/acpi/bus.c:778) ·
+  [Fwnode setter](/home/sasha/linux-cve/drivers/base/core.c:5273) ·
+  [Devres failure handling](/home/sasha/linux-
+  cve/include/linux/device/devres.h:169)
+- **Phase 3.** Line-limited blame, `git show`, path-limited file and
+  author histories, and `git merge-base --is-ancestor` established the
+  introducing commit, release-candidate boundary, helper prerequisite,
+  and related changes. I checked the author and reviewer roles against
+  the local maintainer entries. [ACPI maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:278) · [x86 platform
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:29629)
+- **Phase 4.** I ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes,
+  downloaded the 38-message lore mbox, and read the cover letter,
+  submission, and direct replies. Some individual lookups returned 503,
+  but the target messages were recovered. Broader stable-list searches
+  remained inconclusive. [Archived series](https://lore.kernel.org/all/7
+  995179.EvYhyI6sBW@rafael.j.wysocki/)
+- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and source
+  inspection established the callers, initialization path, device-
+  removal path, and sibling uses. [Probe and both call
+  sites](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
+  tablets/core.c:470) · [ACPI platform removal](/home/sasha/linux-
+  cve/drivers/acpi/acpi_platform.c:46) · [ACPI unlink and reference
+  drop](/home/sasha/linux-cve/drivers/acpi/glue.c:324)
+- **Phase 6.** `git describe`, the Makefile version, blob comparison,
+  ancestry checks, and the indexed apply check verified the target. An
+  isolated Kbuild run produced both `core.o` and `x86-android-
+  tablets.o`. `objdump -dr` confirmed the new call inside
+  `gpio_secondary_fwnode_init()`.
+- **Phase 7.** I checked the driver Kconfig and Makefile, the DMI and
+  board tables, and the latest 20 directory commits. [Driver
+  dependencies](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
+  tablets/Kconfig:6) · [Example DMI entries](/home/sasha/linux-
+  cve/drivers/platform/x86/x86-android-tablets/dmi.c:118) · [Board GPIO
+  selection](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
+  tablets/lenovo.c:447)
+- **Phase 8.** I checked lookup, unlink, unregister, final release, and
+  the first dereference against the local source. These support the
+  conditional severity. Hardware incidence, trigger frequency, an
+  unprivileged trigger, and a runtime result remain **unverified**.
+  [Platform-device release](/home/sasha/linux-
+  cve/drivers/base/platform.c:597) · [Device
+  unregistration](/home/sasha/linux-cve/drivers/base/core.c:4005)
+- **Phase 9.** I read the local stable rules and checked the candidate’s
+  mainline ancestry, size, ownership semantics, build result, and
+  applicability against them. [Local stable-kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7)
 
 **YES**
 
- fs/btrfs/inode.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/platform/x86/x86-android-tablets/core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 4a8fc72fc80de..71c0e5f5f6731 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -5083,6 +5083,22 @@ int btrfs_truncate_block(struct btrfs_inode *inode, u64 offset, u64 start, u64 e
- 	if (!need_truncate_head && !need_truncate_tail)
- 		goto out;
+diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
+index cfff7f5eac5d7..2c262f117235b 100644
+--- a/drivers/platform/x86/x86-android-tablets/core.c
++++ b/drivers/platform/x86/x86-android-tablets/core.c
+@@ -390,7 +390,6 @@ static int gpio_secondary_fwnode_init(struct device *parent,
+ {
+ 	const struct software_node *const *swnode;
+ 	struct fwnode_handle *fwnode;
+-	struct device *phys_dev;
+ 	int ret;
  
-+	/*
-+	 * Before zeroing the tail or head of the block, wait for any async
-+	 * direct IO writes in progress to complete, otherwise if they complete
-+	 * after we dirty the folio, they will trigger a warning when trying to
-+	 * invalidate the page cache and call errseq_set() on the mapping (which
-+	 * makes the next fsync fail with -EIO), because the folio is dirty:
-+	 *
-+	 * iomap_dio_complete()
-+	 *    kiocb_invalidate_post_direct_write()
-+	 *       invalidate_inode_pages2_range()
-+	 *       dio_warn_stale_pagecache()
-+	 *          --> calls errseq_set() making next fsync fail
-+	 *          --> triggers warning
-+	 */
-+	inode_dio_wait(&inode->vfs_inode);
-+
- 	block_start = round_down(offset, blocksize);
- 	block_end = block_start + blocksize - 1;
+ 	if (!node_group)
+@@ -418,7 +417,8 @@ static int gpio_secondary_fwnode_init(struct device *parent,
+ 		if (WARN_ON(!fwnode))
+ 			return -ENOENT;
  
+-		phys_dev = acpi_get_first_physical_node(to_acpi_device(dev));
++		struct device *phys_dev __free(put_device) =
++				acpi_bus_get_primary_device(to_acpi_device(dev));
+ 		if (!phys_dev)
+ 			return dev_err_probe(parent, -ENODEV,
+ 					     "No physical device for ACPI GPIO dev: %pfwP\n",
 -- 
 2.53.0
 
