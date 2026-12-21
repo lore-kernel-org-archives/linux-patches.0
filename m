@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874949;
-	b=VgrHyQWGfRREjSLobWG1d+TUagA3hpogqbuCdMeyHkWLDdURhFQO/Y4snDO/bjFZ8Ai5
-	 WYkLgsqoV7j9AHhiPgkQ1cnH+TUq9Fb//jyAXHulWKNx6UvqMWl2rnGW3j31hL3ck5rad
-	 TvDJwA5vplpQtJ06KCKjnadUVJMNmKwXwYNWeqdMaN8o6+kJJMEAhkDiJW7JuIu7Rxd0T
-	 jjBFrmxpaulgGFNuKCagMH0/j8b4jF9jPhZUPaleeFdFup6IFgh8D/sqKVprzCS+Fh8Bl
-	 Omr98t1Jsgil7Sn4PNEfxvHiF9rIEzaVfUrD3sjBeYMGOMUwH50Remc4mrm6TfSDgtw==
+	t=1797874951;
+	b=b73PkhqXSn+oby8hG87IJVEGhNeS5GFiIS6qW1zHjDxkxsjjRngfXj53G2cJysrjXvt3
+	 xfMZGS2sZ+5rN5gOvTCzQsukw9VRovY+cbMOH+PMheJfmLA+nyOFSdYAxJneY9vSwgASF
+	 xEjh8S81XgaMB6R6K/7p2ilZPThtzVhkEmkQG8rwohd/TjB4Z4Pv5MwQFesweyuAk68A2
+	 /GH9dPwUpCvSGP8p/foUMFH1+/lP2LfZfUFbMsnfNGLofHJAMNmyBY1/HMSdqnon2eCMq
+	 PKFTPkb/PIz/OyaA0DKGVAAW9S8J8D+QbogZ7I720rgnRsDD1s0wkX00xNYsW2ciO7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bGtnkSBwSs9G3aNfyP8PQ4yHVHCndNx5mFPI+Pvz84o=;
-	b=bJJWWWDpi85T7+kqUE2PcMRFgOHVCqrUlYe92AgZqhUGntjNuA6o+kL/MHpugZkT78fD
-	 k0SXzLWkDp9mJF15hnIFkGuK3xx1K5A4eCk1KuQ+c2KDh6OUn+ESpcn3ngzrtHCqLTBXt
-	 bHqt5YnWIYOmC3OjCPh0t8WNcjRttVVw3btO9fFg1sH9SeeoNLRRrvy5uTCe6+SwNLKAk
-	 9fxfO7VtwqqnKMQtAE3evjwhaaCVge/LSv2UwnliNbX4Co3pUGbSILlu7JCrJYsmBHtrr
-	 SVsTfSqdZpMaybsDnwTjyI6orKMvU7tFBaqyZWRpoyc8w0brR1lL8tkiSOlh+n8tXgA==
+	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
+	b=mN/3DC06sgALdWYADfE4U6u3Piq8w1BJtLQZiFzSyb6bDAbE8VUdd1QuGHyf/6TMqkMv
+	 8hgY6AXYlMF230sRBoNAhanbToZhBJwlDrdvcivNx5rWjXzbVHt+9chxAqWRLcqeJQzJ5
+	 jbRRvRLYNoI7xvY8Z0QOSlTD4RNlHtbek9d0nioHMs8SL02u16SaDFA7RlB1reHOVTDkR
+	 mSsebDInpWwLcX+QXXvF8ZjUdj3//rYDuL53HoPuvQAj/0CwgucJ6RwMxUnypaL3un1Yh
+	 6pMIWL3/8q3pJ8odDDQhxNIGGHsLG+AFvzZhdbiAtSgo6cdw2FnzcsVp9CMB9ROQHhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SRURZbe/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E666166480;
-	Mon, 21 Dec 2026 17:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1818F6166491;
+	Mon, 21 Dec 2026 17:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRURZbe/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B32F1F000DE;
-	Mon, 21 Dec 2026 17:42:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C286F1F000DE;
+	Mon, 21 Dec 2026 17:42:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874949;
-	bh=bGtnkSBwSs9G3aNfyP8PQ4yHVHCndNx5mFPI+Pvz84o=;
+	s=k20260515; t=1797874950;
+	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SRURZbe/LwvycB0Gj3tdBofm1nOpfEDIm8/7xZM6ErMrQpT9CNkCi9Xs01spbPn1w
-	 uEqE/Te+ni05Pcdt31dt+RtpwWYR1EXhS7M78vgtVKMPSAfcI5aYAVB9GpeFuTg5rW
-	 v5OfuWjJuh8cXns85E2+ybBLyvbm1uTG2mDnlguVag0JjG1p82Y9chGK7BEQwdLd2k
-	 5TcBaU6d7ykENToEo4oc7IaRMbE7pS05C+yspXKxMyJs4AqUi3gaYXV6rNkgOHLD6g
-	 6nqUs+9cL4uKBofNfkWrNC7rEX7Gd6zazxXpNK+Tob9iumazS4ax18WNVT0ss+8vAL
-	 28VaLMG21SIzw==
+	b=dVqhtYWYazIcayemS4Z2kLyY65AGLXVWSYOXt8zsux/q1M1x9Eo62BkWpTYjg2PGw
+	 OWEow1GUJsQ5XI0fegRQI42iaxsAVko/gPbC9E6W+OzrGtipo3XfFmTNM+AeY1K/60
+	 iMwb1ukzsIWYCe04NyvbKUFqxUyycJfBhFTqxOV34+9i1nHV5+XdsxEJ+TUp/fdF6g
+	 alRD4zlTfE8DjuYofapaCGY4jk8U1XseaZpoVzH5KpFTZrfOUuUD2fXgRB/Bj7hNW2
+	 BJwnlbbOki1G3JSK+rLCCI0/tBs9mhP5DYQsGMjPqZcLfztgZfFzP4GyKG95swSQzl
+	 NJ2WzTY9+Cj+Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chi Zhiling <chizhiling@kylinos.cn>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sj1557.seo@samsung.com,
-	linux-fsdevel@vger.kernel.org,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] exfat: clear the volume dirty flag only when remounting read-only
-Date: Mon, 21 Dec 2026 12:04:30 -0500
-Message-ID: <20261221171316.1184659-955-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests/bpf: Don't cast a pointer to .bss in arena_htab_asm
+Date: Mon, 21 Dec 2026 12:04:31 -0500
+Message-ID: <20261221171316.1184659-956-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,263 +72,306 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chi Zhiling <chizhiling@kylinos.cn>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 7d390ca06fe71b6959c8c983a9e43230220029e4 ]
+[ Upstream commit fcda8096dc5d9cabe86a5bab7fa514d01b5011a7 ]
 
-exfat_reconfigure() does not hold s_lock while calling
-sync_filesystem(). Therefore, the filesystem can become dirty again
-between the sync and clearing the volume dirty flag, leaving a dirty
-filesystem with a clean volume flag.
+arena_htab_asm is arena_htab.c with BPF_ARENA_FORCE_ASM. In this variant
+__arena has no address space, so arr1 is in .bss, and cast_kern() is a real
+insn. cast_kern(arr) turns the pointer to .bss into an offset in the arena.
+Each of the 100000 stores to arr[i] faults, and the fault handler of the
+arena skips it.
 
-Holding s_lock across sync_filesystem() is not an option because it can
-lead to a deadlock: writeback takes s_lock in exfat_write_inode().
-Instead, clear the volume dirty flag only when remounting the filesystem
-read-only, where no writer can modify the filesystem after the sync.
+Remove the cast. In the other variant it is a nop. The prog takes 67 ms in
+place of 950 ms on a kernel with lockdep.
 
-For a normal read-only remount, reconfigure_super() calls
-sb_prepare_remount_readonly() before ->reconfigure(), which returns
--EBUSY if any writer is still active. Afterwards
-sb_start_ro_state_change() sets sb->s_readonly_remount, so
-mnt_get_write_access() fails with -EROFS and no new writer can start
-until the reconfiguration finishes. Therefore no writer can race with
-the sync and the clearing.
+With one time slice for all may_goto of a prog, may_goto stops the loops of
+the old prog after 250 ms. The test does not see that, because it looks at
+the first keys only.
 
-Forced remounts are different: with SB_FORCE, reconfigure_super() skips
-sb_prepare_remount_readonly(), so the writers active at that moment are
-not blocked and can still dirty the filesystem after the sync. Do not
-clear the volume dirty flag in this case.
-
-Signed-off-by: Chi Zhiling <chizhiling@kylinos.cn>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261031215543.682284-3-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6. The patch applies cleanly, needs
-nothing else, and fixes a real (if narrow) race that can leave an exFAT
-volume inconsistent on disk while its dirty flag says it is clean.
+**Backport `fcda8096dc5d9` to the checked-out v7.3.6 tree.** Its
+assembly-mode BPF selftest casts the address of a 100,000-byte `.bss`
+array into an arena offset. The test can pass while its array writes go
+to the wrong address because the harness checks only four hash keys. I
+compiled both variants before and after the patch. The fixed assembly
+variant writes directly to `arr1[i]`, and the native LLVM variant has
+identical instructions and relocations. The fix has value independently
+of the later `may_goto` timing change. [Local test
+program](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/progs/arena_htab.c:37) · [Harness
+assertions](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:16)
 
-## Phase 1: Commit message
+### Phase 1 · Commit message
 
-- **Step 1.1, subject.** Record: `exfat:` subsystem, verb "clear … only
-  when", meaning a narrowing condition. The intent is to stop clearing
-  the on-disk VolumeDirty flag in cases where writers can still change
-  the filesystem.
-- **Step 1.2, tags.** Record: Signed-off-by Chi Zhiling (author) and
-  Namjae Jeon (exfat maintainer, who applied it). There are no Fixes:,
-  Reported-by:, Tested-by: or Link: tags.
-- **Step 1.3, body.** Record: `exfat_reconfigure()` calls
-  `sync_filesystem()` without holding `s_lock` and then clears the
-  volume dirty flag. A writer running concurrently can dirty the
-  filesystem between the sync and the clear, so a dirty filesystem ends
-  up with a clean flag. Holding `s_lock` across the sync would deadlock,
-  because `exfat_write_inode()` takes `s_lock`. The fix clears the flag
-  only on a non-forced RW→RO remount, which is the one case where the
-  VFS guarantees no writers.
-- **Step 1.4, hidden fix?** Record: not hidden. It openly fixes a race
-  that defeats crash-consistency detection.
+| Record: | Finding |
+|---|---|
+| 1.1 Subject | Subsystem `selftests/bpf`. Action “Don't cast.” The
+intent is to preserve the `.bss` pointer in `arena_htab_asm`. |
+| 1.2 Tags | The complete trailers are `Signed-off-by: Alexei
+Starovoitov <ast@kernel.org>` and `Link: https://patch.msgid.link/202610
+31215543.682284-3-alexei.starovoitov@gmail.com`. There are no reporter,
+tester, reviewer, acknowledgement, `Fixes`, or stable Cc trailers. |
+| 1.3 Body | The author reports that the arena fault handler skipped the
+misdirected stores and that removing the cast reduced runtime from 950
+ms to 67 ms with lockdep. The reported 250 ms early exit concerns the
+series’ shared time slice. The message names no affected release.
+[Original submission](https://lore.kernel.org/bpf/20261031215543.682284-
+3-alexei.starovoitov@gmail.com/) |
+| 1.4 Hidden fix | The speedup has a correctness explanation. The
+compiled assembly-mode program uses an arena address for a store whose
+destination is a `.bss` symbol. |
 
-## Phase 2: Diff
+### Phase 2 · Diff
 
-- **Step 2.1, inventory.** Record: one file (`fs/exfat/super.c`), one
-  function (`exfat_reconfigure()`), +7/−3 lines.
-- **Step 2.2, flow.** Record:
-  - Before: every remount cleared the flag (RW→RW, RO→RO, RO→RW, forced
-    RO).
-  - After: only a remount where `(sb_flags & (SB_FORCE|SB_RDONLY)) ==
-    SB_RDONLY && !sb_rdonly(sb)` clears it, i.e. a normal RW→RO
-    transition.
-- **Step 2.3, bug category.** Record: a race condition and logic error
-  around the on-disk VolumeDirty flag. After a crash, the inconsistency
-  is not detected, so neither fsck.exfat nor Windows chkdsk gets
-  triggered.
-- **Step 2.4, quality.** Record: obviously correct. It only removes a
-  clear in unsafe cases, so the flag stays set longer, which is the
-  conservative direction. It adds no locking and no new paths. One edge
-  case: if the RO remount later fails with `-EINVAL`, the flag has
-  already been cleared. The old code had the same behaviour, and since
-  writers are blocked during this window, the next write re-sets the
-  flag.
+| Record: | Finding |
+|---|---|
+| 2.1 Inventory | One hunk in
+`tools/testing/selftests/bpf/progs/arena_htab.c`, inside
+`arena_htab_llvm()`. Zero insertions and two deletions, comprising
+`cast_kern(arr);` and a blank line. |
+| 2.2 Control flow | Before the first insertion loop, the assembly
+variant converts `arr` to an arena pointer. After the patch, the store
+uses the `.bss` base plus `i`. The cast of the separately allocated
+`htab` remains in place. |
+| 2.3 Mechanism | Address-space error. In forced-assembly mode,
+`__arena` supplies a BTF type tag and `cast_kern()` emits an
+instruction. In native LLVM mode, `__arena` selects address space 1 and
+the explicit macro expands to nothing. [Macro
+definitions](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h:35)
+|
+| 2.4 Quality | The deletion matches the storage class in both builds.
+Disassembly confirms the intended assembly store and byte-identical
+native `syscall` code. Regression risk is very low and confined to the
+selftest. |
 
-## Phase 3: Git history
+### Phase 3 · Git history
 
-- **Step 3.1, blame.** Record: the clear-in-reconfigure came from
-  46a557694b464, "exfat: do not clear volume dirty flag during sync"
-  (v6.16-rc1). That commit moved the clear from `->sync_fs` to
-  `put_super` and reconfigure so the flag would only be cleared when no
-  writer could race. The reconfigure placement left this race behind.
-  `s_lock` wrapping was added by e6fd5d3a43170 (v6.18). Both are in
-  7.3.6.
-- **Step 3.2, Fixes: tag.** Record: none. The effective origin is
-  46a557694b464, which is present here, and its backport (c53dc6f8e6ae8)
-  exists on an older stable branch.
-- **Step 3.3, related commits.** Record: the upstream commit is
-  7d390ca06fe71 (merged for v7.4). The later commit d090f9f99a737
-  (percent_in_use) is a separate feature and not required. This is a
-  standalone single patch with no follow-up fixes referencing it.
-- **Step 3.4, author.** Record: Chi Zhiling is a regular contributor.
-  The patch went in via maintainer Namjae Jeon.
-- **Step 3.5, dependencies.** Record: none. All the symbols it uses
-  (`SB_FORCE`, `sb_rdonly`, `sbi->s_lock`) exist in this tree.
+| Record: | Finding |
+|---|---|
+| 3.1 Blame | `dedf56d775c0b` introduced `arr1`, `cast_kern(arr)`, and
+the indexed store together. It first appeared in the v6.11 release cycle
+and is an ancestor of this checkout. |
+| 3.2 Introducing commit | There is no `Fixes:` target. Inspecting the
+blamed commit directly shows that it extended the existing arena hash-
+table test for verifier `add_const` coverage. |
+| 3.3 File history | The local file has four commits. `8df839ae23b8c`
+created the test, `10ebe835c937a` adjusted LLVM support, `6a8260147745f`
+changed kfunc prototype handling, and `dedf56d775c0b` added the affected
+loop. The candidate was submitted as patch 2 of 9. |
+| 3.4 Author | Alexei Starovoitov is listed as a BPF maintainer,
+authored the original test and the change introducing the cast, and
+authored the related `may_goto` work. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:4950) |
+| 3.5 Dependencies | The deletion needs no other series patch. The
+shared-budget commit `ec274bb4665c2` is outside `HEAD`. Local code still
+keeps the timed-loop count and timestamp in each subprogram’s stack
+frame. [Local loop implementation](/home/sasha/linux-
+cve/kernel/bpf/fixups.c:1879) |
 
-## Phase 4: Mailing list
+### Phase 4 · Mailing list
 
-- **Step 4.1, discussion.** Record: `b4 dig -a` found two versions. In
-  v1 (2026-09-03) the maintainer asked for an added `!sb_rdonly(sb)`
-  check to skip RO→RO. v2 (2026-09-04) added it, and the maintainer
-  replied "Applied it to #dev." There were no NAKs and no stable
-  nomination.
-- **Step 4.2, reviewers.** Record: the exfat maintainers (Namjae Jeon,
-  Sungjong Seo) and Yuezhang Mo (author of the predecessor) were all on
-  Cc.
-- **Steps 4.3–4.5.** Record: there is no bug report (the race was found
-  by code analysis), the patch is single, not part of a series, and I
-  found no stable-specific discussion.
+| Record: | Finding |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+v2, patch 2/9. The cover letter says patches 1–6 were added in v2, and
+the subject search found only this revision of the candidate. The
+retrieved 18-message thread had zero direct replies to patch 2. No
+objection or stable nomination for this hunk appeared in the thread. [Pa
+tch](https://lore.kernel.org/bpf/20261031215543.682284-3-
+alexei.starovoitov@gmail.com/) · [Cover letter](https://lore.kernel.org/
+bpf/20261031215543.682284-1-alexei.starovoitov@gmail.com/) |
+| 4.2 Recipients | The patch went to `bpf@vger.kernel.org`, with Daniel
+Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya Dwivedi
+copied. Andrii and Eduard are listed as BPF selftest maintainers. The
+recipient list establishes delivery. Independent review of this hunk is
+unverified. [Selftest maintainers](/home/sasha/linux-
+cve/MAINTAINERS:5085) |
+| 4.3 Bug report | The commit link leads to the author’s submission and
+measurements. I found no separate user or fuzzer report. The number of
+affected users is unknown. |
+| 4.4 Series | The cover letter groups patches 2–4 as selftest changes
+and identifies patch 7 as the shared-budget implementation. It reports
+x86-64 selftest runs with no new failures, including a KASAN run. The
+wrong `.bss` cast is independently visible in v7.3.6. [Series testing
+and revision history](https://lore.kernel.org/bpf/20261031215543.682284-
+1-alexei.starovoitov@gmail.com/) |
+| 4.5 Stable archive | Two targeted lore searches returned “No results
+found” for the candidate subject and the combination `arena_htab_asm` /
+`cast_kern`. No stable-specific rationale surfaced in those searches. |
 
-## Phase 5: Code semantics
+### Phase 5 · Code semantics
 
-- **Step 5.1, functions modified.** Record: `exfat_reconfigure()` only.
-- **Step 5.2, callers.** Record: `exfat_reconfigure()` is
-  `->reconfigure`, called from `reconfigure_super()` on `mount -o
-  remount`, fsconfig reconfigure, and emergency remount (sysrq-u,
-  `SB_RDONLY|SB_FORCE`).
-- **Step 5.3, callees.** Record: `sync_filesystem()` and
-  `exfat_clear_volume_dirty()`, which calls `exfat_set_vol_flags()` and
-  does a FUA write of the boot sector.
-- **Step 5.4, reachability.** Record: I checked the claims in the commit
-  message against `fs/super.c:1080-1094` in this tree. A non-forced
-  remount_ro calls `sb_prepare_remount_readonly()`. A forced one only
-  calls `sb_start_ro_state_change()`, so writers already in progress
-  keep running. `exfat_write_inode()` takes `s_lock` (inode.c:120),
-  which confirms the deadlock argument.
-- **Step 5.5, similar patterns.** Record: before the fix, both RW→RW
-  remounts racing with writes and emergency remounts could produce
-  "dirty FS, clean flag". The emergency case is exactly the sysrq-u-
-  then-reboot scenario where the flag matters most.
+| Record: | Finding |
+|---|---|
+| 5.1 Functions | The only edited definition is `arena_htab_llvm()`. The
+assembly wrapper defines `BPF_ARENA_FORCE_ASM`, renames that function
+`arena_htab_asm()`, and includes the same C file. [Assembly
+wrapper](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/progs/arena_htab_asm.c:3) |
+| 5.2 Callers | `serial_test_arena_htab()` dispatches the two subtests.
+Each opens and loads its skeleton and invokes the corresponding BPF
+program through `bpf_prog_test_run_opts()`. [Test
+harness](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:33) |
+| 5.3 Callees | The program allocates and initializes the hash table,
+calls `htab_update_elem()` in both loops, and publishes the table
+pointer for userspace. The faulty byte store follows the first loop’s
+hash update. The verifier recognizes the cast result as `PTR_TO_ARENA`,
+and the x86 BPF exception handler advances past a faulting access.
+[Verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:16231) · [x86
+exception handler](/home/sasha/linux-
+cve/arch/x86/net/bpf_jit_comp.c:1513) |
+| 5.4 Reachability | The userspace runner issues `BPF_PROG_TEST_RUN`,
+which dispatches to `bpf_prog_test_run_syscall()` for this program type.
+The harness checks keys **0, 4, 8, and 12**. It never reads `arr1` or
+checks the final iteration. [Kernel test runner](/home/sasha/linux-
+cve/net/bpf/test_run.c:1683) · [Key checks](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:22) |
+| 5.5 Similar patterns | A selftest-tree search found only this
+`cast_kern(arr)`. Nearby casts operate on arena allocations or arena
+bucket pointers. Their operands have a different origin. [Arena
+allocator](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/bpf_arena_alloc.h:29) · [Bucket
+selection](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/bpf_arena_htab.h:19) |
 
-## Phase 6: This tree
+### Phase 6 · Local applicability
 
-- **Step 6.1, code present?** Record: the tree is v7.3.6, and the buggy
-  code is at `fs/exfat/super.c:777-780`. It has been there since v6.16.
-- **Step 6.2, apply.** Record: the file's blob in HEAD is
-  `a9ea36ba26938`, identical to the patch's pre-image index. `git apply
-  --check` passes cleanly.
-- **Step 6.3, existing fixes.** Record: no other fix for this race is in
-  the tree.
+| Record: | Finding |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138e`. The affected cast is present at line 37. |
+| 6.2 Application | The local file and the candidate’s parent have the
+identical Git blob `81eaa94afeb01`. Both the worktree and index dry-run
+application checks passed. No adjustment is needed. |
+| 6.3 Equivalent fixes | The path history and current source show the
+original cast. The locally compiled assembly object still emits it
+immediately after loading the `arr1` address. |
 
-## Phase 7: Subsystem
+### Phase 7 · Subsystem
 
-- **Step 7.1, criticality.** Record: `fs/exfat` is IMPORTANT. It is the
-  default filesystem on SDXC cards and USB sticks, and is shared with
-  Windows and macOS.
-- **Step 7.2, activity.** Record: active development, with a steady flow
-  of exfat fixes in v7.4.
+| Record: | Finding |
+|---|---|
+| 7.1 Criticality | **IMPORTANT for BPF validation.** The affected file
+is a selftest program. The patch changes no installed kernel execution
+path or public interface. |
+| 7.2 Activity | The latest 20 local BPF selftest commits include arena
+instruction tests, assertion corrections, and test-runner fixes. This
+particular source file’s most recent local change is the 2024 commit
+that introduced the cast. |
 
-## Phase 8: Impact and risk
+### Phase 8 · Impact and risk
 
-- **Step 8.1, affected users.** Record: exfat users who remount, either
-  RW→RW option changes or emergency remount.
-- **Step 8.2, trigger.** Record: a remount concurrent with metadata
-  writes, followed by power loss or crash before the flag is set again.
-  Emergency remount followed by reboot hits it more directly. The
-  trigger is timing-dependent and needs root for the remount.
-- **Step 8.3, severity.** Record: MEDIUM. Nothing crashes, but an
-  inconsistent volume (for example a FAT chain that doesn't match the
-  file size, the case 46a557694b464 describes) is marked clean. Repair
-  is then skipped, and continued use can turn it into real data
-  corruption.
-- **Step 8.4, risk-benefit.** Record: very low risk. Seven lines, and
-  the only change is that the dirty flag stays set in more cases;
-  regular RW→RO remount and unmount still clear it. The benefit is
-  moderate: it restores the crash-consistency guarantee the earlier,
-  already-backported fix was meant to provide.
+| Record: | Finding |
+|---|---|
+| 8.1 Population | Developers, CI systems, and stable-tree testers
+running the assembly arena hash-table subtest on an arena-capable
+kernel. |
+| 8.2 Trigger | Running that subtest reaches the affected store during
+its normal insertion loop. Loading this program and creating its arena
+require BPF-capable credentials or delegated authority. The trigger
+requires no race. [Program-load check](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:2983) · [Arena-map check](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:1523) |
+| 8.3 Severity | **MEDIUM for test correctness.** The test can report
+success despite skipped stores. The author observed substantial fault-
+handling overhead. A production crash, data loss, or security impact
+from this candidate was not demonstrated. |
+| 8.4 Trade-off | The benefit is restoring the intended memory operation
+in a test shipped with this tree. The cost is one executable-line
+deletion, with no native LLVM instruction change. That favors
+backporting even without assuming a particular runtime or fault count. |
 
-## Phase 9: Synthesis
+### Phase 9 · Synthesis
 
-- **Step 9.1, evidence.**
-  - For: a real race confirmed against VFS code in this tree; the patch
-    completes the logic of 46a557694b464, which is in this tree and was
-    backported to an older stable branch; it is tiny, maintainer-
-    applied, and reviewed over two versions; it applies cleanly with no
-    dependencies.
-  - Against: there is no user report, the impact is integrity-detection
-    rather than a direct crash, and the trigger needs a remount at the
-    wrong moment.
-  - Unresolved: no runtime testing evidence was posted.
-- **Step 9.2, stable rules.**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (race verified in code).
-  3. Important: PASS, marginally (it hides on-disk inconsistency after a
-     crash).
-  4. Small: PASS (+7/−3).
-  5. No new features or APIs: PASS.
-  6. Applies here: PASS (clean).
-- **Step 9.3, exceptions.** Record: none apply.
-- **Step 9.4, decision.** YES. It is a low-risk, correct-by-construction
-  fix to filesystem integrity signalling in a commonly used removable-
-  media filesystem.
+| Record: | Finding |
+|---|---|
+| 9.1 Evidence | **For:** confirmed local address-space error,
+incomplete assertions, author-tested correction, clean application, and
+direct bytecode confirmation. **Against:** impact is confined to test
+runs, and the series’ shared 250 ms deadline is absent here.
+**Unresolved:** exact fault count and timing on a running v7.3.6 kernel.
+|
+| 9.2 Stable rules | **1 PASS** — correctness follows from the compiled
+code, with upstream runtime testing reported. **2 PASS** — a shipped
+test performs the wrong store. **3 PASS** — silent loss of intended test
+coverage is a concrete correctness issue, medium severity. **4 PASS** —
+one file, two deleted lines. **5 PASS** — no feature or API addition.
+**6 PASS** — clean application to the exact local source. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exceptions | No device ID, hardware quirk, DT, build, or
+documentation exception applies. The technical basis is the existing
+selftest bug. |
+| 9.4 Decision | Backport the candidate as a standalone change to
+v7.3.6. |
 
-## Verification
+### Verification
 
-- [Phase 1] Read the full upstream commit 7d390ca06fe71 on
-  origin/master; the tags are only two SoBs.
-- [Phase 2] Read the diff: one hunk in `exfat_reconfigure()`, +7/−3.
-- [Phase 3] `git blame`: lines 777-780 come from 46a557694b464 (in
-  v6.16-rc1 per `git describe --contains`) and e6fd5d3a43170 (lock
-  wrapping).
-- [Phase 3] `git show 46a557694b464`: confirmed it introduced the clear
-  in reconfigure and the clear in `put_super`.
-- [Phase 3] `git log HEAD..origin/master -- fs/exfat/`: no follow-up fix
-  references 7d390ca06fe71.
-- [Phase 3] Found c53dc6f8e6ae8 ("exfat: do not clear volume dirty flag
-  during sync") on an older stable branch, so the predecessor was
-  backported.
-- [Phase 4] `b4 dig -a`: v1 20260903092623.301981-1 and v2
-  20260904032641.435958-1. Fetched both threads with `lei q`: the
-  maintainer asked for the `!sb_rdonly` check, v2 added it, and the
-  maintainer applied v2. No NAKs.
-- [Phase 5] `fs/super.c:1036-1140` (this tree): SB_FORCE skips
-  `sb_prepare_remount_readonly()`; emergency remount passes
-  `SB_RDONLY|SB_FORCE`.
-- [Phase 5] `fs/exfat/inode.c:113-125`: `exfat_write_inode()` takes
-  `s_lock`, confirming the deadlock argument.
-- [Phase 5] `exfat_set_vol_flags()` (super.c:72-100): writes the boot
-  sector with FUA unless the sb is read-only, and subsequent writes call
-  `exfat_set_volume_dirty()` again.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The HEAD blob is
-  a9ea36ba26938, matching the patch's pre-image, and `git apply --check`
-  succeeds.
-- UNVERIFIED: no runtime reproduction of the race was found or
-  performed.
+- **Phase 1.** Located the candidate through path-limited history and
+  read its full Git message and trailers. The timings and fault count
+  above are attributed to the author.
+- **Phase 2.** Checked `git show --numstat` and the full hunk. Compiled
+  both variants before and after with Clang 22 using checkout headers
+  and host BTF. `llvm-objdump` showed `arr1` in `.bss` for forced
+  assembly and `.addr_space.1` for native LLVM. Compared native
+  `syscall` section bytes, disassembly, and relocations. They matched.
+- **Phase 3.** Ran targeted blame, inspected the introducing diff,
+  searched file and author history, and checked ancestry.
+  `dedf56d775c0b` is outside v6.10, present by v6.11-rc1, and in `HEAD`.
+  `ec274bb4665c2` is outside `HEAD`. Read the local timer implementation
+  and maintainer entries.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the saved thread, cover letter, recipients, and replies. Direct web
+  fetches failed, and one revision lookup returned HTTP 503. Lore’s
+  mailbox search succeeded for the candidate and returned explicit no-
+  result responses for both stable queries.
+- **Phase 5.** Semcode was unavailable. Searched the checkout for both
+  function names, the cast, and sibling uses. Traced the harness, libbpf
+  syscall wrapper, kernel dispatch, allocation helpers, verifier, and
+  x86 exception handling.
+- **Phase 6.** Verified the version with `git describe HEAD` and the
+  Makefile. Compared the local and parent blob IDs, searched for
+  equivalent fixes, and ran `git apply --check` and `git apply --check
+  --index`. Both passed.
+- **Phase 7.** Read the local BPF maintainer entries and inspected the
+  last 20 path-limited selftest commits.
+- **Phase 8.** Checked the map and program capability gates, the loop
+  bounds, and the exact userspace assertions. **Unverified locally:**
+  runtime fault count, elapsed time, and loop completion on v7.3.6. The
+  running host was `7.3.4+deb14-amd64` and the session had no effective
+  capabilities.
+- **Phase 9.** Compared the verified scope, mainline ancestry, upstream
+  testing, and local applicability with the checkout’s stable rules. The
+  decision rests on the incorrect store and the compiled correction.
 
 **YES**
 
- fs/exfat/super.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ tools/testing/selftests/bpf/progs/arena_htab.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/fs/exfat/super.c b/fs/exfat/super.c
-index a9ea36ba26938..84f599b37a45f 100644
---- a/fs/exfat/super.c
-+++ b/fs/exfat/super.c
-@@ -775,9 +775,13 @@ static int exfat_reconfigure(struct fs_context *fc)
- 	fc->sb_flags |= SB_NODIRATIME;
+diff --git a/tools/testing/selftests/bpf/progs/arena_htab.c b/tools/testing/selftests/bpf/progs/arena_htab.c
+index 81eaa94afeb01..80cc14bb1c0f9 100644
+--- a/tools/testing/selftests/bpf/progs/arena_htab.c
++++ b/tools/testing/selftests/bpf/progs/arena_htab.c
+@@ -34,8 +34,6 @@ int arena_htab_llvm(void *ctx)
+ 	cast_kern(htab);
+ 	htab_init(htab);
  
- 	sync_filesystem(sb);
--	mutex_lock(&sbi->s_lock);
--	exfat_clear_volume_dirty(sb);
--	mutex_unlock(&sbi->s_lock);
-+
-+	if ((fc->sb_flags & (SB_FORCE | SB_RDONLY)) == SB_RDONLY &&
-+	    !sb_rdonly(sb)) {
-+		mutex_lock(&sbi->s_lock);
-+		exfat_clear_volume_dirty(sb);
-+		mutex_unlock(&sbi->s_lock);
-+	}
- 
- 	if (new_opts->allow_utime == (unsigned short)-1)
- 		new_opts->allow_utime = ~new_opts->fs_dmask & 0022;
+-	cast_kern(arr);
+-
+ 	/* first run. No old elems in the table */
+ 	for (i = zero; i < 100000 && can_loop; i++) {
+ 		htab_update_elem(htab, i, i);
 -- 
 2.53.0
 
