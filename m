@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874056;
-	b=TzjP/XRYMVVLAmeCCw3Kkmrwz7WYFRvghwz87hJZK0wLApjikKl3yoL2KroXcYMRP+oc
-	 Jd1dOHN+AfxDLlNDqEyLQC+M2SIJII3d2c/c0apJnMITHaZ0biE+pupuL0soQcgUgteNd
-	 KmlXNZLkGN/OoPPYufXjp7SYfV48UIRlTfBA50g0xEKBp48dbmWxOGWThoXmPGyyNSWkD
-	 zgFLWRUUxlt7KzREiAUcPkGo2fz3OgGniqhrQBUj8dx6WPHWFEYR95WPKG4C9Tcb3h15O
-	 ObYV50F8KHCtp0r6WfFfBm170o+aSYjkvmfoaZbRgJkAB/uE42J+4rLv7l7+jmHrcZQ==
+	t=1797874057;
+	b=QnF4oS8OvUyHBoLH9o4Ft0gi/tChYLeWgKwTInGGiU/Kc3hWa4kKkNwKtrwV2qTSEnJp
+	 pE1xcC53gtdKjy31ZC6gz7jjm3Kzchb2epDbADNs4YM1qL0wud6QG1d6Ai31L7KOJcfNL
+	 y563BG1sTs57LhKsx05NRK9w4kf+N+91BUbxNiBWjw/RuZT50RvUjGq6kGpLAUYTiDQPz
+	 OnphBcs7ulik4xfx4T6TUn0XITZMmQCC4MOXz1edUE4siNTUlToVK5bbEz/uNowt6FcZR
+	 v5XyjKQNelWXHjXe5oDJe1YSbMG6ZFIu39MbbS6VSR6rSDYzlZXOHLgrorImzawISog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874057;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=y8t3ot6mXdsD3/koyxLOose9FaN4l37QaLKjVBAY8tE=;
-	b=L247kcSJbHkGdgn/2VLcnRmBKa/SBdUMXi4J9GNkOOYYEm1CJ3uZpZuLKZ5UX7U2kzAi
-	 8EHvVkFdwQGkorsnmXNc6w4UqKfc56cwd1QbMuNjSzNco/G0GdQEgngoG+9qCGDWAu7/X
-	 co8jSZkgoh8qUtqt3cndveEkxuLq+K+ioap4Ya6Z8jrCkGk7wcQvCYH6ZF3odLktcaWRc
-	 QbM0Kyn1f6mBSlTxxVsfQwKzPfu8efuoVcMf//J8oVRhuVNKDAAWVealhWlBV82Mv0pN6
-	 ntMeS5HAg2LIGB0/9T5fz2J8aCFmHF3xKhWeLdY4dsOk2Vn0XL99INrse8xACoUZ/fQ==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=WV3KdxKoCO08BqUGi+xR7yY/a1zcXlE64GDXY3UDbDQ=;
+	b=iv0cy/r6L5zlZVgd6+LbfNyJEjl1U/jwcCxZDihF0eOrW/yq6x8f7Apn+81/bvzDmLv3
+	 cHM8YIJJZ6vwENoSiPR4qy1j6XSscP9Pnn5k70pn9MOs/NP+Oj0D0LQxa/PomlbfPVceB
+	 xdoyYHVXzuwIA2LHGucm+pKf2Ln/K4TKUC6WpqJQaDbisGBG+aymD4IdJwiaCzCGEb1hL
+	 D1vwqRQ1Q3JSXiETjuDB+gv3yEnVhLTj6/5DQDl4h6Apvj+1tV//J6x1Tej3ml/4wSuwI
+	 ekVrXR03Hju3nYPY6FK+hru0IiFNaV9+JHdSe1XA2ZbAPz81U8xHNEl8TL9pCODhKUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjHXkhnv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmQl08Dc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6517B606C88E;
-	Mon, 21 Dec 2026 17:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C658F607688E;
+	Mon, 21 Dec 2026 17:27:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjHXkhnv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DFD61F000D9;
-	Mon, 21 Dec 2026 17:27:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmQl08Dc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF2F1F000D9;
+	Mon, 21 Dec 2026 17:27:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874056;
-	bh=y8t3ot6mXdsD3/koyxLOose9FaN4l37QaLKjVBAY8tE=;
+	s=k20260515; t=1797874057;
+	bh=WV3KdxKoCO08BqUGi+xR7yY/a1zcXlE64GDXY3UDbDQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gjHXkhnvCtYfmtouwcJoSyKeWVDXepNwccbECecGoRc1Rnw8RISfF9GL8ZO/gUvhj
-	 wsOS3UyRPSx8BS2WAckjKZqYb6aZ4UNAgQnAQDw/YquOIIHIqMgC8+tbvKkGjcc/Ug
-	 ibCWNoE6R2A/2w+z9htVocwa/jmrFugfC0MgGjX+hkXfnHkuYd5qjHKTRCVRb3n6ze
-	 ze3JFqDZ0qkaDhcxIPpaVtiTaoysMevwU/zcbwxDW453AZ/os/mpuRUjtHhUDsQm6I
-	 cUlfwWOhnCgaSLjjUBplkCI6Z1BiJMtCCOQPo1Z69Jf6FBs8YjC538a7lA6XFN7mgM
-	 AQDfffpkeTqlA==
+	b=LmQl08DcP6dkucFx55UwA/+OkNjavzkFhQM6u1U4Ytx3jioFG6QrvxViGB+K9g83w
+	 qwjLGI8eTawtfSZ1Cr86eNZjuXQtHhN80lRIfms7vE2Ll8cosTDSPmqfFyPEhkkf73
+	 Gh6Sc1A3iXR+dJ8Q6lOFDqREQIuB91vWLhpKS6bhOqtv4jIPuIFNU25wJSjyEjFt1U
+	 a7f+gs76E5b1l5pn8UB7hm1YiJFHwlDXpF2ZFp0HDtM7JliteZ5iGUJhPepP87uPSj
+	 B/AOZSaxuDqqCho7Mrbq4noi6SluIQ812KeiHalxzliYJlSlvt9p9bBwaKBUiQS0YX
+	 fEAEnMWvM8dYA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Steven 'Steve' Kendall <skend@chromium.org>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Matthias Goergens <matthias.goergens@gmail.com>,
+	Jan Kara <jack@suse.cz>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/cs8409: Fix for Dell Cirrus audio jack detect
-Date: Mon, 21 Dec 2026 11:56:10 -0500
-Message-ID: <20261221171316.1184659-455-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] isofs: bound empty directory blocks in isofs_read_level3_size()
+Date: Mon, 21 Dec 2026 11:56:11 -0500
+Message-ID: <20261221171316.1184659-456-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,319 +65,313 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Steven 'Steve' Kendall <skend@chromium.org>
+From: Matthias Goergens <matthias.goergens@gmail.com>
 
-[ Upstream commit f21d232b2ba3997c1fd33cbe37ff47f72d2a9f2a ]
+[ Upstream commit a7378b68f816103c68406e6fde71a1afab7224bd ]
 
-On some models like the Dell Inspiron 15 3520, jack
-detection does not work. This patch switches to
-delayed work to fix jack plug on Chrome OS for this model.
+isofs_read_level3_size() walks the sections of a level-3 (multi-extent)
+directory record and, on a zero length byte, moves on to the next
+block with no limit.  A crafted image can put a long run of empty
+blocks between two sections of a multi-extent file, and the walk reads
+every one of them before it gives up, all the way to the end of the
+device if it has to.
 
-Assisted-by: LLM
-Signed-off-by: Steven 'Steve' Kendall <skend@chromium.org>
-Link: https://patch.msgid.link/20261007-fix-headphone-plug-cirrus-dell-v5-1-c28146b18d5c@chromium.org
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Real discs do have trailing empty directory blocks, written by tools
+such as Easy CD Creator and Nero, but always at the end of the
+directory, never between two sections of a multi-extent record, so
+they do not exercise this path [1].
+
+Jan Kara suggested treating an empty block like a section: count it
+towards the existing 100-section limit rather than adding a separate
+one [2].  Do that: both the section count and the empty-block count
+are checked against their combined total, so neither one alone can
+reach 100 while the other keeps growing.  Only a zero length byte at
+the start of a block counts as an empty block; the same byte later in
+a block still just ends that block's records, as it does today, and
+is not counted.
+
+Hui Peng's earlier patch for this function added its own, separate
+limit on the number of empty blocks [3]; this uses the combined limit
+Jan suggested instead.
+
+Suggested-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
+
+[1] https://lore.kernel.org/all/20260925043804.2091174-1-matthias.goergens@gmail.com/
+[2] https://lore.kernel.org/all/cmlro2xzle2aa7ebflvxhbcv74mea7p6qvxhin6egpdvyzyuxh@s45tpgxdal3n/
+[3] https://lore.kernel.org/all/20260919222553.3792320-1-benquike@gmail.com/
+
+Link: https://patch.msgid.link/20260926083517.556576-1-matthias.goergens@gmail.com
+Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Tree is v7.3.6, and the upstream commit (f21d232b2ba39) applies to it
-cleanly. I'd backport it, but it's a borderline call.
+# isofs: bound empty directory blocks in isofs_read_level3_size():
+backport review for v7.3.6
 
-**Phase 1: commit message**
-- Record: subsystem `ALSA: hda/cs8409`. The verb is "Fix". The claim is
-  that headphone jack detection doesn't work on some Dell machines (the
-  Inspiron 15 3520 is named) under ChromeOS.
-- Record: tags are `Assisted-by: LLM`, the author's SoB (Steven Kendall,
-  chromium.org), a `Link:` to the v5 posting, and Takashi Iwai's SoB as
-  maintainer. There is no Reported-by, Tested-by or Reviewed-by.
-- Record: the body gives no stack trace. The symptom is that a headphone
-  already plugged in at boot or resume isn't detected. The fix moves the
-  first jack-detect run to a delayed worker.
-- Record: this is a functional bug fix in the form of a per-device
-  quirk. It isn't disguised as anything else.
+**Short answer:** yes, take it, but only together with 6e69419ca6a4b
+("isofs: validate directory records in isofs_read_level3_size()"). That
+earlier commit is not in this tree, and on its own the fix does not
+apply.
 
-**Phase 2: diff**
-- Record: about 60 lines added across `cs8409.c`, `cs8409.h` and
-  `cs8409-tables.c`.
-- Record: it adds a new fixup id, `CS8409_WARLOCK_MLK_DELAYED_JD`, and
-  moves Dell SSID 0x0BB2 to it from `CS8409_WARLOCK_MLK`. That id falls
-  through to the same `WARLOCK_MLK` setup and also sets
-  `delay_jack_detect`.
-- Record: for that id only, the first jack detect after INIT/BUILD runs
-  from a delayed worker 100ms later instead of immediately.
-- Record: two changes reach every cs8409/cs42l42 machine, and both are
-  harmless:
-  - `cancel_delayed_work_sync()` on suspend, which does nothing if the
-    worker never ran.
-  - `disable_delayed_work_sync()` on remove.
-- Record: no new user API. The model-name table gains one entry
-  ("warlock mlk delayed jd"), which is standard for quirk ids.
-- Record: correctness looks fine.
-  - Suspend clears `init_done` before cancelling, and the worker re-
-    checks `init_done`, `build_ctrl_done` and `hp_jack_in`.
-  - Remove disables the work before the i2c clock is torn down.
-  - The worker reads plug status and discards the value, using it only
-    as an i2c sanity check. That's odd but harmless.
+- **The bug:** this tree has the same unbounded walk over empty blocks
+  as mainline, and the code dates back to Linux-2.6.12-rc2.
+- **The fix:** 9 lines added, 3 removed, in one function. The isofs
+  maintainer applied it and it was tested against real discs.
+- **Applying it:** 6e69419ca6a4b applies cleanly here, and the fix then
+  applies cleanly on top. I checked that the resulting function is byte-
+  for-byte the upstream version.
+- **The prerequisite:** 6e69419ca6a4b is a fix in its own right, for
+  out-of-bounds reads found by a fuzzer with ASan in this same function.
+  It is not queued for 7.3 today.
 
-**Phase 3: git history**
-- Record: the 0x0BB2 quirk is present at `cs8409-tables.c:597`, and the
-  cs42l42 jack-detect code has been in the tree for many releases.
-- Record: the only commit between v7.3.6 and f21d232b2ba39 on these
-  files is the fix itself, so there are no prerequisites. `kzalloc_obj`
-  and `disable_delayed_work_sync` both exist in this tree.
-- Record: the author is a ChromeOS contributor, not the subsystem
-  maintainer.
+The dependency is textual only: the counting logic would also work on
+the old loop. Without 6e69419ca6a4b the verdict should be NO.
 
-**Phase 4: mailing list**
-- Record: `b4 dig -a` shows the patch went through v3, v4 and v5
-  (2026-09-15 to 2026-10-07). The applied version is v5, the latest.
-- Record: Takashi replied "Applied now to for-next branch." That means
-  he queued it as next-cycle material, not as an urgent `for-linus` fix.
-- Record: nobody asked for stable in the thread and nobody objected.
+## Phase 1: Commit message
+- **1.1 Subject.** Subsystem `isofs:`, verb "bound". It adds a limit to
+  a walk that had none, so it is a hardening fix.
+- **1.2 Tags.** Suggested-by: Jan Kara, the isofs/fs maintainer. Author
+  Matthias Goergens signed off, and Jan signed off on applying it. One
+  patch.msgid Link and three lore references. There is no Reported-by,
+  Fixes: or Cc: stable.
+- **1.3 Body.** A crafted multi-extent file can place a long run of
+  empty directory blocks between two of its sections. On a zero length
+  byte the loop moves to the next block with no limit, so it can read
+  every block up to the end of the device. Real discs (Easy CD Creator,
+  Nero) only have empty blocks at the end of a directory, never between
+  sections. The fix counts empty blocks toward the existing limit of 100
+  sections.
+- **1.4 Hidden fix?** No. It says plainly that it bounds a walk a
+  crafted image can drive.
 
-**Phase 5: reach**
-- Record: the new worker only runs on SSID 0x0BB2. The cancel/disable
-  calls run on every cs8409 system and are no-ops there.
+## Phase 2: The diff
+- **2.1 Scope.** One file, `fs/isofs/inode.c`, +9/−3, all in
+  `isofs_read_level3_size()`.
+- **2.2 What changes, hunk by hunk:**
+  - A new `int empty_blocks = 0`.
+  - In the "move on to the next block" branch, a zero byte at `offset ==
+    0` (a wholly empty block) increments `empty_blocks`. If
+    `empty_blocks + i > 100` the walk stops at `out_toomany`.
+  - The section check becomes `i + empty_blocks > 100`.
+  - The printk text changes.
+- **2.3 Bug type.** A missing bound in a loop driven by data on disk.
+  The result is wasted I/O and CPU (a denial of service by crafted
+  image), not memory corruption. The walk does end at the device's end,
+  because `sb_bread()` then returns NULL and the function exits with
+  -EIO.
+- **2.4 Fix quality.**
+  - Small and easy to check by reading.
+  - `i` still counts only sections, so the `i == 1` code that records
+    where the next section starts behaves as before. The author spelled
+    this out on the list.
+  - A zero byte in the middle of a block (padding at the end of that
+    block's records) is not counted.
+  - Regression risk is very low. Only images with more than 100 sections
+    plus empty blocks are affected, and those are already treated as
+    bogus.
 
-**Phase 6: this tree**
-- Record: the patch applies cleanly (`git apply --check` passed on all
-  three files).
+## Phase 3: Git history
+- **3.1 Blame.** The `de_len == 0` move to the next block, and the loop,
+  come from `1da177e4c3f41` (Linux-2.6.12-rc2). The `i > 100` check
+  comes from `9eb7f2c67c41d2` (2005). So the bug is present here and is
+  ancient.
+- **3.2 Fixes: tag.** There is none. A competing v2 by Hui Peng used
+  `Fixes: 1da177e4c3f4` with Cc: stable, which matches what blame shows.
+- **3.3 Related commits.** Upstream order in v7.4-rc1:
+  1. `6e69419ca6a4b` validate records (the prerequisite).
+  2. `a7378b68f8161` this fix.
+  3. `595373206d0c0` Jan's follow-up, "Simplify
+     isofs_read_level3_size()".
 
-**Phase 7: subsystem**
-- Record: HDA codec driver, peripheral criticality. Affects Dell laptops
-  with the cs8409 codec.
+  The follow-up is cleanup only and fixes nothing. In this tree,
+`e2ee4078ec58d`, `b2eb2e2886042`, `883b776abe48f` and `f4ec089b0508c`
+(backported from b8253bcf92d63) are already present. `pending-7.3` also
+carries "isofs: handle Rock Ridge long-form dates before 1900". So 7.3.y
+is already taking the same isofs hardening work.
+- **3.4 Author.** Matthias Goergens wrote this series of isofs hardening
+  fixes in v7.4, including `b8253bcf92d63`, which is already backported
+  here. The maintainer, Jan Kara, reviewed it and applied it.
+- **3.5 Dependencies.** The patch does **not** apply to v7.3.6 by
+  itself: `git apply --check` fails at `inode.c:1175`. Its context (the
+  `offset >= bufsize || de->length[0] == 0` test, the
+  `isofs_dir_record_valid()` call, and the removed `tmpde` code) comes
+  from `6e69419ca6a4b`. That commit applies cleanly here, and the fix
+  then applies cleanly on top. The helper `isofs_dir_record_valid()` is
+  already in this tree, in `namei.c` and declared in `isofs.h`.
 
-**Phase 8: impact and risk**
-- Record: without the fix, a headphone already plugged in at boot or
-  resume isn't detected on this laptop. No crash, but audio is wrong for
-  real users.
-- Record: the behaviour change is limited to one PCI SSID, so the risk
-  is low.
+## Phase 4: Mailing list
+- **4.1 Original submission.** b4 dig found it at
+  `20260926083517.556576-1-matthias.goergens@gmail.com`. There was one
+  version from this author. Jan asked why it doesn't just use `++i`. The
+  author answered that the `i == 1` next-section logic needs a separate
+  count and showed that the alternative read the wrong bytes. Jan then
+  wrote the separate Simplify patch, which the author reviewed and
+  tested against 67 images. No NAKs.
+- **4.2 Reviewers.** Jan Kara, Christian Brauner, Al Viro, linux-fsdevel
+  and LKML were on Cc.
+- **4.3 Bug report.** There is no external report. Jan's position in the
+  earlier "reject short directory records" thread was to keep skipping
+  empty blocks but cap sections plus empty blocks at 100, because "no
+  sane disk image should exceed that".
+- **4.4 Competing patch.** Hui Peng's v2 did the same thing and carried
+  `Cc: stable` plus `Fixes: 1da177e4c3f4`. Jan declined it only because
+  Matthias's patch was already in his tree.
+- **4.5 Stable history.** None found. There is no record of either
+  commit in the stable-ai pipeline files or the deps lists.
 
-**Phase 9: decision**
-- For backporting:
-  - It works around a real hardware problem on a shipping laptop.
-  - Only one device changes behaviour.
-  - It applies cleanly and has no dependencies.
-  - The maintainer applied it.
-- Against:
-  - It's around 60 lines and adds a workqueue item rather than a one-
-    line quirk.
-  - It went to for-next, not as an urgent fix.
-  - The failure only affects audio routing.
-  - Only one ChromeOS developer reported and tested it.
-- Stable rules checklist:
-  1. Correct and tested: PASS (by the author; no Tested-by tag).
-  2. Real bug: PASS.
-  3. Important: weak PASS (functional, not a crash).
-  4. Small and contained: PASS (confined to one device).
-  5. No new features or APIs: PASS (quirk id only).
-  6. Applies to this tree: PASS.
-- Exception category: hardware quirk or workaround.
+## Phase 5: Code reach
+- The only caller is `isofs_read_inode()` (`inode.c:1359`), when a
+  directory record has the multi-extent flag (0x80) set.
+- That function runs on every inode load: lookups, iget, and NFS export
+  paths. Anyone who can mount an ISO image (loop mount, or desktop auto-
+  mount of removable media) can reach it.
+- Jan's follow-up commit keeps the same bound, so the pattern carries
+  forward upstream.
 
-**Verification**
-- [Phase 3] `git describe HEAD` gives v7.3.6. The 0x0BB2 quirk line is
-  present, and the file history shows no missing prerequisites.
-- [Phase 4] `b4 dig -a` showed v3 to v5, with v5 applied. The thread
-  mbox showed Iwai's "Applied now to for-next branch." and no stable
-  discussion.
-- [Phase 6] `git apply --check` on f21d232b2ba39 succeeded for all three
-  files.
-- UNVERIFIED: whether the same failure happens on non-ChromeOS
-  distributions.
+## Phase 6: This tree
+- **6.1** v7.3.6. The buggy loop is present and unchanged since 2.6.12.
+- **6.2** The fix needs `6e69419ca6a4b` first, and then applies cleanly.
+  After both, `isofs_read_level3_size()` is identical to upstream at
+  `a7378b68f8161`.
+- **6.3** No equivalent fix is in this tree, and `6e69419ca6a4b` is not
+  queued for 7.3.
+
+## Phase 7: Subsystem
+- isofs is an important filesystem for parsing untrusted images, though
+  peripheral in day-to-day use.
+- It is very active right now with fuzzing-driven hardening, and the
+  maintainer is engaged.
+
+## Phase 8: Impact and risk
+- **8.1 Who is affected:** users who mount ISO9660 images, including
+  automatically mounted untrusted media.
+- **8.2 Trigger:** a crafted image with a multi-extent file and many
+  empty blocks between its sections. Mounting normally needs privilege,
+  except where auto-mount applies.
+- **8.3 Severity:** medium. Each inode load can read up to the whole
+  device, which ties up a task in uninterruptible I/O waits. No memory
+  corruption.
+- **8.4 Benefit vs risk:** moderate benefit, very low risk. The
+  prerequisite brings extra benefit of its own (the out-of-bounds read
+  fix).
+
+## Phase 9: Synthesis
+**For backporting:**
+- Real, very old bug, reachable from a crafted image.
+- Maintainer-suggested and maintainer-applied.
+- Tested with ASan, UBSan and KASAN, and against real discs.
+- Tiny, and leaves the `i == 1` next-section logic unchanged.
+- An equivalent patch was nominated for stable.
+- 7.3.y is already taking this isofs hardening series.
+
+**Against:**
+- It needs `6e69419ca6a4b` to apply.
+- The impact is denial of service, not memory corruption.
+- Jan did not add Cc: stable.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS.
+2. Fixes a real bug: PASS.
+3. Important issue: PASS, at medium severity (I/O amplification from an
+   untrusted image).
+4. Small and contained: PASS.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS only with `6e69419ca6a4b` as a
+   prerequisite; FAIL standalone.
+
+No exception category applies.
+
+## Verification
+- [Phase 1] Read the full upstream commit `a7378b68f8161`: no Fixes:, no
+  Cc: stable, Suggested-by Jan Kara.
+- [Phase 2] Read the diff: +9/−3 in `isofs_read_level3_size()`; empty
+  blocks counted only at `offset == 0`.
+- [Phase 3] `git describe HEAD` gives v7.3.6. Blame on the `de_len == 0`
+  branch gives `1da177e4c3f41`; the `i > 100` check gives
+  `9eb7f2c67c41d2`.
+- [Phase 3] `git merge-base --is-ancestor`:
+  - `6e69419ca6a4b`, `a7378b68f8161` and `595373206d0c0` are NOT in this
+    tree.
+  - `e2ee4078ec58d`, `b2eb2e2886042` and `883b776abe48f` ARE in it.
+  - `a7378b68f8161` is in v7.4-rc1.
+- [Phase 3] `git apply --check` of the fix alone fails at inode.c:1175.
+  `6e69419ca6a4b` applies cleanly. Applied in sequence to a copy of the
+  file, both apply cleanly, and the resulting function is identical to
+  upstream at `a7378b68f8161`.
+- [Phase 3] No later commits in fs/isofs carry a Fixes: tag pointing at
+  `a7378b68f8161` or `6e69419ca6a4b`.
+- [Phase 4] Read the full thread (b4 dig -m) and a lei search on the
+  function name (23 messages): Jan's review, the author's `i == 1`
+  explanation, Hui Peng's v2 with Cc: stable that Jan declined only as a
+  duplicate, Jan's "limit sections + empty blocks to 100" position. No
+  NAKs.
+- [Phase 5] `git grep`: the only caller is `isofs_read_inode()` at
+  `inode.c:1359`, behind the multi-extent flag.
+- [Phase 6] `~/stable-queue/queue-7.3` and `pending-7.3` hold only the
+  Rock Ridge dates isofs patch; the prerequisite is not queued. No
+  records of either commit in the stable-ai pipeline files or the deps
+  lists.
+- UNVERIFIED: I did not compile the result here. Since the resulting
+  function matches upstream byte for byte, and its helper and types
+  exist in this tree, a build failure is unlikely.
 
 **YES**
 
- sound/hda/codecs/cirrus/cs8409-tables.c |  9 ++++-
- sound/hda/codecs/cirrus/cs8409.c        | 52 +++++++++++++++++++++++--
- sound/hda/codecs/cirrus/cs8409.h        |  4 ++
- 3 files changed, 60 insertions(+), 5 deletions(-)
+ fs/isofs/inode.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/sound/hda/codecs/cirrus/cs8409-tables.c b/sound/hda/codecs/cirrus/cs8409-tables.c
-index b9ec8fb8eab7c..d0cef8492c994 100644
---- a/sound/hda/codecs/cirrus/cs8409-tables.c
-+++ b/sound/hda/codecs/cirrus/cs8409-tables.c
-@@ -594,7 +594,7 @@ const struct hda_quirk cs8409_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1028, 0x0BA8, "Odin", CS8409_ODIN),
- 	SND_PCI_QUIRK(0x1028, 0x0BAA, "Odin", CS8409_ODIN),
- 	SND_PCI_QUIRK(0x1028, 0x0BAE, "Odin", CS8409_ODIN),
--	SND_PCI_QUIRK(0x1028, 0x0BB2, "Warlock MLK", CS8409_WARLOCK_MLK),
-+	SND_PCI_QUIRK(0x1028, 0x0BB2, "Warlock MLK", CS8409_WARLOCK_MLK_DELAYED_JD),
- 	SND_PCI_QUIRK(0x1028, 0x0BB3, "Warlock MLK", CS8409_WARLOCK_MLK),
- 	SND_PCI_QUIRK(0x1028, 0x0BB4, "Warlock MLK", CS8409_WARLOCK_MLK),
- 	SND_PCI_QUIRK(0x1028, 0x0BB5, "Warlock N3 15 TGL-U Nuvoton EC", CS8409_WARLOCK),
-@@ -625,6 +625,7 @@ const struct hda_model_fixup cs8409_models[] = {
- 	{ .id = CS8409_BULLSEYE, .name = "bullseye" },
- 	{ .id = CS8409_WARLOCK, .name = "warlock" },
- 	{ .id = CS8409_WARLOCK_MLK, .name = "warlock mlk" },
-+	{ .id = CS8409_WARLOCK_MLK_DELAYED_JD, .name = "warlock mlk delayed jd" },
- 	{ .id = CS8409_WARLOCK_MLK_DUAL_MIC, .name = "warlock mlk dual mic" },
- 	{ .id = CS8409_CYBORG, .name = "cyborg" },
- 	{ .id = CS8409_DOLPHIN, .name = "dolphin" },
-@@ -652,6 +653,12 @@ const struct hda_fixup cs8409_fixups[] = {
- 		.chained = true,
- 		.chain_id = CS8409_FIXUPS,
- 	},
-+	[CS8409_WARLOCK_MLK_DELAYED_JD] = {
-+		.type = HDA_FIXUP_PINS,
-+		.v.pins = cs8409_cs42l42_pincfgs,
-+		.chained = true,
-+		.chain_id = CS8409_FIXUPS,
-+	},
- 	[CS8409_WARLOCK_MLK_DUAL_MIC] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = cs8409_cs42l42_pincfgs,
-diff --git a/sound/hda/codecs/cirrus/cs8409.c b/sound/hda/codecs/cirrus/cs8409.c
-index c43ff3ef75b6e..12ee71d7a35c0 100644
---- a/sound/hda/codecs/cirrus/cs8409.c
-+++ b/sound/hda/codecs/cirrus/cs8409.c
-@@ -56,6 +56,9 @@ static int cs8409_parse_auto_config(struct hda_codec *codec)
- }
+diff --git a/fs/isofs/inode.c b/fs/isofs/inode.c
+index 184350d2e6ad5..e884618c0c535 100644
+--- a/fs/isofs/inode.c
++++ b/fs/isofs/inode.c
+@@ -1175,6 +1175,7 @@ static int isofs_read_level3_size(struct inode *inode)
+ 	struct buffer_head *bh = NULL;
+ 	unsigned long block, offset, block_saved, offset_saved;
+ 	int i = 0;
++	int empty_blocks = 0;
+ 	int more_entries = 0;
+ 	struct iso_inode_info *ei = ISOFS_I(inode);
  
- static void cs8409_disable_i2c_clock_worker(struct work_struct *work);
-+static void cs8409_jack_detect_worker(struct work_struct *work);
-+static void cs42l42_run_jack_detect(struct sub_codec *cs42l42);
-+static int cs8409_i2c_read(struct sub_codec *scodec, unsigned int addr);
+@@ -1202,9 +1203,14 @@ static int isofs_read_level3_size(struct inode *inode)
  
- static struct cs8409_spec *cs8409_alloc_spec(struct hda_codec *codec)
- {
-@@ -69,6 +72,7 @@ static struct cs8409_spec *cs8409_alloc_spec(struct hda_codec *codec)
- 	codec->power_save_node = 1;
- 	mutex_init(&spec->i2c_mux);
- 	INIT_DELAYED_WORK(&spec->i2c_clk_work, cs8409_disable_i2c_clock_worker);
-+	INIT_DELAYED_WORK(&spec->jack_detect_work, cs8409_jack_detect_worker);
- 	snd_hda_gen_spec_init(&spec->gen);
- 
- 	return spec;
-@@ -115,6 +119,28 @@ static void cs8409_disable_i2c_clock_worker(struct work_struct *work)
- 	cs8409_disable_i2c_clock(spec->codec);
- }
- 
-+/*
-+ * cs8409_jack_detect_worker - Perform initial jack detection once hardware is settled
-+ *
-+ * Defer initial jack detection. On ChromeOS and possibly other platforms this
-+ * delay is required for jack detection to work as expected.
-+ */
-+static void cs8409_jack_detect_worker(struct work_struct *work)
-+{
-+	struct cs8409_spec *spec = container_of(work, struct cs8409_spec, jack_detect_work.work);
-+	struct sub_codec *cs42l42 = spec->scodecs[CS8409_CODEC0];
-+
-+	if (spec->init_done && spec->build_ctrl_done && !cs42l42->hp_jack_in) {
-+		int reg_ts_status = cs8409_i2c_read(cs42l42, CS42L42_TSRS_PLUG_STATUS);
-+
-+		/* error case */
-+		if (reg_ts_status < 0)
-+			return;
-+
-+		cs42l42_run_jack_detect(cs42l42);
-+	}
-+}
-+
- /*
-  * cs8409_enable_i2c_clock - Enable I2C clocks
-  * @codec: the codec instance
-@@ -951,6 +977,8 @@ static void cs8409_remove(struct hda_codec *codec)
- {
- 	struct cs8409_spec *spec = codec->spec;
- 
-+	/* Disable jack detect work */
-+	disable_delayed_work_sync(&spec->jack_detect_work);
- 	/* Cancel i2c clock disable timer, and disable clock if left enabled */
- 	cancel_delayed_work_sync(&spec->i2c_clk_work);
- 	cs8409_disable_i2c_clock(codec);
-@@ -1020,6 +1048,9 @@ static int cs8409_cs42l42_suspend(struct hda_codec *codec)
- 
- 	cs8409_enable_ur(codec, 0);
- 
-+	/* Cancel jack detect work first as it accesses CS42L42 over I2C */
-+	cancel_delayed_work_sync(&spec->jack_detect_work);
-+
- 	for (i = 0; i < spec->num_scodecs; i++)
- 		cs42l42_suspend(spec->scodecs[i]);
- 
-@@ -1153,6 +1184,9 @@ void cs8409_cs42l42_fixups(struct hda_codec *codec, const struct hda_fixup *fix,
- 			spec->scodecs[CS8409_CODEC0]->full_scale_vol = CS42L42_FULL_SCALE_VOL_0DB;
- 			spec->speaker_pdn_gpio = CS8409_CYBORG_SPEAKER_PDN;
- 			break;
-+		case CS8409_WARLOCK_MLK_DELAYED_JD:
-+			spec->delay_jack_detect = 1;
-+			fallthrough;
- 		case CS8409_WARLOCK_MLK:
- 		case CS8409_WARLOCK_MLK_DUAL_MIC:
- 			spec->scodecs[CS8409_CODEC0]->full_scale_vol = CS42L42_FULL_SCALE_VOL_0DB;
-@@ -1197,8 +1231,13 @@ void cs8409_cs42l42_fixups(struct hda_codec *codec, const struct hda_fixup *fix,
- 		cs8409_cs42l42_hw_init(codec);
- 		spec->init_done = 1;
- 		if (spec->init_done && spec->build_ctrl_done
--			&& !spec->scodecs[CS8409_CODEC0]->hp_jack_in)
--			cs42l42_run_jack_detect(spec->scodecs[CS8409_CODEC0]);
-+			&& !spec->scodecs[CS8409_CODEC0]->hp_jack_in) {
-+			if (spec->delay_jack_detect)
-+				schedule_delayed_work(&spec->jack_detect_work,
-+						msecs_to_jiffies(CS8409_JACK_DETECT_DELAY_MS));
-+			else
-+				cs42l42_run_jack_detect(spec->scodecs[CS8409_CODEC0]);
-+		}
- 		break;
- 	case HDA_FIXUP_ACT_BUILD:
- 		spec->build_ctrl_done = 1;
-@@ -1208,8 +1247,13 @@ void cs8409_cs42l42_fixups(struct hda_codec *codec, const struct hda_fixup *fix,
- 		 * Run immediately after init.
+ 		/*
+ 		 * If we are at the end of a block (or at its zero-padded
+-		 * tail), move on to the next block.
++		 * tail), move on to the next block.  A zero length byte at
++		 * the start of a block means the whole block is empty;
++		 * count that towards the same limit as sections below, or a
++		 * chain of empty blocks could be walked without bound.
  		 */
- 		if (spec->init_done && spec->build_ctrl_done
--			&& !spec->scodecs[CS8409_CODEC0]->hp_jack_in)
--			cs42l42_run_jack_detect(spec->scodecs[CS8409_CODEC0]);
-+			&& !spec->scodecs[CS8409_CODEC0]->hp_jack_in) {
-+			if (spec->delay_jack_detect)
-+				schedule_delayed_work(&spec->jack_detect_work,
-+						msecs_to_jiffies(CS8409_JACK_DETECT_DELAY_MS));
-+			else
-+				cs42l42_run_jack_detect(spec->scodecs[CS8409_CODEC0]);
-+		}
- 		break;
- 	default:
- 		break;
-diff --git a/sound/hda/codecs/cirrus/cs8409.h b/sound/hda/codecs/cirrus/cs8409.h
-index be1714a84fff4..dacc1083b9d46 100644
---- a/sound/hda/codecs/cirrus/cs8409.h
-+++ b/sound/hda/codecs/cirrus/cs8409.h
-@@ -247,6 +247,7 @@ enum cs8409_coefficient_index_registers {
- #define CS8409_CS42L42_AMIC_PIN_NID		CS8409_PIN_ASP1_RECEIVER_A
- #define CS8409_CS42L42_DMIC_PIN_NID		CS8409_PIN_DMIC1_IN
- #define CS8409_CS42L42_DMIC_ADC_PIN_NID		CS8409_PIN_DMIC1
-+#define CS8409_JACK_DETECT_DELAY_MS		100
+ 		if (offset >= bufsize || de->length[0] == 0) {
++			if (offset == 0 && ++empty_blocks + i > 100)
++				goto out_toomany;
+ 			brelse(bh);
+ 			bh = NULL;
+ 			++block;
+@@ -1233,7 +1239,7 @@ static int isofs_read_level3_size(struct inode *inode)
+ 		more_entries = de->flags[-high_sierra] & 0x80;
  
- /* Dolphin */
+ 		i++;
+-		if (i > 100)
++		if (i + empty_blocks > 100)
+ 			goto out_toomany;
+ 	} while (more_entries);
+ out:
+@@ -1245,7 +1251,7 @@ static int isofs_read_level3_size(struct inode *inode)
+ 	return -EIO;
  
-@@ -266,6 +267,7 @@ enum {
- 	CS8409_BULLSEYE,
- 	CS8409_WARLOCK,
- 	CS8409_WARLOCK_MLK,
-+	CS8409_WARLOCK_MLK_DELAYED_JD,
- 	CS8409_WARLOCK_MLK_DUAL_MIC,
- 	CS8409_CYBORG,
- 	CS8409_FIXUPS,
-@@ -339,12 +341,14 @@ struct cs8409_spec {
- 	unsigned int i2c_clck_enabled;
- 	unsigned int dev_addr;
- 	struct delayed_work i2c_clk_work;
-+	struct delayed_work jack_detect_work;
- 
- 	unsigned int playback_started:1;
- 	unsigned int capture_started:1;
- 	unsigned int init_done:1;
- 	unsigned int build_ctrl_done:1;
- 	unsigned int speaker_muted:1;
-+	unsigned int delay_jack_detect:1;
- 
- 	/* verb exec op override */
- 	int (*exec_verb)(struct hdac_device *dev, unsigned int cmd, unsigned int flags,
+ out_toomany:
+-	printk(KERN_INFO "%s: More than 100 file sections ?!?, aborting...\n"
++	printk(KERN_INFO "%s: More than 100 file sections/empty blocks ?!?, aborting...\n"
+ 		"isofs_read_level3_size: inode=%llu\n",
+ 		__func__, inode->i_ino);
+ 	goto out;
 -- 
 2.53.0
 
