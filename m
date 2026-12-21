@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875035;
-	b=W40FEqzaZzDy0RCuuvIRkZBWXoJ6tT7T61kbGzIUyxs4wwFeCYQI9mCzxE0eApM5/OwG
-	 62xpItmPF6eWQFnuVhnARpKagueIdgDR+JWmG+3z8RRMOUsqoGWAgMoNXNAN13ec+BuWW
-	 f2NloR3A2zyNwvO4ATu3zArKDzC/BaTePgKhNdPKiZgIQghwOiyslEs4Pi2mY22Ls2MaV
-	 k1ykFCIf7fj3UxMI49hdoMKBPDc7E8SevvvOwqY9miv/tsMtV9+vwshKq+W3dBZjcaoA7
-	 FPA2p+DnVxUv8IhgsY5W4PJ/tB8il2b0JLsvcFDXjgc9y2DnrokDIh0tF7boRcWvjZQ==
+	t=1797875037;
+	b=3djTCsyMECnedkrKD5cTMdmrp+ohhUese/iQ+HCWZTCDYbzZ2oY7q322xOpmwEaFCn45
+	 EOUSglP4Z5V7o7wv59pabQqSZFIhWz4DyS0peD3zeXkWGFjOL3ti9zGCtwzszwdFqW+Fb
+	 Fucfv2PYzXjEFJ/QMWZoBqj+3FctK1NBhHX/WFWL5zWugyyBFN44qTmb7TMcOzmxMa8yJ
+	 3xmIhEAaUxcK/BODijE8AAOyagaobSO21vrJzmAUYUVa2+2VOLEH5iHankezw3EBcX/GW
+	 S7SwFwqpO6i8XYppQWButdJC8+pyaNlUQ4oY54wlFxRbzC7tQXNTuwqi8dLyLWjO4KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875037;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HsiAZY/avk2V+Y6V1pV/JwBjIlQ6acWygwbbsZsX66Q=;
-	b=EhoOqacCaLRBeCqXgw8G4lO6P2q53dHaXhk5tl0YhGrU77wQUfm90Kw18uQVSlmprcmH
-	 ZvTGpVgUBWAW8DYPZRo0WUYfF8Vz3T0qh1LxkO8m/vmxhh64epozKeYJPy0Zhr5NYJlfY
-	 Ci+2ysGoUcTeAgO7DWPMjH3ELL2xRc1sCd5LDz4Ph4Q5iiJBmFPeStjzwQme621Y7aF8J
-	 9YTGlZ3+jcnoBguICoUVjpCMfkX463fF0kbFkTDA7lVqlvFTNcsVXWQTxV6nvpqBsZcIK
-	 zSFpHc1VPnkzkoOHf4tYkajB5HSJXg6Li1/Ry46Qiv0IlzGklUL9hLqNaVyPqsMLdZA==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=NUaf2fJSdrKBexyDSHqk4tUxStxD9MR8vlAEGLK2b2A=;
+	b=eDo6qOrMKVdQmEHtGcsCE8MpsxmIOoABPZdOSn2nR6CYoihtrnvU6JsWA8H6OVEDFN3L
+	 c8J3PYTcc1HB4mbpA6pTMftSeFbrdr7ieaMerCC+ydpoRuV25rJVsq2XODSPAO5X4QFD4
+	 Rle8tCe1sg/8HNexj5wqJOo3vee62HQlWXU2EXd3Xh/NkZr07e9SCQ1IpyLFSsnUFavNw
+	 xU1pWqYliXvGjmtM3h2kRkuS2M7IHU+8o0uPOvhLH4WGLkFVpmdmu3FaEUMVxvA8gh1BO
+	 jhAv6lFHzU7q+paUtMij7Catacui16xyqwvmqzPTdl1wP7WRB3USnL/OWBScUAxitlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAheq8pR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hnn6zFkS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EFB60A263B;
-	Mon, 21 Dec 2026 17:43:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC0D60C8562;
+	Mon, 21 Dec 2026 17:43:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAheq8pR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36DDF1F00ACA;
-	Mon, 21 Dec 2026 17:43:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hnn6zFkS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0565A1F00AC4;
+	Mon, 21 Dec 2026 17:43:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875035;
-	bh=HsiAZY/avk2V+Y6V1pV/JwBjIlQ6acWygwbbsZsX66Q=;
+	s=k20260515; t=1797875037;
+	bh=NUaf2fJSdrKBexyDSHqk4tUxStxD9MR8vlAEGLK2b2A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hAheq8pRfiAp8zjdFX4SAnD0iafaRsoe7GuAybCqt199tlXpiA3yb22PQVLYxYA1S
-	 it0rPD4iKjLkLed65wI8m68hKJ89Vcpf8DuyfZ0U1sHMoetiI++WPL6Z41Yq3irGEF
-	 ALNMZAbnxKGFVbGRg4gb5RUVE5YWLjIl43PyAObHUda5fiSAsLBsI1Y/kg6WZIszEE
-	 6Iu1jhmhrUGrd3yEbmXIK/N40vlVmOdaI8WCYOiPJ1RPWwRsdCQkZIFRkHK1wTroYX
-	 o8czgIz3hf9KX9vTpZV469ZM+W7JGjOXA+S8dwgJSvmqTyfpVJuoWDT7MzCc03Y9CZ
-	 2A4CDYZkzvNpA==
+	b=Hnn6zFkSX18g565uoAEVOn7XxxcNdP8VOPraPmFMinBuny8JZFi4TFk0h0RMW75IQ
+	 vH33br+qlH+EnFeUGbSg0pJR94EOvtvfFQ0EoC/yGGIPp0SjjbQMEi2j8xxKJTHeSQ
+	 Oxi53KVAExdgyUeQXTZFFTYwd/w7zW7BSJv08qbQiAcg3RqpnRsDbvtnNFUfrWdRCZ
+	 CR5Rlia6MsEMk4HN9+4DSYpbGRZU6tNG09YiSWQXui3IodlH67FjkouUKUx8NOjwWA
+	 tgYRpzUMfdhmhaUqZoHR+scMXGuArU1iOgSieLDfRUJUZw+i12X+e+0xPaGkoVJP+O
+	 kk+KNcRtMlfuw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dumitru Ceclan <dumitru.ceclan@analog.com>,
-	Quentin Freimanis <quentin@q-lab.dev>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	wsa@kernel.org,
-	linux-i2c@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] i2c: atr: serialize attach/detach against bus transfers
-Date: Mon, 21 Dec 2026 12:05:19 -0500
-Message-ID: <20261221171316.1184659-1004-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add support for HP OmniBook 7 14-hg0xxx
+Date: Mon, 21 Dec 2026 12:05:20 -0500
+Message-ID: <20261221171316.1184659-1005-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,357 +68,248 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dumitru Ceclan <dumitru.ceclan@analog.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit 424e37817b94264bc83d393ae45e8752002c4031 ]
+[ Upstream commit 85ef6509bfc1eb41743ea333bf6854b2eed2f9be ]
 
-The attach_addr() and detach_addr() callbacks may need to reconfigure
-the remote side of the bus. Maxim GMSL deserializers, for example,
-disable all links but one to reach a serializer at its default address,
-since all serializers power up at the same address.
+The HP OmniBook 7 14-hg0xxx (SSID 103C8F07) uses two CS35L41
+amplifiers connected via I2C. The left speaker works, but the right
+speaker is silent because the cs35l41-hda driver fails to probe with
+-EINVAL:
 
-Transfers on other channels of the same ATR can run concurrently with
-these callbacks and fail with -EIO while the links are disabled.
+  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: Failed property cirrus,dev-index: -22
+  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: error -EINVAL: Platform not supported
+  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: probe with driver cs35l41-hda failed with error -22
 
-Take the ATR bus lock around both callbacks, before alias_pairs_lock.
-i2c_atr_replace_mapping_by_addr() already calls them under this lock,
-so ATR drivers see no new constraint.
+Add the missing SSID entry to the CS35L41 configuration and property
+tables, using the generic DSD configuration and the same parameters as
+other HP laptops (e.g. 103C8CDE). This allows both amplifiers to probe
+and restores the right speaker.
 
-Suggested-by: Quentin Freimanis <quentin@q-lab.dev>
-Signed-off-by: Dumitru Ceclan <dumitru.ceclan@analog.com>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Tested on HP OmniBook 7 14-hg0xxx (SSID 103C8F07).
+
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222124
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261016130219.690074-1-zhangheng@kylinos.cn
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `424e37817b94` to the checked-out Linux v7.3.6 tree.** The
-Maxim driver used in the original report is absent here, but the locking
-bug has a concrete consequence for an existing driver. On a TI FPC202, a
-native SMBus transfer can select an alias, then a concurrent client
-attachment can reprogram that alias before the parent adapter uses it.
-The patch keeps the mapping valid for the duration of the transfer. It
-applies cleanly, and the patched object compiled against the local tree.
-[ATR transfer path](/home/sasha/linux-cve/drivers/i2c/i2c-atr.c:469) ·
-[FPC202 translation table](/home/sasha/linux-
-cve/drivers/misc/ti_fpc202.c:314)
+## Verdict for 7.3.6: YES
 
-### Phase 1 — Commit message
+This adds a quirk-table entry so a specific laptop's second speaker
+amplifier can probe. That falls under the stable exception for hardware
+quirks and IDs. Two cautions for the backport: it does not apply cleanly
+here, and a later upstream commit corrects one value in the line it
+adds.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `i2c: atr`. Action `serialize`. The intent is
-to exclude bus transfers while client attachment or detachment changes
-remote addressing. |
-| 1.2 Tags | `Suggested-by: Quentin Freimanis <quentin@q-lab.dev>` ·
-`Signed-off-by: Dumitru Ceclan <dumitru.ceclan@analog.com>` · `Signed-
-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>`. These are all the
-commit trailers. |
-| 1.3 Body | The author describes Maxim deserializers temporarily
-disabling sibling links to reach one serializer at its power-up address.
-A transfer to a disabled link can return `-EIO`. The message identifies
-the missing ATR-wide lock and gives no affected kernel version or stack
-trace. |
-| 1.4 Hidden fix | This is an explicit synchronization fix. The subject
-names the missing exclusion, and the body identifies the failing
-operation. |
+### Phase 1: Commit message
+- **1.1 Subject.** Subsystem "ALSA: hda: cs35l41". Verb "Add support".
+  It enables a machine whose firmware lookup data (SSID) is missing from
+  the driver's tables. **Record:** quirk/ID addition for HP OmniBook 7
+  14-hg0xxx (SSID 103C8F07).
+- **1.2 Tags.**
+  - Closes: bugzilla.kernel.org #222124
+  - Signed-off-by: Zhang Heng (author) and Takashi Iwai (sound
+    maintainer)
+  - Link: patch.msgid.link/20261016130219.690074-1-zhangheng@kylinos.cn
+  - None of Fixes:, Reported-by:, Tested-by: tags, Reviewed-by: or Cc:
+    stable. The body does say "Tested on HP OmniBook 7 14-hg0xxx".
+  - **Record:** a user-filed bugzilla, author-tested on the real
+    hardware, applied by the maintainer.
+- **1.3 Body.** The right speaker is silent because cs35l41-hda fails to
+  probe. The log shows "Failed property cirrus,dev-index: -22", then
+  "Platform not supported", then "probe ... failed with error -22". The
+  fix adds the SSID to the config table and the property table using
+  `generic_dsd_config`, with the same parameters as 103C8CDE.
+  **Record:** the laptop's ACPI `_DSD` lacks usable CS35L41 properties,
+  so without an override entry one amplifier never probes and half the
+  speakers produce no sound.
+- **1.4 Hidden fix?** Not hidden. This is an explicit hardware-
+  enablement quirk for broken firmware. **Record:** hardware quirk /
+  workaround category.
 
-### Phase 2 — Diff
+### Phase 2: Diff
+- **2.1 Scope.** One file, +2 lines: one row in `cs35l41_config_table[]`
+  and one in `cs35l41_prop_model_table[]`. No code change. **Record:**
+  single-file data-only change.
+- **2.2 Flow.**
+  - Before: for SSID 103C8F07, `cs35l41_add_dsd_properties()` finds no
+    row and returns -ENOENT. The driver then falls back to
+    `cs35l41_hda_parse_acpi()`, which fails at "cirrus,dev-index"
+    (cs35l41_hda.c:1814/1906/1938).
+  - After: the lookup finds the row, `generic_dsd_config()` fills
+    `hw_cfg` from the table, and probe succeeds.
+  - The new row is only used when the SSID matches.
+  - **Record:** affects only probe on this one SSID.
+- **2.3 Mechanism.** **Record:** category h (hardware workaround / quirk
+  table entry).
+- **2.4 Quality.** The parameters are identical to existing HP 2-amp
+  INTERNAL-boost entries. No other machine can be affected because
+  matching is an exact `strcasecmp` on the SSID. **Record:** obviously
+  correct, essentially zero regression risk.
+  - One caveat: Cirrus later corrected this row's boost peak from 3900
+    to 4000 mA (mainline 2aa774d278af7, see 3.3).
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/i2c/i2c-atr.c`, with 12 additions
-and zero deletions. Two existing functions change. Five added lines are
-mutex operations. |
-| 2.2 Before and after | `i2c_atr_attach_addr()` previously held only
-`chan->alias_pairs_lock`. It now takes `atr->lock` first and releases
-both at the common success/error exit. `i2c_atr_detach_addr()` now takes
-`atr->lock` before the driver callback and keeps it through mapping
-removal. Both the missing-mapping return and normal exit release it. |
-| 2.3 Mechanism | The per-channel mutex protects the alias list. The ATR
-mutex covers the child transfer through the parent I/O. Using the latter
-in the notifier closes the interval in which hardware addressing could
-change during a transfer. |
-| 2.4 Quality and risk | The order matches the existing transfer path,
-which takes the ATR lock before acquiring the channel lock and can
-already invoke both driver callbacks during alias replacement. All exits
-balance. The added cost is that a transfer on the same ATR can wait for
-a client attach or detach to finish. |
+### Phase 3: Git history
+- **3.1 Blame.** The `generic_dsd_config` / override infrastructure is
+  long established and present in this tree. The Realtek codec quirk for
+  this machine, `SND_PCI_QUIRK(0x103c, 0x8f07, "HP Agusta G7KX",
+  ALC287_FIXUP_CS35L41_I2C_2)` at
+  `sound/hda/codecs/realtek/alc269.c:7926`, came from 8dbbd39d0605b9
+  (2026-03-30) and is in 7.3.6. **Record:** 7.3.6 already routes this
+  laptop to cs35l41 but lacks the property override, so the bug is live
+  here.
+- **3.2 Fixes: tag.** Not applicable: there is none.
+- **3.3 Related history.** In mainline, before this commit, the file got
+  7cd9f9f4e1f5f, 12455e2b8c3ae and e72cc359a603d (which adds 103C8E60).
+  After it came fd86c06ad6147, e0f6c0c60adc7, and 2aa774d278af7
+  ("Correct Boost values for several laptops with overridden ACPI").
+  That last one changes 103C8F07's peak from 3900 to 4000 and also
+  touches 103C8CDD/8CDE/8E60. None of these are in 7.3.6. **Record:**
+  standalone; there is one follow-up correction worth noting.
+- **3.4 Author.** Zhang Heng (Kylin) is an occasional HDA quirk
+  contributor. The patch was applied by the subsystem maintainer.
+- **3.5 Dependencies.** Nothing is needed functionally. The diff context
+  includes the 103C8E60 line, which does not exist in 7.3.6. **Record:**
+  no functional prerequisites; context conflict only.
 
-### Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a`: one revision only (v1, 2026-10-16). Takashi Iwai
+  replied "Applied to for-next branch now." There were no objections,
+  NAKs or stable discussion.
+- **4.2** The patch went to linux-sound and was applied by the
+  maintainer.
+- **4.3** I did not fetch the bugzilla page; its contents are
+  UNVERIFIED. A lore search for 103C8F07 found linux-firmware 20260410
+  update mails that mention the SSID, so DSP firmware for this machine
+  appears to be distributed. Only the subject matched; I did not open
+  those mails.
+- **4.4** The boost-correction thread: Stefan Binding (Cirrus) posted it
+  and Takashi applied it, with no stable tag.
+- **4.5** No stable-list discussion found.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `a076a860acae` introduced the ATR in v6.6 with
-a shared transfer lock and unlocked client callbacks. The specific local
-path that can replace a mapping during attachment dates to
-`b09d8a9cce26` in v6.16. Both commits are ancestors of this checkout. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer. Inspection of the original
-implementation and the later mapping changes established the history
-independently. |
-| 3.3 Related changes | `c3f55241882b` added dynamic translation.
-`5988589eb381` split the mapping helpers. `b09d8a9cce26` explicitly
-allowed replacement when aliases run out during attachment.
-`ec8c1b92eaec` addressed lockdep classes for nested ATRs. None
-serializes the two notifier paths. |
-| 3.4 Author | The local `drivers/i2c` author search found no earlier
-commit by Dumitru Ceclan. He submitted the Maxim series that exposed the
-problem. The local `MAINTAINERS` entry names Tomi Valkeinen as ATR
-maintainer and Luca Ceresoli as reviewer. |
-| 3.5 Dependencies | The mutex, adapter lock operations, notifier, and
-mapping helpers all exist in v7.3.6. This patch has no code dependency
-on the Maxim series. |
+### Phase 5: Code semantics
+- **5.1** No functions change; two static tables are extended.
+- **5.2** Lookup happens in `cs35l41_add_dsd_properties()`, called from
+  the cs35l41 HDA probe path (cs35l41_hda.c:1938). It runs once per
+  amplifier at device probe.
+- **5.3** `generic_dsd_config()` matches the SSID, checks the ACPI
+  companion, adds GPIO mappings if `_DSD` is absent, and fills `hw_cfg`.
+- **5.4** Reached at boot or module load on this laptop. No userspace
+  trigger is needed: it is always hit on this machine.
+- **5.5** Dozens of identical HP and ASUS rows exist. This is the
+  standard pattern, and such rows have routinely gone to stable.
 
-### Phase 4 — Mailing-list evidence
+### Phase 6: This tree (v7.3.6)
+- **6.1** The file and infrastructure exist. 103C8F07 is absent from
+  both tables, and the Realtek-side quirk is present, so the bug is
+  present here.
+- **6.2** `git apply --check` fails on context. `patch -F3` succeeds but
+  drops the rows at arbitrary positions (after 104312AF and after
+  10431EE2). That works, because lookup is a linear search over the
+  whole table, but it is sloppy. **Record:** trivial manual backport:
+  insert both rows directly after 103C8CDE.
+- **6.3** No earlier fix for this SSID exists in the tree.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v18
-13/23**. The v18 cover letter identifies ATR serialization as new since
-v17. The media archive returned only v18 for this patch subject. `b4 dig
--a` timed out twice, so a complete revision census is unverified. No
-objection to patch 13 appeared in the retrieved thread. [Original patch]
-(https://lore.kernel.org/all/20260930-gmsl2-3_serdes-v18-13-
-43117818f499@analog.com/) · [Series
-changelog](https://lists.openwall.net/linux-kernel/2026/09/29/2923) |
-| 4.2 Recipients and review | `b4 dig -w` confirmed that Tomi Valkeinen,
-Sakari Ailus, Quentin Freimanis, `linux-media`, and `linux-kernel` were
-included. `linux-i2c` was absent from the returned recipients. The
-commit carries no formal review or test trailer. [Submission
-headers](https://lists.openwall.net/linux-kernel/2026/09/29/2927) |
-| 4.3 Bug report | Freimanis observed `-EIO` during probe on a MAX96724
-with four MAX96717 serializers and four different camera sensors. One
-camera requested a reset GPIO through a serializer whose link had
-temporarily been disabled. He reported that taking `atr->lock` in both
-wrappers fixed it on his setup. He used an older kernel with the series
-and his own camera drivers. This is one hardware report. [First-hand rep
-ort](https://lore.kernel.org/all/76b9381d-dcd6-40d3-84f2-661413f56521@q-
-lab.dev/) |
-| 4.4 Series context | Later patches add the Maxim framework and
-drivers. The cover letter reports hardware testing of the series. Sakari
-raised a series-level Smatch concern involving `field_prep()` in media
-CI. The ATR patch contains no such call. [Cover
-letter](https://lists.openwall.net/linux-kernel/2026/09/29/2923) ·
-[Maintainer reply](https://lore.kernel.org/all/arzcgO9KcD_2Qc2U@kekkonen
-.localdomain/) |
-| 4.5 Stable discussion | Direct lore stable searches returned HTTP 403.
-The stable archive mirror returned no results for the exact subject or
-the underlying lock/GMSL terms. I found no stable-specific nomination or
-objection in those searches. |
+### Phase 7: Subsystem
+- **7.1** HDA side-codec driver for CS35L41 amplifiers on specific
+  laptops. **Record:** PERIPHERAL, limited to one hardware model.
+- **7.2** The tables are very actively extended, with frequent SSID
+  additions.
 
-### Phase 5 — Code semantics
+### Phase 8: Impact and risk
+- **8.1** Affects owners of the HP OmniBook 7 14-hg0xxx only.
+- **8.2** Triggers on every boot on that machine.
+- **8.3** Failure mode: one internal speaker is permanently silent.
+  **Record:** MEDIUM; a functional hardware defect, not a crash.
+- **8.4** Benefit: restores audio on a shipping laptop. Risk: about
+  zero, since it is a data-only row matched by an exact SSID.
+  **Record:** favourable.
+  - The boost peak this patch sets (3900 mA) is lower than the 4000 mA
+    Cirrus later declared correct. I have not verified what practical
+    effect a 100 mA lower peak limit has.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `i2c_atr_attach_addr()` and `i2c_atr_detach_addr()`. |
-| 5.2 Callers | Each has one direct caller,
-`i2c_atr_bus_notifier_call()`. It handles `BUS_NOTIFY_ADD_DEVICE` and
-`BUS_NOTIFY_REMOVED_DEVICE` for clients on this ATR’s child adapters.
-These are blocking device-model notifications.
-[Notifier](/home/sasha/linux-cve/drivers/i2c/i2c-atr.c:591) |
-| 5.3 Callees | Attach creates a mapping or, on a dynamic ATR, can
-replace one. Replacement calls the driver’s detach and attach
-operations. Detach calls the driver, looks up the mapping, releases the
-alias, and destroys the entry. [Mapping replacement](/home/sasha/linux-
-cve/drivers/i2c/i2c-atr.c:287) |
-| 5.4 Reachability | Client registration reaches the add notifier
-through `i2c_new_client_device()` and `device_register()`.
-Independently, kernel clients and permitted `i2c-dev` callers can issue
-SMBus transfers. The core holds the child adapter lock through the
-transfer. The ATR’s native SMBus callback copies the alias, releases the
-channel mutex, and only then submits the parent transaction.
-[Registration](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:961) ·
-[SMBus core](/home/sasha/linux-cve/drivers/i2c/i2c-core-smbus.c:537) ·
-[ATR callback](/home/sasha/linux-cve/drivers/i2c/i2c-atr.c:469) |
-| 5.5 Similar paths | The ordinary I²C message path marks selected
-mappings `fixed` during the transaction. The native SMBus callback does
-not. The two local driver implementations are TI DS90UB960 and FPC202.
-Both program hardware alias entries. FPC202 configures two aliases per
-port and enables dynamic mapping. [I²C mapping](/home/sasha/linux-
-cve/drivers/i2c/i2c-atr.c:380) · [FPC202 port setup](/home/sasha/linux-
-cve/drivers/misc/ti_fpc202.c:561) · [DS90UB960
-callbacks](/home/sasha/linux-cve/drivers/media/i2c/ds90ub960.c:1292) |
+### Phase 9: Synthesis
+- **For:**
+  - Standard hardware-quirk exception.
+  - Tested on the real hardware and applied by the maintainer.
+  - 2 data lines, and the bug is live in 7.3.6.
+- **Against:**
+  - Needs a trivial context adjustment.
+  - The boost value was later revised by 2aa774d278af7. If 2aa774d278af7
+    is also considered, its 103C8F07 hunk would need adapting for 7.3.y
+    (it also changes 103C8E60, which is absent here).
+- **Stable rules:**
 
-### Phase 6 — Applicability to this checkout
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct and tested | PASS (tested on the hardware) |
+| 2 | Real bug | PASS (bugzilla #222124, right speaker dead) |
+| 3 | Important | PASS (falls under the quirk exception: hardware non-
+functional) |
+| 4 | Small | PASS (+2 lines) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS with a trivial context fix |
 
-| Step | Record: |
-|---|---|
-| 6.1 Buggy code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both notifier paths lack the outer lock. The Maxim ATR
-framework from the report is absent. The FPC202 driver and attach-time
-replacement path are present. |
-| 6.2 Application | `git apply --check --verbose` passed. The only
-difference between the candidate parent’s ATR file and local `HEAD` is
-an unrelated adapter-pointer cleanup on registration failure. I applied
-the patch to a temporary copy of the local file and compiled `i2c-atr.o`
-successfully. The checkout’s `.config` disables ATR, so this was an
-explicit object build. |
-| 6.3 Equivalent fixes | File history and direct inspection found no
-equivalent serialization. The local adapter-pointer fix, `ad34235808b6`,
-affects a different function and failure path. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** for users of I²C address translators.
-The change is confined to the ATR helper. |
-| 7.2 Activity | The last 20 local `drivers/i2c` commits include
-controller and core fixes through November 2026. The ATR file history
-separately establishes that the relevant locking and replacement
-behavior predates this release. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Hardware- and configuration-specific. The
-strongest local example is an FPC202 port on a parent adapter supporting
-native SMBus transfers. |
-| 8.2 Trigger | A transfer has selected an alias while registration of
-another client on the same port needs to reuse it. With both FPC202
-aliases occupied, the attach path may choose the unpinned mapping and
-reprogram its destination. No source-level lock in v7.3.6 prevents that
-ordering. Frequency is unknown. Userspace can submit transfers with
-device access. The explicit sysfs client-creation control is owner-
-write-only. |
-| 8.3 Severity | **HIGH potential impact** for a misdirected hardware
-write. The local code establishes that the parent operation can use a
-remapped alias. There is no verified FPC202 field incident or persistent
-corruption. The observed Maxim symptom was an I/O failure during probe.
-|
-| 8.4 Trade-off | The benefit is preserving the destination of in-flight
-I/O. Regression risk is low: two lifecycle paths acquire an existing
-mutex in the established order. The concrete cost is added waiting
-during reconfiguration. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The case for backporting is the local alias-replacement
-path, the reporter’s successful test of the locking approach, balanced
-exits, a clean application, and a successful object build. The limits
-are the added contention, the absence of the reported Maxim driver here,
-and the lack of a local TI hardware test. The local recommendation rests
-on the FPC202 and ATR code paths.
-
-**9.2 Record:**
-
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — lock ordering and exits
-checked, equivalent locking verified by the hardware reporter, local
-object compiled. |
-| Fixes a real user-facing bug | **PASS** — an in-flight transfer needs
-its hardware mapping to remain valid through parent I/O. |
-| Important issue | **PASS** — a transfer can fail or reach the wrong
-downstream device. |
-| Small and contained | **PASS** — 12 additions in two functions in one
-file. |
-| No new feature or API | **PASS** — the change uses the existing ATR
-mutex and callback interfaces. |
-| Applies to this tree | **PASS** — clean application to v7.3.6 without
-adjustment. |
-
-**9.3 Record:** No exception category is needed. This is a
-synchronization fix in an existing helper.
-
-**9.4 Record:** Backport the single commit to this checkout. No
-companion Maxim patch is required.
+- **Exception category:** hardware quirk / workaround.
 
 ### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject against path-limited history and read
-the full upstream commit with `git show`. Its body and trailers match
-the supplied candidate. |
-| 2 | Compared the supplied blob IDs, checked the commit stat, and
-examined each lock acquisition, return, and unlock. Confirmed `+12/−0`
-and both detach exits. |
-| 3 | Used scoped `git blame`, file and author logs, original commit
-inspection, and `git merge-base --is-ancestor` against release tags and
-`HEAD`. These establish the v6.6 locking origin, v6.16 attach-time
-replacement, and their presence here. |
-| 4 | Ran `b4 dig`, `-w`, `-m`, and `-a`. Read the v17 report, v18
-patch, cover letter, and replies. Checked media and stable archive
-mirrors after direct fetch failures. The exact submission and first-hand
-report were recovered. The exhaustive `-a` lookup remained incomplete. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection for
-both callers, notification dispatch, adapter lock operations, I²C and
-SMBus transfers, replacement eligibility, and every in-tree ATR driver
-callback table. |
-| 6 | Checked `git describe HEAD`, the Makefile, local blob differences,
-relevant history, local configuration, clean application, and the
-isolated Kbuild object build. |
-| 7 | Read the ATR and I²C `MAINTAINERS` entries and the last 20 scoped
-subsystem commits. |
-| 8 | Traced FPC202’s two-entry port configuration, hardware register
-writes, and dynamic ATR flags against the SMBus alias lifetime. Checked
-`i2c-dev` entry points and sysfs permissions. Local hardware behavior
-and incidence remain unmeasured. |
-| 9 | Applied the checked-out [stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10) to the verified
-local behavior, patch scope, test evidence, and regression risk. |
+- [Phase 6] `git describe HEAD` gives v7.3.6; Makefile is 7.3.6.
+- [Phase 6] `grep` found no 103C8F07 and no 103C8E60 in the local file;
+  103C8CDE is at lines 87 and 513.
+- [Phase 3] `git blame` on `alc269.c:7926`: the 0x8f07 CS35L41_I2C_2
+  quirk is from 8dbbd39d0605b9, an ancestor of HEAD.
+- [Phase 3] `git merge-base --is-ancestor`: none of 7cd9f9f4e1f5f,
+  12455e2b8c3ae, e72cc359a603d, fd86c06ad6147, e0f6c0c60adc7 or
+  2aa774d278af7 is in the tree.
+- [Phase 3] `git show 2aa774d278af7`: changes 103C8F07 from 3900 to 4000
+  mA. No stable tag. It is in next-20261119.
+- [Phase 3] Upstream commit 85ef6509bfc1e, first in next-20261019.
+- [Phase 2/5] Read `cs35l41_add_dsd_properties()` and
+  `generic_dsd_config()`: exact SSID `strcasecmp` match with a linear
+  scan, and the fallback to `cs35l41_hda_parse_acpi()` that gives the
+  "cirrus,dev-index" error.
+- [Phase 6] `git apply --check` fails at line 86. `patch -F3` dry run on
+  a copy succeeds, but the rows land in wrong positions.
+- [Phase 4] `b4 dig -a`: single v1. The thread mbox has only Takashi's
+  "Applied to for-next" reply.
+- [Phase 4] `b4 dig` on 2aa774d278af7: Cirrus author, applied by
+  Takashi, no stable discussion.
+- [Phase 4] `lei` search for 103C8F07: only these patches plus linux-
+  firmware 20260410 mails (subject match only, not opened).
+- UNVERIFIED: the bugzilla #222124 contents; the practical audio effect
+  of a 3900 vs 4000 mA boost peak.
 
 **YES**
 
- drivers/i2c/i2c-atr.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ sound/hda/codecs/side-codecs/cs35l41_hda_property.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/i2c/i2c-atr.c b/drivers/i2c/i2c-atr.c
-index ca29633dcd623..b98442ffff946 100644
---- a/drivers/i2c/i2c-atr.c
-+++ b/drivers/i2c/i2c-atr.c
-@@ -540,6 +540,12 @@ static int i2c_atr_attach_addr(struct i2c_adapter *adapter,
- 	struct i2c_atr_alias_pair *c2a;
- 	int ret = 0;
- 
-+	/*
-+	 * attach_addr() may reconfigure the remote side of the bus, keep
-+	 * transfers on other channels out until it is done.
-+	 */
-+	mutex_lock(&atr->lock);
-+
- 	mutex_lock(&chan->alias_pairs_lock);
- 
- 	c2a = i2c_atr_create_mapping_by_addr(chan, addr);
-@@ -557,6 +563,8 @@ static int i2c_atr_attach_addr(struct i2c_adapter *adapter,
- 
- out_unlock:
- 	mutex_unlock(&chan->alias_pairs_lock);
-+	mutex_unlock(&atr->lock);
-+
- 	return ret;
- }
- 
-@@ -567,6 +575,8 @@ static void i2c_atr_detach_addr(struct i2c_adapter *adapter,
- 	struct i2c_atr *atr = chan->atr;
- 	struct i2c_atr_alias_pair *c2a;
- 
-+	mutex_lock(&atr->lock);
-+
- 	atr->ops->detach_addr(atr, chan->chan_id, addr);
- 
- 	mutex_lock(&chan->alias_pairs_lock);
-@@ -574,6 +584,7 @@ static void i2c_atr_detach_addr(struct i2c_adapter *adapter,
- 	c2a = i2c_atr_find_mapping_by_addr(chan, addr);
- 	if (!c2a) {
- 		mutex_unlock(&chan->alias_pairs_lock);
-+		mutex_unlock(&atr->lock);
- 		return;
- 	}
- 
-@@ -586,6 +597,7 @@ static void i2c_atr_detach_addr(struct i2c_adapter *adapter,
- 	i2c_atr_destroy_c2a(&c2a);
- 
- 	mutex_unlock(&chan->alias_pairs_lock);
-+	mutex_unlock(&atr->lock);
- }
- 
- static int i2c_atr_bus_notifier_call(struct notifier_block *nb,
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+index 5c390ffbe74c9..c50c7e6895336 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+@@ -86,6 +86,7 @@ static const struct cs35l41_config cs35l41_config_table[] = {
+ 	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+ 	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
+ 	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
++	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
+ 	{ "104312AF", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
+ 	{ "10431433", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+ 	{ "10431463", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+@@ -543,6 +544,7 @@ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
+ 	{ "CSC3551", "103C8CDD", generic_dsd_config },
+ 	{ "CSC3551", "103C8CDE", generic_dsd_config },
+ 	{ "CSC3551", "103C8E60", generic_dsd_config },
++	{ "CSC3551", "103C8F07", generic_dsd_config },
+ 	{ "CSC3551", "104312AF", generic_dsd_config },
+ 	{ "CSC3551", "10431433", generic_dsd_config },
+ 	{ "CSC3551", "10431463", generic_dsd_config },
 -- 
 2.53.0
 
