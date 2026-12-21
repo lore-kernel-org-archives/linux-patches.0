@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873538;
-	b=fnsmmVtnFUEolpGi8HIFBNaCHqtigaORync/uwkBX1PHTjPJzLvuDGp0waLnsLV7hbC0
-	 PnFJLXi+z2WbiJQ0+2/tu+avo6UxkMCPT1gvAn7gqYl5zIJJvK3BxNoeMKlMVmoiJ2+ms
-	 wQy2xKPRgtrp0H7+hY7C4BNQ+oiJDOLBpBAfP/SiTacKmYxHJtrIEs7kQtx8ITpgdGEjG
-	 CE7yEnlGU0dy/iBRHxJV0Gnl1bLWXsmzBnPaVqhlbo52+QVbQwtd53Yb0CUsk52KuLM01
-	 yCZ6KeRRylfE7Dqx2yK/o/J20j6LL0lk5JofEYEkSlxBJRLmI7Wqb7VJUz4Lv79szYg==
+	t=1797873540;
+	b=eBZ6MzyFc2hitAtefx7ggZ20OmeatwCEdHZmt1wCn3voYSji5TtkrmHSXZUmvUboiCFh
+	 TIclUke/u069oe2Gm2v5jsGpG/XqE9dnDpIt3OleK8IZcz+EQAEawAfYk5D3D2++DATPP
+	 +4E1nD6WGuaBW/YexgnEUreyPwUS4VZtZ+AFyhYTjOOCg/whRM5mENRdmwenLnsUZqSf6
+	 B2XcTkNPsx3V12/YRXWc722z5wfOlMNjqoj4aufjkAPw6hKvakI1VPRQHd0ntQm1wnirP
+	 F2yNLWY1Pemby2O9QAMwMXES1LZHOjirx/97zHyPTydnnQYKRhHc/zcwzY7gsyjufxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873540;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hGwpq6+M8pSDJGNWu3L9ZSvAyDYgCUZ4n7YWpmEcdIM=;
-	b=l+iWzVYvA/Y1zftacZzhNeB5Qd8XBSUlPv53Itd8gWFpv7N83YUrs+t8B6R/AJlhvEPF
-	 DgeDcerudG9sU9dkedtEP+pkobJkHkS6ZJBi2uM5BxbmsuGJMrfxWs3+jKAGhF4c0QxFa
-	 +VdVqJ20wgJbwJRH2ztc+XzJxjbPbI94grzhaO8pulR9b0ymnJzZra/a+nSPd+WNpGyLo
-	 QdAVjFZ+b9jvdaGezPdp+5decIJi4HYMB91CRmp/og1zMiiNlOW6l1z3LllsBXeZNNZaI
-	 HDYzr7iRPva2B9nt2h+FuJ45PImecojwHvye79fKLJsfpfLl/Wla3zC4bIm6saRg9UQ==
+	bh=QT/nSwgUKIRM5su3HlCllDhbMnnp3n3hd7kqDquSXG0=;
+	b=0ICg0G/6blJGWgG/+iC01q2qntV3Ii7NQA+OlSBT5CTHjSFH7esqL3i0KNnajxG9XzO8
+	 fYSKMeEu487Y3VXuBkrJREXkpAHbKN8gDV8wMHymvWtH+WLbsy6SfwMWIbpMioWQ5JFZz
+	 mZiWDXADImuEXIXkuQ/6JW5nUMmpsEOROypj7SQcngf0ySnkE34I85ZI8s83UP04YOhTs
+	 iNpZACafjEmfhEMXA/rEvXKlhtlPcPJLvL7bOQfTdRsUH5JOmLVLIxOVdGL8fe3tYImpY
+	 So9dS+m98dIHZFd2adUjzNqnEA9qrPMDucdbgZdzijSDVm9tnciWcY0Hr4tNcx2Ef5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXEhyW+t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YylEgWYV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A9C608EA91;
-	Mon, 21 Dec 2026 17:18:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F2A607351A;
+	Mon, 21 Dec 2026 17:19:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXEhyW+t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 324691F000DC;
-	Mon, 21 Dec 2026 17:18:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YylEgWYV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8191F008B3;
+	Mon, 21 Dec 2026 17:18:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873537;
-	bh=hGwpq6+M8pSDJGNWu3L9ZSvAyDYgCUZ4n7YWpmEcdIM=;
+	s=k20260515; t=1797873540;
+	bh=QT/nSwgUKIRM5su3HlCllDhbMnnp3n3hd7kqDquSXG0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iXEhyW+tz7/Fz54sdZdOUTwwPOhLNA6DQpzkDyMLSZbqVoN9N+LagOp9SWypAaBBA
-	 1KzarMtwy/uuRrBf8EG0dd1yRZzn9IxSptacOfOmGoQEC/JmXpcVYMG21BjXfWsNqb
-	 oAGZLbgSzFgkad9mE9+cP5Gmij/69GegCXUXd+yraoptNe2MCFVdMXHLF/KK2ywbUp
-	 qw24xM4C/2NAShjtiwnJFkwfvXdyHNBWlSuL9wn4OpuqaZMBom+Zj/p3sMhZ9+1Hhb
-	 11MMuZChR8q+uKtJ72TjPFVpfUjHOCnXxkNpVqeQvoQO0vwTEVwzpaPXOIWtPdW3HE
-	 n20Nr4+2hoT4w==
+	b=YylEgWYVZUNZzVHXnauIVjH32ywB78Eroym7bmH+7ewJ/nDXunNY+c1+pkFRWhlxZ
+	 0OZgkfLePLB+dObx2hPMtCI+q5i0XmHz4+pYlG0piNv30SMbH+FAp5fBWEx2tAwmbL
+	 93uij9jNYay0btMQpwBNe3CPAJuG0iCTiyOhQlb4hccpMl3ekVwYbeNlvSuK3pTChH
+	 nmUUJEOqvpy1UpwYgUSKfj3D6cy0TpKYo23c1OeZurgmIf4iGkDhnJ0vRKNjJ5CK/N
+	 YqC9OqpYy69Q+JR8H/T9QUDyGdBX8x+h5EEakr+y/W75dLLJZ2G+e6VFGE973AmzuZ
+	 rKij1m4L6qjcg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+Cc: Konstantin Khorenko <khorenko@virtuozzo.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	roman.gushchin@linux.dev,
+	shakeelb@google.com,
+	lizefan.x@bytedance.com,
+	shuah@kernel.org,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] platform/x86: apple-gmux: Switch to use acpi_bus_get_primary_device()
-Date: Mon, 21 Dec 2026 11:51:39 -0500
-Message-ID: <20261221171316.1184659-184-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests: cgroup: skip test_memcg_sock under cgroup.memory=nosocket
+Date: Mon, 21 Dec 2026 11:51:40 -0500
+Message-ID: <20261221171316.1184659-185-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,290 +77,217 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+From: Konstantin Khorenko <khorenko@virtuozzo.com>
 
-[ Upstream commit 7a4c8ddba1dcf7c63b329d81de1d494188e5d2b0 ]
+[ Upstream commit 216a983640bce942e25c62e9d2f901dfba888cca ]
 
-Replace acpi_get_first_physical_node() that is slated for removal
-with acpi_bus_get_primary_device() that takes a reference to the
-device it is about to return.
+With cgroup.memory=nosocket the memory controller does not charge
+socket memory, so the "sock " entry of memory.stat stays 0 and
+memory.current moves only by the kernel objects accept() allocates.
+tcp_client() then passes on 0 == 0 without having checked any
+accounting, or fails if those objects took a fresh charge batch.
 
-This addresses a potential use-after-free that may occur if the
-device returned by acpi_get_first_physical_node() is removed right
-after dropping its ACPI companion's physical_node_lock in that
-function.
+Look for nosocket among the cgroup.memory= options on the kernel command
+line and skip the test there.
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Link: https://patch.msgid.link/2287208.Mh6RI2rZIc@rafael.j.wysocki
+Assisted-by: LLM
+Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7a4c8ddba1dc` to the checked-out v7.3.6 tree.** Its GMUX
-detection code takes a device reference after the ACPI lookup has
-released the lock protecting that device. The replacement helper already
-exists in v7.3.6 and takes the reference while holding the lock. The
-one-line patch applies cleanly, and a real caller compiled with GMUX
-enabled. [GMUX lookup](/home/sasha/linux-cve/include/linux/apple-
-gmux.h:112) · [ACPI helper](/home/sasha/linux-
-cve/drivers/acpi/bus.c:801)
+## Analysis: selftests: cgroup: skip test_memcg_sock under
+cgroup.memory=nosocket (upstream 216a983640bce)
 
-## Verification
+### Phase 1: Commit message
+- **1.1** Subsystem is `selftests: cgroup` (memcg). Verb is "skip". The
+  commit makes the memcg socket-accounting test skip itself when socket
+  accounting is turned off at boot.
+- **1.2** Tags: `Assisted-by: LLM`, SoB from the author (Konstantin
+  Khorenko, Virtuozzo), SoB from Tejun Heo (cgroup maintainer, who
+  applied it). There is no Reported-by, Tested-by, Link, Fixes or Cc:
+  stable.
+- **1.3** Booting with `cgroup.memory=nosocket` turns off socket
+  charging, so the `sock` entry in memory.stat stays 0. `tcp_client()`
+  then either passes on 0 == 0 without checking anything, or fails if
+  accept()'s kernel objects take a fresh charge batch. So the test is
+  either a false pass or a false failure.
+- **1.4** This is a hidden bug fix, but only in the test: it removes a
+  spurious failure in a configuration the test cannot handle. It does
+  not fix a kernel bug.
 
-### Phase 1 — Commit message
+### Phase 2: Diff
+- **2.1** One file, +21 lines: a new helper `memcg_sockets_disabled()`
+  and a 2-line early return in `test_memcg_sock()`.
+- **2.2** The helper reads `/proc/cmdline` and checks every
+  `cgroup.memory=` option for `nosocket` within that option's token. If
+  it finds one, the test returns `KSFT_SKIP` before allocating anything.
+- **2.3** Category: test logic correctness (false fail/pass caused by a
+  kernel config the test doesn't account for).
+- **2.4** The fix is obviously correct. The early return happens before
+  `memcg` is allocated, so nothing leaks. `read_text()` NUL-terminates
+  the buffer, and `strchrnul` is covered by `_GNU_SOURCE`, which the
+  file already defines. Kernel runtime risk is zero.
 
-- **1.1 Record:** The subject prefix is `platform/x86: apple-gmux`, the
-  action is “Switch,” and the stated intent is to use
-  `acpi_bus_get_primary_device()` for GMUX detection. A path-limited
-  history search identified upstream commit
-  `7a4c8ddba1dcf7c63b329d81de1d494188e5d2b0`. [Original
-  submission](https://lkml.iu.edu/2609.2/14874.html)
-- **1.2 Record:** `git show` found three trailers: `Signed-off-by:
-  Rafael J. Wysocki <rafael.j.wysocki@intel.com>`, `Reviewed-by: Hans de
-  Goede <johannes.goede@oss.qualcomm.com>`, and `Link:
-  https://patch.msgid.link/2287208.Mh6RI2rZIc@rafael.j.wysocki`. There
-  is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer.
-- **1.3 Record:** The author describes a potential use-after-free if the
-  physical device is removed after the old helper releases
-  `physical_node_lock`. The message gives no affected version, observed
-  crash, stack trace, or reproducer. [Original
-  submission](https://lkml.iu.edu/2609.2/14874.html)
-- **1.4 Record:** The API migration fixes a lifetime bug explicitly
-  described in the body. The important change is when the caller
-  acquires ownership of the returned device.
+### Phase 3: Git history
+- **3.1** `test_memcg_sock` was added by 5f8f019380b86f (Mike Rapoport,
+  v4.18), so the problem exists in every tree since then.
+- **3.2** No Fixes: tag.
+- **3.3** It is patch 1/2. Patch 2/2 (eb69e955de7bd) is a separate,
+  larger rework of the flush timing, and patch 1 does not depend on it.
+  The tree already has the sibling skip fix 2d028f3e4bbbf (EAFNOSUPPORT
+  skip), plus c774ec8f0a5d0 and 0c893d170ff8e.
+- **3.4** The author works at Virtuozzo and has other selftest fixes
+  upstream. The patch went through the cgroup maintainer.
+- **3.5** No prerequisites. `BUF_SIZE` (6e9f5c2eecd10) and `read_text()`
+  are both in v7.3.6.
 
-### Phase 2 — Diff and correctness
+### Phase 4: Mailing list
+- **4.1** `b4 dig` found one revision, v1 [PATCH 1/2], posted
+  2026-10-12. The cover letter is "fix the flaky and vacuous
+  test_memcg_sock". Tejun replied "Applied 1-2 to cgroup/for-7.4" the
+  same day.
+- **4.2** Recipients were Tejun, Michal Koutný, Shakeel Butt, Johannes
+  Weiner, Hocko, Roman Gushchin, Muchun Song, Shuah Khan, and the
+  cgroups, linux-mm and linux-kselftest lists.
+- **4.3** No bug report is linked.
+- **4.4** The series has two patches, and this one stands alone.
+- **4.5** A lei search turned up no stable-specific discussion. The
+  series went upstream in the v7.4 cgroup pull.
 
-- **2.1 Record:** `git show --numstat` and the full diff show one
-  insertion and one deletion, both in `apple_gmux_detect()` in
-  `include/linux/apple-gmux.h`.
-- **2.2 Record:** The sole hunk affects detection when the caller
-  supplies `pnp_dev == NULL`. Previously, GMUX obtained a physical-
-  device pointer and then called `get_device()`. The replacement helper
-  performs both operations under the ACPI mutex. A missing device still
-  returns `false`, and the common exit still calls `put_device(dev)`.
-  [Detection and cleanup](/home/sasha/linux-cve/include/linux/apple-
-  gmux.h:98) · [Both ACPI lookup implementations](/home/sasha/linux-
-  cve/drivers/acpi/bus.c:778)
-- **2.3 Record:** This is a reference-acquisition race.
-  `acpi_bind_one()` takes a reference when it adds the physical node.
-  `acpi_unbind_one()` removes the node under the same mutex, unlocks,
-  and drops that reference. The old GMUX caller therefore had no
-  reference of its own between lookup and acquisition. Holding a
-  reference to the ACPI companion does not close that gap. [ACPI
-  binding](/home/sasha/linux-cve/drivers/acpi/glue.c:294) · [ACPI
-  unbinding](/home/sasha/linux-cve/drivers/acpi/glue.c:324)
-- **2.4 Record:** Both lookup helpers select the same first physical
-  node. The new helper acquires exactly the reference the existing GMUX
-  exit releases. The patch changes neither the hardware probe nor its
-  return conditions. Regression risk is low. [Helper
-  implementations](/home/sasha/linux-cve/drivers/acpi/bus.c:801)
+### Phase 5: Semantics
+- **5.1–5.4** The only change is the new `memcg_sockets_disabled()`
+  helper and its call from `test_memcg_sock()`. No kernel code is
+  touched. On the kernel side, `mm/memcontrol.c:4281` and
+  `mm/memcontrol.c:4413` only enable socket accounting when
+  `!cgroup_memory_nosocket`, and `nosocket` is parsed at
+  `mm/memcontrol.c:5736`. That confirms the premise: with `nosocket`,
+  `sock` stays 0.
+- **5.5** This follows the existing EAFNOSUPPORT skip pattern in the
+  same test.
 
-### Phase 3 — Git history and prerequisites
+### Phase 6: Local tree (v7.3.6)
+- **6.1** The test code and the `nosocket` option are both present.
+- **6.2** `git apply --check` passes. The patched file also compiles
+  (`-fsyntax-only` with `-O2 -D_FORTIFY_SOURCE=3`).
+- **6.3** No equivalent fix is in the tree.
 
-- **3.1 Record:** `git blame -L 107,117` and `git show` identify
-  `d143908f80f3`, “platform/x86: apple-gmux: Add apple_gmux_detect()
-  helper,” as introducing this exact expression. Ancestry checks place
-  it after `v6.2-rc5`, in `v6.2-rc6`, and in local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. The introducing
-  diff independently verifies the origin.
-- **3.3 Record:** Path-limited header history shows subsequent GMUX type
-  refactoring, MMIO support, documentation, and an I/O annotation fix.
-  The local header still contains the original lookup. The candidate
-  belongs to a series converting callers of the old ACPI helper.
-- **3.4 Record:** Author-filtered history shows Rafael J. Wysocki made
-  related conversions in Yoga Book, serdev helpers, and x86 Android
-  tablets. Local `MAINTAINERS` lists him as ACPI maintainer and reviewer
-  Hans de Goede as an x86 platform maintainer. Hans also authored the
-  original GMUX helper. [ACPI maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:278) · [x86 platform maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:29629)
-- **3.5 Record:** `git merge-base --is-ancestor` confirms
-  `72530e1f72b05`, which introduced and exported
-  `acpi_bus_get_primary_device()`, is in `HEAD`. The series-wide header
-  change `e7280ab196ba4` is absent, but GMUX requires `CONFIG_ACPI`,
-  under which the declaration is already visible. The enabled-caller
-  build in Phase 6 confirms this patch stands alone here. [GMUX
-  Kconfig](/home/sasha/linux-cve/drivers/platform/x86/Kconfig:205) ·
-  [ACPI header inclusion](/home/sasha/linux-cve/include/linux/acpi.h:38)
+### Phase 7: Subsystem
+- **7.1** This is kselftest for cgroup/memcg. It is peripheral to kernel
+  runtime but matters to the CI systems that test stable kernels.
+- **7.2** The test file sees active fixing in 7.3/7.4.
 
-### Phase 4 — Mailing-list evidence
+### Phase 8: Impact and risk
+- **8.1–8.2** It affects anyone running the cgroup kselftests on a
+  kernel booted with `cgroup.memory=nosocket`.
+- **8.3** The failure is a false failure or vacuous pass in the test.
+  Severity is LOW, but it produces CI noise on stable kernels.
+- **8.4** Benefit is small: correct test results in that config. Risk is
+  effectively zero, since the change is test-only, 21 lines, and returns
+  early.
 
-- **4.1 Record:** `b4 dig -c 7a4c8ddba1dc` matched v1 patch **07/17** by
-  patch ID. `b4 dig -a` found v1 for this patch. The later v2 was a
-  partial resend and omitted GMUX. Direct lore requests returned HTTP
-  403 or 503, and `b4 dig -m` could not save the thread. I retrieved the
-  38-message v1 thread from an archive mirror and verified the GMUX
-  submission and reply there. [Original
-  patch](https://lkml.iu.edu/2609.2/14874.html) · [v2 cover
-  letter](https://lkml.iu.edu/2609.3/16399.html)
-- **4.2 Record:** `b4 dig -w` listed Hans de Goede, Ilpo Järvinen,
-  `platform-driver-x86`, `linux-acpi`, and LKML among the recipients.
-  Hans explicitly reviewed the GMUX patch. His reply raised no objection
-  or testing claim. [Reviewer’s
-  reply](https://lkml.iu.edu/2609.2/17909.html)
-- **4.3 Record:** The commit link leads to the patch submission. An ACPI
-  archive search for `apple-gmux` and `use-after-free` returned the
-  patch and its review. I found no independent incident report,
-  sanitizer result, or affected-user count.
-- **4.4 Record:** The v1 cover letter identifies patch 01 as preparation
-  for configurations without ACPI. That dependency matters to the wider
-  conversion. The GMUX configuration and local build establish why this
-  individual change can be taken independently. [Series cover
-  letter](https://lkml.iu.edu/2609.2/14901.html)
-- **4.5 Record:** The stable archive mirror returned no matches for the
-  combined GMUX and replacement-helper terms. I found no stable-specific
-  nomination, objection, or technical reason to withhold this patch in
-  the reviewed discussion. Direct stable archive access was unavailable,
-  so this search was not exhaustive.
+### Phase 9: Synthesis
+- **For:**
+  - It removes a real false failure / vacuous pass in a stable-tested
+    selftest.
+  - The patch is tiny and self-contained, applies cleanly and compiles.
+  - The cgroup maintainer applied it.
+  - There is direct precedent: the sibling skip fix for the same test
+    (2d028f3e4bbbf) was backported to 6.18.y (2fdb6c1e743d2) and 6.12.y
+    (a52f3a289fdee). Two other cgroup selftest fixes from the same
+    period were backported too.
+- **Against:** It is not a kernel bug fix. It only matters with an
+  uncommon boot option. Tejun queued it for for-7.4 rather than
+  for-7.3-fixes.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Fixes a real bug: PASS, in the test.
+  3. Important issue: FAIL in the strict sense; it falls under the
+     accepted selftest-fix category.
+  4. Small and contained: PASS (+21 lines).
+  5. No new features: PASS (test-only).
+  6. Applies to the local tree: PASS (clean apply, compile verified).
+- **Exception category:** test/selftest fix, which stable routinely
+  takes.
 
-### Phase 5 — Callers, callees, and reachability
+Verification:
+- [Phase 1] `git show 216a983640bce`: tags are Assisted-by plus the two
+  SoBs (author, Tejun Heo); no Reported-by, Link or Fixes.
+- [Phase 2] Diff: +21 lines in `test_memcontrol.c`, one new helper and
+  an early `KSFT_SKIP` before any allocation.
+- [Phase 2] `read_text()` in `lib/cgroup_util.c`: NUL-terminates and
+  returns the length or -errno.
+- [Phase 3] `git blame`: `test_memcg_sock` came from 5f8f019380b86f
+  (v4.18).
+- [Phase 3] `git merge-base --is-ancestor 6e9f5c2eecd10 HEAD`: the
+  BUF_SIZE rename is in v7.3.6.
+- [Phase 3] `git log origin/master`: patch 2/2 is eb69e955de7bd, a
+  separate commit.
+- [Phase 4] `b4 dig -a`: single v1. Thread mbox shows Tejun's "Applied
+  1-2 to cgroup/for-7.4".
+- [Phase 4] lei search: no stable-specific discussion; the v7.4 cgroup
+  pull contains it.
+- [Phase 5] `mm/memcontrol.c` lines 4281/4413/5736: `nosocket` turns off
+  socket accounting.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check`: clean.
+  Scratch compile with fortify: OK.
+- [Phase 6] `git log stable/linux-6.18.y` / `stable/linux-6.12.y`: the
+  sibling EAFNOSUPPORT skip and two other cgroup selftest fixes were
+  backported (precedent).
+- UNVERIFIED: I did not run the test on a `nosocket`-booted kernel to
+  watch the false failure happen.
 
-- **5.1 Record:** `apple_gmux_detect()` is the only modified function.
-  Semcode was unavailable, so I used source searches, `git grep`, and
-  direct inspection.
-- **5.2 Record:** Four direct callers exist. ACPI backlight selection,
-  AMDGPU switcheroo detection, and HDA’s `get_bound_vga()` pass `NULL`
-  and can take the changed branch. The GMUX driver’s own `gmux_probe()`
-  supplies its PnP device and bypasses the lookup. [ACPI
-  video](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1022) ·
-  [AMDGPU](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:3752) ·
-  [HDA](/home/sasha/linux-cve/sound/hda/controllers/intel.c:1480) ·
-  [GMUX probe](/home/sasha/linux-cve/drivers/platform/x86/apple-
-  gmux.c:797)
-- **5.3 Record:** The changed branch looks up ACPI ID `APP000B`,
-  acquires the physical device, releases the companion, and uses PnP
-  resources to detect the GMUX type. The acquired physical reference
-  remains held until detection finishes. [Detection
-  implementation](/home/sasha/linux-cve/include/linux/apple-gmux.h:98)
-- **5.4 Record:** I traced the lookup from first-time backlight
-  selection, AMDGPU initialization and teardown, and HDA
-  probe/switcheroo handling. On the release side, device-core removal
-  and registration-error cleanup call the ACPI removal notifier. PnP
-  ACPI drops its device reference on registration failure, and the PnP
-  release callback frees the containing object. These paths establish
-  the lifetime issue in code. A concurrent occurrence on GMUX hardware
-  and a direct unprivileged trigger remain unverified. [Device-core
-  cleanup](/home/sasha/linux-cve/drivers/base/core.c:3824) · [PnP
-  registration error](/home/sasha/linux-
-  cve/drivers/pnp/pnpacpi/core.c:271) · [PnP release](/home/sasha/linux-
-  cve/drivers/pnp/core.c:109)
-- **5.5 Record:** Local searches found the same old nested lookup in
-  Yoga Book and serdev code. ACPI scan already uses the reference-taking
-  helper with a matching release. [Yoga Book](/home/sasha/linux-
-  cve/drivers/platform/x86/lenovo/yogabook.c:356) ·
-  [serdev](/home/sasha/linux-
-  cve/drivers/platform/x86/serdev_helpers.h:78) · [ACPI
-  scan](/home/sasha/linux-cve/drivers/acpi/scan.c:2213)
-
-### Phase 6 — Local applicability and testing
-
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The Makefile agrees. The affected header at `HEAD` is
-  byte-for-byte identical to the upstream patch’s preimage, blob
-  `206d97ffda79`. [Kernel version](/home/sasha/linux-cve/Makefile:2) ·
-  [Affected line](/home/sasha/linux-cve/include/linux/apple-gmux.h:112)
-- **6.2 Record:** `git apply --check --verbose` passed. The checkout’s
-  `.config` has GMUX disabled, so I compiled the real `video_detect.c`
-  caller in isolation with GMUX enabled against each header. Both builds
-  passed. `nm -u` showed the original object referenced
-  `acpi_get_first_physical_node` and `get_device`. The patched object
-  referenced `acpi_bus_get_primary_device` and retained `put_device`.
-- **6.3 Record:** Header history, the current source, and the preimage
-  match exclude an equivalent local fix. Both headers also passed five
-  mocked detection cases covering missing companion, missing physical
-  node, missing resources, successful PIO detection, and a caller-
-  supplied PnP device. Return values and reference balances matched.
-  These were compile and control-flow tests. Hardware behavior and
-  concurrent removal were not runtime-tested.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** The change is **PERIPHERAL** in scope: Apple GMUX
-  platform detection, shared by backlight, graphics, and audio code. It
-  changes no ACPI core implementation. [GMUX header](/home/sasha/linux-
-  cve/include/linux/apple-gmux.h:1)
-- **7.2 Record:** A path-limited 20-commit log shows ongoing fixes in
-  `drivers/platform/x86`. The narrower header log shows its last local
-  change was the April 2023 I/O annotation fix `fb131c472df92`.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Exposure is platform- and configuration-specific. The
-  active helper requires GMUX support, a matching `APP000B` ACPI device,
-  and a physical node for the affected reference acquisition.
-  [Configuration](/home/sasha/linux-
-  cve/drivers/platform/x86/Kconfig:205) · [Lookup
-  conditions](/home/sasha/linux-cve/include/linux/apple-gmux.h:107)
-- **8.2 Record:** The trigger requires a lookup to overlap removal and
-  final reference release. Ordinary detection exercises the lookup.
-  Trigger frequency and unprivileged control are unverified.
-- **8.3 Record:** **HIGH potential severity.** `get_device()` accesses
-  the embedded kobject, so acquiring the reference after the containing
-  PnP object has been freed is a kernel use-after-free. No crash or
-  privilege escalation was verified. [Device reference
-  acquisition](/home/sasha/linux-cve/drivers/base/core.c:3872) · [Object
-  release](/home/sasha/linux-cve/drivers/pnp/core.c:109)
-- **8.4 Record:** The benefit is preventing a serious lifetime error on
-  a limited hardware population. Regression risk is low because the
-  helper already exists, selects the same node, preserves the caller’s
-  reference balance, and passes the local build and control-flow checks.
-
-### Phase 9 — Stable rules and decision
-
-- **9.1 Record:** Evidence for backporting includes the verified
-  reference gap, three callers that use the affected branch, maintainer
-  review, a clean application, and local tests. The limiting evidence is
-  the lack of a reported GMUX failure, hardware concurrency test, or
-  measured incidence. The decision rests on the verified ownership error
-  and the narrow correction.
-- **9.2 Record:** I checked the six requested criteria against the local
-  source and stable rules. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The reference is acquired under
-the removal mutex. The enabled caller compiled and five mocked control-
-flow cases passed. |
-| Fixes a real bug | PASS | The current caller uses a physical-device
-pointer after its lookup protection ends and before acquiring its own
-reference. |
-| Important issue | PASS | Final release in that interval permits a
-kernel use-after-free. |
-| Small and contained | PASS | One line replaced in one inline helper. |
-| No new feature or API | PASS | Uses an existing exported helper. |
-| Applies to this tree | PASS | Exact preimage match, clean apply check,
-and successful enabled-caller build on v7.3.6. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  memory-lifetime fix.
-- **9.4 Record:** Take the GMUX commit on its own for v7.3.6. It closes
-  the reference gap without requiring another patch from the conversion
-  series.
+**Conclusion:** This is a small, zero-risk selftest fix that stops the
+memcg socket test from producing a false or meaningless result under
+`cgroup.memory=nosocket`. It is standalone, applies and builds on 7.3.6,
+and matches selftest fixes stable has already taken for the same test.
 
 **YES**
 
- include/linux/apple-gmux.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../selftests/cgroup/test_memcontrol.c        | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/include/linux/apple-gmux.h b/include/linux/apple-gmux.h
-index 206d97ffda79a..d7939c3a08fdc 100644
---- a/include/linux/apple-gmux.h
-+++ b/include/linux/apple-gmux.h
-@@ -109,7 +109,7 @@ static inline bool apple_gmux_detect(struct pnp_dev *pnp_dev, enum apple_gmux_ty
- 		if (!adev)
- 			return false;
+diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
+index 047d487f6dd57..6a969b4366478 100644
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c
++++ b/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -1379,6 +1379,24 @@ static int tcp_client(const char *cgroup, unsigned short port)
+ 	return ret;
+ }
  
--		dev = get_device(acpi_get_first_physical_node(adev));
-+		dev = acpi_bus_get_primary_device(adev);
- 		acpi_dev_put(adev);
- 		if (!dev)
- 			return false;
++static bool memcg_sockets_disabled(void)
++{
++	char buf[4 * BUF_SIZE], *opt;
++
++	if (read_text("/proc/cmdline", buf, sizeof(buf)) <= 0)
++		return false;
++
++	for (opt = strstr(buf, "cgroup.memory="); opt;
++	     opt = strstr(opt + 1, "cgroup.memory=")) {
++		char *end = strchrnul(opt, ' ');
++		char *ns = strstr(opt, "nosocket");
++
++		if (ns && ns < end)
++			return true;
++	}
++	return false;
++}
++
+ /*
+  * This test checks socket memory accounting.
+  * The test forks a TCP server listens on a random port between 1000
+@@ -1394,6 +1412,9 @@ static int test_memcg_sock(const char *root)
+ 	char *memcg;
+ 	long sock_post = -1;
+ 
++	if (memcg_sockets_disabled())
++		return KSFT_SKIP;
++
+ 	memcg = cg_name(root, "memcg_test");
+ 	if (!memcg)
+ 		goto cleanup;
 -- 
 2.53.0
 
