@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875185;
-	b=pH6jcv/l0xRN05RbeIt/ki7Hyshw0MBc3s6BT48BbAaZqBvC2nlBNjgr38Xcke8HRhRa
-	 3jiOuGHK4pbwoOGLPP8XrRCs8oYdGu38gmtplJj/CNbtbao2p/hSakee+IvgeynPZJj3i
-	 x4O9F/echZphKWS59uwSnNyAlLHoOR610hL9yXebOKNXg/salCd/FcypyR+J/hc9PGxL5
-	 3y8ZS5tOUOy6JgjJ6nh4NUehSFW3eaq5dZZvzuzPo3jnzYIgx9+nbV80VMgDQ/mNvxXBR
-	 /mIo1TvPzF+azHs12YZF8NFmxQHOv3WxifC2c05AqoL0GYSs10AKK2qVjzOJ3n2HB9g==
+	t=1797875187;
+	b=wpbVs3whR/gD/I4ja4PLQco96AOdoiF+UXVCq3OdjmnlwQJ4OAH8KBiKlM5EiXpZKXnd
+	 PsY3ZZrh+tf8TqyiQhfDQqDVbPbmKBpGvLtigotg2ouzVX6YT7FJKwX4laLpBIkur014H
+	 qeqjJogrRLJUVuKQLI59zFX2Sq90GOHqQgz7nLR/KHgugIp27w4sF8/L/55GV4AGk5tL2
+	 rY2fX4EwQ+wHhY9lonxOlKpDdJaBSLr8R1mY+aucIzqxBLMV6JDcTt2LiuXW9GQh7fe9I
+	 UrPNZS8PbWE0MwUSiuWmFyNrizteROecFi/StzstfhLg8ZzhA//wwzUJFaKdoAgLhzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875187;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=WUEDpbaK/Bg6raZdsg4yLS16Ld/r8AZSnKOrXTDZ3jk=;
-	b=TP4uAKil+koiE8R+93K07Dj1Ymh9Uh7Au2K8KAFnVE0x9+KZkUTCaVqVBmn5s0BSHyRP
-	 dSA4We9rSiC88dJFBJlfp9e+OXbiUjDE8fOMZgULYKRed8qEnfy9jCm8WisTEA5HzFZnW
-	 3jwvI7KKJ+fTN4j0A+gCuB8xh5vNy5Kynim8LwNBkW2rx4HJIpn3Dkvx82ZNl4B+Yxq3S
-	 dlF/JhGC18oTmFH51Iv+Q+PaRBlDEzfXsQDIpXqrgIMOYYMsI0XtXD1m2fzIfaQkZIlJs
-	 fhbuNbyBIeB6gqlfS9bmlBz549Zc5gJSPitHXH2eST4dAj+OattdRPm9s4ii8qddU6Q==
+	bh=psRVyiHVjPnPPk9a09Xb5pKFEMO+ao3c3bLMNIggH04=;
+	b=syK+mkjY8+e0fwoetVgW0vZPqetgsWEtEIWSiG1l6eHWaePv68iqdmPNaerWH8b+d4OJ
+	 hk0PY8zECjLM1vQWZpUiRN8lEU5j3IbzpGfi5Vis41S88+mXYow7euCLtihdnNnh6eZzp
+	 AUCR3Lze7XhQ+2EfILFSgALeSuivHcK2MvO+hhIrNQA9R9GxFUc7eCqatwmgVOFNA+A7N
+	 ry+c8BZ104iEArwdNBHTNEY9L+1wIbMRxTSQE+UQy9D8TqQ9QJRopCCr/DSOqUxxoEwSh
+	 y9XjkYgztwgmd+vAIf21emPPsbdKYTfBPekTznIJQxj2WB7n62bUon0r/+d84Hnanag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0T6jZJJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7UTlMPM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7558618929E;
-	Mon, 21 Dec 2026 17:46:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFDC60A382F;
+	Mon, 21 Dec 2026 17:46:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0T6jZJJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9F651F000D9;
-	Mon, 21 Dec 2026 17:46:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7UTlMPM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40651F000E8;
+	Mon, 21 Dec 2026 17:46:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875184;
-	bh=WUEDpbaK/Bg6raZdsg4yLS16Ld/r8AZSnKOrXTDZ3jk=;
+	s=k20260515; t=1797875187;
+	bh=psRVyiHVjPnPPk9a09Xb5pKFEMO+ao3c3bLMNIggH04=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h0T6jZJJyYCN2AXN2lApVO0qfG7pyQEEAsabwBrQqXu2o266j9qI5GEZBPhtsWuQE
-	 Ot0Nhyn/6Vug2eFxmVsk15P98LQEAtlV8TWmUMBbX41y++4OpCHpi2rYl0h1IFeWVB
-	 SWBxcw7y19H7huYRJ3LMvhKIcvJ8sXK4SXuH4YjvzlqLns444A1RPWQa0wujwxX/0H
-	 k6mlgV5Zs4s5aGxzuvkIbu+9SnQXbwWLDLF6BxBW/v+WX0+/OgvIF1zN72E0zRLNQu
-	 OPYcuinkbS/DUwAZAba3vJAATq3//iEPlBa/jhi5rB7ryk32tZXXhjgzUn5HTOyR3g
-	 R6F46ibUgqg/w==
+	b=f7UTlMPMoMawZmBb1rQKJndC4FISStXWcwKa74G7Gq4lfp1jJhBAa4adJmARKekaB
+	 ripURSzJp8qtQZSYULCpE2YMMS2PYoFIirFHVWqmO8L3Gj+wRRhIi1JjraCWu4/UC8
+	 SEk8w3vp61jeBEiZ9Essbqmfh3/UlJvikr61NlYT9K6evMNYyKHEHzUKYz3k1CR9KI
+	 BiVm0/u6ESYSXGGgg6dtcu2Dufk77Y/C2ezsu1CVQtypxvFNQolOkAEQwTDxN8psLV
+	 rTRkgyr672Xbd8CqozKE+Bb7fwbZTOOiZ0EcjTvKdSHhwPaEmiZm2ubakzf9vWyYxR
+	 4pTgQ3um9lrxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: kai zhang <zhangkai.cool@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
+Cc: David Laight <david.laight.linux@gmail.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>,
-	logang@deltatee.com,
-	linux-pci@vger.kernel.org,
+	tglx@linutronix.de,
+	mingo@redhat.com,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] PCI/P2PDMA: Add Intel Xeon E3 v4/E5 v4/E7 v4 host bridge to allowlist
-Date: Mon, 21 Dec 2026 12:06:43 -0500
-Message-ID: <20261221171316.1184659-1088-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] x86/local: Support large immediate values in local_(add|sub)()
+Date: Mon, 21 Dec 2026 12:06:44 -0500
+Message-ID: <20261221171316.1184659-1089-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,284 +74,309 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: kai zhang <zhangkai.cool@gmail.com>
+From: David Laight <david.laight.linux@gmail.com>
 
-[ Upstream commit e7b44579a6b4495c03720da49f2eeaf13a94ba69 ]
+[ Upstream commit 966bbfa5f24f601593a0890154e3fb5fddc51e6e ]
 
-For P2P paths routed through a host bridge, the P2PDMA core consults an
-allowlist of known-good hardware. Add Intel 8086:6f00 with
-REQ_SAME_HOST_BRIDGE so the entry permits peers only below the same host
-bridge.
+Replace the "ir" constraint with "er" so that constants over 2^31 get loaded
+into a register due to ADD/SUB supporting only 32-bit signed immediates.
 
-The bridge was tested on a single-socket Intel Xeon E5-2697A v4 system
-with two PCIe GPUs below different Root Ports of the same host bridge.
-Without the allowlist entry, peer access was rejected before a transfer
-was issued. With the entry, 64 MiB peer transfers completed in both
-directions with data integrity verified while the IOMMU used translated
-mode.
+  [ bp: Massage commit message. ]
 
-Assisted-by: LLM
-Signed-off-by: kai zhang <zhangkai.cool@gmail.com>
-Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Link: https://patch.msgid.link/20261007141558.59852-1-zhangkai.cool@gmail.com
+Signed-off-by: David Laight <david.laight.linux@gmail.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: H. Peter Anvin <hpa@zytor.com>
+Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20260803094702.3852-3-david.laight.linux@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e7b44579a6b4` to the checked-out **Linux v7.3.6** tree. It
-adds the exact PCI ID `8086:6f00` to an existing allowlist. The author
-demonstrated that the current rejection blocks working GPU peer
-transfers. The patch applies cleanly, and the existing
-`REQ_SAME_HOST_BRIDGE` check confines the change to peers below one host
-bridge. [Hardware test report](https://lists.openwall.net/linux-
-kernel/2026/10/07/1245) · [Local matching code](/home/sasha/linux-
-cve/drivers/pci/p2pdma.c:612)
+**Backport `966bbfa5f24f6` to the checked-out Linux v7.3.6 tree.** I
+reproduced the assembler failure through this tree’s Kbuild with a valid
+`long` argument to each helper. The same object built with the candidate
+header. GCC and Clang also produced correct arithmetic results for the
+previously failing values and identical instructions for the tested
+operands that already worked.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | **PCI/P2PDMA**, verb **Add**. Recognize an Intel Xeon host
-bridge for peer DMA across Root Ports. |
-| 1.2 | All trailers are `Assisted-by: LLM`, `Signed-off-by: kai zhang
-<zhangkai.cool@gmail.com>`, `Signed-off-by: Bjorn Helgaas
-<bhelgaas@google.com>`, and `Link: https://patch.msgid.link/202610071415
-58.59852-1-zhangkai.cool@gmail.com`. There are no `Fixes`, `Reported-
-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. |
-| 1.3 | On a single-socket Xeon E5-2697A v4, two GPUs sat below
-different Root Ports of the same host bridge. The author reported
-rejection before a transfer was issued. With the entry, 64 MiB transfers
-completed in both directions with data integrity verified and the IOMMU
-in translated mode. The report gives no test kernel version. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/10/07/1245) |
-| 1.4 | The subject describes the change accurately. Its practical
-effect is to correct a hardware-compatibility false negative with a
-documented user-visible symptom. |
+| 1.1 Subject | Subsystem `x86/local`. Action “Support”. The stated
+intent is to accept large constants in `local_add()` and `local_sub()`.
+|
+| 1.2 Tags | `Signed-off-by: David Laight
+<david.laight.linux@gmail.com>` · `Signed-off-by: Borislav Petkov (AMD)
+<bp@alien8.de>` · `Reviewed-by: H. Peter Anvin <hpa@zytor.com>` ·
+`Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>` · `Link:`
+[original submission](https://patch.msgid.link/20260803094702.3852-3-
+david.laight.linux@gmail.com). No `Fixes`, `Reported-by`, `Tested-by`,
+or stable `Cc` trailer. |
+| 1.3 Body | The author identifies an inline-assembly constraint that
+admits constants the instruction cannot encode. The message gives no
+affected release or failing caller. The exact positive boundary is
+**`2^31` itself**. The negative boundary also matters because `-2^31 -
+1` cannot be encoded. |
+| 1.4 Hidden fix | “Support” describes a build fix. Both existing
+interfaces already accept a `long`, and both failed to assemble for
+valid values of that type. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
 | Step | Record: |
 |---|---|
-| 2.1 | One hunk in `drivers/pci/p2pdma.c`, **+2/−0**. It adds a model
-comment and one initializer in `pci_p2pdma_whitelist[]`. No function
-changes. |
-| 2.2 | On the normal host-routed mapping path, the missing Intel ID
-yields `PCI_P2PDMA_MAP_NOT_SUPPORTED`. With the entry and matching host
-bridges, the result is `PCI_P2PDMA_MAP_THRU_HOST_BRIDGE`. A request
-spanning distinct host bridges still fails the flag check. [Mapping
-decision](/home/sasha/linux-cve/drivers/pci/p2pdma.c:783) |
-| 2.3 | Hardware identification is the entire mechanism. The new entry
-uses an exact vendor/device pair and the same restriction as the
-neighboring Xeon entries. |
-| 2.4 | The change is surgical. The remaining hardware risk is that the
-ID may occur in configurations beyond the one tested. The exact match
-and host-bridge identity check limit that exposure. |
+| 2.1 Inventory | One file, `arch/x86/include/asm/local.h`, with two
+insertions and two deletions. The only modified functions are
+`local_add()` and `local_sub()`. |
+| 2.2 Before and after | In `local_add()`, `"ir"` allowed an unencodable
+immediate for `addq`. In `local_sub()`, it did the same for `subq`. Each
+becomes `"er"`, which permits an encodable immediate or a register. The
+memory operand remains `"+m"` in both. |
+| 2.3 Mechanism | This is an operand-constraint bug. For 64-bit ADD and
+SUB, an immediate must fit after sign extension from 32 bits. GCC
+documents `e` for precisely this case. Wider constants can use the
+existing `r` alternative. [GCC x86 machine
+constraints](https://gcc.gnu.org/onlinedocs/gcc/Machine-
+Constraints.html) |
+| 2.4 Quality | The patch changes only operand selection. GCC and Clang
+both passed the arithmetic tests with the candidate, and both produced
+identical before-and-after disassembly for the in-range and variable
+controls. Regression risk is very low. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | `52916982af48d` introduced P2PDMA’s conservative cross-Root-Port
-rejection in v4.20. `0f97da8310261` introduced the allowlist in v5.2.
-Blame attributes the neighboring Intel entries and
-`REQ_SAME_HOST_BRIDGE` to `494d63b0d5d0a`, first present in v5.4. All
-three are ancestors of local `HEAD`. This is a longstanding omission. |
-| 3.2 | No `Fixes` target to follow. The originating Intel allowlist
-commit explicitly anticipated adding further devices after hardware
-testing. |
-| 3.3 | Recent local file history includes other hardware IDs and
-`a77870df1b59b`, which gates the warning on verbosity. Upstream’s nearby
-Haswell ID addition, `0b9df403ddfa6`, affects a distinct entry. Neither
-is a prerequisite for this row. |
-| 3.4 | The author-email search under `drivers/pci/` found only this
-candidate on `origin/master` and no commits on local `HEAD`. The listed
-P2PDMA maintainers are Bjorn Helgaas and Logan Gunthorpe.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:21094) |
-| 3.5 | The local table, vendor constant, flag, and comparison logic
-supply every dependency. The patch stands alone. |
+| 3.1 Blame and introduction | Blame attributes the current lines to
+`69cde6512c3a`, a formatting change. Following the earlier x86-64 header
+found `94949436191f`, which switched to `addq`/`subq` while retaining
+`"ir"`. `2cf8d82d6380` then gave both helpers their signed `long`
+argument. The 64-bit instruction/constraint mismatch first shipped in
+**v2.6.17**. |
+| 3.2 `Fixes` target | No target was supplied. Historical diffs and
+ancestry establish the origin independently. |
+| 3.3 Related changes | `e0f6dec35f92` gave `local_sub_and_test()` and
+`local_add_negative()` the same `"er"` constraint. The more recent
+`ceea7868b594` touched `local_add_return()` only. Neither corrected
+these two helpers. |
+| 3.4 Author | Path-limited history shows David Laight also authored the
+related `x86/div64` fix `f65d38155aef` and earlier x86 arithmetic
+changes. The local `MAINTAINERS` file lists Petkov as an x86 maintainer
+and Anvin as an x86 reviewer. |
+| 3.5 Dependencies | The companion `div64.h` fix is an ancestor of local
+`HEAD`, but this patch has no code dependency on it. The candidate
+changes two constraint strings in an existing header and applies
+independently. |
 
-### Phase 4 — Mailing list
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` recovered the submission by message ID after its search
-endpoint returned errors. `-a` identified one v1, and the PCI archive
-search found the same submission. The posted patch has the identical
-functional initializer. The committed version adds the model comment.
-[Submission and replies](https://lore-kernel.gnuweeb.org/linux-
-pci/20261007215936.GA847773@bhelgaas/T/) |
-| 4.2 | `b4 dig -w` identified both P2PDMA maintainers as recipients,
-with `linux-pci` and `linux-kernel` copied. Helgaas replied that he
-applied it upstream. Sashiko reported no issues in an automated review.
-The three-message thread contains no objection or stable nomination.
-[Review thread](https://lore-kernel.gnuweeb.org/linux-
-pci/20261007215936.GA847773@bhelgaas/T/) |
-| 4.3 | The linked submission is the first-hand hardware report. It
-documents one system. The author/topology searches found no separate bug
-report or additional affected user. [Author’s
-report](https://lists.openwall.net/linux-kernel/2026/10/07/1245) |
-| 4.4 | The submission is a single, unnumbered patch. The retrieved
-thread and author search identified no companion patch or later
-revision. |
-| 4.5 | The stable archive mirror returned no results for `P2PDMA` and
-`6f00`. Direct lore queries were inaccessible, and additional mirror
-queries encountered an anti-bot page. No stable-specific endorsement or
-objection was verified. [Stable archive query](https://lore-
-kernel.gnuweeb.org/stable/?q=%22P2PDMA%22+%226f00%22) |
-
-### Phase 5 — Code semantics
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 | Only the static table changes. Its direct reader is
-`__host_bridge_whitelist()`. |
-| 5.2 | `host_bridge_whitelist()` calls that reader from
-`calc_map_type_and_dist()`. The calculation serves
-`pci_p2pdma_distance_many()` and, on a mapping-cache miss,
-`pci_p2pdma_map_type()`. These are device compatibility and DMA mapping
-paths. [Call sites](/home/sasha/linux-cve/drivers/pci/p2pdma.c:818) |
-| 5.3 | `pci_find_host_bridge()` identifies each endpoint’s host bridge.
-The outer helper compares their pointers. The inner helper obtains the
-root device through `pci_host_bridge_dev()`, checks vendor/device, and
-rejects a flagged entry when the pointers differ. [Host-bridge
-comparison](/home/sasha/linux-cve/drivers/pci/p2pdma.c:649) |
-| 5.4 | One verified userspace path is a DRM PRIME import between Xe
-devices. `xe_gem_prime_import()` attaches the DMA buffer, and
-`xe_dma_buf_attach()` checks P2P distance. A negative distance clears
-peer access. A second path is NVMe target namespace enable through
-configfs, where an incompatible explicitly selected provider produces
-`-EINVAL`. These are in-tree examples. The report does not identify the
-GPU driver used in the test. [Xe attachment](/home/sasha/linux-
-cve/drivers/gpu/drm/xe/xe_dma_buf.c:25) · [NVMe target
-check](/home/sasha/linux-cve/drivers/nvme/target/core.c:492) |
-| 5.5 | Local Intel IDs `3c00`, `3c01`, `2f00`, and `2f01` use the same
-flag. The table has no Intel wildcard that already covers `6f00`. [Local
-allowlist](/home/sasha/linux-cve/drivers/pci/p2pdma.c:542) |
+| 4.1 Submission and review | `b4 dig` matched the August 3 submission,
+patch 2/2. Its patch ID matches the committed diff. `b4 dig -a` found v1
+and tip notifications, with no later author revision. Anvin endorsed the
+change. Nicolas Pitre suggested test coverage for the series. I found no
+technical objection to this diff or stable nomination in the retrieved
+thread. [Submission and discussion](https://lore.kernel.org/all/20260803
+094702.3852-3-david.laight.linux@gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed the original recipients
+included the x86 maintainers, Anvin, Zijlstra, `x86@kernel.org`, and
+`linux-kernel@vger.kernel.org`. |
+| 4.3 Bug report | The cover letter says the author found the `local.h`
+instance by searching after a build failure involving `div64.h`. The
+thread identifies no affected user or failing configuration for
+`local_add()` or `local_sub()`. [Series cover letter](https://lore.kerne
+l.org/all/20260803094702.3852-1-david.laight.linux@gmail.com/) |
+| 4.4 Series context | IIO maintainer Jonathan Cameron explicitly
+confirmed his driver needed only patch 1. Petkov also proposed taking
+the patches on different schedules. The IIO failure therefore supplies
+no impact evidence for patch 2. [Cameron’s clarification](https://lore.k
+ernel.org/all/20260910170913.1a3ab4b2@jic23-hlaptop/) |
+| 4.5 Stable discussion | Targeted `lei` searches of the stable archive
+returned no matches for this fix. A control search returned results from
+the same archive. This establishes what the searches found, not the
+absence of every possible discussion. |
+
+### Phase 5 — Callers and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `local_add(long, local_t *)` and `local_sub(long,
+local_t *)` are the complete set. [Local header](/home/sasha/linux-
+cve/arch/x86/include/asm/local.h:31) |
+| 5.2 Callers | Direct add callers include Intel `bts_update()` and
+`pt_update_head()`, perf `__perf_output_begin()`, and tracing ring-
+buffer accounting. Direct sub callers include `perf_output_sample()` and
+tracing discard, resize, and tail-reset paths. On x86-64,
+`local64_add/sub` also forward to these helpers, including from perf
+counter updates and `u64_stats_add/sub`. [64-bit
+wrappers](/home/sasha/linux-cve/include/asm-generic/local64.h:34) |
+| 5.3 Callees | Neither helper calls another function. Each emits one
+arithmetic instruction against `l->a.counter`. [Instruction
+definitions](/home/sasha/linux-cve/arch/x86/include/asm/asm.h:32) |
+| 5.4 Reachability | Reading tracefs `trace_pipe_raw` can reach
+`tracing_buffers_read()` → `ring_buffer_read_page()` → `local_add()`.
+The x86 PMU interrupt path can reach both helpers through
+`x86_perf_event_update()`, which supplies a runtime counter delta. These
+are real runtime users, but the failure occurs earlier, when the caller
+is compiled with an out-of-range constant. [Tracefs
+read](/home/sasha/linux-cve/kernel/trace/trace.c:7109) · [PMU
+update](/home/sasha/linux-cve/arch/x86/events/core.c:128) |
+| 5.5 Similar patterns | The neighboring conditional local helpers and
+x86 `arch_atomic64_add/sub()` already use `"er"`. I also checked the
+apparent boundary case in tracing. Its `RB_MISSED_EVENTS` is `(1 <<
+31)`, which both tested compilers passed as `-2147483648`, an encodable
+immediate. I found no stock caller demonstrably failing from this bug.
+[Tracing flags](/home/sasha/linux-cve/kernel/trace/ring_buffer.c:322) ·
+[Atomic helpers](/home/sasha/linux-
+cve/arch/x86/include/asm/atomic64_64.h:23) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138e`. The
-Makefile agrees. The checked-out file contains the rejecting code and
-lacks the candidate ID. |
-| 6.2 | `git apply --check --verbose` succeeded at line 543 with a one-
-line offset. The actual upstream diff also applied to a temporary copy
-of the file from `HEAD`. No backport edits are needed. |
-| 6.3 | Path-limited ID and commit-message searches found no equivalent
-local change. Inspection of the numeric constants behind the named Intel
-entries also ruled out an existing alias for `6f00`. |
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The Makefile agrees. Both helpers still use `"ir"` in
+this checkout. |
+| 6.2 Application | The local header’s blob ID, `4957018fef3ed`, exactly
+matches the candidate’s preimage. `git apply --check` succeeded without
+adjustment. |
+| 6.3 Equivalent fix | The path-limited history search found the sibling
+constraint correction. Direct inspection and the failing Kbuild test
+establish that the two reviewed helpers still exhibit the defect. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **IMPORTANT** — shared PCI peer-DMA infrastructure used by GPU
-and storage drivers. This change affects a specific host bridge and
-routing topology. |
-| 7.2 | The latest 20 commits under `drivers/pci/` show active
-maintenance, including four P2PDMA fixes. Blame shows that the same-host
-restriction itself dates to 2019. |
+| 7.1 Criticality | **IMPORTANT** — x86 architecture primitives used by
+perf and tracing. Exposure to this build failure depends on the operand
+at a particular call site. |
+| 7.2 Activity | The latest 20 `arch/x86/` changes show active
+development. The narrower header history and blame show that these
+particular constraints are long-standing. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected users need `CONFIG_PCI_P2PDMA`, a matching `8086:6f00`
-bridge, and a workload requesting host-routed peer DMA. [Build
-configuration](/home/sasha/linux-cve/drivers/pci/Kconfig:206) |
-| 8.2 | The rejection is deterministic for the reported topology. A user
-with render-node access and a suitable DMA-buffer file descriptor can
-reach the Xe compatibility check through `DRM_IOCTL_PRIME_FD_TO_HANDLE`,
-which permits render clients. Deployment prevalence and the test
-author’s privileges are unverified. [DRM ioctl
-permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:681) |
-| 8.3 | **MEDIUM** — the requested hardware operation is unavailable.
-The report documents denial before DMA and gives no evidence of a crash,
-corruption, or security failure. |
-| 8.4 | **High benefit for affected workloads, low regression risk.** An
-isolated before/after test of the local matching functions exercised
-393,216 cases using stand-in host bridges. The sole changed result was
-acceptance of same-host Intel `6f00`. Pairing it with a distinct,
-allowlisted Intel `2030` bridge still yielded rejection. |
+| 8.1 Population | Affected users are builders of x86-64 kernel code
+that passes a wide compile-time constant to either helper. I verified
+this with an external Kbuild object against v7.3.6. |
+| 8.2 Trigger | GCC 16.2.0 and Clang 21.1.8 rejected `2147483648L`,
+`-2147483649L`, and `1L << 40` for both operations with the stock
+header. A large value supplied at runtime already has a register
+alternative. There is no unprivileged runtime trigger for the
+demonstrated assembler failure. |
+| 8.3 Severity | **HIGH for the affected build** — the assembler rejects
+the object and Kbuild stops. The investigation established no runtime
+crash, corruption, or security impact. |
+| 8.4 Trade-off | The benefit is narrow and reproducible. The risk is
+very low. The patch fixes both failing instructions, preserves the
+tested working code generation, and follows an existing x86 constraint
+convention. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Decision
 
-| Step | Record: |
+**9.1 Record:** The case for backporting rests on a reproduced Kbuild
+failure, correct results with two compilers, an exact preimage match,
+and a two-line reviewed fix. The limiting evidence is the absence of an
+identified failing stock configuration or field report. The independent
+compiler and Kbuild tests establish the defect without relying on
+either.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
 |---|---|
-| 9.1 | **For:** demonstrated hardware function, verified rejection in
-local code, exact ID, existing topology restriction, clean application,
-and an explicit stable-rule exception. **Against:** hardware coverage is
-limited to one reported configuration. **Unverified:** behavior on other
-systems sharing the ID, independent hardware replication, and the exact
-kernel used in the report. |
-| 9.2 | **1. Correct and tested — PASS.** Author’s bidirectional
-hardware test and local matcher comparison. **2. Real user impact —
-PASS.** Peer access was refused. **3. Serious failure — FAIL** under the
-crash/security/corruption/deadlock criterion. The demonstrated severity
-is functional. **4. Small and contained — PASS.** Two added lines in one
-table. **5. No new feature or API — PASS.** The existing mapping policy
-gains one device ID. **6. Local applicability — PASS.** The upstream
-diff applies cleanly. |
-| 9.3 | **Device-ID addition.** The checked-out stable rules explicitly
-admit a patch that adds a device ID as an independent ground for
-inclusion. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.4 | Recommend inclusion in **v7.3.6** on the device-ID exception,
-supported by the hardware result and the verified scope of the local
-behavior change. |
+| Obviously correct and tested | **PASS** — both compilers built and ran
+the corrected cases. |
+| Fixes a real bug affecting users | **PASS** — a valid caller of the
+shipped header fails through the local Kbuild interface. |
+| Important issue | **PASS** — it prevents compilation of the affected
+object. The local rules explicitly include build errors. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| Small and contained | **PASS** — two operand substitutions in one
+header. |
+| No new feature or API | **PASS** — both existing signatures and
+operations are preserved. |
+| Applies to the local tree | **PASS** — exact preimage, successful
+apply check, successful candidate object build. |
+
+**9.3 Record:** Build-fix exception.
+
+**9.4 Record:** The demonstrated build failure and clean, tested
+correction justify backporting this commit to v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject on `origin/master`, read the commit body
-and every trailer, and confirmed mainline ancestry. |
-| 2 | Examined `git show --numstat --patch`, the complete local table,
-and the mapping decision. Confirmed one initializer and one comment. |
-| 3 | Ran line-limited blame, inspected the originating commits, checked
-release boundaries and local ancestry with `git merge-base --is-
-ancestor`, and searched path-limited file, function, and author history.
-Checked maintainer roles against `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
-all three recovered messages, cross-checked public thread mirrors, and
-searched PCI and stable archives. Direct lore access and some search
-variants failed as recorded above. |
-| 5 | Traced readers, callers, and callees in PCI, DRM PRIME, Xe, DMA-
-BUF, and NVMe target code. Checked the neighboring IDs, flag handling,
-render permission, and configfs entry point. |
-| 6 | Checked the tag, Makefile, `HEAD` file, named PCI ID constants,
-and path-limited history. Compared upstream context, dry-ran the diff,
-and applied it to a temporary copy. |
-| 7 | Read the PCI/P2PDMA maintainer entry and the latest 20 local PCI
-commits. |
-| 8 | Checked Kconfig, object selection, and caller error handling.
-Compiled the original and patched matching functions and compared every
-16-bit device ID for Intel, Google, and NVIDIA in same-host and
-distinct-host cases. This exercised software policy only. I did not run
-a kernel build or repeat the physical DMA test. |
-| 9 | Compared the findings with the checked-out stable rules, including
-the separate device-ID provision. |
+| 1 | Read the full commit object with `git show` and compared its
+subject, body, and trailers with the supplied text. |
+| 2 | Inspected the diff, numstat, instruction-size macros, and GCC
+constraint definition. Confirmed the only edits are `"ir"` → `"er"` for
+ADD and SUB. |
+| 3 | Ran line-limited blame, inspected the pre-unification headers and
+historical diffs, and used path-limited file, function, and author logs.
+Ancestry checks place `94949436191f` after v2.6.16 and in v2.6.17 and
+local `HEAD`. Checked reviewer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the matched thread and
+independently compared the submission and commit patch IDs, both
+`eca1d58d36089d8ca8d4af41bde530461722fd15`. Direct web access failed.
+`b4` retrieved the discussion, and `lei --no-save` completed the stable
+searches after retrying with working temporary storage. |
+| 5 | Semcode was unavailable. Used `git grep`, function-context
+searches, and source reads to trace direct callers, `local64` wrappers,
+the tracefs read path, the PMU update path, and sibling implementations.
+Checked the tracing flag’s emitted operand with `objdump`. |
+| 6 | Checked `git describe HEAD`, the Makefile, the local header hash,
+candidate and companion ancestry, file history, and `git apply --check`.
+The candidate applies directly to v7.3.6. |
+| 7 | Inspected the x86 maintainer entry, the latest 20 architecture
+commits, and the header-specific history to distinguish subsystem
+activity from the age of these lines. |
+| 8 | Compiled and ran isolated x86-64 tests against the actual stock
+and candidate headers. An initial test-harness macro collision was
+corrected before collecting results. Both toolchains passed the controls
+and all corrected arithmetic checks. A separate freestanding i386
+compile check of the two instruction bodies produced identical before-
+and-after instruction bytes. The native Kbuild test independently failed
+at both stock header lines and succeeded with the candidate. |
+| 9 | Checked the findings against the local stable rules.
+**Unverified:** a failing stock kernel configuration, a field incidence
+count, and a full kernel build. The decision rests on the reproduced
+helper and Kbuild failures. |
 
 **YES**
 
- drivers/pci/p2pdma.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/x86/include/asm/local.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-index 19dbc98c4cb9d..3efb334b08e9c 100644
---- a/drivers/pci/p2pdma.c
-+++ b/drivers/pci/p2pdma.c
-@@ -543,6 +543,8 @@ static const struct pci_p2pdma_whitelist_entry {
- 	/* Intel Xeon E5/Core i7 */
- 	{PCI_VENDOR_ID_INTEL,	0x3c00, REQ_SAME_HOST_BRIDGE},
- 	{PCI_VENDOR_ID_INTEL,	0x3c01, REQ_SAME_HOST_BRIDGE},
-+	/* Intel Xeon E7 v4/Xeon E5 v4/Xeon E3 v4/Xeon D */
-+	{PCI_VENDOR_ID_INTEL,	0x6f00, REQ_SAME_HOST_BRIDGE},
- 	/* Intel Xeon E7 v3/Xeon E5 v3/Core i7 */
- 	{PCI_VENDOR_ID_INTEL,	0x2f00, REQ_SAME_HOST_BRIDGE},
- 	{PCI_VENDOR_ID_INTEL,	0x2f01, REQ_SAME_HOST_BRIDGE},
+diff --git a/arch/x86/include/asm/local.h b/arch/x86/include/asm/local.h
+index 4957018fef3ed..68af7b74450af 100644
+--- a/arch/x86/include/asm/local.h
++++ b/arch/x86/include/asm/local.h
+@@ -32,14 +32,14 @@ static inline void local_add(long i, local_t *l)
+ {
+ 	asm volatile(_ASM_ADD "%1,%0"
+ 		     : "+m" (l->a.counter)
+-		     : "ir" (i));
++		     : "er" (i));
+ }
+ 
+ static inline void local_sub(long i, local_t *l)
+ {
+ 	asm volatile(_ASM_SUB "%1,%0"
+ 		     : "+m" (l->a.counter)
+-		     : "ir" (i));
++		     : "er" (i));
+ }
+ 
+ /**
 -- 
 2.53.0
 
