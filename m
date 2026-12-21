@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869372;
-	b=vbYfB1sMqrnRFXOPdKg0fNmdlqDtTKxFfjC/8trKowjEjgSrrrSsL/YjDTVTt6Vrdkpc
-	 msKUSoNjKME2ULnE+dRScJZ7AmGtaiu3GuhgaUankcnNYwGKsIOw38rQJcGvyrK7SBl1u
-	 YNb6NLDYOcvBlqJaBWO65vRuyR+BczhBtVpYlESB0gGk1oflVubQQIB0LWRBhC3PJBPP/
-	 +Y4RLa2U3sXITSh9vvjJIFiRLSCONhmFaA9Yf/grsnJ3JP8NrEG0vxpc5PNbwE0OmyRR7
-	 9mzoGaHNTYTBbznLwvGHIbtyIV3gRVroEngVtKvFDeZq1MUURQr+W8CcgGogUTcqnXg==
+	t=1797869375;
+	b=pZVPE3Mmlf3DQmROKe+LUWnEP3G9c+7S5W0Z2gHZXrygcK0D+sTRySBGOccWfcHSlwnX
+	 iXGBQKMEgpfx9obw4ICiCw2LdhQ6UgbB/7f5cBNfyX52tHRpJtZEDuvQIMao3m44GBcSZ
+	 HzOICGw3KHeeZXCc+88IjwxiL3vqKrajeAzqLt7Y5hEXJGjiti286uBMMWFvF1Mg08eaJ
+	 sR5SmcwxiBqCf3IRsbX/n7VUBMch/T6r7GHBFc0eksCjfepX6Nr/J85r35UYb6w2yMdC7
+	 x6vDM2Yg1M9WJCrFp75UTCfRXjIDcuxIuaCcS5xWOCbAN0f5baaX7DfBWLc7XJynTEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869375;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yrFG1D6sJTFaqkcoPssCPYZ0jk4XOhnhxQ4jVoY15aw=;
-	b=Dl3tC0Zr/f3WfKo0301zUEl8pxr6uUm2e1mhC4ujdJYc35is9dYK4Yl9LL6QxMnUEaJC
-	 bEidaHOL2GAsVfkM0bEo5q9Kq9hYOgC08vNlrgtjgtza+81ZBzSGZu01TxlDAvFQAFzIl
-	 J5LmAW2gSZpsXqJPeb51TJrDMqNnZDgQZ1lOO7iTnkinjASbLHe84Oz/cnXCJZC4EDLBg
-	 5FPyPTTJoSzZyEP/Ksk19LI98+D978rBXLeXNxXmzhPNXjxOGOSYW4zsZyfOF3mk63crq
-	 1tsZ0qj3HZ9WCwyzObdoZD2VNBXlU2KYAoNU1vAnQHpu7BjSEY4aEcqhyDLc3xx28KQ==
+	bh=eqnaY3Q4xPAjc5apSmbeIVpTQ9YZKwjrXWrNC3dtAUU=;
+	b=Y75u9VKOneMOSmVM6BrAxH2DOAHEHXId6hS9KkEzd9My9FREyCVjS5iq/pgoGDS0EPsF
+	 Q4Y/ZFRgiK/zXutXCH8jAJIJ3zb58PNjv+GSF9694TjGYmBFnoKrTCY49bC2o47PNJotF
+	 wWzrjvUS11sDF+OFmvtRdoQKaxP14wZZhuHm/xK2LIB2cwqc110CJfVyS95Uk1QNNQTZh
+	 osA5BBh346ukmMVgaHW1+07rYruzqjD1zX87TewPKfzP8M2HR/Yb2ndo1yXtU4ocRrYyZ
+	 JNUoT2oCVighEMd46hnKKUztFe33oMR2uvzh8uav72Klv1NfgDd8j/zP12p/hrfnmnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A7bEampm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uporjTYQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE1E606A31A;
-	Mon, 21 Dec 2026 16:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6A2606A336;
+	Mon, 21 Dec 2026 16:09:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A7bEampm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0711F000D9;
-	Mon, 21 Dec 2026 16:09:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uporjTYQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A16861F000D9;
+	Mon, 21 Dec 2026 16:09:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869372;
-	bh=yrFG1D6sJTFaqkcoPssCPYZ0jk4XOhnhxQ4jVoY15aw=;
+	s=korg; t=1797869375;
+	bh=eqnaY3Q4xPAjc5apSmbeIVpTQ9YZKwjrXWrNC3dtAUU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A7bEampmp0Qd0DQcECIrXe54+oVL4gVagFOiDI0L6eV9wYuQ6SX4IV0PgOWM1nweJ
-	 elqoy1I1dlvJhG7PY5hQTu4izjfkTa5n+XBdtmP9VscT0R5ujHGYKt5eqH3YMOfHBU
-	 qdp20sjL9Tg+2QyJdm5BXGf4ywuNsn5qXUj6qXQw=
+	b=uporjTYQ1rBk1CqkxMaDWdAQNAHeDH+WRKdGPnmnOXuT3ui9j8BPzIL2nXMqmkhmg
+	 2o96zjzQvP/JJbAlnrE0khwohvhLXxrOaS80Lv0H2vdw1u9tYrXKXuUkYISXStQ5ML
+	 yAxfglzUjCqyoPhwNwQGfg7KOsmje3Kq9/3aRzIQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avishek Sen <x0rzavi@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.18 011/336] ALSA: hda/realtek: Add mute LED quirk for HP Laptop 15s-gr0xxx
-Date: Mon, 21 Dec 2026 16:49:12 +0100
-Message-ID: <20261221155103.580654840@linuxfoundation.org>
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH 6.18 012/336] can: gw: reject frame format changes in UID updates
+Date: Mon, 21 Dec 2026 16:49:13 +0100
+Message-ID: <20261221155103.604476094@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,35 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avishek Sen <x0rzavi@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-commit ff25daf0864e596581ac43a46549d66e7314e690 upstream.
+commit 0fba90969c68e1831ca8e3502a4a00a80033dd42 upstream.
 
-The mute LED on HP Laptop 15s-gr0xxx (SSID 103c:87d1, ALC236 codec)
-does not work. It is driven by bit 0 of COEF 0x07, like on other HP
-15s models, so apply ALC236_FIXUP_HP_MUTE_LED_COEFBIT2.
+UID updates replace only the modification rules of an existing gateway
+job. The job keeps its original flags and hop limit, while cgw_parse_attr()
+selects modification functions using the flags supplied with the update.
+A request that changes CGW_FLAGS_CAN_FD can therefore install CAN FD data
+operations on a Classical CAN job.
 
-Confirmed on an HP 15s-gr0009au by toggling the COEF bit with
-hda-verb, then tested with the quirk applied on the same machine.
+As in cgw_remove_job(), require both the flags and the hop limit to match
+when updating a job by UID. Changes to either setting are ineffective
+because the job keeps its original settings.
 
-Signed-off-by: Avishek Sen <x0rzavi@gmail.com>
+Fixes: 456a8a646b25 ("can: gw: add support for CAN FD frames")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261212190157.14579-1-x0rzavi@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Acked-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261205094741.38176-1-dennylin0707@gmail.com
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/hda/codecs/realtek/alc269.c |    1 +
- 1 file changed, 1 insertion(+)
+ net/can/gw.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -6968,6 +6968,7 @@ static const struct hda_quirk alc269_fix
- 	SND_PCI_QUIRK(0x103c, 0x87c8, "HP", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x87cb, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x87cc, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x87d1, "HP Laptop 15s-gr0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x87d3, "HP Laptop 15-gw0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x87df, "HP ProBook 430 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x87e5, "HP ProBook 440 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
+--- a/net/can/gw.c
++++ b/net/can/gw.c
+@@ -1114,7 +1114,9 @@ static int cgw_create_job(struct sk_buff
+ 				continue;
+ 
+ 			/* interfaces & filters must be identical */
+-			if (memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
++			if (gwj->flags != r->flags ||
++			    gwj->limit_hops != limhops ||
++			    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
+ 				err = -EINVAL;
+ 				goto out_free_cf;
+ 			}
 
 
