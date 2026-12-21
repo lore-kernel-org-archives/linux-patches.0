@@ -1,57 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875105;
-	b=LZFMXel6sfcag2tpIpOV0L9BhJ7HkZ5vS7tKX3hrrR5VfC6F8QTEVuSBF/g2JF0EM+dM
-	 6TRolOICdRBbxUQHfwp7mFSs3aCtlozPOJPwRGKMbLUEosOUCg2rHpvTkOrqW/hH/+m0m
-	 jPc7edyH/SPOe/j2m1vEoHjZlqsCXSRWw6XYCGtIdC+9gWipHnXCcPto7Vy2o2cM8yUiU
-	 0gz2ZYZvBZMRcX/fACtrdhYTcbvMqrY+NU0GrVv/B1cyC4j3mxV5dwE2ANKetjhhwo7HJ
-	 cP+ejEjGLHVU10/aLsr6vcF3Cf/SEkljhkMAeD2bFUGLRC5NvXjGxAIg1wSwrYUZEmw==
+	t=1797875108;
+	b=nzhXhvNae4UcVL61IiAgQZzo6Vc5957f4hQknWbzRfVMGtYsi92vhU23gGRSeuPW5DcV
+	 3HWD/Zk06g3rzffTYYU+1N+aZMxJvkpl5sbDbd8GFndlH3JQCubE10NxaPIRuGwXRaf3f
+	 vHoPxvcyCWh6JqWEv46jRH16C/x+7P+O5v7ZKBpXH5Z9TlbkJ8u2XKLT6pDKxEDfmlIAo
+	 eQ02wDE98ykahiYEDIRA48WGOGeSlIBzYRTyO5fvKpDOzbxWIasZoAOIZIldJCnjJ+6Jb
+	 Tjp+dfgkTdVSRDf8z+SWHRZT/+ZskgbgsD+KuI8zdIIcS7Rl/P5AX2Ocy2Q9FfHshLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875108;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7HYCHtsLeFDOYVNINs3elYts82+4FCMhzZ7oaWOea48=;
-	b=ibBuuFt6Qy1cE1ZbIxtakvMrfxvcr/t5vLnB8wGtor2abKU3kS15VtuEWqbzOHUAcIld
-	 oAJV9dfK9ETpFwRMihJWYLvn0mutt9Kn/vPQCCb/RoEs1USnqhfL2df59TClOgJQLXsDM
-	 tqtDD3u89UyY8HrKLXUKnKTzt7sck/KD4Z95mEkYvCj2uCr/EObz+nJtP5UAxn9BY+ykK
-	 S1Eq5xhwG58NSut+pb3xjQfDhbRW3/UI6dEPXScf6JvmL1M9LKxt46RBsXWlArSqcFmIf
-	 48jf3k2jPLboWzXOZzhByU7Q24y1M8jFjBkXtFRbMttjr3EXu3lU8qZYqV1xLZQH49g==
+	bh=54Sw/3mLap2YEz3c7CpowLQdjfGCjR+kHMvDPT9eWEw=;
+	b=NaZPIHy1Hpm0qeazQZz01mac26w5DFhARAPO8HHC/ce8jnkq2OWdBRWfB4kPuU3UwkBB
+	 7jXDyCHKpZwRuKzdJM38uWBIxJo2OMFWVp+edhNuT+mjgtGT0upwWTdP8iMpCvWonRe+J
+	 CUvRaybVRzhxFzBfl1zKdFAXiczgw/0tOPIVMGUF6nOwnU+cQMwlaPay3EXn3EgkOyjKe
+	 NgJcEJxa4rNvgmhNKoF8VDUj0ExI0peoUoypRlUSTd+GcQFjJ2goOe0EwRxUg4FaommfB
+	 s4HyTErqu4MVKRGnAIna0XFGfpOGEXqcw6IW/nTOS2u/ULMTMuPjoiMvMvG6Kjyvtug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1sWFkfK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRDhYq6L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB7960A261D;
-	Mon, 21 Dec 2026 17:45:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A393760CC0AB;
+	Mon, 21 Dec 2026 17:45:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1sWFkfK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDCEA1F000DB;
-	Mon, 21 Dec 2026 17:45:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRDhYq6L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4276F1F008B5;
+	Mon, 21 Dec 2026 17:45:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875105;
-	bh=7HYCHtsLeFDOYVNINs3elYts82+4FCMhzZ7oaWOea48=;
+	s=k20260515; t=1797875108;
+	bh=54Sw/3mLap2YEz3c7CpowLQdjfGCjR+kHMvDPT9eWEw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F1sWFkfKYBMIj6Cf8J9VbDHns5YDGTy32LcR3XSktMbiYaQ4BNUZ4YSeDWjJCiVQA
-	 Eu1gxd8MhsXhvTOLmqp2p2gqyHBPqCsh1mDjvKFFR48cmhiAuuIklqr4aGbuNJq7lD
-	 fic7YsO8QiU+LteUQHbZiEole8ZCjwCG0wm1O5nHraODTd8EsjKYC1wZj26nCLS3PU
-	 HnCJfD1G4ISACbLWeQ/6I0H/jstHuo4y9dsJIbiVOfb0xr/F9Rh2mBWWHSzPi9sJbO
-	 E8isf/DpBO3NFO5YOnTjBeNYIkYMfTV1fCnrtzFgxIWiMBJYpcYBwZYfKprAbzvOvm
-	 rm12kqvBV3LOw==
+	b=LRDhYq6LbOKRBmU39+6CK4wQ3dhqTG0Lo7aLFA1dDjtkO22bx0eGD7P0y2BfXUyns
+	 4l8LVFfxsCCicvyblRsmADBpNEilj7y7lFfw2jeBQ2WSNVeWC/TQEGcuBnjH7M06qN
+	 l31vv/DpTAwiiL7KggkErLa5CCv3hJVmducUkAIZ7R/jn9Y+YUDiZ44JnwUy/ViHnY
+	 Jrl8uAtn5tggJLFc/OdG8pggudkGcYJ/WcJzj1il76PTzbuj6dwGbIr0oc3xlEtysy
+	 y3O41yn4SFgOzhKp05ibDeM1N+r/t/Y06moIvCZ0GbBSy+9zi3fjg4LC1SiBn21e27
+	 PIABg+tB5qw5g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shakeel Butt <shakeel.butt@linux.dev>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregkh@linuxfoundation.org,
-	tj@kernel.org,
+	pierre-louis.bossart@linux.intel.com,
+	lgirdwood@gmail.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	daniel.baluta@nxp.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	matthias.bgg@gmail.com,
+	sound-open-firmware@alsa-project.org,
+	alsa-devel@alsa-project.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] kernfs: resume readdir on the full entry key
-Date: Mon, 21 Dec 2026 12:05:59 -0500
-Message-ID: <20261221171316.1184659-1044-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: SOF: mediatek: mt8195: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 12:06:00 -0500
+Message-ID: <20261221171316.1184659-1045-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,420 +82,290 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit 45126ed80bb1c5eaf3d83aebc963826798d555b9 ]
+[ Upstream commit 3531143e9cecf9728bf93a94eef0622ad2fbce53 ]
 
-readdir resumes at the entry pinned in file->private_data, and falls back
-to the hash in ctx->pos when that entry is gone.  Two entries in one
-directory can share a hash, so the hash alone does not say where the
-listing stopped.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-Copy the name under the lock, emit the copy, and keep it as the resume
-key.  The pinned entry counts as the same entry only while its name still
-matches, and the fallback search starts after (hash, ns, name) rather
-than at the first entry with the hash.
-
-No behaviour change yet.  kernfs_rwsem is held across the loop, so nothing
-can move between two entries of one call, and a resume across getdents(2)
-calls has no saved name and keys on the hash as before.
-
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-Link: https://patch.msgid.link/20260911182815.1992483-3-shakeel.butt@linux.dev
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-12-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `45126ed80bb1` to the checked-out Linux v7.3.6 tree.** This
-tree already drops `kernfs_rwsem` before `dir_emit()`, but still passes
-a pointer to the node’s current name. A concurrent rename can retire
-that name while the directory reader is using it. The node reference
-protects the node, not the old name allocation. The candidate fixes that
-lifetime error and restores correct iteration among entries that share a
-hash. It applies cleanly and the patched object compiles. [Local readdir
-path](/home/sasha/linux-cve/fs/kernfs/dir.c:2009) · [Local rename
-path](/home/sasha/linux-cve/fs/kernfs/dir.c:1903)
+Backport `3531143e9cec` to the checked-out **Linux v7.3.6** tree. On
+MT8195 Cherry boards, the driver leaves the DSP’s coherent DMA pool
+attached after unbind. A later probe of the same device can fail with
+`-EBUSY`, leaving the SOF audio DSP unavailable. The one-line fix
+applies cleanly, its prerequisite is present, and the patched driver
+cross-compiles for ARM64. [MT8195 driver](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) · [DMA assignment
+check](/home/sasha/linux-cve/kernel/dma/coherent.c:87)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `kernfs`, verb `resume`. The intent is to
-resume a directory listing using the entry’s hash, namespace and name. |
-| 1.2 Tags | `Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>`;
-`Link: https://patch.msgid.link/20260911182815.1992483-3-
-shakeel.butt@linux.dev`; `Signed-off-by: Christian Brauner (Amutable)
-<brauner@kernel.org>`. No other trailers appear on the candidate. |
-| 1.3 Body | The author explains that the hash alone cannot identify a
-position among colliding entries. The saved name lasts for one readdir
-invocation. The body gives no affected version, crash trace or reporter.
-Its statement that the read lock spans the loop is accurate for the
-upstream parent. |
-| 1.4 Hidden fix | On v7.3.6 this is a memory-lifetime and iteration
-fix. The local tree already contains the lock change that made the copy
-necessary. |
+- **1.1 Record:** `git show` identified the subsystem as `ASoC: SOF:
+  mediatek: mt8195`, the action verb as “Use,” and the intent as
+  releasing the device’s reserved-memory assignment on removal.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+  <liviu.dudau@arm.com>`, the `Link:` below, and `Signed-off-by: Mark
+  Brown <broonie@kernel.org>`. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailers. [Commit’s Link trail
+  er](https://patch.msgid.link/20260902194712.2003414-12-
+  mukesh.ojha@oss.qualcomm.com)
+- **1.3 Record:** The author identifies a missing release on removal.
+  The message gives no affected version, observed failure, or
+  reproducer. The `-EBUSY` consequence comes from tracing the local
+  code.
+- **1.4 Record:** The neutral subject describes a real lifetime fix. The
+  old call creates a device assignment, and the MT8195 remove callback
+  never releases it. [Remove callback](/home/sasha/linux-
+  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:288)
 
-### Phase 2 — Diff
+### Phase 2 — Diff and mechanism
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `fs/kernfs/dir.c`, **37 insertions and 13
-deletions**. Three existing static functions change. |
-| 2.2 Hunk behavior | **1.** `kernfs_dir_pos()` also checks the pinned
-node’s name when a saved name exists. **2.** Its fallback finds the
-first entry strictly after the saved full key. With no saved name it
-retains the previous hash-based behavior. **3.** `kernfs_dir_next_pos()`
-passes the name through and advances past the pinned node only when it
-resumed successfully. **4.** `kernfs_fop_readdir()` allocates one buffer
-after emitting the dot entries, copies each name under the lock, emits
-the copy and reuses it as the within-call cursor. |
-| 2.3 Mechanism | The local reader obtains `kernfs_rcu_name(pos)` under
-the semaphore, then uses it after unlocking. `kernfs_rename_ns()` can
-replace the pointer and schedule the old dynamic name for RCU freeing.
-Separately, a same-hash rename can make the iterator step past an
-unchanged sibling. The copy addresses both problems. |
-| 2.4 Quality and risk | The copy remains valid until the callback
-returns and is freed on function exit. Costs are one `PATH_MAX`
-allocation per call reaching that point and one copy per entry.
-Allocation failure returns `-ENOMEM`. An overlong kernel-created name
-triggers `WARN_ON_ONCE` and ends the listing. The patch adds no lock or
-public interface. |
+- **2.1 Record:** `git show --numstat` found one file,
+  `sound/soc/sof/mediatek/mt8195/mt8195.c`, with one insertion and one
+  deletion. The only changed function is `platform_parse_resource()`.
+- **2.2 Record:** The single hunk replaces
+  `of_reserved_mem_device_init(dev)` with
+  `devm_of_reserved_mem_device_init(dev)` during probe. Both initialize
+  `memory-region` index 0. The managed helper also registers a release
+  callback after successful initialization. The subsequent index-1 DRAM
+  lookup is a separate operation. [Driver hunk](/home/sasha/linux-
+  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) · [Managed
+  helper](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:804)
+- **2.3 Record:** This is a resource leak. Successful OF initialization
+  adds an `rmem_assigned_device` record to a global list. Release
+  removes the record, invokes the provider’s release callback, and frees
+  the record. For the coherent pool used on Cherry, that callback clears
+  `dev->dma_mem`. The physical carveout stays reserved. [OF assignment
+  and release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:704) ·
+  [Coherent-pool release](/home/sasha/linux-
+  cve/kernel/dma/coherent.c:358)
+- **2.4 Record:** The fix leaves setup and error propagation intact for
+  the affected configuration. It adds one small devres allocation, which
+  can return `-ENOMEM` before the device acquires the pool. Later
+  managed resources unwind first. One minor difference outside that
+  configuration is that the disabled-OF stub returns `-EOPNOTSUPP` where
+  the old stub returned `-ENOSYS`. [OF header](/home/sasha/linux-
+  cve/include/linux/of_reserved_mem.h:58) · [Devres release
+  order](/home/sasha/linux-cve/drivers/base/devres.c:540)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Local blame assigns the unlock around `dir_emit()` to
-`18972293f131`. It is an ancestor of v7.3.6 and absent from v7.3.5.
-**v7.3.6 is the first release on this branch with this regression.**
-Earlier commit `9aab10a0249e` explicitly documented why emitting the
-original name required holding the lock. |
-| 3.2 `Fixes:` | The candidate has no `Fixes:` trailer. The regression
-was identified independently through blame, the lock-change diff and
-release ancestry. |
-| 3.3 File history | The upstream sequence is `5ebcb578adee` (repair
-fallback/advance), `45126ed80bb1` (copy name and resume on full key),
-then `341c65579de5` (unlock around emission). The local history contains
-the first operation as `5b106fd1030d` and the third as `18972293f131`. |
-| 3.4 Author | Shakeel Butt authored both adjacent readdir changes and
-other kernfs fixes in the local history. `MAINTAINERS` lists Greg Kroah-
-Hartman and Tejun Heo for kernfs, and Christian Brauner as a VFS
-maintainer. |
-| 3.5 Dependencies | The fallback and `resumed` machinery required by
-the candidate exists locally. The upstream lock-dropping commit is a
-direct child of the candidate and explicitly says that it relies on the
-preceding name copy. No additional prerequisite is needed here. |
+- **3.1 Record:** Line-range `git blame` traced the unmanaged call to
+  `32d7e03d26fd`, “ASoC: SOF: mediatek: Add mt8195 hardware support.”
+  `git merge-base --is-ancestor` confirmed it is in `HEAD` and first
+  appeared in the v5.17 release cycle: absent from v5.16 and present by
+  v5.17-rc1.
+- **3.2 Record:** There is no `Fixes:` target. Inspection of the
+  introducing commit independently confirmed that its remove path
+  omitted the release.
+- **3.3 Record:** Path-limited history showed that `fc6c62cf1cbf` fixed
+  device-tree node references and `bc163baef5700` changed region-to-
+  resource lookup. Neither releases the DMA assignment. The adjacent
+  upstream MT8186 conversion, `6b006d357f03`, changes a different driver
+  file.
+- **3.4 Record:** Path-limited author history found Mukesh Ojha’s paired
+  MT8186 and MT8195 SOF conversions upstream. Local `MAINTAINERS` lists
+  Mark Brown as an ASoC maintainer and identifies separate SOF
+  maintainers. [ASoC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25662) · [SOF maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25691)
+- **3.5 Record:** Blame and ancestry checks identified the prerequisite
+  as `b71ace1a003e`, “of: reserved_mem: Introduce devres-managed
+  initialization function.” It is an ancestor of this checkout. The
+  local implementation exports the symbol GPL, and the driver declares a
+  GPL-compatible license. [Helper export](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:837) · [Driver
+  license](/home/sasha/linux-
+  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:523)
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list investigation
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-**v2 2/4**. It found v1 and v2. Tejun requested that the name copy and
-full-key lookup be split from the lock change, and specifically
-requested comparing the pinned node’s name. V2 incorporates both
-requests. Brauner noted the added complexity and accepted the series. No
-NAK or candidate-specific stable nomination appeared in the retrieved
-threads. [Tejun’s review](https://lore.kernel.org/all/10a6491d3de9cd67db
-eccda8bee4ae7c@kernel.org/) · [V2 submission](https://patch.msgid.link/2
-0260911182815.1992483-3-shakeel.butt@linux.dev) |
-| 4.2 Review audience | `b4 dig -w` identified both kernfs maintainers,
-Brauner, Sebastian Andrzej Siewior, the Meta kernel team, `linux-
-fsdevel`, `driver-core` and `linux-kernel`. Tejun’s review is in the v1
-discussion. The candidate itself carries no `Reviewed-by`, `Acked-by` or
-`Tested-by` trailer. |
-| 4.3 Report | Meta reported a 120-second allocation stall while a
-reader held the lock. That explains the decision to unlock around
-emission. I found no field report or affected-user count for the stale-
-name read in this checkout. [Series cover letter](https://lore.kernel.or
-g/all/20260911182815.1992483-1-shakeel.butt@linux.dev/) |
-| 4.4 Series and tests | Patch 1 repairs the original resume search,
-patch 2 supplies the stable name and full key, patch 3 drops the lock,
-and patch 4 adds tests. The author says the within-call stress test had
-not caught the ordering bug. [Selftest submission](https://lore.kernel.o
-rg/all/20260911182815.1992483-5-shakeel.butt@linux.dev/) |
-| 4.5 Stable discussion | Stable-list archive searches found the local
-series’ fallback and lock-change postings. I found no separate technical
-objection or nomination for the candidate. The recommendation rests on
-the checked-out code. |
+- **4.1 Record:** After an initial HTTP 503, `b4 dig` matched the patch
+  by patch ID. `b4 dig -a` found v1, patch 39/42, and v2, patch 11/12.
+  V2 is the latest match and the committed diff. The v2 cover letter
+  records a rebase. I found no MT8195-specific objection in the
+  retrieved thread. [Original
+  series](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-July/109249.html) · [V2 submission](https://lore.kernel.
+  org/all/20260902194712.2003414-12-mukesh.ojha@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included Mark Brown,
+  Liam Girdwood, Peter Ujfalusi, and the sound, SOF, and MediaTek lists.
+  Mark Brown’s upstream reply identifies this exact commit. Liviu
+  Dudau’s retrieved review email explicitly scoped his review to the
+  hdlcd, komeda, and malidp DRM drivers. I therefore give the commit’s
+  `Reviewed-by` trailer no independent weight as MT8195 validation.
+  [Maintainer reply](https://lists.openwall.net/linux-
+  kernel/2026/09/18/3129) · [Dudau’s
+  review](https://lists.openwall.net/linux-kernel/2026/07/07/1425)
+- **4.3 Record:** The linked message is the patch submission. Neither it
+  nor the retrieved v2 discussion supplied an MT8195 hardware test,
+  field report, or affected-user count.
+- **4.4 Record:** `b4 dig -m` retrieved the series discussion. The other
+  v2 patches convert separate drivers. Brown requested an error-message
+  update on the MT8186 sibling. The MT8195 patch likewise retains the
+  old helper name in its diagnostic, with no effect on the returned
+  error. [Series discussion](https://lore-kernel.gnuweeb.org/linux-
+  sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/)
+- **4.5 Record:** Direct stable-archive searches failed, including an
+  HTTP 403 on retry. The retrieved discussion showed no stable-specific
+  nomination or objection. The wider stable-list history remains
+  **unverified** and carries no weight in the decision.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `kernfs_dir_pos()`, `kernfs_dir_next_pos()` and
-`kernfs_fop_readdir()`. |
-| 5.2 Callers | `kernfs_fop_readdir()` is the `.iterate_shared`
-operation for kernfs directories. It calls both cursor helpers.
-`kernfs_dir_next_pos()` also calls `kernfs_dir_pos()`. [Operations
-table](/home/sasha/linux-cve/fs/kernfs/dir.c:2033) |
-| 5.3 Callees | `kernfs_get()` increments the node count.
-`kernfs_name_compare()` orders by hash, namespace ID and then name.
-`dir_emit()` invokes the directory actor, and `filldir64()` reads the
-supplied name to produce the userspace directory record. [Node
-reference](/home/sasha/linux-cve/fs/kernfs/dir.c:557) ·
-[Comparator](/home/sasha/linux-cve/fs/kernfs/dir.c:346) ·
-[Emission](/home/sasha/linux-cve/fs/readdir.c:376) |
-| 5.4 Reachability | `getdents()` and `getdents64()` reach the reader
-through `iterate_dir()`. An ordinary process with read access can take
-this path. On the writer side, `kobject_rename()` reaches
-`kernfs_rename_ns()` through `sysfs_rename_dir_ns()`. This kernel-side
-rename path can update the name independently of the VFS directory read
-lock. [VFS iterator](/home/sasha/linux-cve/fs/readdir.c:87) · [Sysfs
-rename](/home/sasha/linux-cve/fs/sysfs/dir.c:105) |
-| 5.5 Similar patterns | Local `kernfs_name()` also copies a name into
-caller-owned storage while its source is protected, using an RCU read
-guard. The nearby kernfs, sysfs and cgroup search found one `dir_emit()`
-call site for this iterator. [Protected name copy](/home/sasha/linux-
-cve/fs/kernfs/dir.c:190) |
+- **5.1 Record:** Inspection of the diff identified one modified
+  function, `platform_parse_resource()`.
+- **5.2 Record:** A scoped caller search found one direct MT8195 caller,
+  `mt8195_dsp_probe()`, installed as the DSP `.probe` operation. This
+  runs during driver initialization. [Direct caller](/home/sasha/linux-
+  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:193) · [Operations
+  table](/home/sasha/linux-
+  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:406)
+- **5.3 Record:** The parser attaches the index-0 pool, reads and
+  validates index-1 DRAM, then looks up register resources. Several
+  checks can fail after attachment. Later, the DSP probe can return
+  `-EPROBE_DEFER` if the IPC child has no driver data.
+  [Parser](/home/sasha/linux-
+  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:44) · [Deferred-probe
+  path](/home/sasha/linux-
+  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:261)
+- **5.4 Record:** The verified chain is `sof_of_probe()` →
+  `snd_sof_device_probe()` → `sof_probe_continue()` →
+  `sof_init_environment()` → `snd_sof_probe()` → `mt8195_dsp_probe()` →
+  `platform_parse_resource()`. Driver-core unbind and failed synchronous
+  probe both run devres cleanup. With SOF workqueue probing enabled, a
+  worker error is logged and cleanup occurs at eventual unbind. [SOF
+  probe dispatch](/home/sasha/linux-cve/sound/soc/sof/core.c:710) ·
+  [Driver-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+- **5.5 Record:** The local MT8186 sibling uses the same unmanaged call.
+  Its separate upstream conversion confirms the parallel pattern and
+  introduces no dependency for MT8195. [MT8186 call
+  site](/home/sasha/linux-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:52)
 
 ### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The checked-out reader passes the original name to
-`dir_emit()` after `up_read()`. It also passes no saved name to the
-within-call cursor helper. |
-| 6.2 Backport difficulty | **Clean apply.** All four hunks apply at a
-12-line offset. In a temporary copy, the resulting release function,
-cursor helpers and readdir implementation are byte-identical to upstream
-immediately after `341c65579de5`. The patched `dir.o` compiled against
-the checkout’s configured x86-64 headers. |
-| 6.3 Related fixes | `5b106fd1030d` repairs the fallback tree search,
-but still searches with an empty name. Inspection of the current
-implementation confirms there is no equivalent name copy or within-call
-full-key fix. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile independently reports 7.3.6. The affected
+  line is present in `HEAD`. [Kernel version](/home/sasha/linux-
+  cve/Makefile:2)
+- **6.2 Record:** The local driver blob is identical to the candidate’s
+  upstream preimage, `4d6e9300a9c03`. `git apply --check --verbose`
+  passed. In an isolated ARM64 `defconfig` build, the patched MT8195
+  driver, OF reserved-memory implementation, and coherent-DMA objects
+  compiled. `nm` confirmed the driver references the symbol defined by
+  the OF object. The build had `CONFIG_SND_SOC_SOF_MT8195=m` and
+  `CONFIG_OF_RESERVED_MEM=y`.
+- **6.3 Record:** Scoped history searches and inspection of the local
+  driver, SOF teardown, and platform-bus cleanup found no equivalent
+  release. The checked-out driver was left untouched. [MT8195
+  teardown](/home/sasha/linux-
+  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:288) · [Platform DMA
+  cleanup](/home/sasha/linux-cve/drivers/base/platform.c:1564)
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** Kernfs directory iteration serves
-sysfs and cgroupfs. Both configurations select `KERNFS` and are enabled
-in the checkout’s build configuration. |
-| 7.2 Activity | The last 20 local `fs/kernfs` changes include readdir,
-notification locking, attribute lifetime and file-handle fixes. The
-relevant lock change is recent on this branch. |
+- **7.1 Record:** **PERIPHERAL**, specific to the MediaTek MT8195 SOF
+  audio DSP. The driver matches `mediatek,mt8195-dsp` and is controlled
+  by `CONFIG_SND_SOC_SOF_MT8195`. [Device match](/home/sasha/linux-
+  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:504) ·
+  [Kconfig](/home/sasha/linux-cve/sound/soc/sof/mediatek/Kconfig:35)
+- **7.2 Record:** The latest 20 path-limited MediaTek SOF commits show
+  maintenance through January 2026. The latest local change to this
+  specific file was the July 2025 resource-lookup conversion. Blame
+  dates the missing cleanup to the original driver.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Readers of kernfs-backed directories whose entries
-can change during enumeration, including sysfs and cgroupfs users. |
-| 8.2 Trigger | The lifetime problem requires a concurrent rename that
-retires the old dynamic name during unlocked emission. The ordering
-problem requires an entry change and a relevant hash collision. Read
-access suffices for the reader. The frequency and an unprivileged
-process’s ability to cause the writer side were not established. |
-| 8.3 Severity | **HIGH** for a possible read from freed kernel memory.
-Incorrect directory enumeration is a separate consequence supported by
-the cursor logic and review. No crash or disclosure was verified on this
-checkout. |
-| 8.4 Trade-off | **High benefit, low backport risk.** The patch
-restores the lifetime guarantee assumed by the local lock change while
-retaining unlocked emission. The allocation, copy and exceptional exits
-are the concrete costs. |
+- **8.1 Record:** The local Cherry board description enables the DSP and
+  supplies `adsp_device_mem`, a `no-map` shared DMA pool, at index 0.
+  This verifies an affected in-tree hardware configuration. [Cherry
+  reserved pool](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:188) · [DSP
+  assignment](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:276)
+- **8.2 Record:** The trigger is a successful pool assignment followed
+  by unbind, or a later synchronous probe failure and retry on the same
+  device. It requires no timing race. The manual sysfs unbind attribute
+  has mode `0200`. No ordinary unprivileged audio-operation trigger was
+  established. [Sysfs unbind](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **8.3 Record:** **HIGH for DSP availability on the affected device.**
+  `dma_assign_coherent_memory()` returns `-EBUSY` if `dev->dma_mem`
+  remains set. That error propagates out of MT8195 probe. A focused host
+  test using the local helper and coherent-DMA function bodies, with
+  mocked OF dispatch and devres teardown, confirmed the old reassignment
+  fails, managed teardown permits reassignment, and devres allocation
+  failure leaves the pool unattached. Physical-board behavior and field
+  frequency remain unverified. [DMA assignment](/home/sasha/linux-
+  cve/kernel/dma/coherent.c:87) · [Probe error
+  propagation](/home/sasha/linux-
+  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52)
+- **8.4 Record:** **High benefit for affected reprobes, low regression
+  risk.** The change restores the ability to attach the DSP again and
+  frees the stale tracking record. Its scope is one probe-time call to
+  an existing helper.
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-**9.1 Record:** The strongest evidence for backporting is the local
-name-lifetime error, the lock-change author’s explicit dependency on a
-copy, and the exact match between the patched iterator and the upstream
-combined implementation. The costs are the per-call allocation, per-
-entry copying and overlong-name behavior. Field incidence and runtime
-validation on a booted, patched v7.3.6 kernel remain unverified.
+- **9.1 Record:** The concrete rebind failure, missing release,
+  available prerequisite, identical preimage, ARM64 compile, and focused
+  lifecycle test favor backporting. The limits are hardware-specific
+  reach, one additional allocation, and no board-level test or field-
+  frequency data.
+- **9.2 Record:** Applying the requested checklist to this checkout
+  gives the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:11)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | The copy spans the unlocked
-use. The patched kernel object compiled, and eight isolated checks
-passed against the patched comparator and cursor helpers. These checks
-covered ordering and cursor behavior with stubbed kernel primitives. |
-| Fixes a real user-facing bug | **PASS** | A userspace directory read
-can consume a name whose lifetime the node reference does not guarantee.
-|
-| Important issue | **PASS** | Kernel memory lifetime on a userspace-
-facing read path. |
-| Small and contained | **PASS** | 50 changed lines in one file. The
-default three-context diff has 105 source lines including context. The
-identical change with two context lines has 93 and also passes `git
-apply --check`. |
-| No new feature or public API | **PASS** | Only static helpers and
-private per-call state change. The directory cookie format is preserved.
-|
-| Applies to this tree | **PASS** | Clean application, successful object
-compilation and byte-for-byte comparison with upstream. |
+| Obviously correct and tested | PASS | Matching acquire/release paths,
+ARM64 compile, focused lifecycle test |
+| Fixes a real user-affecting bug | PASS | Stale coherent-pool
+attachment can block DSP reprobe |
+| Important issue | PASS | Loss of SOF DSP availability after an
+affected retry or rebind |
+| Small and contained | PASS | One line replaced in one driver |
+| No new feature or API | PASS | Uses a helper already exported by this
+tree |
+| Applies to the local tree | PASS | Identical preimage, clean apply
+check, successful object build |
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-correctness and memory-safety fix.
-
-**9.4 Record:** Include the candidate in v7.3.6. The existing local lock
-change makes the saved name necessary during normal directory iteration.
-
-### Verification
-
-- **Phase 1:** Checked the repository root, `git describe HEAD`,
-  Makefile version and commit identity. Read the candidate’s full Git
-  message and trailers and matched both diff blob IDs to the supplied
-  patch.
-- **Phase 2:** Used `git show --numstat`, raw blob IDs and the unified
-  diff to verify the file count, line counts, four hunks, allocation,
-  cleanup and error paths.
-- **Phase 3:** Ran bounded blame on the local and upstream-parent
-  iterators, path-limited file and author histories, direct parent
-  checks, and `merge-base --is-ancestor` against `HEAD` and the
-  preceding release. Read `9aab10a0249e`, `5b106fd1030d`, `18972293f131`
-  and the relevant `MAINTAINERS` entries.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w` and `-m`, retrieved the v1
-  mailbox and read both review threads. Direct web fetches failed and
-  direct HTTP returned 403. The `b4` archive interface supplied the
-  messages and stable-list search results. The candidate-specific stable
-  search and targeted stale-name report search returned no match.
-- **Phase 5:** Semcode was unavailable. Searched and read the local
-  syscall handlers, VFS iterator, kernfs operations table, cursor
-  helpers, comparator, reference counting, name accessors and sysfs
-  rename path.
-- **Phase 6:** Ran `git apply --check`, applied the candidate to a
-  temporary copy, compared the iterator text with upstream, compiled
-  `dir.o` with Kbuild and confirmed its symbols. The tracked checkout
-  remained clean.
-- **Phase 7:** Checked the last 20 path-limited subsystem commits,
-  Kconfig selections, `.config` and the sysfs and cgroup kernfs setup
-  paths.
-- **Phase 8:** Verified where the reader unlocks, where emission
-  consumes the name and where rename retires it. Compiled and ran eight
-  deterministic cursor assertions covering hash-only fallback, full-key
-  bounds, namespace filtering, pinned-node advance and end-of-directory.
-  All passed.
-- **Phase 9:** Checked the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8), measured both
-  diff presentations and verified both apply. No full-kernel boot,
-  runtime race reproduction or field-impact measurement was performed.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver resource-lifetime fix.
+- **9.4 Record:** Backport the commit unchanged to the checked-out
+  v7.3.6 tree.
 
 **YES**
 
- fs/kernfs/dir.c | 50 ++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 37 insertions(+), 13 deletions(-)
+ sound/soc/sof/mediatek/mt8195/mt8195.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index f97bcfce2212c..335aee83ff8c2 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -1917,18 +1917,24 @@ static int kernfs_dir_fop_release(struct inode *inode, struct file *filp)
+diff --git a/sound/soc/sof/mediatek/mt8195/mt8195.c b/sound/soc/sof/mediatek/mt8195/mt8195.c
+index 4d6e9300a9c03..e4b6b6c18e025 100644
+--- a/sound/soc/sof/mediatek/mt8195/mt8195.c
++++ b/sound/soc/sof/mediatek/mt8195/mt8195.c
+@@ -49,7 +49,7 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
+ 	struct mtk_adsp_chip_info *adsp = data;
+ 	int ret;
  
- /*
-  * Find where a listing left off.  @resumed says whether @pos is still that
-- * entry; if not, the first entry at or after @hash is returned instead.
-+ * entry; if not, the search falls back to @hash, keyed by @name if given.
-  */
- static struct kernfs_node *kernfs_dir_pos(const struct ns_common *ns,
- 	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos,
--	bool *resumed)
-+	const char *name, bool *resumed)
- {
- 	if (resumed)
- 		*resumed = false;
- 	if (pos) {
-+		/*
-+		 * A rename keeps the hash if the new name hashes the same, so
-+		 * check @name too.  Otherwise the caller would step over the
-+		 * entry now sitting where @pos used to be.
-+		 */
- 		int valid = kernfs_active(pos) &&
- 			rcu_access_pointer(pos->__parent) == parent &&
--			hash == pos->hash;
-+			hash == pos->hash &&
-+			(!name || !strcmp(name, kernfs_rcu_name(pos)));
- 		kernfs_put(pos);
- 		if (!valid)
- 			pos = NULL;
-@@ -1940,13 +1946,13 @@ static struct kernfs_node *kernfs_dir_pos(const struct ns_common *ns,
- 
- 		/*
- 		 * Keep a node only on the way left, so the search ends on the
--		 * first entry at or after @hash.  The empty name sorts before
--		 * every entry sharing the hash, so it lands on the first.
-+		 * first entry after the key.  An empty @name sorts before all
-+		 * entries sharing the hash, so it lands on the first of them.
- 		 */
- 		while (node) {
- 			struct kernfs_node *kn = rb_to_kn(node);
- 
--			if (kernfs_name_compare(hash, "", ns, kn) < 0) {
-+			if (kernfs_name_compare(hash, name ?: "", ns, kn) < 0) {
- 				pos = kn;
- 				node = node->rb_left;
- 			} else {
-@@ -1967,12 +1973,13 @@ static struct kernfs_node *kernfs_dir_pos(const struct ns_common *ns,
- }
- 
- static struct kernfs_node *kernfs_dir_next_pos(const struct ns_common *ns,
--	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos)
-+	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos,
-+	const char *name)
- {
- 	bool resumed;
- 
--	pos = kernfs_dir_pos(ns, parent, hash, pos, &resumed);
--	/* Step over @pos only if it survived; two entries can share a hash. */
-+	pos = kernfs_dir_pos(ns, parent, hash, pos, name, &resumed);
-+	/* Step over @pos only if it survived; @name finds the spot if not. */
- 	if (pos && resumed) {
- 		do {
- 			struct rb_node *node = rb_next(&pos->rb);
-@@ -1991,25 +1998,42 @@ static int kernfs_fop_readdir(struct file *file, struct dir_context *ctx)
- 	struct dentry *dentry = file->f_path.dentry;
- 	struct kernfs_node *parent = kernfs_dentry_node(dentry);
- 	struct kernfs_node *pos = file->private_data;
-+	char *name __free(kfree) = NULL;
- 	struct kernfs_root *root;
- 	const struct ns_common *ns = NULL;
- 
- 	if (!dir_emit_dots(file, ctx))
- 		return 0;
- 
-+	/*
-+	 * One buffer for the call, holding the name of the entry the listing
-+	 * is on.  PATH_MAX: kernfs bounds no single name.
-+	 */
-+	name = kmalloc(PATH_MAX, GFP_KERNEL);
-+	if (!name)
-+		return -ENOMEM;
-+
- 	root = kernfs_root(parent);
- 	down_read(&root->kernfs_rwsem);
- 
- 	if (kernfs_ns_enabled(parent))
- 		ns = kernfs_info(dentry->d_sb)->ns;
- 
--	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos, NULL);
-+	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos, NULL, NULL);
- 	     pos;
--	     pos = kernfs_dir_next_pos(ns, parent, ctx->pos, pos)) {
--		const char *name = kernfs_rcu_name(pos);
-+	     pos = kernfs_dir_next_pos(ns, parent, ctx->pos, pos, name)) {
- 		unsigned int type = fs_umode_to_dtype(pos->mode);
--		int len = strlen(name);
- 		ino_t ino = kernfs_ino(pos);
-+		int len;
-+
-+		/*
-+		 * The copy is also the resume key, so a truncated name would
-+		 * resume here again.  getname() caps a path, so only an
-+		 * in-kernel caller can get here; end the listing instead.
-+		 */
-+		len = strscpy(name, kernfs_rcu_name(pos), PATH_MAX);
-+		if (WARN_ON_ONCE(len < 0))
-+			break;
- 
- 		ctx->pos = pos->hash;
- 		file->private_data = pos;
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret) {
+ 		dev_err(dev, "of_reserved_mem_device_init failed\n");
+ 		return ret;
 -- 
 2.53.0
 
