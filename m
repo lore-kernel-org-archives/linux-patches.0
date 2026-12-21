@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869720;
-	b=Hqgq2I1sWoeyzDbuLmmhXQtiHKEp165zoqEObdqbIJQUVikQ0/10kv28UYhKdCPyJuNl
-	 4ExyTbvVB2b3hCgHEdi1eSruDTUKrl5I3T7S/bhVcKbIGrYBTr+59GTGPIDt/Ura7nvt7
-	 xjDHkisNN7IU00qFsD2Ujf8pqvBIT1KKDIkAoGVGyT2akviwCpgyV0FhUDoasbkEOqcf6
-	 c8rgncdaTfc19vGrt2aW34csAuX+10n6JjAqQngCJRKXCvYfVtMR4NwKHpOPhPmVk+uDG
-	 zy2HezmSZat1riPDblGCo2T44JndxXpINzf1lwfwSjL1gkAVmDHud8rJQqE8rwXwpKA==
+	t=1797869723;
+	b=MkG9vZSTWC/m4gcWDBpfKXFtLfjjxlI1LZ3AYKyTHaGBSCZ/X/t6/LYExQOaE7MCVYpB
+	 QmZ6FFl7jQUl1F0Rr7Z/6myLb7pRWHlkcer8JjWyxfmuPHo4/fARbYAoaaA5xS1w0rouE
+	 Jjr25paumObFX0UwY0cwOcK7epCi7/xM2D3GtYiM+ywLYxnMFHlvCAv1rn+BtWxiQLpsK
+	 KWnTfj50bXSdDZjUv3LypbRtDU4s9Oy8oF5nIC0jt3WxDk4fVyxA+sOYn5NYVVChlCcb8
+	 G5Er9+PYmoR/3OVNCOhqwO524DPC9TRlHtX3sMU0Yngtk0ZXzO0SS4KWIgBPPiYc9FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869723;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R/pX8drVNQrVpO7UuWRJ63G5szmgl7LjkOrhLj49XPo=;
-	b=uY5wQiyZb2s3L/6mKYy4FsZksz3P3oLzqMqgO9Od2Tfr3/WHW+7nG0DGeMjhUVHFZPy9
-	 WsBqtD2lRowpwvTWNLFCEBL1/sXju+apvUNZpUUuXnTeZOGQbHN1RqTcjHcsKd0x46X21
-	 J4xoeT8Ex39+ipGy+REBSm/kEHvQ7hp+g4xezz+K7wL8fdYLJEoCwPngkaOz6V4qQ401N
-	 DYyl9vNoZBJsBx6JF9dvEIH6/ifeUxs9BYTpFktwkjueqh980B2I9RwkmPkYSHOK8lnOa
-	 W49f3t8OV7Vh7z+aINcgAQEgxcrhyqaO13Uf65T3h6jt2RgONPERuflBa/cFShu5K/A==
+	bh=MAJSIS0CcBsea07iys+ED6bDciRIhesV63mwBd/WYH8=;
+	b=tQqutOjaB4Nqij76uaSnYC1nacE2wTBWMplLXjA4SRP3MfWPUug5A6UkGmda6Flomf6Q
+	 wZDH5dFbkuoGQDqYl29s1MyqWcl78IrA3lYM5veoZiA/PHJdGJZzNGwtCZyjTAiOeyTKo
+	 BOJjSAnPYc8gC8jLmEEoWgfkrA5OgwUjR213DRbx8/vO7K95GY1x5P7px26mO0M74lywL
+	 pjf44LlaMaV7QrtYDos+VNs5USvHJx/vwV724bORHvxsJIkfLZlgSO74VJOQ7c5PA9jqJ
+	 NfqtB0yL5Rdz0dUl/fRMMfoG7bbiH/Zy7YdXKFZDpYLyBKofiyY1EwqPg8TVWJvv9+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EmqHkjcd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k5XPIcSN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93EC4606A337;
-	Mon, 21 Dec 2026 16:15:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A1E6606A31A;
+	Mon, 21 Dec 2026 16:15:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EmqHkjcd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00F6C1F000D9;
-	Mon, 21 Dec 2026 16:15:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k5XPIcSN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B9931F000D9;
+	Mon, 21 Dec 2026 16:15:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869720;
-	bh=R/pX8drVNQrVpO7UuWRJ63G5szmgl7LjkOrhLj49XPo=;
+	s=korg; t=1797869723;
+	bh=MAJSIS0CcBsea07iys+ED6bDciRIhesV63mwBd/WYH8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EmqHkjcdlI3pdbCX1PY7BTP8ZJ3r0N7gi41Px8r8wsjZ9H+0uteWU41Tf7fhbmdPc
-	 8KFRoJUcSy1jaRmnGe3y5q/nBevF5qFIIUrRvyv49Sk9lTRxzajhqDOM6R6EcvI9Xg
-	 QxJY88Ih/vcptshpgad3rPpqUiQh+rM+9+I3YWtc=
+	b=k5XPIcSNlgsGUPxKiemZz49XR4afYuu9vlJTLmISw2Q6XzlgHZoqzJRVt2aNbhJe/
+	 mudA6JumkSj8J2ABckYbGQ/X5SgIWTCg71HVxtrRF6r8w4fFMvu6kfJyMKOOumt9oi
+	 iAml+aZn9jywuTPSezJl8FSf01SaNkJhSDJUz9tQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 149/336] mptcp: stop resending data to a peer that fell back
-Date: Mon, 21 Dec 2026 16:51:30 +0100
-Message-ID: <20261221155106.806562299@linuxfoundation.org>
+Subject: [PATCH 6.18 150/336] mptcp: dont resend data acked without MPTCP opts
+Date: Mon, 21 Dec 2026 16:51:31 +0100
+Message-ID: <20261221155106.828943673@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,206 +67,146 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-commit 95c616c962fb8c342eff12a4be56ae7ec4eb61c1 upstream.
+commit 2bf5f1f400fa7dfd44ec1a0a6a966ce7c070960b upstream.
 
-recv() on an established MPTCP connection can silently return data that
-it has returned before, again and again, if the receiver falls back to
-TCP and the sender does not.
+The previous commit resets the subflow, instead of resending data that
+has been acked without MPTCP options, but only if this data had already
+been resent. Data acked without these options the first time was still
+resent once: a peer that had fallen back to TCP alone, e.g. because a
+middlebox removed the DSS of new data after a zero window probe,
+delivered it a second time to the application, without error.
 
-While no DATA_ACK arrives, the MPTCP retransmit timer makes
-mptcp_sendmsg_frag() queue old data on the subflow again: either
-fragments from __mptcp_retrans(), or a zero window probe. That is only
-correct while the receiver reads the DSS mapping of these bytes and
-drops them as duplicates: a receiver that has fallen back to TCP
-delivers them as new data. But mptcp_incoming_options() ignores a bare
-ACK, one with no MPTCP option, on a fully established subflow, so a
-sender that gets only bare ACKs from that receiver stays in MPTCP mode:
+Track the TCP sequence number acked with MPTCP options, to also catch
+data acked without them the first time. Only before any MP_JOIN subflow
+has been established, also for the data already resent: after that, the
+peer can no longer fall back to TCP, and the Data ACK can be omitted
+when its value does not advance, see RFC 8684, sections 3.7 and 3.3.2.
+On a single subflow, a peer omitting the Data ACK like this can then see
+its subflow reset if this Data ACK is lost, as before at the next
+resend, or if it drops data after having acked it at the TCP level.
 
-    sender                            receiver
-    ======                            ========
-    send bytes N to M
-    (a middlebox removes the DSS)
-                                      no DSS: fall back
-                                      deliver N to M, send a bare ACK
-    no DATA_ACK, the timer expires
-    send bytes N to M again
-                                      deliver N to M again  <-- wrong
-                                      send a bare ACK
+This issue has been reported by Clashiko, and reproduced with a new
+Packetdrill test: data acked without MPTCP options was resent at the
+MPTCP level, instead of a reset:
 
-The fix used here is to:
-- reset the subflow, with the reason "middlebox interference", when
-  mptcp_sendmsg_frag() has more old data to queue and only bare ACKs
-  have acknowledged the old data queued so far. The test reads
-  old_data_pending, which the earlier commit "mptcp: do not fallback
-  while old data is in flight" sets when old data is queued. That commit
-  clears it when a segment with a DSS, other than an infinite mapping,
-  acknowledges old_data_end, the TCP sequence number after that data.
-  The reset is counted in FallbackFailed: the peer has likely fallen
-  back, but this side cannot
-- clear old_data_pending for a segment with any other MPTCP option too,
-  in mptcp_incoming_options(). An infinite mapping stays the exception
-- skip a zero window probe while the TCP retransmit queue of the subflow
-  holds data: the MPTCP retransmit timer, armed when a push leaves data
-  behind, tries again later
-- drop the segment in mptcp_incoming_options() if the push done when
-  processing its DATA_ACK resets the subflow: it is not queued on the
-  closed subflow then, as with a reset done earlier
+  dss_resend_after_bare_ack_reset_server.pkt:28: error handling packet: live packet payload: expected 0 bytes vs actual 1000 bytes
 
-This limits the repeats, but does not prevent the first one: data that
-was new when it was first sent does not set old_data_pending, so its
-first MPTCP-level retransmission is still delivered twice by a peer that
-has fallen back. After a failed MP_JOIN, more of the reinjected data can
-be. The same is true for a zero window probe whose DSS is removed: a
-peer falling back on it delivers it as the next byte, then this byte
-again, when it is sent as new data.
-
-A consequence: a peer still in MPTCP mode, whose options are removed on
-the way back for a while only, recovered once the options came back.
-Its subflow is now reset as soon as more old data is due.
-
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch:
-between two unmodified Linux hosts, nftables removing the MPTCP options
-in the middle of the transfer, so that only the receiver falls back.
-Without this patch, the reader got the same data again and again, here
-65 MB more than once in 120 seconds:
-
-  receiver 127.514: READ-TOTAL outcome iii-repeat-or-gap bytes 68255744 of 8388608 missing 0 twice 65650688 [...]
-  [...] took 120.0 s end: limit: still data after 120 s
+Two other new tests check that this data is still resent after a join,
+but not after a join rejected by the peer.
 
 Fixes: 119d51e225fe ("mptcp: fallback when MPTCP opts are dropped after 1st data")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comments, also in struct mptcp_subflow_context. No timer
-  arming when a probe is skipped: "mptcp: arm the rtx timer if a push
-  leaves data behind" already does it. Commit message: the first repeat
-  is still delivered, and a peer that loses its options for a while only
-  is now reset + how the issue was found, and its symptoms. Count the
-  reset in MPTCP_MIB_FALLBACKFAILED. Drop the segment if the push resets
-  the subflow, update comments, and commit message: the zero window probe
-  whose DSS is removed. ]
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-8-60e7d20d3bb6@kernel.org
+Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-9-60e7d20d3bb6@kernel.org
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/mib.h      |    2 +-
- net/mptcp/options.c  |   16 ++++++++++------
- net/mptcp/protocol.c |   21 ++++++++++++++++++++-
- net/mptcp/protocol.h |    2 +-
- 4 files changed, 32 insertions(+), 9 deletions(-)
+ net/mptcp/options.c  |   19 ++++++++++++++-----
+ net/mptcp/protocol.c |   11 ++++++++---
+ net/mptcp/protocol.h |    2 ++
+ net/mptcp/subflow.c  |    2 ++
+ 4 files changed, 26 insertions(+), 8 deletions(-)
 
---- a/net/mptcp/mib.h
-+++ b/net/mptcp/mib.h
-@@ -86,7 +86,7 @@ enum linux_mptcp_mib_field {
- 	MPTCP_MIB_MD5SIGFALLBACK,	/* Conflicting TCP option enabled */
- 	MPTCP_MIB_DSSFALLBACK,		/* Bad or missing DSS */
- 	MPTCP_MIB_SIMULTCONNFALLBACK,	/* Simultaneous connect */
--	MPTCP_MIB_FALLBACKFAILED,	/* Can't fallback due to msk status */
-+	MPTCP_MIB_FALLBACKFAILED,	/* Can't fallback: msk/subflow status */
- 	MPTCP_MIB_WINPROBE,		/* MPTCP-level zero window probe */
- 	__MPTCP_MIB_MAX
- };
 --- a/net/mptcp/options.c
 +++ b/net/mptcp/options.c
-@@ -1267,6 +1267,12 @@ bool mptcp_incoming_options(struct sock
+@@ -1062,6 +1062,10 @@ static bool check_fully_established(stru
+ 		pr_warn_once("bogus mpc option on established client sk");
+ 
+ set_fully_established:
++	/* the peer can no longer fall back to TCP */
++	if (subflow->request_join)
++		set_bit(MPTCP_JOINED, &msk->flags);
++
+ 	if (mp_opt->deny_join_id0)
+ 		WRITE_ONCE(msk->pm.remote_deny_join_id0, true);
+ 
+@@ -1267,11 +1271,16 @@ bool mptcp_incoming_options(struct sock
  	if (!check_fully_established(msk, sk, subflow, skb, &mp_opt))
  		return sk->sk_state != TCP_CLOSE;
  
-+	/* MPTCP opt acking the old data, not an infinite map: no fallback */
-+	if (unlikely(subflow->old_data_pending) && mp_opt.suboptions &&
-+	    !(mp_opt.use_map && !mp_opt.data_len) &&
-+	    !before(TCP_SKB_CB(skb)->ack_seq, subflow->old_data_end))
-+		subflow->old_data_pending = 0;
-+
- 	if (unlikely(mp_opt.suboptions != OPTION_MPTCP_DSS)) {
- 		if ((mp_opt.suboptions & OPTION_MPTCP_FASTCLOSE) &&
- 		    READ_ONCE(msk->local_key) == mp_opt.rcvr_key) {
-@@ -1314,12 +1320,6 @@ bool mptcp_incoming_options(struct sock
- 			return true;
- 	}
- 
--	/* DSS acking the old data, not an infinite map: no peer fallback */
--	if (unlikely(subflow->old_data_pending) &&
+-	/* MPTCP opt acking the old data, not an infinite map: no fallback */
+-	if (unlikely(subflow->old_data_pending) && mp_opt.suboptions &&
 -	    !(mp_opt.use_map && !mp_opt.data_len) &&
 -	    !before(TCP_SKB_CB(skb)->ack_seq, subflow->old_data_end))
 -		subflow->old_data_pending = 0;
--
- 	/* we can't wait for recvmsg() to update the ack_seq, otherwise
- 	 * monodirectional flows will stuck
- 	 */
-@@ -1340,6 +1340,10 @@ bool mptcp_incoming_options(struct sock
- 		return true;
- 	}
- 
-+	/* the push from ack_update_msk() can reset the subflow */
-+	if (unlikely(sk->sk_state == TCP_CLOSE))
-+		return false;
++	/* MPTCP opts, not an infinite map: the peer did not fall back */
++	if (mp_opt.suboptions && !(mp_opt.use_map && !mp_opt.data_len)) {
++		u32 ack_seq = TCP_SKB_CB(skb)->ack_seq;
 +
- 	mpext = skb_ext_add(skb, SKB_EXT_MPTCP);
- 	if (!mpext)
- 		return false;
++		if (after(ack_seq, subflow->opt_ack_seq))
++			subflow->opt_ack_seq = ack_seq;
++		if (unlikely(subflow->old_data_pending) &&
++		    !before(ack_seq, subflow->old_data_end))
++			subflow->old_data_pending = 0;
++	}
+ 
+ 	if (unlikely(mp_opt.suboptions != OPTION_MPTCP_DSS)) {
+ 		if ((mp_opt.suboptions & OPTION_MPTCP_FASTCLOSE) &&
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -1263,6 +1263,7 @@ static int mptcp_sendmsg_frag(struct soc
- 			      struct mptcp_data_frag *dfrag,
- 			      struct mptcp_sendmsg_info *info)
+@@ -893,6 +893,9 @@ static void mptcp_subflow_joined(struct
  {
-+	struct mptcp_subflow_context *subflow = mptcp_subflow_ctx(ssk);
- 	u64 data_seq = dfrag->data_seq + info->sent;
- 	int offset = dfrag->offset + info->sent;
- 	struct mptcp_sock *msk = mptcp_sk(sk);
-@@ -1352,11 +1353,29 @@ alloc_skb:
- 			return 0;
- 		}
+ 	mptcp_subflow_ctx(ssk)->map_seq = READ_ONCE(msk->ack_seq);
+ 	msk->allow_infinite_fallback = false;
++	/* an active join is added once fully established, see options.c */
++	if (!mptcp_subflow_ctx(ssk)->request_join)
++		set_bit(MPTCP_JOINED, &msk->flags);
+ 	mptcp_event(MPTCP_EVENT_SUB_ESTABLISHED, msk, ssk, GFP_ATOMIC);
+ }
  
-+		/* a new probe would move old_data_end: one at a time */
-+		if (!tcp_rtx_queue_empty(ssk)) {
-+			tcp_remove_empty_skb(ssk);
-+			return 0;
-+		}
-+
- 		zero_window_probe = true;
- 		data_seq = snd_una - 1;
+@@ -1364,10 +1367,12 @@ alloc_skb:
  		copy = 1;
  	}
  
-+	/* old data acked without MPTCP opts: the peer may have fallen back */
-+	if (unlikely(before64(data_seq, msk->snd_nxt) &&
-+		     subflow->old_data_pending &&
-+		     !before(tcp_sk(ssk)->snd_una, subflow->old_data_end))) {
-+		tcp_remove_empty_skb(ssk);
-+		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_FALLBACKFAILED);
-+		subflow->reset_transient = 0;
-+		subflow->reset_reason = MPTCP_RST_EMIDDLEBOX;
-+		mptcp_subflow_reset(ssk);
-+		return -EAGAIN;
-+	}
-+
- 	copy = min_t(size_t, copy, info->limit - info->sent);
- 	if (!sk_wmem_schedule(ssk, copy)) {
+-	/* old data acked without MPTCP opts: the peer may have fallen back */
++	/* data acked without MPTCP opts: the peer may have fallen back, only
++	 * possible before a join, see RFC 8684
++	 */
+ 	if (unlikely(before64(data_seq, msk->snd_nxt) &&
+-		     subflow->old_data_pending &&
+-		     !before(tcp_sk(ssk)->snd_una, subflow->old_data_end))) {
++		     !test_bit(MPTCP_JOINED, &msk->flags) &&
++		     after(tcp_sk(ssk)->snd_una, subflow->opt_ack_seq))) {
  		tcp_remove_empty_skb(ssk);
-@@ -1379,7 +1398,7 @@ alloc_skb:
- 	TCP_SKB_CB(skb)->end_seq += copy;
- 	tcp_skb_pcount_set(skb, 0);
- 
--	/* old data mapped again: no fallback until acked with a DSS */
-+	/* old data mapped again: no fallback until acked with MPTCP opts */
- 	if (unlikely(before64(data_seq, msk->snd_nxt))) {
- 		mptcp_subflow_ctx(ssk)->old_data_end = tcp_sk(ssk)->write_seq;
- 		mptcp_subflow_ctx(ssk)->old_data_pending = 1;
+ 		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_FALLBACKFAILED);
+ 		subflow->reset_transient = 0;
 --- a/net/mptcp/protocol.h
 +++ b/net/mptcp/protocol.h
-@@ -548,7 +548,7 @@ struct mptcp_subflow_context {
- 		is_mptfo : 1,	    /* subflow is doing TFO */
- 		mpc_drop : 1,	    /* the MPC option has been dropped in a rtx */
- 		resetting : 1,	    /* subflow is resetting */
--		old_data_pending : 1, /* old_data_end not acked with a DSS */
-+		old_data_pending : 1, /* old data not acked with MPTCP opts */
- 		__unused : 8;
- 	bool	data_avail;
- 	bool	scheduled;
+@@ -118,6 +118,7 @@
+ #define MPTCP_WORK_CLOSE_SUBFLOW 3
+ #define MPTCP_RTX_ENABLED	4
+ #define MPTCP_ORPHAN_COUNTED	5
++#define MPTCP_JOINED		6
+ 
+ /* MPTCP socket release cb flags */
+ #define MPTCP_PUSH_PENDING	1
+@@ -592,6 +593,7 @@ struct mptcp_subflow_context {
+ 	int     cached_sndbuf;	    /* sndbuf size when last synced with the msk sndbuf,
+ 				     * protected by the msk socket lock
+ 				     */
++	u32	opt_ack_seq;	    /* highest TCP ack_seq with MPTCP opts */
+ 
+ 	struct	sock *tcp_sock;	    /* tcp sk backpointer */
+ 	struct	sock *conn;	    /* parent mptcp_sock */
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -586,6 +586,7 @@ static void subflow_finish_connect(struc
+ 
+ 	msk = mptcp_sk(parent);
+ 	subflow->rel_write_seq = 1;
++	subflow->opt_ack_seq = tcp_sk(sk)->snd_una;
+ 	subflow->conn_finished = 1;
+ 	subflow->ssn_offset = TCP_SKB_CB(skb)->seq;
+ 	pr_debug("subflow=%p synack seq=%x\n", subflow, subflow->ssn_offset);
+@@ -2130,6 +2131,7 @@ static void subflow_ulp_clone(const stru
+ 	new_ctx->tcp_state_change = old_ctx->tcp_state_change;
+ 	new_ctx->tcp_error_report = old_ctx->tcp_error_report;
+ 	new_ctx->rel_write_seq = 1;
++	new_ctx->opt_ack_seq = tcp_rsk(req)->snt_isn + 1;
+ 
+ 	if (subflow_req->mp_capable) {
+ 		/* see comments in subflow_syn_recv_sock(), MPTCP connection
 
 
