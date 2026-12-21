@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874385;
-	b=Klkr1F5DmTaVftLWn5GoM5MuLGaQfXKDIGZltMixh1y9hxk5PUCAT77vDto0s2T2ln+y
-	 Etw+5A11OwQz4+WgHqSxREmwB/EPDSY/tu7rEfcB5jvj2WivtkHVni6HDhAMXgQPqHAQI
-	 RYu34er/oyZ9SdUNP+GdDRSIgzn1QwzqtlXlNCbmCyssr8bmoQ+jxiT9O4g+nHi7eBPYe
-	 iZSMGW9/7DPKZy+iDDInZycAvbHlCdYcIdwv+0oSVq9F0y7sv8oZDvrHw0DrBcanHXnAI
-	 TvBhAMC/6KOxnsLpe9Mh99Wm2TMyTqqnprv+ZGYsqGUl3fAsHwQOsQFfrEhh5DEPiSw==
+	t=1797874387;
+	b=3HOSFQ5ZwiP6bMXun1qkGAagRhGHsztoR7U6FgxIGLV+uBjE5+sv8EzVB+t084CcaN5f
+	 Y4Mv29QcvjZHZENLx1E500U6a7DNocQpPSeUS/q3DC2giPeRHvA7t5vJb+CUmFltGTtnT
+	 5yY+s5ic4VKcaYaaZGGlbYpSqOAGzI0P3pWwfpc6XADrMBR/K4PCXImtG+JoG3G+l29r/
+	 /KDbw5CfVF5zk1pfMIUjqn380uL5sPe+ogGM2qNyN5N/uT7cUkTffUrEVWHwx+jEPN1nj
+	 siElxyD7Cwp4RF7fDWN9+ZJPqInJQeKkfVFjFrTCeXGHFpP6vRvokS7R7H3TPnhp8bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874387;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Fv/FR0Cf4tOTlkVBEaDYDfwruH0TKvTePzr5NJ9POgg=;
-	b=nU9STE06COXtwFcldmEL2Ff/kmU3qVVTN0gX8aMPinxXoegRiOrVQaSVIvyYLEqMMyoO
-	 kyeMl5UUINb6zjtWrfKFE4Upm61HyKwR1KclgyzOuRoyY7dIr/aTs50iblKAHFb+ChBSE
-	 SwlrDlLFxKCF3xqvdCwNKDx5e9fQ6NPYxAqhKyK3AE1xdRKu4Cvchi2i8fymeN7RD1bcj
-	 YTqX+1DVFsz3L4sRKX8Huv0Q4JGF62bX/EZY3YLrHxSq7SttciVFtm46BlW5fVlJbCBfr
-	 +0FcZZ9TsDylKXN5Cl2hoQJ9v0xZFwe8s1Pt4TsqpWyKdAuFY9jxfvIPnfSg6d3BZrw==
+	bh=2zgPOj3Zvq7wF+agH2m3crew3sThE+cfQ0baYN8LABc=;
+	b=pOAe9MwIpCBPO1sQItG2LYEQk3mL6XiHy60368oA/FAbjNau/sYRPlbZekcH+SPIEJ1n
+	 L9P+JWWT11zbfF/PLKOWzS+UI5koUGAcl0cUT7lXmNaT/wRcLLUT1G7e8q7iJbzTaV+q3
+	 Z6xgPlXIFm6iYrBjHb8Oc7ppfQZTuBwuifgbGLRfanlgjRQIdLHNiH0xMbs98ruwkB6zD
+	 aVA7i2K0cba4fU711GCqbQ1SsZAVnTMuoAqYDdi6FES8D9+4eCxlc+S0PDio0hp0/uPWY
+	 Ilm9nElMC6u2J4lGKlV8ybh/k2sHRtBR+gZx8AnjmYFgkCFB25K11YgP9QOHxHhwYzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPVUNYU9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9UD9AIA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CF46111172;
-	Mon, 21 Dec 2026 17:33:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1855B609DFA9;
+	Mon, 21 Dec 2026 17:33:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPVUNYU9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9F51F000DA;
-	Mon, 21 Dec 2026 17:33:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9UD9AIA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7331F008B4;
+	Mon, 21 Dec 2026 17:33:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874385;
-	bh=Fv/FR0Cf4tOTlkVBEaDYDfwruH0TKvTePzr5NJ9POgg=;
+	s=k20260515; t=1797874386;
+	bh=2zgPOj3Zvq7wF+agH2m3crew3sThE+cfQ0baYN8LABc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SPVUNYU9IWEJjxbesG3SiROtPnthRDSRIxbDv6u1e2nTCV7KdTiiij6l+xgA+atZj
-	 Q8MciFT3kRbWqEJqBvdmlXCa9SL5T+TDAWEIbGRGPQ9nkL8yoLf7Tdl4a4mXWDv7iL
-	 R22AQX2qPXtL/Gk0LwmCGzxxhyEi7nqaRUWON3DVYyxLzbefm5IGddjn/GTEzToTSP
-	 yQHZ1b1ttliSwyzB3/mfwi79AsudnqUcW5a+KGbwcnVfME+02HxEoDHga3nutSqQD5
-	 RY9SW3YS7CH4ATGqQB1IldcT79jbWBQWSXgteAQhPHS2zPSvylJcHiYmHpy3GOzl6M
-	 TQ16tHlUVJ8kA==
+	b=X9UD9AIA7AsYqPub2iSrVTBA6nk8BzqP7ltfuo/GPI2tlk2uRWPTwFkcsDJMsX0i1
+	 kWwKlhbfsHmgoMUQ/rQ+zJIiriKqdCRl9TTz9cWs2y0YhKQ6KIvVjnt9HMJh36G7v4
+	 2HwQDnlQ1Ebw17JGLSa8dMr0qecxz98eyWrK9jPzLfDDeR4922pNZ+h/H666GULZA4
+	 VZ9Xa4DEhKiGY0c4iEkhH5W2qiLCBBOoo6hx5TgLuWZp9gaovwM3pUm76YhEKKJwBm
+	 fshzfeUAATptpyt2Z99z3OMvPCPHQNW6bemdOoXgaOI0upSOzWYAnmcgOkHsGhjo/h
+	 FDoVt4ypmmvJg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	linux-pm@vger.kernel.org,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] powercap: intel_rapl: Add rugged Panther Lake support
-Date: Mon, 21 Dec 2026 11:59:08 -0500
-Message-ID: <20261221171316.1184659-633-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: rt5514: Move clk acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 11:59:09 -0500
+Message-ID: <20261221171316.1184659-634-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,325 +74,328 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 18f64d8ca6dfd93c05bfeeda6171a8493746de23 ]
+[ Upstream commit cc2977e802181ce6d239734be1ce02bfdbea2380 ]
 
-Add RAPL support for rugged Panther Lake.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the codec clocks with devm_clk_get*(component->dev, ...) in the
+component probe therefore leaks clk references on every card
+bind/unbind cycle.
 
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Link: https://patch.msgid.link/20260819174020.1184329-1-sathyanarayanan.kuppuswamy@linux.intel.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Move the mclk and dsp_calib_clk acquisition to rt5514_i2c_probe() so
+the clk references are tied to the physical device lifetime.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
+Link: https://patch.msgid.link/20260923061305.4041197-12-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6 (`stable/linux-7.3.y`). Commit
-`18f64d8ca6dfd` adds one CPU match so the existing MSR RAPL driver binds
-on rugged Panther Lake. That CPU model is already defined here, and the
-patch applies cleanly.
+Backport `cc2977e80218` to the checked-out **v7.3.6** tree. Each ASoC
+card rebind can acquire fresh clock references while the RT5514 I²C
+device still owns the previous ones. Moving the lookups to I²C probe
+stops that accumulation. The patch applies without edits, the patched
+codec object builds, and nine simulated probe cases passed. RT5514
+hardware testing remains unverified.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Subject is `powercap: intel_rapl: Add rugged Panther Lake
-support`.
-Record: [powercap/intel_rapl] [Add] [RAPL support for rugged Panther
-Lake, CPU model `INTEL_PANTHERLAKE_R`].
+| Step | Record: finding |
+|---|---|
+| 1.1 Subject | `ASoC: codecs: rt5514` · `Move` · Acquire the codec
+clocks when the I²C driver probes. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` ·
+`Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>` · `Signed-
+off-by: Mark Brown <broonie@kernel.org>` · `Link:` points to the [v2 sub
+mission](https://patch.msgid.link/20260923061305.4041197-12-
+chancel.liu@oss.nxp.com). These are all four trailers. |
+| 1.3 Body | The author describes a cumulative clock-reference leak on
+card unbind/rebind while the codec stays bound to I²C. The message gives
+no affected release, crash trace, or measured memory loss. |
+| 1.4 Hidden fix | The subject sounds like code movement. The body
+explicitly identifies the ownership error, and the local acquisition and
+teardown paths confirm it. |
 
-**Step 1.2:** Tags from `git show -s --format=fuller 18f64d8ca6dfd`:
-- Author: Srinivas Pandruvada `<srinivas.pandruvada@linux.intel.com>`
-  (2026-08-19)
-- Committer: Rafael J. Wysocki `<rafael.j.wysocki@intel.com>`
-  (2026-09-04)
-- `Signed-off-by: Srinivas Pandruvada`
-- `Link: https://patch.msgid.link/20260819174020.1184329-1-
-  sathyanarayanan.kuppuswamy@linux.intel.com`
-- `Signed-off-by: Rafael J. Wysocki`
-- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-
-  by:`, or `Cc: stable`
+### Phase 2 — Diff
 
-Record: Vendor RAPL author, applied by the PM maintainer. No bug-report
-or stable tags (absence is expected for this review).
+| Step | Record: finding |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/rt5514.c`, with 11
+insertions and 12 deletions across two probe functions. |
+| 2.2 Hunks | `rt5514_probe()` loses both clock lookups and the
+platform-device conversion. It still stores the component pointer and
+initializes `pll3_cal_value`. `rt5514_i2c_probe()` gains both lookups
+after platform data or firmware properties are read and before regmap
+setup and component registration. |
+| 2.3 Mechanism | The managed clock helper adds a devres entry to the
+I²C device on success. ASoC card teardown clears `component->card` and
+permits another probe, while the old entries remain on the I²C device. A
+subsequent successful lookup of a real clock adds another consumer
+reference. |
+| 2.4 Quality and risk | The lookups still use the same device and clock
+names. MCLK errors still propagate, and only `-EPROBE_DEFER` from the
+named calibration clock aborts probe. The behavior change to weigh is
+timing. These decisions now occur at I²C probe, so a card-only rebind no
+longer retries an absent clock or an ignored calibration-clock error. |
 
-**Step 1.3:** Body is one sentence: “Add RAPL support for rugged Panther
-Lake.” No stack trace, reproducer, or version range. The failure mode is
-implicit: that CPU is missing from `rapl_ids[]`, so the MSR RAPL driver
-does not register.
-Record: [Missing MSR RAPL on rugged Panther Lake] [No powercap control
-and no MSR RAPL PMU on that CPU] [Landed for 7.4; authored before
-7.3-rc1, committed after it] [Root cause is an omitted `x86_cpu_id`
-row].
+### Phase 3 — Git history
 
-**Step 1.4:** This is hardware ID enablement, not a cleanup disguised as
-a fix.
-Record: [Not a hidden bug fix. It is a one-line CPU ID for an existing
-driver, which stable rules accept as a device ID.]
+| Step | Record: finding |
+|---|---|
+| 3.1 Blame and introduction | `c9506bb84b62` introduced managed MCLK
+acquisition in codec probe, first released in v4.8. `fc9cab058376` added
+the calibration-clock lookup, first released in v4.16. `67e9bf093372`
+later converted MCLK to the optional helper. All three are ancestors of
+local `HEAD`. |
+| 3.2 Fixes target | There is no `Fixes:` trailer to follow. The
+introducing diffs and release ancestry establish provenance directly. |
+| 3.3 File history | Recent local changes include bias-restore error
+propagation and device-ID initializer updates. The candidate parent also
+has DAI-format metadata and a PM-ops naming change absent locally.
+Neither affects clock acquisition. |
+| 3.4 Author | Chancel Liu has multiple ASoC contributions in the local
+history, including machine-driver and clock-handling changes. Cezary
+Rojewski, the reviewer, authored the earlier RT5514 optional-MCLK
+conversion. Mark Brown is a listed ASoC maintainer. |
+| 3.5 Prerequisites | Both clock helpers, private fields, platform-data
+parsing, and callbacks already exist locally. The patch uses no symbol
+introduced by a sibling patch. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list evidence
 
-**Step 2.1:** `drivers/powercap/intel_rapl_msr.c`, +1/−0.
-Function/table: `rapl_ids[]`.
-Record: [1 file, +1] [`rapl_ids[]`] [single-file surgical ID addition].
+| Step | Record: finding |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` identified patch 11/21 in v1
+and v2. Both mailed diffs and the commit have the same patch ID. The
+subject gained `codecs:` in v2. Rojewski’s direct reply gives his review
+tag. I found no RT5514-specific objection or stable nomination in the
+retrieved discussion. [v1](https://patch.msgid.link/20260921104640.19415
+54-12-chancel.liu@oss.nxp.com) · [v2
+review](https://lore.kernel.org/linux-
+sound/061ae74c-6e3b-49e5-8725-09d104463d16@intel.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that ASoC maintainers Mark
+Brown and Liam Girdwood, RT5514 contributor Oder Chiou, reviewer Cezary
+Rojewski, `linux-sound`, and `linux-kernel` were included. |
+| 4.3 Bug report and testing | The author explicitly says the individual
+fixes came from code analysis and lacked hardware testing. The WM8962
+tests confirmed the broader card-rebind lifetime problem. They covered
+regulator notifiers and beep devices. I found no RT5514 field report or
+affected-user count. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [WM8962 test
+context](https://lore.kernel.org/linux-
+sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
+| 4.4 Series | The 21 patches address individual codec resources. Patch
+21 changes DSP context teardown in `rt5514-spi.c`. Patch 11 applies and
+builds independently. |
+| 4.5 Stable discussion | The stable archive returned HTTP errors, and
+the supplementary web search found no matching discussion. A separate
+stable nomination or objection remains unverified. |
 
-**Step 2.2:** Before, `x86_match_cpu(rapl_ids)` matches
-`INTEL_PANTHERLAKE_L` to `&rapl_defaults_core_pl4_pmu` and has no
-`INTEL_PANTHERLAKE_R` row. After, family 6 model `0xE5` uses that same
-defaults object (`msr_pl4_support` and `msr_pmu_support`). Boot path in
-`intel_rapl_msr_init()`; other CPUs are unchanged.
-Record: [Unmatched rugged Panther Lake skips platform-device
-registration → same defaults as Panther Lake L, so PL4 and the MSR PMU
-are enabled].
+### Phase 5 — Code semantics
 
-**Step 2.3:** Hardware ID / CPU match entry.
-`MODULE_DEVICE_TABLE(x86cpu, rapl_ids)` makes it a module device table.
-Record: [Device ID] [New `X86_MATCH_VFM` row; driver and defaults
-already exist].
+| Step | Record: finding |
+|---|---|
+| 5.1 Functions | `rt5514_probe()` and `rt5514_i2c_probe()`. |
+| 5.2 Callers | ASoC invokes `rt5514_probe()` through
+`soc_component_dev_rt5514.probe` during card binding. The I²C core
+invokes `rt5514_i2c_probe()` through `rt5514_i2c_driver.probe` during
+device binding. |
+| 5.3 Callees | The relevant clock helpers reach `__devm_clk_get()`. Its
+release callback calls `clk_put()`. The I²C core releases its devres
+group on failed probe and driver removal. Since the patched driver
+acquires clocks before registering the component, reverse-order cleanup
+unregisters the component before releasing its clocks. |
+| 5.4 Reachability | The RK3399 Gru machine driver registers its card
+against the platform device. Card binding reaches
+`soc_probe_link_components()`, `soc_probe_component()`, then the RT5514
+callback. Unbinding that machine driver tears down the card while the
+separate I²C codec can stay bound. |
+| 5.5 Similar patterns | Local RT5616 and RT5640 also acquire optional
+MCLK in component probe. Separate patches in the series make the
+corresponding change for those codecs. |
 
-**Step 2.4:** The new row copies the Panther Lake L entry. Both models
-are Cougar Cove / Darkmont (`intel-family.h`). No API, lock, or behavior
-change for any other CPU. A wrong default would affect only the newly
-matched CPU, which today gets no MSR RAPL at all.
-Record: [Obviously correct, minimal] [Regression risk confined to the
-new CPU; existing systems unchanged].
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: finding |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both managed lookups are present in the [local component
+probe](/home/sasha/linux-cve/sound/soc/codecs/rt5514.c:1099). |
+| 6.2 Application | `git apply --check --verbose` succeeded. The second
+hunk moved by 12 lines and required no edit. The exact patch applied to
+a temporary copy of the local source, and that copy built with
+`CONFIG_SND_SOC_RT5514=m` and `CONFIG_COMMON_CLK=y`. |
+| 6.3 Equivalent fixes | The local driver still reacquires the clocks
+and has no component `.remove` callback or explicit clock put. File
+history and the card teardown implementation revealed no equivalent fix.
+|
 
-**Step 3.1:** `git blame` on `rapl_ids[]`: `INTEL_PANTHERLAKE_L` comes
-from `c3bb8d4f5d802` (2026-03-31), which is in this tree.
-`INTEL_PANTHERLAKE_R` was added in `dedcf8e104414` (committed
-2026-05-21): “Derivative of Panther Lake with P-cores and low power
-E-cores intended for use in harsh environments.” `git merge-base --is-
-ancestor dedcf8e104414 HEAD` succeeds.
-Record: [CPU ID introduced by `dedcf8e104414`, May 2026, present in
-7.3.6] [RAPL table for Panther Lake L has been here since the March 2026
-defaults consolidation].
+### Phase 7 — Subsystem context
 
-**Step 3.2:** No `Fixes:` tag.
-Record: [Not applicable].
+| Step | Record: finding |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in reach. The affected code is the
+Realtek RT5514 I²C codec driver. Both Rockchip RK3399 Gru and MediaTek
+MT8173 machine configurations select it. |
+| 7.2 Activity | The latest 20 local codec-subsystem commits include
+clock, power-down, and unbind fixes. The RT5514 file history shows that
+these particular clock acquisitions predate that recent activity. |
 
-**Step 3.3:** Recent history of `intel_rapl_msr.c` is structural
-(defaults consolidation, MSR move), plus earlier ID lines for Wildcat
-Lake, Nova Lake, Arrow Lake, and Panther Lake PL4. This commit is one
-revision, not “patch X/Y”.
-Record: [Standalone. No prerequisite series beyond the CPU macro, which
-is already in this tree.]
+### Phase 8 — Impact and risk
 
-**Step 3.4:** Srinivas Pandruvada wrote the earlier Wildcat Lake and
-Arrow Lake-H RAPL ID commits in this file. Rafael J. Wysocki applied
-them.
-Record: [Author is the long-time RAPL contributor; maintainer applied
-the patch.]
+| Step | Record: finding |
+|---|---|
+| 8.1 Population | Systems using the RT5514 ASoC component and managed
+clock implementation. A real clock lookup retains a consumer reference.
+Even an absent optional MCLK can retain a devres allocation because the
+optional helper returns `NULL` and the managed wrapper records that
+successful result. |
+| 8.2 Trigger | Rebinding the sound card while the codec stays bound, or
+retrying card probe after a clock was acquired. Driver sysfs `bind` and
+`unbind` are owner-write-only and root-owned by default. I verified no
+ordinary unprivileged audio-operation trigger. Field frequency is
+unknown. |
+| 8.3 Severity | **MEDIUM.** Retained resources grow with repeated
+probes and are reclaimed on I²C driver teardown. No RT5514 crash, OOM,
+corruption, or security impact was established. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
+removes repeatable accumulation with a two-function change. Earlier
+clock lookup is the material risk. The lookups occur after their
+configuration is available, and the error and deferral cases passed the
+focused test. |
 
-**Step 3.5:** The diff uses `INTEL_PANTHERLAKE_R` and
-`rapl_defaults_core_pl4_pmu`. Both exist at HEAD. `git apply --check` of
-`18f64d8ca6dfd` succeeds. Sibling 7.4 commits (`aa36a3f35df84` uncore-
-freq, `62df6f88a7672` PMC, `efa25d2a661e1` TCC cooling) add the same CPU
-elsewhere and are not required for this line.
-Record: [No code dependency. Applies standalone on 7.3.6.]
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+**9.1 Record:** The evidence for backporting is the demonstrable local
+leak, correct cleanup ordering, independent review, clean application,
+successful build, and focused callback tests. The considerations against
+are the earlier lookup and limited trigger. RT5514 hardware behavior,
+field incidence, and separate stable-list discussion remain unverified.
 
-**Step 4.1:** `b4 dig -c 18f64d8ca6dfd` found a single v1:
-https://patch.msgid.link/20260819174020.1184329-1-
-sathyanarayanan.kuppuswamy@linux.intel.com
-Sent by Kuppuswamy Sathyanarayanan, `From: Srinivas Pandruvada`. Rafael
-replied on 2026-09-04: “Applied as 7.4 material, thanks!” No NAK and no
-review changes. `v7.3-rc1` is 2026-08-30, so “7.4 material” means the
-7.3 merge window had already closed. The commit is an ancestor of
-`v7.4-rc1` and is not an ancestor of HEAD.
-Record: [lore thread above] [v1 only, applied unchanged] [Maintainer
-applied it for the next release] [No stable nomination in-thread] [No
-NAKs].
+**9.2 Record:**
 
-**Step 4.2:** `b4 dig -w` recipients: Kuppuswamy Sathyanarayanan, Rafael
-J. Wysocki, Srinivas Pandruvada, `linux-kernel`, `linux-pm`.
-Record: [PM maintainer and RAPL author were on the patch; `linux-pm` was
-copied.]
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Ownership matches I²C cleanup.
+The configured object build and nine simulated probe cases passed.
+Hardware coverage is unverified. |
+| Fixes a real user-affecting bug | PASS | Card rebind can reacquire
+resources still retained by the codec device. |
+| Important issue | PASS | Repeated kernel resource retention on a
+verified lifecycle path, with medium severity. |
+| Small and contained | PASS | One driver, two functions, +11/−12 lines.
+|
+| No new features or APIs | PASS | The patch relocates existing lookups
+and introduces no interface. |
+| Applies to the local tree | PASS | Exact patch applied and compiled
+against v7.3.6. |
 
-**Step 4.3:** No bug report, syzbot, or Bugzilla link.
-Record: [No external bug report. Impact is missing powercap on that
-CPU.]
+**9.3 Record:** No exception is needed. This qualifies as a resource-
+leak fix.
 
-**Step 4.4:** Not a multi-patch series. Other rugged Panther Lake driver
-IDs landed separately in 7.4 and do not have to accompany this change.
-Record: [Standalone device-ID patch].
+**9.4 Record:** The repeatable leak and low-risk, independently
+applicable fix justify backporting to this checkout.
 
-**Step 4.5:** The saved thread has no stable discussion. A direct
-lore/stable search returned HTTP 403.
-Record: [No stable discussion inside the review thread.] [UNVERIFIED: a
-later stable-list request outside that thread.]
+### Verification
 
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Modified object is `rapl_ids[]`. Consumer is
-`intel_rapl_msr_init()`.
-Record: [`rapl_ids`, `intel_rapl_msr_init`].
-
-**Step 5.2:** `intel_rapl_msr_init()` is `module_init` for
-`CONFIG_INTEL_RAPL` (`intel_rapl_msr.o`). It calls
-`x86_match_cpu(rapl_ids)`. No match returns 0 and skips
-`platform_device_register_data()`. `MODULE_DEVICE_TABLE(x86cpu,
-rapl_ids)` is the autoload alias table.
-Record: [Called at module init / boot when MSR RAPL is built. Not an
-interrupt or per-syscall path.]
-
-**Step 5.3:** On match, probe copies defaults, and if `msr_pl4_support`
-/ `msr_pmu_support` are set it exposes PL4 (`MSR_VR_CURRENT_CONFIG`) and
-the MSR RAPL PMU, then registers the `intel-rapl` powercap control type.
-Record: [powercap registration, CPU hotplug state, PL4 and PMU
-enablement].
-
-**Step 5.4:** Reachable on rugged Panther Lake (family 6, model `0xE5`)
-when `CONFIG_INTEL_RAPL` is set. Unprivileged users do not trigger a
-crash; the platform simply has no MSR RAPL. TPMI RAPL
-(`intel_rapl_tpmi.c`) probes via an auxiliary device and does not use
-this table.
-Record: [Boot-time CPU match. Userspace powercap/PMU users on that CPU
-are the ones affected.]
-
-**Step 5.5:** `INTEL_PANTHERLAKE_L` and `INTEL_WILDCATLAKE_L` already
-use `rapl_defaults_core_pl4_pmu` in this file. On `origin/master`, the
-same CPU ID was added independently to PMC, uncore-frequency, and TCC
-cooling.
-Record: [Same pattern as the existing Panther Lake L row.]
-
-## Phase 6: This tree
-
-**Step 6.1:** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`. `INTEL_PANTHERLAKE_R` exists only in
-`arch/x86/include/asm/intel-family.h` (`IFM(6, 0xE5)`). `rapl_ids[]` has
-Panther Lake L and not R. `18f64d8ca6dfd` is not an ancestor of HEAD.
-Record: [Bug/omission is present: CPU macro since May 2026, RAPL row
-absent in 7.3.6].
-
-**Step 6.2:** Context lines around `INTEL_PANTHERLAKE_L` /
-`INTEL_WILDCATLAKE_L` match the commit. `git apply --check` succeeded.
-`git log v7.3..HEAD -- drivers/powercap/` is empty.
-Record: [Clean apply].
-
-**Step 6.3:** No other rugged Panther Lake RAPL change in this tree.
-Record: [No earlier or alternate fix present.]
-
-## Phase 7: Subsystem
-
-**Step 7.1:** `drivers/powercap/` is Intel RAPL power limiting. It
-matters on systems that enforce package power and energy telemetry, and
-only when that CPU is present.
-Record: [powercap / Intel RAPL] [IMPORTANT for users of this CPU; not a
-universal core path].
-
-**Step 7.2:** The file is actively maintained (defaults consolidation in
-2026, several new CPU rows through 2025–2026). The omitted row is for a
-CPU model that landed in this tree in May 2026 and missed the 7.3 window
-by a few days.
-Record: [Active subsystem; ID enablement that missed 7.3-rc1].
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Only rugged Panther Lake with `CONFIG_INTEL_RAPL`. Other
-CPUs do not match the new row.
-Record: [Platform-specific / config-specific].
-
-**Step 8.2:** Every boot on that CPU. Not a race. Not triggerable as a
-crash by an unprivileged user.
-Record: [Deterministic at init] [Common on that hardware, impossible
-elsewhere] [No unprivileged crash trigger].
-
-**Step 8.3:** MSR RAPL powercap and the MSR energy PMU stay absent, so
-OS power limits and RAPL energy events from this driver are unavailable.
-TPMI RAPL, if the platform exposes it, is a separate driver. No oops,
-hang, or corruption on current code.
-Record: [Missing power-limit and energy-monitoring support] [Severity is
-functional hardware enablement, covered by the device-ID exception].
-
-**Step 8.4:** Benefit is real for rugged Panther Lake systems already
-recognized by this tree’s CPU header. Risk is one line using an existing
-defaults object.
-Record: [Benefit: high for that hardware, none elsewhere] [Risk: very
-low] [Favorable].
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: one-line ID in an existing driver; CPU macro and
-defaults already in 7.3.6; clean apply; same defaults as Panther Lake L;
-author and PM maintainer; in mainline since 7.4-rc1; no behavior change
-for other CPUs. Against: not a crash or corruption fix; no `Tested-by`;
-Rafael’s mail says it was applied as 7.4 material because rc1 had
-passed; other driver IDs for this CPU are also absent here (they are
-independent). Unresolved: whether anyone asked stable@ later
-(lore/stable returned 403). That does not change the technical result.
-
-**Step 9.2:** Stable rules in `Documentation/process/stable-kernel-
-rules.rst`:
-1. Obviously correct and tested? PASS — identical to the existing
-   Panther Lake L row; maintainer applied it. No separate `Tested-by`.
-2. Fixes a real bug or adds a device ID? PASS — CPU device-table entry
-   (`x86_cpu_id` / `MODULE_DEVICE_TABLE`).
-3. Important issue? PASS via the device-ID rule. The user-visible gap is
-   missing RAPL on that CPU, not a panic.
-4. Small and contained? PASS — 1 line, 1 file.
-5. No new features or APIs? PASS — no new ABI; the driver and defaults
-   stay as they are.
-6. Applies to this tree? PASS — `git apply --check` succeeded;
-   `INTEL_PANTHERLAKE_R` is in this tree.
-
-**Step 9.3:** Exception: device ID added to an existing driver. The
-driver is already in 7.3.6; only the CPU match is new.
-Record: [Device ID addition].
-
-**Step 9.4:** 7.3.6 already knows rugged Panther Lake and already runs
-MSR RAPL, including PL4 and the PMU, for Panther Lake L. This commit
-only lets that same path bind on model `0xE5`. It should be backported
-to this tree.
-
-Verification:
-- [Phase 1] `git show -s --format=fuller 18f64d8ca6dfd`: subject,
-  author, Rafael SOB, msgid link; no Fixes/Reported-by/Cc stable
-- [Phase 2] Diff is one `X86_MATCH_VFM(INTEL_PANTHERLAKE_R,
-  &rapl_defaults_core_pl4_pmu)` line; defaults struct at lines 404–411
-  sets PL4 and PMU
-- [Phase 2] `intel_rapl_msr_init()` returns 0 without registering a
-  device when `x86_match_cpu()` fails (lines 576–578)
-- [Phase 3] `git blame`: Panther Lake L row from `c3bb8d4f5d802`;
-  `INTEL_PANTHERLAKE_R` from `dedcf8e104414` (2026-05-21), ancestor of
-  HEAD
-- [Phase 3] `git log --oneline -30 --
-  drivers/powercap/intel_rapl_msr.c`: no series dependency
-- [Phase 3] `git apply --check` of `18f64d8ca6dfd`: APPLY_OK
-- [Phase 4] `b4 dig -c 18f64d8ca6dfd -a/-w` and mbox: v1 only;
-  recipients include Rafael and linux-pm; reply “Applied as 7.4
-  material, thanks!”
-- [Phase 4] `v7.3-rc1` is 2026-08-30; commit date is 2026-09-04;
-  ancestor of `v7.4-rc1`, not of HEAD
-- [Phase 5] `CONFIG_INTEL_RAPL` builds `intel_rapl_msr.o`; TPMI driver
-  has no `x86_cpu_id` table
-- [Phase 6] `git describe HEAD` = `v7.3.6`; `git grep
-  INTEL_PANTHERLAKE_R HEAD` finds only `intel-family.h`; powercap log
-  `v7.3..HEAD` is empty
-- [Phase 6] `git grep` on `origin/master` shows later independent
-  matches in PMC, uncore-frequency, TCC, and turbostat
-- [Phase 8] Kconfig help: MSR RAPL enforces and monitors power limits
-- UNVERIFIED: later mail to stable@ outside the original thread
-  (lore/stable HTTP 403)
+- **Phase 1.** Matched the supplied subject, body, trailers, and diff to
+  upstream commit `cc2977e802181ce6d239734be1ce02bfdbea2380`. [Upstream
+  commit](https://git.kernel.org/broonie/sound/c/cc2977e80218)
+- **Phase 2.** Checked `git show --numstat`, both diff hunks, property
+  parsing, and clock consumers. The DSP path guards calibration-clock
+  errors, and bias handling enables and disables MCLK. [Codec
+  source](/home/sasha/linux-cve/sound/soc/codecs/rt5514.c:324)
+- **Phase 3.** Ran line-limited blame, inspected the introducing
+  commits, checked release-tag and `HEAD` ancestry, and searched path-
+  limited file and author history. Compared the candidate parent
+  directly with the local driver.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Retrieved both
+  revisions and the earlier WM8962 thread, compared patch IDs, and read
+  the cover letters and RT5514 review. `b4` recovered the messages
+  despite intermittent HTTP 503 responses. Direct stable-archive access
+  still failed on retry.
+- **Phase 5.** With semcode unavailable, traced registration, callback
+  dispatch, teardown, and clock release directly in source. [ASoC card
+  teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
+  [Component dispatch](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:328) · [Managed clock acquisition](/home/sasha/linux-
+  cve/drivers/clk/clk-devres.c:22) · [I²C cleanup](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:583)
+- **Phase 6.** Verified the tag, Makefile version, original source,
+  forward application, and clean driver worktree. Built the patched
+  `rt5514.o` in isolation and checked its references to both managed
+  clock getters.
+- **Phase 7.** Read `MAINTAINERS`, codec and machine Kconfig entries,
+  and the latest 20 path-limited codec commits. [ASoC
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) · [Rockchip
+  configuration](/home/sasha/linux-cve/sound/soc/rockchip/Kconfig:82) ·
+  [MediaTek configuration](/home/sasha/linux-
+  cve/sound/soc/mediatek/Kconfig:120)
+- **Phase 8.** Checked sysfs ownership and permissions. A temporary
+  harness exercised the patched probe bodies and local managed-clock
+  helper with simulated devices, providers, and cleanup. All nine cases
+  passed, covering present and absent clocks, fatal and deferred errors,
+  and a later device-ID failure. Each successful case ran ten component
+  probes without another clock acquisition. [Driver sysfs
+  controls](/home/sasha/linux-cve/drivers/base/bus.c:233) · [Optional
+  clock semantics](/home/sasha/linux-cve/include/linux/clk.h:1251)
+- **Phase 9.** Compared the observed scope, test results, lifecycle
+  behavior, and applicability with the checked-out [stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:6).
 
 **YES**
 
- drivers/powercap/intel_rapl_msr.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/codecs/rt5514.c | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/powercap/intel_rapl_msr.c b/drivers/powercap/intel_rapl_msr.c
-index a34543e664460..2c1b799d3c54d 100644
---- a/drivers/powercap/intel_rapl_msr.c
-+++ b/drivers/powercap/intel_rapl_msr.c
-@@ -456,6 +456,7 @@ static const struct x86_cpu_id rapl_ids[]  = {
- 	X86_MATCH_VFM(INTEL_EMERALDRAPIDS_X,		&rapl_defaults_spr_server),
- 	X86_MATCH_VFM(INTEL_LUNARLAKE_M,		&rapl_defaults_core),
- 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L,		&rapl_defaults_core_pl4_pmu),
-+	X86_MATCH_VFM(INTEL_PANTHERLAKE_R,		&rapl_defaults_core_pl4_pmu),
- 	X86_MATCH_VFM(INTEL_WILDCATLAKE_L,		&rapl_defaults_core_pl4_pmu),
- 	X86_MATCH_VFM(INTEL_NOVALAKE,			&rapl_defaults_core_pl4),
- 	X86_MATCH_VFM(INTEL_NOVALAKE_L,			&rapl_defaults_core_pl4),
+diff --git a/sound/soc/codecs/rt5514.c b/sound/soc/codecs/rt5514.c
+index 58aecd4c83a60..85c472ba2b1b9 100644
+--- a/sound/soc/codecs/rt5514.c
++++ b/sound/soc/codecs/rt5514.c
+@@ -1099,18 +1099,6 @@ static int rt5514_set_bias_level(struct snd_soc_component *component,
+ static int rt5514_probe(struct snd_soc_component *component)
+ {
+ 	struct rt5514_priv *rt5514 = snd_soc_component_get_drvdata(component);
+-	struct platform_device *pdev = to_platform_device(component->dev);
+-
+-	rt5514->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(rt5514->mclk))
+-		return PTR_ERR(rt5514->mclk);
+-
+-	if (rt5514->pdata.dsp_calib_clk_name) {
+-		rt5514->dsp_calib_clk = devm_clk_get(&pdev->dev,
+-				rt5514->pdata.dsp_calib_clk_name);
+-		if (PTR_ERR(rt5514->dsp_calib_clk) == -EPROBE_DEFER)
+-			return -EPROBE_DEFER;
+-	}
+ 
+ 	rt5514->component = component;
+ 	rt5514->pll3_cal_value = 0x0078b000;
+@@ -1273,6 +1261,17 @@ static int rt5514_i2c_probe(struct i2c_client *i2c)
+ 	else
+ 		rt5514_parse_dp(rt5514, &i2c->dev);
+ 
++	rt5514->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
++	if (IS_ERR(rt5514->mclk))
++		return PTR_ERR(rt5514->mclk);
++
++	if (rt5514->pdata.dsp_calib_clk_name) {
++		rt5514->dsp_calib_clk = devm_clk_get(&i2c->dev,
++						     rt5514->pdata.dsp_calib_clk_name);
++		if (PTR_ERR(rt5514->dsp_calib_clk) == -EPROBE_DEFER)
++			return -EPROBE_DEFER;
++	}
++
+ 	rt5514->i2c_regmap = devm_regmap_init_i2c(i2c, &rt5514_i2c_regmap);
+ 	if (IS_ERR(rt5514->i2c_regmap)) {
+ 		ret = PTR_ERR(rt5514->i2c_regmap);
 -- 
 2.53.0
 
