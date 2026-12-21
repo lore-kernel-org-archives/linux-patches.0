@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868468;
-	b=o0M2H5NjXM2GSLeDr7FJcvsGiaCl/XrF1Lldw/Tlv1EdHLALPb7niSULK1/coKA9mLBy
-	 zHzJxjfx/Ft3b9UZ3Qo32egTZ1wFt0xF21EEKL8Xckt3t3qG8yd/ovD2Dzz9YLamkt6Zp
-	 K/apfTzCDSK+OAAYTDDNNQy9sB4/E7VX1VhCiOpaNyuSpXY1S83Gn3kXrNKiUfyRGePBi
-	 nmNfS99F7kLFf6rYyKcd0WbQ8Tldy/NoegfrYhsoYlXe/CHbqpNs8aecSK7nLm9qlZVXX
-	 0Z9uvqXwV3JxExInaBgFA9ls4x8Ffa4YL5U2QgnP7W0LCYnP0OMF6A++1C8oAfGqi8A==
+	t=1797868471;
+	b=rgPwvbb0oiEhXiHUcjqmROzwQ8rjnfQ1JjqoxMK8nfJ4zykmPJ2IZ0jH6i7zCGD9iaoB
+	 fNt1JeEGeUFnyRKAMaRFhTH8m76EIFmvkJ57JcGdN4yfh0H8TX/hoq0qFM3avM1Lq43Pd
+	 +POn2bTC+DN7k66ZvKz3JO+QhXbkT4gMiwWJnE4pavD6lcl0Sb6QYDFreeIn583PFzB4o
+	 tSAmEw1Dwl3ihIDWTWMV7lpWEDWezJ+2CiIupZQoR4t++2z1z4+tUfmTJ+2rJnZZSPwsU
+	 RPpnnGZzyM7TT9rmi3y9qU2pEFjF0lUZPT6gnvLXcTSvFrdkOYnFCzQKliQJmzyFECg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868471;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y2KOBz/gD/94ap9Y5+SFxe9tlg9OzrVVV6a5Pd5kp7Q=;
-	b=sgncqCKpyt22XX4v6nYv6xDOGytprXnq2Wtn9J/BwKXz4DkJUaJQYxv/fY+mGe44U5js
-	 NeMld0BxIe3FIfg2W6VXmyA22IzGpK7doweBA/kTI6RkCeY3xgffNdfRkvwf1rjDY0HDp
-	 Gwm4hm7dpVUajwQwCiue7aHAHHYCvjCER2UM6CjU4BWeR4kn7U5oK0zjqA+EMscvIrf9P
-	 u7+kx9+oCTtAWANZS/oR4ywHk4CF9bhsUFzydf6rMUJGSjVqIq+cH2lMLyGtdxT97BEj0
-	 pRpYoxE3cESYjjspgYaD0KU0AJwo8NNtGTaPtR0aURxVgL5NwkSRyiTqUZBEHUw6oig==
+	bh=KW1ICJu8MUsVL5T9zled5BkhuHaPcR4FxUe6o05LKGI=;
+	b=SUkC5iIbh9ufJof81CrcZ+iazmVGxKzX018WzdoolTFM/E8mICZdfWgjbMImUHE+GGVC
+	 0SvnziBbIFqLbz4ZUDOyhaQheq8P6LyA/FuC3DGVjmWTOh0yhVWBFnBo6BI+sRAdqF6qp
+	 lJbHWZE/tlHBmp1VR8brSg3twdM7KE8MI/AF1rdY5Oj7kivmqbmJRVU9KnmSLKbo2kd3g
+	 LSCrbP4v5+qrOcbL+EjrQIoobrZqbK4LMZ1H4xz9TdxCG5bcl4/61R3MmLDmTpau7DYpp
+	 BykiXmo+aG5pOZGBacUcZvzWnRHr8ecVecF8rvXaaCd7kah+ESarSJJTu7/nlcdlf1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r9Pxj5pW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=duP3Vf2d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F005606A336;
-	Mon, 21 Dec 2026 15:54:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B0F6606A31A;
+	Mon, 21 Dec 2026 15:54:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r9Pxj5pW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6F521F000DA;
-	Mon, 21 Dec 2026 15:54:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=duP3Vf2d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F9D81F000DD;
+	Mon, 21 Dec 2026 15:54:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868468;
-	bh=Y2KOBz/gD/94ap9Y5+SFxe9tlg9OzrVVV6a5Pd5kp7Q=;
+	s=korg; t=1797868470;
+	bh=KW1ICJu8MUsVL5T9zled5BkhuHaPcR4FxUe6o05LKGI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=r9Pxj5pWxWUe8JdAouNJWCUufcq0xFGyRO5UaEne/5V9d2xPwsGcMIo5izCTIadVZ
-	 WeLvDKi8wv591MIYSVN/FIPHsWbOhShAjzj2bRwZnq6Oey5HuaT+Mo0drzhmVhJtB6
-	 sQhiV5euEt9UyxciznjSQSe/HPYHrgycL+2pRN/g=
+	b=duP3Vf2dltHDdqT1zZIoPK94LfglLlJjfi2cigR9pVlRDgSzsSKd3B/eFEdUripEu
+	 d51N8EmHP0JYtFFrYFPtbHg3m42FNHCgk+5SvrkGcqtlh6q/1NWlBSxw/pVZhojv6n
+	 r64pCmx72z1ugJaBpQb/NWm/rgPY93ZdQxURIRkY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Fu <james.fu@hp.com>,
-	Qin Wan <qin.wan@hp.com>,
-	Alexandru Gagniuc <alexandru.gagniuc@hp.com>,
+	Avishek Sen <x0rzavi@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 010/359] ALSA: hda/realtek: Add micmute LED quirk for HP EliteBook 6 G2a
-Date: Mon, 21 Dec 2026 16:48:30 +0100
-Message-ID: <20261221155106.245250345@linuxfoundation.org>
+Subject: [PATCH 7.3 011/359] ALSA: hda/realtek: Add mute LED quirk for HP Laptop 15s-gr0xxx
+Date: Mon, 21 Dec 2026 16:48:31 +0100
+Message-ID: <20261221155106.269010478@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -69,48 +67,35 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Fu <james.fu@hp.com>
+From: Avishek Sen <x0rzavi@gmail.com>
 
-commit b4b83f47300256700a727bf3a5fc3b18fa42ae87 upstream.
+commit ff25daf0864e596581ac43a46549d66e7314e690 upstream.
 
-The HP EliteBook 6 G2a laptops use several subsystem IDs, all of which
-require the ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF.
+The mute LED on HP Laptop 15s-gr0xxx (SSID 103c:87d1, ALC236 codec)
+does not work. It is driven by bit 0 of COEF 0x07, like on other HP
+15s models, so apply ALC236_FIXUP_HP_MUTE_LED_COEFBIT2.
 
-ID's 0x8f14 and 0x8f19 are also used on the SODIMM variants, while
-103c:8f9a and 103c:8f9b are used on the LPDDR5 variants.
+Confirmed on an HP 15s-gr0009au by toggling the COEF bit with
+hda-verb, then tested with the quirk applied on the same machine.
 
-Add the missing IDs.
-
-CC: stable@vger.kernel.org
-Signed-off-by: James Fu <james.fu@hp.com>
-Signed-off-by: Qin Wan <qin.wan@hp.com>
-Signed-off-by: Alexandru Gagniuc <alexandru.gagniuc@hp.com>
+Signed-off-by: Avishek Sen <x0rzavi@gmail.com>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261212190157.14579-1-x0rzavi@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261210234623.708-1-alexandru.gagniuc@hp.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/hda/codecs/realtek/alc269.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ sound/hda/codecs/realtek/alc269.c |    1 +
+ 1 file changed, 1 insertion(+)
 
 --- a/sound/hda/codecs/realtek/alc269.c
 +++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7930,6 +7930,8 @@ static const struct hda_quirk alc269_fix
- 	SND_PCI_QUIRK(0x103c, 0x8f07, "HP Agusta G7KX", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8f0c, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8f0e, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x8f14, "HP EliteBook 6 G2a 14", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
-+	SND_PCI_QUIRK(0x103c, 0x8f19, "HP EliteBook 6 G2a 16", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
- 	SND_PCI_QUIRK(0x103c, 0x8f2d, "HP Auster 14", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8f2e, "HP Auster 14", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8f37, "HP EliteBook 6 G2i", ALC236_FIXUP_HP_GPIO_LED),
-@@ -7946,6 +7948,8 @@ static const struct hda_quirk alc269_fix
- 	SND_PCI_QUIRK(0x103c, 0x8f7e, "HP Messi", ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8f94, "HP ZBook 8 G2a 14", ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED_INVERTED),
- 	SND_PCI_QUIRK(0x103c, 0x8f95, "HP ZBook 8 G2a 16", ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED_INVERTED),
-+	SND_PCI_QUIRK(0x103c, 0x8f9a, "HP EliteBook 6 G2a 14", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
-+	SND_PCI_QUIRK(0x103c, 0x8f9b, "HP EliteBook 6 G2a 16", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
- 	SND_PCI_QUIRK(0x1043, 0x1024, "ASUS Zephyrus G14 2025", ALC285_FIXUP_ASUS_GA403U_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1032, "ASUS VivoBook X513EA", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x1043, 0x1034, "ASUS GU605C", ALC285_FIXUP_ASUS_GU605_SPI_SPEAKER2_TO_DAC1),
+@@ -7610,6 +7610,7 @@ static const struct hda_quirk alc269_fix
+ 	SND_PCI_QUIRK(0x103c, 0x87c8, "HP", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x87cb, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x87cc, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
++	SND_PCI_QUIRK(0x103c, 0x87d1, "HP Laptop 15s-gr0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x87d3, "HP Laptop 15-gw0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x87df, "HP ProBook 430 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x87e5, "HP ProBook 440 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
 
 
