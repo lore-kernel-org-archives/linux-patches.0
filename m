@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874125;
-	b=L1UcXkNT3ezPYb+K/njQNDBXbq4k7CqGDt+W8aAsnkuFvSqve0LvK6AOqISoT3paug6M
-	 4TW+SUVet+nmoC51L8H0WF7N6qZZixcVdhA57EUEshlzhKKn3aymxD3FqKmBY7GYrUEAG
-	 pVVeFoakQWGcfFgN2otQXyZ9R2XzKlCXmrbmuTfNtO6ZJJ+3g5GOR7VbYiFQTIz9EcNRT
-	 njnIkFaI8Z/9z+ImWpU/o1xPfboeNNmZ76QLAuP6NZOYVcn3FtIkteo/zrFfPF7Hj3uzW
-	 4l35Ozseo22ANa86C5MxHN81POVmOazPrgp6zC8ogBCC+um7yc9ukvgWg43Uo+IcDFA==
+	t=1797874129;
+	b=s5L6HuBdpcVKNyGcGZSxueC9jdq5FhHsdZUGAbbY6fwrp2xVcMCWYvfDM38cLkEJC/2x
+	 obDnMRDzEcLdEcCHI/KsymL0WXGV8GpDCJ2ndm+BliXZuo2adMYETEHSZGaAEMFKPAkKT
+	 aVgQWW85uHxUjErN07JN2385vE3TtjB/756gu5OSB/+jNjCaaeAKNGDWqQP6IopUtcjbf
+	 7QpXUN2xJIQCPCiWvis6nC8zW/AiqiXWPjQOTeon48dpH/pKAdhZ2wCU/M7Ax2mUOOjaA
+	 n7+EKlXt0+YQp1h+gajuDmEFZ+Yqx9Vjj9xp7SAhpoS9ZodOBqIMcsTFTzITR8U6a9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874129;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KifoKo9unq7BT0NBVYXoRmpc9epSzzrPD6cMF6LDvhg=;
-	b=AySM3y79ktD7omcxhSQuf1xLDisbTAUZQfNnpGrdoBsCfD58bm9OdltdnOzQ7Qa3oWvv
-	 MlvWSIkiK23ucngoSeVVIIT8YB/DOFUelOYADTYLVkbT9tiljYTKRZiEdcUdhoDtkpQ0C
-	 Kb1BJQIMP0oIz5e1TcP7eVEJ66zOUKWvCNaU//5lUVSmMuP6qyz/9g7SN3nu7iYXTQErM
-	 ZfQRtIqmpi5UAZswd9Wy4lCnQjRPbgFbU5A7Z645JN2dtP0PdzyCVdyYQZ1CRCT1D3H9O
-	 9JbfvCVVmY/EQY7dz7MnJk2K79E6pE15NwD3BZJRYWsGmeFpFIR2d/wyGerkUzaKKaA==
+	bh=+jj97Sjo0tGM6On069jyt+yIgYSFsVXaCK/qo66ZaLo=;
+	b=Pi2kz/xRZi8nUzYAZn8sY7p+Zy79FOZ3yTpDSDt7nL5XlDziTPW8raMA6rFQ72/qf2jQ
+	 qJA6ADiu1//O9oV10d3d3PhOa8e+4OrBwfazqfdeBjC+VqxCQFGUNCFm2IXqCmSSWOXpr
+	 X6etPYBdSpxUJk34MpJ2zKwJPEiDhmT8zaQXRx2NEs5BSb63swtLDrowybzi5DWL1PIFs
+	 tJDgBSo9P+yezeXy33lmcFRuBWXjGxFlahlG/ADL2FbtOHbpMHXSfd/WJho4WocfEj6OK
+	 Hn6XNxCBug8cHDTFFNY41RnNNQN2wVN3BQAXsTrWNPxc8AswCpzqtkPKIs+QtYHr/xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByHI6T3h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTwVNJND;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDBD60E8D2B;
-	Mon, 21 Dec 2026 17:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7F1606D408;
+	Mon, 21 Dec 2026 17:28:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByHI6T3h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B1B1F000E8;
-	Mon, 21 Dec 2026 17:28:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTwVNJND
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65F871F000D9;
+	Mon, 21 Dec 2026 17:28:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874124;
-	bh=KifoKo9unq7BT0NBVYXoRmpc9epSzzrPD6cMF6LDvhg=;
+	s=k20260515; t=1797874129;
+	bh=+jj97Sjo0tGM6On069jyt+yIgYSFsVXaCK/qo66ZaLo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ByHI6T3hy3MgDSx57w+FjXl3naJXXsWd8bM9IJWob0N59VfK+uu8LI1p20wbmdsfP
-	 G+MwDbh9TstmstdSINxpA49OqBASYq/lkac+i5oAZg85PNsMxs55ous/4eFN5HECbv
-	 IsZr6INC5eYDAT9ie3I3IbRhzYIKnzcsXHauT2Vvh/yXMhsnm+0Q29O0J9iO6ZmLH6
-	 YIMB8S45p+Bcw2zPJ6xJaIPt2YLXontBVw5Aj5yZRMwVq6kMTGp52dkFNEyvkbZioS
-	 tG0MRaQYfg6hLMNpQ39gxnPZdWPUgzhvbp3qcz/xMuQnbLigekSdmdaB12I8wx3yJO
-	 393qxdJWE+OLQ==
+	b=kTwVNJNDU/uDPIR9Vnthq5VxCrlVVHC+1Wa+Sy5WFP988AxSLhDqmRzOXfZbScIvw
+	 xscFmudOXkTBQel6SeZRvalKaj5CT/uOzRm83uw02hulzEnq8Z6ts9RktpbfkBAfbo
+	 ivxJ3lHBbxrkkXtqjtW4ZIiitgepGraAJgWElY6Kxr2c+5LID6txhd1ufXbBQ3hzq2
+	 Sy0iRAjhJar/nKvKviQ0zcSgPgKnP7dX2IHZaFDKLZrBd6/MXWgweBYp1mG3aW15jh
+	 bQBQBJOmSKQZbBNrqa9PgT4fAVrzUGxuseBwLcOuOBZbn6vg/7Lt2qNVddUrieqjLp
+	 IPO++/FG5o0fA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
+Cc: Relja Vojvodic <Relja.Vojvodic@amd.com>,
+	Dillon Varone <dillon.varone@amd.com>,
+	Alex Hung <alex.hung@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
 	christian.koenig@amd.com,
 	Xinhui.Pan@amd.com,
 	airlied@gmail.com,
@@ -54,9 +59,9 @@ Cc: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
 	amd-gfx@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdkfd: Don't use DEVICE_COHERENT on GFX12.1
-Date: Mon, 21 Dec 2026 11:56:48 -0500
-Message-ID: <20261221171316.1184659-493-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Update HDMI link rate and DSC handling for DCN60
+Date: Mon, 21 Dec 2026 11:56:49 -0500
+Message-ID: <20261221171316.1184659-494-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,339 +80,639 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+From: Relja Vojvodic <Relja.Vojvodic@amd.com>
 
-[ Upstream commit da352ff193187e6e09a9bd98b61307486fc20a88 ]
+[ Upstream commit f7b1e1654e4d766bd7838e6f4777ca8aecd8c228 ]
 
-NICs attached to remote GPUs are unable to access VRAM coherently.
-Hence, use DEVICE_PRIVATE for GFX12.1
+[WHAT]
+- Updated switch cases to handle new link rates
+- Reverted set stream attribute behaviour to DCN401 version to unblock
+  DSC on DCN 60
 
-v2: Squash in Fix migrate_vma DEVICE_COHERENT setting
-
-Signed-off-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
-Reviewed-by: Felix Kuehling <Felix.Kuehling@amd.com>
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Signed-off-by: Relja Vojvodic <Relja.Vojvodic@amd.com>
+Signed-off-by: Alex Hung <alex.hung@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is v7.3.6, and this GFX12.1 change is a small hardware
-workaround that belongs in it. VRAM on that GPU is registered as
-coherent memory even though NICs on remote GPUs cannot access it
-coherently, so those transfers see the wrong data.
+This commit should be backported to the checked-out tree, Linux 7.3.6.
+DCN60 HDMI Fixed Rate Link (FRL) support is already in this tree, and
+the patch corrects two failures on that path: HDMI Display Stream
+Compression (DSC) is programmed and then immediately undone, and 16/20
+Gbps links are treated as 10 Gbps or as an unspecified encoding.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Record: [drm/amdkfd] [Don't use] [DEVICE_COHERENT on
-GFX12.1]. The subject is a hardware restriction, not a feature.
+**Step 1.1:** Record: [drm/amd/display] [Update] HDMI link-rate switch
+cases and DCN60 DSC stream-attribute handling.
 
-**Step 1.2.** Tags present:
-- Signed-off-by: Harish Kasiviswanathan (author)
-- Reviewed-by: Felix Kuehling (amdkfd maintainer)
-- Signed-off-by: Alex Deucher (amdgpu maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
-  absence is expected for this review.
-- Changelog line: `v2: Squash in Fix migrate_vma DEVICE_COHERENT
-  setting`. The migration-flag change was found necessary and folded
-  into the same commit.
+**Step 1.2:** Record: Reviewed-by: Dillon Varone
+<dillon.varone@amd.com>. Signed-off-by: Relja Vojvodic, Alex Hung, Alex
+Deucher. Tested-by: Dan Wheeler. No Fixes:, Reported-by:, Cc: stable, or
+Link: tags. That absence is expected for a candidate under review.
 
-**Step 1.3.** Record: On GFX12.1, NICs attached to remote GPUs cannot
-access VRAM coherently. The driver still classifies that VRAM as
-`MEMORY_DEVICE_COHERENT` whenever `xgmi.connected_to_cpu` is set, so
-those NIC accesses are wrong. The fix registers GFX12.1 VRAM as
-`MEMORY_DEVICE_PRIVATE` and makes VRAM-to-RAM migration select pages by
-the type that was actually registered. No kernel version, stack trace,
-or reproducer is in the message.
+**Step 1.3:** Record: The body says the switch cases now cover new FRL
+rates, and stream-attribute programming is put back on the DCN401
+function to unblock DSC on DCN60. No stack trace, no affected version
+list. The failure mode is HDMI DSC not working, and higher FRL rates
+being handled with the wrong bit rate.
 
-**Step 1.4.** Record: This is a bug fix stated as a restriction. The v2
-line is the matching migration-flag fix; without it, migration would
-look for coherent pages after the zone was registered as private.
+**Step 1.4:** Record: This is a bug fix written as an update. "Unblock
+DSC" is a functional failure, and the new switch cases fill holes for
+rates this tree already defines and trains.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: One file,
-`drivers/gpu/drm/amd/amdkfd/kfd_migrate.c`. The posted diff is 3
-insertions and 2 deletions. Functions: `svm_migrate_vma_to_ram` and
-`kgd2kfd_init_zone_device`. Scope: single-file, surgical.
+**Step 2.1:** Record: Seven files. `dc_link_exports.c` drops the `<=
+HDMI_FRL_LINK_RATE_12GBPS` cap. `dcn30_fpu.c` and `dml1_frl_cap_chk.c`
+add 16 and 20 Gbps nominal rates. `dc_dsc.c` adds 64 Gbps and 80 Gbps
+aggregate bandwidth cases. `dcn60_dsc.c` changes `max_image_width` from
+5184 to 5760 and rounds slice width up, including `dsc_padding`.
+`dcn60_hpo_frl_stream_encoder.c` deletes
+`hpo_enc60_set_hdmi_stream_attribute` (about 130 lines) and points
+`.hdmi_frl_set_stream_attribute` at
+`hpo_enc401_set_hdmi_stream_attribute`. `link_detection.c` honors
+`debug.skip_detection_link_training` on the HDMI FRL path. Scope: one
+display subsystem, surgical, net deletion.
 
-**Step 2.2.**
-- `kgd2kfd_init_zone_device`: before, any `connected_to_cpu` GPU maps
-  the real HBM aperture and sets `pgmap->type = MEMORY_DEVICE_COHERENT`.
-  After, that path is taken only when the GC IP is not `IP_VERSION(12,
-  1, 0)`. GFX12.1 falls through to `devm_request_free_mem_region()` and
-  `MEMORY_DEVICE_PRIVATE`, which is the existing discrete-GPU path. This
-  runs at device init.
-- `svm_migrate_vma_to_ram`: before, `MIGRATE_VMA_SELECT_DEVICE_COHERENT`
-  vs `MIGRATE_VMA_SELECT_DEVICE_PRIVATE` follows `connected_to_cpu`.
-  After, it follows `adev->kfd.pgmap.type == MEMORY_DEVICE_COHERENT`.
-  This is the runtime migration path.
+**Step 2.2:** Record:
+- Encoding check: rates above 12 Gbps returned
+  `DC_LINK_ENCODING_UNSPECIFIED`. After the change, any rate at or above
+  3 Gbps, including 16, 20, and 24, is `DC_LINK_ENCODING_HDMI_FRL`.
+- FRL validators: 16 and 20 Gbps fell into `default` and were given
+  10.0e9. They now get 16.0e9 and 20.0e9. In `dcn30_fpu.c`, an unknown
+  rate leaves `r_bit_nominal` untouched. In `dml1_frl_cap_chk.c`,
+  unknown rates use 20.0e9.
+- DSC bandwidth table: 64000000 and 80000000 kbps used to return false.
+  They now map to 4 lanes at 16 Gbps and 20 Gbps.
+- DCN60 DSC: slice width becomes `(pic_width + dsc_padding +
+  num_slices_h - 1) / num_slices_h`, the same formula already used in
+  `dcn20_dsc.c`.
+- Stream attribute: the DCN60 function always writes
+  `FIFO_PIXEL_ENCODING_TYPE = 0`. The DCN401 function does not touch
+  that field, and it calls `audio_info_immediate_update` only when
+  `enc->afmt` is set.
+- Detection: with `skip_detection_link_training` set, HDMI FRL detection
+  is non-destructive, matching the existing DisplayPort path.
 
-**Step 2.3.** Record: Hardware workaround plus a logic fix.
-`mm/migrate_device.c` skips a zone-device page unless the migrate flag
-matches its pgmap type (`MIGRATE_VMA_SELECT_DEVICE_PRIVATE` around the
-private-page check, `MIGRATE_VMA_SELECT_DEVICE_COHERENT` around the
-coherent-page check). Registering GFX12.1 as private while still
-selecting coherent pages would collect nothing. For every other ASIC,
-`pgmap.type` is still set from `connected_to_cpu`, so the flag change
-does not change their behavior.
+**Step 2.3:** Record: Logic/correctness bug. DCN60 HDMI DSC is
+clobbered, and already-supported 16/20 Gbps rates are mis-rated. Not a
+leak, race, or refcount bug.
 
-**Step 2.4.** Record: The fix is small and matches the types it
-registers. `adev->kfd.pgmap` is `struct dev_pagemap` (`struct
-amdgpu_kfd_dev` in `amdgpu_amdkfd.h`), and `type` is `enum memory_type`.
-Regression surface is GFX12.1 with `connected_to_cpu` set: CPU access to
-that VRAM goes through HMM migration instead of a coherent mapping of
-the HBM aperture. That is the intended workaround. If
-`devm_request_free_mem_region()` fails, zone init returns an error and
-SVM stays off (`pgmap.type` remains 0). The caller in `amdgpu_device.c`
-already ignores that return.
+**Step 2.4:** Record: The DSC function-pointer swap and the 16/20 Gbps
+cases match the code already in this tree. Older rates 3–12 Gbps keep
+the same nominal values. `max_image_width` inside `dsc60_construct` is
+overwritten later. The `default: break` in `dcn30_fpu.c` leaves a zero
+bit rate for 24 Gbps, which this driver does not select as the encoder
+cap. Regression risk for existing 3–12 Gbps links is low.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame` attributes both sites to
-`c83dee9b639469` ("drm/amdkfd: add SPM support for SVM", Alex Sierra,
-2022-07-17). That commit registers xGMI-to-CPU VRAM as
-`MEMORY_DEVICE_COHERENT` and selects the coherent migrate flag. It is an
-ancestor of HEAD. GFX12.1 support arrived later, in `ad5f1ee0a9b03`
-("drm/amdgpu: Add initial support for gfx v12_1", 2025-12-08), also an
-ancestor. GFX12.1 inherited the 2022 heuristic.
+**Step 3.1:** Record: `dc_link_get_highest_encoding_format`'s 12 Gbps
+ceiling came from `fdaf63d9a83ae` ("drm/amd/display: Add support for FRL
+to DC core", Harry Wentland, 2026-04-24). The 16/20/24 Gbps enum values
+came from `08d4acb07f6c5` the same day. DCN60 files were added by
+`7f7d7ea1fa515` ("drm/amd/display: Add new sources for DCN6",
+2026-08-06). All three commits are ancestors of HEAD.
 
-**Step 3.2.** Record: No Fixes: tag. The introducing commit is
-`c83dee9b639469`, and it is in this tree. The bug becomes reachable once
-GFX12.1 sets `connected_to_cpu`, which `gmc_v12_0_early_init` does via
-`smuio.funcs->is_host_gpu_xgmi_supported`. SMUIO 15.0.8, used with this
-generation, implements that callback.
+**Step 3.2:** Record: No Fixes: tag. Not applicable.
 
-**Step 3.3.** Record: Recent `kfd_migrate.c` history is unrelated SVM,
-GART, and TTM work. Nothing in this tree already special-cases GFX12.1
-in these two functions. The only `MEMORY_DEVICE_COHERENT` /
-`MIGRATE_VMA_SELECT_DEVICE_COHERENT` sites under amdgpu/amdkfd are these
-two.
+**Step 3.3:** Record: Recent history of these files is the DCN6 import
+and earlier FRL enablement. This change is standalone. It does not say
+"patch X/Y" and does not depend on the sibling "Update and revert FRL LT
+Timeout behaviour" commit from the same author.
 
-**Step 3.4.** Record: Harish Kasiviswanathan has a run of GFX12.1 fixes
-already in this tree (MTYPE, XNACK limits, DMA mask, SDMA debugfs).
-Felix Kuehling reviewed the patch. Alex Deucher sent it.
+**Step 3.4:** Record: Author is Relja Vojvodic (AMD display). Reviewer
+Dillon Varone and committer Alex Deucher are AMD display/GPU
+maintainers. Dan Wheeler is the display tester named in Tested-by.
 
-**Step 3.5.** Record: No prerequisite commit. `amdgpu_ip_version()`,
-`IP_VERSION(12, 1, 0)`, `adev->kfd.pgmap.type`, and both memory-type
-enums already exist here. The patch stands alone.
+**Step 3.5:** Record: `hpo_enc401_set_hdmi_stream_attribute` is already
+a non-static function, declared in `dcn401_hpo_frl_stream_encoder.h`,
+and that header is already included by the DCN60 encoder file.
+`dsc_config.dsc_padding` and `dc->debug.skip_detection_link_training`
+already exist. The patch can apply on its own.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` had no hash to resolve. Lore search found the submission:
-https://lore.kernel.org/amd-
-gfx/20260821160541.752029-3-alexander.deucher@amd.com/ (21 Aug 2026),
-subject `[PATCH 3/7] drm/amdkfd: Don't use DEVICE_COHERENT on GFX12.1`.
-The mailed diff is the v2 text, including both hunks. The thread
-contains the seven patches and no review replies, NAKs, or stable
-nomination. It was pulled for 7.4 in https://lore.kernel.org/amd-
-gfx/20260910213040.826425-1-alexander.deucher@amd.com/ (10 Sep 2026),
-listed under Harish Kasiviswanathan.
+**Step 4.1:** Record: lore.kernel.org returned an Anubis challenge
+(403), so the review thread itself was not readable. A public amd-gfx
+pull for drm-next-7.4 (Alex Deucher, 10 Sep 2026) lists this exact
+subject under Relja Vojvodic. Series revisions and any NAK could not be
+read.
 
-**Step 4.2.** Record: To: amd-gfx. Cc: Harish Kasiviswanathan, Felix
-Kuehling, Alex Deucher. Felix's Reviewed-by is on the patch.
+**Step 4.2:** Record: `b4 dig` needs a commit that is in the local git
+object store. This commit is not in HEAD, so original recipients could
+not be listed that way. The commit tags show AMD display review (Dillon
+Varone), testing (Dan Wheeler), and maintainer sign-off (Alex Deucher).
 
-**Step 4.3.** Record: No Reported-by, bugzilla, or syzbot link. The
-failure mode is the author's hardware statement, corroborated by the
-code path below. No separate user report was found.
+**Step 4.3:** Record: No bugzilla or syzbot link. The failure is
+described by the author and confirmed in this tree's call sequence, not
+by an external report.
 
-**Step 4.4.** Record: Numbered 3/7, but the siblings are independent
-GFX12.1 partition / XCC / XGMI fixes (`GFX_IMU_PARTITION_SWITCH`,
-compute-partition validation, shadow register, skip xgmi ops,
-`master_xcc_ids[]`). They do not touch `kfd_migrate.c` and are not
-required for this diff.
+**Step 4.4:** Record: The same pull lists one other Relja Vojvodic
+commit about FRL link-training timeout. The diff under review does not
+touch that timeout code.
 
-**Step 4.5.** Record: No stable-list discussion found. Lore's stable
-archive query returned 404.
+**Step 4.5:** Record: No stable-list discussion was retrieved. lore was
+blocked.
 
 ## Phase 5: Code semantic analysis
 
-**Step 5.1.** Record: `kgd2kfd_init_zone_device`,
-`svm_migrate_vma_to_ram`.
+**Step 5.1:** Record: `dc_link_get_highest_encoding_format`,
+`hpo_fpu_enc3_validate_hdmi_frl_output_link`,
+`calculate_compressed_active_time`, `convert_bandwidth_to_frl_params`,
+`dsc60_construct`, `dsc60_prepare_config`,
+`hpo_enc60_set_hdmi_stream_attribute` (removed),
+`should_verify_link_capability_destructively`.
 
-**Step 5.2.** Record:
-- `kgd2kfd_init_zone_device` is called from `amdgpu_device_init`
-  (`amdgpu_device.c`) during probe, and from `amdgpu_reset.c` after
-  reset. Then `kfd_update_svm_support_properties` publishes
-  `HSA_CAP_SVMAPI_SUPPORTED` only if `kfd.pgmap.type != 0`.
-- `svm_migrate_vma_to_ram` is called only from
-  `svm_migrate_vram_to_ram`. Callers of that are the CPU-fault callback
-  `svm_migrate_to_ram` (`svm_migrate_pgmap_ops.migrate_to_ram`), GPU-
-  fault handling in `kfd_svm.c`, and `svm_migrate_vram_to_vram`.
+**Step 5.2:** Record:
+- `dc_link_get_highest_encoding_format` feeds `frl_validate_mode_timing`
+  and the bandwidth helpers in `link_validation.c`, `link_dpms.c`, and
+  `link_dp_capability.c`.
+- `hpo_fpu_enc3_validate_hdmi_frl_output_link` is called from
+  `hpo_enc3_validate_hdmi_frl_output`. DCN30, DCN401, DCN42, and DCN60
+  all use that validator.
+- `calculate_compressed_active_time` is used by
+  `frl_modified_pix_clock_for_dsc_padding`, which
+  `dc_update_modified_pix_clock_for_dsc_with_padding` calls while
+  building DSC padding.
+- `convert_bandwidth_to_frl_params` is called from `setup_dsc_config`.
+- `hdmi_frl_set_stream_attribute` runs from
+  `setup_hpo_frl_stream_attribute` in `link/hwss/link_hwss_hpo_frl.c`.
 
-**Step 5.3.** Record: Init calls `devm_memremap_pages` on either the
-real aperture (coherent) or a `DEVICE_PRIVATE` hole. Migration calls
-`migrate_vma_setup`, which filters by the select flag, then
-`svm_migrate_copy_to_ram`.
+**Step 5.3:** Record: The DCN60 attribute function writes
+`FIFO_PIXEL_ENCODING_TYPE = 0` on every pixel format.
+`hpo_enc401_hdmi_set_dsc_config` sets that same field to 1 when DSC is
+enabled (`OPTC_DSC_ENABLED_444` or native subsampled). The DCN401
+attribute function leaves the field alone.
 
-**Step 5.4.** Record: Reachable from KFD SVM users (ROCm page faults,
-prefetch, GPU-to-GPU migration) and from CPU faults on those VMAs.
-`MEMORY_DEVICE_COHERENT` pages sit at the real HBM physical addresses
-(`aper_base`/`aper_size`, which `gmc_v12_0_mc_init` sets from the
-framebuffer offset when `connected_to_cpu` is set). A remote NIC that
-DMAs to that aperture does not get coherent data on GFX12.1.
-`MEMORY_DEVICE_PRIVATE` pages are not CPU-addressable; access migrates
-them to system RAM first. GUP already refuses to long-term pin coherent
-device folios and migrates them (`mm/gup.c`,
-`migrate_device_coherent_folio`).
+**Step 5.4:** Record: Reachable from a normal HDMI modeset on DCN60.
+`dcn60_init.c` sets `.enable_stream = dcn401_enable_stream`. Order in
+`link_dpms.c`: `link_set_dpms_on_pre_enable_link` calls
+`setup_stream_attribute` first; `link_set_dpms_on_post_enable_link` then
+calls `link_set_dsc_on_stream` for HDMI FRL DSC, which programs the FIFO
+for compression; then `hwss->enable_stream` calls
+`setup_stream_attribute` again. The second call puts
+`FIFO_PIXEL_ENCODING_TYPE` back to 0. That is the DSC unblock. Userspace
+modesets hit this. Only DCN60 sets `IS_FRL_16G_CAPABLE` /
+`IS_FRL_20G_CAPABLE` (`dcn60_dio_link_encoder.c`, including the fallback
+that forces both bits to 1). Older encoders do not, so their negotiated
+rate stays at or below 12 Gbps, where the shared switches are unchanged.
 
-**Step 5.5.** Record: No second copy of this check in the AMD driver.
-`include/linux/memremap.h` documents `MEMORY_DEVICE_COHERENT` as cache-
-coherent from both CPU and device. Using it on hardware that is not
-coherent for remote NICs is the bug.
+**Step 5.5:** Record: `dcn20_dsc.c` already uses the padded, rounded-up
+slice-width formula. `frl_link_bandwidth_kbps` already returns 64000000
+and 80000000 for 16 and 20 Gbps. `link_dpms.c` already programs the
+symbol clocks for those rates. The missing pieces are the validator, the
+DSC bandwidth table, and the encoding-format check.
 
 ## Phase 6: This tree
 
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`; `make
-kernelversion` is `7.3.6`. Both buggy sites are present and match the
-pre-patch code (`kfd_migrate.c` lines 732–735 and 1066–1069). GFX12.1
-support is in this tree. The fix itself is not (`git log --grep` on this
-file finds only the 2022 introduction).
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Every pre-change line
+in the diff is present: the 12 Gbps ceiling, the 10 Gbps `default` arms,
+`max_image_width = 5184`, `hpo_enc60_set_hdmi_stream_attribute`, and the
+HDMI detection branch without the debug skip. The bug is in this tree.
+It arrived with FRL in April 2026 and with DCN6 in August 2026, both
+before 7.3.6.
 
-**Step 6.2.** Record: Clean apply. The surrounding lines,
-`adev->kfd.pgmap`, `amdgpu_ip_version()`, and `IP_VERSION(12, 1, 0)` all
-match what the patch edits. No backport edit is required.
+**Step 6.2:** Record: Clean apply. The surrounding functions and symbols
+the patch calls are already here. `dcn60_resource.c` sets
+`dsc->max_image_width = 5760` immediately after `dsc60_construct`, so
+that one line does not change runtime behavior. The encoder object is
+allocated with `kzalloc_obj`, so `enc->afmt` is NULL and the extra audio
+update in the DCN401 function does not run.
 
-**Step 6.3.** Record: No other fix for this condition is in the file.
+**Step 6.3:** Record: `git log` on these files shows no earlier fix for
+the 16/20 Gbps nominal rates or for the DCN60 stream-attribute clobber.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: `drivers/gpu/drm/amd/amdkfd`, AMD KFD SVM/HMM
-migration. Criticality: IMPORTANT for users of that GPU and ROCm SVM,
-peripheral for everyone else.
+**Step 7.1:** Record: AMD GPU display driver
+(`drivers/gpu/drm/amd/display`). Criticality: IMPORTANT for users of
+DCN6 GPUs on HDMI. Peripheral relative to the whole kernel.
 
-**Step 7.2.** Record: The file and the GFX12.1 driver are actively
-changing in this tree. The bad heuristic is old (2022); the hardware it
-mis-handles has been supported here since December 2025.
+**Step 7.2:** Record: The DCN6 files were added in this release series
+and are actively developed. The broken behavior shipped with that
+initial DCN6 support.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Driver-specific and config-specific. Affected
-machines are GFX12.1 GPUs with host xGMI (`connected_to_cpu`) using KFD
-SVM, particularly when a NIC on a remote GPU DMAs to that VRAM. Other
-GPUs keep the previous type and migrate flag.
+**Step 8.1:** Record: Driver-specific. DCN6 HDMI FRL, especially modes
+that need DSC or a 16/20 Gbps rate. DisplayPort and 3–12 Gbps links on
+older DCN keep the same nominal-rate cases.
 
-**Step 8.2.** Record: Trigger is using VRAM that was registered
-coherent, then accessing it from a NIC on a remote GPU. KFD device
-access is required. It is not a timing race.
+**Step 8.2:** Record: Trigger is a normal HDMI modeset on DCN60. DSC is
+enabled, then `dcn401_enable_stream` reprograms stream attributes and
+clears the compressed FIFO encoding. A 16 or 20 Gbps link, which this
+encoder advertises, is validated and padded as if it were 10 Gbps, and
+`setup_dsc_config` cannot map the 64/80 Gbps aggregates. An unprivileged
+user with access to the DRM modeset interface can hit it.
+`skip_detection_link_training` changes behavior only when
+`DC_SKIP_DETECTION_LT` is set.
 
-**Step 8.3.** Record: Incoherent NIC reads/writes of VRAM: wrong data on
-the wire. Severity HIGH (data corruption on that path). Leaving the
-migrate flag tied to `connected_to_cpu` after the type change would also
-make VRAM-to-RAM migration collect zero pages, so CPU faults and SVM
-migration would not move the data.
+**Step 8.3:** Record: Failure mode is a bad HDMI picture: DSC left in
+the uncompressed FIFO format, and high-rate modes rejected or timed with
+the wrong bit rate. Severity HIGH for those displays. It is not a kernel
+oops or a filesystem corruption bug.
 
-**Step 8.4.** Record: Benefit is high for GFX12.1 xGMI systems this tree
-already drives. Risk is low: five lines, one file, IP-gated, reviewed by
-the KFD maintainer. The behavior change on that ASIC (migration instead
-of a coherent HBM mapping) is the workaround.
+**Step 8.4:** Record: Benefit is high for DCN6 HDMI users on this stable
+tree, because the hardware support is already compiled in and the high-
+rate/DSC path does not work. Risk is low: the shared switches do not
+change 3–12 Gbps results, the deleted function is replaced by the DCN401
+function DCN42 already uses, and the encoder's `afmt` pointer is NULL.
+The 24 Gbps `default` arm is incomplete, and link-cap selection in
+`hdmi_frl_retrieve_link_cap` never promotes the encoder to 24 Gbps.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: real coherence bug on hardware this tree supports;
-data corruption for remote-NIC access; migration flag kept consistent
-with the registered type; tiny diff; clean apply; maintainer review; no
-dependency on the rest of the 7-patch posting. Against: no public bug
-report beyond the commit text; the population is one ASIC with xGMI-to-
-CPU; GFX12.1 SVM init can fail the private-memory reservation the same
-way discrete GPUs already can, which disables SVM rather than crashing.
-Unresolved: no stable-list thread, and no separate test report beyond
-Felix's Reviewed-by.
+**Step 9.1:** Record:
+- For: DSC programming is undone on the real DCN60 modeset path; 16/20
+  Gbps rates are already trained and clocked but scored as 10 Gbps;
+  encoding above 12 Gbps is reported as unspecified; the DSC bandwidth
+  helper rejects the aggregates those rates produce; the slice-width
+  formula matches DCN20; the patch is small, tested, and reviewed; it
+  matches this tree.
+- Against: the commit text says "new link rates"; 24 Gbps still has no
+  explicit case; `max_image_width` is a no-op here; the detection change
+  is debug-only; the mailing-list thread body could not be fetched.
+- Unresolved: full lore discussion, and whether AMD's test hit 24 Gbps.
 
-**Step 9.2.**
-1. Obviously correct and tested? PASS. The type check and the migrate
-   flag describe the same condition; Felix Kuehling reviewed it; it
-   shipped toward 7.4.
-2. Fixes a real bug that affects users? PASS. GFX12.1 with
-   `connected_to_cpu` is mis-labeled coherent, and this tree exposes
-   that path.
-3. Important? PASS. Incoherent NIC access to VRAM is data corruption,
-   and the flag mismatch would break migration.
-4. Small and contained? PASS. One file, about five lines, two functions.
-5. No new features or APIs? PASS. It selects an existing zone-device
-   type.
-6. Applies to this tree? PASS. Pre-image matches v7.3.6.
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. The FIFO clobber follows from the
+   call order in this tree. Tested-by Dan Wheeler is in the commit. The
+   3–12 Gbps cases are unchanged.
+2. Fixes a real bug that affects users? PASS. DCN60 HDMI DSC and 16/20
+   Gbps validation are wrong on hardware this tree already supports.
+3. Important issue? PASS. Broken HDMI output and wrong DSC timing on a
+   supported GPU. HIGH, not a panic.
+4. Small and contained? PASS. Seven files in amdgpu display, mostly case
+   labels, and a net deletion of a duplicate function.
+5. No new features or APIs? PASS. No new ioctl, parameter, or driver.
+   The rates are already in the enum and in the DCN60 encoder.
+6. Can apply to the local tree? PASS. Pre-image matches v7.3.6 and the
+   callees exist.
 
-**Step 9.3.** Record: Hardware workaround for GFX12.1. It also corrects
-the migrate-flag logic so it follows the type that was registered.
+**Step 9.3:** Record: Not a device-ID, quirk, device-tree, build, or
+documentation exception. It qualifies as a bug fix.
 
-**Step 9.4.** Backport it. v7.3.6 has the GFX12.1 driver and the wrong
-`connected_to_cpu` → `DEVICE_COHERENT` path. The patch stops advertising
-coherent VRAM on hardware whose remote NICs cannot use it that way, and
-it keeps page migration selecting the type that was actually registered.
+**Step 9.4:** The DCN60 HDMI path in 7.3.6 programs DSC and then clears
+it, and it miscomputes every link above 12 Gbps that the same driver
+already negotiates. The patch is the correction for that code, and it
+does not depend on later 7.4 DSC sequencing rework.
 
 Verification:
-- [Phase 1] Parsed subject and tags from the supplied message: Harish
-  author, Felix Reviewed-by, Alex Deucher SOB, v2 squash note; no
-  Fixes/Reported-by/Cc stable.
-- [Phase 2] Diff is two hunks in `kfd_migrate.c`: IP check in
-  `kgd2kfd_init_zone_device`, `pgmap.type` check in
-  `svm_migrate_vma_to_ram`.
-- [Phase 2] `mm/migrate_device.c` skips private pages unless
-  `MIGRATE_VMA_SELECT_DEVICE_PRIVATE`, and coherent pages unless
-  `MIGRATE_VMA_SELECT_DEVICE_COHERENT`.
-- [Phase 2] `struct amdgpu_kfd_dev` contains `struct dev_pagemap pgmap`;
-  `MEMORY_DEVICE_COHERENT` is in `include/linux/memremap.h`.
-- [Phase 3] `git blame`: both sites from `c83dee9b639469` (2022-07-17).
-  `git merge-base --is-ancestor` of that commit and of `ad5f1ee0a9b03`
-  against HEAD both succeeded.
-- [Phase 3] `git log --oneline -30 --
-  drivers/gpu/drm/amd/amdkfd/kfd_migrate.c`: this subject is not
-  present. `git log --grep=DEVICE_COHERENT --` that file shows only the
-  2022 commit.
-- [Phase 3] `git log --author=Harish` shows prior GFX12.1 fixes in this
-  tree.
-- [Phase 4] Lore: patch 3/7 at https://lore.kernel.org/amd-
-  gfx/20260821160541.752029-3-alexander.deucher@amd.com/ ; thread is
-  seven independent patches, no replies. Listed in the 7.4 pull
-  https://lore.kernel.org/amd-
-  gfx/20260910213040.826425-1-alexander.deucher@amd.com/.
-- [Phase 4] `b4 dig -c` not run against this commit: it is not in the
-  checkout and no SHA was available. Stable-list query returned 404.
-- [Phase 5] Callers: `amdgpu_device.c:4178`, `amdgpu_reset.c`,
-  `svm_migrate_vram_to_ram`, `kfd_svm.c` GPU-fault path,
-  `svm_migrate_to_ram`.
-- [Phase 5] `gmc_v12_0_early_init` sets `connected_to_cpu` from
-  `is_host_gpu_xgmi_supported`; `smuio_v15_0_8` provides that and is
-  selected for SMUIO 15.0.8.
-- [Phase 6] `git describe HEAD` = v7.3.6; `make kernelversion` = 7.3.6.
-  Current lines 732–735 and 1066–1069 match the pre-patch text.
-- [Phase 8] Failure mode taken from the commit text plus the coherent-
-  vs-private pgmap placement in `kgd2kfd_init_zone_device` and the GUP
-  coherent-folio migration in `mm/gup.c`. No separate user report was
-  found.
-- UNVERIFIED: No independent test log or bugzilla beyond the maintainer
-  Reviewed-by.
+- [Phase 1] Parsed the supplied message: Reviewed-by Dillon Varone,
+  Tested-by Dan Wheeler, SOB Relja Vojvodic / Alex Hung / Alex Deucher.
+  No Fixes, Reported-by, or Cc: stable.
+- [Phase 2] Diff matches the tree: 12 Gbps ceiling at
+  `dc_link_exports.c:371-372`; 10 Gbps `default` in
+  `dcn30_fpu.c:776-778` and `dml1_frl_cap_chk.c:682-684`;
+  `convert_bandwidth_to_frl_params` ends at 48000000; `dcn60_dsc.c:63`
+  is 5184 and slice width is integer division at line 184;
+  `dcn60_hpo_frl_stream_encoder.c:37` defines
+  `hpo_enc60_set_hdmi_stream_attribute` and line 324 installs it;
+  `link_detection.c:978-998` has no HDMI `skip_detection_link_training`
+  arm.
+- [Phase 2] DCN401 attribute function
+  (`dcn401_hpo_frl_stream_encoder.c:192`) does not write
+  `FIFO_PIXEL_ENCODING_TYPE`. DSC config at lines 500-515 sets it to 1
+  when DSC is on. DCN60 attribute function writes 0 at lines 55-70.
+- [Phase 2] `dcn20_dsc.c:419` already has the padded ceiling slice-width
+  formula.
+- [Phase 3] `git blame` on the encoding check: `fdaf63d9a83ae`. Enum
+  16/20/24 Gbps: `08d4acb07f6c5`. DCN60 file added by `7f7d7ea1fa515`
+  (2026-08-06). `git merge-base --is-ancestor` was not required; those
+  commits appear in `git log` of the files and HEAD is `1a0388846138e`
+  Linux 7.3.6.
+- [Phase 3] No Fixes: tag to follow.
+- [Phase 4] Web search found the commit title in Alex Deucher's drm-
+  next-7.4 pull (10 Sep 2026). lore fetch blocked by Anubis. `b4` 0.16.0
+  is installed; `b4 dig` was not run because the commit object is not in
+  this repository.
+- [Phase 5] Call order verified in `link_dpms.c:2571`
+  (`setup_stream_attribute`), `link_dpms.c:2711-2713`
+  (`link_set_dsc_on_stream` for HDMI FRL DSC), `link_dpms.c:2736`
+  (`enable_stream`). `dcn60_init.c:37` assigns `dcn401_enable_stream`,
+  which calls `setup_stream_attribute` again at `dcn401_hwseq.c:935`.
+- [Phase 5] `frl_params` is zero-initialized at
+  `dcn30_hpo_frl_stream_encoder.c:842`, so the new `default: break`
+  stores 0 rather than an uninitialized value. `IS_FRL_16G_CAPABLE` is
+  set only in `dcn60_dio_link_encoder.c`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `dsc60_construct` is called
+  only from `dcn60_resource.c:1799`, and line 1802 then sets
+  `max_image_width = 5760`. Encoder allocation is `kzalloc_obj` at
+  `dcn60_resource.c:1463`. `skip_detection_link_training` exists at
+  `dc.h:1149` and is set from `DC_SKIP_DETECTION_LT` in
+  `amdgpu_dm.c:675-676`.
+- [Phase 8] Failure mode: HDMI DSC FIFO forced back to uncompressed
+  after DSC programming, and 16/20 Gbps math uses 10 Gbps. Severity HIGH
+  for DCN6 HDMI, not a panic.
+- UNVERIFIED: Review-thread comments, NAKs, and any stable nomination
+  beyond the tags in the commit message. Those did not drive the
+  decision; the call order and the rate tables in this tree did.
 
 **YES**
 
- drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../drm/amd/display/dc/core/dc_link_exports.c |   3 +-
+ .../drm/amd/display/dc/dml/dcn30/dcn30_fpu.c  |  18 ++-
+ .../drm/amd/display/dc/dml/dml1_frl_cap_chk.c |   8 +-
+ drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c   |   8 ++
+ .../drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c  |   4 +-
+ .../hpo/dcn60/dcn60_hpo_frl_stream_encoder.c  | 131 +-----------------
+ .../drm/amd/display/dc/link/link_detection.c  |   2 +
+ 7 files changed, 37 insertions(+), 137 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-index 44c5ab87bc243..090ca315fd137 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-@@ -749,7 +749,7 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struct svm_range *prange,
- 	migrate.start = start;
- 	migrate.end = end;
- 	migrate.pgmap_owner = SVM_ADEV_PGMAP_OWNER(adev);
--	if (adev->gmc.xgmi.connected_to_cpu)
-+	if (adev->kfd.pgmap.type == MEMORY_DEVICE_COHERENT)
- 		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_COHERENT;
- 	else
- 		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_PRIVATE;
-@@ -1084,7 +1084,8 @@ int kgd2kfd_init_zone_device(struct amdgpu_device *adev)
- 	 * should remove reserved size
- 	 */
- 	size = ALIGN(adev->gmc.real_vram_size, 2ULL << 20);
--	if (adev->gmc.xgmi.connected_to_cpu) {
-+	if (adev->gmc.xgmi.connected_to_cpu &&
-+	    amdgpu_ip_version(adev, GC_HWIP, 0) != IP_VERSION(12, 1, 0)) {
- 		pgmap->range.start = adev->gmc.aper_base;
- 		pgmap->range.end = adev->gmc.aper_base + adev->gmc.aper_size - 1;
- 		pgmap->type = MEMORY_DEVICE_COHERENT;
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
+index 14fc4ef482f16..4a316ddd36dcc 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
+@@ -368,8 +368,7 @@ enum dc_link_encoding_format dc_link_get_highest_encoding_format(const struct dc
+ 
+ 		if (frl_link_settings->frl_link_rate == HDMI_FRL_LINK_RATE_DISABLE)
+ 			return DC_LINK_ENCODING_HDMI_TMDS;
+-		else if (frl_link_settings->frl_link_rate >= HDMI_FRL_LINK_RATE_3GBPS &&
+-				frl_link_settings->frl_link_rate <= HDMI_FRL_LINK_RATE_12GBPS)
++		else if (frl_link_settings->frl_link_rate >= HDMI_FRL_LINK_RATE_3GBPS)
+ 			return DC_LINK_ENCODING_HDMI_FRL;
+ 	}
+ 
+diff --git a/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c b/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
+index 6f5a11d378992..b8e5985f93077 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
++++ b/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
+@@ -774,12 +774,19 @@ void hpo_fpu_enc3_validate_hdmi_frl_output_link(struct hpo_frl_stream_encoder *e
+ 		frl_params->r_bit_nominal = 8.0e9;
+ 		break;
+ 	case HDMI_FRL_LINK_RATE_10GBPS:
+-	default:
+ 		frl_params->r_bit_nominal = 10.0e9;
+ 		break;
+ 	case HDMI_FRL_LINK_RATE_12GBPS:
+ 		frl_params->r_bit_nominal = 12.0e9;
+ 		break;
++	case HDMI_FRL_LINK_RATE_16GBPS:
++		frl_params->r_bit_nominal = 16.0e9;
++		break;
++	case HDMI_FRL_LINK_RATE_20GBPS:
++		frl_params->r_bit_nominal = 20.0e9;
++		break;
++	default:
++		break;
+ 	}
+ 
+ 	if (timing->flags.DSC &&
+@@ -802,12 +809,19 @@ void hpo_fpu_enc3_validate_hdmi_frl_output_link(struct hpo_frl_stream_encoder *e
+ 			frl_params->r_bit_nominal = 8.0e9;
+ 			break;
+ 		case HDMI_FRL_LINK_RATE_10GBPS:
+-		default:
+ 			frl_params->r_bit_nominal = 10.0e9;
+ 			break;
+ 		case HDMI_FRL_LINK_RATE_12GBPS:
+ 			frl_params->r_bit_nominal = 12.0e9;
+ 			break;
++		case HDMI_FRL_LINK_RATE_16GBPS:
++			frl_params->r_bit_nominal = 16.0e9;
++			break;
++		case HDMI_FRL_LINK_RATE_20GBPS:
++			frl_params->r_bit_nominal = 20.0e9;
++			break;
++		default:
++			break;
+ 		}
+ 	}
+ 
+diff --git a/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c b/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
+index da2c92e5c02f5..bfbc64163d015 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
++++ b/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
+@@ -680,12 +680,18 @@ static double calculate_compressed_active_time(uint32_t h_active,
+ 		r_bit_nominal = 8.0e9;
+ 		break;
+ 	case FRL_LINK_RATE_10GBPS:
+-	default:
+ 		r_bit_nominal = 10.0e9;
+ 		break;
+ 	case FRL_LINK_RATE_12GBPS:
+ 		r_bit_nominal = 12.0e9;
+ 		break;
++	case FRL_LINK_RATE_16GBPS:
++		r_bit_nominal = 16.0e9;
++		break;
++	case FRL_LINK_RATE_20GBPS:
++	default:
++		r_bit_nominal = 20.0e9;
++		break;
+ 	}
+ 
+ 	f_tb_average = pix_clk / (h_active + h_blank)
+diff --git a/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c b/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
+index ba4988118c689..febb6af43827a 100644
+--- a/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
++++ b/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
+@@ -1290,6 +1290,14 @@ static bool convert_bandwidth_to_frl_params(
+ 		*num_lanes = 4;
+ 		*frl_rate = 12000;
+ 		break;
++	case 64000000:
++		*num_lanes = 4;
++		*frl_rate = 16000;
++		break;
++	case 80000000:
++		*num_lanes = 4;
++		*frl_rate = 20000;
++		break;
+ 	default:
+ 		return false;
+ 	}
+diff --git a/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c b/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
+index 0cfedd4268c67..5bb4ed1d1ba73 100644
+--- a/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
++++ b/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
+@@ -60,7 +60,7 @@ void dsc60_construct(struct dcn60_dsc *dsc,
+ 	dsc->dsc_shift = dsc_shift;
+ 	dsc->dsc_mask = dsc_mask;
+ 
+-	dsc->max_image_width = 5184;
++	dsc->max_image_width = 5760;
+ }
+ 
+ static void dsc60_init_reg_values(struct dsc60_reg_values *reg_vals)
+@@ -181,7 +181,7 @@ static bool dsc60_prepare_config(const struct dsc_config *dsc_cfg, struct dsc60_
+ 
+ 	// TODO: in addition to validating slice height (pic height must be divisible by slice height),
+ 	// see what happens when the same condition doesn't apply for slice_width/pic_width.
+-	dsc_reg_vals->pps.slice_width = (u16)(dsc_cfg->pic_width / dsc_cfg->dc_dsc_cfg.num_slices_h);
++	dsc_reg_vals->pps.slice_width = (u16)((dsc_cfg->pic_width + dsc_cfg->dsc_padding + dsc_cfg->dc_dsc_cfg.num_slices_h - 1) / dsc_cfg->dc_dsc_cfg.num_slices_h);
+ 	dsc_reg_vals->pps.slice_height = (u16)(dsc_cfg->pic_height / dsc_cfg->dc_dsc_cfg.num_slices_v);
+ 
+ 	ASSERT(dsc_reg_vals->pps.slice_height * dsc_cfg->dc_dsc_cfg.num_slices_v == dsc_cfg->pic_height);
+diff --git a/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c b/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
+index 3f3704b68021a..bded65896ef51 100644
+--- a/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
++++ b/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
+@@ -32,135 +32,6 @@
+ 
+ #define VBI_LINE_0 0
+ 
+-/* setup stream encoder in hdmi mode */
+-/* Precondition: link is trained */
+-static void hpo_enc60_set_hdmi_stream_attribute(
+-	struct hpo_frl_stream_encoder *enc,
+-	struct dc_crtc_timing *crtc_timing,
+-	struct frl_borrow_params *borrow_params,
+-	int odm_combine_num_segments)
+-{
+-	(void)odm_combine_num_segments;
+-	uint32_t h_active;
+-	uint32_t h_blank;
+-	struct dcn401_hpo_frl_stream_encoder *enc401 = DCN401_HPO_FRL_STRENC_FROM_HPO_FRL_STRENC(enc);
+-
+-	DC_LOG_DEBUG("Entering [%s]\n", __func__);
+-
+-	/* Configure pixel encoding */
+-	switch (crtc_timing->pixel_encoding) {
+-	case PIXEL_ENCODING_YCBCR422:
+-		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
+-				HDMI_PIXEL_ENCODING, 1);
+-		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
+-				FIFO_PIXEL_ENCODING_TYPE, 0,
+-				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 0);
+-		break;
+-	case PIXEL_ENCODING_YCBCR420:
+-		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
+-				HDMI_PIXEL_ENCODING, 2);
+-		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
+-				FIFO_PIXEL_ENCODING_TYPE, 0,
+-				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 1);
+-		break;
+-	default:
+-		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
+-				HDMI_PIXEL_ENCODING, 0);
+-		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
+-				FIFO_PIXEL_ENCODING_TYPE, 0,
+-				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 0);
+-		break;
+-	}
+-
+-	/* Configure color depth */
+-	switch (crtc_timing->display_color_depth) {
+-	case COLOR_DEPTH_888:
+-		REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-				HDMI_DEEP_COLOR_DEPTH, 0,
+-				HDMI_DEEP_COLOR_ENABLE, 0);
+-		break;
+-	case COLOR_DEPTH_101010:
+-		if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
+-			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-					HDMI_DEEP_COLOR_DEPTH, 1,
+-					HDMI_DEEP_COLOR_ENABLE, 0);
+-		} else {
+-			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-					HDMI_DEEP_COLOR_DEPTH, 1,
+-					HDMI_DEEP_COLOR_ENABLE, 1);
+-		}
+-		break;
+-	case COLOR_DEPTH_121212:
+-		if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
+-			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-					HDMI_DEEP_COLOR_DEPTH, 2,
+-					HDMI_DEEP_COLOR_ENABLE, 0);
+-		} else {
+-			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-					HDMI_DEEP_COLOR_DEPTH, 2,
+-					HDMI_DEEP_COLOR_ENABLE, 1);
+-		}
+-		break;
+-	default:
+-		break;
+-	}
+-
+-	/* When compression active, CD/PP/Phase field shall be zero in GCP */
+-	if (crtc_timing->flags.DSC) {
+-		REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-				HDMI_DEEP_COLOR_DEPTH, 0,
+-				HDMI_DEEP_COLOR_ENABLE, 0);
+-	}
+-
+-	/* Configure horizontal active and blank size */
+-	h_active = crtc_timing->h_addressable + crtc_timing->h_border_left + crtc_timing->h_border_right;
+-	h_blank = crtc_timing->h_total - h_active;
+-
+-	if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR420 ||
+-			crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
+-		h_active /= 2;
+-		h_blank /= 2;
+-	}
+-
+-	REG_SET_2(HDMI_TB_ENC_H_ACTIVE_BLANK, 0,
+-			HDMI_H_ACTIVE, h_active,
+-			HDMI_H_BLANK, h_blank);
+-
+-	/* Configure borrow parameters */
+-	REG_UPDATE(HDMI_TB_ENC_MODE,
+-			HDMI_BORROW_MODE, borrow_params->borrow_mode);
+-	REG_UPDATE(HDMI_TB_ENC_PACKET_CONTROL,
+-			HDMI_MAX_PACKETS_PER_LINE, borrow_params->audio_packets_line);
+-	REG_SET_2(HDMI_TB_ENC_HC_ACTIVE_BLANK, 0,
+-			HDMI_HC_ACTIVE, borrow_params->hc_active_target,
+-			HDMI_HC_BLANK, borrow_params->hc_blank_target);
+-
+-	/* Enable transmission of General Control packet on every frame */
+-	REG_UPDATE_2(HDMI_TB_ENC_VBI_PACKET_CONTROL1,
+-		HDMI_GC_CONT, 1,
+-		HDMI_GC_SEND, 1);
+-
+-	/* Disable Audio Content Protection packet transmission */
+-	/* TODO: review if this needs to be here */
+-	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_ACP_SEND, 0);
+-
+-	/* Enable Audio InfoFrame packet transmission. */
+-	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_AUDIO_INFO_SEND, 1);
+-
+-	/* update double-buffered AUDIO_INFO registers immediately */
+-//	ASSERT(enc->afmt);
+-//	enc->afmt->funcs->audio_info_immediate_update(enc->afmt);
+-
+-	/* Select line number on which to send Audio InfoFrame packets */
+-	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_AUDIO_INFO_LINE,
+-				VBI_LINE_0 + 2);
+-
+-	/* set HDMI GC AVMUTE */
+-	REG_UPDATE(HDMI_TB_ENC_GC_CONTROL, HDMI_GC_AVMUTE, 0);
+-
+-	DC_LOG_DEBUG("Exiting [%s]\n", __func__);
+-}
+-
+ static void hpo_enc60_audio_mute_control(
+ 	struct hpo_frl_stream_encoder *enc,
+ 	bool mute)
+@@ -321,7 +192,7 @@ static const struct hpo_frl_stream_encoder_funcs dcn401_str_enc_funcs = {
+ 	.hdmi_frl_enable		= hpo_enc401_enable,
+ 	.hdmi_frl_unblank		= hpo_enc401_unblank,
+ 	.hdmi_frl_blank			= hpo_enc401_blank,
+-	.hdmi_frl_set_stream_attribute	= hpo_enc60_set_hdmi_stream_attribute,
++	.hdmi_frl_set_stream_attribute	= hpo_enc401_set_hdmi_stream_attribute,
+ 	.validate_hdmi_frl_output	= hpo_enc3_validate_hdmi_frl_output,
+ 	.update_hdmi_info_packets	= hpo_enc401_update_hdmi_info_packets,
+ 	.stop_hdmi_info_packets		= hpo_enc401_stop_hdmi_info_packets,
+diff --git a/drivers/gpu/drm/amd/display/dc/link/link_detection.c b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+index 24f9ecd2acb3b..699c5fff21831 100644
+--- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
++++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+@@ -995,6 +995,8 @@ static bool should_verify_link_capability_destructively(struct dc_link *link,
+ 					}
+ 				}
+ 			}
++		} else if (link->dc->debug.skip_detection_link_training) {
++			destrictive = false;
+ 		}
+ 	}
+ 
 -- 
 2.53.0
 
