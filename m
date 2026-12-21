@@ -1,56 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873202;
-	b=LKRyoj5KmfLRGlTdRMW0Od1n1BWTg6+CynwLKIK6TplafXKkWFTD4krxLtCffRnYrsVf
-	 6DPiHkzNJ0lYVsVmBYHVLJCdnYaK9g8/O9RKJFidh6rPbJPrA8fsLqUmEW3F9dRpzED3b
-	 caqMnBNGa323UXlFvCXeF4K3jxE0sa/SuERs6Go4sETHjdYI0GOaWsplGVZoNrpr7sME4
-	 mE7FBkF4XH8eON0OGnqKKkUgKtbHiWDBnuiGROfO5eer8Nx/jkPWAW6lvFMCzfRMX+EhJ
-	 vNujlsMIvKJB+8NQRZV+sWTRBc+1awt28rDacZ5qqft+tc9KCVQNg6GFGkeeGRYspZA==
+	t=1797873204;
+	b=OwhbQJR2q/NM4v20f6kItfwa7k6b02Z7hUAFBh/5kLi648Iy96KLOR+M6t/ADhlcS1Zy
+	 dNSdMoVPv2Mn6EP6OVvdzj7PHnhdqLtRErDYu2cXr40wCn5KTWMQk+GVGFF3yWj/gwEE/
+	 C9oYdYUVWltAclNSICdVHuUbmyFVj7bl738pHjA32ML9fZyau4uAv/YGPmtst4+6zChMg
+	 q5n087Y8ANUiU1NY9FE2w8BD/earVWPmEFI0+RMzDFWwp2NUug+Q7PEI4XA+wf7XG2uJ9
+	 GJY5RK4elsvyzJuLrrhBrKL/MDHpmXfrWyPOW2ZJWnBUbrTt84jITY0TnJUairNayzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873204;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=xwpEngxidCjxbHmJfqRhvUjf3lr30rYrWerozBdkEKA=;
-	b=DATEX0OyxFqRbii6Y60p0mThzA2R/MPkfKXZ7dePkHUdjOh+dCf9NEYsLyZHZffwXbE/
-	 CUxHeBDdiBL8xcR3cD7vbDPt5BlRr/PryLyLJzv6rZxEEN6iEdroZ5UsKqiFjLv/c/EW1
-	 Mi8jvu3MSOsHlDWl4Ftfk6OXlpjD3aKYSJ26kNf/bXl1SpBX7YkG0bJzs00MnUTIIW1AE
-	 dA7ofprfYFhAa1mUjpVpfLE4o4kEc5nDv/38E9o5TA5GgIITSV5hToJfqABJfubpvOSNm
-	 2MgvmOznzD8728g/3+MJeLqogGBMQEv0BlioQpiPXKutp31BApjS/gLuEJbxrsMkcnA==
+	bh=j+Wefr5Knyebi6Wm+jsLbLzCZ4JhiXYCa71D4N67X9Q=;
+	b=MxxRmSttHI2apzMgazyv1bGuIhGDw6XZ0zX0z7GA0J5NGasTGmfd367tv3P5z1s/yM+L
+	 BbpR8KLPEAsiT92qjMFyWr7K1YvRc5obSk2kYpMzJR2z7ci+vQX+YxREgj8ePvOBg1aYU
+	 bMnSK2kjizovzBAALf0WxImI7nIqxqc1H8J1VZVf1RAXcB16LPmHMGxThHbJ5rI5RL+wi
+	 HaX+kT2chjApYMWI8YX6dU/MFrvaAML/ti4NDFqYc2JAwkVkjv5/PLC42PK9YGdbWf3jr
+	 5H24YNM13qL3PxmHQ3k3t/JkcIGSLSiq67XTFx5TIPcMIisXZTnpoLjFuL3ktJC+4mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZaEhXqf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY0J99TR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B90606A688;
-	Mon, 21 Dec 2026 17:13:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12835606A337;
+	Mon, 21 Dec 2026 17:13:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZaEhXqf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3521F000DA;
-	Mon, 21 Dec 2026 17:13:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY0J99TR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B07B1F000D9;
+	Mon, 21 Dec 2026 17:13:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873201;
-	bh=xwpEngxidCjxbHmJfqRhvUjf3lr30rYrWerozBdkEKA=;
+	s=k20260515; t=1797873203;
+	bh=j+Wefr5Knyebi6Wm+jsLbLzCZ4JhiXYCa71D4N67X9Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OZaEhXqfmeDIxq5bT4ghNGMfjrYIAkWHIkXyo8eFoEMFycTMp5rGZWLAGr6xJjZnZ
-	 PxTlYJJqBJB5Io79NRsN8TJEBeN5KrGicVKow8qD0l1SaBYvWW9v1om5I6QJJDDz/J
-	 g3XabqR3kqF3b3U/OLAglVKcg88Nlk23dPBMwIHt1Xa9XX0wR8U6rv3SrU4GVq1iP3
-	 hZxzEfBFlD2bnEJY+RTPueR4OgGPY9HEBBCi7YVDGnBGoIWruKIknC3c4z/+GlA+g0
-	 gAo9q0ryyWa9RAcL0AA60Qp3EgboUb5rKNtG8Dt1j7t6+YpLMRW009FNrQNSMKxb/o
-	 Veml9e/8uCGvg==
+	b=OY0J99TR/jaIJPIkNK407e0T8MDgMxXQhrCT/t3gSVyJJdUt5j6TR6mrr7Ocxwb2+
+	 cgEFdmEpdcMuzn1dolXhw79IUBYrVOJNh5QCksNR3OLZuKJltY1W2kGUXPTYz9fNCw
+	 PIo7LU7P0Dpd7gxwJinRzVgyx8EwcCnyH9gMMVHrR/fTXGk1987r0sUT9ZiXzMiLzh
+	 q5HJP4lutF5epyQAPyr/8QfR+FK5kJ2BrhJDouvStH89HLxoEm24/pXz8kVpw66AwR
+	 aQOovhWVsrNx+cwbYBoleEKGpTrMcE1gQC/gcYyc1xQgTRRrKe7RENXIr0+mTF5Ei/
+	 mf2+gLaP6T+SQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ksmbd: doc: update RDMA feature support status
-Date: Mon, 21 Dec 2026 11:48:38 -0500
-Message-ID: <20261221171316.1184659-3-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: iwlwifi: mvm: validate NVM read response length
+Date: Mon, 21 Dec 2026 11:48:39 -0500
+Message-ID: <20261221171316.1184659-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,174 +77,255 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Namjae Jeon <linkinjeon@kernel.org>
+From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 
-[ Upstream commit 9d390dca544f0d40066b7dd8f859198ea3cd1299 ]
+[ Upstream commit ded9ad2d04d2d23aaf88e99313fa2a5b961a57ef ]
 
-ksmbd supports SMB3 encryption over RDMA, while signing over RDMA is
-still under development. Update the feature status table accordingly.
+Treat firmware-provided NVM response length as untrusted before copying
+data into the host buffer.
 
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Reject responses that are shorter than the fixed response header, where
+reported bytes exceed the requested chunk length, or where payload size
+does not contain the reported number of bytes.
+
+This prevents heap overwrite and RX payload over-read in malformed or
+malicious NVM_ACCESS responses.
+
+Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Link: https://patch.msgid.link/20260922144819.a9d384de40a0.Id6028e4753a2af5638bed0279bbf55842845df3b@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting it (**YES**). It's a two-line doc change, and in
-v7.3.6 the current table line is wrong. RDMA encryption support landed
-in v7.3 itself, but the doc still says "Signing/Encryption over RDMA:
-Planned for future". The patch corrects that, and it applies cleanly to
-this tree.
+## Analysis: ded9ad2d04d2 "wifi: iwlwifi: mvm: validate NVM read
+response length", for the local v7.3.6 tree
 
-## Phase 1: Commit message
-- **1.1** Record: subsystem `ksmbd: doc:`; verb "update"; it makes the
-  RDMA feature-status table match what the code does.
-- **1.2** Record: the only tag is `Signed-off-by: Namjae Jeon` (ksmbd
-  maintainer). There is no Fixes:, Reported-by:, Reviewed-by:, Tested-
-  by:, Link: or Cc: stable.
-- **1.3** Record: the message says ksmbd supports SMB3 encryption over
-  RDMA, while signing over RDMA is still under development. The table
-  currently says both are "Planned for future", so the doc understates
-  what the code does. There is no runtime bug.
-- **1.4** Record: this is not a hidden code fix. It only corrects
-  documentation.
+**Short answer:** backport it. The patch is 15 added lines and applies
+cleanly to 7.3.6. It closes an unchecked `memcpy()` that has been in the
+mvm driver since v3.9. Firmware controls the copy length, and the copy
+writes into a heap buffer. A sibling patch by the same author that
+validates a firmware response length ("validate SAR GEO response payload
+size") already went to stable for 6.6, 6.12, 6.18 and 7.1.
 
-## Phase 2: Diff
-- **2.1** Record: `Documentation/filesystems/smb/ksmbd.rst`, +2/−1, one
-  table row in the feature-status table. No code is touched.
-- **2.2** Record: the row "Signing/Encryption over RDMA — Planned for
-  future" becomes "Signing over RDMA — Under development" plus
-  "Encryption over RDMA — Supported".
-- **2.3** Record: documentation correction (exception category 5).
-- **2.4** Record: there is no runtime regression risk. The RST table
-  column widths are kept: the new labels are padded to the same
-  30-character column as the old one.
+### Phase 1: Commit message
+- **1.1 Subject.** Record: subsystem `wifi: iwlwifi: mvm:`; verb
+  "validate"; intent is to bounds-check the length the firmware reports
+  in an NVM read response.
+- **1.2 Tags.** Record: Signed-off-by the author (Intel); Reviewed-by
+  Emmanuel Grumbach (iwlwifi developer and author of the original code);
+  Link to the patch.msgid; Signed-off-by Miri Korenblit (iwlwifi
+  maintainer). There is no Reported-by, Tested-by or Fixes: tag.
+- **1.3 Body.** Record: the firmware-reported length is used without
+  checks. The patch rejects responses shorter than the header,
+  `bytes_read` larger than the requested chunk, and payloads too short
+  to hold `bytes_read`. The stated failure modes are a heap overwrite
+  and an RX payload over-read. No versions are named.
+- **1.4 Hidden fix?** Record: no, this is an openly described memory-
+  safety fix (hardening against a misbehaving device or firmware).
 
-## Phase 3: Git history
-- **3.1** Record: the stale row came in with earlier feature-status doc
-  commits (fdfd6dde43286, 23aa1873ce0a3). Encryption over RDMA was added
-  by 05c978948ea55 "ksmbd: add SMB Direct RDMA encryption transform",
-  and `git merge-base --is-ancestor 05c978948ea55 v7.3` confirms that
-  commit is in v7.3. So the doc has been wrong from v7.3 on.
-- **3.2** Record: no Fixes: tag. The matching code commit is
-  05c978948ea55, and it is in this tree.
-- **3.3** Record: the upstream commit is 9d390dca544f0. Patch 1/2 of the
-  same series (6d24754c9154a, "update SMB3 multichannel support status")
-  is a separate hunk, and this patch does not depend on it. A later doc
-  commit, 6376f62089fc2, only builds on top of this one.
-- **3.4** Record: the author, Namjae Jeon, is the ksmbd maintainer and
-  also wrote the RDMA encryption code.
-- **3.5** Record: there are no prerequisites. `git apply --check`
-  succeeds on v7.3.6 with a one-line offset, because patch 1/2 is absent
-  here.
+### Phase 2: Diff
+- **2.1 Inventory.** Record: one file, `mvm/nvm.c`, +15/-0, only
+  `iwl_nvm_read_chunk()` changes. A surgical fix.
+- **2.2 Flow.**
+  - Hunk 1: the code used to read `nvm_resp->status`, `length` and
+    `offset` straight from `pkt->data` without checking the payload
+    length. It now fails with -EINVAL if `pkt_len < sizeof(*nvm_resp)`
+    (8 bytes).
+  - Hunk 2: the code used to run `memcpy(data + offset, resp_data,
+    bytes_read)` with the firmware's u16 `bytes_read` (up to 65535). It
+    now fails if `bytes_read > length` (2048) or if `pkt_len <
+    struct_size(nvm_resp, data, bytes_read)`.
+- **2.3 Mechanism.** Record: a missing bounds check, which is a buffer
+  overflow. `nvm_buffer` is `kmalloc(eeprom_size)` (16K or 32K).
+  `iwl_nvm_read_section()` only ensures `size_read + offset + length <=
+  eeprom_size` with `length` = 2048, so a `bytes_read` above 2048 writes
+  past the buffer. A short packet also makes `memcpy` read past the RX
+  payload.
+- **2.4 Quality.** Record: obviously correct. All exits reuse the
+  existing `goto exit` (which frees the response). Well-formed firmware
+  responses pass both checks. The only regression risk is firmware that
+  lies about its length, and that case would overflow today anyway.
 
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig` found the posting as `[PATCH 2/2] ksmbd: doc:
-  update RDMA feature support status` (https://patch.msgid.link/20260824
-  114405.8108-2-linkinjeon@kernel.org). The thread contains only the two
-  patches and no replies.
-- **4.2–4.5** Record: there was no review discussion, no NAK and no
-  stable discussion. This is expected for a maintainer's own doc patch.
-  I did not search for a separate bug report because none exists.
+### Phase 3: Git history
+- **3.1 Blame.** Record: the `memcpy` and offset check come from
+  8ca151b568b67 "iwlwifi: add the MVM driver" (v3.9). The `bytes_read =`
+  line comes from b9545b48ff4c (2013). The bug is present in every tree.
+- **3.2 Fixes: tag.** Record: none present. The effective origin is
+  8ca151b568b67, which is in this tree.
+- **3.3 File history.** Record: the previous upstream change to the
+  file, 77f33bed0cb4 ("validate MCC header before n_channels",
+  v7.2-rc5), is already in v7.3. Nothing in between is a prerequisite.
+- **3.4 Author.** Record: Pagadala Yesu Anjaneyulu is a regular Intel
+  iwlwifi contributor. They also wrote the similar validation patches
+  408d7da38272c (SAR GEO response size) and 77f33bed0cb4 (MCC header).
+- **3.5 Dependencies.** Record: none. `iwl_rx_packet_payload_len()` and
+  `struct_size()` already exist in 7.3.6 (`mac-ctxt.c:1708` uses the
+  same pattern). The patch stands alone.
 
-## Phase 5: Code check
-- **5.1–5.4** Record: no functions are changed, so there are no callers
-  to trace. I checked that the doc claim holds in this tree:
-  - `decode_rdma_ctx()` (`fs/smb/server/smb2pdu.c:1818`) accepts only
-    `SMB2_RDMA_TRANSFORM_ENCRYPTION`.
-  - `build_rdma_ctx()` advertises encryption or NONE.
-  - `SMB2_RDMA_TRANSFORM_SIGNING` is defined in
-    `fs/smb/common/smb2pdu.h`, but no `fs/smb/server/*.c` file
-    references it.
+### Phase 4: Mailing list
+- **4.1** Record: `b4 dig` places it as patch 04/15 of "[PATCH iwlwifi-
+  next 00/15] wifi: iwlwifi: updates - 2026-09-22". Only v1 exists and
+  the thread has no replies, so no review comments, NAKs or stable
+  nominations.
+- **4.2** Record: posted by the iwlwifi maintainer, with Reviewed-by
+  from Emmanuel Grumbach.
+- **4.3** Record: there is no bug report. It is a hardening fix found by
+  code review.
+- **4.4** Record: the other patches in the series are unrelated (mld
+  features, a pcie TSO leak, and others). Patch 04 is self-contained.
+- **4.5** Record: the lei search timed out at 120 s. The partial results
+  showed only the "[GIT PULL] Networking for 7.4" listing, with no
+  stable discussion. `~/stable-queue` shows that sibling 408d7da38272c
+  shipped in 6.6.148, 6.12.101, 6.18.42 and 7.1.6. No CVE in
+  `~/vulns/cve` references ded9ad2d04d2.
 
-  So for v7.3.6, "Encryption: Supported, Signing: Under development" is
-accurate.
-- **5.5** Record: not applicable.
+### Phase 5: Code semantics
+- **5.1** Record: one function modified, `iwl_nvm_read_chunk()`.
+- **5.2** Record: the call chain is `iwl_nvm_read_section()` ←
+  `iwl_nvm_init()` ← `iwl_run_init_mvm_ucode()` (`fw.c:760`, "Read the
+  NVM only at driver load time").
+- **5.3** Record: the function calls `iwl_mvm_send_cmd()`
+  (NVM_ACCESS_CMD, CMD_WANT_SKB), then `memcpy`, then `iwl_free_resp()`.
+- **5.4** Record: the path runs only when
+  `!iwl_mvm_has_unified_ucode()`, meaning device family before 22000:
+  7000, 8000 and 9000 series (7260/7265/8260/8265/9260/9560). It runs at
+  probe or first firmware load. Userspace cannot shape the response; the
+  trigger is buggy or malicious firmware or device.
+- **5.5** Record: the same class of fix landed for SAR GEO and MCC
+  responses in v7.2, which shows a systematic effort.
 
-## Phase 6: This tree
-- **6.1** Record: `git describe HEAD` gives v7.3.6. Line 116 of the doc
-  still reads "Signing/Encryption over RDMA   Planned for future.",
-  which is wrong here.
-- **6.2** Record: the patch applies cleanly (one-line offset).
-- **6.3** Record: there are no ksmbd server RDMA commits between v7.3
-  and v7.4-rc5 (`git log -i --grep=rdma v7.3..origin/master --
-  fs/smb/server` is empty). Mainline and 7.3.y have the same RDMA
-  feature set, so the mainline doc text fits this tree exactly.
+### Phase 6: Local tree
+- **6.1** Record: the buggy code exists at
+  `drivers/net/wireless/intel/iwlwifi/mvm/nvm.c:72-143`, unchanged since
+  v3.9.
+- **6.2** Record: `git show ded9ad2d04d2 | git apply --check` returns 0,
+  so it applies cleanly.
+- **6.3** Record: there is no other fix for this length check in
+  v7.3..HEAD. The only iwlwifi changes there are 13107a8c842e and
+  a94f50d95ba3, both unrelated.
 
-## Phase 7: Subsystem
-- **7.1** Record: ksmbd documentation (fs/smb). Peripheral, since it is
-  doc-only.
-- **7.2** Record: ksmbd is under active development, and the doc has
-  lagged behind the code.
+### Phase 7: Subsystem
+- **7.1** Record: Intel Wi-Fi driver. Criticality is IMPORTANT, given
+  very widely deployed laptop hardware.
+- **7.2** Record: the subsystem is very active, but this function is
+  mature and has not changed in years.
 
-## Phase 8: Impact and risk
-- **8.1–8.3** Record: this affects ksmbd admins deciding whether to rely
-  on SMB Direct with encryption. As things stand, the 7.3.y docs wrongly
-  say the feature does not exist. Severity is LOW, since nothing breaks
-  at runtime.
-- **8.4** Record: the benefit is small but real: accurate docs for a
-  feature that ships in 7.3.y. The risk is zero, as nothing outside
-  Documentation/ changes.
+### Phase 8: Impact and risk
+- **8.1** Record: users of 7000/8000/9000-family Intel Wi-Fi under the
+  mvm driver.
+- **8.2** Record: the trigger is a malformed NVM_ACCESS response during
+  driver load. It is not reachable from unprivileged userspace. Firmware
+  is Intel-signed, so this is defence against device or firmware faults
+  or compromise.
+- **8.3** Record: an out-of-bounds kernel heap write of up to about 63K
+  bytes, or an out-of-bounds read. Severity is HIGH when triggered, but
+  the trigger likelihood is low.
+- **8.4** Record: the benefit is moderate: it closes a heap-overflow
+  primitive in a common driver. The risk is very low: two early-return
+  checks on an init path that only reject responses which would already
+  corrupt memory. The ratio is favourable.
 
-## Phase 9: Synthesis
-- **For:** it is a documentation fix (an explicitly allowed category);
-  the doc is factually wrong in this tree; the code it describes is in
-  v7.3 and unchanged since; it applies cleanly; there is no runtime
-  risk.
-- **Against:** no functional bug is fixed; it is a status update rather
-  than a crash fix.
-- **Unresolved:** none that affects the verdict.
+### Phase 9: Synthesis
+- **For:** real heap overflow and over-read on unchecked device input;
+  15 lines in one function; reviewed by the original code author;
+  applies cleanly; no dependencies; sibling SAR GEO validation by the
+  same author already went to 6.6, 6.12, 6.18 and 7.1, and MCC header
+  validation is already in v7.3.
+- **Against:** no observed crash report; triggering needs misbehaving
+  firmware or a misbehaving device, not a userspace action.
+- **Unresolved:** whether any shipped firmware ever reports a length
+  above the requested chunk. This is unverified, but the Intel firmware
+  team's own patch rejects that case.
+- **Stable rules checklist:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (an unbounded memcpy driven by device input).
+  3. Important: PASS (heap memory corruption).
+  4. Small: PASS (+15 lines).
+  5. No new feature or API: PASS.
+  6. Applies to the local tree: PASS (clean).
+- **Exception category:** none applies; this is an ordinary memory-
+  safety fix.
+- **Decision:** backport, consistent with how the sibling firmware-
+  response validation patches were handled.
 
-Stable rules checklist:
-1. Obviously correct and tested: PASS. The claim matches the v7.3.6
-   code.
-2. Fixes a real issue: PASS. Inaccurate docs in this tree.
-3. Important: FAIL in the strict sense, but doc fixes are an allowed
-   exception.
-4. Small: PASS (+2/−1).
-5. No new features or APIs: PASS.
-6. Applies here: PASS.
-
-**9.3** Exception category: documentation fix. **9.4** The decision is
-YES: it fixes documentation that is wrong in 7.3.y at no risk.
-
-## Verification
-- [Phase 1] Read the commit message: only Namjae Jeon's SoB is present.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor 05c978948ea55 v7.3` succeeds,
-  so the RDMA encryption transform is in the base release.
-- [Phase 3] `git log --grep` on origin/master found the upstream commit
-  9d390dca544f0 (2026-08-23), plus sibling 6d24754c9154a and follow-up
-  6376f62089fc2.
-- [Phase 4] `b4 dig -c 9d390dca544f0` found the posting as patch 2/2;
-  the downloaded mbox has two messages and no replies.
-- [Phase 5] Grepped `smb2pdu.c` and `common/smb2pdu.h`: only the
-  ENCRYPTION transform is negotiated; nothing in `fs/smb/server`
-  references SIGNING.
-- [Phase 6] `sed` of the doc shows line 116 still says "Planned for
-  future"; `git apply --check` succeeds with a one-line offset.
-- [Phase 6] No ksmbd server RDMA commits exist between v7.3 and
-  origin/master (v7.4-rc5).
+### Verification
+- [Phase 1] `git show --format=fuller ded9ad2d04d2`: tags confirmed
+  (Reviewed-by Grumbach, SoB Korenblit, no Fixes:/Reported-by).
+- [Phase 2] Read `iwl_nvm_read_chunk()`, `iwl_nvm_read_section()` and
+  `iwl_nvm_init()` in 7.3.6. The buffer is `kmalloc(eeprom_size)`, the
+  section check uses `length=2048`, and `bytes_read` is an unchecked u16
+  that goes straight into `memcpy`.
+- [Phase 2] `struct iwl_nvm_access_resp` is an 8-byte header plus a
+  flexible `data[]` (`fw/api/nvm-reg.h:130`).
+- [Phase 3] `git blame`: `memcpy` and the offset check come from
+  8ca151b568b67 (v3.9), and `bytes_read` from b9545b48ff4c.
+- [Phase 3] `git describe --contains`: ded9ad2d04d2 is in v7.4-rc1 and
+  not in HEAD. 77f33bed0cb4 and 408d7da38272c are in v7.2-rc5 and
+  present in HEAD.
+- [Phase 4] `b4 dig -a`: 04/15 of the iwlwifi-next 2026-09-22 series, v1
+  only. The mbox has 16 messages, all patches, no replies, no stable
+  mentions.
+- [Phase 4] `~/stable-queue`: 408d7da38272c shipped in 6.6.148,
+  6.12.101, 6.18.42 and 7.1.6.
+- [Phase 4] lei lore search timed out at 120 s. The only hit was the 7.4
+  net pull listing, so a full stable-list search is UNVERIFIED.
+- [Phase 4] `grep` of `~/vulns/cve` for ded9ad2d04d2: no CVE.
+- [Phase 5] `fw.c:729-760`: `iwl_nvm_init()` runs only in the non-
+  unified INIT-ucode path, and `iwl_mvm_has_unified_ucode()` is family
+  >= 22000 (`mvm.h:1509`).
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` rc=0. `git
+  log v7.3..HEAD -- iwlwifi/` shows no related fix.
+- UNVERIFIED: that any production firmware ever sends an oversized or
+  short NVM response (no report found).
 
 **YES**
 
- Documentation/filesystems/smb/ksmbd.rst | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/wireless/intel/iwlwifi/mvm/nvm.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/Documentation/filesystems/smb/ksmbd.rst b/Documentation/filesystems/smb/ksmbd.rst
-index 050af25d5339b..2425f321f5b7c 100644
---- a/Documentation/filesystems/smb/ksmbd.rst
-+++ b/Documentation/filesystems/smb/ksmbd.rst
-@@ -112,7 +112,8 @@ ksmbd/nfsd interoperability    Planned for future. The features that ksmbd
-                                support are Leases, Notify, ACLs and Share modes.
- SMB3.1.1 Compression           Supported.
- SMB3.1.1 over QUIC             Planned for future.
--Signing/Encryption over RDMA   Planned for future.
-+Signing over RDMA              Under development.
-+Encryption over RDMA           Supported.
- SMB3.1.1 GMAC signing support  Planned for future.
- ============================== =================================================
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c b/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c
+index f76e57399c1f3..54006d5e15a5f 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c
+@@ -86,6 +86,7 @@ static int iwl_nvm_read_chunk(struct iwl_mvm *mvm, u16 section,
+ 		.data = { &nvm_access_cmd, },
+ 	};
+ 	int ret, bytes_read, offset_read;
++	unsigned int pkt_len;
+ 	u8 *resp_data;
  
+ 	cmd.len[0] = sizeof(struct iwl_nvm_access_cmd);
+@@ -95,6 +96,12 @@ static int iwl_nvm_read_chunk(struct iwl_mvm *mvm, u16 section,
+ 		return ret;
+ 
+ 	pkt = cmd.resp_pkt;
++	pkt_len = iwl_rx_packet_payload_len(pkt);
++	if (pkt_len < sizeof(*nvm_resp)) {
++		IWL_ERR(mvm, "NVM ACCESS response too short: %u\n", pkt_len);
++		ret = -EINVAL;
++		goto exit;
++	}
+ 
+ 	/* Extract NVM response */
+ 	nvm_resp = (void *)pkt->data;
+@@ -133,6 +140,14 @@ static int iwl_nvm_read_chunk(struct iwl_mvm *mvm, u16 section,
+ 		goto exit;
+ 	}
+ 
++	if (bytes_read > length ||
++	    pkt_len < struct_size(nvm_resp, data, bytes_read)) {
++		IWL_ERR(mvm, "NVM ACCESS response with invalid length %d\n",
++			bytes_read);
++		ret = -EINVAL;
++		goto exit;
++	}
++
+ 	/* Write data to NVM */
+ 	memcpy(data + offset, resp_data, bytes_read);
+ 	ret = bytes_read;
 -- 
 2.53.0
 
