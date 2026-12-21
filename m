@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869485;
-	b=m4S+IGvyvXIns++8UhHi6gPowBMYWBDOpIZpaK9vFNHIlk9nlnF/3AZ2dCfgXqeW6HsZ
-	 g6URlJQ+tihwkK+Y+5w2JqWdB1Gx+67ouDCtS4pURwMz6/MFBS1WjZjU9sNAx8mMlw99v
-	 zLubtjeEjkSPL+qsI7vkb9VAyNta8GKcqf80FVPiVesoT+YhGwmZVQyn4FURrg1F4W+sV
-	 XcByrmC/rc1wKvsMrnascL2iaKGizggn3VlCMK+f4XiaFoC0BCfdL0QBc2wcKY5+XFT3e
-	 J/ya0QRsH+ZUk+ZbVGjTuYo95RwPWs4UNTsi3LCNoZ9n/YEXkEofGyJ+/p3m53PM6wA==
+	t=1797869488;
+	b=Ni0OxTom0EknD1ifKDfmFcfaTFuHslaBJtEThMGGy/duYdQ8BM2wjCODzmUmrDwySjnf
+	 LCU/RXuQQTupU+0iILajcRNg+ga1y5xi/PuaTjxCWLNeBgyYLBL2zBScthFx8dm1eBpLI
+	 vB/zygefle3kop2JlGZP3Hw4pLBC9yH298fpgNx0sf9SYAL9Ihg52Gxxo2DViu9i+W0ZM
+	 rGGko6xaBV+bA1dMmq377dqI+ZRPp+YyaH/L2KmmQxQknaxNbKEi6DkP3/yzP1d8tuh/F
+	 Pm+I+noJmtAmksB4WYTr+elSoq0Z5+tG4GW1bJklePzvp37DI3y6e8s9N2ZC+kzvBnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869488;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WNxtdDDEQGnK/Flru9E7zdo6EBoRL/iVr11Z3JQwxM4=;
-	b=gGkhyjJSK7kjqr4KEavHu6hjZCGEsOR2h5Eqqny1WVmEjh+OOAr3doW3TfewAl5TwP90
-	 8QwEMerx3PwdfK/YphkS9FGUPFeYL7BM7aDDeLTJcHjxxaQklaKDf3F1iLyyJNg3msgSJ
-	 nYlJWijs70xw4CzNfsO+Nhja1UUr6BHp8RrNV+VRKKociKKi86hzRsz53S6CqenB2tmQO
-	 QGN56ASJioJPp1bBYi7kcpXNv2eqh3/mZK9n/9cBA7jGJHJI8CdivkYGvWoKjMMM2ujtQ
-	 C428HGoC1aSh3Nv9nXhFAl1l8UlL6rZomcjCDoM5mnUBV5uLjXY8QLUov/yZP/cZe7A==
+	bh=DThB8EW/v++BGe1gZFA3GFNKBn9+UBmaINZaZcnLtNY=;
+	b=S39j792wHzSCrdvs4pQMkFyOy/2+lNw/fVd8hOZNrHr1Cp240ty4uz2kiyOt188OhXVR
+	 PFariwe7mq8YYFSW73eYOKkc/WAUxYdNFB75iwzT/Imu0VDAoCv+6AUjivMWYk5/4GO9y
+	 Ldjp//WzkWsto2AcrG249wGhJGrfSN+lMlTZTWdqD0pjypTgOFG5iclMjwylKmPfZACQf
+	 HVfiED2MYp8Z80shofUULKC/ashjAFSW6MY/Iy1TYOEM/oj1LPcb7opq5x61gUS9WJIMP
+	 bMUYY6TmdU/UJ20ocqzWNHtfjAqyRWozqbSn8suArZrci8lBxB5bn69FhLJ+VmH/BAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a17luNmm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OY5sQ+dZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC1D1606A31A;
-	Mon, 21 Dec 2026 16:11:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413AB606A31A;
+	Mon, 21 Dec 2026 16:11:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a17luNmm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A73F1F000D9;
-	Mon, 21 Dec 2026 16:11:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OY5sQ+dZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2F411F000D9;
+	Mon, 21 Dec 2026 16:11:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869485;
-	bh=WNxtdDDEQGnK/Flru9E7zdo6EBoRL/iVr11Z3JQwxM4=;
+	s=korg; t=1797869488;
+	bh=DThB8EW/v++BGe1gZFA3GFNKBn9+UBmaINZaZcnLtNY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a17luNmmEXjLyEMCxjJn3wOC3xFxUvAfLQpehNS0/s3gIiMbXl0Cg6Ll2P0jqVv+Z
-	 eOXx9PN2roOHt6tmoeAbNnnmDwqiMainmcW3kq8zA+hmZ2AuCHcMu5DeVYxMaYjIxm
-	 /DEPk/jzI3YpI7M/cIoVPyevv9bsy7rWjEJybA7U=
+	b=OY5sQ+dZ9yHNoTXhdzRKkmeMZzOJThWNtcw2RhJeKaNPk2/r992aGZ+f6xggw59p7
+	 nF0HULzeTQTgpCCM8FqIWf+TDScZ5IRLxiiYwBJ0KFvMxXIETgrG9W8qGCxtt3d71l
+	 nq7eWJfF+pG48dFK08a2wcBzmkdRtNOHkmpIXz28=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 055/336] pppox: drop queued packets on channel handoff
-Date: Mon, 21 Dec 2026 16:49:56 +0100
-Message-ID: <20261221155104.605757212@linuxfoundation.org>
+	Kyuwon Cho <kyuwon.cho@skku.edu>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 6.18 056/336] splice: clamp an over-reported sendmsg result in splice_to_socket()
+Date: Mon, 21 Dec 2026 16:49:57 +0100
+Message-ID: <20261221155104.627849983@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,188 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-commit a6beb9999c18f98613e49465ff52132969d5f5e1 upstream.
+commit 3b6bee7159cf66ac984c6e357780f2e3d2ff008b upstream.
 
-Commit 92c1bf630abf ("pppox: drain queued packets on channel handoff")
-added a synchronize_net() call to PPPIOCGCHAN, so that the receive paths
-that observed the old state finish queueing their packets before the queue
-is drained.
+splice_to_socket() hands sock_sendmsg() a bvec iterator of len - remain
+bytes from the pipe and then releases pipe buffers for as many bytes as
+sock_sendmsg() reports. A packet socket with a TX ring sends the frames
+of its ring instead of the iterator and returns their size, which can
+be more than it was given. The loop then walks past the buffers it
+handed over and releases an empty pipe buffer:
 
-PPPIOCGCHAN is issued once per session by PPP daemons, so each session
-setup now waits for a full RCU grace period. With accel-ppp, the PPPoE
-session setup rate drops from ~1100 to ~250 sessions per second, and the
-latency of pppox_ioctl() goes from a few microseconds to 4-8 ms. L2TP is
-affected as well: the setup rate of an LNS is more than halved.
+  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+  RIP: 0010:splice_to_socket (fs/splice.c:827)
+  Call Trace:
+   do_splice (fs/splice.c:863 fs/splice.c:1304)
+   __do_splice (fs/splice.c:1386)
+   __x64_sys_splice (fs/splice.c:1583 fs/splice.c:1565)
 
-The regression was triggered in CI testing by a PPPoE performance test
-(accel-ppp server in a VM using ConnectX-6 VFs, bngblaster client) on an
-unmodified kernel. It was validated by reverting 92c1bf630abf, which
-restores the v7.2 setup rate, and by measuring the latency of pppox_ioctl()
-while PPPoE sessions are being set up:
+Commit 2d956723e82c ("fs/splice: clamp an over-reported write_iter
+result") does the same for iter_file_splice_write(). Clamp the result
+to the bytes that were passed to sock_sendmsg().
 
-  bpftrace -e 'kprobe:pppox_ioctl { @s[tid] = nsecs }
-    kretprobe:pppox_ioctl /@s[tid]/ {
-      @us = hist((nsecs - @s[tid]) / 1000); delete(@s[tid]); }'
-
-Waiting for a grace period only for the lockless receive paths is not an
-option, as PPPoE is going to receive packets without serialization as well,
-once its __sk_receive_skb() call is removed.
-
-Purging the queue right away is not enough either: a receive path that
-observed the old state can still queue packets after the purge. Instead,
-defer the work to an RCU callback, so that PPPIOCGCHAN does not block: on
-the PPPOX_BOUND transition, take a reference on the socket and queue an RCU
-callback with call_rcu(). Once the receive paths that observed the old
-state are done, the callback purges the receive queue and releases the
-socket.
-
-The queued packets are dropped rather than delivered to generic PPP, as the
-callback runs in softirq context and cannot serialize with the
-unregistration of the channel. These packets are early PPP control frames,
-which the peer retransmits. Before the faulty commit, they were not
-delivered either: they stayed in the queue until the socket was destroyed.
-
-Only PPPoE allows reconnecting a socket that was bound. A callback queued
-for the previous binding must not purge the queue of the new session, which
-is readable, and the rcu_head cannot be reused while the callback is
-pending. Thus, pppoe_connect() waits for a pending callback before
-connecting the socket again. This is rare, as it requires a reconnection
-before the callback runs. As a result, the rcu_head is free on each
-PPPOX_BOUND transition. The callback clears purge_pending with a release
-store, so that the rcu_head is seen as released before it is queued again.
-Nothing is done when PPPIOCGCHAN is issued on an already bound socket, such
-as a PPTP one, which is bound by bind(). pppox_exit() waits for the pending
-callbacks.
-
-This fix was tested against the reproducer: the PPPoE setup rate goes from
-~250 to ~1070 sessions per second, and the L2TP (LNS) setup rate from ~270
-to ~710 sessions per second. The pppoe.sh and pppol2tp.sh selftests also
-pass.
-
-Fixes: 92c1bf630abf ("pppox: drain queued packets on channel handoff")
+Fixes: 2dc334f1a63a ("splice, net: Use sendmsg(MSG_SPLICE_PAGES) rather than ->sendpage()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Link: https://patch.msgid.link/20261208134359.4028549-1-nicolas.dichtel@6wind.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Link: https://patch.msgid.link/179607207060.562302.2730435649142138817@skku.edu
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ppp/pppoe.c  |    2 +
- drivers/net/ppp/pppox.c  |   48 ++++++++++++++++++++++++++++++++++++-----------
- include/linux/if_pppox.h |    4 +++
- 3 files changed, 43 insertions(+), 11 deletions(-)
+ fs/splice.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/net/ppp/pppoe.c
-+++ b/drivers/net/ppp/pppoe.c
-@@ -674,6 +674,8 @@ static int pppoe_connect(struct socket *
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -889,6 +889,7 @@ ssize_t splice_to_socket(struct pipe_ino
+ 		ret = sock_sendmsg(sock, &msg);
+ 		if (ret <= 0)
+ 			break;
++		ret = min_t(ssize_t, ret, len - remain);
  
- 	/* Re-bind in session stage only */
- 	if (stage_session(sp->sa_addr.pppoe.sid)) {
-+		pppox_wait_purge(po);
-+
- 		error = -ENODEV;
- 		net = sock_net(sk);
- 		dev = dev_get_by_name(net, sp->sa_addr.pppoe.dev);
---- a/drivers/net/ppp/pppox.c
-+++ b/drivers/net/ppp/pppox.c
-@@ -64,6 +64,32 @@ EXPORT_SYMBOL(register_pppox_proto);
- EXPORT_SYMBOL(unregister_pppox_proto);
- EXPORT_SYMBOL(pppox_unbind_sock);
- 
-+static void pppox_purge_rcv_queue(struct rcu_head *head)
-+{
-+	struct pppox_sock *po = container_of(head, struct pppox_sock,
-+					     purge_rcu);
-+	struct sock *sk = &po->sk;
-+
-+	skb_queue_purge(&sk->sk_receive_queue);
-+	/* Pairs with smp_load_acquire() in pppox_wait_purge(): the rcu_head
-+	 * must be seen as released before it is queued again.
-+	 */
-+	smp_store_release(&po->purge_pending, false);
-+	sock_put(sk);
-+}
-+
-+/* Called with the socket lock held, before a socket that may have been bound
-+ * is connected again, so that the purge of a previous binding does not drop
-+ * the packets of the new session.
-+ */
-+void pppox_wait_purge(struct pppox_sock *po)
-+{
-+	/* Pairs with smp_store_release() in pppox_purge_rcv_queue(). */
-+	if (smp_load_acquire(&po->purge_pending))
-+		rcu_barrier();
-+}
-+EXPORT_SYMBOL(pppox_wait_purge);
-+
- int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- {
- 	struct sock *sk = sock->sk;
-@@ -74,7 +100,6 @@ int pppox_ioctl(struct socket *sock, uns
- 
- 	switch (cmd) {
- 	case PPPIOCGCHAN: {
--		struct sk_buff *skb;
- 		int index;
- 
- 		rc = -ENOTCONN;
-@@ -91,18 +116,17 @@ int pppox_ioctl(struct socket *sock, uns
- 		 * generic PPP; pppd then attaches the returned channel to
- 		 * /dev/ppp.
- 		 */
-+		if (sk->sk_state & PPPOX_BOUND)
-+			break;
- 		sk->sk_state |= PPPOX_BOUND;
--		/* Let lockless receive paths finish queueing against the old
--		 * state.
--		 */
--		synchronize_net();
--		/* Drain packets queued before the handoff because a bound
--		 * socket is no longer readable.
-+		/* A bound socket is no longer readable: drop the packets
-+		 * queued before the handoff, once the receive paths that
-+		 * observed the old state are done. Do not wait for them here:
-+		 * this ioctl is issued for each session setup.
- 		 */
--		while ((skb = skb_dequeue(&sk->sk_receive_queue))) {
--			skb_orphan(skb);
--			ppp_input(&po->chan, skb);
--		}
-+		WRITE_ONCE(po->purge_pending, true);
-+		sock_hold(sk);
-+		call_rcu(&po->purge_rcu, pppox_purge_rcv_queue);
- 		break;
- 	}
- 	default:
-@@ -164,6 +188,8 @@ static int __init pppox_init(void)
- static void __exit pppox_exit(void)
- {
- 	sock_unregister(PF_PPPOX);
-+	/* Wait for pending pppox_purge_rcv_queue() calls. */
-+	rcu_barrier();
- }
- 
- module_init(pppox_init);
---- a/include/linux/if_pppox.h
-+++ b/include/linux/if_pppox.h
-@@ -49,6 +49,9 @@ struct pppox_sock {
- 		struct pptp_opt  pptp;
- 	} proto;
- 	__be16			num;
-+	/* Purge of the receive queue after the PPPOX_BOUND transition */
-+	struct rcu_head		purge_rcu;
-+	bool			purge_pending;
- };
- #define pppoe_dev	proto.pppoe.dev
- #define pppoe_ifindex	proto.pppoe.ifindex
-@@ -77,6 +80,7 @@ struct pppox_proto {
- extern int register_pppox_proto(int proto_num, const struct pppox_proto *pp);
- extern void unregister_pppox_proto(int proto_num);
- extern void pppox_unbind_sock(struct sock *sk);/* delete ppp-channel binding */
-+void pppox_wait_purge(struct pppox_sock *po);
- extern int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg);
- extern int pppox_compat_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg);
- 
+ 		spliced += ret;
+ 		len -= ret;
 
 
