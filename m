@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873827;
-	b=wQ+ZE5PB763lgOx95jclVgWu6+zM9UIX2l7p8K4vnKOFxzQttPXgkWMnNyDCltgxo0XB
-	 tDMZCD5Kr+9MCSpJ6KDz638ed5kMhSbmxjmfvDltxOXA9zQAMNsBsyip2Sb+DMcPa0sx4
-	 s6gJ6gRTEGEMwWRNKB+SngV50WpZFxOWUNzDXxIIJ5ZtnQoYbuN5AYBQA+psr7I3GPCIN
-	 hoCdVneeiaAEbN6HpyfLlGbOAUUv58O2o0aagnHzfAUJNhFRIF+XQqUh4caq9Np5RFqyS
-	 Gqlw7IJgfU025AKc2qhDT+RoBWUANL9f0ntefqghWXDIiu7ABjm8mngvoCu4BSZLhoA==
+	t=1797873829;
+	b=vJHDdBjD1YxTm/E1QeD+aOlCFRdTDtWur4m0pNJyw8WziDHOILcRjyMJjxNVZEhl0pZG
+	 38XhaGOup/lVpD95zEGM6epaH5T3I9G9KPvGZIcLoPKZqs7DISsLjKnp8FowAa1l41kjP
+	 LpQyKv+Uj1han1FzXzwA+F5CUJ/gB8dRwWOCClC3YTjJmRHdKzeJzVyTBvOyXYjM7Lz4A
+	 d41V6FfzgwUwRg1GIuHnmALjHgG1SsKjOCxvuAAAsjvB8N67YzLrY8MZ1IGiTE21DkdeX
+	 rLqkoek8aIJpI0VQJbbScOowSpY/O09PGWBAjA9qZYVTb1izncZDNs4aZbqRk+x8QvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873829;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=glM+w2UlTqJuV5gM9OR8wBQARXDL7+2Dy/Issy7LEo0=;
-	b=v+Xa9zCTWQEeLmle38IuHA1doh1pQM1Pe2nXQwjaJYU4WADMNGQ2bTJYK17+bRTFJW2s
-	 H34KtcDMFKl7K8ByNl9/AUOXdLUCZJDcwvwTIUTgcwRBL/iLrxBfwRATT4+xfm8XvfdLO
-	 r7DgSLQT0jetAQ7g5BXzloMCgGmYD8NIYnSA2sp1KPhZ/DWFw/ee5VP4fLS66ooZOICKC
-	 ZGx2s+3ND8Ps1omIPp3vViI34ico7DSBWM7dpCVNJOy/TybzGNAoNUaYPeMIUVjr3btv5
-	 MogeHd3LGEULmZEngXqXvVy9U7ZblR1pZvlxzapq0QeeA0Js+4FSBmF2MgemmeTtKQA==
+	bh=LCUDARBbcA34YY9YVNnprMUiFxNJU3twhj9p9PeiX0k=;
+	b=bDsFv27znRfpyvZ+rWwh0eJsniuewUILl3+hWGDvI37isg/hN3v17If6VsyfAGw4Q4n8
+	 XjFh/CpuKZYZ3JsRiyUHIh5eyIKVuQQA7RISrBDaVHtVysmylGdIdv0lkRw6ZkGBXGe9L
+	 gCI1/wIymFjZKhA/+8ypfHzvk1LuQFXpqoz6FvK4w2gu58371ZlgVNOgj9Oh0AXKTzIaG
+	 zprKaV/6LzONzSB0z1vWHgdCs9ARTUycW5StPOER2w6oPtbpw9ExHM/IGi5BGgc+NQO5c
+	 Yap+A0GR8PpZ3NkFH0DrKcwynqD+xqyRsTnwe0nztJBbTNjH6PsQyVUssmZvUS/QITg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyuFqcIm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ImmCsEz/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A840360A2603;
-	Mon, 21 Dec 2026 17:23:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EAA60A2611;
+	Mon, 21 Dec 2026 17:23:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyuFqcIm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 330661F000E7;
-	Mon, 21 Dec 2026 17:23:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImmCsEz/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41ED1F000DA;
+	Mon, 21 Dec 2026 17:23:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873827;
-	bh=glM+w2UlTqJuV5gM9OR8wBQARXDL7+2Dy/Issy7LEo0=;
+	s=k20260515; t=1797873828;
+	bh=LCUDARBbcA34YY9YVNnprMUiFxNJU3twhj9p9PeiX0k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IyuFqcIm8VkFaxgOp7Fr2QxVIEXk4PcKqSOtqVvReKNOt2kqJMFN49f0lOw2HAIg4
-	 xp986qUJlFsYFLB0f+TZriOXVEQ87cyvIaAaNHx3ty6ixqYMeFTLOk3BG5h4afKRl9
-	 Xqv3dWUmPplnL8lQIGQfNvc+TKl4gmz7FQ1BsqXtqlbh6rhV7iTn8ZWJXEslh6Knj+
-	 Zjji1WifkSOB+T/kSbbSa1d4JM7fke3qPWzrMOWnALGIpwloYfHvQwDNF4Edp9Nlmy
-	 +C3TwBo27GSzoPp5iYz1uIWrFCBn7v7eDIkCPA9rLcFYiQKzt1otg0p+8q0vSD0FVg
-	 8JP4+rMQgEupg==
+	b=ImmCsEz/TWSXdPe4B4i2cMyYfreCk4wXDQ8hEEJZyGjmVL3FPtlBZJVDL07QwMHYW
+	 GUnFbXtEpZk/QZH/qeve68PV7gyI4uHDdOgQpMnbig2poLXRDikKX3ydEoEh2u7dfZ
+	 OBS/wIGd45oeF+V8ii45ZqfFUE1TkmTKZ7DRUaACY8lF+u4PJnEJEFZMC0GaO5elsW
+	 BiLdKwarwD1U9er/CN0K0VQ+YAbWhmoQ/gK+pGaELdUdi3JyLK9EoXkchyiSM1zZzx
+	 OZpNdnBXUxahuz+0/2M4F4xyhNaV0dfxHeEi5U7fZv0YMkud3JbJF90fNR6vjNuGUx
+	 Rja2d++zOSXpQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jon Hunter <jonathanh@nvidia.com>,
-	Thierry Reding <treding@nvidia.com>,
+Cc: Maulik Shah <maulik.shah@oss.qualcomm.com>,
+	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	agross@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] arm64: tegra: Add the USB Type-C controller for IGX Orin
-Date: Mon, 21 Dec 2026 11:54:18 -0500
-Message-ID: <20261221171316.1184659-343-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] soc: qcom: rpmh-rsc: Update CMD_MSGID_LEN to 4 bytes for read request
+Date: Mon, 21 Dec 2026 11:54:19 -0500
+Message-ID: <20261221171316.1184659-344-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,333 +73,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jon Hunter <jonathanh@nvidia.com>
+From: Maulik Shah <maulik.shah@oss.qualcomm.com>
 
-[ Upstream commit 720ff66b5a00b8fbe86715995b9697f4e955a52d ]
+[ Upstream commit 7990c024226030b7ecf424f8ed8bd0f1aca22e17 ]
 
-Add the USB Type-C controller that is present on the NVIDIA IGX Orin
-platform and hook up the Type-C controller connector to the USB2 OTG
-port on the Orin SoC. The vdd-supply for the Type-C controller is
-provided by fixed voltage 5V regulator and so populate this regulator
-for the IGX platform too.
+Newer SoC like hawi with RSC version v4.5 support 4 byte message read
+request instead of default 8 byte on older SoCs. The write request
+continues to be 8 bytes.
 
-Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+The CMD_MSGID_LEN field is [3:0] bits. Describe the length bits as a
+GENMASK() and use FIELD_PREP() when programming 4-byte or 8-byte message
+length.
+
+Tested-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com> #Hawi
+Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261007-rsc_read-v3-1-7501c014fb37@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `720ff66b5a00` to the checked-out Linux 7.3.6 tree.** Its IGX
-Orin device tree enables USB2 port 0 for dual-role operation but omits
-the STUSB1600 that reports cable events to its role switch. I reproduced
-the resulting binding error on the unmodified board DTB. The patch
-applies without edits, and the patched DTB passes the relevant binding
-checks. Physical host/device switching was not tested.
+This commit should be backported to the checked-out 7.3.6 tree. Hawi is
+already supported here, and RPMH reads on its RSC v4.5 controller are
+programmed with the wrong message length. The hardware tester reported
+that the SoC does not boot without this change. Older RSC versions and
+all writes keep the existing 8-byte length.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `arm64: tegra`, action `Add`. The stated
-intent is to describe the USB Type-C controller fitted to IGX Orin and
-connect it to the SoC’s USB2 OTG port. |
-| 1.2 Tags | `Signed-off-by: Jon Hunter <jonathanh@nvidia.com>` and
-`Signed-off-by: Thierry Reding <treding@nvidia.com>` are the complete
-trailers. There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-
-by`, `Acked-by`, `Link`, or `Cc` trailers. |
-| 1.3 Body | The author identifies the physical controller, its
-connection to the OTG port, and its fixed 5 V supply. The message gives
-no affected version, runtime failure report, or reproduction procedure.
-|
-| 1.4 Hidden fix | The additive wording understates a concrete omission.
-The local DTS already declares `usb-role-switch`, and its binding
-requires a `connector` or `port` child. The shipped DTB has neither. |
+**Step 1.1.** Record: [soc: qcom: rpmh-rsc] [Update] [program a 4-byte
+`CMD_MSGID_LEN` for read requests on RSC v4.5 and newer, while writes
+and older controllers stay at 8 bytes].
 
-### Phase 2 — Diff
+**Step 1.2.** Record:
+- Tested-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com> on Hawi
+- Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
+- Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+- Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+- Link: https://patch.msgid.link/20261007-rsc_read-v3-1-
+  7501c014fb37@oss.qualcomm.com
+- Signed-off-by: Bjorn Andersson <andersson@kernel.org> (Qualcomm
+  maintainer)
+- No Fixes:, Reported-by:, or Cc: stable tag. That absence is expected
+  for this review.
+- The pipeline trailer on the local object was ignored.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One board DTS changes,
-`arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts`, with 36
-insertions, zero deletions, and three hunks. No function changes. |
-| 2.2 Hunk behavior | **1.** Adds the STUSB1600 at I²C address `0x28`,
-GPIO K.6 level-low IRQ, both supply references, and a dual-role
-connector. **2.** Adds the reciprocal endpoint on the existing `usb2-0`
-role switch. **3.** Defines the controller’s fixed 5 V `vdd` supply.
-These affect normal device discovery and cable handling. |
-| 2.3 Mechanism | Without the I²C child, DT enumeration cannot
-instantiate this controller. Without the graph connection, the connector
-cannot identify this Tegra port as its role-switch provider. |
-| 2.4 Quality | The changes are confined to the board. In the compiled
-result, both endpoints point back to each other, both supply phandles
-resolve at the stated voltages, and the interrupt resolves to the main
-GPIO controller. Electrical behavior remains unverified. |
+**Step 1.3.** Record: RSC v4.5, used by Hawi, expects a 4-byte read
+message. The driver always programmed 8 bytes, which is correct for
+older SoCs and for writes. `CMD_MSGID_LEN` is bits [3:0]; the patch
+turns that into a `GENMASK()` and uses `FIELD_PREP()` for 4 or 8. The v3
+note says patch 2 of the earlier series was dropped and this change is
+unchanged and standalone. Mukesh Ojha replied on the v3 thread: without
+this patch, Hawi does not boot.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is a hardware protocol fix, not a disguised
+cleanup. The `GENMASK()`/`FIELD_PREP()` change is how the length field
+is written correctly.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame on the current file points to `a034db9e4dc8`, which
-combined the board files. Following the old carrier DTS shows that
-`c95711d7dbc4` introduced the OTG declaration without a connector when
-IGX Orin support first appeared in v6.5. |
-| 3.2 `Fixes` target | No tag to follow. I independently verified that
-the original board support and the later consolidation are ancestors of
-local `HEAD`. |
-| 3.3 File history | The local interrupt fix `2aedc7afffc6` changes the
-audio codec IRQ. The difference between the candidate’s parent DTS and
-the local DTS concerns GPIO keys. Neither changes the USB wiring. |
-| 3.4 Author | `MAINTAINERS` lists Jon Hunter and Thierry Reding for
-Tegra architecture support. Hunter previously added Type-C controller
-wiring for Jetson AGX Xavier in `006fc90c2ab8`. |
-| 3.5 Prerequisites | The STUSB160x driver (`da0cb6310094`), Tegra role-
-switch support (`f67213cee2b3`), and Tegra Type-C graph binding
-(`d4e0199bb554`) are all ancestors of local `HEAD`. The patch needs no
-companion backport. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1.** Record: `drivers/soc/qcom/rpmh-rsc.c` only. About +11/−3.
+Functions touched: the `CMD_MSGID_LEN` macro and `__tcs_buffer_write()`.
+Single-file surgical change. `CMD_MSGID_LEN` is not used anywhere else.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
-found one revision, v1, submitted September 10, 2026. The retrieved
-thread contains the patch and Reding’s September 11 upstream acceptance.
-It contains no change request, objection, or stable nomination.
-[Original thread](https://lore.kernel.org/linux-tegra/20260910-tegra-
-for-7-4-arm64-dt-v1-1-52e7bc535489@nvidia.com/T/) |
-| 4.2 Review recipients | The submission went to Thierry Reding, Rob
-Herring, Krzysztof Kozlowski, and Conor Dooley, with the devicetree,
-linux-tegra, and linux-kernel lists copied. Reding replied. The thread
-records no independent review or test from the other recipients. |
-| 4.3 Bug report | Neither the commit nor the original thread identifies
-a reporter or affected-user count. NVIDIA independently lists one Type-C
-connector on this development kit. [NVIDIA IGX Orin
-specifications](https://www.nvidia.com/en-us/edge-
-computing/products/igx/) |
-| 4.4 Series | The maintainer’s reply identifies the patch as `1/1`. The
-revision and author searches found no companion in the submission. |
-| 4.5 Stable discussion | The exact-subject stable archive query
-returned no match. Some broader queries returned HTTP 403, so the
-absence of all prior stable discussion is unverified. |
+**Step 2.2.** Record:
+- Before: `#define CMD_MSGID_LEN 8`, then `cmd_msgid = 8`, then OR in
+  response-required and write bits. Every command, read or write, got
+  length 8 in bits [3:0].
+- After: `cmd_msgid` starts at 0 or `CMD_MSGID_RESP_REQ`. Reads on
+  `major > 4` or `(major == 4 && minor >= 5)` get `FIELD_PREP(GENMASK(3,
+  0), 4)`. Every other command gets `FIELD_PREP(..., 8)`. Writes still
+  set `CMD_MSGID_WRITE`.
+- `FIELD_PREP(GENMASK(3, 0), 8)` is 8. `CMD_MSGID_RESP_REQ` is bit 8 and
+  `CMD_MSGID_WRITE` is bit 16, so they do not overlap the length field.
+  Older controllers and all writes keep the previous msgid bits.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Record: Hardware protocol / quirk. The length field was a
+hardcoded value. On RSC v4.5+ reads it must be 4. The fix selects that
+length from the version already read in `rpmh_rsc_probe()`.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The relevant existing consumers are the
-I²C core, `stusb160x_probe()`, and the Tegra XUSB pad controller. |
-| 5.2 Callers | `of_i2c_register_devices()` enumerates available DT
-children and creates I²C clients. The matching driver’s probe callback
-is `stusb160x_probe()`. On the Tegra side,
-`tegra_xusb_usb2_port_parse_dt()` sets up the role switch for the
-declared OTG port. |
-| 5.3 Callees | The STUSB probe gets the supplies and connector,
-registers the Type-C port, looks up the switch with
-`fwnode_usb_role_switch_get()`, and initializes the threaded IRQ. The
-lookup follows the firmware graph to the provider. |
-| 5.4 Reachability | A cable event reaches `stusb160x_irq_handler()`,
-then attach/detach handling, `stusb160x_set_data_role()`, and
-`usb_role_switch_set_role()`. Tegra’s callback schedules PHY
-notification work consumed by its host and gadget drivers. This is a
-physical connection event and requires no privileged userspace
-operation. |
-| 5.5 Similar patterns | The local Jetson AGX Xavier DTS uses reciprocal
-endpoints between a Type-C controller and a Tegra OTG port. The local
-STM32MP15 DK DTS also instantiates `st,stusb1600`. |
+**Step 2.4.** Record: Obviously correct for the stated hardware rule,
+and limited to one field in one function. Regression risk on existing
+SoCs is low because non-v4.5 traffic still encodes length 8. The version
+check treats every future major version above 4 the same way; that
+matches the author's description of the new format.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Target and omission | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The compiled baseline contains the enabled OTG port and
-role-switch flag, but lacks the STUSB1600 node and both endpoint links.
-|
-| 6.2 Application and build | `git apply --check --verbose` passed. The
-last hunk moved seven lines because of unrelated key definitions. Both
-DTBs compiled with the same five pre-existing PCIe warnings. Targeted
-`dt-validate` reported the missing child before the patch and no
-diagnostics afterward. |
-| 6.3 Alternative fix | Path-limited history searches and inspection of
-the flattened baseline found no equivalent controller or graph
-connection. |
+**Step 3.1.** Record: In tag `v7.3.6`, `__tcs_buffer_write()` still does
+`u32 cmd_msgid = CMD_MSGID_LEN` with `#define CMD_MSGID_LEN 8`. Read
+support and the version registers are already there. `drv->ver.major`
+and `drv->ver.minor` are filled from `RSC_DRV_ID` in probe. Minor-
+version support came from `88704a0cd7190` (2023). RSC v4 register
+support came from `84684c57c9cd4` (2025). Both are ancestors of
+`v7.3.6`.
 
-### Phase 7 — Subsystem
+**Step 3.2.** Record: No Fixes: tag. The behavior dates from the
+original length constant; it became wrong for Hawi once RSC v4.5 reads
+were exercised. Read support itself is `edbafe65eef2b` (7 Aug 2026, “Add
+support to read back resource settings”), which is an ancestor of
+`v7.3.6`.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** — ARM64 Tegra board description for
-the NVIDIA IGX Orin Development Kit. |
-| 7.2 Activity | The latest 20 local NVIDIA DTS commits include IRQ
-corrections, binding corrections, and board enablement. The IGX file
-history shows that this specific omission dates to the original board
-support. |
+**Step 3.3.** Record: Recent rpmh-rsc history in this tree includes the
+read-support commit, RSC v3/v4 work, and PM-notifier devres conversion.
+None of those is a prerequisite missing from this tree. v3 of the series
+dropped the companion “Skip read requests on unsupported platforms”
+patch and a cover letter. That second patch is not in this tree and is
+not required for this change.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Maulik Shah wrote both the read API and this
+length fix. Konrad Dybcio and Abel Vesa reviewed it. Bjorn Andersson
+applied it.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users booting this IGX Orin DTB. Runtime benefit
-requires the existing `CONFIG_TYPEC_STUSB160X` driver and USB role-
-switch support. The ARM64 defconfig does not explicitly enable the STUSB
-driver. |
-| 8.2 Trigger | Device discovery occurs at I²C adapter registration.
-With the driver enabled, normal cable attachment or removal exercises
-the role-notification path. The omission is deterministic in the
-baseline DTB. |
-| 8.3 Severity | **MEDIUM** — Linux lacks controller-driven host/device
-selection on this connector. The evidence establishes a board-function
-defect. No crash, corruption, or security impact was reported. |
-| 8.4 Trade-off | Meaningful benefit on the affected board and low
-regression risk. The patch supplies the missing hardware description to
-existing drivers. The residual uncertainty is operation on physical IGX
-hardware. |
+**Step 3.5.** Record: The patch uses `msg->is_read`, `drv->ver.major`,
+`drv->ver.minor`, and `linux/bitfield.h`. All of those exist in
+`v7.3.6`. It applies on its own. Upstream object
+`7990c024226030b7ecf424f8ed8bd0f1aca22e17` is not an ancestor of
+`v7.3.6` or of `HEAD`.
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-**9.1 Record:** The strongest evidence for backporting is the
-reproducible binding failure, the verified driver path, the presence of
-all prerequisites, and the clean result on the target DTB. The
-limitations are the board-specific scope, configuration dependency, and
-lack of a hardware test or independent user report.
+**Step 4.1.** Record: `b4 dig` matched upstream `7990c0242260` to https:
+//patch.msgid.link/20261007-rsc_read-v3-1-7501c014fb37@oss.qualcomm.com.
+Evolution: v1 → v2 (length expressed with `FIELD_PREP()`) → v3 (patch 2
+dropped, patch 1 unchanged). v3 is what was applied. No NAKs. Konrad and
+Abel sent Reviewed-by. Bjorn applied it as `[1/1]`. Mukesh Ojha, who
+tested it on Hawi, wrote that without this patch Hawi does not boot.
 
-**9.2 Record:**
+**Step 4.2.** Record: Recipients included Bjorn Andersson, Konrad
+Dybcio, Dmitry Baryshkov, Kamal Wadhwa, Mark Brown, `linux-arm-msm`, and
+`linux-kernel`. The subsystem maintainer applied it.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Before/after DTB build, targeted
-schema validation, and binary checks of the graph, supplies, and IRQ.
-Test coverage is structural. |
-| Fixes a real bug | PASS | The baseline DTB omits a fitted controller
-and violates the role-switch binding. |
-| Important issue | PASS | The omission prevents automatic role
-selection through that controller during ordinary use of the board’s
-Type-C connector. |
-| Small and contained | PASS | 36 added lines in one board DTS. |
-| No new feature or API | PASS | Uses existing hardware, drivers,
-bindings, and role-switch interfaces. |
-| Applies to this tree | PASS | The upstream diff applies and the
-patched 7.3.6 DTB builds. |
+**Step 4.3.** Record: No separate bugzilla or syzbot report. The failure
+report is the on-hardware test: Hawi does not boot if reads use an
+8-byte msgid length.
 
-**9.3 Record:** This qualifies under the requested exception for a
-device-tree correction to existing hardware. It also fixes an
-independently verifiable defect in the local DTB.
+**Step 4.4.** Record: v2 also had “Skip read requests on unsupported
+platforms”. The author deferred it. This commit does not depend on it.
 
-**9.4 Record:** Backport the upstream patch unchanged to this checkout.
+**Step 4.5.** Record: The thread asks for the fix so Hawi can boot.
+There is no discussion of a reason to keep it out of stable. It was
+submitted 7 Oct 2026 and applied 13 Oct 2026, after the 7.3 release
+branch, which is why `v7.3.6` (23 Nov 2026) does not contain it.
 
-### Verification
+## Phase 5: Code paths
 
-- **Phase 1** — Read the upstream commit body and extracted its trailers
-  with `git show`. Matched the subject and diff blob IDs to the supplied
-  candidate.
-- **Phase 2** — Checked the full diff, `--numstat`, and `--check`.
-  Compared the three hunks with the local controller, connector,
-  regulator, and pad-controller bindings. [Tegra role-switch
-  binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/phy/nvidia,tegra194-xusb-
-  padctl.yaml:262)
-- **Phase 3** — Blamed both the current DTS and its predecessor. Used
-  path-limited board and author history, inspected the relevant commits,
-  and checked ancestry with `git merge-base --is-ancestor`. The original
-  board commit is absent from v6.4 and present in v6.5-rc1 and local
+**Step 5.1.** Record: `__tcs_buffer_write()` is the only function
+changed.
+
+**Step 5.2.** Record: Callers in `rpmh-rsc.c` are `rpmh_rsc_send_data()`
+(active transfers, including reads) and `rpmh_rsc_write_ctrl_data()`
+(sleep/wake programming). `rpmh_rsc_send_data()` waits indefinitely for
+a free TCS. The TCS is released from the completion IRQ in
+`tcs_tx_done()`. A read that the hardware does not complete leaves that
+TCS allocated.
+
+**Step 5.3.** Record: The function writes `RSC_DRV_CMD_MSGID`,
+`CMD_ADDR`, and, for writes only, `CMD_DATA`, then updates `CMD_ENABLE`.
+
+**Step 5.4.** Record: `rpmh_read()` sets `is_read` and calls into
+`rpmh_rsc_send_data()`. Callers on the boot path in this tree:
+- `rpmh_regulator_determine_initial_mode()` from
+  `rpmh_regulator_probe()`, plus voltage and mode readback
+- `qcom_icc_bcm_get_bw()` from `qcom_icc_rpmh` probe, once per BCM
+
+Both are reachable on a normal Hawi boot. `rpmh_read()` waits up to 10
+seconds (`RPMH_TIMEOUT_MS`). If the completion IRQ never arrives, later
+active RPMH traffic can block forever in `wait_event_lock_irq()` inside
+`rpmh_rsc_send_data()`. That matches the reported boot failure. The
+hardware’s refusal of an 8-byte read is the tester’s report; the
+indefinite TCS wait is what the code does if completion never comes.
+
+**Step 5.5.** Record: `CMD_MSGID_LEN` has no other users. Sleep/wake
+writes go through the same function with `is_read` clear, so they stay
+at length 8.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is Linux 7.3.6 (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`; `git describe` is
+`v7.3.6-9106-gd1461b6bd0c5b`). The buggy assignment is in
+`v7.3.6:drivers/soc/qcom/rpmh-rsc.c`. Hawi is already in that tag
+(`qcom,hawi-rpmhpd` from `596ca99cf04f3`, plus clock, pinctrl,
+interconnect, LLCC, and other Hawi drivers). Regulator readback
+(`09d99ff7fc3c8`) is also in `v7.3.6`. The bug is in this tree; the fix
+is not in the `v7.3.6` tag.
+
+**Step 6.2.** Record: The `v7.3.6` function matches the patch context
+(`cmd_msgid = CMD_MSGID_LEN`, the same surrounding write of
+msgid/addr/data). It applies cleanly. `linux/bitfield.h` is a core
+header.
+
+**Step 6.3.** Record: No other fix for this length is in `v7.3.6`. `git
+log --grep='Skip read requests' -- drivers/soc/qcom/rpmh-rsc.c` is
+empty.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `drivers/soc/qcom/` RPMH RSC. Important, not core:
+every Qualcomm platform that uses RPMh for regulators, clocks, power
+domains, and interconnect. The behavior change is only Hawi / RSC v4.5+.
+
+**Step 7.2.** Record: The driver is mature (versioned register maps back
+to v2.7) and still actively updated for new SoCs. Hawi support landed in
+this series before 7.3.6; the read-length fix did not.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Platform-specific. Hawi, and any other RSC with
+major > 4 or major == 4 and minor >= 5. Other Qualcomm SoCs keep the
+8-byte encoding.
+
+**Step 8.2.** Record: Triggered on boot, when the regulator and
+interconnect drivers issue `rpmh_read()`. Not a userspace-triggered
+security bug. It happens on every boot of the affected hardware.
+
+**Step 8.3.** Record: Failure mode is failure to boot the SoC, as
+reported by the Hawi tester. Severity is critical for that platform. A
+malformed read that never completes holds a TCS, and
+`rpmh_rsc_send_data()` waits forever for a free one, so later RPMH votes
+(power, clocks, bandwidth) can stall.
+
+**Step 8.4.** Record: Benefit is high: Hawi is already enabled in this
+tree and does not boot correctly. Risk is very low: one file, the old
+length is preserved for every command that is not a v4.5+ read, and the
+change was tested on that hardware.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real boot failure on hardware this tree already
+supports; tested on Hawi; reviewed by Konrad Dybcio and Abel Vesa;
+applied by the Qualcomm maintainer; tiny and behavior-preserving for
+older RSC versions; all prerequisites (`is_read`,
+`ver.major`/`ver.minor`, read API, Hawi drivers) are in `v7.3.6`.
+Against: none that hold up. The deferred “skip reads” patch is a
+separate change, not a dependency. Unresolved: no public programming
+manual was checked; the length rule comes from the author and the Hawi
+test.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Hardware test on Hawi, two
+   reviewers, maintainer applied it. Old msgid bits are unchanged.
+2. Fixes a real bug that affects users? PASS. Hawi does not boot with
+   the 8-byte read length.
+3. Important issue? PASS. Boot failure on a supported SoC.
+4. Small and contained? PASS. One function, well under 100 lines.
+5. No new features or APIs? PASS. Corrects an existing register field.
+6. Can apply to this tree? PASS. `v7.3.6` context matches, and the
+   symbols the patch uses are already present.
+
+**Step 9.3.** Record: This is a hardware workaround for RSC v4.5+ read
+commands, in a driver that already exists here. It is also a functional
+boot fix, not a new driver or a new API.
+
+**Step 9.4.** The 7.3.6 tree has Hawi and the RPMH read path, and it
+still programs every read as 8 bytes. That is the bug this commit fixes,
+and the fix is small enough to take.
+
+Verification:
+- [Phase 1] Parsed the message: Tested-by on Hawi, Reviewed-by Konrad
+  Dybcio and Abel Vesa, Link to the v3 msgid, maintainer SOB. No Fixes:
+  or Cc: stable.
+- [Phase 2] Diff is only `drivers/soc/qcom/rpmh-rsc.c`: `CMD_MSGID_LEN`
+  becomes `GENMASK(3, 0)`; reads on RSC >= 4.5 use length 4; everything
+  else uses length 8. `FIELD_PREP` of 8 into bits [3:0] equals the old
+  constant. Grep shows no other `CMD_MSGID_LEN` users.
+- [Phase 3] `v7.3.6` still has `#define CMD_MSGID_LEN 8` and `cmd_msgid
+  = CMD_MSGID_LEN`. `ver.major`/`ver.minor` are set in probe.
+  `edbafe65eef2b`, `84684c57c9cd4`, and `88704a0cd7190` are ancestors of
+  `v7.3.6`. Upstream `7990c0242260` is not an ancestor of `v7.3.6` or
   `HEAD`.
-- **Phase 4** — Ran `b4 dig` in match, revision, recipient, and mbox
-  modes and read both messages. Direct web fetches failed, but the mbox
-  supplied the full thread. Queried the Tegra and stable archives and
-  checked NVIDIA’s published connector specification. [Maintainer
-  reply](https://lore.kernel.org/linux-
-  tegra/178912284008.3590838.1903924603073103664.b4-ty@b4/)
-- **Phase 5** — Semcode was unavailable. Traced I²C enumeration, probe,
-  graph lookup, threaded IRQ handling, role updates, and Tegra PHY
-  notifications in the checkout. Compared the Xavier and STM32 device
-  trees. [STUSB probe](/home/sasha/linux-
-  cve/drivers/usb/typec/stusb160x.c:634) · [Tegra role-switch
-  registration](/home/sasha/linux-cve/drivers/phy/tegra/xusb.c:660)
-- **Phase 6** — Verified the tag and Makefile version, dry-applied the
-  diff, then applied it to a temporary copy of the local DTS. Compiled
-  both DTBs with the local includes, compared compiler warnings, and ran
-  targeted `dt-validate`. Two initial binary-inspection helpers failed
-  to build or load. `pylibfdt` successfully verified the address, IRQ,
-  supply voltages, and reciprocal phandles. The checkout’s board file
-  was untouched. [Local OTG declaration](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts:173)
-- **Phases 7–8** — Checked `MAINTAINERS`, NVIDIA DTS history, the board
-  build target, Kconfig, defconfig, and the host/gadget notification
-  consumers. Severity and regression risk are assessments based on that
-  scope and call path. [Driver configuration](/home/sasha/linux-
-  cve/drivers/usb/typec/Kconfig:91)
-- **Phase 9** — Compared those results with the checkout’s stable rules
-  and the requested DT exception. **Unverified:** physical cable
-  switching, independent runtime testing, affected-user count, and a
-  comprehensive history of stable-list discussion. [Local stable-kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
+- [Phase 4] `b4 dig -c 7990c0242260` found the v3 thread. v2→v3 dropped
+  the unrelated skip-read patch. Mukesh Ojha: without this, Hawi does
+  not boot. Konrad and Abel Reviewed-by. Bjorn applied it as 1/1. `b4
+  dig -w` shows Bjorn, Konrad, linux-arm-msm, and linux-kernel were on
+  the patch.
+- [Phase 5] `__tcs_buffer_write()` is called from `rpmh_rsc_send_data()`
+  and `rpmh_rsc_write_ctrl_data()`. `rpmh_read()` callers are the RPMH
+  regulator probe/readback path and `qcom_icc_bcm_get_bw()` during
+  interconnect probe. `rpmh_rsc_send_data()` waits indefinitely for a
+  free TCS; release happens only in `tcs_tx_done()`.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  Makefile is 7.3.6. `git grep qcom,hawi v7.3.6` shows Hawi drivers,
+  including `rpmhpd.c`. `596ca99cf04f3` and `09d99ff7fc3c8` are
+  ancestors of `v7.3.6`. No earlier length fix in this file.
+- [Phase 8] Failure mode from the Hawi tester is failure to boot. The
+  kernel side of a non-completing read is a TCS held until the IRQ, then
+  an indefinite wait. Severity is critical for that platform and
+  unchanged for older ones.
+- UNVERIFIED: The RSC v4.5 programming manual was not read. The 4-byte
+  requirement and the boot failure rest on the author’s description and
+  the on-hardware test, not on a datasheet check.
 
 **YES**
 
- .../nvidia/tegra234-p3740-0002+p3701-0008.dts | 36 +++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ drivers/soc/qcom/rpmh-rsc.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts b/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts
-index 97cede1fcb70a..a4ddffb16d85f 100644
---- a/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts
-+++ b/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts
-@@ -93,6 +93,29 @@ rt5640_ep: endpoint {
- 				};
- 			};
+diff --git a/drivers/soc/qcom/rpmh-rsc.c b/drivers/soc/qcom/rpmh-rsc.c
+index f881af35ecfc5..1fb3a6d35eba7 100644
+--- a/drivers/soc/qcom/rpmh-rsc.c
++++ b/drivers/soc/qcom/rpmh-rsc.c
+@@ -7,6 +7,7 @@
+ #define pr_fmt(fmt) "%s " fmt, KBUILD_MODNAME
  
-+			typec@28 {
-+				compatible = "st,stusb1600";
-+				reg = <0x28>;
-+				interrupt-parent = <&gpio>;
-+				interrupts = <TEGRA234_MAIN_GPIO(K, 6) IRQ_TYPE_LEVEL_LOW>;
-+				vdd-supply = <&vdd_5v_sys>;
-+				vsys-supply = <&vdd_3v3_sys>;
-+
-+				connector {
-+					compatible = "usb-c-connector";
-+					label = "USB-C";
-+					data-role = "dual";
-+					power-role = "dual";
-+					typec-power-opmode = "default";
-+
-+					port {
-+						typec_con_ep: endpoint {
-+							remote-endpoint = <&usb_role_switch0>;
-+						};
-+					};
-+				};
-+			};
-+
- 			/* carrier board ID EEPROM */
- 			eeprom@55 {
- 				compatible = "atmel,24c02";
-@@ -173,6 +196,12 @@ usb2-0 {
- 					mode = "otg";
- 					usb-role-switch;
- 					status = "okay";
-+
-+					port {
-+						usb_role_switch0: endpoint {
-+							remote-endpoint = <&typec_con_ep>;
-+						};
-+					};
- 				};
+ #include <linux/atomic.h>
++#include <linux/bitfield.h>
+ #include <linux/cpu_pm.h>
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
+@@ -86,7 +87,7 @@ enum {
+ #define TCS_AMC_MODE_TRIGGER		BIT(24)
  
- 				usb2-1 {
-@@ -473,4 +502,11 @@ vdd_3v3_wifi: regulator-vdd-3v3-wifi {
- 		regulator-boot-on;
- 		enable-active-high;
- 	};
+ /* TCS CMD register bit mask */
+-#define CMD_MSGID_LEN			8
++#define CMD_MSGID_LEN			GENMASK(3, 0)
+ #define CMD_MSGID_RESP_REQ		BIT(8)
+ #define CMD_MSGID_WRITE			BIT(16)
+ #define CMD_STATUS_ISSUED		BIT(8)
+@@ -499,13 +500,20 @@ static void __tcs_buffer_write(struct rsc_drv *drv, int tcs_id, int cmd_id,
+ 			       const struct tcs_request *msg)
+ {
+ 	u32 msgid;
+-	u32 cmd_msgid = CMD_MSGID_LEN;
++	u32 cmd_msgid;
+ 	u32 cmd_enable = 0;
+ 	struct tcs_cmd *cmd;
+ 	int i, j;
+ 
+ 	/* Convert all commands to RR when the request has wait_for_compl set */
+-	cmd_msgid |= msg->wait_for_compl ? CMD_MSGID_RESP_REQ : 0;
++	cmd_msgid = msg->wait_for_compl ? CMD_MSGID_RESP_REQ : 0;
 +
-+	vdd_5v_sys: regulator-vdd-5v-sys {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vdd-5v-sys";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+	};
- };
++	if (msg->is_read && (drv->ver.major > 4 ||
++			     (drv->ver.major == 4 && drv->ver.minor >= 5)))
++		cmd_msgid |= FIELD_PREP(CMD_MSGID_LEN, 4);
++	else
++		cmd_msgid |= FIELD_PREP(CMD_MSGID_LEN, 8);
++
+ 	if (!msg->is_read)
+ 		cmd_msgid |= CMD_MSGID_WRITE;
+ 
 -- 
 2.53.0
 
