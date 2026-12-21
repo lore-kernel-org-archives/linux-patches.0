@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875346;
-	b=Lju8F5EZuOv0BFf7wlC/voqsPINfkNYYZfvgCzDR8pA91n5f7VUrMNwrRl825vHlfcji
-	 1QovtRnRQNNKB0kO+hDzSV8AnUFZipob/Gvs/urRpivfcAGdpuzzYkTwG0lPrybxba5te
-	 Houd/6taJEgmauGvpbO0OC1BB/1mALGaGnRZ/9fcjNozWVnI9Hl83+94cW1VK4ag3SK9h
-	 oNyP7Trhxgc7noVaPy3j5GIoUfrmL58RuZ8xyBdk23bqyP/tTCygUQlE+8ILm0lZDTN8S
-	 1BCt/Dk08R9kelmov8ohIlFeuMtaj4+evOMg6K45OsALzZl070IoOo6N2NBaB0w3Zhw==
+	t=1797875348;
+	b=U74/4L0+zz3A5WEQtTkW0y5bXBZgdmZtY721ougUoZPYB9EnB0PYJcRB8IQLoU7Vx/4Q
+	 fpzVM0UFK5J158EpDVsgemeT+1c9pNj7EnOzFLEMMeVpy6Q4tPILTLU0JKa46Uwh3iGcY
+	 BvubwK6dyh0WwmbE2Db4OW/7c8krMU2OrA19oejqElWFJzsZyVslo9CfHsV+nLuXQB27v
+	 q4v5mOOZNi+hf7NxoYO+IsCv1Yiu2gVK44tNeysdhRvjoMImozQk6sW08VWOAZIC018nl
+	 KwgKz7Ysah/ajJ/9Ua0JY2uk0rlUYBnWjFfIevMnh2oHQEHEeIfADQc6YSjI/QsZLdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875348;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=RZc9f9YDsoRTdrRdXcavcs9jLxMSm6qU5WVSHZtIzA8=;
-	b=cyC7wJ9xl//HG7rL0yDrGUmnoxh6WnICc23bPXuTnvRC0ZAZ40lc3WCVAlmOi35TMVnW
-	 7Yv4vn0TwjMMU7vxvWyRHK88sVDgtW0bAfKnEWfxYTZXTcALfNI200MU2hSkcSxUPG1TS
-	 mMIMC32q52lpq/2OV3lIIBXLwD3WM328eHHoqlRz4WJxd3AdTC64F//fDp3YExTEWODYR
-	 Xb8RZj9BQUxiPPFeavSwSDLgV0EMol5eiyDFQe04Tq0vGNhiSw5AiAaBwlixBq3IPi7mR
-	 obgjGniWFRm5WogUOYpEzfY3xNO7rHeodI+wKAyE6htLEWGLCpdPGgotB37lFJPp12Q==
+	bh=3vsBgKJOJdXKWoQuQi8nom6x/RIeMnkRtCeS8qv53Gw=;
+	b=s9gC0j8q55F4q9HOu6L8bRQJu/a4bXy6R7s9iFatIRmq76K9OYgQyPGIQu4vrs4OZy4P
+	 9C2umKpZXpAdo5/fyhcvBeI4dha7Xdjbs9RAy15p/ksirMM4M/LkKInYb3XCRCOvLVGxs
+	 WJ8fp42vBPCBxvRKNk5AVkSgI9ENkoXZ4q4QBzTOboH1FM8nG3wRcq9BcHk/itMH9bhUo
+	 /4xNSoJM+ESYUOWQuvXpk1CIa6KQqCGir2cXaIoexfoMtHN4qzo+EmjEpTekImsQw9P5C
+	 t5Ip25Fwe+mHA/kiHkL8F97lFsd7CnYHBee3SW03QXbHRWPUjK9RLeX51FQqYQGoIjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfF9lRuB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaJZIaqa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7EA606BA67;
-	Mon, 21 Dec 2026 17:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FD9608DFC6;
+	Mon, 21 Dec 2026 17:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfF9lRuB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE8421F008B4;
-	Mon, 21 Dec 2026 17:49:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaJZIaqa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6EB61F00ACA;
+	Mon, 21 Dec 2026 17:49:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875346;
-	bh=RZc9f9YDsoRTdrRdXcavcs9jLxMSm6qU5WVSHZtIzA8=;
+	s=k20260515; t=1797875347;
+	bh=3vsBgKJOJdXKWoQuQi8nom6x/RIeMnkRtCeS8qv53Gw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hfF9lRuBRQb09CLl7ySHw6WaWVe0+u3XzRzIRW1KNqvYOzmuiLYPUeyrfe7v7e6ZW
-	 1BfwsJ/3yeOyJhvdqoPsGgoY13limWdhDLPs9tuNMTONbkSIcAOXgj+yo86TgEa+Ab
-	 F3PSSV5bXhAvX6rVNdd9ccPSr/nNWvirwMtheTb5ypa407lga9YKcnZgFtUfTLb2G1
-	 aWhSSyJLTaWq01KHNf9ex/W4/Ij6uWcdL81/qulSUH8Q9G//ddBQzQNsEHChlwrh3X
-	 jg1Eb6PIcMMp3cu2z/CnHnYpvUimi94MGE8On3iwMcVwZHmZZUQsr6oLBXNyBbKWRw
-	 ZpLdz91H2sqrg==
+	b=LaJZIaqai2baOTRRUTCiBdQp3uydCXNRThXAnnX2EnG+nZ+zOz/7Y+AUxKADPjMib
+	 7S16PMIhnk6JYcH4ncw3jRkUby0/HwF1KT+1OFSEiqFdZdgbEYVxxEesAM2aSo8fIq
+	 jriiTIAFtXtXuUpIX5kARIBkhg/5tF+zzsrOuBniYooJ2ZNnh/mQOJ2jp8rw4s4jjP
+	 BdpVl7Kk788YMNw5bnYpOl/TvlAKFWZDpkxkExv8W2sN1ioXaOFwhnr+uo8LyLSmGU
+	 qdB/9qi6XOMgWF91qUtFOvbFsbCZ50zDp2S8iRG61eMnP7H1GObEXik4iafPX3xZKe
+	 wOn6x+Av2VwfQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Clark Wallace <clark.wallace@me.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: trans: don't memset trans::conf when it is still needed
-Date: Mon, 21 Dec 2026 12:08:05 -0500
-Message-ID: <20261221171316.1184659-1170-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI quirk for Acer Aspire AG14-21P
+Date: Mon, 21 Dec 2026 12:08:06 -0500
+Message-ID: <20261221171316.1184659-1171-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,336 +72,313 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: Clark Wallace <clark.wallace@me.com>
 
-[ Upstream commit bd212a6f298841dbc7e74c7726ca5f0e648f322e ]
+[ Upstream commit 13ad872349939d516e1ffd3d7d81ff7fb6b9b91e ]
 
-Currently, trans::conf is cleared in opmode_leave(), which means that
-in the rest of the remove() it will be zeroed.
+The Acer Aspire Go 14 AG14-21P has its internal microphone connected to
+the ACP as a digital microphone, but the BIOS does not advertise it via
+the AcpDmicConnected ACPI property, so the acp6x machine driver does not
+register a card and the internal microphone is missing.
 
-But some of the freeing code still needs some data from it, for example
-the cmd_queue id.
+Add a DMI quirk for it, like the existing entry for the Aspire AG14-22P.
 
-For older devices that their cmd_queue id is not 0, it can cause us to
-free queue 0 as it was a command queue.
+Tested on an AG14-21P (board Dove_MDU, BIOS V1.04) with the v7.3.4
+driver plus this entry: the acp6x card registers and the internal
+microphone records speech on both channels.
 
-A command queue is different from a regular queue, the first has its cmd as
-regular kmalloc'ed memory while a regular queue has it from a
-kmem_cache, so the two should be freed differently.
+The quirk entry and this changelog were prepared with an AI coding
+assistant (Claude). I reviewed the change and tested it on the hardware.
 
-To avoid that, don't clear the trans::conf, there won't be a new opmode
-anyway in the device's lifecycle.
-
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Link: https://patch.msgid.link/20260930122439.5ea1111fca04.I2214b2bee4d2051f3597d7ab8c7746f521d48cc4@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Clark Wallace <clark.wallace@me.com>
+Link: https://patch.msgid.link/20261214234318.9483-1-clark.wallace@me.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `bd212a6f29884` to the checked-out **Linux
-v7.3.6** tree. Its DVM driver uses command queue **4 or 9**, but device
-removal clears that ID to **0** before freeing the transmit queues.
-Teardown then skips the real command queue’s buffers and can pass data-
-queue pointers to the wrong cleanup routine. The one-line deletion
-applies cleanly, and the resulting file exactly matches the version
-posted for review. [DVM queue IDs](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/dvm/commands.h:149) · [Premature
-clear](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
-trans.c:424) · [Queue cleanup](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:451)
+The Acer Aspire AG14-21P internal microphone stays disabled on this
+7.3.6 tree because the ACP6x machine driver never registers a card when
+the BIOS omits `AcpDmicConnected`. Adding the existing-style DMI quirk
+fixes that, and the same seven-line change applies cleanly here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: iwlwifi: trans`. The action is “don't
-memset.” The stated intent is to preserve transport configuration until
-its last consumer finishes. |
-| 1.2 Tags | The committed message has `Reviewed-by: Johannes Berg
-<johannes.berg@intel.com>`, `Signed-off-by: Miri Korenblit
-<miriam.rachel.korenblit@intel.com>`, and the `Link:` below. It has no
-`Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable `Cc:`.
-The posted version has a `Fixes:` tag examined in step 3.2. [Commit’s
-Link trailer](https://patch.msgid.link/20260930122439.5ea1111fca04.I2214
-b2bee4d2051f3597d7ab8c7746f521d48cc4@changeid) |
-| 1.3 Body | The author describes queue 0 being freed as the command
-queue on older hardware. Command and data queues allocate their command
-buffers differently. The message gives no affected release, crash trace,
-or observed user symptom. |
-| 1.4 Hidden fix | The deletion fixes an allocation-lifetime bug.
-Clearing the queue ID changes which buffers teardown frees. |
+**Step 1.1.** Record: [ASoC: amd: yc] [Add] [DMI quirk so the Acer
+Aspire AG14-21P internal digital mic is registered by the existing acp6x
+machine driver].
 
-### Phase 2 — Diff
+**Step 1.2.** Record: No `Fixes:` tag (expected for this review). No
+`Reported-by:`, `Tested-by`, `Reviewed-by`, or `Acked-by`. `Link:
+https://patch.msgid.link/20261214234318.9483-1-clark.wallace@me.com`.
+`Signed-off-by: Clark Wallace <clark.wallace@me.com>` and `Signed-off-
+by: Mark Brown <broonie@kernel.org>`. No `Cc: stable`. The author states
+they tested the entry on the hardware. The pipeline `Signed-off-by:
+Sasha Levin` and `[ Upstream commit
+13ad872349939d516e1ffd3d7d81ff7fb6b9b91e ]` markers were ignored as
+selection evidence. The upstream object itself is real: committed by
+Mark Brown on 2026-12-15.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/wireless/intel/iwlwifi/iwl-
-trans.c`. One function, `iwl_trans_op_mode_leave()`. Zero additions and
-one deletion. |
-| 2.2 Before and after | Previously, leave canceled restart work,
-cleared the op-mode pointer, zeroed `trans->conf`, and set
-`IWL_TRANS_NO_FW`. The patch removes only the zeroing. Later queue
-destruction can therefore read the configured ID. |
-| 2.3 Mechanism | `iwl_pcie_txq_alloc()` preallocates `entries[i].cmd`
-with `kmalloc_obj()` for the command queue. Ordinary TX commands come
-from `dev_cmd_pool`. At destruction, `iwl_pcie_txq_free()` uses the
-queue ID to select the `kfree_sensitive()` loop. With an ID of 0, it
-skips that loop for queue 4 or 9, then frees the entries array. It also
-runs the loop on queue 0, where a previously used entry can retain a
-data-command pointer. [Command allocation](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:749) · [Data-
-command pool](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/internal.h:895) ·
-[Data entry assignment](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:2185) |
-| 2.4 Quality and risk | The deletion restores agreement between
-allocation and destruction without changing locking or an interface. It
-preserves the entire configuration. That matters when assessing op-mode
-restart or reload separately from terminal PCI removal. |
+**Step 1.3.** Record: On the Aspire Go 14 AG14-21P the internal mic is
+wired to the ACP as a DMIC, but the BIOS does not publish
+`AcpDmicConnected`, so `acp6x` does not register a card and the mic is
+absent. The fix copies the existing Aspire AG14-22P quirk. Tested on
+board Dove_MDU, BIOS V1.04, with the v7.3.4 driver plus this entry: the
+acp6x card registers and both channels record speech. Root cause given
+by the author is a missing DMI match for a BIOS that does not advertise
+the mic.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is a hardware quirk, not a disguised cleanup.
+The subject and body both describe a missing microphone and add one DMI
+match.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both local and upstream-parent blame identify
-`08e77d5edf706` (“wifi: iwlwifi: rework transport configuration”) as
-adding the exact `memset`. Ancestry checks place its first mainline
-release at v6.16 and confirm it is in local `HEAD`. |
-| 3.2 `Fixes:` investigation | The original email names `432a41232ca9`.
-That commit is in this checkout, but its entire change restores
-`n_no_reclaim_cmds` in DVM startup. Its own `Fixes:` points to
-`08e77d5edf706`. The latter commit introduced the premature clear. The
-report attached to `432a41232ca9` concerns firmware-notification
-warnings. [Original submission](https://lore.kernel.org/linux-wireless/2
-0260930122439.5ea1111fca04.I2214b2bee4d2051f3597d7ab8c7746f521d48cc4@cha
-ngeid/) |
-| 3.3 File history | Upstream commit `5567873198b2e` changed the nearby
-transport callback dispatch. The local tree calls the PCIe routines
-directly. Both implementations reach the same configuration clear after
-the callback. |
-| 3.4 Author | Local `MAINTAINERS` names Miri Korenblit as the iwlwifi
-maintainer. Her path-limited history includes transport changes and
-teardown work, including `c99bc4d4e0ba6`, which cancels MLD work before
-freeing the wiphy. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:13558) |
-| 3.5 Prerequisites | The fix needs no companion patch. `5567873198b2e`
-is absent from local `HEAD`, and the standard upstream diff applies
-successfully with the local dispatch intact. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list and reports
+**Step 2.1.** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/−0. One new
+element in `yc_acp_quirk_table`. Single-file, surgical.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID
-as **2/5**, posted September 30, 2026. `b4 dig -a` returned v1 only. The
-nine-message thread has no reply to patch 2. All four replies concern
-patch 3. No objection, later revision, or reviewer stable nomination for
-patch 2 was identified. [Archived thread](https://lore-
-kernel.gnuweeb.org/linux-wireless/20260930122439.5ea1111fca04.I2214b2bee
-4d2051f3597d7ab8c7746f521d48cc4@changeid/) |
-| 4.2 Review | `b4 dig -w` and the original headers identify Miri
-Korenblit, `linux-wireless@vger.kernel.org`, and Johannes Berg. Berg
-supplied the review and is listed locally as a mac80211 maintainer.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 4.3 Bug report | The commit link leads to the submission. I found no
-separate report, affected-user count, or hardware test result for this
-issue. Syzbot CI lists the series as **skipped**. [CI
-record](https://ci.syzbot.org/series/027f82dc-
-fe73-4ded-b695-d30136cec581) |
-| 4.4 Series | The siblings address an RSS debugfs divisor, a 320 MHz
-regulatory flag, a firmware command, and VHT reporting. None supplies
-code required by the deletion. [Series overview](https://lore-
-kernel.gnuweeb.org/linux-wireless/20260930122439.f8a1ea3af242.I282fab02a
-b2f183633df0f070229fb5a2d5c9ec3@changeid/T/) |
-| 4.5 Stable discussion | Indexed searches found no stable-specific
-discussion of this defect. Direct stable-archive queries returned HTTP
-403 or were inaccessible, so the broader archive result is inconclusive.
-|
+**Step 2.2.** Record: Before, the table matched Acer `Aspire AG14-22P`
+and then other products, with no AG14-21P entry. After, an entry for
+vendor `Acer` and product `Aspire AG14-21P` sets `driver_data` to the
+existing `acp6x_card`. Affected path is `acp6x_probe()` on that machine
+only.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Record: Hardware workaround. `acp6x_probe()` sets the card
+from `AcpDmicConnected` and otherwise uses
+`dmi_first_match(yc_acp_quirk_table)`. With no match and no ACPI
+property, `platform_get_drvdata()` is NULL and probe returns `-ENODEV`,
+so no sound card is registered. The new entry makes that match return
+`&acp6x_card`. `DMI_MATCH` is a substring match (`strstr` in
+`dmi_matches()`); `Aspire AG14-21P` does not match `Aspire AG14-22P`.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `iwl_trans_op_mode_leave()` is the only modified
-function. |
-| 5.2 Callers | There are seven direct call sites. DVM and MLD each call
-it from startup error handling and normal stop. MVM calls it from
-startup error handling, deferred MEI startup failure, and normal stop. |
-| 5.3 Callees | The local function calls `might_sleep()`, selects the
-generation-specific PCIe leave routine, then synchronously cancels
-delayed restart work. The legacy PCIe leave routine disables interrupts
-and synchronizes IRQs. Queue storage survives until transport teardown.
-[PCIe leave](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/trans.c:1845) |
-| 5.4 Reachability | `iwl_pci_remove()` calls
-`iwl_pcie_gen1_2_remove()`, which calls **`iwl_drv_stop()` before
-`iwl_trans_pcie_free()`**. DVM stop invokes the affected leave function.
-Transport free subsequently calls `iwl_pcie_tx_free()`, which iterates
-the allocated queues. Administrative PCI unbind reaches this ordinary
-removal path. [Removal ordering](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/trans.c:4385) · [DVM
-stop](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/dvm/main.c:1551) · [Queue
-iteration](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:647) |
-| 5.5 Similar patterns | Gen2 teardown also compares the queue ID
-against `trans->conf.cmd_queue`. MVM configures command queue 0, so
-clearing that particular field does not change MVM’s queue number. DVM
-explicitly configures 4 or 9. The driver-wide search found one whole-
-configuration clear. [Gen2 teardown](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx-gen2.c:903) · [MVM
-queue constant](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/fw/api/txq.h:35) |
+**Step 2.4.** Record: Obviously correct and minimal. It uses the same
+`driver_data` and match style as the AG14-22P entry already in this
+tree. Regression risk is limited to machines whose DMI vendor is Acer
+and whose product string contains `Aspire AG14-21P`. A wrong string
+would leave the mic missing; it would not change other machines. No new
+API, lock, or card structure.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The premature clear is present at line 424. |
-| 6.2 Application | `git apply --check` passed for the upstream commit’s
-normal diff, with an 11-line offset. The supplied 20-line-context
-rendering fails on surrounding callback differences. Applying the normal
-diff to a temporary copy produced blob `486752d4da75`, exactly the
-posted patch’s result. No source adjustment is needed. |
-| 6.3 Equivalent fixes | The local file still clears the configuration,
-and the later free still reads the cleared field. Path-limited history
-and direct inspection found no intervening fix for this teardown. |
+**Step 3.1.** Record: `yc_acp_quirk_table` was introduced by
+`fa991481b8b22a` (2021-10-18, "ASoC: amd: add YC machine driver using
+dmic"), which is an ancestor of `v7.3.6`. The AG14-22P entry was added
+by `a9df7939a2c5e3` (2026-07-23) and is also an ancestor of `v7.3.6`.
+The missing AG14-21P match is a hole in that long-standing table.
 
-### Phase 7 — Subsystem
+**Step 3.2.** Record: No `Fixes:` tag. The analogous bug is the BIOS not
+advertising the mic; the mechanism the quirk plugs into has been in this
+driver since 2021.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to the Intel PCIe wireless
-driver. The demonstrated nonzero-queue case is DVM-specific. |
-| 7.2 Activity | The latest 20 local iwlwifi commits include ongoing
-maintenance. Examples are `13107a8c842e9` in MLD and `a94f50d95ba33` in
-MVM, both dated November 23, 2026. |
+**Step 3.3.** Record: Recent history of this file is a long series of
+independent DMI entries (HP, MSI, Lenovo, Xiaomi, Acer Extensa,
+AG14-22P). This commit is standalone, not "patch X/Y". The Extensa
+215-23 entry sits next to it only in later context; it is not a
+prerequisite. `patch --dry-run` of upstream `13ad87234993` applies
+cleanly onto the `v7.3.6` file.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Clark Wallace has this one change under
+`sound/soc/amd/`. Mark Brown, the ASoC maintainer, committed it
+upstream. Vijendar Mukunda is the driver author and was on the original
+patch.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of DVM hardware with `CONFIG_IWLWIFI` and
-`CONFIG_IWLDVM` enabled. The workspace’s current build configuration
-disables iwlwifi, but the release tree supports it. [Driver
-configuration](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/Kconfig:66) |
-| 8.2 Trigger | Removal after TX queues have been allocated. The queue-
-ID mismatch follows from teardown order and requires no race. A wrong
-free on queue 0 additionally depends on its entries containing pointers.
-The verified sysfs unbind control is owner-write-only (`0200`). I found
-no evidence of an unprivileged trigger. [Unbind
-implementation](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **HIGH**. Teardown loses the real command queue’s
-preallocated buffers and can incorrectly free a data-command pointer. A
-field crash, panic, or security exploit was not verified. |
-| 8.4 Trade-off | **High benefit on affected devices, low backport
-risk.** The exact posted result builds and passes an isolated leave-
-state test. The remaining test gap is hardware teardown and op-mode
-reload. The local core supports startup retries and re-registration, so
-the author’s lifecycle rationale is strongest for terminal PCI removal.
-DVM startup explicitly sets its queue ID before entering the transport.
-[Retry logic](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-drv.c:1580) · [Re-
-registration](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-drv.c:2063) · [DVM
-setup](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/dvm/main.c:1352) |
+**Step 3.5.** Record: No prerequisite commit. `acp6x_card`,
+`yc_acp_quirk_table`, and the DMI check in `acp6x_probe()` are in
+`v7.3.6`. On `v7.3.6`, a successful `_WOV` evaluation that returns 0
+still returns `-ENODEV` before the DMI table (`c1418abd81f5a`, the `_WOV
+== 0` fallback, is not in `v7.3.6`). The author tested this exact entry
+on the v7.3.4 driver and the card registered, so this laptop reaches the
+DMI table with the 7.3.y probe. The later `_WOV` fallback is not
+required for this machine.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-**9.1 Record:** The case for backporting rests on the verified
-allocation/free mismatch, the ordering of ordinary device removal, the
-independent review, and a clean one-line application. The main concern
-is that the deletion retains every configuration field across other
-leave paths. Hardware behavior across reload, field incidence, and any
-separate stable-list discussion remain unverified.
+**Step 4.1.** Record: `b4 dig` found a single revision:
+https://patch.msgid.link/20261214234318.9483-1-clark.wallace@me.com
+(2026-12-14). The saved thread has two messages: the submission, and
+Mark Brown's apply reply (2026-12-15) to `for-7.4` as commit
+`13ad87234993`. No NAK, no requested changes, no reviewer `Cc: stable`.
 
-**9.2 Record:** Assessment against the requested stable criteria and the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8).
+**Step 4.2.** Record: Recipients were Clark Wallace, Mark Brown,
+Vijendar Mukunda, Liam Girdwood, Venkata Prasad Potturu, Jaroslav
+Kysela, Takashi Iwai, and linux-sound.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | The allocation and
-destruction predicates agree after the change. The patched translation
-unit compiled, and six isolated state checks passed with PCIe and
-workqueue calls stubbed. |
-| 2. Fixes a real user-affecting bug | PASS | Normal removal of an
-initialized DVM device reaches the incorrect free decision. |
-| 3. Important issue | PASS | Lost command buffers and a possible
-invalid free during kernel driver teardown. |
-| 4. Small and contained | PASS | One deletion in one driver function. |
-| 5. No new feature or API | PASS | The diff removes one `memset`. |
-| 6. Applies to this tree | PASS | Clean application produced the
-reviewed postimage. |
+**Step 4.3.** Record: No separate bugzilla or syzbot report. The report
+is the patch itself, with a named board and BIOS and a positive
+microphone test.
 
-**9.3 Record:** No exception category is needed. This is a driver
-memory-management fix.
+**Step 4.4.** Record: One-patch series. No companion patches.
 
-**9.4 Record:** The verified teardown defect and the small, directly
-applicable correction justify backporting to v7.3.6.
+**Step 4.5.** Record: lore.kernel.org returned 403 to both WebFetch and
+curl, so the stable-list archive was not readable. The submission thread
+itself contains no stable discussion. UNVERIFIED whether anyone later
+asked stable@ for this commit.
 
-### Verification
+Upstream `13ad87234993` is an ancestor of `v7.4` (released 2026-12-20)
+and of `origin/master`. It is not an ancestor of `v7.4-rc7`, `v7.3`, or
+`v7.3.6`.
 
-- **Phase 1.** Checked the repository root, project-memory location,
-  Makefile, exact tag, and `HEAD`. The matching project had no memory
-  directory. Located the candidate by a file-scoped subject search and
-  read its complete Git message and trailers.
-- **Phase 2.** Used `git show --numstat --patch`, the parent source, and
-  `git show --check` to verify the single deletion. Read the local
-  allocation, TX entry assignment, reclaim, pool-release, and queue-
-  destruction code.
-- **Phase 3.** Blamed the changed lines in both trees, inspected
-  `08e77d5edf706`, `432a41232ca9`, and `5567873198b2e`, and checked
-  ancestry against `HEAD` and release tags. Examined path-limited file,
-  function, and author histories and both maintainer entries.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The `-m` fetch
-  returned HTTP 503. A direct download of the canonical Lore mbox
-  succeeded, allowing inspection of all nine messages. Cross-checked the
-  public mirror and CI record. Stable-list searches were inconclusive.
-  An optional vendor-history page also could not be fetched.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  source reads to enumerate the seven call sites, trace PCI removal
-  through DVM stop and TX destruction, compare generation-specific free
-  routines, and verify queue constants.
-- **Phase 6.** Checked the local file and scoped history for an
-  equivalent fix. Tested both diff context sizes, applied the normal
-  diff in a temporary copy, and verified the before/after blob IDs
-  against the posting. The checkout’s driver source was unchanged.
-- **Phase 7.** Inspected the driver’s Kconfig, Makefile, maintainer
-  entry, and latest 20 path-limited subsystem commits.
-- **Phase 8.** Traced driver-core unbind permissions and PCI callback
-  dispatch. Built the patched `iwl-trans.o` separately against the
-  checkout and confirmed it contains `iwl_trans_op_mode_leave`. An
-  isolated test of the patched function preserved IDs 0, 4, and 9 across
-  both dispatch branches and verified op-mode detachment, work
-  cancellation, and the no-firmware state. No hardware test was run.
-- **Phase 9.** Compared the verified defect, test scope, diff size,
-  upstream history, and local applicability with
-  `Documentation/process/stable-kernel-rules.rst`. The recommendation
-  does not depend on an assumed crash or an unverified nomination.
+## Phase 5: Call chain
+
+**Step 5.1.** Record: The diff adds a table entry only. The consumer is
+`acp6x_probe()`.
+
+**Step 5.2.** Record: `acp6x_probe()` is the probe of platform driver
+`acp_yc_mach` (`module_platform_driver`). `snd_acp6x_probe()` in
+`sound/soc/amd/yc/pci-acp6x.c` registers that platform device when the
+ACP pin config selects PDM mode. Same registration is present at
+`v7.3.6` (`pci-acp6x.c:250`). This runs at PCI probe on Yellow Carp /
+Rembrandt / Raphael ACP6x hardware, not from a general syscall.
+
+**Step 5.3.** Record: `acp6x_probe()` reads ACPI `AcpDmicConnected` and
+`_WOV`, calls `dmi_first_match()`, then `devm_snd_soc_register_card()`.
+
+**Step 5.4.** Record: Reachable on every boot of an AG14-21P whose ACP
+comes up in PDM mode and whose `SND_SOC_AMD_YC_MACH` module is loaded
+(`depends on SND_SOC_AMD_ACP6x && ACPI`, which depends on `X86 && PCI`).
+An unprivileged user does not trigger it through a syscall. The owner of
+this laptop hits it at boot.
+
+**Step 5.5.** Record: The file is a large table of the same pattern.
+`AG14-21P` appears only in this new entry. `v7.3.6` has no `AG14-21P`
+string under `sound/` or `drivers/`.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`
+(`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`, branch `autosel`). `v7.3.6`
+has `sound/soc/amd/yc/acp6x-mach.c`, `yc_acp_quirk_table`, the AG14-22P
+entry, and the probe path that returns `-ENODEV` when neither ACPI nor
+DMI supplies a card. `v7.3.6` has no `Aspire AG14-21P` match. The bug
+has been present for every 7.3.y kernel that has this driver.
+
+**Step 6.2.** Record: Clean apply. `patch --dry-run` of `13ad87234993`
+onto `v7.3.6:sound/soc/amd/yc/acp6x-mach.c` succeeded. The three lines
+of trailing context are the start of the next `acp6x_card` entry, which
+is the same shape in `v7.3.6`.
+
+**Step 6.3.** Record: No other AG14-21P fix in `v7.3.6`. The AG14-22P
+quirk is the sibling pattern and is already in this tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: ASoC AMD Yellow Carp machine driver
+(`sound/soc/amd/yc/`). Important to owners of these laptops, peripheral
+relative to the whole kernel. The stable rules list a hardware quirk as
+a backportable bug class.
+
+**Step 7.2.** Record: The quirk table is actively extended; the driver
+core dates to 2021 and is stable. This change does not alter that core.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific and platform-specific. Users of
+the Acer Aspire Go 14 AG14-21P with `CONFIG_SND_SOC_AMD_YC_MACH`.
+
+**Step 8.2.** Record: Every boot on that hardware when the ACP is in PDM
+mode. Not an unprivileged-user security trigger. The author reproduced
+the missing mic and the fix on v7.3.4, which is this same series.
+
+**Step 8.3.** Record: The internal microphone is missing because probe
+returns `-ENODEV` and no card is registered. Severity is a real device
+failure on that laptop (hardware quirk), not a panic or data corruption.
+
+**Step 8.4.** Record: Benefit is high for owners of this laptop and zero
+for everyone else. Risk is very low: seven lines, one specific DMI
+match, existing card object, hardware-tested, maintainer-applied,
+already in mainline v7.4. Benefit outweighs risk.
+
+## Phase 9: Decision
+
+Evidence for backporting: real missing microphone; the failure path is
+in this tree; the change matches a quirk already shipped in `v7.3.6`;
+author tested speech capture on v7.3.4; Mark Brown applied it; it is in
+mainline v7.4; it applies cleanly to `v7.3.6`; stable rules explicitly
+accept hardware quirks; size is far under 100 lines; no new feature or
+API.
+
+Evidence against: the user population is one laptop model; there is no
+separate bug tracker entry and no explicit stable nomination. Those do
+not outweigh a tested, contained hardware quirk.
+
+Unresolved: the stable-list archive could not be fetched (HTTP 403).
+
+Stable checklist:
+
+1. Obviously correct and tested: PASS. One table entry, same shape as
+   AG14-22P, tested on Dove_MDU BIOS V1.04, applied by the ASoC
+   maintainer.
+2. Fixes a real bug that affects users: PASS. Internal mic does not
+   exist until the card is registered.
+3. Important issue: PASS. `Documentation/process/stable-kernel-
+   rules.rst` lists a hardware quirk alongside oops, hang, corruption,
+   and build errors.
+4. Small and contained: PASS. +7 lines, one file, one table slot.
+5. No new features or APIs: PASS. Reuses `acp6x_card`.
+6. Applies to this tree: PASS. Dry-run against the `v7.3.6` file
+   succeeded, and that file already has the quirk table and the probe
+   path this entry uses.
+
+Exception category: hardware quirk for an existing driver.
+
+Verification:
+
+- [Phase 1] Parsed the upstream message of `13ad87234993`: Link, two
+  Signed-off-by lines, hardware test on AG14-21P / Dove_MDU / BIOS V1.04
+  / v7.3.4, no Fixes or Cc stable.
+- [Phase 2] Diff is +7 lines in `yc_acp_quirk_table` only. Probe at
+  lines 1018–1073 returns `-ENODEV` when `dmi_first_match()` fails and
+  ACPI did not set a card.
+- [Phase 2] `include/linux/device-id/dmi.h` defines `DMI_MATCH` as a
+  substring; `drivers/firmware/dmi_scan.c` uses `strstr`.
+- [Phase 3] `git blame` shows the table from `fa991481b8b22a`
+  (2021-10-18) and AG14-22P from `a9df7939a2c5e3`. Both are ancestors of
+  `v7.3.6`.
+- [Phase 3] `c1418abd81f5a` (`_WOV == 0` fallback) is not an ancestor of
+  `v7.3.6`. Author's v7.3.4 test shows this laptop still reaches the DMI
+  table without it.
+- [Phase 3] `git log --oneline --author='Clark Wallace' --
+  sound/soc/amd/` shows only this change.
+- [Phase 4] `b4 dig -c 13ad87234993`, `-a`, and `-w`: single v1,
+  maintainer and linux-sound included. Mbox has Mark Brown's "Applied to
+  for-7.4" reply and no NAK.
+- [Phase 4] `git merge-base --is-ancestor 13ad87234993 v7.4` succeeded.
+  It failed for `v7.4-rc7` and `v7.3.6`.
+- [Phase 4] WebFetch and curl against lore.kernel.org returned 403.
+  Stable-list discussion UNVERIFIED.
+- [Phase 5] `snd_acp6x_probe()` registers `acp_yc_mach`; `acp6x_probe()`
+  consumes the table. `SND_SOC_AMD_YC_MACH` depends on
+  `SND_SOC_AMD_ACP6x && ACPI`.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  Makefile is 7.3.6. `git grep AG14-21P v7.3.6` found nothing. `patch
+  --dry-run` of the upstream diff onto the v7.3.6 file exited 0.
+- [Phase 8] Failure mode is `acp6x_probe()` returning `-ENODEV`, so the
+  internal microphone never appears.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/iwl-trans.c | 1 -
- 1 file changed, 1 deletion(-)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-index 73aae11250421..486752d4da75c 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-@@ -421,7 +421,6 @@ void iwl_trans_op_mode_leave(struct iwl_trans *trans)
- 	cancel_delayed_work_sync(&trans->restart.wk);
- 
- 	trans->op_mode = NULL;
--	memset(&trans->conf, 0, sizeof(trans->conf));
- 
- 	trans->state = IWL_TRANS_NO_FW;
- }
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index d2faa67c472b6..51dfc554dc035 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -52,6 +52,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-22P"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-21P"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
