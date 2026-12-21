@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869111;
-	b=NC/Jq2aW/p2PpGqB/abE/HkE2RDRBlSojLXh5dboWYTfhYLsrIlh3sdFYrvckhANsELE
-	 1I+sF8ryb/B8sgzhXO837atBqORnd0eYMgcD/C1rdMnQMDwky0ZRl7P5/kWYUj3boSuTk
-	 xfeu7x+rz18LHOlRFa04H/4JwdbH6I+w2QgVqMAD4RktcOGV9urs7K9VqXQZJWEpcoHCo
-	 IUBU6IOnjipA5H9vtOw+IUA16ndOhpU5jZJ2h+dOFcx10W06XlZJLERCn2vaYbfF671/j
-	 OE7kQG/Sb8a0PcVizMAL+xVXGs4w0OOR0K33ZBCdVLR2WSFzQqcKh9sMYMDizWd5XIQ==
+	t=1797869114;
+	b=hlSXrGBktfT4A5D5rzouYa0fEi2s3S6PJFMpIwoC4H+gTu2cDog1Q0/vgKBYjKxmNgLI
+	 Bm35xScMfXvBovqzyElNnqJIjd92fV27ZdiEOxUeobPas1+dVxMR+bZQNjlSF0RAyneyu
+	 fJKUjgGrWggmvak+HJDR4Ep5cROD73/OLwNZ701aQHTkSvaMvHVIfUTWwRdh8rQW56lm8
+	 BnknKPu0SUCclmamR6SULXi8P5fRckkm+LNqvLC38Iugpk8hhNLA1hI9LuqX/Fu0gLA2l
+	 M+XNeMMwlZWTEy09BH3oWbIBpCIEDOn88RP5C5AcWplNwFaxyLDHRMJkzDafF7MT0Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869114;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LLvx4TCPNF7hOK0RSHBRAhZkSdZlsqvM9oXFYKD0Kns=;
-	b=BFA+ACSXHDXXCHPNeI+5fS/SveW3QMyX+qJGP3IWNaAA7YKMMcQ/pQrcJJ42/gNusEdL
-	 HCf5+S53qOT8RJVby5yw4PmL0CZdNKCRE16jr1zTEYueUO3Vr1vE1OA/u/QCbRmVZDkyI
-	 kbvykoqqZf3bCs7c4PATV6RYV62F0xSqLS4ZMfKoMWmIQCaoV5p61AeIlGiPUaAjO+yps
-	 hUlrbma2p/mFGZixdqVnGOruuqWIRJgQlv2ae8SsXnOvVM9hkGBIhEcPdglo8kjJLRDuJ
-	 iKUvOtg0GnMBeLLC3XICTaG8d7ergig2I+sOyN8bPAUiMlklDtBsq3GkCOn2MxCCnMw==
+	bh=xONv/89mTfbLasWv0hRzugKn/LnXHJqWsGupQv6+Vk8=;
+	b=SBEuv7JDCn3oqYmgD9IL7kWNyXv8xifJa6jh11zIuhGkFJ4AN5vJj1bB7uX9LCqu/IVs
+	 eJ0iOlgF0xZO3bSslLr8YAUQeHrPvhWDABi52ptslJe4Rm07FZnmV1nfgYa/x465uNvpN
+	 5h8d49EkzBqqM8rt2Q5hVfcX0y9g4fTACMbQTSFPebFQQ+Vr/wnRpT/5vaY1UjNcEkcOh
+	 ye8Afc38tAv0nPi0733l+qczZ/L7Kb7yeCsjOfuPhJRbfj0bxgh7iGaeDAM5N2lDulnqC
+	 zP0FZzIWk7udMA3dc7yLBXQqPK35EmV2HGkV3C6Wt2EgEPEmPRLSL29RcZVc7tR9Gpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dqYo1lQd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ryrsBcxj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A3E606A31A;
-	Mon, 21 Dec 2026 16:05:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC79606A687;
+	Mon, 21 Dec 2026 16:05:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dqYo1lQd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7821F000D9;
-	Mon, 21 Dec 2026 16:05:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ryrsBcxj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66BC71F000D9;
+	Mon, 21 Dec 2026 16:05:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869111;
-	bh=LLvx4TCPNF7hOK0RSHBRAhZkSdZlsqvM9oXFYKD0Kns=;
+	s=korg; t=1797869113;
+	bh=xONv/89mTfbLasWv0hRzugKn/LnXHJqWsGupQv6+Vk8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dqYo1lQdsEeAvutglMmni0qEf0gpG97+JlV1NXbwv2UFE3A3iDQFy1aGnZmd9tyBz
-	 85Y8QZkTmXv1AR2R6OoORtTUWbLuBWETZSfcaT3ZU1dCiJFk9Lv2RZgLHoTKv5IN+3
-	 +t3RD6f4OP1BWtfykn+ewQqTvBZi7njUhYtWrnn0=
+	b=ryrsBcxjoP8+CGG5v0At/y+f6wDHvf9iC6Q5oHs91duV4ctrNC9On0j2xxKN1VFQ3
+	 SLMacgUafz/wZXkRAb0U+aB6JF1Ct20jG+2pDW3Y1BUvKHV3sQa+y8yGnBOPlyxs90
+	 NRax16kExs6xZGCWDwwYEV8ynDZey3NwNG04yntg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrey Derkach <gabin278@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Maciej Strozek <mstrozek@opensource.cirrus.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 264/359] pinctrl: qcom: lpass-lpi: Dont touch reserved pins
-Date: Mon, 21 Dec 2026 16:52:44 +0100
-Message-ID: <20261221155112.180429027@linuxfoundation.org>
+Subject: [PATCH 7.3 265/359] ASoC: ops: Fix volume limit for SX controls
+Date: Mon, 21 Dec 2026 16:52:45 +0100
+Message-ID: <20261221155112.203828429@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,162 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrey Derkach <gabin278@gmail.com>
+From: Maciej Strozek <mstrozek@opensource.cirrus.com>
 
-[ Upstream commit c871c47ef4a324764275fe36e05b5cc92e73588d ]
+[ Upstream commit 8ebc1c130e9e3ccbd166ad600cd08af988f25097 ]
 
-Since commit a22d2598a563 ("dt-bindings: qcom: lpass-lpi-common: add
-reserved GPIOs property") an LPI pin controller can have
-gpio-reserved-ranges. On SDM670 phones such as the Pixel 3a these are
-the sensor pins, which the firmware protects: reading their registers
-hangs the bus and freezes the SoC. gpiolib leaves reserved lines alone,
-but the LPI driver still reads them from the GPIO debugfs dump and from
-the pinconf-groups debugfs file, and pinmux does not refuse to mux
-them.
+SX controls define the max value as steps from the minimum. Current
+calculation in snd_soc_limit_volume() can reject limits for SX controls.
+Adjust the limit check to interpret max value as steps from minimum in
+case of SX controls.
 
-Do what pinctrl-msm does since commit 691bf5d5a7bf ("pinctrl: qcom:
-Don't allow protected pins to be requested") and
-commit 27030ff78772 ("pinctrl: qcom: fail to retrieve configuration
-from invalid pin groups"): refuse pinmux requests for reserved pins,
-fail pinconf reads of them and leave them out of the GPIO debugfs dump.
-
-Unlike pinctrl-msm, keep the reserved pins in a bitmap of the driver's
-own, filled from gpio-reserved-ranges before the pin controller is
-registered. The pin controller is registered before the GPIO chip is
-added and unregistered after it is removed. Before the GPIO chip is
-added, gpiochip_line_is_valid() treats every pin as valid, and after it
-is removed it uses the freed GPIO device.
-
-Tested on the Xiaomi Mi 9 SE (SDM712), which reserves <0 18>, <26 6>:
-without this change reading /sys/kernel/debug/gpio freezes the SoC;
-with it the dump lists only GPIOs 18-25, and pinconf-groups shows the
-reserved groups without configs.
-
-Signed-off-by: Andrey Derkach <gabin278@gmail.com>
-Fixes: 6e261d1090d6 ("pinctrl: qcom: Add sm8250 lpass lpi pinctrl driver")
-Link: https://patch.msgid.link/20261205140200.1120850-1-gabin278@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: fb9ad2448508 ("ASoC: ops: add correct range check for limiting volume")
+Signed-off-by: Maciej Strozek <mstrozek@opensource.cirrus.com>
+Link: https://patch.msgid.link/20261210142820.1907103-2-mstrozek@opensource.cirrus.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 58 ++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
+ sound/soc/soc-ops.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-index 5fd4a4eba654d..32a7c91326db3 100644
---- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-+++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-@@ -10,6 +10,7 @@
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/seq_file.h>
- #include <linux/cleanup.h>
+diff --git a/sound/soc/soc-ops.c b/sound/soc/soc-ops.c
+index 59ab521f99a84..6c32fbbe94fc0 100644
+--- a/sound/soc/soc-ops.c
++++ b/sound/soc/soc-ops.c
+@@ -456,8 +456,15 @@ int snd_soc_limit_volume(struct snd_soc_card *card, const char *name, int max)
+ 	if (kctl) {
+ 		struct soc_mixer_control *mc =
+ 			(struct soc_mixer_control *)kctl->private_value;
++		int ctl_max;
  
-@@ -36,6 +37,8 @@ struct lpi_pinctrl {
- 	/* Protects from concurrent register updates */
- 	struct mutex lock;
- 	DECLARE_BITMAP(ever_gpio, MAX_NR_GPIO);
-+	/* Pins in gpio-reserved-ranges, possibly protected by the firmware */
-+	DECLARE_BITMAP(reserved, MAX_NR_GPIO);
- 	const struct lpi_pinctrl_variant_data *data;
- };
- 
-@@ -167,7 +170,15 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
- 	return pm_runtime_put_autosuspend(pctrl->dev);
- }
- 
-+static int lpi_gpio_request(struct pinctrl_dev *pctldev, unsigned int offset)
-+{
-+	struct lpi_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctldev);
+-		if (max <= mc->max - mc->min) {
++		if (kctl->info == snd_soc_info_volsw_sx)
++		/* For SX controls max is the number of steps from min. */
++			ctl_max = mc->max;
++		else
++			ctl_max = mc->max - mc->min;
 +
-+	return test_bit(offset, pctrl->reserved) ? -EINVAL : 0;
-+}
-+
- static const struct pinmux_ops lpi_gpio_pinmux_ops = {
-+	.request		= lpi_gpio_request,
- 	.get_functions_count	= lpi_gpio_get_functions_count,
- 	.get_function_name	= lpi_gpio_get_function_name,
- 	.get_function_groups	= lpi_gpio_get_function_groups,
-@@ -185,6 +196,10 @@ static int lpi_config_get(struct pinctrl_dev *pctldev,
- 	int pull;
- 	int ret;
- 
-+	/* Reserved pins may be protected, reading them can hang the bus */
-+	if (test_bit(pin, state->reserved))
-+		return -EINVAL;
-+
- 	ret = lpi_gpio_read(state, pin, LPI_GPIO_CFG_REG, &ctl_reg);
- 	if (ret)
- 		return ret;
-@@ -450,10 +465,14 @@ static void lpi_gpio_dbg_show_one(struct seq_file *s,
- 
- static void lpi_gpio_dbg_show(struct seq_file *s, struct gpio_chip *chip)
- {
-+	struct lpi_pinctrl *pctrl = gpiochip_get_data(chip);
- 	unsigned int gpio = chip->base;
- 	unsigned int i;
- 
- 	for (i = 0; i < chip->ngpio; i++, gpio++) {
-+		if (test_bit(i, pctrl->reserved))
-+			continue;
-+
- 		lpi_gpio_dbg_show_one(s, NULL, chip, i, gpio);
- 		seq_puts(s, "\n");
- 	}
-@@ -474,6 +493,41 @@ static const struct gpio_chip lpi_gpio_template = {
- 	.dbg_show		= lpi_gpio_dbg_show,
- };
- 
-+/*
-+ * gpiolib applies gpio-reserved-ranges to the GPIO chip's valid mask, but
-+ * the GPIO chip is added after the pin controller is registered and
-+ * removed before it is unregistered, so keep a copy for the pin controller.
-+ */
-+static int lpi_init_reserved_pins(struct lpi_pinctrl *pctrl)
-+{
-+	unsigned int npins = pctrl->data->npins;
-+	int count, i, ret;
-+
-+	count = device_property_count_u32(pctrl->dev, "gpio-reserved-ranges");
-+	if (count <= 0 || count % 2)
-+		return 0;
-+
-+	u32 *ranges __free(kfree) = kcalloc(count, sizeof(*ranges), GFP_KERNEL);
-+	if (!ranges)
-+		return -ENOMEM;
-+
-+	ret = device_property_read_u32_array(pctrl->dev, "gpio-reserved-ranges",
-+					     ranges, count);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < count; i += 2) {
-+		u32 start = ranges[i], len = ranges[i + 1];
-+
-+		if (start >= npins || len > npins - start)
-+			continue;
-+
-+		bitmap_set(pctrl->reserved, start, len);
-+	}
-+
-+	return 0;
-+}
-+
- static int lpi_build_pin_desc_groups(struct lpi_pinctrl *pctrl)
- {
- 	int i, ret;
-@@ -519,6 +573,10 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
- 	pctrl->data = data;
- 	pctrl->dev = &pdev->dev;
- 
-+	ret = lpi_init_reserved_pins(pctrl);
-+	if (ret)
-+		return ret;
-+
- 	pctrl->tlmm_base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(pctrl->tlmm_base))
- 		return dev_err_probe(dev, PTR_ERR(pctrl->tlmm_base),
++		if (max <= ctl_max) {
+ 			mc->platform_max = max;
+ 			ret = snd_soc_clip_to_platform_max(kctl);
+ 		}
 -- 
 2.53.0
 
