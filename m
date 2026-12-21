@@ -1,63 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874392;
-	b=jghAHfm6UpE2jqrpFmyMUCIev1v++dd4GlKTcsQHVCFHifLw77T1EYq8eHc4z7L9qqSO
-	 hILSbIaAfOwYw1XNVbZM0WB20x8r8Or/MPxoBBXIWqxwLd0al3ULkHRumujoS/pt/8qdE
-	 hwxk0SlBG+YIINR9KsDzNZxm4i8WALJU5+/8/i1YD9gUJ6r57lwb4lJwhuNLoHXG2wplw
-	 w9Ih4e9uAb5QSWduYCoTkEpF4txAJ1cdk9bRPszVL7ze5N6OPk8ZaJhFg7Bud+hOyOf8K
-	 xniNQPx+zZU8zr9SjUPoTuyRkerXcJ5sYPl3gcr2WGfET9PohNsbq939cQAttGjwBbw==
+	t=1797874395;
+	b=He6iycj6gjVh3WlOFXzXmu3Dvo330YwzrlAmy+VcBRL4a3O9ugtHhb/gcbuAOe2YtMyH
+	 uXzKg8JfhpScafMJklzAj48ovUH6IDJeXRAVAtG/ejw3syrit7thSV/EsLM8H38y5Bxvo
+	 FrYLP9+zIJ5FPptIlnO8mt+rtWDTUWxwqQJgHBSirOp1ti4ORli6QUQIY4aGpd+WYfaAU
+	 HfrwovYhNbee1PIarjzAkVW336q46irkHnppfgAFxTK/CKlNgCGg4+xSGdh8XfY5BVcPn
+	 I4IqF2TmCa+PcmqkCLWLM3HDr9xfShE6Sfu0EQUaXAf4PY3Qyf56kITim8Zljlbdutg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874395;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=CFUj5MSBAKm4EhgbwIEuJLxoYEgEpHKjA6gS9anDdNU=;
-	b=nIX2zTurSEZIadNSsW0J2p/TJFyxmke/cCU4VYSzNOvEdT414/haf0W7kpsoK3cbLWcd
-	 rvDyocord0lFtg0QD8LZhgR4A07LMV+P+uget8h7eQgPbFsSY1c79YfzkkJFI63TYcQbN
-	 CHFwa/QeRMpnf4rSlOgGEm4etNA/PDC7MXAsIDf8r7LV+P/i7AQbWQQL9stc92hoprjL0
-	 XVhFXUpS2tFizo8/ZKfe/xZuI4Fk+Tf53updIYkpqSODCz/d01nYFGqJjLgboxVps/V+e
-	 tf+o26RHO8OdoxDmudTKzZ/E5HQecOqZbt7adQsmLsq6hEScdcE1rHhTrhcH6qpAaFw==
+	bh=TAqsxxkHmvyu05AG5wjCgeskgDrTpxw+cpSWzPDRoEo=;
+	b=K6AZAhM+4IsK79I+z68T3f/41+Ng9ViqLWIhGHWYVES5qTUqOKvhGLZd7H71njTR+o79
+	 j4ED5fdubfw0gXENsDuq3lz3wiuM9mm3MPvrSjDlH2t9oPts2anBMt6UzFQh1Kx3EYcEv
+	 /cDSvxlWeIBb7mcjLzssX76WnAW+PvGoRUpojxjl8+g24whoNn+1usyAeMKlsydKVnzYl
+	 lWbWocPdC20aGyiwDTSNadAFlzGKAXxGHZQA+GOrzYulrVHXcfzo6ag18LdFGUR/yfGrN
+	 j4VEqtZGlypeJ0TNWIUNKslepwjBkEGs8TxwRfSuniv+xQxKTZItVZFbVs0sRlSGSfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWesxDtw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdh4Dwxs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FB86112167;
-	Mon, 21 Dec 2026 17:33:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38479611217A;
+	Mon, 21 Dec 2026 17:33:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWesxDtw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45C531F000DA;
-	Mon, 21 Dec 2026 17:33:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdh4Dwxs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559021F008B4;
+	Mon, 21 Dec 2026 17:33:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874392;
-	bh=CFUj5MSBAKm4EhgbwIEuJLxoYEgEpHKjA6gS9anDdNU=;
+	s=k20260515; t=1797874395;
+	bh=TAqsxxkHmvyu05AG5wjCgeskgDrTpxw+cpSWzPDRoEo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aWesxDtwNUDA3/DonJN9pL8XdUAUEDx9PZNFxjciOedjlKQ/YZh6AUAKCJpDyk0mf
-	 XxiufAT7bsjm46L8CU50Eb6fvDutu1aU9pbf574PulSvYrOHz6hzi+H8corBgH5pak
-	 UXVCqrkejMzn4/UVRviGsoWjy2+GkkqndjpdaPVVbXiFu5ZHPQOqW5LcuUCVIlNvpO
-	 +ngYkn541BWs7scbIKz6srBH8BNqQgT+86Biy6BqsXcWDOabemoXMZ0HyMPTTQzDnp
-	 8ZE3xnQNIMAdHMljl2IUxlZvOkYePoIhMKfO48X0AlzF99975XHRDHsL+hoROrU7nI
-	 pf9p9igpUZB5w==
+	b=kdh4Dwxs1nqy4TiT26VKXhGU8o8Fg6Vwtu6+F8NBvWrr/jR7InIvP0IeP2gyIVrJR
+	 MgHKtKdAvSXNDxZmsomk0CxUfE1L8r3FW5B3beogzvFDHj8oSJf7u7VlCmQ823KJri
+	 4QdifinyEP/f/7ja9BSuo1H/Fandwf19+ei0nStCFgEEw9N/LsccAYu7djPAkERu+x
+	 Y+vLj+RSXbf7164IE3ji3mJzYYnFMm9TtXzCIJ9DMcmakLVNEU791IFTggOp0z4vah
+	 QRrZ1R3Re5y27bjBpocvZnx8CQgr3pXShqBwpIa9RsEsYdn90G5+RionWJBgTpN+EI
+	 FtIlxHj70s+Dw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukul Joshi <mukul.joshi@amd.com>,
-	Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	Felix.Kuehling@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	vyasevich@gmail.com,
+	nhorman@tuxdriver.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] drm/amdkfd: Skip pairwise CU mask check for GFX12.1
-Date: Mon, 21 Dec 2026 11:59:12 -0500
-Message-ID: <20261221171316.1184659-637-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] sctp: don't let a blocked reader take write-space wakeups
+Date: Mon, 21 Dec 2026 11:59:13 -0500
+Message-ID: <20261221171316.1184659-638-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,346 +79,420 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukul Joshi <mukul.joshi@amd.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit 155d09cc41dc13c9318cde90309d2e5daa9c1feb ]
+[ Upstream commit de59f08259545ba089fe7d33ac95f6b4b479abe0 ]
 
-GFX12.1 doesn't follow the pair-wise CU mask requirement as
-is the case for GFX 10,GFX 11 and GFX 12.
-Currently, the ioctl call is returning error because of this
-incorrect condition of checking for a pair of CUs to be enabled
-in the CU mask.
-Fix the issue by removing this check for GFX 12.1.
+sctp_wait_for_packet() waits exclusively on sk_sleep() with the default
+autoremove wake function, so it accepts any wakeup and consumes it.
 
-Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
-Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Then __sctp_write_space() sends EPOLLOUT with a wake-one wakeup:
+sctp_wait_for_packet() wakes up, finds no data, goes back to sleep, and
+the walk stops.
+
+End result: anybody else queued behind it that was waiting for EPOLLOUT
+will never see it.
+
+Filter on EPOLLIN | EPOLLERR like receiver_wake_function() in
+net/core/datagram.c.  State changes (using sock_def_wakeup()) use an
+unkeyed wake-all and still get through and will ignore the exclusive
+nature of sctp_wait_for_packet().
+
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
+Cc: Xin Long <lucien.xin@gmail.com>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Acked-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6. GFX 12.1 KFD support and its CU-mask
-mapper are already here, but `AMDKFD_IOC_SET_CU_MASK` still rejects
-valid masks. This one-line version check should be backported.
+The checked-out tree is 7.3.6 (`v7.3.6-9106-gd1461b6bd0c5b`, Makefile
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`). A blocked SCTP reader sleeps
+as an exclusive waiter on the socket wait queue and accepts every
+wakeup, so it consumes the single `EPOLLOUT` wake from
+`__sctp_write_space()` and the walk stops. Waiters queued behind it
+never observe that the send buffer has space again. The patch stops that
+reader from taking write-space wakeups, using the same filter UDP has
+used since 2009.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [drm/amdkfd] [Skip] [pairwise CU-mask check for
-GFX 12.1]. The verb is “skip”: drop a validation that does not apply to
-this ASIC.
+**Step 1.1:** Record: [sctp] [don't let] a blocked reader take write-
+space wakeups. The verb is a prohibition of the current behavior: a
+receiver must not consume an unrelated wakeup.
 
-**Step 1.2:** Tags present:
-- Signed-off-by: Mukul Joshi <mukul.joshi@amd.com> (author)
-- Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer)
+**Step 1.2:** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
+by:` in the commit text. `Cc:` Oleg Nesterov, Marcelo Ricardo Leitner,
+Xin Long, Eric Dumazet, Jakub Kicinski. `Acked-by: Paolo Abeni`. Author
+`Signed-off-by: Linus Torvalds`. The Sasha Levin sign-off and the `[
+Upstream commit de59f08259545ba089fe7d33ac95f6b4b479abe0 ]` marker are
+pipeline annotations and are ignored for the verdict. The original
+submission also Cc'd `stable@vger.kernel.org` (see Phase 4).
 
-No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
-Fixes: and Cc: stable is expected for this review and is not a negative
-signal. No syzbot report.
+**Step 1.3:** Record: `sctp_wait_for_packet()` sleeps exclusively on
+`sk_sleep()` with `autoremove_wake_function`, so any wakeup is accepted
+and consumed. `__sctp_write_space()` then does a wake-one `EPOLLOUT`.
+The reader wakes, finds no data, sleeps again, and the walk stops.
+Anyone queued behind that reader who was waiting for `EPOLLOUT` never
+runs. Symptom: a missed write-space wakeup, so the waiter stays asleep
+after send buffer space has been freed. Root cause, as stated by the
+author: the reader does not filter the wake key. State changes go
+through `sock_def_wakeup()`, an unkeyed wake-all, and still reach the
+reader.
 
-**Step 1.3:** Record: GFX 12.1 does not require user CU masks to enable
-CUs in adjacent pairs, unlike GFX 10, 11, and 12. `pqm_update_mqd()`
-still applies that check, so the set-CU-mask ioctl returns an error.
-Root cause is an incorrect version condition, not a hardware failure. No
-stack trace and no version range in the message.
-
-**Step 1.4:** Record: This is an explicit bug fix, not a cleanup in
-disguise. It removes a check that rejects valid userspace input on
-hardware this driver already supports.
+**Step 1.4:** Record: This is an explicit lost-wakeup fix, not a cleanup
+disguised as a fix.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c`. Function
-`pqm_update_mqd()`. About +2/−1. Single-file surgical change.
+**Step 2.1:** Record: `net/sctp/socket.c`, +10/−1. New static
+`sctp_receiver_wake_function()`. `sctp_wait_for_packet()` switches from
+`DEFINE_WAIT(wait)` to `DEFINE_WAIT_FUNC(wait,
+sctp_receiver_wake_function)`. Single-file, surgical.
 
-**Step 2.2:** Record: Before, any GC version `>= 10.0.0` with a user CU
-mask walks the mask two bits at a time and returns `-EINVAL` unless each
-pair is `0x0` or `0x3`. After, that walk runs only for `10.0.0 <=
-version < 12.1.0`. GFX 10, 11, and 12.0 are unchanged. GFX 12.1 and
-anything newer skip the walk and continue into `update_queue()`. This is
-the normal ioctl path, not an error-path cleanup.
+**Step 2.2:** Record: Before, the exclusive waiter uses
+`autoremove_wake_function`, which wakes the task for every key and
+returns success. After, the waiter returns 0 when `key` is non-NULL and
+`key_to_poll(key)` has neither `EPOLLIN` nor `EPOLLERR`, and otherwise
+calls `autoremove_wake_function`. The affected path is the blocking
+receive sleep in `sctp_wait_for_packet()`, reached from
+`sctp_skb_recv_datagram()`.
 
-**Step 2.3:** Record: Logic/correctness fix, hardware-specific. The user
-bitmask on GFX 12.1 is one bit per logical CU. Adjacent bits are
-different XCCs, not a WGP pair. The 2022 WGP check treats them as pairs
-and rejects a legal mask before `mqd_symmetrically_map_cu_mask_v12_1()`
-can program it. That mapper still expands each accepted user bit to a
-hardware pair (`en_mask = 0x3`); this patch only stops rejecting the
-user format that mapper expects.
+**Step 2.3:** Record: Lost wakeup / synchronization. In this tree
+`__wake_up_common()` does `if (!ret) continue;` before the exclusive
+accounting. A 0 return neither wakes the reader nor decrements
+`nr_exclusive`, so the walk continues. `wake_up_interruptible_poll(...,
+EPOLLOUT | EPOLLWRNORM | EPOLLWRBAND)` passes `nr_exclusive == 1`. A
+successful exclusive wake (`autoremove_wake_function()` →
+`default_wake_function()` → `try_to_wake_up()`, which returns true) hits
+`else if ((flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive) break;` and
+stops the walk. `prepare_to_wait_exclusive()` sets `WQ_FLAG_EXCLUSIVE`
+and queues at the tail.
 
-**Step 2.4:** Record: Obviously correct for this tree. GFX 10/11/12.0
-behavior is unchanged. The comment above the check still says every WGP
-ASIC must be pairwise; that comment is now slightly broad, and it does
-not change behavior. Regression risk is limited to GC versions `>=
-12.1.0`. In this tree the only such KFD device is GC 12.1.0
-(`kfd_device.c` default probe returns NULL for any other GC version).
+**Step 2.4:** Record: The predicate is the same one
+`receiver_wake_function()` in `net/core/datagram.c` has used since
+`bf368e4e70cd4` (2009), including the `key_to_poll()` form from
+`a9a08845e9acbd`. It adds no lock and no allocation. Read wakeups from
+`sctp_data_ready()` carry `EPOLLIN`. `sock_def_error_report()` carries
+`EPOLLERR`. `sock_def_wakeup()` is `wake_up_interruptible_all()` with a
+NULL key, which this filter accepts, and SCTP calls
+`sk->sk_state_change()` on association state changes
+(`net/sctp/sm_sideeffect.c`). SCTP does not replace `sk_state_change`.
+Regression risk is low.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `git blame` attributes the pairwise test to
-`cff35798fad565` (“drm/amdkfd: fix cu mask for asics with wgps”,
-Jonathan Kim, 2022-06-30). That commit is an ancestor of HEAD. It
-correctly forced pairwise masks for GFX 10+ because KFD cannot tell CU
-mode from WGP mode. The condition has no upper bound, so it started
-applying to GFX 12.1 when that IP was added.
+**Step 3.1:** Record: `DEFINE_WAIT(wait)` in this function goes back to
+`1da177e4c3f41` (v2.6.12-rc2). The keyed wake-one that makes the filter
+effective was introduced in this tree by `af295892a7abbf` (`sctp: Do not
+wake readers in __sctp_write_space()`, 2025-05-20), which replaced
+`wake_up_interruptible(&wq->wait)` with `wake_up_interruptible_poll(...,
+EPOLLOUT | EPOLLWRNORM | EPOLLWRBAND)`. That commit is an ancestor of
+HEAD. It stopped epoll from treating a write-space wake as “any event”,
+and it left the in-kernel exclusive reader accepting every key.
 
-**Step 3.2:** Record: No Fixes: tag. The behavior this patch corrects is
-the interaction of `cff35798fad565` with GFX 12.1 CU masking added later
-by `a0806e7fe7aa6` (2026-01-05, “drm/amdkfd: Implement CU Masking for
-GFX 12.1”), also an ancestor of HEAD. That commit installed a GFX 12.1
-mapper that consumes user bits one at a time, and left the ioctl gate
-unchanged.
+**Step 3.2:** Record: No `Fixes:` tag. The upstream hash
+`de59f08259545ba089fe7d33ac95f6b4b479abe0` is not an ancestor of HEAD.
+The behavior being fixed is the pre-change `sctp_wait_for_packet()` in
+the parent of `b74f7e83d7bc4`, which is in this tree.
 
-**Step 3.3:** Record: Recent history of this file is unrelated
-queue/CRIU work. `git log --grep=pairwise --
-drivers/gpu/drm/amd/amdkfd/` shows only `cff35798fad565`. No earlier fix
-for the GFX 12.1 case. The submitted mail was marked 01/13 inside a
-larger amd-gfx bundle, but this diff does not depend on the other
-subjects in that bundle (UALink, NPA, and similar 7.4 features).
+**Step 3.3:** Record: Recent SCTP socket history is unrelated
+association/migration and getsockopt fixes. This change is the latest
+commit touching `net/sctp/socket.c`. No follow-up to this function. On
+the list it was sent as `[PATCH 1/7]` in Linus’s wait-queue series.
+Patches 2 and 3 are in this tree (`367ca6b6606c5`, `4de5e46088993`). The
+io_uring exclusivity patch and the “always queue at the tail” / helper-
+removal patches are not: `io_uring/poll.c` still calls
+`add_wait_queue_exclusive()`, and `__add_wait_queue_entry_tail()` is
+still present. This patch does not call any of that new infrastructure.
 
-**Step 3.4:** Record: Mukul Joshi is the author of the GFX 12.1 KFD
-enablement in this tree, including `1fca2832e02e7` (KFD support),
-`01bbc4a4b9478` (MQD manager), and `a0806e7fe7aa6` (CU masking). Alex
-Deucher signed the patch off.
+**Step 3.4:** Record: Author is Linus Torvalds. The same series also
+changes `kernel/sched/wait.c` and `fs/eventpoll.c`. Oleg Nesterov
+reviewed the wait-queue patches in the thread. Paolo Abeni, a networking
+maintainer, is recorded as `Acked-by` on the committed patch.
 
-**Step 3.5:** Record: No prerequisite commit beyond code already in this
-tree (`KFD_GC_VERSION`, `IP_VERSION`, `pqm_update_mqd`, and the v12.1
-mapper). Standalone.
+**Step 3.5:** Record: No prerequisite commit. `DEFINE_WAIT_FUNC`,
+`key_to_poll`, `autoremove_wake_function`, `EPOLLIN`, and `EPOLLERR` are
+all in this tree (`include/linux/wait.h`, and the datagram copy). The
+patch applies on its own. Blocking `sendmsg` waits on `asoc->wait` via
+`sctp_wait_for_sndbuf()`, which `__sctp_write_space()` wakes separately
+with `wake_up_interruptible(&asoc->wait)` before the socket poll wakeup.
 
-## Phase 4: Mailing list and external research
+## Phase 4: Mailing list
 
-**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` cannot be run. lore.kernel.org returned an Anubis challenge
-(403). The submission text was recovered from the amd-gfx archive
-mirror: Alex Deucher sent Mukul Joshi’s patch on 2026-08-21, already
-carrying Harish Kasiviswanathan’s Reviewed-by. The body and diff match
-the candidate. It was later listed in the September 2026 `drm-next-7.4`
-pull. No NAK or revision request appeared in the retrieved submission.
-No Cc: stable in that text.
+**Step 4.1:** Record: `b4 dig -c b74f7e83d7bc4` matched https://patch.ms
+gid.link/CAHk-=wiBBNtcLyu2fq47oXi-
+v2hX02m2=xFiG7tNa_hssaMNTw@mail.gmail.com and saved the thread to an
+mbox. Subject on the list: `[PATCH 1/7] sctp: don't let a blocked reader
+take write-space wakeups`. Linus sent it on 24 Nov 2026 as part of seven
+patches, Cc `stable@vger.kernel.org`, and wrote that he was running a
+kernel with the series applied and that it built cleanly with
+`allmodconfig` and his local config. `b4 dig -a` also associated the
+message with an unrelated Mani Tofigh `sched/wait` v1/v2 thread because
+this series was posted as a reply there. No newer revision of the SCTP
+patch itself. No NAK and no review comment aimed at patch 1/7.
 
-**Step 4.2:** Record: Recipients from `b4 dig -w` are unverified (no
-local SHA, lore blocked). The patch reached mainline through Alex
-Deucher, the amdgpu maintainer, with an AMD reviewer already on it.
+**Step 4.2:** Record: To: Oleg Nesterov. Cc includes Mani Tofigh
+(reporter of the surrounding lost-wakeup issue), Jens Axboe, Peter
+Zijlstra, Ingo Molnar, Christian Brauner, `linux-fsdevel`, `linux-
+kernel`, and `stable@vger.kernel.org`. The patch body also Cc’s Marcelo
+Ricardo Leitner, Xin Long, Eric Dumazet, Jakub Kicinski, and Paolo
+Abeni. Oleg’s replies in the mbox review patches 2, 3, and 5 (`Reviewed-
+by: Oleg Nesterov` on the wait-queue changes). The separate Acked-by
+email from Paolo is not in the saved mbox; the ack is in the committed
+message.
 
-**Step 4.3:** Record: No bugzilla, syzbot, or Link: tag. The only
-failure description is the author’s: the ioctl returns an error.
-Severity from a public tracker is unverified.
+**Step 4.3:** Record: No syzbot or bugzilla link on this patch. The
+surrounding report is Mani Tofigh’s lost-wakeup report, cited on patches
+2 and 3 (`Reported-by: Mani Tofigh <mt4022@columbia.edu>`). The failure
+mode Linus describes for SCTP is the same class: a waiter that returns
+success stops a wake-one walk, and a later waiter never runs.
 
-**Step 4.4:** Record: The 01/13 label is a bundle of separate amd-gfx
-patches. This hunk does not need them. The 7.4 pull also contains large
-new features from the same author; those are not part of this commit.
+**Step 4.4:** Record: Series shortlog from Linus’s cover note: (1) this
+SCTP fix, (2) `WQ_FLAG_POLL_EXCLUSIVE`, (3) eventpoll, (4)
+io_uring/poll, (5) always queue new waiters at the tail, (6) remove
+`__add_wait_queue_entry_tail()`, (7) remove exclusive add helpers. Patch
+1 only changes SCTP’s wake callback. It is the fix for this protocol;
+the later patches change core wait-queue policy and are not required for
+the filter to work.
 
-**Step 4.5:** Record: Stable-list search could not be completed (lore
-blocked). No stable discussion was visible in the retrieved amd-gfx
-text. Unverified whether anyone later asked for or rejected a stable
-backport.
+**Step 4.5:** Record: The submission was posted on
+`stable@vger.kernel.org` with `Cc: stable@vger.kernel.org`. No objection
+to backporting it appears in the saved thread.
 
 ## Phase 5: Code semantic analysis
 
-**Step 5.1:** Record: Only `pqm_update_mqd()` is modified.
+**Step 5.1:** Record: `sctp_receiver_wake_function()` added.
+`sctp_wait_for_packet()` modified.
 
-**Step 5.2:** Callers, from `git grep`:
-- `kfd_ioctl_set_cu_mask()` in `kfd_chardev.c`, the
-  `AMDKFD_IOC_SET_CU_MASK` handler (`kfd_ioctl.h`). This is the path
-  that passes `minfo.cu_mask.ptr`.
-- `set_perfcount()` in `kfd_device_queue_manager.c`. It passes a zeroed
-  `minfo` with only a perfcount flag, so `cu_mask.ptr` is NULL and the
-  pairwise check is not taken.
+**Step 5.2:** Record: `sctp_wait_for_packet()` has one caller,
+`sctp_skb_recv_datagram()` (`net/sctp/socket.c`). That is called from
+`sctp_recvmsg()`, which is `.recvmsg` for both SCTP proto ops (IPv4 and
+IPv6), so a blocking `recvmsg()` reaches it.
+`sctp_ulpevent_read_nxtinfo()` calls `sctp_skb_recv_datagram()` with
+`MSG_PEEK | MSG_DONTWAIT`, which does not sleep. The waker is
+`__sctp_write_space()`, called from `sctp_wake_up_waiters()` /
+`sctp_write_space()`, and `sctp_wfree()` calls `sctp_wake_up_waiters()`
+from the transmit-buffer destructor.
 
-**Step 5.3:** Record: On success, `pqm_update_mqd()` calls
-`dqm->ops.update_queue()`, which reaches the v12.1 MQD update and
-`mqd_symmetrically_map_cu_mask_v12_1()`. That function tests one user
-bit (`1U << (i % 32)`) and, if set, writes a hardware pair into the SE
-mask.
+**Step 5.3:** Record: The new function calls `key_to_poll()` and
+`autoremove_wake_function()`. `sctp_wait_for_packet()` uses
+`prepare_to_wait_exclusive()`, `sock_error()`, the receive queue,
+`schedule_timeout()`, and `finish_wait()`.
 
-**Step 5.4:** Record: Userspace `ioctl(AMDKFD_IOC_SET_CU_MASK)` →
-`kfd_ioctl` → `kfd_ioctl_set_cu_mask` → `pqm_update_mqd`. `kfd_open()`
-allows any 64-bit process that can open `/dev/kfd`; it does not require
-`CAP_SYS_ADMIN`. A mask with only bit 0 set yields `cu_pair == 0x1`,
-which is neither 0 nor `0x3`, so the ioctl returns `-EINVAL` and never
-programs the queue. A full mask of all ones still passes, so queues that
-do not use partial CU masks keep working.
+**Step 5.4:** Record: Userspace `recvmsg()` → `sctp_recvmsg()` →
+`sctp_skb_recv_datagram()` → `sctp_wait_for_packet()`. The stolen event
+is produced when transmitted data is freed and `__sctp_write_space()`
+finds the socket writable. Both sides are ordinary SCTP socket use. In
+this tree, non-exclusive poll/epoll entries are inserted at the head and
+exclusive sleepers at the tail, so a normal poll/epoll entry is visited
+before the reader. An `io_uring` `EPOLLEXCLUSIVE` waiter still uses
+`add_wait_queue_exclusive()` and sits at the tail; if the reader is
+already queued, that waiter is behind the consumer of the single
+exclusive slot.
 
-**Step 5.5:** Record: The pairwise test exists only in
-`pqm_update_mqd()`. The generic mapper in `kfd_mqd_manager.c` still uses
-`en_mask = 0x3` for GC `>= 10.0.0`. GFX 12.1 does not use that mapper;
-it has its own. No sibling copy of the ioctl check needs the same edit.
+**Step 5.5:** Record: `net/core/datagram.c` `receiver_wake_function()`
+is the same filter. `sctp_wait_for_accept()` is still
+`prepare_to_wait_exclusive(sk_sleep(sk))` with the default wake
+function. It waits for an association on a listening socket, which is
+not the write-space path this patch describes. `sctp_wait_for_sndbuf()`
+waits on `asoc->wait`, a different queue.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy condition is
-present at `kfd_process_queue_manager.c` lines 666–678:
-`KFD_GC_VERSION(...) >= IP_VERSION(10, 0, 0)` with no upper bound. KFD
-initializes GC 12.1.0 (`kfd_device.c`, `gfx_target_version = 120500`,
-`gfx_v12_1_kfd2kgd`). The v12.1 CU-mask implementation from
-`a0806e7fe7aa6` is in this tree. The string “Skip pairwise CU mask
-check” is not in the tree; the fix is not applied.
+**Step 6.1:** Record: The buggy code is in this tree. The parent of
+`b74f7e83d7bc4` has `DEFINE_WAIT(wait)` plus
+`prepare_to_wait_exclusive(sk_sleep(sk), ...)`. `__sctp_write_space()`
+already uses the keyed wake-one from `af295892a7abbf`, which is an
+ancestor of HEAD. The socket code has been here since v2.6.12-rc2; the
+keyed form has been here since May 2025, which is inside the history of
+7.3.6.
 
-**Step 6.2:** Record: The three-line context matches this file. The lore
-hunk was against line 663; here the same statement is at line 668.
-Expected to apply cleanly with a small line offset. No conflicting local
-change to this condition.
+**Step 6.2:** Record: The patch is 11 lines against symbols and control
+flow that match this file (`key_to_poll`, `DEFINE_WAIT_FUNC`,
+`autoremove_wake_function`, `sctp_wait_for_packet`). Expected apply:
+clean.
 
-**Step 6.3:** Record: `git log --grep=pairwise` and `--grep="CU mask"`
-on `drivers/gpu/drm/amd/amdkfd/` show no other fix for this ioctl
-failure. GFX 9.4.3 CU-mask commits are a different bug.
+**Step 6.3:** Record: No other commit on `net/sctp/socket.c` adds
+`sctp_receiver_wake_function`. `af295892a7abbf` is the related earlier
+change; it keys the wakeup and does not filter the in-kernel reader.
+`git log --grep` of this subject finds only `b74f7e83d7bc4`.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: DRM amdgpu/amdkfd, the compute userspace interface
-for AMD GPUs. Criticality: IMPORTANT for users of that GPU, peripheral
-relative to the whole kernel. Only GFX 12.1 is affected.
+**Step 7.1:** Record: Networking, SCTP (`net/sctp/socket.c`).
+Criticality: IMPORTANT. SCTP is not on every machine; it is the
+transport for the applications that use it (telecom signaling, WebRTC
+data channels, and similar), and a stuck writer is a functional failure
+for those sockets.
 
-**Step 7.2:** Record: The file and the GFX 12.1 KFD paths are actively
-developed (CU masking landed 2026-01-05; later 7.3 commits touch the
-same MQD manager). The bug is in code this stable series already ships,
-not in a subsystem added after the branch.
+**Step 7.2:** Record: The file is actively fixed (association migration,
+connect races, getsockopt bounds, this wakeup bug). The sleep/wake
+pattern itself is old.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Driver-specific and ASIC-specific. Users of a GFX
-12.1 GPU who issue `AMDKFD_IOC_SET_CU_MASK` with a non-pairwise mask.
-Other ASICs and workloads that never set a partial CU mask are
-unaffected.
+**Step 8.1:** Record: SCTP socket users who block in `recvmsg()` while
+the association is also sending. Config-specific (`CONFIG_IP_SCTP` / the
+SCTP module) and protocol-specific.
 
-**Step 8.2:** Record: Trigger is a normal ROCm/KFD ioctl, not a race and
-not an error path. Any process that can open `/dev/kfd` can issue it. On
-this ASIC, adjacent user bits are different XCCs, so the masks the v12.1
-mapper was written for fail the old check. How often ROCm sends a
-partial mask is not quantified beyond the author’s statement that the
-ioctl is returning an error.
+**Step 8.2:** Record: Trigger is a blocked reader on `sk_sleep()`
+together with `__sctp_write_space()` after send buffer space is freed
+(`sctp_wfree()` on transmit completion). That is a normal full-duplex
+SCTP association, not an error path. An unprivileged process that can
+use an SCTP socket can block in `recvmsg()` and also wait for
+writability. With this tree’s queue order, a non-exclusive poll/epoll
+entry is in front of the reader and is still visited. A real exclusive
+waiter queued later is not. `io_uring` `EPOLLEXCLUSIVE` is that later
+waiter here, because patch 4 of the series is not in this tree.
 
-**Step 8.3:** Record: Failure mode is `-EINVAL` from an existing ioctl,
-so CU masking does not work. Not an oops, hang, memory corruption, or
-privilege boundary change. Severity: MEDIUM as a functional break of a
-supported userspace API on hardware this tree already enables. The
-hardware WGP pairing itself stays inside
-`mqd_symmetrically_map_cu_mask_v12_1()`.
+**Step 8.3:** Record: The reader returns success from
+`autoremove_wake_function()`, `__wake_up_common()` stops the wake-one
+walk, and a later `EPOLLOUT` waiter stays asleep even though
+`sctp_writeable()` is true. That is a lost wakeup and can hang the
+waiter until some other event (data, error, or an unkeyed state change)
+happens. Severity: HIGH. The same path also schedules the blocked reader
+on every write-space wake, which is the extra wakeup `bf368e4e70cd4`
+removed for UDP.
 
-**Step 8.4:** Record: Benefit is high for GFX 12.1 compute users: the
-CU-mask feature added in this series actually accepts the masks its own
-mapper implements. Risk is very low: one extra comparison, no new API,
-no change for GC `< 12.1.0`, and no other KFD GC version in this tree
-sits above that line. Benefit outweighs risk.
+**Step 8.4:** Record: Benefit is high for any SCTP user whose exclusive
+write waiter sits behind a blocked reader, and the reader no longer
+wakes on unrelated write-space events. Risk is low: one predicate,
+copied from datagram receive, no API or lock change. Benefit outweighs
+risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:**
+**Step 9.1:** For: lost wake-one is a hang; the mechanism matches
+`__wake_up_common()` in this tree; the waker is the existing keyed
+`EPOLLOUT` path from `af295892a7abbf`; the fix is the datagram receiver
+filter; Linus wrote it, ran it, and Cc’d stable; Paolo Abeni is Acked-
+by; Oleg Nesterov was the direct recipient and reviewed the rest of the
+wakeup series; 11 lines, one file; symbols it uses exist here; read,
+error, and unkeyed state-change wakes still match the filter.
 
-For backporting:
-- Real, userspace-visible bug: `AMDKFD_IOC_SET_CU_MASK` returns
-  `-EINVAL` for masks GFX 12.1 is designed to accept.
-- The matching implementation (`mqd_symmetrically_map_cu_mask_v12_1`) is
-  already in 7.3.6 and consumes one user bit at a time.
-- Two-line condition, behavior of GFX 10/11/12.0 preserved.
-- Reviewed by an AMD KFD developer and applied by the amdgpu maintainer
-  in the 7.4 cycle.
-- Applies to this file with only a line-number offset.
+Against: it was mailed as 1/7, and patches 4–7 are not in this tree.
+Those later patches change wait-queue ordering and io_uring exclusivity;
+this patch does not depend on them. Ordinary non-exclusive poll is
+queued at the head in this tree, so it is visited before the reader. The
+hang is for exclusive waiters behind the reader, which still includes
+`io_uring` `EPOLLEXCLUSIVE`.
 
-Against:
-- Not a crash, leak, UAF, deadlock, or data corruption.
-- Only GFX 12.1 users who set a non-pairwise CU mask hit it.
-- The upper bound also skips any future GC `>= 12.1.0`. This tree has no
-  such KFD device.
-- The comment above the check is not updated.
-- No public bug tracker or stable nomination was verified.
-
-Unresolved: full lore reply thread and any later stable-list discussion
-(lore blocked; commit SHA not in this tree). Neither is needed to see
-that the check and the v12.1 mapper disagree.
+Unresolved: the Acked-by email from Paolo was not in the saved mbox (the
+tag is on the committed patch). No separate user report naming only this
+SCTP function was found; the user-visible class is the lost wakeup Linus
+describes.
 
 **Step 9.2:**
-1. Obviously correct and tested? PASS. The condition matches the v12.1
-   mapper already in this tree. Maintainer sign-off. No separate Tested-
-   by tag.
-2. Fixes a real bug that affects users? PASS. The ioctl fails on
-   supported hardware.
-3. Important issue? PASS at MEDIUM. It breaks a shipped userspace API on
-   an ASIC this stable tree supports. It is not a panic, but leaving the
-   GFX 12.1 CU-mask path gated by the wrong rule makes that feature fail
-   for its normal masks.
-4. Small and contained? PASS. One comparison in one function.
-5. No new features or APIs? PASS. Same ioctl, same structure. It stops
-   rejecting input the in-tree mapper already handles.
-6. Can apply to the local tree? PASS. The exact predicate is in
-   `pqm_update_mqd()`; prerequisites `cff35798fad565` and
-   `a0806e7fe7aa6` are ancestors of HEAD.
+1. Obviously correct and tested? PASS. Same filter as
+   `receiver_wake_function()`; Linus ran the series and built
+   `allmodconfig`.
+2. Fixes a real bug that affects users? PASS. Exclusive `recvmsg()`
+   consumes the write-space wake-one.
+3. Important issue? PASS. Missed `EPOLLOUT` leaves the later waiter
+   asleep (hang).
+4. Small and contained? PASS. +10/−1, one function, one file.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. Buggy `sctp_wait_for_packet()` and
+   keyed `__sctp_write_space()` are both in this 7.3.6 tree.
 
-**Step 9.3:** Record: Not a device-ID, DT, build, or documentation
-patch. It is a hardware-specific correctness fix of the same kind as a
-quirk: the generic GFX 10+ rule is wrong for GFX 12.1, which this tree
-already supports.
+**Step 9.3:** Record: No device-ID, quirk, devicetree, build, or
+documentation exception. It qualifies as a normal bugfix.
 
-**Step 9.4:** Backport it to this 7.3.6 tree. The CU-mask ioctl is wrong
-for the only GFX 12.1 device KFD supports here, the fix is tiny, and it
-does not change older ASICs.
+**Step 9.4:** Backport it to this tree. The reader filter is self-
+contained, the bug it closes is present, and a consumed wake-one is a
+stuck waiter.
 
-## Verification
-
-- [Phase 1] Parsed the supplied message: author Mukul Joshi, Reviewed-by
-  Harish Kasiviswanathan, SOB Alex Deucher. No Fixes:, Reported-by:,
-  Link:, or Cc: stable.
-- [Phase 2] Diff is the `pqm_update_mqd()` predicate: add
-  `KFD_GC_VERSION(...) < IP_VERSION(12, 1, 0)`.
-- [Phase 2] Read `mqd_symmetrically_map_cu_mask_v12_1()`: user bit test
-  is `1U << (i % 32)`; hardware write is still `en_mask = 0x3`.
-- [Phase 2] Read generic `mqd_symmetrically_map_cu_mask()`:
-  `wgp_mode_req` and `en_mask = 0x3` for GC `>= 10.0.0`.
-- [Phase 3] `git blame -L 650,690`: pairwise loop from `cff35798fad565`
-  (2022-06-30). `git merge-base --is-ancestor` confirms it is in HEAD.
-- [Phase 3] `git show a0806e7fe7aa6`: GFX 12.1 CU masking, 2026-01-05,
-  ancestor of HEAD. `git log --grep=pairwise` on amdkfd shows no other
-  fix.
-- [Phase 3] `git log --author='Mukul Joshi' --
-  drivers/gpu/drm/amd/amdkfd/` lists the GFX 12.1 enablement commits,
-  including CU masking.
-- [Phase 4] `b4` is installed. `b4 dig -c` was not run: the commit is
-  not in this tree and no SHA was provided.
-- [Phase 4] Web search found the 2026-08-21 amd-gfx submission and the
-  September 2026 `drm-next-7.4` pull listing this subject. Diff text
-  matches. No NAK in that excerpt.
-- [Phase 4] lore.kernel.org and lore stable search failed the Anubis
-  challenge. Stable-list history is UNVERIFIED.
-- [Phase 5] `git grep pqm_update_mqd`: callers are
-  `kfd_ioctl_set_cu_mask` and `set_perfcount`. Perfcount passes a zeroed
-  `minfo` with no CU mask.
-- [Phase 5] `AMDKFD_IOC_SET_CU_MASK` is in
-  `include/uapi/linux/kfd_ioctl.h` and the ioctl table. `kfd_open()`
-  rejects only 32-bit processes, not unprivileged 64-bit openers.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `7.3.6`. Lines
-  666–678 still have the unbounded `>= IP_VERSION(10, 0, 0)` check.
-- [Phase 6] `kfd_device.c` KFD GC versions top out at `IP_VERSION(12, 1,
-  0)`. Unknown GC versions are not registered.
-- [Phase 6] No commit in this file’s history replaces this check.
-- [Phase 8] Failure mode verified in code: `cu_pair && cu_pair != 0x3`
-  returns `-EINVAL`. Not a crash path.
-- UNVERIFIED: full review replies on lore, any later stable nomination,
-  and how often production ROCm sends a partial mask. The code
-  disagreement does not depend on those.
+Verification:
+- [Phase 1] `git show -s --format=fuller b74f7e83d7bc4`: author Linus
+  Torvalds, Acked-by Paolo Abeni, Cc list as above; no Fixes/Reported-
+  by. Upstream marker and Sasha Levin sign-off ignored.
+- [Phase 2] Diff is +10/−1 in `net/sctp/socket.c`: new
+  `sctp_receiver_wake_function()`, `DEFINE_WAIT` → `DEFINE_WAIT_FUNC`.
+- [Phase 2] `kernel/sched/wait.c` `__wake_up_common()`: `if (!ret)
+  continue;`; exclusive success decrements `nr_exclusive` and breaks.
+  `default_wake_function()` returns `try_to_wake_up()`.
+- [Phase 2] `include/linux/wait.h`: `wake_up_interruptible_poll()` is
+  `__wake_up(..., 1, poll_to_key(m))`. `DEFINE_WAIT` uses
+  `autoremove_wake_function`.
+- [Phase 2] `sctp_data_ready()` wakes with `EPOLLIN | EPOLLRDNORM |
+  EPOLLRDBAND`. `sock_def_wakeup()` is `wake_up_interruptible_all()`.
+  `sock_def_error_report()` uses `EPOLLERR`. No `sk_state_change`
+  assignment under `net/sctp`.
+- [Phase 3] `git log -S 'DEFINE_WAIT(wait)' -- net/sctp/socket.c`:
+  removed by this commit, introduced in `1da177e4c3f41`.
+- [Phase 3] `git show af295892a7abbf`: switched `__sctp_write_space()`
+  to keyed `EPOLLOUT` wake-one. `git merge-base --is-ancestor
+  af295892a7abbf HEAD` exit 0. Upstream `de59f0825954` ancestor check
+  exit 1.
+- [Phase 3] `git merge-base --is-ancestor` of the wait-queue commits:
+  `367ca6b6606c5` and `4de5e46088993` are in the log. `io_uring/poll.c`
+  still has `add_wait_queue_exclusive()`.
+  `__add_wait_queue_entry_tail()` still exists.
+- [Phase 4] `b4 dig -c b74f7e83d7bc4` → patch.msgid.link
+  `CAHk-=wiBBNtcLyu2fq47oXi-v2hX02m2=xFiG7tNa_hssaMNTw@mail.gmail.com`.
+  Mbox shows `[PATCH 1/7]`, Cc `stable@vger.kernel.org`, Linus’s
+  “running a kernel with these” note. No NAK on patch 1. `b4 dig -a`
+  lists it inside that 7-patch series.
+- [Phase 4] WebFetch of patch.msgid.link returned 403; the mbox from `b4
+  dig -m` was used instead.
+- [Phase 5] `sctp_recvmsg()` calls `sctp_skb_recv_datagram()`; proto ops
+  `.recvmsg = sctp_recvmsg` at both SCTP ops tables. `sctp_wfree()`
+  calls `sctp_wake_up_waiters()`.
+- [Phase 5] `sctp_wait_for_sndbuf()` and `sctp_wait_for_connect()` wait
+  on `asoc->wait`. `sctp_wait_for_accept()` is a separate exclusive
+  waiter on `sk_sleep()`.
+- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `7.3.6`. Parent of the patch still has `DEFINE_WAIT` +
+  `prepare_to_wait_exclusive`.
+- [Phase 6] `net/core/datagram.c` `receiver_wake_function()` matches the
+  new predicate. Blame: filter body from `bf368e4e70cd4`,
+  `key_to_poll()` from `a9a08845e9acbd`.
+- [Phase 8] Failure mode verified from `__wake_up_common()` plus
+  exclusive `prepare_to_wait_exclusive()`: a positive wake return stops
+  a wake-one walk. Severity HIGH (stuck `EPOLLOUT` waiter).
+- UNVERIFIED: Paolo Abeni’s ack mail was not in the saved mbox. No count
+  of affected production users beyond the mechanism and Linus’s stable
+  Cc.
 
 **YES**
 
- drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/sctp/socket.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-index 9316a5fceefd7..e4cc31826b008 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-@@ -665,7 +665,8 @@ int pqm_update_mqd(struct process_queue_manager *pqm,
+diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+index 519063833aac8..e97eb78e202f0 100644
+--- a/net/sctp/socket.c
++++ b/net/sctp/socket.c
+@@ -9073,6 +9073,15 @@ static int sctp_msghdr_parse(const struct msghdr *msg, struct sctp_cmsgs *cmsgs)
+ 	return 0;
+ }
  
- 	/* ASICs that have WGPs must enforce pairwise enabled mask checks. */
- 	if (minfo && minfo->cu_mask.ptr &&
--			KFD_GC_VERSION(pqn->q->device) >= IP_VERSION(10, 0, 0)) {
-+			KFD_GC_VERSION(pqn->q->device) >= IP_VERSION(10, 0, 0) &&
-+			KFD_GC_VERSION(pqn->q->device) < IP_VERSION(12, 1, 0)) {
- 		int i;
++/* Don't take wakeups for other events, e.g. EPOLLOUT from write space. */
++static int sctp_receiver_wake_function(wait_queue_entry_t *wait,
++				       unsigned int mode, int sync, void *key)
++{
++	if (key && !(key_to_poll(key) & (EPOLLIN | EPOLLERR)))
++		return 0;
++	return autoremove_wake_function(wait, mode, sync, key);
++}
++
+ /*
+  * Wait for a packet..
+  * Note: This function is the same function as in core/datagram.c
+@@ -9081,7 +9090,7 @@ static int sctp_msghdr_parse(const struct msghdr *msg, struct sctp_cmsgs *cmsgs)
+ static int sctp_wait_for_packet(struct sock *sk, int *err, long *timeo_p)
+ {
+ 	int error;
+-	DEFINE_WAIT(wait);
++	DEFINE_WAIT_FUNC(wait, sctp_receiver_wake_function);
  
- 		for (i = 0; i < minfo->cu_mask.count; i += 2) {
+ 	prepare_to_wait_exclusive(sk_sleep(sk), &wait, TASK_INTERRUPTIBLE);
+ 
 -- 
 2.53.0
 
