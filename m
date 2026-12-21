@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873218;
-	b=zF5oi7/WBIy85C1TtHTmb3HkkPegnkRBTRWNW8KwtJFrUa8ntcaftVZ73JeMFB/VzfvQ
-	 HqKDwxQdvFEGONEhLf3h2r12t9Zv7QB0RWs5oPArUObvlW+FB74cVjPA8gmm2xlCCQuDv
-	 iur458Yn36wVQYgUr/P8RLh9J3wUpqu2WU2N4Zygq2IGM1gFa0AaafaDyMH5RvkPDE3zo
-	 +myxcBGp7MBZozheHTr57jsWbwIo8nktncNK110AMLd6w7y/ZWKHc0tPXwoGstWPU4t/E
-	 SbsvHhw+nnYlXcqUJzyF7uGJPaHyv5hBvY0oMlNjWSU7n8IVljEWp5tE8qYE3E/9cQQ==
+	t=1797873221;
+	b=hhkqKkxDOnXT9BEqVcGBYP5MnFfLj96q7MTjSj7MnWIR83abnNioBLg8AsGOp/wjuY44
+	 3H6qxKW3VfNt38qsuxFuclG1yXtzxOyiMciA+1SLqKGcBIi5BDqykRLatbUfS4NKshpEd
+	 NAJhP7045AcNT40hTX5tse6Ruf4kg7cca+2G3GzJHTnsX40/B4xl7ecWI13fXgbYGeDJx
+	 RCSkC3NdhQ0Xda+G+McdmP6oxhzyD3rZRcHCMEIgRFhy1B4LeyLG69+yvRFU2jKtCvrEb
+	 FtC6vg2g2o5gU8LI0YUrVA7d1QRwA9Wo2YfFRcEAFicdCaOOetOrXDbSa9UiT9O7H6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873221;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ML/ubQGQC6nzMx/hBxexowcISXizuHGwgjD76t5wJsM=;
-	b=4S8fRFPNFXAC1IxtpnOqWz+LlDpt74T1ezEZkI0/DY8Y0McWGvsEeE4tq0b1VR8UeRr5
-	 bye6jhhoScJqQKxJdTrBQwAvrYCy10tj24kquI4Nku9nsVtsf0LcFSwIgf2RnJONgfYS0
-	 TgnIWGOXS1rr8fK7hTvfpzY88xBEujAUWnoLUr7bvji0+IHSEebUbEJcmRAVr1IBNBvhD
-	 RlnPvNrzC4LQCVEdgAX4r3UKtrVEZa7RjoqMjfrpgVEnpOtcPsXtliG3yHrsltHu3mC8l
-	 mjl+XnUPeSN6Z4l0IPqIGcki8XA2Gb9++2x4w1QIyV/9Qh4FqPzVtCmF+6PlszoU0pw==
+	bh=cR9NjTYAuWmJ2kqbtG1mI6B8MBUx83dB4BKICR6p/1E=;
+	b=CD76yKBvUe9KSO7GxpPM3FdL0Nav8mLlpR7097vRyQZzsPTUaQlKnRz50WKLAuDqzS3M
+	 ofxnRyMkr2AmnFzO9GtGfrwBQ7PK1XjYljVPQsgiQ9mvBR5Uar06EvndFdXChCM0wLRtR
+	 eXj0IhMFINFprUmuvTx2wfVp0uJTVoMtQmL/TiJC91dCnTs9dCe1BD88zlukGvx1dnLLo
+	 CYyGHJnLwSc0NGMmqK859eZDbDGqQqMJOzekLiS29aNilyD0lVOt8VItyA+vIJgfwOzaL
+	 Pi43OvoaAEwxCaJJPWJOSnD8UmToItGGxHeoqPDq7prG1BrK9yC+VDaH9ZQsHEp0U/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GctI/CGs";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayU7Cj5Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9639F606A31A;
-	Mon, 21 Dec 2026 17:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2192606A697;
+	Mon, 21 Dec 2026 17:13:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GctI/CGs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92E2C1F000E7;
-	Mon, 21 Dec 2026 17:13:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayU7Cj5Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38F691F000DD;
+	Mon, 21 Dec 2026 17:13:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873218;
-	bh=ML/ubQGQC6nzMx/hBxexowcISXizuHGwgjD76t5wJsM=;
+	s=k20260515; t=1797873220;
+	bh=cR9NjTYAuWmJ2kqbtG1mI6B8MBUx83dB4BKICR6p/1E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GctI/CGsjKgRor4BEw87d2P5TC46xNteDZ7wzG9MFGveTBRiBIRe+5h9tuI/K42U0
-	 nX3lcGKMWZu5SFBE+hA43M3nR6GFe58+me+UpIbMbEMPXSzJNqpphzp0qCwkqx3fbU
-	 WNKCW0RETgCgVSZsmy+mBA7ZeSM/dZHolwy/NcNbaU2yFsZes+/HZ4a2g2Kz53RAA9
-	 hwemfOzhTwlEm2pkSMOYyhZJFcWHgRlQRfFbvLY+DjHwyU5gia2R99WDPMOG/JWBo8
-	 mhUTooUT9KjolarK3LawH+Ai5VZQwwvb02ukNWMDznoCHuSJtEEdilQiReOocxnoIE
-	 nnnA5e7FdpCfw==
+	b=ayU7Cj5YLG5xaZMM9EwoEP/KTFw5NR1lpOV4ElyM4egWDJk8Mpgudez3VMAGDYHUM
+	 7Qs/LrnKgxoBG8D3jM5jHu/rREJxSp6qymtVd7Uu3JX3SvsKcT4zaLFMrp9+rx/dQl
+	 B5wOF1ocBF+H8+Dz2TTFfqpHKZgGNaai2p5+pJj9/uaNEUUCiUYMSrNwROUAVBKHQr
+	 YfSI9DfKK+DOfVtKml3vt8lLNB6a0Ty2OPlocDMtZa1+kSrnYX8zh91QTMrLnl3YHI
+	 pkxxsNKu2K++mvNYas1cWfo6fwCnWJogI18Dxfm98lsMy0rAAvruW0H62YkDcGzDuc
+	 q2iy+KrVSj2hA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michal Luczaj <mhal@rbox.co>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	martin.lau@linux.dev,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] bpf: Fix "unresolved symbol tcp_request_sock" build error
-Date: Mon, 21 Dec 2026 11:48:48 -0500
-Message-ID: <20261221171316.1184659-13-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: rt5645: Free the hardware EQ parameters on component remove
+Date: Mon, 21 Dec 2026 11:48:49 -0500
+Message-ID: <20261221171316.1184659-14-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,275 +73,340 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michal Luczaj <mhal@rbox.co>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 22bc1ef8ac8244eb260529215d82217fd757830d ]
+[ Upstream commit 6e7f4c5b30a3b0d47c44be2303d8370e0adfa361 ]
 
-CONFIG_WERROR=y CONFIG_NET=y CONFIG_INET=n build fails:
+component->dev is the underlying I2C bus device, whose devres lifetime
+follows the physical device's probe/remove rather than the ASoC card's
+bind/unbind. The eq_param array was allocated in rt5645_probe() via
+devm_kcalloc(component->dev, ...) but never released on component remove,
+so it leaked one allocation on every card bind/unbind cycle.
 
-    WARN: resolve_btfids: unresolved symbol tcp_request_sock
-    Failed to generate BTF for vmlinux
-    Try to disable CONFIG_DEBUG_INFO_BTF
-    make[2]: *** [scripts/Makefile.vmlinux:72: vmlinux.unstripped] Error 1
-    make[1]: *** [.../Makefile:1379: vmlinux] Error 2
-    make: *** [Makefile:248: __sub-make] Error 2
+Allocate eq_param with plain kcalloc() in rt5645_probe() and free it
+explicitly in rt5645_remove() to keep its lifetime tied to the component.
 
-Handle it in the style of commit d82a532a6115 ("bpf: Fix "unresolved
-symbol" build error with resolve_btfids"): force BTF generation.
-
-Signed-off-by: Michal Luczaj <mhal@rbox.co>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261107-sockmap-update-limit-iter-v3-8-7c0bad1ad036@rbox.co
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-21-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `22bc1ef8ac824` to the checked-out **Linux v7.3.6** tree. I
-reproduced the failure on that exact source. The unpatched build stopped
-because `resolve_btfids` could not resolve either `tcp_request_sock` or
-`inet_request_sock`. With only the candidate applied and the same
-`.config`, `vmlinux` linked successfully, both BTF IDs resolved, and the
-`.text` section of `net/core/filter.o` was byte-for-byte identical.
-[Unpatched build log](/tmp/tcp-req-btf.7PVCamCE/before.log) · [Patched
-build log](/tmp/tcp-req-btf.7PVCamCE/after.log)
-
-## Verification
+I recommend backporting `6e7f4c5b30a3` to the checked-out **v7.3.6**
+tree. Each successful card bind allocates a 228-byte hardware EQ array.
+Card unbind leaves that allocation attached to the still-bound I²C
+codec, and the next bind overwrites the driver’s pointer. The patch
+releases the array when its last users are gone. It applies without
+edits, compiles, and passed an isolated test of the patched callbacks.
+RT5645 hardware testing remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `bpf` is the subsystem and `Fix` is the action. A
-  path-limited `git log` and `git show` identified `22bc1ef8ac824` as
-  the commit matching the supplied subject and diff.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Michal
-  Luczaj <mhal@rbox.co>`, `Signed-off-by: Alexei Starovoitov
-  <ast@kernel.org>`, and `Link:` to the original submission. There are
-  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  `Cc` trailers. [Original
-  submission](https://patch.msgid.link/20261107-sockmap-update-limit-
-  iter-v3-8-7c0bad1ad036@rbox.co)
-- **1.3 Record:** The author supplied the build diagnostic, the
-  `WERROR=y`, `NET=y`, `INET=n` configuration, and the failing `vmlinux`
-  target. The message names no affected release. It cites `d82a532a6115`
-  as a precedent for forcing type emission.
-- **1.4 Record:** This is an explicit build fix. The reported failure
-  and the changed statements concern the same missing BTF type.
+- **1.1 Record:** `ASoC: codecs: rt5645` · `Free` · Release the hardware
+  EQ parameters when the audio component is removed.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
+  .4041197-21-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+  <broonie@kernel.org>`. There are no reporter, tester, reviewer,
+  acknowledgment, `Fixes`, or stable trailers.
+- **1.3 Record:** The author identifies two different lifetimes. The
+  sound card can unbind and rebind while the physical codec stays
+  attached to its I²C driver. The symptom is accumulated kernel memory.
+  The message gives no affected version, crash trace, or observed audio
+  failure.
+- **1.4 Record:** This is an explicit resource-leak fix. The message
+  identifies the allocation, the missing release, and the event that
+  causes accumulation.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat` reports **4 additions, 0
-  deletions**, all in one hunk in `bpf_skc_to_tcp_request_sock()`. The
-  additions are one comment, two `BTF_TYPE_EMIT()` statements, and a
-  blank line. [Local helper](/home/sasha/linux-
-  cve/net/core/filter.c:12295)
-- **2.2 Record:** Before the change, the helper examined a generic
-  `struct sock` under the IPv4 and IPv6 configuration guards. With both
-  paths compiled out, it returned `NULL`. The patch references both
-  concrete request-socket types before those guards, so their
-  definitions can be emitted even in that configuration.
-- **2.3 Record:** The defect is a build-time metadata mismatch. With
-  networking and BTF enabled, the socket ID list requests both struct
-  IDs independently of `CONFIG_INET`. A build can therefore require
-  types that its compiled networking code no longer causes to be
-  emitted. [Socket ID list](/home/sasha/linux-
-  cve/include/linux/btf_ids.h:242) · [ID list
-  expansion](/home/sasha/linux-cve/net/core/filter.c:12224)
-- **2.4 Record:** `BTF_TYPE_EMIT(type)` expands to `((void)(type *)0)`.
-  The fix changes no helper condition, return value, or prototype. I
-  extracted and compared `filter.o`’s `.text` before and after the
-  patch. `cmp` found identical bytes. [Macro
-  definition](/home/sasha/linux-cve/include/linux/btf.h:14)
+- **2.1 Record:** One file, `sound/soc/codecs/rt5645.c`, changes by
+  **+7/−4** across two functions.
+- **2.2 Record:** In `rt5645_probe()`, `devm_kcalloc(component->dev, …)`
+  becomes `kcalloc(…)`. The dimensions, zero initialization,
+  `GFP_KERNEL`, and `-ENOMEM` handling are preserved. In
+  `rt5645_remove()`, the driver still resets the codec, then frees
+  `eq_param` and clears the pointer.
+- **2.3 Record:** The bug is an ownership mismatch. Devres retains each
+  allocation until I²C driver detach. Component removal previously
+  performed only a register reset, so each subsequent successful probe
+  stored a new pointer while the prior allocation remained on the
+  device’s resource list.
+- **2.4 Record:** The fix is surgical. After allocation succeeds, the
+  codec probe has no later error return. If subsequent ASoC setup fails,
+  the core invokes component removal for the successfully probed
+  component. The main regression risk is freeing the array while an EQ
+  consumer can still use it. The teardown ordering checked in Phase 5
+  supports the earlier free. [Codec probe and remove](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5645.c:3448) · [ASoC probe
+  unwind](/home/sasha/linux-cve/sound/soc/soc-core.c:1493)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame`, `git show`, and release-tag ancestry
-  checks distinguish the age of the helper from the age of the
-  regression. `478cfbdf5f13` introduced the helper and `bc4f0548f683`
-  moved socket ID resolution to build time for v5.9. The relevant
-  regression was the later `a90765c6f603`, first present in
-  **v7.0-rc1**. It moved `reqsk_fastopen_remove()`, including its
-  `tcp_rsk(req)->tfo_listener` access, from an unconditional networking
-  object into `net/ipv4/`, which requires `CONFIG_INET`. `git merge-base
-  --is-ancestor` confirmed that move is in the local tree. [Current type
-  access](/home/sasha/linux-cve/net/ipv4/tcp_fastopen.c:62) · [IPv4
-  build guard](/home/sasha/linux-cve/net/Makefile:17)
-- **3.2 Record:** The candidate has no `Fixes:` trailer. I separately
-  checked the commit identified during review, `a90765c6f603`, against
-  its parent’s Makefile, its diff, local ancestry, and subsequent file
-  history. The typed access is still in the IPv4-only object.
-- **3.3 Record:** The last 20 local changes to `net/core/filter.c`
-  include skb, redirect, and verifier fixes. The directly relevant
-  precedent is `d82a532a6115`, which already emits both time-wait socket
-  types in the neighboring helper.
-- **3.4 Record:** Author-filtered history under `net/core/` shows Michal
-  Luczaj previously contributed request-socket and sockmap changes,
-  including `3c3d2c09ec4e` and `66efd3368ae1`. `MAINTAINERS` lists co-
-  signer Alexei Starovoitov as a BPF maintainer. [BPF
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:4950)
-- **3.5 Record:** The referenced precedent, emission macro, struct
-  definitions, and ID table all exist locally. The standalone
-  application and successful rebuild verified that the other patches in
-  the submission are unnecessary here.
+- **3.1 Record:** Blame attributes the current `devm_kcalloc()` spelling
+  to `a86854d0c599`. The ownership bug goes back to `be77b38a3668`,
+  which introduced speaker HWEQ and allocated the array with
+  `devm_kzalloc(codec->dev, …)` in codec probe. Ancestry places that
+  commit in **v4.4-rc1** and outside v4.3. It is an ancestor of this
+  checkout.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  the original diff establishes the introducing change independently.
+  `79223bf19091` converted the driver to component callbacks and
+  preserved the device-managed allocation.
+- **3.3 Record:** Recent local changes include initial jack detection at
+  probe (`54b279699279`) and button-timer shutdown on I²C removal
+  (`73c282c249ed`). Neither releases the EQ array. The candidate was
+  submitted in a series, but its change to this driver stands alone.
+- **3.4 Record:** Chancel Liu has prior ASoC contributions, including
+  `de27e0cadcce` in `fsl-asoc-card`, and authored related lifetime fixes
+  for RT1011 and RT5677-SPI. `MAINTAINERS` lists Oder Chiou for Realtek
+  codecs and Mark Brown and Liam Girdwood for ASoC. [Realtek
+  entry](/home/sasha/linux-cve/MAINTAINERS:22991) · [ASoC
+  entry](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** The candidate introduces no helper, shared structure,
+  or dependency on another series member. Applying and compiling it
+  alone confirmed that the local tree supplies everything it needs.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig -c 22bc1ef8ac824` matched the exact patch ID.
-  `-a` found v1, v2, and v3. The v3 cover letter identifies this build
-  fix as new in v3, the latest revision found. In the patch-specific
-  replies, Sashiko suggested `a90765c6f603` as the regression origin,
-  and Luczaj agreed. I found no technical objection or stable nomination
-  in those replies. [Cover
-  letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
-  iter-v3-0-7c0bad1ad036@rbox.co/) · [Author’s
-  reply](https://lore.kernel.org/bpf/9c411cda-
-  cac9-4287-868f-79ac7dcf3b27@rbox.co/)
-- **4.2 Record:** `b4 dig -w` confirmed that recipients included BPF
-  maintainers Alexei Starovoitov, Daniel Borkmann, and Andrii Nakryiko,
-  plus the BPF and netdev lists. Starovoitov signed the commit. The
-  recipient list alone establishes no individual review.
-- **4.3 Record:** `b4 dig -m` recovered the discussion despite direct
-  web access failures and intermittent HTTP 503 responses. The author’s
-  submission contains the build report. The archive search found no
-  separate reporter or affected-user count. [Recovered thread](/tmp/tcp-
-  req-btf.7PVCamCE/series.mbox)
-- **4.4 Record:** This was **v3 patch 8/8**. The cover letter and series
-  diffs identify patches 1–7 as iterator restrictions, tests,
-  documentation, and verifier metadata changes. Patch 8 builds
-  independently on `v7.3.6`. [Series cover
-  letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
-  iter-v3-0-7c0bad1ad036@rbox.co/)
-- **4.5 Record:** Stable-archive queries for the diagnostic and the
-  implicated function returned no matches through `liblore` (HTTP 404).
-  I could not verify a separate stable discussion or disposition.
-  Neither enters the verdict.
+- **4.1 Record:** `b4 dig` matched patch 20/21 by patch ID. It found v1
+  on September 21 and v2 on September 23, 2026. Both RT5645 diffs have
+  the same patch ID, and v2 matches the commit. The retrieved threads
+  contained no reply directly referencing either RT5645 submission. Mark
+  Brown acknowledged applying the series upstream. No RT5645-specific
+  objection or stable nomination was visible in those threads. [v1 patch
+  ](https://patch.msgid.link/20260921104640.1941554-21-
+  chancel.liu@oss.nxp.com) · [v2 patch](https://patch.msgid.link/2026092
+  3061305.4041197-21-chancel.liu@oss.nxp.com) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
+- **4.2 Record:** `b4 dig -w` confirmed that Oder Chiou, Mark Brown,
+  Liam Girdwood, `linux-sound`, and `linux-kernel` were original
+  recipients. Brown signed off. No individual RT5645 `Reviewed-by` was
+  found.
+- **4.3 Record:** The commit link leads to the patch submission. The
+  author explicitly says the RT5645 finding came from code analysis and
+  that repeated hardware bind/unbind testing was performed on
+  **WM8962**. The retrieved material gives no RT5645 user count or
+  hardware test result. [Author’s v2 cover
+  letter](https://lists.openwall.net/linux-kernel/2026/09/23/611)
+- **4.4 Record:** The 21-patch series addresses resource lifetimes
+  across several codecs. The neighboring RT1011 and RT5514-SPI changes
+  touch their own drivers. The v2 changelog identifies no
+  RT5645-specific code revision. [Series and
+  changelog](https://lists.openwall.net/linux-kernel/2026/09/23/611)
+- **4.5 Record:** Stable-list searches produced no verifiable
+  discussion. Direct archive requests returned errors, and indexed
+  searches found no matching result. Stable-list history is therefore
+  **unverified** and carries no weight in the decision.
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths and resource lifetime
 
-- **5.1 Record:** Hunk inspection identified one modified function,
-  `bpf_skc_to_tcp_request_sock()`.
-- **5.2 Record:** Source search traced the helper through
-  `bpf_skc_to_tcp_request_sock_proto` to `bpf_sk_base_func_proto()` and
-  `tracing_prog_func_proto()`. The tree also has a TC ingress selftest
-  that calls the helper. [Networking dispatch](/home/sasha/linux-
-  cve/net/core/filter.c:12406) · [Tracing dispatch](/home/sasha/linux-
-  cve/kernel/trace/bpf_trace.c:1742) · [Selftest
-  call](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/progs/test_btf_skc_cls_ingress.c:133)
-- **5.3 Record:** The helper’s original body checks socket fields and
-  returns the pointer or `NULL`. The added macro expressions allocate
-  nothing and call no runtime function. In the tested configuration,
-  disassembly shows the helper returns zero.
-- **5.4 Record:** The failure occurs during `vmlinux` linking. `gen-
-  btf.sh` runs `pahole` and then `resolve_btfids`. `CONFIG_WERROR`
-  supplies `--fatal_warnings`, so an unresolved ID makes the tool fail
-  and the link script exit. No userspace BPF program or network traffic
-  is required. [BTF generation](/home/sasha/linux-cve/scripts/gen-
-  btf.sh:69) · [Fatal-warning flag](/home/sasha/linux-
-  cve/scripts/Makefile.btf:28) · [Link failure path](/home/sasha/linux-
-  cve/scripts/link-vmlinux.sh:224)
-- **5.5 Record:** The neighboring time-wait helper uses the same paired
-  emission pattern. Other helpers in the file explicitly emit
-  `tcp6_sock`, `udp6_sock`, `unix_sock`, and `mptcp_sock`. [Time-wait
-  precedent](/home/sasha/linux-cve/net/core/filter.c:12266)
+- **5.1 Record:** The only modified functions are `rt5645_probe()` and
+  `rt5645_remove()`.
+- **5.2 Record:** `rt5645_i2c_probe()` registers
+  `soc_component_dev_rt5645` against `&i2c->dev`. The ASoC component
+  stores that device pointer. Its `.probe` and `.remove` callbacks run
+  through `snd_soc_component_probe()` and `snd_soc_component_remove()`
+  during card setup and teardown. [Codec
+  registration](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:4273) ·
+  [Component device assignment](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:32) · [Callback dispatch](/home/sasha/linux-
+  cve/sound/soc/soc-component.c:328)
+- **5.3 Record:** The array consumers are the `Speaker HWEQ` mixer
+  get/put callbacks and `rt5645_enable_hweq()` on speaker power-up. Card
+  cleanup disconnects ALSA and waits for open files to close, shuts down
+  DAPM, and flushes card delayed work before removing link components.
+  The speaker power-down branch does not read `eq_param`. [EQ
+  controls](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:709) ·
+  [Speaker event](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:1849)
+  · [Teardown order](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
+  [Disconnect semantics](/home/sasha/linux-cve/sound/core/init.c:582)
+- **5.4 Record:** The `cht-bsw-rt5645` machine driver provides a
+  concrete path. Its platform probe registers the card, card bind probes
+  the link components, and managed card unregister invokes card unbind
+  and component removal. The platform card and I²C codec are separate
+  devices. The machine driver exposes the standard owner-write-only
+  bind/unbind interface. [Machine driver](/home/sasha/linux-
+  cve/sound/soc/intel/boards/cht_bsw_rt5645.c:704) · [Card
+  unregister](/home/sasha/linux-cve/sound/soc/soc-core.c:2468) ·
+  [Bind/unbind permissions](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** The local RT1011 driver has an analogous device-
+  managed coefficient allocation in component probe. Its separate series
+  patch is `48f1dfbfe4e5`. A search of RT5645 found one allocation site
+  for `eq_param`. [RT1011 allocation](/home/sasha/linux-
+  cve/sound/soc/codecs/rt1011.c:2056)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile and isolated build’s `kernel.release`
-  both confirmed `7.3.6`. On an export of that source, the unpatched
-  x86-64 build exited **2**, naming both unresolved types. [Build
-  configuration](/tmp/tcp-req-btf.7PVCamCE/out/.config) · [Failure
-  log](/tmp/tcp-req-btf.7PVCamCE/before.log)
-- **6.2 Record:** `git apply --check --verbose` succeeded with an
-  86-line offset. I applied the exact diff in the isolated source copy
-  and repeated the build. The `.config` checksum matched, the build
-  exited **0**, and `pahole -F btf` read both complete struct
-  definitions from the resulting kernel. [Successful build](/tmp/tcp-
-  req-btf.7PVCamCE/after.log)
-- **6.3 Record:** Path-limited history found the time-wait fix. The
-  unpatched build established that this checkout still lacked an
-  effective request-socket fix. After patching, inspection of the linked
-  `.BTF_ids` section found nonzero IDs for both types: `25575` for
-  `inet_request_sock` and `32934` for `tcp_request_sock` in this build.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. The local allocation is at line
+  3491 and the reset-only remove callback at line 3505.
+  [Allocation](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:3491) ·
+  [Removal](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:3505)
+- **6.2 Record:** Both hunks passed `git apply --check` against the
+  worktree and index. Each applied with a one-line offset and required
+  no edit. An isolated x86-64 Kbuild with `CONFIG_SND_SOC_RT5645=y`
+  compiled the patched `rt5645.o`.
+- **6.3 Record:** Local history includes EQ allocation-failure handling
+  and EQ byte-order changes. The checked-out code still retains the
+  array at component removal. No equivalent lifetime fix was found.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **CORE**, by the requested `net/core` classification.
-  The affected population is narrower than the subsystem: kernel
-  builders using the affected BPF/BTF configuration.
-- **7.2 Record:** `git log -20 -- net/core` showed active work on
-  networking and BPF, including skb handling, socket storage, and
-  another configuration-specific BPF build fix. The regression
-  attribution comes from the code movement and build evidence.
+- **7.1 Record:** **PERIPHERAL**, specific to the Realtek RT5645/RT5650
+  I²C audio codec driver. [Kconfig](/home/sasha/linux-
+  cve/sound/soc/codecs/Kconfig:1866)
+- **7.2 Record:** The codec subsystem is active. The latest 20 local
+  codec commits include GPIO, runtime-PM, channel-count, and clocking
+  fixes. The RT5645 file history also shows ongoing maintenance, while
+  the EQ ownership predates that recent work.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The verified population is builders with
-  `CONFIG_NET=y`, `CONFIG_INET=n`, `CONFIG_BPF_SYSCALL=y`,
-  `CONFIG_DEBUG_INFO_BTF=y`, and `CONFIG_WERROR=y`. The local test used
-  x86-64, Clang 21.1.8, and pahole 1.32.
-- **8.2 Record:** Building `vmlinux` with that configuration triggered
-  the defect. It requires neither a timing window nor a runtime syscall.
-  Its prevalence among deployed configurations is unverified.
-- **8.3 Record:** **HIGH for affected builders.** The build stops before
-  it produces `vmlinux`. The evidence establishes a build failure, with
-  no reported runtime crash or data loss.
-- **8.4 Record:** **High benefit for the affected configuration, very
-  low regression risk.** The patch restores the complete build, both
-  metadata references resolve, and the compiled networking object’s
-  `.text` compares equal.
+- **8.1 Record:** Affected systems use `CONFIG_SND_SOC_RT5645` and
+  instantiate a card with this codec driver. Probe allocates the table
+  regardless of whether anyone uses the EQ control.
+- **8.2 Record:** Accumulation requires repeated component probe/removal
+  while the codec remains bound to I²C. Ordinary playback and mixer
+  writes do not allocate another table. The verified manual trigger
+  requires write access to owner-only driver attributes. No ordinary
+  unprivileged trigger or field frequency was established.
+- **8.3 Record:** **LOW severity per cycle.** Each completed cycle
+  retains 57 four-byte entries, **228 bytes of payload**, plus devres
+  overhead, until codec-driver detach. The retained amount grows with
+  the number of cycles. No crash, OOM, or audio corruption was
+  demonstrated. [Entry count](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5645.c:57) · [Entry layout](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5645.c:405) · [Devres
+  lifetime](/home/sasha/linux-cve/drivers/base/devres.c:931)
+- **8.4 Record:** **Modest benefit, low regression risk.** The benefit
+  is recovery of a known allocation on every affected teardown. The
+  change preserves allocation size, initialization, failure handling,
+  and hardware reset order. The compiled driver and isolated callback
+  checks support the fix. Hardware validation is the remaining
+  limitation.
 
 ### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes a reproduced local
-  failure, verified regression ancestry, clean standalone application,
-  successful same-config rebuild, and identical `.text`. The limiting
-  factors are configuration-specific exposure and testing on one
-  compiler/architecture combination. The affected-user count and
-  separate stable-list history remain unverified.
-- **9.2 Record:** The six requested criteria follow the local stable
-  rules, which explicitly accept build-error fixes. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
+- **9.1 Record:** The evidence for backporting is the confirmed local
+  leak, a reachable card lifecycle, paired allocation and release, clean
+  application, and successful compile and callback checks. The evidence
+  weighing against urgency is the small allocation and lifecycle-
+  specific trigger. RT5645 hardware behavior, frequency in deployed
+  systems, and complete stable-list history remain unverified.
+- **9.2 Record:** Applying the requested criteria to this checkout
+  yields the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Before/after build and linked
-  BTF ID inspection |
-  | Fixes a real user-affecting bug | PASS | Unpatched `v7.3.6` failed
-  to produce `vmlinux` |
-  | Important issue | PASS | Complete build failure for a valid
-  configuration |
-  | Small and contained | PASS | Four added lines in one helper |
-  | No new feature or API | PASS | Two type-emission annotations for
-  existing IDs |
-  | Applies to the local tree | PASS | Exact diff applied and built
-  without adjustment |
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | Ownership and teardown
+order checked. Patched object compiled. Isolated callback tests covered
+successful cycles and allocation failure. |
+| 2. Fixes a real user-affecting bug | **PASS** | Kernel memory
+accumulates across supported card lifecycle operations. |
+| 3. Important enough for stable | **PASS** | The per-cycle cost is
+small, but the cumulative leak is deterministic and the correction is
+low risk. |
+| 4. Small and contained | **PASS** | One driver, two callbacks, +7/−4.
+|
+| 5. No new feature or API | **PASS** | Only private allocation
+ownership changes. |
+| 6. Applies to this tree | **PASS** | Both hunks apply unchanged, and
+the patched codec object builds. |
 
-- **9.3 Record:** The stable **build-fix exception** applies.
-- **9.4 Record:** The standalone candidate fixes the demonstrated
-  `v7.3.6` failure with no prerequisite backport.
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary resource-leak fix.
+- **9.4 Record:** Backport the commit unchanged to the checked-out
+  v7.3.6 tree.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, matching project-memory location,
+HEAD, `git describe`, and Makefile. The matching project had no memory
+directory. A path-limited subject search located the commit. `git show`
+confirmed its author, body, and three trailers. |
+| 2 | Inspected `git show --numstat -p`, both complete callbacks, the EQ
+count and entry layout, and both allocator definitions. Confirmed +7/−4,
+zero initialization, the unchanged failure return, and the reset-before-
+free order. |
+| 3 | Ran line-limited `git blame`, inspected the introducing and
+conversion diffs, and used `git merge-base --is-ancestor` against
+release tags and HEAD. Path-limited file, subject, and author histories
+distinguished the original ownership bug from later allocator, error-
+handling, jack, and timer changes. Checked author and maintainer roles
+against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately because this
+b4 version rejects combining them. Compared the two submitted patch IDs
+and searched the retrieved v1 and v2 threads, containing 33 and 28
+messages respectively, for direct replies. Read the cover letter and
+maintainer reply. Direct web/archive requests returned access or server
+errors, including HTTP 403/503. A stable-list query through b4 and
+indexed web searches did not verify additional discussion. |
+| 5 | With no semcode tool available, searched and read the codec,
+machine driver, ASoC core, ALSA disconnect, DAPM, sysfs, and devres
+code. Traced registration, bind, failed-probe unwind, unbind, all direct
+EQ consumers, and the analogous RT1011 allocation. |
+| 6 | Checked the local file against HEAD, inspected recent path
+history, and ran worktree and index apply checks. Applied the patch to a
+temporary copy and built the codec with Kbuild. `file` and `nm`
+confirmed an x86-64 object containing both callbacks. The reviewed
+checkout’s driver file remained unchanged. |
+| 7 | Read codec Kconfig, Makefile, `MAINTAINERS`, and the last 20
+codec-subsystem commits to verify configuration, scope, ownership, and
+activity. |
+| 8 | Checked bind/unbind mode `0200` and physical-device devres
+release. An isolated harness executed the exact patched probe/remove
+bodies with hardware and kernel services stubbed. Four successful cycles
+matched four allocations with four frees, confirmed 228 zeroed bytes per
+allocation, and verified pointer clearing. An injected allocation
+failure returned `-ENOMEM`. No RT5645 hardware run was performed. |
+| 9 | Compared the verified scope, impact, test coverage, and
+applicability against the checkout’s `stable-kernel-rules.rst`. The
+recommendation relies on the local ownership defect and its tested
+correction. |
 
 **YES**
 
- net/core/filter.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ sound/soc/codecs/rt5645.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 759f9793f6a0e..d0fe86e1bf9c2 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -12384,6 +12384,10 @@ const struct bpf_func_proto bpf_skc_to_tcp_timewait_sock_proto = {
+diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
+index 3c4354d885093..0042dcb629a59 100644
+--- a/sound/soc/codecs/rt5645.c
++++ b/sound/soc/codecs/rt5645.c
+@@ -3488,10 +3488,8 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 	if (rt5645->pdata.long_name)
+ 		component->card->long_name = rt5645->pdata.long_name;
  
- BPF_CALL_1(bpf_skc_to_tcp_request_sock, struct sock *, sk)
+-	rt5645->eq_param = devm_kcalloc(component->dev,
+-		RT5645_HWEQ_NUM, sizeof(struct rt5645_eq_param_s),
+-		GFP_KERNEL);
+-
++	rt5645->eq_param = kcalloc(RT5645_HWEQ_NUM,
++				   sizeof(struct rt5645_eq_param_s), GFP_KERNEL);
+ 	if (!rt5645->eq_param)
+ 		return -ENOMEM;
+ 
+@@ -3504,7 +3502,12 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 
+ static void rt5645_remove(struct snd_soc_component *component)
  {
-+	/* Ensure BTF for the structs exists even with CONFIG_INET=n. */
-+	BTF_TYPE_EMIT(struct inet_request_sock);
-+	BTF_TYPE_EMIT(struct tcp_request_sock);
++	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
 +
- #ifdef CONFIG_INET
- 	if (sk && sk->sk_prot == &tcp_prot && sk->sk_state == TCP_NEW_SYN_RECV)
- 		return (unsigned long)sk;
+ 	rt5645_reset(component);
++
++	kfree(rt5645->eq_param);
++	rt5645->eq_param = NULL;
+ }
+ 
+ #ifdef CONFIG_PM
 -- 
 2.53.0
 
