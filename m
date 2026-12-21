@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874234;
-	b=Kjid5SrEcd+n9bmz9PmfgptjeQi6OdZMSS/Kf4cAwojquO279g7Qf7YzFIIYr5dAhxtT
-	 g+WBpA8i7CpvSGlBBqKgQAailz0fLyUy1PnW6KdLHco5ZTPk5A+zqxfUEel3+lF0AqUna
-	 dtRGBf7MXVXpMqffn87xptRo2t7q3HExJMb6jbn76NS1G7MlbIgqWpC6R4YwskSkGAhwq
-	 lRxp2T0lErM3imwms8iShSqBs31BrNKAggmGa9rjOTOmircGctUhi9LLFhrvWdlP7ldhK
-	 bmkyZM8PcKA+0egn8Uogg5J7xZb1mUsK2oDX3B+LRtfRDf2cP/WAnHNkgm+RInHvuuA==
+	t=1797874235;
+	b=iBTqjyabb3g7I8KxYBaRTIIEuCuDb7KO2bsFBfCUNZau0V7XM75EJ4ijeALDax5zBLtu
+	 iAD3DwR4Z9QFC/kTYXSCJgP9VLQzz6nifkWg5YLOrMoeb/i8RUgV6FXjD5GpshkQarGH6
+	 LPMBD26WYfHsEajsOc5EFfaOPycvJ4ohrwtVpDychbqKWz7XRyzHMt4NLrkY+Mo+M84Z6
+	 nQtCES3H70oOLpYPwK9KoMdhIxUqaSb/hrxkv9FsqpTPWp1tvSB/gV/Puw28aaDAM9Gcp
+	 k7bGTs6iMT6i7HCi3Ec77+id+EyWQ5e9rzOrlgU74pQorb2j6oTD8BaOU+Sdci7ZoNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874235;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=q0O6xwwKig/wnTDRMMzAPjDAFn7Iglv/SBjG0kM/YlQ=;
-	b=liYLH+hZ/v6R4htjJI49JKPlF+5uCpP8L7QNv2wHqkXjFDZvNm44R2R8iJ635h8bwUCr
-	 0g1QvSH41EmckEb4TH1LO0f+wAJpf58alWrPsRQpyEChEKf9SUQBeU57b0XmRd7aUyV9o
-	 UeUn9Had7Lp2QCAhlnnaIsv2NO8vS2CLFtyEwQFtr+y0YJCXJn4thH8VYmtTA/Mkg0+r5
-	 QSNXetF2BXLkWmcv2Wi/4J5utpOKqZLEEo95As2rSIvjcNn8NTmWKJuwuXqBg6qNikjLM
-	 /0+73HJ58M2CXv+vnPqnLIEEX4Ru3AYBO1tIK0OxxxQRuKgT5KhuWgfbqWBefIZe10g==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=ls5PgnvSK8D8Yv72JL/C8Ehhym4zkWeuh3vnw04r4gY=;
+	b=EdnaLYvPguRFNybYB66k5VtcG9VxdseuTJb22v2zQ3dQkwGtFgzGYmdVyzjyv5DZ5b+p
+	 D0tMUZS29x8if8suyRdvJn79sVheA1CROqk7wWFpNPfhV2GFnmrpIx1GUDJSnItIinhk2
+	 kREsmu9Vj8qpszjT0n0UZMFIdmgyQ2T181whTvuPcgQBrLcCednylejRK3a4CGZWdvmJp
+	 ISmoGq32PMkOp8DEV/HApgbF39QNUxqtO7SLsDefaBfFhStR/HjvAuvFsciJ3wmhMK76b
+	 t/7C/oSDFsKI641saJnSmyhSkHsbNK1obqJsdjOmaRJFbtlOtcHNtzsNtJGPUICJvJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AeV0fMCS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvVP2Ztx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D3B609731B;
-	Mon, 21 Dec 2026 17:30:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBCA6097307;
+	Mon, 21 Dec 2026 17:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AeV0fMCS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBFD51F000D9;
-	Mon, 21 Dec 2026 17:30:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvVP2Ztx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EBCE1F000DC;
+	Mon, 21 Dec 2026 17:30:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874233;
-	bh=q0O6xwwKig/wnTDRMMzAPjDAFn7Iglv/SBjG0kM/YlQ=;
+	s=k20260515; t=1797874235;
+	bh=ls5PgnvSK8D8Yv72JL/C8Ehhym4zkWeuh3vnw04r4gY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AeV0fMCSOIVRJRu+Rr4Y6c9lQEXXUeqZ0qbUjPVF5EDu50UQqJyujaiejJWhwL1zP
-	 TroPKZQxuhiQtolHKgcwqZvSHy6tJGnxoqR+Sbq1qkAdCeM7sGTHBkSzRvAtbZlwNT
-	 Qi5SWMXDmcDhlpqlhqFUP/mLp/eD9D4waneD6WOqHkU0qRIbDNfgQDeyqSJ1nUDlhf
-	 yo1cXIDLle29fBleZUQPjvlzDBL0ivQG4pNR+lgFZzISIojILe6u5OiTXE/eYBJ/g7
-	 jKT/y1045ayMKgncHFIyZl+PS89N+08o+oWjby/jFp0bUWFhsMw3yuYiECGMVQr30I
-	 b2MK4aH92HVww==
+	b=YvVP2ZtxDHoatw0SF+ddm8W5fArYJei2nsk0CsqMJwH/wT2aRMUD+zsjGdP/UCGoE
+	 aA/sCSe1MIVGTFzJVlKlqNR/WNSsiSpZEjD24bo7iUY29yeACR6F2fQQ2a/AJz5rTf
+	 tA6dP21nXNLdLbp5/vSwe41SHVHqOdC6dDxjrCqwr4PwwHrDpnrPSZQhrh5DnXnoVg
+	 H576JPzyZSnCaiBFG3Qu4SyEPxSPLM5N+rpg/CijhaOg5XXPbqxudVQ6THDy4o5nBz
+	 h3DhUEA20mfK5Et5nJVXXljaVL6dZ34/0jKMgusVMzDPYdw8jPcRFDHKXjzSoU+KIh
+	 euvU9gKvJ3Sjg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: qgroup: do not leak -ENOENT from btrfs_remove_qgroup()
-Date: Mon, 21 Dec 2026 11:57:48 -0500
-Message-ID: <20261221171316.1184659-553-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] bpf: Keep functions with address taken when removing dead code
+Date: Mon, 21 Dec 2026 11:57:49 -0500
+Message-ID: <20261221171316.1184659-554-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,235 +67,325 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Qu Wenruo <wqu@suse.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 727bb633fea9a3b37061b837c85647218dc28485 ]
+[ Upstream commit fb1f5ac185b76e8e27c1d857dd8b1edc8c9e5a3d ]
 
-If btrfs_remove_qgroup() is called on a qgroup that only exists in the
-rb-tree, then del_qgroup_item() will return -ENOENT, and we tolerate
-that -ENOENT.
+ld_imm64 BPF_PSEUDO_FUNC may take the address of a function that
+nothing calls: the helper call that takes it as a callback is dead
+code, or the prog only stores or compares the pointer. The function is
+not seen by the main pass and bpf_opt_remove_dead_code() removes it,
+while ld_imm64 stays and points to whatever follows. If the function
+was the last one jit_subprogs() hits:
 
-However if the to-be-deleted qgroup has no parent qgroups, the @ret will
-not be updated, and will leak to user space.
+  verifier bug: No program to jit at insn 8 (subprog < 0)
 
-It will make the ioctl() caller incorrectly assume the operation failed.
+Otherwise the register gets the address of the next function.
 
-Fix it by resetting @ret to 0 after a successful or tolerated
-del_qgroup_item() call, so the -ENOENT from del_qgroup_item() won't be
-leaked.
+Keep the first insn of such function and make it a trap like
+sanitize_dead_code() does, so the address stays valid and unique.
 
-Assisted-by: LLM (exposing this pre-existing problem)
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20260924031042.1690890-4-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6, though the user-visible impact is
-low. It's a one-line fix to a real wrong return code. Patch 1 of the
-same 3-patch series is already in this tree, and this one applies
-cleanly on top of it.
+**Backport `fb1f5ac185b76` to the checked-out Linux 7.3.6 tree.** Its
+verifier can delete a subprogram while retaining a live reference to its
+address. The JIT can then reject a valid program with `-EFAULT` or
+assign the address of a different function. The patch preserves one
+instruction per affected function, applies cleanly, and works
+independently of the `callx` feature in the same series.
 
-## Phase 1: Commit message forensics
-- **1.1 Subject.** Subsystem `btrfs: qgroup:`; verb "do not leak". It
-  stops a tolerated `-ENOENT` from being returned by
-  `btrfs_remove_qgroup()`. Record: [btrfs qgroup] [do not leak] [stop
-  returning a stale -ENOENT when the qgroup was in fact removed]
-- **1.2 Tags.** Reviewed-by: Filipe Manana (btrfs core developer); SoB
-  Qu Wenruo (qgroup author) and David Sterba (btrfs maintainer);
-  `Assisted-by: LLM (exposing this pre-existing problem)`. There is no
-  Fixes:, Reported-by:, Link: or Cc: stable. Record: maintainer-path
-  review, no external reporter.
-- **1.3 Body.** If the qgroup exists only in the in-memory rb-tree,
-  `del_qgroup_item()` returns -ENOENT and the code tolerates it. If the
-  qgroup also has no parent qgroups, nothing overwrites `ret`. The
-  removal then completes (rb entry deleted, sysfs entry removed, memory
-  freed) but returns -ENOENT to the ioctl caller, which wrongly
-  concludes the operation failed. Record: wrong errno to userspace on a
-  successful removal.
-- **1.4 Hidden fix?** No. It openly says it fixes a wrong return value.
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1** One file, one line added (`ret = 0;`), in
-  `btrfs_remove_qgroup()`. Surgical.
-- **2.2** Before: when `del_qgroup_item()` returned -ENOENT and
-  `qgroup->groups` was empty, `ret` stayed -ENOENT through
-  `del_qgroup_rb()` and `kfree()` and was returned. After: `ret` is
-  reset to 0 once the error has been accepted. If parent relations
-  exist, the loop sets `ret` from `__del_qgroup_relation()` as before.
-- **2.3** Logic/correctness bug: an error code is returned on the
-  success path.
-- **2.4** Obviously correct. Every path that reaches the new line has
-  either `ret == 0` or a tolerated -ENOENT, and the loop re-assigns
-  `ret` anyway. Regression risk is close to zero.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `bpf` · `Keep` · Preserve the identity of address-taken
+functions during dead-code removal. |
+| 1.2 Tags | `Signed-off-by: Alexei Starovoitov <ast@kernel.org>` and
+`Link:` to the [original submission](https://patch.msgid.link/2026092403
+1042.1690890-4-alexei.starovoitov@gmail.com). These are the complete
+trailers. |
+| 1.3 Body | A live `BPF_PSEUDO_FUNC` load can refer to a function whose
+callback invocation is dead, or whose address is only stored or
+compared. The author reports a verifier diagnostic when the deleted
+function was last and incorrect address resolution when another function
+follows. The message specifies no affected release. |
+| 1.4 Hidden fix | The subject uses “Keep,” but the body identifies a
+specific correctness failure. Function identity remains observable even
+when the function body never executes. |
 
-## Phase 3: Git history
-- **3.1 Blame.** The `if (ret && ret != -ENOENT) goto out;` check comes
-  from 36b96fdc6b2dc6 ("btrfs: Report error on removing qgroup if
-  del_qgroup_item fails", 2017, about v4.15). The bug has been in this
-  tree since then.
-- **3.2** No Fixes: tag. The logical origin is 36b96fdc6b2dc6, which is
-  in this tree.
-- **3.3 Series.** Upstream this is 3/3 of "btrfs: small fixes related to
-  qgroup deletion":
-  - 1/3 dd906477cc2c3 ("do not treat ret > 0 as error when deleting a
-    qgroup") is already in this tree as eda6dba2125b1.
-  - 2/3 65583d4749af1 (`qgroup_mark_inconsistent()` in
-    `quick_update_accounting()`) is not in this tree. It only improves
-    error reporting in another function and is not a prerequisite.
-- **3.4** Qu Wenruo is a long-time qgroup maintainer/contributor.
-- **3.5** No dependencies. `git format-patch -1 727bb633fea9a | git
-  apply --check` succeeds, with Hunk #1 at offset -11.
+### Phase 2 — Diff
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig` matched the v1 series
-  (cover.1790831600.git.wqu@suse.com) and found only one revision. The
-  cover letter says patch 1 fixed the root issue from the bug report. It
-  describes this patch as fixing "a pre-existing problem exposed by that
-  'ret > 0' handling": the function "will return -ENOENT meanwhile still
-  deletes the in-memory qgroup".
-- **4.2** Filipe Manana gave Reviewed-by on the whole series ("Looks
-  good, thanks."). No objections and no NAKs.
-- **4.3** No external report for patch 3 itself. Patch 1 had a user
-  report (c.f.a@posteo.de).
-- **4.4** The series context is covered above. Patch 3 stands alone.
-- **4.5** A lei search turned up the patch only in the "[GIT PULL] Btrfs
-  updates for 7.4" list. Nothing on stable@ about it, and no rejection.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `kernel/bpf/fixups.c`, with 29 insertions
+and zero deletions. The single hunk adds `keep_funcs_with_addr_taken()`
+and calls it from `bpf_opt_remove_dead_code()`. |
+| 2.2 Before and after | Previously, the load-time removal pass deleted
+every contiguous run of unseen instructions. The new pre-pass finds each
+seen function-address load whose target is unseen, replaces the target’s
+first instruction with `JA -1`, clears `zext_dst`, and marks that
+instruction seen. The removal loop can still delete the rest of the
+body. |
+| 2.3 Mechanism | This fixes an inconsistency between instruction
+removal and address resolution. Retaining a distinct entry for each
+referenced function gives the JIT an exact subprogram start to resolve
+after compaction. |
+| 2.4 Quality | The target offset is validated during subprogram
+discovery. The trap and `zext_dst` handling match the existing
+sanitizer. The subsequent NOP pass recognizes `JA 0`, so it preserves
+`JA -1`. The cost is one linear scan during program load. [Local removal
+and NOP passes](/home/sasha/linux-cve/kernel/bpf/fixups.c:656) · [Local
+sanitizer](/home/sasha/linux-cve/kernel/bpf/verifier.c:19652) |
 
-## Phase 5: Code semantics
-- **5.1** Function changed: `btrfs_remove_qgroup()`.
-- **5.2 Callers.**
-  - `btrfs_ioctl_qgroup_create()` with `sa->create == 0` (qgroup
-    destroy, needs CAP_SYS_ADMIN) returns `ret` straight to userspace.
-  - `btrfs_qgroup_cleanup_dropped_subvolume()` already maps -ENOENT to
-    0, so this patch doesn't change its behavior.
-- **5.3 Callees.** `del_qgroup_item()` returns -ENOENT if the INFO item
-  is missing (before deleting anything) or if the LIMIT item is missing
-  (after deleting INFO).
-- **5.4 Reachability.** An rb entry without matching on-disk items can
-  come from `btrfs_read_qgroup_config()`, which creates an rb entry for
-  a LIMIT item that has no INFO item (marked "inconsistent qgroup
-  config"). Before patch 1, a failed remove also left such stale rb
-  state; patch 1 is already here. The path is reachable from the destroy
-  ioctl.
-- **5.5** `__del_qgroup_relation()` already resets correctly with "At
-  least one deletion succeeded, return 0". This patch brings the same
-  pattern to the item deletion.
+### Phase 3 — Git history
 
-## Phase 6: Local tree
-- **6.1** `git describe` gives v7.3.6. The buggy code is present at
-  `fs/btrfs/qgroup.c:1839-1841`.
-- **6.2** Applies cleanly, offset only.
-- **6.3** No other fix for this is present; the `ret = 0` reset is
-  missing here.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Blame reaches `449f08fa59dda`, which moved the code into
+`fixups.c`. Blaming the preceding `verifier.c` identifies
+`52875a04f4b26` as the original dead-code removal commit, first released
+in v5.1. `69c087ba6225b` added `BPF_PSEUDO_FUNC` in v5.13. Both are
+ancestors of this checkout. That dates the coexistence of the
+mechanisms; the earliest release exhibiting this exact diagnostic
+remains unverified. |
+| 3.2 Fixes tag | No `Fixes:` trailer to follow. The provenance above
+comes from blame, the introducing diffs, and release-tag ancestry. |
+| 3.3 File history | Local commits `aacd13e1eb68f`, `1969470a530e3`, and
+`4d7421b7cb529` concern deletion metadata, exception-callback numbering,
+and indirect jump targets respectively. The local deletion loop still
+lacks protection for a live function-address reference. |
+| 3.4 Author | `MAINTAINERS` lists Alexei Starovoitov as a BPF
+maintainer. His nearby series commit `f2c33a159190c` addresses a
+separate stack-depth traversal bug. [BPF maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:4918) |
+| 3.5 Prerequisites | Every instruction predicate, metadata field, and
+trap operation used by this patch exists locally. It introduces no
+dependency on indirect calls or on the preceding stack-depth fix. |
 
-## Phase 7: Subsystem
-- **7.1** fs/btrfs qgroups: IMPORTANT, but only for users with quotas
-  enabled.
-- **7.2** Actively maintained; several qgroup fixes have landed
-  recently.
+### Phase 4 — Mailing list
 
-## Phase 8: Impact and risk
-- **8.1 Who is affected.** btrfs users with qgroups enabled who destroy
-  a qgroup.
-- **8.2 Trigger.** Destroying a qgroup that has no parents and whose on-
-  disk INFO/LIMIT item is missing. That is a rare, inconsistent state.
-  It needs root.
-- **8.3 Failure mode.** The ioctl reports failure ("No such file or
-  directory") although the qgroup was removed from memory and sysfs.
-  There's no crash or corruption. Severity LOW.
-- **8.4 Benefit vs risk.** Low benefit, near-zero risk (one line,
-  success path only, the other caller already ignores -ENOENT). On
-  balance, mildly positive. It also keeps this function in line with
-  upstream next to patch 1, which is already here.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+v2 patch 03/17. It found v1 and v2 of the series. The author’s v2 cover
+letter says this fix was new in v2 and explains that the failure occurs
+independently of `callx`. The retrieved 36-message thread contained no
+direct reply, NAK, or stable nomination for patch 03. [Patch](https://pa
+tch.msgid.link/20260924031042.1690890-4-alexei.starovoitov@gmail.com) ·
+[Cover letter](https://patch.msgid.link/20260924031042.1690890-1-
+alexei.starovoitov@gmail.com) |
+| 4.2 Reviewers | `b4 dig -w` lists the BPF mailing list, Daniel
+Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya Dwivedi
+among the recipients. The commit records no individual review or test
+endorsement. |
+| 4.3 Bug report | The `Link:` points to the patch. The author reports
+the verifier failure there. I could not establish an independent
+reporter or affected-user count. |
+| 4.4 Series | Test commit `e9b22d50796d7` covers a dead function at the
+end, one followed by another function, and a case without `callx`. The
+last case expects a successful load and return value `6`. The functional
+fix stands alone. [Regression tests](https://patch.msgid.link/2026092403
+1042.1690890-16-alexei.starovoitov@gmail.com) |
+| 4.5 Stable discussion | Stable-specific archive queries returned
+access or server errors. Separate stable-list discussion remains
+unverified and carries no weight in the decision. |
 
-## Phase 9: Synthesis
-- **For:**
-  - Real bug: userspace is told a successful operation failed.
-  - One line and obviously correct.
-  - Reviewed by Filipe Manana and merged by the btrfs maintainer.
-  - Companion of a series patch already in this tree.
-  - Clean apply, no dependencies.
-  - The code has been buggy since about v4.15.
-- **Against:**
-  - Low severity: wrong errno only.
-  - Rare trigger, and the main stale-state source is already fixed here
-    by patch 1.
-  - No user report for this specific symptom.
-- **Unresolved:** I did not confirm a reproducer on 7.3.6. The trigger
-  analysis comes from reading the code.
+### Phase 5 — Code semantics
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. Reviewed, and in mainline since
-   the 7.4 merge window.
-2. Fixes a real bug: PASS. Wrong ioctl result.
-3. Important issue: FAIL. Wrong errno, not a crash or corruption.
-4. Small and contained: PASS. One line.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The candidate adds `keep_funcs_with_addr_taken()` and
+modifies `bpf_opt_remove_dead_code()`. |
+| 5.2 Callers | `bpf_check()` calls the removal pass after successful
+verification on the BPF-capable path. The new helper has one caller, the
+removal pass itself. [Verifier pass ordering](/home/sasha/linux-
+cve/kernel/bpf/verifier.c:21654) |
+| 5.3 Callees | The helper uses `bpf_pseudo_func()` and `memcpy()`. The
+existing removal path calls `verifier_remove_insns()`, which compacts
+the instruction stream and adjusts subprogram starts. Later,
+`jit_subprogs()` looks up an exact start and materializes the selected
+function’s JIT address. [Compaction](/home/sasha/linux-
+cve/kernel/bpf/core.c:519) · [JIT lookup](/home/sasha/linux-
+cve/kernel/bpf/fixups.c:1158) · [Address assignment](/home/sasha/linux-
+cve/kernel/bpf/fixups.c:1293) |
+| 5.4 Reachability | Userspace reaches the pass through `BPF_PROG_LOAD`
+→ `bpf_prog_load()` → `bpf_check()`. For a non-offloaded program
+requesting JIT, `bpf_fixup_call_args()` invokes `bpf_jit_subprogs()`.
+The latter calls `jit_subprogs()` when more than one subprogram remains.
+This qualification matters for the reported diagnostic. [Load
+dispatch](/home/sasha/linux-cve/kernel/bpf/syscall.c:6409) · [JIT
+gate](/home/sasha/linux-cve/kernel/bpf/fixups.c:1409) |
+| 5.5 Similar handling | `sanitize_dead_code()` already traps unseen
+instructions. The privileged removal pass needs the narrower treatment
+because it physically deletes those instructions. |
 
-No exception category applies.
+### Phase 6 — Applicability to this checkout
 
-**Decision:** Yes. Rule 3 is weak, but this is an obviously correct one-
-liner fixing a user-visible wrong result. The fix it completes (patch 1)
-is already in the tree, and taking it carries no realistic regression
-risk.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The affected deletion loop and downstream JIT address
+lookup are both present. |
+| 6.2 Application | `git apply --check --verbose` succeeded on the
+upstream diff. The sole hunk matched at line 653 with a 34-line offset.
+No edit or prerequisite backport was necessary. |
+| 6.3 Equivalent fix | Source inspection and path-limited history found
+no equivalent protection. The local guard from `374b2c5561db8` rejects
+references to the main program. This candidate preserves references to
+ordinary static subprograms during later compaction. [Local reference
+checks](/home/sasha/linux-cve/kernel/bpf/verifier.c:17515) |
 
-## Verification
-- [Phase 1] Read the upstream commit 727bb633fea9a. Tags: Reviewed-by
-  Filipe Manana, SoB Qu Wenruo and David Sterba, Assisted-by LLM. No
-  Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Read `btrfs_remove_qgroup()` and `del_qgroup_item()` in this
-  tree. Confirmed `ret` stays -ENOENT when `qgroup->groups` is empty,
-  and the function still deletes the rb entry and frees the qgroup
-  before returning it.
-- [Phase 3] `git blame`: the tolerated -ENOENT check comes from
-  36b96fdc6b2dc6 (2017). The loop's `if (ret < 0)` comes from
-  eda6dba2125b1, which is upstream dd906477cc2c3 (series 1/3), present
-  in v7.3.6.
-- [Phase 3] `git log` upstream: the series is dd906477cc2c3,
-  65583d4749af1, 727bb633fea9a. `git merge-base --is-ancestor
-  65583d4749af1 HEAD` says it is not in this tree; it changes only
-  `quick_update_accounting()` and is not needed.
-- [Phase 3] `git apply --check` of the upstream patch on v7.3.6
-  succeeds, with Hunk #1 at offset -11.
-- [Phase 4] `b4 dig -a` found a single v1 series. `b4 dig -m`: cover
-  letter plus Filipe's "Reviewed-by ... Looks good". No objections.
-- [Phase 4] lei search by subject found the patch only in the 7.4 btrfs
-  pull list. No stable@ discussion.
-- [Phase 5] Callers: the ioctl in `fs/btrfs/ioctl.c` (destroy path,
-  CAP_SYS_ADMIN, returns `ret`) and
-  `btrfs_qgroup_cleanup_dropped_subvolume()`, which already maps
-  -ENOENT/-EBUSY to 0.
-- [Phase 5] `btrfs_read_qgroup_config()` creates rb entries for LIMIT-
-  only items ("inconsistent qgroup config"), which gives one reachable
-  trigger.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The bug is present and
-  unfixed.
-- UNVERIFIED: no runtime reproduction. The frequency of the trigger in
-  the field is unknown.
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** The affected code is shared BPF
+verifier and JIT infrastructure. Its impact is confined to applicable
+BPF program loads. |
+| 7.2 Activity | The latest 20 local commits under `kernel/bpf/` include
+active verifier, fixup, and lifetime maintenance. The historical blame
+establishes the age of this particular mechanism. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users loading JIT-compiled BPF programs with address-
+taken static subprograms. The source supports this configuration. The
+checkout’s current `.config` disables `CONFIG_BPF_SYSCALL` and
+`CONFIG_BPF_JIT`. |
+| 8.2 Trigger | A function-address load survives verification while the
+referenced body is unseen. The trigger depends on program structure
+during load. `add_subprogs()` rejects function references when the
+loader fails the token-aware BPF capability check. Production frequency
+is unknown. [Capability gate](/home/sasha/linux-
+cve/kernel/bpf/verifier.c:2982) |
+| 8.3 Severity | **MEDIUM, user-visible correctness.** A missing final
+target in the multi-subprogram JIT path produces a verifier diagnostic
+and a hard `-EFAULT`. A following function can instead acquire the
+removed function’s identity. The evidence establishes load failure and
+wrong-address behavior. |
+| 8.4 Trade-off | **Clear benefit, low regression risk.** The fix
+restores an observable property of valid programs. Its small load-time
+cost and one retained instruction per affected function are
+proportionate to that benefit. |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | In favor are the author-observed failure, matching
+local code, regression coverage without `callx`, focused validation, and
+clean application. The costs are the extra scan and retained
+instructions. Open questions are production frequency, independent
+stable-list discussion, and end-to-end results on this checkout. |
+| 9.2 Stable criteria | **1 PASS** — the existing trap semantics match
+and the isolated helper test passed. **2 PASS** — valid program loads
+and function identity are affected. **3 PASS** — hard load rejection and
+incorrect JIT address resolution are material correctness failures. **4
+PASS** — one file, 29 insertions. **5 PASS** — no new feature or API.
+**6 PASS** — the upstream diff applies cleanly. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exceptions | None needed. This qualifies as an ordinary
+correctness fix. |
+| 9.4 Decision | Backport the single functional change to Linux 7.3.6. |
+
+### Verification
+
+- **Phase 1.** Read the full commit from the local upstream ref and
+  checked its subject, body, trailers, and upstream ancestry.
+- **Phase 2.** Inspected `git show --numstat`, the complete diff, and
+  the local sanitizer and NOP pass. Compiled the exact proposed helper
+  with the checkout’s instruction predicates and trap macro in an
+  isolated fixture. All **1,248 cases passed**, each checked twice. The
+  cases varied reference direction, load type, and source and target
+  visibility. The first compile required a retry with the UAPI export-
+  header macro.
+- **Phase 3.** Ran line-limited blame on both sides of the file move,
+  inspected the introducing commits, and checked release and `HEAD`
+  ancestry with `git merge-base --is-ancestor`. Reviewed file-scoped and
+  author-scoped history and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the original
+  thread, cover letter, and upstream test descriptions. Direct web
+  retrieval failed, but b4 recovered the thread. Stable-specific
+  searches remained inconclusive.
+- **Phase 5.** Traced callers and callees in the local syscall,
+  verifier, compaction, and JIT code. Checked target validation,
+  privilege gating, subprogram-count gating, and `-EFAULT` propagation.
+- **Phase 6.** Checked `HEAD`, the Makefile version, relevant files
+  against `HEAD`, related local fixes, and dry-run patch application.
+  Initial sandbox reads failed because `/tmp` had exhausted its inodes.
+  The read-only checkout checks succeeded on retry.
+- **Phase 7.** Examined the last 20 path-limited subsystem commits and
+  the BPF build rules.
+- **Phase 8.** Checked the local `.config`, capability check, and JIT
+  error path. The helper test was host-side. I did not run an end-to-end
+  BPF load on a patched 7.3.6 kernel.
+- **Phase 9.** Compared the verified behavior, diff size, test evidence,
+  and applicability against the checkout’s stable rules. The decision
+  does not depend on an assumed crash, security impact, or stable
+  nomination.
 
 **YES**
 
- fs/btrfs/qgroup.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/bpf/fixups.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index 8fe2b2c93f7a4..1fedd2a6a4610 100644
---- a/fs/btrfs/qgroup.c
-+++ b/fs/btrfs/qgroup.c
-@@ -1843,6 +1843,7 @@ int btrfs_remove_qgroup(struct btrfs_trans_handle *trans, u64 qgroupid)
- 	ret = del_qgroup_item(trans, qgroupid);
- 	if (ret && ret != -ENOENT)
- 		goto out;
-+	ret = 0;
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index b39e6acfd002f..d35839cd8758c 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -653,12 +653,41 @@ void bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env)
+ 	}
+ }
  
- 	while (!list_empty(&qgroup->groups)) {
- 		list = list_first_entry(&qgroup->groups,
++/*
++ * The address of a function might be taken by the code that is not dead,
++ * while the function itself is dead code, since nothing calls it. Keep the first
++ * instruction of such function, so that the address remains valid and differs
++ * from the addresses of other functions. Make it a trap like
++ * sanitize_dead_code() does.
++ */
++static void keep_funcs_with_addr_taken(struct bpf_verifier_env *env)
++{
++	struct bpf_insn_aux_data *aux_data = env->insn_aux_data;
++	struct bpf_insn trap = BPF_JMP_IMM(BPF_JA, 0, 0, -1);
++	struct bpf_insn *insn = env->prog->insnsi;
++	int insn_cnt = env->prog->len;
++	int i, t;
++
++	for (i = 0; i < insn_cnt; i++) {
++		if (!aux_data[i].seen || !bpf_pseudo_func(insn + i))
++			continue;
++		t = i + insn[i].imm + 1;
++		if (aux_data[t].seen)
++			continue;
++		memcpy(insn + t, &trap, sizeof(trap));
++		aux_data[t].zext_dst = false;
++		aux_data[t].seen = env->pass_cnt;
++	}
++}
++
+ int bpf_opt_remove_dead_code(struct bpf_verifier_env *env)
+ {
+ 	struct bpf_insn_aux_data *aux_data = env->insn_aux_data;
+ 	int insn_cnt = env->prog->len;
+ 	int i, err;
+ 
++	keep_funcs_with_addr_taken(env);
++
+ 	for (i = 0; i < insn_cnt; i++) {
+ 		int j;
+ 
 -- 
 2.53.0
 
