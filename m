@@ -1,70 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874004;
-	b=xZCjEX+yWooFSeWeebeVXdo3qY4Qja5coyjYkBrnk9iCRbdLBB9ENcMIpxLx6/OmS7gX
-	 vvw3h8Yqqnrh1kUtDyvyC1dcGQOBN01DNd7wAgmuKLrFLIz0yiSCEBbpNWqfA9hf8zkg8
-	 aAjdZk3aS1CARQK11sL6CBfbGgTQD+G3fupPZWGN2RQhFk5QWstaTm614wRMCbIsAnjJ4
-	 zS7ka9cKnfJWQRwCW9kb6UINmk0OR3nEf8bEVqID15AXc785gUoiwB00gL0EMHC+oxRkB
-	 pav2cqoegAhFAiQzQ/VZafN5dIOccnwBLuAXZ0RsMlMt7xcMAymj5pfNLWxOPET8jCw==
+	t=1797874006;
+	b=gj6cRGI8dmzqIEUCTbw3mizgKlPTKcogrJobpHmpD8aE9HeZpHi3GwchSRMXLp6374BB
+	 AI6PP9OP6CeQUqDwvuDtO6U3SbW9EXH4goz1qJ083KRHDcxpvTtqt9mUa4dO7HiTA9eVH
+	 1rd+45meOvwGySfHfPKqWOSGn4bhEfYbZ852qQfvHHI/NF6JR94EpITWh1fmJOv1dvt5e
+	 LjT6aEh5/IILgLv7MRJAzdJl6pSHxvEH4aXiXXd7oGVktGTXcT4XVpCuFz6e6OhQWZgIN
+	 VedOm/iuqNzVgUJa/4n8PHtr6gEbuqs1Q9T3GQaytKYGQcHdE32vZ3SDrHBC4U4yIhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874006;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=u0QQgXrUTkYn5LVdxBaz8VxrIc249wWoVhQLtB15qYo=;
-	b=jEzKqryNMpgzlU3w+Ab5BCkxtOisOr3u8GdaihUGBIzqMcpcl9uV5AXRluLGvK2rzgHF
-	 j0RhIPsA6C1YZvEXOvk7krPxBDhNjbQXN9mA5HniKn110scS4uZDh7WMK35tbeBpMe8WJ
-	 52nEeYHmswtWcPnRcOCasslo1HdJMGIGX9pZMGrdM/X97Cwe+7p/CRR048uS80xMmiN9W
-	 TBVFvwW5lH75UaO1bN+EGR08E3XYmObMlVHiDcGZS96ZBO/7BMjLH1q6T9jDteLsfu2fc
-	 7LG1JZ/c83dxDoug1CumWXn/1Lr3gHLZqddsSBcqySN/eMYaRg+DmwJ3aUzgaByJB8Q==
+	bh=okXTwv7cBo4v1VMN0ZWDQ0q2ssEvVAv7n89TiuHpn9s=;
+	b=tfFlq0n0lPIxJ+k59ev3U3fBoUaeO472tetYVBiZ/2cO24jRmWORxANziUskZR5Hbc2R
+	 bxnndlQAAi5BjKRC29YS7ioRt7Ln5GhIxFpo0/lrpubbfuyYLx/OSsIccR/mLb+bmXbfx
+	 IrF4kKnhYsiyxbVYqsHeOSDq5NpdJs9qYgtIvQAaIjc0KOuvBDtDLZ7vngkG5YAd5LaBL
+	 i6wQb/n3nZWMRvY9KCw7wKpq4wC2dk++pJkFUxhkLvMA1x1vpziPIGgJ4BvgJ0sIcIaiV
+	 +mcI22mFeYQNCLIn7yTSs1i+IYt4P5TRMWKBiYus2UmL5NuIGyxPZbj/itWWyxr2Eew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1RLC59z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHhp13ub;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D24F60D51FF;
-	Mon, 21 Dec 2026 17:26:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E7D608DA8B;
+	Mon, 21 Dec 2026 17:26:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1RLC59z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701461F000E8;
-	Mon, 21 Dec 2026 17:26:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHhp13ub
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64AD81F000DA;
+	Mon, 21 Dec 2026 17:26:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874004;
-	bh=u0QQgXrUTkYn5LVdxBaz8VxrIc249wWoVhQLtB15qYo=;
+	s=k20260515; t=1797874006;
+	bh=okXTwv7cBo4v1VMN0ZWDQ0q2ssEvVAv7n89TiuHpn9s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l1RLC59zp5TnOLXo+bQXhYA+F8fUEKp+6+dmvTYmzDWmuxCVBBj3HKpTQFqWd75nQ
-	 aOLyTZuVGQgJwOF7yrDTM7ysIsQNHGIf/1aHRa+ZNA5SVAeew5+La7ov2f7vHxq7uj
-	 2DVuYxlV2+O841Na0pifOz1/KhgCT/PaQDOItFeD6FIU24gJlQxqk6gAZxYqLfrbyo
-	 u9FF8dEXToA8USUBB4T2oNvVC5lO2/CIOF4kCLsisT40J5zQK0Qdlnaf7/JnwUk5tQ
-	 ybSHUp9LQe+iE8md6b7sOC4A5vK3RTsR/SrPEiHx7zdfIAdJMERP6aylGB7VNRvjUk
-	 7mNJWQlkLe1Ng==
+	b=DHhp13ubpmrHItlV/YsoqJtrLBcRqGEo6Sj6z8e0ArzfSn5PPwUfzw3RJ7YXUIzMD
+	 IUy1ercjkvBkpMe8HNsNDLXVZb2IQxY1k6XTfCmL84CwY0qdmENL78UcYhSwpyCBdh
+	 WMTROdLIsA/GzeEADDTd2mo3lGF58r/L1pUiE1Wp4XTEeim4+/edAy2RhG79UxpqPj
+	 W7iQjHN+Ndvg0G0pppILJ3++DpfG22cg56rne58aRPbCmRNI6RNNKI6CRHp4n5mTmc
+	 NtedBavxB6a4O2X90QCj3LMpUgbXl9mDttxnpjpgFPp55TlNXaPE6DJ1hDo+utrkTZ
+	 +Ebqxz70FZCMg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: James Hilliard <james.hilliard1@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Ilya Pavlukhin <i.pavluhin@ya.ru>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	peppe.cavallaro@st.com,
-	alexandre.torgue@foss.st.com,
-	joabreu@synopsys.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	mcoquelin.stm32@gmail.com,
-	wens@csie.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: stmmac: sun8i: reset the MAC after PHY initialization
-Date: Mon, 21 Dec 2026 11:55:43 -0500
-Message-ID: <20261221171316.1184659-428-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add support for CLSA0102
+Date: Mon, 21 Dec 2026 11:55:44 -0500
+Message-ID: <20261221171316.1184659-429-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -83,341 +71,339 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Ilya Pavlukhin <i.pavluhin@ya.ru>
 
-[ Upstream commit fee9c17671b6fc008398ad389434eeb134e028fe ]
+[ Upstream commit 7cd9f9f4e1f5fdf22720e1dd13050c6de67cde9e ]
 
-The MAC software reset needs a running receive clock from the PHY.
-Resetting the MAC at the end of probe therefore fails when the PHY driver
-has not been loaded or its probe has deferred on a missing supplier. The
-failure removes the MAC and its MDIO bus, so loading the missing driver
-later cannot recover the interface without reprobing the MAC.
+The Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0) drives its bass speakers
+with two CS35L41 amplifiers, described by ACPI HID CLSA0102 without a
+_DSD. The node has the same layout as CLSA0100/CLSA0101: both amps in
+one node, reset on GPIO index 0 and the interrupt on a GpioInt. Unlike
+the Legion 7 there is no speaker ID GPIO, index 2 is the interrupt line.
 
-Perform the software reset in the DMA reset callback instead. The stmmac
-core calls it during hardware setup after attaching and initializing the
-PHY, and resumes a suspended PHY before reopening or resuming the MAC.
-Mask interrupts before requesting the reset and retain the existing
-DMA and interrupt-register clearing even if the reset times out. Return
-reset errors through the normal hardware-setup error path.
+The Windows driver runs the amps from an external VSPK supply
+(ExternalVspkControl, boost converter disabled), so use
+CS35L41_EXT_BOOST with the VSPK switch on GPIO1. With the internal
+boost converter enabled the amps report "Amp short error" during
+playback.
 
-Remove the unconditional reset from probe. Keep the separate H3 MDIO-mux
-reset after switching the mux and powering the selected PHY, since it is
-needed to latch the selected interface before MDIO accesses.
+There is no _SUB in the ACPI node, so the firmware files are looked up
+by the codec SSID, 17aa3856.
 
-Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Link: https://patch.msgid.link/20260927-submit-h616-emac1-v1-v6-1-e64971f4e414@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=215632
+Assisted-by: Claude Opus 5
+Signed-off-by: Ilya Pavlukhin <i.pavluhin@ya.ru>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260920092808.17234-4-i.pavluhin@ya.ru
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6. It fixes a confirmed loss of
-Ethernet on existing boards in this tree, the patch is 26+/27− in one
-file and applies cleanly, and the stmmac core change it depends on is
-already here.
-
-The main evidence is an independent report. In August 2026 Pedro Santos
-posted a net patch with the same approach and a concrete failure on an
-Orange Pi Zero 3 (H618 + YT8531 PHY). After an ifdown and a warm reboot,
-the PHY comes back still powered down, so it sends no receive clock. The
-MAC reset at probe never completes, probe fails with -ETIMEDOUT, and the
-interface never appears. He saw the reset bit still set after 10
-seconds, so a longer timeout would not help. That board's device tree is
-in this tree, and its MAC takes the probe-time reset path this commit
-removes.
+I've finished checking. The series is self-contained and applies cleanly
+to 7.3.6. Here is the write-up.
 
 ## Phase 1: Commit message
-- **1.1 Record:** subsystem `net: stmmac: sun8i:`. The verb is "reset …
-  after"; the intent is to move the MAC soft reset from probe to the DMA
-  reset callback, which runs once the PHY is up. This is a bug fix in
-  practice.
-- **1.2 Record:** Tested-by and Reviewed-by from Maxime Chevallier
-  (Bootlin, stmmac reviewer), author's SoB, `Link:` to the v6 posting,
-  SoB from Jakub Kicinski. No Reported-by, no `Fixes:`, no Cc: stable.
-  The posted v5 and v6 both had `Fixes: 9f93ac8d4085 ("net-next: stmmac:
-  Add dwmac-sun8i")`. That tag is gone from the applied commit, so it
-  was dropped when Jakub applied it.
-- **1.3 Record:** The MAC soft reset needs a running receive clock from
-  the PHY. If that clock is missing when probe runs, the reset times out
-  and probe fails. The MAC and its MDIO bus are torn down and nothing
-  ever retries.
-- **1.4 Record:** It is a real fix, but it arrived as patch 1/3 of a
-  series adding a new SoC variant (H616 EMAC1).
 
-## Phase 2: Diff analysis
-- **2.1 Record:** one file, about 26 lines added and 27 removed.
-  Touched: `sun8i_dwmac_reset()` (signature changed to take `ioaddr`),
-  `sun8i_dwmac_dma_reset()`, `mdio_mux_syscon_switch_fn()` and
-  `sun8i_dwmac_probe()`. A surgical change.
-- **2.2 Record:**
-  - `sun8i_dwmac_dma_reset()` used to only clear registers and return 0.
-    It now masks interrupts, does the real soft reset, still clears DMA
-    and interrupt state even on timeout, and returns the reset result.
-  - The unconditional reset in the probe `else` branch (variants without
-    an internal PHY) is removed.
-  - The mux-switch reset stays, now with its own error print.
-- **2.3 Record:** hardware sequencing bug. The reset ran before anything
-  guaranteed the PHY's receive clock. It now runs from
-  `stmmac_hw_setup()` → `stmmac_init_dma_engine()` → `stmmac_reset()`,
-  after the PHY has been attached and resumed.
-- **2.4 Record:** The logic is easy to check. One side effect: the sun8i
-  reset callback can now return an error on open, resume and MTU change,
-  where before it never failed.
+**1.1** Record: `ALSA: hda: cs35l41:`, verb "Add support for". It
+enables a new ACPI HID (CLSA0102) for the bass-speaker amplifiers of the
+Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0).
+
+**1.2** Record: tags:
+- `Link:` bugzilla 215632
+- `Assisted-by: Claude Opus 5`
+- SoB from Ilya Pavlukhin (author) and Takashi Iwai (maintainer)
+- `Link:` patch.msgid `20260920092808.17234-4`, which makes it patch 3/4
+- No Reported-by, Tested-by, Fixes or Cc: stable tags.
+
+**1.3** Record: the symptom is that on Linux only the two tweeters work
+and the two bass speakers stay silent. The ACPI node has no `_DSD`, and
+its layout matches CLSA0100/0101 except that index 2 is the interrupt
+line, not a speaker ID GPIO. Windows runs the amps with an external VSPK
+supply. With the internal boost the amps report "Amp short error". There
+is no `_SUB`, so firmware lookup uses the codec SSID 17aa3856.
+
+**1.4** Record: this is hardware enablement (a new ID plus a board
+config), not a hidden bug fix. It belongs to the device-ID/quirk class.
+
+## Phase 2: Diff
+
+**2.1** Record: 2 files, +31/-0.
+- `cs35l41_hda_i2c.c` +3: a new `strstr` branch in
+  `cs35l41_hda_i2c_probe()` and an ACPI match entry.
+- `cs35l41_hda_property.c` +28: a new static
+  `lenovo_yoga_slim7_carbon_no_acpi()` and one table entry.
+
+It is a surgical, driver-local change.
+
+**2.2** Record: before the patch, CLSA0102 does not match and the probe
+returns `-ENODEV`. After it, the probe binds, and
+`cs35l41_add_dsd_properties()` sends HID CLSA0102 (ssid NULL, so any
+SSID matches) to the new function. That function sets:
+- the index from the I2C address
+- the reset GPIO at index 0
+- `speaker_id = -ENOENT`
+- `CS35L41_EXT_BOOST`
+- GPIO1 as the VSPK switch and GPIO2 as the interrupt
+
+**2.3** Record: category (h), hardware enablement. It copies
+`lenovo_legion_no_acpi()`'s CLSA0101 branch, minus the speaker-ID GPIO
+lookup.
+
+**2.4** Record: obviously correct by comparison with the existing Legion
+handler. Code paths run only for HID CLSA0102, so the regression risk
+for other systems is nil.
 
 ## Phase 3: Git history
-- **3.1 Record:** blame shows the reset helper and the DMA reset
-  callback came from 9f93ac8d4085 (v4.13). The probe-time `else` reset
-  came from 634db83b82658 (2017, v4.15). The behaviour has been the same
-  in every tree since.
-- **3.2 Record:** The applied commit has no `Fixes:`. The posted target,
-  9f93ac8d4085, is in this tree.
-- **3.3 Record:** Mainline is fee9c17671b6f, patch 1/3; patches 2 and 3
-  add the H616 EMAC1 binding and variant. Nothing in this fix depends on
-  them.
-  - The one prerequisite that matters is 06232cb44bc8e, which resumes
-    the PHY before hardware setup on reopen. It is an ancestor of this
-    tree's HEAD.
-  - Without it, an MTU change on a running interface would hit the reset
-    while the PHY is powered down.
-- **3.4 Record:** James Hilliard is an active stmmac contributor. His
-  separate series of stmmac core error-path fixes, which grew to 19
-  patches, mostly did not land.
-- **3.5 Record:** It applies standalone. The upstream parent and v7.3.6
-  differ in this file only in an unrelated `get_ephy_nodes()` hunk.
+
+**3.1** Record: the code it extends (`lenovo_legion_no_acpi`, the prop-
+model table, the i2c probe matching) is present in 7.3.6
+(`cs35l41_hda_property.c:416-439`, `:464-465`;
+`cs35l41_hda_i2c.c:22-47`).
+
+**3.2** Record: no Fixes: tag, which is expected for enablement.
+
+**3.3** Record: this is patch 3/4 of a series. Mainline commits:
+- 1/4 `e4f960371ffdc` ACPI: scan: Add CLSA0102 to the serial bus ignore
+  list (Rafael ack)
+- 2/4 `5a0f971766c27` platform/x86: serial-multi-instantiate: Add
+  CLSA0102
+- 3/4 `7cd9f9f4e1f5f` (this patch)
+- 4/4 `2afb053cf1e92` ALSA: hda/realtek: Add quirk for Lenovo Yoga Slim
+  7 Carbon 14ACN6
+
+All four are in v7.4-rc1 and none are in HEAD. This patch does nothing
+useful on its own:
+- Without 1/4 and 2/4 the I2C clients for both amps are never created.
+- Without 4/4 the codec never binds the amps and never clocks I2S, so
+  the amps fail with `Enable(1) failed: -110`.
+
+**3.4** Record: the author is a first-time contributor. Takashi Iwai
+(maintainer) applied the series after Stefan Binding (Cirrus) confirmed
+it.
+
+**3.5** Record: prerequisites in this tree:
+- `CS35l41_VSPK_SWITCH` and `CS35L41_EXT_BOOST` handling exist
+  (`cs35l41_hda.c:697,1716`).
+- The codec-SSID fallback for a missing `_SUB` exists
+  (`cs35l41_hda.c:1489-1491`).
+- For 4/4, `comp_generic_fixup` exists (`alc269.c:3292`) and
+  HDA_CODEC_QUIRK is used in the local table.
 
 ## Phase 4: Mailing list
-- **4.1 Record:** b4 dig shows v1–v6. Changes in v3–v5:
-  - v3: the reset move was added.
-  - v4: the timeout handling was kept.
-  - v5: Maxime asked for the generic core fixes to go to net separately;
-    the `Fixes:` tag was added.
-  - v6: tags only. No NAKs.
-- **4.2 Record:** It went to the netdev maintainers, Chen-Yu Tsai,
-  Jernej Skrabec, Samuel Holland, Corentin Labbe, linux-sunxi and
-  netdev. Maxime tested on H2+.
-- **4.3 Record:** Pedro Santos, 2026-08-22, "[PATCH net] net: stmmac:
-  dwmac-sun8i: reset the EMAC when opening, not when probing":
-  - Same approach, same `Fixes:` tag.
-  - Reproduces the Orange Pi Zero 3 failure with BMCR and
-    EMAC_BASIC_CTL1 readings.
-  - Tested over 5 warm reboots and a cold boot.
-  - Paolo Abeni forwarded an AI review with Medium concerns (100 ms
-    timeout, comment placement). No v2 was posted. This mainline commit
-    supersedes it.
-- **4.4 Record:** The review bot raised three points on v6:
-  - H3/H5 boards using an external PHY are still exposed through the
-    mux-switch reset.
-  - The 100 ms timeout may be tight right after the PHY resumes.
-  - A failed reopen after an MTU change can double-free DMA rings in the
-    stmmac core.
 
-  The double free is a core bug that already existed. It was unreachable
-on sun8i only because this reset never failed. Other stmmac variants
-whose DMA reset can time out (dwmac1000, dwmac4) are already exposed to
-it.
-- **4.5 Record:** No stable-specific discussion found. No regression
-  reports since the commit was merged; the only later hits are the net
-  pull for 7.4.
+**4.1** Record: b4 dig finds only v1 (4 patches plus cover). In the
+thread:
+- Takashi asked for Cirrus confirmation.
+- Stefan Binding replied "Looks all OK to me" and said he will send
+  firmware to linux-firmware.
+- Takashi then applied the series to sound for-next.
+- Rafael acked 1/4 and objected only to the Assisted-by tag ("Come
+  on."), not to the code.
+- Nobody NAKed it or nominated it for stable.
+
+**4.2** Record: the maintainers who reviewed it are Takashi Iwai (ALSA),
+Rafael Wysocki (ACPI) and Stefan Binding (Cirrus).
+
+**4.3** Record: the cover letter says it was tested on the 14ACN6 (BIOS
+H5CN42WW) with all four speakers working. Tuned firmware
+(`cs35l41-dsp1-spk-prot-17aa3856*`) is not in linux-firmware yet, so the
+driver falls back to the default spk-prot firmware. I did not fetch the
+bugzilla page.
+
+**4.4** Record: all four patches are needed together (see 3.3).
+
+**4.5** Record: no stable-list discussion found. Precedent: the similar
+per-laptop CS35L41 enablement "ALSA: hda: Add Lenovo Legion 7i 16IAX7
+17AA3874 quirk" went into both 6.12.y (`2e2a77d9fe9d1`) and 6.18.y
+(`6b3d24620ed7a`).
 
 ## Phase 5: Code semantics
-- **5.1 Record:** `sun8i_dwmac_dma_reset`, `sun8i_dwmac_reset`,
-  `mdio_mux_syscon_switch_fn`, `sun8i_dwmac_probe`.
-- **5.2 Record:** `.reset` reaches `stmmac_reset()` (hwif.c:100), called
-  from `stmmac_init_dma_engine()` (stmmac_main.c:3286), which is called
-  from `stmmac_hw_setup()`. That in turn runs from `__stmmac_open()`
-  (open, MTU change, XDP) and `stmmac_resume()`.
-- **5.3 Record:** In this tree, `phylink_prepare_resume()` runs before
-  `stmmac_hw_setup()` in both `__stmmac_open()` and `stmmac_resume()`,
-  and stmmac sets `mac_requires_rxc` (stmmac_main.c:1387).
-- **5.4 Record:** Reached on every boot or probe of the affected boards.
-  The warm-reboot case only needs a normal ifdown followed by a reboot.
-- **5.5 Record:** Other stmmac variants already do their soft reset
-  inside this callback, not at probe.
 
-## Phase 6: This tree
-- **6.1 Record:** The tree is v7.3.6. The probe-time reset is present at
-  lines 1220–1223. `sun50i-h618-orangepi-zero3.dts` is present, and
-  `sun50i-h616.dtsi` gives emac0 the `allwinner,sun50i-a64-emac`
-  fallback (no internal PHY), so it takes the reset path being removed.
-- **6.2 Record:** `git apply --check` is clean (offset −4).
-- **6.3 Record:** No equivalent fix is in this tree.
+**5.1** Record: functions touched are `cs35l41_hda_i2c_probe()` and the
+new `lenovo_yoga_slim7_carbon_no_acpi()`. The latter is reached through
+`cs35l41_add_dsd_properties()` (`property.c:576-590`).
+
+**5.2–5.4** Record: called during I2C probe of the amp clients. That
+happens at boot on this laptop only.
+
+**5.5** Record: the pattern is the same as CLSA0100/0101 at every layer
+(scan.c, SMI, cs35l41, realtek).
+
+## Phase 6: Local tree
+
+**6.1** Record: the tree is v7.3.6. The driver and all surrounding
+infrastructure exist here. CLSA0102 is absent from every layer.
+
+**6.2** Record: all four series patches pass `git apply --check` on
+7.3.6. 1/4 to 3/4 apply exactly; 4/4 applies with line offsets only.
+
+**6.3** Record: no earlier CLSA0102 support exists, and no other table
+entry for SSID 0x3856 exists in `alc269.c`.
 
 ## Phase 7: Subsystem
-- **7.1 Record:** Ethernet driver for Allwinner SoCs
-  (`drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c`). It is used on
-  many popular SBCs (Orange Pi, Pine64, BigTreeTech and others).
-- **7.2 Record:** stmmac is actively developed. The sun8i glue code
-  changes rarely.
+
+**7.1** Record: ALSA HDA side-codec driver. Peripheral criticality: one
+laptop model.
+
+**7.2** Record: actively maintained. Per-model CS35L41 entries are
+routinely backported.
 
 ## Phase 8: Impact and risk
-- **8.1 Record:** Allwinner boards using dwmac-sun8i, mainly those with
-  an external PHY.
-- **8.2 Record:** Triggered by a warm reboot after ifdown on boards with
-  no PHY reset line, or a PHY that is not clocking at probe time.
-  Deterministic on the affected boards.
-- **8.3 Record:** No Ethernet until the next cold boot. Severity HIGH
-  for those users.
-- **8.4 Record:** Benefit is high. Risk is low to medium: the reset now
-  runs on every open and resume, and a timeout there now fails hardware
-  setup. It has been in mainline since v7.4-rc1 with no follow-up fixes
-  or reverts.
+
+**8.1** Record: affects owners of the Yoga Slim 7 Carbon 14ACN6, a 2021
+Ryzen 5000 laptop. The bugzilla report dates from 2022.
+
+**8.2** Record: no trigger is involved. On every boot of that laptop,
+half the speakers don't work.
+
+**8.3** Record: failure mode is non-working hardware (bass speakers
+silent). Severity: medium for the affected users. No crash.
+
+**8.4** Record: benefit is moderate for a real user population. Risk is
+very low: the code only matches HID CLSA0102, and the realtek quirk only
+matches codec SSID 17aa:3856.
 
 ## Phase 9: Synthesis
+
+**9.1** Evidence:
 - **For:**
-  - Documented failure on existing hardware.
-  - Small, single file, clean apply.
-  - Tested by Maxime on H2+ and, for the identical approach, by Pedro on
-    H618.
-  - Reviewed by the stmmac reviewer.
-  - The author meant it as a fix (`Fixes:` was in the posting).
-  - The prerequisite 06232cb44bc8e is present.
-  - No regressions reported.
+  - device-ID/quirk-class enablement for existing drivers
+  - tiny and isolated, cannot affect other machines
+  - tested on the hardware and confirmed by the Cirrus maintainer
+  - the whole series applies cleanly to 7.3.6
+  - same-type precedent shipped in 6.12.y and 6.18.y
 - **Against:**
-  - It went in through net-next and the `Fixes:` tag was dropped when it
-    was applied.
-  - It changes when the reset happens, and makes the already-broken core
-    error path after a failed MTU-change reopen reachable on sun8i.
-  - The H3/H5 mux-switch reset path is still exposed.
-- **9.2 stable rules:**
-  1. Obviously correct and tested: PASS.
-  2. Fixes a real bug: PASS.
-  3. Important: PASS (lost network interface).
-  4. Small: PASS.
-  5. No new feature or API: PASS.
-  6. Applies to this tree: PASS.
-- **9.3 Record:** It works like a hardware-sequencing workaround; no
-  formal exception category applies.
+  - useless without its three siblings
+  - adds a new (small) board-config function, not just a table line
+  - tuned firmware not yet in linux-firmware (default firmware fallback
+    works)
+
+**9.2** Stable rules checklist:
+1. Obviously correct and tested: PASS (hardware-tested, Cirrus OK,
+   mirrors the CLSA0101 path)
+2. Fixes a real bug that affects users: PASS (silent bass speakers,
+   bugzilla 215632)
+3. Important issue: FAIL on its own (no crash or corruption), but
+   covered by the hardware-enablement exception
+4. Small and contained: PASS (+31 lines; series is +61)
+5. No new features or APIs: PASS (new HID for an existing driver, no
+   user API)
+6. Applies to the local tree: PASS (all four apply)
+
+**9.3** Exception category: new device ID plus hardware quirk for an
+existing driver.
+
+**9.4** Decision: backport as part of the full 4-patch series. 1/4
+(`e4f960371ffdc`), 2/4 (`5a0f971766c27`) and 4/4 (`2afb053cf1e92`) must
+go with it. Taking this patch alone would add a match that never
+produces working audio.
 
 ## Verification
-- [Phase 1] Read the commit in ~/linux (fee9c17671b6f); confirmed the v6
-  posting carried a `Fixes:` tag that the applied commit lacks.
-- [Phase 2] Read the 7.3.6 code: the probe `else` reset is at lines
-  1220–1223, and `sun8i_dwmac_dma_reset()` returns 0 unconditionally.
-- [Phase 3] `git blame`: 9f93ac8d4085 (v4.13) and 634db83b82658. `git
-  merge-base --is-ancestor 06232cb44bc8e HEAD`: present. `git describe
-  --contains fee9c17671b6f`: v7.4-rc1. No later commits to this file in
-  mainline or next-20261127 that fix or revert it.
-- [Phase 4] `b4 dig -a`: v1–v6. Read the v5 and v6 threads (Maxime's
-  tags and his request to move the core fixes to net, the review-bot
-  findings). Read Pedro Santos's 2026-08-22 patch and Paolo's reply via
-  lei. A lore search found no regression reports since October.
-- [Phase 5] Confirmed the call chain `stmmac_reset()` →
-  `stmmac_init_dma_engine()` → `stmmac_hw_setup()` from
-  `__stmmac_open()` and `stmmac_resume()`, with
-  `phylink_prepare_resume()` before it in both.
-- [Phase 6] `git apply --check` is clean. Confirmed the Orange Pi Zero 3
-  device tree is present and its emac0 uses the a64 fallback (no
-  internal PHY).
-- UNVERIFIED: not compile-tested (a clean apply using only symbols
-  already in the file). Not tested on hardware. Whether 100 ms is enough
-  for every PHY right after it resumes is unknown; the testers above saw
-  no problem.
+
+- [Phase 1] Read the full commit message. It is patch -4 of msgid
+  `20260920092808.17234`, with no Reported-by or Tested-by.
+- [Phase 2] Read the diff: +3 lines in i2c.c, +28 in property.c, all
+  keyed on "CLSA0102".
+- [Phase 3] `git log --grep CLSA0102 origin/master`: found the 4-commit
+  series. `merge-base --is-ancestor`: all four are in v7.4-rc1 and none
+  are in HEAD.
+- [Phase 3] grep in 7.3.6: CLSA0100/0101 exist in scan.c:1765, serial-
+  multi-instantiate.c:427 and the cs35l41 files. CLSA0102 is absent
+  everywhere.
+- [Phase 3] `cs35l41_hda.c:1489-1491`: the codec-SSID fallback for a
+  missing `_SUB` is present. `CS35l41_VSPK_SWITCH` and EXT_BOOST
+  handling are present.
+- [Phase 4] `b4 dig -a`: only v1 exists. I saved the thread mbox and
+  read the cover letter, Rafael's ack, Takashi's request, Stefan
+  Binding's OK, and Takashi's "applied to for-next".
+- [Phase 4] Precedent: `git log stable/linux-6.12.y` and
+  `stable/linux-6.18.y` contain the Legion 7i 17AA3874 quirk backport.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeds for all
+  four series patches; 4/4 needs only offsets.
+- [Phase 6] grep `alc269.c` for 0x3856: no existing entry, so no
+  collision.
+- UNVERIFIED: I did not open the bugzilla 215632 page, so I can't say
+  how many users are affected.
+- UNVERIFIED: no build or boot test of the series on 7.3.6.
+
+This is per-laptop hardware enablement in the device-ID/quirk class,
+with no effect on other systems. It is worth taking for 7.3.y only
+together with the other three CLSA0102 patches.
 
 **YES**
 
- .../net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 53 +++++++++----------
- 1 file changed, 26 insertions(+), 27 deletions(-)
+ .../hda/codecs/side-codecs/cs35l41_hda_i2c.c  |  3 ++
+ .../codecs/side-codecs/cs35l41_hda_property.c | 28 +++++++++++++++++++
+ 2 files changed, 31 insertions(+)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index 48c52eb962335..9598c386bb216 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -269,11 +269,33 @@ static const struct emac_variant emac_variant_h6 = {
- #define SYSCON_ETCS_EXT_GMII	0x1
- #define SYSCON_ETCS_INT_GMII	0x2
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c b/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
+index fdf406e92fca4..59b82238f2b8b 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
+@@ -23,6 +23,8 @@ static int cs35l41_hda_i2c_probe(struct i2c_client *clt)
+ 		device_name = "CLSA0100";
+ 	else if (strstr(dev_name(&clt->dev), "CLSA0101"))
+ 		device_name = "CLSA0101";
++	else if (strstr(dev_name(&clt->dev), "CLSA0102"))
++		device_name = "CLSA0102";
+ 	else if (strstr(dev_name(&clt->dev), "CSC3551"))
+ 		device_name = "CSC3551";
+ 	else
+@@ -45,6 +47,7 @@ static const struct i2c_device_id cs35l41_hda_i2c_id[] = {
+ static const struct acpi_device_id cs35l41_acpi_hda_match[] = {
+ 	{"CLSA0100", 0 },
+ 	{"CLSA0101", 0 },
++	{"CLSA0102", 0 },
+ 	{"CSC3551", 0 },
+ 	{}
+ };
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+index 416d7bf3e289c..c4f2bbed07480 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+@@ -439,6 +439,33 @@ static int lenovo_legion_no_acpi(struct cs35l41_hda *cs35l41, struct device *phy
+ 	return 0;
+ }
  
-+static int sun8i_dwmac_reset(void __iomem *ioaddr)
++/*
++ * Device CLSA0102 (Lenovo Yoga Slim 7 Carbon 14ACN6) has the same ACPI layout as CLSA010(0/1):
++ * no _DSD, both amps in one node, reset on GPIO index 0. It has no speaker ID GPIO, the
++ * interrupt GPIO sits at index 2. The speakers use an external VSPK supply switched by GPIO1
++ * (the Windows driver sets ExternalVspkControl and keeps the boost converter off).
++ */
++static int lenovo_yoga_slim7_carbon_no_acpi(struct cs35l41_hda *cs35l41, struct device *physdev,
++					    int id, const char *hid)
 +{
-+	u32 v;
++	struct cs35l41_hw_cfg *hw_cfg = &cs35l41->hw_cfg;
 +
-+	v = readl(ioaddr + EMAC_BASIC_CTL1);
-+	writel(v | 0x01, ioaddr + EMAC_BASIC_CTL1);
++	/* check I2C address to assign the index */
++	cs35l41->index = id == 0x40 ? 0 : 1;
++	cs35l41->channel_index = 0;
++	cs35l41->reset_gpio = gpiod_get_index(physdev, NULL, 0, GPIOD_OUT_HIGH);
++	cs35l41->speaker_id = -ENOENT;
++	hw_cfg->spk_pos = cs35l41->index;
++	hw_cfg->bst_type = CS35L41_EXT_BOOST;
++	hw_cfg->gpio1.func = CS35l41_VSPK_SWITCH;
++	hw_cfg->gpio1.valid = true;
++	hw_cfg->gpio2.func = CS35L41_INTERRUPT;
++	hw_cfg->gpio2.valid = true;
++	hw_cfg->valid = true;
 +
-+	/* The timeout was previously set to 10ms, but some board (OrangePI0)
-+	 * need more if no cable plugged. 100ms seems OK
-+	 */
-+	return readl_poll_timeout(ioaddr + EMAC_BASIC_CTL1, v,
-+				  !(v & 0x01), 100, 100000);
++	return 0;
 +}
 +
- /* sun8i_dwmac_dma_reset() - reset the EMAC
-  * Called from stmmac via stmmac_dma_ops->reset
-  */
- static int sun8i_dwmac_dma_reset(void __iomem *ioaddr)
+ static int missing_speaker_id_gpio2(struct cs35l41_hda *cs35l41, struct device *physdev, int id,
+ 				    const char *hid)
  {
-+	int ret;
-+
-+	writel(0, ioaddr + EMAC_INT_EN);
-+
-+	/* The PHY receive clock must be running for the reset to complete. */
-+	ret = sun8i_dwmac_reset(ioaddr);
-+
-+	/* Leave DMA and interrupts disabled even if the reset timed out. */
- 	writel(0, ioaddr + EMAC_RX_CTL1);
- 	writel(0, ioaddr + EMAC_TX_CTL1);
- 	writel(0, ioaddr + EMAC_RX_FRM_FLT);
-@@ -281,7 +303,7 @@ static int sun8i_dwmac_dma_reset(void __iomem *ioaddr)
- 	writel(0, ioaddr + EMAC_TX_DESC_LIST);
- 	writel(0, ioaddr + EMAC_INT_EN);
- 	writel(0x1FFFFFF, ioaddr + EMAC_INT_STA);
--	return 0;
-+	return ret;
- }
- 
- /* sun8i_dwmac_dma_init() - initialize the EMAC
-@@ -738,27 +760,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
- 	writel(v, ioaddr + EMAC_TX_FLOW_CTL);
- }
- 
--static int sun8i_dwmac_reset(struct stmmac_priv *priv)
--{
--	u32 v;
--	int err;
--
--	v = readl(priv->ioaddr + EMAC_BASIC_CTL1);
--	writel(v | 0x01, priv->ioaddr + EMAC_BASIC_CTL1);
--
--	/* The timeout was previously set to 10ms, but some board (OrangePI0)
--	 * need more if no cable plugged. 100ms seems OK
--	 */
--	err = readl_poll_timeout(priv->ioaddr + EMAC_BASIC_CTL1, v,
--				 !(v & 0x01), 100, 100000);
--
--	if (err) {
--		dev_err(priv->device, "EMAC reset timeout\n");
--		return err;
--	}
--	return 0;
--}
--
- /* Search in mdio-mux node for internal PHY node and get its clk/reset */
- static int get_ephy_nodes(struct stmmac_priv *priv)
- {
-@@ -895,7 +896,9 @@ static int mdio_mux_syscon_switch_fn(int current_child, int desired_child,
- 		/* After changing syscon value, the MAC need reset or it will
- 		 * use the last value (and so the last PHY set).
- 		 */
--		ret = sun8i_dwmac_reset(priv);
-+		ret = sun8i_dwmac_reset(priv->ioaddr);
-+		if (ret)
-+			dev_err(priv->device, "EMAC reset timeout\n");
- 	}
- 	return ret;
- }
-@@ -1217,10 +1220,6 @@ static int sun8i_dwmac_probe(struct platform_device *pdev)
- 			dev_err(&pdev->dev, "Failed to register mux\n");
- 			goto dwmac_mux;
- 		}
--	} else {
--		ret = sun8i_dwmac_reset(priv);
--		if (ret)
--			goto dwmac_remove;
- 	}
- 
- 	pm_runtime_put(&pdev->dev);
+@@ -463,6 +490,7 @@ struct cs35l41_prop_model {
+ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
+ 	{ "CLSA0100", NULL, lenovo_legion_no_acpi },
+ 	{ "CLSA0101", NULL, lenovo_legion_no_acpi },
++	{ "CLSA0102", NULL, lenovo_yoga_slim7_carbon_no_acpi },
+ 	{ "CSC3551", "10251826", generic_dsd_config },
+ 	{ "CSC3551", "1025182C", generic_dsd_config },
+ 	{ "CSC3551", "10251844", generic_dsd_config },
 -- 
 2.53.0
 
