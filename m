@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874967;
-	b=4P8LiFS6hExgF5YYcu7hd5sAe+ORIupGZI/ALH/jE/zriPVlBAd+tkF8argLrSTi0c13
-	 3JHCANJJ4I15qGa/1VOYi6AaZcG9OKWx3XvGy0uwaubmQ2cDR1/ZPk0CGmDM/URsmuKeK
-	 nX25juJVfJu+Rgsm9jw0GVckkquarXD8HkcSyjgCRmh86pfphASEH2MKfGzNWKtIusdEj
-	 nII1bAk+j92yr0PYhUC3W4+ytCFxsMdW8+ZjMCgSxiF6iJ2PW95W6EQVDTAYHQ1e/CVZ0
-	 noAjKRs8oK/K5bUeVOfjPRptLeZZzG2spVGrNdTth/u7wKYB8KCOs8Az8tjBD/e445g==
+	t=1797874969;
+	b=F1KS5OYf75/5kkQknCmuVZm58KH6tVCXLbTNNzhmRTNKDWrBxDUfV6tC1Ns/jOiXsA0r
+	 dQGhDEZNc73JQR94WRS1RyI7YK+/m1jQCQf84O0GGjJDN4vSvIPR2L/Hc1otjDTrO587W
+	 80Trk2hy8C9J7ItpazK9Kkdvg4Aom6UFSfxhHoQWB3VzkaXK+ylvKNXAWLZGBWmFccJIR
+	 7CXOMjZ33emAnJ9x2/mXjYmnTmbWsfWSlAT6FR0ATfNdIfvA+g5q2IO5LJg3UFf7r4vHa
+	 sZUAKb6n6pNREjn4WPt45vmlkiOhZLoZmto/XTWJZpWlDGiDP4oEb/UzJ2+K2U/5qxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874969;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=3VOYU0E9TBhJOjU3kx0I0I3m+ACDrY8i+2lQkBQKbck=;
-	b=m+roIinf1ZKg5r5Kbhm651AJlpKQsne7AXvb55P8VckPjtXfG8WEQwnuQyiZKCXxpj5B
-	 5DiZFc6bimwij3aydCue/9DcsSQlOvQ1LLmTNcl61jTFj5Mw8YoUg4hu18uXwLFJNGWBo
-	 DS556DGZ+TpKgX/2m2zh/Kplj2vriuaBhilnalGN8sIPH3Z/uHOxq4LK57zsll/l8fsfH
-	 UUv79qPMNfdHMMV6DVrz97JAQqCQj3YBzheZARgaCrXCufbIStbO5MgSkqXbFawyZ/81F
-	 6HUNNNPfR6RMB+RHAshO9QF4QO9XOFpU2gC5CqX6yyXN72l2rkzHfu7uwLDh2L0cC/g==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=Vf21fYVCYA1CzfK2VOZQ2GTc3ihgscYMAwKtxRX88qY=;
+	b=WhBd8lr6bthFnNUbOktXiQzV7bsPI4XmjJ1wE+JPJCe1y9NaYJP9Ew1Yec92NA1wed7Z
+	 46i/YxfQpqZHOsRnxjPR59dP82F9QEfCBXTTBMDDcYkmoUQ+F549u5/T5uHt3OjaZ3ApE
+	 TbwGFuuW4t6qirZsTPUxQaX1eVLSYirUveAUp8b1ZROci6Jf6TcTpLZGwdHukozofKC3p
+	 T3/zx/IxG50UPj6weRdTlh5Gtfq4ttb45xZ0WyXeWP20Hr1D+DhzSE+I0oQbWRs/bHhKd
+	 sZF9fT+3mMzvDcHbvqn+7OyFj99MEW+oaTiodVQeIrm5pgcLjhahuBQu+kbrMzTmV9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8QSuxCk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8HPD9yw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 655576169127;
-	Mon, 21 Dec 2026 17:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B2E60726FC;
+	Mon, 21 Dec 2026 17:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8QSuxCk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6E151F000E7;
-	Mon, 21 Dec 2026 17:42:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8HPD9yw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D04C41F00AE8;
+	Mon, 21 Dec 2026 17:42:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874967;
-	bh=3VOYU0E9TBhJOjU3kx0I0I3m+ACDrY8i+2lQkBQKbck=;
+	s=k20260515; t=1797874969;
+	bh=Vf21fYVCYA1CzfK2VOZQ2GTc3ihgscYMAwKtxRX88qY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g8QSuxCk5waQYIGaSe9mlBIegrsZYzsRprrkB8fQYf0GkwQRdKK+/U5CvtI6lBPyV
-	 31OQP05BPhiOOqC0ssdVnZMEPlArxLrD5RHB4KSD4H6+MR3lcdfk3bN4xDj8JciJip
-	 V0XJ1YHM8bhoAhbbDecKoUAPpH8ZQhuUN1hnuJJ7UyaePr3sroNou+irlM2eYchdOa
-	 2jJ0uq79grSYTEidNMZUWUXSQrZBJnZlKGl3Yj+K1SapCt4Qhj2DTkqLFLjBAVG0OX
-	 Awfb4oXhSod5VGOXBVd8F4aY5kv0s9ZFMjk/xClgCdsy+UNcyrgjKDVUN9iI1o7SOt
-	 HoWhTc/z40iyQ==
+	b=Y8HPD9ywZMo4jBnwAAp1mNzob4WvDHiF1eNrFwb2GQuDQCbWTOL+TP6AmTuB/UEVJ
+	 X6gnbw8tBm2yyLR3YKZpUOwmtV75WE5JmBkFEqtfDlBk8ra8hx+2Yzy8uUCc2pcvK4
+	 ot89Cabr8cHou63HOpmcNVL6ASJeWrBDjNXgELFOMT8BDr7GVyodD4EFPwiWejKgG8
+	 8aYzwFLHFTh8dxJxxZyjq4XBhV6+KnbQhWavWIMGaGq9g158iboFdvmp+JPbtZPgVg
+	 GgdHT07yUDA4V6Uq4XaiCzuHy8/gztiBz2etvHTZQB1fEb4f3i2MtPZtdwjy4wevkp
+	 2wMWocjUmL3Xg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -55,9 +53,9 @@ Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: fw: reject empty UEFI DSM query bitmap
-Date: Mon, 21 Dec 2026 12:04:40 -0500
-Message-ID: <20261221171316.1184659-965-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: fix multi-link UHR association
+Date: Mon, 21 Dec 2026 12:04:41 -0500
+Message-ID: <20261221171316.1184659-966-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,248 +71,293 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 567d62c9eadb5e4d1a46e02819a807564d9cda11 ]
+[ Upstream commit 0bfef14586c1d2fa4aff5a4e75a669e0f2bccfcb ]
 
-Some platforms expose a UEFI DSM table with the expected revision
-but with an empty QUERY bitmap, which means no DSM function is
-advertised as valid.
+The maximum connection mode is still set to EHT, and in
+particular in multi-link this matters, the second link
+and further links are otherwise limited to EHT. Fix that.
 
-Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-Link: https://patch.msgid.link/20260922144819.fe9c61c887e1.I735e6a67f7fb4903ddeca84f0a2ca5cd062ba1df@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20260916120708.8ddea0cea883.I72e7fc58d65aca620a05a07b759755e5896f068f@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# wifi: iwlwifi: fw: reject empty UEFI DSM query bitmap: backport to the
-local 7.3.y tree
+**Backport `0bfef14586c1` to the checked-out Linux v7.3.6 tree.** This
+tree supports UHR, but mac80211 initializes secondary links with EHT as
+their maximum mode. Even when a station supports UHR, the association
+code takes the lower of those two values and omits UHR from the
+secondary link’s association profile. The one-line fix applies cleanly,
+compiles, and preserves the calculated mode and bandwidth limits for
+less-capable stations. [Local initializer](/home/sasha/linux-
+cve/net/mac80211/util.c:49) · [Mode calculation](/home/sasha/linux-
+cve/net/mac80211/mlme.c:6752) · [Association profile](/home/sasha/linux-
+cve/net/mac80211/mlme.c:2340)
 
-**Verdict: YES for this tree (v7.3.6).** The patch fixes a regression
-from v7.0, applies cleanly here, and is 6 lines.
+### Phase 1 — Commit message
 
-The bug: when a laptop's UEFI DSM table has the right revision but an
-empty QUERY bitmap, the driver never reads the ACPI DSM values. On those
-machines the BIOS settings for 6 GHz, 11be, UNII-4 and similar
-regulatory options are silently dropped. Kernels up to v6.19 handled
-this case correctly.
+- **1.1 Record:** Subsystem `wifi: mac80211`, action `fix`. The stated
+  intent is to allow UHR on the second and subsequent links of a multi-
+  link association.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Johannes
+  Berg <johannes.berg@intel.com>` and `Link:` to the [original submissio
+  n](https://patch.msgid.link/20260916120708.8ddea0cea883.I72e7fc58d65ac
+  a620a05a07b759755e5896f068f@changeid).
+- **1.3 Record:** The author identifies a stale EHT maximum and
+  describes a link-mode downgrade. The message gives no affected
+  release, crash trace, or separate user report. [Upstream commit](https
+  ://kernel.googlesource.com/pub/scm/linux/kernel/git/iwlwifi/iwlwifi-
+  next/%2B/0bfef14586c1d2fa4aff5a4e75a669e0f2bccfcb)
+- **1.4 Record:** This is an explicit functional fix. The local
+  association code confirms the symptom described in the message.
 
-## Phase 1: Commit message
+### Phase 2 — Diff
 
-- **Step 1.1, subject.** Record: subsystem `wifi: iwlwifi: fw:`, verb
-  "reject". It stops the driver from accepting an invalid (empty) UEFI
-  DSM table.
-- **Step 1.2, tags.** Record: author is Pagadala Yesu Anjaneyulu
-  (Intel), committed by Miri Korenblit (iwlwifi maintainer). There is
-  one Link: (patch.msgid). There are no Fixes:, Reported-by:, Tested-
-  by:, Reviewed-by: or Cc: stable tags.
-- **Step 1.3, body.** Record: "Some platforms expose a UEFI DSM table
-  with the expected revision but with an empty QUERY bitmap". So real
-  platforms ship this table. The message does not spell out the
-  consequence; Phase 2 does.
-- **Step 1.4, hidden fix?** Record: yes. The function already carries a
-  comment saying an invalid UEFI table must fall back to ACPI. This
-  patch makes the "empty bitmap" case count as invalid so that fallback
-  happens.
+- **2.1 Record:** One file, `net/mac80211/util.c`, with one insertion
+  and one deletion. The sole hunk changes the file-scope constant
+  `ieee80211_conn_settings_unlimited`. No function body changes.
+- **2.2 Record:** The `.mode` initializer changes from
+  `IEEE80211_CONN_MODE_EHT` to `IEEE80211_CONN_MODE_HIGHEST`, which
+  resolves to `IEEE80211_CONN_MODE_UHR` in v7.3.6. The bandwidth ceiling
+  stays at 320 MHz. [Local mode definitions](/home/sasha/linux-
+  cve/net/mac80211/ieee80211_i.h:393)
+- **2.3 Record:** This is a logic error in normal association. Only the
+  association link can reuse matching authentication settings. Other
+  requested links start from the shared initializer. Taking the minimum
+  of EHT and UHR therefore caps those links at EHT. [Link
+  initialization](/home/sasha/linux-cve/net/mac80211/mlme.c:10469) ·
+  [Minimum calculation](/home/sasha/linux-cve/net/mac80211/mlme.c:6752)
+- **2.4 Record:** The fix corrects the starting ceiling. The station-
+  capability check, explicit UHR-disable flag, AP checks, and regulatory
+  downgrade still govern the result. The association-frame builder
+  already budgets space for the UHR capability element per link. These
+  checks support a low regression-risk assessment. [Station
+  checks](/home/sasha/linux-cve/net/mac80211/mlme.c:6705) · [AP
+  checks](/home/sasha/linux-cve/net/mac80211/mlme.c:404) · [Regulatory
+  check](/home/sasha/linux-cve/net/mac80211/mlme.c:1367) · [Frame
+  sizing](/home/sasha/linux-cve/net/mac80211/mlme.c:2574)
 
-## Phase 2: Diff analysis
+### Phase 3 — Git history
 
-- **Step 2.1, inventory.** Record: one file, `fw/uefi.c`, +6/-0, all
-  inside `iwl_uefi_load_dsm_values()`. It is a single-file surgical
-  change.
-- **Step 2.2, flow.**
-  - Before: with revision OK and QUERY == 0, the function sets
-    `dsm_source = UEFI` and `dsm_funcs_valid = BIT(DSM_FUNC_QUERY)`,
-    skips every function and returns 0.
-  - After: it returns -EINVAL before touching any `fwrt` state.
-- **Step 2.3, mechanism.** Record: logic/correctness bug in the cache
-  that ACPI and UEFI share.
-  - `GET_BIOS_TABLE()` (`fw/regulatory.c:12`) tries UEFI first and falls
-    back to `iwl_acpi_get_dsm()` when UEFI returns an error.
-  - With the bug, UEFI returns -EINVAL for every func except QUERY. The
-    ACPI fallback then sees `dsm_funcs_valid != 0`, treats the cache as
-    already loaded, never calls `iwl_acpi_load_dsm_values()`, and
-    returns -ENODATA.
-  - Result: every OEM DSM setting from ACPI is lost.
-- **Step 2.4, quality.** Record: obviously correct. The check sits
-  before any state is written, so `dsm_funcs_valid` stays 0 and the ACPI
-  load runs. The ACPI path then sets `BIT(QUERY)` itself
-  (`fw/acpi.c:241`), so the cache settles after one fallback. Regression
-  risk is minimal and limited to machines with an empty UEFI bitmap.
+- **3.1 Record:** Blame attributes the EHT initializer to `310c8387c638`
+  (“wifi: mac80211: clean up connection process”), first present in
+  v6.9. It became incorrect in v7.0, when `a1085114715e` (“wifi:
+  mac80211: add initial UHR support”) introduced UHR station connections
+  and defined `HIGHEST` as UHR. Both commits are ancestors of local
+  `HEAD`.
+- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
+  the introducing commits independently established when the stale
+  ceiling became observable.
+- **3.3 Record:** Recent `util.c` history includes UHR capability-field
+  ordering and channel-handling changes. The local initializer still
+  contains the original EHT value. The candidate has standalone value.
+- **3.4 Record:** Johannes Berg is the listed mac80211 maintainer. His
+  nearby changes include `8f076d9407f3`, concerning 20 MHz-only station
+  advertising, and `c5c853aa6dcb`, concerning an HT/HE mismatch.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15661)
+- **3.5 Record:** The candidate uses only the existing mode definition
+  and initializer. The UHR implementation is present locally, and the
+  patched translation unit builds without either neighboring change as
+  an additional prerequisite.
 
-## Phase 3: Git history
+### Phase 4 — Mailing lists and testing
 
-- **Step 3.1, blame.** Record: the function body comes from
-  `4172db83b0af6` ("wifi: iwlwifi: uefi: cache the DSM functions"),
-  which is in v7.0 and not in v6.19. The original UEFI DSM read is
-  `fc7214c3c9861` (v6.9).
-- **Step 3.2, no Fixes: tag.** Record: I traced the cause myself.
-  - `af60fe4b1236d` (acpi: cache the DSM functions, v7.0) and
-    `4172db83b0af6` (v7.0) merged the ACPI and UEFI caches into one
-    `dsm_funcs_valid` field.
-  - In v6.19, `iwl_uefi_get_dsm()` returned -EINVAL per function when
-    the bit was missing, and ACPI used its own `acpi_dsm_funcs_valid`.
-    So the fallback worked.
-  - This is a v7.0 regression, and both v7.0 commits are in this tree.
-- **Step 3.3, file history.** Record: no follow-up upstream references
-  `567d62c9eadb5`. Later `uefi.c` changes in mainline (GLUI, WRSS/EWSS,
-  TLV hardening) are unrelated. The patch is standalone; it was 13/15 in
-  an iwlwifi-next batch of independent patches.
-- **Step 3.4, author.** Record: regular Intel iwlwifi contributor; the
-  patch went in through the maintainer, Miri Korenblit.
-- **Step 3.5, dependencies.** Record: none. It only uses
-  `data->functions[DSM_FUNC_QUERY]`, `IWL_DEBUG_RADIO` and the existing
-  `out:` label.
+- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. Its
+  revision search found one v1 dated September 16, 2026. The retrieved
+  thread contained one message, with no reviewer objection, requested
+  change, or stable nomination. [Original
+  thread](https://lore.kernel.org/linux-wireless/20260916120708.8ddea0ce
+  a883.I72e7fc58d65aca620a05a07b759755e5896f068f@changeid/)
+- **4.2 Record:** `b4 dig -w` and the message headers identify Johannes
+  Berg as sender, `linux-wireless@vger.kernel.org` as recipient, and
+  Berg’s Intel address on Cc. The thread records no independent
+  reviewer. [Archived message](https://lore-kernel.gnuweeb.org/linux-wir
+  eless/20260916120708.8ddea0cea883.I72e7fc58d65aca620a05a07b759755e5896
+  f068f@changeid/)
+- **4.3 Record:** The commit link leads to the patch. An archive search
+  for the reported symptom returned only that submission. The separate
+  syzbot CI record shows passing patched KASAN build, boot, and fuzz
+  jobs. It supplies no UHR association result or affected-user count.
+  [CI results](https://ci.syzbot.org/series/188fad7d-6a91-4950-aa49-
+  5eb0c0fd2c5e)
+- **4.4 Record:** The archive and CI both identify a one-patch
+  submission. No companion patch was identified.
+- **4.5 Record:** Stable-archive mirror searches for the subject and for
+  the EHT-limit symptom returned no matches. No stable-specific
+  rationale was found or used in the decision.
 
-## Phase 4: Mailing list
+### Phase 5 — Code semantics and reachability
 
-- **Step 4.1.** Record: `b4 dig` found `[PATCH iwlwifi-next 13/15]` from
-  2026-09-22. There was one revision (v1). The saved thread is the cover
-  letter plus 15 patches, with no replies, NAKs or stable discussion.
-- **Step 4.2.** Record: sent and committed by the iwlwifi maintainer.
-- **Step 4.3.** Record: no bug report is linked. The commit message says
-  real platforms have this table layout.
-- **Step 4.4.** Record: the series is a batch of independent patches;
-  nothing else from it is needed.
-- **Step 4.5.** Record: a lore search for the subject only found the
-  "Networking for 7.4" pull request. There is no stable-list discussion.
+- **5.1 Record:** The modified symbol is a constant. The decisive
+  consumers are `ieee80211_mgd_assoc()` and
+  `ieee80211_determine_our_sta_mode_assoc()`.
+- **5.2 Record:** Direct references occur in managed association, multi-
+  link reconfiguration, mesh channel switching, and the HE/EHT
+  capability writers. Managed association also uses the default on its
+  single-link path when there are no matching authentication settings.
+  [Managed association](/home/sasha/linux-cve/net/mac80211/mlme.c:10521)
+  · [Reconfiguration](/home/sasha/linux-cve/net/mac80211/mlme.c:11454) ·
+  [Mesh](/home/sasha/linux-cve/net/mac80211/mesh.c:1287)
+- **5.3 Record:** The initializer has no callees. Its association
+  consumer calculates the local station mode and clamps it. Later,
+  `ieee80211_assoc_add_ml_elem()` builds each secondary link’s profile
+  through `ieee80211_add_link_elems()`, which calls
+  `ieee80211_put_uhr_cap()` only for a link whose mode reaches UHR. This
+  is the concrete effect on the outgoing request. [Profile
+  construction](/home/sasha/linux-cve/net/mac80211/mlme.c:2505) · [UHR
+  emission](/home/sasha/linux-cve/net/mac80211/mlme.c:2340)
+- **5.4 Record:** The userspace path is `NL80211_CMD_ASSOCIATE` →
+  `nl80211_associate()` → `cfg80211_mlme_assoc()` → `rdev_assoc()` →
+  `ieee80211_assoc()` → `ieee80211_mgd_assoc()`. Direct use requires
+  `CAP_NET_ADMIN` in the user namespace owning the network namespace.
+  [Command registration](/home/sasha/linux-
+  cve/net/wireless/nl80211.c:20069) · [Driver
+  callback](/home/sasha/linux-cve/net/mac80211/cfg.c:3614) · [Permission
+  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
+- **5.5 Record:** The unrestricted element parser already uses
+  `IEEE80211_CONN_MODE_HIGHEST`. The HE/EHT writers use the default for
+  bandwidth adjustment, and the mesh channel-switch parser’s mode
+  thresholds top out at EHT. Multi-link reconfiguration recalculates its
+  station mode directly. [Parser default](/home/sasha/linux-
+  cve/net/mac80211/ieee80211_i.h:2542) · [Bandwidth
+  adjustment](/home/sasha/linux-cve/net/mac80211/util.c:2601) · [Mesh
+  channel validation](/home/sasha/linux-
+  cve/net/mac80211/spectmgmt.c:206)
 
-## Phase 5: Code semantics
+### Phase 6 — Local applicability
 
-- **Step 5.1.** Record: `iwl_uefi_load_dsm_values()` is the only
-  function changed. Its only caller is `iwl_uefi_get_dsm()`, which
-  `iwl_bios_get_dsm()` reaches through `GET_BIOS_TABLE`.
-- **Step 5.2, callers of `iwl_bios_get_dsm()`.** Record:
-  - `mld/regulatory.c` (LARI config): DISABLE_SRD, 11AX, UNII4,
-    ACTIVATE_CHANNEL, ENABLE_6E, FORCE_DISABLE_CHANNELS, EDT, 11BE,
-    11BN, UNII_9, REGULATORY_CONFIG, QUERY.
-  - `mvm/fw.c`: the same set plus INDONESIA_5G2.
-  - `fw/regulatory.c:424`: RFI config.
-  - mvm and mld debugfs.
-- **Step 5.4, reachability.** Record: runs at every firmware load or
-  interface bring-up, but only when `uefi_tables_lock_status >
-  UEFI_WIFI_GUID_UNLOCKED` and the UEFI DSM variable has the empty-
-  bitmap layout.
-- **Step 5.5.** Record: the ACPI path already handles an empty QUERY by
-  marking the cache valid after its own load. This patch gives UEFI the
-  matching "invalid, so fall back" semantics.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile confirms 7.3.6. Both the stale EHT
+  initializer and the UHR-capable association path exist in this
+  checkout. [Makefile](/home/sasha/linux-cve/Makefile:2) ·
+  [Initializer](/home/sasha/linux-cve/net/mac80211/util.c:49)
+- **6.2 Record:** The exact upstream diff passed `git apply --check
+  --index`. Kbuild compiled a patched copy of local `util.c` against the
+  checkout’s configured headers. No backport adjustment was required.
+- **6.3 Record:** The local file history and current source show no
+  equivalent correction. The EHT ceiling remains effective at `HEAD`.
 
-## Phase 6: Local tree
+### Phase 7 — Subsystem context
 
-- **Step 6.1.** Record: `git describe` gives v7.3.6. The buggy code is
-  present, and `iwl_uefi_load_dsm_values()` is byte-identical to the
-  upstream parent of `567d62c9eadb5`.
-- **Step 6.2.** Record: `git apply --check` of the upstream patch passes
-  cleanly.
-- **Step 6.3.** Record: no other fix for this is in the tree.
+- **7.1 Record:** **IMPORTANT.** mac80211 is the shared, hardware-
+  independent wireless stack. This defect affects its managed-station
+  association path on UHR-capable links. [Kconfig](/home/sasha/linux-
+  cve/net/mac80211/Kconfig:2)
+- **7.2 Record:** The last 20 local mac80211 commits show active
+  maintenance, including multi-link addressing, beacon handling, and
+  transmit fixes.
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-- **Step 7.1.** Record: iwlwifi, an important driver used on most Intel
-  laptops.
-- **Step 7.2.** Record: very active; 13 `uefi.c` commits since v7.0.
+- **8.1 Record:** The affected population is stations using mac80211
+  with UHR-capable hardware and a compatible AP. The checkout contains
+  UHR capability support in both iwlwifi and mac80211_hwsim.
+  [iwlwifi](/home/sasha/linux-
+  cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:709) ·
+  [mac80211_hwsim](/home/sasha/linux-
+  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:4631)
+- **8.2 Record:** The trigger is an otherwise UHR-capable association
+  link initialized from the shared default, as occurs for secondary
+  links. The clamp is deterministic. Field frequency is unverified.
+- **8.3 Record:** **MEDIUM.** The secondary link loses a supported
+  operating mode and its UHR capability advertisement. The evidence
+  establishes a protocol functionality loss. It does not establish a
+  crash, data loss, or failure of the entire association.
+- **8.4 Record:** The benefit is restoring UHR negotiation for every
+  affected secondary link. Risk is low given the one-line change,
+  retained capability checks, clean build, and focused mode test. The
+  benefit outweighs the risk for v7.3.6.
 
-## Phase 8: Impact and risk
+### Phase 9 — Synthesis
 
-- **Step 8.1, who.** Record: Intel Wi-Fi laptops with a locked UEFI WiFi
-  GUID whose firmware exposes the empty-bitmap DSM table.
-- **Step 8.2, trigger.** Record: deterministic on those platforms at
-  every firmware init. It is not user-triggered.
-- **Step 8.3, severity.** Record: MEDIUM to HIGH functional regression,
-  not a crash. The DSM values the OEM set in ACPI are ignored, so the
-  firmware gets an empty LARI config. That can disable 6 GHz, 11be,
-  UNII-4 or SRD settings the BIOS enables for those platforms.
-- **Step 8.4, risk/benefit.** Record: 6 lines, an early return before
-  any state change. The fixed behavior matches v6.19 and earlier, and
-  matches the design comment. Benefit is moderate, risk very low, so the
-  ratio is favourable.
+- **9.1 Record:** Evidence for backporting includes a deterministic
+  user-visible defect, both prerequisites in local history, a
+  maintainer-authored standalone correction, passing CI, and a clean
+  local build. The limits are the narrow affected population and lack of
+  a verified over-the-air result or field report.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
-## Phase 9: Synthesis
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The initializer now matches
+  the local maximum. A focused test covered all 35 mode/bandwidth
+  combinations. Patched build, boot, and fuzz CI passed. |
+  | Fixes a real user-affecting bug | PASS | The old clamp suppresses
+  UHR in secondary-link association profiles. |
+  | Fixes an important issue | PASS | Deterministic loss of a supported
+  wireless operating mode, with medium severity. |
+  | Small and contained | PASS | One initializer line in one file. |
+  | No new feature or API | PASS | UHR negotiation and its capability
+  checks already exist in this checkout. |
+  | Applies to the local tree | PASS | Exact diff passed the apply check
+  and the patched translation unit compiled. |
 
-**For backporting:**
-- Fixes a regression introduced in v7.0 that is present in this tree.
-- Real platforms are affected, per the commit message.
-- Tiny, obviously correct, standalone, applies cleanly.
-- Merged by the maintainer.
-- Restores the pre-7.0 ACPI fallback.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  functional bug fix.
+- **9.4 Record:** The evidence supports backporting the upstream change
+  as written to v7.3.6.
 
-**Against:**
-- No crash.
-- No user bug report is linked.
-- The commit message does not state the user-visible symptom.
+### Verification
 
-**Stable rules checklist:**
-1. Obviously correct: PASS.
-2. Real bug: PASS (the ACPI fallback is blocked).
-3. Important: PASS, borderline (a functional regression in
-   regulatory/band enablement).
-4. Small: PASS (+6 lines).
-5. No new features: PASS.
-6. Applies to this tree: PASS (clean).
-
-**Exception category:** close to a platform-firmware quirk workaround.
-
-## Verification
-
-- [Phase 1] Read the commit message (`git show 567d62c9eadb5` in
-  ~/linux, which is in origin/master at v7.4-rc5): only SoB and Link
-  tags.
-- [Phase 2] Read `fw/uefi.c` and `fw/acpi.c` in this tree. Confirmed
-  `GET_BIOS_TABLE` falls back to ACPI on error, `iwl_acpi_get_dsm()`
-  skips loading when `dsm_funcs_valid != 0`, and the UEFI path sets
-  `BIT(QUERY)` even when the bitmap is empty.
-- [Phase 3] `git blame` shows the body comes from `4172db83b0af6`, which
-  is in v7.0 and not in v6.19. `af60fe4b1236d` (v7.0) is also in this
-  tree.
-- [Phase 3] `git show v6.19:.../uefi.c` and `acpi.c`: confirmed the old
-  UEFI code returned -EINVAL per function and ACPI used a separate
-  `acpi_dsm_funcs_valid`, so the fallback worked before 7.0.
-- [Phase 3] `git show 4172db83b0af6 -- runtime.h`: the shared
-  `dsm_funcs_valid` now covers EFI too.
-- [Phase 3] No upstream commit references `567d62c9eadb5`.
-- [Phase 4] `b4 dig -c 567d62c9eadb5 -a`: v1 only, 13/15 of the iwlwifi-
-  next 2026-09-22 batch. The thread mbox has 16 messages (cover plus 15
-  patches) and no replies.
-- [Phase 4] `lei q` subject search: the only real hit is the "Networking
-  for 7.4" pull request. Three stable release mails also matched the
-  query, but grepping them shows they do not mention this commit.
-- [Phase 5] `grep iwl_bios_get_dsm(`: callers in mvm/fw.c,
-  mld/regulatory.c, fw/regulatory.c and debugfs.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The function matches
-  upstream's pre-image exactly, and `git apply --check` passed.
-- [Phase 6] With CONFIG_ACPI=n, the `iwl_acpi_get_dsm` stub returns
-  -ENOENT, so the UEFI table is re-read on each call. That is harmless
-  and the same as pre-7.0 behavior.
-- UNVERIFIED: which platforms ship this layout, and exactly which
-  features users lose (depends on each platform's ACPI DSM contents).
-  That the loss reaches users is an inference from the code path; no bug
-  report confirms it.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited `origin/master` history.
+Compared the commit message and trailers with the submission. |
+| 2 | `git show --numstat` and the full hunk confirmed `+1/−1`. Read the
+local enum, initializer, station/AP/regulatory checks, and per-link
+frame-size calculation. |
+| 3 | Blamed the initializer, mode definition, and secondary-link
+assignment. Read `310c8387c638` and `a1085114715e`. Release-tag ancestry
+checks placed the initializer in v6.9 and the UHR mismatch in v7.0. Both
+introducing commits passed `git merge-base --is-ancestor` against
+`HEAD`. Inspected path-limited file and author histories and
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the retrieved thread
+and CI results. Direct lore web requests returned HTTP 403, and a broad
+author/date query timed out. The archive mirror and narrower subject,
+author, and symptom queries supplied the results reported above. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
+identified the constant’s consumers, traced the netlink callback and
+permission check, and verified the per-link UHR emission condition. |
+| 6 | Checked `HEAD`, the Makefile, recent file history, and the exact
+diff against the index. Built the patched `util.o` in a temporary
+directory. The reviewed source files matched `HEAD` afterward. |
+| 7 | Read mac80211 Kconfig and the last 20 local subsystem commits. |
+| 8 | Read the iwlwifi and hwsim UHR capability tables. Compiled and ran
+an isolated check using the local enums, both initializers, and the
+actual two `min_t` expressions. All seven station modes × five bandwidth
+limits passed. Only a calculated UHR mode changed result, from EHT to
+UHR. The initial harness compile used the host’s default C dialect;
+rerunning with the kernel’s GNU11 dialect passed. |
+| 9 | Compared the verified defect, scope, tests, and apply result
+against the checkout’s stable rules. Over-the-air behavior, deployment
+frequency, and affected-user count remain unverified. |
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/fw/uefi.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ net/mac80211/util.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
-index bf6a31e6f1499..7c290b526383d 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
-@@ -915,6 +915,12 @@ static int iwl_uefi_load_dsm_values(struct iwl_fw_runtime *fwrt)
- 				data->revision);
- 		goto out;
- 	}
-+	if (!data->functions[DSM_FUNC_QUERY]) {
-+		IWL_DEBUG_RADIO(fwrt,
-+				"UEFI DSM query bitmap is empty, revision:%d\n",
-+				data->revision);
-+		goto out;
-+	}
- 	fwrt->dsm_revision = data->revision;
- 	fwrt->dsm_source = BIOS_SOURCE_UEFI;
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index 671e2715f710b..6b9349a4ec6d6 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -47,7 +47,7 @@ struct ieee80211_hw *wiphy_to_ieee80211_hw(struct wiphy *wiphy)
+ EXPORT_SYMBOL(wiphy_to_ieee80211_hw);
+ 
+ const struct ieee80211_conn_settings ieee80211_conn_settings_unlimited = {
+-	.mode = IEEE80211_CONN_MODE_EHT,
++	.mode = IEEE80211_CONN_MODE_HIGHEST,
+ 	.bw_limit = IEEE80211_CONN_BW_LIMIT_320,
+ };
  
 -- 
 2.53.0
