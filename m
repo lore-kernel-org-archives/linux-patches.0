@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869345;
-	b=LGIFS7uB+uHT8k8dBdxWLyek9ThgvdM8H4RD5c0U4zHQIvl1gEk+YzfB9JbwGFdvg1f5
-	 sIJsBSVvjHsGRtWOOSYTBt4W3+EcayerBBkzO/LK8hfreoyIFRa9sT5Svosl0PYhyue6n
-	 4FNnV+OTeKvLMJhl64QSaJGXSjGHEiFV3bp1Do9sXtrD7LqpTi4N8s16q/Nu336IGaw/s
-	 YOkCyedcLBzzcoEt8YimK/mKf4qqGL2cy9zXQbcql/Z1bGhEZJrBQOkwpsSTNMNLngeNH
-	 DfZfNnJGZLzK+kKBu8301B37nZKq5oSwCHLYSMPJouEXEkGrgtJuXnjXAkYBHLqi5ig==
+	t=1797869347;
+	b=C065oJXU+nHC+A1HJdI0s/8GGLiQQHT7t1tC6yf6o39eVHB4qHbpH8swnIumtqFMYgE2
+	 YhjoOuVBE9vv5GKgnIiEHbCMSYRrE3aCajZz5F1FC2F5G6v7UVNJEOnZITWeXBZtRMOoo
+	 PWW7lkto2sR2boCCx/Ig69feb5emavqnPdbvvJu1aVSw2BK8R/J8PcBwdAdpxC6wA3rPB
+	 158ezwZkfP3KdtPlDWK7GIOhg0CWS4yTgtpcZ4Ua1/WHvhtllJex0oM3sahPI4teWjdHG
+	 G9r/pGhTgV4Jsr1ciHXgzkYJPaSmwqCDDsyZlg2Bz4oSQCEDGtRsYxEYbI8ZWqaukYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869347;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yE7mDxjKKcgIdiW2ifR0AIGb9SVPdwbR57k22gxytQs=;
-	b=ZiQ7IyU5+ANhFl7LLb63rZXfQaPUKMow3rgJGeubofn2BbBTf7J6NuRWDZGbOcdmHieJ
-	 MWXbWAl3IQ8dt5ymrxV8f5h6Lg5xb/7U9wU+dfiBBQEL7+guuQpaeW+M0i78PfJBtaLam
-	 9VkfxmPQKYx4h5AX/NFvAAlrKLa+Q+W+gPh95lz9Z5Gm6axh0UDcLguHSZdfjPd00zcK8
-	 P+AcMnOUhEyeHZcEbQLfaB3W6QBdrTTUC2aK0y7tdZ/mgbzRjpF1NgN40nvjYcuzoTtmM
-	 V8j2epDSshuLk9rhZEb4oVzloy/SX1a2IB02XdpS34TfBHKz7H0RXmryC2leJxRyoGQ==
+	bh=0wmQsWxgN+jtdcBxQviK3of9UnbAQGPso+/KR9xazsU=;
+	b=OLZZmwZCoppLONrWwbVbgUqYTmF6rKnskq3Sh2TOQAqJzGeXZsdizAVyR8L+Qt+covVV
+	 EecchtYhRmSyav+bFGPbAMhcRwB67Vtq2wU8XNYYta6UUnzvKkdk8pmjd9B6NryuAviR1
+	 L9Yi6KjGFrjz64flnWnZtqzZTnnnJKx8BH+M6IrchtKqumsroyKkIGjMBHSQXHUvhlbPr
+	 zGnBPT7RSrUF34pKIEsDozYKKKywTufiMpK+Su8oM68UIw6B/lDK03mf6KwKstu9aTnQg
+	 TUHPZK7kWOrBg7Vyv7dtb29g5uAbjPV1f8D2Swf+VuqX1pb0xVEbgB3Peieu2H22/uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IOyWdklJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="O/FdZcdp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5441F606A333;
-	Mon, 21 Dec 2026 16:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F53606A31A;
+	Mon, 21 Dec 2026 16:09:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IOyWdklJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B38531F000D9;
-	Mon, 21 Dec 2026 16:09:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O/FdZcdp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 356AE1F000D9;
+	Mon, 21 Dec 2026 16:09:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869345;
-	bh=yE7mDxjKKcgIdiW2ifR0AIGb9SVPdwbR57k22gxytQs=;
+	s=korg; t=1797869347;
+	bh=0wmQsWxgN+jtdcBxQviK3of9UnbAQGPso+/KR9xazsU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IOyWdklJPLWF9RGUDqlTBL76GsqR9YhaAIrF4gLwGIcCZwzkTakwlaehgPMdl526K
-	 0gHxUgnsNziXx/i90hC+9odlu9ytPSCBQq1yKBpjKJgatGZNCJZPwDc7D6ROZVEAxf
-	 ehxnbSiFnIa6PVtKQwsTuVpdX5i2Nwc3hIHLiiIc=
+	b=O/FdZcdpzSgX2yeLb73zeG5y9p/eYs8pdayUvoR2NLNyQEnh+0nt9NYGe8GE7a5S2
+	 UAiRjK08oesb73yi3irr70nnmv5mdgdUfFPIfTxf5UgOSm94xW9DcZUit07AUNpNRs
+	 ip0B3gwVJKtEHLCHBpqEH0cIhDvAhApYAFwGEjpI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 357/359] watchdog: orion: arm the pretimeout timer only when a pretimeout is set
-Date: Mon, 21 Dec 2026 16:54:17 +0100
-Message-ID: <20261221155114.315905826@linuxfoundation.org>
+	Tejun Heo <tj@kernel.org>,
+	Andrea Righi <arighi@nvidia.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>
+Subject: [PATCH 7.3 358/359] sched/core: Avoid requeueing a singleton balance callback
+Date: Mon, 21 Dec 2026 16:54:18 +0100
+Message-ID: <20261221155114.338206420@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,184 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Andrea Righi <arighi@nvidia.com>
 
-[ Upstream commit bfa3d0ae02448aa2b3713c3c7eddf5135fd05f3c ]
+commit 3b1c7c74a6da97f86bdd31c66e8c592aa4372e16 upstream.
 
-On Armada XP and 38x, TIMER1 provides the pretimeout. The start and
-ping paths load and enable it whenever the pretimeout interrupt exists,
-including when no pretimeout is set. TIMER1 then gets the full timeout
-and expires together with the watchdog, so every watchdog reset comes
-with a pretimeout notification nobody asked for (with the panic
-governor, a panic racing the reset).
+With proxy execution, __schedule() can call set_next_task_scx() with
+SNT_REPICK and then SNT_PICK for the same donor. Both calls queue the
+kick_sync balance callback while kick_sync_pending remains set.
 
-On a Linksys WRT3200ACM (Armada 385) with a 5 s timeout, no pretimeout
-and reset output disabled, letting the watchdog expire logged
-"watchdog0: pretimeout event" about 5 ms before the expiry interrupt.
-In one run the expiry interrupt was lost entirely: the pretimeout
-handler acknowledges TIMER1 with a read-modify-write of the
-write-0-to-clear status register, which also clears an expiry event
-raised in between.
+When the callback is the only list entry, its next pointer is NULL, so
+the existing duplicate check misses it. Queueing it again links it to
+itself and causes the wait to run twice.
 
-Load and enable TIMER1 only while a pretimeout is set, and disable it
-otherwise, using one helper for the ping and both start paths. The start
-paths keep enabling TIMER1 in the same TIMER_CTRL write as the watchdog,
-so that TIMER1 never counts down while the watchdog is stopped. The
-shutdown callback stops the watchdog without the watchdog core's lock,
-so serialize the TIMER1 update in ping against stop with a driver lock,
-and only enable TIMER1 there while the watchdog is still enabled. A ping
-racing with shutdown then cannot restart TIMER1 after the stop.
+Also check whether the callback is already the head of the list to
+reject the second insertion.
 
-Fixes: e07a4c79ca75 ("watchdog: orion_wdt: use timer1 as a pretimeout")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261211221604.263555-3-rosenp@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+This covers the kick_sync callback because nothing else is queued
+between SNT_REPICK and SNT_PICK. Requeueing the tail of a longer list
+remains possible and is outside the scope of this fix.
+
+Fixes: e2859566ffbc ("sched_ext: Queue the kick_sync wait from set_next_task_scx()")
+Reported-by: Tejun Heo <tj@kernel.org>
+Link: https://lore.kernel.org/r/08cac02c604dd73ef96fc92eb29d692b@kernel.org
+Signed-off-by: Andrea Righi <arighi@nvidia.com>
+Acked-by: Tejun Heo <tj@kernel.org>
+Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/orion_wdt.c |   66 +++++++++++++++++++++++++++++++------------
- 1 file changed, 49 insertions(+), 17 deletions(-)
+ kernel/sched/sched.h |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/watchdog/orion_wdt.c
-+++ b/drivers/watchdog/orion_wdt.c
-@@ -22,6 +22,7 @@
- #include <linux/err.h>
- #include <linux/of.h>
- #include <linux/of_device.h>
-+#include <linux/spinlock.h>
- #include <linux/stringify.h>
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -2201,7 +2201,8 @@ queue_balance_callback(struct rq *rq,
+ 	 * balance_push() is active, see the comment with
+ 	 * balance_push_callback.
+ 	 */
+-	if (unlikely(head->next || rq->balance_callback == &balance_push_callback))
++	if (unlikely(head->next || rq->balance_callback == head ||
++		     rq->balance_callback == &balance_push_callback))
+ 		return;
  
- /* RSTOUT mask register physical address for Orion5x, Kirkwood and Dove */
-@@ -75,6 +76,8 @@ struct orion_watchdog {
- 	unsigned long clk_rate;
- 	struct clk *clk;
- 	const struct orion_watchdog_data *data;
-+	/* Serializes TIMER1 enable updates in ping against stop */
-+	spinlock_t lock;
- };
- 
- static int orion_wdt_clock_init(struct platform_device *pdev,
-@@ -181,15 +184,44 @@ static int armadaxp_wdt_clock_init(struc
- 	return 0;
- }
- 
-+/*
-+ * TIMER1 provides the pretimeout. Only run it while a pretimeout is set,
-+ * otherwise it expires together with the watchdog and reports a
-+ * pretimeout that was never asked for. Load its counter if needed and
-+ * return the TIMER1_ENABLE_BIT value for TIMER_CTRL.
-+ */
-+static u32 orion_wdt_load_pretimeout(struct watchdog_device *wdt_dev)
-+{
-+	struct orion_watchdog *dev = watchdog_get_drvdata(wdt_dev);
-+
-+	if (!wdt_dev->pretimeout)
-+		return 0;
-+
-+	writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
-+	       dev->reg + TIMER1_VAL_OFF);
-+	return TIMER1_ENABLE_BIT;
-+}
-+
- static int orion_wdt_ping(struct watchdog_device *wdt_dev)
- {
- 	struct orion_watchdog *dev = watchdog_get_drvdata(wdt_dev);
- 	/* Reload watchdog duration */
- 	writel(dev->clk_rate * wdt_dev->timeout,
- 	       dev->reg + dev->data->wdt_counter_offset);
--	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
--		writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
--		       dev->reg + TIMER1_VAL_OFF);
-+	if (wdt_dev->info->options & WDIOF_PRETIMEOUT) {
-+		/*
-+		 * The shutdown callback stops the watchdog without the
-+		 * watchdog core's lock, so a ping can race with it. Only
-+		 * update TIMER1 while the watchdog is still enabled, so that
-+		 * a late ping cannot restart TIMER1 after the stop.
-+		 */
-+		spin_lock(&dev->lock);
-+		if (readl(dev->reg + TIMER_CTRL) & dev->data->wdt_enable_bit)
-+			atomic_io_modify(dev->reg + TIMER_CTRL,
-+					 TIMER1_ENABLE_BIT,
-+					 orion_wdt_load_pretimeout(wdt_dev));
-+		spin_unlock(&dev->lock);
-+	}
- 
- 	return 0;
- }
-@@ -217,17 +249,14 @@ static int armada375_start(struct watchd
- 	/* Set watchdog duration */
- 	writel(dev->clk_rate * wdt_dev->timeout,
- 	       dev->reg + dev->data->wdt_counter_offset);
--	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
--		writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
--		       dev->reg + TIMER1_VAL_OFF);
-+	reg = dev->data->wdt_enable_bit;
-+	if (wdt_dev->info->options & WDIOF_PRETIMEOUT)
-+		reg |= orion_wdt_load_pretimeout(wdt_dev);
- 
- 	/* Clear the watchdog expiration bit */
- 	atomic_io_modify(dev->reg + TIMER_A370_STATUS, WDT_A370_EXPIRED, 0);
- 
--	/* Enable watchdog timer */
--	reg = dev->data->wdt_enable_bit;
--	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
--		reg |= TIMER1_ENABLE_BIT;
-+	/* Enable watchdog timer, and TIMER1 with it for a pretimeout */
- 	atomic_io_modify(dev->reg + TIMER_CTRL, reg, reg);
- 
- 	/* Enable reset on watchdog */
-@@ -247,17 +276,14 @@ static int armada370_start(struct watchd
- 	/* Set watchdog duration */
- 	writel(dev->clk_rate * wdt_dev->timeout,
- 	       dev->reg + dev->data->wdt_counter_offset);
--	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
--		writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
--		       dev->reg + TIMER1_VAL_OFF);
-+	reg = dev->data->wdt_enable_bit;
-+	if (wdt_dev->info->options & WDIOF_PRETIMEOUT)
-+		reg |= orion_wdt_load_pretimeout(wdt_dev);
- 
- 	/* Clear the watchdog expiration bit */
- 	atomic_io_modify(dev->reg + TIMER_A370_STATUS, WDT_A370_EXPIRED, 0);
- 
--	/* Enable watchdog timer */
--	reg = dev->data->wdt_enable_bit;
--	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
--		reg |= TIMER1_ENABLE_BIT;
-+	/* Enable watchdog timer, and TIMER1 with it for a pretimeout */
- 	atomic_io_modify(dev->reg + TIMER_CTRL, reg, reg);
- 
- 	/* Enable reset on watchdog */
-@@ -326,7 +352,9 @@ static int armada375_stop(struct watchdo
- 		mask |= TIMER1_ENABLE_BIT;
- 		status |= TIMER1_STATUS_BIT;
- 	}
-+	spin_lock(&dev->lock);
- 	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
-+	spin_unlock(&dev->lock);
- 
- 	/* Don't leave an expiry or pretimeout event pending */
- 	atomic_io_modify(dev->reg + TIMER_A370_STATUS, status, 0);
-@@ -351,7 +379,9 @@ static int armada370_stop(struct watchdo
- 		mask |= TIMER1_ENABLE_BIT;
- 		status |= TIMER1_STATUS_BIT;
- 	}
-+	spin_lock(&dev->lock);
- 	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
-+	spin_unlock(&dev->lock);
- 
- 	/* Don't leave an expiry or pretimeout event pending */
- 	atomic_io_modify(dev->reg + TIMER_A370_STATUS, status, 0);
-@@ -595,6 +625,8 @@ static int orion_wdt_probe(struct platfo
- 	if (!dev)
- 		return -ENOMEM;
- 
-+	spin_lock_init(&dev->lock);
-+
- 	match = of_match_device(orion_wdt_of_match_table, &pdev->dev);
- 	if (!match)
- 		/* Default legacy match */
+ 	head->func = func;
 
 
