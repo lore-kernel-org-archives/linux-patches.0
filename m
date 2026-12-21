@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873375;
-	b=rAH5OzJpe/zY0z+Mzj5XeAe5zidNkAA2w8xW7UKuF8UcI0dsvVzz1rjVLyIiQlesUrDi
-	 qpKlDF9VsDlv9fLL+Pn5F1384L5v0kAz60DYWvIU2mqvJwvx2gFYDS6dJNf+Mb9VHVApq
-	 /1WhZchw1mRKDqLz8sF+84h1nNwNh+Fj0sr3E1X2HcwcCA7wDUA3h0m2t2A/n+TUeoJXH
-	 3KCoj/pqEDw5JOiLDVQPevDhJ68AAUbfDVOJv3+p7eul2eZvaZUshtvsNI3oHkvGp2Lg9
-	 XwjNfDMUkj0QjAZUx13u+4xX+vX/qXBvuM1VT9SSEDk09nV+QTYSy2Ce9VItAhCLBWg==
+	t=1797873377;
+	b=wViPEQLsmgbklAHy8+ZHOhano02ujF3abImsszOE2q71TxlSy3AZOQkYdVVXK53y67mx
+	 LxNTLWQUUUh/vw8finu1CKgHLCKzfSNxIIrgBNiWiC6PalcYhznNoq4wcqv1f/a1k3gIh
+	 lDoFWzF7yyA4ufNoRiOca3sRMPOFb+Kzkh0Vmf42n0oo8Qn4/KfpmsIRLNY+O5Uni78UD
+	 DCySOq3k+OZMYzoSJZ+r+1YuGDAg4s+E50NsauZb6LBqhelGMiV4waUER/WamtO+IRmoT
+	 bgqMtKqgbOLHdurRVdnBaDbDejnr6EjqaXzYi+w9WzhK19XvWWd9IYaZQkuhj2sEj8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873377;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=2hKkxG3+KfJ+ofrjN/zYbHxKSU5Kohp2+By3/cHizHE=;
-	b=TuuToINyRUTMq2hQJ7CRP3F5qZ2K2gS0e6f8++SZSKRL6BWlKW6X7fSHWi9j6jL8afkL
-	 co/TnA5fn6YQLM5u+eHS94ust6o45pnIJlNzCagw1UkosUjML7VJ3UNh+IvPEJA5XxLl3
-	 sM+7IZmuUFcKuueclhE7ZQJaJGdkix46l7k+3otCdRftnHdEzLE1xjBi9Shu/NCCevzOX
-	 v4sWHet/nhoBhlpvJDYz8IDFonoUY77ICqy65b92EatgA9aBa3h6MM3miy1xzpaxEXHP1
-	 qhjUVMbJHrxP+5ZmZ7SRegAWvzwkMtckLmvGRDl/kitCTcU1sol9JrWYR1muEFZLUHw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=HYDhmwysjRn0tfnPQXbqVhkf56PUn/71S0F60cUznCk=;
+	b=PB7qssZdsXB9B7ERJ3kU0Ja3EQwwV3U0BAhgDGlN9c/UfQYvGkKEJjvlFsdhz4Uk7RF8
+	 tR/q/D8zu5MN3VKutvKION1Rhts8KkjBHgTlYkC4RyCsrfHnTkwC94aKoKJYJsN8ed7gq
+	 D9zit/N73Vtve9AGhad928+63KecBZSjdMGsHKdIXLUn4HhxJ6303u43BSAfSw9nuJ915
+	 UvmVdDd/1miG4Ow1urfUG914j5znV5VOJJuuCdeJlFIXZZJpAXbLuilAZ/vo4y+nCKt9M
+	 9wcQIbBdtvXC4Rl2czFIMzVutOA1IXrY/Eo0XprpKLMtiDSF8nJ1daym3BBvvzJyWhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWV6KlF1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di4EvIF3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F43606A6B3;
-	Mon, 21 Dec 2026 17:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E72606CBA3;
+	Mon, 21 Dec 2026 17:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWV6KlF1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA3E11F000D9;
-	Mon, 21 Dec 2026 17:16:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di4EvIF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75911F000D9;
+	Mon, 21 Dec 2026 17:16:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873375;
-	bh=2hKkxG3+KfJ+ofrjN/zYbHxKSU5Kohp2+By3/cHizHE=;
+	s=k20260515; t=1797873377;
+	bh=HYDhmwysjRn0tfnPQXbqVhkf56PUn/71S0F60cUznCk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QWV6KlF1akWiJJ20etdfJuh/fAZrpE4R1LLBDqPJgyl12pmvhgM+iUjZx0V9j6nq+
-	 7+72rKUxLjawQKvPHWCzVMKBnDo+CEmzJeFkMN9J12WUzqKJNtPiQ08BxPDohR36ly
-	 xQX9o44wyv+zUSvp8NujkdF/IchNjPYW0GM3ni5cxZ9PTuF83Ep2IYaIOi+6MgQiP8
-	 26gidyt1zkvnMrUpcSKTSKBAUJ7rNAAyuVWoyBOwP9ymLdNRpDsJH4oPs0M8p2m+P3
-	 UWu8iOl2GZI9F7VyKukwzUh0BdBrCiiz+IL+2Jgjej5+cf/v8KVAYYL0VKyfXVEg0R
-	 tsmfBOuUs/mLQ==
+	b=Di4EvIF3gHgboBgn5QkUcxsgs0Xv+w7z22/J1pm75afecTPgsa3t0P9kcnRM2Xzn4
+	 SWnwCauI8Vw8vgeXfWSWDeHSt3dHBu0yUnJFB5+LQ/zQMCDJLUSrdbIyK9cjoH4CQ9
+	 8xj3GR2wMyfHk57LUQUvhJ7EtqffJtgFbtgZwOALeSuytAuQOCnQvvATYA6AFDqZ6v
+	 KzybMGH75xbEEOw5bQm+g99yG81l2QqKqPW/GqTSg/dR5Hf0vs8tSRDorInblYyrBD
+	 mQWEwi0z0N3pfGyNoqzXOv1xkE7yltGViB/TBJ8vOJzsFefqRBDahCec681z1a+zv5
+	 vzsXgAWci+oxA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ren Tamura <ren.tamura.oss@gmail.com>,
-	Tejun Heo <tj@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lizefan.x@bytedance.com,
-	hannes@cmpxchg.org,
-	shuah@kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: cgroup: Enable the cpu controller in test_cpu
-Date: Mon, 21 Dec 2026 11:50:12 -0500
-Message-ID: <20261221171316.1184659-97-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: mac80211: set SP in reg connectivity with any channel
+Date: Mon, 21 Dec 2026 11:50:13 -0500
+Message-ID: <20261221171316.1184659-98-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,236 +73,322 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ren Tamura <ren.tamura.oss@gmail.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 7b56cc82e5f94ef428c58666c9edd6c7f33e5691 ]
+[ Upstream commit c8189e0929509c743e104de9cec236d2af5fa5e3 ]
 
-test_cpu uses cg_read_strstr() to check for "cpu" in the root cgroup's
-cgroup.subtree_control. The substring also matches "cpuset", so a
-hierarchy with only cpuset enabled skips writing "+cpu" during setup.
+The regulatory connectivity element is informational and for
+debug, per spec, but that didn't stop some situations/tests
+from requiring certain bits to be set, notably the SP bit to
+be set if any channel is available for AFC client behaviour,
+even if that seems to reduce the utility of the bit.
 
-The tests then run without the required controller enabled and report
-failures. When cpu is unavailable in that hierarchy, the suite also
-reports failures instead of skipping.
+Set the bit accordingly by initialising the flags to NO_AFC
+and then masking for all enabled channels.
 
-Always write "+cpu" during setup and skip if the write fails. Enabling a
-controller that is already enabled is a no-op, so a separate presence
-check is unnecessary. This requires write access to
-cgroup.subtree_control even when cpu is already enabled.
-
-Assisted-by: LLM
-Signed-off-by: Ren Tamura <ren.tamura.oss@gmail.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20260930120507.2ba7e2905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: "selftests: cgroup: Enable the cpu controller in test_cpu"
-(upstream 7b56cc82e5f94)
+I recommend backporting `c8189e092950` to the checked-out **Linux
+v7.3.6** tree. When one enabled 6 GHz channel permits AFC client
+operation and another forbids it, this tree sends an association request
+that marks the Standard Power (SP) indication **valid but clear**. The
+patch sets SP for that case, as required by the situations and tests the
+author describes. It applies cleanly, and testing the local helper
+confirmed that only the SP value changes. The recommendation rests on
+the incorrect capability advertisement. An access point rejecting a
+connection because of it remains unverified. [Local element
+writer](/home/sasha/linux-cve/net/mac80211/util.c:2709) · [Original
+submission](https://lore.kernel.org/linux-wireless/20260930120507.2ba7e2
+905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid/)
 
-### Phase 1: Commit message
-- **1.1** Record: subsystem `selftests: cgroup`, verb "Enable". It fixes
-  the setup check in test_cpu, which mistakes "cpuset" for "cpu".
-- **1.2** Record: tags are `Assisted-by: LLM`, the author's SoB (Ren
-  Tamura) and the maintainer's SoB (Tejun Heo). There is no Reported-by,
-  Tested-by, Reviewed-by or Cc: stable. The submission carried `Fixes:
-  820a4f88ee46 ("cgroup: Add new test_cpu.c test suite in cgroup
-  selftests")`. Tejun says he dropped that tag when applying.
-- **1.3** Record: `cg_read_strstr(root, "cgroup.subtree_control",
-  "cpu")` also matches "cpuset". When cpuset is enabled and cpu is not,
-  setup never writes "+cpu" and the tests fail. When the cpu controller
-  is missing (not built, or `cgroup_disable=cpu`), the suite reports
-  failures where it should skip.
-- **1.4** Record: this is an open fix to test logic, not a hidden fix.
-  It changes no kernel code.
+## Phase 1 — Commit message
 
-### Phase 2: Diff
-- **2.1** Record: one file, `tools/testing/selftests/cgroup/test_cpu.c`,
-  +2/-3, all in `main()`. A surgical, test-only change.
-- **2.2** Record: before, setup wrote "+cpu" only if the substring "cpu"
-  was absent. After, it always writes "+cpu" and skips the whole suite
-  if the write fails.
-- **2.3** Record: a logic bug (substring false positive). I checked the
-  kernel side in `cgroup_subtree_control_write()`. A controller that is
-  already enabled is removed from `enable` and the write continues.
-  `cgroup_vet_subtree_control_enable()` then returns 0 because
-  `!enable`. So writing "+cpu" again is a harmless no-op, as the commit
-  says.
-- **2.4** Record: the fix is obviously correct. The only change in
-  behaviour is that the test now needs write access to the root
-  `cgroup.subtree_control` even when cpu is already on. The tests create
-  cgroups directly under the root anyway, so they already need that
-  level of access. There is no kernel runtime risk.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: mac80211`. Verb `set`. Advertise SP
+when any enabled 6 GHz channel permits AFC client operation. |
+| 1.2 Tags | In order, `Signed-off-by` Johannes Berg
+`<johannes.berg@intel.com>`, `Reviewed-by` Emmanuel Grumbach
+`<emmanuel.grumbach@intel.com>`, `Signed-off-by` Miri Korenblit
+`<miriam.rachel.korenblit@intel.com>`, [`Link` to the submission](https:
+//patch.msgid.link/20260930120507.2ba7e2905019.I6d589cf60434ba9d3e007fe4
+537c8c8e2aeb7415@changeid), and `Signed-off-by` Johannes Berg
+`<johannes.berg@intel.com>`. No `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailers. |
+| 1.3 Body | Berg describes the element as informational and reports
+that some situations and tests require SP when any channel permits AFC
+client behavior. He proposes intersecting channel restrictions. The
+message gives no affected version, named test, device, crash trace, or
+failed association. |
+| 1.4 Hidden fix | This is a correctness fix despite the subject’s
+neutral verb. The existing aggregation produces a demonstrably different
+capability indication for mixed channel permissions. |
 
-### Phase 3: Git history
-- **3.1** Record: blame puts lines 838-840 in 820a4f88ee4636 (David
-  Vernet, 2022, merged around v5.19). The bug has existed since
-  test_cpu.c was added.
-- **3.2** Record: the Fixes: target was in the submission only.
-  820a4f88ee46 is in this tree.
-- **3.3** Record: the diff context depends on 0c893d170ff8e ("set the
-  test plan after the setup checks"), which moved `ksft_set_plan()`
-  below the setup checks. That commit is in v7.3, so it is in this tree.
-  The patch is standalone, not part of a series.
-- **3.4** Record: the author also has other small cgroup fixes upstream
-  (with_stress.sh arguments, READ_ONCE/WRITE_ONCE pairing, a
-  tools/cgroup NUMA sum). Tejun, the cgroup maintainer, applied it.
-- **3.5** Record: there are no dependencies beyond 0c893d170ff8e, which
-  is already present.
+## Phase 2 — Diff and behavior
 
-### Phase 4: Mailing list
-- **4.1** Record: `b4 dig` found a single version, v1, at https://patch.
-  msgid.link/179074810117.139422.8287518907118199923@gmail.com. The
-  submission includes a validation report on a mainline KVM guest:
-  - With only cpuset enabled, the old binary gives 2 passes and 7
-    failures; the new one passes all 9.
-  - With cpu disabled at boot, the old binary reports failures; the new
-    one skips with exit 4.
-- **4.2** Record: the patch went to tj, hannes, mkoutny, shuah, void,
-  cgroups@, linux-kselftest@ and LKML. Tejun's only reply: "Applied to
-  cgroup/for-7.4 with the Fixes tag dropped and the subject
-  capitalized." He gave no reason for dropping Fixes and made no stable
-  nomination.
-- **4.3** Record: there is no separate bug report; the author found the
-  problem.
-- **4.4** Record: not part of a series.
-- **4.5** Record: a `lei` search of lore/stable for the subject found
-  nothing.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `net/mac80211/util.c`, **2 insertions and 2
+deletions**, entirely inside `ieee80211_put_reg_conn()`. |
+| 2.2 Hunks | The first hunk initializes `flags` to
+`IEEE80211_CHAN_NO_6GHZ_AFC_CLIENT`. The second changes `\|=` to `&=` in
+the enabled-channel loop. Both affect normal association-frame
+construction. |
+| 2.3 Mechanism | The old OR retains the prohibition if **any** enabled
+channel has it. The new AND retains it only if **every** enabled channel
+has it. The existing final test sets SP when the prohibition is clear. |
+| 2.4 Quality | A compiled test of the original and patched local
+helpers passed **4,682 cases**. All **1,912** differing cases had mixed
+enabled-channel permissions. Each difference was exactly `0x07` → `0x0f`
+in the element’s final byte. A missing band, an empty band, or all
+channels disabled produced no element in either version. |
 
-### Phase 5: Code semantics
-- **5.1** Record: only `main()` changes.
-- **5.2/5.3** Record: `cg_read_strstr()` in `cgroup_util.c:145` is a
-  plain `strstr()`, which confirms the false match. `cg_write()` returns
-  non-zero on a short or failed write.
-- **5.4** Record: this code only runs as a userspace selftest; it is not
-  a kernel path.
-- **5.5** Record: the other `cg_read_strstr(root, ...)` checks look for
-  "memory", "pids" and "cpuset", none of which collide.
-  `test_core.c:397` checks "cpu" against `cgroup.controllers` and has
-  the same weakness, but this commit does not touch it.
+## Phase 3 — Git history
 
-### Phase 6: Local tree (v7.3.6)
-- **6.1** Record: the buggy check is at
-  `tools/testing/selftests/cgroup/test_cpu.c:838-840`.
-- **6.2** Record: `git apply --check` against v7.3.6 passes cleanly.
-- **6.3** Record: 7b56cc82e5f94 is not an ancestor of HEAD, and no other
-  fix for this is present. No follow-up commit referencing it exists in
-  origin/master.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `a3262f61d102` introduced both the zero initializer and
+the OR. It deliberately aggregated restrictions across the band.
+Ancestry places it in **v7.3-rc1**, and it is an ancestor of local
+`HEAD`. The earlier `a11ec0dc920b` introduced the element using the
+individual channel’s flags. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow. I
+inspected the blame-identified commit directly. Its diff shows the
+transition from a single channel to the band-wide scan. |
+| 3.3 File history | The local file history contains `a3262f61d102` and
+subsequent unrelated changes. Comparing the complete helper showed that
+local `HEAD` matches the candidate’s upstream parent byte for byte. |
+| 3.4 Author | `MAINTAINERS` lists Johannes Berg as the mac80211
+maintainer. He authored both the band-wide scan and this correction. The
+author-filtered history also shows regular mac80211 contributions.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
+| 3.5 Prerequisites | The band-wide helper and flag definitions are
+present locally. The patch requires no companion change. |
 
-### Phase 7: Subsystem
-- **7.1** Record: kselftests for cgroup. Peripheral: test code only.
-- **7.2** Record: the file is actively maintained, with several recent
-  fixes (HZ-based duration, nice test fixes, plan placement).
+## Phase 4 — Mailing-list evidence
 
-### Phase 8: Impact and risk
-- **8.1** Record: affects people who run the cgroup kselftests on stable
-  kernels (CI farms, distro QA).
-- **8.2** Record: it triggers when the root cgroup has cpuset enabled
-  but not cpu (some init setups, or running test_cpuset alone first), or
-  when the cpu controller is unavailable but cpuset is present. The
-  default Makefile order runs test_cpu before test_cpuset, so a plain
-  fresh run is usually not affected.
-- **8.3** Record: the failure is 7 false test failures, or failures that
-  should be skips. Severity is LOW to MEDIUM: CI noise and wrong
-  results, no kernel impact.
-- **8.4** Record: the benefit is modest (correct selftest results on
-  stable). The risk is about zero: 5 lines of test code, with the kernel
-  no-op behaviour verified.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the exact patch ID. `-a` found one
+revision, **v1**, posted September 30, 2026. Both `b4 -m` and a separate
+Lore thread retrieval returned one message. The retrieved thread
+contains no reply, objection, revision request, or stable nomination.
+[Patch thread](https://lore.kernel.org/linux-wireless/20260930120507.2ba
+7e2905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid/) |
+| 4.2 Review | `b4 dig -w` and the message headers identify Miri
+Korenblit as sender, Berg as the maintainer addressed, and `linux-
+wireless`, Berg’s Intel address, and Emmanuel Grumbach on Cc. Grumbach
+supplied the review trailer. |
+| 4.3 Bug report | The commit links to the patch submission. The
+retrieved material contains the author’s account of the bit requirement.
+Independent verification of a particular test failure, affected AP, or
+user count was unavailable. |
+| 4.4 Series | The matching submission is a standalone, unnumbered
+`[PATCH wireless-next]`. The earlier change introducing the scan is a
+separate submission. |
+| 4.5 Stable discussion | Stable-list subject and identifier searches
+found no discussion specific to this SP calculation. A related thread
+concerns the four bytes reserved for the element, a separate sizing
+issue. |
 
-### Phase 9: Synthesis
-**For backporting:**
-- It is a real, reproducible test-logic bug.
-- It is tiny and obviously correct, and the author validated it.
-- The cgroup maintainer applied it.
-- It applies cleanly, and its one context prerequisite is already in
-  7.3.
-- It cannot affect kernel runtime behaviour.
-- Stable trees regularly take selftest fixes that remove false failures,
-  because CI on stable trees runs these suites.
+## Phase 5 — Call path and regulatory behavior
 
-**Against:**
-- It has no kernel impact.
-- The trigger setups are fairly narrow.
-- Tejun dropped the submitter's Fixes: tag without saying why. That is a
-  weak sign that he did not see it as stable material.
+| Step | Record: |
+|---|---|
+| 5.1 Function | `ieee80211_put_reg_conn()` is the sole modified
+function. |
+| 5.2 Callers | Its single direct caller is
+`ieee80211_add_link_elems()`, guarded by `if (link)`. The main
+association link supplies that pointer. Per-STA profile construction
+passes `NULL`. [Call site](/home/sasha/linux-
+cve/net/mac80211/mlme.c:2309) |
+| 5.3 Callees | The helper reads the 6 GHz channel flags and calls
+`skb_put_u8()` four times to append the element. It does not write
+channel flags or select a transmit power. [Element
+writer](/home/sasha/linux-cve/net/mac80211/util.c:2721) |
+| 5.4 Reachability | `NL80211_CMD_ASSOCIATE` reaches
+`cfg80211_mlme_assoc()`, the mac80211 association callback, and
+`ieee80211_mgd_assoc()`. Managed-station work proceeds through
+`ieee80211_do_assoc()`, `ieee80211_send_assoc()`, and the link-element
+builder. This is the ordinary association and reassociation request
+path. [Netlink operation](/home/sasha/linux-
+cve/net/wireless/nl80211.c:20069) · [Frame
+construction](/home/sasha/linux-cve/net/mac80211/mlme.c:2684) |
+| 5.5 Similar patterns | The symbol search found one SP-value writer.
+Separately, cfg80211 checks the **individual channel’s** AFC restriction
+when evaluating an SP access point. That check continues to apply with
+this patch. [Per-channel check](/home/sasha/linux-
+cve/net/wireless/scan.c:2310) |
 
-Stable rules checklist:
-1. Obviously correct and tested: PASS (kernel no-op confirmed in
-   `cgroup_subtree_control_write`; author's validation).
-2. Fixes a real bug: PASS (false failures, and failures where it should
-   skip).
-3. Important issue: FAIL in the strict sense. Only test results are
-   wrong, but selftest fixes are an accepted class.
-4. Small and contained: PASS (+2/-3, one function).
-5. No new features: PASS.
-6. Applies to the local tree: PASS (clean `git apply --check`).
+## Phase 6 — Local applicability
 
-**9.3** Exceptions: this is a test-only fix, close to the
-build/documentation class in risk.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`; the Makefile
+independently reports `7.3.6`. `HEAD` is `1a0388846138`. The OR
+aggregation is present at [util.c:2728](/home/sasha/linux-
+cve/net/mac80211/util.c:2728). |
+| 6.2 Application | `git apply --check --verbose` accepted both hunks
+with a 22-line offset and no edits. Applying them to a temporary copy
+produced a helper byte-identical to the upstream candidate. |
+| 6.3 Related fixes | Local history includes `1373f94148a5`, which fixed
+element-size accounting. The current function body and path-limited
+history confirm that the SP aggregation still needs correction. |
 
-**9.4** Decision: it is a harmless, correct fix that makes the cgroup
-cpu selftest give correct pass/skip results on this tree. It has no
-regression risk to the kernel, so I lean towards including it.
+## Phase 7 — Subsystem
 
-### Verification
-- [Phase 1] `git show 7b56cc82e5f94`: tags are Assisted-by, author SoB
-  and Tejun's SoB; nothing else.
-- [Phase 1/4] The lore mbox shows the original `Fixes: 820a4f88ee46` and
-  Tejun's "Fixes tag dropped" reply.
-- [Phase 2] Read `cg_read_strstr()` and `cg_write()` in `cgroup_util.c`:
-  a strstr match and a short-write check.
-- [Phase 2] Read `kernel/cgroup/cgroup.c` around lines 3591 and 3670:
-  re-enabling a controller clears its `enable` bit, and the vet check
-  returns 0.
-- [Phase 3] `git blame` puts lines 838-840 in 820a4f88ee4636; `git
-  describe --contains` places it in the 2022 (v5.19) cycle.
-- [Phase 3] `git merge-base --is-ancestor 0c893d170ff8e v7.3`: present,
-  so the context prerequisite is in the tree.
-- [Phase 3] `git log --author='Ren Tamura' origin/master`: 4 small
-  cgroup-area commits.
-- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -w`: cgroup maintainers and
-  the lists were Cc'd.
-- [Phase 4] `lei q` on lore/stable: no prior stable discussion.
-- [Phase 5] `git grep cg_read_strstr(root`: no other substring
-  collisions on `subtree_control`.
-- [Phase 6] `git describe HEAD` gives v7.3.6, `git apply --check` is
-  clean, and the commit is absent from HEAD.
-- [Phase 6] `git log --grep=7b56cc82e5f9 origin/master`: no follow-up
-  fixes.
-- [Phase 8] Makefile order puts test_cpu before test_cpuset, so the
-  false failures mainly hit non-default orders, controller-disabled
-  kernels, or init setups that enable cpuset without cpu.
-- UNVERIFIED: how many stable CI setups actually hit the cpuset-only
-  configuration, and why Tejun dropped the Fixes: tag.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, scoped to managed stations using the
+mac80211 wireless stack. `CONFIG_MAC80211` builds the affected code and
+depends on `CFG80211`. |
+| 7.2 Activity | The last 20 commits touching local `net/mac80211/`
+include fixes to beacon allocation, encryption tailroom, station
+addressing, and mesh handling. The subsystem is active. |
 
-The fix is tiny, correct, test-only, applies cleanly to 7.3.6, and gives
-the cgroup cpu selftest correct pass/skip results with no risk to the
-kernel.
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | The output changes for mac80211 stations with at
+least one enabled 6 GHz channel permitting AFC client operation and
+another forbidding it. The association itself can be on another band
+because the helper explicitly consults the radio’s 6 GHz band. |
+| 8.2 Trigger | Building an association or reassociation request with
+that channel mix deterministically produces the difference. The direct
+netlink operation requires `CAP_NET_ADMIN` in the relevant namespace.
+Deployment frequency is unknown. |
+| 8.3 Severity | **LOW operational severity on the available evidence.**
+The verified failure is an incorrect, explicitly valid capability
+indication in a transmitted management frame. The author reports that
+the bit is checked. A connection failure or regulatory violation was not
+established. |
+| 8.4 Trade-off | **Modest benefit, very low implementation risk.** The
+patch corrects the advertised capability for affected stations. Testing
+isolated the change to one bit, and source inspection confirmed that
+per-channel eligibility is enforced separately. |
+
+## Phase 9 — Stable rules and decision
+
+**9.1 Record:** The evidence for backporting is a reproducible protocol-
+output error introduced in this release line, a maintainer-authored and
+reviewed correction, a clean application, and a verified one-bit effect.
+The limiting evidence is that the element is advisory and the thread
+documents no field outage. The affected device population and hardware-
+level outcome remain unverified.
+
+**9.2 Record:**
+
+| Criterion | Result | Basis |
+|---|---|---|
+| Obviously correct and tested | PASS | The AND implements the stated
+any-permitted-channel rule. Compiled helper tests verified the emitted
+bytes and boundary cases. |
+| Fixes a real bug affecting users | PASS | On the normal station
+association path, a mixed channel set produces an SP capability false
+negative. |
+| Important enough for stable | PASS | The regression affects a
+capability explicitly marked valid in association requests, and the
+author reports consumers that require the corrected value. This is a
+narrow protocol compatibility benefit. |
+| Small and contained | PASS | Two insertions and two deletions in one
+helper. |
+| No new feature or API | PASS | Corrects the value of an existing bit
+in an existing element. |
+| Applies to this tree | PASS | Both hunks apply directly to v7.3.6. |
+
+**9.3 Record:** No device-ID, hardware-specific quirk, device-tree,
+build, or documentation exception is needed. The ordinary bug-fix
+criterion applies. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:11)
+
+**9.4 Record:** The incorrect advertisement is sufficient to justify the
+contained correction in this checkout. The decision does not depend on
+inferring a failed connection.
+
+## Verification
+
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history. Read the full Git message and trailers, then compared them
+  with the submitted mail.
+- **Phase 2.** Inspected `git show --numstat --patch`, the complete
+  helper, and the kernel flag definitions. Compiled both versions
+  against a minimal socket-buffer stub and checked complete output bytes
+  for a missing band and every list of zero to four channels combining
+  disabled, AFC-prohibited, and an unrelated flag. All 4,682 cases
+  passed.
+- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
+  commits, checked release and `HEAD` ancestry with `git merge-base
+  --is-ancestor`, and reviewed file-, subject-, and author-limited
+  history plus `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the saved mail and independently retrieved the thread with `lei`.
+  Direct web fetches failed, HTTP archive searches returned 403, and an
+  initial `lei` text-output invocation failed. The retried mbox queries
+  succeeded for the thread, related subjects, bug-report terms, and
+  stable identifiers. The IEEE search was blocked, so the specification
+  characterization is attributed to the author.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and source
+  inspection to trace the netlink callback, station work, frame builder,
+  element writer, and cfg80211 per-channel eligibility check.
+- **Phase 6.** Checked `git describe`, Makefile version fields, `HEAD`,
+  file status, scoped history, clean patch application, and complete
+  helper identity before and after applying the patch to a temporary
+  copy.
+- **Phase 7.** Read mac80211 Kconfig and Makefile entries and the latest
+  20 local subsystem commits.
+- **Phase 8.** Checked the association-link guard, association and
+  reassociation subtypes, transmission call, netlink permission check,
+  and per-channel flag handling. No hardware or end-to-end association
+  test was performed.
+- **Phase 9.** Compared the verified scope, behavior, review, testing,
+  and applicability with the checked-out stable rules. The local
+  checkout was not modified.
 
 **YES**
 
- tools/testing/selftests/cgroup/test_cpu.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ net/mac80211/util.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
-index 9680a92ca6901..b8105bb0000d2 100644
---- a/tools/testing/selftests/cgroup/test_cpu.c
-+++ b/tools/testing/selftests/cgroup/test_cpu.c
-@@ -915,9 +915,8 @@ int main(int argc, char *argv[])
- 	if (cg_find_unified_root(root, sizeof(root), NULL))
- 		ksft_exit_skip("cgroup v2 isn't mounted\n");
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index 6b9349a4ec6d6..5f384cd9b9994 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -2735,13 +2735,13 @@ int ieee80211_put_he_cap(struct sk_buff *skb,
+ void ieee80211_put_reg_conn(struct ieee80211_sub_if_data *sdata,
+ 			    struct sk_buff *skb)
+ {
++	u32 flags = IEEE80211_CHAN_NO_6GHZ_AFC_CLIENT;
+ 	struct ieee80211_local *local = sdata->local;
+ 	u8 reg_conn = IEEE80211_REG_CONN_LPI_VALID |
+ 		      IEEE80211_REG_CONN_LPI_VALUE |
+ 		      IEEE80211_REG_CONN_SP_VALID;
+ 	struct ieee80211_supported_band *sband;
+ 	bool available_channels = false;
+-	u32 flags = 0;
+ 	int i;
  
--	if (cg_read_strstr(root, "cgroup.subtree_control", "cpu"))
--		if (cg_write(root, "cgroup.subtree_control", "+cpu"))
--			ksft_exit_skip("Failed to set cpu controller\n");
-+	if (cg_write(root, "cgroup.subtree_control", "+cpu"))
-+		ksft_exit_skip("Failed to set cpu controller\n");
+ 	sband = local->hw.wiphy->bands[NL80211_BAND_6GHZ];
+@@ -2751,7 +2751,7 @@ void ieee80211_put_reg_conn(struct ieee80211_sub_if_data *sdata,
+ 	for (i = 0; i < sband->n_channels; i++) {
+ 		if (sband->channels[i].flags & IEEE80211_CHAN_DISABLED)
+ 			continue;
+-		flags |= sband->channels[i].flags;
++		flags &= sband->channels[i].flags;
+ 		available_channels = true;
+ 	}
  
- 	ksft_set_plan(ARRAY_SIZE(tests));
- 	for (i = 0; i < ARRAY_SIZE(tests); i++) {
 -- 
 2.53.0
 
