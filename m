@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873433;
-	b=uZPsn+9eSeouteinTa6IovGebgB14iu4W7mchiIRR4t1fvXKd/R9d9LGRG24qt3M4N+C
-	 f865MV2DumDfkkdHTH+vBjiwifWEHOCYVFHXYrWwZ01cDUdxA6p0WfZnTqeaj0gA36ERV
-	 xadZDjbqdo/n7DW3dkYzcFYrCQFr2kGf4Uq2SsyoTKIUmMs8EdI/VfENgg20lo+FD5np+
-	 ltkLw+2TvxYEv7rAtd5DCTe5b9YV9bNcyqnHHKL4ixhrKBv/ZeT794wqPHAQqIsAWsW63
-	 trk5ntoJPnqPSip6Cre6YNjUdo3Rr/LnzlGaunhW0q+3wW/Z91DnRCY0L9DllGdKovg==
+	t=1797873434;
+	b=WzmF9jzQDFVmDHIuxxBFO3DEanOmNT+1NAk68QQiQPVCV5sJzMf/GcEO/XxXnefXNTgl
+	 lWyg8qukpurewC9bPYb3xmqlvVF6eQVjRdKMB2ggbzuKDF32urvjP7sOl2/GvMMgDHPyP
+	 5/B+Abt3T3XaKiv7i6Sne4V+soGViXgKiQfQxhx+ZR1pLjCpnFn9RyttbgMsGSyIPgjsD
+	 66Q0eZQqpX6SkmcSzIDKkseMRZYKF6XpVqUyCG/vRKsuqAIqfXLOcvsQ7kh/NCeDYdm+m
+	 wTG+4LNfQ0VNtuvULXd3VvowPhQG7ZuKZNtI9IoA+kJmtsNhyRI+1IRgnxjZH4zHx3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873434;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
-	b=ROHpT5YQOw0FonLd8nRDrTaI5fBw+Uxpfie5xmX7/nhUqIMObo+bda3A0S6hnGmDGacM
-	 ey3+9v0kBcl1rIiblfp9f7I5uNBWsGpH96xutnwtTOsf3RgFCgHek/ZJPYl9Oxn+dz+Ng
-	 7Z9qA1RNJjYx+i1bT3ivv7AIM4r8H3N5CH8oNvKYcVC7kGJiPb+um16rY8MA6WaF5UHfN
-	 LbubzBrl0KxCh49zMbl0lJUtoLEmt0tkPzXI+VnlAvsAHZH0KVtxHpEj1V5sq2RgZ/XHr
-	 DTmO9Un4F/ZVtrEPxRiyGuAs/uYekcg0nsMdYD0SWrO+tnhm4JbINGEqMM9xlwD8H3Q==
+	bh=DLl3Zwct7DGG2+0T9Of8h149j7ow/pmbo1EQGcp8wLA=;
+	b=M+2g/oLoi9gZZ7PzyFWpyigQ0FbJwmBBDq1PyygO/aqUJ04YSNF01ZhVDAruYrYJ5n2B
+	 KGPXhvEWTI7oU2erMbiNsegffj4nmPs9q7rs7aracrgAQsmu4e+4nLsfPBLWL6PIFdLr0
+	 qmK1BFksM5NqN7TQqSWyiI+An0SNzpAUcPHuKQrTM+Omy6uOFw9bGq0ARV4DqhbeuuDDw
+	 X5J2AQf0x5oCTI1lBmOUTXI3SjsRS3qTR01Paalx9lwXEPlJkNxMhTNv/PMPmcHScvShI
+	 r2I604mzHePavmfWNQMU4qPX4M02qS9X/ynCQUOwnH5jDzYqm76FstVYSQAEtMtcQrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pe8rsV/r";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22512607EB0B;
-	Mon, 21 Dec 2026 17:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48C8607EB2B;
+	Mon, 21 Dec 2026 17:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013971F000DE;
-	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pe8rsV/r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2DB21F000DE;
+	Mon, 21 Dec 2026 17:17:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873433;
-	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
+	s=k20260515; t=1797873434;
+	bh=DLl3Zwct7DGG2+0T9Of8h149j7ow/pmbo1EQGcp8wLA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OJt3KwfduoG0QzsOzlbmatxPgLyN0KLEgoAUXFFuYbHAVeXBQ/N8ZTYvdWVo0mw4L
-	 qZ+bhkdxSt2vnTAbClIXfpnmwJNs/nOctvFkxUM6Ldd3ZxgKmXD37z3sjiMTyPz6sN
-	 KbQ7jYJQOB3yQ7xDxvX7aC3k6cZ5v/egS7voKeWuW/MQ9fyu6BlAZ4I8VFsVA5kEPp
-	 AqL5709Bvcd0ADyIgsXS3zVz/YGA7EtVFcgb45GiTnvYtsugMPyugXBQGiikztMF6D
-	 5aHYhiZgMbvnzvDzGkWig0MxW2oB3sv7hBjCFyGy+r/7+eetu5z/LZI0Apy6GKZC2B
-	 EZ+JlNO9scMWQ==
+	b=Pe8rsV/r1yBfcpQFRR7MtX2LaO5+XhuPIaWqosZV8zIUxqHlnNYtfiA7q0YLP7PCi
+	 AXudzjzjvtgSRgBLPNNGXXaoKTvaIkC/oq+pXbauZwhBbWJH1sSAx0yg9YznE/VMap
+	 TtxUnD1aVXzr7Uij2w128cwA9HcM19rdhMOqtGQvcEjsNbC0YzBUJZ9FO827tc46YU
+	 RUgwmBXT4z1JtuxREu/1WAYmZMTNk53xYG56IIbRifopG5hN8MauiBLZ8vldMUZn3R
+	 u4mbytK+qeNJZog8bPbcnyR7URRx+Pn8vBAqbuiwr+pRcUxdE6o7HeHBrnIu7yBjky
+	 n0utcg7GDVBbQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niklas Neronin <niklas.neronin@linux.intel.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Qu Wenruo <wqu@suse.com>,
+	Boris Burkov <boris@bur.io>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mathias.nyman@intel.com,
-	linux-usb@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] usb: xhci: fix 'num_active_eps' accounting on allocation failure
-Date: Mon, 21 Dec 2026 11:50:40 -0500
-Message-ID: <20261221171316.1184659-125-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: prevent use-after-free in btrfs_transaction::switch_commits
+Date: Mon, 21 Dec 2026 11:50:41 -0500
+Message-ID: <20261221171316.1184659-126-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,356 +72,246 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Niklas Neronin <niklas.neronin@linux.intel.com>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 3149e8b3237f58d4dd440fc64c45c93404c4b064 ]
+[ Upstream commit 940983a3000361ddff834a1c55bdb0e9e47ed88b ]
 
-For controllers affected by XHCI_EP_LIMIT_QUIRK, endpoint resources for
-the default control endpoint are accounted before the virtual device is
-allocated.
+If a transaction is aborted during committing,
+btrfs_transaction::switch_commits can be non-empty, but the
+btrfs_transaction structure can be freed at the last
+btrfs_put_transaction() inside cleanup_transaction().
 
-If xhci_alloc_virt_device() fails, the slot is disabled and cleanup is
-handled through the Disable Slot completion path. However, because no
-virtual device is installed in 'xhci->devs', the endpoint accounting
-is never released and 'num_active_eps' remains incremented.
+The btrfs_root::dirty_list entry still linked into switch_commits will
+point to already released memory, causing use-after-free.
 
-As a result, each allocation failure leaks one endpoint from the
-driver's accounting.
+Address this problem by manually deleting all entries inside
+btrfs_transaction::switch_commits.
 
-Fix this by undoing the endpoint reservation when virtual device
-allocation fails.
+And since we're here, also release the dirty_log_pages and qgroup
+swapped blocks for that root, which are only released during a
+successful switch_commit_roots() call.
 
-Signed-off-by: Niklas Neronin <niklas.neronin@linux.intel.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261105175106.241182-6-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Boris Burkov <boris@bur.io>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `3149e8b3237f` to the checked-out **v7.3.6**
-tree. A failed virtual-device allocation leaves one endpoint charged
-against the controller’s limit of 64. That can make the driver reject a
-later USB device even when hardware capacity is available. The five-line
-fix applies cleanly, the patched driver object builds, and all 260
-isolated accounting checks passed. [Reservation and failure
-path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4204) · [Controller
-limit](/home/sasha/linux-cve/drivers/usb/host/xhci-pci.c:351)
+Backport **940983a300036** ("btrfs: prevent use-after-free in
+btrfs_transaction::switch_commits") to 7.3.y. It isn't a strong fix by
+itself on 7.3.6, so the main reason is that the next patch in the same
+series needs it. That patch, 58e844c3ba387, fixes a use-after-free
+reported by syzbot and isn't in 7.3.6 yet. It should go in together with
+this one.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `usb: xhci`. Action `fix`. The stated intent
-is to balance `num_active_eps` when virtual-device allocation fails. |
-| 1.2 Tags | `Signed-off-by: Niklas Neronin
-<niklas.neronin@linux.intel.com>` · `Signed-off-by: Mathias Nyman
-<mathias.nyman@linux.intel.com>` · `Link:` to the November 5 submission
-· `Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>`.
-These are all four trailers. [Linked submission](https://patch.msgid.lin
-k/20261105175106.241182-6-mathias.nyman@linux.intel.com) |
-| 1.3 Body | The driver reserves the default control endpoint, EP0,
-before allocating its virtual device. If allocation fails, there is no
-new virtual device for Disable Slot completion to use when releasing
-that reservation. The message identifies one leaked accounting unit per
-failure. It gives no version, crash trace, or field report. |
-| 1.4 Hidden fix | The subject and body explicitly describe a resource-
-accounting bug. The consequence for users is that the incorrect count
-feeds a real admission check. |
+- **1.1 Subject.** Record: [btrfs] [prevent] [stop roots staying linked
+  into `cur_trans->switch_commits` after an aborted commit frees the
+  transaction]
+- **1.2 Tags.** Record: Reviewed-by Boris Burkov; Signed-off-by Qu
+  Wenruo (author, a regular btrfs developer) and David Sterba (btrfs
+  maintainer). There is no Fixes:, Reported-by:, Link: or Cc: stable.
+- **1.3 Body.** Record: [When a transaction aborts partway through a
+  commit, the roots already moved to `switch_commits` stay linked to
+  that list] [The last `btrfs_put_transaction()` in
+  `cleanup_transaction()` then frees the list head, so the end entries'
+  `prev`/`next` point at freed memory] [No versions named] [The patch
+  also releases `dirty_log_pages` and qgroup swapped blocks for those
+  roots, which are otherwise only released by a successful
+  `switch_commit_roots()`]
+- **1.4 Hidden fix?** Record: [It is an explicit fix for a dangling
+  pointer, plus a small leak fix on the abort path]
 
-## Phase 2 — Diff
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk, one function, one file.
-`drivers/usb/host/xhci.c` gains five lines and loses zero, all in
-`xhci_alloc_dev()`. |
-| 2.2 Before and after | On `xhci_alloc_virt_device()` failure, the old
-code warns and jumps to `disable_slot`. The patch first subtracts one
-under `xhci->lock` when `XHCI_EP_LIMIT_QUIRK` is set, then takes that
-same exit. |
-| 2.3 Mechanism | `xhci_reserve_host_control_ep_resources()` increments
-by exactly one on success. A rejected reservation jumps directly to
-`disable_slot` and bypasses the new decrement. A successful device
-allocation retains its charge. [Reservation and
-branches](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4263) |
-| 2.4 Quality | The guard, amount and lock match the reservation. The
-allocator publishes `xhci->devs[slot_id]` only after its allocations
-succeed. For an empty slot, Disable Slot completion returns before
-releasing endpoints, so it cannot release this reservation a second
-time. Regression risk is low. [Allocator](/home/sasha/linux-
-cve/drivers/usb/host/xhci-mem.c:969) · [Completion
-handler](/home/sasha/linux-cve/drivers/usb/host/xhci-ring.c:1607) |
+- **2.1 Scope.** Record: [`fs/btrfs/disk-io.c`, +10/-0, only
+  `btrfs_cleanup_one_transaction()`] [Single-file, surgical]
+- **2.2 Flow.** Record: [Before: the abort cleanup leaves
+  `switch_commits` populated and the transaction struct is then kfree'd]
+  [After: each root is removed with `list_del_init()`, and its
+  `dirty_log_pages` and swapped blocks are released, the same per-root
+  work `switch_commit_roots()` does except for swapping the commit root]
+- **2.3 Mechanism.** Record: [Use-after-free / dangling list pointer,
+  plus a memory leak on the abort path] [Fixed by explicit unlinking
+  during transaction cleanup]
+- **2.4 Quality.** Record: [Obviously correct; it mirrors
+  `transaction.c:198-204`] [All three callers (`cleanup_transaction`,
+  `btrfs_cleanup_transaction` at disk-io.c:5029,
+  `warn_about_uncommitted_trans`) call it without holding a spinlock, so
+  the `cond_resched_lock` inside `btrfs_extent_io_tree_release` is safe]
+  [Only runs on error or abort cleanup; very low regression risk]
 
-## Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Sarah Sharp’s `2cf95c18d506`, *Intel xhci: Limit number of
-active endpoints to 64*, introduced both the reservation and the failure
-jump in 2011. Its first mainline release was v3.0. It is an ancestor of
-local `HEAD`. |
-| 3.2 Introducing commit | The candidate has no `Fixes:` trailer.
-Inspection of `2cf95c18d506` independently confirms the origin. Anfernee
-Cao’s separate submission identified the same commit. [Independent submi
-ssion](https://lore.kernel.org/stable/20261017111114.1135-1-
-anferneemelokc5@gmail.com/) |
-| 3.3 Related changes | Two nearby upstream changes matter.
-`2f2fe3201029` corrects the slot ID passed on allocation failure.
-`d1ec1859f3b8` clears stale accounting after hibernation. Neither
-supplies the per-allocation rollback. |
-| 3.4 Author | Local history shows Niklas Neronin is a regular xHCI
-contributor, including changes to device-context allocation and endpoint
-structures. The local maintainers file names Mathias Nyman for xHCI and
-Greg Kroah-Hartman for USB. Both signed the candidate. [xHCI
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28480) · [USB
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28390) |
-| 3.5 Prerequisites | The accounting fix stands alone. In v7.3.6, the
-error label still passes `udev->slot_id`, which is assigned only after
-successful allocation. The candidate returns this invocation’s EP0
-charge **before** reaching that label. The sibling fix independently
-corrects which hardware slot is disabled. [Local error
-label](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4302) · [Slot-ID
-patch](https://lore.kernel.org/linux-
-usb/20261105175106.241182-3-mathias.nyman@linux.intel.com/) |
+- **3.1 Blame.** Record: [The `switch_commits` mechanism is old:
+  `commit_cowonly_roots` lines date from 2014-2015 (Josef Bacik), and
+  `btrfs_cleanup_one_transaction` from 2012 onward] [The dangling-
+  pointer issue is long-standing and present in 7.3.6]
+- **3.2 Fixes: tag.** Record: [None; not applicable]
+- **3.3 Related commits.** Record: [Patch 2/3 of the v4 series "btrfs:
+  fix a UAF where btrfs_root::dirty_list is freed but still referred"]
+  [Patch 1/3 (locking consistency) was dropped after Boris's review]
+  [Patch 3/3 = 58e844c3ba387 "btrfs: fix use-after-free on quota enable
+  allocation failure" (syzbot), whose original message says it relies on
+  this patch] [Later hardening 27f3c7c53e6d8 and 6ad5b356020db is
+  optional, not a prerequisite]
+- **3.4 Author.** Record: [Qu Wenruo is a core btrfs developer; applied
+  by the maintainer]
+- **3.5 Dependencies.** Record: [Uses only
+  `btrfs_extent_io_tree_release()` and
+  `btrfs_qgroup_clean_swapped_blocks()`, both present in 7.3.6
+  (`qgroup.h` is already included)] [Standalone]
 
-## Phase 4 — Mailing-list evidence
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` found the October 6 original,
-November 2 v2, and November 5 maintainer submission. All three produce
-the same patch ID. Michal Pecio initially questioned the leak, then
-confirmed it was reproducible. He suggested allocating the virtual
-device first and identified the separate slot-ID bug. Neronin discussed
-deferring the change, then resubmitted the five-line fix with a clearer
-explanation. The November 5 submission was the latest matching version
-found. [Pecio’s follow-up](https://lore.kernel.org/linux-
-usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Author’s
-reply](https://lore.kernel.org/linux-usb/36ec399c-46ad-46db-
-aeaa-c12354261dc1@linux.intel.com/) ·
-[v2](https://lore.kernel.org/linux-
-usb/20261102134228.584032-3-niklas.neronin@linux.intel.com/) |
-| 4.2 Recipients and review | `b4 dig -w` identified Nyman, Kroah-
-Hartman, Neronin and `linux-usb`. The final thread contains an automated
-Sashiko review reporting no issues. The commit carries no formal
-`Reviewed-by:` or `Tested-by:`. [Final
-thread](https://lore.kernel.org/linux-
-usb/20261105175106.241182-6-mathias.nyman@linux.intel.com/) |
-| 4.3 Bug report | Pecio’s confirmation is independent evidence that the
-bug is reproducible. Cao also independently described the leak and the
-resulting enumeration failure. Neither discussion establishes field
-frequency or an affected-user count. [Reproduction
-confirmation](https://lore.kernel.org/linux-
-usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Independent anal
-ysis](https://lore.kernel.org/stable/20261017111114.1135-1-
-anferneemelokc5@gmail.com/) |
-| 4.4 Series | The candidate was patch 5/5 in Nyman’s final series.
-Patch 2/5 corrects the slot ID. The other patches address port-state
-flags, PCI ownership and hibernation accounting. The local source and
-standalone apply check establish that none is required for this counter
-change. [Series cover](https://lore.kernel.org/linux-
-usb/20261105175106.241182-1-mathias.nyman@linux.intel.com/) |
-| 4.5 Stable discussion | Cao explicitly copied `stable@vger.kernel.org`
-on his equivalent proposal. He withdrew it after learning that Neronin
-had submitted the same fix. The discussion identifies duplication as the
-reason for withdrawal. [Stable-list proposal](https://lore.kernel.org/st
-able/20261017111114.1135-1-anferneemelokc5@gmail.com/) ·
-[Withdrawal](https://lore.kernel.org/linux-
-usb/179251153301.11928.2472677014573396901@gmail.com/) |
+- **4.1 Discussion.** Record: [b4 dig: v4 2/3 at
+  `39a88e84c0b5...@suse.com`, with revisions v2, v3, v4 and a resend as
+  v5 1/2] [The applied text matches v4/v5] [v4 changelog: "Also cleanup
+  qgroup swapped blocks and dirty_log_pages"]
+- **4.2 Reviewers.** Record: [Boris Burkov gave Reviewed-by ("Fixes look
+  good overall")] [Filipe Manana's v5 comment was about leaks still left
+  in `dirty_cowonly_roots`. Qu called that an existing problem, handled
+  by the separate follow-up series; nobody objected to this patch]
+- **4.3 Bug report.** Record: [The syzbot report (extid
+  947286c775f432b073a8) belongs to patch 3: KASAN slab-use-after-free in
+  `add_root_to_dirty_list()` after a failed `btrfs_quota_enable()`,
+  reached from the quota ioctl and mount/remount]
+- **4.4 Series.** Record: [The cover letter calls this patch "an
+  existing bug exposed by Sashiko, which also affects the last UAF fix"]
+  [Without it, patch 3's `list_del_init(&quota_root->dirty_list)` after
+  a failed commit would write into the freed `switch_commits` head]
+- **4.5 Stable.** Record: [Not mentioned on the stable list; not in
+  `stable-queue/queue-7.3`]
 
-## Phase 5 — Code semantics
+## Phase 5: Semantic analysis
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `xhci_alloc_dev()` is the sole modified function. |
-| 5.2 Callers | It implements the xHCI `.alloc_dev` callback used by
-`usb_alloc_dev()` for non-root devices. Direct callers are
-`xhci_discover_or_reset_device()` during reallocation and
-`xhci_setup_device()` during transaction-error recovery. The ordinary
-enumeration path runs in hub workqueue context. [USB core
-callback](/home/sasha/linux-cve/drivers/usb/core/usb.c:659) · [Reset
-path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:3944) · [Setup
-recovery](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4440) |
-| 5.3 Callees | `xhci_alloc_dev()` enables a slot, reserves EP0, then
-calls `xhci_alloc_virt_device()`. Allocation of the virtual device, its
-contexts, or its EP0 ring can fail before publication. Normal endpoint
-release counts rings belonging to an installed virtual device.
-[Allocation sequence](/home/sasha/linux-cve/drivers/usb/host/xhci-
-mem.c:979) · [Release helper](/home/sasha/linux-
-cve/drivers/usb/host/xhci.c:3881) |
-| 5.4 Reachability | A port connection goes through `hub_port_connect()`
-→ `usb_alloc_dev()` → the xHCI callback. If the callback rejects the
-device, USB core returns `NULL` and the hub reports `couldn't allocate
-usb_device`. A permitted userspace USB reset can also enter reset
-handling. An unprivileged user’s ability to force the allocation failure
-is unverified. [Hub failure path](/home/sasha/linux-
-cve/drivers/usb/core/hub.c:5488) · [USB reset access
-checks](/home/sasha/linux-cve/drivers/usb/core/devio.c:1502) |
-| 5.5 Sibling pattern | The Configure Endpoint path already returns
-reserved endpoints under the same lock when bandwidth reservation,
-command queuing, or command completion fails. That provides a local
-precedent for the proposed rollback. [Configure Endpoint
-rollback](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2997) |
+- **5.1 Function.** Record: [`btrfs_cleanup_one_transaction()`]
+- **5.2 Callers.** Record: [`cleanup_transaction()` (any failed commit),
+  `btrfs_cleanup_transaction()` (unmount after an error),
+  `warn_about_uncommitted_trans()` (end of `close_ctree`)]
+- **5.3 Callees.** Record: [List manipulation, an extent_io_tree
+  release, a qgroup rbtree release]
+- **5.4 Reachability.** Record: [Roots enter `switch_commits` in
+  `commit_fs_roots`, `commit_cowonly_roots` and
+  `btrfs_commit_transaction` (transaction.c:1408, 1551, 2536-2542)] [Any
+  commit failure between those points and `switch_commit_roots()` leaves
+  dangling links] [In 7.3.6 alone, I found nothing that touches those
+  `dirty_list` links after the abort, because new transactions are
+  refused (EROFS). So the dereference becomes real once patch 3 adds its
+  `list_del_init`] [The swapped-blocks leak on abort is real but small]
+- **5.5 Similar patterns.** Record: [The same per-root cleanup already
+  exists in `switch_commit_roots()`]
 
-## Phase 6 — Local applicability
+## Phase 6: Local tree (v7.3.6)
 
-| Step | Record: |
-|---|---|
-| 6.1 Target and defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile independently reports 7.3.6. The
-allocation-failure branch goes directly from the warning to `goto
-disable_slot`. [Local branch](/home/sasha/linux-
-cve/drivers/usb/host/xhci.c:4279) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a two-line offset. The unchanged upstream diff also applied to a
-temporary copy of the local source, and Kbuild compiled the resulting
-`xhci.o`. No edit to the backport was needed. |
-| 6.3 Equivalent fixes | Local history and inspection of the counter’s
-writes found no equivalent per-failure rollback. `xhci_mem_cleanup()`
-resets the counter during controller teardown, which does not restore
-capacity while that controller continues serving devices. [Controller
-cleanup](/home/sasha/linux-cve/drivers/usb/host/xhci-mem.c:1995) |
+- **6.1 Code present?** Record: [Yes, identical code at disk-io.c:4969]
+- **6.2 Apply.** Record: [`git apply --check`: clean, hunk offset 14
+  lines]
+- **6.3 Already fixed?** Record: [No; neither 940983a300036 nor
+  58e844c3ba387 is in v7.3.6]
 
-## Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — the USB xHCI host-controller driver
-controls device enumeration. The affected accounting branch is hardware-
-specific. |
-| 7.2 Activity | The latest 20 local USB host commits include November
-fixes for xHCI registration, sideband cleanup and bounce buffers. The
-driver is actively maintained. Blame separately establishes the age of
-this particular defect. |
+- **7.1 Subsystem.** Record: [fs/btrfs; IMPORTANT, a widely used
+  filesystem]
+- **7.2 Activity.** Record: [Very active; many btrfs abort-path fixes in
+  7.4]
 
-## Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of controllers with `XHCI_EP_LIMIT_QUIRK`.
-The local PCI driver explicitly sets it for Intel Panther Point
-`8086:1e31`, with a 64-endpoint limit. The local configuration enables
-both xHCI and its PCI driver. [Quirk assignment](/home/sasha/linux-
-cve/drivers/usb/host/xhci-pci.c:351) · [Device ID](/home/sasha/linux-
-cve/include/linux/pci_ids.h:2784) |
-| 8.2 Trigger | Slot enable and EP0 reservation must succeed, then
-virtual-device allocation must fail. Each such failure costs one unit of
-usable capacity. Timing between concurrent operations is unnecessary for
-the imbalance. Its frequency in production is unknown. |
-| 8.3 Severity | **MEDIUM** — a functional loss on the affected
-controller. Once the inflated count reaches the cap, a later device can
-fail enumeration. Endpoint configuration checks the same counter and can
-also reject otherwise valid requests. [EP0 admission
-check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4206) · [Endpoint
-configuration check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2271)
-|
-| 8.4 Risk versus benefit | The benefit is concrete for affected users
-because a transient allocation failure can impair later devices.
-Regression risk is low because the patch reverses exactly one successful
-charge, under its existing lock, on one failure branch. |
+- **8.1 Affected users.** Record: [btrfs users whose transaction commit
+  aborts; the quota-enable path in particular]
+- **8.2 Trigger.** Record: [A transaction abort during commit (I/O
+  error, ENOMEM, corruption)] [syzbot reaches the related path through
+  the quota ioctl, which needs CAP_SYS_ADMIN]
+- **8.3 Severity.** Record: [On its own: latent dangling pointers plus a
+  small leak, MEDIUM] [Together with patch 3: prevents a KASAN UAF
+  write, HIGH]
+- **8.4 Risk/benefit.** Record: [Benefit: medium alone, high as the
+  companion of the syzbot fix] [Risk: very low; 10 lines on the abort
+  cleanup path only]
 
-## Phase 9 — Synthesis
+## Phase 9: Synthesis
 
-**9.1 Record:** The evidence for backporting is the independently
-confirmed defect, the verified enumeration impact, the longstanding
-local code, the clean application, and the build and accounting-test
-results. The limiting factors are the hardware-specific trigger, unknown
-field incidence, and lack of a physical-controller test of the patched
-kernel. The separate slot-ID bug does not prevent this rollback from
-working.
+**For backporting:**
+- The patch removes real dangling pointers into a freed transaction and
+  fixes a small leak on abort.
+- It is tiny, obviously correct and reviewed.
+- It applies cleanly to 7.3.6.
+- 58e844c3ba387, a syzbot UAF fix that applies to 7.3.6, depends on it.
 
-**9.2 Record:** Applying the requested criteria to the local tree gives
-the following results. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+**Against:**
+- On 7.3.6 alone I found no code that reads the dangling links after an
+  abort, so the UAF it names is mostly latent here.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Exact inverse of the
-reservation. The patched object built and an isolated test of the actual
-patched accounting code passed all 260 cases. |
-| Fixes a real user-affecting bug | **PASS** | Independent reproduction
-confirmation and a verified path from a false limit check to failed
-enumeration. |
-| Important issue | **PASS** | Loss of usable controller capacity can
-prevent later devices from functioning. |
-| Small and contained | **PASS** | Five added lines in one existing
-error branch. |
-| No new feature or API | **PASS** | Only an internal counter update
-under the existing controller lock. |
-| Applies to the local tree | **PASS** | Clean application and
-successful compilation against v7.3.6. |
+**Unresolved:**
+- I did not build or run anything.
+- I did not look for exotic post-abort paths beyond the grep of every
+  `dirty_list` user.
 
-**9.3 Record:** No exception is needed. This fixes accounting in an
-existing hardware-quirk path.
+**Stable rules (9.2):**
+1. Obviously correct and tested: **PASS**
+2. Fixes a real bug: **PASS** (leak; dangling pointers that patch 3
+   would dereference)
+3. Important issue: **PASS**, as part of the UAF fix pair
+4. Small and contained: **PASS** (+10 lines)
+5. No new features or APIs: **PASS**
+6. Applies to the local tree: **PASS**
 
-**9.4 Record:** Backport the five-line change to v7.3.6 as supplied.
+**Exception category (9.3):** none applies.
 
 ## Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show` and trailer extraction verified the author, message, link and
-three sign-offs. |
-| 2 | Compared the supplied blob IDs and inspected the upstream hunk and
-`--numstat`. Confirmed `+5/−0`, the quirk guard, lock pair, decrement
-and placement before the error jump. |
-| 3 | Blamed the reservation, increment and failure jump in `HEAD` and
-the candidate parent. Inspected `2cf95c18d506` and checked ancestry
-against the release boundary and `HEAD`. Read the latest 20 file
-commits, the author’s subsystem history, `MAINTAINERS`, and the slot-ID
-and hibernation commits. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Matched the three mailed
-diffs with `git patch-id --stable`. Direct web opens failed, and some
-auxiliary `b4` lookups returned HTTP 503. The saved final thread,
-downloaded original and v2 mailboxes, and `lei` searches provided the
-cited messages. A stable-list body search found Cao’s differently titled
-proposal. |
-| 5 | Traced callers using `git grep` and direct source reads across USB
-core, xHCI allocation, slot completion and resource release. Checked the
-virtual-device publication point, the empty-slot return, USB reset
-access checks and sibling rollback paths. |
-| 6 | Verified the tag, commit and Makefile version. Compared the local
-file with the candidate parent, searched local related-fix history,
-checked ancestry, and ran the clean-apply check. Compiled a patched
-temporary copy and confirmed the resulting object contains
-`xhci_alloc_dev`. The tracked checkout remained clean. |
-| 7 | Read the USB and xHCI maintainer entries, driver Kconfig and the
-latest 20 path-limited USB host commits. |
-| 8 | Checked the PCI quirk, numeric ID, local configuration, both
-admission checks, hub failure handling and teardown reset. These
-establish the hardware scope and user-visible consequence. |
-| 9 | Read the local stable rules. Ran the extracted patched reservation
-helper and allocation branch over initial counts 0–64, with the quirk on
-and off and allocation set to succeed or fail. All 260 cases passed
-checks on the final count, allocation attempt, return value and balanced
-mock lock. **Unverified:** patched-kernel behavior on physical Panther
-Point hardware, field incidence, and deliberate triggering by an
-unprivileged process. |
+- [Phase 1] Tags: Reviewed-by Boris Burkov; no Reported-by:, Fixes: or
+  Cc: stable.
+- [Phase 2] Read the diff and `switch_commit_roots()`
+  (transaction.c:185-221); the added loop matches its per-root cleanup.
+- [Phase 3] Upstream commit 940983a300036, first in v7.4-rc1. Series
+  partner 58e844c3ba387 is upstream, not in v7.3.6, and carries no
+  Fixes: or stable tag.
+- [Phase 3] `git log 940983a300036..origin/master --grep=940983a30003`:
+  no follow-up fixes.
+- [Phase 4] b4 dig `-a` and `-m`: v2→v4 history, Boris's review, Qu
+  dropping patch 1/3, and the cover letter's dependency statement.
+- [Phase 4] lei: the v5 thread has Filipe's comment, which Qu answered
+  with the separate cleanup series (27f3c7c53e6d8, 6ad5b356020db).
+- [Phase 5] Grepped every `dirty_list` user in fs/btrfs; checked the
+  locking context of all three callers.
+- [Phase 6] `git describe` = v7.3.6; `git apply --check` is clean; both
+  helpers are declared in headers that disk-io.c includes.
+- [Phase 6] Not in `~/stable-queue` queue-7.3.
+- UNVERIFIED: no runtime test, and no confirmation that the syzbot
+  reproducer triggers on 7.3.6. Its code path in `btrfs_quota_enable()`
+  matches the pre-fix code by inspection.
 
 **YES**
 
- drivers/usb/host/xhci.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ fs/btrfs/disk-io.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index e1d13f800c3c0..e2d173eba5e4b 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -4245,6 +4245,11 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
- 	 */
- 	if (!xhci_alloc_virt_device(xhci, slot_id, udev, GFP_NOIO)) {
- 		xhci_warn(xhci, "Could not allocate xHCI USB device data structures\n");
-+		if (xhci->quirks & XHCI_EP_LIMIT_QUIRK) {
-+			spin_lock_irqsave(&xhci->lock, flags);
-+			xhci->num_active_eps -= 1;
-+			spin_unlock_irqrestore(&xhci->lock, flags);
-+		}
- 		goto disable_slot;
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index bbea7253fa2b0..951b07cb7d047 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -4989,6 +4989,16 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans)
+ 		list_del_init(&dev->post_commit_list);
  	}
- 	vdev = xhci->devs[slot_id];
+ 
++	while (!list_empty(&cur_trans->switch_commits)) {
++		struct btrfs_root *root;
++
++		root = list_first_entry(&cur_trans->switch_commits,
++					struct btrfs_root, dirty_list);
++		list_del_init(&root->dirty_list);
++		btrfs_extent_io_tree_release(&root->dirty_log_pages);
++		btrfs_qgroup_clean_swapped_blocks(root);
++	}
++
+ 	btrfs_destroy_delayed_refs(cur_trans);
+ 
+ 	cur_trans->state = TRANS_STATE_COMMIT_START;
 -- 
 2.53.0
 
