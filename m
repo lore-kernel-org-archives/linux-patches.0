@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875360;
-	b=cUqfz+PnvojXDo3M5xPaF9jkXaHvDwiMNNJyx+++912Zkl5xbZF9hArd/je5sEVrS22c
-	 K8Lmw26PWBA5SqirIIQFrYEzJLLXTdUnDdiTFWMXr7/Uy4HtOuVFFIOvqoccgoTWbaud2
-	 jxAyle6NI6KXaMHVP8fZjYhdH4YDmRrBBqSabNxBmIYsO0fu5ubyS6CkkOwVB82hiGK76
-	 subOo6jD6zYmXQ2S76dsgLGspplrvNKBz9lwdbYam48UFXeGLO6SwTrMvuQX7QL2OXaAQ
-	 tIsXjPUZsRGRullEdODlg7WJC/EvZTSGwXCHfNy2Xvlt5V2xH1ACSxcCGwZGoAaNJRQ==
+	t=1797875358;
+	b=R6NATCaduR4lPjuiI8bKT7VsDTTXsfJmji/LOZZWJU1XhQT+8h1sjs3UT0GGFSPum7x2
+	 DxwyLQipdvo0oGirYH2OjjWOQMkFPjzUjMFM+g2rtab/t+h3oWzRMlXCd+GfAkcCE7/5j
+	 CwKqcdXcDBLyGWotQb19JuFzyLhuL9Hl54BLa06+jt1+uz4a7bR2rVrqqgIKjOOZw9Ouq
+	 M7ccgABfL9saT6+Xsze5p6yjrWdTP2Fjotm3clRykXOvk5WCFunKJv2Kit9JiNDSL8Wxo
+	 addK1rsnmcrGqFeXyK9Ub5mm/ytz+zahUxmbIQC9SsS1XaHKPo45VJeWL95aB+WVv6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875360;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875358;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NQfoVwLSG9u24e8rTicx9wXljBOfyRiA6569al0KqxQ=;
-	b=i5LY4Mddcp/v/HFtpbRhsTFO6QrgypW3XUwp3ATR2YNjCNdtm8duzM2BesnxNjLXApDp
-	 E97qmGHCc8UPkiwfKDw9K3XH4SLEl/J1/Y4Y/sYxxvJlpsY1mbhOsLRxj6dkHBjW58Jyo
-	 bI6UYxvPRyZDL2XGFbuLGqobMgflwPtQIygQKJXPgD658ezC599uKx6nFgQhaZQloNqqf
-	 1bHF62Z4Xp2doA8vzemSUt/3wuOdIX/1M36VUZ0UP5ZUYXafLJXkESEmjr1KTs4ooQMvl
-	 EFr4wTPBU7pphGk9hW+DUUQDbUApfA2MyH3tyLQifQwuIhAz1KYdUqBAhliA29c2HNw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=DmNyZSNta4UKWzKEeHFVfcUbXcVw2G+rBaOrZaElJfs=;
+	b=v+GQSuk2i0tRKisPMp8CGDPDfZMz11adfbfCnqvGdFklMXGyGlki1ukuUMg7n3Ab9jc6
+	 kQ4xZCgYLLB1F8Ra/iNERI7Bup9BzYnvdBqvjRdlODo0ZSMeOsmzZgxhmE6B3r2uciPJB
+	 2/d72ZkI1XM+BK6iW6DnqgEQVQ9yHJV0Af3pp+3LzjcfsKvrw7TE6Bf71ty5iqjOrz6Pf
+	 uQswBjVETAAVhkOgd39hu38+IeWfVTaOe1Apsq3VIFPVb2uKlxAF4raFxr6eVJ6toDwI5
+	 USXGwVzdon/paAyTWNZG0U8mg9//b+3RG52SMkyLZb1o8PADTGmQPhWTHYWn5JOPNjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh1iVfBF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y13Csni/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D67E6075ADA;
-	Mon, 21 Dec 2026 17:49:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh1iVfBF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704581F000DA;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2225F61A8113;
 	Mon, 21 Dec 2026 17:49:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y13Csni/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC43E1F000DA;
+	Mon, 21 Dec 2026 17:49:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875359;
-	bh=NQfoVwLSG9u24e8rTicx9wXljBOfyRiA6569al0KqxQ=;
+	s=k20260515; t=1797875358;
+	bh=DmNyZSNta4UKWzKEeHFVfcUbXcVw2G+rBaOrZaElJfs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Uh1iVfBFoMnUwjDhAeCJWGPiEaW7IBK0AYmtTbhOpLkGauqZwJBS/hj+xMQK/Jd2B
-	 4ZxxHWgu5dt33FTKmApsXmPRngMlTK1xC5PLTTtHHrfOiiREkmDi/ufVjuqyzdORui
-	 cEN/HXB+XFuQD4IHPWY5Nl1GqVcm50Xt2gJgzmrhS/oRpP2rHjiAI+h3G7xKUzjE5l
-	 s/d7+o9a5206K4hNrdWiQCd4whXsj8WxNZtyGy60MoyNZ+eG25kvBXw+HF+5+Fvv1x
-	 vMhQ5YYT49NpfwGmvyaHj5pLDiWsC0cWqY8OVs5K7aaZZhx5ydAj8BT1Z1tH4RF/el
-	 kAOyi5JZytQMQ==
+	b=Y13Csni/nGkM/aMqDrhOYnlhdJS4Tvvx30Yz8BmxE3U9vYt3aGGNIIyvr33CnyvOO
+	 bUHBnAOUQspOsraYPXwwpf34mSjdTVQJly8oxTGBYdKmEjd5DgBLuQaUXs1jG6dpqu
+	 IMPhakXBlWEsdbmxeUZLCnJNqfLn2oTzRPUFV74zHfJAfQWaZmtLxvGbeKvACHxqvq
+	 ouOVuuUhR5nf+REmOBIesd1xfppXcWhxd/71aRftPYyWpOr9vLJxecOXLWrzp5hRK/
+	 GkL2EuZpEcnsOriDC0E3QvuCFgqgIssCoH3uz7NUl8SqsD76LGZYWHidXWGz6IpaOD
+	 UxtXBDWJ0QKFQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heiko Schocher <hs@nabladev.com>,
-	Xu Yilun <yilun.xu@intel.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
+Cc: =?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Moshe Shemesh <moshe@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mdf@kernel.org,
-	hao.wu@intel.com,
-	michal.simek@xilinx.com,
-	linux-fpga@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] fpga: xilinx-selectmap: control CSI_B and RDWR_B during configuration
-Date: Mon, 21 Dec 2026 12:08:13 -0500
-Message-ID: <20261221171316.1184659-1178-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] netlink: specs: devlink: fix resource-scope type
+Date: Mon, 21 Dec 2026 12:08:12 -0500
+Message-ID: <20261221171316.1184659-1177-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,385 +69,229 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heiko Schocher <hs@nabladev.com>
+From: Asbjørn Sloth Tønnesen <ast@fiberby.net>
 
-[ Upstream commit 4e3ca7189455e17295fc7c4966c18379dea786a1 ]
+[ Upstream commit bef8442f5ffab8b6b846199850247fe5e2d383f0 ]
 
-The driver requests the optional CSI_B and RDWR_B GPIOs with
-GPIOD_OUT_HIGH and never touches them again. That flag carries a
-logical value, so both signals end up asserted from probe on, whatever
-polarity the device tree states, and they stay asserted for the
-lifetime of the device.
+The correct type for resource-scope is flags, not enum:
 
-Neither signal belongs to the driver's lifetime. CSI_B (Chip Select)
-selects the device on the SelectMAP port, RDWR_B (Read/Write) selects
-the transfer direction, so both belong to the data transfer. A device
-that is never deselected never lets go of the port, and a port pinned
-to write mode cannot be read back.
+- DEVLINK_RESOURCE_SCOPE_DEV is _BITUL(0) aka. 1, not 0.
+- DEVLINK_RESOURCE_SCOPE_PORT is _BITUL(1) aka. 2, not 1.
 
-Keep the two descriptors in the driver private data, request them
-deasserted, and assert them only around the configuration data
-transfer. RDWR_B is asserted first, UG470 describes in chapter
-"SelectMAP ABORT" that changing it while the device is selected aborts
-the configuration on the next CCLK.
+This patch also removes "enum-as-flags", as it is now redundant,
+these changes does not change the generated policy.
 
-Signed-off-by: Heiko Schocher <hs@nabladev.com>
-Reviewed-by: Xu Yilun <yilun.xu@intel.com>
-Link: https://lore.kernel.org/r/20260909112200.13256-1-hs@nabladev.com
-Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
+Before this patch, this generated devlink-user.c function call:
+devlink_resource_scope_str(DEVLINK_RESOURCE_SCOPE_DEV) returned "port",
+not "dev", as it didn't use ffs() to convert the value.
+
+CC: Jiri Pirko <jiri@resnulli.us>
+CC: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Moshe Shemesh <moshe@nvidia.com>
+Reviewed-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Asbjørn Sloth Tønnesen <ast@fiberby.net>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260925213918.204767-5-ast@fiberby.net
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport the GPIO sequencing fix to the checked-out v7.3.6 tree, with
-a small adjustment to the GPIO writes.** The local driver leaves every
-GPIO-selected FPGA selected from probe onward. The author encountered
-this on a board with two FPGAs sharing one bus. Programming one
-independently requires deselecting the other. The candidate fixes that
-defect and applies cleanly. For stable, I would use
-`gpiod_set_value_cansleep()` and propagate GPIO errors. In a test of the
-submitted callback, a failed direction change still led to all three
-data bytes being written and a success return. [Local
-driver](/home/sasha/linux-cve/drivers/fpga/xilinx-selectmap.c:58) ·
-[Author’s hardware report](https://lore.kernel.org/r/fb783b51-d5cb-c2ae-
-9d26-11df39e40aa8@nabladev.com)
+## Analysis: "netlink: specs: devlink: fix resource-scope type"
+(upstream bef8442f5ffab) for the v7.3.6 tree
 
-### Phase 1 — Commit message
+### Phase 1: Commit message
+- **1.1** Subsystem `netlink: specs: devlink`. The verb is "fix": the
+  `resource-scope` definition is declared as `enum` but should be
+  `flags`.
+- **1.2** Tags:
+  - Reviewed-by: Moshe Shemesh, Jakub Kicinski (YNL/netdev maintainer),
+    Hangbin Liu.
+  - CC: Jiri Pirko, Tariq Toukan.
+  - Link: patch.msgid.link/20260925213918.204767-5-ast@fiberby.net.
+    Applied by Paolo Abeni.
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3** The uapi values are `DEVLINK_RESOURCE_SCOPE_DEV = _BITUL(0) =
+  1` and `PORT = _BITUL(1) = 2`. The spec declares them as enum values 0
+  and 1. As a result, the generated libynl helper
+  `devlink_resource_scope_str(DEVLINK_RESOURCE_SCOPE_DEV)` returns
+  "port" instead of "dev". The message says the kernel policy does not
+  change.
+- **1.4** Nothing hidden: this is an explicit spec/documentation fix
+  with a described userspace-visible symptom.
 
-| Step | Record: |
-|---|---|
-| 1.1 | `fpga: xilinx-selectmap`, verb **control**. Limit chip selection
-and write direction to configuration transfers. |
-| 1.2 | `Signed-off-by: Heiko Schocher <hs@nabladev.com>` · `Reviewed-
-by: Xu Yilun <yilun.xu@intel.com>` · `Link:
-https://lore.kernel.org/r/20260909112200.13256-1-hs@nabladev.com` ·
-`Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>`. These are all the
-trailers. |
-| 1.3 | The message identifies a lifetime error. `GPIOD_OUT_HIGH`
-requests logical assertion, and the driver never changes either line
-afterward. The FPGA stays selected and its port stays in write mode. The
-message gives no affected version, crash trace, or test result. |
-| 1.4 | This is a functional fix despite the neutral subject. The
-existing binding already describes both control pins. The change makes
-them perform their documented roles. [SelectMAP
-binding](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/fpga/xlnx,fpga-selectmap.yaml:52)
-|
+### Phase 2: Diff
+- **2.1** One file, `Documentation/netlink/specs/devlink.yaml`, +1/-2:
+  `type: enum` becomes `type: flags`, and the now-redundant `enum-as-
+  flags: true` on `resource-scope-mask` is removed.
+- **2.2** I regenerated code from the local spec and from the patched
+  spec with `tools/net/ynl/pyynl/ynl_gen_c.py`:
+  - **Kernel source and header:** identical before and after. The
+    regenerated output also matches the committed
+    `net/devlink/netlink_gen.c`, apart from the include filename, and
+    the policy stays `NLA_POLICY_MASK(NLA_U32, 0x3)`.
+  - **User header:** identical.
+  - **User source:** the only difference is one added line, `value =
+    ffs(value) - 1;`, in `devlink_resource_scope_str()`.
+- **2.3** Category: logic/type fix in generated userspace code, plus a
+  documentation correction. Before the fix, value 1 maps to "port" and
+  value 2 runs past the 2-entry strmap and returns NULL.
+- **2.4** The fix is obviously correct. Regression risk to the kernel is
+  zero because generated kernel code is byte-identical.
 
-### Phase 2 — Diff
+### Phase 3: Git history
+- **3.1** Blame shows that both the `resource-scope` definition and
+  `resource-scope-mask` come from 1bc45341a6ea4 ("devlink: Add resource
+  scope filtering to resource dump"), in next-20260410, i.e. v7.1. That
+  commit is in this tree.
+- **3.2** There is no Fixes: tag. The effective culprit is
+  1bc45341a6ea4, which is present here.
+- **3.3** This is patch 4/9 of the "netlink: specs: enum alignment
+  fixes" series. The other patches touch rt-link, ethtool, nl80211 and
+  tc specs and are independent of this one.
+- **3.4** The author (Asbjørn Sloth Tønnesen) is a regular YNL spec
+  contributor. Jakub, the YNL maintainer, reviewed it.
+- **3.5** No prerequisites. `git apply --check` of the upstream patch on
+  v7.3.6 succeeds cleanly.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/fpga/xilinx-selectmap.c`, **30 additions and
-9 deletions**. It changes the private structure,
-`xilinx_selectmap_probe()`, and `xilinx_selectmap_write()`. |
-| 2.2 | The private structure gains two descriptor pointers. Probe
-stores each optional descriptor and requests it deasserted. The write
-callback asserts `RDWR_B`, asserts `CSI_B`, writes the bytes, deasserts
-`CSI_B`, then deasserts `RDWR_B`. Probe still propagates acquisition
-errors. |
-| 2.3 | This is a hardware-protocol correctness bug. On a shared clock
-and data bus, permanently selected devices can both sample a write
-intended for one. The new order also respects the 7-series ABORT rule
-governing a direction change while selected. [Author’s explanation](http
-s://lore.kernel.org/r/6a489d2b-b5d1-0455-793f-f4100fd3b3d1@nabladev.com)
-· [AMD UG470, chapter 2](https://docs.amd.com/api/khub/documents/FOs3lXm
-lcWxBhTIFxVKyGA/content) |
-| 2.4 | The normal sequence is correct and narrowly scoped. Two details
-matter on v7.3.6. `gpiod_set_value()` warns for a GPIO controller that
-can sleep, and it returns errors that the candidate discards. A failed
-direction assertion therefore does not stop the byte loop. [Local GPIO
-implementation](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:4037) |
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` shows v1 (2026-09-11) and v2 (2026-09-25). The
+  applied version is v2, where Moshe asked for the redundant `enum-as-
+  flags` to be dropped.
+- **4.2** netdev, Jakub, Donald Hunter, Moshe and Paolo were on Cc.
+- **4.3** No bug report; the author found it by code inspection.
+- **4.4** The series patches are independent spec edits. It was applied
+  to net-next on 2026-09-29.
+- **4.5** The thread has no stable nominations, objections or NAKs.
+  Hangbin Liu replied with a Reviewed-by.
 
-### Phase 3 — Git history
+### Phase 5: Code semantics
+- **5.1–5.3** The only affected generated function is
+  `devlink_resource_scope_str()` in the user-space libynl `devlink-
+  user.c`, which is built from the spec under `tools/net/ynl`.
+- **5.4** I found no in-tree caller of `devlink_resource_scope_str` in
+  `tools/` or the selftests. The Python YNL already decoded the
+  attribute correctly, because `ynl.py` honours `enum-as-flags`. Other
+  spec consumers (the rendered netlink docs and third-party generators)
+  currently see dev=0 / port=1, which is wrong.
+- **5.5** Sibling spec problems are fixed in the same series.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes both probe requests and the byte-write loop to
-Charles Perry’s `104712a0866f7`, the original driver. Ancestry checks
-place its first mainline release at **v6.10**. It is an ancestor of this
-checkout. |
-| 3.2 | The candidate has no `Fixes:` trailer. Blame and inspection of
-the introducing commit establish the origin independently. |
-| 3.3 | The local file history contains the driver introduction and
-`995832b2cebe6`, an include-file change. Neither changed the GPIO
-behavior after introduction. |
-| 3.4 | The author-filtered FPGA history found this candidate on the
-upstream branch and no earlier match under Heiko Schocher’s name in the
-local FPGA history. The local `MAINTAINERS` lists reviewer Xu Yilun as
-an FPGA manager maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:10279) |
-| 3.5 | No prerequisite commit was identified. The callbacks, descriptor
-API, and private data already exist. The local driver blob exactly
-matches the candidate’s parent. |
+### Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The buggy spec lines are present (lines
+  161 and 893), and the uapi defines `_BITUL` masks.
+- **6.2** Applies cleanly.
+- **6.3** No other fix for this is present.
 
-### Phase 4 — Mailing-list evidence
+### Phase 7: Subsystem
+- Devlink netlink spec, i.e. documentation plus the source for codegen.
+  Peripheral. YNL specs are actively developed.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched v5 by patch ID. `-a` found v5 under its final
-subject. A broader author and subsystem search recovered **v1 through
-v5** under both subjects. Review corrected raw versus logical GPIO use
-and the explanation of polarity. Xu reviewed v5. The retrieved final
-thread contains no objection or stable nomination. [v5 submission and ch
-angelog](https://lore.kernel.org/r/20260909112200.13256-1-
-hs@nabladev.com) · [Xu’s
-review](https://lore.kernel.org/r/aq1270NA95AERKQp@yilunxu-
-OptiPlex-7050) |
-| 4.2 | `b4 dig -w` confirmed that the FPGA maintainers, GPIO reviewers,
-Michal Simek, and the FPGA, GPIO, ARM, and kernel mailing lists were
-included. Xu supplied the formal review. |
-| 4.3 | The author reported testing earlier revisions on an **AM625
-board with two Xilinx FPGAs on GPMC**. In later discussion he confirmed
-that two FPGAs were how he encountered the defect. The tested revisions
-differ from v5. I found no explicit hardware retest of v5 or independent
-tester report. [v3 test report](https://lore.kernel.org/r/20260727052218
-.4079979-1-hs@nabladev.com) · [Author’s follow-up](https://lore.kernel.o
-rg/r/fb783b51-d5cb-c2ae-9d26-11df39e40aa8@nabladev.com) |
-| 4.4 | This was one patch revised five times. Reviewers discussed
-simultaneous programming by separate managers. Xu asked the author to
-keep the fix focused on permanent assertion. The patch adds no shared-
-port lock. [Maintainer’s scope
-decision](https://lore.kernel.org/r/aqEAImnHDYWcOdc0@yilunxu-
-OptiPlex-7050) |
-| 4.5 | Direct lore HTML requests returned 403. Archive searches through
-`b4` recovered 23 submission and review messages. None had a stable
-recipient. Stable-list-specific queries returned no matches. I found no
-stable-specific technical objection. |
+### Phase 8: Impact and risk
+- **8.1** Affected: users of the in-tree C libynl devlink helper and
+  anyone reading or consuming the devlink spec. Kernel runtime is
+  unaffected.
+- **8.2** Triggered whenever the helper is called with a scope value. No
+  security relevance.
+- **8.3** Wrong or NULL string from a helper, and incorrect documented
+  values. Severity is LOW.
+- **8.4** Benefit is low but real: it corrects the spec and docs for a
+  uapi present in this tree. Risk is essentially zero: I verified that
+  generated kernel code is identical, and the user-side change is one
+  correct line.
 
-### Phase 5 — Code semantics
+### Phase 9: Synthesis
+**For backporting:**
+- It is a real, verified error in a spec that ships with this tree.
+- It is a documentation/spec correction with zero kernel risk.
+- It was reviewed by the YNL maintainer and applies cleanly.
+- The feature has been present since v7.1.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The two modified functions are `xilinx_selectmap_probe()` and
-`xilinx_selectmap_write()`. |
-| 5.2 | The platform driver invokes probe. Probe installs the write
-callback. `xilinx_core_write()` calls it for image data, and
-`xilinx_core_write_complete()` calls it again for one-byte `0xff`
-padding writes while checking DONE. The proposed sequencing covers both
-paths. [Xilinx core](/home/sasha/linux-cve/drivers/fpga/xilinx-
-core.c:117) |
-| 5.3 | Probe allocates private state, maps the port, acquires the
-optional GPIOs, and registers the FPGA manager. The write callback
-brackets its existing `writeb()` loop with four logical GPIO operations.
-Gpiolib treats an absent optional descriptor as a successful no-op.
-[Descriptor validation](/home/sasha/linux-
-cve/drivers/gpio/gpiolib.c:385) |
-| 5.4 | A verified path is a device-tree FPGA-region overlay with
-`firmware-name` → `fpga_region_program_fpga()` → `fpga_mgr_load()` →
-Xilinx write callback. The manager supports a contiguous buffer or
-successive scatterlist chunks. UG470 permits pausing by deselecting the
-device. I did not establish a direct unprivileged userspace trigger.
-[Region notifier](/home/sasha/linux-cve/drivers/fpga/of-fpga-
-region.c:340) · [Manager write paths](/home/sasha/linux-
-cve/drivers/fpga/fpga-mgr.c:361) · [AMD UG470](https://docs.amd.com/api/
-khub/documents/FOs3lXmlcWxBhTIFxVKyGA/content) |
-| 5.5 | The sibling Xilinx serial driver delegates transfers to SPI. The
-Altera passive-serial FPGA driver uses `gpiod_set_value_cansleep()` for
-its control GPIO. The local SelectMAP binding places no non-sleeping
-restriction on the optional pins. [Altera driver](/home/sasha/linux-
-cve/drivers/fpga/altera-ps-spi.c:114) · [SelectMAP
-binding](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/fpga/xlnx,fpga-selectmap.yaml:52)
-|
+**Against backporting:**
+- Low severity.
+- No in-tree caller of the affected helper.
+- It went through net-next with no Fixes: tag.
 
-### Phase 6 — Local applicability
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS.
+2. Fixes a real bug: PASS. The wrong spec type and wrong helper output
+   are verified.
+3. Important issue: FAIL on severity alone. It is covered by the
+   documentation/spec-fix exception.
+4. Small and contained: PASS (3 lines, one YAML file).
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6** at `1a0388846138`. The
-Makefile agrees. Both permanent assertions are present in the checkout.
-[Local probe](/home/sasha/linux-cve/drivers/fpga/xilinx-selectmap.c:58)
-|
-| 6.2 | The upstream diff passed `git apply --check`. The patched driver
-object also compiled against this tree with the GPIO API enabled for
-that translation unit. The checkout’s default `.config` disables FPGA
-and GPIOLIB, so this was an object build. |
-| 6.3 | The local write callback only emits bytes. File history and a
-targeted search found no equivalent pin sequencing fix. |
+**Exception category:** documentation fix. The spec documents uapi
+values that are wrong for this tree.
 
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** under the requested classification. The runtime
-change is confined to the Xilinx SelectMAP transport. The binding lists
-Spartan-7, Artix-7, Kintex-7, and Virtex-7 compatibles. |
-| 7.2 | The latest 20 local FPGA-subsystem commits show active
-maintenance, including fixes in Altera and Stratix drivers. The
-SelectMAP GPIO code itself traces unchanged to driver introduction. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is boards using
-`CONFIG_FPGA_MGR_XILINX_SELECTMAP` with software-controlled selection or
-direction. The demonstrated failure concerns a shared bus.
-[Kconfig](/home/sasha/linux-cve/drivers/fpga/Kconfig:70) · [Board report
-](https://lore.kernel.org/r/20260721114258.3324794-1-hs@nabladev.com) |
-| 8.2 | Probe asserts the pins deterministically. Once both devices are
-selected, an ordinary programming operation for one exposes the other to
-the same bus cycles. This failure requires no concurrent programming or
-timing race. |
-| 8.3 | **HIGH for the affected board.** The operator loses the ability
-to target one FPGA independently. The evidence establishes a device-
-programming failure. It does not establish a kernel crash, persistent
-damage, or a security impact. |
-| 8.4 | **High benefit on affected boards, low implementation scope,
-concrete GPIO-access risk.** In a host test of the exact v5 write
-function, all 16 combinations of descriptor presence and polarity
-produced the expected sequence and bytes. When the simulated direction
-setter returned `-EIO`, the callback still issued three MMIO writes and
-returned zero. That finding supports checking the setter results in the
-backport. |
-
-### Phase 9 — Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** a reported two-device failure, a verified local cause,
-vendor-documented signal order, maintainer review, and a clean apply.
-**Against taking the diff verbatim:** four unchecked GPIO operations and
-a verified warning condition on sleeping controllers. **Unresolved:**
-hardware testing of final v5, deployment count, and direct unprivileged
-reachability. |
-| 9.2 | **1. Correct and tested — FAIL for the verbatim diff.** Normal
-sequencing passed the host test, but the injected GPIO failure produced
-false success. **2. Real user bug — PASS.** The author encountered it on
-hardware. **3. Important issue — PASS.** It prevents independent FPGA
-programming. **4. Small and contained — PASS.** One driver, +30/−9. **5.
-No new feature or API — PASS.** It corrects existing control pins and
-adds no readback interface. **6. Local applicability — PASS.** Exact
-preimage, clean apply, successful object build. |
-| 9.3 | No exception is needed. This is a correctness fix for an
-existing hardware interface. |
-| 9.4 | The technical merit supports backporting to **v7.3.6**. Preserve
-the proposed pin order, use the sleep-capable setter in this programming
-path, and report failed pin transitions so a failed setup cannot proceed
-to data writes. |
+The fix corrects how the devlink netlink spec describes a uapi bitmask
+that exists in 7.3. It has zero effect on generated kernel code and
+fixes the generated userspace string helper. With no risk and a small
+real benefit, it fits the documentation-fix exception.
 
 ### Verification
-
-- **Phase 1:** Located upstream commit
-  `4e3ca7189455e17295fc7c4966c18379dea786a1` by path and subject. Read
-  its complete message and trailers.
-- **Phase 2:** Compared both Git blobs and `git show --numstat`. Checked
-  probe flags, active-low inversion, optional-descriptor handling,
-  setter return type, and the sleeping-controller warning in local
-  gpiolib.
-- **Phase 3:** Ran line-limited blame, inspected the introducing commit,
-  checked release and `HEAD` ancestry, and searched path-limited file,
-  author, and function history. Checked Xu’s role in `MAINTAINERS`.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the v5 mbox
-  and the earlier revision threads. Compared their GPIO operations and
-  test claims. Direct HTML access failed. The archive searches supplied
-  the review evidence.
-- **Phase 5:** Traced platform probe, both `core->write` callers, mapped
-  and scatterlist loading, the overlay notifier, and the manager lock.
-  Checked sibling drivers, the DT binding, and UG470’s selection,
-  direction, and non-continuous-loading rules.
-- **Phase 6:** Checked the tag, Makefile, local configuration, preimage
-  hash, clean application, and file history. Built an isolated patched
-  object and confirmed it references the real GPIO setter.
-- **Phase 7:** Read the driver’s Kconfig and match table, then inspected
-  the latest 20 path-limited FPGA commits.
-- **Phase 8:** Compiled and ran the exact candidate write callback
-  against simulated GPIO and MMIO operations. Verified the 16 normal
-  cases and the ignored `-EIO`. These were host tests. Final-v5 board
-  testing remains unverified.
-- **Phase 9:** Compared those results with the checked-out stable rules.
-  The recommendation rests on the local defect and reported board
-  impact. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+- [Phase 1] Parsed the tags: three Reviewed-by (including Jakub
+  Kicinski). No Fixes:, Reported-by or stable Cc.
+- [Phase 2] Diff is in `devlink.yaml` only, +1/-2.
+- [Phase 2] Regenerated kernel source/header and user source/header from
+  the local spec and the patched spec. Only diff: `value = ffs(value) -
+  1;` in the user `devlink_resource_scope_str()`. Patched kernel output
+  matches the committed `net/devlink/netlink_gen.c`, with policy
+  `NLA_POLICY_MASK(NLA_U32, 0x3)`.
+- [Phase 2] The generated strmap has 2 entries indexed 0 and 1, so
+  without `ffs()`, DEV (1) gives "port" and PORT (2) gives NULL.
+  Verified from the generated output and `_put_enum_to_str_helper()`.
+- [Phase 3] `git blame`: lines from 1bc45341a6ea4, contained in
+  next-20260410 (v7.1 cycle) and present in this tree.
+- [Phase 3] Upstream commit bef8442f5ffab is in origin/master (`git
+  describe --contains`: next-20260929).
+- [Phase 4] `b4 dig -a`: v1 on 2026-09-11, v2 0/9 on 2026-09-25; the
+  applied version is v2 patch 4/9.
+- [Phase 4] Thread mbox: Hangbin Liu Reviewed-by; patchwork bot says
+  applied to net-next by Paolo; no stable discussion or NAKs.
+- [Phase 5] grep of `tools/net/ynl` and the selftests found no callers
+  of `devlink_resource_scope_str` or users of `resource_scope`.
+- [Phase 5] `pyynl/lib/ynl.py` lines 801 and 930 honour `enum-as-flags`,
+  so Python decoding was already correct.
+- [Phase 6] `git describe`: v7.3.6. The uapi header defines
+  `DEVLINK_RESOURCE_SCOPE_DEV`/`PORT` as `_BITUL` masks. `git apply
+  --check` of the upstream patch succeeds.
+- UNVERIFIED: whether any out-of-tree consumer of libynl or the spec
+  actually calls this helper or relies on these values.
 
 **YES**
 
- drivers/fpga/xilinx-selectmap.c | 39 +++++++++++++++++++++++++--------
- 1 file changed, 30 insertions(+), 9 deletions(-)
+ Documentation/netlink/specs/devlink.yaml | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/fpga/xilinx-selectmap.c b/drivers/fpga/xilinx-selectmap.c
-index d0cbb5fdfe3ac..ff167b23fdeda 100644
---- a/drivers/fpga/xilinx-selectmap.c
-+++ b/drivers/fpga/xilinx-selectmap.c
-@@ -19,6 +19,8 @@
- struct xilinx_selectmap_conf {
- 	struct xilinx_fpga_core core;
- 	void __iomem *base;
-+	struct gpio_desc *csi_b;
-+	struct gpio_desc *rdwr_b;
- };
- 
- #define to_xilinx_selectmap_conf(obj) \
-@@ -30,16 +32,28 @@ static int xilinx_selectmap_write(struct xilinx_fpga_core *core,
- 	struct xilinx_selectmap_conf *conf = to_xilinx_selectmap_conf(core);
- 	size_t i;
- 
-+	/*
-+	 * Select this device and put its SelectMAP port into write mode.
-+	 *
-+	 * RDWR_B is set before CSI_B. UG470 describes in chapter
-+	 * "SelectMAP ABORT" that changing RDWR_B while the device is
-+	 * selected aborts the configuration on the next CCLK.
-+	 */
-+	gpiod_set_value(conf->rdwr_b, 1);
-+	gpiod_set_value(conf->csi_b, 1);
-+
- 	for (i = 0; i < count; ++i)
- 		writeb(buf[i], conf->base);
- 
-+	gpiod_set_value(conf->csi_b, 0);
-+	gpiod_set_value(conf->rdwr_b, 0);
-+
- 	return 0;
- }
- 
- static int xilinx_selectmap_probe(struct platform_device *pdev)
- {
- 	struct xilinx_selectmap_conf *conf;
--	struct gpio_desc *gpio;
- 	void __iomem *base;
- 
- 	conf = devm_kzalloc(&pdev->dev, sizeof(*conf), GFP_KERNEL);
-@@ -55,16 +69,23 @@ static int xilinx_selectmap_probe(struct platform_device *pdev)
- 				     "ioremap error\n");
- 	conf->base = base;
- 
--	/* CSI_B is active low */
--	gpio = devm_gpiod_get_optional(&pdev->dev, "csi", GPIOD_OUT_HIGH);
--	if (IS_ERR(gpio))
--		return dev_err_probe(&pdev->dev, PTR_ERR(gpio),
-+	/*
-+	 * Request both signals deasserted, so a device sharing the SelectMAP
-+	 * bus with others stays off that bus until its bitstream is written.
-+	 *
-+	 * The value in the gpiod flags is logical, gpiolib drives the line
-+	 * high for GPIOD_OUT_LOW when the firmware describes it active low.
-+	 */
-+	conf->csi_b = devm_gpiod_get_optional(&pdev->dev, "csi",
-+					      GPIOD_OUT_LOW);
-+	if (IS_ERR(conf->csi_b))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(conf->csi_b),
- 				     "Failed to get CSI_B gpio\n");
- 
--	/* RDWR_B is active low */
--	gpio = devm_gpiod_get_optional(&pdev->dev, "rdwr", GPIOD_OUT_HIGH);
--	if (IS_ERR(gpio))
--		return dev_err_probe(&pdev->dev, PTR_ERR(gpio),
-+	conf->rdwr_b = devm_gpiod_get_optional(&pdev->dev, "rdwr",
-+					       GPIOD_OUT_LOW);
-+	if (IS_ERR(conf->rdwr_b))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(conf->rdwr_b),
- 				     "Failed to get RDWR_B gpio\n");
- 
- 	return xilinx_core_probe(&conf->core);
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 584fa11591b15..292ecd8dc648f 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -158,7 +158,7 @@ definitions:
+       -
+         name: entry
+   -
+-    type: enum
++    type: flags
+     name: resource-scope
+     entries:
+       -
+@@ -903,7 +903,6 @@ attribute-sets:
+         name: resource-scope-mask
+         type: u32
+         enum: resource-scope
+-        enum-as-flags: true
+         doc: |
+           Bitmask selecting which resource classes to include in a
+           resource-dump response. Bit 0 (dev) selects device-level
 -- 
 2.53.0
 
