@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875303;
-	b=BfpjdinqS/tB6L5kD/qQckPwi8LCUnr2n1bmD1Y97XuaBIVmmUm2BvrUppF1gj/z4eGI
-	 Av56Y6RrVmp1ZBwhGV/spJvJV4ShwzjIDrvh5uZz0IdZ77C2t2VbSEaTV3bySrGKVYMJF
-	 xV2HbzcIUBpII+UoNRrE1egHAGkxsgLoiaVSadv1BhYvrnkC60FU15BuKdFEaHzeLlHFT
-	 D94OQ0LkFxp+Ws/1bUW5zM4UWE0fazd4r6mPps/qI6y4KAG5mPd+tpETRpse/i5Jh5b8t
-	 gvVdr5VZuesDagVcpGeP0Hsdhen6KQaHVi/nB8X5JloNyzv4OmWs6MBqy2SPYTw94hA==
+	t=1797875304;
+	b=JpaoxcOFptoMlb7YsZg+rrxriyJ5Wmi+q4y0boWdxnZhcXPuyZnPkRSkM7qu6kxr46OB
+	 rF7PLp/6HyglwmZqScjd3S/GVY1fhW7SrEYbg1Cj3bQGb4smK7HuO/wyAEjCEeGMpz/wa
+	 bqmkJRMYey3vKAG7WORxdSjw7xsxlaVl+RhVFi4jotF/Dul29MoIhSfvhyXCzF5sN4eFl
+	 E54NebnTyALQVMLNbX/mKVknhNlQks/7ZSV5zGpADbfZOSSyWG8Yu8aEIl9bAFdZXay5a
+	 MSiV/6IVUBXnL4pbiZxvd36yF2vR3UXonUAdlYzZ5F2Niibu3VItnROqaO7adDynZHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875304;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=DHLCyer3NMbnUImfv2jLg+Ab4NwoDHTsaPdhl543wek=;
-	b=BALg0PehzSnr4+e0lwx5SaDsQNarPCWZRwZ0f1EVtf0Txm2As1HQ5ytWyHGBQBotR8va
-	 24pY6Q+9r17Zpxcsme2IrRvC7uPCej+QQ12MhfH9QxRaz6y9VTnjkpbXRLFdzeofhQZVP
-	 F7Tg8qXsD6bR+akgDQNFp8YWW1Owi5hMGpJPOyoT+xHmeubAcbFGEx3XmYQ0gBroihPi+
-	 feftCinuB/RBHZX5PrWlBTv17cfhO6JKAgwA8zG7ngi9lsBCJvZFn4hlYwnDC7FpGYG2w
-	 ZTKCajhSHTu62PW5nWWrCeXeysBW1U6BkPaHHdGvPPyRTkg8LrD+Z9FPOagVCZGzpqQ==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=6+7eUPPr6X6bDINlH1Q1nbyyJd9rM7fENCGjSmv+WyQ=;
+	b=GD5DjubXi39Y9O00IczF4izHeHYz8YInwmxeCgyQpQPcyMy8KmuPlTnlxGjUE3F0sX4V
+	 aZbj+d1V4J61Kc3PUytOdobIxvDgBqZf2Mvtvze0skH7/4Y0m2ssV95D4Af3GLDOPVms2
+	 4YOmvCBSm77DDwFtsdPWYYUEaNmwF++MNQoh05WtzIN+3d7W62+00S5uuy7uu0pFGv/hA
+	 SQ8lFJ6Ro9Z2ZQhFbvIVOfawQuqBJfBA/biARlu74cYlQi6tYFV2s82M8sfIf0zP0+iSZ
+	 wPvn+PIoGzoy6znbQKRmTHByKkFcCyGyww+bdrL52pCchaP+P70wox8Sb+z/JEdX5/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDLl43z6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1623aWW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C396074F92;
-	Mon, 21 Dec 2026 17:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5F06074FAE;
+	Mon, 21 Dec 2026 17:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDLl43z6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D64D51F000DA;
-	Mon, 21 Dec 2026 17:48:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1623aWW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB771F000D9;
+	Mon, 21 Dec 2026 17:48:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875302;
-	bh=DHLCyer3NMbnUImfv2jLg+Ab4NwoDHTsaPdhl543wek=;
+	s=k20260515; t=1797875304;
+	bh=6+7eUPPr6X6bDINlH1Q1nbyyJd9rM7fENCGjSmv+WyQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oDLl43z6rmbKMpcDf/ZnfBfzX9i9MHJEIEZ/roWPS4lGflB1Hgz9RqMiK/Xc1Qjjz
-	 Z6hflhFjeK9o095+bOoHiva1cYFWz2FA4HfYSM06a8q0jjXzKwATBkKVbG5yLA5CJN
-	 EBk3KKfeEImej12KHFntm0FMdojQHKKiaiddJadI88xphCe6bPI+tBaMJVF7H0Z5BA
-	 6xCq0ydI2E4uA8FkUZNaSm4YndSP44MpLGW7fHqCw2eRfricGd/cX28LleSW2xq6pO
-	 4/7kZnk89xVmo7psQtL528AUlcvzBqTouCL3LvrCTjTPhB3+0xIDOSR26oImgcXgGB
-	 3TB+R8Pz2Qgjw==
+	b=Y1623aWWEftHJE1cMunyeZkg4p/yzhOr2M2rD1y7s/2euyY4T37V+mhvGovGXzF/5
+	 qJsiX9BaQn4N2hx8VNjmaQhVVmWYizt8Am/vDh/h2hlF96IjqpAZ8rWQoPer3HYAO3
+	 sZ9W2NLQVHyRYGBBRUum7jqcqvr+2XlYGpa1xlKCoxUKCstcpEGXtwASQIcqyq0mJi
+	 r+shWMg7IhT6ENLXTOghv+s9xY5kp5xyzSmij0QZ3WAkiwW5m56W3PdHcLjBca6zQi
+	 7XUdUQiF5eDCMSHbVJxmGaynLm/xVTZlUcXNsPE+1EdNVwQDXZmsdmApGTGCKM3DjL
+	 rGb+3W6wzgMPw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Luis Henriques <luis@igalia.com>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Sasha Levin <sashal@kernel.org>,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests/fuse: check that fusectlfs is mounted
-Date: Mon, 21 Dec 2026 12:07:40 -0500
-Message-ID: <20261221171316.1184659-1145-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: fix the per-CPU stats reply
+Date: Mon, 21 Dec 2026 12:07:41 -0500
+Message-ID: <20261221171316.1184659-1146-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,232 +67,310 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Luis Henriques <luis@igalia.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit f8c36bf9a9e5c6910be12905359a4403091978ea ]
+[ Upstream commit f869aa4ceaa2daeb4320a0d83fa212dad3709785 ]
 
-The control filesystem for FUSE needs to be mounted for the fusectl_test to
-be successfully run.  Skip the test is that is not the case.
+ctnetlink_ct_stat_cpu_fill_info() emits CTA_STATS_INVALID but
+does not emit CTA_STATS_SEARCHED. Update the attr list, and
+remove the false annotation of invalid as obsolete.
 
-Signed-off-by: Luis Henriques <luis@igalia.com>
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260910003852.2184031-7-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: "selftests/fuse: check that fusectlfs is mounted"
-(upstream f8c36bf9a9e5c), local tree v7.3.6
+Backport `f869aa4ceaa2` to the checked-out **Linux v7.3.6** tree. Its
+generated `get-stats` documentation advertises `searched` and omits
+`invalid`. The local kernel emits `invalid` in every successful per-CPU
+stats record. I applied the candidate by itself to a copy of the v7.3.6
+specification and verified that the corrected reply lists all ten
+attributes emitted by the kernel, in order. [Local
+specification](/home/sasha/linux-
+cve/Documentation/netlink/specs/conntrack.yaml:638) · [Kernel reply
+encoder](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:2499)
 
-**Verdict: YES.** The test is in this tree and fails for a reason
-unrelated to the kernel. The fix changes only test code, is 8 lines, and
-applies cleanly.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-
-- **1.1 Subject.** Prefix `selftests/fuse:`. Verb "check". It makes the
-  fusectl test skip when the FUSE control filesystem is not mounted.
-- **1.2 Tags.**
-  - Author: Luis Henriques (Igalia).
-  - Reviewed-by: Amir Goldstein.
-  - Signed-off-by: Miklos Szeredi, the FUSE maintainer.
-  - No Fixes:, Reported-by:, Link: or Cc: stable tags.
-- **1.3 Body.** The test needs fusectl mounted to run, so it should skip
-  when fusectl is missing. The current failure mode is a test FAIL, not
-  a kernel failure.
-- **1.4 Hidden fix?** Yes, a test-correctness fix. The test already
-  tries to skip in this case, but its check never catches it (see 2.3).
-
-## Phase 2: The diff
-
-- **2.1 Scope.** One file,
-  `tools/testing/selftests/filesystems/fuse/fusectl_test.c`, +8/-1, all
-  in `TEST_F(fusectl, abort)`. It changes only test code.
-- **2.2 Before and after.**
-  - Before: the test builds `/sys/fs/fuse/connections/<dev>/abort` and
-    runs `ASSERT_EQ(0, access(...))`. If fusectl is not mounted, the
-    assert fails and the test reports FAIL.
-  - After: it first checks for `FUSECTL_MOUNTPOINT/<dev>`. If that is
-    missing it calls SKIP, then builds the abort path with `snprintf` as
-    before. It also replaces the hard-coded path with the existing
-    `FUSECTL_MOUNTPOINT` macro.
-- **2.3 Why the existing check misses this.** FIXTURE_SETUP already has
-  `if (access(FUSECTL_MOUNTPOINT, F_OK)) SKIP(...)` (lines 68-69). That
-  check is useless for this case:
-  - `fs/fuse/inode.c:2122` always creates `/sys/fs/fuse/connections`
-    with `sysfs_create_mount_point()` once fuse is loaded, so the
-    directory exists whether or not fusectl is mounted.
-  - `fuse_ctl_add_conn()` (`fs/fuse/control.c:251`) only creates the
-    per-connection directory when `fuse_control_sb` is set, i.e. when
-    fusectl is mounted.
-  - Result: with fuse loaded and fusectl unmounted, setup passes and the
-    test hard-fails.
-- **2.4 Quality and risk.** The fix is obviously correct. There is no
-  kernel runtime risk. One small side effect: if fusectl is mounted but
-  the connection directory is missing (which would be a kernel bug), the
-  test now SKIPs instead of failing. Minor.
-
-## Phase 3: Git history
-
-- **3.1 Blame.** Both the setup check and the hard-coded path come from
-  1a7b13781b0d4 ("selftests: filesystems: Add functional test for the
-  abort file in fusectl", Chen Linxuan). That commit is in this tree.
-- **3.2 Fixes: tag.** None to follow. Logically this fixes
-  1a7b13781b0d4, which is present here.
-- **3.3 File history and series.**
-  - Local history of the directory: 1a7b13781b0d4, e6fbd1759c9ec,
-    9acb102522b92, 60dbcce1567f6.
-  - Upstream, this is patch 3/8 of "fuse: caches documentation and
-    testing" (v5).
-  - Patch 2/8, 1ee5d3698ee66 (fuse3 conversion), only touches `Makefile`
-    and `fuse_mnt.c`, not this file.
-  - Upstream `fusectl_test.c` at f8c36bf9a9e5c~1 is identical to the
-    local file (the diff was empty).
-- **3.4 Author.** Luis Henriques contributes regularly to fs/fuse (for
-  example 5a6baf2046105, b4909ae8d4e95). The maintainer applied the
-  patch.
-- **3.5 Dependencies.** None. `git apply --check` succeeds on v7.3.6.
-
-## Phase 4: Mailing list
-
-- **4.1 Submission.** `b4 dig` matched [RFC PATCH v5 3/8] at
-  https://patch.msgid.link/20261001164916.15311-4-luis@igalia.com. The
-  series went through v1 to v5, and v5 is what was applied. Miklos
-  replied "Applied, thanks." The thread has 10 messages and no
-  objections.
-- **4.2 Recipients.** Miklos Szeredi, Amir Goldstein, Chen Linxuan (the
-  test's author), Shuah Khan, linux-kselftest, fuse-devel.
-- **4.3 Bug report.** None. The cover letter says the changes since v4
-  came mostly from Amir's review.
-- **4.4 Series.** The other 7 patches are documentation and new tests
-  (features). This patch stands alone.
-- **4.5 Stable discussion.** No mention of stable anywhere in the
-  thread.
-
-## Phase 5: Code reach
-
-- **5.1-5.4** Only `TEST_F(fusectl, abort)` changes. kselftest runs it
-  through `TARGETS += filesystems/fuse`
-  (`tools/testing/selftests/Makefile:48`) and `TEST_GEN_PROGS :=
-  fusectl_test`. No kernel code path is involved.
-- **5.5** The same mistake (checking the always-present sysfs mount
-  point) appears only in this test.
-
-## Phase 6: Local tree
-
-- **6.1** The buggy test code exists here: v7.3.6 has fusectl_test.c
-  from 1a7b13781b0d4.
-- **6.2** The patch applies cleanly.
-- **6.3** f8c36bf9a9e5c is not in the tree. Upstream has no later
-  commits touching this file and no commits referencing it.
-
-## Phase 7: Subsystem
-
-- **7.1** FUSE kselftests. Peripheral: test-only.
-- **7.2** The FUSE selftests are actively developed.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected.** Anyone running kselftests on 7.3.y, for
-  example stable CI, with fuse available but fusectl not mounted. That
-  is typical of minimal rootfs or CI images.
-- **8.2 Trigger.** Deterministic in that environment.
-- **8.3 Severity.** LOW. It is a false test FAIL, which is noise for
-  stable regression testing.
-- **8.4 Risk versus benefit.** Small benefit (cleaner stable selftest
-  results), essentially zero risk (test-only, 8 lines).
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- Fixes a real, deterministic false failure in a test this tree ships.
-- The setup check meant to catch this case cannot work.
-- Small, test-only, reviewed by Amir and applied by the FUSE maintainer.
-- Applies cleanly with no dependencies.
-
-**Against:**
-- It does not fix kernel behavior.
-- It arrived as part of a feature series.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | PASS |
-| 2. Fixes a real bug | PASS (a test bug) |
-| 3. Important issue | FAIL in the strict sense (low severity), but test
-fixes are routinely taken |
-| 4. Small and contained | PASS (+8/-1) |
-| 5. No new features | PASS |
-| 6. Applies to this tree | PASS |
+| 1.1 Subject | Subsystem `netlink: specs: conntrack`, verb `fix`. The
+stated intent is to correct the per-CPU statistics reply specification.
+|
+| 1.2 Tags | `Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>` and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The only other
+trailer is the [Link to the submission](https://patch.msgid.link/2026091
+0003852.2184031-7-kuba@kernel.org). |
+| 1.3 Body | The author identifies two errors. The reply list
+substitutes `searched` for `invalid`, and the attribute definition
+labels `invalid` obsolete. The message gives no affected version, crash
+trace, or user incident. |
+| 1.4 Hidden fix | The subject and body describe the bug directly. The
+observable symptom is an incorrect published description of the reply. |
 
-**Exception category:** close to a build/test-infrastructure fix.
-Selftest fixes that turn a false FAIL into a SKIP are regularly taken
-into stable so stable test runs stay accurate.
+### Phase 2 — Diff
 
-## Verification
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`Documentation/netlink/specs/conntrack.yaml`, with two insertions and
+two deletions in two hunks. No function changes. |
+| 2.2 Before and after | The first hunk replaces the `obsolete`
+description of `invalid` with “packets which could not be tracked.” The
+second removes `searched` from the `get-stats` dump reply and lists
+`invalid` immediately after `found`. |
+| 2.3 Mechanism | The machine-readable reply list disagrees with the
+encoder. The local UAPI header also marks `CTA_STATS_SEARCHED` as
+unused, and conntrack increments `invalid` when it cannot associate a
+packet with a connection. [UAPI enum](/home/sasha/linux-
+cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:246) · [Counter
+update](/home/sasha/linux-cve/net/netfilter/nf_conntrack_core.c:2050) |
+| 2.4 Quality | The corrected list matches every `nla_put_be32()` in the
+encoder. Local YNL parsing confirmed identical attribute IDs, types,
+byte orders, and operation IDs before and after. Regression risk is very
+low. |
 
-- [Phase 1] Read the upstream commit f8c36bf9a9e5c: tags are Reviewed-by
-  Amir Goldstein plus Signed-off-by Luis Henriques and Miklos Szeredi;
-  no Fixes/Reported-by/Link.
-- [Phase 2] Read the local `fusectl_test.c`: the setup check at lines
-  68-69 only tests `/sys/fs/fuse/connections`.
-- [Phase 2] `fs/fuse/inode.c:2122`: `sysfs_create_mount_point(fuse_kobj,
-  "connections")`, so the directory always exists once fuse is loaded.
-- [Phase 2] `fs/fuse/control.c:251`: per-connection directories are
-  created only when `fuse_control_sb` is set (fusectl mounted).
-- [Phase 3] `git blame`: lines 68-69 and 109 come from 1a7b13781b0d4.
-- [Phase 3] `git describe --contains 1a7b13781b0d4` returned `fuse-
-  update-6.18`. I did not pin the exact first release beyond that tag,
-  but the commit is in this tree.
-- [Phase 3] `git show 1ee5d3698ee66 --stat`: the preceding series patch
-  does not touch `fusectl_test.c`.
-- [Phase 3] `git diff HEAD f8c36bf9a9e5c~1 -- fusectl_test.c`: empty, so
-  the file is identical to upstream's parent.
-- [Phase 3] `git apply --check`: succeeds on v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor f8c36bf9a9e5c HEAD`: not in
-  the tree.
-- [Phase 4] `b4 dig -c` / `-a` / `-m`: found RFC v5 3/8, series v1 to
-  v5; the 10-message thread has only "Applied, thanks." from Miklos, and
-  grep found no "stable" in it.
-- [Phase 5] `tools/testing/selftests/Makefile:48` includes
-  `filesystems/fuse`; the fuse Makefile builds `fusectl_test`.
-- [Phase 6] `git log f8c36bf9a9e5c..origin/master -- fusectl_test.c` is
-  empty, and a grep for commits referencing the sha found nothing: no
-  follow-ups or reverts.
-- UNVERIFIED: I did not run the test on a system without fusectl
-  mounted. The FAIL-instead-of-SKIP behavior is inferred from the code
-  paths above.
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both errors originated in `23fc9311a526a`, Florian
+Westphal’s addition of the conntrack dump specification. Its first
+mainline release was v6.15, and it is an ancestor of local `HEAD`. The
+encoder history predates the specification. `392025f87a510` added the
+`invalid` output, and `8e8118f893138` later removed `searched` from the
+output. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of the commit identified by blame independently confirmed
+that it introduced both incorrect YAML entries. |
+| 3.3 File history | Local commits `2a004bfb62bdb` and `8b348496cbec0`
+corrected the filter type and dump masks. Both incorrect stats entries
+survived those edits. The candidate belongs to a seven-patch series. |
+| 3.4 Author | Jakub Kicinski is listed as a YNL and networking
+maintainer. His adjacent conntrack changes cover timestamps, reply
+lists, SCTP names, NAT IDs, and helper information. [YNL
+maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) |
+| 3.5 Prerequisites | The patch uses attributes and an operation already
+defined in v7.3.6. Applying and validating patch 6 alone confirmed it
+has no prerequisite from the series. |
+
+### Phase 4 — Mailing lists
+
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the exact patch ID to
+`[PATCH net-next 6/7]` and found one revision, v1. Hangbin Liu reviewed
+the series and confirmed that the changes matched the conntrack code.
+The retrieved thread contained no objection or stable nomination. [Submi
+ssion](https://lore.kernel.org/netdev/20260910003852.2184031-7-
+kuba@kernel.org/) ·
+[Review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/) |
+| 4.2 Recipients | `b4 dig -w` confirmed the recipients included YNL
+maintainer Donald Hunter, Netfilter maintainers Pablo Neira Ayuso and
+Florian Westphal, and the `netdev` and `netfilter-devel` lists. Hangbin
+supplied the recorded review. [Cover thread](https://lore.kernel.org/net
+dev/20260910003852.2184031-1-kuba@kernel.org/T/) |
+| 4.3 Bug report | The commit link leads to the patch. The cover letter
+describes issues found during review. An archive search for both
+attribute names found the submission and historical patches. I found no
+separate incident report or affected-user count. |
+| 4.4 Series | Patches 1–5 cover other conntrack definitions. Patch 7
+adjusts other obsolete attributes. The isolated apply and validation
+establish that patch 6 can travel independently. [Series](https://lore.k
+ernel.org/netdev/20260910003852.2184031-1-kuba@kernel.org/T/) |
+| 4.5 Stable discussion | Two stable-list archive searches, one for the
+subject and one for both constants plus `conntrack`, returned “No
+results found.” The verdict rests on the local implementation and tests.
+|
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch modifies YAML only. The corresponding kernel
+function is `ctnetlink_ct_stat_cpu_fill_info()`. |
+| 5.2 Callers | Its sole direct caller is
+`ctnetlink_ct_stat_cpu_dump()`, which iterates possible CPUs and obtains
+each CPU’s statistics for the network namespace. [Dump
+callback](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:2525) |
+| 5.3 Callees | The encoder builds the header with `nfnl_msg_put()`,
+emits ten big-endian counters with `nla_put_be32()`, and finishes with
+`nlmsg_end()`. It cancels an incomplete record on failure.
+[Encoder](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:2486) |
+| 5.4 Reachability | A userspace `IPCTNL_MSG_CT_GET_STATS_CPU` dump
+reaches `ctnetlink_stat_ct_cpu()`, which starts the dump callback.
+`nfnetlink_rcv()` requires `CAP_NET_ADMIN` in the user namespace
+governing the socket’s network namespace. [Dispatch](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:3791) · [Permission
+check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659) · [Namespace
+lookup](/home/sasha/linux-cve/net/netlink/af_netlink.c:899) |
+| 5.5 Similar patterns | A search of `include`, `net`, and `tools` found
+`CTA_STATS_SEARCHED` only in the UAPI enum. The separate proc statistics
+output also reads `st->invalid`, corroborating that the counter is
+active. [Proc statistics](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_standalone.c:456) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agreed. The false `obsolete` annotation is
+at line 513 and the erroneous reply list starts at line 648.
+[Annotation](/home/sasha/linux-
+cve/Documentation/netlink/specs/conntrack.yaml:513) · [Reply
+list](/home/sasha/linux-
+cve/Documentation/netlink/specs/conntrack.yaml:648) |
+| 6.2 Apply check | `git apply --check --verbose` accepted both upstream
+hunks with line offsets only. Applying the exact patch to a temporary
+copy of the `HEAD` file also succeeded. No backport adjustment is
+needed. |
+| 6.3 Equivalent fix | Path-limited history and direct inspection
+confirmed that both errors remain at `HEAD`. Generating the reference
+documentation from the unpatched file reproduced both. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, scoped to the Netfilter conntrack
+statistics interface and its Netlink specification. |
+| 7.2 Activity | The last 20 commits touching
+`Documentation/netlink/specs` include active interface corrections,
+including the two local conntrack fixes identified in Phase 3. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Readers of the conntrack reference and consumers
+relying on its reply list receive the incorrect description. Access to
+the running kernel’s interface depends on `CONFIG_NF_CT_NETLINK`.
+[Kconfig](/home/sasha/linux-cve/net/netfilter/Kconfig:366) |
+| 8.2 Trigger | Generating the reference from the shipped YAML
+reproduces the error deterministically. On the wire, every successful
+per-CPU record includes `invalid`, even when its value is zero. Reading
+the specification requires no privilege. Issuing the dump requires the
+capability identified in Phase 5. |
+| 8.3 Severity | **LOW** for kernel runtime. The demonstrated failure is
+an incorrect interface reference. A deployed application failure, data
+loss, or security impact is unverified. |
+| 8.4 Trade-off | The benefit is concrete and narrowly scoped. Stable
+users get an accurate definition of a counter the kernel already
+exposes. The two YAML edits carry very low regression risk and require
+no runtime change. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The case for backporting is the reproduced documentation
+error, exact agreement with the local encoder after patching,
+independent review, and clean standalone application. The limiting
+factor is severity. The number of affected users and any deployed client
+failure remain unknown.
+
+**9.2 Record:** The stable criteria evaluate as follows. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Local schema validation, YNL
+parsing, before-and-after documentation generation, and exact comparison
+with the encoder. |
+| Fixes a real user-facing bug | PASS | The generated reference
+demonstrably lists the wrong field and mislabels a live counter. |
+| Important crash, security, corruption, or deadlock issue | FAIL | The
+verified impact is documentation accuracy, with low runtime severity. |
+| Small and contained | PASS | Two insertions and two deletions in one
+specification. |
+| No new feature or API | PASS | Existing counters, IDs, types, and
+message encoding are preserved. |
+| Applies to this tree | PASS | Both original hunks apply cleanly to
+v7.3.6. |
+
+**9.3 Record:** This qualifies under the requested documentation-fix
+exception. It corrects the meaning and contents of a machine-readable
+interface used to generate the reference.
+
+**9.4 Record:** Backport the candidate independently to this checkout.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the checkout with `git rev-parse`, `git describe HEAD`,
+and the Makefile. A path-limited subject search found the exact upstream
+commit on `origin/master`. `git show` confirmed the author, body, and
+three trailers. The optional `v7.4` final-tag lookup was unavailable and
+was unnecessary for identifying the candidate. |
+| 2 | `git show --numstat` and the two diff hunks established the scope.
+Read the local UAPI enum, the complete encoder, and the `invalid`
+increment paths. |
+| 3 | Ran line-limited blame on both YAML regions and the encoder.
+Inspected the introducing commits, checked ancestry against `HEAD` and
+the release boundaries, and examined path-limited file, author, and
+function-name history. Checked maintainer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the saved
+11-message thread. Direct archive HTML access returned HTTP 403. The
+archive’s mailbox endpoint supplied the thread and search results,
+including explicit empty results for both stable-list queries. |
+| 5 | Semcode was unavailable. Used source searches and function-body
+inspection to verify the caller, dispatch table, dump registration,
+encoder, capability check, namespace lookup, UAPI constants, and proc
+counter. |
+| 6 | Checked local file history and searched for an equivalent
+correction. Ran a clean-apply check and applied the exact diff to a
+temporary copy. Validated both YAML versions against `netlink-raw.yaml`.
+YNL parsed all 15 attribute definitions with the same IDs and types and
+retained `0x104` for the request and reply. The patched reply matched
+all ten encoder fields in order. |
+| 7 | Read the YNL, Netfilter, and networking maintainer entries and
+examined the last 20 path-limited specification commits. |
+| 8 | Checked the Kconfig and Makefile wiring. Ran the in-tree RST
+generator before and after patching. Its output changed in exactly the
+reply list and the `invalid` description. No live kernel dump was run,
+and no deployed client failure was verified. |
+| 9 | Compared those results with the checked-out stable rules and the
+requested documentation exception. Verified that the tracked
+specification was untouched by the tests. |
 
 **YES**
 
- tools/testing/selftests/filesystems/fuse/fusectl_test.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ Documentation/netlink/specs/conntrack.yaml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/filesystems/fuse/fusectl_test.c b/tools/testing/selftests/filesystems/fuse/fusectl_test.c
-index 0d1d012c35eda..b828173c01bd2 100644
---- a/tools/testing/selftests/filesystems/fuse/fusectl_test.c
-+++ b/tools/testing/selftests/filesystems/fuse/fusectl_test.c
-@@ -106,8 +106,15 @@ TEST_F(fusectl, abort)
- 	char path_buf[PATH_MAX];
- 	int abort_fd, test_fd, ret;
- 
--	sprintf(path_buf, "/sys/fs/fuse/connections/%d/abort", self->connection);
-+	snprintf(path_buf, PATH_MAX, "%s/%d", FUSECTL_MOUNTPOINT,
-+		 self->connection);
-+	if (access(path_buf, F_OK) != 0)
-+		SKIP(return,
-+		     "fusectl doesn't seem to be mounted: %s",
-+		     strerror(errno));
- 
-+	snprintf(path_buf, PATH_MAX, "%s/%d/abort", FUSECTL_MOUNTPOINT,
-+		 self->connection);
- 	ASSERT_EQ(0, access(path_buf, F_OK));
- 
- 	abort_fd = open(path_buf, O_WRONLY);
+diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
+index df19026243852..1357a34b88831 100644
+--- a/Documentation/netlink/specs/conntrack.yaml
++++ b/Documentation/netlink/specs/conntrack.yaml
+@@ -530,7 +530,7 @@ attribute-sets:
+         name: invalid
+         type: u32
+         byte-order: big-endian
+-        doc: obsolete
++        doc: packets which could not be tracked
+       -
+         name: ignore
+         type: u32
+@@ -665,8 +665,8 @@ operations:
+         reply:
+           value: 0x104
+           attributes:
+-            - searched
+             - found
++            - invalid
+             - insert
+             - insert-failed
+             - drop
 -- 
 2.53.0
 
