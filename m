@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874664;
-	b=QcXzZJBpP3qxMYaDD6IovUSPIxgQ9URvszJB7YIxcGnqsiRPYc1oLovftomEwL7GiXjv
-	 ubsJz0OcXiqRvBSR3hnZRs2a536ia+fky2/HB+EKGfK0VkfFLMJ+g9Y3mhgqC2xOhhe3t
-	 K7YOOeec3kCc/cc92gsvtey8YsDrXAFIbdjpbK+GiuTljzUGrLhf7vhUKcMmC8T5swNa8
-	 T7D1dKnlcwlJ/q1WzBwQ6eT06dnXV8i6T3sEJhiX82bAmLo+I6yb7Fm3vMoZ+pkb9OEH2
-	 wNY/AQd1wIjc7T8inTIXUb7zap7UMiv8u1m9PEoEyO3wK8p+pj3kS8CS2O0wDFGTCew==
+	t=1797874665;
+	b=POEKgTU307mK4dCaISRKD34FZRzPggf02biFRjr9M+XiwFkqylz70anHMbJfI9XKB2Yn
+	 J2daYmSs7oUgZN635sv7VOs++ZrOr7KRMcyxXxDr7USw1HbicAaHk61EZPFHVs46Icj+g
+	 cTjrJf78PIIaOSpnxMcMLCMWwZmWjiY01EimH/Hq3+Rza5zjR5vDAyaLrDtrjdmn7vDsg
+	 tAIqAIbf+oxFuqq1sAxlE38Alv8HwPGUZtAr48/hUlcNyimG6eHT7yst9S8kSEvR4/u/M
+	 V+Wr4lSZp4DopNlWvk2xN9NZL/cxrqAGb27+Xb325gPYGPriU8LHApHt1JUXuvU1INQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874665;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=f0eJxAZmdKvAF/oglinS5e7xpj08D2ff/VVrm66K0ds=;
-	b=n0e9+o08k+8+Wb4Cm6SXo9bc0ecIJqFXePnjw997hErquT8Ji3yeMDrV2fL7+O8taGCa
-	 dkiTt7RmsEeFeLp9LbEQUdml3FdP7OFCShnd/k4dp/8ozjov95bQSgc06mtO/nDHK5IyR
-	 WCW530FAT83Xzq+IfONISls6ycvCLNLzP5WTxP+TVFhuNaJ7pXEVDZCJdBFZ3Ho6cbbkY
-	 PtV6Ut76/DZjImxiv+OYVrx5DSK6dlQ0d/ZCtpLupDBrAebSa2drYqXNMRYXmrTgB85EZ
-	 4mMd8WXH0BKyFCbRLW7uM4XZpTRJQwgw7UlJW+nR/g6+y+zCAHrMNeffZPRrIeTuAVw==
+	bh=DpHMLpmF40yX7hDF5SYyEoeuy13ZiVg63S/kEQvCujw=;
+	b=Q4yijtewIkm4yqDA39mGqdaDMAj2kna467mGj6MoV7K3xZMiryAI7oMw30NAQjBQxq8c
+	 QqK3N4/wmVtJKYwWIqt6f5wUlkTskcYPArzEO3epJv+5RFmxZhZ93cncrWzj2yMkAZ6Pc
+	 v9xs6m5fywbQJcpa0lbPjOLf+Z9kTjDx7TeFXX+khrSK7sA4+mt3FW93ZHb9LZZ+gf0vz
+	 U22rtQ7x9y17KtbsOqd0tzQZtTxYM2kmMgc9+ovXhUO4PX119V/T2VHQy3BVHo6pniZaP
+	 v8G8Kan7xQE25g2yQ7FG15X/a35tKDQBUetDoavjspNnXyRYDZleJ9RQ7Aa3xHEuGvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I8cLg/Mz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kqu2QaAx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1CE661395E1;
-	Mon, 21 Dec 2026 17:37:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A5661395F9;
+	Mon, 21 Dec 2026 17:37:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8cLg/Mz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F8041F000D9;
-	Mon, 21 Dec 2026 17:37:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kqu2QaAx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12B9F1F000DA;
+	Mon, 21 Dec 2026 17:37:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874663;
-	bh=f0eJxAZmdKvAF/oglinS5e7xpj08D2ff/VVrm66K0ds=;
+	s=k20260515; t=1797874664;
+	bh=DpHMLpmF40yX7hDF5SYyEoeuy13ZiVg63S/kEQvCujw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I8cLg/MzwDxwvxOd5YaRoBqXoY8s87ufSLyDdMAQa8R1qtWdxHiZ84vlx8M83rEFw
-	 2R9BmzgOiTo9wdYkKKpAqiitfmyn6XLJkyZRhwvK/+ERPCXZWLKrLrmLSpNxlU2jLX
-	 kQAKGcE+RozffMVuEAQcyvNc8E2Xv6qoHVU/BNDeYKWUEB1YdyrTG+UE7ygOfVVT8x
-	 1c3RoAURxt8fT8tjBR/r0h4pekfel74j52UXmbto7fsbVtVktOZThYdQNK159eXn/4
-	 8qwKPNp6xpeFgFVKbmhDiavhSqrcV/EmK1yqjYGKaLDWMCv5alMZc2M/0mrgrf2F2E
-	 tGeZ72TzBLrTw==
+	b=Kqu2QaAx34la6e3xn05Fx4Ko9mChttsKA3Jx0YB8cpplFBd2LPSo+M3vNJCXmwBzW
+	 3V2vHPCryXC9bXjRuwdBLrKdDeHing4hFJN+p4F4lmCzJ3xHnbZkQW36HmrVxhjee9
+	 YT+cz8pJEA4Pbe1eQeC7hMuicZrpiu1O2XOZphJAfjPRJpiJPHtq7BeC9ERWVaU5P6
+	 ZZMBHCnZ1nTrKtOhpj9M2TfNR0pE2HnDArHjVUB2BzqJDUcs9If0vODf47BdaLnSP5
+	 Q2TTlJ7dIDuHUDtNmxIwxLloDucryfHPeLRQyVU7/YORlidGDNNUXhv54Ra3zOcF/r
+	 EhT1DnsD1irkQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	stefanr@s5r6.in-berlin.de,
+	linux1394-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: fix SCTP conntrack state names
-Date: Mon, 21 Dec 2026 12:01:48 -0500
-Message-ID: <20261221171316.1184659-793-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] firewire: ohci: run work immediately when re-enabled in packet cancellation
+Date: Mon, 21 Dec 2026 12:01:49 -0500
+Message-ID: <20261221171316.1184659-794-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,295 +69,312 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 
-[ Upstream commit 924c8a610d3acb186248dd7256e8787cf6a0e422 ]
+[ Upstream commit c94caec799b7173bfa2eef0f4cac01872d6d62ba ]
 
-Correct the names of constants:
+During packet cancellation, the work item for the AT request context is
+disabled. As a result, packets for request subactions are not processed
+by the work item even if they finished, since the work item can not be
+scheduled from hardIRQ handling.
 
-Value 1 is SCTP_CONNTRACK_CLOSED, not "cloned".
-Value 6 is SCTP_CONNTRACK_SHUTDOWN_RECD, not "shutdown-received".
-Value 8 is SCTP_CONNTRACK_HEARTBEAT_SENT, there is no "shutdown-heartbeat"
-state.
+Run the work item immediately after re-enabling it.
 
-Note that there's also a value of 9 (HEARTBEAT_ACKED) but sctp_nla_policy
-caps the attribute at HEARTBEAT_SENT and HEARTBEAT_ACKED is marked no
-longer used in the header.
-
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260910003852.2184031-4-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://lore.kernel.org/r/20260927044407.65497-3-o-takashi@sakamocchi.jp
+Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `924c8a610d3a` to the checked-out **v7.3.6** tree. Its YNL
-decoder displays a closed SCTP connection as `cloned` and a heartbeat as
-`shutdown-heartbeat-sent`. I tested identical Netlink attributes against
-the original and patched specifications. The patch corrected exactly
-three labels, preserved all nine supported numeric values, and applied
-cleanly on its own.
+**Backport `c94caec799b7` to the checked-out `v7.3.6` tree.** Cancelling
+one FireWire packet can leave another packet’s completed transmission
+waiting for a later interrupt. On a quiet bus, an application can remain
+blocked even though the controller finished its work. The one-line fix
+applies cleanly and the patched driver object compiles. Hardware runtime
+testing remains unverified.
 
-## Verification
+### Phase 1 — Commit message forensics
 
-### Phase 1 — Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `firewire: ohci` is the subsystem and `run` is the
+action. The intent is to schedule the asynchronous transmit (AT) request
+worker when cancellation re-enables it. |
+| 1.2 Tags | The complete trailer list is `Link: https://lore.kernel.org
+/r/20260927044407.65497-3-o-takashi@sakamocchi.jp` and `Signed-off-by:
+Takashi Sakamoto <o-takashi@sakamocchi.jp>`. |
+| 1.3 Body | The author describes a completion interrupt arriving while
+cancellation has disabled the worker. The hardware finishes a request,
+but the interrupt handler cannot schedule its processing. The message
+gives no affected version, trace, or test result. |
+| 1.4 Hidden fix | The subject uses `run`, but the body explicitly
+identifies a lost completion notification. This is a correctness fix.
+[Original submission](https://lore.kernel.org/r/20260927044407.65497-3-
+o-takashi@sakamocchi.jp) |
 
-- **1.1 Record:** `git show -s` identified the subsystem as `netlink:
-  specs: conntrack` and the action as `fix`. The stated intent is to
-  correct SCTP conntrack state names.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Hangbin Liu
-  <liuhangbin@kylinos.cn>`, `Signed-off-by: Jakub Kicinski
-  <kuba@kernel.org>`, and the `Link:` to the [original submission](https
-  ://patch.msgid.link/20260910003852.2184031-4-kuba@kernel.org). There
-  is no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or `Cc:`
-  trailer.
-- **1.3 Record:** The author identifies incorrect names at values 1, 6,
-  and 8. The explanation for excluding value 9 matches the checkout. The
-  UAPI marks `HEARTBEAT_ACKED` as no longer used, and `sctp_nla_policy`
-  caps the attribute at `HEARTBEAT_SENT`, value 8. The message gives no
-  affected version, crash trace, or field report. [SCTP UAPI
-  enum](/home/sasha/linux-
-  cve/include/uapi/linux/netfilter/nf_conntrack_sctp.h:8) · [Netlink
-  policy](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_proto_sctp.c:592)
-- **1.4 Record:** This is an explicit correctness fix. Its less obvious
-  effect is on software that reads the specification. The wrong names
-  appear in decoded replies as well as generated documentation, both
-  verified below.
+### Phase 2 — Diff analysis
 
-### Phase 2 — Diff
-
-- **2.1 Record:** `git show --numstat` and the full diff show one file,
-  one hunk, three additions, and three deletions. The hunk changes `nf-
-  ct-sctp-state` in `Documentation/netlink/specs/conntrack.yaml`. It
-  modifies no function. [Local enum](/home/sasha/linux-
-  cve/Documentation/netlink/specs/conntrack.yaml:71)
-- **2.2 Record:** The single hunk makes these substitutions on the
-  normal state-decoding path.
-
-  | Value | v7.3.6 label | Patched label | Local UAPI constant |
-  |---:|---|---|---|
-  | 1 | `cloned` | `closed` | `SCTP_CONNTRACK_CLOSED` |
-  | 6 | `shutdown-received` | `shutdown-recd` |
-  `SCTP_CONNTRACK_SHUTDOWN_RECD` |
-  | 8 | `shutdown-heartbeat-sent` | `heartbeat-sent` |
-  `SCTP_CONNTRACK_HEARTBEAT_SENT` |
-
-- **2.3 Record:** The bug is a value-to-name mapping error. YNL assigns
-  these enum values by position and looks up each received value by
-  number. The patch changes the names at the existing positions. [Enum
-  construction](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/nlspec.py:109) ·
-  [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:918)
-- **2.4 Record:** All three replacements match the local UAPI and the
-  kernel’s own state-name table. The compatibility risk is confined to
-  symbolic consumers. I verified that YNL’s symbolic lookup rejects all
-  three old spellings with the patched spec. A script matching one of
-  those output strings would need adjustment. [Kernel state
-  names](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_proto_sctp.c:30)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/firewire/ohci.c`, one function,
+`ohci_cancel_packet()`, one insertion and one deletion. |
+| 2.2 Before and after | Both successful cancellation and the already-
+acknowledged `-ENOENT` path reach the same `out` label. Previously,
+`enable_work()` only decremented the disable count.
+`enable_and_queue_work(card->async_wq, &ctx->work)` also requests an
+asynchronous run when that count reaches zero. |
+| 2.3 Mechanism | `disable_work_sync()` cancels pending work and drains
+a running instance. The IRQ handler clears `reqTxComplete` before trying
+to queue the worker. A queue attempt while disabled fails, and the old
+exit leaves no scheduled run to inspect completed descriptors. [IRQ
+handler](/home/sasha/linux-cve/drivers/firewire/ohci.c:2061) ·
+[Workqueue implementation](/home/sasha/linux-
+cve/kernel/workqueue.c:2491) |
+| 2.4 Quality | The fix uses the same work item and queue as the
+completion IRQ. The cost is an extra worker pass when nothing finished.
+The descriptor walker stops at unfinished work, and the packet handler
+skips a cancelled descriptor whose packet pointer was cleared.
+[Workqueue helper](/home/sasha/linux-cve/include/linux/workqueue.h:780)
+· [Descriptor handler](/home/sasha/linux-
+cve/drivers/firewire/ohci.c:1356) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame -L 70,83` attributes all three names to
-  Florian Westphal’s `23fc9311a526`, which added the conntrack dump and
-  stats specification. `git merge-base --is-ancestor` found it absent
-  from `v6.14` and present in `v6.15-rc1`, `v6.15`, and local `HEAD`.
-  Its first mainline release was v6.15.
-- **3.2 Record:** There is no `Fixes:` target. I inspected the
-  introducing commit identified by blame and verified its ancestry
-  directly.
-- **3.3 Record:** Path-limited history showed later local corrections to
-  conntrack filter types and dump masks. The upstream candidate follows
-  `68fd293d99e4` and `19be13c9c1e9`, which change timestamp attributes
-  and GET reply lists, respectively. Their diffs touch separate
-  sections.
-- **3.4 Record:** The author-filtered Netlink history shows Jakub
-  Kicinski authored both neighboring corrections. The local
-  `MAINTAINERS` file lists him as a maintainer of YAML Netlink and
-  general networking. [YNL maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:30079)
-- **3.5 Record:** Neither preceding series commit is an ancestor of
-  `HEAD`. The candidate applied and passed the decoder test without
-  either one. No prerequisite backport is needed.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `aef6bcc0f278` converted AT completion from tasklets to
+workqueues. It introduced both the IRQ queue operation and the bare re-
+enable in cancellation. Ancestry checks place it after `v6.16`, in
+`v6.17-rc1`, and in local `HEAD`. Its first final release was `v6.17`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of `aef6bcc0f278` independently confirms the origin
+identified by blame. |
+| 3.3 Related history | The candidate is patch 2/2. Patch 1,
+`87a48a22b380`, simplifies timestamp handling in
+`fw_cancel_transaction()` in a different file. It does not supply
+anything used by this hunk. |
+| 3.4 Author | Takashi Sakamoto is the listed FireWire maintainer,
+authored the original workqueue conversion, and also authored the local
+split-transaction fix `7f9f2d6abc40`. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:10174) |
+| 3.5 Dependencies | The request worker, `card->async_wq`, and
+`enable_and_queue_work()` exist locally. Patch 1 is absent from local
+ancestry, and the candidate applies and compiles without it. |
 
-### Phase 4 — Submission and review
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig -c 924c8a610d3a` matched patch 3/7 by exact
-  patch ID. `b4 dig -a` found one revision, v1. Direct web access
-  failed, and the first `b4` lookup encountered transient HTTP 503
-  responses. A subsequent `b4 dig -m` retrieved the 11-message thread.
-  Hangbin Liu reviewed the series against the conntrack code. The
-  retrieved discussion contained no objection or stable nomination. [Sub
-  mission](https://patch.msgid.link/20260910003852.2184031-4-
-  kuba@kernel.org) ·
-  [Review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/)
-- **4.2 Record:** `b4 dig -w` confirmed that the recipients included
-  `netdev`, `netfilter-devel`, YNL maintainer Donald Hunter, and
-  Netfilter maintainers Florian Westphal and Pablo Neira Ayuso. Hangbin
-  Liu supplied the recorded review.
-- **4.3 Record:** The commit’s link leads to the patch submission. The
-  cover letter describes issues found during review. I found no separate
-  user report establishing an incident or affected-user count. [Series
-  cover letter](https://lore.kernel.org/netdev/20260910003852.2184031-1-
-  kuba@kernel.org/)
-- **4.4 Record:** The other six patches cover timestamps, GET reply
-  lists, NAT attribute IDs, helper information, per-CPU stats, and
-  obsolete attributes. The series listing and standalone application
-  test establish that the SCTP correction can be taken independently.
-- **4.5 Record:** Direct stable-archive web access returned HTTP 403.
-  Archive queries through `liblore` found the netdev thread and returned
-  no matches for the stable-list subject and old-label searches. I found
-  no stable-specific rationale in either direction.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the patch ID. Revision
+lookup found v1 only. The recovered four-message thread contains the
+cover letter, both patches, and Sakamoto’s follow-up confirming
+application to `for-next`. It contains no objection, requested revision,
+test report, or stable nomination. [Series discussion](https://sourcefor
+ge.net/p/linux1394/mailman/linux1394-devel/thread/20260927044407.65497-
+1-o-takashi%40sakamocchi.jp/) |
+| 4.2 Recipients | The original mail was from Sakamoto to
+`linux1394-devel@lists.sourceforge.net`, copying `linux-
+kernel@vger.kernel.org`. No independent reviewer replied in the
+recovered thread. |
+| 4.3 Bug report | The commit link leads to the patch. A targeted lore
+search found the submission and later callback-development patches. It
+yielded no separate user report, reproducer, or affected-user count. |
+| 4.4 Series | The posted diffs confirm that patch 1 changes core
+timestamp handling and patch 2 changes OHCI work scheduling. The later
+callback series is separate. [Posted series](https://sourceforge.net/p/l
+inux1394/mailman/linux1394-devel/thread/20260927044407.65497-1-o-
+takashi%40sakamocchi.jp/) |
+| 4.5 Stable discussion | Stable-list searches by subject and by
+cancellation/completion terms returned “No results found.” No stable-
+specific rationale entered the decision. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** No function is added or modified. Semcode was
-  unavailable, so I traced the enum reference and its consumers using
-  local source searches.
-- **5.2 Record:** The `sctp-state` attribute references `nf-ct-sctp-
-  state` and has type `u8`. The Python YNL CLI passes dump replies
-  through `YnlFamily`, whose `_decode()` follows the nested attributes
-  and calls `_decode_enum()`. [Attribute definition](/home/sasha/linux-
-  cve/Documentation/netlink/specs/conntrack.yaml:255) · [CLI dump
-  path](/home/sasha/linux-cve/tools/net/ynl/pyynl/cli.py:313)
-- **5.3 Record:** `_decode_enum()` obtains the label through
-  `entries_by_val[raw].name`. On the kernel side, `sctp_to_nlattr()`
-  writes `ct->proto.sctp.state` with `nla_put_u8()`. This explains how
-  the kernel can emit the correct byte while the tool displays the wrong
-  state. [YNL lookup](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/ynl.py:918) · [Kernel
-  serialization](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_proto_sctp.c:559)
-- **5.4 Record:** I traced a userspace GET dump through
-  `ctnetlink_get_conntrack()`, `ctnetlink_dump_table()`,
-  `ctnetlink_fill_info()`, and `ctnetlink_dump_info()` to
-  `ctnetlink_dump_protoinfo()` and the SCTP serializer. The CLI prints
-  the decoded reply. [GET handler](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_netlink.c:3773) · [Protocol
-  dispatch](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_netlink.c:197)
-- **5.5 Record:** A scoped `git grep` over Netlink documentation, YNL,
-  Netfilter, and its UAPI headers found the three old enum entries only
-  in `conntrack.yaml`. The sibling TCP state attribute uses the same
-  enum-reference mechanism.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `ohci_cancel_packet()` is the sole modified
+function and implements the OHCI card’s `cancel_packet` operation.
+[Driver operation](/home/sasha/linux-cve/drivers/firewire/ohci.c:3518) |
+| 5.2 Callers | Two core functions call the operation.
+`fw_cancel_transaction()` handles explicit cancellation, including SBP-2
+cancellation. `fw_core_handle_response()` also calls it after matching
+an incoming response, because request processing may still be pending.
+Thus ordinary response traffic enters this path. [Explicit
+cancellation](/home/sasha/linux-cve/drivers/firewire/core-
+transaction.c:128) · [Response handling](/home/sasha/linux-
+cve/drivers/firewire/core-transaction.c:1199) |
+| 5.3 Callees | Cancellation disables the worker and, for an
+unacknowledged packet, unmaps any mapped payload, clears the
+descriptor’s packet pointer, timestamps the cancellation, and calls its
+callback. The requeued `ohci_at_context_work()` separately retires
+descriptors and delivers callbacks for other completed packets.
+[Cancellation](/home/sasha/linux-cve/drivers/firewire/ohci.c:2567) ·
+[Worker](/home/sasha/linux-cve/drivers/firewire/ohci.c:988) |
+| 5.4 User impact | A FireWire character-device request registers
+`complete_transaction()` as its callback. For an `ACK_COMPLETE` request,
+retiring the transmit descriptor closes the transaction and invokes that
+callback. The callback queues the userspace event and wakes a closing
+client. Until it runs, an event reader or a close waiting for outbound
+transactions can remain blocked. Synchronous kernel clients also use
+`wait_for_completion()`. [Request submission](/home/sasha/linux-
+cve/drivers/firewire/core-cdev.c:695) · [ACK
+handling](/home/sasha/linux-cve/drivers/firewire/core-transaction.c:193)
+· [Close wait](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:1950)
+· [Synchronous wait](/home/sasha/linux-cve/drivers/firewire/core-
+transaction.c:494) |
+| 5.5 Similar patterns | `at_context_flush()` also uses `enable_work()`,
+but explicitly runs the descriptor worker before re-enabling it.
+Cancellation has no corresponding descriptor pass. [AT
+flush](/home/sasha/linux-cve/drivers/firewire/ohci.c:1333) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. The Makefile
-  independently reported `7.3.6`. The checked-out specification matches
-  `HEAD` and contains all three incorrect entries at lines 75, 80, and
-  82. [Local specification](/home/sasha/linux-
-  cve/Documentation/netlink/specs/conntrack.yaml:75)
-- **6.2 Record:** `git apply --check --verbose` accepted the upstream
-  diff. I separately applied it with zero fuzz to a temporary copy of
-  the `HEAD` file. Both original and patched specifications passed
-  validation against the checkout’s `netlink-raw.yaml` schema.
-- **6.3 Record:** Path-limited history searches for the SCTP names found
-  the original definition and no intervening correction. Decoding with
-  the unmodified local file independently confirmed that the defect is
-  still present.
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agrees. The affected bare `enable_work()`
+is present at [ohci.c line 2595](/home/sasha/linux-
+cve/drivers/firewire/ohci.c:2595). |
+| 6.2 Application and build | `git apply --check --verbose` accepted the
+upstream hunk with an 84-line offset. I applied it to a temporary copy
+of the local driver and built `ohci.o` against this checkout’s x86-64
+headers. No source adjustment was needed. |
+| 6.3 Alternative fixes | Local `7f9f2d6abc40` fixes ownership of a
+split transaction during a timer race. It does not reschedule the OHCI
+worker. The local cancellation exit still exhibits the loss described
+above. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, scoped to the Netfilter conntrack
-  Netlink specification and its consumers. The affected file falls under
-  the local YNL maintainers. Live SCTP conntrack reporting uses the
-  objects selected by `CONFIG_NF_CT_PROTO_SCTP` and
-  `CONFIG_NF_CT_NETLINK`. [Netfilter build rules](/home/sasha/linux-
-  cve/net/netfilter/Makefile:16)
-- **7.2 Record:** The latest 20 non-merge commits under
-  `Documentation/netlink/specs` show active maintenance, including
-  conntrack filter and mask fixes. Blame shows that the three SCTP
-  labels survived those edits.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** This is the PCI OHCI-1394 controller
+driver. Its Kconfig entry depends on PCI and FireWire. [Driver
+configuration](/home/sasha/linux-cve/drivers/firewire/Kconfig:99) |
+| 7.2 Activity | The last 20 local FireWire changes include OHCI
+receive-context fixes, transaction handling, character-device fixes, and
+tests. The subsystem is actively maintained. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is readers of the conntrack
-  specification and users of tools that consume it. Running the
-  checkout’s RST generator before and after produced exactly the three
-  documented label changes.
-- **8.2 Record:** The display error occurs every time a spec-based
-  decoder encounters 1, 6, or 8 in an SCTP state attribute. A live
-  conntrack dump requires `CAP_NET_ADMIN` in the relevant network
-  namespace. Reading the documentation or decoding saved attributes
-  needs no live dump. Field frequency is unverified. [Netfilter
-  permission check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:650)
-- **8.3 Record:** **LOW severity.** I compiled the enum and attribute
-  constants from local UAPI headers, constructed nested Netlink
-  attributes, and ran the checkout’s YNL decoder against identical bytes
-  before and after the patch. All nine supported values round-tripped
-  under both specifications. Only 1, 6, and 8 changed their displayed
-  names, and all nine patched names matched the UAPI. This was an
-  offline decoder test.
-- **8.4 Record:** **Modest benefit, low risk, favorable trade-off.** The
-  fix removes a demonstrably misleading diagnostic, particularly the
-  implication that a heartbeat signifies shutdown. The wire values and
-  kernel state machine are unaffected. Dependence on old output strings
-  is the specific compatibility concern. No deployed dependency on them
-  was verified.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of OHCI FireWire controllers performing
+asynchronous requests are affected. The checkout’s saved `.config` has
+FireWire disabled, so that particular configuration is unaffected. The
+source tree supports the driver. |
+| 8.2 Trigger | Cancellation must overlap pending completion work or an
+attempt by the IRQ handler to schedule it. Ordinary matched responses
+invoke cancellation. A process with permission to open the FireWire
+device can submit requests through the ioctl. Trigger frequency is
+unmeasured. |
+| 8.3 Severity | **HIGH for affected I/O.** A completed request can
+remain outstanding in software until another event services the context.
+The character-device close path waits for outstanding transactions
+without a timeout. This establishes a FireWire I/O stall by code
+inspection. |
+| 8.4 Risk and benefit | **High benefit for affected clients, low
+regression risk.** The change restores progress using the existing
+completion path and respects nested disables. The concrete cost is an
+additional queue operation and potentially an empty descriptor scan. |
 
 ### Phase 9 — Stable decision
 
-- **9.1 Record:** In favor are the reproduced decoder error, incorrect
-  generated documentation, independent review, three-line scope, and
-  clean standalone application. Against are the low severity and the
-  change to three observable strings. The number of affected deployments
-  and any scripts relying on the old labels remain unverified.
-- **9.2 Record:** I checked the requested criteria against the patch,
-  the local tests, and the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8).
+**9.1 Record:** The evidence for backporting is the verified lost
+notification, a user-facing wait that depends on its handling, a one-
+line repair, and a clean local application and object build. The costs
+are possible empty worker runs and limited runtime evidence. Hardware
+behavior, incidence, and affected-user count remain unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | All nine patched labels
-  matched the compiled UAPI constants in the decoder test. |
-  | Fixes a real user-visible bug | PASS | The local decoder and
-  generated documentation both produced the incorrect names. |
-  | Serious failure such as crash, corruption, or deadlock | FAIL | The
-  verified consequence is incorrect state reporting, rated LOW. |
-  | Small and contained | PASS | One YAML hunk, three lines replaced. |
-  | No new feature or API | PASS | The existing attribute, numeric
-  values, and supported state set are preserved. |
-  | Applies to this tree | PASS | Clean apply to v7.3.6 without
-  prerequisites or adjustments. |
+**9.2 Record:** I applied the requested criteria against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7).
 
-- **9.3 Record:** The requested exception is a **documentation
-  correction**. The local stable rules exclude trivial spelling changes
-  *without user benefit*. The before-and-after decoder test establishes
-  that benefit here.
-- **9.4 Record:** Backport the candidate independently to v7.3.6. It
-  corrects what users see for existing kernel states with a tested,
-  narrowly scoped change.
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **FAIL on runtime-test evidence.** The
+helper semantics establish correctness and the compile check passed.
+Neither the recovered thread nor this review provides a hardware test
+result. |
+| Fixes a real user-affecting bug | **PASS.** The IRQ is cleared,
+queueing can fail, and client completion depends on the missed worker
+run. |
+| Important issue | **PASS.** FireWire I/O and client close can stall
+after hardware completion. |
+| Small and contained | **PASS.** One line replaced in one OHCI
+function. |
+| No new feature or API | **PASS.** It uses the existing helper, queue,
+and worker. |
+| Applies to this tree | **PASS.** The upstream diff applies unmodified
+and the patched object builds. |
+
+**9.3 Record:** No exception category applies. This qualifies on the
+merits of the driver correctness fix.
+
+**9.4 Record:** The verified completion loss and its effect on waiting
+clients justify backporting this patch independently to `v7.3.6`.
+
+### Verification
+
+- **Phase 1.** Matched the supplied subject to `c94caec799b7` with path-
+  limited `git log`. `git show` confirmed the author, body, and two
+  trailers.
+- **Phase 2.** Inspected the upstream diff, local cancellation exits,
+  IRQ acknowledgement, descriptor walker, and workqueue implementations.
+  `git diff --check` passed.
+- **Phase 3.** Blamed the cancellation and IRQ lines locally and the
+  cancellation lines in the upstream parent. Inspected the introducing
+  commit and series sibling. Checked release and local ancestry with
+  `git merge-base --is-ancestor`, and inspected path-limited file,
+  function, and author history plus `MAINTAINERS`.
+- **Phase 4.** The initial `b4 dig` thread fetch returned HTTP 503.
+  Subsequent `-a`, `-w`, and `-m` lookups succeeded. I read the
+  recovered thread and checked the raw submission and list archive.
+  Direct web and Atom requests encountered access errors. Subsequent
+  lore HTML searches returned the patch-related matches and explicit
+  empty stable-list results. The upstream pull’s KUnit discussion
+  concerned configuration ROM tests. [Mailing-list thread](https://sourc
+  eforge.net/p/linux1394/mailman/linux1394-
+  devel/thread/20260927044407.65497-1-o-takashi%40sakamocchi.jp/) ·
+  [Maintainer pull request](https://lists.openwall.net/linux-
+  kernel/2026/10/24/483)
+- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and source
+  inspection traced both cancellation callers, the IRQ and worker
+  registrations, SBP-2, the character-device ioctl and callback, the
+  synchronous wait, and the analogous flush paths.
+- **Phase 6.** Verified the tag, Makefile version, generated release
+  header, and unmodified local driver. Checked the patch, applied it in
+  `/tmp`, and compiled `ohci.o` with the FireWire module build settings.
+  `file` and `nm` confirmed an x86-64 object containing
+  `ohci_cancel_packet`. Inspected `7f9f2d6abc40` for overlap.
+- **Phases 7–8.** Checked Kconfig, `.config`, PCI matching, device open
+  and ioctl dispatch, completion and close waits, and the last 20
+  subsystem changes. A PCI class query listed no FireWire controller on
+  the review host. Runtime behavior and frequency remain **unverified**.
+- **Phase 9.** Compared the evidence with the checked-out stable rules
+  and confirmed the candidate is in upstream mainline ancestry. The
+  recommendation rests on local code and applicability, with compile
+  testing as the extent of local validation.
 
 **YES**
 
- Documentation/netlink/specs/conntrack.yaml | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/firewire/ohci.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
-index 1357a34b88831..81da2c02a43fb 100644
---- a/Documentation/netlink/specs/conntrack.yaml
-+++ b/Documentation/netlink/specs/conntrack.yaml
-@@ -72,14 +72,14 @@ definitions:
-     type: enum
-     entries:
-       - none
--      - cloned
-+      - closed
-       - cookie-wait
-       - cookie-echoed
-       - established
-       - shutdown-sent
--      - shutdown-received
-+      - shutdown-recd
-       - shutdown-ack-sent
--      - shutdown-heartbeat-sent
-+      - heartbeat-sent
-   -
-     name: nf-ct-status
-     type: flags
+diff --git a/drivers/firewire/ohci.c b/drivers/firewire/ohci.c
+index 88eaa0566d3eb..e051236c10125 100644
+--- a/drivers/firewire/ohci.c
++++ b/drivers/firewire/ohci.c
+@@ -2600,7 +2600,7 @@ static int ohci_cancel_packet(struct fw_card *card, struct fw_packet *packet)
+ 	packet->callback(packet, &ohci->card, packet->ack);
+ 	ret = 0;
+  out:
+-	enable_work(&ctx->work);
++	enable_and_queue_work(card->async_wq, &ctx->work);
+ 
+ 	return ret;
+ }
 -- 
 2.53.0
 
