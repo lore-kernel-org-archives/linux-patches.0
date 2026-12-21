@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873321;
-	b=46G79eKTj3Ja6FZXugOK1coOU9/zAScSqEtj8CEE+2ExcFHgS/Yoy2PUJYaiRyA6ipQy
-	 VrOnTIhsCHuJj6nc3OyC/lHFKiPeuIcZPPw4bkiUT7A4u6ONZG/Z7PgJR4n9YGB6YlU6C
-	 MPTv4txOBSn45seil//WOmoYenfmwLh7nP16sRtFImIKDUFyitRu2iP0MuItOeISxTDzZ
-	 TGzfA9zzAflx1b2taTCa/aR+sHRasD9Uk9Vj0/ypdLHstF+PXypH8ijUeBE2XeXYYV2yW
-	 Ddl9gVdepCZ9zMl1CdYzRpiYlCpSGG2+XEM8FnCZMpMjKsjj4AD0+goIQAWEACX6l9g==
+	t=1797873323;
+	b=Ci8JgsbRHrwWNvPb0ocDDGDsq43zVgoAd7olRzT3ZcVL+EDMZ7spxBSiL0TYbJCHZvcE
+	 Kcl6bxfBCg9oWDUEiACf5hLaaOQbTTQyAYK9A/lGlEQQflGuXTrdr2X3cFmfvCQTwA4hO
+	 xxCwmqZZlRnueX9NRHie9xTbyZqLzoN5oWT6DQXbcxr3MXLaJdUmW2qEcB4hYEKx6oBwZ
+	 uCTp9/4BVEY+nTMDPdZn/2NvjUscYw2beq9cLKWsCs6z/x+oEAzYQ/3yT/X9wClvOwcxN
+	 /MtMy+Ot2mfQGskGPqzmMmPSbMk/EbI0BQzJ+RF0w/f8RfKPwogdFclnQ3UVscV3l+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873323;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=wnG/+pL85x3Axy6V0xcMLTkTSfG9PqwcWrhmyj23jWc=;
-	b=Hizgkg7slC0PmSt8G9CPrj1gVzb9o53K/QxPEdWXIOjXHcSXvW8JVHam8Ez+7LmOoFV8
-	 ahPq2k4tPkVyFyCMGMbTsR2/rffCKYkDYtkPhwRBgkQGCqYuFLhkANFKyc/imrdo2Aab2
-	 dFVZK/g0jZNq1O0T4Jn/zlSbEFY2L5iOqMT5M8mBkGGJxYZAsdn9VnAyKZZrrk8uRlae0
-	 KQ5Icvr0nogftYvdUbsYiYiKyHCqOrMaTaO8ZGDnSJmJuyZTsFPjOV93vtoXcw0pMiRZu
-	 EHDYbSteg5TnS9JGFpoBSeCnH+IP3MaNWmxAkKd1cmfzsgTRaD3Lhuead3YNvJ813IQ==
+	bh=fQdEHABDbHJdDCF/HVsfX5CpAlga4TEwTPrOL6Ycqw4=;
+	b=G60CTguLIT84yLPrh3L/u4b3wI0KJBZkSxCOr6ZubkE2gJ7qrGcli5qhdo8PzL8eHDOT
+	 x4O5HY4F290xHq0J07K3udGCgrmgEqr44M7SfMqwKeRg9NNDG89YiPspp+pW5WRgUOiGQ
+	 iJ9cFwJAvKlYgMCWIGgIoQnS9iS/JaB0wvF+Hde8uV0155OCkH5AjhobyBiMJSk0rfXfl
+	 SribI2AmDpDn1Qs+txjbQHyDuumAwaeE5UEO6s3+/PHMdBu3342zpJBi6QlB9ZG3eKEkz
+	 4fUHs860Wk5jKNmxHgeCc14jeLSwWRwxlAazqrF/fSHa6EB0Yez02ogfmgOz1wYfkFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMJ+awSZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LondYgoz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D38606A68F;
-	Mon, 21 Dec 2026 17:15:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570F2606EB20;
+	Mon, 21 Dec 2026 17:15:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMJ+awSZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90201F000DC;
-	Mon, 21 Dec 2026 17:15:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LondYgoz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45CB1F000E7;
+	Mon, 21 Dec 2026 17:15:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873321;
-	bh=wnG/+pL85x3Axy6V0xcMLTkTSfG9PqwcWrhmyj23jWc=;
+	s=k20260515; t=1797873322;
+	bh=fQdEHABDbHJdDCF/HVsfX5CpAlga4TEwTPrOL6Ycqw4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CMJ+awSZKnmFzquK5gzgVQdbPvkEHjvLFPNg+VAEQed3LUpWNffTrU2/bbaiet13t
-	 rqnFdUznp70Glr83iEKY7uuwHhE+0XllGJUBNAPzpwpq7W7G8IHO82n90d0TLhtWA9
-	 tYNyxmK127VTuO/SWOgeaiBRlSP1jPISdDe60/DtT0Ab3tis35M69tw3pIf/jPjhzN
-	 hLg6NMiwpHQqgvopyRFLdxJCqJOFnZCD5STsgJo+jdCA19yyWZ8WT6j4LLt1lXFLuP
-	 niLKAkIWNCZFmw6QjNh6hM4hRUI1hTIjfTlj0WlClrw1qEaZG+vcG2GOd2zad4/d1t
-	 I1nk4yXsEWkCA==
+	b=LondYgozIU+6O8dDFYPs/3Za/EVuV6moijpgUpcFB4fl/5bFXBBEgE9k2Xp6ksXjq
+	 /FoQpEO+Nny3oOhuIpvek7kWJvWK5PHGD0EtambQ5ggc6JnNOWymplG4fDt23fFOUX
+	 iODQJibHtM78unaZH/VyTilAMD993mL7rBlochaxPZiKPTkAaDELGmPd5RFgEGPlUp
+	 qmnkhJGJpkb8anrM/Xrvb8xbp2r/YyKehEE4iz1XAUSFL6zdMhgYiZDNMWiwiALyQL
+	 mPzHbxJkAi+ZbL3OWGnSW7gLJZV+yQjAcwhGEkLYeFcAT1UxuU85HYKVnmDlk+k5UI
+	 DHWYISlquJJ/w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Darren Chang <darrenchangjr01@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Chao Shi <coshi036@gmail.com>,
+	Weidong Zhu <weizhu@fiu.edu>,
+	Jan Kara <jack@suse.cz>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	corbet@lwn.net,
-	alsa-devel@alsa-project.org,
-	linux-doc@vger.kernel.org,
+	rpeterso@redhat.com,
+	agruenba@redhat.com,
+	cluster-devel@redhat.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add quirk for inverted sample rates on NUX NAI-24
-Date: Mon, 21 Dec 2026 11:49:42 -0500
-Message-ID: <20261221171316.1184659-67-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] gfs2: check for a metadata write error with buffer_write_io_error()
+Date: Mon, 21 Dec 2026 11:49:43 -0500
+Message-ID: <20261221171316.1184659-68-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,380 +73,396 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Darren Chang <darrenchangjr01@gmail.com>
+From: Chao Shi <coshi036@gmail.com>
 
-[ Upstream commit d842c03f89aef141874149f8dc8a28c104455f32 ]
+[ Upstream commit 9ba9d0441569749391bea9938c91870cd1e68601 ]
 
-The NUX NAI-24 (USB 3703:2000) has a UAC2 clock source that reports
-bmAttributes = 0x01 (internal fixed clock) and bmControls = 0x07, so the
-driver treats its sample rate as programmable.  When the driver sends
-SET_CUR(SAMPLING_FREQ_CONTROL), the firmware acknowledges the request and
-then runs the clock on the opposite base-rate family: asking for 44100 Hz
-makes the device run at 48000 Hz, and asking for 48000 Hz makes it run at
-44100 Hz.
+gfs2_ail1_start_one() and gfs2_ail1_empty_one() decide whether a buffer on
+the ail reached the disk by looking at BH_Uptodate once it is no longer
+busy.  That relies on the write completion handler clearing BH_Uptodate on
+error, which this series removes: a buffer whose write failed still holds
+the data the filesystem asked to be written, so declaring it not up to date
+is wrong and makes callers re-read it.  Test BH_Write_EIO instead.  In
+gfs2_ail1_start_one() the test is the positive one, so the sense has to be
+inverted rather than the flag simply swapped.
 
-The result is playback that is about 8.8% fast, or 8.4% slow with heavy
-static on the 48000 Hz family.  macOS and Windows ignore bmControls, treat
-the clock as fixed and resample, so they are unaffected.
+This is not a pure conversion for gfs2, because gfs2 already has a private
+write completion handler that behaves the way this series is heading:
+gfs2_end_log_write_bh() calls mark_buffer_write_io_error() and leaves
+BH_Uptodate alone.  Buffers completed through it are therefore invisible to
+both tests today, and start being caught once they look at BH_Write_EIO.
+That is a real behaviour change, and it is the one gfs2 wanted: a failed
+log write now withdraws the filesystem instead of passing silently.
 
-Work around it by sending the partner rate in SET_CUR for this device, so
-the device runs at the requested rate.  A new QUIRK_FLAG_SWAP_RATES flag
-controls this, applied through the quirk flags table.
+gfs2_pin() is a different case and gets a different treatment.  Its
+!buffer_uptodate() test is not only a proxy for a failed write - a buffer
+with no valid contents at all is equally a reason to withdraw before
+pinning it into a transaction - so the write error test is added to it
+rather than replacing it.
 
-Only the 44.1/48 kHz pair has been verified on hardware; the 88.2/96 kHz
-and 176.4/192 kHz pairs are untested but follow the same pattern.
+Left alone deliberately: the BUG_ON(!buffer_uptodate(bh)) in gfs2_unpin()
+and the two WARN_ON()s in fs/gfs2/rgrp.c.  After this series they simply
+stop firing for write errors, which is correct; turning them into
+BUG_ON(buffer_write_io_error(bh)) would newly panic on an I/O error.
 
-Testing: the equivalent change ran on the device as a locally built
-module (44100 Hz PCM, device clock 44100 Hz, no xruns, correct tempo, no
-static).  This upstream form compiles for sound/usb without warnings and
-passes checkpatch, but has not been built in a full kernel tree or
-load-tested.
-
-Assisted-by: LLM
-Signed-off-by: Darren Chang <darrenchangjr01@gmail.com>
-Link: https://patch.msgid.link/20260920122653.41993-1-darrenchangjr01@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Acked-by: Weidong Zhu <weizhu@fiu.edu>
+Signed-off-by: Chao Shi <coshi036@gmail.com>
+Link: https://patch.msgid.link/a09b6d08d31d24f69b833e4d855ed88875e87780.1785951556.git.coshi036@gmail.com
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It's a quirk that only affects
-one device (USB ID 3703:2000), it applies cleanly to v7.3.6, and
-mainline has carried it since v7.4-rc1 with no fixes or reverts. The
-weak spots are testing (only 44.1 kHz was checked on hardware) and one
-edge case I couldn't settle; both are covered below.
+**Backport `9ba9d0441569` to the checked-out Linux `v7.3.6` tree.** The
+strongest reason is an in-place metadata write failure. A subsequent
+successful read of the same buffer restores `BH_Uptodate` while leaving
+`BH_Write_EIO` set. The current GFS2 code can then treat the failed
+write as complete or pin the buffer into another transaction. The patch
+detects the outstanding write error in both places. [Metadata read
+path](/home/sasha/linux-cve/fs/gfs2/meta_io.c:259) · [Buffer completion
+handlers](/home/sasha/linux-cve/fs/buffer.c:166) · [AIL
+processing](/home/sasha/linux-cve/fs/gfs2/log.c:109) · [Transaction
+pinning](/home/sasha/linux-cve/fs/gfs2/lops.c:42)
 
-## Phase 1: Commit message
+The commit message overstates the benefit for **journal writes**. On
+this tree, `gfs2_end_log_write()` records a failed journal bio and calls
+`gfs2_withdraw()` **before** invoking `gfs2_end_log_write_bh()`. The
+recommendation rests on the separate in-place writeback path. [Journal
+completion](/home/sasha/linux-cve/fs/gfs2/lops.c:200) · [In-place
+metadata writeback](/home/sasha/linux-cve/fs/gfs2/meta_io.c:34)
 
-**Step 1.1 – Subject.** Subsystem `ALSA: usb-audio:`. Verb "Add quirk".
-It works around a device that runs at the wrong sample rate.
-Record: [ALSA usb-audio] [add quirk] [the NUX NAI-24 applies a requested
-rate to the other rate family, so playback runs at the wrong speed]
+## Phase 1 — Commit message
 
-**Step 1.2 – Tags.**
-- Assisted-by: LLM
-- Signed-off-by: Darren Chang (author), and Takashi Iwai (ALSA
-  maintainer)
-- Link:
-  patch.msgid.link/20260920122653.41993-1-darrenchangjr01@gmail.com
-- None of these: Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Cc:
-  stable
-Record: the maintainer applied it; there is no outside tester.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `gfs2`, action **check**. Use the buffer’s
+write-error flag when deciding whether metadata reached disk. |
+| 1.2 Tags | `Acked-by: Weidong Zhu <weizhu@fiu.edu>` · `Signed-off-by:
+Chao Shi <coshi036@gmail.com>` · `Reviewed-by: Jan Kara <jack@suse.cz>`
+· `Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`.
+The `Link` trailer points to the submission below. No `Fixes`,
+`Reported-by`, `Tested-by`, or stable `Cc` trailer. [Submission](https:/
+/patch.msgid.link/a09b6d08d31d24f69b833e4d855ed88875e87780.1785951556.gi
+t.coshi036@gmail.com) |
+| 1.3 Body | The author explains why an in-memory buffer can contain
+valid data after its write fails, identifies the private journal
+completion handler, and preserves the separate content-validity check at
+pin time. The message gives no affected release, GFS2 crash trace, or
+reproducer. Its claim about silent journal failure is contradicted by
+the local completion order. |
+| 1.4 Hidden fix | The correctness change is explicit. The additional
+stable-relevant case is that a successful metadata reread can also
+separate the two flags on this checkout, before the wider buffer-layer
+conversion. |
 
-**Step 1.3 – Body.** The device's UAC2 clock source says its sample rate
-is programmable (bmControls = 0x07). When the driver sends SET_CUR for
-44100 Hz, the firmware runs at 48000 Hz, and the other way round.
-Playback comes out about 8.8% fast, or about 8.4% slow with heavy
-static. macOS and Windows treat the clock as fixed, so they don't hit
-this.
-- The author tested only the 44.1/48 kHz pair on hardware, and says so.
-- The upstream form "has not been built in a full kernel tree or load-
-  tested".
-Record: the device plays at the wrong speed and pitch, with static on
-the 48 kHz family. One real device, firmware bug, no version information
-given.
+## Phase 2 — Diff and behavior
 
-**Step 1.4 – Hidden fix?** It isn't hidden. This is an open hardware
-workaround.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `fs/gfs2/log.c` +2/−2 and `fs/gfs2/lops.c` +1/−1.
+Three predicates change in three existing functions. |
+| 2.2 Hunks | `gfs2_ail1_start_one()` advances an idle buffer to AIL2
+when its write-error bit is clear. `gfs2_ail1_empty_one()` records the
+first `-EIO` when that bit is set, before the existing revoke or list-
+move logic. `gfs2_pin()` invokes the existing error handler if the
+contents are invalid **or** a write error is recorded. |
+| 2.3 Mechanism | Write-completion accounting. With `BH_Uptodate=1` and
+`BH_Write_EIO=1`, all three old predicates miss the error. All three new
+predicates recognize it. `buffer_busy()` tests dirty, locked, and pinned
+state, so it does not resolve the ambiguity. [Busy
+test](/home/sasha/linux-cve/fs/gfs2/meta_io.h:74) |
+| 2.4 Quality and risk | The polarity of the positive test in
+`start_one()` is correct. There is also a change in the opposite
+direction: with **both bits clear**, the new AIL checks no longer
+diagnose a write failure. Pinning still rejects invalid contents, and
+unpinning checks validity before adding the buffer to AIL1. Existing
+locks, error handlers, and interfaces are preserved. [Unpin and AIL
+insertion](/home/sasha/linux-cve/fs/gfs2/lops.c:102) |
 
-## Phase 2: Diff analysis
+## Phase 3 — Git history
 
-**Step 2.1 – Changes.** 4 files, +42 lines, nothing removed:
-- `Documentation/sound/alsa-configuration.rst`: +6
-- `sound/usb/clock.c`: +27, a new `swap_base_rate()` and 3 lines in
-  `snd_usb_set_sample_rate_v2v3()`
-- `sound/usb/quirks.c`: +3, one table entry and one flag name
-- `sound/usb/usbaudio.h`: +6, `QUIRK_TYPE_SWAP_RATES = 33` and its flag
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Both AIL checks and the pin-time use of
+`BH_Uptodate` can be traced to `b3b94faa5fe5`, the GFS2 core import
+first released in `v2.6.19`. Blame attributes the present spellings to
+later changes including `30fe70a85a90`, `b524abcc0148`, and
+`9b9107a5a8b1`. That dates the assumption, not a reported incident. |
+| 3.2 Fixes target | No `Fixes` trailer to follow. Independently,
+`8daf6c2b3d8c` put the direct `gfs2_withdraw()` call in journal
+completion. An ancestry check confirmed it is in local `HEAD`. |
+| 3.3 File history | Relevant local history includes `0a828c3ab07d` for
+journal bio status and `0e2038a90cad` for immediate withdrawal on log
+errors. The candidate belongs to a larger series, but its three
+expressions use helpers already present here. |
+| 3.4 Author | Chao Shi authored the GFS2 conversion and the related
+`336e794c5917` write-error lifetime change. Local `MAINTAINERS` lists
+Andreas Gruenbacher for GFS2, Jan Kara as a VFS reviewer, and Christian
+Brauner as a VFS maintainer. [GFS2 maintainership](/home/sasha/linux-
+cve/MAINTAINERS:11083) · [VFS maintainership](/home/sasha/linux-
+cve/MAINTAINERS:10061) |
+| 3.5 Dependencies | Later series commit `9f08e58149dc` changes generic
+completion’s handling of `BH_Uptodate`. The local reread case exists
+without it. Separate series patches change when `BH_Write_EIO` is
+cleared on forget, discard, and rewrite. Those affect the risk
+assessment, but none is needed to compile the candidate or detect a
+failed write on the **same** buffer before any rewrite. |
 
-Record: small change, one driver.
+## Phase 4 — Mailing-list evidence
 
-**Step 2.2 – Code flow.**
-- Before: SET_CUR always carries the requested rate.
-- After: if `QUIRK_FLAG_SWAP_RATES` is set, 44100↔48000, 88200↔96000 and
-  176400↔192000 are swapped before SET_CUR. Every other rate passes
-  through unchanged.
-- The flag is set only for 3703:2000. It can also be set by hand through
-  the `quirk_flags` module parameter.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the committed patch by
+patch ID. The GFS2 change was v1 **15/19** on August 1 and v2 **16/21**
+on August 6. I compared the archived diffs and obtained the same patch
+ID for both. V2 was the latest matching revision found. [V1
+thread](https://lore-kernel.gnuweeb.org/gfs2/e7e644120766bc3e7ea9598754f
+7b56000da42c6.1785621505.git.coshi036%40gmail.com/T/) · [V2
+thread](https://lore-kernel.gnuweeb.org/linux-
+ext4/cover.1785951556.git.coshi036%40gmail.com/T/) |
+| 4.2 Review | Original recipients included Gruenbacher, the GFS2 list,
+Kara, Brauner, and `linux-fsdevel`. Kara gave his review and asked for a
+GFS2 developer’s ack. The commit carries Zhu’s ack. I found no NAK or
+stable nomination in the patch-specific reply. [Kara’s review](https://l
+ore.kernel.org/all/va2zqnkuvzoj3y4bqft2nj6ul2diw36huhhgna4hgxqqdwksvl@di
+z4rmm3nbz2/) |
+| 4.3 Bug report and tests | The original fuzzer finding concerned a
+generic `mark_buffer_dirty()` warning on a block device. The cover
+letter explicitly identifies GFS2 as **compile-tested only**. I found no
+GFS2 incident count or runtime reproduction in the discussion. [Original
+discussion](https://lists.openwall.net/linux-kernel/2026/04/30/503) ·
+[Series cover letter](https://lore-kernel.gnuweeb.org/linux-
+ext4/cover.1785951556.git.coshi036%40gmail.com/T/) |
+| 4.4 Series context | Patches 5–6 address forgotten and invalidated
+buffers, patch 20 changes generic write completion, and patch 21 moves
+write-error clearing to successful completion. Patch 16 changes the GFS2
+consumers. [Series overview](https://lore-kernel.gnuweeb.org/linux-
+ext4/cover.1785951556.git.coshi036%40gmail.com/T/) |
+| 4.5 Stable discussion | Searches of the stable archive mirror by patch
+subject, series subject, and GFS2 plus the helper name found no relevant
+stable-specific discussion or objection. Direct lore access was
+incomplete. |
 
-**Step 2.3 – Category.** (h) hardware workaround: a new quirk flag plus
-a device-table entry.
+## Phase 5 — Code semantics and reachability
 
-**Step 2.4 – Quality.**
-- For every other device the code path is unchanged; the flag test is
-  false.
-- Edge case I could not settle: `set_sample_rate_v2v3()` skips SET_CUR
-  when the rate read back with GET_CUR already equals the requested one.
-  If the firmware echoes back whatever it was last sent, then playing 48
-  kHz after a 44.1 kHz stream would skip SET_CUR and stay at the wrong
-  speed. Even then, this device is never worse off than without the
-  patch: before it, every SET_CUR left it at the wrong rate. If GET_CUR
-  reports the real running rate, the quirk is correct in every case.
-- The 88.2/96 and 176.4/192 kHz swaps are speculative.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `gfs2_ail1_start_one()`, `gfs2_ail1_empty_one()`, and
+`gfs2_pin()`. |
+| 5.2 Callers | `gfs2_ail1_flush()` calls `start_one()` during
+writeback. `gfs2_ail1_empty()` calls `empty_one()` from paths including
+logd and revoke processing. Both `gfs2_trans_add_meta()` and
+`gfs2_trans_add_data()` call `gfs2_pin()`. The private journal buffer
+completion has one caller, `gfs2_end_log_write()`. [Log
+daemon](/home/sasha/linux-cve/fs/gfs2/log.c:1339) · [Transaction
+callers](/home/sasha/linux-cve/fs/gfs2/trans.c:196) |
+| 5.3 Callees | The AIL helpers use `cmpxchg()` to record the first log
+error and call `gfs2_io_error_bh()` to start withdrawal. Pinning calls
+the same error handler. In-place metadata writeback uses generic
+`bh_end_async_write()`, which sets `BH_Write_EIO`, clears `BH_Uptodate`,
+and unlocks the buffer. It records a mapping error without directly
+withdrawing GFS2. [Write completion](/home/sasha/linux-
+cve/fs/buffer.c:398) · [Mapping error recording](/home/sasha/linux-
+cve/include/linux/pagemap.h:238) · [GFS2 error
+handler](/home/sasha/linux-cve/fs/gfs2/util.c:425) |
+| 5.4 User-reachable path | A permitted hard link reaches `gfs2_link()`,
+which reads the inode buffer and adds it to a transaction. If in-place
+writeback failed and no earlier check has withdrawn the filesystem,
+`gfs2_meta_read()` can reread that same cached buffer. Successful read
+completion sets `BH_Uptodate` and leaves `BH_Write_EIO` set. An older
+on-disk inode with the expected magic and type passes the metadata-type
+check. The old pin predicate accepts that state. The patched predicate
+initiates withdrawal. [Hard-link path](/home/sasha/linux-
+cve/fs/gfs2/inode.c:1125) · [Metadata validation](/home/sasha/linux-
+cve/fs/gfs2/meta_io.c:447) · [Read completion](/home/sasha/linux-
+cve/fs/buffer.c:166) |
+| 5.5 Similar patterns | `gfs2_trans_add_databufs()` itself sets
+`BH_Uptodate` before adding journaled data to a transaction. This is
+another reason pinning cannot infer write success from that flag. The
+existing `gfs2_unpin()` assertion and resource-group warnings continue
+to test content validity. [Journaled data buffers](/home/sasha/linux-
+cve/fs/gfs2/trans.c:236) |
 
-## Phase 3: Git history
+## Phase 6 — Local applicability
 
-- **3.1 Blame:** `snd_usb_set_sample_rate_v2v3()` dates back to
-  v5.11–v5.16 (93db51d06b3222, 9ec730052fa262) plus 6aa8700150f7dc from
-  2024. The driver has always sent this device the requested rate, so
-  the bug is old.
-- **3.2 Fixes: tag:** none. It's a firmware bug, not a code regression.
-- **3.3 File history:** none of the later mainline commits touching
-  `clock.c`, `quirks.c` or `usbaudio.h` changes the SWAP_RATES code.
-  They are other device quirks. In 7.3.y, no stable commits have touched
-  `usbaudio.h` or `clock.c` since v7.3.
-- **3.4 Author:** a one-time contributor; this is their only commit
-  under `sound/`.
-- **3.5 Prerequisites:** u64 quirk flags (e6fc0af9dd9db) and bit 32
-  `ALWAYS_SET_RATE` are already in this tree, so bit 33 is the next free
-  slot. `git apply --check` succeeds; the `quirks.c` hunks apply at an
-  offset of about 205 lines.
+| Step | Record: |
+|---|---|
+| 6.1 Present in this tree | `git describe HEAD` returned `v7.3.6`,
+commit `1a0388846138`. All three original predicates, the in-place write
+completion, and the metadata reread path are present. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted both files. The local `lops.c` difference from the
+upstream parent is in the separate escaped-block copy. I applied the
+candidate to a temporary copy of the local sources and compiled both
+changed objects against the checkout’s generated headers. |
+| 6.3 Existing fixes | Existing journal-bio withdrawal covers the
+private completion path. Local in-place completion still clears
+`BH_Uptodate`, successful reads still restore it, and the AIL and pin
+predicates still consult it. No equivalent protection for that sequence
+was found. |
 
-## Phase 4: Mailing list
+## Phase 7 — Subsystem
 
-- **4.1** `b4 dig`: there was only v1. Takashi Iwai replied "Applied to
-  for-next branch now." He gave no review comments and no stable
-  request, and it went to for-next, not for-linus.
-- **4.2** Cc list: Jaroslav Kysela (perex), Takashi Iwai, linux-sound,
-  linux-doc and LKML. The right maintainers saw it.
-- **4.3** A lei search found a separate report on 2026-09-01 from Lucas
-  Fuentes: "[BUG] snd-usb-audio: distorted/"robotic" playback on NUX
-  NAI-24", on kernel 7.1.8. That reporter blamed packet sizing, but it
-  independently shows that real users have broken playback on this
-  device. Nobody replied in that thread.
-- **4.4** It's a standalone patch, not part of a series.
-- **4.5** Nothing was found on the stable list. Precedent from git:
-  other commits that added a new quirk flag did reach stable.
-  `ad2c7d2c42af9` ("Add QUIRK_FLAG_MIXER_GET_CUR_BROKEN", 77 lines, no
-  Cc: stable) is in 7.1.y as e3668bb2d152c. `38c322068a26a`
-  (SKIP_IFACE_SETUP) is in 6.18.y.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — GFS2 journal checkpointing and
+metadata transaction integrity. Scope is mounts using `CONFIG_GFS2_FS`,
+including configurations using the built-in `nolock` lock module. [GFS2
+configuration](/home/sasha/linux-cve/fs/gfs2/Kconfig:2) |
+| 7.2 Activity | The 20 most recent path-limited GFS2 commits include
+journaled truncate, escaped-block copy, inode validation, and glock
+changes. The affected predicates are much older than these recent
+changes. |
 
-## Phase 5: Code semantics
+## Phase 8 — Impact and risk
 
-- **5.1** The functions involved are `snd_usb_set_sample_rate_v2v3()`
-  and the new `swap_base_rate()`.
-- **5.2** Callers: `set_sample_rate_v2v3()`, which is reached through
-  `snd_usb_init_sample_rate()` from PCM hw_params/prepare (opening a
-  playback stream). The other caller is `format.c:590`, which validates
-  rates only for devices with `QUIRK_FLAG_VALIDATE_RATES`; the NUX does
-  not have that flag.
-- **5.3** Callees: `snd_usb_ctl_msg()` SET_CUR, then
-  `get_sample_rate_v2v3()`.
-- **5.4** Any user who plays audio through this device reaches the path.
-- **5.5** No other device has the same swap behaviour in the tree.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of writable GFS2 filesystems encountering a
+storage write error. |
+| 8.2 Trigger | An in-place write fails, the same buffer is successfully
+reread before GFS2 acts on the failure, and an AIL check or pin examines
+it before a rewrite. An ordinary user with directory permissions can
+reach the metadata operation. The storage error is an additional
+prerequisite. Its frequency is unknown. |
+| 8.3 Severity | **HIGH — metadata integrity.** The verified failure is
+false write-success accounting. GFS2 can advance an AIL entry despite
+the outstanding error, and AIL1 membership determines how far the
+journal tail may advance. Actual on-disk corruption was not
+demonstrated. [Tail calculation](/home/sasha/linux-
+cve/fs/gfs2/log.c:252) · [Journal space release](/home/sasha/linux-
+cve/fs/gfs2/log.c:666) |
+| 8.4 Trade-off | **High benefit when triggered, low-to-moderate
+regression risk.** The principal concern is the error bit’s lifetime:
+this tree clears it on write resubmission, and generic discard does not
+clear it. A stale bit on a reused buffer could cause an unnecessary
+withdrawal. I did not verify such an incident. The same-buffer reread
+path needs no reuse and gives the patch independent value. [Write
+resubmission](/home/sasha/linux-cve/fs/buffer.c:1098) · [Discard
+mask](/home/sasha/linux-cve/fs/buffer.c:1482) |
 
-## Phase 6: Local tree (v7.3.6)
+## Phase 9 — Synthesis
 
-- **6.1** The buggy behaviour is present: the driver sends this device
-  the requested rate as-is.
-- **6.2** The patch applies cleanly (verified).
-- **6.3** No other fix for this device is in the tree.
+**9.1 Record:** The evidence for backporting is a source-traced metadata
+operation, a tested difference in all three predicates for the relevant
+buffer state, a clean application, and a successful build. The
+counterevidence is the existing protection for journal bios, the wider
+series’ changes to flag lifetime, and the limited GFS2 runtime evidence.
+Field frequency, actual data loss, and stale-bit withdrawal on reuse
+remain unverified.
 
-## Phase 7: Subsystem
+**9.2 Record:**
 
-USB audio. It matters to many users, but this change reaches only owners
-of one device. The subsystem gets a steady flow of quirk additions.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** for the identified state
+transition. Both patched objects compiled, and an isolated check
+exercised the original and patched predicates for all four flag
+combinations. No mounted-GFS2 fault-injection test was performed. |
+| Fixes a real bug affecting users | **PASS** — a successful reread can
+mask an outstanding in-place write failure from checkpointing and
+pinning. |
+| Important issue | **PASS** — the error affects journal checkpoint and
+metadata-integrity decisions. |
+| Small and contained | **PASS** — three changed conditions in two GFS2
+files, +3/−3. |
+| No new features or APIs | **PASS** — existing flags and existing error
+handling. |
+| Applies to the local tree | **PASS** — clean application and
+successful compilation. |
 
-## Phase 8: Impact and risk
+**9.3 Record:** No exception category applies. This qualifies as a
+filesystem correctness fix.
 
-- **8.1 Who is affected:** owners of the NUX NAI-24 (3703:2000).
-- **8.2 Trigger:** any playback that causes a rate SET_CUR.
-- **8.3 Severity:** MEDIUM for the system, high for the user. Nothing
-  crashes, but the device plays at the wrong pitch and speed, with
-  static at 48 kHz, so it is effectively unusable on Linux.
-- **8.4 Risk vs. benefit:** risk is very low, because only one device ID
-  is touched and it can't end up worse than it is today at the verified
-  rates. One theoretical regression: if the device supports 96 kHz or
-  above and doesn't swap there, the untested higher pairs could break.
-  Benefit: the device works at 44.1 kHz.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- It's a hardware quirk for a broken device, restricted to one VID:PID.
-- It fixes clearly user-visible breakage, and a second, independent user
-  report exists.
-- It's small, applies cleanly, and the 64-bit flag infrastructure it
-  needs is present.
-- The maintainer applied it, and mainline has carried it since v7.4-rc1
-  with no follow-ups or reverts.
-- Earlier commits that added a new quirk flag reached stable.
-
-**Against:**
-- It adds a new flag name, `swap_rates`, to the `quirk_flags` module
-  parameter. That's a minor addition, in line with how these quirks are
-  always done.
-- It was LLM-assisted, and the author says the upstream form was not
-  load-tested.
-- Only the 44.1 kHz path was checked on hardware.
-
-**Open questions:**
-- What GET_CUR returns on this device. That decides whether a 48 kHz
-  stream after a 44.1 kHz one is right.
-- Whether the device supports rates above 48 kHz.
-
-**Stable rules (9.2):**
-1. Obviously correct and tested: PASS, weakly. The logic is easy to
-   check, and 44.1 kHz was tested on hardware.
-2. Real bug: PASS.
-3. Important: PASS as a hardware quirk. The device is unusable without
-   it.
-4. Small: PASS, 42 lines.
-5. No new feature: PASS. It's a quirk flag, the normal way these
-   workarounds are added.
-6. Applies: PASS, verified.
-
-**Exception category (9.3):** hardware quirk/workaround.
-
-**Decision (9.4):** a device-specific quirk with no effect on other
-hardware, a large benefit for owners of the device, and no outcome worse
-than today at the tested rates.
+**9.4 Record:** The same-buffer reread case warrants the backport to
+`v7.3.6` independently of the broader series.
 
 ## Verification
-- [Phase 1] `git show d842c03f89aef`: tags as listed above; no Fixes:,
-  Reported-by: or Tested-by:.
-- [Phase 2] Read `clock.c` lines 520–700 in the local tree: the swap
-  goes before SET_CUR, and the GET_CUR shortcut in
-  `set_sample_rate_v2v3()` is unchanged.
-- [Phase 3] `git blame`: the function comes from v5.11–v5.16-era
-  commits. The author has one commit under `sound/`. `git log
-  d842c03f89aef..origin/master -- sound/usb/clock.c` is empty: no
-  follow-ups.
-- [Phase 3] `git describe --contains`: first in v7.4-rc1.
-- [Phase 4] `b4 dig -a`: v1 only. The saved thread holds only Iwai's
-  "Applied to for-next".
-- [Phase 4] lei search found the separate NUX NAI-24 bug report from
-  2026-09-01 (kernel 7.1.8).
-- [Phase 4] Stable precedent: e3668bb2d152c in 7.1.y and ddbbdebeeea80
-  in 6.18.y.
-- [Phase 5] `grep snd_usb_set_sample_rate_v2v3`: only `clock.c:635` and
-  `format.c:590`, the latter gated on VALIDATE_RATES.
-- [Phase 6] `git describe HEAD`: v7.3.6. `QUIRK_TYPE_ALWAYS_SET_RATE =
-  32` is present. `git apply --check` succeeds.
-- UNVERIFIED: what GET_CUR returns on this device; whether it supports
-  rates above 48 kHz; I did not build or test the patch locally.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `git describe HEAD`, and Makefile
+version. The matching project directory had no memory index. Resolved
+the candidate by a path-limited subject search and read its full message
+and trailers. The hash embedded in the submission Message-ID did not
+resolve as a local commit. |
+| 2 | Used `git show --numstat`, the three diff hunks, and local
+function bodies. Extracted the original and patched C predicates and
+exercised all four flag combinations. With both bits set, the old start
+path advanced and both old error checks missed the failure. All three
+patched decisions changed as intended. |
+| 3 | Ran targeted `git blame`, inspected the GFS2 import and later
+changes with `git show`, checked release tags and `HEAD` with `git
+merge-base --is-ancestor`, and searched file, author, function, and
+series history with path limits. Checked maintainer roles in the local
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and the separate `-a`, `-w`, and `-m` modes. The
+tool rejected combining those modes, then succeeded separately. Read the
+44-message saved thread, compared v1/v2 patch IDs, followed the
+originating warning discussion, and searched the stable archive mirror.
+Direct archive requests returned 403/503 or web-fetch errors on some
+requests. The saved mail and mirrors supplied the cited review and test
+evidence. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace VFS hard links, GFS2 transactions, both completion paths,
+read validation, withdrawal, AIL processing, and tail release. |
+| 6 | Compared both local files with the upstream parent, checked series
+ancestry, searched for equivalent fixes, and ran `git apply --check
+--verbose`. Built temporary patched `log.o` and `lops.o` with
+`CONFIG_GFS2_FS=m` and verified both object files. The checkout’s saved
+configuration has GFS2 disabled. No tracked source was modified. |
+| 7–8 | Read GFS2 Kconfig, the latest 20 subsystem commits, error-flag
+setting and clearing, buffer invalidation, and journal-tail accounting.
+These establish the affected population and integrity exposure. Runtime
+incidence and actual corruption remain unverified. |
+| 9 | Checked the findings against the local [stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:6). The verdict relies on the verified local code path and
+predicate behavior. |
 
 **YES**
 
- Documentation/sound/alsa-configuration.rst |  6 +++++
- sound/usb/clock.c                          | 27 ++++++++++++++++++++++
- sound/usb/quirks.c                         |  3 +++
- sound/usb/usbaudio.h                       |  6 +++++
- 4 files changed, 42 insertions(+)
+ fs/gfs2/log.c  | 4 ++--
+ fs/gfs2/lops.c | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index e500ec84e3ef7..689eccf6a5921 100644
---- a/Documentation/sound/alsa-configuration.rst
-+++ b/Documentation/sound/alsa-configuration.rst
-@@ -2407,6 +2407,12 @@ quirk_flags
-           the requested rate.  A device advertising a single rate is otherwise
-           never sent the request at all, and some require it before streaming
-           will start.
-+        * bit 33: ``swap_rates``
-+          The clock source applies a requested rate to the other base-rate
-+          family, i.e. asking for 44100 makes the device run at 48000 and vice
-+          versa (same for 88200 <-> 96000 and 176400 <-> 192000).  The driver
-+          sends the partner rate in SET_CUR so the device ends up running at the
-+          requested one.
+diff --git a/fs/gfs2/log.c b/fs/gfs2/log.c
+index 78bba8cc10b8f..e3e0dcb1f5673 100644
+--- a/fs/gfs2/log.c
++++ b/fs/gfs2/log.c
+@@ -107,7 +107,7 @@ __acquires(&sdp->sd_ail_lock)
+ 		gfs2_assert(sdp, bd->bd_tr == tr);
  
- This module supports multiple devices, autoprobe and hotplugging.
- 
-diff --git a/sound/usb/clock.c b/sound/usb/clock.c
-index 34832183a1f0b..cc77eace7b592 100644
---- a/sound/usb/clock.c
-+++ b/sound/usb/clock.c
-@@ -549,6 +549,30 @@ static int get_sample_rate_v2v3(struct snd_usb_audio *chip, int iface,
- 	return le32_to_cpu(data);
- }
- 
-+/*
-+ * Return the partner rate in the other base-rate family.
-+ * See QUIRK_FLAG_SWAP_RATES.
-+ */
-+static unsigned int swap_base_rate(unsigned int rate)
-+{
-+	switch (rate) {
-+	case 44100:
-+		return 48000;
-+	case 48000:
-+		return 44100;
-+	case 88200:
-+		return 96000;
-+	case 96000:
-+		return 88200;
-+	case 176400:
-+		return 192000;
-+	case 192000:
-+		return 176400;
-+	default:
-+		return rate;
-+	}
-+}
-+
- /*
-  * Try to set the given sample rate:
-  *
-@@ -585,6 +609,9 @@ int snd_usb_set_sample_rate_v2v3(struct snd_usb_audio *chip,
- 	if (!writeable)
- 		return 0;
- 
-+	if (chip->quirk_flags & QUIRK_FLAG_SWAP_RATES)
-+		rate = swap_base_rate(rate);
-+
- 	data = cpu_to_le32(rate);
- 	err = snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0), UAC2_CS_CUR,
- 			      USB_TYPE_CLASS | USB_RECIP_INTERFACE | USB_DIR_OUT,
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 7efb642609b99..b9e441778c1ef 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2711,6 +2711,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
- 	DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
-+	DEVICE_FLG(0x3703, 0x2000, /* NUX NAI-24 */
-+		   QUIRK_FLAG_SWAP_RATES),
- 	DEVICE_FLG(0x3c20, 0x3d21, /* AB13X USB Audio */
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
- 	DEVICE_FLG(0x413c, 0xa506, /* Dell AE515 sound bar */
-@@ -2838,6 +2840,7 @@ static const char *const snd_usb_audio_quirk_flag_names[] = {
- 	QUIRK_STRING_ENTRY(MIXER_GET_CUR_OK),
- 	QUIRK_STRING_ENTRY(PLAYBACK_URB_FIXUP),
- 	QUIRK_STRING_ENTRY(ALWAYS_SET_RATE),
-+	QUIRK_STRING_ENTRY(SWAP_RATES),
- 	NULL
- };
- 
-diff --git a/sound/usb/usbaudio.h b/sound/usb/usbaudio.h
-index 24436473931da..c6d59218d35f7 100644
---- a/sound/usb/usbaudio.h
-+++ b/sound/usb/usbaudio.h
-@@ -258,6 +258,10 @@ extern bool snd_usb_skip_validation;
-  *  Issue SET_CUR for the sample rate even when the clock already reports the
-  *  requested rate.  A device advertising a single rate is otherwise never sent
-  *  the request at all, and some require it before streaming will start.
-+ * QUIRK_FLAG_SWAP_RATES
-+ *  The device applies a requested sample rate to the other base-rate family
-+ *  (44100 <-> 48000, 88200 <-> 96000, 176400 <-> 192000).  Send the partner
-+ *  rate in SET_CUR so that the device runs at the requested rate.
-  */
- 
- enum {
-@@ -294,6 +298,7 @@ enum {
- 	QUIRK_TYPE_MIXER_GET_CUR_OK		= 30,
- 	QUIRK_TYPE_PLAYBACK_URB_FIXUP		= 31,
- 	QUIRK_TYPE_ALWAYS_SET_RATE		= 32,
-+	QUIRK_TYPE_SWAP_RATES			= 33,
- /* Please also edit snd_usb_audio_quirk_flag_names and alsa-configuration.rst */
- };
- 
-@@ -332,5 +337,6 @@ enum {
- #define QUIRK_FLAG_MIXER_GET_CUR_OK		QUIRK_FLAG(MIXER_GET_CUR_OK)
- #define QUIRK_FLAG_PLAYBACK_URB_FIXUP		QUIRK_FLAG(PLAYBACK_URB_FIXUP)
- #define QUIRK_FLAG_ALWAYS_SET_RATE		QUIRK_FLAG(ALWAYS_SET_RATE)
-+#define QUIRK_FLAG_SWAP_RATES			QUIRK_FLAG(SWAP_RATES)
- 
- #endif /* __USBAUDIO_H */
+ 		if (!buffer_busy(bh)) {
+-			if (buffer_uptodate(bh)) {
++			if (!buffer_write_io_error(bh)) {
+ 				list_move(&bd->bd_ail_st_list,
+ 					  &tr->tr_ail2_list);
+ 				continue;
+@@ -321,7 +321,7 @@ static int gfs2_ail1_empty_one(struct gfs2_sbd *sdp, struct gfs2_trans *tr,
+ 			active_count++;
+ 			continue;
+ 		}
+-		if (!buffer_uptodate(bh) &&
++		if (buffer_write_io_error(bh) &&
+ 		    !cmpxchg(&sdp->sd_log_error, 0, -EIO))
+ 			gfs2_io_error_bh(sdp, bh);
+ 		/*
+diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
+index b8c9024c9fede..84b1adb21be4d 100644
+--- a/fs/gfs2/lops.c
++++ b/fs/gfs2/lops.c
+@@ -48,7 +48,7 @@ void gfs2_pin(struct gfs2_sbd *sdp, struct buffer_head *bh)
+ 	clear_buffer_dirty(bh);
+ 	if (test_set_buffer_pinned(bh))
+ 		gfs2_assert_withdraw(sdp, 0);
+-	if (!buffer_uptodate(bh))
++	if (!buffer_uptodate(bh) || buffer_write_io_error(bh))
+ 		gfs2_io_error_bh(sdp, bh);
+ 	bd = bh->b_private;
+ 	/* If this buffer is in the AIL and it has already been written
 -- 
 2.53.0
 
