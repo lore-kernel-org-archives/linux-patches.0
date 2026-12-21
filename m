@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874913;
-	b=buHRRjpCaiuh4fxSUybmizxuUcfEGTyWFlhnsE/B6UqNrcf9a/XIGC/J4w54roVMcXy8
-	 pOd3n2HRdhWVS0rynwrM6YbeZkiqS7ShKkVYm7esrED0o4c5CWtlFk4XT2zPHWxp1/nqa
-	 12ExjAdfOMQc4BNVM3220EKPIvu03zGxaI7xr23XPi6Q484EiA5DkckESVouJZMx+9e2O
-	 jGMcjnlnTRYz2ybzWu9SJnCxJajcJmA/DQuKi8Km8rJdRkyR435nusLL6xGbpWtQv8/Fi
-	 LDkbLg4MZk8Qbf31vej/1d5XIg+7LTaqve/DT62U874aNu4eoVc/oM7/P8BmTbkTvNQ==
+	t=1797874915;
+	b=KkOjtE0t/2I6VJsIuK/Lcaso9EpJn2ncUz5ZX0c4DiCnRkXv2/BvGmbTYYbdHLtj9juE
+	 W1poKgHMVh63gGbBH1G9CQ95GnOJyI4GG5Xk3ujVWWmq2qVVhwxWJACZNROS0ahOEpz+7
+	 8gsQWvWUHOmTGhFlu+ixGTzruB8zLer3gh4KiWB7jgjR4xEttT1ACHbo4nh9VwCPVYGlA
+	 R+pe+Rs1dcqbSxEIbckaCoxQZ2lWd9rmtS00soHbcYRvwLfg2XYljL2r3uWTW7EXMJhvj
+	 fWSnZroaU8/BNnx0WwItECVGLx4oFPLg/OEOw14VcOL5s4FwbjjJK5e6hxr/Bn/6V9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874915;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9eNJAXLVH2tnlRjwbjvtfs09q/3e8BcM+0Vp+mrQf2Y=;
-	b=KTN7ckAbkrdeECORro4h4ieoquAxyL9v/r95SYkF8KhRHCEgRa2A9bFgQe97zIwJwEBW
-	 /CFlVr/JC3PDIi5p1udX50zwflVtZpqNhqH9ZZmGqNVnf9aT3SFGttneExmgSz2yVE2ib
-	 0w9DaIITPJWqTa0PwrpuohwaZHH4j0p1VhH0I/mW5oOMRlWa+Ek+faBOLG47NS0fBK6Wj
-	 m5P46gQ3TuXBpW9Lqzr4wGRUSBN5pdtrQH9Cq2vv5q0g86XFOktWWjDQi7pLTK+W+4abw
-	 /2O9Whuuo3KQuDIoc0R8sbRhQGieCwxGpX2BiVJZiGVAtvi5rqQwM5q8QflJfJZOZiQ==
+	bh=y88YEXZyaQMHwlja2zJuJWraq+dymKJFMoXtnRo9L8k=;
+	b=biclHmKMZm+JN4Fw0DxQTtfMq6DhVHYQKvbMXjxe6VcVqJKDyPMNh2EV/T8aJe+BjCff
+	 4bq9QxafYlB2GOYtxrUXAs6E5HIBmOrJLzlgPUAusfS3CXo4k8MwAxIFFma3TnPyqOPHR
+	 MfMCn05aPRgB+PMKPsBTziYFdY9EIOEonJuD8uvyKt564r4yQFNh9mrUqmyeJ0gb9nNg+
+	 6/O7A7DeqQSpNXdfZWnSFSF+MRNf7/HVd00QHMuTSBzWUhO1BBAvR5wMhAc9dhKe7K/QK
+	 NmyoZxx0MQkL41JSa3gdLEUVcqWAGdfU5zW93EgoWDbNCcwI/3wKOv35kMAlW/SYjTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUpE8duK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOj4pW89;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9DD6085573;
-	Mon, 21 Dec 2026 17:41:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F320608557D;
+	Mon, 21 Dec 2026 17:41:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUpE8duK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DA91F000DC;
-	Mon, 21 Dec 2026 17:41:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOj4pW89
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C351F000E7;
+	Mon, 21 Dec 2026 17:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874913;
-	bh=9eNJAXLVH2tnlRjwbjvtfs09q/3e8BcM+0Vp+mrQf2Y=;
+	s=k20260515; t=1797874915;
+	bh=y88YEXZyaQMHwlja2zJuJWraq+dymKJFMoXtnRo9L8k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dUpE8duK8xJpiHkzNSUGntZbbsQaOF5cKHnD8Ilay0aqeamPvVq47GVX5zQI3Ap7D
-	 d0eac/ReQKe10f0Dqt64RiRUfKSxDlOCt7+QSPCgo2/lYHIgV2DnjOKah5GT5UOR9K
-	 yQMpwGq9uxQVEjtrAzylKqc4qnFWIJD5FU8GUuocpnLHI4+OhLESBR0MXusTc5Ti5j
-	 wOti6ZK7JgREKmGrliNrjO0LPADJ8esiNm7YP0xTaNu3dRfeyMfDpalJBdFhD+2YlA
-	 rdBjmcPwtBWGb8pUHSBaKCyF0VDLEVIsFYtIne8EG9w66ClW/jWquAYWMRJKLFJpnO
-	 5jzX6ppHsKWvg==
+	b=BOj4pW89+h6CcvZv6tmn6lYdslgnoXjQJqzRfDKLPFg/TFLdOZx8xCYsnMh8a2aTI
+	 oxA2ct1cdii0nYH3ywfSCOB1AmTVt9ZT9nyHGO39vx1lpb9fvDEDQ5L5gf6eovCHhJ
+	 TZCMHR4zl+WZacFtg+LOQuibJH0mBuK5Xg45MxKu0DJVCcnGfO81u/tVRGm+JLSIUc
+	 Ky5AwdkqGY9UDL3PS0nvo8Iu5d/YlaPHGrB2ekgM8CZPm0ns3Wq1eFCWTUlDhRES2o
+	 6HUtB2xrgYQP7GRonJE4ACx95cJjAEnERhAV+KAUnfCTkQoxgQoIrNIBpBSllefIiW
+	 DFep8UKGcdCxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yang Siyuan <hsyysy@163.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] reset: core: honour optional resets when the GPIO fallback returns -ENOENT
-Date: Mon, 21 Dec 2026 12:04:09 -0500
-Message-ID: <20261221171316.1184659-934-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: fix off-by-one in H2C macro buffer full check
+Date: Mon, 21 Dec 2026 12:04:10 -0500
+Message-ID: <20261221171316.1184659-935-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,325 +75,343 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yang Siyuan <hsyysy@163.com>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 586a87701101ba11477c8b5cdc1528413318ab77 ]
+[ Upstream commit c43d4f8796dc073a6980a1640168d22950c740f7 ]
 
-__fwnode_reset_control_get() honours RESET_CONTROL_FLAGS_BIT_OPTIONAL by
-returning NULL when the requested reset is not described in the device
-tree.  The reset-gpio fallback breaks this: when
-__reset_add_reset_gpio_device() fails with -ENOENT, the error is returned
-even for an optional reset.
+The buffer full check used >=, which rejects a command that would
+exactly fill the buffer even though it still fits. Change to > so a
+command is only rejected when it would actually overflow hbuf.
 
-This is reachable on Allwinner SoCs, whose pinctrl uses three-cell GPIO
-specifiers.  The reset-gpio fallback only supports two cells, so it
-returns -ENOENT and a consumer asking for an optional reset fails to
-probe instead of falling back to its own GPIO handling.  mmc-pwrseq-simple
-on the Anbernic RG35XX family hits this: its wifi_pwrseq node has
-reset-gpios but no resets, so the SDIO WiFi adapter never probes.
+Also drop the duplicate BTC_H2C_MAXLENC definition in core.h and keep
+BTC_H2C_MAXLEN from coex.h as the single source of truth for the H2C
+macro buffer size.
 
-Return NULL only for -ENOENT when the reset was requested as optional.
-A reset that is described but cannot be used is still an error, so
--EPROBE_DEFER and all other failures are propagated.
-
-Signed-off-by: Yang Siyuan <hsyysy@163.com>
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
-Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20261005053855.17740-1-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `586a87701101` to the checked-out v7.3.6 tree.** On the
-Anbernic RG35XX Plus, v7.3.6 returns `-ENOENT` for an optional reset and
-stops the MMC power-sequence driver before it can request the GPIO that
-controls Wi-Fi. The two-line fix applies cleanly. A focused before-and-
-after test confirmed that the driver reaches its GPIO fallback with the
-patch and that genuine errors still propagate. [Reset
-lookup](/home/sasha/linux-cve/drivers/reset/core.c:1181) · [MMC
-probe](/home/sasha/linux-cve/drivers/mmc/core/pwrseq_simple.c:137) ·
-[Board device tree](/home/sasha/linux-
-cve/arch/arm64/boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-
-plus.dts:12)
+I recommend backporting `c43d4f8796dc` to the checked-out **Linux
+v7.3.6** tree. On RTL8922D, a valid coexistence command that would fill
+byte 2020 is dropped while `_send_fw_cmd()` returns success. I
+reproduced a consequence with the local report-control code and a mocked
+firmware transport. The driver recorded a new report setting even though
+it had never sent that setting. With the patch, the driver sent the
+command and its recorded setting matched the transmission.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `reset: core`. Action verb `honour`. The
-stated intent is to preserve optional-reset semantics when the GPIO
-fallback returns `-ENOENT`. |
-| 1.2 Tags | `Signed-off-by: Yang Siyuan <hsyysy@163.com>`; `Reviewed-
-by: Philipp Zabel <p.zabel@pengutronix.de>`; `Signed-off-by: Philipp
-Zabel <p.zabel@pengutronix.de>`. These are the complete committed
-trailers. There is no `Tested-by` or independent reporter trailer. |
-| 1.3 Body | The author reports that the Anbernic SDIO Wi-Fi adapter
-never probes. The fallback accepts two GPIO argument cells, while the
-board supplies three. The consumer receives an error pointer and exits.
-The message gives no affected kernel version or crash trace. |
-| 1.4 Hidden fix | The body explicitly identifies a functional
-regression, the affected device, and the erroneous return value. |
+| 1.1 Subject | Subsystem `wifi: rtw89: coex`. Action `fix`. The stated
+intent is to allow a host-to-firmware command that exactly fills the
+macro buffer. |
+| 1.2 Tags | `Signed-off-by: Ching-Te Ku <ku920601@realtek.com>` and
+`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The sole `Link:`
+points to the original submission. There are no `Fixes`, `Reported-by`,
+`Tested-by`, `Reviewed-by`, `Acked-by`, or stable Cc trailers. [Original
+submission](https://patch.msgid.link/20261005053855.17740-1-
+pkshih@realtek.com) |
+| 1.3 Body | The author identifies the incorrect `>=` comparison and two
+independent definitions of the 2020-byte limit. The body gives no
+affected release, field symptom, crash trace, or reproducer. |
+| 1.4 Hidden fix | The functional fix is explicit. Consolidating the
+constants also ties the capacity check to the array declaration. Both
+old constants already equal 2020. |
 
-### Phase 2 — Diff
+## Phase 2 — Diff
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/reset/core.c`, one hunk in
-`__fwnode_reset_control_get()`, two insertions, zero deletions. |
-| 2.2 Behavior | Previously every error from
-`__reset_add_reset_gpio_device()` became `ERR_PTR(ret)`. The new
-condition returns `NULL` for `optional && ret == -ENOENT`. The existing
-`fwnode_handle_put()` runs before either return. |
-| 2.3 Mechanism | This is an error-handling bug. The helper deliberately
-returns `-ENOENT` when `args->nargs != 2`. For an optional reset, the
-caller needs the documented `NULL` result to choose its alternative. |
-| 2.4 Quality | The predicate is narrow. Required requests still receive
-`-ENOENT`. Optional requests still receive `-EPROBE_DEFER`, `-EINVAL`,
-and `-ENOMEM` from the helper. The successful lookup path, locking, and
-reference handling are preserved. |
+| 2.1 Inventory | `coex.c` +1/−1, `coex.h` +0/−1, `core.h` +2/−2. Total
+**+3/−4** within one driver. `_send_fw_cmd()` is the only function
+changed. |
+| 2.2 Hunks | In `coex.c`, `>=` becomes `>` on the normal command-
+buffering path. `coex.h` drops its definition. In `core.h`, one hunk
+renames `BTC_H2C_MAXLENC` to `BTC_H2C_MAXLEN`, and the next uses that
+name for `hbuf[]`. The diff places the surviving definition in
+**`core.h`**. |
+| 2.3 Mechanism | Each entry occupies one byte for type, two for length,
+and `len` for payload. At a resulting length of 2020, the final write is
+at zero-based index 2019. The old guard increments `cnt_h2c_fail` and
+returns zero before either appending or sending the command. [Local
+guard and write]( /home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:1085) |
+| 2.4 Quality | Only equality changes behavior. The array size and entry
+format stay the same. In the boundary test, both versions accepted 2019
+and rejected 2021. The patched version also accepted 2020, wrote the
+expected payload, and preserved the guard bytes after the array. |
 
-[Two-cell check](/home/sasha/linux-cve/drivers/reset/core.c:1021) ·
-[Optional-reset contract](/home/sasha/linux-cve/Documentation/driver-
-api/reset.rst:135)
+## Phase 3 — Git history
 
-### Phase 3 — Git history
-
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 3.1 Blame | `c721f189e89c` introduced both the two-cell restriction
-and unconditional error propagation. It first appeared in the v6.9
-development cycle. Blame attributes the present spelling of the return
-to `1f10008aff71`, which converted an equivalent `ERR_PTR(ret)` and
-cleanup jump into a direct return. |
-| 3.2 Introducing commit | The candidate has no `Fixes:` trailer.
-Inspection independently identified `c721f189e89c`, and ancestry
-confirms it is in this checkout. The MMC consumer adopted reset-control
-lookup in `73bf4b7381f7`, in the v6.13 development cycle. |
-| 3.3 Related changes | `3f31337cf2a5` made MMC use its GPIO path when
-reset lookup returns `NULL`. `9035073d0ef1` converted reset lookup to
-firmware nodes. Both are in local `HEAD`. The candidate is a standalone
-patch. |
-| 3.4 Author and reviewer | The author-name and email searches found
-only this commit by Yang Siyuan in upstream `drivers/reset/` history.
-Philipp Zabel is the listed reset framework maintainer and reviewed the
-final revision. |
-| 3.5 Dependencies | Both context changes cited during review,
-`1f10008aff71` and `9035073d0ef1`, are present. The candidate’s upstream
-parent changed controller unregistration in separate hunks. The backport
-needs no additional commit. |
+| 3.1 Blame | `a67bb858ba4d` introduced the `>=` check, the macro
+buffer, and its second size constant. It first reached mainline in the
+v7.3 cycle and is an ancestor of this checkout. The older `coex.h`
+constant traces to `eae888cfb734`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. I inspected the
+blame-identified commit, “wifi: rtw89: coex: Refine send firmware
+command function.” It introduced buffering for coexistence commands. |
+| 3.3 Related history | `4406b550ae2d` later corrected a redundant send
+on the direct-send path. It left the buffering comparison intact. The
+candidate was submitted as a standalone patch. |
+| 3.4 Author | Ching-Te Ku wrote the introducing change and multiple
+subsequent coexistence fixes, including `4406b550ae2d`. Ping-Ke Shih,
+the second signatory, is the listed rtw89 maintainer. [MAINTAINERS
+entry](/home/sasha/linux-cve/MAINTAINERS:23044) |
+| 3.5 Prerequisites | The buffer, feature gate, send helper, and
+relevant hardware support are present locally. The patch uses existing
+types and functions and needs no companion change. |
 
-[Reset framework maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:23404)
+## Phase 4 — Mailing list
 
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID, and
-`-a` listed v1 and v2. The full seven-message thread also contains v3.
-V2 and v3 have the same code and patch ID as the commit. Zabel objected
-to v1 suppressing other errors, proposed the exact `-ENOENT && optional`
-condition, and reviewed v3. [Initial review](https://lore.kernel.org/all
-/1c82364fad5948bc1154ce92f029324cc3cddf26.camel@pengutronix.de/) ·
-[Final revision](https://lore.kernel.org/all/20261117110812.20371-1-
-hsyysy@163.com/) |
-| 4.2 Recipients | `b4 dig -w` identified Zabel, LKML, and the stable
-list on v2. V3 went to Zabel with LKML copied. His reply supplies the
-`Reviewed-by`. [Final review](https://lore.kernel.org/all/7e6e10acc08d15
-d193e9af69eba54bb2d93aadbc.camel@pengutronix.de/) |
-| 4.3 Bug report | Yang’s October submission and November revisions
-describe the Wi-Fi failure. The searches found the author’s report and
-review discussion. The number of affected users and an independent
-hardware retest remain unverified. [October report](https://lore.kernel.
-org/stable/20261026144809.1392806-1-hsyysy@163.com/) |
-| 4.4 Series | This was one patch revised several times. V3 explains the
-trailer changes. The maintainer’s final reply identifies the upstream
-commit as `586a87701101`. [Maintainer reply](https://lore.kernel.org/all
-/9f67320a8b2629ce9010ed597a925c3919f3ad7e.camel@pengutronix.de/) |
-| 4.5 Stable discussion | The author nominated the earlier revision.
-Zabel asked to drop the tags because the hunk would not apply directly
-atop the introducing commit and an older source layout would need
-adaptation. That was a concrete applicability concern. Both named
-refactors are in v7.3.6, and the exact hunk passes `git apply --check`
-here. [Stable-list discussion](https://lore.kernel.org/stable/b9ca3ed2df
-a418145eb84ca12889bb16540f4342.camel@pengutronix.de/) |
+| 4.1 Discussion | `b4 dig` matched the patch by patch ID and found one
+revision, v1. The thread contains the submission and Ping-Ke Shih’s
+upstream application notice. Neither message raises an objection,
+requests a revision, reports a hardware test, or nominates the fix for
+stable. [Original thread](https://lore.kernel.org/linux-
+wireless/20261005053855.17740-1-pkshih@realtek.com/) |
+| 4.2 Recipients | Ping-Ke Shih sent the patch to `linux-
+wireless@vger.kernel.org` and copied `ku920601@realtek.com`. The
+maintainer handled the patch. The thread contains no independent review
+or test endorsement. |
+| 4.3 Bug report | The commit link leads to the patch. The archive
+search found the fix and the earlier RTL8922D development series. I
+found no field report establishing symptoms, frequency, or affected-user
+count. |
+| 4.4 Series | The October fix is standalone. The July series introduced
+RTL8922D coexistence support and contains the blame-identified change.
+[Introducing patch](https://lore.kernel.org/linux-
+wireless/20260712030506.43438-7-pkshih@realtek.com/) |
+| 4.5 Stable discussion | The cross-list exact-subject search returned
+two `linux-wireless` messages. Direct stable-archive queries returned
+HTTP 403/404, so a separate stable discussion remains unverified. |
 
-### Phase 5 — Code semantics and reachability
+## Phase 5 — Code semantics and reachability
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 5.1 Function | The sole modified function is
-`__fwnode_reset_control_get()`. |
-| 5.2 Callers | Direct callers are `__reset_control_get()`,
-`fwnode_reset_control_array_get()`, and five OF wrappers for exclusive,
-optional-exclusive, shared, and indexed requests. The verified failing
-caller runs during platform-device probe. |
-| 5.3 Callees | Firmware-property lookup obtains the GPIO reference.
-`__reset_add_reset_gpio_device()` checks its argument count before
-allocating or registering a device. `fwnode_handle_put()` releases the
-caller’s reference on error. On success, lookup continues to
-`__reset_find_rcdev()`. |
-| 5.4 Failure chain | `mmc_pwrseq_simple_probe()` counts **one GPIO
-specifier**, so it calls `devm_reset_control_get_optional_shared()`. The
-managed getter reaches the modified function through
-`__reset_control_get()`. `ERR_PTR(-ENOENT)` exits probe before
-`mmc_pwrseq_register()`. The Sunxi MMC host then gets `-EPROBE_DEFER`
-from `mmc_pwrseq_alloc()` and exits before `mmc_add_host()`. Returning
-`NULL` lets the power-sequence driver call `devm_gpiod_get_array()`. |
-| 5.5 Similar handling | The same reset getter already returns `NULL` on
-an optional reset-name miss. The Sunxi GPIO driver has its own three-
-cell translator for bank, pin, and flags, so the MMC driver has an
-existing implementation for this board’s GPIO format. |
+| 5.1 Modified function | `_send_fw_cmd()` selects direct firmware
+transmission or macro buffering. The changed guard is in the buffering
+branch. |
+| 5.2 Callers | The ten direct callers are `rtw89_btc_fw_set_slots`,
+`rtw89_btc_fw_en_rpt`, `btc_fw_set_monreg`, `_fw_set_policy`,
+`_fw_set_gpio`, `_set_bt_ignore_wlan_act`, `_set_bt_tx_power`,
+`_set_bt_rx_gain`, `_set_bt_afh_info`, and `_sned_h2c_w2bscbd`. Command
+type and driver state determine which reach the guard. |
+| 5.3 Callees and consequences | The buffering path can reset `hbuf`,
+writes the entry with `memcpy`, updates length and count, and then calls
+`rtw89_fw_h2c_raw_with_hdr()`. Early success matters because
+`rtw89_btc_fw_en_rpt()` updates its cached report map on a zero return.
+`_fw_set_policy()` likewise updates its cached TDMA and slot settings on
+success. [Report-map caller](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:3086) · [Policy
+caller](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:3244) |
+| 5.4 Reachability | Opening the first mac80211 interface reaches
+`drv_start()` → `rtw89_ops_start()` → `rtw89_core_start()` →
+`rtw89_btc_ntfy_init()` → `rtw89_btc_fw_set_slots()` → `_send_fw_cmd()`.
+Initialization selects macro offload when the chip advertises
+`BTC_FEAT_H2C_MACRO`. This establishes a normal device path to the
+check. The exact occupancy at any particular interface start is
+unverified. [Driver startup](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/core.c:6695) · [Feature
+gate](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:8756) |
+| 5.5 Similar code | The adjacent policy-buffer builder
+`_append_slot_v7()` also checks whether the resulting length is
+**greater than** its capacity before writing. [Policy-buffer
+checks](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:2799) |
 
-[Reset API wrappers](/home/sasha/linux-cve/include/linux/reset.h:889) ·
-[Managed getter](/home/sasha/linux-cve/drivers/reset/core.c:1329) · [MMC
-power-sequence lookup](/home/sasha/linux-
-cve/drivers/mmc/core/pwrseq.c:21) · [Sunxi host
-probe](/home/sasha/linux-cve/drivers/mmc/host/sunxi-mmc.c:1440) · [Sunxi
-GPIO translator](/home/sasha/linux-cve/drivers/pinctrl/sunxi/pinctrl-
-sunxi.c:1080)
+## Phase 6 — Applicability to this checkout
 
-### Phase 6 — Local applicability
-
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 6.1 Target and presence | `git describe HEAD` returned `v7.3.6`, and
-`make -s kernelversion` returned `7.3.6`. `HEAD` is `1a0388846138`. The
-unsupported-width return is at line 1028 and the unconditional error
-propagation is at line 1184. |
-| 6.2 Application | `git apply --check --verbose` succeeded with a
-35-line offset. It also succeeded with the supplied wider context. No
-edit, prerequisite cherry-pick, or conflict resolution is needed. |
-| 6.3 Equivalent fix | The live source still returns the error pointer.
-The path-limited history search found no equivalent correction, and a
-focused test of the unpatched code confirmed the old behavior. |
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138`. The Makefile agrees. The checkout has the faulty
+comparison at `coex.c:1085` and a 2020-byte array at `core.h:4413`.
+[Local array declaration](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/core.h:4413) |
+| 6.2 Backport difficulty | `git apply --check --index --verbose`
+accepted all four hunks with line offsets only. I applied the patch to a
+temporary copy and compiled the patched `coex.o` against this checkout’s
+configured kernel headers. |
+| 6.3 Equivalent fixes | The local source still rejects equality. Path-
+limited history identified the related direct-send fix, but no local
+change correcting this guard. |
 
-### Phase 7 — Subsystem context
+## Phase 7 — Subsystem context
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT.** The change is in the shared reset-
-controller framework. The verified impact is loss of a peripheral on a
-supported platform. |
-| 7.2 Activity | The latest 20 changes under `drivers/reset/` include
-driver additions, GPIO-related work, and hardware fixes. File history
-shows that the erroneous return survived the later reset-core refactors.
-|
+| 7.1 Scope | **PERIPHERAL** under the requested classification. This is
+Realtek Wi-Fi/Bluetooth coexistence logic. The local chip definitions
+enable the macro feature on RTL8922D, used by the RTL8922DE and
+RTL8922DE-VS PCI entries. [Chip feature mask](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775) · [PCI driver
+entries](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8922de.c:94) |
+| 7.2 Activity | The latest 20 local rtw89 history entries include
+coexistence updates, firmware fixes, and `86c3125c75d7`, which enabled
+RTL8922DE in Kconfig and the Makefile. |
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 8.1 Population | Platform- and configuration-specific. The RG35XX Plus
-device tree provides a verified example. The path requires the MMC
-simple power sequencer and GPIO reset fallback. The arm64 defconfig
-enables Sunxi MMC and configures `RESET_GPIO=m`. |
-| 8.2 Trigger | Ordinary driver probe is sufficient once it reaches
-reset lookup. The compiled board DTB contains one active-low PG18 reset
-GPIO with three argument cells, no `resets` property on the power
-sequencer, and an enabled MMC1 host referencing it. The failure requires
-no race or userspace action. |
-| 8.3 Severity | **HIGH for affected users.** The power sequencer fails
-to register, which blocks enumeration of the onboard SDIO Wi-Fi device.
-|
-| 8.4 Trade-off | **High benefit on affected boards, low regression
-risk.** The shared core gives the change broader reach, but behavior
-changes only for optional requests receiving this specific helper error.
-The focused test exercised required and optional requests, error
-propagation, and reference release. |
+| 8.1 Population | Users of the affected RTL8922D-based PCI adapters
+with `CONFIG_RTW89_8922DE` enabled and coexistence macro offload active.
+[Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/Kconfig:175) |
+| 8.2 Trigger | A bufferable command reaches `used + 3 + payload ==
+2020`. The result is deterministic. I exercised it from an empty buffer
+using the driver’s report-control helper. Field frequency and an
+unprivileged trigger remain unverified. |
+| 8.3 Severity | **MEDIUM.** The driver silently loses a valid firmware
+command and can record it as successful. In a test of 202 alternating
+report-map updates, the original code made 201 transport calls, cached
+map `0`, and last transmitted map `1`. The patched code made 202 calls
+and last transmitted map `0`. The transport was mocked. No hardware
+outage, crash, or security impact was established. |
+| 8.4 Trade-off | **Targeted benefit, very low regression risk.** The
+patch corrects a demonstrated command/state mismatch on a supported
+device path. Its behavioral scope is one valid boundary value, and the
+oversized case still takes the failure path. |
 
-### Phase 9 — Synthesis
+## Phase 9 — Synthesis
 
-**9.1 Record:** The local source, compiled board description, MMC probe
-chain, maintainer review, and before-and-after test support backporting.
-The main concern raised in review was source-layout compatibility, which
-the clean application check resolves for this checkout. Physical Wi-Fi
-operation after the patch and the affected-user count remain unverified.
+**9.1 Record:** The local defect, supported hardware path, incorrect
+success return, reproduced state mismatch, clean application, and
+successful object build favor backporting. The limits are the narrow
+trigger, unknown field frequency, and lack of a physical-device test.
 
-**9.2 Record:** Stable criteria for this checkout are assessed below.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7)
+**9.2 Record:** I applied the six requested criteria against the
+checkout’s stable rules. [Local stable-kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Matches the documented
-contract and the maintainer’s proposed condition. A compiled, isolated
-regression test exercised the changed branches. |
-| Fixes a real user bug | **PASS** | The reported board configuration
-and probe failure chain both exist in v7.3.6. |
-| Important issue | **PASS** | An onboard network adapter cannot
-enumerate. |
-| Small and contained | **PASS** | Two added lines in one function. |
-| No new feature or API | **PASS** | Restores an existing optional-
-getter contract. |
-| Applies to the local tree | **PASS** | Exact upstream patch passes the
-local application check. |
+| 1. Obviously correct and tested | PASS | The last legal index is 2019.
+The patched object builds, and the before/after tests exercise equality
+and both neighboring lengths. |
+| 2. Fixes a real bug | PASS | The local driver drops a valid command
+and updates its report-map cache as though transmission succeeded. |
+| 3. Important issue | PASS | Silent loss of device-control state is a
+functional correctness issue of medium severity under the local rules. |
+| 4. Small and contained | PASS | Three insertions and four deletions in
+one driver, with one executable comparison changed. |
+| 5. No new feature or API | PASS | The existing command format,
+capacity, and interfaces are preserved. |
+| 6. Applies to the local tree | PASS | All hunks passed the indexed
+applicability check, and the patched translation unit compiled. |
 
-**9.3 Record:** No exception is needed. This is a generic correctness
-fix with a demonstrated hardware consequence.
+**9.3 Record:** No exception category is needed. This is an ordinary
+driver correctness fix.
 
-**9.4 Record:** The technical evidence supports taking the upstream
-change as written for v7.3.6.
+**9.4 Record:** Backport the commit as written to v7.3.6.
 
-### Verification
+## Verification
 
-- **Phase 1.** Matched the exact subject on `origin/master`. `git show`
-  verified the author, committer, message, trailers, and commit
-  identity.
-- **Phase 2.** Compared the supplied preimage and postimage Git blobs
-  and inspected the upstream diff, the local helper, the getter, and the
-  optional-reset documentation.
-- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
-  and refactoring diffs, searched reset and MMC file histories and
-  author history, and checked `MAINTAINERS`. `git merge-base --is-
-  ancestor` verified the introduction boundaries and the presence of the
-  relevant commits in local `HEAD`.
-- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the
-  October submission and seven-message November thread, compared patch
-  IDs, and searched the general and stable archives with `lei`. Direct
-  web fetches failed, but `b4` and `lei` retrieved the messages. The
-  thread established v3 and its review beyond the revisions listed by
-  `b4 dig -a`.
-- **Phase 5.** Used `git grep` and source inspection to trace direct
-  callers, the managed getter, OF argument parsing, the power-sequence
-  probe and registration, host deferral, and the Sunxi three-cell
-  translator.
-- **Phase 6.** Checked the tag, Makefile version, source, and recent
-  file history. Ran application checks with standard and extended
-  context. The tracked source remained unmodified.
-- **Phase 7.** Inspected the latest 20 reset-subsystem commits, core-
-  file history, the maintainer entry, and reset and MMC Kconfig
-  definitions.
-- **Phase 8.** Compiled and decoded the RG35XX Plus DTB and checked both
-  phandle relationships. In a temporary copy, compiled the actual cell-
-  count check, fallback error branch, and MMC probe branch with
-  surrounding operations stubbed. All 20 lookup cases passed for each
-  version. For the board input, the direct GPIO request count went from
-  **zero to one**. This was an isolated branch test. The checkout’s
-  existing `.config` disables MMC and the reset controller, and no
-  physical board boot was performed.
-- **Phase 9.** Compared those results with the checked-out stable rules.
-  The verdict rests on the verified local failure path, tested return
-  behavior, and clean applicability.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit by exact subject on `origin/master` using the
+affected file path. Read the full commit message, author, committer, and
+trailers. |
+| 2 | Inspected `git show --numstat`, all four diff hunks, the local
+array and length types, the early return, and the append and send
+operations. Confirmed +3/−4 and the last legal index. |
+| 3 | Ran line-limited `git blame` in all three files, inspected
+`a67bb858ba4d` and `4406b550ae2d`, checked ancestry against release tags
+and `HEAD`, and searched path-limited local and upstream file and author
+histories. Checked the rtw89 `MAINTAINERS` entry. |
+| 4 | Ran `b4 dig -c c43d4f8796dc` and its `-a`, `-w`, and `-m` modes.
+Read both saved messages. Direct web fetches failed, and an initial b4
+library query lacked configuration. Retried through liblore and verified
+the subject and related-series results. Stable-specific searches
+remained inconclusive. |
+| 5 | Used `git grep` and source inspection to enumerate direct callers,
+follow the mac80211 start callback through driver initialization,
+inspect the firmware transport and success-dependent cache updates, and
+compare nearby capacity checks. |
+| 6 | Checked the repository root, `HEAD`, `git describe`, Makefile
+version, and tracked-worktree status. Ran the indexed patch check,
+applied the diff in a temporary directory, and built `coex.o`. |
+| 7 | Read the latest 20 path-limited subsystem commits, the chip
+feature masks, PCI entries, Kconfig, and Makefile. Verified RTL8922D
+advertises bit 5 and initialization uses that bit to enable the affected
+path. |
+| 8 | Compiled and ran the original and patched function bodies with a
+mocked transport and bounds instrumentation. At totals **2019 / 2020 /
+2021**, transport-call counts were **1 / 0 / 0** before and **1 / 1 /
+0** after. Checked counters, bytes, length, and guard bytes. Separately
+ran the report-map caller from an empty buffer and verified the cached
+and last-transmitted maps. |
+| 9 | Read the local stable rules and checked the six criteria against
+the results above. Physical-device behavior, field frequency, and an
+unprivileged exact-fit trigger remain unverified. |
 
 **YES**
 
- drivers/reset/core.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/realtek/rtw89/coex.c | 2 +-
+ drivers/net/wireless/realtek/rtw89/coex.h | 1 -
+ drivers/net/wireless/realtek/rtw89/core.h | 4 ++--
+ 3 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index 4a582721782f4..1ae7ca1e8552f 100644
---- a/drivers/reset/core.c
-+++ b/drivers/reset/core.c
-@@ -1216,6 +1216,8 @@ __fwnode_reset_control_get(struct fwnode_handle *fwnode, const char *id, int ind
- 		ret = __reset_add_reset_gpio_device(fwnode, &args);
- 		if (ret) {
- 			fwnode_handle_put(args.fwnode);
-+			if (ret == -ENOENT && optional)
-+				return NULL;
- 			return ERR_PTR(ret);
- 		}
- 	}
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index dea43769e0e44..771432b923342 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -1083,7 +1083,7 @@ static int _send_fw_cmd(struct rtw89_dev *rtwdev, u8 h2c_class, u8 h2c_func,
+ 			_reset_h2c_macro(btc);
+ 
+ 		/* Type:1 byte, Length:2 Bytes, Data:len bytes */
+-		if (btc->hbuf_len + len + 3 >= BTC_H2C_MAXLEN) {
++		if (btc->hbuf_len + len + 3 > BTC_H2C_MAXLEN) {
+ 			rtw89_debug(rtwdev, RTW89_DBG_BTC,
+ 				    "[BTC], %s():return by MACRO buf full(%d)\n",
+ 				    __func__, btc->hbuf_len + len + 3);
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.h b/drivers/net/wireless/realtek/rtw89/coex.h
+index 3e9e1510c44f2..38ffd0eff2c37 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.h
++++ b/drivers/net/wireless/realtek/rtw89/coex.h
+@@ -7,7 +7,6 @@
+ 
+ #include "core.h"
+ 
+-#define BTC_H2C_MAXLEN 2020
+ #define BTC_TLV_SLOT_ID_LEN_V7 1
+ #define BTC_SLOT_REQ_TH 2
+ 
+diff --git a/drivers/net/wireless/realtek/rtw89/core.h b/drivers/net/wireless/realtek/rtw89/core.h
+index b6e699f735eb5..c2ee073ea30a2 100644
+--- a/drivers/net/wireless/realtek/rtw89/core.h
++++ b/drivers/net/wireless/realtek/rtw89/core.h
+@@ -4390,7 +4390,7 @@ struct rtw89_btc_btf_fwinfo {
+ };
+ 
+ #define RTW89_BTC_POLICY_MAXLEN 512
+-#define BTC_H2C_MAXLENC 2020
++#define BTC_H2C_MAXLEN 2020
+ 
+ struct rtw89_btc {
+ 	const struct rtw89_btc_ver *ver;
+@@ -4411,7 +4411,7 @@ struct rtw89_btc {
+ 	u32 bt_req_len[RTW89_PHY_NUM];
+ 
+ 	u8 policy[RTW89_BTC_POLICY_MAXLEN];
+-	u8 hbuf[BTC_H2C_MAXLENC]; /* H2C Macro buffer */
++	u8 hbuf[BTC_H2C_MAXLEN]; /* H2C Macro buffer */
+ 	u8 hbuf_cnt; /* H2C cmd count in buffer */
+ 	u8 ant_type;
+ 	u8 btg_pos;
 -- 
 2.53.0
 
