@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874728;
-	b=Pbw7BCjN+lk2HjCc6gJm04XkcH44eQI9VdhQ7NIc/ibuHpDzazJKRRIBBzqE++A+h+EY
-	 IZlbHK+kCxZmqGKbZNj9ZFUJK4MQztppMUVlDpxuwNU2fGv0C4akStoH8NkOj1rZvwHLL
-	 0CZ5j866sIKavn/B/pIxUkwlMAjc17/GcFrElbeYXABz1HSxk9Z3mFje5UqwFuVWQQ/Kn
-	 ttOD/xe/Gv8PgZKccAbhhNVPjooG2UzUBQE6fXZh4P4tYiK/wwtbhZ26ioshYsXFPs3rz
-	 LleCjlC7VS+2LMw4+45lyEevHsRnWgwmENwgzkKaOvQjYD0ZRxB2T4VFfqXUFwfUSrg==
+	t=1797874730;
+	b=f0GxttQ1/6AdrXg0GsjLAg1ACV5Dyf8sLqQroMjWMcWDEWtUCXt5CQP6454BJAmhRnUf
+	 o8PIqWAAGqibGDtpWuEh0OGstSE7I9j+z+yQ9OFPwq2ZbjqUMxWKdeg6GOkT00/D1ywt8
+	 84vtzgLlaDyua+r2UIVlUvNeI7pYXOG4qibxjQByKkchjl75/I/SGCLKXWsfKMyUepMlR
+	 8N2yAHJilvysyq4+virddvNPt4s0XZbGulrIoIjvz0Jstbhv4uO0LOAxQPiI5Ii1s/lTd
+	 TFeZpVLD5b7CtjuqrKPU2NQ2YexKobDjwcCRmOjzyShusOJYSPvuEIkhMl0zrTm+QIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874730;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1nH9Gp2f7uXTd0PVV+umx4ua8+TBpdbMLl1tPplBhgo=;
-	b=rZR0/vVxgEmO1vbkwlgNgsFYNfaKVhXt3gesY2XRPCowEi8ACPy+1DxrJtKckjEXYR3A
-	 Z7beV/+cTa0+fcWwsOBwoI5bqnYffmgYSLpt/SZIlS+23MiYTIRButjRWlJUl46l8Gz8w
-	 eijFuofES+98eWZYYBh5yhm85lpHPSx/10tJx9gGOVZx5Ccty9UkaXHLz4sewuUdVUl4q
-	 2tjZxcLHOIUehF9fdrnXisfCngC8CWWuztA6jaz7oPvSRz7QTUxZxhDSQu7vxX/GIXehn
-	 isFq38HHAVQeL5tlUe5sZuOZxKtbV0lLjMiyyDofDJ35VXv4Gq+ecQoWq0YDGsn6LJA==
+	bh=2ivDgBVkQMySgbaPURBvbWjqQeXUczdCANOcl6dfTqg=;
+	b=lQD9VGkWy9OTEFurChHaH66ZivHTL1RAvGD/WcGkKpgvJOF0PkEk3VDcCF+yDdGdFqrD
+	 M5eFjlxyjX1d/Twjl1Jm1xpTdgdXLg9v7XSFgqdXDPHwh82q4BZbb8WwjGfx/eTpBGg1d
+	 VgbcHlYYZFjlhqRYMyLOkeqwdF+pshn74LR4eVe2qGybVEknsMMCOxEDMNl8BLEIB/3vS
+	 6Y48T031NpMTVsUo7W3F9dppOTm5YL79DDV7rzXY7hBdJhNUQOwHxCXWaaVRDD1djcd+J
+	 db2wJ9ZB5w4s2QVzuBfxhuq60LCF0s4hh1BGylQR++Z1SqZ+hY62es2VFB1eswJB9Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+L7KNXC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6Y2JNCB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E63361416E4;
-	Mon, 21 Dec 2026 17:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE0060B7164;
+	Mon, 21 Dec 2026 17:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+L7KNXC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02EBB1F000E4;
-	Mon, 21 Dec 2026 17:38:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6Y2JNCB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFFFA1F000D9;
+	Mon, 21 Dec 2026 17:38:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874728;
-	bh=1nH9Gp2f7uXTd0PVV+umx4ua8+TBpdbMLl1tPplBhgo=;
+	s=k20260515; t=1797874730;
+	bh=2ivDgBVkQMySgbaPURBvbWjqQeXUczdCANOcl6dfTqg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f+L7KNXCZed538cnUc8NKrwGVCGd0qLKDGXF46ztcokuGFYt56UuLHMJb7PuuPvJb
-	 ydcqHRxS33qqUh8Sgb4YYO4xoi9vmS5GSpZANpi2xF4xOWRlgj4VKRvvwEkUl8EcL0
-	 1ONjjB86zGT06qB/D/fpk/0fieID3SA/7OHvjDoPURVZ4dk7E5reMhdXPrczmc+2Ua
-	 dSZcLX8/FI0WbCw7tXOPxrlULxTzlnF6beigTUp9eXriZKLXzREB+RGFYKhYtfe6a2
-	 CnLSAamRvpuZctYI7PMQ7QKm+WQLR4DLn6ZEnksZzTNJsglIAl1Xkh3L6PHr5fJzoS
-	 Agm5ika1FRu8w==
+	b=S6Y2JNCBAh4MavxAMMKpXRHJvHN51yKMSU7mr0KpaCYBYkuyp9CuHhgah7mkXoQDq
+	 6g+07L/zsaeHroaqD3j3JUoqNEue43DzrvEPEDe5uL3Xz+RhwXa8CKDk8UzOCQkCEi
+	 h88fL4oQ1MQUM8JtNRzz5KtPT3ZUN2qqnzulSBdSSLy9H3Jri3F8ZBxTG4KAG1llEk
+	 QAUZWZGvE+s3hJL0iEZbREIoUQKWLVvOh26w9amFxplfYARbQBkaMSXi9GxDIDyIJu
+	 PocPLLTnqhyCp4aHUSnAgb6zU67VewmUzn3SKQv5Amh5/YmGMsa1jWPUaxxnnQzeUt
+	 ZnaGvihPmbs6g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: Horatio Zhang <hongkun.zhang@amd.com>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	brijesh.singh@amd.com,
-	linux-kernel@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] crypto: ccp - Clean up kernel-doc warnings in psp-sev.h
-Date: Mon, 21 Dec 2026 12:02:22 -0500
-Message-ID: <20261221171316.1184659-827-sashal@kernel.org>
+	Felix.Kuehling@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/amdkfd: allow 255 queues per process on GFX 12.1.0
+Date: Mon, 21 Dec 2026 12:02:23 -0500
+Message-ID: <20261221171316.1184659-828-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,749 +76,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Horatio Zhang <hongkun.zhang@amd.com>
 
-[ Upstream commit 360094ceb2357ed65a9ed7868397ce490fc93ddd ]
+[ Upstream commit cf8112f6714eb3b955cf663371ce44b70a1d220d ]
 
-Clean up kernel-doc comments to prevent warnings in both
-<linux/psp-sev.h> and <uapi/linux/psp-sev.h>.
+GFX 12.1.0 queues are managed by MES, not by the HWS runlist, so the
+127 queue limit does not apply.
 
-include/linux/psp-sev.h: (62 lines; edited for brevity)
-Warning: include/linux/psp-sev.h:52 This comment starts with '/**', but isn't a kernel-doc comment.
- * SEV platform state
-Warning: include/linux/psp-sev.h:63 This comment starts with '/**', but isn't a kernel-doc comment.
- * SEV platform and guest management commands
-Warning: include/linux/psp-sev.h:167 struct member 'reserved' not described in 'sev_data_init'
-Warning: include/linux/psp-sev.h:187 struct member 'reserved' not described in 'sev_data_init_ex'
-Warning: include/linux/psp-sev.h:216 expecting prototype for struct sev_data_cert_import. Prototype was for struct sev_data_pek_cert_import instead
-Warning: include/linux/psp-sev.h:253 struct member 'pdh_cert_address' not described in 'sev_data_pdh_cert_export'
-Warning: include/linux/psp-sev.h:253 struct member 'pdh_cert_len' not described in 'sev_data_pdh_cert_export'
-Warning: include/linux/psp-sev.h:253 struct member 'reserved' not described in 'sev_data_pdh_cert_export'
-Warning: include/linux/psp-sev.h:253 Excess struct member 'pdh_address' description in 'sev_data_pdh_cert_export' (did you mean one of: 'pdh_cert_address', 'cert_chain_address')
-Warning: include/linux/psp-sev.h:253 Excess struct member 'pdh_len' description in 'sev_data_pdh_cert_export' (did you mean one of: 'pdh_cert_len')
-Warning: include/linux/psp-sev.h:446 expecting prototype for struct sev_data_send_update. Prototype was for struct sev_data_send_update_data instead
-Warning: include/linux/psp-sev.h:469 expecting prototype for struct sev_data_send_update. Prototype was for struct sev_data_send_update_vmsa instead
-Warning: include/linux/psp-sev.h:506 struct member 'policy' not described in 'sev_data_receive_start'
-Warning: include/linux/psp-sev.h:799 struct member 'rapl_dis' not described in 'sev_data_snp_init_ex'
-Warning: include/linux/psp-sev.h:799 struct member 'ciphertext_hiding_en' not described in 'sev_data_snp_init_ex'
-Warning: include/linux/psp-sev.h:799 struct member 'tio_en' not described in 'sev_data_snp_init_ex'
-Warning: include/linux/psp-sev.h:799 struct member 'max_snp_asid' not described in 'sev_data_snp_init_ex'
-Warning: include/linux/psp-sev.h:843 missing initial short description on line:
- * struct sev_platform_init_args
-Warning: include/linux/psp-sev.h:893 expecting prototype for struct feature_info. Prototype was for struct snp_feature_info instead
-Warning: include/linux/psp-sev.h:956 missing initial short description on line:
- * struct sev_snp_tcb_version_genoa_milan
-Warning: include/linux/psp-sev.h:973 missing initial short description on line:
- * struct sev_snp_tcb_version_turin
-Warning: include/linux/psp-sev.h:1053 function parameter 'filep' not described in 'sev_issue_cmd_external_user'
-Warning: include/linux/psp-sev.h:1053 function parameter 'id' not described in 'sev_issue_cmd_external_user'
-Warning: include/linux/psp-sev.h:1112 function parameter 'data' not described in 'sev_guest_decommission'
-Warning: include/linux/psp-sev.h:1112 function parameter 'error' not described in 'sev_guest_decommission'
-Warning: include/linux/psp-sev.h:1112 Excess function parameter 'decommission' description in 'sev_guest_decommission'
-Warning: include/linux/psp-sev.h:1112 Excess function parameter 'sev_ret' description in 'sev_guest_decommission'
+The topology advertises 32 CP queues plus 16 SDMA engines with 6 queues
+each, so creating every queue needs 128 and the last one fails with
+-ENOSPC.
 
-include/uapi/linux/psp-sev.h:
-Warning: include/uapi/linux/psp-sev.h:18 This comment starts with '/**', but isn't a kernel-doc comment.
- * SEV platform commands
-Warning: include/uapi/linux/psp-sev.h:39 This comment starts with '/**', but isn't a kernel-doc comment.
- * SEV Firmware status code
-Warning: include/uapi/linux/psp-sev.h:125 struct member 'api_major' not described in 'sev_user_data_status'
-Warning: include/uapi/linux/psp-sev.h:125 struct member 'api_minor' not described in 'sev_user_data_status'
-Warning: include/uapi/linux/psp-sev.h:125 Excess struct member 'major' description in 'sev_user_data_status' (did you mean one of: 'api_major')
-Warning: include/uapi/linux/psp-sev.h:125 Excess struct member 'minor' description in 'sev_user_data_status' (did you mean one of: 'api_minor')
-Warning: include/uapi/linux/psp-sev.h:153 expecting prototype for struct sev_user_data_cert_import. Prototype was for struct sev_user_data_pek_cert_import instead
-Warning: include/uapi/linux/psp-sev.h:168 struct member 'pdh_cert_address' not described in 'sev_user_data_pdh_cert_export'
-Warning: include/uapi/linux/psp-sev.h:168 struct member 'pdh_cert_len' not described in 'sev_user_data_pdh_cert_export'
-Warning: include/uapi/linux/psp-sev.h:168 Excess struct member 'pdh_address' description in 'sev_user_data_pdh_cert_export' (did you mean one of: 'pdh_cert_address', 'cert_chain_address')
-Warning: include/uapi/linux/psp-sev.h:168 Excess struct member 'pdh_len' description in 'sev_user_data_pdh_cert_export' (did you mean one of: 'pdh_cert_len')
-Warning: include/uapi/linux/psp-sev.h:263 expecting prototype for struct sev_data_snp_vlek_load. Prototype was for struct sev_user_data_snp_vlek_load instead
-Warning: include/uapi/linux/psp-sev.h:273 expecting prototype for struct sev_user_data_snp_vlek_wrapped_vlek_hashstick. Prototype was for struct sev_user_data_snp_wrapped_vlek_hashstick instead
-
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Acked-by: Tom Lendacky <thomas.lendacky@amd.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Horatio Zhang <hongkun.zhang@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `360094ceb235` to the checked-out **Linux
-v7.3.6** tree. Both headers match the upstream patch’s starting files
-byte for byte. On this checkout, the patch takes strict kernel-doc
-validation from **108 warning emissions to zero** for the internal
-header and **21 to zero** for the UAPI header. Both checks change from
-exit status 3 to 0. The generated documentation also gains descriptions
-that readers were missing.
+Backport `cf8112f6714e` to the checked-out **v7.3.6** tree. Its KFD
+driver supports GFX 12.1.0 and enables MES, but rejects a process’s
+128th queue before asking the device queue manager to allocate it. The
+original submission documents that failure in `KFDQMTest.AllQueues`. The
+patch applies cleanly, the patched kernel object builds, and a focused
+test confirms that queue 128 passes the corrected limit. [Local queue-
+count check](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:341) ·
+[Original test report](https://lore.kernel.org/amd-
+gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `crypto: ccp`. Action “Clean up.” The stated
-intent is to eliminate kernel-doc warnings in the two AMD SEV headers. |
-| 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
-`Acked-by: Tom Lendacky <thomas.lendacky@amd.com>` · `Signed-off-by:
-Herbert Xu <herbert@gondor.apana.org.au>`. These are the complete
-upstream trailers. |
-| 1.3 Body | The author provides parser diagnostics for malformed
-comment openings, incorrect structure and member names, missing
-descriptions, and parameter annotations that disagree with declarations.
-The message identifies neither an affected release nor a kernel
-compilation or runtime failure. |
-| 1.4 Hidden fix | There is a concrete documentation defect behind
-“clean up.” For example, the local parser renders `filep`, `id`, and
-`data` as *undescribed* for `sev_issue_cmd_external_user()`. The patch
-restores all three descriptions. |
+- **1.1 Record:** Subsystem `drm/amdkfd`, action `allow`. The patch
+  extends the existing 255-queue ceiling to GFX 12.1.0.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Horatio
+  Zhang <hongkun.zhang@amd.com>`, `Reviewed-by: Hawking Zhang
+  <Hawking.Zhang@amd.com>`, and `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`. The commit has no `Fixes:`, `Reported-
+  by:`, `Tested-by:`, `Acked-by:`, `Link:`, or `Cc:` trailer.
+- **1.3 Record:** The author reports a topology with 32 command-
+  processor queues and 16 SDMA engines offering six queues each. That
+  totals 128. The last creation returns `-ENOSPC` because KFD applies a
+  limit inherited from the HWS runlist to a GPU that uses MES. The
+  message identifies the hardware IP version and gives no kernel
+  release.
+- **1.4 Record:** Despite the verb *allow*, this corrects an observable
+  mismatch between the capacity KFD advertises and the capacity one
+  process can use through the existing queue ioctl. The submission
+  identifies the failing SDMA creation call. [Patch
+  submission](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
 
-### Phase 2 — Diff
+## Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `include/linux/psp-sev.h` changes by +60/−26 and
-`include/uapi/linux/psp-sev.h` by +13/−13. All 73 additions and 39
-deletions are comment lines. Five function documentation blocks change.
-|
-| 2.2 Before and after | In the internal header, two enum introductions
-become ordinary comments. The init, certificate, launch, migration,
-debug, and attestation blocks gain missing field descriptions or
-corrected names. The SNP blocks document initialization controls, fix
-the feature-info type and `edx` markup, and add short structure
-descriptions. Five function blocks acquire parameter names and syntax
-matching their prototypes. In the UAPI header, two enum introductions
-become ordinary comments, status and certificate fields gain their
-declared names, and two VLEK structure headings are corrected. |
-| 2.3 Mechanism | Kernel-doc associates descriptions with declarations
-by name and markup. For example, the UAPI comment used `@major` and
-`@minor` for fields declared as `api_major` and `api_minor`. The
-generated member list omitted both before the patch and included both
-afterward. |
-| 2.4 Quality and risk | The preprocessed declarations and directives
-compare identically in both headers. One wording issue remains worth
-noting. The new `tio_en` description uses past tense, although the
-driver sets that field before issuing `SNP_INIT_EX`. This limits the
-precision of that description. [Driver assignment](/home/sasha/linux-
-cve/drivers/crypto/ccp/sev-dev.c:1587) |
+- **2.1 Record:** One file, `kfd_process_queue_manager.c`, changes by
+  **+4/−3**. A single hunk modifies `pqm_create_queue()`, including two
+  comment lines.
+- **2.2 Record:** Before the patch, GFX 12.1.0 takes the default
+  `max_queues = 127`. Afterward, its exact IP version selects `255`. The
+  comparison is `queue_count >= max_queues` and runs before queue-slot
+  allocation. With 127 queues already created, request 128 therefore
+  passes this check after the patch.
+- **2.3 Record:** This is a hardware-specific limit-selection bug. The
+  2017 commit introducing 127 explains that HWS uses bit 7 of the queue
+  count in its map-process packet. Local AMDGPU discovery enables MES on
+  GFX 12.1.0, and KFD submits active queues through the MES path. [MES
+  selection](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:3038) · [Queue
+  submission](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2311)
+- **2.4 Record:** Regression risk is low. The exact IP comparison limits
+  the scope, the subsequent debug-process override still applies, and
+  SDMA allocation and device-wide resource checks still run. Raising the
+  ceiling to 255 lets allocation proceed without promising 255 physical
+  queues.
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Many internal-header mismatches trace to `592d5e74ddb2`,
-the original UAPI mismatches to `1d57b17c60ff`, and the function
-annotations to `200664d5237f`. All three first appeared in v4.16 and are
-ancestors of this checkout. Later additions accumulated further
-omissions, including the SNP fields from `c9760b0fca6b` and
-`4be423572da1`. |
-| 3.2 `Fixes:` target | The commit has no `Fixes:` trailer. Blame
-identifies multiple origins. |
-| 3.3 Related history | `3ac949881396` previously corrected `@opaque` to
-`@data` in the UAPI `sev_issue_cmd` comment. That is a different
-annotation. `4b28f0846ef6` introduced the two TCB structures whose
-summaries this candidate supplies. |
-| 3.4 Author | `MAINTAINERS` lists Randy Dunlap as a documentation
-reviewer and Tom Lendacky as an AMD CCP SEV maintainer. The local author
-search found earlier Dunlap fixes in other crypto drivers and no earlier
-commit by him on the searched CCP driver and header paths.
-[Documentation maintainers](/home/sasha/linux-cve/MAINTAINERS:7793) ·
-[CCP SEV maintainers](/home/sasha/linux-cve/MAINTAINERS:1086) |
-| 3.5 Dependencies | The candidate names no prerequisite. The checkout
-contains every declaration it documents, and the patch applied and
-passed the targeted tests on its own. |
+- **3.1 Record:** Blame identifies `36c2d7eb5e99` as the source of the
+  127 limit and the `-ENOSPC` return, first released in v4.15. The
+  hardware-specific mismatch arose later. `1fca2832e02e` added GFX
+  12.1.0 to KFD, and `d6d64bf9754c` enabled its MES discovery path. Both
+  were present by v7.0-rc1. This dates the relevant code, not the first
+  observed failure.
+- **3.2 Record:** There is no `Fixes:` target. I inspected the original
+  limit and hardware-enablement commits directly and verified the
+  relevant code in this checkout.
+- **3.3 Record:** `3697b9bd7c69` established the 255-queue exception for
+  GFX 9.4.3. Recent changes to the same file include `a107f74c38ed` for
+  a queue-ID leak and `9cfce679d88f` for restore validation. Neither
+  changes the limit at issue.
+- **3.4 Record:** Path-limited author searches found this candidate
+  under Horatio Zhang’s name and email through the upstream commit, with
+  no other matching KFD commit in that history. `MAINTAINERS` names
+  Felix Kuehling for KFD and Alex Deucher as an AMDGPU maintainer.
+  Hawking Zhang supplied the review. [KFD
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:1217) · [AMDGPU
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** The patch uses the existing `KFD_GC_VERSION()`,
+  `IP_VERSION()`, and 255 branch. The local tree has the required device
+  and scheduler support. A clean application and object build confirm
+  that it needs no prerequisite backport.
 
-### Phase 4 — Mailing-list research
+## Phase 4 — Mailing lists
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | The archive contains v1 and v2. On v1,
-Lendacky suggested documenting reserved fields directly instead of
-surrounding them with `private` and `public` markers. Dunlap made that
-change in v2. All 112 added and removed lines in v2 match the commit in
-order. The located replies contain no NAK or stable nomination. [v1 revi
-ew](https://lore.kernel.org/all/108bb0a4-d6a0-4a6a-8fae-
-33d3d9484b57@amd.com/) · [v2 submission](https://lore.kernel.org/all/202
-60918232736.3095763-1-rdunlap@infradead.org/) |
-| 4.2 Recipients and review | The submission went to `linux-kernel` and
-copied `linux-crypto`, Ashish Kalra, Tom Lendacky, Herbert Xu, and David
-S. Miller. Lendacky explicitly acknowledged v2, and Xu confirmed
-upstream application.
-[Acknowledgment](https://lore.kernel.org/all/f7c1c234-bdc3-4db4-8bde-
-dc823d18b6e6@amd.com/) · [Maintainer reply](https://lore.kernel.org/all/
-arOTX7cLai_Y_MUl@gondor.apana.org.au/) |
-| 4.3 Bug report | The original submission supplies the author’s warning
-output. There is no linked separate bug report or verified count of
-affected users. [Original submission](https://lore.kernel.org/all/202609
-01001438.3917854-1-rdunlap@infradead.org/) |
-| 4.4 Series | Both postings are single patches. The archive search
-found v2 as the latest revision. |
-| 4.5 Stable discussion | Targeted stable-list searches returned no
-matching discussion. That result does not establish whether anyone
-discussed the change elsewhere. |
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  Its revision search found one standalone v1, dated September 7, 2026.
+  The retrieved thread contains the patch and Hawking Zhang’s review,
+  with no objection, revision request, or stable nomination in either
+  message. [Submission and review](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
+- **4.2 Record:** `b4 dig -w` identified `amd-
+  gfx@lists.freedesktop.org`, Horatio Zhang, Hawking Zhang, and Jack
+  Xiao. Hawking replied with `Reviewed-by`. Alex Deucher’s sign-off is
+  in the commit.
+- **4.3 Record:** The submission includes a pre-fix
+  `KFDQMTest.AllQueues` failure at `KFDQMTest.cpp:365` while creating an
+  SDMA queue. The archive search found the report and its quoted review
+  reply. The number of affected users and a post-fix hardware test
+  result are unverified. [Author’s test
+  output](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
+- **4.4 Record:** The revision listing, thread, and author/subject
+  search identified a single patch with no companion patch.
+- **4.5 Record:** The cross-list subject and failure-text searches
+  returned the two `amd-gfx` messages. Direct stable-archive requests
+  returned HTTP 403, including on retry, and stable-filtered archive
+  queries returned 404. An independent stable-list discussion remains
+  unverified and carries no weight in the verdict.
 
-### Phase 5 — Code semantics
+## Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The five documented declarations are
-`sev_issue_cmd_external_user()`, `sev_guest_deactivate()`,
-`sev_guest_activate()`, `sev_guest_df_flush()`, and
-`sev_guest_decommission()`. No function body changes. |
-| 5.2 Callers | The corresponding x86 KVM callers are
-`__sev_issue_cmd()`, `sev_unbind_asid()`, `sev_bind_asid()`,
-`sev_flush_asids()`, and `sev_decommission()`, respectively. [KVM SEV
-implementation](/home/sasha/linux-cve/arch/x86/kvm/svm/sev.c:649) |
-| 5.3 Callees | The four guest helpers forward their respective commands
-to `sev_do_cmd()`. The external-user helper checks the file and then
-calls `sev_do_cmd()`. The corrected `@id` matches its header prototype.
-[Guest helpers](/home/sasha/linux-cve/drivers/crypto/ccp/sev-dev.c:2773)
-· [External-user helper](/home/sasha/linux-cve/drivers/crypto/ccp/sev-
-dev.c:3046) |
-| 5.4 Reachability | The affected path is directly reachable by running
-`scripts/kernel-doc` on the headers. I reproduced it as an unprivileged
-user, without a guest, firmware command, or SEV device operation. |
-| 5.5 Similar patterns | The nearby `sev_do_cmd()` comment already uses
-recognized `@name:` annotations. The earlier `3ac949881396` correction
-independently illustrates the same member-name issue. [Adjacent
-declaration](/home/sasha/linux-cve/include/linux/psp-sev.h:1116) |
+- **5.1 Record:** `pqm_create_queue()` is the only modified function.
+  Semcode was unavailable, so I used the diff, `git grep`, and source
+  inspection.
+- **5.2 Record:** There are two direct callers in the driver,
+  `kfd_ioctl_create_queue()` for normal userspace requests and
+  `kfd_criu_restore_queue()` for checkpoint restore. Both run in process
+  context. [Normal creation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:446) ·
+  [Restore](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:1096)
+- **5.3 Record:** The function looks up the process-device record,
+  checks its queue count, assigns a queue ID, initializes the queue, and
+  calls `dev->dqm->ops.create_queue()`. `create_queue_cpsch()` checks
+  device capacity, allocates an SDMA slot when appropriate, increments
+  the process-device count, and calls `add_queue_mes()` for active MES
+  queues. [Device queue creation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2243)
+- **5.4 Record:** `AMDKFD_IOC_CREATE_QUEUE` dispatches to
+  `kfd_ioctl_create_queue()`, which calls the affected function and
+  propagates its error. A process with the required device access can
+  reach it without a privileged ioctl flag. The separate CRIU operation
+  has a capability check. [Ioctl registration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:3502)
+- **5.5 Record:** GFX 9.4.3, 9.4.4, and 9.5.0 already use 255 in this
+  function. KFD allocates a 1,024-entry process queue-ID bitmap, and the
+  process-device queue count is an `unsigned int`. Both accommodate the
+  proposed ceiling. [Queue-ID allocation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:180) · [KFD
+  limits](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_priv.h:98)
 
-### Phase 6 — Local applicability
+## Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both working headers equal `HEAD` and match the
-candidate’s parent blobs, `03a79786df1d7` and `52dae70b058b6`. The
-warnings reproduce on those files. |
-| 6.2 Backport difficulty | Clean apply. `git apply --check` succeeded
-against the checkout. Applying the diff to temporary copies produced
-both upstream result blobs exactly. |
-| 6.3 Equivalent fix | The earlier `sev_issue_cmd` comment correction is
-present. The exact preimage match and reproduced warnings establish that
-this tree still needs the candidate’s corrections. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. This checkout selects the GFX 12.1.0 KFD interface and
+  MES block, yet omits 12.1.0 from the 255 branch. The affected code is
+  present. [KFD device selection](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:472) · [Local
+  limit](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:347)
+- **6.2 Record:** `git apply --check --index` succeeded with a two-line
+  offset. I applied the patch without edits to an isolated copy of this
+  HEAD and built `kfd_process_queue_manager.o` with AMDGPU and HSA
+  enabled. The original checkout’s `.config` disables AMDGPU.
+- **6.3 Record:** The targeted history search found earlier queue-limit
+  work. Reading the live condition and testing its original behavior
+  confirmed that this tree still rejects queue 128 on the target IP.
 
-### Phase 7 — Subsystem context
+## Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects
-documentation of the AMD Secure Processor’s SEV interface, including its
-userspace header. |
-| 7.2 Activity | The latest 20 CCP driver commits in the checkout
-include SEV initialization fixes, new firmware command support, and
-teardown fixes. The two headers have no intervening change between v7.3
-and this checkout. |
+- **7.1 Record:** **IMPORTANT**, driver-specific. The affected subsystem
+  is AMD KFD compute queue management under
+  `drivers/gpu/drm/amd/amdkfd/`.
+- **7.2 Record:** The latest 20 local KFD commits show active
+  maintenance, including queue restore, doorbell allocation, GPU reset,
+  and GFX 12.1 SDMA fixes.
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | The demonstrated beneficiaries are developers
-validating these headers and readers of the generated SEV interface
-documentation. |
-| 8.2 Trigger | Parsing either header reproduces the warnings. With
-`-Wall -Werror`, each invocation fails before the patch and succeeds
-afterward. |
-| 8.3 Severity | **LOW.** There is a reproducible documentation-check
-failure and missing generated content. A normal kernel build failure or
-runtime fault was not demonstrated. |
-| 8.4 Trade-off | The benefit is specific and measured. Runtime
-regression risk is negligible given the comment-only diff and identical
-preprocessed headers. The main drawback is the patch’s size under the
-checkout’s written stable rules. |
+- **8.1 Record:** The affected population is processes using KFD on GFX
+  12.1.0 with enough available resources to reach the old ceiling.
+  `CONFIG_HSA_AMD` depends on AMDGPU. [KFD
+  configuration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/Kconfig:6)
+- **8.2 Record:** The trigger is deterministic for ordinary queue
+  creation. One process has 127 queues on a device and requests another.
+  KFD publishes the CP count, SDMA engine counts, and available queues
+  per engine. The exact 32 CP and 16 × 6 SDMA combination comes from the
+  submitting hardware report. Workload prevalence is unverified.
+  [Topology calculation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_topology.c:2128) · [Reported
+  topology](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
+- **8.3 Record:** **MEDIUM** severity. A valid userspace queue request
+  fails, preventing the reported workload from using the full advertised
+  capacity. The documented symptom is a failed operation and test.
+- **8.4 Record:** The benefit is concrete for workloads reaching this
+  limit. The risk is low because the patch changes one device match and
+  preserves downstream resource checks. A compiled test of the original
+  and patched admission logic passed **6,168 comparisons**, covering
+  counts 0–256, six IP versions, and both debug states.
 
-### Phase 9 — Stable decision
+## Phase 9 — Synthesis
 
-**9.1 Record:** The case for backporting rests on the failed strict
-check, missing rendered descriptions, exact local applicability, and
-subsystem maintainer acknowledgment. The factors against are low
-operational severity, one imprecise field description, and the formal
-size limit. The number of downstream users affected and the effect on a
-full documentation build remain unverified.
+- **9.1 Record:** Evidence for backporting includes the reported
+  hardware test failure, the local MES and ioctl paths, the existing 255
+  precedent, the clean application, the object build, and the boundary
+  test. The main limitations are the narrow trigger and lack of a post-
+  fix run on matching hardware. No local prerequisite or conflict
+  surfaced.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Before-and-after parser and
-rendering tests verify the intended corrections. |
-| Fixes a real user-facing defect | PASS | Generated output omitted UAPI
-field descriptions and marked three function parameters *undescribed*. |
-| Fixes an important operational issue | FAIL | The demonstrated
-severity is low and confined to documentation. |
-| Small and contained | FAIL on size | Scope is confined to two headers,
-but +73/−39 exceeds the checkout’s 100-line limit even before context.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:10) |
-| Introduces no feature or API | PASS | Preprocessed declarations and
-directives are identical. |
-| Applies to this tree | PASS | Clean application produced the exact
-upstream postimages and cleared the warnings. |
+| Obviously correct and tested | PASS | Reviewed exact-IP change,
+successful object build, and direct before/after boundary test. Hardware
+retest remains unverified. |
+| Fixes a real user-visible bug | PASS | The submitted test records an
+SDMA creation failure, and the local ioctl propagates the error. |
+| Fixes an important issue | PASS | A supported hardware configuration
+cannot allocate its advertised queues. Functional severity is medium. |
+| Small and contained | PASS | One hunk, one function, +4/−3 including
+comments. |
+| No new feature or API | PASS | The existing queue ioctl, queue types,
+and 255 ceiling are reused. |
+| Applies to this tree | PASS | The unmodified patch applies and the
+affected object compiles on v7.3.6. |
 
-**9.3 Record:** This qualifies for the documentation-fix exception
-specified in the request. It repairs generated reference material as
-well as diagnostics.
+- **9.3 Record:** This fits the hardware-specific workaround category.
+  It corrects a software limit on an already-supported GPU.
+- **9.4 Record:** The demonstrated allocation failure and narrow fix
+  justify backporting the commit as written to v7.3.6.
 
-**9.4 Record:** For v7.3.6, the verified documentation benefit and
-clean, comment-only application justify backporting under that
-exception.
+## Verification
 
-### Verification
-
-- **Phase 1.** Matched the subject in path-limited upstream history
-  after the local `master` search returned no match. Read the full
-  upstream message and extracted its trailers.
-- **Phase 2.** Inspected the zero-context diff and `--numstat`, counted
-  the changed lines, and compared GCC-preprocessed headers. Checked the
-  new `tio_en` wording against the driver’s assignment and firmware
-  submission.
-- **Phase 3.** Blamed both headers, examined the originating and related
-  commits, tested ancestry against v4.15, v4.16, and `HEAD`, and
-  searched path-limited file, function, and author histories. Checked
-  maintainer roles against the local `MAINTAINERS`.
-- **Phase 4.** `b4 dig -c`, `-a`, and `-w` failed with archive server
-  errors, including a retry of the basic lookup. Direct web opens also
-  failed. Archive searches and `lei` recovered both submissions and all
-  four replies. I checked recipients, review text, the v2 diff, and the
-  stable-list search results.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection identified the KVM callers, CCP callees, neighboring
-  annotations, and kernel-doc parsing path. Inspected the generated
-  reStructuredText before and after.
-- **Phase 6.** Verified the release from Git and the Makefile, compared
-  both local files with `HEAD` and the candidate parent, ran `git apply
-  --check`, and compared the patched temporary files with the candidate
-  result. Both working headers remained byte-identical to `HEAD`.
-- **Phase 7.** Inspected the latest 20 path-limited CCP commits and the
-  v7.3-to-`HEAD` header history. Two auxiliary Makefile search paths did
-  not exist. The relevant Kbuild rule was located in
-  [scripts/Makefile.build](/home/sasha/linux-
-  cve/scripts/Makefile.build:170).
-- **Phase 8.** Ran kernel-doc on each header with default warnings,
-  `-Werror`, `-Wshort-desc -Werror`, and `-Wall -Werror`. The strict
-  counts of 108 and 21 include repeated diagnostics, representing 57 and
-  13 distinct warning lines respectively. Every tested mode produced
-  zero warnings after application.
-- **Phase 9.** Compared the measured scope and impact against the
-  checked-out stable rules and the requested documentation exception.
-  Full kernel and Sphinx builds were not run. The verdict relies on the
-  targeted checks.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile, `git describe HEAD`, and
+commit object. The scoped `master` search had no match. The
+`origin/master` search found `cf8112f6714e` with the supplied subject,
+body, and trailers. |
+| 2 | Compared the upstream parent and commit, counted the diff, and
+read the entire local function. Confirmed one changed hunk and the order
+of the debug override, count check, and allocation. |
+| 3 | Ran bounded blame, path-limited file and author histories, subject
+searches, commit inspection, and ancestry checks. Distinguished the
+v4.15 HWS limit from the GFX 12.1.0 support present by v7.0. Checked
+maintainer roles against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both retrieved
+messages. Cross-list archive queries recovered the test report and
+review. Direct web and stable-filtered queries had the access failures
+recorded in 4.5. |
+| 5 | Searched callers and read ioctl dispatch, CRIU restore, KFD/MES
+setup, queue-count accounting, queue-ID storage, and SDMA allocation.
+Confirmed both userspace paths and the continuing resource checks. |
+| 6 | Checked local source and related history, dry-ran the patch
+against the index, and applied it in isolation. Built the patched x86-64
+object and verified its `pqm_create_queue` symbol with `nm`. The
+reviewed source file in the original checkout matches HEAD. |
+| 7 | Read the KFD and AMDGPU maintainer entries and the latest 20 path-
+limited KFD commits. |
+| 8 | Compared the author’s topology with the driver’s CP geometry, SDMA
+accounting, and sysfs calculations. Compiled and ran the extracted
+original and patched limit checks. Queue 128 passes the patched check,
+queue 256 hits the new ceiling, and the debug override passes its
+boundary cases. |
+| 9 | Compared the findings with the checked-out stable rules.
+**Unverified:** the host exposes no `/dev/kfd` and its visible GPU has a
+different GFX target, so I could not rerun `KFDQMTest.AllQueues` on GFX
+12.1.0. User prevalence and independent stable-list discussion also
+remain unverified. |
 
 **YES**
 
- include/linux/psp-sev.h      | 86 +++++++++++++++++++++++++-----------
- include/uapi/linux/psp-sev.h | 26 +++++------
- 2 files changed, 73 insertions(+), 39 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/psp-sev.h b/include/linux/psp-sev.h
-index 03a79786df1d7..fab62228f9817 100644
---- a/include/linux/psp-sev.h
-+++ b/include/linux/psp-sev.h
-@@ -49,7 +49,7 @@
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+index e4cc31826b008..2b86d359c4065 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+@@ -341,12 +341,13 @@ int pqm_create_queue(struct process_queue_manager *pqm,
+ 	unsigned int max_queues = 127; /* HWS limit */
  
- #define SEV_FW_BLOB_MAX_SIZE	0x4000	/* 16KB */
+ 	/*
+-	 * On GFX 9.4.3/9.5.0, increase the number of queues that
+-	 * can be created to 255. No HWS limit on GFX 9.4.3/9.5.0.
++	 * On GFX 9.4.3/9.5.0/12.1.0, increase the number of queues that
++	 * can be created to 255. No HWS limit on GFX 9.4.3/9.5.0/12.1.0.
+ 	 */
+ 	if (KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 3) ||
+ 	    KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 4) ||
+-	    KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0))
++	    KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0) ||
++	    KFD_GC_VERSION(dev) == IP_VERSION(12, 1, 0))
+ 		max_queues = 255;
  
--/**
-+/*
-  * SEV platform state
-  */
- enum sev_state {
-@@ -60,7 +60,7 @@ enum sev_state {
- 	SEV_STATE_MAX
- };
- 
--/**
-+/*
-  * SEV platform and guest management commands
-  */
- enum sev_cmd {
-@@ -157,6 +157,7 @@ enum sev_cmd {
-  * struct sev_data_init - INIT command parameters
-  *
-  * @flags: processing flags
-+ * @reserved: reserved
-  * @tmr_address: system physical address used for SEV-ES
-  * @tmr_len: len of tmr_address
-  */
-@@ -174,6 +175,7 @@ struct sev_data_init {
-  * @flags: processing flags
-  * @tmr_address: system physical address used for SEV-ES
-  * @tmr_len: len of tmr_address
-+ * @reserved: reserved
-  * @nv_address: system physical address used for PSP NV storage
-  * @nv_len: len of nv_address
-  */
-@@ -201,12 +203,13 @@ struct sev_data_pek_csr {
- } __packed;
- 
- /**
-- * struct sev_data_cert_import - PEK_CERT_IMPORT command parameters
-+ * struct sev_data_pek_cert_import - PEK_CERT_IMPORT command parameters
-  *
-- * @pek_address: PEK certificate chain
-- * @pek_len: len of PEK certificate
-- * @oca_address: OCA certificate chain
-- * @oca_len: len of OCA certificate
-+ * @pek_cert_address: PEK certificate chain
-+ * @pek_cert_len: len of PEK certificate
-+ * @reserved: reserved
-+ * @oca_cert_address: OCA certificate chain
-+ * @oca_cert_len: len of OCA certificate
-  */
- struct sev_data_pek_cert_import {
- 	u64 pek_cert_address;			/* In */
-@@ -240,8 +243,9 @@ struct sev_data_get_id {
- /**
-  * struct sev_data_pdh_cert_export - PDH_CERT_EXPORT command parameters
-  *
-- * @pdh_address: PDH certificate address
-- * @pdh_len: len of PDH certificate
-+ * @pdh_cert_address: PDH certificate address
-+ * @pdh_cert_len: len of PDH certificate
-+ * @reserved: reserved
-  * @cert_chain_address: PDH certificate chain
-  * @cert_chain_len: len of PDH certificate chain
-  */
-@@ -304,6 +308,7 @@ struct sev_data_guest_status {
-  * @policy: guest launch policy
-  * @dh_cert_address: physical address of DH certificate blob
-  * @dh_cert_len: len of DH certificate blob
-+ * @reserved: reserved
-  * @session_address: physical address of session parameters
-  * @session_len: len of session parameters
-  */
-@@ -321,6 +326,7 @@ struct sev_data_launch_start {
-  * struct sev_data_launch_update_data - LAUNCH_UPDATE_DATA command parameter
-  *
-  * @handle: handle of the VM to update
-+ * @reserved: reserved
-  * @len: len of memory to be encrypted
-  * @address: physical address of memory region to encrypt
-  */
-@@ -335,6 +341,7 @@ struct sev_data_launch_update_data {
-  * struct sev_data_launch_update_vmsa - LAUNCH_UPDATE_VMSA command
-  *
-  * @handle: handle of the VM
-+ * @reserved: reserved
-  * @address: physical address of memory region to encrypt
-  * @len: len of memory region to encrypt
-  */
-@@ -349,6 +356,7 @@ struct sev_data_launch_update_vmsa {
-  * struct sev_data_launch_measure - LAUNCH_MEASURE command parameters
-  *
-  * @handle: handle of the VM to process
-+ * @reserved: reserved
-  * @address: physical address containing the measurement blob
-  * @len: len of measurement blob
-  */
-@@ -363,10 +371,13 @@ struct sev_data_launch_measure {
-  * struct sev_data_launch_secret - LAUNCH_SECRET command parameters
-  *
-  * @handle: handle of the VM to process
-+ * @reserved1: reserved
-  * @hdr_address: physical address containing the packet header
-  * @hdr_len: len of packet header
-+ * @reserved2: reserved
-  * @guest_address: system physical address of guest memory region
-  * @guest_len: len of guest_paddr
-+ * @reserved3: reserved
-  * @trans_address: physical address of transport memory buffer
-  * @trans_len: len of transport memory buffer
-  */
-@@ -399,10 +410,13 @@ struct sev_data_launch_finish {
-  * @policy: policy information for the VM
-  * @pdh_cert_address: physical address containing PDH certificate
-  * @pdh_cert_len: len of PDH certificate
-+ * @reserved1: reserved
-  * @plat_certs_address: physical address containing platform certificate
-  * @plat_certs_len: len of platform certificate
-+ * @reserved2: reserved
-  * @amd_certs_address: physical address containing AMD certificate
-  * @amd_certs_len: len of AMD certificate
-+ * @reserved3: reserved
-  * @session_address: physical address containing Session data
-  * @session_len: len of session data
-  */
-@@ -423,13 +437,16 @@ struct sev_data_send_start {
- } __packed;
- 
- /**
-- * struct sev_data_send_update - SEND_UPDATE_DATA command
-+ * struct sev_data_send_update_data - SEND_UPDATE_DATA command
-  *
-  * @handle: handle of the VM to process
-+ * @reserved1: reserved
-  * @hdr_address: physical address containing packet header
-  * @hdr_len: len of packet header
-+ * @reserved2: reserved
-  * @guest_address: physical address of guest memory region to send
-  * @guest_len: len of guest memory region to send
-+ * @reserved3: reserved
-  * @trans_address: physical address of host memory region
-  * @trans_len: len of host memory region
-  */
-@@ -447,13 +464,15 @@ struct sev_data_send_update_data {
- } __packed;
- 
- /**
-- * struct sev_data_send_update - SEND_UPDATE_VMSA command
-+ * struct sev_data_send_update_vmsa - SEND_UPDATE_VMSA command
-  *
-  * @handle: handle of the VM to process
-  * @hdr_address: physical address containing packet header
-  * @hdr_len: len of packet header
-+ * @reserved2: reserved
-  * @guest_address: physical address of guest memory region to send
-  * @guest_len: len of guest memory region to send
-+ * @reserved3: reserved
-  * @trans_address: physical address of host memory region
-  * @trans_len: len of host memory region
-  */
-@@ -491,8 +510,10 @@ struct sev_data_send_cancel {
-  * struct sev_data_receive_start - RECEIVE_START command parameters
-  *
-  * @handle: handle of the VM to perform receive operation
-+ * @policy: policy information for the VM
-  * @pdh_cert_address: system physical address containing PDH certificate blob
-  * @pdh_cert_len: len of PDH certificate blob
-+ * @reserved1: reserved
-  * @session_address: system physical address containing session blob
-  * @session_len: len of session blob
-  */
-@@ -510,10 +531,13 @@ struct sev_data_receive_start {
-  * struct sev_data_receive_update_data - RECEIVE_UPDATE_DATA command parameters
-  *
-  * @handle: handle of the VM to update
-+ * @reserved1: reserved
-  * @hdr_address: physical address containing packet header blob
-  * @hdr_len: len of packet header
-+ * @reserved2: reserved
-  * @guest_address: system physical address of guest memory region
-  * @guest_len: len of guest memory region
-+ * @reserved3: reserved
-  * @trans_address: system physical address of transport buffer
-  * @trans_len: len of transport buffer
-  */
-@@ -534,10 +558,13 @@ struct sev_data_receive_update_data {
-  * struct sev_data_receive_update_vmsa - RECEIVE_UPDATE_VMSA command parameters
-  *
-  * @handle: handle of the VM to update
-+ * @reserved1: reserved
-  * @hdr_address: physical address containing packet header blob
-  * @hdr_len: len of packet header
-+ * @reserved2: reserved
-  * @guest_address: system physical address of guest memory region
-  * @guest_len: len of guest memory region
-+ * @reserved3: reserved
-  * @trans_address: system physical address of transport buffer
-  * @trans_len: len of transport buffer
-  */
-@@ -567,6 +594,7 @@ struct sev_data_receive_finish {
-  * struct sev_data_dbg - DBG_ENCRYPT/DBG_DECRYPT command parameters
-  *
-  * @handle: handle of the VM to perform debug operation
-+ * @reserved: reserved
-  * @src_addr: source address of data to operate on
-  * @dst_addr: destination address of data to operate on
-  * @len: len of data to operate on
-@@ -583,6 +611,7 @@ struct sev_data_dbg {
-  * struct sev_data_attestation_report - SEV_ATTESTATION_REPORT command parameters
-  *
-  * @handle: handle of the VM
-+ * @reserved: reserved
-  * @mnonce: a random nonce that will be included in the report.
-  * @address: physical address where the report will be copied.
-  * @len: length of the physical buffer.
-@@ -781,9 +810,14 @@ struct sev_data_snp_guest_request {
-  *
-  * @init_rmp: indicate that the RMP should be initialized.
-  * @list_paddr_en: indicate that list_paddr is valid
-+ * @rapl_dis: whether RAPL is disabled
-+ * @ciphertext_hiding_en: whether ciphertext hiding is enabled
-+ * @tio_en: Indicates that SNP_INIT_EX initialized the RMP for SEV-TIO
-  * @rsvd: reserved
-  * @rsvd1: reserved
-  * @list_paddr: system physical address of range list
-+ * @max_snp_asid: When non-zero, enable ciphertext hiding and specify the
-+ *  maximum ASID that can be used for an SEV-SNP guest.
-  * @rsvd2: reserved
-  */
- struct sev_data_snp_init_ex {
-@@ -841,7 +875,7 @@ struct sev_data_snp_shutdown_ex {
- } __packed;
- 
- /**
-- * struct sev_platform_init_args
-+ * struct sev_platform_init_args - parameters for sev_platform_init()
-  *
-  * @error: SEV firmware error code
-  * @probe: True if this is being called as part of CCP module probe, which
-@@ -879,12 +913,12 @@ struct sev_data_snp_feature_info {
- } __packed;
- 
- /**
-- * struct feature_info - FEATURE_INFO structure
-+ * struct snp_feature_info - FEATURE_INFO structure
-  *
-  * @eax: output of SNP_FEATURE_INFO command
-  * @ebx: output of SNP_FEATURE_INFO command
-  * @ecx: output of SNP_FEATURE_INFO command
-- * #edx: output of SNP_FEATURE_INFO command
-+ * @edx: output of SNP_FEATURE_INFO command
-  */
- struct snp_feature_info {
- 	u32 eax;
-@@ -954,7 +988,7 @@ struct sev_data_snp_verify_mitigation_dst {
- } __packed;
- 
- /**
-- * struct sev_snp_tcb_version_genoa_milan
-+ * struct sev_snp_tcb_version_genoa_milan - v1 SVN payload
-  *
-  * @boot_loader: SVN of PSP bootloader
-  * @tee: SVN of PSP operating system
-@@ -971,7 +1005,7 @@ struct sev_snp_tcb_version_genoa_milan {
- };
- 
- /**
-- * struct sev_snp_tcb_version_turin
-+ * struct sev_snp_tcb_version_turin - v2 SVN payload
-  *
-  * @fmc: SVN of FMC firmware
-  * @boot_loader: SVN of PSP bootloader
-@@ -1037,9 +1071,9 @@ int sev_platform_status(struct sev_user_data_status *status, int *error);
-  * behalf of userspace. The caller must pass a valid SEV file descriptor
-  * so that we know that it has access to SEV device.
-  *
-- * @filep - SEV device file pointer
-- * @cmd - command to issue
-- * @data - command buffer
-+ * @filep: SEV device file pointer
-+ * @id: command to issue
-+ * @data: command buffer
-  * @error: SEV command return code
-  *
-  * Returns:
-@@ -1056,8 +1090,8 @@ int sev_issue_cmd_external_user(struct file *filep, unsigned int id,
- /**
-  * sev_guest_deactivate - perform SEV DEACTIVATE command
-  *
-- * @deactivate: sev_data_deactivate structure to be processed
-- * @sev_ret: sev command return code
-+ * @data: sev_data_deactivate structure to be processed
-+ * @error: sev command return code
-  *
-  * Returns:
-  * 0 if the sev successfully processed the command
-@@ -1071,8 +1105,8 @@ int sev_guest_deactivate(struct sev_data_deactivate *data, int *error);
- /**
-  * sev_guest_activate - perform SEV ACTIVATE command
-  *
-- * @activate: sev_data_activate structure to be processed
-- * @sev_ret: sev command return code
-+ * @data: sev_data_activate structure to be processed
-+ * @error: sev command return code
-  *
-  * Returns:
-  * 0 if the sev successfully processed the command
-@@ -1086,7 +1120,7 @@ int sev_guest_activate(struct sev_data_activate *data, int *error);
- /**
-  * sev_guest_df_flush - perform SEV DF_FLUSH command
-  *
-- * @sev_ret: sev command return code
-+ * @error: sev command return code
-  *
-  * Returns:
-  * 0 if the sev successfully processed the command
-@@ -1100,8 +1134,8 @@ int sev_guest_df_flush(int *error);
- /**
-  * sev_guest_decommission - perform SEV DECOMMISSION command
-  *
-- * @decommission: sev_data_decommission structure to be processed
-- * @sev_ret: sev command return code
-+ * @data: sev_data_decommission structure to be processed
-+ * @error: sev command return code
-  *
-  * Returns:
-  * 0 if the sev successfully processed the command
-diff --git a/include/uapi/linux/psp-sev.h b/include/uapi/linux/psp-sev.h
-index 52dae70b058b6..536626abe6db1 100644
---- a/include/uapi/linux/psp-sev.h
-+++ b/include/uapi/linux/psp-sev.h
-@@ -15,7 +15,7 @@
- 
- #include <linux/types.h>
- 
--/**
-+/*
-  * SEV platform commands
-  */
- enum {
-@@ -36,7 +36,7 @@ enum {
- 	SEV_MAX,
- };
- 
--/**
-+/*
-  * SEV Firmware status code
-  */
- typedef enum {
-@@ -109,8 +109,8 @@ typedef enum {
- /**
-  * struct sev_user_data_status - PLATFORM_STATUS command parameters
-  *
-- * @major: major API version
-- * @minor: minor API version
-+ * @api_major: major API version
-+ * @api_minor: minor API version
-  * @state: platform state
-  * @flags: platform config flags
-  * @build: firmware build id for API version
-@@ -139,12 +139,12 @@ struct sev_user_data_pek_csr {
- } __packed;
- 
- /**
-- * struct sev_user_data_cert_import - PEK_CERT_IMPORT command parameters
-+ * struct sev_user_data_pek_cert_import - PEK_CERT_IMPORT command parameters
-  *
-- * @pek_address: PEK certificate chain
-- * @pek_len: length of PEK certificate
-- * @oca_address: OCA certificate chain
-- * @oca_len: length of OCA certificate
-+ * @pek_cert_address: PEK certificate chain
-+ * @pek_cert_len: length of PEK certificate
-+ * @oca_cert_address: OCA certificate chain
-+ * @oca_cert_len: length of OCA certificate
-  */
- struct sev_user_data_pek_cert_import {
- 	__u64 pek_cert_address;			/* In */
-@@ -156,8 +156,8 @@ struct sev_user_data_pek_cert_import {
- /**
-  * struct sev_user_data_pdh_cert_export - PDH_CERT_EXPORT command parameters
-  *
-- * @pdh_address: PDH certificate address
-- * @pdh_len: length of PDH certificate
-+ * @pdh_cert_address: PDH certificate address
-+ * @pdh_cert_len: length of PDH certificate
-  * @cert_chain_address: PDH certificate chain
-  * @cert_chain_len: length of PDH certificate chain
-  */
-@@ -248,7 +248,7 @@ struct sev_user_data_snp_config {
- } __packed;
- 
- /**
-- * struct sev_data_snp_vlek_load - SNP_VLEK_LOAD structure
-+ * struct sev_user_data_snp_vlek_load - SNP_VLEK_LOAD structure
-  *
-  * @len: length of the command buffer read by the PSP
-  * @vlek_wrapped_version: version of wrapped VLEK hashstick (Must be 0h)
-@@ -264,7 +264,7 @@ struct sev_user_data_snp_vlek_load {
- } __packed;
- 
- /**
-- * struct sev_user_data_snp_vlek_wrapped_vlek_hashstick - Wrapped VLEK data
-+ * struct sev_user_data_snp_wrapped_vlek_hashstick - Wrapped VLEK data
-  *
-  * @data: Opaque data provided by AMD KDS (as described in SEV-SNP Firmware ABI
-  *        1.54, SNP_VLEK_LOAD)
+ 	q = NULL;
 -- 
 2.53.0
 
