@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874590;
-	b=QSOeHNC2KUtWMDzIun6DOUfYG27bsEWzAdaLwWtv6We+NX2lFrAAX8wTXyNxfDADsWGH
-	 O0oCbkVjrXJetH0ymJpkiAKeTMkFIIGxBifW7UTexpnFG7VdSI/wO/eI/gq95M0ZzmWVM
-	 iURtPGu5zd6YFx2lriEF5kl7hoSCf0iKQacKGYVs377mr+b/g36GBnwPbVg0UmIsON7kf
-	 BN4m8AtSwGVbeZ5zmEH//uE32thgmKSX1a2DJ9GhLCM5/GoRFXKCU2s3eT8z01c95Zshz
-	 sT2eu/ZiWSvB5VUj0NlAWEY5Q8osSVacgGE+kzEmucGEVjuRhhi6+H1PwQHtiEMCbiw==
+	t=1797874592;
+	b=tYEksW3mlqtmsu+2vbxr1kr+Bv/qiJL5Ygf91sezy7bIp4YLEe7K2p2eb+tJhb0S806t
+	 LXvLcAWe+FXV32wkEfyNz2wUigwCKJA+vnR3MwWljAEMXYADQDlrucCBbVC67VnL4duZB
+	 STr5mu+N9AhsvZ+O+NA+CAsl3Tz2sLfCMBKlarpuDxsUodu6K4jFH5+nHaBuvwidwXsC0
+	 RLTSEN3G2bQrxxIW+t63VOYGZJLVCz3Vve392iRnFafMkBY7QKf23CkH8x9kzt6w4cAGK
+	 XX0tvUbLRypKF6KWq1mnfHDgfiTPeYmi3OLOT5Winz4OgRUeL9qYiUuHvyCU9Kn4utw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874592;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=VwlVTmQDbNL/KGs0ek7CmpTztxoL2Be2Jh8q1Z7zYTw=;
-	b=c7U/wGjdBh4lodhZGTdKJnC8IgWDmjbfP/j8rub0gSI1JYzs1nT/5MTaBSeh0eJs/l7A
-	 2GhGGZPl4r3olpF712zNBI+agwsrCwdVcRG96ezmm+S+Jhhzu2kcJ66CJR/jRjy2AZ/KE
-	 n+5K30iwz+LgQPGVo1mQ7fOUE9ZJ2Z9rFB/ZiWNz+ug5kdAlRf+3x1v6qXa0JhOqfOoQf
-	 Jc8ODTgfWZjd/btNTTKyIZarK/AVax5Q5kUn/hauqbvHKHNSjeHjsolVZo0NPifhUtlUN
-	 h/KBM/NIdXW3whTl8VZgC5zlJA4joHqXiruI278fjaf6n5/89TYYu9dXGxfuXVMQ/Xw==
+	bh=V1/IlntviSGV7e439N8lnyU2EKbraWn8LAGV+Ab/kcA=;
+	b=L7BieDrtcdKqyYQ0qg677V4wfNccJp2AZu2wTrpd0MMqtIHnfRWFbVZPF/+DAl0sJ//P
+	 /pSXNNGw1cMrYBRty4dFWyY/KQxTDpxEKKzQpA4GZ+K2RZW2zIQ9dc7RMTq21Z0PbkzGT
+	 v15CnFKRLQmH9DuKrV9Y22lLyNKJJqQxbbitNF6GGJdcpYNlP1mNRXFTjyJTc+BmIIym3
+	 Qc4z6URFWjYYaDRgZrHkk+WScL3m+mUM5xVnQaj2kRNIq5lfHshFtmcjCNqChTr//YVtn
+	 umGk+mhkbkkjTRrjn52zEcWT9c0RElgo3rlieNwEB/JxpoVQ0yZJxVoSOpY59Jo5enw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoKyhOnJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSQpFlWZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E434612EB3A;
-	Mon, 21 Dec 2026 17:36:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C1B608061F;
+	Mon, 21 Dec 2026 17:36:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoKyhOnJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35AD51F000DB;
-	Mon, 21 Dec 2026 17:36:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSQpFlWZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2673A1F000D9;
+	Mon, 21 Dec 2026 17:36:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874590;
-	bh=VwlVTmQDbNL/KGs0ek7CmpTztxoL2Be2Jh8q1Z7zYTw=;
+	s=k20260515; t=1797874592;
+	bh=V1/IlntviSGV7e439N8lnyU2EKbraWn8LAGV+Ab/kcA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RoKyhOnJairaoVAMT8d1fTP2aNozut4wdiJOs5EA90FzRbelv6o6jxWIo17MyqNX9
-	 GOuV6w5/SelXMpnrTfoR/OjuAvP4OGxs2wmX7OlXpSDOzFyKtszyhd3v9KFBxT6oEf
-	 4ewl3QUtm7YGG9YejPhM2hHBoKfJvI29OqgNJ3HX53yCnNc2IORGJsHEB1YuHV1JXp
-	 aZZpN/DO+fNC/6Dq9McX7Xa+OoRIVX8xogY/SwwoDY1EMWkk52PCHwr7PkQxt4KrDj
-	 egwpPrVCvB1kHjPyqMz3xP/o1MgVAN1GkHM5aHruU40SuObqXVsPmOsFZgiWbg1cBM
-	 IP4oQerpJYQ3A==
+	b=nSQpFlWZrTFwv+s7ezfX7zRrf1COLHHlQTPify13rf7REeKgL68YVJwhTFRn/ejPg
+	 Z8wDwydIjlUu/ztxcNj/5Q1JV6byu9PYpHxcWyd8oMJLWaHV/Y0LteG3webeoDfb4I
+	 G0K8GJXQyFoSyyKlwdt8Uom70Jna0aknTbOH2ZNAqVg+cR2e/BDVKh2Wh5DvXby6++
+	 mlEbmeItjR2u2UjFN1VSnq0wXz6vxvpC4tDytS3ywYVw0Qg6BTp5vuE+584VXnFSI0
+	 duPAoR3/5/V5yvpsZ4FXTFmchH5XETNrozcfZHCFusVAiPEFToaKAUueRrGe87tC6N
+	 wS+eOFTqPKedw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Mani Tofigh <mt4022@columbia.edu>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sfrench@samba.org,
-	linux-cifs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ksmbd: correct POSIX file metadata in responses
-Date: Mon, 21 Dec 2026 12:01:07 -0500
-Message-ID: <20261221171316.1184659-752-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] sched/wait: add WQ_FLAG_POLL_EXCLUSIVE for user space waiters
+Date: Mon, 21 Dec 2026 12:01:08 -0500
+Message-ID: <20261221171316.1184659-753-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,347 +74,371 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Namjae Jeon <linkinjeon@kernel.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit f44f9f5e9e5a6536f63a6d19e92ffb8030c37930 ]
+[ Upstream commit 0694c8f58a541d56e3c71a9cacd24155f9463702 ]
 
-POSIX responses omit special permission bits, and the create response
-reports a file identifier as its reparse tag without encoding the file
-type. Directory and file queries also report rdev as the filesystem
-device identifier.
+An exclusive waiter whose wake function returns a positive return value
+to indicate that it has successfully been woken up stops the wakeup
+walk, on the understanding that it will handle the event.
 
-Report the POSIX mode and file type in create responses, include
-special permission bits in all three response paths, and use the
-special-file reparse tag consistently. Set the corresponding DOS
-attribute in directory and file queries, report the filesystem device
-identifier and initialize reserved fields.
+However, user space consumers - like eventpoll or io_uring - want to be
+woken up, and want to avoid the thundering herd issue.  So they used an
+exclusive wait - but without any actual guarantee that they will then
+meaningfully handle the event.
 
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+So the wakeup could be lost, and real waiters would be left pending.
+
+Add a separate flag for these kind of "exclusive poll" cases, which is
+effectively what these user space waiters are.  Only the first such
+entry that accepts a wakeup is woken, as now, but they don't count
+against nr_exclusive and it doesn't stop the walk.
+
+Wake-all (nr_exclusive == 0, including POLLFREE) still calls every entry.
+
+Reported-by: Mani Tofigh <mt4022@columbia.edu>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ksmbd: correct POSIX file metadata in responses (upstream
-f44f9f5e9e5a6), checked against v7.3.6
+This commit belongs in the 7.3.6 tree. It is the wakeup-walk half of a
+real lost-wakeup hang: an `EPOLLEXCLUSIVE` watcher consumes the only
+exclusive slot and leaves a later `eventfd`/`timerfd` reader asleep
+while the file is readable.
 
-**Recommendation: backport (YES).** The fix is small, applies cleanly to
-this tree, and corrects wrong file metadata that ksmbd has sent to
-POSIX-extension clients for years. The bug is not a crash or security
-issue, and only clients that opt into POSIX extensions see it.
+The checkout is Linux 7.3.6 (`Makefile` `VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`; `git describe` is `v7.3.6-9106-gd1461b6bd0c5b`). Upstream
+`0694c8f58a541d` is not an ancestor of `v7.3.6`. The same bug is in this
+tree.
 
-## What the bug is
-When a client uses the SMB3.1.1 POSIX extensions, ksmbd describes each
-file to it in three places: the POSIX create-context response, POSIX
-directory listings, and POSIX file queries. In this tree all three are
-wrong:
+## Phase 1: Commit message forensics
 
-- **Special permission bits are dropped.** The mode is masked with
-  `0777`, so setuid, setgid and sticky are never sent:
-  - `fs/smb/server/oplock.c:2398`
-  - `fs/smb/server/smb2pdu.c` (readdir path, ~line 6029)
-  - `fs/smb/server/smb2pdu.c:7488`
-- **The reparse tag in the create response is a file handle number.**
-  `oplock.c:2397` writes `fp->volatile_id` into `reparse_tag`, and the
-  mode in that response carries no file type.
-- **DeviceId carries the wrong value.** Directory and file queries send
-  `rdev` where the server's filesystem device id belongs.
-- **Directory listings leave ReparseTag and the reparse-point attribute
-  unset** for symlinks, device nodes, FIFOs and sockets.
+**Step 1.1.** Record: [sched/wait] [add] a `WQ_FLAG_POLL_EXCLUSIVE`
+class so userspace poll waiters can be wake-one without consuming a real
+exclusive wakeup.
 
-The Linux SMB client decodes all twelve permission bits, including
-setuid/setgid/sticky (`wire_perms_to_posix()` in
-`fs/smb/client/inode.c`). So on a ksmbd share mounted with `-o posix`,
-users see:
-- `stat` and `ls -l` without setuid, setgid or sticky;
-- setuid programs that don't run setuid;
-- `cp -a`, `rsync -a` and `tar` copies from the share that silently lose
-  those bits.
+**Step 1.2.** Record: Reported-by: Mani Tofigh. Reviewed-by: Oleg
+Nesterov. Cc: Jens Axboe, Ingo Molnar, Peter Zijlstra, Juri Lelli,
+Vincent Guittot. Signed-off-by: Linus Torvalds. No `Fixes:` tag. The
+submission (not the committed text) is `[PATCH 2/7]` and was sent to
+`stable@vger.kernel.org`.
 
-The garbage reparse tag affects only clients that read the create
-context. The Linux client just logs it.
+**Step 1.3.** Record: An exclusive waiter that returns `>0` stops the
+walk, on the promise that it handles the event. `EPOLLEXCLUSIVE` and
+io_uring poll make that promise and then do not consume the event, so
+the wakeup is dropped and real waiters stay pending. Wake-all
+(`nr_exclusive == 0`, including `POLLFREE`) must still call every entry.
+Symptom: tasks left asleep with the event still pending.
 
-## Phase 1: commit message
-- **1.1** Subsystem `ksmbd` (fs/smb/server). Verb "correct": a protocol-
-  correctness fix to reported metadata.
-- **1.2** Tags: only `Signed-off-by: Namjae Jeon`, the ksmbd maintainer.
-  No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc:
-  stable.
-- **1.3** The body lists four defects: missing special bits, file id
-  used as reparse tag, no file type in the create mode, rdev reported as
-  device id. No crash or user report is described.
-- **1.4** This is an explicit bug fix, not a disguised one.
+**Step 1.4.** Record: This is a bug fix, not a disguised cleanup. The
+new flag is the mechanism that stops poll waiters from ending the walk.
 
-## Phase 2: the diff
-- **2.1** 3 files, +37/−7:
-  - `oplock.c`, `create_posix_rsp_buf()`: +21/−2
-  - `smb2pdu.c`, `smb2_populate_readdir_entry()` POSIX case,
-    `find_file_posix_info()`, and `smb2_get_reparse_tag_special_file()`
-    (static → global)
-  - `smb2pdu.h`: one prototype added
-- **2.2** Per hunk:
-  - **create context:** reparse tag goes from volatile_id to the real
-    tag for the file type; mode goes from `&0777` to `&07777` plus file-
-    type bits, using the same switch the other two paths already have.
-  - **readdir:** `Zero=0`; DeviceId from rdev to dev; ReparseTag set;
-    mode includes `07777`; the reparse-point attribute is set when there
-    is a tag.
-  - **file query:** mode includes `07777`; DeviceId from rdev to dev;
-    `Zero=0`; ReparseTag set, with the reparse-point attribute when
-    there is a tag.
-- **2.3** Category: logic/correctness bug in wire-format field values.
-- **2.4** Each change can be checked by reading it. It reuses existing
-  helpers and the existing file-type encoding. It adds no locking,
-  allocation or error paths. Risk is small but real: on-the-wire values
-  change, and the Linux client now gets the reparse-point attribute in
-  POSIX readdir entries for special files. I traced that path in
-  `cifs_prime_dcache()` / `reparse_inode_match()`: at worst it causes an
-  extra revalidation, not wrong data.
+## Phase 2: Diff analysis
 
-## Phase 3: history
-- **3.1** `git blame` in this tree:
-  - reparse tag = volatile_id: `e2f34481b24db2`, the original 2021 cifsd
-    import
-  - create-response `&0777`: `f6c2b201da7588` (2022)
-  - `find_file_posix_info` `&0777` and `rdev`: `5614c8c487f6af` (2024)
+**Step 2.1.** Record: `include/linux/wait.h` (+1), `kernel/sched/wait.c`
+(+13/−1). Functions: flag definition and `__wake_up_common()`. Single-
+file-pair surgical change.
 
-  All of this code is in v7.3.6.
-- **3.2** No Fixes: tag to follow.
-- **3.3** The commit is patch 18 of a 22-patch series ("validate POSIX
-  negotiate contexts", "use requested mode in POSIX creates", "support
-  SMB2 quota query…", and others). None of the other POSIX patches from
-  the series that I checked by subject is in v7.3.6. The patch does not
-  depend on them: it applies alone.
-- **3.4** The author is the ksmbd maintainer.
-- **3.5** It needs nothing beyond what is in the tree. `POSIX_TYPE_*`,
-  `POSIX_FILETYPE_SHIFT` (`smb2pdu.h:457/464`) and
-  `FILE_ATTRIBUTE_REPARSE_POINT_LE` already exist here.
+**Step 2.2.** Record:
+- New flag `WQ_FLAG_POLL_EXCLUSIVE` (`0x20`).
+- Before calling a waiter, skip further `WQ_FLAG_POLL_EXCLUSIVE` entries
+  after one has already accepted a non-wake-all wakeup.
+- A positive return from a poll-exclusive waiter sets `poll_woken` only
+  when `nr_exclusive > 0`. It does not decrement `nr_exclusive` and does
+  not `break`.
+- A positive return from a normal exclusive waiter still decrements
+  `nr_exclusive` and stops at zero.
+- `ret < 0` still breaks. `ret == 0` still continues. Wake-all never
+  sets `poll_woken`.
 
-## Phase 4: mailing list
-- **4.1** `b4 dig` failed ("Server returned an error"). `lei` found the
-  submission: `[PATCH 18/22] ksmbd: correct POSIX file metadata in
-  responses`, posted 2026-10-17 to linux-cifs, Message-Id
-  `<20261017010344.11478-18-linkinjeon@kernel.org>`. There was only one
-  revision.
-- **4.2** Cc included Sergey Senozhatsky, Tom Talpey and others.
-- **4.3** There is no bug report.
-- **4.4** The thread has 22 messages, exactly the patches. No review
-  replies, no NAKs, no stable nomination.
-- **4.5** I couldn't search the stable list: the query timed out
-  (UNVERIFIED).
+**Step 2.3.** Record: Logic/correctness fix in the core wakeup walk.
+Lost wakeups happen because a poll waiter is queued `WQ_FLAG_EXCLUSIVE`
+and its callback returns 1. The new flag keeps “wake only one poller”
+without treating that poller as the consumer of the event.
 
-## Phase 5: code impact
-- **5.1** Functions touched: `create_posix_rsp_buf()`,
-  `smb2_populate_readdir_entry()` (POSIX case),
-  `find_file_posix_info()`, `smb2_get_reparse_tag_special_file()`.
-- **5.2 / 5.4** The paths are SMB2 CREATE with a POSIX context,
-  QUERY_DIRECTORY with POSIX info, and QUERY_INFO for POSIX file info.
-  All are reachable by any authenticated client that negotiates POSIX
-  extensions. ksmbd accepts POSIX extensions whenever the client asks
-  (`smb2pdu.c:1931`). The Linux client asks only with `-o posix`/`unix`;
-  `linux_ext` defaults to 0.
-- **5.3** Linux client side:
-  - readdir and query-info decode the full mode;
-  - `cifs_posix_to_fattr()` reads ReparseTag only when the reparse-point
-    attribute is set;
-  - DeviceId is ignored ("overridden on network mount");
-  - the create-context mode and reparse tag are only logged.
-- **5.5** The other two paths already encoded the file type; this brings
-  the create response in line.
+**Step 2.4.** Record: The change is obviously equivalent for every
+waiter that does not set the new bit. `0x20` is free in 7.3.6. Oleg’s
+`wake_up_all()` objection was withdrawn; `nr_exclusive` is a signed
+`int`, and `0` (then negative) already means wake-all. Regression risk
+for current callers is low. The user-visible effect starts only when
+epoll or io_uring sets the flag.
 
-## Phase 6: this tree (v7.3.6)
-- **6.1** All the buggy code is present.
-- **6.2** `git format-patch -1 f44f9f5e9e5a6 | git apply --check`
-  passes: every hunk applies, only with line offsets.
-- **6.3** No related fix is already here. Mainline has no follow-up
-  carrying `Fixes: f44f9f5e9e5a` up to v7.4-rc5.
+## Phase 3: Git history
 
-## Phase 7: subsystem
-- **7.1** ksmbd, the in-kernel SMB server. Importance: IMPORTANT, but
-  this path matters only to POSIX-extension users.
-- **7.2** Very active subsystem; ksmbd fixes routinely go to stable.
+**Step 3.1.** Record: `EPOLLEXCLUSIVE` has queued with
+`add_wait_queue_exclusive()` since `df0108c5da561` (2016-01-20), which
+is an ancestor of `v7.3.6`. In 7.3.6, `fs/eventpoll.c` still does that.
+`eventfd_read()` / `timerfd` sleep through
+`wait_event_interruptible_locked_irq()` → `do_wait_intr_irq()`, which
+queues at the tail with `__add_wait_queue_entry_tail()` and does not set
+`WQ_FLAG_EXCLUSIVE`. `eventfd_write()` wakes with
+`wake_up_locked_poll()` → `__wake_up_locked_key(..., nr_exclusive=1)`.
 
-## Phase 8: impact and risk
-- **8.1** Affected: ksmbd servers with clients that use SMB3.1.1 POSIX
-  extensions, which is the main Linux-to-Linux sharing setup.
-- **8.2** Triggers on every stat or listing of a file with
-  setuid/setgid/sticky, and on every special file. It is deterministic,
-  not a race.
-- **8.3** Failure mode: wrong POSIX metadata. Special bits are invisible
-  and lost by copy tools, and setuid doesn't take effect on exec.
-  Severity MEDIUM: no crash, no corruption of on-disk data.
-- **8.4** Benefit: medium. Risk: low; 37 lines that set values only.
+**Step 3.2.** Record: No `Fixes:` tag. The behavior is the original
+exclusive-poll contract, not a recent regression.
 
-## Phase 9: decision
-- **9.1** For: a long-standing, reproducible-by-reading metadata bug;
-  small; written by the maintainer; applies cleanly; no follow-up fixes.
-  Against: no crash or security impact; POSIX extensions are opt-in;
-  part of a large series with no review replies and no stable tag.
-- **9.2** Stable rules:
-  1. Obviously correct: PASS. It is in mainline since v7.4-rc1; I didn't
-     build it here.
-  2. Real bug: PASS, verified against the client decoder.
-  3. Important: PASS, borderline. It is metadata fidelity, not a crash.
-  4. Small: PASS, +37/−7.
-  5. No new features: PASS. Exporting the helper is internal only.
-  6. Applies: PASS.
-- **9.3** It doesn't fall into an automatic exception category.
-- **9.4** It meets the stable rules, and I don't see a net-negative way
-  it could regress users. I'd take it.
+**Step 3.3.** Record: On the lore series this is patch 2/7. Patch 1
+(sctp) is a separate bug. Patches 3 and 4 switch epoll and io_uring onto
+the new flag. Patches 5–7 reorder the queue and delete helpers; they are
+not required for this walk change. Upstream bookmark cleanup
+`964d54793da7` (2026-11-26) is not in `v7.3.6` and is not a functional
+dependency: the 7.3.6 loop is the leftover bookmark iteration, and this
+diff still applies onto it.
 
-## Verification
-- [Phase 1] Read the full commit (`git show f44f9f5e9e5a6`). Only an
-  Author SoB; no other tags.
-- [Phase 2] Read the local `create_posix_rsp_buf()`
-  (`oplock.c:2360-2410`), the readdir POSIX case and
-  `find_file_posix_info()` (`smb2pdu.c:7446-7524`). Confirmed `&0777`,
-  `volatile_id` and `rdev` are all present.
-- [Phase 2] Response buffers are allocated zeroed (`ksmbd_work.c:210`,
-  `smb2pdu.c:1012`). So the unset `Zero`/`ReparseTag` fields were not a
-  kernel memory leak; initializing them is defensive.
-- [Phase 3] `git blame`: `e2f34481b24db2` (2021), `f6c2b201da7588`
-  (2022), `5614c8c487f6af` (2024).
-- [Phase 3] The commit first appears in v7.4-rc1. Five of its POSIX
-  series siblings, checked by subject, are not in v7.3.6.
-- [Phase 3] No mainline commit carries `Fixes: f44f9f5e9e5a` up to
-  origin/master (v7.4-rc5).
-- [Phase 4] `b4 dig -c`: lore server error, no match. `lei` found the
-  22-patch series; it has no replies.
-- [Phase 5] Linux client: `wire_perms_to_posix()` decodes
-  `POSIX_STICKY`, `SET_GID` and `SET_UID`. `cifs_posix_to_fattr()` reads
-  ReparseTag only with the reparse-point attribute set.
-  `smb311_posix_info_to_fattr()` ignores DeviceId. `parse_posix_ctxt()`
-  only logs `reparse_tag` and `mode`.
-- [Phase 5] ksmbd sets `posix_ext_supported` whenever the client sends
-  the POSIX negotiate context. The Linux client's `linux_ext` is set
-  only by the posix/unix mount options.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check`: all hunks
-  apply.
-- UNVERIFIED: stable-list discussion (lei query timed out).
-- UNVERIFIED: how non-Linux POSIX clients (such as Samba's client
-  library) handle the old garbage create-context reparse tag.
-- UNVERIFIED: I didn't compile it in this tree.
+**Step 3.4.** Record: Author is Linus. Reviewer is Oleg Nesterov, the
+wait-queue maintainer. Related commits in the same series, authored the
+same minute.
+
+**Step 3.5.** Record: No missing prerequisite in 7.3.6. Applies
+standalone. It does not fix the hang until a caller sets the flag. In
+this tree the epoll caller is the separate commit `4de5e46088993`; the
+io_uring caller is not in this branch. `git log v7.3.6..HEAD -S
+WQ_FLAG_POLL_EXCLUSIVE` shows only those two commits.
+
+## Phase 4: Mailing list
+
+**Step 4.1.** Record: https://patch.msgid.link/CAHk-
+=wjbK0xyhwvWP1uNiYR6i-X9MpCn8bnm_akxq0MsrYOL+w@mail.gmail.com — `[PATCH
+2/7]`. Mani’s report, which Linus answered by writing this series: a
+task blocked in `read()` on an eventfd or timerfd can sleep forever
+while the file is readable if an `epoll(EPOLLEXCLUSIVE)` watcher was
+added first. Linus ran the series on his own kernel. Oleg first thought
+`poll_woken = nr_exclusive > 0` broke `wake_up_all()`, then retracted
+that and gave `Reviewed-by:`. No NAK on the landed logic.
+
+**Step 4.2.** Record: To Oleg Nesterov. Cc: the reporter, Jens Axboe,
+Peter Zijlstra, Ingo Molnar, Christian Brauner, linux-fsdevel, linux-
+kernel, and `stable@vger.kernel.org`.
+
+**Step 4.3.** Record: One reporter, with a concrete hang
+(eventfd/timerfd readable, reader never woken). Linus treated epoll and
+io_uring as the same bug and said he would rather backport this series
+than add more wait-queue ordering complexity.
+
+**Step 4.4.** Record: 2/7 is the mechanism. 3/7 and 4/7 are the call
+sites. 5/7–7/7 are queue-order cleanups and are not needed for this
+patch to be correct. The committed diff matches the reviewed patch.
+
+**Step 4.5.** Record: The patch was mailed to `stable@vger.kernel.org`.
+No later objection on that list in the saved thread.
+
+## Phase 5: Code paths
+
+**Step 5.1.** Record: `__wake_up_common()`.
+
+**Step 5.2.** Record: Callers in this tree are `__wake_up_common_lock()`
+(normal `__wake_up`), `__wake_up_locked()`, `__wake_up_locked_key()`
+(`nr_exclusive=1`, used by `wake_up_locked_poll()`), and
+`__wake_up_locked_sync_key()` (`nr_exclusive=1`). That is every wait-
+queue wakeup. The new branch runs only for the new flag.
+
+**Step 5.3.** Record: The loop calls each entry’s `func` and, for
+ordinary exclusive waiters, stops after `nr_exclusive` successes.
+`__wake_up_pollfree()` passes `nr_exclusive=0`, so `POLLFREE` still
+invokes every entry.
+
+**Step 5.4.** Record: Reachable from unprivileged `read`/`write` on
+eventfd and timerfd, and from `epoll_wait` on any file those wait on.
+Not a theoretical path.
+
+**Step 5.5.** Record: `io_uring/poll.c` still uses
+`add_wait_queue_exclusive()` when `EPOLLEXCLUSIVE` is set, and
+`io_poll_wake()` returns 1. Same class of bug; the io_uring conversion
+is a different commit and is not in this branch.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: The buggy code is in `v7.3.6`.
+`ep_ptable_queue_proc()` uses `add_wait_queue_exclusive()` for
+`EPOLLEXCLUSIVE`. `ep_poll_callback()` returns 1 for a matched exclusive
+event. `do_wait_intr_irq()` queues the eventfd/timerfd reader at the
+tail. `WQ_FLAG_POLL_EXCLUSIVE` does not exist in `v7.3.6`. The bug dates
+from 2016 and is still present here.
+
+**Step 6.2.** Record: Clean apply. `git apply --check` of
+`367ca6b6606c5` onto the `v7.3.6` copies of `include/linux/wait.h` and
+`kernel/sched/wait.c` succeeded. The bookmark-style
+`list_for_each_entry_safe_from()` loop stays, and the new tests sit
+inside it. No bookmarks are inserted anymore; the leftover walk is just
+iteration.
+
+**Step 6.3.** Record: No earlier fix for this lost wakeup in `v7.3.6`.
+The epoll switch is a later candidate, not something already in the
+release.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `kernel/sched/wait.c` is core wait-queue code.
+Criticality: CORE. The hang shows up through eventfd, timerfd, epoll,
+and pipes/sockets that share a wait queue with an exclusive poller.
+
+**Step 7.2.** Record: Mature code. The exclusive-poll contract has been
+stable since 2016; recent commits on this branch are unrelated cleanups
+(bookmark leftover, `WF_SYNC` comments, hrtimer accessor).
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Anyone who combines `EPOLLEXCLUSIVE` with a
+blocking reader on the same wait queue. eventfd and timerfd are the
+reported cases. Common in networked servers. Not universal, but not an
+obscure driver.
+
+**Step 8.2.** Record: Trigger is deterministic ordering, not a rare
+race: exclusive poller queued ahead of the reader, then a wake-one
+(`nr_exclusive=1`). An unprivileged process can do it with eventfd and
+epoll.
+
+**Step 8.3.** Record: The reader sleeps forever while the counter or
+ticks are already non-zero. Failure mode: hung task / lost wakeup.
+Severity: HIGH.
+
+**Step 8.4.** Record: Benefit is high once epoll (and io_uring) use the
+flag: the reader is woken and only one poller is. Risk of this commit
+alone is very low: about 14 lines, no behavior change until the flag is
+set, and existing exclusive/`ret < 0` behavior is preserved. It is the
+piece those call-site fixes need.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: user-reported permanent sleep; mechanism checked in
+7.3.6 eventfd, timerfd, epoll, and `__wake_up_common`; small and
+reviewed by Oleg; Linus asked for stable; applies cleanly; `POLLFREE`
+stays wake-all; bit `0x20` is free. Against: by itself it does not wake
+anyone, because nothing in 7.3.6 sets the flag yet; the epoll and
+io_uring switches are separate commits, and the io_uring one is not on
+this branch; it was sent as 2/7 next to queue-order cleanups that should
+not be pulled in with it. Unresolved: none that change the verdict.
+Whether the io_uring patch is also selected is a separate decision.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Oleg reviewed the final logic;
+   Linus ran the series; the non-flag path matches the old walk.
+2. Fixes a real bug that affects users? PASS. It is the fix for the
+   reported hang. The call sites are separate commits and cannot work
+   without this flag.
+3. Important issue? PASS. Hung reader with the event already pending.
+   HIGH.
+4. Small and contained? PASS. Two files, +14/−1.
+5. No new features or APIs? PASS. Internal wait-queue flag, not a
+   userspace API.
+6. Can apply to this tree? PASS. Applied cleanly onto the `v7.3.6`
+   files.
+
+**Step 9.3.** Record: Not a device-id, quirk, devicetree, build, or
+documentation exception. It qualifies as a normal bugfix.
+
+**Step 9.4.** Backport it. The 7.3.6 wait queue still lets an
+`EPOLLEXCLUSIVE` entry return 1 and stop a wake-one walk, so an eventfd
+or timerfd reader queued behind it never runs. This patch teaches
+`__wake_up_common()` to wake only one such poller and keep walking. It
+is safe before the epoll and io_uring patches set the flag, and those
+patches are wrong without it. The later “always queue at the tail”
+cleanups are not required.
+
+Verification:
+- [Phase 1] Commit `367ca6b6606c5` / upstream `0694c8f58a541d`; tags
+  match the message above; submission subject is `[PATCH 2/7]` and the
+  mbox `Cc:` includes `stable@vger.kernel.org`.
+- [Phase 2] Diff is +1 flag in `include/linux/wait.h` and the
+  `poll_woken` walk in `__wake_up_common()`. `v7.3.6` flags stop at
+  `WQ_FLAG_PRIORITY 0x10`.
+- [Phase 3] `git merge-base --is-ancestor df0108c5da561 v7.3.6`
+  succeeded. `964d54793da7` (bookmark cleanup) is not an ancestor.
+  `v7.3.6` `ep_ptable_queue_proc()` calls `add_wait_queue_exclusive()`.
+- [Phase 3] `eventfd_read()` and `timerfd` use
+  `wait_event_interruptible_locked_irq()`; `do_wait_intr_irq()` uses
+  `__add_wait_queue_entry_tail()`. `eventfd_write()` uses
+  `wake_up_locked_poll()` → `__wake_up_locked_key()` with
+  `nr_exclusive=1`.
+- [Phase 4] `b4 dig -c 0694c8f58a541d56e3c71a9cacd24155f9463702` found
+  the thread; Oleg’s `wake_up_all` concern and later `Reviewed-by:` are
+  in `/tmp/poll-excl.mbox`. Linus quoted the eventfd/timerfd hang.
+- [Phase 5] `__wake_up_common()` callers are the four sites in
+  `kernel/sched/wait.c`. `__wake_up_pollfree()` passes `nr_exclusive=0`
+  in `v7.3.6` and in the current file. `io_uring/poll.c` still calls
+  `add_wait_queue_exclusive()` and `io_poll_wake()` returns 1.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  Upstream and the local commit are not ancestors of `v7.3.6`. `git
+  apply --check` of this commit onto the `v7.3.6` wait files succeeded;
+  the resulting loop keeps `list_for_each_entry_safe_from()` and adds
+  `poll_woken`.
+- [Phase 6] `git log v7.3.6..HEAD -S WQ_FLAG_POLL_EXCLUSIVE` lists only
+  this commit and `4de5e46088993` (eventpoll).
+- [Phase 8] Failure mode verified from the 7.3.6 queue order and wake-
+  one path: exclusive poller first, reader at the tail, walk stops,
+  reader stays asleep. Severity HIGH.
+- UNVERIFIED: No later mainline follow-up that rewrites `poll_woken` was
+  searched outside this branch and the lore thread. The landed patch
+  matches the acked version.
 
 **YES**
 
- fs/smb/server/oplock.c  | 23 +++++++++++++++++++++--
- fs/smb/server/smb2pdu.c | 19 ++++++++++++++-----
- fs/smb/server/smb2pdu.h |  2 ++
- 3 files changed, 37 insertions(+), 7 deletions(-)
+ include/linux/wait.h |  1 +
+ kernel/sched/wait.c  | 14 +++++++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/fs/smb/server/oplock.c b/fs/smb/server/oplock.c
-index 96b36b8329a66..26ce77de7aff8 100644
---- a/fs/smb/server/oplock.c
-+++ b/fs/smb/server/oplock.c
-@@ -2394,8 +2394,27 @@ void create_posix_rsp_buf(char *cc, struct ksmbd_file *fp)
- 	buf->Name[15] = 0x7C;
+diff --git a/include/linux/wait.h b/include/linux/wait.h
+index 7e215330199cf..b5920435f166a 100644
+--- a/include/linux/wait.h
++++ b/include/linux/wait.h
+@@ -21,6 +21,7 @@ int default_wake_function(struct wait_queue_entry *wq_entry, unsigned mode, int
+ #define WQ_FLAG_CUSTOM		0x04
+ #define WQ_FLAG_DONE		0x08
+ #define WQ_FLAG_PRIORITY	0x10
++#define WQ_FLAG_POLL_EXCLUSIVE	0x20
  
- 	buf->nlink = cpu_to_le32(inode->i_nlink);
--	buf->reparse_tag = cpu_to_le32(fp->volatile_id);
--	buf->mode = cpu_to_le32(inode->i_mode & 0777);
-+	buf->reparse_tag = smb2_get_reparse_tag_special_file(inode->i_mode);
-+	buf->mode = cpu_to_le32(inode->i_mode & 07777);
-+	switch (inode->i_mode & S_IFMT) {
-+	case S_IFDIR:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
-+		break;
-+	case S_IFLNK:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_SYMLINK << POSIX_FILETYPE_SHIFT);
-+		break;
-+	case S_IFCHR:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_CHARDEV << POSIX_FILETYPE_SHIFT);
-+		break;
-+	case S_IFBLK:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_BLKDEV << POSIX_FILETYPE_SHIFT);
-+		break;
-+	case S_IFIFO:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_FIFO << POSIX_FILETYPE_SHIFT);
-+		break;
-+	case S_IFSOCK:
-+		buf->mode |= cpu_to_le32(POSIX_TYPE_SOCKET << POSIX_FILETYPE_SHIFT);
-+	}
- 	/*
- 	 * SidBuffer(44) contain two sids(Domain sid(28), UNIX group sid(16)).
- 	 * Domain sid(28) = revision(1) + num_subauth(1) + authority(6) +
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 5c71093971fda..0d433c5c25fcb 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -1379,7 +1379,7 @@ void smb2_send_interim_resp(struct ksmbd_work *work, __le32 status)
- 	ksmbd_free_work_struct(in_work);
- }
- 
--static __le32 smb2_get_reparse_tag_special_file(umode_t mode)
-+__le32 smb2_get_reparse_tag_special_file(umode_t mode)
+ /*
+  * A single wait-queue entry structure:
+diff --git a/kernel/sched/wait.c b/kernel/sched/wait.c
+index 477e4bf9c01e1..cb9de053fdb1b 100644
+--- a/kernel/sched/wait.c
++++ b/kernel/sched/wait.c
+@@ -86,6 +86,11 @@ EXPORT_SYMBOL(remove_wait_queue);
+  * may be at the head of the list, and can consume the event without any other
+  * tasks being woken if it's also an exclusive task.
+  *
++ * An exclusive waiter that returns >0 promises to handle the event. Pollers
++ * (EPOLLEXCLUSIVE) can't promise that, since userspace may never consume it.
++ * They use WQ_FLAG_POLL_EXCLUSIVE instead: only one of them is woken, but they
++ * never count against nr_exclusive or stop the walk.
++ *
+  * There are circumstances in which we can try to wake a task which has already
+  * started to run but is not in state TASK_RUNNING. try_to_wake_up() returns
+  * zero in this (rare) case, and we handle it by continuing to scan the queue.
+@@ -94,6 +99,7 @@ static int __wake_up_common(struct wait_queue_head *wq_head, unsigned int mode,
+ 			int nr_exclusive, int wake_flags, void *key)
  {
- 	if (S_ISDIR(mode) || S_ISREG(mode))
- 		return 0;
-@@ -6068,6 +6068,7 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
+ 	wait_queue_entry_t *curr, *next;
++	bool poll_woken = false;
  
- 		posix_info = (struct smb2_posix_info *)kstat;
- 		posix_info->Ignored = 0;
-+		posix_info->Zero = 0;
- 		posix_info->CreationTime = cpu_to_le64(ksmbd_kstat->create_time);
- 		time = ksmbd_UnixTimeToNT(ksmbd_kstat->kstat->ctime);
- 		posix_info->ChangeTime = cpu_to_le64(time);
-@@ -6077,9 +6078,11 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
- 		posix_info->LastWriteTime = cpu_to_le64(time);
- 		posix_info->EndOfFile = cpu_to_le64(ksmbd_kstat->kstat->size);
- 		posix_info->AllocationSize = cpu_to_le64(ksmbd_kstat->kstat->blocks << 9);
--		posix_info->DeviceId = cpu_to_le32(ksmbd_kstat->kstat->rdev);
-+		posix_info->DeviceId = cpu_to_le32(ksmbd_kstat->kstat->dev);
- 		posix_info->HardLinks = cpu_to_le32(ksmbd_kstat->kstat->nlink);
--		posix_info->Mode = cpu_to_le32(ksmbd_kstat->kstat->mode & 0777);
-+		posix_info->ReparseTag =
-+			smb2_get_reparse_tag_special_file(ksmbd_kstat->kstat->mode);
-+		posix_info->Mode = cpu_to_le32(ksmbd_kstat->kstat->mode & 07777);
- 		switch (ksmbd_kstat->kstat->mode & S_IFMT) {
- 		case S_IFDIR:
- 			posix_info->Mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
-@@ -6104,6 +6107,8 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
- 		posix_info->DosAttributes =
- 			S_ISDIR(ksmbd_kstat->kstat->mode) ?
- 				FILE_ATTRIBUTE_DIRECTORY_LE : FILE_ATTRIBUTE_ARCHIVE_LE;
-+		if (posix_info->ReparseTag)
-+			posix_info->DosAttributes |= FILE_ATTRIBUTE_REPARSE_POINT_LE;
- 		if (d_info->hide_dot_file && d_info->name[0] == '.')
- 			posix_info->DosAttributes |= FILE_ATTRIBUTE_HIDDEN_LE;
- 		/*
-@@ -7536,7 +7541,7 @@ static int find_file_posix_info(struct smb2_query_info_rsp *rsp,
- 		file_info->AllocationSize = cpu_to_le64((u64)seof);
- 	}
- 	file_info->HardLinks = cpu_to_le32(stat.nlink);
--	file_info->Mode = cpu_to_le32(stat.mode & 0777);
-+	file_info->Mode = cpu_to_le32(stat.mode & 07777);
- 	switch (stat.mode & S_IFMT) {
- 	case S_IFDIR:
- 		file_info->Mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
-@@ -7557,7 +7562,11 @@ static int find_file_posix_info(struct smb2_query_info_rsp *rsp,
- 		file_info->Mode |= cpu_to_le32(POSIX_TYPE_SOCKET << POSIX_FILETYPE_SHIFT);
+ 	lockdep_assert_held(&wq_head->lock);
+ 
+@@ -106,10 +112,16 @@ static int __wake_up_common(struct wait_queue_head *wq_head, unsigned int mode,
+ 		unsigned flags = curr->flags;
+ 		int ret;
+ 
++		if ((flags & WQ_FLAG_POLL_EXCLUSIVE) && poll_woken)
++			continue;
+ 		ret = curr->func(curr, mode, wake_flags, key);
+ 		if (ret < 0)
+ 			break;
+-		if (ret && (flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive)
++		if (!ret)
++			continue;
++		if (flags & WQ_FLAG_POLL_EXCLUSIVE)
++			poll_woken = nr_exclusive > 0;
++		else if ((flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive)
+ 			break;
  	}
  
--	file_info->DeviceId = cpu_to_le32(stat.rdev);
-+	file_info->DeviceId = cpu_to_le32(stat.dev);
-+	file_info->Zero = 0;
-+	file_info->ReparseTag = smb2_get_reparse_tag_special_file(stat.mode);
-+	if (file_info->ReparseTag)
-+		file_info->DosAttributes |= FILE_ATTRIBUTE_REPARSE_POINT_LE;
- 
- 	/*
- 	 * Sids(32) contain two sids(Domain sid(16), UNIX group sid(16)).
-diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
-index 38270130d1444..6102c01f3eb6b 100644
---- a/fs/smb/server/smb2pdu.h
-+++ b/fs/smb/server/smb2pdu.h
-@@ -169,6 +169,8 @@ struct create_posix_rsp {
- 	u8 SidBuffer[44];
- } __packed;
- 
-+__le32 smb2_get_reparse_tag_special_file(umode_t mode);
-+
- #define SMB2_0_IOCTL_IS_FSCTL 0x00000001
- 
- struct sockaddr_storage_rsp {
 -- 
 2.53.0
 
