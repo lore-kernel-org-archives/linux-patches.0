@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868994;
-	b=VV2uO7MuTA+UpaGOL13un+55HEVEmKGIR0Nx2GiR8vtULrK330EYBTIyliB13fzxzlhf
-	 KSSHHMnfT/3RZd2pqXpopZdlt/khJlPRVgIrvfddq3sKGojjlUgrSyq9bi4PLZMH0JGz4
-	 9tZrCJPxPSqwWLGksbE6EhLf5bn4+cl54qhFL/8UDNGPp9qojh6SYSTC4HmfgIW0G3maD
-	 1itkNGnupYTgR77DGTD3sxvuis/9loZEVODCb5glH9qi/VqNJ1zSj0UFBhYWfrgU7b+1a
-	 nhTHjJTjxAB2FZ2Bu3jTPxt02DVQQDuvhL9El79vGV4KsE6DuKDElFD9ZjL4mlOmyZA==
+	t=1797868996;
+	b=AH00BEs9Pa96LaC4f68BzWh2u/sCZvY/yFBBW8W3dEweJ6zqMDI/Xkp2kG87SnT08NEL
+	 ij//IZuPx2/AIcmoM3xXMtJuNi9TB3bNnXo6K5TP7O8UjIJmrYylPNMI980ScoqrGp940
+	 QBYIAh5PLfzvsJI99tnEyAKdrBmC3rJ+KDauuIQco55ZnUBR0AvhEo75Q7YSDASMhIN/e
+	 8l8jqe5qECsBh6OnG5ICQ4dh3gZ/KyQJPMB157sQUdBI8xc8OUR5b4w0PyAjkHA9YzU9W
+	 MwTGFUvM6rNsTcQG+A5jW/JuC/TO/plNXhGXsgmwKX79haXXhLmF/WjHZ25xmT/ksWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868996;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vz6zbh+1gVzwb1mjMZsV1LZRgYohQzK9n+Eja+ScY5g=;
-	b=nPX5TUnWDuFkftBnr2Z9dViMJDrUw9zIUPNKz9Jisb0plyeGGx97sgYURTqAJ2CwKEfJ
-	 9iw+JDWTDNpNAqc0BMutX5zVbBSw/GoxTZMx8jI+nIIN58rX/jMWf5OzOt4ag5OkARaku
-	 IN21S4eHn7olpURqOCbCFuaGqkFUSyh1Rz/3Sotpntb+Wlm5+4TeD22dnj9eV8G5IL8H9
-	 UgGNNzyaHtMNWacO5wowxRDtwcMYEksm0e5PSCdxaXuw00ziSWKP7P2wrag3VQQtnRk3g
-	 A90LFLagOZbgWxPolyKlNHtCkot7xNI/7X6h6HMZU+4gWDPsY91nH0026g0oSkDaMaw==
+	bh=I6KQGwIDhVfYpf8AMsWSmBJmPmw+1izTkcsw/7HIvDA=;
+	b=sBu4FW4FYIrhsdWWU87kPfEP+QAE08qg3wHW5odd/sNffIYUqv/ya5BEjWYoWo95FV7p
+	 TErXA91wt7IdmPWixiAtPSgbAoFiR0jCKjTQpWw2O/7VX3QFbawystjpP+whkWVxqRUSG
+	 F26rlznCzpJZ4uyatVaM1QtRINjuAXX2y6YyDtMeleLEV+65OCvZwvKP9teUeN3TYmn/3
+	 RYy8P5TWVJB5hyKvK0P0xrNo3hMTD3b1etqxcqSNPZxSYVkYPO10b0K4ehlEXKbGkUDND
+	 IkGQ4mwaSDINQrvm4yjCBXSJy3kGFEgghbqc/y9XTsISFY7YVRVeRxZkdZGe9m0HWfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="M3Bek/se";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ElePz3q7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA186606A334;
-	Mon, 21 Dec 2026 16:03:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717FA606A334;
+	Mon, 21 Dec 2026 16:03:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M3Bek/se
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47BB51F000D9;
-	Mon, 21 Dec 2026 16:03:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ElePz3q7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFCDE1F000D9;
+	Mon, 21 Dec 2026 16:03:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868993;
-	bh=Vz6zbh+1gVzwb1mjMZsV1LZRgYohQzK9n+Eja+ScY5g=;
+	s=korg; t=1797868996;
+	bh=I6KQGwIDhVfYpf8AMsWSmBJmPmw+1izTkcsw/7HIvDA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M3Bek/seSoIDo9jBB4g8dc1feDgZbqHLCun/lBPF62Y46CWaSZ9ymNVNDyuPPig+j
-	 JU55zh5nlDfg9/7et0SJVUsHOMTBSNeJtw1swBulTlqkPeUxKblaZQt4jGY0QZZ6GW
-	 7mhaTSgtigTC5Gm91xvSwx45I2SX5JwfF49RJEyg=
+	b=ElePz3q7cH0tXaviTEysQuLwyUmdbyYdmsIDK/mfcCH17LOMsHh8Lyx0VcFiMo2c0
+	 3LLlhIaYlIGu0eEscenzVdE3bAI7DZVpdN247UZ1wL9wgyeVrkgTlVumCCFpHwhpDT
+	 KUvp8Ki1bZ+bUtNpA8QT2GWMPA89a+T2VPstRjPM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jim Mattson <jmattson@google.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH 7.3 217/359] KVM: x86: Cancel the HV timer when updating the divide count
-Date: Mon, 21 Dec 2026 16:51:57 +0100
-Message-ID: <20261221155111.105899988@linuxfoundation.org>
+	Alex Deucher <alexander.deucher@amd.com>,
+	Andre Eikmeyer <dev@deq.rocks>,
+	Ricardo Pardini <ricardo@pardini.net>
+Subject: [PATCH 7.3 175/359] drm/amd/pm: use the VBIOS trained UCLK levels on the MacBookPro16,1
+Date: Mon, 21 Dec 2026 16:51:15 +0100
+Message-ID: <20261221155110.136121682@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,73 +68,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Andre Eikmeyer <dev@deq.rocks>
 
-commit ea0a7cfb015be119b1ba9cf47ce30ca2509bbeb6 upstream.
+commit ecdd53ec501161de43c7628f6e94368b5b37045a upstream.
 
-When updating the divide count in response to a TDCR write, cancel the
-backing host timer regardless of whether the APIC timer is using the HV
-timer or an hrtimer.  KVM needs to ensure the hrtimer is canceled before
-"restarting" the timer, otherwise KVM could clobber hrtimer's rbtree if
-the hrtimer expires while it's being (re)programmed on a different pCPU.
+The Radeon Pro 5300M and 5500M of the MacBookPro16,1 (Navi 14 boards
+1002:7340/106b:0210 and 1002:7340/106b:020f) stop answering SMU messages
+as soon as UCLK switches into its third level. This happens at boot or
+at the latest under dGPU load and ends in a CPU CATERR that resets the
+machine.
 
-If the new target expiration would cause start_hv_timer() to fail, e.g. due
-to a too-large deadline, and the vCPU is preempted and migrated multiple
-times between updating the expiration and reprogramming the timer, it's
-possible for KVM to modify the hrtimer after its been already been armed,
-resulting in KVM corrupting the rbtree.
+Apple's VBIOS trains the UMC p-state sets at 95, 496, 598 and 736 MHz
+(umc_info v3.3), but its pptable lists 95, 496, 736 and 750 MHz. Level 2
+then runs 736 MHz on a set trained at 598 MHz.
 
-  pCPU0                                | pCPU1
-  -------------------------------------+-------------------------------------
-  hv_timer_in_use = true
-  kvm_lapic_reg_write(APIC_TDCR)       |
-    hrtimer_cancel() # no-op           |
-    update_target_expiration()         |
-    <preempted, migrated to pCPU1>     |
-                                       | kvm_arch_vcpu_load()
-                                       |   kvm_lapic_restart_hv_timer()
-                                       |     start_hv_timer() # returns -ERANGE
-                                       |     start_sw_timer()
-                                       |       cancel_hv_timer()
-                                       |       hrtimer_start()
-                                       | <preempted, migrated to pCPU0>
-                                       |
-                                       | __run_hrtimer()
-                                       |   <unlocks hrtimer base>
-                                       |   apic_timer_fn()
-  restart_apic_timer()                 |
-    start_hv_timer() # -ERANGE, again  |
-    start_sw_timer()                   |
-      start_sw_period()                |
-        hrtimer_start()                |
-          <enqueues in pCPU1's rbtree> |
-                                       |     hrtimer_set_expires()
-                                       |     <corrupts pCPU1's rbtree>
+Take the UCLK levels of these boards from umc_info.
 
-For obvious reasons, use cancel_apic_timer() to ensure the hrtimer isn't
-rearmed due to falling back from the HV timer.
+Tested on three MacBookPro16,1, two with the 5500M and one with the 5300M.
 
-Fixes: c301b909e4b9 ("KVM: LAPIC: Apply change to TDCR right away to the timer")
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # MacBookPro16,1, Pro 5500M (106b:020f)
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 4326bc366ed2b79341c41bc9139865188ae52247)
 Cc: stable@vger.kernel.org
-Reported-by: Jim Mattson <jmattson@google.com>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261216154456.93771-9-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/kvm/lapic.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/pm/swsmu/smu11/navi10_ppt.c |   56 ++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
 
---- a/arch/x86/kvm/lapic.c
-+++ b/arch/x86/kvm/lapic.c
-@@ -2623,7 +2623,7 @@ static int kvm_lapic_reg_write(struct kv
- 		update_divide_count(apic);
- 		if (apic->divide_count != old_divisor &&
- 				apic->lapic_timer.period) {
--			hrtimer_cancel(&apic->lapic_timer.timer);
-+			cancel_apic_timer(apic);
- 			update_target_expiration(apic, old_divisor);
- 			restart_apic_timer(apic);
- 		}
+--- a/drivers/gpu/drm/amd/pm/swsmu/smu11/navi10_ppt.c
++++ b/drivers/gpu/drm/amd/pm/swsmu/smu11/navi10_ppt.c
+@@ -470,6 +470,60 @@ static int navi10_store_powerplay_table(
+ 	return 0;
+ }
+ 
++static bool navi14_needs_trained_uclk(struct amdgpu_device *adev)
++{
++	struct pci_dev *pdev = adev->pdev;
++
++	return pdev->vendor == PCI_VENDOR_ID_ATI &&
++		pdev->device == 0x7340 &&
++		pdev->subsystem_vendor == PCI_VENDOR_ID_APPLE &&
++		(pdev->subsystem_device == 0x020f ||
++		 pdev->subsystem_device == 0x0210);
++}
++
++/*
++ * The pptable of these boards lists other UCLK levels than the VBIOS trained
++ * the UMC p-state sets at, and the SMU hangs switching into such a level.
++ */
++static void navi14_use_trained_uclk_levels(struct smu_context *smu)
++{
++	struct amdgpu_device *adev = smu->adev;
++	PPTable_t *pptable = smu->smu_table.driver_pptable;
++	struct atom_umc_info_v3_3 *umc_info;
++	uint16_t trained[NUM_UCLK_DPM_LEVELS];
++	uint16_t size;
++	uint8_t frev, crev;
++	int index, i;
++
++	if (!navi14_needs_trained_uclk(adev) ||
++	    pptable->DpmDescriptor[PPCLK_UCLK].NumDiscreteLevels != NUM_UCLK_DPM_LEVELS)
++		return;
++
++	index = get_index_into_master_table(atom_master_list_of_data_tables_v2_1,
++					    umc_info);
++	if (amdgpu_atombios_get_data_table(adev, index, &size, &frev, &crev,
++					   (uint8_t **)&umc_info) ||
++	    frev != 3 || crev != 3 || size < sizeof(*umc_info))
++		return;
++
++	for (i = 0; i < NUM_UCLK_DPM_LEVELS; i++) {
++		trained[i] = le32_to_cpu(umc_info->pstate_uclk_10khz[MAX_UCLK_DPM_LEVEL - i]) / 100;
++		if (!trained[i] || (i && trained[i] <= trained[i - 1]))
++			return;
++	}
++
++	for (i = 0; i < NUM_UCLK_DPM_LEVELS; i++) {
++		if (pptable->FreqTableUclk[i] == trained[i])
++			continue;
++		dev_info(adev->dev, "UCLK level %d: %u MHz -> %u MHz, as trained by the VBIOS\n",
++			 i, pptable->FreqTableUclk[i], trained[i]);
++		pptable->FreqTableUclk[i] = trained[i];
++	}
++
++	pptable->DcModeMaxFreq[PPCLK_UCLK] = min(pptable->DcModeMaxFreq[PPCLK_UCLK],
++						 trained[MAX_UCLK_DPM_LEVEL]);
++}
++
+ static int navi10_setup_pptable(struct smu_context *smu)
+ {
+ 	int ret = 0;
+@@ -482,6 +536,8 @@ static int navi10_setup_pptable(struct s
+ 	if (ret)
+ 		return ret;
+ 
++	navi14_use_trained_uclk_levels(smu);
++
+ 	ret = navi10_append_powerplay_table(smu);
+ 	if (ret)
+ 		return ret;
 
 
