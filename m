@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874592;
-	b=tYEksW3mlqtmsu+2vbxr1kr+Bv/qiJL5Ygf91sezy7bIp4YLEe7K2p2eb+tJhb0S806t
-	 LXvLcAWe+FXV32wkEfyNz2wUigwCKJA+vnR3MwWljAEMXYADQDlrucCBbVC67VnL4duZB
-	 STr5mu+N9AhsvZ+O+NA+CAsl3Tz2sLfCMBKlarpuDxsUodu6K4jFH5+nHaBuvwidwXsC0
-	 RLTSEN3G2bQrxxIW+t63VOYGZJLVCz3Vve392iRnFafMkBY7QKf23CkH8x9kzt6w4cAGK
-	 XX0tvUbLRypKF6KWq1mnfHDgfiTPeYmi3OLOT5Winz4OgRUeL9qYiUuHvyCU9Kn4utw==
+	t=1797874594;
+	b=Rfrtaa2QFHKH9uoeGrFGPvoZC0EOanquo/nTJyBP2GfQ/0qJBZgVLmPu7nmoQhWGUL02
+	 VAezs1+tRy1P8rDdljhFtvCEwDSlCzGTwJlggW8wXFgbmju9wfDiWn/P4VJA1GYCOo8Xg
+	 Kl63S9delqS6rPWNR8yM6KQi+/vdGRXxLG6uYyYX2h3ruA1TfCTqPQWfBVWI5AvuDkU0n
+	 /pIJjyZasKYtN+5mXSC/8//u5e06nKQywufdUQMNVWu8zRhOkWv4k/gIuFx+d+FQE8olU
+	 hycboYMfNf2l/tN4lCT2D4dHIL8UHcj5v+F3Mf5jypIuYPOb6H0DZiCA1WhHkuS+zrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874594;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=V1/IlntviSGV7e439N8lnyU2EKbraWn8LAGV+Ab/kcA=;
-	b=L7BieDrtcdKqyYQ0qg677V4wfNccJp2AZu2wTrpd0MMqtIHnfRWFbVZPF/+DAl0sJ//P
-	 /pSXNNGw1cMrYBRty4dFWyY/KQxTDpxEKKzQpA4GZ+K2RZW2zIQ9dc7RMTq21Z0PbkzGT
-	 v15CnFKRLQmH9DuKrV9Y22lLyNKJJqQxbbitNF6GGJdcpYNlP1mNRXFTjyJTc+BmIIym3
-	 Qc4z6URFWjYYaDRgZrHkk+WScL3m+mUM5xVnQaj2kRNIq5lfHshFtmcjCNqChTr//YVtn
-	 umGk+mhkbkkjTRrjn52zEcWT9c0RElgo3rlieNwEB/JxpoVQ0yZJxVoSOpY59Jo5enw==
+	bh=tGk72AQFP6rj01zn131ttN6oXqPKewNqYTK0/QGKh2E=;
+	b=VX9dcPb8zPc4xUyfzZZOvAS61mDVLu/8Bi7jTpfjkzJ+8LYocJrCyw889qUmXF/BK15L
+	 u3ChNUD1hsr51W15676mKn94oiPpLpsP5MG3zpIUtJqr0gLLlqb/LEe2dSJmTfyI8V4ga
+	 PBKBwcks1DBrFph3eaEREhPt3ExxSHus0+8dpjH0BjCQ2U9HVQ1wB4JdkEIqEb03/nxgq
+	 TRzlLw8T65DBLJueoHO1Ws8rvspbuRrPgaPhMteTvgf/uHvlTZN/ZJXxa2wOZtzX2XJrT
+	 WVNlX1gx9Uwpi7WHqIim+pUnTusxWUdOC2xa8qUImd7VHLWtZ8Zyj0dyu//ffTp96ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSQpFlWZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ELxmb1Z/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C1B608061F;
-	Mon, 21 Dec 2026 17:36:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5A060AFAEB;
+	Mon, 21 Dec 2026 17:36:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSQpFlWZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2673A1F000D9;
-	Mon, 21 Dec 2026 17:36:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELxmb1Z/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233E11F000D9;
+	Mon, 21 Dec 2026 17:36:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874592;
-	bh=V1/IlntviSGV7e439N8lnyU2EKbraWn8LAGV+Ab/kcA=;
+	s=k20260515; t=1797874594;
+	bh=tGk72AQFP6rj01zn131ttN6oXqPKewNqYTK0/QGKh2E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nSQpFlWZrTFwv+s7ezfX7zRrf1COLHHlQTPify13rf7REeKgL68YVJwhTFRn/ejPg
-	 Z8wDwydIjlUu/ztxcNj/5Q1JV6byu9PYpHxcWyd8oMJLWaHV/Y0LteG3webeoDfb4I
-	 G0K8GJXQyFoSyyKlwdt8Uom70Jna0aknTbOH2ZNAqVg+cR2e/BDVKh2Wh5DvXby6++
-	 mlEbmeItjR2u2UjFN1VSnq0wXz6vxvpC4tDytS3ywYVw0Qg6BTp5vuE+584VXnFSI0
-	 duPAoR3/5/V5yvpsZ4FXTFmchH5XETNrozcfZHCFusVAiPEFToaKAUueRrGe87tC6N
-	 wS+eOFTqPKedw==
+	b=ELxmb1Z/OVX4sYh3wyBx9tQ3rGiwrcwOnzYM5/BRZ3ffw8XwCqaNdt6BHNnOxlwKv
+	 fjCYYxNhagbnlmJ7pyZwjUIe2rrv2sWXDSRBqOLra+1si6i4nvx7FdYFLi2vWt47CY
+	 o/0Y8Vs8kn8Ou7SzBCjjlo1sPERzkd/xCeyjeS8qdcAI01Gr53DJv9Yr4l22kd4pD0
+	 O2JD5rCN/Ki6O3IGTbQgj5PPrl/LJyi1Q7OgBgjBrTmzpX5/U8lacr+Z7Bqb+gBBUS
+	 XNc0N3tdFBM+3b2KNT7zcdF++wA+O9Ca8BHXicNRCyeglQoAoynxzyxM4eA7vv7O9Y
+	 Uy3EcnQxWv+Lg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Mani Tofigh <mt4022@columbia.edu>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] sched/wait: add WQ_FLAG_POLL_EXCLUSIVE for user space waiters
-Date: Mon, 21 Dec 2026 12:01:08 -0500
-Message-ID: <20261221171316.1184659-753-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: es8311: Move mclk acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 12:01:09 -0500
+Message-ID: <20261221171316.1184659-754-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,371 +72,323 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 0694c8f58a541d56e3c71a9cacd24155f9463702 ]
+[ Upstream commit 5cc3c8f7264ea83b2c597d3d71d1a4a4a515d65f ]
 
-An exclusive waiter whose wake function returns a positive return value
-to indicate that it has successfully been woken up stops the wakeup
-walk, on the understanding that it will handle the event.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the mclk with devm_clk_get_optional(component->dev, ...) in the
+component probe therefore leaks a clk reference on every card
+bind/unbind cycle.
 
-However, user space consumers - like eventpoll or io_uring - want to be
-woken up, and want to avoid the thundering herd issue.  So they used an
-exclusive wait - but without any actual guarantee that they will then
-meaningfully handle the event.
+Move the devm_clk_get_optional() to es8311_i2c_probe() so the clk
+reference is tied to the i2c device lifetime.
 
-So the wakeup could be lost, and real waiters would be left pending.
-
-Add a separate flag for these kind of "exclusive poll" cases, which is
-effectively what these user space waiters are.  Only the first such
-entry that accepts a wakeup is woken, as now, but they don't count
-against nr_exclusive and it doesn't stop the walk.
-
-Wake-all (nr_exclusive == 0, including POLLFREE) still calls every entry.
-
-Reported-by: Mani Tofigh <mt4022@columbia.edu>
-Reviewed-by: Oleg Nesterov <oleg@redhat.com>
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-8-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit belongs in the 7.3.6 tree. It is the wakeup-walk half of a
-real lost-wakeup hang: an `EPOLLEXCLUSIVE` watcher consumes the only
-exclusive slot and leaves a later `eventfd`/`timerfd` reader asleep
-while the file is readable.
+**Backport `5cc3c8f7264e` to the checked-out v7.3.6 tree.** Each time an
+ES8311 sound card rebinds while its I²C codec stays attached, the
+current driver acquires another managed master-clock handle. Card
+teardown leaves those handles on the I²C device until its driver
+detaches. The patch acquires the handle once in I²C probe and still
+reads the clock rate on each card bind. It applies cleanly, compiles,
+and passed focused callback tests. ES8311 hardware testing remains
+unverified.
 
-The checkout is Linux 7.3.6 (`Makefile` `VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`; `git describe` is `v7.3.6-9106-gd1461b6bd0c5b`). Upstream
-`0694c8f58a541d` is not an ancestor of `v7.3.6`. The same bug is in this
-tree.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message forensics
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ASoC: codecs: es8311`, action `Move`. The stated intent
+is to acquire the master clock at I²C probe. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`,
+`Signed-off-by: Mark Brown <broonie@kernel.org>`, and one `Link` to the
+submission. These are the complete trailers. [Patch submission](https://
+patch.msgid.link/20260923061305.4041197-8-chancel.liu@oss.nxp.com) |
+| 1.3 Body | The author identifies a lifetime mismatch. The component
+probe runs at card bind, but `component->dev` owns resources for the
+longer I²C driver binding. The reported consequence is cumulative clock-
+reference retention. The message gives no affected version, crash trace,
+or hardware report. |
+| 1.4 Hidden fix | The subject describes a move. The body and diff
+establish a resource-leak fix because the move changes how often the
+driver acquires the clock. |
 
-**Step 1.1.** Record: [sched/wait] [add] a `WQ_FLAG_POLL_EXCLUSIVE`
-class so userspace poll waiters can be wake-one without consuming a real
-exclusive wakeup.
+### Phase 2 — Diff
 
-**Step 1.2.** Record: Reported-by: Mani Tofigh. Reviewed-by: Oleg
-Nesterov. Cc: Jens Axboe, Ingo Molnar, Peter Zijlstra, Juri Lelli,
-Vincent Guittot. Signed-off-by: Linus Torvalds. No `Fixes:` tag. The
-submission (not the committed text) is `[PATCH 2/7]` and was sent to
-`stable@vger.kernel.org`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/es8311.c`, with **4
+insertions and 6 deletions** across `es8311_component_probe()` and
+`es8311_i2c_probe()`. |
+| 2.2 Both hunks | The first removes the lookup and its error branch
+from component probe. Rate reading, constraints, reset, and register
+writes still run there. The second adds the lookup after private-data
+allocation and before regmap setup and component registration.
+`dev_err_probe()` returns the lookup error, including `-EPROBE_DEFER`. |
+| 2.3 Mechanism | The managed clock helper adds a devres record on each
+successful lookup. With a supplied common clock, the lookup also
+allocates a consumer handle and takes a clock-core reference. Card
+unbind clears `component->card`, allowing another probe, while the I²C
+device retains the earlier record. [Managed clock
+helper](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22) · [Clock
+consumer acquisition](/home/sasha/linux-cve/drivers/clk/clk.c:4261) |
+| 2.4 Quality and risk | Both sites use the same device and clock name.
+A missing optional clock still yields `NULL`, and `clk_get_rate(NULL)`
+returns zero. The material behavior change is that a clock error now
+fails or defers I²C probe earlier. Reverse devres release order keeps
+the clock available through component unregistration. |
 
-**Step 1.3.** Record: An exclusive waiter that returns `>0` stops the
-walk, on the promise that it handles the event. `EPOLLEXCLUSIVE` and
-io_uring poll make that promise and then do not consume the event, so
-the wakeup is dropped and real waiters stay pending. Wake-all
-(`nr_exclusive == 0`, including `POLLFREE`) must still call every entry.
-Symptom: tasks left asleep with the event still pending.
+### Phase 3 — Git history
 
-**Step 1.4.** Record: This is a bug fix, not a disguised cleanup. The
-new flag is the mechanism that stops poll waiters from ending the walk.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `baf9899122b0` introduced the lookup in the original
+ES8311 driver. Ancestry checks place it after v6.10, in v6.11-rc1 and
+v6.11, and in this checkout. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
+Inspecting the blamed commit independently confirmed that the original
+component probe used `devm_clk_get_optional(component->dev, "mclk")`. |
+| 3.3 File history | Local commit `c15bc1681045` balances a clock enable
+after a register-update failure in `es8311_set_bias_level()`. It leaves
+the component-probe acquisition intact. The intervening upstream DAI-
+format change touches a different part of the file. |
+| 3.4 Author | Chancel Liu authored related ASoC codec fixes, including
+the analogous ES8316 and ES8323 changes. The local `MAINTAINERS` entry
+names Liam Girdwood and Mark Brown for ASoC. Brown signed this commit.
+[ASoC maintainer entry](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 Prerequisites | Both callbacks, the private `mclk` field, the
+clock helper, and `dev_err_probe()` exist locally. The candidate applies
+and builds independently of the other series patches. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing lists
 
-**Step 2.1.** Record: `include/linux/wait.h` (+1), `kernel/sched/wait.c`
-(+13/−1). Functions: flag definition and `__wake_up_common()`. Single-
-file-pair surgical change.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched patch 7/21 by patch ID.
+It found v1 on September 21 and v2 on September 23, 2026. I compared the
+archived ES8311 diffs and found them identical. The subject prefix
+changed following review. I found no ES8311-specific objection or later
+revision in the retrieved threads. [v1](https://lore.kernel.org/all/2026
+0921104640.1941554-8-chancel.liu@oss.nxp.com/) · [v2](https://lore.kerne
+l.org/all/20260923061305.4041197-8-chancel.liu@oss.nxp.com/) |
+| 4.2 Recipients | `b4 dig -w` and the mail headers confirm that
+Girdwood, Brown, Jaroslav Kysela, Takashi Iwai, and the `linux-sound`
+and `linux-kernel` lists received the patch. Brown acknowledged applying
+the series upstream. The ES8311 patch carries no individual `Reviewed-
+by` or `Tested-by`. [Maintainer reply](https://lore.kernel.org/all/17901
+6644123.322763.10859857651424691180.b4-ty@b4/) |
+| 4.3 Bug report | The commit links to the patch. The cover letter says
+the author reproduced the underlying pattern on **WM8962** and
+identified ES8311 by code analysis. I could verify neither an ES8311
+hardware reproduction nor an affected-user count. [Series cover letter](
+https://lore.kernel.org/all/20260923061305.4041197-1-
+chancel.liu@oss.nxp.com/) |
+| 4.4 Series | The series addresses resource lifetimes across 21 codec
+patches. The ES8316 and ES8323 patches make analogous changes in their
+own files. ES8311 uses no code from them. |
+| 4.5 Stable discussion | I found no stable nomination or objection in
+the retrieved threads. Direct stable-list searches returned HTTP 403,
+and a secondary archive returned no matches. A separate stable-list
+discussion remains unverified. |
 
-**Step 2.2.** Record:
-- New flag `WQ_FLAG_POLL_EXCLUSIVE` (`0x20`).
-- Before calling a waiter, skip further `WQ_FLAG_POLL_EXCLUSIVE` entries
-  after one has already accepted a non-wake-all wakeup.
-- A positive return from a poll-exclusive waiter sets `poll_woken` only
-  when `nr_exclusive > 0`. It does not decrement `nr_exclusive` and does
-  not `break`.
-- A positive return from a normal exclusive waiter still decrements
-  `nr_exclusive` and stops at zero.
-- `ret < 0` still breaks. `ret == 0` still continues. Wake-all never
-  sets `poll_woken`.
+### Phase 5 — Code semantics
 
-**Step 2.3.** Record: Logic/correctness fix in the core wakeup walk.
-Lost wakeups happen because a poll waiter is queued `WQ_FLAG_EXCLUSIVE`
-and its callback returns 1. The new flag keeps “wake only one poller”
-without treating that poller as the consumer of the event.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The two modified callbacks are `es8311_i2c_probe()`
+and `es8311_component_probe()`. |
+| 5.2 Callers | `i2c_device_probe()` dispatches the codec’s I²C
+`.probe`. During card binding, `snd_soc_bind_card()` calls
+`soc_probe_link_components()`, then `soc_probe_component()` and
+`snd_soc_component_probe()`, which dispatches the codec’s component
+`.probe`. [I²C dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-
+base.c:593) · [ASoC card bind](/home/sasha/linux-cve/sound/soc/soc-
+core.c:2063) · [Callback dispatch](/home/sasha/linux-cve/sound/soc/soc-
+component.c:328) |
+| 5.3 Callees | I²C probe allocates private data, initializes regmap,
+sets client data, and registers the component with `&i2c_client->dev`.
+Component allocation saves that device in `component->dev`. Component
+probe reads the clock rate and initializes codec state. [ES8311 I²C
+probe](/home/sasha/linux-cve/sound/soc/codecs/es8311.c:936) · [Component
+allocation](/home/sasha/linux-cve/sound/soc/soc-component.c:32) |
+| 5.4 Reachability | A machine driver such as `simple-card` registers
+the card on its own device. Unregistering it reaches
+`snd_soc_unbind_card()` and removes the component from the card. The
+ES8311 has no component `.remove` that releases the clock. The codec I²C
+driver can remain bound throughout. Driver sysfs bind/unbind attributes
+provide an owner-write-only administrative path. [Machine-driver
+registration](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732)
+· [Component teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1425)
+· [Sysfs permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 5.5 Similar patterns | The local ES8316 and ES8323 component probes
+contain the same managed lookup. Their corresponding upstream fixes are
+`d009170e12ad` and `be9bc47e2569`. |
 
-**Step 2.4.** Record: The change is obviously equivalent for every
-waiter that does not set the new bit. `0x20` is free in 7.3.6. Oleg’s
-`wake_up_all()` objection was withdrawn; `nr_exclusive` is a signed
-`int`, and `0` (then negative) already means wake-all. Regression risk
-for current callers is low. The user-visible effect starts only when
-epoll or io_uring sets the flag.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` reports **v7.3.6**, at
+`1a0388846138`. The component probe still performs the lookup at line
+892. [Local acquisition](/home/sasha/linux-
+cve/sound/soc/codecs/es8311.c:892) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
+hunks with a 17-line offset. The upstream parent differs here only by
+DAI-format declarations and fields. I applied the unmodified patch to a
+temporary copy of the local source and compiled `es8311.o` with ES8311,
+I²C regmap, and common clocks enabled. |
+| 6.3 Equivalent fixes | The path-limited history and current callback
+bodies show no equivalent lifetime fix. The earlier bias-level fix
+addresses an enable count on a different path. |
 
-**Step 3.1.** Record: `EPOLLEXCLUSIVE` has queued with
-`add_wait_queue_exclusive()` since `df0108c5da561` (2016-01-20), which
-is an ancestor of `v7.3.6`. In 7.3.6, `fs/eventpoll.c` still does that.
-`eventfd_read()` / `timerfd` sleep through
-`wait_event_interruptible_locked_irq()` → `do_wait_intr_irq()`, which
-queues at the tail with `__add_wait_queue_entry_tail()` and does not set
-`WQ_FLAG_EXCLUSIVE`. `eventfd_write()` wakes with
-`wake_up_locked_poll()` → `__wake_up_locked_key(..., nr_exclusive=1)`.
+### Phase 7 — Subsystem
 
-**Step 3.2.** Record: No `Fixes:` tag. The behavior is the original
-exclusive-poll contract, not a recent regression.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral, hardware-specific.** The change is
+confined to the Everest ES8311 ASoC codec driver.
+`CONFIG_SND_SOC_ES8311` depends on I²C. [Codec
+Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1281) |
+| 7.2 Activity | The latest 20 local codec-directory commits include
+clock, power-management, and unbind fixes. The ES8311 file itself has
+six commits in local history, with the original lookup still present. |
 
-**Step 3.3.** Record: On the lore series this is patch 2/7. Patch 1
-(sctp) is a separate bug. Patches 3 and 4 switch epoll and io_uring onto
-the new flag. Patches 5–7 reorder the queue and delete helpers; they are
-not required for this walk change. Upstream bookmark cleanup
-`964d54793da7` (2026-11-26) is not in `v7.3.6` and is not a functional
-dependency: the 7.3.6 loop is the leftover bookmark iteration, and this
-diff still applies onto it.
+### Phase 8 — Impact and risk
 
-**Step 3.4.** Record: Author is Linus. Reviewer is Oleg Nesterov, the
-wait-queue maintainer. Related commits in the same series, authored the
-same minute.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Affected systems use the ES8311 driver and the
+managed clock implementation. With MCLK present, each repeated bind
+retains a clock handle and devres record. With the real clock helper
+active but the optional clock absent, it still retains a devres record.
+The no-clock-framework stub returns `NULL` directly. |
+| 8.2 Trigger | The card binds again while the same codec I²C driver
+binding persists. The retention follows directly from the callbacks and
+requires no race. Ordinary playback does not call either probe. I
+verified the administrative bind path and found no evidence of an
+unprivileged trigger or field frequency. |
+| 8.3 Severity | **Medium.** Kernel resource use grows with repeated
+card binds and is reclaimed on codec driver detach. The reviewed
+evidence establishes retention, with no documented ES8311 crash, OOM, or
+data loss. |
+| 8.4 Trade-off | **Moderate benefit for affected systems, low
+regression risk.** The fix bounds acquisition to one per codec binding.
+Rate discovery still occurs on every card bind. Earlier handling of
+lookup errors is the principal change in probe behavior. |
 
-**Step 3.5.** Record: No missing prerequisite in 7.3.6. Applies
-standalone. It does not fix the hang until a caller sets the flag. In
-this tree the epoll caller is the separate commit `4de5e46088993`; the
-io_uring caller is not in this branch. `git log v7.3.6..HEAD -S
-WQ_FLAG_POLL_EXCLUSIVE` shows only those two commits.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+**9.1 Record:** The case for backporting rests on the verified lifetime
+mismatch, a clean standalone application, a successful object build, and
+callback tests. The limitations are the narrow trigger, unknown field
+incidence, and lack of ES8311 hardware validation.
 
-**Step 4.1.** Record: https://patch.msgid.link/CAHk-
-=wjbK0xyhwvWP1uNiYR6i-X9MpCn8bnm_akxq0MsrYOL+w@mail.gmail.com — `[PATCH
-2/7]`. Mani’s report, which Linus answered by writing this series: a
-task blocked in `read()` on an eventfd or timerfd can sleep forever
-while the file is readable if an `epoll(EPOLLEXCLUSIVE)` watcher was
-added first. Linus ran the series on his own kernel. Oleg first thought
-`poll_woken = nr_exclusive > 0` broke `wake_up_all()`, then retracted
-that and gave `Reviewed-by:`. No NAK on the landed logic.
+**9.2 Record:** I applied the requested criteria against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.2.** Record: To Oleg Nesterov. Cc: the reporter, Jens Axboe,
-Peter Zijlstra, Ingo Molnar, Christian Brauner, linux-fsdevel, linux-
-kernel, and `stable@vger.kernel.org`.
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — ownership and teardown order
+verified. The object compiled and four mocked callback cases passed.
+Hardware validation remains open. |
+| Fixes a real bug | **PASS** — card teardown leaves the old managed
+acquisition on the still-bound codec device. |
+| Important issue | **PASS** — repeated binds accumulate kernel
+resources for the lifetime of the codec binding. |
+| Small and contained | **PASS** — 4 added lines and 6 removed lines in
+one driver. |
+| No new feature or API | **PASS** — the patch relocates an existing
+optional-clock lookup. |
+| Applies to this checkout | **PASS** — both hunks applied as written
+and the patched driver compiled. |
 
-**Step 4.3.** Record: One reporter, with a concrete hang
-(eventfd/timerfd readable, reader never woken). Linus treated epoll and
-io_uring as the same bug and said he would rather backport this series
-than add more wait-queue ordering complexity.
+**9.3 Record:** No exception category is needed. This is a resource-
+lifetime fix.
 
-**Step 4.4.** Record: 2/7 is the mechanism. 3/7 and 4/7 are the call
-sites. 5/7–7/7 are queue-order cleanups and are not needed for this
-patch to be correct. The committed diff matches the reviewed patch.
+**9.4 Record:** Backport the standalone commit as written to v7.3.6.
 
-**Step 4.5.** Record: The patch was mailed to `stable@vger.kernel.org`.
-No later objection on that list in the saved thread.
+### Verification
 
-## Phase 5: Code paths
-
-**Step 5.1.** Record: `__wake_up_common()`.
-
-**Step 5.2.** Record: Callers in this tree are `__wake_up_common_lock()`
-(normal `__wake_up`), `__wake_up_locked()`, `__wake_up_locked_key()`
-(`nr_exclusive=1`, used by `wake_up_locked_poll()`), and
-`__wake_up_locked_sync_key()` (`nr_exclusive=1`). That is every wait-
-queue wakeup. The new branch runs only for the new flag.
-
-**Step 5.3.** Record: The loop calls each entry’s `func` and, for
-ordinary exclusive waiters, stops after `nr_exclusive` successes.
-`__wake_up_pollfree()` passes `nr_exclusive=0`, so `POLLFREE` still
-invokes every entry.
-
-**Step 5.4.** Record: Reachable from unprivileged `read`/`write` on
-eventfd and timerfd, and from `epoll_wait` on any file those wait on.
-Not a theoretical path.
-
-**Step 5.5.** Record: `io_uring/poll.c` still uses
-`add_wait_queue_exclusive()` when `EPOLLEXCLUSIVE` is set, and
-`io_poll_wake()` returns 1. Same class of bug; the io_uring conversion
-is a different commit and is not in this branch.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: The buggy code is in `v7.3.6`.
-`ep_ptable_queue_proc()` uses `add_wait_queue_exclusive()` for
-`EPOLLEXCLUSIVE`. `ep_poll_callback()` returns 1 for a matched exclusive
-event. `do_wait_intr_irq()` queues the eventfd/timerfd reader at the
-tail. `WQ_FLAG_POLL_EXCLUSIVE` does not exist in `v7.3.6`. The bug dates
-from 2016 and is still present here.
-
-**Step 6.2.** Record: Clean apply. `git apply --check` of
-`367ca6b6606c5` onto the `v7.3.6` copies of `include/linux/wait.h` and
-`kernel/sched/wait.c` succeeded. The bookmark-style
-`list_for_each_entry_safe_from()` loop stays, and the new tests sit
-inside it. No bookmarks are inserted anymore; the leftover walk is just
-iteration.
-
-**Step 6.3.** Record: No earlier fix for this lost wakeup in `v7.3.6`.
-The epoll switch is a later candidate, not something already in the
-release.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: `kernel/sched/wait.c` is core wait-queue code.
-Criticality: CORE. The hang shows up through eventfd, timerfd, epoll,
-and pipes/sockets that share a wait queue with an exclusive poller.
-
-**Step 7.2.** Record: Mature code. The exclusive-poll contract has been
-stable since 2016; recent commits on this branch are unrelated cleanups
-(bookmark leftover, `WF_SYNC` comments, hrtimer accessor).
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Anyone who combines `EPOLLEXCLUSIVE` with a
-blocking reader on the same wait queue. eventfd and timerfd are the
-reported cases. Common in networked servers. Not universal, but not an
-obscure driver.
-
-**Step 8.2.** Record: Trigger is deterministic ordering, not a rare
-race: exclusive poller queued ahead of the reader, then a wake-one
-(`nr_exclusive=1`). An unprivileged process can do it with eventfd and
-epoll.
-
-**Step 8.3.** Record: The reader sleeps forever while the counter or
-ticks are already non-zero. Failure mode: hung task / lost wakeup.
-Severity: HIGH.
-
-**Step 8.4.** Record: Benefit is high once epoll (and io_uring) use the
-flag: the reader is woken and only one poller is. Risk of this commit
-alone is very low: about 14 lines, no behavior change until the flag is
-set, and existing exclusive/`ret < 0` behavior is preserved. It is the
-piece those call-site fixes need.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: user-reported permanent sleep; mechanism checked in
-7.3.6 eventfd, timerfd, epoll, and `__wake_up_common`; small and
-reviewed by Oleg; Linus asked for stable; applies cleanly; `POLLFREE`
-stays wake-all; bit `0x20` is free. Against: by itself it does not wake
-anyone, because nothing in 7.3.6 sets the flag yet; the epoll and
-io_uring switches are separate commits, and the io_uring one is not on
-this branch; it was sent as 2/7 next to queue-order cleanups that should
-not be pulled in with it. Unresolved: none that change the verdict.
-Whether the io_uring patch is also selected is a separate decision.
-
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. Oleg reviewed the final logic;
-   Linus ran the series; the non-flag path matches the old walk.
-2. Fixes a real bug that affects users? PASS. It is the fix for the
-   reported hang. The call sites are separate commits and cannot work
-   without this flag.
-3. Important issue? PASS. Hung reader with the event already pending.
-   HIGH.
-4. Small and contained? PASS. Two files, +14/−1.
-5. No new features or APIs? PASS. Internal wait-queue flag, not a
-   userspace API.
-6. Can apply to this tree? PASS. Applied cleanly onto the `v7.3.6`
-   files.
-
-**Step 9.3.** Record: Not a device-id, quirk, devicetree, build, or
-documentation exception. It qualifies as a normal bugfix.
-
-**Step 9.4.** Backport it. The 7.3.6 wait queue still lets an
-`EPOLLEXCLUSIVE` entry return 1 and stop a wake-one walk, so an eventfd
-or timerfd reader queued behind it never runs. This patch teaches
-`__wake_up_common()` to wake only one such poller and keep walking. It
-is safe before the epoll and io_uring patches set the flag, and those
-patches are wrong without it. The later “always queue at the tail”
-cleanups are not required.
-
-Verification:
-- [Phase 1] Commit `367ca6b6606c5` / upstream `0694c8f58a541d`; tags
-  match the message above; submission subject is `[PATCH 2/7]` and the
-  mbox `Cc:` includes `stable@vger.kernel.org`.
-- [Phase 2] Diff is +1 flag in `include/linux/wait.h` and the
-  `poll_woken` walk in `__wake_up_common()`. `v7.3.6` flags stop at
-  `WQ_FLAG_PRIORITY 0x10`.
-- [Phase 3] `git merge-base --is-ancestor df0108c5da561 v7.3.6`
-  succeeded. `964d54793da7` (bookmark cleanup) is not an ancestor.
-  `v7.3.6` `ep_ptable_queue_proc()` calls `add_wait_queue_exclusive()`.
-- [Phase 3] `eventfd_read()` and `timerfd` use
-  `wait_event_interruptible_locked_irq()`; `do_wait_intr_irq()` uses
-  `__add_wait_queue_entry_tail()`. `eventfd_write()` uses
-  `wake_up_locked_poll()` → `__wake_up_locked_key()` with
-  `nr_exclusive=1`.
-- [Phase 4] `b4 dig -c 0694c8f58a541d56e3c71a9cacd24155f9463702` found
-  the thread; Oleg’s `wake_up_all` concern and later `Reviewed-by:` are
-  in `/tmp/poll-excl.mbox`. Linus quoted the eventfd/timerfd hang.
-- [Phase 5] `__wake_up_common()` callers are the four sites in
-  `kernel/sched/wait.c`. `__wake_up_pollfree()` passes `nr_exclusive=0`
-  in `v7.3.6` and in the current file. `io_uring/poll.c` still calls
-  `add_wait_queue_exclusive()` and `io_poll_wake()` returns 1.
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  Upstream and the local commit are not ancestors of `v7.3.6`. `git
-  apply --check` of this commit onto the `v7.3.6` wait files succeeded;
-  the resulting loop keeps `list_for_each_entry_safe_from()` and adds
-  `poll_woken`.
-- [Phase 6] `git log v7.3.6..HEAD -S WQ_FLAG_POLL_EXCLUSIVE` lists only
-  this commit and `4de5e46088993` (eventpoll).
-- [Phase 8] Failure mode verified from the 7.3.6 queue order and wake-
-  one path: exclusive poller first, reader at the tail, walk stops,
-  reader stays asleep. Severity HIGH.
-- UNVERIFIED: No later mainline follow-up that rewrites `poll_woken` was
-  searched outside this branch and the lore thread. The landed patch
-  matches the acked version.
+- **Phase 1** — Located `5cc3c8f7264e` by a path-limited subject search
+  and checked the full commit message, authorship, and trailers against
+  the supplied candidate.
+- **Phase 2** — Compared `git show --numstat` and both diff hunks with
+  the local callbacks. Read the optional-clock, clock-rate,
+  `dev_err_probe()`, and reverse devres-release implementations to
+  verify ownership and error handling.
+- **Phase 3** — Blamed both probe regions, inspected `baf9899122b0`, and
+  checked release ancestry with `git merge-base --is-ancestor`. Reviewed
+  path-limited file, author, and function-name histories, the bias-level
+  fix, and `MAINTAINERS`.
+- **Phase 4** — Ran `b4 dig -c`, `-a`, and `-w`. Some individual lookups
+  returned 503, and direct web views failed. Downloaded both complete
+  revision-thread mboxes, compared their patch bodies, and read the
+  cover letters, recipients, and replies. Stable-list queries returned
+  403 on retry, and secondary searches yielded no matching discussion.
+- **Phase 5** — Semcode was unavailable. Used source searches and manual
+  tracing through I²C dispatch, ASoC registration, card bind/unbind,
+  clock acquisition/release, sysfs permissions, and the sibling codec
+  drivers.
+- **Phase 6** — Verified the tag and Makefile version, compared the
+  local file with the candidate parent, checked for equivalent fixes,
+  and ran the clean-apply check. Built the patched object in an isolated
+  configuration and used `nm` to confirm it references the real
+  `devm_clk_get_optional()` symbol. The checkout’s driver file was
+  untouched.
+- **Phase 7** — Checked the codec Kconfig and Makefile entries, the ASoC
+  maintainer entry, and the latest 20 local codec-directory commits.
+- **Phase 8** — Ran the two patched probe bodies in a host harness with
+  mocked kernel services. Present and absent clocks each produced one
+  lookup across three component-probe calls, with a fresh rate read each
+  time. Injected `-EPROBE_DEFER` and `-EIO` both returned before
+  component registration. These tests validate callback behavior.
+  Physical hardware behavior and field incidence remain unverified.
+- **Phase 9** — Read the local stable rules and weighed the verified
+  resource retention, application and test results, narrow trigger, and
+  hardware-testing gap.
 
 **YES**
 
- include/linux/wait.h |  1 +
- kernel/sched/wait.c  | 14 +++++++++++++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ sound/soc/codecs/es8311.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/wait.h b/include/linux/wait.h
-index 7e215330199cf..b5920435f166a 100644
---- a/include/linux/wait.h
-+++ b/include/linux/wait.h
-@@ -21,6 +21,7 @@ int default_wake_function(struct wait_queue_entry *wq_entry, unsigned mode, int
- #define WQ_FLAG_CUSTOM		0x04
- #define WQ_FLAG_DONE		0x08
- #define WQ_FLAG_PRIORITY	0x10
-+#define WQ_FLAG_POLL_EXCLUSIVE	0x20
+diff --git a/sound/soc/codecs/es8311.c b/sound/soc/codecs/es8311.c
+index 6fe3ae41afbd5..6c89cddacc13c 100644
+--- a/sound/soc/codecs/es8311.c
++++ b/sound/soc/codecs/es8311.c
+@@ -889,12 +889,6 @@ static int es8311_component_probe(struct snd_soc_component *component)
  
- /*
-  * A single wait-queue entry structure:
-diff --git a/kernel/sched/wait.c b/kernel/sched/wait.c
-index 477e4bf9c01e1..cb9de053fdb1b 100644
---- a/kernel/sched/wait.c
-+++ b/kernel/sched/wait.c
-@@ -86,6 +86,11 @@ EXPORT_SYMBOL(remove_wait_queue);
-  * may be at the head of the list, and can consume the event without any other
-  * tasks being woken if it's also an exclusive task.
-  *
-+ * An exclusive waiter that returns >0 promises to handle the event. Pollers
-+ * (EPOLLEXCLUSIVE) can't promise that, since userspace may never consume it.
-+ * They use WQ_FLAG_POLL_EXCLUSIVE instead: only one of them is woken, but they
-+ * never count against nr_exclusive or stop the walk.
-+ *
-  * There are circumstances in which we can try to wake a task which has already
-  * started to run but is not in state TASK_RUNNING. try_to_wake_up() returns
-  * zero in this (rare) case, and we handle it by continuing to scan the queue.
-@@ -94,6 +99,7 @@ static int __wake_up_common(struct wait_queue_head *wq_head, unsigned int mode,
- 			int nr_exclusive, int wake_flags, void *key)
- {
- 	wait_queue_entry_t *curr, *next;
-+	bool poll_woken = false;
+ 	es8311 = snd_soc_component_get_drvdata(component);
  
- 	lockdep_assert_held(&wq_head->lock);
+-	es8311->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(es8311->mclk)) {
+-		dev_err(component->dev, "invalid mclk\n");
+-		return PTR_ERR(es8311->mclk);
+-	}
+-
+ 	es8311->mclk_freq = clk_get_rate(es8311->mclk);
+ 	if (es8311->mclk_freq > 0 && es8311->mclk_freq < ES8311_MCLK_MAX_FREQ)
+ 		es8311_set_sysclk_constraints(es8311->mclk_freq, es8311);
+@@ -943,6 +937,10 @@ static int es8311_i2c_probe(struct i2c_client *i2c_client)
+ 	if (es8311 == NULL)
+ 		return -ENOMEM;
  
-@@ -106,10 +112,16 @@ static int __wake_up_common(struct wait_queue_head *wq_head, unsigned int mode,
- 		unsigned flags = curr->flags;
- 		int ret;
- 
-+		if ((flags & WQ_FLAG_POLL_EXCLUSIVE) && poll_woken)
-+			continue;
- 		ret = curr->func(curr, mode, wake_flags, key);
- 		if (ret < 0)
- 			break;
--		if (ret && (flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive)
-+		if (!ret)
-+			continue;
-+		if (flags & WQ_FLAG_POLL_EXCLUSIVE)
-+			poll_woken = nr_exclusive > 0;
-+		else if ((flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive)
- 			break;
- 	}
- 
++	es8311->mclk = devm_clk_get_optional(dev, "mclk");
++	if (IS_ERR(es8311->mclk))
++		return dev_err_probe(dev, PTR_ERR(es8311->mclk), "invalid mclk\n");
++
+ 	es8311->regmap =
+ 		devm_regmap_init_i2c(i2c_client, &es8311_regmap_config);
+ 	if (IS_ERR(es8311->regmap))
 -- 
 2.53.0
 
