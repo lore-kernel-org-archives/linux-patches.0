@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868636;
-	b=MmkT8HgvACje6Fp1snniRHhop5yadq6PmlIKie0UwxsbHTs+qf3VigDpqN1dhURdoNBj
-	 Tm2NK+GToEO3w1/3pUa9XQkn8SBYGwvwaXgw1g12xxJDSEAoan2YDlwy2qWmNG9ysOmlO
-	 g/cZB5T1hRVASQaVZOFk8uSaYIoHal5jC61hqXtYcGEtoatIVLR+kvzqeD46gpXUEUw7t
-	 7rsfZY7lFTdA3/Gm/tnddUjomdJym5V8ELZ8yB6krfPSIvqddxhS8xYs7TJDuk2S/OJn/
-	 BPfeczwgZOZH9+aw9bbntnAsMmD3tMs78VnsPdYGJqKnng91f2CXL7Ugw0ewDsk2Yhg==
+	t=1797868638;
+	b=GNIIbgVmmh1TRHxwmxwliS1wbDtznoceyZu+Uy+7k06FHgXn1GwGersEqmsH5AJWVWeA
+	 04zx7VO0T2wHdtS6dgdvgZLXBubbfKpb6XbWQcUZdcWFn6z3Hsz2vT48mpFYQd0sfoClg
+	 0bRnFvuEEsUEJYplDbZ+CJzr5loj8ksBoiC6NqG59u+Z2L4fM7GFzdv+XDemR2KsVj02L
+	 zbidirVvrZHEDhYxUmDdbjS86Vt/7jYEUSluvnbB+TRJsb2aQd9uGCBOMYl8R2SfrAUwj
+	 9DYWYM/907pMrtpNqeEdSYEIbF+QjohgiTCXnuX7JDaNB//nDdZAMd/ygZGnXL8BZbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868638;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=W+M7Iu29VUyilZcyrTtOKkIyOeuRsVPSfjgShDNcXK8=;
-	b=gN2tuDdYawwlG6Sg+nujZ/qH3MH9ioK9pq/LvTcxpedLmr46xtpCh+PXWy2ATMUxlO8R
-	 9MhkDRlO1XRaUeTGTmYO4Z61m3GoQLQMxxYAdcfpLoB0BbekE4g3soakmtPPKMwe5//fh
-	 e/sVO9NSkRc+m3hnqt5hxQQQb/CMyD7OLI7mov2DtEi+e5115igP71jyyBEb9RznvClM5
-	 9AnobH77noor+zjYVGr76vwhG+aZnXhYEo/D1uRK0BMT/lLRSYjFhBnrrQsGLtCUYL3u5
-	 VV3uDfNDE8FKVHLsn9NClRDlqI+PgiqeH49AnbdVF0OALyWcOIx1aOldiExSA9RX6uQ==
+	bh=xgc6GY/HVnYoWeVAJkoE9ODRZamTYhp5Nhp1VMPGfw4=;
+	b=Gp4XpAzwHNPG7VnnRly1N7TrgCRi7hPMz5OJPA4mrcOJq6AA/up4hyUe5JjbXPiH6FCj
+	 8eWJm/hBNFFatsDLwB+vSz4O5ONL68KAIuPXmMAAo1ka8F7gDL7ivQU7lAT1hyMcXiP8r
+	 BmT+nOc2UqIn9OnP11Vnwgyy4XtZCRZU1MoaHWe9/j0K/oeAomd6YYc/b8cIazzGPsCj2
+	 pOsMLOsVABDG/kBoqsoM9tz01SU5/Tz/tJlewlcuH5yrDRaTGYROcf2w3cSAOTLzeqNq0
+	 /YXP1GrB7dk6ukYhTtfQe21Bnh3M1ddYJGY6JkaokaiBksgdO5w3Ag74BkMMYUgJnQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0d5nQ2Zt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2kFRjNbh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649CE606A333;
-	Mon, 21 Dec 2026 15:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9334606A31A;
+	Mon, 21 Dec 2026 15:57:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0d5nQ2Zt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C20AE1F000D9;
-	Mon, 21 Dec 2026 15:57:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2kFRjNbh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45AA81F000D9;
+	Mon, 21 Dec 2026 15:57:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868636;
-	bh=W+M7Iu29VUyilZcyrTtOKkIyOeuRsVPSfjgShDNcXK8=;
+	s=korg; t=1797868638;
+	bh=xgc6GY/HVnYoWeVAJkoE9ODRZamTYhp5Nhp1VMPGfw4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0d5nQ2ZtVwdciP5/hoSZTnPDO3SZxCo9oU3Qynm+XPM5V9R7P/szljCdclWPVvCg9
-	 Pg+3yIlA6HNVTiNf/O0DoH4CqNaJV+IbHD6M3LY1ywei+GaPH5hUfd7PfH4PdeN59g
-	 rvl8wpLosZcptkLW1p4PqccJ8FIV6Z8lM0GHsz+M=
+	b=2kFRjNbhnTtv7Dgtejzd5FyGr14Jqp1QAa5F7D4VYN3VILovK7cfQMSnHvlJjiByB
+	 FhfBX1WkE2LHCX5KXxQgWYySgIOfvPkwb/chFwDsz/k9gSXgF4DbI1liBNvAoSTB8b
+	 izXVyPgCZ16CoDZIv3UN9uPkap74ES7+SGxGriN4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>
-Subject: [PATCH 7.3 031/359] ovl: reject file handles with len below the header size
-Date: Mon, 21 Dec 2026 16:48:51 +0100
-Message-ID: <20261221155106.735397453@linuxfoundation.org>
+	Song Yan <imeoer@gmail.com>,
+	Amir Goldstein <amir73il@gmail.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 7.3 032/359] ovl: do not revalidate disconnected real dentries
+Date: Mon, 21 Dec 2026 16:48:52 +0100
+Message-ID: <20261221155106.758150695@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,54 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Song Yan <imeoer@gmail.com>
 
-commit f2d8ec9e5f87a59a7ce8508f6a0db7c7b98560fe upstream.
+commit c2531939d5b959ece481f2c9f062cf53fe8a59da upstream.
 
-Decoding an overlay file handle whose len is smaller than its header
-can cause out-of-bounds reads in ->fh_to_dentry() of the layer's fs.
+When looking up a copied-up non-directory file with a lower origin
+after dcache eviction (e.g. drop_caches=2), ovl_lookup() decodes
+trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
+stores the resulting disconnected dentry (d_parent == d, d_name == "/")
+in oe->lowerstack[0].dentry.
 
-fb->len is the size of the header plus the real fid, and it comes from
-an exported file handle, an xattr or the name of an index entry.
-ovl_decode_real_fh() subtracts the header from it, so it can't be
-smaller than the header. But ovl_check_fb_len() only checks len against
-the size of the buffer, and btrfs, ceph and nilfs2 compare the negative
-fh_len that they get with a size_t:
+On the next cached lookup, ovl_revalidate_real() invokes
+d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
+dentry, passing d's own non-directory inode as dir and "/" as name.
+VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
+lowerdir this fails persistently with -ESTALE: since v7.1 (commits
+2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
+while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
+immediately; on older kernels fuse_get_dentry() invalidates the entry
+timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
+which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
+-ESTALE without dropping the overlay dentry, subsequent accesses keep
+failing until the overlay dentry is evicted.
 
-    ovl_decode_real_fh()
-      bytes = fb.len - offsetof(struct ovl_fb, fid)  = 20 - 21 = -1
-      exportfs_decode_fh(.., bytes >> 2, ..)         fh_len    = -1
-        ceph_fh_to_dentry()
-          fh_len < sizeof(*fh) / BYTES_PER_U32       false
-          __fh_to_dentry(sb, fh->ino)                past the buffer
+Reproducer with a FUSE lowerdir (index=on ensures origin decoding is
+enabled for FUSE's null s_uuid even when redirect_dir/xino are off):
 
-The fix used here is to treat a len below the header size as an invalid
-file handle.
+  mount -t overlay ovl \
+    -o lowerdir=lower,upperdir=upper,workdir=work,index=on merged
+  echo copied >> merged/f
+  sync && echo 2 > /proc/sys/vm/drop_caches
+  stat merged/f   # ok
+  cat merged/f    # ESTALE
 
-An index entry now fails the mount if its name, or the origin xattr
-that it is verified against, has such a len. It was kept or cleaned up
-as stale before. overlayfs never writes such a len.
+Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
+and return 1, matching VFS behavior.  The upper dentry is still
+revalidated as usual, and a root or disconnected lower origin dentry
+has no parent-child name binding to revalidate.
 
 Fixes: a9d019573e88 ("ovl: lookup non-dir copy-up-origin by file handle")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Song Yan <imeoer@gmail.com>
+Link: https://patch.msgid.link/20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/overlayfs/namei.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/overlayfs/super.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/fs/overlayfs/namei.c
-+++ b/fs/overlayfs/namei.c
-@@ -96,7 +96,8 @@ static int ovl_acceptable(void *ctx, str
-  */
- int ovl_check_fb_len(struct ovl_fb *fb, int fb_len)
- {
--	if (fb_len < sizeof(struct ovl_fb) || fb_len < fb->len)
-+	if (fb_len < sizeof(struct ovl_fb) || fb_len < fb->len ||
-+	    fb->len < sizeof(struct ovl_fb))
- 		return -EINVAL;
+--- a/fs/overlayfs/super.c
++++ b/fs/overlayfs/super.c
+@@ -95,6 +95,10 @@ static int ovl_revalidate_real(struct de
+ 		struct inode *dir;
+ 		struct name_snapshot n;
  
- 	if (fb->magic != OVL_FH_MAGIC)
++		/* Like the VFS, do not revalidate a root or disconnected dentry */
++		if (IS_ROOT(d))
++			return 1;
++
+ 		if (flags & LOOKUP_RCU) {
+ 			parent = READ_ONCE(d->d_parent);
+ 			dir = d_inode_rcu(parent);
 
 
