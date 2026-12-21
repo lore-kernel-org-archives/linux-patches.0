@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874189;
-	b=VgayfVOvlSH4p69x4IrFxMdfMxmBCpnU9WR4a50oLLUcfrNVdqY7WAFW9BJo/9AtrNQv
-	 xUvdXGJdGucJ5bmKcszyH9Od8+0JiFrI+ctcKZ3kD89zDsYXoGcgyY+rrIdpTuZ4A0Qyj
-	 Umr+kEjhcecwaVaCzHgrLdgN0NwWjqrfM5KdwTqlYoQSjpM+vVh8tJm+CoZhrK+Z1/qPu
-	 RLQn4KuSWc4dqe9BK5S/RpNcmz9KmSJFdU/ALQOKVNTG5IqpGBU7VpQcc0rqDwx4pJXhQ
-	 bI7qG/E697tAIoeo5OcBVpFmANjBbuo9XrN1eKFfj0Uu6N9WXuPIuaY82/C/hHBkb0A==
+	t=1797874191;
+	b=xpf5WzrG/33woL1RilzxkfARYk6x0TCHetMYonuVGXyDWF1mE2ls9zYcdcENI8zTMTjc
+	 t4hu2cgWYbml4ROZMf1z5XhtRfyPqeA6eOfFqJPKkdc0c34YHQa7N97Nw/7my0KPvmPwZ
+	 lqLlwcIWTUAz5t0/ujwRV0NAP+5Zbg/6SUubXu/tbvpz0Fx+X94NZhTAQgojJZBNsbxv6
+	 1sNRjHYlnYDuqmjRpF4ZrxogBzBNEW449aC0BdGfMuNv5T2F8+QM5g30xiUtoYg4AtBNP
+	 h2s+Ijs5a60Nqnipw84BNB6p9qPuCYu8gYjDIlkOLoPS+1O6LEvcaRYfT1p5V4zOKFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874191;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6pa0C2NN7EIzdh7yHTvqc85zDT9dQ8AYuekOcU04DCc=;
-	b=Vfl5avaf6sYREa6P3qu4npdu54hRaGWammi+8Fdp1NVE++dbiSHmp1eO5qMV0aXqvkY3
-	 FTwD30sPawG8u2NkY6R5EKHlDjzFiyjsiXlwJm9V+WpbjvEkVQTOlT17bykl9JflHriW4
-	 cTgQtOJomNJTySziyfLTGQ4OlkSSsbHkgX6U2Ux8ZEiwEOziQ+fFcKeu8SZkcQQEQUN+X
-	 VW60kTCoT6cIApOh79lXssAaKamVPR3h/iiBMLa+G/8nPWI+OM7oDlGZyB5vBq0jrk4VM
-	 ybT76Q8gGa3HeAqOqbe73j/Xd72A3BEwJwYfWfUL6OsYkdEHUlSjZVUx2+i7x47zV3A==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=xRdKJcCKe04KWwsZjoSDhFb3HvS6st6ax1RcCouPMt0=;
+	b=JBawhc2Sc1cAF16/W1p3hq4XhjA3xIvsMZCMIHhc22flQ1v4SjtHVe2Hc8gOUkR8Jcn5
+	 sZptMWDE+Ez8K03fAiPlb7pTggndpo73tE3LwPSWUBZnKVXrc+v1IcnbB7KPTc/2Vxj9Y
+	 v2eGDRCZuoc5g8Auc5ceVXo/je8Rp3HPR9IeWIO7mj58PrUoAtCUTgs+puqsjiE6ub7wr
+	 KDh8FPFn0YtjrnFHLQogucy2c/+KBQ1l4LgOvxCcpLomL9B1yw/99s3pd0eKggfnwfId6
+	 fU8T+8PsPEtoI/WRhHy6h0Egw+5PM5CyXbil7bofFjm74homHLai6BpJ3qKcLbMY2Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTxXuMKh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/fjVFna";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA705609511C;
-	Mon, 21 Dec 2026 17:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9748606DA78;
+	Mon, 21 Dec 2026 17:29:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTxXuMKh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251191F000DA;
-	Mon, 21 Dec 2026 17:29:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/fjVFna
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB24E1F000DA;
+	Mon, 21 Dec 2026 17:29:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874189;
-	bh=6pa0C2NN7EIzdh7yHTvqc85zDT9dQ8AYuekOcU04DCc=;
+	s=k20260515; t=1797874190;
+	bh=xRdKJcCKe04KWwsZjoSDhFb3HvS6st6ax1RcCouPMt0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fTxXuMKh+c5CVHwnJfhitO78CVFxLDCl79riy07XrqjYLgqeWJHdvIRUyAmQEYwsj
-	 EONGmWRKZt5BxeFEx8FnF0wFvozesmsu1h0xSe/ARJdhNREulMaYBndgkUYR308VZC
-	 AnOj2iZyc6riM3zKUxo+/FejA/0fENgCpn3NXfE9Z2lE8RHgzmlcH0pjMWesTyRU4w
-	 8ERqWXWhRT27VhcKThrz/u3dT6NJuaDyTbUSEN/MLpxFn4eHjCPNQAVD9HtO9n7Owm
-	 sz1XKhXntF62xdmVaqAFrFIZRhILxuPqB/ni5GbIaobVPArBdp1Ekp2yVeaTLsmcOv
-	 FbqdK27kgZeow==
+	b=O/fjVFnaUT/SFlO/QDihNYWkQjXYpLqNzbJ3aYImPobv5+eM3n01h0OYogFO9T8xF
+	 ZPOGi49OthPLCF94GH9EbWlrJ3hdf+igi2E0MIC8d79vJI/zoidENgaVmynYmjowZY
+	 vSnk7NBim8A8JHCuhJmM8wJonnGBzRm0ElzYrAfp7d2S9KPqf49nuhvh8ir9/rkZip
+	 H+ZvhmP1LQPXLqjP5/gQN/QAob1wP6xPHDUfrSMvlgV7oyzUQ9E5E0bhmoLV5N5DIF
+	 22+w8mt4wWVpqlUNWRWwXKR3n6jn+4U4Wi+5SKzsBybeN4JaC9QzfyIBehv4YODV05
+	 ZkulzggEMgEsA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Paul E. McKenney" <paulmck@kernel.org>,
+Cc: Alexey Subbota <subbota-job@yandex.ru>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	frederic@kernel.org,
-	quic_neeraju@quicinc.com,
-	josh@joshtriplett.org,
-	corbet@lwn.net,
-	rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU
-Date: Mon, 21 Dec 2026 11:57:22 -0500
-Message-ID: <20261221171316.1184659-527-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: msi-ec: Add MSI Creator Z16 A11UE EC firmware
+Date: Mon, 21 Dec 2026 11:57:23 -0500
+Message-ID: <20261221171316.1184659-528-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,306 +65,181 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Paul E. McKenney" <paulmck@kernel.org>
+From: Alexey Subbota <subbota-job@yandex.ru>
 
-[ Upstream commit b3eb16109ae108c3464b0f5f8850ca4b6085561a ]
+[ Upstream commit 68f1b80d34d3a3d47d4de704485c071a6c29d023 ]
 
-Now that RCU Tasks Trace has been re-implemented in terms of SRCU,
-update stallwarn.rst to remove obsolete verbiage about RCU Tasks Trace
-stall warnings.
+Add EC firmware version 1571EMS1.106 (MSI Creator Z16 A11UE) to the
+list of firmwares handled by CONF14. The EC register layout matches
+CONF14 field for field (verified against the out-of-tree msi-ec
+configuration for this firmware, where it is part of CONF_G2_10).
 
-Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
+Tested on a Creator Z16 A11UE with this driver built against
+7.2.9: the module loads, charge_control_start_threshold and
+charge_control_end_threshold read the values set by the EC, and
+writing charge_control_end_threshold is applied and reads back.
+
+Assisted-by: LLM
+Signed-off-by: Alexey Subbota <subbota-job@yandex.ru>
+Link: https://patch.msgid.link/20261013212228.17349-1-subbota-job@yandex.ru
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `b3eb16109ae1` to the checked-out **Linux v7.3.6** tree. Its
-RCU Tasks Trace implementation uses SRCU, but its stall guide still
-tells readers to expect `INFO: rcu_tasks_trace detected stalls on tasks`
-and to tune that warning with `rcupdate.rcu_task_stall_timeout`. The
-conversion removed the code that printed that message. The documentation
-patch applies cleanly and preserves the example for classic Tasks RCU,
-which still emits its warning.
+I recommend backporting this to 7.3.y (verdict YES). It is a one-line
+firmware ID addition to a table that already exists in this tree.
+Without it the driver refuses to load on the MSI Creator Z16 A11UE.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
+- **1.1 Subject:** `platform/x86: msi-ec:`. The verb is "Add": it adds
+  firmware `1571EMS1.106` to the list that uses the existing CONF14
+  register layout.
+- **1.2 Tags:**
+  - Signed-off-by: Alexey Subbota (author).
+  - Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
+  - Link: patch.msgid.link/20261013212228.17349-1-subbota-job@yandex.ru.
+  - Assisted-by: LLM.
+  - There is no Reported-by, Fixes or Cc: stable.
+- **1.3 Body:** The author says the EC register layout matches CONF14
+  field for field, checked against the out-of-tree msi-ec config
+  (CONF_G2_10). They tested it on the real laptop with the driver built
+  against 7.2.9: the module loads, the charge thresholds read back, and
+  a written end threshold takes effect.
+- **1.4 Hidden bug fix?** Not a bug fix in the usual sense. It belongs
+  to the device-ID / hardware-enablement exception: without the entry
+  the driver will not load on this machine.
 
-- **1.1 Record:** Subsystem `doc` (RCU documentation). Action `Update`.
-  The stated intent is to bring the stall guide into line with the Tasks
-  Trace implementation.
-- **1.2 Record:** The sole trailer is `Signed-off-by: Paul E. McKenney
-  <paulmck@kernel.org>`. There are no reporter, tester, reviewer,
-  acknowledgment, link, `Fixes`, or stable trailers.
-- **1.3 Record:** The body identifies the SRCU conversion as the reason
-  the warning description became obsolete. It cites no affected release,
-  incident, crash, or reproducer.
-- **1.4 Record:** This is an explicit documentation fix. The diff
-  contains no hidden runtime change.
+## Phase 2: Diff
+- **2.1:** One line added to `ALLOWED_FW_14[]` (a `__initconst` string
+  array) in `drivers/platform/x86/msi-ec.c`. No function changes.
+- **2.2:** `load_configuration()` (`msi-ec.c:1399`) checks the EC
+  firmware string against each `CONFIGS[i]->allowed_fw` with
+  `match_string()`. If nothing matches it returns `-EOPNOTSUPP` and
+  `msi_ec_init()` fails. After the change, this firmware selects CONF14
+  and the module loads.
+- **2.3:** Category (h): a hardware ID table entry.
+- **2.4:** Obviously correct. The only machines affected are ones whose
+  EC reports exactly `1571EMS1.106`. Every other machine behaves as
+  before.
 
-### Phase 2 — Diff
+## Phase 3: Git history
+- **3.1:** CONF14 and `ALLOWED_FW_14` are present in v7.3.6 (`msi-
+  ec.c:1134` and `:1142`). The Raider A18 entry (27ef0cdcdc208) is
+  already in the list, and that commit is in v7.3.
+- **3.2:** There is no Fixes: tag, so there is no original buggy commit
+  to trace.
+- **3.3:** Recent mainline commits to this file are similar firmware
+  additions (c61adb22fef8a Katana 15 B13VFK to FW_10, 81eb2b361ebf8 GL65
+  to FW_1) plus a71b8f... (charge-threshold fix, already here as
+  df9025ae12811). Each is independent; this commit is standalone.
+- **3.4:** The author is a one-off contributor. The patch went through
+  the subsystem maintainer.
+- **3.5:** No dependencies. `git apply --check` against this tree
+  succeeds, with hunk #1 at offset -2.
 
-- **2.1 Record:** One file, `Documentation/RCU/stallwarn.rst`, with 9
-  insertions and 13 deletions in two hunks. No function changes.
-- **2.2 Record:** The first hunk explains why Tasks Trace has no CPU
-  stall warning of its own and drops the separate RCU-sched listing. The
-  second narrows the timeout description to classic Tasks RCU and
-  removes the obsolete Tasks Trace example. The local RCU design guide
-  also describes RCU-sched as a historical flavor consolidated into RCU.
-  [Stall guide](/home/sasha/linux-
-  cve/Documentation/RCU/stallwarn.rst:125) · [RCU design
-  guide](/home/sasha/linux-
-  cve/Documentation/RCU/Design/Requirements/Requirements.rst:2543)
-- **2.3 Record:** The bug is incorrect diagnostic guidance. A reader
-  investigating a Tasks Trace grace period is directed to a message its
-  implementation cannot emit.
-- **2.4 Record:** The correction is narrow and introduces no runtime
-  regression risk. One pre-existing error survives in the edited
-  paragraph. It says the timeout is in **seconds**, while the code
-  compares it directly against **jiffies**. The parameter reference
-  gives the correct unit. [Timeout comparison](/home/sasha/linux-
-  cve/kernel/rcu/tasks.h:875) · [Parameter reference](/home/sasha/linux-
-  cve/Documentation/admin-guide/kernel-parameters.txt:6424)
+## Phase 4: Mailing list
+- **4.1:** `b4 dig -a` finds a single version, v1 (2026-10-14). The
+  thread has exactly two messages: the patch and Ilpo's reply (b4-ty
+  "applied" message). No NAKs and no concerns raised.
+- **4.2:** Ilpo, the pdx86 maintainer, reviewed and applied it.
+- **4.3:** There is no separate bug report; the author's own hardware
+  test is the evidence.
+- **4.4:** Not part of a series.
+- **4.5:** The thread contains no mention of stable.
 
-### Phase 3 — Git history
+## Phase 5: Code semantics
+- **5.1–5.3:** The only consumer is `load_configuration()`, called once
+  from `msi_ec_init()` at module init. The whole array is `__initconst`
+  and is freed after init.
+- **5.4:** It is reached on module load. The module autoloads through
+  `MODULE_DEVICE_TABLE(dmi, msi_dmi_table)` on MSI machines.
+- **5.5:** The pattern is the same as the other `ALLOWED_FW_*`
+  additions.
 
-- **3.1 Record:** Blame attributes the Tasks Trace wording and example
-  to `3abf176d64ac3`, first released in v6.3. The wording became stale
-  with `c27cea4416a39`, first released in v7.0. Its diff removes the
-  exact warning string and the Tasks Trace registration that used the
-  old grace-period wait path.
-- **3.2 Record:** No `Fixes` trailer exists. I independently verified
-  that the conversion is an ancestor of local `HEAD`.
-- **3.3 Record:** Recent local history includes `aa7acf34c50b9` (RCU
-  typos) and `bea1d19f03644` (another stall cause). The local file still
-  contains both obsolete passages. The candidate is standalone despite
-  being posted in a series.
-- **3.4 Record:** McKenney is a listed RCU maintainer. He authored the
-  conversion and related Tasks Trace documentation, including
-  `ad6ef775cbeff` on grace-period semantics.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:22933)
-- **3.5 Record:** The SRCU conversion is the semantic prerequisite. It
-  is present, and no additional patch is needed to apply the
-  documentation change.
+## Phase 6: Local tree
+- **6.1:** The tree is v7.3.6 (Makefile 7.3.6). The CONF14 table exists
+  here.
+- **6.2:** It applies cleanly (offset -2 lines).
+- **6.3:** `1571EMS1.106` is not in the tree yet.
 
-### Phase 4 — Mailing lists
+## Phase 7: Subsystem
+- **7.1:** `drivers/platform/x86` laptop EC driver. Peripheral: it only
+  affects MSI laptops.
+- **7.2:** The file is active, but most changes are table additions.
 
-- **4.1 Record:** `b4 dig` returned server errors. The mirrored RCU
-  archive yielded v1, posted September 19 UTC, and v2, posted October 7
-  UTC. Both have the same patch ID as the candidate. The archive
-  returned exactly those two revisions and showed no direct reply,
-  objection, or stable nomination on either patch. [Original
-  posting]‌(https://lists.openwall.net/linux-kernel/2026/09/19/97) ·
-  [Revision 2](https://lists.openwall.net/linux-kernel/2026/10/07/1803)
-- **4.2 Record:** Both messages went to `rcu@vger.kernel.org`, copying
-  LKML, Meta’s kernel team, Steven Rostedt, and McKenney. The postings
-  record no independent review or test endorsement. [Patch
-  headers](https://lists.openwall.net/linux-kernel/2026/10/07/1803)
-- **4.3 Record:** There is no linked bug report or named reporter. An
-  affected-user count is unverified.
-- **4.4 Record:** This was patch 1 of 9 in v1 and patch 1 of 10 in v2.
-  The v2 cover letter identifies an added tenth patch and additional
-  tags. The documentation diff itself is identical across revisions.
-  [Series cover letter](https://lists.openwall.net/linux-
-  kernel/2026/10/07/1786)
-- **4.5 Record:** The stable-list mirror returned no results for the
-  exact subject or for a search combining `stallwarn.rst` and `Tasks
-  Trace` over the review period. Direct stable-lore access returned HTTP
-  403. No stable-specific discussion was verified.
+## Phase 8: Impact and risk
+- **8.1:** Only Creator Z16 A11UE owners with EC firmware
+  `1571EMS1.106`.
+- **8.2:** Triggered on every boot on that laptop.
+- **8.3:** Without the entry, the driver refuses to load. Charge
+  thresholds, fan and shift modes, webcam block, cooler boost and the
+  LEDs are all unavailable. Severity is MEDIUM: missing hardware
+  support, not a crash.
+- **8.4:** Benefit is moderate for affected users. Risk is close to
+  zero: one string in an init-only table. The trade-off clearly favours
+  backporting.
 
-### Phase 5 — Code semantics
+## Phase 9: Synthesis
+- **9.1 For:** classic hardware-ID table addition; tested on the real
+  hardware; reviewed by the maintainer; one line; applies cleanly;
+  sibling firmware additions to the same file were in v7.3. **Against:**
+  none of substance. **Unresolved:** I have not independently checked
+  the register-layout claim; the author's hardware test supports it.
+- **9.2 Stable rules:**
+  1. Correct and tested: PASS (hardware tested).
+  2. Real user issue: PASS (driver does not load on this laptop).
+  3. Importance: PASS through the device-ID exception.
+  4. Small: PASS (one line).
+  5. No new features or APIs: PASS (existing config).
+  6. Applies here: PASS.
+- **9.3 Exception:** Device ID / quirk table addition to an existing
+  driver.
 
-- **5.1 Record:** No functions are modified. The relevant existing
-  functions are the Tasks Trace wrappers and the classic Tasks RCU
-  holdout scanner.
-- **5.2 Record:** Classic Tasks RCU registers `rcu_tasks_wait_gp()` as
-  its grace-period function and `check_all_holdout_tasks()` as its
-  holdout scanner. That scanner calls `check_holdout_task()`. [Grace-
-  period registration](/home/sasha/linux-cve/kernel/rcu/tasks.h:1026) ·
-  [Scanner registration](/home/sasha/linux-cve/kernel/rcu/tasks.h:1248)
-- **5.3 Record:** `call_rcu_tasks_trace()` calls `call_srcu()`, and
-  `synchronize_rcu_tasks_trace()` calls `synchronize_srcu()`, both on
-  `rcu_tasks_trace_srcu_struct`. Classic `check_holdout_task()` prints
-  the retained warning and calls `sched_show_task()`. [Tasks Trace
-  wrappers](/home/sasha/linux-cve/include/linux/rcupdate_trace.h:157) ·
-  [Classic warning](/home/sasha/linux-cve/kernel/rcu/tasks.h:1112)
-- **5.4 Record:** On the classic path, the timeout check in
-  `rcu_tasks_wait_gp()` passes a report flag to the holdout scanner.
-  Tasks Trace delegates its grace period to SRCU. The documentation
-  error is reachable by reading the guide and requires no syscall or
-  privilege.
-- **5.5 Record:** A scoped search found the obsolete Tasks Trace message
-  in the guide and no emitter in the local RCU implementation. Tree RCU
-  has its own CPU/task stall message. [Tree RCU
-  warning](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:657)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138e`. Both the SRCU implementation and the stale
-  documentation are present. [Local SRCU definition](/home/sasha/linux-
-  cve/kernel/rcu/tasks.h:1616) · [Obsolete example](/home/sasha/linux-
-  cve/Documentation/RCU/stallwarn.rst:227)
-- **6.2 Record:** The local document blob is `d7c8eff633174`, exactly
-  the candidate’s preimage. `git apply --check --verbose` succeeded
-  without adjustments.
-- **6.3 Record:** The file history, matching preimage, and current text
-  establish that no equivalent correction has resolved either passage in
-  this checkout.
-
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **CORE**, RCU. The affected artifact is its diagnostic
-  guide.
-- **7.2 Record:** The last 20 path-limited RCU commits show active work,
-  including SRCU fixes and Tasks Trace torture-test changes. The
-  document’s own history still leads back to the older wording.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is readers diagnosing RCU
-  stalls, particularly on kernels with `CONFIG_TASKS_TRACE_RCU`.
-  [Configuration guard](/home/sasha/linux-
-  cve/include/linux/rcupdate_trace.h:35)
-- **8.2 Record:** The misleading guidance matters when a reader looks
-  for a Tasks Trace stall message or tries to tune its interval. How
-  often readers encounter it is unverified.
-- **8.3 Record:** **LOW severity.** The demonstrated failure is
-  inaccurate troubleshooting guidance. No crash, corruption, or security
-  impact is attributed to the documentation.
-- **8.4 Record:** The benefit is concrete and narrowly scoped. It
-  removes a nonexistent diagnostic from the guide. Backport risk is very
-  low given the matching preimage, clean application, and successful
-  rendering.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** The local implementation, removed warning emitter,
-  exact document preimage, and clean render favor backporting. The
-  limitations are the low severity, absence of a documented user
-  incident, and the pre-existing timeout-unit error. None undermines the
-  Tasks Trace correction.
-- **9.2 Record:**
-
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Verified the changed
-  diagnostic claims against both code paths and rendered both document
-  versions. |
-  | Fixes a real user-facing bug | PASS | The local guide names a
-  warning whose emitter was removed. |
-  | Fixes a serious runtime issue | FAIL | Impact is limited to
-  troubleshooting guidance. |
-  | Small and contained | PASS | Two hunks, one documentation file,
-  +9/−13. |
-  | No new feature or API | PASS | Only prose and example output change.
-  |
-  | Applies to the local tree | PASS | Exact preimage and successful
-  `git apply --check`. |
-
-- **9.3 Record:** The requested documentation-fix exception applies. The
-  correction has a practical diagnostic benefit beyond spelling or
-  style. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** Recommend the backport to v7.3.6 on the verified
-  documentation mismatch and clean applicability.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the repository, checked for its project-memory index,
-and read the candidate’s full Git message. No matching memory index was
-present. The subject, body, author, and sole trailer match the supplied
-candidate. |
-| 2 | Read the full patch and `--numstat`, inspected both local
-passages, and compared the RCU design guide and parameter reference with
-the implementation. Confirmed the scope, RCU-sched consolidation, and
-pre-existing units discrepancy. |
-| 3 | Ran line-limited blame, path-limited file and author histories,
-`git show` on the wording and conversion commits, and `git merge-base
---is-ancestor` against release tags and `HEAD`. Verified both release
-boundaries and local ancestry. |
-| 4 | Ran `b4 dig -c`, retried, and ran `-a` and `-w`. Direct lookups
-failed. Read both mirrored thread mailboxes and their recipients and
-reply headers. `git patch-id --stable` yielded
-`305cdf21aba3834399830e44cd22ff7cd15320da` for both postings and the
-candidate. Checked the cover letter, RCU revision search, and stable-
-list searches. |
-| 5 | Used scoped source searches and read the wrappers, SRCU object,
-classic grace-period registration, timeout comparison, holdout
-callbacks, and diagnostic emitters. These establish which warning the
-timeout controls. |
-| 6 | Checked `git describe`, `HEAD`, Makefile version fields, file blob
-IDs, local diff, file history, and patch applicability. Confirmed
-v7.3.6, an exact preimage, and a clean application check. |
-| 7 | Read the RCU `MAINTAINERS` entry and the last 20 path-limited
-subsystem commits. |
-| 8 | Checked the config guard and rendered both document blobs to HTML
-with Docutils. Both rendered without warnings. Assertions confirmed the
-classic warning and parameter heading appear in both, and the obsolete
-Tasks Trace example appears only in the original. |
-| 9 | Compared those results with the local stable rules and the
-requested documentation exception. Independent testing, affected-user
-count, and discussion outside the searched archives remain unverified
-and carry no weight in the verdict. |
+## Verification
+- [Phase 1] Read the commit message from `git show 68f1b80d34d3a`: tags
+  are author SoB, Reviewed-by and SoB from Ilpo Järvinen, and a Link. No
+  Reported-by or Fixes.
+- [Phase 2] Read `load_configuration()` at `msi-ec.c:1399-1430`: an
+  unmatched firmware returns `-EOPNOTSUPP` and `msi_ec_init()` fails.
+- [Phase 3] `git merge-base --is-ancestor`: 27ef0cdcdc208 and
+  0b30e6e583b29 (earlier firmware additions) are in v7.3. df9025ae12811
+  is in v7.3..v7.3.6.
+- [Phase 3] `git log master -- drivers/platform/x86/msi-ec.c`: upstream
+  commit is 68f1b80d34d3a; the sibling commits c61adb22fef8a and
+  81eb2b361ebf8 are independent.
+- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -m`: two messages (patch and
+  Ilpo's reply), no stable mention, no objections.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git format-patch | git
+  apply --check`: applies, hunk at offset -2.
+- UNVERIFIED: that the Z16 A11UE EC layout matches CONF14 exactly. I
+  relied on the author's statement and their test report.
 
 **YES**
 
- Documentation/RCU/stallwarn.rst | 22 +++++++++-------------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ drivers/platform/x86/msi-ec.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/RCU/stallwarn.rst b/Documentation/RCU/stallwarn.rst
-index d7c8eff633174..a986358a5c279 100644
---- a/Documentation/RCU/stallwarn.rst
-+++ b/Documentation/RCU/stallwarn.rst
-@@ -122,10 +122,11 @@ warnings:
- 	of RCU CPU stall warnings, eventually leading to the realization
- 	that the CPU had failed.
+diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
+index 86d4880474ad6..5247c25fcdf69 100644
+--- a/drivers/platform/x86/msi-ec.c
++++ b/drivers/platform/x86/msi-ec.c
+@@ -1134,6 +1134,7 @@ static struct msi_ec_conf CONF13 __initdata = {
+ };
  
--The RCU, RCU-sched, RCU-tasks, and RCU-tasks-trace implementations have
--CPU stall warning.  Note that SRCU does *not* have CPU stall warnings.
--Please note that RCU only detects CPU stalls when there is a grace period
--in progress.  No grace period, no CPU stall warnings.
-+The RCU and RCU-tasks implementations have CPU stall warning.  Note that
-+SRCU does *not* have CPU stall warnings, and now that RCU-tasks-trace
-+is implemented in terms of SRCU, neither does it.  Please note that
-+RCU only detects CPU stalls when there is a grace period in progress.
-+No grace period, no CPU stall warnings.
- 
- To diagnose the cause of the stall, inspect the stack traces.
- The offending function will usually be near the top of the stack.
-@@ -213,21 +214,16 @@ RCU_STALL_RAT_DELAY
- rcupdate.rcu_task_stall_timeout
- -------------------------------
- 
--	This boot/sysfs parameter controls the RCU-tasks and
--	RCU-tasks-trace stall warning intervals.  A value of zero or less
--	suppresses RCU-tasks stall warnings.  A positive value sets the
--	stall-warning interval in seconds.  An RCU-tasks stall warning
--	starts with the line:
-+	This boot/sysfs parameter controls the RCU-tasks stall warning
-+	interval.  A value of zero or less suppresses RCU-tasks stall
-+	warnings.  A positive value sets the stall-warning interval
-+	in seconds.  An RCU-tasks stall warning starts with the line:
- 
- 		INFO: rcu_tasks detected stalls on tasks:
- 
- 	And continues with the output of sched_show_task() for each
- 	task stalling the current RCU-tasks grace period.
- 
--	An RCU-tasks-trace stall warning starts (and continues) similarly:
--
--		INFO: rcu_tasks_trace detected stalls on tasks
--
- 
- Interpreting RCU's CPU Stall-Detector "Splats"
- ==============================================
+ static const char * const ALLOWED_FW_14[] __initconst = {
++	"1571EMS1.106", // Creator Z16 A11UE
+ 	"1824EMS1.108", // Raider 18 HX AI A2XWJG (MS-1824)
+ 	"182LIMS1.108", // Vector A18 HX A9WHG
+ 	"182LIMS1.111", // MSI Raider A18 HX A9WJG / Vector A18 HX A9WHG
 -- 
 2.53.0
 
