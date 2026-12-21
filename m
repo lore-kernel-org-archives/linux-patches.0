@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874409;
-	b=D67lEVK9AIWi4cyR7gctFmIDRj4u7EGIOThhIgtF2nIw73LqL1NEbiq/hDj+NoRkCmVQ
-	 M9LctOo4uLX43t/nBex9WWIVhhP5KsEuaKN1XHsghmbsgakIWvocFvrON2FtgkckfL9T9
-	 w12MCwh+/8Va5Oqrzu+0UIRCd2Wco3cYuezY6qrXDKNr1vSTgsnWSfr7uQD5Fj/SnyXq9
-	 Ro/ddbOeP+DG68tsKVZUMzJ4OmaTAMSw+NE98WKrP474C+gkKQm8E2OuVxvRWlnoEstI9
-	 JQKKJWsXbUaYI6WNMa2hZbaIRmFRP0KejOP7mbVQRf1637xjvUhl8QvEQ+jI84GGmhQ==
+	t=1797874411;
+	b=XzxO/BqPKRmHxyrSMjtNkIVJF/ZVEGcTNTLZbtKoBinzg/YC4wugdUs0q9HSfRBj8QDQ
+	 VeJQIdf4znIbZOt00vwCybISqDbcqc02KcqWq3dgVJQKjtaN8hPw6O4WbJlJdNZxXH3Ki
+	 vzJBEqvr3PXmjnCT7X1tf56Ip9LgN6pYJCcdpUhQ0TZrUYO2Jxml77nD0sLnqebPpgeqa
+	 lTDk7FhKMxBvc5zqPb8gxiROrGJQk5rDbdlCaimExilWBiosPLtRyTVGeuRNeHzucYhiy
+	 KT890LuWxsUfwYQlsbY+5LnQN/y9V6xMK0AGbx5hZWZeSQA6bKoH080k1v3UQNv0Lpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=p/vy+3t+ZBltwj35qToX7wICyajHIVhqPDWeDIxDIuM=;
-	b=pSmc5i3ruYqWT+6Eg91Ndh7z2FS+4s9f4U3T0hMhSESioCf3lRmmvl1nRFcVCBdD9sol
-	 NOdONeqzi3xtBmUeNUIspGWE0HXoh5JHY2nxKlU4luo8/vEHcEWpgj8916yz+hg5nrRha
-	 qBYAOKj/RSdIs5fJ9ypH3CVbdYHGYJ+CDdRgA8q6eIuNQgESfJ7660X5sYB8iJ3sIANWb
-	 d/Gi3nAgkQwruuoGF9l84uhR33j94MR7OFOZ5OzhsB9h8coHdXchx4/uDrTeHrlD7frmW
-	 0xkNUbZ1Z4Wdva7WtCnb+sJMktDBY4EJgKTtrwOG3wdLp4AIDXojgnWtChqgDFN+B0w==
+	bh=DHzP7XUfMmGyx/3dH6HPdxj4oTGLUurBlRxPLv0p3Ig=;
+	b=YmtGYMA/WwAExbQJF18Nj8KqF1OmwYwWRovd0f28qy13wZUGi8k1tSrXm1pWEpfK1XXR
+	 he8iENBL8V4Ag/r/pmJqzAwmzrM24ruJAOUWoJwObELOiZ7VwcshDPhUXJmcnN+c8L/qX
+	 xc/2On38w90lPfFj5WdSlzt7jLVMdUHE8EWiUkEcSUru2WkcJiJ3+mNAq5wtS0FQ76iFD
+	 qmLx0l7Cj+Q5YT5fU7VR0fFbOBHyrFb5lxqqycxFLqFqFnxm1LdspzfHY7+SADKelsdSM
+	 7r+r9RdEpJCbGKwN2mxxQMdxUeVL7T4K/eisYD29wvSEotgHo3nTDdCBH1Plpv6ZkvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeF1VwAW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfvO2uDf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24DA61142E1;
-	Mon, 21 Dec 2026 17:33:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E9660A0302;
+	Mon, 21 Dec 2026 17:33:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeF1VwAW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 183381F008B4;
-	Mon, 21 Dec 2026 17:33:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfvO2uDf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD961F000DB;
+	Mon, 21 Dec 2026 17:33:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874408;
-	bh=p/vy+3t+ZBltwj35qToX7wICyajHIVhqPDWeDIxDIuM=;
+	s=k20260515; t=1797874410;
+	bh=DHzP7XUfMmGyx/3dH6HPdxj4oTGLUurBlRxPLv0p3Ig=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BeF1VwAWp5MkQpAW0sh45dmP2j3RuwY2I9MYyQXDCVNO/2IhMfjo4leUCbjpIwMUR
-	 qOktRXlFv/maCh5rAoOB2X+DLWVxo1R9mpb7R2HiphPqdjnnS11rEhPpClQZzaffMm
-	 xjFCWuyKJwCn02ldr1Eh1tWFyH0K/pzJ/YPISeIj3QDoIBBFmVLYDp3M5+D0jeQuTI
-	 vgDxAhaZrL0yzqxWBFH89CE4vT/lPG+gmeXh/ti7KH7brFtnhcyBH5HCPFH9RyJ+2G
-	 fJO9wvZetHL6T+ZUxxnUEc5F83tTGOkoWr+c5HomY/SPWfvkcuO5QVyfs5QM0VbFUk
-	 EWONyim8wGuww==
+	b=nfvO2uDfj9HBMfSKExQXWOuwOv7XsGakkz0n9E2zqecBig21uAle3BZndpWpI2sx+
+	 ItHJuL9zFhzGeENRa6GygDHuqya68TRk4pm1czBQbDkKvki2Czgq/acp/8OKZnSfpv
+	 NPCqUvgiQP8zwTnpLzcgpzbtfcQM2fk9Nbgcp2OMbofRKV4ZYWgU3TisdlzUkVLyqt
+	 MYkJn7H0YfR3xebjKyWoWzwtu7wLTVh9QL54rHAXN+b/dSTUpn4vFz+sBVlaLqSoK5
+	 g0kfGTQDRdyniKEWpwtQdqq9pkti5kWV8YRdeuuSchz0RhkYS0Wz6MuesMJh13o/oJ
+	 cyl10XQUleb+w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Imre Kaloz <kaloz@kernel.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: ABI: OCP TimeCard: use literal blocks for commands
-Date: Mon, 21 Dec 2026 11:59:20 -0500
-Message-ID: <20261221171316.1184659-645-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/radeon: add a connector table for the Sun XVR-300
+Date: Mon, 21 Dec 2026 11:59:21 -0500
+Message-ID: <20261221171316.1184659-646-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,267 +74,300 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Imre Kaloz <kaloz@kernel.org>
 
-[ Upstream commit dbb8d2dc0d2f3b7b64a8384db124e0fdc01fea10 ]
+[ Upstream commit bcbbe483f32513bf732d5ea47238cd1f1f3a9a3d ]
 
-Use literal blocks for 'echo' commands to separate them from
-the surrounding text. Otherwise the lines run together, without any
-clear break before or after the commands.
+The Sun XVR-300 is a FireMV 2200 PCIe (RV370) board with an
+FCode-only Open Firmware ROM and no COMBIOS to parse, so the
+generic connector table leaves both DVI-I outputs undetected. Both
+XVR-300 SKUs report device ID 5b64 with an ATI subsystem ID rather
+than Sun's, so match the OF node name prefix instead. The table
+comes from the board's FCode.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://patch.msgid.link/20260921044830.95981-1-rdunlap@infradead.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `dbb8d2dc0d2f` to the checked-out **v7.3.6** tree. I reproduced
-the defect in its generated ABI guide. A text browser displayed all
-three TimeCard commands on one line. When I pasted that line into Bash
-against a temporary file, the first `#` commented out the second and
-third commands, including `echo 0 > signal`. With the patch, the guide
-displayed three separate lines and Bash executed all three. The patch
-applies cleanly. [Affected ABI entry](/home/sasha/linux-
-cve/Documentation/ABI/testing/sysfs-timecard:146)
+# drm/radeon: add a connector table for the Sun XVR-300 (upstream
+bcbbe483f3251, in v7.4-rc1), evaluated for v7.3.6
 
-### Phase 1 — Commit message
+**Verdict: YES.** This is a board-specific connector-table quirk, the
+same kind of entry as the Mac G4 Silver table, which went to stable. Its
+companion crash fix is already in 7.3.6, which leaves XVR-300 users with
+a driver that loads but finds no outputs. The patch applies cleanly and
+cannot change behaviour on any other board.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `docs: ABI: OCP TimeCard`. Action verb `use`.
-The stated intent is to preserve command boundaries with a
-reStructuredText literal block. |
-| 1.2 Trailers | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>`,
-`Link:
-https://patch.msgid.link/20260921044830.95981-1-rdunlap@infradead.org`,
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are the
-complete trailers. |
-| 1.3 Body | The author describes commands running together in the
-rendered text and identifies the missing literal block as the cause. The
-message names no affected version and reports no kernel failure. |
-| 1.4 Hidden fix | The documentation defect is explicit. The shell-
-comment consequence was independently verified in this review. |
+## Phase 1: Commit message
+- **1.1 Record:** subsystem `drm/radeon`; verb "add"; it adds a
+  hardcoded legacy connector table for one board, the Sun XVR-300.
+- **1.2 Record:** two SoBs only: Imre Kaloz (author) and Alex Deucher
+  (radeon maintainer, who applied it). There is no Fixes:, Reported-by:,
+  Tested-by: or Cc: stable tag.
+- **1.3 Record:**
+  - The XVR-300 is a FireMV 2200 PCIe (RV370) card. Its option ROM holds
+    only FCode, with no COMBIOS for the driver to parse.
+  - The generic connector table therefore misses both DVI-I outputs, so
+    the card shows nothing.
+  - Both XVR-300 SKUs report device ID 5b64 with ATI's subsystem ID, so
+    the patch matches on the Open Firmware node name instead.
+  - The table was taken from the board's FCode.
+- **1.4 Record:** this is not a hidden fix. It is a hardware quirk: a
+  board layout the driver cannot discover on its own.
 
-### Phase 2 — Diff
+## Phase 2: Diff
+- **2.1 Record:** `radeon_combios.c` +51 (the include, one `else if`
+  branch, one `case`); `radeon_mode.h` +2/-1 (enum value added at the
+  end). Only `radeon_get_legacy_connector_info_from_table()` changes.
+  Surgical, one driver.
+- **2.2 Record:**
+  - **Before:** an XVR-300 without COMBIOS falls through to
+    `CT_GENERIC`.
+  - **After:** when `of_node_name_prefix(pdev->dev.of_node,
+    "SUNW,XVR-300")` matches, it uses `CT_SUN_XVR300`, which defines two
+    DVI-I connectors:
+    - TMDS1 plus TV DAC on DDC_DVI with HPD1;
+    - DVO (sil164) plus primary DAC on DDC_VGA with HPD2.
+- **2.3 Record:** category (h), a hardware workaround or connector-table
+  quirk.
+- **2.4 Record:** the change is obviously contained.
+  - `of_node_name_prefix()` returns false for a NULL `of_node` (checked
+    in `drivers/of/base.c`), and the `!CONFIG_OF` stub also returns
+    false.
+  - Every other board takes exactly the old path.
+  - The new `case` only runs for the new enum value.
+  - The enum is internal to the driver. The value is appended at the
+    end, so the existing `connector_table` module-parameter numbering
+    does not change.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `Documentation/ABI/testing/sysfs-timecard`,
-one hunk, five insertions and three deletions. No function changes. |
-| 2.2 Before and after | The three `echo` lines were ordinary paragraph
-text. The patch inserts `::` and a blank line, then indents the
-commands. Their arguments, redirections and comments are identical. |
-| 2.3 Mechanism | The original HTML put the commands in one `<p>`,
-allowing their line breaks to collapse. The patched HTML puts them in
-one `<pre>` that preserves each line break. |
-| 2.4 Quality | The change is confined to the affected example. Both
-versions passed the focused Sphinx build with warnings treated as
-errors. The browser check verified the intended difference. |
+## Phase 3: Git history
+- **3.1 Record:** the selection block dates from 2009–2012 (Glisse,
+  Airlie, Deucher). The no-BIOS fallback path is old and present in this
+  tree.
+- **3.2 Record:** there is no Fixes: tag. The bug is that this board was
+  never supported by the connector-table path.
+- **3.3 Record:** this is patch 2/2 of "drm/radeon: Sun XVR-300 support
+  on sparc64".
+  - Patch 1/2 (09155b8932e50, "Read the VRAM VBIOS signature with
+    readb()", Cc: stable) fixes an oops on sparc64.
+  - That patch is **already in v7.3.6** as de1eab13efef8;
+    `radeon_bios.c` uses `readb()` at lines 67/68.
+  - Patch 2 is otherwise self-contained.
+- **3.4 Record:** Imre Kaloz is a regular contributor of fixes for
+  legacy platforms (SGI MIPS, w1, rtc). Applied by the radeon
+  maintainer.
+- **3.5 Record:** the only dependencies are `of_node_name_prefix()`
+  (exported, in `include/linux/of.h`) and the existing helpers. The
+  patch can be applied on its own.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig` found v2 2/2 at
+  `20260927145505.16883-3-kaloz@kernel.org`. v1
+  (`20260927105555.8771-*`) and v2 were both posted 2026-09-27.
+  - The cover letter says v2 changed only patch 1.
+  - The applied version is the latest one.
+  - The author tested on a Sun Ultra 45 with an XVR-300.
+- **4.2 Record:** sent to Deucher, König, Airlie, Vetter, amd-gfx, dri-
+  devel and LKML. Deucher replied "Applied the series."
+- **4.3 Record:** there is no bug report. The only review was a sashiko
+  bot comment on v1 patch 1, a performance remark that v2 addressed.
+  Nobody commented on patch 2.
+- **4.4 Record:** the cover letter says patch 1 "is tagged for stable"
+  and patch 2 adds the table so "both DVI-I outputs are found", adding
+  that "The XVR-300 needs both." The author nominated only patch 1, but
+  the series is meant to work as a pair.
+- **4.5 Record:** a lore search for `s:XVR-300` returned only the v1/v2
+  threads. No stable discussion was found.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | On both local `HEAD` and the candidate’s parent, all three
-commands trace to Jonathan Lemon’s `ff1d56cb2653e`, “docs: ABI: Document
-new timecard sysfs nodes.” Ancestry checks place their introduction in
-the v5.18 merge window, present by v5.18-rc1. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. The
-introducing commit identified by blame is an ancestor of local `HEAD`. |
-| 3.3 File history | The local path has four commits. The latest,
-`40bec579d4c71`, updated other TimeCard ABI content. Blame still assigns
-the examples to their 2022 introduction. |
-| 3.4 Author | The local `MAINTAINERS` lists Randy Dunlap as a
-documentation reviewer. His ABI history includes other rendering fixes,
-including table-border repair `b056f21a38276`. [Documentation
-maintainers](/home/sasha/linux-cve/MAINTAINERS:7793) |
-| 3.5 Dependencies | The patch references no prerequisite. Applying and
-rendering it against the local file verified that it works
-independently. |
+## Phase 5: Code semantics
+- **5.1 Record:** only `radeon_get_legacy_connector_info_from_table()`
+  changes.
+- **5.2 Record:** `radeon_setup_enc_conn()` calls it at driver probe, in
+  two cases:
+  - there is no BIOS and the ASIC is not AVIVO;
+  - there is a legacy BIOS and parsing it fails.
+- **5.3 Record:** the new case uses the same `combios_setup_i2c_bus`,
+  `radeon_add_legacy_encoder` and `radeon_add_legacy_connector` helpers
+  as the neighbouring tables.
+- **5.4 Record:** reached at probe time on an RV370. `r300_init()` keeps
+  going without a BIOS when the ASIC is not AVIVO. PCI ID 0x5b64 is in
+  `drm_pciids.h` as CHIP_RV380.
+- **5.5 Record:** this follows the same pattern as CT_SAM440EP,
+  CT_MAC_G4_SILVER and CT_RN50_POWER.
 
-### Phase 4 — Mailing-list review
+## Phase 6: Local tree
+- **6.1 Record:** the tree is v7.3.6. The code being changed is present,
+  and both files are identical to the upstream parent of the commit.
+- **6.2 Record:** `git apply --check` applies cleanly.
+- **6.3 Record:** the companion oops fix is present; nothing else
+  related is.
 
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` recovered the submission by author
-and subject after its patch-ID lookup returned a server error. It found
-one revision, v1. The retrieved thread contained the submission and an
-automated application notice. Neither message raised an objection,
-requested a revision or nominated it for stable. [Original submission](h
-ttps://patch.msgid.link/20260921044830.95981-1-rdunlap@infradead.org) ·
-[Thread reply](https://lists.openwall.net/linux-kernel/2026/09/24/133) |
-| 4.2 Review recipients | `b4 dig -w` confirmed that TimeCard maintainer
-Vadim Fedorenko, ABI contact Jonathan Lemon, Jakub Kicinski, Jonathan
-Corbet, Shuah Khan, and the netdev, linux-doc and linux-kernel lists
-were included. The thread records no independent `Reviewed-by` or
-`Tested-by`. |
-| 4.3 Bug report | The commit link leads to the patch itself. The thread
-contains the author’s report of the rendering defect. The number of
-affected readers is unknown. |
-| 4.4 Series | The TimeCard change was submitted as a standalone
-`[PATCH]`. Dunlap posted similar edits for other ABI documents the same
-day. The isolated build confirms those edits are unnecessary for this
-backport. [Mailing-list index](https://lists.openwall.net/linux-
-kernel/2026/09/21/) |
-| 4.5 Stable discussion | The web search found no separate stable
-discussion. Direct stable-archive queries returned HTTP 403, and mirror
-attempts did not resolve the question. Any discussion outside the
-retrieved thread remains unverified. |
+## Phase 7: Subsystem
+- **7.1 Record:** drm/radeon legacy display. Peripheral: it only affects
+  sparc64 machines with an XVR-300.
+- **7.2 Record:** the driver is mature and in maintenance mode.
 
-### Phase 5 — Code semantics
+## Phase 8: Impact and risk
+- **8.1 Record:** affects sparc64 users with an XVR-300 (Ultra 45 and
+  similar machines).
+- **8.2 Record:** it triggers on every boot on that hardware and needs
+  no user action.
+- **8.3 Record:** with patch 1 already in 7.3.6, radeon KMS loads on
+  sparc64 but finds no outputs on this board, so there is no display.
+  Severity is MEDIUM: the hardware does not work, but nothing crashes or
+  corrupts data.
+- **8.4 Record:** benefit is moderate (the board works) for a small
+  group of users. Risk is close to zero: the match is by exact OF node-
+  name prefix, and every other board takes the old path unchanged.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff changes the description of
-`/sys/class/timecard/ocpN/genX/signal`. It modifies no function. |
-| 5.2 Callers | Runtime callers are inapplicable. The consumer of the
-changed text is the admin guide’s `kernel-abi` directive. [Guide entry
-point](/home/sasha/linux-cve/Documentation/admin-guide/abi-
-testing.rst:21) |
-| 5.3 Callees | The documentation extension reads entries through
-`AbiParser.doc()` and passes their reStructuredText to `nested_parse()`.
-[Sphinx extension](/home/sasha/linux-
-cve/Documentation/sphinx/kernel_abi.py:171) |
-| 5.4 Reachability | Building the testing ABI guide and viewing the
-resulting page reproduced the defect without TimeCard hardware or
-privileges. |
-| 5.5 Similar patterns | The three affected lines are the only `echo`
-examples in the local TimeCard file. The neighboring PCI ABI
-documentation also uses literal blocks for examples. [PCI ABI
-example](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-bus-
-pci:11) |
+## Phase 9: Synthesis
+**For backporting:**
+- It is a board quirk for a device ID the driver already supports.
+- There is direct precedent: cafa59b9011a7 "add connector table for Mac
+  G4 Silver" carried Cc: stable.
+- The sibling oops fix is already in 7.3.6, so without this patch those
+  users still get no display.
+- It was tested on real hardware, applied by the maintainer, applies
+  cleanly, and cannot affect other systems.
 
-### Phase 6 — Local applicability
+**Against:**
+- The author tagged only patch 1 for stable.
+- The user base is small.
+- It can be read as new hardware support.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe --exact-match HEAD` returned `v7.3.6`,
-at `1a0388846138`. The original commands are present at lines 159–161.
-[Local commands](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-
-timecard:159) |
-| 6.2 Application | `git apply --check --verbose` succeeded at a
-−29-line offset. Comparison with the candidate’s parent accounted for
-the offset with an unrelated `cpld_status` entry earlier in the file. No
-backport edit is needed. |
-| 6.3 Equivalent fix | The local file history contains no literal-block
-fix for this entry. Rendering local `HEAD` directly confirmed the defect
-persists. |
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS
+2. Fixes a real bug: PASS (a board with no display)
+3. Important issue: borderline, but it falls under the quirk exception
+4. Small and contained: PASS (+53/-1)
+5. No new features or APIs: PASS (internal enum only)
+6. Applies to the local tree: PASS
 
-### Phase 7 — Subsystem context
+**Exception category:** hardware quirk (board connector table).
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. The affected
-material is the userspace ABI guide for one OpenCompute PTP TimeCard
-attribute. [Driver configuration](/home/sasha/linux-
-cve/drivers/ptp/Kconfig:211) |
-| 7.2 Activity | The ABI documentation directory has changes through
-November 2026. The most recent local change to the TimeCard file itself
-was in September 2024. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Readers consulting the rendered TimeCard signal-
-generator instructions. |
-| 8.2 Trigger | Viewing the original HTML collapses the command
-boundaries in the tested browser. Copying that displayed line into Bash
-also reproduces the command loss. Neither test requires privileged
-access. |
-| 8.3 Severity | **LOW**. The verified consequence is misleading
-operational documentation. The temporary-file test demonstrated that the
-final stop command is skipped when the collapsed line is pasted. No
-hardware outcome was tested or reported. |
-| 8.4 Balance | The benefit is narrow and demonstrated. Regression risk
-is very low because the patch changes only example markup, preserves the
-command text, and passes the focused rendering test. |
-
-### Phase 9 — Stable criteria and decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** reproducible loss of command boundaries, a
-verified copy-and-paste consequence, a tested one-hunk repair and clean
-local application. **Against:** low severity and a narrow readership.
-**Unresolved:** affected-reader count and separate stable-list
-discussion. Neither uncertainty drives the decision. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** Sphinx, browser
-and shell checks agree. **2. Real user-facing bug — PASS.** The
-displayed example loses two commands when pasted as one line. **3.
-Serious runtime issue — FAIL.** The established impact is limited to
-documentation. **4. Small and contained — PASS.** One hunk, +5/−3. **5.
-No new feature or API — PASS.** Only markup changes. **6. Local
-applicability — PASS.** The unmodified patch applies and renders
-correctly. |
-| 9.3 Exception | The requested documentation-fix exception applies. The
-local stable rules exclude trivial edits *without user benefit*.
-Preserving the boundaries of executable examples supplies a concrete
-benefit here. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.4 Decision | Include the documentation fix in this v7.3.6 tree. |
-
-### Verification
-
-- **Phase 1.** Checked the Makefile, exact `HEAD` tag, scoped subject
-  search and full commit message. The matching project had no memory
-  directory. Initial sandbox startup failed because `/tmp` had exhausted
-  its inodes. The checkout checks then completed with approved access.
-- **Phase 2.** Inspected the complete `git show` diff and compared
-  generated HTML. The initial one-page build warned about the omitted
-  companion ABI index. Repeating the test with both index pages passed
-  `sphinx-build -W` before and after.
-- **Phase 3.** Ran line-range blame on both revisions, inspected the
-  introducing commit, checked release and local ancestry, and read path-
-  limited file and author histories. Confirmed the author’s role against
-  `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w` and `-m`, read the
-  two-message thread, and checked the mailing-list index. Direct web
-  fetches failed. The thread was recovered through `b4`; separate
-  stable-list discussion remains unverified.
-- **Phase 5.** Read the ABI guide directive, parser and Sphinx
-  extension. Searched the TimeCard and nearby ABI files for command
-  examples and literal-block syntax.
-- **Phase 6.** Compared the local file with `HEAD` and the candidate’s
-  parent, searched its history for an equivalent fix, and ran `git apply
-  --check --verbose`. The only application difference was the verified
-  line offset.
-- **Phase 7.** Checked the driver’s Kconfig and maintainer entries, the
-  last 20 ABI-directory commits, and the TimeCard file history.
-- **Phase 8.** Inspected `<p>` and `<pre>` output and rendered both
-  pages with Lynx. It displayed one command line before and three after.
-  Bash tracing against an ordinary temporary file recorded one `echo`
-  before and three after.
-- **Phase 9.** Read the checked-out stable rules and confirmed the
-  candidate is an ancestor of `origin/master`. The recommendation rests
-  on the reproduced reader-facing defect and its tested local fix.
+## Verification
+- [Phase 1] Read the commit message of upstream bcbbe483f3251 in linux-
+  next/master; no Fixes:, Reported-by: or Cc: stable tags.
+- [Phase 2] Read the diff: one OF-name branch, one `case`, one enum
+  value; `of_node_name_prefix()` is NULL-safe and exported
+  (`drivers/of/base.c`).
+- [Phase 3] `git blame`: the selection block dates from 2009–2012. The
+  sibling 09155b8932e50 is in v7.3.6 as de1eab13efef8 (cherry-picked,
+  Cc: stable).
+- [Phase 3] cafa59b9011a7 (Mac G4 Silver table) had Cc: stable;
+  6a556039e7823 (SAM440ep) did not.
+- [Phase 4] `b4 dig -c` found the v2 2/2 message ID. Read the mbox: the
+  cover letter, Deucher's "Applied the series", and the author's
+  statement about the stable tag.
+- [Phase 4] lei search: only the v1/v2 threads plus a sashiko review of
+  v1 patch 1, which had no bearing on patch 2.
+- [Phase 5] Read `radeon_setup_enc_conn()` and the `r300_init()`/`r100`
+  no-BIOS paths; 0x5b64 is in `drm_pciids.h`.
+- [Phase 6] `git describe` gives v7.3.6; `git apply --check` is clean;
+  `git diff HEAD bcbbe483f3251~1` shows no difference in either file.
+- [Phase 6] `git merge-base --is-ancestor`: the commit is in v7.4-rc1.
+- UNVERIFIED: I did not build-test this on sparc64, and I have no user
+  reports beyond the author's own testing.
 
 **YES**
 
- Documentation/ABI/testing/sysfs-timecard | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/radeon/radeon_combios.c | 51 +++++++++++++++++++++++++
+ drivers/gpu/drm/radeon/radeon_mode.h    |  3 +-
+ 2 files changed, 53 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-timecard b/Documentation/ABI/testing/sysfs-timecard
-index 3ae41b7634ac9..296324d798b39 100644
---- a/Documentation/ABI/testing/sysfs-timecard
-+++ b/Documentation/ABI/testing/sysfs-timecard
-@@ -156,9 +156,11 @@ Description:	(RW) Used to start the signal generator, and summarize
+diff --git a/drivers/gpu/drm/radeon/radeon_combios.c b/drivers/gpu/drm/radeon/radeon_combios.c
+index b3e7a747f11e3..096f953c67be2 100644
+--- a/drivers/gpu/drm/radeon/radeon_combios.c
++++ b/drivers/gpu/drm/radeon/radeon_combios.c
+@@ -25,6 +25,7 @@
+  *          Alex Deucher
+  */
  
- 		    period [duty [phase [polarity]]]
++#include <linux/of.h>
+ #include <linux/pci.h>
  
--		echo 500000000 > signal       # 1/2 second period
--		echo 1000000 40 100 > signal
--		echo 0 > signal               # turn off generator
-+		::
-+
-+		  echo 500000000 > signal       # 1/2 second period
-+		  echo 1000000 40 100 > signal
-+		  echo 0 > signal               # turn off generator
+ #include <drm/drm_device.h>
+@@ -1512,6 +1513,14 @@ bool radeon_get_legacy_connector_info_from_table(struct drm_device *dev)
+ 			rdev->mode_info.connector_table = CT_RN50_POWER;
+ 		else
+ #endif
++		if (of_node_name_prefix(rdev->pdev->dev.of_node, "SUNW,XVR-300"))
++			/* FireMV 2200 PCIe with FCode-only ROM, no COMBIOS
++			 * to parse; both XVR-300 SKUs share device ID 5b64
++			 * with an ATI subsystem ID, so match the OF node
++			 * name instead.
++			 */
++			rdev->mode_info.connector_table = CT_SUN_XVR300;
++		else
+ 			rdev->mode_info.connector_table = CT_GENERIC;
+ 	}
  
- 		Period and phase are specified in nanoseconds.  Duty cycle is
- 		a percentage from 1-99.  Polarity is 1 or 0.
+@@ -2187,6 +2196,48 @@ bool radeon_get_legacy_connector_info_from_table(struct drm_device *dev)
+ 					    CONNECTOR_OBJECT_ID_SVIDEO,
+ 					    &hpd);
+ 		break;
++	case CT_SUN_XVR300:
++		DRM_INFO("Connector Table: %d (sun xvr-300)\n",
++			 rdev->mode_info.connector_table);
++		/* DVI-I - internal tmds, tv dac */
++		ddc_i2c = combios_setup_i2c_bus(rdev, DDC_DVI, 0, 0);
++		hpd.hpd = RADEON_HPD_1;
++		radeon_add_legacy_encoder(dev,
++					  radeon_get_encoder_enum(dev,
++								ATOM_DEVICE_DFP1_SUPPORT,
++								0),
++					  ATOM_DEVICE_DFP1_SUPPORT);
++		radeon_add_legacy_encoder(dev,
++					  radeon_get_encoder_enum(dev,
++								ATOM_DEVICE_CRT2_SUPPORT,
++								2),
++					  ATOM_DEVICE_CRT2_SUPPORT);
++		radeon_add_legacy_connector(dev, 0,
++					    ATOM_DEVICE_DFP1_SUPPORT |
++					    ATOM_DEVICE_CRT2_SUPPORT,
++					    DRM_MODE_CONNECTOR_DVII, &ddc_i2c,
++					    CONNECTOR_OBJECT_ID_SINGLE_LINK_DVI_I,
++					    &hpd);
++		/* DVI-I - sil164 dvo, primary dac */
++		ddc_i2c = combios_setup_i2c_bus(rdev, DDC_VGA, 0, 0);
++		hpd.hpd = RADEON_HPD_2;
++		radeon_add_legacy_encoder(dev,
++					  radeon_get_encoder_enum(dev,
++								ATOM_DEVICE_DFP2_SUPPORT,
++								0),
++					  ATOM_DEVICE_DFP2_SUPPORT);
++		radeon_add_legacy_encoder(dev,
++					  radeon_get_encoder_enum(dev,
++								ATOM_DEVICE_CRT1_SUPPORT,
++								1),
++					  ATOM_DEVICE_CRT1_SUPPORT);
++		radeon_add_legacy_connector(dev, 1,
++					    ATOM_DEVICE_DFP2_SUPPORT |
++					    ATOM_DEVICE_CRT1_SUPPORT,
++					    DRM_MODE_CONNECTOR_DVII, &ddc_i2c,
++					    CONNECTOR_OBJECT_ID_SINGLE_LINK_DVI_I,
++					    &hpd);
++		break;
+ 	default:
+ 		DRM_INFO("Connector table: %d (invalid)\n",
+ 			 rdev->mode_info.connector_table);
+diff --git a/drivers/gpu/drm/radeon/radeon_mode.h b/drivers/gpu/drm/radeon/radeon_mode.h
+index 031a3bf6fe0a4..6a16d821915d2 100644
+--- a/drivers/gpu/drm/radeon/radeon_mode.h
++++ b/drivers/gpu/drm/radeon/radeon_mode.h
+@@ -226,7 +226,8 @@ enum radeon_connector_table {
+ 	CT_MAC_X800,
+ 	CT_MAC_G5_9600,
+ 	CT_SAM440EP,
+-	CT_MAC_G4_SILVER
++	CT_MAC_G4_SILVER,
++	CT_SUN_XVR300
+ };
+ 
+ enum radeon_dvo_chip {
 -- 
 2.53.0
 
