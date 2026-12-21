@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868891;
-	b=RSOZIXwIc96KDTMgTA0n3cR040WeGR03+8TPtfyzW0JiwAffB+hZLznW0wYEVgDZqyzb
-	 CykTDrClLmmxmgvidJ3Nq+4KvM1MY6nR0OSGQcit6a9jrOjDxt626tGel/Pw5TRhHtop8
-	 7WnDT924FwVXPVmwgKRZFgE1VwCkVioyyEk77dnoTrdKWbE3ff2Q/jnoIqBG03tj3ACfV
-	 opj0hi9D0YlVRsuwwMD0ArhCUf6FZTa0r1IxGB3nr6yEoPAH0aJ7P05x6Cb4KZphim+pm
-	 ZoJsnR5PDbjbXqpz6Wv4TdSpNnkj+3QbpLfXnUG+fyYRxHvpsn4+ZOJNkdb8vEwNslA==
+	t=1797868893;
+	b=nRA4+bHWB2fYQH6o+Fzdr2dcugR0kjXe7vBHWexJieAlfKpROjrcke8NTcvN0HA77iuM
+	 ZjiW3NB/BonVhWXwoEFgQJnMTNH0ZiVde0KR7FOg3jz3FsFTWxAGYLmErqz9DQasMt3Jl
+	 sL/Q78e5F5X6BJ456YZ+6WXKjdOg8jOyvSdaTJB3x4ctCz6Uk4gA7TR9211yVpjJM80KB
+	 eIkKAXxeYHEZpEaQTB6r8DuHHUjJU6EVa1nv62MDg9uqAd6eyqapdZ/oqNt5MuFOtxPHX
+	 CrgvFhvFZIaT6PECmVvvPyYnqRVb8ARRrFbnwUPGNI57NI3wzuyz7yjkAq2XThJlY1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868893;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZCPLm9OBF6kNm5lmgAa0uCok/lpQc27KrjvNB+kb4L8=;
-	b=zSg/D+CXsbOaJQjXNzi+ptKHeHmuxx6xxDHdM6u4k0cmziwB81dexAdyOTt6Jz/2bYG+
-	 wmjIF0/sW8Rv74YdcYxx/3oV4WBIzVimjf3sSWvwY/Cruz5sI3wd7uiGZ08+pWXRbIac1
-	 OhSA+8c11JeHnC6Uw0tm3rx9L89kFcx5ptZbiSehjmzPUBuPmTPrjyrCX0iYXpHg5aJCW
-	 pnLh7TpufDQ8Ohm4Ufj31AVtnHo7CAQ3lIiGru6Oyq2jSZPOTndrjJnmZdbIhdpcUKBJW
-	 W3fDd460Wod/kFL5TLhmXo82bulMSpk7Q3QLSLrmjbuNkh3Gkc6eX0t2B94OG+lxQhQ==
+	bh=7EIt3ES44HgTRHcPLb3fcxnuJbOfcxi7O/fHak/VOXo=;
+	b=eZADEXzLd2qzidNO+7Q/UKpVL9u1uYQFmuaMrL4zGMCdSFL++mIVFzBaV6JIYul4Tedx
+	 MKKGYKL8uQBk5QiMiuC+kBg1+jvXbpiKMXopajRh9lIGIK2TlkdIzZTxsNiGsvSgM10de
+	 yAFYVqO7YvuQWGn52MVG+kT+AtRc4mSXl2iBzboHX4FcV8jvATmWU18K8bYOflsm7LEwt
+	 bBF5T+RNkpE3HtG4sCtVJuDS0mhVNq/vBGzWmPGn4S/m1B+un1uAyqyU7lBuQ3fe+vGoe
+	 gHaOMck3P254jL0jvMwmtN2AvIB0e+efy+AD5vSSv6YMlskKS4ZLrTH+y5fgyLDiU6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bE8hQF6Q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OxpJQXCO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F3C606A31A;
-	Mon, 21 Dec 2026 16:01:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC7DC606A31A;
+	Mon, 21 Dec 2026 16:01:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bE8hQF6Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7FB21F000D9;
-	Mon, 21 Dec 2026 16:01:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OxpJQXCO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39E651F000D9;
+	Mon, 21 Dec 2026 16:01:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868891;
-	bh=ZCPLm9OBF6kNm5lmgAa0uCok/lpQc27KrjvNB+kb4L8=;
+	s=korg; t=1797868893;
+	bh=7EIt3ES44HgTRHcPLb3fcxnuJbOfcxi7O/fHak/VOXo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bE8hQF6QqD6AP82GYR+eajO/T4yWZsn3496g5NF+GzC6JKiRtzjYZ+Byrp70YtwGP
-	 AcG46P/XvIOC2JBQNXZMaLPi9RldzG9UlSn7AuvTP9Q19qe3O8ar6qG75cE8uzlQpE
-	 Wmru4epcMGjBFBZTEQTscqIBcOrAfLZw0UaNZdJs=
+	b=OxpJQXCOeI8QpQeE7vLvg/Xp5huoe25yly6jnSy4we/OJ94nZC3O8wrHhLyRTcuND
+	 WfP12l8seXBqG/g0SRpSn8EcUswEvML2lEAQfqrYDrRlNVX6IynVpOipKwZjLpPB2J
+	 aBBCfLwF5UPGMs77zXbsb81EDWaOq320ohWuBeAo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
-	Dave Airlie <airlied@redhat.com>
-Subject: [PATCH 7.3 171/359] drm/nouveau/bar: order BAR2 WC writes before the GSP-RM flush read
-Date: Mon, 21 Dec 2026 16:51:11 +0100
-Message-ID: <20261221155110.045152569@linuxfoundation.org>
+	Frank Min <Frank.Min@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 180/359] drm/amdgpu/gfx12: fix mutex unlock position for ucode loading
+Date: Mon, 21 Dec 2026 16:51:20 +0100
+Message-ID: <20261221155110.253158361@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,43 +67,33 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+From: Frank Min <Frank.Min@amd.com>
 
-commit 41f000256e9545e9a06aa412cc62e796953ce694 upstream.
+commit f9506fd6caf5712891fbb401f2a57186ca2d3543 upstream.
 
-With BAR2 mapped write-combining, both BAR2 data writes and the
-bar->flushBAR2 read in r535_bar_flush() target WC memory. Callers such
-as nv50_instobj_release() only issue wmb() before nvkm_bar_flush(),
-which orders stores against stores and does not prevent the WC flush
-read from issuing ahead of prior WC writes.
+Reset the GRBM selection before dropping srbm_mutex.
 
-Issue mb() before the flush read in r535_bar_flush() so prior BAR2
-writes drain before the read is issued.
-
-Fixes: 4ffab70118f8 ("drm/nouveau/bar: take the GSP-RM flush pointer from the BAR2 io_mapping")
+Signed-off-by: Frank Min <Frank.Min@amd.com>
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 6c164f839a6984a2c578dfa9132758f2bc5d3c0f)
 Cc: stable@vger.kernel.org
-Signed-off-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
-Fixes: 5bf0257136a2 ("drm/nouveau/mmu/r535: initial support")
-Link: https://lore.kernel.org/r/20261215193227.60877-4-mohamedahmedegypt2001@gmail.com
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c
-@@ -44,6 +44,10 @@ r535_bar_flush(struct nvkm_bar *bar)
- 		return;
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
+@@ -2928,8 +2928,8 @@ static int gfx_v12_0_cp_compute_load_mic
+ 		WREG32_SOC15(GC, 0, regCP_CPC_IC_BASE_HI,
+ 			     upper_32_bits(adev->gfx.mec.mec_fw_gpu_addr));
  	}
+-	mutex_unlock(&adev->srbm_mutex);
+ 	soc24_grbm_select(adev, 0, 0, 0, 0);
++	mutex_unlock(&adev->srbm_mutex);
  
-+	/* Ensure prior WC BAR2 writes leave the CPU write-combining buffers
-+	 * before the WC flush read is issued. wmb() only orders stores.
-+	 */
-+	mb();
- 	ioread32_native(bar->flushBAR2);
- }
- 
+ 	/* Trigger an invalidation of the L1 instruction caches */
+ 	tmp = RREG32_SOC15(GC, 0, regCP_MEC_DC_OP_CNTL);
 
 
