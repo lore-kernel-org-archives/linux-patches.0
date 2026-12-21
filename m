@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869493;
-	b=D4JHXAFR2IKEl88fS1UWF6T+VZIBlVqOfyM+2Ua2hSX/0+pPhh6LjjCbdI9M0RUcOr3m
-	 REnmmBHGeEN+980SqTbh+8js2r/B8ESMKBnQJxOvqmLJhUjCnmUQRCGFhUEQU9RzhC/pq
-	 bUtSBBVXx9d/QQEy1A5i0m+0aEHjWgJvOS85a7sEVYmDKfImv/lryCG3YK3c33oE192RU
-	 F0k2aUQRWzQ46eq5oNfuKeihyILH1m/Z05r/TlDqp1A+QLdaQiZKy58T1zY/pKnPpFDjC
-	 7Mj+sMzYb2DZMpHdZnOKyRIZTiDakMzUVAgPkhewowgP0vymI63LkzG4ZILXxXu7c8g==
+	t=1797869495;
+	b=vgrG7N/FO+SsHLk+1hZLU1zjGNR0PFLtXdnNAIpb0mtjdKKmCbfsMkbQ5/XzaYjy0wRu
+	 CCNBdHHnuPP4uDxGVpW7Pc2nsNj5uvoebzuUcaNTw2ZedGH3iO0ZiR7l8R8vKTHmBeb79
+	 wE0lunZlXsEeUkRA1fmznLBGE/tVV2miNBQ3BwPKSCy7GIJWMFNCAgR7iTTaobVfJcaah
+	 Bsad9I+jdJaO+PUv/getcyJXMN9Qj8PVVEy77R8ihvmm2AATYcMpJae0O4qz8dwhwoAwf
+	 9L0dl8XbXOUCry12j3Ysmq+x0h85yCdgLb1VVurNafVhFK0Wx/NoeEjzTDfC7TJiaNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869495;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zeHhoXCDL4PhNSVj5jDqLEWEL3j55yZ6YJjYnopCeAo=;
-	b=kc5we3L73LLMwLo4Ewzxmcav99QICmENgEmYdbUojj1PcJO/mlDbqwju3jtYhlTOpbRM
-	 Yz+g//zf0YZRqQqXeVLyifeTWLLx0UVDqbtY48nSSWYTjlrLCht+3XUOW7jNENfAk21M1
-	 6kKnwygQnhYu6UchIIUOWr26wDiOfMVVDdL8ZsEZzp8TNKNbJrxlDriyfun8+IoKpFSbb
-	 dFy2QQyBwKSuOJfSM9LGkp03Yu0uORcqTyY70P6BbpSuFUVpg4tsn1CSQPRlnighvOAFS
-	 fJRO3POsmLD029tigKzQfc8WSmk0LBhAin/VKDjXwpDRsvWurb9vOcejMHmsJNKfb9Q==
+	bh=IfL05R2NhLQhqREA++rvCgTxZYqTB30P3IH2hK7/nVE=;
+	b=gN5+F6yrMbSmUyBBS5CL7DRm6S1ZKaNnywfnDFs5YeHrOkVuJOeUwj5CQ7cGDEEuyN48
+	 BoIrLSeXd0FIDAis+2BLKg5lnMQDZdD9NGXhDq13n6hzmeZmChHKISGSpFp2zT/6Ga9z1
+	 UeI1zwWEuLDum8UTTPc2z8tErKa7TmTbGIJ62dGkmkAQlxMiNoWLvPMWE1ltpnLDIfwrw
+	 tfvKEyIhALiXnEbxyzQSoaWWPoBVbgpGdOmf3crQv9pACEBeTxfth3a9dgM5Mf/vZZGJ0
+	 GljEAsLxM/G/33rfguPBLEEtZRrsOA3468GPNzZcZCVho11odzNyY/A5NjQ1+XuWcdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=04Vk9Ljo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIv4DoJo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55197606A31A;
-	Mon, 21 Dec 2026 16:11:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD50606A31A;
+	Mon, 21 Dec 2026 16:11:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=04Vk9Ljo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27631F000D9;
-	Mon, 21 Dec 2026 16:11:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIv4DoJo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7291F000D9;
+	Mon, 21 Dec 2026 16:11:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869493;
-	bh=zeHhoXCDL4PhNSVj5jDqLEWEL3j55yZ6YJjYnopCeAo=;
+	s=korg; t=1797869495;
+	bh=IfL05R2NhLQhqREA++rvCgTxZYqTB30P3IH2hK7/nVE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=04Vk9LjoibCjO8urFYgobEOHDDlSx5VV3mt7D7qkoJ4eWrsFm8nHlFNEPc6eoaOUS
-	 MNCedzLDPZ/hs7BnHaTZSQsCHPVwco8t3WA+r6nWlnciPdVbA8DtzfhaDi64j5ILow
-	 /oOITO+HAsgZq1XlNLxxR2nOOMqRgrhnrpzpVf3E=
+	b=cIv4DoJoWT3F+MnFOs+qVxP+9UL4wEXUKA2djHdoYstUOGPhJl2nz28U7IJtf4lox
+	 x2f+qXrk0sUD6xshUmRckK6M62MY6JY9vfqwfLBYRrF0kvfaD2TdQWlhhD6LIc2pLQ
+	 HvHo/+D/6/KDQq4FIC4WJF4TS73ZcANlT8PlFJdo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 6.18 057/336] splice: also clear FMODE_NOWAIT for io_uring splice and sendfile
-Date: Mon, 21 Dec 2026 16:49:58 +0100
-Message-ID: <20261221155104.651397597@linuxfoundation.org>
+	Alexei Starovoitov <ast@kernel.org>,
+	Paul Moses <p@1g4.org>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.18 058/336] tcp: clear inherited congestion-control state for a cloned child
+Date: Mon, 21 Dec 2026 16:49:59 +0100
+Message-ID: <20261221155104.673899402@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,101 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Paul Moses <p@1g4.org>
 
-commit af992e15b9c0696f8faf51e1dd5e6b3ee186de6a upstream.
+commit fb4241541b310b2f08c207a705e8aa6bc24b6194 upstream.
 
-Splice holds the pipe lock around I/O, so commit 0f99fc513ddd ("splice:
-clear FMODE_NOWAIT on file if splice/vmsplice is used") clears
-FMODE_NOWAIT on a pipe that splice uses. It does this with
-pipe_clear_nowait() in __do_splice(), which only splice(2) goes through.
+tcp_create_openreq_child() copies icsk_ca_priv and icsk_ca_initialized
+from the listener. tcp_ca_openreq_child() can select a different CA
+for the child without clearing either field. If the child uses CDG,
+tcp_cdg_init() allocates a new gradients array but leaves the copied
+tail index in place. That index can be outside the new array.
 
-do_splice() is also used by io_uring for IORING_OP_SPLICE, and
-sendfile() to a pipe calls splice_file_to_pipe() directly, so neither
-clears the flag. If either one blocks with the pipe locked, e.g. on a
-socket, preadv2() or pwritev2() with RWF_NOWAIT on that pipe sleeps on
-the pipe lock instead of failing with -EOPNOTSUPP as it does after
-splice(2).
+Reset icsk_ca_initialized on the child. When the route or listener
+supplies the CA, clear icsk_ca_priv before tcp_set_ca_state().
+tcp_assign_congestion_control() already clears it on the default path.
 
-Move the pipe_clear_nowait() calls from __do_splice() to do_splice(), so
-they're done for io_uring as well, and clear the flag on the output pipe
-in do_sendfile().
-
-Fixes: afed6271f5b0 ("pipe: set FMODE_NOWAIT on pipes")
+Fixes: 81164413ad09 ("net: tcp: add per route congestion control")
+Reported-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://lore.kernel.org/netdev/DNASOXUN4KAE.1IJL3LGF4E1DO@gmail.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Link: https://patch.msgid.link/20261209224600.4033-1-dennylin0707@gmail.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Paul Moses <p@1g4.org>
+Link: https://patch.msgid.link/049c3f562da4c96fc919ce3d738927a260222402.1796812457.git.p@1g4.org
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/internal.h   |    1 +
- fs/read_write.c |    1 +
- fs/splice.c     |   21 ++++++++++-----------
- 3 files changed, 12 insertions(+), 11 deletions(-)
+ net/ipv4/tcp_minisocks.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/fs/internal.h
-+++ b/fs/internal.h
-@@ -259,6 +259,7 @@ int do_statx_fd(int fd, unsigned int fla
- /*
-  * fs/splice.c:
-  */
-+void pipe_clear_nowait(struct file *file);
- ssize_t splice_file_to_pipe(struct file *in,
- 			    struct pipe_inode_info *opipe,
- 			    loff_t *offset,
---- a/fs/read_write.c
-+++ b/fs/read_write.c
-@@ -1372,6 +1372,7 @@ static ssize_t do_sendfile(int out_fd, i
- 		retval = do_splice_direct(fd_file(in), &pos, fd_file(out), &out_pos,
- 					  count, fl);
- 	} else {
-+		pipe_clear_nowait(fd_file(out));
- 		if (fd_file(out)->f_flags & O_NONBLOCK)
- 			fl |= SPLICE_F_NONBLOCK;
+--- a/net/ipv4/tcp_minisocks.c
++++ b/net/ipv4/tcp_minisocks.c
+@@ -505,6 +505,8 @@ void tcp_ca_openreq_child(struct sock *s
+ 	u32 ca_key = dst_metric(dst, RTAX_CC_ALGO);
+ 	bool ca_got_dst = false;
  
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -45,7 +45,7 @@
-  * here if set to avoid blocking other users of this pipe if splice is
-  * being done on it.
-  */
--static noinline void pipe_clear_nowait(struct file *file)
-+noinline void pipe_clear_nowait(struct file *file)
- {
- 	fmode_t fmode = READ_ONCE(file->f_mode);
- 
-@@ -1318,6 +1318,11 @@ ssize_t do_splice(struct file *in, loff_
- 	ipipe = get_pipe_info(in, true);
- 	opipe = get_pipe_info(out, true);
- 
-+	if (ipipe)
-+		pipe_clear_nowait(in);
-+	if (opipe)
-+		pipe_clear_nowait(out);
++	icsk->icsk_ca_initialized = 0;
 +
- 	if (ipipe && opipe) {
- 		if (off_in || off_out)
- 			return -ESPIPE;
-@@ -1412,16 +1417,10 @@ static ssize_t __do_splice(struct file *
- 	ipipe = get_pipe_info(in, true);
- 	opipe = get_pipe_info(out, true);
+ 	if (ca_key != TCP_CA_UNSPEC) {
+ 		const struct tcp_congestion_ops *ca;
  
--	if (ipipe) {
--		if (off_in)
--			return -ESPIPE;
--		pipe_clear_nowait(in);
--	}
--	if (opipe) {
--		if (off_out)
--			return -ESPIPE;
--		pipe_clear_nowait(out);
--	}
-+	if (ipipe && off_in)
-+		return -ESPIPE;
-+	if (opipe && off_out)
-+		return -ESPIPE;
+@@ -523,6 +525,8 @@ void tcp_ca_openreq_child(struct sock *s
+ 	    (!icsk->icsk_ca_setsockopt ||
+ 	     !bpf_try_module_get(icsk->icsk_ca_ops, icsk->icsk_ca_ops->owner)))
+ 		tcp_assign_congestion_control(sk);
++	else
++		memset(icsk->icsk_ca_priv, 0, sizeof(icsk->icsk_ca_priv));
  
- 	if (off_out) {
- 		if (copy_from_user(&offset, off_out, sizeof(loff_t)))
+ 	tcp_set_ca_state(sk, TCP_CA_Open);
+ }
 
 
