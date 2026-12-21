@@ -1,67 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873940;
-	b=wYf8bfC6pWUrvYHNgnvSLJoW65g4NpJu84rxjXSXNPpq25e3XrmsVMcKIRRADgbLIkoA
-	 TwQBNhGxKsk3kSIn3Y+hyG5LUfueDi6rMex0xilzYYrTYr6pG2JIWQSaB8ujds6V2Lx5z
-	 7IPOsoSqkGYH3ZTWkCBo8nrbe6rUEiTGN0yNByqGD0umV+SWBHEhGYx9kP9mDIaQCwJap
-	 TPonl7AX1cLEKY1dx4UvA6bBoZJ4qc6nyHA13NO6+YiAmWjhBeG5sBKTTfTMfjyBDnf7B
-	 F3Fnax867TB7vTrj5GE3iXUlHsp66myuXVzTWKOxD1hAh6qO5lrDVrcgorcxMXPMuTg==
+	t=1797873942;
+	b=0Ow10/ClCzTfgAubj0Jho5F9gIpDmtD8GNamonGMj63M2ZvdzLgyTc1+SeSW46hE9iIU
+	 xrD/RjVjdjTCdRyqM/SvH4hG5+n5KG7oxT/ePalpZzNS+hPE8etdmZzxaKYLrzaP9AcGa
+	 y42Udqo8thrUVs7O3Yl7I+Pj/+gOvad6+O4RtYkPAwnsThPsHtRh+JvAGEjNecAFWooTf
+	 fFw2WkZ+U+NhKxZSSDxXNB2tmbJc6sT29enlCDY3WPI30mCvIkLNI8mi/qvd/J8W62Ehw
+	 EDuaNDr+LyPy6FecpllPgDvHCpCTfknXwm+pOfzUa4P09iBYqICo/qpdims8QicQ10Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873942;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6ycKSJIvFb93Sm+Z8FmjHDSVxFc5vB7blAy585Z1WYE=;
-	b=CJBPvK8AJVrLb/ljK2LvjkPTCMnbPbHpivqasK2CQTZYT9eH+fJjhaDr2xMlkfsiDCMq
-	 HZhmchd6/qZ6YwwFZWIzuun9nZeFEnKzIJ0tkC8+B02VFE7ot8WVWXBFVHlooSLXrb+8R
-	 zv4Rg2sPlhwqCyzHmWkyNohsiXNjfwAN4pOf4ULNmM7iJRTzMRZJOqU3V4+1fTnW7fQnJ
-	 pdkI/T5k+QVsCLtxMFL1hNTHvzekuWjcbYV1CaHQWXDbZH8axvzr9q47hEKSfgYJVT9Fo
-	 7otchSVXim+dhwtob/YZG+VTq5M3J+/HpVtTE9YyuivFs5CFGDptJT0pyESjSWING8A==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=pUH/mXcpPPqC1VCgWITxLI0U1c4P1ob42e+Y7Yxehwk=;
+	b=lhs5SHjzRKM6et/Ft8+CWB23jlpZF4sLTl9uXQxH+zmfw/0Co0vmIuivjzaro2lort6D
+	 oHSDBFWo+FK3tW8shxQciqO/KcIIl/1QDKtN40k5XUB77+buN3JEQyjMi98rgZcVYsq9Y
+	 fwX6cMul+MP/AoKTsTqxggde1zLZsDC1qq5JVdh8+58xDW8HANQydx8a4dphkNdChT3a/
+	 uqxyMGjzVuz8rWLxOBe/VnXa/tbyHDj0OOnalr94I6vsKMj1EqNWjUKuzb41sNs9GC9C4
+	 P68C3UvXekYc2T+qp057IXEfrUqiz9Dz7XtntAaJ0f5/wtXbyGr6nzv9JSZlw8GxrCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp7BzdwO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HhL/2fPh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7361A608A8C3;
-	Mon, 21 Dec 2026 17:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C9A60CF2D3;
+	Mon, 21 Dec 2026 17:25:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp7BzdwO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC131F000D9;
-	Mon, 21 Dec 2026 17:25:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhL/2fPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 901981F000D9;
+	Mon, 21 Dec 2026 17:25:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873940;
-	bh=6ycKSJIvFb93Sm+Z8FmjHDSVxFc5vB7blAy585Z1WYE=;
+	s=k20260515; t=1797873942;
+	bh=pUH/mXcpPPqC1VCgWITxLI0U1c4P1ob42e+Y7Yxehwk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lp7BzdwOav9nJjN4vOkSfMs2EEAzkhYL7fv0U/0Fq+qXQvmrgLYo3+9MZN0/dsWIo
-	 x9UlmLztqJNXYYqw8qo+Y5qGrL2M9FRO0w46qlS735N5TiQajBYxSP1egPcXjwy/3F
-	 w2c4i93FWZhuh469MXdhN/2aTl6hjr1hB7f3eEedTI/uxzy91yVC8NnUbYs18QRlRR
-	 jYJmMwsyl9zNuTN0hm6XgOUiYZIpIMunfHBt4u1RsmQac6zVjFQWI7G8acR/BVebCy
-	 l1deW7jqOUKNLfgne7isS4qc/UHXwII5c6jqeyKM0/3d10AkMJZrCm0a9tEQI8b8ih
-	 XEltuD3VA4oPw==
+	b=HhL/2fPhUS2PmzQMn40Ea9e64+FWaR/1K/er4+ehItUJ5ZU47bD8Il+GRvZR4BFVR
+	 qqk7Gj6yfghiBDd4mXty0XmigMnFX5s2AoEf0j1tR4mGyw87OrN4a98kYhRkNUk/Wi
+	 35E+2EX0jDaotCcXn8e/8spEZiwjXuLdX8uBZfy38NwZHzvQDWcqXpZsxXD3pMRWU1
+	 gIIu0v48DEn23IOWdSh09tybMeXNxv/eYFvi36cFSvBb6iktWIq4nd33rszZJPo3G9
+	 hYrtYnQq1VpawLawStiQ/alxJPJuoEE5e6AZJhwf2YimOLxo1k5S07jwowX60xGZZP
+	 7PU8BL6yIpEEA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hangbin Liu <liuhangbin@kylinos.cn>,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Aditya Sharma <adi.sharma@zohomail.in>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mathew.j.martineau@linux.intel.com,
-	matthieu.baerts@tessares.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
 	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	mptcp@lists.linux.dev,
+	bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests: net: update netfilter netlink config
-Date: Mon, 21 Dec 2026 11:55:14 -0500
-Message-ID: <20261221171316.1184659-399-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests/bpf: Test bpf_send_signal_task() from kernel thread context
+Date: Mon, 21 Dec 2026 11:55:15 -0500
+Message-ID: <20261221171316.1184659-400-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,298 +70,380 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+From: Aditya Sharma <adi.sharma@zohomail.in>
 
-[ Upstream commit c2437bf72a371a6b4d4442c3e946187eafae09fc ]
+[ Upstream commit 2c79610f72bb880cbb42adacec5a4b1b335040bf ]
 
-Since commit d4349ba9872d ("netfilter: allow nfnetlink built-in only"),
-NETFILTER_NETLINK was changed to a bool. Use 'y' instead of 'm'.
-Otherwise the build emits:
+The existing send_signal tests, including the _remote variants that
+exercise bpf_send_signal_task() with a caller-supplied target, all
+gate on
 
-  .config:5688:warning: symbol value 'm' invalid for NETFILTER_NETLINK
+  if ((bpf_get_current_pid_tgid() >> 32) == pid)
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
-Acked-by: Pablo Neira Ayuso <pablo@netfilter.org>
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20260917-selftest_config-v1-1-bf25ccbfb18e@kylinos.cn
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+so the BPF program only ever runs while current is the test process.
+The caller-context dimension is therefore untested, which is how
+bpf_send_signal_task() failing from kernel thread context went
+unnoticed.
+
+Add a program attached to tp_btf/workqueue_execute_start, where
+current is always a kworker. It cannot filter on current, so it is
+driven by target_pid and gated on a kworker_test flag that only this
+test sets, and the test asserts the child receives the signal.
+Setting pid to 0 leaves the pre-existing programs in the skeleton
+inert. Workqueues run on their own, so nothing has to be triggered
+from userspace.
+
+Without removing the nmi_uaccess_okay() check, this test fails on x86.
+
+Signed-off-by: Aditya Sharma <adi.sharma@zohomail.in>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261001072449.1377267-3-adi.sharma@zohomail.in
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c2437bf72a37` to the checked-out v7.3.6 tree.** Both the
-MPTCP and netfilter selftest fragments request `m` for a boolean symbol.
-I reproduced the warning with each fragment and verified that it stops
-`olddefconfig` when `KCONFIG_WERROR=1`. The two-line fix made both
-strict builds pass. For each suite, the ordinary build produced a byte-
-identical `.config` before and after the fix.
+# Should 2c79610f72bb8 ("selftests/bpf: Test bpf_send_signal_task() from
+kernel thread context") go into 7.3.y?
 
-### Phase 1 — Commit message
+Yes. This is the selftest half of a two-patch series. The kernel fix
+from patch 1 is already in this tree, and the test applies cleanly.
 
-- **1.1 Record:** Subsystem `selftests: net`. Action `update`. The patch
-  corrects the requested value of `CONFIG_NETFILTER_NETLINK` in two
-  networking selftest configurations.
-- **1.2 Record:** The committed trailers are listed below. The commit
-  has no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc` trailer.
+## Phase 1: Commit message
 
-  | Trailer | Value |
-  |---|---|
-  | `Signed-off-by` | Hangbin Liu `<liuhangbin@kylinos.cn>` |
-  | `Reviewed-by` | Fernando Fernandez Mancera `<fmancera@suse.de>` |
-  | `Acked-by` | Pablo Neira Ayuso `<pablo@netfilter.org>` |
-  | `Acked-by` | Matthieu Baerts (NGI0) `<matttbe@kernel.org>` |
-  | `Link` | [Original submission](https://patch.msgid.link/20260917-
-  selftest_config-v1-1-bf25ccbfb18e@kylinos.cn) |
-  | `Signed-off-by` | Jakub Kicinski `<kuba@kernel.org>` |
+- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds a regression
+  test showing that `bpf_send_signal_task()` fails when called from
+  kernel thread context.
+- **1.2 Tags:** the author's SoB (Aditya Sharma) and Alexei
+  Starovoitov's SoB as BPF maintainer. Link points to msgid
+  `20261001072449.1377267-3`. There is no Fixes:, Reported-by:, Tested-
+  by: or Cc: stable tag.
+- **1.3 Body:** every existing send_signal program filters on
+  `current`'s pid. So nothing ever called the kfunc from a kworker, and
+  the `nmi_uaccess_okay()` bug went unnoticed. The commit says the test
+  "fails on x86" without the `nmi_uaccess_okay()` removal.
+- **1.4 Hidden fix?** No. It is purely a test, a regression test for a
+  specific kernel fix.
 
-- **1.3 Record:** The author reports `symbol value 'm' invalid for
-  NETFILTER_NETLINK` and identifies `d4349ba9872d` as the change that
-  made the symbol boolean. The message gives the diagnostic and its
-  cause without naming a release or reporting a runtime failure.
-- **1.4 Record:** The subject says “update,” but the body describes a
-  reproducible configuration defect. The strict-build failure gives it a
-  concrete consequence beyond the warning.
+## Phase 2: Diff
 
-### Phase 2 — Diff
+- **2.1 Scope:** two files, about +134/-0, selftests only, no kernel
+  code.
+  - `prog_tests/send_signal.c` gains `test_send_signal_kworker()` and a
+    new `send_signal_kworker` subtest.
+  - `progs/test_send_signal_kern.c` gains a `kworker_test` global and a
+    `SEC("tp_btf/workqueue_execute_start")` program.
+- **2.2 Behaviour:** the new BPF program runs in kworker context and
+  calls `bpf_task_from_pid()` and then `bpf_send_signal_task(target,
+  sig, PIDTYPE_TGID, 8)`. It sets `status = 1` on success. A forked
+  child waits for SIGUSR1 with `si_value` 8. Setting `pid = 0` keeps the
+  older programs in the skeleton inactive.
+- **2.3 Category:** test coverage for a logic fix. It does not fix a bug
+  itself.
+- **2.4 Quality:** small and self-contained.
+  - Error paths close every pipe, and the child is killed and reaped.
+  - The program only acts once: the `status != 0` gate stops it after
+    the first successful send.
+  - The parent waits at most 10 seconds.
+  - It adds no kernel runtime risk.
 
-- **2.1 Record:** The patch changes one assignment in each of two files,
-  totaling **+2/−2**. It modifies no functions. [MPTCP
-  fragment](/home/sasha/linux-
-  cve/tools/testing/selftests/net/mptcp/config:21) · [Netfilter
-  fragment](/home/sasha/linux-
-  cve/tools/testing/selftests/net/netfilter/config:47)
-- **2.2 Record:** The MPTCP hunk changes `CONFIG_NETFILTER_NETLINK=m` to
-  `y`. The netfilter hunk makes the same substitution and leaves the
-  separately defined `CONFIG_NETFILTER_NETLINK_QUEUE=m` intact. Both
-  changes affect kernel configuration for selftests.
-- **2.3 Record:** This is a Kconfig type mismatch. `NETFILTER_NETLINK`
-  is a promptless `bool`. Kconfig rejects the input `m` and accepts `y`.
-  Both fragments request `NF_TABLES=m`, and `NF_TABLES` selects
-  `NETFILTER_NETLINK`. [Symbol definition](/home/sasha/linux-
-  cve/net/netfilter/Kconfig:24) · [Selector](/home/sasha/linux-
-  cve/net/netfilter/Kconfig:455) · [Value parser](/home/sasha/linux-
-  cve/scripts/kconfig/confdata.c:309)
-- **2.4 Record:** The fix is surgical and its regression risk is very
-  low. Both suites resolved to `CONFIG_NETFILTER_NETLINK=y` before and
-  after the change in the ordinary configuration tests. The entire
-  resulting config matched for each suite.
+## Phase 3: Git history
 
-### Phase 3 — Git history
+- **3.1 Blame:** the code under test is `bpf_send_signal_common()`. The
+  `nmi_uaccess_okay()` check came from 8b401f9ed244, and testing the
+  supplied task instead of `current` came from 6280cf718db0.
+- **3.2 Fixes target:** this commit has no Fixes: tag. Its companion,
+  upstream 93bd472336ac, has `Fixes: 6280cf718db0`.
+- **3.3 File history:** the base commit c13339039891d ("Fix failure
+  paths in send_signal test") is already in this tree. On origin/master
+  the selftest sits directly on top of it.
+- **3.4 Author:** a contributor, not a maintainer. Only these two
+  commits, both in this series.
+- **3.5 Dependencies:** the test needs the kernel fix to pass on x86.
+  That fix is in this tree as 8d418195f5f9d (`git describe --contains`
+  gives v7.3.6~270). The helpers the test uses (`read_with_timeout`,
+  `sigusr1_siginfo_handler`, `sigusr1_received`) and the tracepoint
+  (`workqueue_execute_start`) exist here.
 
-- **3.1 Record:** Blame attributes the MPTCP assignment to
-  `8d014eaa9254` and the assignment at the current netfilter path to
-  `3f189349e52a`. Those assignments became invalid with Pablo Neira
-  Ayuso’s `d4349ba9872d`. Ancestry checks place the type change in the
-  v7.2 development cycle, present by v7.2-rc1, and confirm it is an
-  ancestor of this checkout.
-- **3.2 Record:** The commit body identifies the introducing SHA, and
-  the original mailing-list submission explicitly tagged it `Fixes`. Its
-  diff changed `tristate` to `bool` and moved `nfnetlink.o` into the
-  netfilter build object. The intervening local history contains no
-  correction to these two assignments.
-- **3.3 Record:** Recent fragment history includes config sorting
-  (`2aa74c625897`) and an nft offload test (`5394aa0bb00d`). Neither is
-  a missing prerequisite. Both local fragment blobs exactly match the
-  candidate’s parent.
-- **3.4 Record:** Hangbin Liu is a recurring networking selftest
-  contributor. Path-limited author history includes an earlier MPTCP
-  config change (`b83d98c1db29`) and an rtnetlink test fix
-  (`3047957cc686`).
-- **3.5 Record:** The built-in-only conversion is the relevant
-  prerequisite and is present locally. The candidate applies standalone.
+## Phase 4: Mailing list
 
-### Phase 4 — Mailing-list evidence
+- **4.1:** `b4 dig -a` finds a single series, "[PATCH bpf-next v2 0/2]
+  bpf: Fix bpf_send_signal_task() from kernel thread context". This
+  commit is patch 2/2, the applied v2.
+- **4.2:** the thread was Cc'd to the bpf maintainers, the trace
+  maintainers (Steven Rostedt, Masami Hiramatsu), linux-kselftest and
+  Shuah Khan. Andrii Nakryiko wrote on 2026-10-23 that it "looks good to
+  me". The patchwork bot then reported it as applied.
+- **4.3:** there is no external bug report. The author found the problem
+  by code analysis.
+- **4.4:** patch 1/2 is the kernel fix, already in this tree. This patch
+  is its test.
+- **4.5:** the thread has no NAKs and no stable discussion.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
-  revision, v1. The six-message thread contains Fernando’s review,
-  Pablo’s and Matthieu’s acknowledgments, and an MPTCP CI report listing
-  successful KVM and performance checks. I found no objection, requested
-  revision, or explicit stable nomination in the thread. [Review thread]
-  (https://lore.kernel.org/netdev/20260917-selftest_config-v1-1-
-  bf25ccbfb18e@kylinos.cn/) · [CI report](https://lore.kernel.org/mptcp/
-  520d28e7-3efb-b479-86b8-6641379aa790@gmail.com/)
-- **4.2 Record:** Original recipients included the netfilter and MPTCP
-  maintainers, networking maintainers, and the `netdev`, `netfilter-
-  devel`, `mptcp`, and `linux-kselftest` lists. Local `MAINTAINERS`
-  confirms Pablo’s netfilter role and Matthieu’s MPTCP role.
-- **4.3 Record:** The linked submission contains the author’s build
-  diagnostic. I found no separate report establishing how many builders
-  encountered it.
-- **4.4 Record:** The author submitted both edits together because they
-  correct the same issue. The revision and thread searches identified a
-  single patch without companion changes.
-- **4.5 Record:** I found no stable-specific discussion. Direct stable-
-  archive queries returned HTTP 403/404, so the broader stable-list
-  history remains unverified and carries no weight in the verdict.
+## Phase 5: Code reach
 
-### Phase 5 — Code semantics
+- **5.1:** the diff adds `test_send_signal_kworker()` and
+  `send_signal_kworker()`.
+- **5.2 / 5.3:** both kfuncs the program needs are available to tracing
+  programs in this tree. `bpf_task_from_pid` and `bpf_send_signal_task`
+  are in `generic_btf_ids` (`kernel/bpf/helpers.c:4892`, `:4896`). That
+  set is registered for `BPF_PROG_TYPE_TRACING` (`:5038`).
+- **5.4:** this is userspace test code, reachable only by running
+  test_progs.
+- **5.5:** the existing `_remote` subtests use the same pattern but
+  always gate on `current`.
 
-- **5.1 Record:** Both changed files are declarative config fragments.
-  There are no modified functions.
-- **5.2 Record:** The build-time consumer is the selftest configuration
-  merge. `make kselftest-merge` discovers fragments, invokes
-  `merge_config.sh -y -m`, and runs `olddefconfig`. Its `-y` option can
-  preserve a pre-existing `y`, so the warning depends on `m` reaching
-  Kconfig. [Make target](/home/sasha/linux-cve/Makefile:1645)
-- **5.3 Record:** In `olddefconfig`, `conf_read()` calls
-  `conf_read_simple()`, which passes the assignment to
-  `conf_set_sym_val()`. The boolean case warns on `m`. `conf_errors()`
-  makes the warning fatal when `KCONFIG_WERROR` is set.
-  [Parser](/home/sasha/linux-cve/scripts/kconfig/confdata.c:309) ·
-  [Error handling](/home/sasha/linux-cve/scripts/kconfig/conf.c:805)
-- **5.4 Record:** A user can reach this path by configuring a kernel in
-  a writable build directory. I reproduced it as UID 1000. No boot,
-  packet traffic, or timing condition was required.
-- **5.5 Record:** Across the checked-out selftest tree, these were the
-  only two explicit `CONFIG_NETFILTER_NETLINK=m` assignments. The BPF
-  selftest fragment already requests `y`. [BPF
-  fragment](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/config:111)
+## Phase 6: This tree (v7.3.6)
 
-### Phase 6 — Local applicability
+- **6.1:** the fix is present. `bpf_send_signal_common()`
+  (`kernel/trace/bpf_trace.c:850`) no longer has the
+  `nmi_uaccess_okay()` check, so the test is expected to pass.
+- **6.2:** `git apply --check` on the upstream patch succeeds: it
+  applies cleanly.
+- **6.3:** the selftest is not in the tree yet (`merge-base --is-
+  ancestor` fails).
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138e`. Its Kconfig declares the boolean and both local
-  fragments contain the stale value.
-- **6.2 Record:** `git apply --check --verbose` passed for both files.
-  The matching parent blobs confirm that no context adjustment is
-  needed.
-- **6.3 Record:** The path-limited history search found no equivalent
-  correction, and the before-patch test reproduced the defect on this
-  tree.
+## Phase 7: Subsystem
 
-### Phase 7 — Subsystem context
+- **7.1:** BPF selftests (tools/testing). They are not part of the
+  kernel at runtime.
+- **7.2:** the area is very active. 31 `selftests/bpf` commits have
+  already gone into v7.3..v7.3.6, including companion tests such as
+  "Test freeing a struct_ops map under a running prog".
 
-- **7.1 Record:** **IMPORTANT** — networking selftest build
-  infrastructure for MPTCP and netfilter. The patch’s scope is limited
-  to the configurations used to test those subsystems.
-- **7.2 Record:** Networking selftests are actively maintained. The last
-  20 local subsystem commits include changes to MPTCP tests and a
-  netfilter zone-subtest fix.
+## Phase 8: Impact and risk
 
-### Phase 8 — Impact and risk
+- **8.1 Who benefits:** anyone running BPF selftests on 7.3.y.
+- **8.2 What it guards:** a regression of the `bpf_send_signal_task()`
+  fix in later 7.3.y releases.
+- **8.3 Failure mode it addresses:** a test-coverage gap, not a kernel
+  failure, so severity is low.
+- **8.4 Risk:** essentially none, since no kernel code changes. The only
+  risk is a flaky test, which the 10 s timeout and the status gate
+  limit. Benefit is low to medium: it is regression coverage for a fix
+  that has already shipped.
 
-- **8.1 Record:** Affected users are developers and CI builders
-  configuring kernels with either fragment.
-- **8.2 Record:** The trigger is deterministic when the merged input
-  contains `m`. I tested each fragment separately against the checkout’s
-  x86-64 defconfig input. Real-world frequency is unverified.
-- **8.3 Record:** **MEDIUM severity.** Ordinary configuration warns and
-  completes. A warnings-as-errors configuration stops before the kernel
-  can be built. The results were the same for both suites.
+## Phase 9: Decision
 
-  | Configuration test | Original fragment | Corrected fragment |
-  |---|---|---|
-  | Ordinary `olddefconfig` | Exit 0, invalid-value warning | Exit 0, no
-  warning |
-  | `KCONFIG_WERROR=1` | Exit 2 from `make` | Exit 0, no warning |
+- **9.1 Evidence:**
+  - For: companion test of a fix already backported here; applies
+    cleanly; zero runtime risk; the maintainer accepted it; the tree
+    routinely takes BPF selftests.
+  - Against: it does not fix a kernel bug by itself.
+- **9.2 Stable rules checklist:**
+  1. Correct and tested: PASS (maintainer-applied, reviewed by Andrii).
+  2. Real bug: PASS, as the test for one.
+  3. Important: PASS in the companion sense only. The underlying fix was
+     important enough to be backported.
+  4. Small: PASS.
+  5. No new feature: PASS (tests only).
+  6. Applies: PASS.
+- **9.3 Exception category:** selftest accompanying a backported fix.
+- **9.4 Verdict:** YES.
 
-- **8.4 Record:** The benefit is concrete for strict builds. Regression
-  risk is very low given the two assignment changes, clean application,
-  and byte-identical resolved configs. The limited population affected
-  narrows the benefit.
+## Verification
 
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for backporting includes the local build
-  failure, successful before-and-after verification, exact
-  applicability, maintainer acknowledgments, and CI results. The
-  limiting consideration is scope: ordinary builds complete and the
-  defect affects selftest configuration. Broader stable-list history and
-  the number of affected builders remain unverified.
-- **9.2 Record:** The [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10) explicitly
-  recognize build errors.
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Valid boolean value, both
-  strict config tests pass, upstream CI reported success |
-  | Fixes a real user-facing bug | PASS | Reproduced the diagnostic with
-  each local fragment |
-  | Important issue | PASS | Strict builds stop during configuration |
-  | Small and contained | PASS | One assignment in each of two test
-  fragments |
-  | No new feature or API | PASS | Only existing configuration values
-  change |
-  | Applies to this tree | PASS | Both hunks passed `git apply --check`
-  |
-
-- **9.3 Record:** The **build-fix exception** applies. The patch
-  corrects an invalid Kconfig input that prevents warnings-as-errors
-  builds from proceeding.
-- **9.4 Record:** Backport the candidate unchanged to this checkout.
-
-### Verification
-
-- **Phase 1:** Read the full commit message and trailers from `git
-  show`. Matched the subject, diagnostic, author, and sign-offs to the
-  supplied candidate.
-- **Phase 2:** Checked `--numstat`, both patch hunks, the Kconfig
-  definitions, and the selectors. Compared the generated configs with
-  `cmp`.
-- **Phase 3:** Ran line-limited blame, inspected both files changed by
-  `d4349ba9872d`, tested ancestry with `git merge-base --is-ancestor`,
-  and checked path-limited fragment, symbol, and author history.
-- **Phase 4:** Ran `b4 dig -c c2437bf72a37` and its `-a`, `-w`, and `-m`
-  forms. Read the retrieved mailbox and cross-checked recipients against
-  `MAINTAINERS`. Direct web fetches failed, but mailbox retrieval
-  succeeded. Stable-specific searches did not establish a separate
-  discussion.
-- **Phase 5:** Traced the Makefile target, merge script, parser, and
-  warning handling in source. Searched all tracked selftest fragments
-  for the assignment.
-- **Phase 6:** Verified the release with `git describe HEAD` and the
-  Makefile version fields. Compared fragment blob IDs, checked local
-  history, and dry-ran the exact patch.
-- **Phase 7:** Inspected the networking maintainer entries and the last
-  20 commits under `tools/testing/selftests/net`.
-- **Phase 8:** The first out-of-tree build detected existing in-tree
-  build artifacts. I used a temporary export of the checked-out
-  configuration sources and ran eight `olddefconfig` tests covering both
-  suites, both patch states, and both warning modes. Local testing
-  covered configuration. Runtime test results came from the published
-  MPTCP CI report.
-- **Phase 9:** Checked the measured failure and patch scope against the
-  checkout’s `Documentation/process/stable-kernel-rules.rst`.
+- [Phase 1] Tags: only SoBs and a Link:. The commit is the `-3` message
+  of a series whose `-2` is the kernel fix.
+- [Phase 2] Read the full diff: two selftest files, about 134 added
+  lines, no kernel code.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git show 8d418195f5f9d`: the backport of upstream
+  93bd472336ac, in v7.3.6. The local `bpf_send_signal_common()` has no
+  `nmi_uaccess_okay()` check.
+- [Phase 3] `git log origin/master`: upstream commit is 2c79610f72bb8,
+  directly on top of c13339039891d. c13339039891d is in HEAD;
+  2c79610f72bb8 is not.
+- [Phase 3] grep: `read_with_timeout`, `sigusr1_siginfo_handler`,
+  `sigusr1_received` and `TRACE_EVENT(workqueue_execute_start` all exist
+  locally.
+- [Phase 4] `b4 dig -a`: one series, v2 0/2. Read the thread mbox:
+  Andrii says "looks good to me", patchwork reports it applied, no NAK,
+  no stable discussion.
+- [Phase 5] grep of `kernel/bpf/helpers.c`: both kfuncs are in
+  `generic_btf_ids`, which is registered for TRACING.
+- [Phase 6] `git apply --check` on the format-patch: applies cleanly.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/bpf/`: 31
+  commits.
+- UNVERIFIED: I did not build or run the BPF selftests on this tree.
 
 **YES**
 
- tools/testing/selftests/net/mptcp/config     | 2 +-
- tools/testing/selftests/net/netfilter/config | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../selftests/bpf/prog_tests/send_signal.c    | 106 ++++++++++++++++++
+ .../bpf/progs/test_send_signal_kern.c         |  29 +++++
+ 2 files changed, 135 insertions(+)
 
-diff --git a/tools/testing/selftests/net/mptcp/config b/tools/testing/selftests/net/mptcp/config
-index 59051ee2a9860..bb9c4c97c6206 100644
---- a/tools/testing/selftests/net/mptcp/config
-+++ b/tools/testing/selftests/net/mptcp/config
-@@ -18,7 +18,7 @@ CONFIG_NET_CLS_ACT=y
- CONFIG_NET_CLS_FW=m
- CONFIG_NETFILTER=y
- CONFIG_NETFILTER_ADVANCED=y
--CONFIG_NETFILTER_NETLINK=m
-+CONFIG_NETFILTER_NETLINK=y
- CONFIG_NETFILTER_XTABLES=m
- CONFIG_NETFILTER_XTABLES_LEGACY=y
- CONFIG_NETFILTER_XT_MATCH_BPF=m
-diff --git a/tools/testing/selftests/net/netfilter/config b/tools/testing/selftests/net/netfilter/config
-index c3c121b6f300a..629b2b29ed1a3 100644
---- a/tools/testing/selftests/net/netfilter/config
-+++ b/tools/testing/selftests/net/netfilter/config
-@@ -44,7 +44,7 @@ CONFIG_NET_CLS_U32=m
- CONFIG_NETDEVSIM=m
- CONFIG_NETFILTER=y
- CONFIG_NETFILTER_ADVANCED=y
--CONFIG_NETFILTER_NETLINK=m
-+CONFIG_NETFILTER_NETLINK=y
- CONFIG_NETFILTER_NETLINK_QUEUE=m
- CONFIG_NETFILTER_SYNPROXY=m
- CONFIG_NETFILTER_XTABLES=m
+diff --git a/tools/testing/selftests/bpf/prog_tests/send_signal.c b/tools/testing/selftests/bpf/prog_tests/send_signal.c
+index 7ac4d5a488aa5..ecec2ee8b19a9 100644
+--- a/tools/testing/selftests/bpf/prog_tests/send_signal.c
++++ b/tools/testing/selftests/bpf/prog_tests/send_signal.c
+@@ -261,6 +261,110 @@ static void test_send_signal_nmi(bool signal_thread, bool remote)
+ 	test_send_signal_common(&attr, signal_thread, remote);
+ }
+ 
++static void test_send_signal_kworker(void)
++{
++	struct test_send_signal_kern *skel;
++	int pipe_c2p[2], pipe_p2c[2];
++	struct sigaction sa = {};
++	char buf[256];
++	int err = -1;
++	pid_t pid;
++
++	if (!ASSERT_OK(pipe(pipe_c2p), "pipe_c2p"))
++		return;
++
++	if (!ASSERT_OK(pipe(pipe_p2c), "pipe_p2c")) {
++		close(pipe_c2p[0]);
++		close(pipe_c2p[1]);
++		return;
++	}
++
++	pid = fork();
++	if (!ASSERT_GE(pid, 0, "fork")) {
++		close(pipe_c2p[0]);
++		close(pipe_c2p[1]);
++		close(pipe_p2c[0]);
++		close(pipe_p2c[1]);
++		return;
++	}
++
++	if (pid == 0) {
++		/* install signal handler and notify parent */
++		sa.sa_sigaction = sigusr1_siginfo_handler;
++		sa.sa_flags = SA_RESTART | SA_SIGINFO;
++		ASSERT_NEQ(sigaction(SIGUSR1, &sa, NULL), -1, "sigaction");
++
++		close(pipe_c2p[0]); /* close read */
++		close(pipe_p2c[1]); /* close write */
++
++		/* notify parent signal handler is installed */
++		ASSERT_EQ(write(pipe_c2p[1], buf, 1), 1, "pipe_write");
++
++		/* make sure parent enabled bpf program to send_signal */
++		ASSERT_EQ(read(pipe_p2c[0], buf, 1), 1, "pipe_read");
++
++		/*
++		 * The signal is sent from workqueue context, so nothing has
++		 * to be triggered from here.
++		 */
++		while (!sigusr1_received)
++			sleep(1);
++
++		buf[0] = sigusr1_received;
++
++		ASSERT_EQ(sigusr1_received, 8, "sigusr1_received");
++		ASSERT_EQ(write(pipe_c2p[1], buf, 1), 1, "pipe_write");
++
++		close(pipe_c2p[1]);
++		close(pipe_p2c[0]);
++		exit(0);
++	}
++
++	close(pipe_c2p[1]); /* close write */
++	close(pipe_p2c[0]); /* close read */
++
++	skel = test_send_signal_kern__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "skel_open_and_load"))
++		goto skel_open_load_failure;
++
++	/* wait until child signal handler installed */
++	ASSERT_EQ(read(pipe_c2p[0], buf, 1), 1, "pipe_read");
++
++	/* pid == 0 keeps the other programs of this skeleton inactive */
++	skel->bss->kworker_test = 1;
++	skel->bss->pid = 0;
++	skel->bss->sig = SIGUSR1;
++	skel->bss->target_pid = pid;
++
++	err = test_send_signal_kern__attach(skel);
++	if (!ASSERT_OK(err, "skel_attach")) {
++		err = -1;
++		goto destroy_skel;
++	}
++
++	/* notify child that bpf program can send_signal now */
++	ASSERT_EQ(write(pipe_p2c[1], buf, 1), 1, "pipe_write");
++
++	/* wait for result, workqueues run on their own */
++	err = read_with_timeout(pipe_c2p[0], buf, 1, 10 * 1000 * 1000);
++	if (!ASSERT_GT(err, 0, "reading pipe"))
++		goto destroy_skel;
++
++	ASSERT_EQ(buf[0], 8, "incorrect result");
++
++destroy_skel:
++	test_send_signal_kern__destroy(skel);
++skel_open_load_failure:
++	close(pipe_c2p[0]);
++	close(pipe_p2c[1]);
++	/*
++	 * Child is either about to exit cleanly or stuck in case of errors.
++	 * Nudge it to exit.
++	 */
++	kill(pid, SIGKILL);
++	wait(NULL);
++}
++
+ void test_send_signal(void)
+ {
+ 	if (test__start_subtest("send_signal_tracepoint"))
+@@ -289,4 +393,6 @@ void test_send_signal(void)
+ 		test_send_signal_perf(true, true);
+ 	if (test__start_subtest("send_signal_nmi_thread_remote"))
+ 		test_send_signal_nmi(true, true);
++	if (test__start_subtest("send_signal_kworker"))
++		test_send_signal_kworker();
+ }
+diff --git a/tools/testing/selftests/bpf/progs/test_send_signal_kern.c b/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
+index 176a355e30624..f9c4496d9fe11 100644
+--- a/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
++++ b/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
+@@ -9,6 +9,7 @@ void bpf_task_release(struct task_struct *p) __ksym;
+ int bpf_send_signal_task(struct task_struct *task, int sig, enum pid_type type, u64 value) __ksym;
+ 
+ __u32 sig = 0, pid = 0, status = 0, signal_thread = 0, target_pid = 0;
++__u32 kworker_test = 0;
+ 
+ static __always_inline int bpf_send_signal_test(void *ctx)
+ {
+@@ -60,6 +61,34 @@ int send_signal_tp_sched(void *ctx)
+ 	return bpf_send_signal_test(ctx);
+ }
+ 
++/*
++ * Send a signal to a task other than current, from a context where current
++ * is a kernel thread. No filtering on current is possible here, so this is
++ * driven by target_pid, and gated on kworker_test so that it stays inactive
++ * in the other tests.
++ */
++SEC("tp_btf/workqueue_execute_start")
++int send_signal_kworker(void *ctx)
++{
++	struct task_struct *target_task;
++	int ret;
++
++	if (status != 0 || !kworker_test || target_pid == 0)
++		return 0;
++
++	target_task = bpf_task_from_pid(target_pid);
++	if (!target_task)
++		return 0;
++
++	ret = bpf_send_signal_task(target_task, sig, PIDTYPE_TGID, 8);
++	bpf_task_release(target_task);
++
++	if (ret == 0)
++		status = 1;
++
++	return 0;
++}
++
+ SEC("perf_event")
+ int send_signal_perf(void *ctx)
+ {
 -- 
 2.53.0
 
