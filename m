@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874514;
-	b=wbGMDx303YJEjhWVOButncJnFbPIjdG9I3b05U7vfFMFrBqDFXMewhg4e3FJih1WoD6Y
-	 6JuGVw2A+FO5/GsbELyvz/BLunyv4v4YqQzz/e8Ov/L1h0mXoufiphBXLM1lpSoxoP8Si
-	 qv9XnNjQed7ndRawKEt+CGIo4rn/kbxdMoFR9DnS0vXjtqhxj2GbDDEATezrc0YC/1rWP
-	 Hnu8oA5KC010tPWRQfVyaTy3z8OdUPHA+dK+eI3FsEaSynXf1LTOLMgCUPmSaeiQdDeji
-	 u7Rdz7Yn9bIHtC9yMt3q51TMLML/kFUxMvJU/ESTj4E3YnfPIcJ1EO82Rl02XHD9hBA==
+	t=1797874516;
+	b=jE9QC+zzErO+oqIlYcABY+Zfeti1O1/NmLVxx5XGmQH1uPnmWntCWcuhVvznss2DWSDE
+	 RxTHxJ72+sNZGXEu+LZLCVRG+JBdraUol0SBAZulZejSRNGDvbNzrVf82z/DapKb1hvAv
+	 B5oiMwxotfRqhZZmKD5Bt7xNHb3Orj7OVmAAmnvXKvSn+i+LeEQ2UE5m71RnKlYLXCQOn
+	 2KP4D13yarafZaXG4NASrpQVT1vO2Iw/QdPzmRgPMtNjtCafwf0P6vI+mEomu61ezPHBb
+	 BagrAhPqqRWAwgu42i5BnBac5QoYvuSxJdmYV0zPs1tIVzM/CwLwQDYxTtzhCodJy7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874514;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HPzonDbEgBxutrWw2VRTXibFKIWALsk6pEUUGtLMGH4=;
-	b=K4y6lC4moBQ21QAABJQBqwp/vvd9qPXZ3K/e39drANwbt4v89vAQOT9GvlpFwLrtsm7m
-	 mUAEUjvtB3H5Nvi/sjH7syqdXyC5A/SUKH4I7tWMWXZWRGpAfu6zgsxNZN7A1+GPPilMm
-	 VFVIiTEpOokwOUNypgbaQ/DEjz72Iaf15nnW+WNOO02vayDvoITBvcodud88PtxfsA3T3
-	 yZYSyWXDnCEtLaS+wc81ePPGla0s8KU5bvZzczD7F3J4NoE4Ws2yLed3qZsZN8mh1DM7z
-	 QKcXleZy9Wj3kIIv5A1ikOO68mrhYuYmxQhyVi421SN1NfM0uNVqfMVVVn+8aqS2INQ==
+	bh=uOe30dFs8zsmuAidIZs1I2Ds30/QIh8OMm+A9i6t/eE=;
+	b=J4rwnThVEA4PXnhycQ2gkUsTrwNaBwYjZyVjsqtx5a06wGB+7A+DNVQb+doAj83EAxzG
+	 nu1NmVSp3/q7/fnASGIjGtqIsDY1iEaI1yVOCcj3e6RLIoB/Eg35+fXAYaDrYE6uboQjm
+	 N2EfPs+hM36wCsrTJF3JsI6cgu5ckUc2mrE9lMrD6/hRAN9DKIeb/ygz0E1a8ai5Os+Mc
+	 IjttndThnIwPISdGEMIuqC76psTlzJ+OUlixW891k0HEvG6kNpk1BZcrtOoZiUPzHsMGj
+	 MsjpA5AGrqXfVDmQnyh0Zzg+VdliSjUnNk/PZ5U2cWLq8pqJe/AEn07Jp7tgEbAVEbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGKVkQI8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xv3uyuhq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972AC607F3A8;
-	Mon, 21 Dec 2026 17:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0DC607F3BC;
+	Mon, 21 Dec 2026 17:35:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGKVkQI8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC2841F000DC;
-	Mon, 21 Dec 2026 17:35:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xv3uyuhq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24891F000D9;
+	Mon, 21 Dec 2026 17:35:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874514;
-	bh=HPzonDbEgBxutrWw2VRTXibFKIWALsk6pEUUGtLMGH4=;
+	s=k20260515; t=1797874516;
+	bh=uOe30dFs8zsmuAidIZs1I2Ds30/QIh8OMm+A9i6t/eE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GGKVkQI8njAVYmEU1m/rQZ4YvtVipSwi4vO5ion8MQqRWQN4H690h0IKf1GAMIRFf
-	 XRtpmP/DuuaO9EbeXGdN1jZ3slTtqvETqW1KB4FDYDuYf+Z0kQbfiUjYRR9MIhxk/r
-	 PeaLoM2UHly2VHzdv4hEP5eip2dDYDRYn1D0+TL4XFsrcq055NWzsGe+MeQa3/51nn
-	 HlSAIOZb61yDzOJj9i9v9XZSEIeOGw++YAYd29Wsfu8QFznvXwMvYBzq7QPgxaPxIi
-	 21uFR3jcbvzNXntfHmxKuOXNhnGBLsNa/6COK+u8WztwVe2QUJP/vM2LB3uSKDLBu4
-	 35iJ0j4FOxU2w==
+	b=Xv3uyuhqIvpfxe6+LvhZ0ZB4EhoGK5Tqo3fM7HfySHiuN5OpZVlVfDhaFZJCXaBjU
+	 WQETlaig2ajjas64h403hcRYtE8yzrYK1Q5xy2uRYh/y82XrrNSOH1/Bi4SMUN70c0
+	 UINwcmTVDVie5oMu0obp2qF5TVDvtAW+SRIXyEfi94DXtQnx8mxNdhlsYXNId1sKs0
+	 RcTM2lk/KRlYwD7KDuoakd7SIio+tdm5C4guhK8pQaBOGfZY9iy3Cqb6sbbQgw17+0
+	 hXGRdiEiUcFoAyD/8hsyijsUm5wdh8CiyXc0B893DH3PnSjOCCh2vRDlvuWWZN90hN
+	 J8Kn6MVB2s++g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Harry Wentland <harry.wentland@amd.com>,
-	Alex Hung <alex.hung@amd.com>,
+Cc: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	alexander.deucher@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: pull colorops into state when recreating a plane
-Date: Mon, 21 Dec 2026 12:00:26 -0500
-Message-ID: <20261221171316.1184659-711-sashal@kernel.org>
+	rafael@kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	jirislaby@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] serial: 8250_dw: Add device HID for AMDI0021 AMD UART controller
+Date: Mon, 21 Dec 2026 12:00:27 -0500
+Message-ID: <20261221171316.1184659-712-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,460 +75,311 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Harry Wentland <harry.wentland@amd.com>
+From: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
 
-[ Upstream commit 20331505df9c7d8b29f2f9309231607a41a74120 ]
+[ Upstream commit 22a4e56a37c8b8badb325a55e72d626399070ffe ]
 
-[Why]
-When should_reset_plane() forces a plane's dc_plane_state to be
-recreated (e.g. on every ALLOW_MODESET commit on DCN < 3.2),
-fill_dc_plane_attributes() re-derives the plane's color pipeline from
-the DRM colorop states. The per-stage helpers look up each colorop
-with for_each_new_colorop_in_state(), which only iterates colorops
-attached to the current commit. If userspace didn't touch color in
-that commit the colorops are absent, so the fixed matrix (YUV->RGB),
-shaper, 3D LUT and regamma all silently fall back to bypass. This
-corrupts the plane's colors - e.g. an HDR P010 video losing its
-color-space conversion - until the pipeline happens to be re-committed.
+This ID is found on AMD V1202B.
+Like the AMDI0022 [1] this one works with the same match and the existing driver.
+Tested with a loopback cable.
 
-[How]
-When recreating a plane that has an active color_pipeline, call
-drm_atomic_add_affected_colorops() so the plane's colorops are pulled
-into the commit and the derivation sees the current pipeline instead
-of defaulting every stage to bypass. This mirrors what the core
-already does on a modeset via drm_atomic_add_affected_planes().
+[1] commit 3c35d2a960c0 ("serial: 8250_dw: Add device HID for new AMD UART controller")
 
-Assisted-by: Copilot:claude-opus-4.8
-Signed-off-by: Harry Wentland <harry.wentland@amd.com>
-Reviewed-by: Alex Hung <alex.hung@amd.com>
-Link: https://patch.msgid.link/20260825153539.213495-1-harry.wentland@amd.com
+Signed-off-by: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
+Link: https://git.kernel.org/torvalds/c/3c35d2a960c0 [1]
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Acked-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Link: https://patch.msgid.link/20260813-b4-raven-ridge-uart-v1-1-fae442416ba1@beckhoff.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The plane-recreation path in this 7.3.6 tree drops an active AMD color
-pipeline whenever the commit does not already contain the colorops. The
-fix is a 13-line call to an existing helper and should be backported
-here.
+**Backport `22a4e56a37c8` to the checked-out Linux `v7.3.6` tree.** Both
+local tables lack `AMDI0021`, and both already contain the descriptors
+this UART needs. The author tested the port with a loopback cable on an
+AMD V1202B. The two-line patch applies cleanly, and both patched objects
+compiled with the relevant configuration enabled.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [drm/amd/display] [pull] When `should_reset_plane()` recreates a
-plane, pull that plane's colorops into the atomic commit so the color
-pipeline is reprogrammed from the current state.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `serial: 8250_dw` · **Add** · Recognize the ACPI
+hardware ID `AMDI0021` for an AMD UART supported by the existing driver.
+|
+| 1.2 Tags | `Signed-off-by` Steffen Dirkwinkel
+`<s.dirkwinkel@beckhoff.com>` and Greg Kroah-Hartman
+`<gregkh@linuxfoundation.org>`; `Reviewed-by` Andy Shevchenko
+`<andriy.shevchenko@linux.intel.com>`; `Acked-by` Shyam Sundar S K
+`<Shyam-sundar.S-k@amd.com>`. Both `Link` values are recorded here. The
+commit has no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc`
+trailer. [AMDI0022 precedent, marked
+\[1\]](https://git.kernel.org/torvalds/c/3c35d2a960c0) · [Original
+submission](https://patch.msgid.link/20260813-b4-raven-ridge-
+uart-v1-1-fae442416ba1@beckhoff.com) |
+| 1.3 Body | The author identified `AMDI0021` on a V1202B and reported a
+successful cable loopback using the same match data as `AMDI0022`. The
+message gives no kernel version, pre-patch error log, or crash report.
+[Author’s report](https://lists.openwall.net/linux-
+kernel/2026/08/13/1900) |
+| 1.4 Hidden fix | The subject describes the change accurately. The
+functional defect is a missing hardware match for a tested UART. |
 
-**Step 1.2**
-Record: Tags present:
-- `Reviewed-by: Alex Hung <alex.hung@amd.com>`
-- `Signed-off-by: Harry Wentland <harry.wentland@amd.com>` (author; AMD
-  display color maintainer)
-- `Link: https://patch.msgid.link/20260825153539.213495-1-
-  harry.wentland@amd.com`
-- `Assisted-by: Copilot:claude-opus-4.8`
-- No `Fixes:`, no `Reported-by:`, no `Cc: stable@vger.kernel.org`, no
-  `Tested-by:`. Absence of `Fixes:` and `Cc: stable` is expected for
-  this review and is not a negative signal.
-- Single reviewer, the AMD color-pipeline developer. No syzbot report.
+### Phase 2 — Diff analysis
 
-**Step 1.3**
-Record: On a plane recreate, `fill_dc_plane_attributes()` rebuilds the
-DC color pipeline by looking up each colorop with
-`for_each_new_colorop_in_state()`. That iterator only sees colorops
-attached to the current commit. If userspace did not touch color, every
-stage is derived as bypass: the fixed YUV-to-RGB matrix, shaper, 3D LUT,
-and regamma. An HDR P010 plane loses its color-space conversion until
-some later commit happens to include the colorops. The stated trigger is
-`should_reset_plane()` returning true, including every `ALLOW_MODESET`
-commit on DCN older than 3.2. The fix calls
-`drm_atomic_add_affected_colorops()` so the derivation sees the current
-pipeline. No kernel version range is named. No stack trace.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/acpi/acpi_apd.c` **+1/−0** and
+`drivers/tty/serial/8250/8250_dw.c` **+1/−0**. Two constant-table
+entries change. No function changes. |
+| 2.2 Before and after | In `acpi_apd_device_ids`, `AMDI0021` gains
+`cz_uart_desc`, which supplies the 48 MHz clock and UART properties. In
+`dw8250_acpi_match`, it gains `dw8250_dw_apb`, which allows the platform
+driver to match this HID and retrieve its standard DesignWare UART data.
+Both hunks affect normal device enumeration and probe. |
+| 2.3 Mechanism | Each table performs a distinct job. Generic ACPI
+enumeration can create a platform device, but that alone supplies
+neither the AMD APD descriptor nor a DesignWare driver match for
+`AMDI0021`. |
+| 2.4 Quality | Both additions exactly mirror the adjacent AMD UART
+entries. The change introduces no new clock value, register operation,
+probe logic, or API. Regression exposure is limited to devices
+presenting the newly matched ID. |
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a disguised cleanup. The
-subject is "pull ... into state", and the body describes silent color
-corruption.
+Local definitions: [AMD UART descriptor and
+properties](/home/sasha/linux-cve/drivers/acpi/acpi_apd.c:127) · [ACPI
+platform-device IDs](/home/sasha/linux-cve/drivers/acpi/acpi_apd.c:248)
+· [DesignWare ACPI IDs](/home/sasha/linux-
+cve/drivers/tty/serial/8250/8250_dw.c:908)
 
-## Phase 2: Diff analysis
+### Phase 3 — Git history
 
-**Step 2.1**
-Record: One file, `drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c`,
-+13/−0. One function modified: `dm_update_plane_state()`, in the
-enable/recreate branch, after `amdgpu_dm_plane_helper_check_state()` and
-before `dc_create_plane_state()`. Single-file surgical fix.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The adjacent APD entries blame to `78d5e9e299e3`, and the
+serial entries to `cd16044d7c38`, both from 2022. The earlier
+`3c35d2a960c0` added `AMDI0022` to both tables and was in mainline
+v5.13. These dates establish the history of the precedent. A first
+affected release for the omitted `AMDI0021` was not established. |
+| 3.2 `Fixes` target | No `Fixes` trailer applies. I inspected the cited
+`3c35d2a960c0` and verified it is an ancestor of local `HEAD`. It
+enabled a sibling HID using the same two-table approach. |
+| 3.3 File history | Recent changes include `4226911d7296` converting
+fixed clock rates to `HZ_PER_MHZ` and `6d2d46274855` adding an unrelated
+I²C clock entry. The UART candidate is standalone. |
+| 3.4 Author | The author-filtered history through the candidate
+returned only this commit in `drivers/acpi/` and
+`drivers/tty/serial/8250/`. `MAINTAINERS` lists Ilpo Järvinen as
+DesignWare 8250 maintainer and Andy Shevchenko as reviewer. |
+| 3.5 Prerequisites | Both descriptors, the APD scan handler, and ACPI
+match-data support already exist locally. No prerequisite backport was
+identified. |
 
-**Step 2.2**
-Record: Before, a plane that `should_reset_plane()` marked for
-recreation went straight to `dc_create_plane_state()` and
-`fill_dc_plane_attributes()` with whatever colorops userspace had put in
-that commit. After, if `new_plane_state->color_pipeline` is set, the
-driver first calls `drm_atomic_add_affected_colorops(state, plane)` and
-aborts the check on error. That is the normal atomic-check path for an
-already-enabled plane whose DC plane state is being rebuilt. Cursor
-planes never get a color pipeline (`dm_plane_init_colorops()` returns
-before creating one), so the new condition does not run for them.
+### Phase 4 — Mailing-list research
 
-**Step 2.3**
-Record: Logic/correctness fix. `drm_atomic_get_colorop_state()` (used by
-`drm_atomic_add_affected_colorops()`) duplicates the colorop's current
-state into the commit. The per-stage helpers in `amdgpu_dm_color.c` then
-find those states.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
+`-a` found one revision, v1. Andy reviewed the code and suggested
+formatting the precedent as a `Link` trailer, which the commit does.
+Shyam checked AMD’s ACPI reservation table and acknowledged the ID. The
+three-message thread contains no objection, requested code change, or
+stable nomination. [Review
+thread](https://patchew.org/linux/20260813-b4-raven-ridge-
+uart-v1-1-fae442416ba1%40beckhoff.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
+Rafael J. Wysocki and Len Brown for ACPI, Ilpo Järvinen and Andy
+Shevchenko for DesignWare, Greg Kroah-Hartman and Jiri Slaby for TTY,
+AMD recipients, and the `linux-acpi`, `linux-serial`, and `linux-kernel`
+lists. [Original headers](https://lists.openwall.net/linux-
+kernel/2026/08/13/1900) |
+| 4.3 Bug report | The hardware evidence is the author’s V1202B loopback
+test. The ID-and-model archive search found the submission and its two
+replies. A separate incident report and the number of affected users
+remain unverified. |
+| 4.4 Series | One patch comprises the change. The referenced `AMDI0022`
+commit is the historical precedent. |
+| 4.5 Stable discussion | The stable-list HID search returned no
+matching messages through the archive client. Direct web access to the
+lore search page failed. I found no stable-specific technical objection
+or nomination. |
 
-Verified failure when the colorops are absent:
-- `__set_dm_plane_colorop_degamma()` returns `-EINVAL` when its colorop
-  is not in the commit, so `amdgpu_dm_plane_set_colorop_properties()`
-  returns before programming the matrix, multiplier, shaper, 3D LUT, or
-  blend.
-- `amdgpu_dm_update_plane_color_mgmt()` then falls through to
-  `amdgpu_dm_plane_set_color_properties()`. The public color-pipeline
-  build does not define `AMD_PRIVATE_COLOR` (no Makefile sets it), so
-  those legacy blobs stay empty and the stages stay bypassed. The atomic
-  check still returns success.
-- Earlier in the same function, a NULL plane CTM forces
-  `gamut_remap_matrix.enable_remap = false`.
-- `fill_plane_color_attributes()` returns immediately with
-  `COLOR_SPACE_SRGB` when the client has
-  `DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE`, so the YUV encoding property is
-  not applied either.
-- The 3x4, multiplier, shaper, 3D LUT, and blend helpers themselves
-  treat a missing colorop state as bypass and return 0. Degamma fails
-  first, so they are not reached on a commit that contains no colorops.
-  The visible result is the same: the recreated plane is programmed
-  without the active pipeline.
+### Phase 5 — Code semantics
 
-The 3x4 matrix colorop is the YUV-to-RGB stage in
-`amdgpu_dm_build_default_pipeline()`.
+| Step | Record: |
+|---|---|
+| 5.1 Changed symbols | `acpi_apd_device_ids[]` and
+`dw8250_acpi_match[]`. |
+| 5.2 Consumers | `apd_handler.ids` supplies the first table to the ACPI
+scanner. `dw8250_platform_driver.driver.acpi_match_table` supplies the
+second to the platform bus. `MODULE_DEVICE_TABLE(acpi,
+dw8250_acpi_match)` also exposes it for module matching. |
+| 5.3 Callees | `acpi_apd_create_device()` invokes the descriptor’s
+setup and passes its properties to `acpi_create_platform_device()`.
+`dw8250_probe()` reads port properties and the clock, obtains match
+data, and calls `serial8250_register_8250_port()`. |
+| 5.4 Reachability | ACPI scan → `acpi_bus_attach()` → APD handler →
+platform-device creation. Platform ACPI match → `dw8250_probe()` → 8250
+port registration. The trigger is firmware enumeration. Userspace serial
+I/O uses the resulting port. |
+| 5.5 Sibling patterns | Both `AMDI0020` and `AMDI0022` use the same
+pair of descriptors in this checkout. |
 
-**Step 2.4**
-Record: The fix is obviously correct and matches the existing core
-pattern. `drm_atomic_add_affected_planes()` already calls
-`drm_atomic_add_affected_colorops()` for a plane whose `color_pipeline`
-is set, and `drm_atomic_helper_check_modeset()` uses that on a real
-modeset. A second call is idempotent: `drm_atomic_get_colorop_state()`
-returns the state already in the commit. Errors are `-EDEADLK` or
-`-ENOMEM`; `amdgpu_dm_atomic_check()` returns them, and the DRM core
-restarts on `-EDEADLK`. The plane mutex is taken with the commit's
-acquire context, the same way the core helper does it. No new API, no
-data-structure change, no unrelated edits. Regression risk is low.
+Call sites: [ACPI scan attachment](/home/sasha/linux-
+cve/drivers/acpi/scan.c:2309) · [APD device creation](/home/sasha/linux-
+cve/drivers/acpi/acpi_apd.c:209) · [Platform
+matching](/home/sasha/linux-cve/drivers/base/platform.c:1436) · [UART
+probe](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:624)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1**
-Record: The recreate site (`fill_dc_plane_attributes()` after
-`needs_reset`) dates to 2018–2019 (`9e869063b002`, `f6ff2a08f49d`,
-`695af5f9a519`). The DCN &lt; 3.2 `allow_modeset` force-reset is from
-`70a1efac712c` (2019), retargeted to `IP_VERSION` in `ed342a2e78c4`
-(2023). The colorop programming that makes the bug reachable landed
-2025-11-26: `9ba25915efba` (colorop path in
-`amdgpu_dm_update_plane_color_mgmt()`) and `16e0f785b87fe` (3x4 matrix
-lookup via `for_each_new_colorop_in_state()`). Both are ancestors of
-this tree. The bug has been in the tree since the color pipeline was
-wired up, through v7.3.6 (2026-11-23).
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138`. The Makefile also reports `7.3.6`. Both affected files
+exist, and neither table contains `AMDI0021`. |
+| 6.2 Backport difficulty | **Clean apply.** Both local files are byte-
+for-byte identical to their counterparts in the candidate’s parent. `git
+apply --check --index` passed for both hunks. Both patched objects also
+compiled in an isolated x86-64 build. |
+| 6.3 Equivalent fix | The local tables and path-limited history search
+for `AMDI0021` or `V1202B` found no equivalent fix. |
 
-**Step 3.2**
-Record: No `Fixes:` tag. Not applicable. The introducing behavior is the
-combination of plane recreation (2018/2019) and colorop lookup that only
-sees colorops already in the commit (2025-11-26).
+### Phase 7 — Subsystem context
 
-**Step 3.3**
-Record: Recent `amdgpu_dm.c` history is unrelated display fixes (IPS,
-DVI EDID, runtime PM, self-refresh, backlight, lock leak). Related color
-commits already in this tree:
-- `6bf7969a145e` duplicates colorops only inside
-  `drm_atomic_helper_duplicate_state()` (suspend/resume). It does not
-  cover a normal atomic commit.
-- `6955d6bca053` adds colorops from `drm_atomic_add_affected_planes()`,
-  which the helper runs when the CRTC actually needs a modeset.
-- `88f8113ab118` (2026-09-03) restores `plane->color_mgmt_changed`
-  tracking so a colorop update itself is programmed. Its message says
-  gamescope night mode (shaper/3D LUT) was broken without that. It does
-  not pull untouched colorops in when the plane is recreated for another
-  reason.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It touches ACPI
+platform-device setup and the DesignWare 8250 serial driver, with its
+effect gated by one hardware ID. |
+| 7.2 Activity | Both subsystems are active. The latest 20 non-merge
+commits in each local subsystem include November 2026 maintenance,
+including 8250 build fixes and ACPI device-lifetime fixes. |
 
-`git log --grep='affected_colorops'` and `--grep='colorops'` on
-`amdgpu_dm.c` show no existing copy of this fix. Standalone patch: the
-message-id is `...-1-...` and the lore thread is a single patch, not
-`X/Y`.
+### Phase 8 — Impact and risk
 
-**Step 3.4**
-Record: Harry Wentland is a long-standing AMD display contributor;
-recent commits in this tree include color and bounds fixes
-(`e4c3ab59021e`, `4f40873f8a41`, `1e453f7e776b`). Alex Hung, who
-reviewed, is the author of the colorop programming this fix depends on.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems exposing this UART as `AMDI0021`, with AMD
+ACPI platform-device support and the DesignWare 8250 driver enabled. The
+V1202B is the verified hardware example. |
+| 8.2 Trigger | Deterministic during ordinary enumeration when the
+device relies on this HID. No unprivileged action or timing window is
+required. |
+| 8.3 Severity | **MEDIUM** functional impact. The affected UART lacks
+automatic support through this HID. The source and report establish a
+serial-port availability issue; neither documents a crash, corruption,
+or security impact. |
+| 8.4 Trade-off | **High benefit for the affected hardware, very low
+regression risk.** The port gains a tested driver binding. Two exact-ID
+entries reuse settings already used by both adjacent AMD UARTs. |
 
-**Step 3.5**
-Record: The only dependency is `drm_atomic_add_affected_colorops()`,
-exported from `drivers/gpu/drm/drm_atomic.c` and present in this tree.
-`new_plane_state->color_pipeline` exists on `struct drm_plane_state`. No
-earlier commit in a series is required. The patch applies at the
-existing `goto out` / `WARN_ON(dm_new_plane_state->dc_state)` site
-(local lines 5931–5935).
+### Phase 9 — Stable decision
 
-## Phase 4: Mailing list
+**9.1 Record:** The case for backporting rests on the local omission,
+the physical loopback test, AMD’s ID check, subsystem review, and a
+clean apply and compile. The benefit is hardware-specific. The original
+failure log, first affected release, installed population, and
+independent hardware retest remain unverified.
 
-**Step 4.1**
-Record: `b4 dig` needs a commit object, and this commit is not in the
-checkout. The message-id fetch of `https://lore.kernel.org/amd-
-gfx/20260825153539.213495-1-harry.wentland@amd.com/t.mbox.gz` is the
-original thread. Submitted 2026-08-25 as `[PATCH]` (one revision). Alex
-Hung replied 2026-08-26 with only `Reviewed-by: Alex Hung
-<alex.hung@amd.com>`. No NAK, no requested changes, no stable nomination
-in review. The posted diff matches the candidate exactly.
+**9.2 Record:** The local stable rules explicitly admit device-ID
+additions to existing drivers. [Local stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
 
-**Step 4.2**
-Record: To/Cc on the submission is `amd-gfx@lists.freedesktop.org`. The
-reviewer is the AMD color-pipeline developer. No separate `b4 dig -w`
-result, because there is no local commit object.
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — Matches both sibling
+mappings; author tested physical loopback; both patched objects compile.
+|
+| Real user-facing problem | **PASS** — The local driver lacks the
+direct HID match for the UART identified on the V1202B. |
+| Important issue | **PASS under the device-ID provision** — Enables a
+usable serial port on affected hardware. |
+| Small and contained | **PASS** — Two insertions across two existing
+tables. |
+| No new feature or API | **PASS** — Reuses the existing driver and
+descriptors. |
+| Applies to this checkout | **PASS** — Exact parent blobs and
+successful indexed apply check. |
 
-**Step 4.3**
-Record: No `Reported-by:` and no bugzilla/syzbot link. The failure mode
-is described by the author and matches the code. Real userspace is
-corroborated by `88f8113ab118` in this tree, which names gamescope
-shaper/3D LUT updates as a broken colorop path.
+**9.3 Record:** The applicable exception is a new ACPI device ID for an
+existing driver.
 
-**Step 4.4**
-Record: The thread contains only this patch. No companion patches.
+**9.4 Record:** Backport the two entries together, without adjustment,
+to this checkout.
 
-**Step 4.5**
-Record: A lore search of `stable` for "pull colorops into state" does
-not find this patch. Fuzzy hits are an older series, `drm/colorop: Keep
-colorop state consistent across atomic commits`, which is the
-suspend/resume duplication already in this tree as `6bf7969a145e`. No
-stable discussion says this fix was rejected.
+### Verification
 
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: Modified function: `dm_update_plane_state()`. Callees that
-matter: `drm_atomic_add_affected_colorops()`,
-`fill_dc_plane_attributes()`, `amdgpu_dm_update_plane_color_mgmt()`,
-`amdgpu_dm_plane_set_colorop_properties()`, and the per-stage
-`__set_dm_plane_colorop_*()` helpers.
-
-**Step 5.2**
-Record: `dm_update_plane_state()` is static. Both call sites are in
-`amdgpu_dm_atomic_check()`: first with `enable=false` (remove), then
-`enable=true` (add). The new code is only in the enable branch.
-`amdgpu_dm_atomic_check()` is the amdgpu DM atomic-check hook, reached
-from `DRM_IOCTL_MODE_ATOMIC`.
-
-**Step 5.3**
-Record: `drm_atomic_add_affected_colorops()` walks every colorop owned
-by the plane and calls `drm_atomic_get_colorop_state()`, which
-duplicates `colorop->state` into the commit under the plane's modeset
-lock. `fill_dc_plane_attributes()` then calls
-`amdgpu_dm_update_plane_color_mgmt()`, which programs DC from those
-states.
-
-**Step 5.4**
-Record: Userspace atomic commits that recreate a plane with
-`color_pipeline` set reach this path. Color pipelines are created for
-non-cursor planes when `dce_version >= DCN_VERSION_3_0`
-(`dm_plane_init_colorops()`). `should_reset_plane()` returns true for
-every `state->allow_modeset` commit when `DCE_HWIP < IP_VERSION(3, 2,
-0)`, and also for modeset, scaling, rotation, format, zpos, blending,
-and adding or removing another plane on the CRTC. A true CRTC modeset
-already pulls colorops in via `drm_atomic_helper_check_modeset()` →
-`drm_atomic_add_affected_planes()`. The broken cases are the non-modeset
-recreates, including the DCN 3.0/3.1 `ALLOW_MODESET` hammer. Those ASICs
-are exactly the ones that both have a color pipeline and force a reset.
-DCN 3.2 and newer still hit it on scale, format, zpos, and overlay
-changes.
-
-**Step 5.5**
-Record: The same "add affected colorops when `color_pipeline` is set"
-pattern already exists in `drm_atomic_add_affected_planes()` and in
-`drm_atomic_helper_duplicate_state()`. No sibling driver bug was
-searched beyond amdgpu; Intel has its own color-pipeline code and this
-patch does not touch it.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`; Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy sequence is in
-`dm_update_plane_state()` at lines 5928–5950: `needs_reset` is required,
-then `fill_dc_plane_attributes()` runs with no
-`drm_atomic_add_affected_colorops()` call. The colorop helpers and
-`drm_atomic_add_affected_colorops()` are present. The bug was introduced
-when colorop programming landed (2025-11-26) on top of the older reset
-path.
-
-**Step 6.2**
-Record: Clean apply. The local lines around the insertion match the
-patch context (`amdgpu_dm_plane_helper_check_state()`, `goto out`,
-`WARN_ON(dm_new_plane_state->dc_state)`, `dc_create_plane_state()`).
-Only the line numbers differ (local ~5933 versus the submitted @@ 6337).
-
-**Step 6.3**
-Record: No commit in this tree adds `drm_atomic_add_affected_colorops()`
-inside `dm_update_plane_state()`. The suspend/resume and modeset paths
-do not cover this recreate path.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: AMDGPU display (`drivers/gpu/drm/amd/display`). Criticality:
-IMPORTANT. It is a widely used GPU display driver, not core
-mm/scheduler, and the bug only fires when a color pipeline is selected.
-
-**Step 7.2**
-Record: Actively maintained. The last 20 commits on `amdgpu_dm.c` in
-this tree are 2026 fixes. The color-pipeline code itself is mature
-enough to be the default (not under `AMD_PRIVATE_COLOR`) and is used by
-gamescope.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific and config-specific. Affected users are AMD DCN
-3.0 and newer (RDNA2 and later, including Van Gogh / Steam Deck class
-parts, which are DCN 3.0.x and therefore both have a pipeline and take
-the `ALLOW_MODESET` reset) running userspace that set
-`DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE` and selected a pipeline. Gamescope
-is a known user of these colorops in this kernel.
-
-**Step 8.2**
-Record: Trigger is a successful atomic commit that recreates the DC
-plane without including colorops. On DCN 3.0 and 3.1 that is every
-commit with `DRM_MODE_ATOMIC_ALLOW_MODESET`, which compositors set
-whenever a modeset is permitted. On all DCN 3.x it is also a scale,
-rotate, format, zpos, blend, or overlay change. An unprivileged local
-client that can issue atomic commits on the DRM device can trigger it.
-It is not a timing race.
-
-**Step 8.3**
-Record: Failure mode is silent wrong colors: HDR/P010 loses YUV-to-RGB,
-and shaper, 3D LUT, and regamma drop to bypass, while the ioctl
-succeeds. It stays wrong until a later commit includes the colorops.
-Severity: HIGH for color-managed scanout (persistent visual corruption),
-not a panic or a memory-safety bug.
-
-**Step 8.4**
-Record: Benefit is high for that population: the pipeline survives the
-plane recreates compositors already perform. Risk is low: 13 lines, one
-existing helper, error codes the atomic check already returns, no change
-when `color_pipeline` is NULL (DCN 2.x and cursors). Benefit outweighs
-risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real, silent, persistent color corruption; reachable from normal
-atomic commits; gamescope already depends on this pipeline in 7.3; fix
-is tiny and matches core; reviewed by the color-pipeline author; helper
-and call site both exist here; clean context match; not already fixed.
-
-Against: no crash, CVE, or syzbot report; only clients that opted into
-the color pipeline; no `Tested-by`; no stable nomination on the list.
-Those do not outweigh a successful commit that programs bypass over an
-active HDR pipeline.
-
-Unresolved: no user bug report beyond the author's description and the
-gamescope note in `88f8113ab118`. The mechanism was confirmed in this
-tree's code, so that gap does not decide the verdict.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The helper is the same one core
-   uses on modeset; Alex Hung reviewed; behavior follows directly from
-   `drm_atomic_get_colorop_state()` duplicating current state. No
-   separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Recreate without colorops
-   programs bypass and returns success. Gamescope uses this pipeline.
-3. Important? PASS. Persistent wrong colors on HDR and color-managed
-   planes, including every `ALLOW_MODESET` commit on DCN 3.0/3.1. Not a
-   panic; it is user-visible display corruption on a path compositors
-   hit routinely.
-4. Small and contained? PASS. +13 lines, one function, one file.
-5. No new features or APIs? PASS. Calls an existing exported helper.
-6. Applies to this tree? PASS. Context matches v7.3.6; dependency is
-   already present.
-
-**Step 9.3**
-Record: No exception category. It is a correctness fix, not a device ID,
-quirk, DT update, build fix, or documentation change.
-
-**Step 9.4**
-Backport to this 7.3.6 tree. The bug is present, the fix is self-
-contained, and leaving it out keeps color-managed AMD planes wrong
-across ordinary atomic updates.
-
-## Verification
-
-- [Phase 1] Parsed subject and body from the candidate. Tags: Reviewed-
-  by Alex Hung, SOB Harry Wentland, Link to message-id
-  `20260825153539.213495-1`. No Fixes, Reported-by, or Cc stable.
-- [Phase 2] Diff is +13 in `dm_update_plane_state()`: call
-  `drm_atomic_add_affected_colorops()` when `color_pipeline` is set,
-  before `dc_create_plane_state()`.
-- [Phase 2] Read `amdgpu_dm_update_plane_color_mgmt()`,
-  `amdgpu_dm_plane_set_colorop_properties()`, and the per-stage helpers.
-  Missing degamma state returns `-EINVAL` and the legacy fallback leaves
-  CTM/shaper/3D LUT/blend bypassed. `fill_plane_color_attributes()`
-  forces `COLOR_SPACE_SRGB` when the plane color-pipeline cap is set.
-- [Phase 2] Read `drm_atomic_add_affected_colorops()` and
-  `drm_atomic_get_colorop_state()`: they duplicate the current colorop
-  state. `amdgpu_dm_atomic_check()` returns the error, including
-  `-EDEADLK`.
-- [Phase 3] `git blame` on the reset site, the DCN &lt; 3.2 check, the
-  3x4 lookup, and the colorop call in
-  `amdgpu_dm_update_plane_color_mgmt()`.
-- [Phase 3] `git log --oneline -20 -- amdgpu_dm.c` and `--grep` for
-  `affected_colorops` / `colorops`: this fix is not in the tree.
-  `6bf7969a145e` is suspend/resume only. `88f8113ab118` only tracks
-  colorop changes.
-- [Phase 3] `git show 6bf7969a145e`: colorop duplication is inside
-  `drm_atomic_helper_duplicate_state()` only.
-- [Phase 4] Fetched `https://lore.kernel.org/amd-
-  gfx/20260825153539.213495-1-harry.wentland@amd.com/t.mbox.gz`. Thread
-  is the patch plus Alex Hung's Reviewed-by on 2026-08-26. No NAK, no
-  v2, no Cc stable. `msgid.link` WebFetch returned 403; the lore mbox
-  succeeded. `b4 dig -c` was not run: the commit is not in this
-  checkout.
-- [Phase 4] Lore stable search for the subject does not list this patch.
-- [Phase 5] `dm_update_plane_state()` callers are the two sites in
-  `amdgpu_dm_atomic_check()` (lines 6312 and 6352). Color pipelines are
-  created for non-cursor planes on DCN &gt;= 3.0. `AMD_PRIVATE_COLOR` is
-  not set by any Makefile.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Insertion context at lines
-  5931–5935 matches the patch. `drm_atomic_add_affected_colorops` is
-  exported and is not called from `amdgpu_dm.c`.
-- [Phase 8] Failure mode verified in code: successful commit, color
-  stages left in bypass. Severity HIGH for color-managed scanout.
-- UNVERIFIED: No independent user report or `Tested-by` was found. The
-  gamescope connection is from the commit message of `88f8113ab118`,
-  which is in this tree, not from a runtime test here.
+- **Phase 1:** A path-limited subject search located the upstream
+  commit. `git show` verified its author, body, two links, and trailers.
+- **Phase 2:** `git show --numstat` and the full diff verified one
+  insertion per file. Reading both descriptors established the clock,
+  properties, and serial match data.
+- **Phase 3:** Targeted `git blame`, `git show`, release-tag ancestry
+  checks, and path-limited file, author, and symbol-history searches
+  established the sibling ID’s origin and the local prerequisites.
+  `MAINTAINERS` verified the reviewer and maintainer roles.
+- **Phase 4:** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch
+  identity, revision, recipients, and all three messages. Direct lore
+  web requests failed. Reading the downloaded thread and its public
+  mirror recovered the discussion. An initial archive-client
+  configuration error was resolved before running the report, series,
+  and stable-list searches. The cited historical commit was verified
+  from Git.
+- **Phase 5:** Semcode was unavailable. Source searches and function-
+  body reads traced both tables through ACPI matching, platform probing,
+  and serial registration. They also verified the generic enumeration
+  fallback and the two sibling mappings.
+- **Phase 6:** `git describe`, the Makefile, blob comparison, indexed
+  apply check, and local history verified the target and applicability.
+  The checkout’s `.config` disables both relevant options. I enabled
+  them in an isolated build. An initial temporary source copy exhausted
+  available `/tmp` inodes; a smaller staging layout succeeded. Both
+  output objects were x86-64 ELF files containing `AMDI0021`. The
+  temporary files were removed and the two checkout files remained
+  clean.
+- **Phase 7:** Separate 20-commit path-limited histories verified
+  activity in ACPI and 8250.
+- **Phase 8:** Kconfig, exact-ID comparisons, probe code, and the
+  author’s test support the population, trigger, and functional-impact
+  assessment. I did not independently run the hardware loopback.
+- **Phase 9:** I checked the local stable rules, confirmed the candidate
+  is in mainline history, and applied the explicit device-ID provision
+  to this tree.
 
 **YES**
 
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/acpi/acpi_apd.c           | 1 +
+ drivers/tty/serial/8250/8250_dw.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 3ca3af44cd7f3..efd50296863e6 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -6062,6 +6062,19 @@ static int dm_update_plane_state(struct dc *dc,
- 		if (ret)
- 			goto out;
- 
-+		/*
-+		 * Recreating the plane re-derives its DC color pipeline from the
-+		 * colorop states in this commit. Pull the plane's colorops in so
-+		 * the derivation sees the current pipeline; otherwise every stage
-+		 * silently defaults to bypass (dropping YUV->RGB, shaper, 3D LUT
-+		 * and regamma) when userspace didn't touch color in this commit.
-+		 */
-+		if (new_plane_state->color_pipeline) {
-+			ret = drm_atomic_add_affected_colorops(state, plane);
-+			if (ret)
-+				goto out;
-+		}
-+
- 		WARN_ON(dm_new_plane_state->dc_state);
- 
- 		dc_new_plane_state = dc_create_plane_state(dc);
+diff --git a/drivers/acpi/acpi_apd.c b/drivers/acpi/acpi_apd.c
+index e7366fcb76eeb..9fc667d6776c8 100644
+--- a/drivers/acpi/acpi_apd.c
++++ b/drivers/acpi/acpi_apd.c
+@@ -256,6 +256,7 @@ static const struct acpi_device_id acpi_apd_device_ids[] = {
+ 	{ "AMDI0015", APD_ADDR(wt_i3c_desc) },
+ 	{ "AMDI0019", APD_ADDR(wt_i2c_desc) },
+ 	{ "AMDI0020", APD_ADDR(cz_uart_desc) },
++	{ "AMDI0021", APD_ADDR(cz_uart_desc) },
+ 	{ "AMDI0022", APD_ADDR(cz_uart_desc) },
+ 	{ "HYGO0010", APD_ADDR(wt_i2c_desc) },
+ #endif
+diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
+index 51d026f20825a..4588e9cf0389d 100644
+--- a/drivers/tty/serial/8250/8250_dw.c
++++ b/drivers/tty/serial/8250/8250_dw.c
+@@ -910,6 +910,7 @@ static const struct acpi_device_id dw8250_acpi_match[] = {
+ 	{ "8086228A", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "AMD0020", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "AMDI0020", (kernel_ulong_t)&dw8250_dw_apb },
++	{ "AMDI0021", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "AMDI0022", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "APMC0D08", (kernel_ulong_t)&dw8250_apmc0d08 },
+ 	{ "BRCM2032", (kernel_ulong_t)&dw8250_dw_apb },
 -- 
 2.53.0
 
