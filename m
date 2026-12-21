@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873231;
-	b=O8QySSzFZFvbHJszUr7yRukshq0RYuP1nYVTji9P26by4a2I7WWDXxmO3bMXSTW2IDE8
-	 l+4AGEFPdVWlVPc/EzPpwts/DeBsZrYUTfBV38dUCgdfLuy80x2WESM2wVON78m55S6Vr
-	 +kD/nE3NtJzF5uYZzOTJvWxzPd9p4av5thk+bO1Go8x5lz79o7JaLMVsZQXWAkW8E043h
-	 Ju8ukfsuONwW52dZwxdDc7YD471ZgtgXXHj2m0pPGPsQTqs5LVhHlIdFHFCNX+9KBoeFj
-	 H/yNbftVx3N3m4oBRPKcWMjnmBisNz+Jx9dZZq8fNG5BCvX0cf1bG2jt6HPx/EELxtg==
+	t=1797873233;
+	b=jgmZHcSYaUbTPTpbbzHex4gsuAWofFpyKIr+UeG5HNTYtKvAQNG+CdPn8gtPuxqSecyq
+	 ADZ771i+/2ZoRfEyeaIUazgiaNkc4+t53O3/QyweNFVxQs8WgEtzoLwtwtPuwgjtL7wgH
+	 VGw+sOiBDKDKiMLSYWeLzBL/CX795U+Sg6X4ic3SSYfai2vu7QNTGfR+5iG7BaTDtRQu/
+	 nbpMJuj63dCLX8DOihSzXKUcnDmzy0GyhaACW8Z+eoRZLovmHaLmijKHude51i5rbaWnZ
+	 tTqdqj3gof/3B/ebLGeSGxU8S0AB7AQ7Ed4Bp8+uQtAFNQVzOOGY1GtnBshmZAxmnMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873233;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PVZIc3PsFBn300g9PpkNfSdmTarOeevp5xat3fcOkAU=;
-	b=RcL9WOfhKyYUzYa5KI64WkEyD9qimDnVZSmOQqjE4W/cqj/jjNEFiPhCi3ff4+b/lF5E
-	 CvKCznOcG65y5K1kDNXLZSRljSVUyn1qTzCniDx5XP4moUuSsgp0J5Swc+7SBzA2nCz22
-	 jW0BypmSH1hx/ACUcQp+Pj1kYNioqtmmLG5OsL+jgNkUWoHj7jnYroUIIBVSyAU+4Dmge
-	 thW+EH+7jpz78zLRbZfbBEDIrdUz5nwA2gfm3DXp+9V1jH7aqGhAodB/y3KAwwA/TuHS4
-	 r86D/OwEosHQeae8+L8D0lh1HV/PfyP0a+ZDy6MD2lUi7vph+ymgZ+ZWsauZkQaLnnA==
+	bh=Y+6aBhupOvrOXdzqhl5doeNX612K94ZN0HW9rkLDLm4=;
+	b=Q6x9ILr+aWei/tL8AxJMWXDT6++rdyEVsHq5aXBiUoHlRMYLg7cvIw2iE+LQSRkWZ6F2
+	 5U7Z1/gd636U+GiImSILgExhSbDsIAGJoXO6GFCSIqMc7x8MYdg3sCn2PrYQZP6+UVbE6
+	 ZJ88TbjswZOBr7hk7ymphaTSC6drE99EO7TjseEOkTCqQnFB/tyTfDFAPVEH/U4wLb8jx
+	 3u52vKsmOlUY0LKVIE/9HAd6sy/vpk2GanMvO8iZbs3zn0qdsFuWkJekQBHbhHh93VYzb
+	 p8kuXJjUOBlkLutTCpeBMeC/kcd/50QgrU+nr9V0e5PSJRIHgUCj7EYW7ASQr/65IHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSiMcqh6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+lFJCBs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11CBE606A33F;
-	Mon, 21 Dec 2026 17:13:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4EF606A339;
+	Mon, 21 Dec 2026 17:13:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSiMcqh6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B464F1F00AE9;
-	Mon, 21 Dec 2026 17:13:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+lFJCBs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7121F000DB;
+	Mon, 21 Dec 2026 17:13:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873230;
-	bh=PVZIc3PsFBn300g9PpkNfSdmTarOeevp5xat3fcOkAU=;
+	s=k20260515; t=1797873232;
+	bh=Y+6aBhupOvrOXdzqhl5doeNX612K94ZN0HW9rkLDLm4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SSiMcqh6cqwOTugk06804Ib2b2d7Pb1B/Bk/6k18pPJ/XQfCeX7K6x3QwlUdw5j5I
-	 Mw+9HmS/F+D5q+FU8Cc5MQDGgqGv8wZHe2wfyauyIASjl6PDrKomrGzExpzEZLcMww
-	 Y0F/Z0fSUiJO7UaZ5Iu47T23asd21FMTKBvezSqQHVEpj9gpeYCBi+PIUe7llk9dJD
-	 urhHR78ImolsCzsKQWLPDTmWV36Zkv4nYY0rOAjLBLKJleIk0wEs3LVt8mDrY6ylrt
-	 M2sk+ZOWS/00JXYv+7BbmrUUBSr9S3vDrVzVrVgjwp7BgQb4/DXI6q6xU2RJn3sY0g
-	 Q6M31rKZ9aheg==
+	b=a+lFJCBsaOiUlQagxq6QG4Y9N87NDNtw4V97u1XG1UoMEaXIGsaTysuTwIEvoyRDe
+	 IHunP9mPQw6hsBwXgYzxFS+l8HKzuvlCxYI7o4iQfS39f/xML/EDprzEGpZn6Jd07n
+	 GMXtCaUzwjYu8ZaUW+rb1CsbQQ5JRLtDJlcAXshbTAzWgVRa+pMd47PPKNmQyeIngE
+	 Jem9grmpDbTc645r9FLytNsihUmOtI9hi+LYg/hDZzTV4B3wb2/507m5AiCVhzLZRD
+	 ZT50ZieR/g9I2Q7xyQ8huvXlOrsPlkubbt3SFzrKWgSfyD4dJTZ1StwyDFLN/+2Q3D
+	 6IC1rN7ePpURw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jasper Korten <jja2000@gmail.com>,
-	Luca Weiss <luca.weiss@fairphone.com>,
-	Douglas Anderson <dianders@chromium.org>,
+Cc: Raag Jadav <raag.jadav@intel.com>,
+	Riana Tauro <riana.tauro@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	thierry.reding@gmail.com,
 	airlied@gmail.com,
 	daniel@ffwll.ch,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add AUO B140HAN04.0 panel entry
-Date: Mon, 21 Dec 2026 11:48:54 -0500
-Message-ID: <20261221171316.1184659-19-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/xe/ras: Validate sysctrl response
+Date: Mon, 21 Dec 2026 11:48:55 -0500
+Message-ID: <20261221171316.1184659-20-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,216 +71,414 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jasper Korten <jja2000@gmail.com>
+From: Raag Jadav <raag.jadav@intel.com>
 
-[ Upstream commit 9125232bc2a5020710db1eadd21973757f740648 ]
+[ Upstream commit 948eee331bef0c5245bd3c44a6ed99401b8bcca7 ]
 
-Add an entry for the B140HAN04.0 eDP panel. It is found on the Samsung
-Galaxy Book2 Go.
+Validate errors raised by sysctrl firmware instead of blindly trusting
+them.
 
-$ edid-decode /sys/class/drm/card0-eDP-1/edid
-
-00 ff ff ff ff ff ff 00 06 af a9 65 00 00 00 00
-28 20 01 04 a5 1f 11 78 02 9b 85 92 56 59 90 29
-20 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-01 01 01 01 01 01 14 37 80 b8 70 38 24 40 10 10
-3e 00 35 ae 10 00 00 18 00 00 00 0f 00 00 00 00
-00 00 00 00 00 00 00 00 00 20 00 00 00 fe 00 41
-55 4f 0a 20 20 20 20 20 20 20 20 20 00 00 00 fe
-00 42 31 34 30 48 41 4e 30 34 2e 30 20 0a 00 ed
-
-Signed-off-by: Jasper Korten <jja2000@gmail.com>
-Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Link: https://patch.msgid.link/20261012-book2go-v1-1-7188e7ea7a15@fairphone.com
+Signed-off-by: Raag Jadav <raag.jadav@intel.com>
+Reviewed-by: Riana Tauro <riana.tauro@intel.com>
+Link: https://patch.msgid.link/20260722143142.675658-1-raag.jadav@intel.com
+Signed-off-by: Riana Tauro <riana.tauro@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It is a one-line panel ID
-addition to an existing driver: no risk, and a real but small benefit.
+The sysctrl severity and component fields are trusted on the PCI error
+path in v7.3.6, and an out-of-range value takes the default recovery
+action: wedge the GPU and request a slot reset. This patch skips those
+records. The code it changes is in this tree, and the change is small
+enough to take.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Subsystem `drm/panel-edp`; verb "Add". The commit
-  adds a timing-table entry for the AUO B140HAN04.0 eDP panel.
-- **1.2 Tags.** Signed-off-by Jasper Korten (author), Signed-off-by Luca
-  Weiss (who submitted it), Reviewed-by and Signed-off-by Douglas
-  Anderson, Link to the lore thread. There are no Reported-by, Fixes or
-  Cc: stable tags.
-- **1.3 Body.** The panel ships in the Samsung Galaxy Book2 Go. The EDID
-  dump in the message gives manufacturer bytes `06 af` (AUO) and product
-  bytes `a9 65`, which is 0x65a9 little-endian. That matches the new
-  entry. The body describes no failure mode.
-- **1.4 Hidden fix?** Not a disguised fix. It is a hardware-enablement
-  table entry. Without it the driver still works, but it fires a
-  `WARN_ON` and falls back to conservative timings (Phase 2).
+**Step 1.1:** Record: [drm/xe/ras] [Validate] [reject sysctrl firmware
+error records whose severity or component is not a defined enum value]
 
-## Phase 2: Diff analysis
+**Step 1.2:** Tags present:
+- Signed-off-by: Raag Jadav <raag.jadav@intel.com> (author)
+- Reviewed-by: Riana Tauro <riana.tauro@intel.com>
+- Link:
+  https://patch.msgid.link/20260722143142.675658-1-raag.jadav@intel.com
+- Signed-off-by: Riana Tauro <riana.tauro@intel.com> (committer)
+- No Fixes:, Reported-by:, Tested-by:, or Cc: stable. That absence is
+  expected for this review and is not a reason to reject the patch.
 
-- **2.1 Scope.** One line added in `drivers/gpu/drm/panel/panel-edp.c`,
-  in the static `edp_panels[]` table: `EDP_PANEL_ENTRY('A','U','O',0x65a
-  9,&delay_200_500_e50,"B140HAN04.0")`.
-- **2.2 Behaviour change.**
-  - Before: in `generic_edp_panel_probe()`, `find_edp_panel()` finds no
-    match. The driver hits `WARN_ON(!panel->detected_panel)` (a
-    backtrace), logs "Unknown panel AUO 0x65a9, using conservative
-    timings", and sets unprepare to 2000 ms and enable to 200 ms.
-  - After: the panel is recognised and uses the standard
-    `delay_200_500_e50` timings.
-- **2.3 Category.** Device ID / hardware table entry.
-- **2.4 Quality.** Obviously correct. The only matching criterion is AUO
-  product ID 0x65a9, and there is no existing 0x65a9 entry. Only this
-  exact panel is affected. One caveat from review: the timings were
-  copied from neighbouring AUO entries rather than taken from a
-  datasheet. The reviewer accepted that.
+**Step 1.3:** Record: The body is one sentence: firmware-reported errors
+are validated instead of being trusted. No crash trace, no version
+range, no reproducer. The failure mode is in the code, not the message.
+v2 changelog on lore (not in the committed message): "Continue invalid
+uncorrectable error case (Riana)" and rename error to counter.
+
+**Step 1.4:** Record: This is a bug fix written as validation. It stops
+illegal firmware enums from selecting a recovery action or from being
+reported as a successful counter read or clear.
+
+## Phase 2: Diff
+
+**Step 2.1:** Record: `drivers/gpu/drm/xe/xe_ras.c` only. About +30
+lines. New helper `ras_counter_is_valid()`. Call sites:
+`xe_ras_counter_threshold_crossed()`, `get_counter()`,
+`xe_ras_process_errors()`, `xe_ras_clear_counter()`. Single-file,
+surgical.
+
+**Step 2.2:**
+- New helper: severity must lie in `[XE_RAS_SEV_NOT_SUPPORTED+1,
+  XE_RAS_SEV_MAX)` and component in `[XE_RAS_COMP_NOT_SUPPORTED+1,
+  XE_RAS_COMP_MAX)`. `in_range(val, start, len)` is `(val - start) <
+  len`, so legal severities are 1..3 (correctable, uncorrectable,
+  informational) and legal components are 1..6 (device memory through
+  SoC internal). Zero and anything past the enum are rejected, with
+  `xe_err`.
+- Threshold event: invalid counters are not logged as detections. Log-
+  only path.
+- `get_counter()` / `xe_ras_clear_counter()`: invalid echoed class
+  returns `-EBADMSG` instead of success.
+- `xe_ras_process_errors()`: invalid records are skipped with `continue`
+  instead of falling into the switch.
+
+**Step 2.3:** Record: Logic bug, firmware input not checked before it
+selects a recovery action. `sev_to_str()` and `comp_to_str()` already
+clamp `>= MAX` to "Not Supported", so the string tables are not an out-
+of-bounds bug. The switch is the bug:
+
+```428:441:drivers/gpu/drm/xe/xe_ras.c
+                        switch (component) {
+                        case XE_RAS_COMP_CORE_COMPUTE:
+                                action =
+handle_core_compute_errors(arr);
+                                break;
+                        case XE_RAS_COMP_SOC_INTERNAL:
+                                action = handle_soc_internal_errors(xe,
+arr);
+                                break;
+                        case XE_RAS_COMP_DEVICE_MEMORY:
+                                action = handle_device_memory_errors(xe,
+arr);
+                                break;
+                        default:
+                                /* For any other component, reset */
+                                action = XE_RAS_RECOVERY_ACTION_RESET;
+                                break;
+                        }
+```
+
+Component 0 (`XE_RAS_COMP_NOT_SUPPORTED`) and any component `>=
+XE_RAS_COMP_MAX` hit `default` and request a reset. The highest action
+wins, so one illegal record overrides a recoverable error in the same
+reply. Severity is not consulted before that switch, so a garbage
+severity with a real component is still acted on.
+
+**Step 2.4:** Record: The range check matches the enums in this file. v2
+skips the bad record and keeps walking the rest, which is what the
+reviewer asked for. Bad length and command failure still return
+`XE_RAS_RECOVERY_ACTION_RESET`. Defined-but-unhandled components (PCIe,
+fabric, reserved) still take the reset default; only 0 and out-of-range
+values change. No new API, no locking change. Regression risk is limited
+to ignoring a record whose class is illegal during AER, which is the
+point of the patch.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** The table and the generic `edp-panel` probe have been
-  in place for years. The neighbouring AUO 0x403d "B140HAN04.0" line
-  dates from 4d53cf8147950 (2023). There is no buggy commit as such.
-- **3.2 Fixes tag.** None, as expected for a table entry.
-- **3.3 File history.** Mainline v7.2..v7.3 took several similar entries
-  for this file (BOE NE140QDM-NX2, CMN N116BCP-EA2, Sharp LQ120P1JX51).
-  The commit itself is self-contained.
-- **3.4 People.** Author Jasper Korten and submitter Luca Weiss work on
-  postmarketOS / Qualcomm laptop support. Douglas Anderson, who reviewed
-  and applied it, maintains panel-edp.
-- **3.5 Dependencies.** None. It uses the existing macro and the
-  existing `delay_200_500_e50`.
+**Step 3.1:** Record: `sev_to_str()` / `comp_to_str()` came from
+`d34b42ffb1dd1` (2026-04-30, "drm/xe/ras: Introduce correctable error
+handling"). The unvalidated switch is in code added by the sysctrl
+error-query series (`d9732e498f5fc`, 2026-07-15, and follow-ups).
+`ras_counter_is_valid()` is not in this tree.
+
+**Step 3.2:** Record: No Fixes: tag. Not applicable. The missing check
+is original to the sysctrl RAS parser, not a later regression.
+
+**Step 3.3:** Record: Recent history of `xe_ras.c` is the feature itself
+(correctable errors, get/clear counter, probe query, SoC and device-
+memory handling, GPU health, AER init) plus `3799dc5d77855` ("Fix boot-
+time ras error processing", cherry-picked). No earlier version of this
+validation. Standalone; v2 of a one-patch series.
+
+**Step 3.4:** Record: Raag Jadav is the author of the correctable-error
+introduction and the boot-time fix. Riana Tauro wrote most of the
+sysctrl RAS paths and both reviewed and applied this patch. Maintainer-
+level review for this code.
+
+**Step 3.5:** Record: No prerequisite commit. `in_range()` is already in
+`include/linux/minmax.h`, and this file reaches it through `linux/pci.h`
+→ `linux/interrupt.h` → `linux/kernel.h`. The four functions in the diff
+match this tree. Applies on its own.
 
 ## Phase 4: Mailing list
 
-- **4.1 Thread.** `b4 dig` found v1 [PATCH 1/3] of the series "Support
-  for the Samsung Galaxy Book2 Go (SC7280)". The other two patches add
-  the dt-binding and the DTS. There is only one revision.
-  - Doug Anderson gave Reviewed-by and applied it to drm-misc-next.
-  - He asked whether the timings came from a datasheet. Luca said they
-    were copied from the surrounding entries.
-  - No NAKs and no stable discussion.
-- **4.2 Recipients.** The dri-devel and panel maintainers and the linux-
-  arm-msm and devicetree lists were included.
-- **4.3 Bug report.** None. It is a hardware-enablement submission.
-- **4.4 Series.** Patches 2/3 and 3/3 (binding and DTS) are separate.
-  The panel entry does not depend on them.
-- **4.5 Stable discussion.** None found in the thread.
+**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
+<sha>` could not be used. The msgid thread is
+https://lore.kernel.org/intel-
+xe/20260722143142.675658-1-raag.jadav@intel.com/ . It is `[PATCH v2]`.
+v2 changes were "continue on invalid uncorrectable error" and the
+counter rename, both from Riana. No NAK. KUnit CI passed. Xe.CI.BAT
+passed. Xe.CI.FULL reported one possible regression, `igt@xe_pmu@all-fn-
+engine-activity-load` on one BMG shard. That test does not call this RAS
+parser. Riana pushed the patch to drm-xe-next on 2026-08-03 anyway.
 
-## Phase 5: Code semantics
+**Step 4.2:** Record: To: intel-xe@lists.freedesktop.org. Cc: Riana
+Tauro, who reviewed it and pushed it. No broader drm-misc stable
+nomination in the thread.
 
-- **5.1–5.3.** The entry is consumed by `find_edp_panel()`, called from
-  `generic_edp_panel_probe()` during probe of `edp-panel`-compatible
-  nodes on the DP AUX bus.
-- **5.4 Reachability.** Boot-time probe on DT-based machines with this
-  panel. It is not reachable from userspace.
-- **5.5 Similar patterns.** This is the routine pattern for this file;
-  many sibling entries have been added the same way.
+**Step 4.3:** Record: No bugzilla, syzbot, or user report. The bug is
+from code review of the new firmware parser.
 
-## Phase 6: This tree (v7.3.6)
+**Step 4.4:** Record: Single patch, not part of a multi-patch series.
+Nothing else is required for the validation to work.
 
-- **6.1 Code present?** Yes. The table, the `WARN_ON` fallback and
-  `delay_200_500_e50` are all present, and 0x65a9 is absent. The
-  upstream commit 9125232bc2a50 is not in HEAD (it went in through drm-
-  next-2026-10-21).
-- **6.2 Applies?** `git apply --check` and `patch --dry-run` both
-  succeed cleanly.
-- **6.3 Already fixed?** No. There have been no panel-edp changes in
-  v7.3..v7.3.6.
-- **Caveat:** the Galaxy Book2 Go DTS (`sc7280-samsung-galaxy-
-  book2-go.dts`) is not in this tree, and was not in the linus-next ref
-  I checked. In 7.3.y the entry only helps users with an out-of-tree DT
-  for this laptop, or other machines using the same panel.
+**Step 4.5:** Record:
+`https://lore.kernel.org/stable/?q=drm/xe/ras+Validate+sysctrl` returned
+HTTP 404. No stable-list discussion was found. UNVERIFIED whether anyone
+later asked for or rejected a stable backport.
+
+## Phase 5: Call chains
+
+**Step 5.1:** Record: `ras_counter_is_valid` (new),
+`xe_ras_counter_threshold_crossed`, `get_counter`,
+`xe_ras_process_errors`, `xe_ras_clear_counter`.
+
+**Step 5.2:** Record:
+- `xe_ras_process_errors()` is called from `xe_pci_error_mmio_enabled()`
+  (`drivers/gpu/drm/xe/xe_pci_error.c`), which maps the action onto PCI
+  AER results, and from `xe_device` probe
+  (`drivers/gpu/drm/xe/xe_device.c:1149`), which ignores the return
+  value.
+- `RESET` in the AER path calls `prepare_device_for_reset()`: set the
+  wedged flag, wedge every GT, `pci_disable_device()`, return
+  `PCI_ERS_RESULT_NEED_RESET`. Slot reset then removes and reprobes the
+  device. VRAM is lost.
+- `xe_ras_get_counter()` / `xe_ras_clear_counter()` are used by
+  `drivers/gpu/drm/xe/xe_drm_ras.c` for userspace DRM RAS counter query
+  and clear.
+- `xe_ras_counter_threshold_crossed()` is called from
+  `xe_sysctrl_event()` on a threshold event. Logging only.
+
+**Step 5.3:** Record: The parser sends `XE_SYSCTRL_CMD_GET_SOC_ERROR`,
+`GET_COUNTER`, and `CLEAR_COUNTER` through the sysctrl mailbox. Recovery
+handlers read the detail payload only after the component switch.
+Invalid classes never reach `handle_core_compute_errors()`,
+`handle_soc_internal_errors()`, or `handle_device_memory_errors()`.
+
+**Step 5.4:** Record: Reachable when `xe->info.has_sysctrl` is set. In
+this tree that flag is set only for Crescent Island (`cri_desc` in
+`xe_pci.c`), which also has `require_force_probe`. SR-IOV VFs force
+`has_sysctrl` off. An unprivileged user does not inject the firmware
+bytes. A user of that GPU can hit the path through a real PCI error, a
+sysctrl event, or a DRM RAS query. The destructive outcome is the AER
+path.
+
+**Step 5.5:** Record: The same file already rejects a bad response
+length, a bad command status, and an out-of-range GPU health value.
+Severity and component were the gap. No sibling driver has this struct.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (Makefile `7.3.6`,
+tagged 2026-11-23). `v7.3` is 2026-10-18. `xe_ras.c` and the four
+unvalidated sites are present. `ras_counter_is_valid` is absent. The bug
+is in this tree. Sysctrl RAS entered before the 7.3 release
+(April–August 2026 commits are ancestors of HEAD).
+
+**Step 6.2:** Record: The pre-change function bodies match the patch
+context. Expected to apply cleanly. `in_range()` is already visible to
+this file.
+
+**Step 6.3:** Record: `git log --grep` was not run tree-wide. A subject
+search limited to `drivers/gpu/drm/xe/` found no "Validate sysctrl"
+commit. No other fix for this check is in the file.
 
 ## Phase 7: Subsystem
 
-- **7.1** DRM panel driver: peripheral, but widely used on
-  ARM/Chromebook/WoA laptops.
-- **7.2** Very active, with frequent table additions.
+**Step 7.1:** Record: DRM Xe RAS, Intel GPU driver. Criticality:
+IMPORTANT for users of that GPU, not core kernel. Only Crescent Island
+enables the firmware path, and only with force-probe.
+
+**Step 7.2:** Record: The file was added in 2026 and was still growing
+through the 7.3 cycle. Active new code, not a long-stable subsystem. The
+bug has been present since the parser landed, which is inside this
+release's history.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who:** users with an AUO 0x65a9 panel on DT-based systems.
-- **8.2 Trigger:** every boot on that hardware.
-- **8.3 Severity:** LOW–MEDIUM.
-  - A `WARN_ON` backtrace on every boot, which would panic a system
-    running with `panic_on_warn`.
-  - Slower panel power sequencing (2 s unprepare, 200 ms enable).
-  - The display otherwise works.
-- **8.4 Risk/benefit:** the risk is close to zero, since only one panel
-  ID is affected and the change is a single data line. The benefit is
-  small but real, so the trade-off is favourable.
+**Step 8.1:** Record: Driver-specific and platform-specific. Crescent
+Island with sysctrl, force-probe. Not every Xe GPU.
 
-## Phase 9: Synthesis
+**Step 8.2:** Record: Trigger is a sysctrl reply whose severity or
+component is 0 or past the enum, during PCI AER `mmio_enabled`, a
+counter query/clear, or a threshold event. Realistic for a new firmware
+mailbox (zeroed record, `NOT_SUPPORTED`, or a bad byte). Not a userspace
+memory-corruption primitive. Timing is not required.
 
-**For:**
-- It falls in the device-ID / hardware-table exception.
-- One line, data only.
-- Reviewed and applied by the subsystem maintainer.
-- Applies cleanly.
-- Removes a boot-time `WARN_ON` splat and the conservative-timing
-  fallback.
+**Step 8.3:** Record: On the AER path the failure is a device wedge and
+slot reset (VRAM lost, device removed and reprobed). Severity HIGH for
+that platform. Probe ignores the returned action, so boot does not reset
+solely because of this return value. Counter query/clear currently
+returns success for an illegal class; that is wrong telemetry, not a
+crash. Threshold handling is a log line. String indexing cannot walk off
+the arrays today.
 
-**Against:**
-- No functional breakage without it.
-- The timings are copied from neighbouring entries, not from a
-  datasheet.
-- The machine's DTS is not in 7.3.y.
+**Step 8.4:** Record: Benefit is high on the one path that consumes the
+action: an illegal class no longer forces `NEED_RESET`, and it no longer
+outranks a recoverable error in the same message. Risk is low: one
+helper, four call sites, enums already in the file, bad transport errors
+still reset. The population is narrow, but the outcome is a GPU reset.
 
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Real issue: PASS (`WARN_ON` and suboptimal timings on real hardware).
-3. Importance: PASS through the device-ID exception, though it is not a
-   crash fix.
-4. Small: PASS (+1 line).
-5. No new API: PASS.
-6. Applies: PASS.
+## Phase 9: Decision
 
-**Exception category:** device/panel ID addition to an existing driver.
+**Step 9.1:** For: illegal firmware class currently selects
+`XE_RAS_RECOVERY_ACTION_RESET`; AER turns that into a wedge and slot
+reset; one bad record overrides a milder action; get/clear report
+success for a class the driver does not define; the fix matches existing
+health/length checks; reviewed and applied by the RAS developer; KUnit
+and BAT passed; the code and symbols are in v7.3.6; the patch is about
+30 lines and does not add an API. Against: no user report; string tables
+were already safe; only a force-probe platform; FULL CI flagged an
+unrelated PMU test; skipping every illegal record can leave AER at
+`RECOVERED` if none of the records are valid. That last case still
+resets when the command itself fails or the length is wrong. Unresolved:
+no stable-list thread found (search URL 404).
 
-## Verification
-- [Phase 1] Decoded the EDID: bytes 8–11 are `06 af a9 65`, giving AUO
-  and product 0x65a9, which matches the entry.
-- [Phase 2] Read `generic_edp_panel_probe()`: an unknown panel triggers
-  `WARN_ON`, `dev_warn` and `panel_edp_set_conservative_timings()`
-  (unprepare 2000 ms, enable 200 ms).
-- [Phase 2] `grep -c 0x65a9` returns 0, so there is no duplicate or
-  conflicting ID.
-- [Phase 3] `git show 9125232bc2a50`: one file, one line added. `git
-  describe --contains` gives drm-next-2026-10-21. `merge-base --is-
-  ancestor` shows it is not in HEAD.
-- [Phase 3] `git log v7.2..v7.3.6` on the file shows the precedent of
-  similar ID additions in mainline. There are none in v7.3..v7.3.6.
-- [Phase 4] `b4 dig -a`: single v1, patch 1/3 of the Galaxy Book2 Go
-  series. The saved mbox shows Doug Anderson's Reviewed-by and the
-  "pushed to drm-misc-next" note, plus Luca confirming the timings were
-  copied from nearby entries. No NAKs.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` and `patch
-  --dry-run` succeed.
-- [Phase 6] The Book2 Go DTS is absent from this tree and from the
-  an/linus-next ref.
-- UNVERIFIED: whether other shipping devices use AUO panel 0x65a9.
-- UNVERIFIED: whether the copied 50 ms enable delay is within the
-  panel's spec (no datasheet).
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Enum ranges match `in_range`
+   semantics checked above. Reviewed by Riana Tauro. KUnit and BAT
+   succeeded. The FULL PMU failure is not this code.
+2. Fixes a real bug that affects users? PASS. Users of this GPU in PCI
+   error recovery can have the device wedged because a firmware class
+   byte was 0 or out of range.
+3. Important? PASS. Device wedge and slot reset, with VRAM loss. Not a
+   kernel oops, and not universal, but it is a serious device failure on
+   hardware this tree already supports.
+4. Small and contained? PASS. One file, about 30 lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. The unvalidated functions are here;
+   `in_range` is available; no dependency is missing.
+
+**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bug fix.
+
+**Step 9.4:** Backport it to this tree. v7.3.6 contains the sysctrl RAS
+parser and does not contain the check. An unchecked severity or
+component on the PCI AER path becomes a GPU reset. The fix is the
+validation the rest of this file already applies to health and response
+length.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied commit. No Fixes,
+  Reported-by, Tested-by, or Cc: stable. Link msgid
+  `20260722143142.675658-1-raag.jadav@intel.com`.
+- [Phase 2] Read `drivers/gpu/drm/xe/xe_ras.c` handlers, the switch
+  defaulting to `XE_RAS_RECOVERY_ACTION_RESET`, and
+  `sev_to_str`/`comp_to_str` clamps. Confirmed `in_range()` in
+  `include/linux/minmax.h` is `(val - start) < len`. Enums: severity
+  valid 1..3, component valid 1..6.
+- [Phase 3] `git blame -L 130,180` and `git log --oneline -30 --
+  drivers/gpu/drm/xe/xe_ras.c`. Introducer of the strings:
+  `d34b42ffb1dd1`. No `ras_counter_is_valid` in history. Author log
+  shows Raag Jadav and Riana Tauro on this file.
+- [Phase 3] `git show 3799dc5d77855`: boot-time call was moved; it does
+  not add this validation. Probe call at `xe_device.c:1149` discards the
+  return value.
+- [Phase 4] Fetched lore thread and Riana's replies. v2, Reviewed-by,
+  pushed to drm-xe-next 2026-08-03. KUnit success, BAT success, FULL
+  failure is `igt@xe_pmu@...compute0` on shard-bmg.
+- [Phase 4] Stable-list search URL returned HTTP 404. No stable
+  discussion verified.
+- [Phase 5] Callers: `xe_pci_error.c:84` uses the action;
+  `xe_device.c:1149` ignores it; `xe_drm_ras.c` calls get/clear;
+  `xe_sysctrl_event.c:39` calls the threshold logger.
+  `prepare_device_for_reset()` wedges GTs and disables the PCI device.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Validation helper absent. Pre-
+  change functions match the diff. `has_sysctrl = true` only on Crescent
+  Island, with `require_force_probe`.
+- [Phase 6] `in_range` include path: `xe_device_types.h` includes
+  `linux/pci.h`, which includes `linux/interrupt.h`, which includes
+  `linux/kernel.h`, which includes `linux/minmax.h`.
+- [Phase 8] Failure mode verified in `ras_action_to_pci_result()`:
+  `RESET` leads to wedge plus `PCI_ERS_RESULT_NEED_RESET`. Not a NULL
+  deref and not a string-table overflow.
+- UNVERIFIED: Whether a later mainline follow-up changed this helper
+  after it was pushed. It is not in this tree, and lore shows v2 as the
+  applied revision.
 
 **YES**
 
- drivers/gpu/drm/panel/panel-edp.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/xe/xe_ras.c | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index b9fe9a3c10fea..f83b93a1a414b 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -1987,6 +1987,7 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x635c, &delay_200_500_e50, "B116XAN06.3"),
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x639c, &delay_200_500_e50, "B140HAK02.7"),
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x643d, &delay_200_500_e50, "B140HAN06.4"),
-+	EDP_PANEL_ENTRY('A', 'U', 'O', 0x65a9, &delay_200_500_e50, "B140HAN04.0"),
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x67a8, &delay_200_500_e200, "B140XTK02.4"),
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x723c, &delay_200_500_e50, "B140XTN07.2"),
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x73aa, &delay_200_500_e50, "B116XTN02.3"),
+diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
+index 227730193e5be..d7267a9af19de 100644
+--- a/drivers/gpu/drm/xe/xe_ras.c
++++ b/drivers/gpu/drm/xe/xe_ras.c
+@@ -156,6 +156,24 @@ static inline const char *comp_to_str(u8 component)
+ 	return xe_ras_components[component];
+ }
+ 
++static bool ras_counter_is_valid(struct xe_device *xe, struct xe_ras_error_class *counter)
++{
++	u8 severity = counter->common.severity;
++	u8 component = counter->common.component;
++
++	if (!in_range(severity, XE_RAS_SEV_NOT_SUPPORTED + 1, XE_RAS_SEV_MAX - 1)) {
++		xe_err(xe, "sysctrl: unexpected severity %u\n", severity);
++		return false;
++	}
++
++	if (!in_range(component, XE_RAS_COMP_NOT_SUPPORTED + 1, XE_RAS_COMP_MAX - 1)) {
++		xe_err(xe, "sysctrl: unexpected component %u\n", component);
++		return false;
++	}
++
++	return true;
++}
++
+ static struct pci_dev *find_usp_dev(struct pci_dev *pdev)
+ {
+ 	struct pci_dev *vsp;
+@@ -327,6 +345,9 @@ void xe_ras_counter_threshold_crossed(struct xe_device *xe,
+ 		severity = errors[id].common.severity;
+ 		component = errors[id].common.component;
+ 
++		if (!ras_counter_is_valid(xe, &errors[id]))
++			continue;
++
+ 		xe_warn(xe, "[RAS]: %s %s detected\n",
+ 			comp_to_str(component), sev_to_str(severity));
+ 	}
+@@ -358,6 +379,9 @@ static int get_counter(struct xe_device *xe, struct xe_ras_error_class *counter,
+ 		return -EIO;
+ 	}
+ 
++	if (!ras_counter_is_valid(xe, &response.counter))
++		return -EBADMSG;
++
+ 	common = &response.counter.common;
+ 	*value = response.value;
+ 
+@@ -422,6 +446,9 @@ enum xe_ras_recovery_action xe_ras_process_errors(struct xe_device *xe)
+ 			component = arr->counter.common.component;
+ 			severity = arr->counter.common.severity;
+ 
++			if (!ras_counter_is_valid(xe, &arr->counter))
++				continue;
++
+ 			xe_info(xe, "[RAS]: %s %s detected\n", comp_to_str(component),
+ 				sev_to_str(severity));
+ 
+@@ -532,6 +559,9 @@ int xe_ras_clear_counter(struct xe_device *xe, u8 severity, u8 component)
+ 
+ 	counter = &response.counter;
+ 
++	if (!ras_counter_is_valid(xe, counter))
++		return -EBADMSG;
++
+ 	xe_dbg(xe, "[RAS]: clear counter for %s %s\n", comp_to_str(counter->common.component),
+ 	       sev_to_str(counter->common.severity));
+ 
 -- 
 2.53.0
 
