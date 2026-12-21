@@ -1,67 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874602;
-	b=IgpGBY/nKmbGOZnt73L8k9BxRax68/fTwpS4iLuKlHhOIJoParBUuyDCJFQy+1RpIW5S
-	 SqklYWKA6w69sg29KkaeCqcHRtB/iKDFGLT0//x5B5zifkUeLjgs3BA9Vm8pAl7WC99sX
-	 jo1L4UeCuqKHqO7Bu4x6m2SPmU7JLzflHh+g3R3T5G0q3ZqZZQE/wZVdylpK8NSYaX501
-	 GUzX1XtBsfZlOqUt2AXHMwbP24e/Ny3+8BUdf8hjp3wZlcqjOsr+qpD4ELqskKOtcVWKZ
-	 DJhcH9Z1SSjdGc0WVRh5p7Iqn1ncvBpulQkCXxu30JGB0hxOqsCZvIEjHl6Q5UI4ngg==
+	t=1797874603;
+	b=x0nhNNUMXjFpNCMnhlkSbTo/qoa7P5bAu/Rc1j5D7Pmwk/1bM0qBDPjJAz1lCGadkrii
+	 li6aIyOIyQ/jwS+lokCAms4jRU2gHBS5jtlEsL/yeq4VT7hRj7PeZKXMa09+U0PrUd1DI
+	 nDmikclb4wplTBAGzW9PuW+IngTgDjmnTAjYUDpA1lhXkY3rpQUaiPcJ3jSlK/GNouqjr
+	 oNAZtoWdbVT2F2fjm1a0d+bMGCbEWm5hyFi9G7uZITEcu6XUzCNXYZKczXoPtC+F1Bpx6
+	 cDFQz798lK70IAHIFdy7ZMyenAQYuIq7IqBtHSRX+iCFx+kD1IzrA3KRgNZIn7ATgRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874603;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=w5nNfaq/hSbqhGcka4M4NLZoRcyVQE87WccLM61AeMs=;
-	b=W2FAWekqfHOjwnVbxlcYQ1luDfw2vAIfZr5cJ1H7Y6pdbs/7IJlnoAbWT5QaetTlkgdM
-	 1UaOokYl40jEAOsFXr6trzw24d4vUK19tacRaGJez7UIfd1+l5jIsBvesEaer8q9MomHV
-	 MFm0V9/b2jGkOMzN2DGq5j2JGyeUdA7V1SdM4g8NOHYd/h8IU1fcf1V4nIw8PbVKorYgr
-	 l8Al0Yqo00iVoYbkamuwU0EBRdk5CRhjOV2oxgjy1pT/8FqGWcC4yOJZCQPQcSDwwJJdy
-	 gErd+tSrXJzB31GBSFFX11pJm8fkx+5R3Gl7mEQtUqYAFnIR/W6HQRQH1snPonfYHbg==
+	bh=6eQ6tcqhMiyJZu+JmnDjpUp9p0F4+KzxQk4nRkCAAcA=;
+	b=fvubs4tcG+ddWL1HkQbrf+Sb+MynHtbyZhXWMT+uZdn+gADuSs1YXoUhy0SKScqqAbsv
+	 e08E2usOBOQDLTxYSxiSAjk1gX9pVXxbFPoLVa1QHM05viiQnlryd3/mY8jsWUYxLTeRC
+	 PXO6TjAprnmb8cDOhcwzym2b/wdgp8ZxSdLYsZjFauk7kyDXOisEbMkVbFIWI1dgbplqS
+	 wclL1jTAkv/eR5M5+tiLuiJVuFNobhBjECpPJNwkneVFlBF5YDnlFQC6OCr7bB7fvz4+0
+	 8Xo0UxVm9K0WSUVtnf9eXOvT+IRHD/6z9kTxqIfN8RcbdTDDUMNELqO0ILaacteLQjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNN3wsNR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSrx8hkF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342746130BA2;
-	Mon, 21 Dec 2026 17:36:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE71D606A6AC;
+	Mon, 21 Dec 2026 17:36:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNN3wsNR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42D0F1F000DA;
-	Mon, 21 Dec 2026 17:36:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSrx8hkF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77591F00AE7;
+	Mon, 21 Dec 2026 17:36:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874602;
-	bh=w5nNfaq/hSbqhGcka4M4NLZoRcyVQE87WccLM61AeMs=;
+	s=k20260515; t=1797874603;
+	bh=6eQ6tcqhMiyJZu+JmnDjpUp9p0F4+KzxQk4nRkCAAcA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dNN3wsNRU3bNRL7BhIbBXBiBQBJUmT+yNhCkYxBIAs6IAd1wSNL9C6bcuPxmOvbGd
-	 DdQpw/PL8bH/E/F5t4AeVeonovlTZ3NaJgZgHXj1XzZDJifUpJcQ2bncuR8bZx4OtN
-	 1zcnXPKcXFkkR7D0749rmtzlvWBn6krhzjIzRrwuka4tNvAkLr/Qe9QdzidFyb1jvv
-	 jDdm7er42pJrwnyOCWDz/NV8FEAZTbrvZe6mQpE9/nuz48wortD7G0N3BVfAqNiKtQ
-	 eqvrOnXIvOGsgICqVjcw4ZaAS2iJkUuWTQR8vzq4Ju6ETAHU2rvS2051cq0ZxmCLQb
-	 P9p9mxpFbjF8w==
+	b=DSrx8hkFqeJ1d/mWqm1xcf6JPqOkTNqFcBCRddd5qBebGhYqjj8XXCFQ5By0Ia6zV
+	 JKJi2Dk/0da2rCAWI/EZ/Yct3F5JloxSuMkOJM/zqX3sZ1pyrr/IgPvkB8tFNPR5X0
+	 XE+yYM79r3p5INcTNYVo1GnkdZOZsd9ypk4vC9J7382tNg0FrkY0L54XprRHBKylyx
+	 QXiMQOru85a/xQmPWaGwPaYWIddf3E1dTyL0nRinWwCvl6HogBXlqjheWs/jrRBIfj
+	 iAU4YxS281Dmofo7d97vA3M4qX5Zd4JSJ8Yy2v/Rkka8ILh0DmMPoqc2elPLkoNAfZ
+	 Ewxx27z/a6kIg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fangzhi Zuo <jerry.zuo@amd.com>,
-	Harry Wentland <harry.wentland@amd.com>,
-	ChiaHsuan Chung <chiahsuan.chung@amd.com>,
-	Wayne Lin <wayne.lin@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Nguyen Quang Le Kien <khiemtranzo532001@gmail.com>,
+	syzbot+20fef510634faf733060@syzkaller.appspotmail.com,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	isely@pobox.com,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Move HDMI FRL Polling Outside dc_lock
-Date: Mon, 21 Dec 2026 12:01:13 -0500
-Message-ID: <20261221171316.1184659-758-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] media: pvrusb2: fix URB pending flag leak on invalid endpoint
+Date: Mon, 21 Dec 2026 12:01:14 -0500
+Message-ID: <20261221171316.1184659-759-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,342 +72,425 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Fangzhi Zuo <jerry.zuo@amd.com>
+From: Nguyen Quang Le Kien <khiemtranzo532001@gmail.com>
 
-[ Upstream commit 406a850b0dd28d969bdbff726d7841d25d770cb3 ]
+[ Upstream commit 8a3435f98175aa611e6cb347738f85d7cd6df792 ]
 
-[Why]
-amdgpu_dm_commit_streams() started or cancelled the self-rearming HDMI FRL
-poll under dm->dc_lock. cancel_delayed_work_sync() can wait for a worker
-that needs the same lock, creating a lock dependency that could deadlock.
+In pvr2_send_request_ex(), when usb_urb_ep_type_check() fails for either
+the write or read control endpoint, the code returned -EINVAL directly
+without clearing the corresponding pending flags (ctl_write_pend_flag or
+ctl_read_pend_flag) or going through the done: cleanup path.
 
-[How]
-Release dm->dc_lock after dc_commit_streams() and the idle-optimization
-update, then scan the committed streams and start or stop FRL polling
-outside the lock.
+This left the pending flags set while the URBs were never actually
+submitted. On the next call to pvr2_send_request_ex(), the URBs would be
+filled and submitted while the kernel still considered them active,
+triggering the WARNING "URB submitted while active" in usb_submit_urb().
 
-Cc: Harry Wentland <harry.wentland@amd.com>
-Reviewed-by: ChiaHsuan Chung <chiahsuan.chung@amd.com>
-Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
-Signed-off-by: Wayne Lin <wayne.lin@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 7a1807cd11a8c2bd26d48de6829d82ae62ad622d)
+Fix this by:
+- Clearing the pending flag before returning on invalid endpoint
+- Using goto done instead of direct return to go through proper cleanup
+- For the read endpoint case, unlinking the write URB if it was already
+  submitted and waiting for its completion before returning
+
+Reported-by: syzbot+20fef510634faf733060@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=20fef510634faf733060
+Signed-off-by: Nguyen Quang Le Kien <khiemtranzo532001@gmail.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7a1807cd11a8` to the checked-out v7.3.6 tree.** The display
-commit holds `dm->dc_lock` while waiting for the HDMI FRL poll worker to
-finish. That worker can be waiting for the same mutex to handle a link
-retrain. The patch breaks the circular wait, keeps the hardware commit
-and idle update under the mutex, and applies cleanly. [Commit
-path](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4624) · [Worker
-path](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3186)
+The read-endpoint failure path in `pvr2_send_request_ex()` is still
+present on this 7.3.6 tree, and it is the path syzbot hits. The fix
+should be backported here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `drm/amd/display`, verb `Move`. The stated
-  intent is to move HDMI Fixed Rate Link (FRL) polling control outside
-  `dc_lock`.
-- **1.2 Record:** The commit has six trailers, in order:
+**Step 1.1**
+Record: [media: pvrusb2] [fix] [URB pending-flag leak when
+`usb_urb_ep_type_check()` fails in `pvr2_send_request_ex()`]
 
-  | Trailer | Value |
-  |---|---|
-  | `Cc` | Harry Wentland `<harry.wentland@amd.com>` |
-  | `Reviewed-by` | ChiaHsuan Chung `<chiahsuan.chung@amd.com>` |
-  | `Signed-off-by` | Fangzhi Zuo `<jerry.zuo@amd.com>` |
-  | `Signed-off-by` | Wayne Lin `<wayne.lin@amd.com>` |
-  | `Tested-by` | Dan Wheeler `<daniel.wheeler@amd.com>` |
-  | `Signed-off-by` | Alex Deucher `<alexander.deucher@amd.com>` |
+**Step 1.2**
+Record:
+- Reported-by: `syzbot+20fef510634faf733060@syzkaller.appspotmail.com`
+- Closes: `https://syzkaller.appspot.com/bug?extid=20fef510634faf733060`
+- Signed-off-by: Nguyen Quang Le Kien; Hans Verkuil (media maintainer)
+- No Fixes: tag, no Cc: stable, no Reviewed-by/Acked-by/Tested-by in the
+  committed message
+- Upstream commit object `8a3435f98175` (2026-08-03 / committed
+  2026-09-08). It is not an ancestor of this tree.
 
-  There is no `Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable-
-  address trailer. The supplied cherry-pick annotation identifies the
-  source commit.
-- **1.3 Record:** The author describes a possible deadlock during
-  synchronous cancellation of self-rearming work. The message gives the
-  lock dependency and proposed fix. It supplies no affected version,
-  hang trace, or field reproduction.
-- **1.4 Record:** The neutral subject understates the change. The body
-  explicitly identifies a deadlock, and both sides of the wait exist in
-  the checkout.
+**Step 1.3**
+Record: The message says both endpoint-check failures `return -EINVAL`
+without clearing `ctl_write_pend_flag` / `ctl_read_pend_flag` and
+without the `done:` path, so the next `pvr2_send_request_ex()` submits
+an URB the USB core still considers active and hits `WARNING` in
+`usb_submit_urb()`. The read-endpoint case also unlinks an already-
+submitted write URB and waits.
 
-### Phase 2 — Diff
+That write-up is only half right. Both flags are cleared at the start of
+every later call, so a stale driver flag alone cannot make
+`usb_submit_urb()` warn. `WARN_ONCE` fires when `urb->hcpriv` is still
+set, which happens only if `usb_submit_urb()` already succeeded. That is
+the read-endpoint failure after a successful write submit. The syzbot
+console line is `pvrusb2: Invalid read control endpoint` immediately
+before `URB ... submitted while active` at `usb_submit_urb`
+(`drivers/usb/core/urb.c:379`), called from `pvr2_send_request_ex` at
+the write submit. The write-endpoint early return never submits, so it
+does not cause that warning by itself. It does skip
+`timer_destroy_on_stack()` and `pvr2_hdw_render_useless()`.
 
-- **2.1 Record:** One file,
-  `drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c`, with 6 insertions
-  and 4 deletions. Only `amdgpu_dm_commit_streams()` changes.
-- **2.2 Record:** The first upstream hunk places the headless, zero-
-  vblank idle update and `mutex_unlock()` immediately after
-  `dc_commit_streams()`. The second adds a blank line after the stream
-  scan. The third removes the former idle update and unlock below the
-  queue/cancel branch. The scan still starts polling if any committed
-  stream uses FRL and synchronously cancels it otherwise.
-- **2.3 Record:** This is a lock-order fix. The synchronous cancellation
-  waits for an executing worker. If that worker needs `dc_lock`, holding
-  the mutex across cancellation prevents both parties from completing.
-  Releasing it before cancellation lets the worker finish. [Workqueue
-  implementation](/home/sasha/linux-cve/kernel/workqueue.c:4552)
-- **2.4 Record:** The fix is narrow. The newly unlocked scan reads the
-  stream list supplied by the atomic transaction. DC state retains
-  references to those streams. Hardware programming and the idle
-  decision keep their existing mutex protection. [Stream list
-  source](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4483) · [Stream
-  retention](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/core/dc_state.c:428)
+**Step 1.4**
+Record: Not a hidden bugfix. The subject and body describe a real error-
+path bug. The read-path half matches the crash.
 
-### Phase 3 — History
+## Phase 2: Diff analysis
 
-- **3.1 Record:** `git blame` attributes the queue/cancel block to
-  `5c9b8b27a883`, *Tie FRL support into amdgpu_dm*. Its diff introduced
-  both the synchronous cancellation and the worker’s mutex acquisition.
-  It is an ancestor of local `HEAD`. Release-tag ancestry dates its
-  first mainline appearance to v7.2-rc1.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspecting
-  `5c9b8b27a883` independently established the origin. `0e967e086e75`
-  later moved the worker into `amdgpu_dm_connector.c`, explaining the
-  different blame attribution there.
-- **3.3 Record:** Two relevant changes are present locally.
-  `df94112ceebf` made polling recognize an active FRL link by its link
-  rate. `2e8ff3ac79eb` shortened the workqueue name. Both leave the
-  circular wait intact.
-- **3.4 Record:** Fangzhi Zuo is a recurring AMD display contributor.
-  The author-filtered history includes the active-link-rate correction
-  and other HDMI fixes. `MAINTAINERS` lists Harry Wentland and Leo Li
-  for AMD Display Core and Alex Deucher for AMDGPU. [Display
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) · [AMDGPU
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
-- **3.5 Record:** No missing prerequisite was found. The patch uses the
-  existing stream array, mutex and work item. It applies independently
-  of the later teardown change. An equivalent mainline commit,
-  `406a850b0dd2`, has the same stable patch ID.
+**Step 2.1**
+Record: `drivers/media/usb/pvrusb2/pvrusb2-hdw.c`, +10/−2. One function,
+`pvr2_send_request_ex()`. Single-file surgical fix.
 
-### Phase 4 — Mailing list
+**Step 2.2**
+Record:
+- Write endpoint check: `return -EINVAL` becomes clear
+  `ctl_write_pend_flag`, `status = -EINVAL`, `goto done`. The URB was
+  filled but not submitted. `done:` destroys the on-stack timer and,
+  when this is not a probe, marks the device inoperable.
+- Read endpoint check: `return -EINVAL` becomes clear
+  `ctl_read_pend_flag`, unlink `ctl_write_urb` if `ctl_write_pend_flag`
+  is set, `wait_for_completion(&hdw->ctl_done)` once, `goto done`.
 
-- **4.1 Record:** `b4 dig -c`, `-a`, and `-w` returned server errors. A
-  manual archive search recovered Wayne Lin’s November 11 amd-gfx
-  submission, patch **08/74**. Its diff matches the candidate. The
-  archived entry shows zero direct replies. I found no NAK or requested
-  change for patch 08. The complete revision history remains unverified.
-  [Original patch](https://mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg155449.html) · [Series
-  thread](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20261111014100.3596072-9-Wayne.Lin@amd.com/T/)
-- **4.2 Record:** The recovered headers show `amd-gfx` as the recipient,
-  with display maintainers Harry Wentland and Leo Li copied, along with
-  Dan Wheeler and others. The committed trailers separately establish
-  ChiaHsuan Chung’s review and Wheeler’s testing. [Submission
-  headers](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20261111014100.3596072-9-Wayne.Lin@amd.com/T/)
-- **4.3 Record:** The candidate identifies no reporter or linked bug. I
-  could not verify a field occurrence or affected-user count for this
-  deadlock.
-- **4.4 Record:** Patch 10/74, `709b7a5aff3a`, stops polling during
-  driver teardown in `amdgpu_dm_fini()`. It addresses a different
-  lifetime issue. A later workqueue-lifetime series explicitly describes
-  rebasing over this lock fix. Neither supplies a prerequisite for patch
-  08. [DC series](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20261111014100.3596072-9-Wayne.Lin@amd.com/T/) · [Follow-up
-  series](https://lore-kernel.gnuweeb.org/amd-gfx/20261118-frl-polling-
-  wq-teardown-v2-1-957e61c0b698@protonmail.com/T/)
-- **4.5 Record:** Direct stable-archive queries failed, and fallback
-  searches did not establish a stable-specific nomination, objection, or
-  exclusion. This remains unverified and carries no weight in the
-  verdict.
+**Step 2.3**
+Record: Error-path / URB lifetime bug. After a successful write submit,
+a failing read endpoint check returns while that write URB is still
+active. The next control transfer (I2C during subdev probe in the syzbot
+trace) calls `usb_submit_urb()` again and hits `WARN_ONCE(..., "URB %p
+submitted while active\n")` and `-EBUSY`. The completion callback can
+also run later and clear flags or `complete()` a newer wait. The same
+function already unlinks and waits on read `usb_submit_urb()` failure
+(`a8333c8262aed`, already in this tree). This patch covers the adjacent
+check that still returns early.
 
-### Phase 5 — Code semantics
+**Step 2.4**
+Record: The change matches the existing failure path and is limited to
+the error path normal devices do not take (`usb_urb_ep_type_check()`
+fails only when the endpoint is missing or not bulk). One difference:
+the read-check path waits once, while the submit-failure path uses
+`while (ctl_write_pend_flag) wait_for_completion()`. The write callback
+clears `ctl_write_pend_flag` before it looks at `ctl_read_pend_flag`,
+and this patch clears the read flag first, so a single wait is enough on
+the path syzbot hits. No API or locking change. Regression risk on valid
+Hauppauge hardware is none; that path is unchanged.
 
-- **5.1 Record:** The sole modified function is
-  `amdgpu_dm_commit_streams()`. The relevant worker is
-  `hdmi_frl_status_polling_work()`.
-- **5.2 Record:** The stream helper has one direct caller,
-  `amdgpu_dm_atomic_commit_tail()`, which calls it when the transaction
-  contains a new DM state with a DC context. The worker runs as delayed
-  work and requeues itself with a configured 200 ms delay.
-  [Caller](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5055) · [Worker
-  registration](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3242)
-- **5.3 Record:** The changed region calls `dc_commit_streams()`,
-  conditionally calls `dc_allow_idle_optimizations()`, and controls the
-  poll with `queue_delayed_work()` or `cancel_delayed_work_sync()`. On
-  the worker side, a positive `dc_link_frl_poll_status_flag()` result
-  leads to `mutex_lock(&dm->dc_lock)` around `dc_link_detect(...,
-  DETECT_REASON_RETRAIN)`. [Commit operations](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4623) · [Retrain
-  branch](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3183)
-- **5.4 Record:** A userspace atomic modeset can reach the helper
-  through `drm_mode_atomic_ioctl()`, DRM atomic commit,
-  `drm_atomic_helper_commit()`, and the AMD commit-tail callback. The
-  ioctl requires DRM master authority. A client authorized to modeset
-  can reach this path in normal display operation. [Ioctl
-  registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714) ·
-  [AMD callback registration](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:2125)
-- **5.5 Record:** A search of the local display manager found one
-  synchronous cancellation of this particular FRL work item. Nearby HDMI
-  hotplug-debounce and HDCP cancellations operate on different work
-  items.
+## Phase 3: Git history
 
-### Phase 6 — Local applicability
+**Step 3.1**
+Record: The early `return -EINVAL` lines were added by `72c27a68a2a3`
+(“media: pvrusb2: properly check endpoint types”, Andrey Konovalov,
+committed 2017-12-11), which is an ancestor of this tree. That commit
+stopped a different syzbot warning (“BOGUS urb xfer”) by returning
+before submit, and left this leak. `timer_setup_on_stack()` at this site
+is from `8da0edf2f90b6` (Kees Cook, 2017). The driver control path
+itself dates to `d855497edbfb` (Mike Isely, 2006).
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
-  Makefile confirms 7.3.6. At this `HEAD`, the commit path takes the
-  mutex at line 4624, cancels at 4644, and unlocks at 4650. The worker
-  takes the same mutex at line 3188. [Commit-side
-  wait](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4644) · [Worker-
-  side wait](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3188)
-- **6.2 Record:** `git apply --check --index --verbose` accepted all
-  three upstream hunks with a line offset of −126. A second check with
-  30 lines of context also passed. No backport adjustment is needed.
-- **6.3 Record:** The path-limited history and current source show no
-  equivalent local repair. The earlier FRL polling changes leave the
-  synchronous wait inside `dc_lock`.
+**Step 3.2**
+Record: No Fixes: tag. The introducing commit is `72c27a68a2a3`, and it
+is in this tree. No later commit in this tree’s history of the file
+repairs these two returns.
 
-### Phase 7 — Subsystem
+**Step 3.3**
+Record: Related commit already here: `a8333c8262aed` (“media: pvrusb2:
+fix URB leak in pvr2_send_request_ex”, Szymon Wilczek, 2025-12-20), same
+warning, different site (read `usb_submit_urb()` failure). This patch is
+standalone, not “patch X/Y”. Its git parent `6e30287eaf3e` is not in
+7.3.6; the pre-change source at the hunk still matches this tree,
+including that while-loop.
 
-- **7.1 Record:** **IMPORTANT**, driver-specific. The affected code is
-  AMDGPU Display Manager’s atomic modesetting path for HDMI FRL.
-- **7.2 Record:** The local AMD display history is active. Its 20 most
-  recent entries include HDMI capability, writeback, clock and trace
-  fixes.
+**Step 3.4**
+Record: Author is not the subsystem maintainer. Hans Verkuil committed
+it. Mike Isely was the original To:. Recent pvrusb2 history in this tree
+is mostly treewide timer/allocator churn plus the earlier URB-leak fix.
 
-### Phase 8 — Impact and risk
+**Step 3.5**
+Record: No prerequisite commit. `usb_urb_ep_type_check()`,
+`usb_unlink_urb()`, `wait_for_completion()`, and the `done:` label are
+all present. The patch applies on top of `a8333c8262aed`, which is
+already here. `git merge-base --is-ancestor 8a3435f98175 HEAD` is false.
 
-- **8.1 Record:** The affected population is AMD Display Core users with
-  active HDMI FRL polling. The local driver’s default feature mask omits
-  `DC_FRL_MASK`, which limits exposure. [Default
-  mask](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:220) · [FRL enable
-  check](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:567)
-- **8.2 Record:** The timing condition is a commit whose new
-  configuration has no FRL stream overlapping an already-running poll
-  that needs the mutex for retraining. A pending timer alone is
-  insufficient. The frequency in deployed systems is unknown.
-- **8.3 Record:** **CRITICAL for the affected display operation.** The
-  modeset and the poll worker can each wait indefinitely for the other.
-  The evidence establishes a display-commit deadlock. It does not
-  establish a kernel panic or whole-system freeze.
-- **8.4 Record:** **High benefit for exposed users, low regression
-  risk.** The change removes a concrete circular wait. The stream scan
-  uses transaction-owned state, the hardware operations remain
-  serialized, and the patch introduces no new work item, interface, or
-  polling policy.
+## Phase 4: Mailing list and bug report
 
-### Phase 9 — Stable decision
+**Step 4.1**
+Record: `b4 dig -c 8a3435f98175` found one revision, v1, `https://patch.
+msgid.link/20260803104008.2605452-1-khiemtranzo532001@gmail.com`
+(2026-08-03). The saved mbox has that message only. No NAK, no review
+comment, no Cc: stable in the thread. The committed diff matches v1.
+Syzbot lists the fix as `8a3435f98175` and shows upstream repros struck
+through after it landed.
 
-- **9.1 Record:** Evidence for backporting includes both verified sides
-  of the deadlock in local code, a normal modesetting path, a reviewed
-  and tested upstream fix, and a clean application. The factors limiting
-  its benefit are the opt-in FRL configuration and the timing-dependent
-  trigger. Field frequency, exact test coverage, and complete mailing-
-  list history remain unknown.
-- **9.2 Record:**
+**Step 4.2**
+Record: To Mike Isely (`isely@pobox.com`). Cc Mauro Carvalho Chehab,
+`linux-media@vger.kernel.org`, `linux-kernel@vger.kernel.org`, and the
+syzbot address. Hans Verkuil’s sign-off is the maintainer acceptance; it
+is not in the original header.
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Unlock precedes the
-  synchronous wait. Dan Wheeler supplied `Tested-by`. |
-  | Fixes a real, user-facing bug | PASS | A display commit can wait for
-  a worker blocked on its mutex. |
-  | Important issue | PASS | The affected modeset can deadlock. |
-  | Small and contained | PASS | One function, one file, +6/−4. |
-  | No new feature or API | PASS | The diff changes lock scope and
-  operation ordering. |
-  | Applies to this tree | PASS | Both indexed dry-runs passed on
-  v7.3.6. |
+**Step 4.3**
+Record: Syzbot bug “WARNING in pvr2_send_request_ex/usb_submit_urb”,
+label `prio:high`, subsystems usb and pvrusb2. First crash 2021-09-06, C
+repro, 35 crashes, still reproduced in 2026 (latest sample 2026-03-11 on
+upstream). Sample log: `Invalid read control endpoint`, then `WARNING`
+at `drivers/usb/core/urb.c:379`, stack `pvr2_send_request_ex` ←
+`pvr2_send_request` ← `pvr2_i2c_read` ← `saa711x_probe` ←
+`pvr2_hdw_setup_low` ← `pvr2_context_thread_func`. Syzbot’s own
+assessment tags: peripheral trigger, not unprivileged, not marked
+exploitable. Cause bisection failed; fix bisection of this patch was
+reported OK.
 
-- **9.3 Record:** No exception is needed. A hang is an ordinary stable-
-  fix category. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-- **9.4 Record:** Backport the candidate unchanged to this checkout.
+**Step 4.4**
+Record: Single patch, not a series. The earlier URB-leak fix is a
+separate syzbot bug (`extid 405dcd13121ff75a9e16`) and is already in
+this tree.
 
-### Verification
+**Step 4.5**
+Record: No stable-list discussion in the lore thread b4 saved. Absence
+of a stable nomination is expected for this review and is not a reason
+to skip the fix.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the source commit with `git show -s --format=fuller` and
-compared it with the supplied message. Confirmed the author, intent and
-six trailers. |
-| 2 | Inspected the upstream diff and `--numstat`, then read the
-surrounding local function. Confirmed the hunk behavior, +6/−4 scope and
-mutex placement. |
-| 3 | Blamed both files, inspected the introducing and related commits,
-checked release and `HEAD` ancestry, and ran path-limited file, author
-and subject histories. Compared `7a1807cd11a8` and `406a850b0dd2` with
-`git patch-id --stable`. Both returned
-`e1bac256b768149e2acfbbddef276c7282a01975`. |
-| 4 | Tried `b4 dig` by commit, retried the lookup, and tried revision
-and recipient modes. Direct lore lookups failed. Archive mirrors
-supplied the posted patch, recipient headers, reply count, companion
-patch and later series context. Searches did not verify a stable-list
-disposition. |
-| 5 | Traced the DRM ioctl, permission check, blocking and nonblocking
-commit dispatch, AMD callback, worker registration, poll result and
-workqueue flush. Read DC state ownership and stream retention code, and
-searched sibling cancellation sites. |
-| 6 | Checked the repository root, `HEAD` (`1a0388846138`), release
-description, Makefile and source-file status. Inspected recent file
-history and ran both indexed application checks. The driver files match
-`HEAD`. |
-| 7 | Read the relevant `MAINTAINERS` entries and the latest 20 path-
-limited AMD display commits. |
-| 8 | Read the display Kconfig, feature-mask default, FRL enablement,
-worker filters and retrain branch. Severity and benefit are assessments
-of that verified wait cycle. Runtime frequency, affected-user count and
-hardware reproduction are **unverified**. |
-| 9 | Checked the local stable rules against the upstream diff, testing
-trailer and clean application. I did not build or hardware-test the
-patch locally. |
+## Phase 5: Code paths
+
+**Step 5.1**
+Record: `pvr2_send_request_ex()` only.
+
+**Step 5.2**
+Record: Static function. Callers in this tree:
+`pvr2_hdw_check_firmware()` (probe flag set, init),
+`pvr2_send_request()` (timeout `HZ*4`, probe flag clear).
+`pvr2_send_request()` is used from I2C (`pvr2_i2c_read` /
+`pvr2_i2c_write` / `pvr2_i2c_basic_op`), encoder upload, register
+read/write, and simple FX2 commands. The crashing path holds `ctl_lock`
+via `LOCK_TAKE` and runs in the `pvrusb2-context` kthread during device
+setup, not in interrupt context. `usb_submit_urb()` uses `GFP_KERNEL`.
+
+**Step 5.3**
+Record: `usb_fill_bulk_urb`, `usb_urb_ep_type_check` →
+`usb_pipe_type_check` (missing endpoint or pipe type ≠ endpoint type
+returns `-EINVAL`), `usb_submit_urb`, `usb_unlink_urb`,
+`wait_for_completion`, `timer_setup_on_stack` / `add_timer` /
+`timer_destroy_on_stack`, `pvr2_hdw_render_useless` on `done:` when
+`status < 0` and the call is not a probe.
+
+**Step 5.4**
+Record: Reachable from USB device init when the device matches
+`pvr2_device_table` and endpoint `0x81` is not bulk after endpoint
+`0x01` was accepted. Syzbot does this with a crafted descriptor during
+`saa711x` I2C probe. A genuine Hauppauge PVR USB2 whose endpoints are
+bulk never takes the branch. Not a random unprivileged syscall; it needs
+a bound USB device (physical, gadget, or syzkaller).
+
+**Step 5.5**
+Record: The read `usb_submit_urb()` failure a few lines below already
+unlinks and waits. The endpoint-check returns were the remaining hole.
+The same check exists only in this driver under `drivers/media`.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: This checkout is Linux 7.3.6 (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`, `git describe` → `v7.3.6`). Both buggy returns are still
+here:
+
+```3667:3702:drivers/media/usb/pvrusb2/pvrusb2-hdw.c
+                hdw->ctl_write_pend_flag = !0;
+                if (usb_urb_ep_type_check(hdw->ctl_write_urb)) {
+                        pvr2_trace(
+                                PVR2_TRACE_ERROR_LEGS,
+                                "Invalid write control endpoint");
+                        return -EINVAL;
+                }
+                // ...
+                hdw->ctl_read_pend_flag = !0;
+                if (usb_urb_ep_type_check(hdw->ctl_read_urb)) {
+                        pvr2_trace(
+                                PVR2_TRACE_ERROR_LEGS,
+                                "Invalid read control endpoint");
+                        return -EINVAL;
+                }
+```
+
+`usb_submit_urb()` still warns at line 379 when `urb->hcpriv` is set.
+The bug has been in this lineage since the 2017 endpoint check.
+
+**Step 6.2**
+Record: Clean apply. Hunk context, including the while-loop added by
+`a8333c8262aed`, matches the file. No rework expected.
+
+**Step 6.3**
+Record: No commit in this tree’s `pvrusb2-hdw.c` history mentions this
+endpoint-check leak. `a8333c8262aed` fixes only the submit-failure site.
+`8a3435f98175` is not in HEAD.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: `drivers/media/usb/pvrusb2`. Peripheral: Hauppauge WinTV PVR
+USB2 and related devices. The failure mode is a USB-core warning, so the
+blast radius of the warning code is core USB, but only this driver’s
+control URBs hit it.
+
+**Step 7.2**
+Record: The driver is old and quiet. Recent commits on the file are
+treewide timer/allocator conversions plus two real fixes (URB leak,
+trace message). Not an actively redesigned subsystem.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific, and only when the control endpoint type is
+wrong. Normal PVR USB2 devices are unaffected. Syzkaller and a device
+with a hostile or broken descriptor are affected. Config:
+`CONFIG_VIDEO_PVRUSB2`.
+
+**Step 8.2**
+Record: Trigger is device setup once the read control endpoint fails
+`usb_urb_ep_type_check()` after the write URB was submitted. The next
+I2C/control transfer warns. Not an unprivileged userspace trigger; a
+local USB device (or a VM host exposing one) is enough. Syzbot has a C
+repro and has hit it for years.
+
+**Step 8.3**
+Record: `WARN_ONCE` plus `-EBUSY` from `usb_submit_urb()`, and an in-
+flight write URB whose completion races with the next transfer. That can
+strand the `pvrusb2-context` thread’s control state. It is not, on the
+evidence, a panic or a privilege escalation. Severity HIGH for a
+reproducible kernel warning and leaked active URB, not CRITICAL system-
+wide crash. Early return also skips `timer_destroy_on_stack()` after
+`timer_setup_on_stack()`. With `CONFIG_DEBUG_OBJECTS_TIMERS` that leaks
+a debug object; without that option `timer_destroy_on_stack()` is empty.
+The timer is not armed yet (`add_timer` is later), so this is not a
+firing-timer use-after-free.
+
+**Step 8.4**
+Record: Benefit is real for anyone who hits the warning (syzbot
+`prio:high`, C repro, same class of bug already fixed next to it). Risk
+is low: 12 lines, error path only, same cleanup the driver already uses,
+maintainer committed, upstream repros stopped. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: syzbot C repro and `WARN_ONCE` in `usb_submit_urb`; bug still in
+7.3.6 at the same call; fix is the missing twin of `a8333c8262aed`;
+small; no new API; `goto done` also pairs `timer_setup_on_stack()` with
+`timer_destroy_on_stack()`; Hans Verkuil committed it; upstream marked
+the repro fixed.
+Against: peripheral driver; valid hardware does not take the branch;
+commit text overstates the write-only path; single
+`wait_for_completion()` is slightly less defensive than the while-loop
+beside it; no stable nomination and no in-thread review.
+Unresolved: no follow-up commit after `8a3435f98175` was searched across
+every ref (that would require a full-history walk). The file history
+ending at that commit, and syzbot striking the upstream repro, show no
+known revert.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Same cleanup as the in-tree
+   submit-failure path; syzbot fix bisection OK; upstream repros
+   stopped.
+2. Fixes a real bug that affects users? PASS. Reproducible since 2021 on
+   this code, still present in 7.3.6.
+3. Important? PASS. Kernel warning and an active URB left in flight. Not
+   a universal oops.
+4. Small and contained? PASS. +10/−2, one function.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Buggy returns and hunk context are in
+   v7.3.6.
+
+**Step 9.3**
+Record: Not a device-id, quirk, DT, build, or documentation exception.
+It qualifies as a normal bugfix.
+
+**Step 9.4**
+Backport it to this tree. The read-endpoint early return is a real,
+syzbot-reproduced `WARN_ONCE` with a live URB, the code is unchanged
+here, and the fix is a small error-path cleanup the driver already uses
+a few lines later.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the commit object
+  `8a3435f98175`: syzbot Reported-by, Closes URL, Hans Verkuil Signed-
+  off-by. No Fixes: and no Cc: stable.
+- [Phase 2] Read `pvr2_send_request_ex()` through `done:` (lines
+  3576–3814). Flags are zeroed at entry (3645–3646). Write check returns
+  at 3672 before submit. Read check returns at 3702 after a successful
+  write submit. `done:` calls `pvr2_hdw_render_useless()` and
+  `timer_destroy_on_stack()`.
+- [Phase 2] `usb_submit_urb()` at `drivers/usb/core/urb.c:378-380` warns
+  and returns `-EBUSY` when `urb->hcpriv` is set.
+  `usb_urb_ep_type_check()` fails when the endpoint is missing or the
+  pipe type does not match.
+- [Phase 3] `git blame -L 3647,3720`: early returns from `72c27a68a2a3`;
+  submit-failure unlink from `a8333c8262aed`. Both are ancestors of
+  HEAD.
+- [Phase 3] `git show 72c27a68a2a3`: 2017 syzbot “BOGUS urb xfer” fix
+  that added the early returns. `git merge-base --is-ancestor` confirms
+  it and `a8333c8262aed` are in HEAD; `8a3435f98175` and its parent
+  `6e30287eaf3e` are not.
+- [Phase 3] `git log --oneline -30 --
+  drivers/media/usb/pvrusb2/pvrusb2-hdw.c` and `--grep` for this fix: no
+  copy of this change in the tree.
+- [Phase 4] `b4 dig -c 8a3435f98175`, `-a`, `-w`, and `-m`: one v1
+  posting, recipients Isely, Chehab, linux-media, syzbot. Mbox has no
+  replies.
+- [Phase 4] Syzbot report `extid=20fef510634faf733060`: prio high, C
+  repro, sample stack matches `pvr2_i2c_read` → write `usb_submit_urb`
+  after “Invalid read control endpoint”. Fix commit recorded as
+  `8a3435f98175`.
+- [Phase 5] Callers: `pvr2_hdw_check_firmware`, `pvr2_send_request`,
+  I2C, encoder, register helpers. Lock is `LOCK_TAKE(hdw->ctl_lock)` →
+  `ctl_lock_mutex`. Endpoints are `0x01` and `0x81`.
+- [Phase 6] `git describe HEAD` and Makefile: v7.3.6. Buggy `return
+  -EINVAL` still at lines 3672 and 3702. Warning still at `urb.c:379`.
+- [Phase 8] Failure mode verified as `WARN_ONCE` plus an in-flight write
+  URB, not a speculative oops.
+- UNVERIFIED: no reply text beyond the single lore posting (b4 stored
+  one message). No search of descendant commits after `8a3435f98175`
+  outside this checkout.
 
 **YES**
 
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/media/usb/pvrusb2/pvrusb2-hdw.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index efd50296863e6..9b8702ed56b59 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -4750,6 +4750,11 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
- 	dc_exit_ips_for_hw_access(dm->dc);
- 	WARN_ON(!dc_commit_streams(dm->dc, &params));
- 
-+	/* Allow idle optimization when vblank count is 0 for display off */
-+	if (dm->active_vblank_irq_count == 0 && amdgpu_dm_is_headless(dm->adev))
-+		dc_allow_idle_optimizations(dm->dc, true);
-+	mutex_unlock(&dm->dc_lock);
-+
- 	bool frl_stream_found = false;
- 
- 	for (i = 0; i < params.stream_count; i++) {
-@@ -4760,6 +4765,7 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
- 			break;
+diff --git a/drivers/media/usb/pvrusb2/pvrusb2-hdw.c b/drivers/media/usb/pvrusb2/pvrusb2-hdw.c
+index 3c270ef007526..3a857e95bc0c0 100644
+--- a/drivers/media/usb/pvrusb2/pvrusb2-hdw.c
++++ b/drivers/media/usb/pvrusb2/pvrusb2-hdw.c
+@@ -3669,7 +3669,9 @@ static int pvr2_send_request_ex(struct pvr2_hdw *hdw,
+ 			pvr2_trace(
+ 				PVR2_TRACE_ERROR_LEGS,
+ 				"Invalid write control endpoint");
+-			return -EINVAL;
++			hdw->ctl_write_pend_flag = 0;
++			status = -EINVAL;
++			goto done;
  		}
- 	}
-+
- 	if (frl_stream_found) {
- 		if (queue_delayed_work(dm->hdmi_frl_status_polling_wq,
- 				       &dm->hdmi_frl_status_polling_work,
-@@ -4769,10 +4775,6 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
- 		if (cancel_delayed_work_sync(&dm->hdmi_frl_status_polling_work))
- 			drm_dbg_kms(dev, "200ms frl status polling stops ...\n");
- 	}
--	/* Allow idle optimization when vblank count is 0 for display off */
--	if ((dm->active_vblank_irq_count == 0) && amdgpu_dm_is_headless(dm->adev))
--		dc_allow_idle_optimizations(dm->dc, true);
--	mutex_unlock(&dm->dc_lock);
- 
- 	for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
- 		struct amdgpu_crtc *acrtc = to_amdgpu_crtc(crtc);
+ 		status = usb_submit_urb(hdw->ctl_write_urb,GFP_KERNEL);
+ 		if (status < 0) {
+@@ -3699,7 +3701,13 @@ status);
+ 			pvr2_trace(
+ 				PVR2_TRACE_ERROR_LEGS,
+ 				"Invalid read control endpoint");
+-			return -EINVAL;
++			hdw->ctl_read_pend_flag = 0;
++			status = -EINVAL;
++			if (hdw->ctl_write_pend_flag) {
++				usb_unlink_urb(hdw->ctl_write_urb);
++				wait_for_completion(&hdw->ctl_done);
++			}
++			goto done;
+ 		}
+ 		status = usb_submit_urb(hdw->ctl_read_urb,GFP_KERNEL);
+ 		if (status < 0) {
 -- 
 2.53.0
 
