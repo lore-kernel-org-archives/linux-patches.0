@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874890;
-	b=5dUtmzbo9/veISfOi0LrrZNkoUTjsaAv+ARFGKZH/Is3wrMFswyh/5khsKU2W1Fg6SCY
-	 xIHTpvX1G5im9kgMcTMYZwwWSbkukAbKZliJbZS/PKAtlDR9sObkW4feEH29VHlrUFvL+
-	 x2DnNL5LfS5KY9hmAo2lm/MjxDYERn6jfxo8k8whUK7PeqU0mDvAi/lpI+zz7KEcAROcx
-	 TIyzL+D0qG1+IrwLkC6wciyisFN9sdUYxzanqverP5S422csoPGq5k8BQ7gd+5qTrIFOB
-	 UiC9pdYEL/d84pXUDR9n9ICwOd/dsMuYvST1j9c0gExFcZRwz6BX+pKmDzxyNuhU39A==
+	t=1797874891;
+	b=PxvUh/e+yxzV7DNvZeDd0eqskaw/RQVgQfTxCmn0uGbFi2id6xSYLg/PdIbyUgDZROrV
+	 3eWihiCXwcbwzZVL1Wug6QR0N2cHeV1ethiSi/lTLBq98raOdbEdXhtGSzsSjHiOwQoO9
+	 yiA4jwTBt590XlCM9PnucTCl2zeyxSbVrNBIR/NCCowhX2gqcOswswShnq15I2wb1cP+l
+	 RMdz/dqQ0MpDFi2o4BzaDkPR/Dr2gX4soPYhwWWJ/ZUjqwPadxamEDsG+foF9zDyykwal
+	 IrneOgUuYNJCYFLT4KwrHoLzqc4Afubxm7e2wXib2inl11kOub/3qH3RENv4gdzYcrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874891;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Om8Kpzhy7hCtfbVZ8bxjIfrFcGU8cnIv/j37KGKxWng=;
-	b=sG5iuG344XzuxOvHL39iuXGbhzXE7rK2lEp4TEZtGe1xHcNYNvK28A8so+ts+USQlafA
-	 k2metaw+5wWgyKGotCkz9cLJJ4Zu53pWW0MWumMvQx91aOyLEjm6K3+BdsYR6OCwSjexv
-	 3EQyH57JuCOOINfig1v/lUCOVftG3+H+l+oNkoDYLrlV5qKDCyuuUN0zBlI9jir7Vvk2M
-	 3990StYIXWURcqjzypUO+qa2DkbdlPYbMaqvdPhh1IBb3pdKF9M+eXDty0kAoE1lbl1VF
-	 qZGMnMw5bLUHfythYqq1rOZqMsaABIMeOwipPk3CUnRmtoMZssA8s4vrHiXShdGxNEA==
+	bh=GECrBjU4YX0tlSdjNlV7+sE0NQtBIo17nynV4Y8TdJw=;
+	b=QEAoIHyKf4YJ580ZIMmYchB7S0wGDxly9ghStYCGf/+2SIgiVvgy3EmDoTP2oNpfnEpQ
+	 VV8qY70zchwsco0T/rKhFMBLM53Raz+ugaBdXNRNkfaKmh+FPPqpKqX8HFXKT8qSfFd4t
+	 zuvc1pi7N6Wu5NMWVmZ5CzBGN7yNTuGu7zCVl3COfSL2zc53zljz4SnVDM1cwMXI9YlX+
+	 Dre8kwH600t6liQeYMxXOogDQc/swV3RVusv9Jeg76lE+mql6Vru3Bo1siFm9cMngk/xw
+	 HV0tUFPFTD+zRaN/G2Pg9OYVLuglefpJ/SGLIRZ27E8c/LD2iAkt7icnmUWKFt2gxwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvLbjcNN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neWRHF9J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF9E60C045A;
-	Mon, 21 Dec 2026 17:41:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECD96072A2F;
+	Mon, 21 Dec 2026 17:41:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvLbjcNN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B8141F000DE;
-	Mon, 21 Dec 2026 17:41:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neWRHF9J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1159B1F000E8;
+	Mon, 21 Dec 2026 17:41:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874889;
-	bh=Om8Kpzhy7hCtfbVZ8bxjIfrFcGU8cnIv/j37KGKxWng=;
+	s=k20260515; t=1797874891;
+	bh=GECrBjU4YX0tlSdjNlV7+sE0NQtBIo17nynV4Y8TdJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PvLbjcNNv08RMtFMJa88R5hsKcrWbhV9DKzwo2DQi+KEbKE6xeR+zD5KL28Ha+wgQ
-	 qELG2C3NQ3ArW8tREfVrZTMGY6q6Zm1sGIhD3Ao7Jl6b0A5SqCcUZgkAzzAMTBQMV2
-	 lhVL4l+PbD5A/Qb6AIkrxo2D1sa1ZYwFFGca/VXoF8f0lEML0XD0aY3/INf1p3/8Z6
-	 ioHfL1uU8BEzNmJWauuMNY57EujBVy+3yXb01+nryfW8y+TORnd66UABzZXggO36ao
-	 zTvPsO+u4CBlR3Fc+fVMH3GUQ5Xg1igJVN6qlgSAX/rwRrrfTvONlZ1PG80TMWbeLU
-	 mn8pPjYY6EQIA==
+	b=neWRHF9JIZAkU7jI6V1NNkw2aJ2kJvwTtkm1WT9qEJZOdt6wf9R0K0ITZxKHXSL7G
+	 YZ9ftlR/4h26y7raRYCGPL1J+Qj8QLNAoWq4Is+ETndmseBjEsk6ygOsWww8RKJuIP
+	 qjaxMm73016D9bazgqsymgVlca9/Co538p0ixnLGXNjkpVKkvUal0vJjlZaYPx7wAJ
+	 WoWTzJhTYuDQvBw80Wxs4SFh36PZh98P7uUiZF2NfMBc4u9jElfVg5YMI1dA3Lyv1J
+	 pATUDc1Bw1yUfPVU9KKSNdOqt8uwqIHFPqyr2Hu3fHPHmBoNm2kR6NPLPPCEidAweT
+	 ZkJ1tXp/KSbVQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Daniel Palmer <daniel@0x0f.com>,
+	Denis Ahrens <denis@h3q.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: libertas_tf: validate firmware block extents
-Date: Mon, 21 Dec 2026 12:03:55 -0500
-Message-ID: <20261221171316.1184659-920-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: i825xx: 82596: use MMIO accessors for the MVME16x PORT/CA registers
+Date: Mon, 21 Dec 2026 12:03:56 -0500
+Message-ID: <20261221171316.1184659-921-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,362 +73,346 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+From: Daniel Palmer <daniel@0x0f.com>
 
-[ Upstream commit f2e8260ad4093f9921b07686eb5cc027c38b1c7d ]
+[ Upstream commit 7cceaba6ffbc34be198ab0ee2a669ca657d6a681 ]
 
-check_fwfile_format() reads each block header and trusts its data length
-before proving that both fit in the firmware image. A truncated header or
-oversized block can therefore pass malformed extents to the download path.
+On the MVME16x the two port registers need to be written in order to latch
+the correct 32bit value.
 
-Require the remaining image to contain the complete header and payload
-before accepting each block.
+The way the code is currently written means that modern GCC can decide to
+optimize the writes and break that latching.
 
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Link: https://patch.msgid.link/20260830124810.97223-1-pengpeng@iscas.ac.cn
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Convert the MVME16x specific register accesses to use the proper io
+accessors to restore the latching and make the driver functional again.
+
+The Patch was tested by me on real Hardware (Motorola MVME177).
+On the Board is a Intel i82596CA 10Mb Ethernet Chip Stepping C.
+
+Reported-by: Denis Ahrens <denis@h3q.com>
+Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+Tested-by: Denis Ahrens <denis@h3q.com>
+Link: https://patch.msgid.link/20261025024514.802862-1-daniel@0x0f.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The firmware-block bounds check should be backported to this tree. It is
-v7.3.6, the buggy parser is still the 2008 code, and the preimage blob
-matches the patch, so the change applies as written.
-
-`check_fwfile_format()` walks `lbtf_usb.bin` during USB probe and treats
-each block header’s `datalength` as trustworthy. A short image reads
-past the firmware buffer. A length that wraps a `u32` (`sizeof(struct
-fwheader) + blksize` stored in a `u32`) spins forever in
-`if_usb_probe()`. A last block whose length does not fit is still
-accepted, and `if_usb_send_fw_pkt()` then `memcpy()`s that length out of
-the image and into the 1574-byte `ep_out_buf`. The patch rejects a block
-unless the remaining bytes hold both the 16-byte `struct fwheader` and
-its payload, and returns failure before download.
-
-## Phase 1: Commit message forensics
-
-**Step 1.1.** Record: [wifi: libertas_tf] [validate] [reject firmware
-blocks whose header or payload extends past the image].
-
-**Step 1.2.** The prepared commit message has `Signed-off-by: Pengpeng
-Hou <pengpeng@iscas.ac.cn>`, `Link:
-https://patch.msgid.link/20260830124810.97223-1-pengpeng@iscas.ac.cn`,
-and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. No
-`Reported-by:`, `Tested-by:`, `Reviewed-by:`, or `Cc: stable`. The
-mailing-list copy also has `Fixes: c305a19a0d0a ("libertas_tf: usb
-specific functions")`.
-
-**Step 1.3.** Record: [The checker reads a block header and trusts
-`datalength` before proving the header and payload lie inside the image.
-A truncated header or an oversized block is then handed to the download
-path.] [Failure mode is malformed extents reaching
-`if_usb_send_fw_pkt()`.] [No version range in the message.] [Root cause
-is missing remaining-length checks in `check_fwfile_format()`.]
-
-**Step 1.4.** Record: [This is an explicit bounds fix, not a cleanup
-disguised as one.]
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** Record:
-[`drivers/net/wireless/marvell/libertas_tf/if_usb.c`, +9/−1, function
-`check_fwfile_format()` only. Single-file surgical fix.]
-
-**Step 2.2.** Record:
-- Before the header load, `totlen - len < sizeof(*fwh)` breaks out and
-  leaves `ret == 1` (failure). Previously the code cast `data` to
-  `struct fwheader` and read `dnldcmd` and `datalength` with no
-  remaining-length test.
-- After those fields are read, `blksize > totlen - len - sizeof(*fwh)`
-  likewise fails the image. Previously `FW_HAS_LAST_BLOCK` set `ret = 0`
-  for any `datalength`, and `FW_HAS_DATA_TO_RECV` did `offset =
-  sizeof(struct fwheader) + blksize` and advanced `data` and `len` with
-  no cap.
-- The `switch` and the caller in `if_usb_prog_firmware()` are unchanged.
-  Nonzero still goes to `release_fw` and skips `if_usb_send_fw_pkt()`.
-
-**Step 2.3.** Record: [Memory safety / logic. Out-of-bounds header read
-on a short tail; `u32` truncation of `sizeof(header) + blksize` to 0
-when `blksize == 0xfffffff0`, so `len` never reaches `totlen` and the
-`do/while` never exits; last-block success with a payload that does not
-fit, so the later `memcpy()` uses a bad length. The fix rejects those
-extents before the download path.]
-
-**Step 2.4.** Record: [Obviously correct for valid images: a real
-block’s payload is copied from the file, so it already has to fit. Exact
-fit still passes (`>` rather than `>=`). Failure still prints the
-existing error and skips download. No API or locking change. Residual:
-`if_usb_send_fw_pkt()` still copies `datalength` into `ep_out_buf` with
-no `FW_MAX_DATA_BLK_SIZE` (600) cap. A block that fits in the file but
-is larger than 1554 bytes (`1574 - 20`) can still overrun that buffer.
-Mainline’s copy of this commit has the same scope.]
-
-## Phase 3: Git history
-
-**Step 3.1.** Record: [`git blame` attributes the checker body to
-`c305a19a0d0a47` (`libertas_tf: usb specific functions`, 2008-08-22).
-That commit is an ancestor of HEAD. The bug has been in this driver
-since it was added.]
-
-**Step 3.2.** Record: [The mailed patch’s `Fixes:` target is
-`c305a19a0d0a47`, present here. `git show -s` matches the title. No
-later commit in this file repairs the same checker.]
-
-**Step 3.3.** Record: [Recent history of `if_usb.c` is endpoint lookup,
-timer renames, and unrelated leak fixes. Nothing in that list is a
-prerequisite. The subject is not `N/M`. Standalone.]
-
-**Step 3.4.** Record: [`git log --author='Pengpeng Hou' --
-drivers/net/wireless/marvell/libertas_tf/` is empty in this tree.
-`MAINTAINERS` lists libertas_tf as Orphan, lists `linux-wireless` and
-`libertas-dev`, and lists Johannes Berg as maintainer of 802.11. The
-commit’s second SOB is his.]
-
-**Step 3.5.** Record: [No prerequisite commit. `struct fwheader`,
-`FW_HAS_DATA_TO_RECV`, and `FW_HAS_LAST_BLOCK` are already in
-`if_usb.h`. The same missing checks exist in
-`drivers/net/wireless/marvell/libertas/if_usb.c`; a separate libertas
-patch was posted and is not required for this one.]
-
-## Phase 4: Mailing list and external research
-
-**Step 4.1.** Record: [Message-id
-`20260830124810.97223-1-pengpeng@iscas.ac.cn` (30 Aug 2026), archived at
-https://lists.openwall.net/linux-kernel/2026/08/30/383 and
-https://patchew.org/linux/20260830124810.97223-1-pengpeng@iscas.ac.cn/.
-Single revision, base `08dbfad3f5040f5bdb6c529da20d6d4e81fefd72`
-(present in this tree). lore.kernel.org returned 403, so replies that
-exist only there were not read. Openwall and patchew show the patch with
-no replies. No NAK found. Syzbot CI
-https://ci.syzbot.org/series/e6fc1ebc-accc-4dfc-9239-b44dd75bd7ee built
-and booted the patched tree; the KASAN fuzz session was skipped.]
-
-**Step 4.2.** Record: [To `linux-wireless@vger.kernel.org`. Cc
-`libertas-dev@lists.infradead.org` and `linux-kernel@vger.kernel.org`.
-Those are the lists in `MAINTAINERS`.]
-
-**Step 4.3.** Record: [No `Reported-by` and no syzbot bug URL on this
-patch. An earlier 25 Aug 2026 mail from Yang Zi,
-https://lists.openwall.net/linux-kernel/2026/08/25/706, describes
-`if_usb_send_fw_pkt()` copying `hdr.datalength` into the 1574-byte
-`ep_out_buf` and calls that a slab-out-of-bounds write. That mail
-contains no pasted KASAN splat and no syzbot id. Its patch was a
-different, larger change and is not this commit.]
-
-**Step 4.4.** Record: [This submission is one patch. A sibling, `wifi:
-libertas: validate firmware block extents` (`20260830140420.26399-1`),
-touches the other driver. Current mainline `if_usb.c` contains these two
-checks and does not add an `FW_MAX_DATA_BLK_SIZE` cap in the sender.]
-
-**Step 4.5.** Record: [No stable-list discussion was retrieved.
-lore.kernel.org stable search was not available (403). Absence of a
-stable tag was not treated as a reason to reject.]
-
-## Phase 5: Code semantic analysis
-
-No semantic-code index is available in this session. Call sites were
-taken from `git grep` and the file.
-
-**Step 5.1.** Record: [`check_fwfile_format()` only.]
-
-**Step 5.2.** Record: [One caller, `if_usb_prog_firmware()`, after
-`request_firmware()`. That function is `if_usb_ops.hw_prog_firmware`.
-`lbtf_add_card()` calls it directly from `if_usb_probe()`. Probe matches
-USB `1286:2001` and `05a3:8388`. This is process context on the USB
-probe path, not a packet hot path.]
-
-**Step 5.3.** Record: [The checker only reads the image and may
-`pr_err`. On success, `if_usb_prog_firmware()` reaches
-`if_usb_send_fw_pkt()`, which `memcpy()`s `sizeof(struct fwheader)` and
-then `le32_to_cpu(fwdata->hdr.datalength)` bytes from the image into
-`ep_out_buf` (`MRVDRV_ETH_TX_PACKET_BUFFER_SIZE` = `ETH_FRAME_LEN +
-sizeof(struct txpd) + EXTRA_LEN` = 1574). `usb_tx_block()` then submits
-that buffer; the copy happens first. `if_usb_send_fw_pkt()` is also
-called again from `if_usb_receive_fwload()`.]
-
-**Step 5.4.** Record: [Plug-in or boot with a matching USB device loads
-`lbtf_fw_name` (default `lbtf_usb.bin`, module param mode `0644`) and
-runs the checker before any firmware command is sent. A bad image is
-enough; no scan or data-path packet is required. Whether an unprivileged
-user can replace that file on a given distro was not verified. The
-default path is root-owned firmware plus a root-writable parameter.]
-
-**Step 5.5.** Record: [`drivers/net/wireless/marvell/libertas/if_usb.c`
-still has the unchecked loop. `FW_MAX_DATA_BLK_SIZE` is defined in
-`libertas_tf/if_usb.h` and is not used by the checker or the sender in
-this tree.]
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: [`git describe HEAD` is `v7.3.6`
-(`VERSION`/`PATCHLEVEL`/`SUBLEVEL` = 7.3.6, tagged 2026-11-23).
-`check_fwfile_format()` at
-`drivers/net/wireless/marvell/libertas_tf/if_usb.c:762` is the pre-patch
-loop. The bug dates to v2.6.28-era commit `c305a19a0d0a47`.]
-
-**Step 6.2.** Record: [Clean apply. `git rev-parse
-HEAD:drivers/net/wireless/marvell/libertas_tf/if_usb.c` is
-`b85c6d783bf7b282ca27f8ff5061dfa6f437dd70`, the same prefix as the patch
-index `b85c6d783bf7b`. The surrounding lines match the hunk context.]
-
-**Step 6.3.** Record: [`git log --grep='firmware block' --
-drivers/net/wireless/marvell/` found nothing. No other fix for this
-checker is in this tree. Raw mainline `if_usb.c` already contains both
-new checks.]
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: [Wi-Fi USB driver,
-`drivers/net/wireless/marvell/libertas_tf/`. Criticality: PERIPHERAL.
-In-tree defconfigs that set `LIBERTAS_THINFIRM_USB`:
-`arch/arm/configs/sama5_defconfig` only. Kconfig is `Marvell Libertas
-8388 USB` with thin firmware, depending on `MAC80211` and `USB`.]
-
-**Step 7.2.** Record: [The file is quiet. The checker itself is
-unchanged since 2008; later commits are tree-wide timer/allocator sweeps
-and small driver fixes. The bug is old, not a regression from a recent
-refactor.]
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: [Driver-specific and config-specific. Users of
-`LIBERTAS_THINFIRM_USB` with a matching USB device.]
-
-**Step 8.2.** Record: [Trigger is firmware programming at probe, once
-per device attach. A image shorter than 16 bytes, a tail shorter than
-one header, a `datalength` of `0xfffffff0` on `FW_HAS_DATA_TO_RECV`, or
-a last block whose `datalength` exceeds the remaining bytes all hit it.
-A normal `lbtf_usb.bin` whose blocks already fit is unaffected.
-Unprivileged reachability was not verified.]
-
-**Step 8.3.** Record: [Short image: out-of-bounds read of the firmware
-allocation in probe. Wrapping `datalength`: tight loop in
-`if_usb_probe()` with no sleep, so the probe thread stalls (soft
-lockup). Last block accepted with a length past EOF: `memcpy()` reads
-past the firmware buffer and can write past `ep_out_buf`. Severity: HIGH
-(oops / hang / out-of-bounds write). The in-file length that is still
-larger than `ep_out_buf` is a leftover hole in the sender, not a
-behavior this patch adds.]
-
-**Step 8.4.** Record: [Benefit: high for anyone who hits a truncated or
-corrupt image, because probe oopses or hangs instead of the existing
-“firmware file format check FAIL” path. Risk: very low. Nine lines,
-failure path only, valid in-file blocks still pass. Benefit outweighs
-risk.]
-
-## Phase 9: Synthesis
-
-Evidence for backporting:
-- Out-of-bounds read, probe hang, and a bad length passed into
-  `memcpy()` are present in this tree and reachable from USB probe.
-- The introducing commit is in this tree. The patch blob matches.
-  Mainline already has the same two checks.
-- The change is small, local, and fails closed.
-- Syzbot CI built and booted it. The wireless maintainer’s SOB is on the
-  commit.
-
-Evidence against:
-- Orphan driver, one in-tree defconfig, and the image is normally root-
-  installed firmware.
-- No user `Reported-by` and no pasted KASAN splat on this patch.
-- `if_usb_send_fw_pkt()` can still overrun `ep_out_buf` when
-  `datalength` fits in the file and is greater than 1554. That needs a
-  later cap; it is not a reason to keep the unfixed parser.
-
-Unresolved: public review replies on lore (403). Whether a non-root user
-can supply the firmware file on a given distribution.
-
-Stable-rules checklist:
-1. Obviously correct and tested? PASS. The inequalities match the bytes
-   the sender copies. Syzbot CI build and boot passed. Fuzz was skipped.
-2. Fixes a real bug that affects users? PASS. Corrupt or truncated
-   firmware on this hardware takes the probe path.
-3. Important issue? PASS. Out-of-bounds access and a probe hang.
-   Severity HIGH.
-4. Small and contained? PASS. One function, about 10 lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Identical preimage.
-
-Exception category: none. This is a bugfix, not a device-id, quirk, DT,
-build, or documentation change.
+**Backport `7cceaba6ffbc` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** I cross-compiled the local driver with m68k GCC 15.3
+and `mvme16x_defconfig`. On interface initialization, GCC combined the
+two PORT reset writes into one 32-bit instruction. With the patch, GCC
+emitted two 16-bit writes in the order Motorola specifies. The patch
+applies cleanly, and the commit records a successful test on an MVME177.
+[Motorola MVME177 manual, Table 3-2, note 8](https://www.bitsavers.org/p
+df/motorola/VME/MVME177/MVME177A_Installation_and_Use.pdf) · [Upstream
+commit](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
 
 ## Verification
 
-- [Phase 1] Parsed the supplied message: Pengpeng Hou SOB, msgid link,
-  Johannes Berg SOB. No reporter, tester, or stable tag.
-- [Phase 1] Openwall copy of `20260830124810.97223-1` includes `Fixes:
-  c305a19a0d0a`.
-- [Phase 2] Read `check_fwfile_format()` at `if_usb.c:762-800` and the
-  hunk: two remaining-length checks, failure leaves `ret == 1`.
-- [Phase 2] Read `if_usb_send_fw_pkt()` at `if_usb.c:288-304`: unbounded
-  `memcpy` of `hdr.datalength` into `ep_out_buf`.
-- [Phase 2] `struct fwheader` is four `__le32`s (16 bytes).
-  `MRVDRV_ETH_TX_PACKET_BUFFER_SIZE` is `ETH_FRAME_LEN + sizeof(struct
-  txpd) + EXTRA_LEN` = 1574. `struct txpd` is 24 bytes packed. Safe
-  payload in that buffer is 1554. `FW_MAX_DATA_BLK_SIZE` is 600 and
-  unused.
-- [Phase 2] `u32` store of `16 + 0xfffffff0` truncates to 0, so the old
-  loop does not advance `len`.
-- [Phase 3] `git blame -L 762,800` → `c305a19a0d0a47`. `git merge-base
-  --is-ancestor c305a19a0d0a47 HEAD` succeeded. `git show -s` title is
-  `libertas_tf: usb specific functions`.
-- [Phase 3] `git log -20 -- if_usb.c` shows no prerequisite and no prior
-  checker fix. Author log for Pengpeng Hou in this directory is empty.
-- [Phase 3] `git merge-base --is-ancestor
-  08dbfad3f5040f5bdb6c529da20d6d4e81fefd72 HEAD` succeeded (2026-08-29
-  scsi merge).
-- [Phase 4] Openwall and patchew show a single v1. Syzbot CI: KASAN
-  build and boot passed, fuzz skipped. Yang Zi’s 25 Aug mail describes
-  the sender overflow; no splat attached.
-- [Phase 4] lore.kernel.org fetch returned 403. UNVERIFIED: review
-  replies that were not mirrored to Openwall or patchew.
-- [Phase 5] `git grep` callers: `if_usb_probe` → `lbtf_add_card` →
-  `hw_prog_firmware` → `check_fwfile_format` → `if_usb_send_fw_pkt`.
-  Second sender call from `if_usb_receive_fwload()`.
-- [Phase 5] Firmware name `lbtf_usb.bin`, `module_param_named(...,
-  0644)`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Blob `b85c6d783bf7b…`
-  matches the patch index. Checker in this tree is still the old loop.
-- [Phase 6] Raw mainline `if_usb.c` contains both `totlen - len` checks
-  and no `FW_MAX` cap in the sender.
-- [Phase 7] `MAINTAINERS`: libertas_tf Orphan; 802.11 maintainer
-  Johannes Berg. Only `sama5_defconfig` enables `LIBERTAS_THINFIRM_USB`.
-- [Phase 8] Failure modes confirmed from the probe call and the `memcpy`
-  lengths above.
-- UNVERIFIED: unprivileged firmware injection. Not used as the basis of
-  the decision; a corrupt root-installed image is enough to oops or hang
-  probe.
+### Phase 1 — Commit message
+
+- **1.1 — Record:** `git show` identified the subsystem as `net: i825xx:
+  82596` and the action as **use MMIO accessors**. The stated purpose is
+  to restore reliable PORT command latching on MVME16x.
+- **1.2 — Record:** The complete trailers, in order, are `Reported-by:
+  Denis Ahrens <denis@h3q.com>`, `Signed-off-by: Daniel Palmer
+  <daniel@0x0f.com>`, `Tested-by: Denis Ahrens <denis@h3q.com>`, the
+  `Link` below, and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`.
+  Ahrens is both reporter and tester. The commit has no `Fixes`,
+  `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link trai
+  ler](https://patch.msgid.link/20261025024514.802862-1-daniel@0x0f.com)
+- **1.3 — Record:** The author reports that GCC can optimize ordinary
+  stores in a way that breaks the hardware latch and leaves Ethernet
+  unusable. The commit identifies the test hardware as a Motorola
+  MVME177 with an Intel i82596CA 10 Mb/s stepping C. It gives no
+  affected kernel range, GCC version, or crash trace. [Commit
+  message](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
+- **1.4 — Record:** This is an explicit functional fix despite the
+  neutral subject verb. The body describes a broken device, and the
+  local compilation below demonstrates the incorrect access width.
+
+### Phase 2 — Diff and generated instructions
+
+- **2.1 — Record:** `git show --numstat -p` reports **16 additions and 9
+  deletions** in `drivers/net/ethernet/i825xx/82596.c`. Three hunks
+  change the private register definitions and the MVME16x branches of
+  `CA()` and `MPU_PORT()`.
+  [Patch](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
+- **2.2 — Record:** The first hunk replaces the register struct with
+  offsets `0x00`, `0x02`, and `0x04`. The second changes the channel-
+  attention store to `__raw_writel(1, base + 4)`. The third preserves
+  the existing data mapping: the low 16 bits of the command go to
+  `PORT_HI` at `+0`, then the high 16 bits go to the latching `PORT_LO`
+  at `+2`. Each PORT write now uses `__raw_writew()`.
+- **2.3 — Record:** This is an MMIO access-width and ordering bug. The
+  original struct members are ordinary C objects. The local m68k
+  accessors expand to volatile `u16` and `u32` stores. I built both
+  driver objects with GCC 15.3 at the board configuration’s `-Os`
+  setting and disassembled `init_i596_mem()`. The first `PORT_RESET`
+  compiled as follows. [m68k accessor definitions](/home/sasha/linux-
+  cve/arch/m68k/include/asm/raw_io.h:30)
+
+  | v7.3.6 driver | Patched driver |
+  |---|---|
+  | `clr.l (%a0)` | `clr.w (%a0)` followed by `clr.w 2(%a0)` |
+
+- **2.4 — Record:** Motorola specifies two 16-bit PORT writes, upper
+  register first. The patched object satisfies that requirement and
+  preserves the existing halfword mapping and channel-attention value.
+  The change adds no locks, delays, allocation, or public interface. The
+  separate BVME6000 protocol is outside all three functional edits.
+  [MVME177 hardware specification](https://www.bitsavers.org/pdf/motorol
+  a/VME/MVME177/MVME177A_Installation_and_Use.pdf) · [Patched assembly](
+  /tmp/i82596-
+  review.XLFMgkmZ/build/drivers/net/ethernet/i825xx/82596.s:1343)
+
+### Phase 3 — Git history
+
+- **3.1 — Record:** Local `git blame` traces the struct and stores to
+  `1da177e4c3f41`, the Linux 2.6.12-rc2 initial Git import. The
+  historical release archive goes further: `b5a22d4d57e3`, the **Linux
+  2.1.110 import**, added `drivers/net/82596.c` with these stores. I
+  checked the preceding 2.1.109 directory and its `apricot.c`
+  predecessor. This dates the source defect; the first compiler release
+  to expose it remains unverified. [Historical driver source](https://ke
+  rnel.googlesource.com/pub/scm/linux/kernel/git/history/history/+/refs/
+  tags/2.1.110/drivers/net/82596.c)
+- **3.2 — Record:** There is no `Fixes` target to follow. `git merge-
+  base --is-ancestor` confirmed the 2.6.12-rc2 import is in local
+  `HEAD`. I verified the defective lines directly.
+- **3.3 — Record:** The path-limited 20-entry history shows the last
+  local file change was `9ac40d080befb`, an SPDX update in 2023. Earlier
+  changes include Ethernet address handling and probe maintenance. The
+  candidate’s parent and local `HEAD` have identical driver contents.
+- **3.4 — Record:** A path-limited author search found only this commit
+  by Daniel Palmer in the candidate’s `i825xx` history. Local
+  `MAINTAINERS` lists him for the neighboring MVME147 platform. Jakub
+  Kicinski, who signed the commit, is listed under Networking Drivers.
+  [MVME147 entry](/home/sasha/linux-cve/MAINTAINERS:15632) · [Networking
+  Drivers entry](/home/sasha/linux-cve/MAINTAINERS:18896)
+- **3.5 — Record:** File-scoped history searches for `MPU_PORT`, port
+  registers, channel attention, and MVME16x found no prerequisite. The
+  driver already includes `<asm/io.h>`, the required m68k accessors
+  exist, and the patched object built with the single candidate diff.
+
+### Phase 4 — Mailing list and external evidence
+
+- **4.1 — Record:** `b4 dig -c 7cceaba6ffbc` matched the original
+  submission by patch ID. `b4 dig -a` found one unnumbered v1 dated
+  October 25, 2026. I read the four-message thread using `b4 dig -m` and
+  the archive mirror. A netdev bot requested hardware test details.
+  Palmer identified an earlier MVME177 test and asked Ahrens to test the
+  submitted version. The final commit carries Ahrens’s `Tested-by`. The
+  public thread contains no NAK, technical objection, or reviewer stable
+  nomination. [Original thread](https://80x24.org/lore/netdev/2026102502
+  4514.802862-1-daniel@0x0f.com/T/)
+- **4.2 — Record:** `b4 dig -w` lists Andrew Lunn, David Miller, Eric
+  Dumazet, Jakub Kicinski, Paolo Abeni, Denis Ahrens, and the netdev,
+  linux-kernel, and linux-m68k lists. This verifies who received the
+  patch. The formal endorsements are the trailers in step 1.2.
+  [Patchwork record](https://patchwork.kernel.org/project/netdevbpf/patc
+  h/20261025024514.802862-1-daniel@0x0f.com/)
+- **4.3 — Record:** Palmer says Ahrens emailed him the report and a
+  working approach using volatile struct members. I found one identified
+  reporter and one tested board. The private report and a separate
+  public final-test email were unavailable. The committed test credit
+  identifies who tested the fix. [Submission and replies](https://80x24.
+  org/lore/netdev/20261025024514.802862-1-daniel@0x0f.com/T/)
+- **4.4 — Record:** Both b4 and Patchwork identify a single-patch v1.
+  Palmer explicitly deferred a platform-driver conversion until after
+  Ethernet worked again. That conversion is independent of this fix.
+  [Original submission](https://80x24.org/lore/all/20261025024514.802862
+  -1-daniel@0x0f.com/)
+- **4.5 — Record:** Direct lore web requests returned HTTP 403. The
+  stable archive mirror returned no results for the patch subject or for
+  `MVME177` during the submission and review period. I found no stable-
+  specific technical objection or rationale in those searches. [Stable
+  archive subject search](https://80x24.org/lore/stable/?q=s%3A%22use+MM
+  IO+accessors+for+the+MVME16x%22)
+
+### Phase 5 — Call paths and reachability
+
+- **5.1 — Record:** Semcode was unavailable. Diff headers, `git grep`,
+  and manual source inspection identify two modified functions,
+  `MPU_PORT()` and `CA()`. [Local driver](/home/sasha/linux-
+  cve/drivers/net/ethernet/i825xx/82596.c:374)
+- **5.2 — Record:** `init_i596_mem()` is the only direct caller of
+  `MPU_PORT()`. It issues the initial reset, sets the alternate system
+  configuration pointer, and resets again on initialization failure.
+  `CA()` has six direct callers: `init_i596_mem()`, `i596_reset()`,
+  `i596_add_cmd()`, `i596_tx_timeout()`, `i596_interrupt()`, and
+  `i596_close()`. They cover initialization, recovery, command
+  submission, interrupt handling, and shutdown.
+- **5.3 — Record:** On MVME16x, the modified helpers perform register
+  stores. `MPU_PORT()` emits the command halves and `CA()` signals
+  channel attention. `init_i596_mem()` subsequently waits for controller
+  initialization; its failure path logs `Failed to initialise 82596` and
+  resets the chip. [Initialization and error
+  handling](/home/sasha/linux-
+  cve/drivers/net/ethernet/i825xx/82596.c:614)
+- **5.4 — Record:** I traced administrative interface bring-up through
+  `SIOCSIFFLAGS`, the flag-change path, `__dev_open()`, `ndo_open =
+  i596_open`, and `init_i596_mem()`. An initialization failure
+  propagates as `-EAGAIN` from `i596_open()`. The verified ioctl path
+  requires `CAP_NET_ADMIN` in the relevant user namespace. [Ioctl
+  permission check](/home/sasha/linux-cve/net/core/dev_ioctl.c:788) ·
+  [Driver open and error propagation](/home/sasha/linux-
+  cve/drivers/net/ethernet/i825xx/82596.c:977)
+- **5.5 — Record:** The sibling SNI 82596 driver also uses two explicit
+  word writes in its 16-bit PORT mode. The BVME6000 branch of the
+  reviewed driver implements its own protocol with two volatile 32-bit
+  writes and a delay. The candidate preserves that board-specific
+  behavior. [SNI implementation](/home/sasha/linux-
+  cve/drivers/net/ethernet/i825xx/sni_82596.c:52) · [BVME6000
+  branch](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/82596.c:400)
+
+### Phase 6 — Local applicability
+
+- **6.1 — Record:** `git describe HEAD` returned `v7.3.6`, consistent
+  with the top-level Makefile. The checked-out driver, the `HEAD` blob,
+  and the candidate’s parent all hash to `773d7aa29ef5…`. The local file
+  therefore contains the exact defective source. [Local PORT
+  stores](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/82596.c:391)
+- **6.2 — Record:** `git apply --check --verbose` passed. I applied the
+  diff to a temporary export of local `HEAD` and built `82596.o` before
+  and after with `mvme16x_defconfig`. Both builds succeeded. The patched
+  source hash matched the upstream result, `bb8798b0d3ae…`. The initial
+  out-of-tree build encountered the checkout’s existing configuration;
+  using the temporary export preserved it. No backport adjustment was
+  required.
+- **6.3 — Record:** The candidate is not an ancestor of `HEAD`. The
+  identical preimage, matching file history, and incorrect reset
+  instruction in the local object independently establish that this
+  checkout still needs the fix. [Original
+  assembly](/tmp/i82596-review.XLFMgkmZ/original.s:1343)
+
+### Phase 7 — Subsystem context
+
+- **7.1 — Record:** **PERIPHERAL**, a platform-specific Ethernet driver.
+  `CONFIG_MVME16x_NET` depends on `MVME16x`, selects `82596.o`, and is
+  enabled in the board defconfig. The driver checks `MACH_IS_MVME16x`
+  and skips boards marked as lacking Ethernet. [Driver
+  Kconfig](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/Kconfig:43)
+  · [Hardware probe](/home/sasha/linux-
+  cve/drivers/net/ethernet/i825xx/82596.c:1139)
+- **7.2 — Record:** `git log -20 -- drivers/net/ethernet/i825xx/` shows
+  occasional maintenance, including sibling-driver fixes in 2024. The
+  affected file’s local history ends with the 2023 license update.
+  Recent churn poses little integration risk here.
+
+### Phase 8 — Impact and risk
+
+- **8.1 — Record:** The affected population is users of MVME16x systems
+  with onboard 82596 Ethernet and this driver enabled. The specifically
+  documented hardware is the MVME177 with i82596CA stepping C.
+- **8.2 — Record:** Every call to `init_i596_mem()` issues `PORT_RESET`,
+  including normal interface bring-up and driver reset recovery. The GCC
+  15.3 board build emits the invalid width on that ordinary path.
+  Triggering it requires neither a timing race nor an unusual error
+  condition. I verified privileged administrative bring-up; an
+  independent unprivileged trigger remains unverified.
+- **8.3 — Record:** **HIGH for affected users.** The reported
+  consequence is loss of onboard Ethernet functionality. The code shows
+  how failed initialization prevents the interface from opening. The
+  exact diagnostic seen on Ahrens’s board was not published.
+- **8.4 — Record:** **High benefit on affected hardware, low backport
+  risk.** The change restores the documented device protocol, has a
+  named hardware tester, and corrects the generated machine
+  instructions. Its scope is two private helpers and their register
+  definitions. Local verification covered compilation and disassembly;
+  runtime verification comes from Ahrens’s hardware test.
+
+### Phase 9 — Stable rules and synthesis
+
+- **9.1 — Record:** Evidence for backporting includes the hardware
+  specification, a user-reported loss of functionality, a hardware test
+  credit, a reproduced compiler transformation, corrected machine code,
+  and an exact clean application. The limitations are the narrow
+  hardware population and the absence of a local board test. The
+  reporter’s GCC version and the number of other affected users remain
+  unverified.
+- **9.2 — Record:** I checked the requested criteria against the local
+  stable rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The fixed instruction sequence
+  matches the board manual; Ahrens supplied `Tested-by`. |
+  | Fixes a real user bug | PASS | Ahrens reported broken Ethernet; the
+  local object demonstrates the invalid PORT access. |
+  | Important issue | PASS | The affected board can lose use of its
+  onboard Ethernet interface. |
+  | Small and contained | PASS | One file, three hunks, 16 additions and
+  9 deletions. |
+  | No new feature or API | PASS | The change corrects access to
+  existing registers in an existing driver. |
+  | Applies to the local tree | PASS | Exact preimage, successful apply
+  check, and successful patched m68k build. |
+
+- **9.3 — Record:** The hardware-specific fix category applies. The
+  driver already supports this controller, and the patch restores the
+  register protocol required by the board.
+- **9.4 — Record:** The technical evidence supports taking the candidate
+  unchanged for the checked-out v7.3.6 tree.
 
 **YES**
 
- drivers/net/wireless/marvell/libertas_tf/if_usb.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/i825xx/82596.c | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/wireless/marvell/libertas_tf/if_usb.c b/drivers/net/wireless/marvell/libertas_tf/if_usb.c
-index b85c6d783bf7b..b9d1a33bddfce 100644
---- a/drivers/net/wireless/marvell/libertas_tf/if_usb.c
-+++ b/drivers/net/wireless/marvell/libertas_tf/if_usb.c
-@@ -769,10 +769,18 @@ static int check_fwfile_format(const u8 *data, u32 totlen)
- 	exit = len = 0;
+diff --git a/drivers/net/ethernet/i825xx/82596.c b/drivers/net/ethernet/i825xx/82596.c
+index 773d7aa29ef5f..bb8798b0d3ae0 100644
+--- a/drivers/net/ethernet/i825xx/82596.c
++++ b/drivers/net/ethernet/i825xx/82596.c
+@@ -196,11 +196,10 @@ enum commands {
+ #define TX_TIMEOUT	(HZ/20)
  
- 	do {
--		struct fwheader *fwh = (void *) data;
-+		struct fwheader *fwh;
-+
-+		if (totlen - len < sizeof(*fwh))
-+			break;
-+
-+		fwh = (void *)data;
  
- 		bincmd = le32_to_cpu(fwh->dnldcmd);
- 		blksize = le32_to_cpu(fwh->datalength);
-+		if (blksize > totlen - len - sizeof(*fwh))
-+			break;
+-struct i596_reg {
+-	unsigned short porthi;
+-	unsigned short portlo;
+-	unsigned long ca;
+-};
++/* MVME16x: the 82596 PORT and CA registers */
++#define MVME_I596_PORT_HI	0x00
++#define MVME_I596_PORT_LO	0x02
++#define MVME_I596_CA		0x04
+ 
+ #define EOF		0x8000
+ #define SIZE_MASK	0x3fff
+@@ -375,7 +374,9 @@ static inline void CA(struct net_device *dev)
+ {
+ #ifdef ENABLE_MVME16x_NET
+ 	if (MACH_IS_MVME16x) {
+-		((struct i596_reg *) dev->base_addr)->ca = 1;
++		void __iomem *regs = (void __iomem *)dev->base_addr;
 +
- 		switch (bincmd) {
- 		case FW_HAS_DATA_TO_RECV:
- 			offset = sizeof(struct fwheader) + blksize;
++		__raw_writel(1, regs + MVME_I596_CA);
+ 	}
+ #endif
+ #ifdef ENABLE_BVME6000_NET
+@@ -392,9 +393,15 @@ static inline void MPU_PORT(struct net_device *dev, int c, volatile void *x)
+ {
+ #ifdef ENABLE_MVME16x_NET
+ 	if (MACH_IS_MVME16x) {
+-		struct i596_reg *p = (struct i596_reg *) (dev->base_addr);
+-		p->porthi = ((c) | (u32) (x)) & 0xffff;
+-		p->portlo = ((c) | (u32) (x)) >> 16;
++		void __iomem *regs = (void __iomem *)dev->base_addr;
++		u32 v = (u32)c | (u32)x;
++
++		/*
++		 * The 32bit value is latched on the write of the lo register,
++		 * so the 16bit writes must happen in this order.
++		 */
++		__raw_writew(v & 0xffff, regs + MVME_I596_PORT_HI);
++		__raw_writew(v >> 16, regs + MVME_I596_PORT_LO);
+ 	}
+ #endif
+ #ifdef ENABLE_BVME6000_NET
 -- 
 2.53.0
 
