@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874323;
-	b=02DWL0izH1gsogxyf1jH/3DrFLAHXka+DZRSj4p+zotFcs66Vq8UPoSCxllHXqc0USpb
-	 olVlfwSbhIMZQchCEUbrkStX8RhG42kxZWGosjlV7NbgyS0Nc1S5JB90CUr9bBMmUSyWi
-	 pLUVps5LyLBSa4jobVzCOqtLtUuLsaXnNv31rCmmPleTWHouRkB0HgUxrhuHtOSKtl2hd
-	 azJf0aLOEJhk+3oI5gbYzlHAJV0o9os4YQ8winWgW4QdGva3pxxfmY00zmJJmjY44eSkF
-	 fdr1ZrnmxRhG0iYGKfIvHeK+fkp+ROPL53OUQC6kZInPMoD0bvgTf3cujne2ZjsyVUA==
+	t=1797874326;
+	b=yXchdkWHlR1qQ5NUl9xdewJAZGhv40eybKAVn0idD8sa2x3E1vxaxOpQaaJr3AHtGj5t
+	 hyZ29/YcWTMdlFmibYfG8bgAeQtcJjTKOFL28pksq6VbzfYTowEGyA/3JyU/6Ij83Vuyj
+	 o3pygkJkBiWAiD2GYwiQHZg8Lm9RIL5cfij9r2XTefiG+3lRHptSPHPifqCcaiFYU1Qd0
+	 flrxyT6WOaYxjYLBLupfXfrGtR8pInUHQjqS98g3Cu9DoGRz1ILj0S5kj4hV8g7/Fsqoh
+	 W0y2RHR2mKF84jL0+mZWdawzNkZPmIDvhJUMiz5peFb1MBgGpqkSg2eVonGIiu6C61A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874326;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HFXuqtUCSsaeLhg39C9Wz0jj3ievgbvlfYY9m76x5f8=;
-	b=tAd7QnCZ/N7GWSFzZNLKPF7wvEUwljOQHUhC9AFUwsIOicrEwZOgdMeJbv2vNXlx5cBW
-	 GAX6H5cg08cHHSWY1zaddwQMY7vQBKLuFTMkJmabZFIYPICZ17HniLxxOnMmDHAmwQLsE
-	 X2Nk0XRsJo2QyOzRij/apS5phXYh7PUswp7eCeuQIcPjAj8dgW0THXmnfrWz5gh6B0hq+
-	 uMVTlFxoyCT4AqRVHLNpUFsQmZX8FROoiGe/3knc74wlbnB7ge4OYC/O+0Il1TOsU2ACT
-	 anVhleBADr8/CLZ403SPgZ/GjK2F5sS7yGZfCkL+hzeehmfO3WH3dUlip/tzw5ERJ6A==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=Onm1XrHLqMXIljUe37soGqdXOOQJY5HcfP6jv1ofuKQ=;
+	b=DkuOKU/HbiTgtTPmPQkTj9Fe+0p2UIANz9qzu1kA/R8HGxaaNsJzj0d7knSc8+ZlZqBX
+	 PXY55jlaflgScrYpnssBK3/b+J5kB+FzxkJR3VDmtQRP/XoqIHVCkKtiMf/YdXZzh4ngu
+	 lbeM8RL2prUrN2c+XJRG9M04SeCokLkLSGj6p31iZ/Hu2EQbBxGg7O/FjXTHezDRm54uY
+	 WYH3FsgzPjX1mO7ul02XoHZ/0YNIpuBDYarKy7gXw1gTpJnAmk50F2o3hTn+BVNnFeAvG
+	 ybHzqA6cQNlETrcJwwA/aIDHDsOMhvVuCmUSQs3f38ZZmKGkG39veY0m557yffo5Pig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L69KM1Xr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2Y6Pc4Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF156107F19;
-	Mon, 21 Dec 2026 17:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9574606E12F;
+	Mon, 21 Dec 2026 17:32:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L69KM1Xr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3B611F000DA;
-	Mon, 21 Dec 2026 17:32:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2Y6Pc4Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6836D1F000D9;
+	Mon, 21 Dec 2026 17:32:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874323;
-	bh=HFXuqtUCSsaeLhg39C9Wz0jj3ievgbvlfYY9m76x5f8=;
+	s=k20260515; t=1797874325;
+	bh=Onm1XrHLqMXIljUe37soGqdXOOQJY5HcfP6jv1ofuKQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L69KM1XrmMwmJPOGIkoaUj2cViiRNwaYv6BnG8cY3VDFmU/zc+nUn0HmbPIUN1knf
-	 1xlW8vXYV8/4TShH9S7C6y+8UTxtNBtPyIk8MMrDJq6XZVOhRWSvVvSx6T9kFy9d70
-	 Fqxadup2riSdexZxhPMcswx1vPTvHss88/IDgxV7dyZ1gpb33pl7STQwuAE9vfN824
-	 96/zRj6nCAJBM8H8wMSOtj1m0kRGE5wvgaQDyk0UOy+HqVcdakGPMIgbopWYGr5ZAn
-	 HZDhLG1iVODLlUxWD11qar/gWSCZtWcGvXD2EJqxeKKEHo8e3VHvKqEJyqwgRs9LZR
-	 y4odHCqR7YoVA==
+	b=n2Y6Pc4ZHWQBFA5ExoozQOangpnW1txZGXYuw+viUm7vG3xA6m/1MbkRGn0hY58Sj
+	 aHaxfC8yJ6VzgIUMdNSPRLSI8Q7B69YVJy+RQiOkgqJoMxxYVRx/vTk8r+WsiePtAY
+	 w2hs12PnOpmLt1PVYpHGhwd/qDgr8BNk8ZBml/ztWx2Jb6nKDzDoQsEZLnzDqtctUF
+	 1/noLZGA/LZiPRwTgahq0V45dfGGiXJonit06b8DeFwV3pEIwc8RxRZWytogLZzkfF
+	 hKiaCCYVPTqV6zU62/Sd9j7LTnBnnNmZs8xDUP+EjG/7cgn2S7RrzIwm6grTVRJK7N
+	 HhzUtw3tBBMsA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jun Yan <jerrysteve1101@gmail.com>,
-	Douglas Anderson <dianders@chromium.org>,
+Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	thierry.reding@gmail.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
 	airlied@gmail.com,
 	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/panel-edp: Add BOE NV140FHD-N43 panel
-Date: Mon, 21 Dec 2026 11:58:35 -0500
-Message-ID: <20261221171316.1184659-600-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdgpu/ih: Don't perturb HW registers when accessing soft IH ring
+Date: Mon, 21 Dec 2026 11:58:36 -0500
+Message-ID: <20261221171316.1184659-601-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,208 +69,382 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jun Yan <jerrysteve1101@gmail.com>
+From: Timur Kristóf <timur.kristof@gmail.com>
 
-[ Upstream commit d81e2537f8082cf416e3de7bcf758191e8ef771b ]
+[ Upstream commit 6006ff095465ee1f89531e29faa49b1d0cb5ea27 ]
 
-Add the BOE NV140FHD-N43 14.0" 1920x1080 eDP panel found in the
-Sunniwell Z96A.
+The soft IH ring is implemented entirely in software.
+We shouldn't read (or write) any HW registers when accessing it.
 
-raw EDID:
-
-00 ff ff ff ff ff ff 00 09 e5 f4 03 00 00 00 00
-13 1c 01 04 a5 1f 11 78 02 3f 62 94 5e 56 94 28
-21 4f 58 00 00 00 01 01 01 01 01 01 01 01 01 01
-01 01 01 01 01 01 c8 36 80 cc 70 38 14 40 30 20
-36 00 35 ae 10 00 00 1a 86 24 80 cc 70 38 14 40
-64 64 44 05 35 ad 10 00 00 1a 00 00 00 fe 00 53
-54 41 52 52 59 0a 20 20 20 20 20 20 00 00 00 fe
-00 4e 56 31 34 30 46 48 44 2d 4e 34 33 0a 00 97
-
-Timings are a bit of a guess based on other similar panels.
-
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
-[dianders: Added note about timings being a guess]
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Link: https://patch.msgid.link/20261011164417.151770-1-jerrysteve1101@gmail.com
+Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Verdict: YES.** This adds one panel ID to the table of an existing
-driver, applies cleanly to 7.3.6 and can't affect any other hardware.
+The soft interrupt ring on this 7.3.6 tree still programs real GPU
+registers. The patch stops that, and it should be backported.
+
+This tree is Linux 7.3.6 (`git describe HEAD` is `v7.3.6`). The soft IH
+ring is a software queue: recoverable GPU page faults are copied into it
+and handled later on a workqueue. On IH 6.0, 6.1, and 7.0, draining that
+queue still writes GPU MMIO. Older interrupt handlers in this same tree
+already skip the software ring. This commit adds the same guard.
 
 ## Phase 1: Commit message
-- **1.1** Subsystem `drm/panel-edp`. Verb "Add". It adds an ID-table
-  entry for the BOE NV140FHD-N43 panel (14", 1920x1080) used in the
-  Sunniwell Z96A.
-- **1.2** Tags: Signed-off-by Jun Yan (author). Reviewed-by and Signed-
-  off-by Douglas Anderson, the panel-edp maintainer, who applied it.
-  Link:
-  patch.msgid.link/20261011164417.151770-1-jerrysteve1101@gmail.com.
-  There are no Reported-by, Tested-by, Fixes or Cc: stable tags.
-- **1.3** The body gives the raw EDID. It decodes to vendor BOE (`09
-  e5`), product 0x03f4 and name "NV140FHD-N43". The author notes the
-  timings are a guess based on similar panels.
-- **1.4** It is not a disguised fix in the usual sense. It belongs to
-  the "new device ID for an existing driver" exception class. See the
-  user-visible effect in Phase 5.
+
+**Record:** [drm/amdgpu/ih] [Don't perturb] [skip hardware registers
+when the ring being accessed is the software IH ring]
+
+Tags in the commit:
+- Signed-off-by: Timur Kristóf
+- Reviewed-by: Tvrtko Ursulin
+- Signed-off-by: Alex Deucher (amdgpu maintainer)
+- No Fixes:, Reported-by:, Cc: stable, or Link: tag. That absence is
+  expected for a candidate and is not a reason to reject it.
+
+The body states the failure mode directly: the soft ring has no
+hardware, so reading or writing interrupt-handler registers while
+servicing it is wrong. There is no stack trace and no version range.
+
+Mailing-list history (not in the commit text): this was patch 2/3 of
+“Improve soft IH ring” (May 2026), then patch 03/14 of a later retry-
+fault series (1 July 2026). Christian König added Reviewed-by on 2 July
+2026. The cover letter calls the register access a bug in the existing
+soft ring, separate from later retry-fault work.
+
+This is a straightforward bug fix, not a disguised cleanup. The verb is
+“don’t perturb,” and the mechanism is “stop touching hardware that does
+not exist.”
 
 ## Phase 2: Diff
-- **2.1** One file, `drivers/gpu/drm/panel/panel-edp.c`, +1/-0, in the
-  `edp_panels[]` table only.
-- **2.2** Before: an eDP panel reporting BOE 0x03f4 is unknown. After:
-  it matches and uses `delay_200_500_e50`.
-- **2.3** Category (h): a hardware ID-table entry.
-- **2.4** The change is obviously correct. The entry only matches BOE
-  0x03f4, which has no other entry in this tree. It uses an existing
-  delay struct and adds no code path.
+
+**Record:** Four files, about +25 lines, no deletions. Functions:
+`ih_v6_0_get_wptr`, `ih_v6_0_set_rptr`, `ih_v6_1_get_wptr`,
+`ih_v6_1_set_rptr`, `ih_v7_0_get_wptr`, `ih_v7_0_set_rptr`,
+`navi10_ih_get_wptr`. Single-subsystem, surgical.
+
+Before, every generation reads the software write pointer, then may
+treat bit 0 as `RB_OVERFLOW` and read/write `ih->ih_regs`. `set_rptr`
+either rings a doorbell or writes `IH_RB_RPTR`. After, if `ih ==
+&adev->irq.ih_soft`, `get_wptr` returns the software pointer and
+`set_rptr` returns immediately. Hardware rings are unchanged.
+
+`navi10_ih_set_rptr` already returns for the soft ring. Only its
+`get_wptr` overflow fall-through is new. `ih_v6_1_set_rptr` inserts the
+check before the local declaration. The kernel build does not use
+`-Wdeclaration-after-statement` (that flag is only under `tools/`), and
+this is the form Christian König reviewed.
+
+Category: logic/correctness. The soft ring’s register block is never
+programmed, and `use_doorbell` is never set, so the non-doorbell path
+does `WREG32(0, ih->rptr)`, which is `writel` to byte 0 of the MMIO BAR
+(`amdgpu_device_wreg`). The fix is the same early return already used by
+Vega, Tonga, SI, and the other older handlers. Hardware-ring behavior
+does not change, so regression risk is low.
 
 ## Phase 3: Git history
-- **3.1** `delay_200_500_e50` dates from 5540cf8f3e8dac (2021) and is
-  present here at line 1787. The detection and table machinery has been
-  in place for years.
-- **3.2** There is no Fixes: tag, so nothing to follow.
-- **3.3** The upstream commit d81e2537f8082 is in v7.4-rc1 (via drm-
-  next-2026-10-21). Between this tree and its parent, only other panel-
-  ID additions touched the file (Sharp LQ138P1JX61, BOE NV140FHM-T0A,
-  CSOT MNE007QB1-1, and others). None is a prerequisite.
-- **3.4** The author is an occasional contributor. The reviewer and
-  committer is the subsystem maintainer.
-- **3.5** No dependencies.
+
+**Record:** `ih_v6_0_set_rptr` comes from `6e02c0ed4bb5c3` (Stanley
+Yang, 2022-02-22). `ih_v6_1_set_rptr` from `0ba96fd3c017f8` (Ben Li,
+2023-05-10). `ih_v7_0_set_rptr` from `12443fc53e7d7f` (Likun Gao,
+2023-03-08). Those copies never grew the soft-ring guard. The Navi
+overflow fall-through is the leftover of `de8341ee3ce731` (Mukul Joshi,
+2022-08-12, “Fix interrupt handling on ih_soft ring”), which is an
+ancestor of HEAD. Its comment says “update wptr and return,” but the
+code still falls through when bit 0 is set.
+
+No Fixes: tag. Sibling commits from the May series are already in this
+tree: `29b5def20a2cc` (“amdgpu/ih6.1: Fix minor version”) and
+`ba2977dcce721` (“Use system unbound workqueue for soft IH ring”, later
+renamed to `system_dfl_wq` by `c52d32e6e7932`). This patch does not
+depend on them. Later “use `IH_SW_RING_SIZE`” patches are not in this
+tree and are not required. `ih_v6_1` still allocates `PAGE_SIZE`.
+
+The July 2026 `amd-drm-next-7.3` pull contained the minor-version and
+workqueue patches and did not contain this one. That is why 7.3.6 still
+has the bug. Timur Kristóf is a regular amdgpu contributor; Alex Deucher
+applied it and Christian König reviewed it.
 
 ## Phase 4: Mailing list
-- **4.1** `b4 dig` found one revision (v1) of a single standalone patch.
-  The applied version is the latest.
-- **4.2** Doug Anderson questioned the low product ID (0x03f4) and the
-  "STARRY" string in the EDID. He asked where the timings came from and
-  said none of this was necessarily blocking.
-  - The author said there is no datasheet. They used the NV140FHM-N43
-    sheet and found the same EDID in the third-party linuxhw/EDID
-    database (BOE03F4).
-  - Doug corrected the author's reading of the enable delay to 50 ms.
-    That matches the committed entry (`delay_200_500_e50`).
-  - No NAKs.
-- **4.3** No bug report is linked. The linuxhw entry suggests the panel
-  appears in more than one machine (UNVERIFIED beyond the author's
-  statement).
-- **4.4** Standalone, not part of a series.
-- **4.5** No stable-specific discussion found.
 
-## Phase 5: Code semantics
-- **5.1–5.3** No function is modified. The table is read by
-  `find_edp_panel()`, which `panel_edp_probe()` calls at line 820 after
-  reading the EDID base block.
-- **5.4** When no entry matches (lines 829–833), the driver:
-  - fires a `WARN_ON` splat;
-  - logs "Unknown panel %s %#06x, using conservative timings";
-  - falls back to conservative timings (2000 ms unprepare, 200 ms
-    enable).
+**Record:** Original submission:
+https://lists.freedesktop.org/archives/amd-gfx/2026-May/144511.html
+(series https://lists.freedesktop.org/archives/amd-
+gfx/2026-May/144509.html). Tvrtko Ursulin asked about moving function
+pointers onto the ring; the author declined a cross-generation refactor
+and kept the early returns. No NAK. Resubmitted 2026-07-01 as patch
+03/14 with Tvrtko’s Reviewed-by already applied. Christian König replied
+Reviewed-by the next day. No stable nomination and no objection turned
+up. `b4 dig` was not run: the commit is not in this checkout, so there
+is no local SHA. Lore was fetched directly.
 
-  So on this hardware today, every boot produces a WARN backtrace and a
-slower panel power sequence. With `panic_on_warn` set, the WARN means a
-panic.
-- **5.5** The same pattern applies to every other ID entry in this
-  table.
+The workqueue patch was AUTOSEL’d separately. This register fix was not.
+The two are independent.
+
+## Phase 5: Call chain
+
+**Record:** Modified functions are the `get_wptr` / `set_rptr` ops
+installed for that GPU’s IH block (`ih_v6_0.c` line 811, and the
+matching tables in the other files). They are used for every ring,
+including `ih_soft`.
+
+Callers:
+- `amdgpu_ih_process()` calls both, from the IH workqueue
+  `amdgpu_irq_handle_ih_soft()`.
+- `amdgpu_ih_get_wptr()` is also used by
+  `amdgpu_ih_wait_on_checkpoint_process_ts()` and
+  `amdgpu_gmc_filter_faults_remove()`.
+
+Reachable path today: a retryable VM fault whose IV is still on ring 0
+hits `amdgpu_gmc_handle_retry_fault()` (`gmc_v10_0.c`, `gmc_v11_0.c`,
+`gmc_v12_0.c`, `gmc_v12_1.c`), which calls `amdgpu_irq_delegate()`. That
+writes the IV into `ih_soft` and queues `amdgpu_ih_process()`.
+
+On IH 6.x/7.0, ring 1 is programmed to take only GFX client `0xa`,
+source 0, and only when `ih1` exists (discrete GPUs).
+`UTCL2_1_0__SRCID__FAULT` and `VMC_1_0__SRCID__VM_FAULT` are both source
+0, but VMC’s client id is `0x12`, not `0xa`. MMHUB retry faults stay on
+ring 0 and are delegated. APU GFX faults also stay on ring 0 because
+`ih1` is not allocated. A userspace client that triggers a recoverable
+GPU fault can enter this path.
+
+`amdgpu_ih_ring_write()` stores a 4-byte-aligned pointer, and
+`RB_OVERFLOW` is bit 0, so `get_wptr` does not touch hardware on the
+normal software-pointer path. `set_rptr` does, on every drain:
+`use_doorbell` is false and `ih_rb_rptr` is 0, so it writes MMIO dword
+0.
+
+The same early-return pattern is already in `si_ih.c`, `tonga_ih.c`,
+`cik_ih.c`, `cz_ih.c`, `iceland_ih.c`, `vega10_ih.c`, and `vega20_ih.c`.
+Vega10/Vega20 still have the `get_wptr` overflow fall-through; this
+commit does not change them.
 
 ## Phase 6: This tree
-- **6.1** The tree is v7.3.6. The driver, the BOE section,
-  `delay_200_500_e50` and the WARN_ON fallback are all present. There is
-  no existing 0x03f4 entry.
-- **6.2** `git apply --check` of the upstream patch on this tree
-  succeeds.
-- **6.3** No equivalent entry is already present.
+
+**Record:** The buggy code is present. `ih_v6_0.c`, `ih_v6_1.c`, and
+`ih_v7_0.c` have no `ih_soft` check in `get_wptr` or `set_rptr`.
+`navi10_ih_set_rptr` already returns; `navi10_ih_get_wptr` still falls
+through. Those IP blocks are selected for OSS 6.0.x, 6.1.x/6.4.0,
+7.0.0/7.1.0, and OSS 5.x respectively (`amdgpu_discovery.c`).
+
+The patch context matches the functions in this checkout, so it should
+apply cleanly. Nothing else in this tree fixes the same hole. `git log
+--grep` on these files does not show another “don’t perturb” commit.
 
 ## Phase 7: Subsystem
-- **7.1** DRM panel driver, peripheral. It affects only devices with
-  this exact panel.
-- **7.2** The file is very active, mostly with ID additions. Such
-  additions are a routine stable category.
+
+**Record:** `drivers/gpu/drm/amd/amdgpu/` interrupt handling. Important,
+not core: it affects RDNA2/RDNA3/RDNA4 AMD GPUs, which are widely used.
+The IH files are actively maintained (recent overflow, SR-IOV, and CAM
+commits on the same files).
 
 ## Phase 8: Impact and risk
-- **8.1** Affects users of this specific panel only (Sunniwell Z96A and
-  any other device with BOE 0x03f4).
-- **8.2** Triggered on every boot or probe on that hardware. It is not
-  user-triggerable on other systems.
-- **8.3** Without the entry: a WARN splat on every probe (a panic under
-  `panic_on_warn`) and non-optimal, slower power timings. MEDIUM
-  severity.
-- **8.4** The benefit is moderate for affected users. The risk is close
-  to zero: one table row, matched only by this panel ID. Timings are
-  guesses, but they were reviewed and the author says they work on the
-  hardware.
 
-## Phase 9: Synthesis
-**For:** it is a device ID added to an existing driver, which is an
-explicit stable exception. It is one line, maintainer-reviewed, removes
-a WARN splat on real hardware and applies cleanly.
+**Record:** Driver-specific, but common hardware. Trigger is a retryable
+VM fault that is still on the primary IH ring: MMHUB faults on discrete
+IH 6/7 GPUs, and GFX-hub faults on APUs that have no IH1. An
+unprivileged process that can submit GPU work can raise those faults.
 
-**Against:** the timings come from a datasheet for a similar panel, not
-this one. There is no DT for the Sunniwell Z96A in this tree or in
-mainline, so its users presumably carry their own DT (UNVERIFIED).
+Failure mode: each soft-ring drain writes the software read pointer to
+GPU MMIO offset 0. That is unintended hardware state change during fault
+handling. It is not a demonstrated oops in the commit message. The 2022
+fix for the same mistake describes it as broken interrupt handling, and
+the register block for this ring was never initialized, so the write
+cannot be the real rptr register. Severity is high for affected GPUs
+(GPU misbehavior or a hang), not a universal panic.
 
-**Stable rules checklist:**
-1. Obviously correct: PASS (one table row, reviewed by the maintainer).
-2. Real issue: PASS (unknown-panel WARN and fallback timings on real
-   hardware).
-3. Importance: PASS under the device-ID exception.
-4. Small: PASS (+1 line).
+Benefit is high for IH 6/7 users and low for Navi, where `set_rptr` is
+already safe and the new `get_wptr` return only matters if bit 0 is set.
+Risk is very low: about 25 lines, hardware rings untouched, same pattern
+as handlers that have shipped since 2022.
+
+## Phase 9: Decision
+
+For backporting: real register write on an existing fault path; same bug
+class as `de8341ee3ce731`, which is already in this tree; tiny and
+obviously correct; Reviewed-by Christian König and Tvrtko Ursulin;
+Signed-off-by Alex Deucher; code is in 7.3.6 and the patch stands alone.
+
+Against: no crash report in the message; Navi `get_wptr` is latent
+because the software writer never sets bit 0; Vega10/Vega20 keep that
+same latent hole; the series cover letter also talks about future retry-
+fault work. That future work is not what makes the write happen.
+`amdgpu_irq_delegate()` already queues the soft ring.
+
+Stable rules:
+1. Obviously correct and tested: PASS. Early return, maintainer review,
+   identical to in-tree handlers.
+2. Fixes a real bug: PASS. Soft-ring drain writes MMIO on IH 6/7.
+3. Important: PASS. Unintended GPU register write on a userspace-
+   triggerable fault path.
+4. Small and contained: PASS. Four files, about 25 lines.
 5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (`git apply --check` succeeds).
+6. Applies here: PASS. The unfixed functions are in this tree and match
+   the diff.
 
-**Exception category:** device ID or quirk addition to an existing
-driver.
+Not a device-id, quirk, devicetree, build, or documentation exception.
+It is a straight correctness fix.
 
 ## Verification
-- [Phase 1] Read the upstream commit d81e2537f8082 with `git show`. Tags
-  are as listed. Decoded the EDID vendor/product as BOE 0x03f4.
-- [Phase 2] The diff is +1 line in `edp_panels[]` only (`git show
-  --stat`).
-- [Phase 3] `git blame`: `delay_200_500_e50` came from 5540cf8f3e8dac
-  (2021). `git describe --contains` puts the commit in drm-
-  next-2026-10-21, and `merge-base --is-ancestor` confirms it is in
-  v7.4-rc1. Intermediate commits in the file are only unrelated panel
-  additions.
-- [Phase 4] `b4 dig -c` found the thread. `b4 dig -a` shows only v1. I
-  read the mbox: Doug's questions, the author's datasheet and linuxhw
-  answer, and Doug's correction of enable to 50 ms, which matches the
-  commit.
-- [Phase 5] Read `panel_edp_probe()` lines 800–845: an unmatched ID
-  gives `WARN_ON` plus conservative timings.
-  `panel_edp_set_conservative_timings()` uses 2000 ms unprepare and 200
-  ms enable.
-- [Phase 6] `git describe HEAD` is v7.3.6. `grep` finds no existing
-  0x03f4 entry. `git apply --check` gives APPLY_OK.
-- [Phase 7] `git grep z96a` finds no in-tree DT for the board, here or
-  in origin/master.
-- UNVERIFIED: how many shipping devices use this panel beyond the
-  author's board and the one linuxhw EDID entry.
+
+- [Phase 1] Commit text parsed. Tags are Timur Kristóf SOB, Tvrtko
+  Ursulin Reviewed-by, Alex Deucher SOB. No Fixes, Reported-by, or Cc
+  stable.
+- [Phase 1] Cover letter fetched:
+  https://lists.freedesktop.org/archives/amd-gfx/2026-May/144509.html.
+  It calls the register access a bug in the existing soft ring.
+- [Phase 2] Local functions read. IH 6.0/6.1/7.0 `set_rptr` has no soft-
+  ring return. Navi `set_rptr` already returns at `navi10_ih.c:532`.
+  Navi `get_wptr` still falls through at line 459.
+- [Phase 2] `init_register_offset()` programs `ih` and `ih1` only. Soft-
+  ring `ih_regs` stays zero. `use_doorbell` is set only on `ih` and
+  `ih1`.
+- [Phase 2] `amdgpu_device_wreg()` writes `(reg * 4)` into `rmmio` when
+  that offset is inside the BAR. Register 0 is a real `writel`.
+- [Phase 2] `IH_RB_WPTR__RB_OVERFLOW` is bit 0
+  (`osssys_6_1_0_sh_mask.h`). `amdgpu_ih_ring_write()` stores `(wptr <<
+  2) & ptr_mask`, so bit 0 is clear on the normal path.
+- [Phase 3] `git blame` on the three `set_rptr` functions: introduced
+  2022-02-22, 2023-05-10, and 2023-03-08, with no later soft-ring guard.
+- [Phase 3] `git merge-base --is-ancestor de8341ee3ce731 HEAD`
+  succeeded. That 2022 fix is in this tree and does not cover IH v6/v7.
+- [Phase 3] `29b5def20a2cc` and `ba2977dcce721` are in this tree. The
+  July 2026 drm-next-7.3 pull lists those two and not this patch.
+- [Phase 3] `ih_v6_1_sw_init` still calls `amdgpu_ih_ring_init(...,
+  PAGE_SIZE, true)`. The later ring-size patches are absent.
+- [Phase 4] Patch and review fetched. Tvrtko suggested a larger
+  refactor; the author kept the early returns. Christian König:
+  Reviewed-by, 2026-07-02. No NAK.
+- [Phase 4] `b4 dig` not run. UNVERIFIED as a b4 result: the commit
+  object is not in this checkout. Lore was used instead.
+- [Phase 5] `amdgpu_ih_process()` calls `set_rptr`.
+  `amdgpu_irq_delegate()` writes `ih_soft` and queues that worker
+  (`amdgpu_irq.c:547-548`).
+- [Phase 5] GFX redirect in `ih_v6_0_irq_init` is client `0xa`, source
+  0, and only if `ih1.ring_size` is set. VMC client is `0x12`
+  (`soc15_ih_clientid.h`). VMC source 0 stays on ring 0.
+- [Phase 5] `gmc_v11_0.c` registers VMC source 0 and GFX/UTCL2 source 0,
+  both defined as 0 in `irqsrcs_vmc_1_0.h`.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` is 7.3.6. The unfixed `set_rptr` bodies
+  are in this checkout.
+- [Phase 6] `si_ih_get_wptr` and `tonga_ih_get_wptr` already `goto out`
+  for `ih_soft`. IH v6/v7 do not.
+- [Phase 8] Exact architectural name of MMIO dword 0 was not looked up.
+  UNVERIFIED which named register that is. The write itself is verified:
+  offset 0 because `ih_rb_rptr` was never initialized.
+
+The fix is small, matches handlers that have been in this tree since
+2022, and stops a real MMIO write on the retry-fault path that 7.3.6
+already uses.
 
 **YES**
 
- drivers/gpu/drm/panel/panel-edp.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/amd/amdgpu/ih_v6_0.c   | 7 +++++++
+ drivers/gpu/drm/amd/amdgpu/ih_v6_1.c   | 7 +++++++
+ drivers/gpu/drm/amd/amdgpu/ih_v7_0.c   | 7 +++++++
+ drivers/gpu/drm/amd/amdgpu/navi10_ih.c | 4 ++++
+ 4 files changed, 25 insertions(+)
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index e850fa0741470..b9fe9a3c10fea 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -2004,6 +2004,7 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0xd497, &delay_200_500_e50, "B120XAN01.0"),
- 	EDP_PANEL_ENTRY('A', 'U', 'O', 0xf390, &delay_200_500_e50, "B140XTN07.7"),
+diff --git a/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c b/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c
+index 535c84e55558f..275af1ebca7c5 100644
+--- a/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c
+@@ -450,6 +450,10 @@ static u32 ih_v6_0_get_wptr(struct amdgpu_device *adev,
+ 	struct amdgpu_ih_regs *ih_regs;
  
-+	EDP_PANEL_ENTRY('B', 'O', 'E', 0x03f4, &delay_200_500_e50, "NV140FHD-N43"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0607, &delay_200_500_e200, "Unknown"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0608, &delay_200_500_e50, "NT116WHM-N11"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0609, &delay_200_500_e50_po2e200, "NT116WHM-N21 V4.1"),
+ 	wptr = le32_to_cpu(*ih->wptr_cpu);
++
++	if (ih == &adev->irq.ih_soft)
++		goto out;
++
+ 	ih_regs = &ih->ih_regs;
+ 
+ 	if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
+@@ -525,6 +529,9 @@ static void ih_v6_0_set_rptr(struct amdgpu_device *adev,
+ {
+ 	struct amdgpu_ih_regs *ih_regs;
+ 
++	if (ih == &adev->irq.ih_soft)
++		return;
++
+ 	if (ih->use_doorbell) {
+ 		/* XXX check if swapping is necessary on BE */
+ 		*ih->rptr_cpu = ih->rptr;
+diff --git a/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c b/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
+index 699c274d357ec..9dbc201314108 100644
+--- a/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
+@@ -410,6 +410,10 @@ static u32 ih_v6_1_get_wptr(struct amdgpu_device *adev,
+ 	struct amdgpu_ih_regs *ih_regs;
+ 
+ 	wptr = le32_to_cpu(*ih->wptr_cpu);
++
++	if (ih == &adev->irq.ih_soft)
++		goto out;
++
+ 	ih_regs = &ih->ih_regs;
+ 
+ 	if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
+@@ -481,6 +485,9 @@ static void ih_v6_1_irq_rearm(struct amdgpu_device *adev,
+ static void ih_v6_1_set_rptr(struct amdgpu_device *adev,
+ 			       struct amdgpu_ih_ring *ih)
+ {
++	if (ih == &adev->irq.ih_soft)
++		return;
++
+ 	struct amdgpu_ih_regs *ih_regs;
+ 
+ 	if (ih->use_doorbell) {
+diff --git a/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c b/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
+index 6de9e87e04e1a..bd332e8cc5bf4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
+@@ -457,6 +457,10 @@ static u32 ih_v7_0_get_wptr(struct amdgpu_device *adev,
+ 	struct amdgpu_ih_regs *ih_regs;
+ 
+ 	wptr = le32_to_cpu(*ih->wptr_cpu);
++
++	if (ih == &adev->irq.ih_soft)
++		goto out;
++
+ 	ih_regs = &ih->ih_regs;
+ 
+ 	if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
+@@ -527,6 +531,9 @@ static void ih_v7_0_set_rptr(struct amdgpu_device *adev,
+ {
+ 	struct amdgpu_ih_regs *ih_regs;
+ 
++	if (ih == &adev->irq.ih_soft)
++		return;
++
+ 	if (ih->use_doorbell) {
+ 		/* XXX check if swapping is necessary on BE */
+ 		*ih->rptr_cpu = ih->rptr;
+diff --git a/drivers/gpu/drm/amd/amdgpu/navi10_ih.c b/drivers/gpu/drm/amd/amdgpu/navi10_ih.c
+index bed0eb4b6ec3b..6a6df8d76de4b 100644
+--- a/drivers/gpu/drm/amd/amdgpu/navi10_ih.c
++++ b/drivers/gpu/drm/amd/amdgpu/navi10_ih.c
+@@ -456,6 +456,10 @@ static u32 navi10_ih_get_wptr(struct amdgpu_device *adev,
+ 		 */
+ 		wptr = le32_to_cpu(*ih->wptr_cpu);
+ 
++		if (ih == &adev->irq.ih_soft)
++			goto out;
++
++
+ 		if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
+ 			goto out;
+ 	}
 -- 
 2.53.0
 
