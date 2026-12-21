@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873323;
-	b=Ci8JgsbRHrwWNvPb0ocDDGDsq43zVgoAd7olRzT3ZcVL+EDMZ7spxBSiL0TYbJCHZvcE
-	 Kcl6bxfBCg9oWDUEiACf5hLaaOQbTTQyAYK9A/lGlEQQflGuXTrdr2X3cFmfvCQTwA4hO
-	 xxCwmqZZlRnueX9NRHie9xTbyZqLzoN5oWT6DQXbcxr3MXLaJdUmW2qEcB4hYEKx6oBwZ
-	 uCTp9/4BVEY+nTMDPdZn/2NvjUscYw2beq9cLKWsCs6z/x+oEAzYQ/3yT/X9wClvOwcxN
-	 /MtMy+Ot2mfQGskGPqzmMmPSbMk/EbI0BQzJ+RF0w/f8RfKPwogdFclnQ3UVscV3l+A==
+	t=1797873325;
+	b=mC+TEJ3EBbfjMWcCOlntL7DzL25R9yEk+Eykb4npc8bgKF+1a1WPB+XVQ2w2sAkpQY9k
+	 fIyP7H2rcd52it2WgPkNd/p7ZlkaMmAxpDsoehgPxYrIj/vjxYK84kv0oRpI8LYzrXHZq
+	 fMFzfSmftJkV//E0luQDvfWsPr+40S9aexzOg6mVC6l26oHUcGW7JV8AauZuKR3TgTmzM
+	 L0ZfbY7jcHjecZB2fXCpkgHnyXBh3xbfL+HKN7U4kS8zjvBxiXzUVlJ5H7tNmZuctOjkM
+	 fVtXKnrQ7CTrNcGof7IFszATfERUetbR5XbiP1zEBrj1y6UsMDDh/y+3Q4kJQmkk5Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873325;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=fQdEHABDbHJdDCF/HVsfX5CpAlga4TEwTPrOL6Ycqw4=;
-	b=G60CTguLIT84yLPrh3L/u4b3wI0KJBZkSxCOr6ZubkE2gJ7qrGcli5qhdo8PzL8eHDOT
-	 x4O5HY4F290xHq0J07K3udGCgrmgEqr44M7SfMqwKeRg9NNDG89YiPspp+pW5WRgUOiGQ
-	 iJ9cFwJAvKlYgMCWIGgIoQnS9iS/JaB0wvF+Hde8uV0155OCkH5AjhobyBiMJSk0rfXfl
-	 SribI2AmDpDn1Qs+txjbQHyDuumAwaeE5UEO6s3+/PHMdBu3342zpJBi6QlB9ZG3eKEkz
-	 4fUHs860Wk5jKNmxHgeCc14jeLSwWRwxlAazqrF/fSHa6EB0Yez02ogfmgOz1wYfkFQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=+dnY5ptXOAN1ErK+ab9Tbwo6JxuduioTn36meHKBJmg=;
+	b=opXtxt9ioGOO+Li8Qr8kA+CfolwZj4BVyD+kgMhlwzjFYd40jcZqug0rsJZOr3U11vVD
+	 2KSxUJ4FNF3IWpFBc6WNhgTk91UQ9iX7h2po4FQwy0z9iAfw84Lff9wi+O7RTSaprPTrp
+	 w3+baKaDvqEh3xJ8m8TZzW+DS1E/LYPwF7vFOczZ1B2NX5PW5Sst9nG6+9sg9lNjdb6ew
+	 u/C2h6JjgEu+ysIiVffZ733Afh2fDWO7jEzUOJI6QQr9tRyN697NqeOrrdaFupNDiBbqh
+	 7KiKza6jXlHjliauFv0oKO4Op3hN+cTcXCz0Rni/zcJfRmxfy6NF30EYQQvLW880eYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LondYgoz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iArChuK0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570F2606EB20;
-	Mon, 21 Dec 2026 17:15:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1233606EB33;
+	Mon, 21 Dec 2026 17:15:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LondYgoz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45CB1F000E7;
-	Mon, 21 Dec 2026 17:15:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iArChuK0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520A91F000DE;
+	Mon, 21 Dec 2026 17:15:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873322;
-	bh=fQdEHABDbHJdDCF/HVsfX5CpAlga4TEwTPrOL6Ycqw4=;
+	s=k20260515; t=1797873324;
+	bh=+dnY5ptXOAN1ErK+ab9Tbwo6JxuduioTn36meHKBJmg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LondYgozIU+6O8dDFYPs/3Za/EVuV6moijpgUpcFB4fl/5bFXBBEgE9k2Xp6ksXjq
-	 /FoQpEO+Nny3oOhuIpvek7kWJvWK5PHGD0EtambQ5ggc6JnNOWymplG4fDt23fFOUX
-	 iODQJibHtM78unaZH/VyTilAMD993mL7rBlochaxPZiKPTkAaDELGmPd5RFgEGPlUp
-	 qmnkhJGJpkb8anrM/Xrvb8xbp2r/YyKehEE4iz1XAUSFL6zdMhgYiZDNMWiwiALyQL
-	 mPzHbxJkAi+ZbL3OWGnSW7gLJZV+yQjAcwhGEkLYeFcAT1UxuU85HYKVnmDlk+k5UI
-	 DHWYISlquJJ/w==
+	b=iArChuK0TRw2m3r1FeXSttrjJk4wMaIIGzphEfYKNxAR/4k9Oqp8Taz/+v6EqHG0O
+	 OLA7NWamrZBxJFYxVok0HHPBFFiQbEA74/sutfMEmpUGDTZoBDiyfqN6jKVTcMTJRb
+	 jhQGiwJC1xD9NaE5YlT+f5uVlBnLehGq0JU3cJLQfZUBdnuZzF6FIKgU7wg3E0AYfK
+	 fmqZENG76tUkcWboa93HJOVCDQS714eZ7h1CQ1kZ4Je1N0IVwRAOq2SmU0z8mQWHaS
+	 QSG7HQG2+1da9ob4XoYnfRWk7zblshFCGIKkHrEi/9Cu4U0KnRlr5l6sUmRfbrNeut
+	 NH1k8cbJIOcIg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chao Shi <coshi036@gmail.com>,
-	Weidong Zhu <weizhu@fiu.edu>,
-	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: =?UTF-8?q?Ata=20=C4=B0lhan=20K=C3=B6kt=C3=BCrk?= <atailhan2006@gmail.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	rpeterso@redhat.com,
-	agruenba@redhat.com,
-	cluster-devel@redhat.com,
+	tony0620emma@gmail.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] gfs2: check for a metadata write error with buffer_write_io_error()
-Date: Mon, 21 Dec 2026 11:49:43 -0500
-Message-ID: <20261221171316.1184659-68-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw88: disable ASPM for Lenovo IdeaPad S340-14IWL
+Date: Mon, 21 Dec 2026 11:49:44 -0500
+Message-ID: <20261221171316.1184659-69-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,402 +70,366 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chao Shi <coshi036@gmail.com>
+From: Ata İlhan Köktürk <atailhan2006@gmail.com>
 
-[ Upstream commit 9ba9d0441569749391bea9938c91870cd1e68601 ]
+[ Upstream commit 53eebd2b7f3e19bf5e94714023d326ab7b8b9c43 ]
 
-gfs2_ail1_start_one() and gfs2_ail1_empty_one() decide whether a buffer on
-the ail reached the disk by looking at BH_Uptodate once it is no longer
-busy.  That relies on the write completion handler clearing BH_Uptodate on
-error, which this series removes: a buffer whose write failed still holds
-the data the filesystem asked to be written, so declaring it not up to date
-is wrong and makes callers re-read it.  Test BH_Write_EIO instead.  In
-gfs2_ail1_start_one() the test is the positive one, so the sense has to be
-inverted rather than the flag simply swapped.
+The Lenovo IdeaPad S340-14IWL (DMI product name "81N4") experiences
+severe connectivity issues with the Realtek 8822BE rtw88 PCIe
+wireless card when ASPM is enabled. Reported symptoms include
+frequent disconnections, cannot resume after sleep, kernel panics,
+and the driver failing to load time to time.
 
-This is not a pure conversion for gfs2, because gfs2 already has a private
-write completion handler that behaves the way this series is heading:
-gfs2_end_log_write_bh() calls mark_buffer_write_io_error() and leaves
-BH_Uptodate alone.  Buffers completed through it are therefore invisible to
-both tests today, and start being caught once they look at BH_Write_EIO.
-That is a real behaviour change, and it is the one gfs2 wanted: a failed
-log write now withdraws the filesystem instead of passing silently.
+The issue can be worked around by either adding pci=noaspm to the
+kernel command line or by reloading the driver with disable_aspm=1
+via modprobe. Add a DMI quirk to disable ASPM automatically for
+this device.
 
-gfs2_pin() is a different case and gets a different treatment.  Its
-!buffer_uptodate() test is not only a proxy for a failed write - a buffer
-with no valid contents at all is equally a reason to withdraw before
-pinning it into a transaction - so the write error test is added to it
-rather than replacing it.
-
-Left alone deliberately: the BUG_ON(!buffer_uptodate(bh)) in gfs2_unpin()
-and the two WARN_ON()s in fs/gfs2/rgrp.c.  After this series they simply
-stop firing for write errors, which is correct; turning them into
-BUG_ON(buffer_write_io_error(bh)) would newly panic on an I/O error.
-
-Acked-by: Weidong Zhu <weizhu@fiu.edu>
-Signed-off-by: Chao Shi <coshi036@gmail.com>
-Link: https://patch.msgid.link/a09b6d08d31d24f69b833e4d855ed88875e87780.1785951556.git.coshi036@gmail.com
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Ata İlhan Köktürk <atailhan2006@gmail.com>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9ba9d0441569` to the checked-out Linux `v7.3.6` tree.** The
-strongest reason is an in-place metadata write failure. A subsequent
-successful read of the same buffer restores `BH_Uptodate` while leaving
-`BH_Write_EIO` set. The current GFS2 code can then treat the failed
-write as complete or pin the buffer into another transaction. The patch
-detects the outstanding write error in both places. [Metadata read
-path](/home/sasha/linux-cve/fs/gfs2/meta_io.c:259) · [Buffer completion
-handlers](/home/sasha/linux-cve/fs/buffer.c:166) · [AIL
-processing](/home/sasha/linux-cve/fs/gfs2/log.c:109) · [Transaction
-pinning](/home/sasha/linux-cve/fs/gfs2/lops.c:42)
+This is a DMI quirk for the Lenovo IdeaPad S340-14IWL. It belongs in
+this tree: v7.3.6 already has the rtw88 ASPM quirk table, the Lenovo
+entry is absent, and the patch applies cleanly onto that table.
 
-The commit message overstates the benefit for **journal writes**. On
-this tree, `gfs2_end_log_write()` records a failed journal bio and calls
-`gfs2_withdraw()` **before** invoking `gfs2_end_log_write_bh()`. The
-recommendation rests on the separate in-place writeback path. [Journal
-completion](/home/sasha/linux-cve/fs/gfs2/lops.c:200) · [In-place
-metadata writeback](/home/sasha/linux-cve/fs/gfs2/meta_io.c:34)
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-## Phase 1 — Commit message
+**Step 1.1: Subject**
+Record: [wifi: rtw88] [disable] [PCIe ASPM on Lenovo IdeaPad S340-14IWL
+(DMI product "81N4")]. The verb "disable" is a hardware workaround, not
+a feature.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `gfs2`, action **check**. Use the buffer’s
-write-error flag when deciding whether metadata reached disk. |
-| 1.2 Tags | `Acked-by: Weidong Zhu <weizhu@fiu.edu>` · `Signed-off-by:
-Chao Shi <coshi036@gmail.com>` · `Reviewed-by: Jan Kara <jack@suse.cz>`
-· `Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`.
-The `Link` trailer points to the submission below. No `Fixes`,
-`Reported-by`, `Tested-by`, or stable `Cc` trailer. [Submission](https:/
-/patch.msgid.link/a09b6d08d31d24f69b833e4d855ed88875e87780.1785951556.gi
-t.coshi036@gmail.com) |
-| 1.3 Body | The author explains why an in-memory buffer can contain
-valid data after its write fails, identifies the private journal
-completion handler, and preserves the separate content-validity check at
-pin time. The message gives no affected release, GFS2 crash trace, or
-reproducer. Its claim about silent journal failure is contradicted by
-the local completion order. |
-| 1.4 Hidden fix | The correctness change is explicit. The additional
-stable-relevant case is that a successful metadata reread can also
-separate the two flags on this checkout, before the wider buffer-layer
-conversion. |
+**Step 1.2: Tags**
+Record: No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Cc:
+stable. Acked-by: Ping-Ke Shih <pkshih@realtek.com> (rtw88 maintainer).
+Signed-off-by: Ata İlhan Köktürk (author) and Ping-Ke Shih (committer).
+Link:
+https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com.
+Commit object in this repo: `53eebd2b7f3e19bf5e94714023d326ab7b8b9c43`
+(author 2026-08-23, committed 2026-09-02 to rtw-next). Absence of a
+Fixes: or Cc: stable tag is expected for this review.
 
-## Phase 2 — Diff and behavior
+**Step 1.3: Body**
+Record: On the IdeaPad S340-14IWL with a Realtek 8822BE, ASPM causes
+frequent disconnects, failure to resume after sleep, kernel panics, and
+intermittent driver load failure. The author states that `pci=noaspm` or
+`modprobe ... disable_aspm=1` avoids it. The patch adds a DMI quirk so
+the driver sets that flag itself. No stack trace, kernel version list,
+or separate bugzilla link is in the message.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `fs/gfs2/log.c` +2/−2 and `fs/gfs2/lops.c` +1/−1.
-Three predicates change in three existing functions. |
-| 2.2 Hunks | `gfs2_ail1_start_one()` advances an idle buffer to AIL2
-when its write-error bit is clear. `gfs2_ail1_empty_one()` records the
-first `-EIO` when that bit is set, before the existing revoke or list-
-move logic. `gfs2_pin()` invokes the existing error handler if the
-contents are invalid **or** a write error is recorded. |
-| 2.3 Mechanism | Write-completion accounting. With `BH_Uptodate=1` and
-`BH_Write_EIO=1`, all three old predicates miss the error. All three new
-predicates recognize it. `buffer_busy()` tests dirty, locked, and pinned
-state, so it does not resolve the ambiguity. [Busy
-test](/home/sasha/linux-cve/fs/gfs2/meta_io.h:74) |
-| 2.4 Quality and risk | The polarity of the positive test in
-`start_one()` is correct. There is also a change in the opposite
-direction: with **both bits clear**, the new AIL checks no longer
-diagnose a write failure. Pinning still rejects invalid contents, and
-unpinning checks validity before adding the buffer to AIL1. Existing
-locks, error handlers, and interfaces are preserved. [Unpin and AIL
-insertion](/home/sasha/linux-cve/fs/gfs2/lops.c:102) |
+**Step 1.4: Hidden bug fix?**
+Record: This is an explicit hardware quirk, not a cleanup disguised as a
+fix. It matches the existing `rtw_pci_quirks[]` pattern.
 
-## Phase 3 — Git history
+## PHASE 2: DIFF ANALYSIS
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Both AIL checks and the pin-time use of
-`BH_Uptodate` can be traced to `b3b94faa5fe5`, the GFS2 core import
-first released in `v2.6.19`. Blame attributes the present spellings to
-later changes including `30fe70a85a90`, `b524abcc0148`, and
-`9b9107a5a8b1`. That dates the assumption, not a reported incident. |
-| 3.2 Fixes target | No `Fixes` trailer to follow. Independently,
-`8daf6c2b3d8c` put the direct `gfs2_withdraw()` call in journal
-completion. An ancestry check confirmed it is in local `HEAD`. |
-| 3.3 File history | Relevant local history includes `0a828c3ab07d` for
-journal bio status and `0e2038a90cad` for immediate withdrawal on log
-errors. The candidate belongs to a larger series, but its three
-expressions use helpers already present here. |
-| 3.4 Author | Chao Shi authored the GFS2 conversion and the related
-`336e794c5917` write-error lifetime change. Local `MAINTAINERS` lists
-Andreas Gruenbacher for GFS2, Jan Kara as a VFS reviewer, and Christian
-Brauner as a VFS maintainer. [GFS2 maintainership](/home/sasha/linux-
-cve/MAINTAINERS:11083) · [VFS maintainership](/home/sasha/linux-
-cve/MAINTAINERS:10061) |
-| 3.5 Dependencies | Later series commit `9f08e58149dc` changes generic
-completion’s handling of `BH_Uptodate`. The local reread case exists
-without it. Separate series patches change when `BH_Write_EIO` is
-cleared on forget, discard, and rewrite. Those affect the risk
-assessment, but none is needed to compile the candidate or detect a
-failed write on the **same** buffer before any rewrite. |
+**Step 2.1: Inventory**
+Record: One file, `drivers/net/wireless/realtek/rtw88/pci.c`, +9/−0. One
+new entry in `rtw_pci_quirks[]`. No function bodies change. Scope:
+single-file table addition.
 
-## Phase 4 — Mailing-list evidence
+**Step 2.2: Code flow**
+Record: Before, probe runs `dmi_check_system(rtw_pci_quirks)` and only
+the HP P3S95EA#ACB and ASUS FA506II entries can set
+`rtw_pci_disable_aspm`. After, a LENOVO / product-name `81N4` match
+calls the same callback with only `BIT(QUIRK_DIS_CAP_PCI_ASPM)`, so
+`rtw_pci_disable_caps()` sets `rtw_pci_disable_aspm = true` before
+`rtw_core_init()` and before `rtw_pci_phy_cfg()` → `rtw_pci_link_cfg()`.
+`rtw_pci_clkreq_set()` and `rtw_pci_aspm_set()` then return without
+programming CLKREQ or L1. This is the probe path, and it also covers
+later link power-save calls.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the committed patch by
-patch ID. The GFS2 change was v1 **15/19** on August 1 and v2 **16/21**
-on August 6. I compared the archived diffs and obtained the same patch
-ID for both. V2 was the latest matching revision found. [V1
-thread](https://lore-kernel.gnuweeb.org/gfs2/e7e644120766bc3e7ea9598754f
-7b56000da42c6.1785621505.git.coshi036%40gmail.com/T/) · [V2
-thread](https://lore-kernel.gnuweeb.org/linux-
-ext4/cover.1785951556.git.coshi036%40gmail.com/T/) |
-| 4.2 Review | Original recipients included Gruenbacher, the GFS2 list,
-Kara, Brauner, and `linux-fsdevel`. Kara gave his review and asked for a
-GFS2 developer’s ack. The commit carries Zhu’s ack. I found no NAK or
-stable nomination in the patch-specific reply. [Kara’s review](https://l
-ore.kernel.org/all/va2zqnkuvzoj3y4bqft2nj6ul2diw36huhhgna4hgxqqdwksvl@di
-z4rmm3nbz2/) |
-| 4.3 Bug report and tests | The original fuzzer finding concerned a
-generic `mark_buffer_dirty()` warning on a block device. The cover
-letter explicitly identifies GFS2 as **compile-tested only**. I found no
-GFS2 incident count or runtime reproduction in the discussion. [Original
-discussion](https://lists.openwall.net/linux-kernel/2026/04/30/503) ·
-[Series cover letter](https://lore-kernel.gnuweeb.org/linux-
-ext4/cover.1785951556.git.coshi036%40gmail.com/T/) |
-| 4.4 Series context | Patches 5–6 address forgotten and invalidated
-buffers, patch 20 changes generic write completion, and patch 21 moves
-write-error clearing to successful completion. Patch 16 changes the GFS2
-consumers. [Series overview](https://lore-kernel.gnuweeb.org/linux-
-ext4/cover.1785951556.git.coshi036%40gmail.com/T/) |
-| 4.5 Stable discussion | Searches of the stable archive mirror by patch
-subject, series subject, and GFS2 plus the helper name found no relevant
-stable-specific discussion or objection. Direct lore access was
-incomplete. |
+**Step 2.3: Bug mechanism**
+Record: [Hardware workaround] The driver enables PCIe ASPM when the
+link-control register says the host supports it. On this laptop that
+link behavior drops the device, breaks resume, and panics. The quirk
+uses the module-parameter path added for this class of failure
+(`rtw_pci_disable_aspm`). It does not set `QUIRK_DIS_CAP_LPS_DEEP`. The
+author and the maintainer treated ASPM disable alone as the working
+workaround.
 
-## Phase 5 — Code semantics and reachability
+**Step 2.4: Fix quality**
+Record: The entry uses the existing callback, enum bit, and DMI helpers.
+It is nine lines and device-specific. Regression risk is limited to
+Lenovo systems whose DMI product string contains `81N4` (`DMI_MATCH` is
+a substring match in `dmi_matches()`). Other machines keep the current
+ASPM behavior. No new lock, API, or data structure.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `gfs2_ail1_start_one()`, `gfs2_ail1_empty_one()`, and
-`gfs2_pin()`. |
-| 5.2 Callers | `gfs2_ail1_flush()` calls `start_one()` during
-writeback. `gfs2_ail1_empty()` calls `empty_one()` from paths including
-logd and revoke processing. Both `gfs2_trans_add_meta()` and
-`gfs2_trans_add_data()` call `gfs2_pin()`. The private journal buffer
-completion has one caller, `gfs2_end_log_write()`. [Log
-daemon](/home/sasha/linux-cve/fs/gfs2/log.c:1339) · [Transaction
-callers](/home/sasha/linux-cve/fs/gfs2/trans.c:196) |
-| 5.3 Callees | The AIL helpers use `cmpxchg()` to record the first log
-error and call `gfs2_io_error_bh()` to start withdrawal. Pinning calls
-the same error handler. In-place metadata writeback uses generic
-`bh_end_async_write()`, which sets `BH_Write_EIO`, clears `BH_Uptodate`,
-and unlocks the buffer. It records a mapping error without directly
-withdrawing GFS2. [Write completion](/home/sasha/linux-
-cve/fs/buffer.c:398) · [Mapping error recording](/home/sasha/linux-
-cve/include/linux/pagemap.h:238) · [GFS2 error
-handler](/home/sasha/linux-cve/fs/gfs2/util.c:425) |
-| 5.4 User-reachable path | A permitted hard link reaches `gfs2_link()`,
-which reads the inode buffer and adds it to a transaction. If in-place
-writeback failed and no earlier check has withdrawn the filesystem,
-`gfs2_meta_read()` can reread that same cached buffer. Successful read
-completion sets `BH_Uptodate` and leaves `BH_Write_EIO` set. An older
-on-disk inode with the expected magic and type passes the metadata-type
-check. The old pin predicate accepts that state. The patched predicate
-initiates withdrawal. [Hard-link path](/home/sasha/linux-
-cve/fs/gfs2/inode.c:1125) · [Metadata validation](/home/sasha/linux-
-cve/fs/gfs2/meta_io.c:447) · [Read completion](/home/sasha/linux-
-cve/fs/buffer.c:166) |
-| 5.5 Similar patterns | `gfs2_trans_add_databufs()` itself sets
-`BH_Uptodate` before adding journaled data to a transaction. This is
-another reason pinning cannot infer write success from that flag. The
-existing `gfs2_unpin()` assertion and resource-group warnings continue
-to test content validity. [Journaled data buffers](/home/sasha/linux-
-cve/fs/gfs2/trans.c:236) |
+## PHASE 3: GIT HISTORY
 
-## Phase 6 — Local applicability
+**Step 3.1: Blame**
+Record: `rtw_pci_disable_caps()` and `rtw_pci_quirks[]` came from
+`b2bf9d61e14af` (Ping-Ke Shih, 2026-03-16), which is in this tree. The
+flag itself came from `68aa716b7dd36` (2020-06-05, "disable aspm for
+platform inter-op with module parameter"), also in this tree, citing
+bugzilla 206411. `rtw_pci_probe()` has called
+`dmi_check_system(rtw_pci_quirks)` since `b2bf9d61e14af`. The 8822BE PCI
+driver (`rtw8822be.c`, PCI ID `10ec:b822`) calls `rtw_pci_probe`.
 
-| Step | Record: |
-|---|---|
-| 6.1 Present in this tree | `git describe HEAD` returned `v7.3.6`,
-commit `1a0388846138`. All three original predicates, the in-place write
-completion, and the metadata reread path are present. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted both files. The local `lops.c` difference from the
-upstream parent is in the separate escaped-block copy. I applied the
-candidate to a temporary copy of the local sources and compiled both
-changed objects against the checkout’s generated headers. |
-| 6.3 Existing fixes | Existing journal-bio withdrawal covers the
-private completion path. Local in-place completion still clears
-`BH_Uptodate`, successful reads still restore it, and the AIL and pin
-predicates still consult it. No equivalent protection for that sequence
-was found. |
+**Step 3.2: Fixes: tag**
+Record: No Fixes: tag. The underlying ASPM interop problem is the 2020
+module parameter and the 2021/2026 DMI quirk mechanism, not a single
+recent regression. Those prerequisites are in v7.3.6.
 
-## Phase 7 — Subsystem
+**Step 3.3: File history**
+Record: Recent quirk commits on this file in HEAD: HP (`b2bf9d61e14af`)
+and ASUS FA506II (`b0034a2e41560`, 2026-07-18). The Lenovo commit's
+parents, Dell Vostro `ab468ac0156f0` and ASUS FA506IH `c5a8c4936dc5d`,
+are not ancestors of HEAD. They only add other table rows. This patch
+does not depend on them. Standalone.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — GFS2 journal checkpointing and
-metadata transaction integrity. Scope is mounts using `CONFIG_GFS2_FS`,
-including configurations using the built-in `nolock` lock module. [GFS2
-configuration](/home/sasha/linux-cve/fs/gfs2/Kconfig:2) |
-| 7.2 Activity | The 20 most recent path-limited GFS2 commits include
-journaled truncate, escaped-block copy, inode validation, and glock
-changes. The affected predicates are much older than these recent
-changes. |
+**Step 3.4: Author**
+Record: Ata İlhan Köktürk has no other rtw88 commits in this tree. Ping-
+Ke Shih, the Realtek maintainer, acked and committed it. Same maintainer
+has been landing the sibling ASPM quirks.
 
-## Phase 8 — Impact and risk
+**Step 3.5: Dependencies**
+Record: Needs `rtw_pci_disable_caps`, `QUIRK_DIS_CAP_PCI_ASPM`, and
+`rtw_pci_disable_aspm`. All three are in this tree. `git apply --check`
+of `53eebd2b7f3e` succeeded at line 1789 (offset −20) and inserted the
+entry after the FA506II row and before the `{}` sentinel. `git merge-
+base --is-ancestor 53eebd2b7f3e HEAD` is false, so the fix is not
+already present.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of writable GFS2 filesystems encountering a
-storage write error. |
-| 8.2 Trigger | An in-place write fails, the same buffer is successfully
-reread before GFS2 acts on the failure, and an AIL check or pin examines
-it before a rewrite. An ordinary user with directory permissions can
-reach the metadata operation. The storage error is an additional
-prerequisite. Its frequency is unknown. |
-| 8.3 Severity | **HIGH — metadata integrity.** The verified failure is
-false write-success accounting. GFS2 can advance an AIL entry despite
-the outstanding error, and AIL1 membership determines how far the
-journal tail may advance. Actual on-disk corruption was not
-demonstrated. [Tail calculation](/home/sasha/linux-
-cve/fs/gfs2/log.c:252) · [Journal space release](/home/sasha/linux-
-cve/fs/gfs2/log.c:666) |
-| 8.4 Trade-off | **High benefit when triggered, low-to-moderate
-regression risk.** The principal concern is the error bit’s lifetime:
-this tree clears it on write resubmission, and generic discard does not
-clear it. A stale bit on a reused buffer could cause an unnecessary
-withdrawal. I did not verify such an incident. The same-buffer reread
-path needs no reuse and gives the patch independent value. [Write
-resubmission](/home/sasha/linux-cve/fs/buffer.c:1098) · [Discard
-mask](/home/sasha/linux-cve/fs/buffer.c:1482) |
+## PHASE 4: MAILING LIST
 
-## Phase 9 — Synthesis
+**Step 4.1: Discussion**
+Record: b4 dig matched `53eebd2b7f3e` to
+https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com.
+Series: v1 (2026-08-20) and v2 (2026-08-23). v2 is what was committed.
+v1 review: Ping-Ke Shih asked to drop redundant parentheses around
+`BIT(...)`; Bitterblue Smith asked which chip it was. v2 dropped the
+parentheses, named the 8822BE, and spelled out `disable_aspm=1` plus the
+resume failure. Maintainer Acked-by on 2026-08-24 and applied it to rtw-
+next on 2026-09-02 (`53eebd2b7f3e`). No NAKs. No reviewer asked for Cc:
+stable.
 
-**9.1 Record:** The evidence for backporting is a source-traced metadata
-operation, a tested difference in all three predicates for the relevant
-buffer state, a clean application, and a successful build. The
-counterevidence is the existing protection for journal bios, the wider
-series’ changes to flag lifetime, and the limited GFS2 runtime evidence.
-Field frequency, actual data loss, and stale-bit withdrawal on reuse
-remain unverified.
+**Step 4.2: Recipients**
+Record: To: pkshih@realtek.com. Cc: linux-wireless, linux-kernel. The
+subsystem maintainer reviewed and applied it.
 
-**9.2 Record:**
+**Step 4.3: Bug report**
+Record: The report is the author's own message. There is no separate
+Reported-by, syzbot report, or bugzilla link in this thread. The symptom
+class matches earlier rtw88 ASPM quirks already in this file (hard
+lockups, device loss, failed resume).
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** for the identified state
-transition. Both patched objects compiled, and an isolated check
-exercised the original and patched predicates for all four flag
-combinations. No mounted-GFS2 fault-injection test was performed. |
-| Fixes a real bug affecting users | **PASS** — a successful reread can
-mask an outstanding in-place write failure from checkpointing and
-pinning. |
-| Important issue | **PASS** — the error affects journal checkpoint and
-metadata-integrity decisions. |
-| Small and contained | **PASS** — three changed conditions in two GFS2
-files, +3/−3. |
-| No new features or APIs | **PASS** — existing flags and existing error
-handling. |
-| Applies to the local tree | **PASS** — clean application and
-successful compilation. |
+**Step 4.4: Series**
+Record: Single patch, not part of a multi-patch fix series. v2 is the
+applied revision.
 
-**9.3 Record:** No exception category applies. This qualifies as a
-filesystem correctness fix.
+**Step 4.5: Stable list**
+Record: A direct lore.kernel.org/stable search returned HTTP 403, so a
+stable-list thread was not retrieved. b4's lore match for this patch-id
+only returned the linux-wireless thread above. No stable nomination
+showed up there.
 
-**9.4 Record:** The same-buffer reread case warrants the backport to
-`v7.3.6` independently of the broader series.
+## PHASE 5: CODE SEMANTIC ANALYSIS
 
-## Verification
+**Step 5.1: Functions**
+Record: No function added or edited. The new data is consumed by
+`rtw_pci_disable_caps()` from `dmi_check_system()` inside
+`rtw_pci_probe()`.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, `git describe HEAD`, and Makefile
-version. The matching project directory had no memory index. Resolved
-the candidate by a path-limited subject search and read its full message
-and trailers. The hash embedded in the submission Message-ID did not
-resolve as a local commit. |
-| 2 | Used `git show --numstat`, the three diff hunks, and local
-function bodies. Extracted the original and patched C predicates and
-exercised all four flag combinations. With both bits set, the old start
-path advanced and both old error checks missed the failure. All three
-patched decisions changed as intended. |
-| 3 | Ran targeted `git blame`, inspected the GFS2 import and later
-changes with `git show`, checked release tags and `HEAD` with `git
-merge-base --is-ancestor`, and searched file, author, function, and
-series history with path limits. Checked maintainer roles in the local
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and the separate `-a`, `-w`, and `-m` modes. The
-tool rejected combining those modes, then succeeded separately. Read the
-44-message saved thread, compared v1/v2 patch IDs, followed the
-originating warning discussion, and searched the stable archive mirror.
-Direct archive requests returned 403/503 or web-fetch errors on some
-requests. The saved mail and mirrors supplied the cited review and test
-evidence. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace VFS hard links, GFS2 transactions, both completion paths,
-read validation, withdrawal, AIL processing, and tail release. |
-| 6 | Compared both local files with the upstream parent, checked series
-ancestry, searched for equivalent fixes, and ran `git apply --check
---verbose`. Built temporary patched `log.o` and `lops.o` with
-`CONFIG_GFS2_FS=m` and verified both object files. The checkout’s saved
-configuration has GFS2 disabled. No tracked source was modified. |
-| 7–8 | Read GFS2 Kconfig, the latest 20 subsystem commits, error-flag
-setting and clearing, buffer invalidation, and journal-tail accounting.
-These establish the affected population and integrity exposure. Runtime
-incidence and actual corruption remain unverified. |
-| 9 | Checked the findings against the local [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:6). The verdict relies on the verified local code path and
-predicate behavior. |
+**Step 5.2: Callers**
+Record: `rtw8822be.c` sets `.probe = rtw_pci_probe`.
+`rtw_pci_disable_aspm` is read in `rtw_pci_clkreq_set()` and
+`rtw_pci_aspm_set()`. `rtw_pci_aspm_set()` is called from
+`rtw_pci_link_ps()`, which is `rtw_pci_ops.link_ps`. `rtw_hci_link_ps()`
+in `hci.h` calls that op. Callers of the power-save path:
+`rtw_enter_ips()` / `rtw_leave_ips()` from mac80211 idle transitions
+(`rtw_ops_config`) and `rtw_ips_work()`; `rtw_enter_lps()` from the
+watchdog in `main.c` when PS is enabled and traffic is idle;
+`rtw_leave_lps()` from the watchdog, mac80211, firmware, and coexistence
+paths. Also from NAPI poll when `rx_no_aspm` is set (8821CE-only, not
+this chip).
+
+**Step 5.3: Callees**
+Record: The quirk callback only writes two static bools. With the ASPM
+bit set, `rtw_pci_aspm_set()` and `rtw_pci_clkreq_set()` skip DBI reads
+and writes of `RTK_PCIE_LINK_CFG`.
+
+**Step 5.4: Reachability**
+Record: Reachable on every probe of an rtw88 PCI device, and on ordinary
+Wi-Fi idle/powersave and suspend/resume. On this laptop the bad path is
+the default ASPM-on configuration. An unprivileged user hits it by using
+the laptop, not by a special syscall.
+
+**Step 5.5: Similar patterns**
+Record: The same table already disables ASPM for an HP notebook and the
+ASUS TUF FA506II. This entry is the same shape, with only the ASPM bit.
+
+## PHASE 6: THIS TREE
+
+**Step 6.1: Buggy code present?**
+Record: `git describe HEAD` is `v7.3.6` (Makefile `VERSION=7
+PATCHLEVEL=3 SUBLEVEL=6`). `rtw_pci_quirks[]`, `QUIRK_DIS_CAP_PCI_ASPM`,
+and the `disable_aspm` flag are present. There is no `81N4` or IdeaPad
+S340 entry. The 8822BE driver is present. The bug exists here because
+ASPM is still enabled on this machine.
+
+**Step 6.2: Backport difficulty**
+Record: Clean apply. `git apply --check` of the commit succeeded with a
+−20 line offset. A copy of `pci.c` with the patch applied places the new
+entry immediately before the sentinel, after the FA506II quirk. The
+missing Dell and FA506IH rows are not required.
+
+**Step 6.3: Already fixed here?**
+Record: `git log --grep='IdeaPad S340' --
+drivers/net/wireless/realtek/rtw88/` is empty. `53eebd2b7f3e` is not an
+ancestor of HEAD.
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1: Criticality**
+Record: [drivers/net/wireless/realtek/rtw88] [IMPORTANT for users of
+this laptop Wi-Fi; the quirk itself is platform-specific]. A panic in
+the wireless driver takes down the machine, not just the interface.
+
+**Step 7.2: Activity**
+Record: `pci.c` is still receiving quirk and bugfix commits through
+mid-2026 (HP in March, ASUS FA506II in July, both in this tree). The
+quirk mechanism is current, not a stale interface.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1: Who**
+Record: Platform-specific. Lenovo systems whose DMI vendor is `LENOVO`
+and whose product name contains `81N4`, using the in-tree RTL8822BE
+(`10ec:b822`) under `CONFIG_RTW88` PCI. Everyone else is unchanged.
+
+**Step 8.2: Trigger**
+Record: Default behavior whenever that card probes and later enters link
+power save or the machine suspends. Common for an owner of this laptop.
+Not a crafted-userspace security bug.
+
+**Step 8.3: Failure mode**
+Record: Disconnects, driver failing to load, resume failure, and kernel
+panics, as reported by the author and accepted by the maintainer.
+Severity CRITICAL on the affected machines. No independent oops trace
+was attached to the thread; the mechanism matches prior rtw88 ASPM
+quirks that were taken for hard lockups and devices falling off the bus.
+
+**Step 8.4: Risk vs benefit**
+Record: Benefit is high for those laptops (stops panics and failed
+resume without a kernel command line). Risk is very low: nine lines,
+existing callback, DMI-scoped, maintainer-acked, and verified to apply
+in the right place. Power cost is ASPM left off on that one model, which
+is the intended workaround.
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1: Evidence**
+For: Real device failure including panics and failed resume; same fix
+pattern as quirks already in v7.3.6; sets the flag the reporter already
+verified via `disable_aspm=1`; nine lines; maintainer Acked-by and
+applied; prerequisites are in this tree; patch applies cleanly; not
+already present.
+Against: Affects one laptop family; no separate bug tracker or panic log
+in the thread; stable-list search could not be fetched (HTTP 403). Those
+do not outweigh a maintainer-acked hardware quirk for a panic.
+Unresolved: No public stack trace beyond the author's description.
+Stable mailing-list history was not readable.
+
+**Step 9.2: Stable rules**
+1. Obviously correct and tested? PASS. It reuses the existing quirk
+   callback. The author tested the equivalent module parameter.
+   Maintainer acked v2.
+2. Fixes a real bug that affects users? PASS. Connectivity loss, failed
+   resume, failed probe, and panics on this laptop.
+3. Important issue? PASS. Kernel panic and suspend/resume failure,
+   severity CRITICAL for affected users.
+4. Small and contained? PASS. +9 lines in one table.
+5. No new features or APIs? PASS. No new ABI; it automates an existing
+   module parameter for one DMI match.
+6. Applies to this tree? PASS. `git apply --check` succeeded; result
+   lands in `rtw_pci_quirks[]`.
+
+**Step 9.3: Exception category**
+Record: Hardware quirk / workaround. This category is accepted in stable
+when the driver already exists, which it does.
+
+**Step 9.4: Decision**
+Backport it to v7.3.6. Owners of the IdeaPad S340-14IWL hit a panic and
+a dead Wi-Fi device with the code that is already in this tree, and the
+fix is a DMI row on the quirk path this tree already uses.
+
+Verification:
+- [Phase 1] Commit `53eebd2b7f3e`: subject, body, Acked-by Ping-Ke Shih,
+  Link msgid `20260823094640.22585-1-atailhan2006@gmail.com`. No Fixes,
+  Reported-by, or Cc: stable.
+- [Phase 2] `git show 53eebd2b7f3e`: +9 lines, one `rtw_pci_quirks[]`
+  entry, `driver_data = (void *)BIT(QUIRK_DIS_CAP_PCI_ASPM)`.
+- [Phase 2] Local `pci.c`: `rtw_pci_disable_aspm` is honored in
+  `rtw_pci_clkreq_set()` (line 1325) and `rtw_pci_aspm_set()` (line
+  1366). Probe calls `dmi_check_system()` at line 1822 before
+  `rtw_pci_phy_cfg()`.
+- [Phase 3] `git blame` on the quirk table: infrastructure
+  `b2bf9d61e14af` (2026-03-16), FA506II `b0034a2e41560`. Both `merge-
+  base --is-ancestor` of HEAD: yes. Dell `ab468ac0156f0` and FA506IH
+  `c5a8c4936dc5d`: not ancestors.
+- [Phase 3] `git log -S rtw_pci_disable_aspm -- pci.c` includes
+  `68aa716b7dd36` (2020), ancestor of HEAD.
+- [Phase 3] `git merge-base --is-ancestor 53eebd2b7f3e HEAD` exit 1.
+  `git log --grep='IdeaPad S340' -- rtw88/` empty.
+- [Phase 4] `b4 dig -c 53eebd2b7f3e` found the v2 thread. `b4 dig -a`
+  showed v1 (2026-08-20) and v2 (2026-08-23). `b4 dig -w`: To pkshih, Cc
+  linux-wireless and linux-kernel.
+- [Phase 4] v1 mbox: maintainer asked to drop extra parentheses;
+  Bitterblue Smith asked for the chip name. v2 mbox: both addressed;
+  Acked-by; applied to rtw-next as `53eebd2b7f3e`.
+- [Phase 5] `rtw8822be.c` PCI ID `0xB822`, `.probe = rtw_pci_probe`.
+  `rtw_hci_link_ps()` calls `hci.ops->link_ps`. Power-save callers in
+  `mac80211.c`, `main.c` watchdog/`rtw_ips_work`, `ps.c`.
+- [Phase 5] `dmi_matches()` in `drivers/firmware/dmi_scan.c` uses
+  `strstr` for non-exact `DMI_MATCH`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. Lenovo
+  strings absent from `rtw88/`.
+- [Phase 6] `git apply --check` of the commit: hunk succeeded at 1789.
+  Applied copy shows the new entry between FA506II and `{}`.
+- [Phase 8] Failure mode is taken from the committed message and the
+  maintainer's ack. No separate oops log was in the thread.
+- UNVERIFIED: lore.kernel.org/stable search returned HTTP 403, so a
+  stable-list discussion was not read. No follow-up that changes this
+  DMI match was found via b4 patch-id search.
 
 **YES**
 
- fs/gfs2/log.c  | 4 ++--
- fs/gfs2/lops.c | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ drivers/net/wireless/realtek/rtw88/pci.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/fs/gfs2/log.c b/fs/gfs2/log.c
-index 78bba8cc10b8f..e3e0dcb1f5673 100644
---- a/fs/gfs2/log.c
-+++ b/fs/gfs2/log.c
-@@ -107,7 +107,7 @@ __acquires(&sdp->sd_ail_lock)
- 		gfs2_assert(sdp, bd->bd_tr == tr);
+diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
+index 04d751cef46a3..66d2e5f514447 100644
+--- a/drivers/net/wireless/realtek/rtw88/pci.c
++++ b/drivers/net/wireless/realtek/rtw88/pci.c
+@@ -1809,6 +1809,15 @@ static const struct dmi_system_id rtw_pci_quirks[] = {
+ 		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
+ 					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
+ 	},
++	{
++		.callback = rtw_pci_disable_caps,
++		.ident = "Lenovo IdeaPad S340-14IWL",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "81N4"),
++		},
++		.driver_data = (void *)BIT(QUIRK_DIS_CAP_PCI_ASPM),
++	},
+ 	{}
+ };
  
- 		if (!buffer_busy(bh)) {
--			if (buffer_uptodate(bh)) {
-+			if (!buffer_write_io_error(bh)) {
- 				list_move(&bd->bd_ail_st_list,
- 					  &tr->tr_ail2_list);
- 				continue;
-@@ -321,7 +321,7 @@ static int gfs2_ail1_empty_one(struct gfs2_sbd *sdp, struct gfs2_trans *tr,
- 			active_count++;
- 			continue;
- 		}
--		if (!buffer_uptodate(bh) &&
-+		if (buffer_write_io_error(bh) &&
- 		    !cmpxchg(&sdp->sd_log_error, 0, -EIO))
- 			gfs2_io_error_bh(sdp, bh);
- 		/*
-diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
-index b8c9024c9fede..84b1adb21be4d 100644
---- a/fs/gfs2/lops.c
-+++ b/fs/gfs2/lops.c
-@@ -48,7 +48,7 @@ void gfs2_pin(struct gfs2_sbd *sdp, struct buffer_head *bh)
- 	clear_buffer_dirty(bh);
- 	if (test_set_buffer_pinned(bh))
- 		gfs2_assert_withdraw(sdp, 0);
--	if (!buffer_uptodate(bh))
-+	if (!buffer_uptodate(bh) || buffer_write_io_error(bh))
- 		gfs2_io_error_bh(sdp, bh);
- 	bd = bh->b_private;
- 	/* If this buffer is in the AIL and it has already been written
 -- 
 2.53.0
 
