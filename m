@@ -1,62 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874546;
-	b=WK+mKBDcCaxPF82nW7yyRHi3hf8QCr0KnnLtuAqIWzlnIci5AsRjJK1dqUKScyY42Xqe
-	 SzgmN1D3SJBmphZA5wr4Ne3QrEONlID6cjJFIVPEpknbUlcwqY8BxLvKZK+/I57LsRkMz
-	 VVkR8lQ0mQ72xYIzCYkA8JTPPdxU1HxpV+uzskKDnVxgzli9dunuZ4OO+z96mGK0J31W9
-	 N78Q4RblYDI6ovzR5mNdNoIRUwIY7zEAzryAF3CqCpCNeHX7vr0vtNex+k/E9xjWqm4bz
-	 s/FMZWmdI3B5MKRakrKwY7NcTLuyyuIisPBP/Q+m0WuvZd1H87+2XM74xb53UAlGiPA==
+	t=1797874548;
+	b=nJgX2xQbHVUkln0jvnXesq0vUrhW2rAG1Xy66Uh06MfTPf0pfJme4JJoHWXF946gugpc
+	 QPGvaVjFLwKTIA6lkHk3W/Zf1CQ/nvaG5DNHJRar7IBmF0hlg/quWmvFjM2+yphOg/nmX
+	 sbCVspzhYws0RuDzuED53mrDlYqh1MemL+pATRHRTbWFkaA+O0vhtBVTPP23xndv3sMob
+	 7+q86IePZpMvrryIOHueu114lobt2Gt0JDzOVN5Zv5oH/oO55J/hacW54BQ2sD4YIuCTX
+	 pmwI5mSpishdyrA8XGpsv70o5kaomuK/uQalyzWqMtEOXXgUoX3Nh0K7iRCB1sQMkBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874548;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=M3xiAFco69qQyUPg1Ozrpu72L14X4/VSVpY5LISzYWY=;
-	b=ffILyi2L8eYHVKtDWrvNwLFLHTNtqEsgHNRnbOnk6H3WRhSL992iLXvIf89qNQgSwcbC
-	 DcR25eLRd7nrnDpvHQ/vbIsocXxJHGgBQcWOnYB6nCZ3fpMNzIKcKBtWJW7y49VjTdfUv
-	 fGWVR2KyypWqibZ1b6yAceONdXidm9Mr08N20pvAlbPKs4DjYUAyDvIy32sXM9aUZvuDZ
-	 wECRd6XwXtyttR3060Dt03gSXImq6YiezB4jq52PDlG8F2UVyssBne5pAOoDllU/D4rDU
-	 ANdG3ha2ZI+meU/enL5isJp8FKHX6Svn2yZqeF6c5lHFtUzHLSKCnlRNZN9YZkg/9OQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=3yEwqyQdzI8/IPO6kQcpn3xd/5dPuqvhQwntAzdjK/Y=;
+	b=XY271XiFoNG+fs+wLIlc6NDksuHlwZeCwO7Ev3Iwog1dqPyc6/leRMY8xC9bXCtprWEU
+	 /R51vU+gDjU8pYThVQfYFwVc1fx9rtpdG0298Hh6WZAoAo3I90eTdJJx2T9oLLP0hKTHc
+	 zRG784XzWZI2Aor+uVUte5L5aXYM9nc8CirCpzrPcSsZvhiir5/knlZkMOlfjuXjDsE9Q
+	 Zs3RJTg2z6VkF6JI2MjwPTC30GheB4bSbqlwFffwYX/LahaiKDQstDZF+zxCjfRl1hoXw
+	 RkFanYkuYdQPTEyFXuBbIiU8vUJsgL++dhrV7Npp/z8CplBRV56D3v4Mt9hNuwpsmPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUaulLYk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAmIgbr7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A1560AD6C3;
-	Mon, 21 Dec 2026 17:35:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5A3606A6A3;
+	Mon, 21 Dec 2026 17:35:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUaulLYk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A3B1F000E8;
-	Mon, 21 Dec 2026 17:35:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAmIgbr7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA22C1F000DA;
+	Mon, 21 Dec 2026 17:35:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874546;
-	bh=M3xiAFco69qQyUPg1Ozrpu72L14X4/VSVpY5LISzYWY=;
+	s=k20260515; t=1797874548;
+	bh=3yEwqyQdzI8/IPO6kQcpn3xd/5dPuqvhQwntAzdjK/Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RUaulLYkrfx2+sO5f4Y5lC3MDk1Y4RtFMILYnr+2gjMsnR0ca5a2+Vt/ufU0I3/ZF
-	 TEA7Rejt7detHzUvabYeiNCXq5MzbajfX4G9YTyTMVsVvE1YuLPBBy/PCpN2taaj4q
-	 zGSSngZ/uOdtjLAoItd/30+aRuOPumaEnbAkrDxv+C7vS+rimyLnjgpF4eR37GhGhZ
-	 YXEzrGkxoAXEcQg3i9YMiLACIAAlpULTtml974AHvNHB84ZnonChPYcFGl7BJxm3QQ
-	 V0CEDHBIeP8StREzO/GmIzh/Z4y7ZwVAm23m0VkcwHZGsqpndkcuyqIrAmvKtvTrwq
-	 YfpAvKqKkgLnQ==
+	b=OAmIgbr7c8lY6BsmrCh4ZXHZu5s71pHE181WHUvy4e1zH3piSws5j/LQ1KXrTfPzz
+	 6/vqu9JXhQ//Pj+3rRHzXgiyyz9VAOZk+nZ6Oq1NJG1cFJQs+eg/53vI0xADeggUIH
+	 S08h9Kn4M6pexYg1YbY3ewEa7e3E/GCJzAlB0DaruXXiFuiGk3YImsuRsrZ6Ka+MZ2
+	 mp3rxQSv6HfGVoUAd8UoTJnP3Uk6kSEn3utEjTsBmhU5PDXEW2gJeubPzAbfiTUMNx
+	 oGex0Ldvi/TAQ7+s0tnIc6j521OCXZXV16+MuN5bldgMwdH4WDPFwNInC5zfXPWrLW
+	 W9pPfL/TauIoA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zong-Zhe Yang <kevin_yang@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	amitk@kernel.org,
+	thara.gopinath@gmail.com,
+	agross@kernel.org,
+	andersson@kernel.org,
+	rafael@kernel.org,
+	daniel.lezcano@linaro.org,
+	linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: fix ctrl_sco_cck for Wi-Fi 7
-Date: Mon, 21 Dec 2026 12:00:43 -0500
-Message-ID: <20261221171316.1184659-728-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] thermal/drivers/qcom/tsens: Widen temperature limits to match hardware range
+Date: Mon, 21 Dec 2026 12:00:44 -0500
+Message-ID: <20261221171316.1184659-729-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,331 +71,352 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zong-Zhe Yang <kevin_yang@realtek.com>
+From: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
 
-[ Upstream commit 6c6130c4d53f260c7ccf324eb5c90454c319d5a3 ]
+[ Upstream commit eca1247443d41f695c389e4109c2d7986f8fd95e ]
 
-Wi-Fi 7 chips have function to control SCO (Symbol Carrier Offset) for
-CCK. The corresponding valid primary channels are from 1 to 14, i.e.
-array index is from 0 to 13. So, fix the condition.
+The TSENS v2 software driver currently clamps trip_min_temp and
+trip_max_temp to -40°C and 120°C respectively. However, the
+TSENS v2 hardware temperature threshold registers support a wider
+programmable range from -204°C to +204°C.
 
-Resolve INTEGER_OVERFLOW (Overflowed array index read) reported by
-Coverity.
+On newer chipsets using TSENS v2, devices may legitimately operate
+beyond the existing software limits (for example, up to 130°C). When a
+trip temperature is programmed outside the software clamped range, it is
+constrained to 120°C on the upper end or -40°C on the lower end.
+If the actual temperature continues to exceed this clamped limit, the
+threshold is immediately violated again, which can result in a
+continuous interrupt storm.
 
-Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260909070004.35353-6-pkshih@realtek.com
+Expand the TSENS v2 software trip temperature limits to match the full
+hardware supported range (-204°C to +204°C). This avoids repeated
+threshold reprogramming and ensures correct trip handling on TSENS v2
+based platforms.
+
+Signed-off-by: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260508100700.772985-3-priyansh.jain@oss.qualcomm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6c6130c4d53f` to the checked-out Linux v7.3.6 tree.** Both
-affected drivers silently skip two PHY register writes on channel 14,
-which the local driver lists as a valid 2.4 GHz channel. The same guard
-admits channel zero, which would index past both threshold tables. The
-patch applies cleanly, and both corrected helpers passed an exhaustive
-test of their 8-bit inputs. The channel-14 defect justifies the backport
-independently of whether channel zero can reach the hardware path.
+**Backport `eca1247443d41` to the checked-out v7.3.6 tree.** This tree
+has a concrete mismatch. Kaanapali configures a 120°C hot trip followed
+by a 125°C critical trip on a level-triggered TSENS v2 sensor. After the
+hot trip is crossed, the driver can program 120°C again when the thermal
+core asks for 125°C. The interrupt can then remain asserted while the
+temperature is still below the next trip. The patch lets the driver
+program the requested 125°C threshold. It applies cleanly. [Kaanapali
+trips](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:6259) · [Interrupt
+configuration](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:3723) · [Driver
+clamp](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:770)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `wifi: rtw89`. Action `fix`. The stated intent is to
-correct the primary-channel range used for Wi-Fi 7 CCK symbol carrier
-offset programming. |
-| 1.2 | The complete trailers are `Signed-off-by: Zong-Zhe Yang
-<kevin_yang@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-<pkshih@realtek.com>`, and `Link:
-https://patch.msgid.link/20260909070004.35353-6-pkshih@realtek.com`.
-Coverity is credited in the body. There are no `Fixes`, `Reported-by`,
-`Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. |
-| 1.3 | The author identifies valid channels 1–14, valid indices 0–13,
-and Coverity’s “Overflowed array index read” finding. The message gives
-no affected release, crash trace, reproduction procedure, or observed
-radio symptom. |
-| 1.4 | This is an explicit bounds fix. Reading the caller reveals an
-additional consequence worth weighing for stable: the old rejection of
-channel 14 silently skips its calibration writes. |
+- **1.1 Record:** Subsystem `thermal/drivers/qcom/tsens`. Action
+  `Widen`. The author intends to align the generic TSENS v2 trip limits
+  with its programmable threshold range.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Priyansh
+  Jain <priyansh.jain@oss.qualcomm.com>`, `Signed-off-by: Daniel Lezcano
+  <daniel.lezcano@kernel.org>`, `Reviewed-by: Konrad Dybcio
+  <konrad.dybcio@oss.qualcomm.com>`, and the linked submission. There
+  are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailers. [Commit’s Link trailer](https://patch.msgid.link/20260508100
+  700.772985-3-priyansh.jain@oss.qualcomm.com)
+- **1.3 Record:** The author describes valid temperatures beyond the old
+  software bounds, gives 130°C as an example, and identifies a
+  continuous interrupt storm as the possible symptom. The message gives
+  no kernel release, IRQ measurements, or crash trace. [Author’s
+  submission](https://lists.openwall.net/linux-kernel/2026/05/08/725)
+- **1.4 Record:** The subject describes a range increase, but the body
+  identifies a functional bug. The existing driver accepts a trip
+  request and returns success after writing a different threshold.
+  [Threshold writes and return value](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:770)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | `rtw8922a.c` and `rtw8922d.c` each have one insertion and one
-deletion. Only `rtw8922a_ctrl_sco_cck()` and `rtw8922d_ctrl_sco_cck()`
-change. |
-| 2.2 | Both hunks change the same normal channel-setup path.
-Previously, 14 returned `-EINVAL` before either write, while zero passed
-the guard. The new condition accepts exactly 1–14. Channel 14 now uses
-entry 13 of each table, and zero returns before either lookup. |
-| 2.3 | This fixes an off-by-one upper bound and a missing lower bound.
-With zero input, `primary_ch - 1` evaluates to `-1`, which converts to
-255 when assigned to `u8 ch_element`. Each table has 14 entries. The
-invalid operation is a **read** from each table. |
-| 2.4 | Regression risk is low. Only inputs 0 and 14 change behavior. I
-compiled the corrected helper bodies with their actual tables and a
-recording substitute for PHY writes. All 256 inputs per helper produced
-the expected return value, write count, and threshold values. |
+- **2.1 Record:** One file, `drivers/thermal/qcom/tsens-v2.c`, one hunk,
+  two additions and two deletions. Only the `tsens_v2_feat` initializer
+  changes. No function changes. [Feature table](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:50)
+- **2.2 Record:** On the normal trip-programming path, the old bounds
+  are −40,000 and 120,000 millidegrees Celsius. The new bounds are
+  −204,000 and 204,000. Requests inside the old interval produce the
+  same values. A 125,000 request changes from register value `1200` to
+  `1250`.
+- **2.3 Record:** This is a threshold-programming logic error. The v2
+  driver uses deci-Celsius and 12-bit upper and lower fields. The
+  proposed endpoints encode as −2040 and +2040, both representable in a
+  signed 12-bit field. [Conversion](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:412) · [Register
+  definitions](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:102)
+- **2.4 Record:** The correction is surgical. It changes neither the
+  configured thermal policy nor the critical-threshold register. The
+  meaningful regression question is how older devices sharing
+  `tsens_v2_feat` handle the wider values, including when the core
+  requests an open-ended window. The reviewer raised that question
+  explicitly. [Core window defaults](/home/sasha/linux-
+  cve/drivers/thermal/thermal_core.c:551) · [Reviewer’s
+  question](https://lkml.rescloud.iu.edu/2604.3/12389.html)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the RTL8922A guard and index to `f59cb1a03098`
-(“add set_channel BB part”), first present in v6.9. The RTL8922D
-equivalent came from `521f3a653dbe` (“add set channel of BB part”),
-first present in v7.1. Both introducing commits are ancestors of the
-local `HEAD`. |
-| 3.2 | There is no `Fixes` trailer to follow. The line blame and
-release-tag ancestry checks establish provenance directly. |
-| 3.3 | Recent local changes include `b9f582e939f6` for the RTL8922D 2.4
-GHz TX time limit and `89833570775a` for scan calibration. Both old
-guards remain intact. The candidate was submitted in a series and
-applies independently. |
-| 3.4 | Zong-Zhe Yang is a recurring rtw89 contributor. File-limited
-history includes TX-shape work in `ed74acea8320` and RTL8922D
-configuration in `756abe2ebe3e`. The local `MAINTAINERS` entry names co-
-signer Ping-Ke Shih as rtw89 maintainer. |
-| 3.5 | No prerequisite was identified. Both functions, tables, and
-write helpers already exist. The candidate changes only the comparisons,
-and its unmodified diff passes `git apply --check`. |
+- **3.1 Record:** Blame attributes the current initializer lines to
+  `f63baced3839f`, first present in v6.2. The restriction itself dates
+  to `634e11d5b450a`, first present in v5.5, which introduced the
+  literal clamp with interrupt support. `a7ff82976122e` subsequently
+  moved that code into `tsens.c`. All three are ancestors of local
+  `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. Inspecting the historical
+  diffs independently established that `f63baced3839f` preserved the
+  earlier generic limits when it made them configurable per platform.
+- **3.3 Record:** Later file history includes IPQ8074 support, v2
+  calibration, suspend, and wake-IRQ changes. The candidate was
+  submitted as patch 2/2. Its two assignments have standalone effect.
+- **3.4 Record:** Priyansh Jain is a recurring TSENS contributor. Local
+  history includes his suspend, temperature-read, and wake-IRQ work.
+  `MAINTAINERS` names Amit Kucheria and Thara Gopinath for TSENS, Daniel
+  Lezcano for thermal, and Konrad Dybcio for ARM/Qualcomm. [TSENS
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22642) · [Thermal
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:27135) · [Qualcomm
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:3432)
+- **3.5 Record:** No prerequisite needs backporting. The companion
+  temperature-read change, `e28ef2f3ccea2`, is already an ancestor of
+  `HEAD`. It changes sampling in `tsens.c` and `tsens.h`. The range
+  correction uses existing fields and conversion code.
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. Its revision search
-returned v1, posted September 9, 2026, as patch 05/15. The recovered
-thread contains the maintainer’s series-application reply. I found no
-patch-specific objection, requested revision, testing claim, or stable
-nomination in that thread. [Original
-submission](https://lore.kernel.org/linux-
-wireless/20260909070004.35353-6-pkshih@realtek.com/) |
-| 4.2 | `b4 dig -w` identified Ping-Ke Shih, `linux-
-wireless@vger.kernel.org`, and Realtek recipients `dian_syuan0116`,
-`echuang`, `phhuang`, and `kevin_yang` at `realtek.com`. The maintainer
-signed off. No independent reviewer or tester is identified. |
-| 4.3 | The linked message reports Coverity’s static-analysis finding.
-The archive search returned the submission series. A separate user
-report, affected-user count, or hardware failure was unverified. |
-| 4.4 | The cover letter groups patches 05–08 as Coverity fixes. Patch
-06, `cfa33d16a418`, handles a related index calculation in RTL8852A, a
-different file. It is independent of these two Wi-Fi 7 guards. [Series
-cover letter](https://lore.kernel.org/linux-
-wireless/20260909070004.35353-1-pkshih@realtek.com/) |
-| 4.5 | Stable-list searches for `ctrl_sco_cck` and the rtw89 overflow
-wording returned no matching discussion. A control search on the same
-archive found the v7.3.6 release messages. |
+- **4.1 Record:** The author posted v1 on April 30 and v2 on May 8,
+  2026. Both propose the same two limits. On v1, Konrad asked whether
+  they also hold for MSM8996 and MSM8953. He gave v2 his `Reviewed-by`.
+  I found no NAK or later author revision of the range change. The later
+  v5 submission concerns the companion read patch. [v1
+  submission](https://lists.openwall.net/linux-kernel/2026/04/30/369) ·
+  [v1 review](https://lkml.rescloud.iu.edu/2604.3/12389.html) · [v2 revi
+  ew](https://lore.kernel.org/r/c97ffe81-7664-4647-b60d-
+  fd2cd6f54708@oss.qualcomm.com)
+- **4.2 Record:** `b4 dig -w` and the original headers identify Amit
+  Kucheria, Thara Gopinath, Rafael Wysocki, Daniel Lezcano, Zhang Rui,
+  and Lukasz Luba as recipients. The submission copied `linux-pm`,
+  `linux-arm-msm`, `linux-kernel`, Manaf Pallikunhi, and the author.
+  Konrad supplied the recorded review. [Original submission and
+  headers](https://lists.openwall.net/linux-kernel/2026/05/08/725)
+- **4.3 Record:** The `Link:` leads to the patch. I found no separate
+  field report, affected-user count, or hardware test result. Two
+  kernel-test-robot replies reported misleading indentation in
+  `get_temp_tsens_valid()` from the companion patch. The range hunk
+  contains no such code. [GCC report](https://lists.openwall.net/linux-
+  kernel/2026/05/14/1506) · [Clang
+  report](https://lists.openwall.net/linux-kernel/2026/05/14/1661)
+- **4.4 Record:** The cover letter distinguishes atomic sensor sampling
+  in patch 1 from threshold programming in patch 2. The later standalone
+  sampling submission confirms that distinction. [Series cover letter](h
+  ttps://lkml.rescloud.iu.edu/hypermail/linux/kernel/2605.1/00554.html)
+  · [Standalone sampling patch](https://lore.kernel.org/r/20260514113643
+  .1954111-1-priyansh.jain@oss.qualcomm.com)
+- **4.5 Record:** No stable nomination or objection appeared in the
+  retrieved review threads. Direct stable-archive searches failed, and
+  fallback searches yielded no independently verifiable stable
+  discussion. The broader stable-list history is **unverified**.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | The only modified functions are the two chip-specific
-`ctrl_sco_cck()` helpers. [RTL8922A](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:1149) ·
-[RTL8922D](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:1278) |
-| 5.2 | Each helper has one direct caller, its chip’s
-`set_channel_bb()`. Both callers check for the 2.4 GHz band, pass
-`chan->primary_channel`, and ignore the return value. Thus channel setup
-continues after the old guard rejects 14. [RTL8922A
-caller](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:2179) · [RTL8922D
-caller](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:2502) |
-| 5.3 | Each helper calls `rtw89_phy_write32_idx()` twice, once with the
-Barker threshold and once with the CCK threshold. That function selects
-the PHY register address and performs a masked write. [PHY write
-helper](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/phy.c:2111) |
-| 5.4 | mac80211 channel configuration or channel-context assignment
-reaches `rtw89_set_channel()`, then the chip’s `set_channel()`,
-`set_channel_bb()`, and the affected helper. The driver takes the
-primary channel from `channel->hw_value`. Its 2.4 GHz table explicitly
-contains 2484 MHz with hardware value 14 and contains no zero entry.
-This establishes the channel-14 path where that channel is permitted.
-Userspace reachability of zero remains unverified. [Channel
-table](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:40) · [Channel
-conversion](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:402) · [Chip
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:568) |
-| 5.5 | RTL8851B and RTL8852B also derive a table index from `primary_ch
-- 1`. RTL8852A has a bandwidth-dependent calculation addressed by series
-patch 06. These comparisons establish a shared programming pattern.
-Their reachability and backport merits are outside this verdict. |
+- **5.1 Record:** No function is added or modified. The runtime consumer
+  of the changed fields is `tsens_set_trips()`. [Driver
+  callback](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:750)
+- **5.2 Record:** `tsens_probe()` selects the platform feature table.
+  `tsens_register()` registers `tsens_of_ops` with each thermal zone.
+  The thermal core calls its `.set_trips` callback when the requested
+  window changes. [Platform-data selection](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:1425) · [Zone
+  registration](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:1326)
+  · [Callback dispatch](/home/sasha/linux-
+  cve/drivers/thermal/thermal_trip.c:54)
+- **5.3 Record:** `tsens_set_trips()` clamps and converts both bounds,
+  writes `LOW_THRESH` and `UP_THRESH` under the existing lock, then
+  unmasks both interrupts. The v2 enable operation clears the
+  corresponding mask bit. [Threshold programming](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:770) · [v2 IRQ
+  control](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:448)
+- **5.4 Record:** The threaded upper/lower IRQ handler checks violation
+  status and calls `thermal_zone_device_update()`. The core computes the
+  next window and caches the **requested** bounds. If that request stays
+  at 125°C while hardware was programmed to 120°C, the core can skip the
+  register write on subsequent updates. Repeated IRQs therefore do not
+  require repeated writes. This path is hardware-driven and requires no
+  userspace action. [IRQ handler](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens.c:685) · [Window
+  calculation](/home/sasha/linux-cve/drivers/thermal/thermal_core.c:534)
+  · [Window cache](/home/sasha/linux-
+  cve/drivers/thermal/thermal_trip.c:63)
+- **5.5 Record:** Generic v2, legacy MSM8996, and automotive v2 platform
+  data share the changed table. The separate IPQ8074 and IPQ5332 feature
+  tables specify 0–204°C. Older TSENS generations also have their own
+  tables. [Platform-data mappings](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:268) · [IPQ
+  bounds](/home/sasha/linux-cve/drivers/thermal/qcom/tsens-v2.c:61)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. Both
-target files match `HEAD` and contain `if (primary_ch >= 14)`. [RTL8922A
-guard](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:1155) · [RTL8922D
-guard](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:1284) |
-| 6.2 | The exact upstream diff passes `git apply --check --verbose` for
-both files. Git located the RTL8922D hunk 39 lines earlier. No edit or
-prerequisite patch is needed. |
-| 6.3 | The local file history search found no equivalent correction.
-Direct inspection confirms both faulty comparisons are still in use. |
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6` at
+  `1a0388846138`. The old limits are present at lines 57–58. [Local
+  feature values](/home/sasha/linux-
+  cve/drivers/thermal/qcom/tsens-v2.c:57)
+- **6.2 Record:** The complete local `tsens-v2.c` and the candidate’s
+  parent version have the identical blob ID
+  `2ee117aa91baeab7aa52c96d8f5512efef5d1f16`. `git apply --check
+  --index` passed on the candidate diff. No backport adjustment is
+  needed.
+- **6.3 Record:** Path-limited history searches and inspection of the
+  active callback found no equivalent correction. The local driver still
+  clamps both bounds to the old table values and enables both IRQs.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL.** The change is confined to Realtek RTL8922A/D
-wireless baseband programming. The local Kconfig selects these
-implementations for RTL8922AE, RTL8922AU, and RTL8922DE adapters.
-[Driver configuration](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/Kconfig:149) |
-| 7.2 | The subsystem is active. Its latest 20 local commits include USB
-RX aggregation, scan-offload fixes, firmware validation, and RTL8922DE
-enablement. Line blame shows the affected guards date to the original
-baseband implementations. |
+- **7.1 Record:** **PERIPHERAL** by reach. This affects Qualcomm SoC
+  thermal monitoring on devices using the shared v2 feature table, built
+  through `CONFIG_QCOM_TSENS`. [Kconfig](/home/sasha/linux-
+  cve/drivers/thermal/qcom/Kconfig:2) · [Driver build
+  rule](/home/sasha/linux-cve/drivers/thermal/qcom/Makefile:2)
+- **7.2 Record:** The subsystem is actively maintained. The latest 20
+  local Qualcomm thermal commits include TSENS sampling and wake-IRQ
+  work alongside other Qualcomm thermal-driver changes. The threshold
+  restriction predates that activity.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is users of the two chip families with
-2.4 GHz enabled. The demonstrated programming error concerns operation
-on channel 14. |
-| 8.2 | Every call to either old helper with channel 14 skips both
-writes. There is no timing requirement. Use of channel 14 in the field
-was not quantified. The explicit nl80211 channel-setting operation
-requires administrative permission in the relevant namespace. No
-unprivileged trigger for zero was verified. |
-| 8.3 | **MEDIUM** for the demonstrated failure: the driver omits both
-channel-specific thresholds. The out-of-bounds read is also established
-at the helper boundary if zero arrives. A field connectivity failure,
-kernel crash, disclosure, or privilege escalation was not established. |
-| 8.4 | **Targeted benefit, low regression risk.** The patch restores
-the intended programming for a listed channel and enforces the bounds of
-both tables. The exhaustive test found that the other 254 input values
-retain their previous acceptance or rejection behavior. |
+- **8.1 Record:** The affected population is platform- and
+  configuration-specific. Kaanapali is a verified in-tree example. Its
+  `tsens0` uses the generic v2 compatible and a level-high `uplow`
+  interrupt. [Sensor and interrupt binding](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:3723)
+- **8.2 Record:** With Kaanapali’s 125°C trip pending, a temperature
+  between 120°C and 125°C can keep the old hardware threshold violated.
+  This follows from the configured trips and driver path. Field
+  frequency and deliberate unprivileged triggering are unverified.
+  [Configured trip sequence](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:6262)
+- **8.3 Record:** **HIGH** on an affected device. The failure mode is a
+  persistent thermal IRQ storm while the temperature remains outside the
+  incorrectly programmed window. I found no measured IRQ rate,
+  demonstrated system hang, or security impact. [Author’s failure
+  description](https://lists.openwall.net/linux-kernel/2026/05/08/725)
+- **8.4 Record:** **High benefit when triggered, low regression risk.**
+  The fix restores an actual in-tree trip value, fits the existing
+  register encoding, and changes only two constants. The remaining
+  uncertainty is hardware validation across older users of the shared
+  table.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the reachable channel-14
-programming error, the invalid zero index, the exact fit to both local
-helpers, and 512 passing helper-level cases. The limiting evidence is
-the narrow hardware and channel scope, the absence of a hardware test or
-field report, and the unverified runtime origin of zero. The decision
-rests on the verified channel-14 defect.
+- **9.1 Record:** Evidence for backporting includes the concrete 125°C
+  configuration, the level-triggered IRQ path, representable endpoints,
+  maintainer review, successful software tests, and exact local
+  applicability. The evidence against is limited to the shared table’s
+  reach and the absence of a verified per-chip hardware test. Hardware
+  storm measurements and comprehensive stable-list history remain
+  unresolved.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The accepted interval maps
-exactly to indices 0–13. Both compiled helpers passed all 256 inputs
-with recorded PHY writes. |
-| Fixes a real bug affecting users | PASS | Both local drivers skip
-required threshold programming for a listed operating channel. |
-| Important issue | PASS | Silent hardware misprogramming is a concrete
-driver correctness issue. The fix also removes a conditional out-of-
-bounds read. |
-| Small and contained | PASS | Two one-line replacements in one driver
-family, +2/−2 total. |
-| No new feature or API | PASS | Only the bounds of an existing table
-lookup change. |
-| Applies to this tree | PASS | Both upstream hunks pass the local apply
-check. |
+| Obviously correct and tested | PASS | Register layout and conversion
+agree. The patched object built with `W=1`. Seven trip-window cases
+passed with mocked I/O. Hardware validation remains unverified. |
+| Real bug affecting users | PASS | An actual platform configuration
+requests 125°C through a driver that writes 120°C. |
+| Important issue | PASS | A persistently violated level interrupt can
+repeatedly invoke the thermal handler. |
+| Small and contained | PASS | Two constants replaced in one driver
+initializer. |
+| No new feature or API | PASS | The existing thermal callback and
+register interface implement the correction. |
+| Applies to this checkout | PASS | Identical preimage and successful
+indexed apply check. |
 
-**9.3 Record:** No exception is needed. This is an ordinary driver
-correctness fix.
-
-**9.4 Record:** The verified benefit on v7.3.6 outweighs the regression
-risk.
+- **9.3 Record:** Ordinary hardware-driver correctness fix. No exception
+  category is needed.
+- **9.4 Record:** Backport the two-line change as submitted to this
+  checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, Makefile, `git describe HEAD`, and
-exact candidate subject on named refs. Read the full commit object with
-`git show`. The matching project directory had no memory index. Initial
-sandbox startup failed because `/tmp` had exhausted its inodes. The
-checkout checks succeeded on retry. |
-| 2 | Compared `git show --numstat` and both full hunks against the
-submitted diff. Verified the table lengths, types, subtraction, return
-paths, and writes directly. |
-| 3 | Ran line-limited `git blame` on both files, inspected the
-introducing commits, and used `git merge-base --is-ancestor` against the
-preceding release, first release candidate, final release, and local
-`HEAD`. Checked path-limited file, author, and function history and the
-rtw89 `MAINTAINERS` entry. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read the
-recovered series and reply. Direct web and HTTPS archive fetches failed.
-The b4/liblore archive path recovered the messages and completed the
-subject, report, and stable-list searches after an initial client-
-configuration error. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-reads to trace mac80211 callbacks, channel construction, chip dispatch,
-both direct callers, the PHY write helper, and sibling implementations.
-|
-| 6 | Checked both worktree files against `HEAD`, inspected their recent
-history, searched for equivalent fixes, and ran `git apply --check
---verbose`. Both hunks applied without modifying the checkout. |
-| 7 | Read the chip-selection Kconfig entries, 2.4 GHz band
-registration, maintainer entry, and the 20 most recent rtw89 commits on
-the checked-out history. |
-| 8 | Inspected the nl80211 permission flag. Compiled the exact
-corrected functions and tables after confirming they matched the local
-bodies plus the proposed guard edits. Tested return codes, write counts,
-and threshold values for all 512 chip/input combinations. Physical radio
-behavior, field incidence, and a userspace path supplying zero remain
-unverified. |
-| 9 | Compared the findings with the checkout’s stable rules. Testing
-covered the corrected helpers with simulated register writes. No full-
-kernel build or physical-device test was performed. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
+| 1 | Checked the repository root, Makefile, exact tag, and `HEAD`.
+Located the exact candidate by path-limited subject search and read its
+complete Git message and trailers. The matching project directory had no
+`memory/` index. |
+| 2 | Inspected `git show`, `--numstat`, the feature structures, field
+widths, signed readback, conversion, and regmap masking. Confirmed one
+hunk and `+2/−2`. `git diff --check` passed. |
+| 3 | Blamed the initializer and consumer, read the original hard-coded
+clamp and its later move, and checked release boundaries with `git
+merge-base --is-ancestor`. Checked file, author, and subsystem histories
+and the companion commit. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Lore search
+requests returned errors, but message-ID retrieval supplied the v2
+thread. Retrieved v1 and the standalone v5 companion with `b4 mbox`.
+Cross-checked dates, recipients, reviewer replies, CI warnings, and
+series contents against the archived mail. Direct stable queries and
+mirror fallbacks did not establish a complete stable history. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to follow platform matching, DT trip parsing, zone registration,
+thermal-core dispatch and caching, field writes, IRQ unmasking, and
+threaded IRQ handling. Checked sibling feature tables. |
+| 6 | Compared Git blob IDs, checked the working files against `HEAD`,
+ran the indexed dry-run apply, and searched path-limited history for an
+equivalent fix. The preimage matched and the apply check passed. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, and the latest
+20 Qualcomm thermal commits to verify ownership, build scope, and
+activity. |
+| 8 | Traced Kaanapali’s trips to its v2 sensor and level-high IRQ.
+Built the patched `tsens-v2.o` against the checkout’s configured x86-64
+headers. Ran the local setter and conversion code with mocked I/O
+against both feature tables. All seven cases passed for each table,
+including open bounds, negative values, unchanged in-range trips, 125°C,
+and 130°C. |
+| 9 | Checked the conclusions against the local stable rules. Physical
+testing, per-chip endpoint behavior, deployment incidence, and an
+unprivileged trigger remain **unverified**. A supplemental full-source
+fetch for an older downstream driver timed out. The verdict rests on the
+local driver, DT, register encoding, and software checks. |
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/rtw8922a.c | 2 +-
- drivers/net/wireless/realtek/rtw89/rtw8922d.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/thermal/qcom/tsens-v2.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922a.c b/drivers/net/wireless/realtek/rtw89/rtw8922a.c
-index 2d225e009b280..6402bd4f06aae 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8922a.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8922a.c
-@@ -1152,7 +1152,7 @@ static int rtw8922a_ctrl_sco_cck(struct rtw89_dev *rtwdev,
- {
- 	u8 ch_element;
+diff --git a/drivers/thermal/qcom/tsens-v2.c b/drivers/thermal/qcom/tsens-v2.c
+index 2ee117aa91bae..843dd29fad2e3 100644
+--- a/drivers/thermal/qcom/tsens-v2.c
++++ b/drivers/thermal/qcom/tsens-v2.c
+@@ -54,8 +54,8 @@ static struct tsens_features tsens_v2_feat = {
+ 	.adc		= 0,
+ 	.srot_split	= 1,
+ 	.max_sensors	= 16,
+-	.trip_min_temp	= -40000,
+-	.trip_max_temp	= 120000,
++	.trip_min_temp	= -204000,
++	.trip_max_temp	= 204000,
+ };
  
--	if (primary_ch >= 14)
-+	if (primary_ch > 14 || unlikely(primary_ch == 0))
- 		return -EINVAL;
- 
- 	ch_element = primary_ch - 1;
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922d.c b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-index 5480e342e8acc..3df323c6ba68b 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-@@ -1281,7 +1281,7 @@ static int rtw8922d_ctrl_sco_cck(struct rtw89_dev *rtwdev,
- {
- 	u8 ch_element;
- 
--	if (primary_ch >= 14)
-+	if (primary_ch > 14 || unlikely(primary_ch == 0))
- 		return -EINVAL;
- 
- 	ch_element = primary_ch - 1;
+ static struct tsens_features ipq8074_feat = {
 -- 
 2.53.0
 
