@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869880;
-	b=Ek2EMyJHrXgL7nHJasltP1RWiLAQriIZExa5zHAXEoKPJYqrBSLVS5ZpCCFR7QqzZ41p
-	 y/7g2BdC6un/p5tl49UYYHOk3NMNH2UKVVy5m/Wy7FP/s6pIQT1CsOcNeUdBdzpf9bxjT
-	 sxpf3oe8WtpMfH1fP73IenXxyuTJyAYCWhVtj3u33domR2KTwSXctjj7ACle+tCW/1LQm
-	 LHIFYEQVG2MkTj44AWMBBJzxhgYk0tLXhKE+GqTDWH9hKi0MiUx8OUlLRSj3djx6N/ROB
-	 DRImsjsSRgRapH2zpNmOZBT7wJLYwznmgrNJ1wQCKdoOYVzXqZVtypRnlG2XDEAmR3A==
+	t=1797869882;
+	b=QEnE7xgQRrcOgngfMVTPeis63LwY4GsHzwSNhbiRolzLKUwAz1nHovJh2kMMbKLMvsls
+	 cOs4t2jviGbSed7HjujntOxbOFNtDUYsngHwQ/r1EJpezWK/hPWFcQRK4LzTSKzw0swGc
+	 4TyzkjE8Bpo38mxOYxvInOW0GcdUQrDWSu8GT43yoeMzOmt/EERhWnGlEE2IQJj9sqC9y
+	 rChtuhcEveTqAHJQW4cmOx55NTjjk6H8IzF2Wb6QvCNlxG36niigxsnggsAm4jO5CTXv+
+	 cUEvjkazcscmZ2MHlwsTCx4vCDUzs9RF9CJL6b3RoKY37vTfS0fCxWN4ZU6eMopzacA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869882;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R7tFqzODkeGzaITg31CJ1sRcfhNwbp/Nq6q3Go0NBRM=;
-	b=4bBcrgTUuXOGNC2yd8Xn9yvLb0IM/+UQN1zvsEygGiJ67pwO9kPJ0K0Fajbr1EUoxfLB
-	 VEEx7xEhEgse/8VkyAtBWZ/4yN2RctcoxrbYiNcXqCqse5RqTg8sjcejHxgB+itGTc1P3
-	 dx0jqmoPWNyDyMDQw7qTkgWuj8nzrqSvd2znOf8PHA9lTeFSmH2yr9QSPIfAOtxazq7sb
-	 0CK2qKUp7NnS10QhVBwcudpeH2qOfkgYnNfwINcc8XglDrG/9u5GvNLZDrcekhdEWBQR4
-	 BUcMFe4Dcz0Uy4luied5fAh0o6obIrNbvMnSxKa8Q6S9NFW/tdQXLtOvUVApUSVFCSg==
+	bh=PBdUrZdD1Xt4G+LFEj1m65xqRZah85T55MSMBrXPdbM=;
+	b=tdBgaPqonaxqfk5XEb8KyIzCAzH4+jsm+J255LHeTKQKZSBK+ZF9lx++egkpDNNVz8ux
+	 xfBq6dLegE8t1r+LD+aOGi36g8OimC9m9+mdZqxfvHMtwomU82YNf/F76jxoK5/NFbq1J
+	 vehgfNRAWAHs9VjIX3tjccCiBQp7dUvBfijc00KkgYaj8zM7ctK3egb3NLTlld1hSKcdr
+	 Nb6WUPyUJQrV0VTo0zkJFLjggbtV2kejpUW5niYDqMn63L99lW5YmukZYMVC76ZkvASH7
+	 XIwgcS1ChvPyi6phxH6SpR4EFkNfQnCDZXe91JXzd0yUnM5awszd770JUI+5hy9bZ5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HfrIOfQe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qIUBGMKZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06349606A337;
-	Mon, 21 Dec 2026 16:18:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670CC606A339;
+	Mon, 21 Dec 2026 16:18:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HfrIOfQe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66AB61F000DA;
-	Mon, 21 Dec 2026 16:17:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qIUBGMKZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1BA1F000DA;
+	Mon, 21 Dec 2026 16:18:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869879;
-	bh=R7tFqzODkeGzaITg31CJ1sRcfhNwbp/Nq6q3Go0NBRM=;
+	s=korg; t=1797869882;
+	bh=PBdUrZdD1Xt4G+LFEj1m65xqRZah85T55MSMBrXPdbM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HfrIOfQeswi/tKb93bJLUcUyw4aEPp4+9Kplh2ltyPehZ7XFlUYymJZrVkvbAB0sC
-	 IuXxQgLzEFFc+0YCfFE4/I/99ae+IRJ10E91sIObv5VdusI0wguRkJOCYTNsZ2a8Nk
-	 w7rvUzQSQfjZGYKfhPqkQulkKZEfrlK7+dKSVIa8=
+	b=qIUBGMKZSvR8SYOj3DDZTLB7l+Ike0WRo+J8cnNBn/mun5X9sppsmuw3DGOexB8+E
+	 5ce86ru7EMemAnQMuH7y7CLNFOWdcF+EGgLgL51of6kT/S0lEAaUgmoB3+mwWMp7Wv
+	 Tr3AMTeJ1LJ8ytpYBON+z/e68FqSQHmX5YleGARQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Javier Martinez Canillas <javierm@redhat.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>
-Subject: [PATCH 6.18 176/336] drm/bridge: ite-it66121: fix silent probe regression due to reset timing
-Date: Mon, 21 Dec 2026 16:51:57 +0100
-Message-ID: <20261221155107.426180514@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Marc Zyngier <maz@kernel.org>
+Subject: [PATCH 6.18 212/336] KVM: arm64: nv: Reset MMIO state when committing a nested exception
+Date: Mon, 21 Dec 2026 16:52:33 +0100
+Message-ID: <20261221155108.303354192@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,51 +68,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+From: Dan Carpenter <dan@pereq.eu>
 
-commit 91c6675cf1b62b61fcdf3f9c245857e1dbb7a135 upstream.
+commit 551e73d9e21ee2a6d045736246eafcd79b32d9c4 upstream.
 
-Commit e02b5262fd28 ("drm/bridge: it66121: acquire reset GPIO in probe")
-rightfully added code to make the reset pin really work instead of being a
-no-op, but that change introduced a regression making probe fail most of
-the times, at least on some hardware.
+KVM has two ways to commit a pending exception, commit_pending_events()
+which also resets the MMIO emulation state, and a direct call to
+__kvm_adjust_pc() which doesn't.  The EL1 to EL2 path in
+kvm_inject_nested() uses __kvm_adjust_pc(), but it needs to use
+commit_pending_events() instead.
 
-On a BeagleBone Black rev.D the IT66122 silently fails probing >90% of the
-times. This is because:
+The scenario is: the vcpu exits to userspace for an MMIO access and
+userspace then injects a synchronous external abort or an SError using
+the KVM_SET_VCPU_EVENTS ioctl.  If the vcpu is in L2 context and L1 has
+asked for the exception, then kvm_inject_nested() enters the exception
+straight away and vcpu->mmio_needed stays set.  On the next KVM_RUN,
+kvm_handle_mmio_return() completes the access in L1's context so it
+skips the first instruction of L1's exception vector and writes the
+MMIO data to one of L1's registers.
 
- 1. the regmap_read() calls just after it66121_hw_reset() to read the ID
-    registers fail
- 2. there is no error checking for these regmap_read(), execution
-    continues silently
- 3. this results in not matching any of the IDs from it66xx_chip_info
- 4. and this results in silently returning -ENODEV
+Replace the __kvm_adjust_pc() with commit_pending_events() so that the
+MMIO emulation state is cleared.
 
-Empirical tests showed a small delay after de-asserting reset fixes
-probing. Likely the device needs some ramp-up time after reset. No such
-requirement is mentioned in the docs I could find, so the amount of delay
-was chosen by testing: 10 ms worked in 100% of 25 test runs, so setting a
-20 ms delay should provide a safe margin.
-
-Fixes: e02b5262fd28 ("drm/bridge: it66121: acquire reset GPIO in probe")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-221074@kernel.org/
+Fixes: 9aba641b9ec2 ("KVM: arm64: nv: Respect exception routing rules for SEAs")
+Fixes: 77ee70a07357 ("KVM: arm64: nv: Honor SError exception routing / masking")
 Cc: stable@vger.kernel.org
-Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
-Link: https://patch.msgid.link/20261105-drm-ite-it66121-fix-reset-v2-1-02039d66af29@bootlin.com
-Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+Link: https://patch.msgid.link/20261123-stale_mmio-v1-1-73f9c67a1bb0@pereq.eu
+Signed-off-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/bridge/ite-it66121.c |    2 ++
- 1 file changed, 2 insertions(+)
+ arch/arm64/include/asm/kvm_host.h |    1 +
+ arch/arm64/kvm/emulate-nested.c   |    2 +-
+ arch/arm64/kvm/guest.c            |    2 +-
+ 3 files changed, 3 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/bridge/ite-it66121.c
-+++ b/drivers/gpu/drm/bridge/ite-it66121.c
-@@ -341,6 +341,8 @@ static void it66121_hw_reset(struct it66
- 	gpiod_set_value(ctx->gpio_reset, 1);
- 	msleep(20);
- 	gpiod_set_value(ctx->gpio_reset, 0);
-+	/* Post-reset delay not specified, value found by testing */
-+	msleep(20);
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -1193,6 +1193,7 @@ int __kvm_arm_vcpu_get_events(struct kvm
+ 
+ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
+ 			      struct kvm_vcpu_events *events);
++void commit_pending_events(struct kvm_vcpu *vcpu);
+ 
+ void kvm_arm_halt_guest(struct kvm *kvm);
+ void kvm_arm_resume_guest(struct kvm *kvm);
+--- a/arch/arm64/kvm/emulate-nested.c
++++ b/arch/arm64/kvm/emulate-nested.c
+@@ -2790,7 +2790,7 @@ static int kvm_inject_nested(struct kvm_
+ 	 * Make sure the exception actually took place before we load
+ 	 * the new context.
+ 	 */
+-	__kvm_adjust_pc(vcpu);
++	commit_pending_events(vcpu);
+ 
+ 	kvm_arch_vcpu_load(vcpu, smp_processor_id());
+ 	preempt_enable();
+--- a/arch/arm64/kvm/guest.c
++++ b/arch/arm64/kvm/guest.c
+@@ -764,7 +764,7 @@ int __kvm_arm_vcpu_get_events(struct kvm
+ 	return 0;
  }
  
- static inline int it66121_preamble_ddc(struct it66121_ctx *ctx)
+-static void commit_pending_events(struct kvm_vcpu *vcpu)
++void commit_pending_events(struct kvm_vcpu *vcpu)
+ {
+ 	if (!vcpu_get_flag(vcpu, PENDING_EXCEPTION))
+ 		return;
 
 
