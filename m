@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873240;
-	b=3yq5Kwtz2w3lsvjbbKUmyEWDz0q2yCSKBD8J/Ct6jm+siDcvqcqts/oTHsaXXS95xPmc
-	 39sk/K3cqv76Uo4Xlk12EJWxLZ0/WwpF00yszFpcy689ex+8wq7F82orvhd1gkskehcTN
-	 c/HXz8bLR+79gdFrRilg60bZCCFjpeWhD6nhzZAsPwSkYJsMZ5UmH1LlDmifv0tziauoK
-	 9V7SMIXfrffcZR/r8aQ6m8OMGKmUdHeEWQafOfYOb1zwgTvPJorDHvCCM5vScPsKjUkD5
-	 BnLshN6RA59KlsT2auIdBfsvHA4ROfJ2lPRyAY+Ro4h4BAjBXuUj+7UoZtNyOGV/QpA==
+	t=1797873242;
+	b=HnEJ9nKvIbi91dP43YnIHvaUHcryZnGsf6+6tMnH9FTddpUj0ImrJA67qk1eeH3Wsvcq
+	 wh50NVNwQb9hvzeq8mTiELqg1WhJatTHx7sznJh4npQNqLspzQSzvAksjsu/Wr8GiZJ62
+	 KVsaCh3s0GBwyr/PyHI2HIrOepk97E4vBwJqOtK3OW4a87ejhnQKjOYw5y87YVH7rydqD
+	 egDw3xpKDyNjhPGyTKzkWZqxvnWbl4yANPyO8Xv+Ai9jAs8SpLV7b2uBZNCjyr6rEUO/W
+	 j8wsnKnYFwlmPg1t+0i+lyYkXEslugHzX1gtVYdiReq+f67xVgl/+OtoNw+6p0P4GxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873242;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=qKtxeaqAlieCr13yze1IdXINigFQvEJqi/rNKEaAh7I=;
-	b=fV1jzF/p0c3Ao1KHUxR4XTQt05yU3KcBqpcvfzdNiR58507sx11InOvGvoN48LsCS6xl
-	 bG9Yn6NFwWtGUIOMzEG7Ij6SoDg5ODtv/35EMDTghqDSv5pTNx/zmIqr1VjblpnQekxn0
-	 ZaF/W3zPS4FafBQ22XyngSJbpOanlT3SMX38f2R6OlSzFvOrxGMr/bI8hduuNEiAKAs9J
-	 okNGUkKfzyXeQ/1olZp478BQXcePrKV7YwrCMZ9Oy+46yCwUDXDca6Z+EzA2A0C99s0o/
-	 WLr+a6Khpm1bAUlgRiZIhsLmqDHfXX+97P+02MWjKg7cUdlDKzG3N3LolExWtsUETlg==
+	bh=em/s7n8YPOScsH/Cj5vRuo/h1xQ5Qxtt4sYrvyzLmdQ=;
+	b=2lq/HQNAZAu0fy0XUdexrl48eI0+ljiZmw2n4FtTMEgaM7UgGeV8EQr2AipdG8qqkOTg
+	 gTJ5YnBeBgvuPy+bWiKI2/rFo0tiTA7w2DE95q3ZhQ4/xepFL2mOMJi4jYbvw5QNxcttx
+	 MG2u8Z7lg6ytzYGnXGinMmE27f2APybr0w1iW+WnX0UsreLFOl+yy+uuKBhzkogxQFmOq
+	 IFnZbezVeRoDESx2h/k0G5iWk6LeWDO/mKejcyB1Ti87/uiiCTcAFQwjE9FtJqc+tz6P3
+	 icPtLqtvpWA1mYG6iKWbi4mnpZUqAJaF/51nLqs1ZGPcJAqE/3CPOAeRx+BHmS2SzAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5yT1Lhv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I59Qccco;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 695BF606A6A2;
-	Mon, 21 Dec 2026 17:14:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41439606A680;
+	Mon, 21 Dec 2026 17:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5yT1Lhv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5D561F000DD;
-	Mon, 21 Dec 2026 17:13:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I59Qccco
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B06D91F000D9;
+	Mon, 21 Dec 2026 17:14:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873240;
-	bh=qKtxeaqAlieCr13yze1IdXINigFQvEJqi/rNKEaAh7I=;
+	s=k20260515; t=1797873242;
+	bh=em/s7n8YPOScsH/Cj5vRuo/h1xQ5Qxtt4sYrvyzLmdQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f5yT1LhvUEE3JW670+PyyLD9lGZKWiScGfhfxfm89vA6L//ldDffHYPG1S6/yZprZ
-	 z0qIlAyXb1kWV0IBWBf3S+/uEBPV+toSl4VA6V77+3lg9eLj14T8mcG+sAl58R6Utu
-	 6P9DNSHPNrB2nVVtMpQM5q0zhLqhigLGN4p+flHmxbVEqGI88NEepKKblNQZWlnamK
-	 3kaHgpN5gsasfJDXt2JUkwPsEfl1oI29DKtKoFpWqd/8IBQNfE7DcpxAqZaguKyqSG
-	 DL6cbuarzvepdpKxypokUiI3uM4GWj2APrLjBHj2poMGc0eXl2sU5ompfHRLRHbAMW
-	 b7OH8JGzsZZqQ==
+	b=I59Qccco23T5jlqgpUxIHSWnQFGA9SoOMAB9IlBQIeyI4GtXlAesbJftZOntFfBK/
+	 pXOAHwNa6xcBqXnkD85Go6VTUdT0pquImxoraF6zBt3vSUgsPpNyLcC7C2wqcCoZPt
+	 OEIBGVK6pVY4GFIMB9ZlWsffmzoieMCfaEIzgEYZ3wVZrjd6KjN6FaR0MTZA4ghW3i
+	 H2xxSczFAhS6hVxxBXo+BZU8f5hNarJvBHqdPFNDPtnFvOo4ZcZHLGR5b3IZrJOenv
+	 NIzI0zDdSXm0TL0Nqt5+RLpPKe5wQX02u8qN8W360L2IysTsgaoFqYyamSBF65JSrZ
+	 Lmu0LIG9iINew==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	patches@opensource.cirrus.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: unregister SFP upstream before port cleanup
-Date: Mon, 21 Dec 2026 11:48:59 -0500
-Message-ID: <20261221171316.1184659-24-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: wm8955: Move regulator acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 11:49:00 -0500
+Message-ID: <20261221171316.1184659-25-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,475 +74,353 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit f558204abcb905adc492f74a9536c794b9371a23 ]
+[ Upstream commit 07bcfafa4719046cca821917aa01e74ed7afef4b ]
 
-Commit 4497f5028675 ("net: phy: Clean the phy_ports after unregistering
-the downstream SFP bus") established that an SFP upstream must be
-unregistered before its phy_ports are destroyed because SFP callbacks
-may access these ports.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind.  Getting
+the regulator supplies with devm_regulator_bulk_get(component->dev, ...)
+in the component probe therefore leaks the regulator references on every
+card bind/unbind cycle.
 
-phy_setup_ports() does not follow this order when a later port setup
-step fails after phy_sfp_probe() succeeds. It destroys the SFP phy_port
-and leaves phy_probe() to unregister the upstream later, creating a race
-between port destruction and SFP upstream callbacks.
+Move the devm_regulator_bulk_get() to the i2c probe so the supplies are
+tied to the physical device lifetime.
 
-The error unwind is also split across three functions. If
-phy_setup_sfp_port() fails, phy_sfp_probe() leaves the upstream
-registered and relies on phy_probe() to remove it after
-phy_setup_ports() returns.
-
-Make each layer unwind the resources it successfully set up. Unregister
-only the upstream in phy_sfp_probe() when SFP port setup fails, since
-the failed port has already been destroyed. Add phy_sfp_release() for a
-successful SFP probe, and make phy_setup_ports() use it before cleaning
-up the remaining ports. Once phy_setup_ports() has rolled back all port
-setup, make phy_probe() skip this cleanup.
-
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Link: https://patch.msgid.link/20260823035600.188864-3-xuanqiang.luo@linux.dev
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-17-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The v7.3.6 phylib probe error path still destroys `phy_port` objects
-while an SFP upstream is registered. That is the same use-after-free
-window an earlier fix already closed on the remove path, and this commit
-closes it on setup failure.
+**Backport `07bcfafa4719` to the checked-out v7.3.6 tree.** Each
+successful WM8955 card rebind overwrites four regulator consumer handles
+while the I²C driver still owns their cleanup records. The old handles
+can no longer be released through those records. Acquiring the supplies
+once in I²C probe fixes that mismatch. The patch applies cleanly,
+compiles against this checkout, and passed a mocked probe test. WM8955
+hardware testing remains unverified.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [net: phy] [unregister] [unregister the SFP
-upstream before destroying its phy_ports on the probe unwind path]. The
-verb is an ordering fix, not a feature.
+- **1.1 Record:** Subsystem `ASoC: codecs: wm8955`. Action `Move`. The
+  stated intent is to acquire regulators once per I²C driver bind.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Charles Keepax
+  <ckeepax@opensource.cirrus.com>`, `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, the submission `Link`, and `Signed-off-by:
+  Mark Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Submission](https://
+  patch.msgid.link/20260923061305.4041197-17-chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author describes regulator references accumulating
+  when the card unbinds and rebinds while its I²C codec stays bound. The
+  message identifies the lifetime mismatch and gives no affected
+  version, crash trace, or count of affected users.
+- **1.4 Record:** The subject describes code movement. The body
+  explicitly identifies a resource leak, and the local regulator
+  implementation confirms it.
 
-**Step 1.2:** The message as provided has Reviewed-by: Andrew Lunn,
-Signed-off-by: Xuanqiang Luo, Link: https://patch.msgid.link/20260823035
-600.188864-3-xuanqiang.luo@linux.dev, and Signed-off-by: Jakub Kicinski.
-No Reported-by, Tested-by, Fixes:, or Cc: stable on the text given here.
-The `-3` message id is patch 3 of a thread (series patch 2/6; see Phase
-4). Sasha Levin’s sign-off is absent and ignored.
+### Phase 2 — Diff and fix quality
 
-**Step 1.3:** Record: [Bug] After `phy_sfp_probe()` registers an SFP
-upstream, `phy_setup_ports()` destroys ports and only later does
-`phy_probe()` call `sfp_bus_del_upstream()`. SFP upstream callbacks walk
-those ports. [Symptom] Use-after-free / list corruption if a callback
-runs during that window. [Versions] The message points at
-`4497f5028675`, which fixed this order only in `phy_remove()`. [Root
-cause] Error unwind is split across `phy_sfp_probe()`,
-`phy_setup_ports()`, and `phy_probe()`, so a failed later setup step
-frees ports while the upstream is still live. If `phy_setup_sfp_port()`
-itself fails, the upstream stays registered until `phy_probe()` runs.
+- **2.1 Record:** One file, `sound/soc/codecs/wm8955.c`, with 12
+  insertions and 12 deletions. Two existing functions change. [WM8955
+  driver](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:868)
+- **2.2 Record:** The first upstream hunk removes supply-name
+  initialization, bulk acquisition, and acquisition-error handling from
+  `wm8955_probe()`. The second adds the loop variable to
+  `wm8955_i2c_probe()`. The third initializes and acquires the supplies
+  before component registration and propagates any acquisition error.
+  The component probe still enables the supplies before resetting the
+  codec.
+- **2.3 Record:** The managed bulk-get records a pointer to
+  `wm8955->supplies`. On the next get, `_regulator_bulk_get()` clears
+  and repopulates the same array. Old and new cleanup records therefore
+  point at the same four slots. At I²C detach, `regulator_bulk_free()`
+  puts the current handles and clears the slots. Subsequent cleanup
+  records cannot recover earlier handles. [Managed regulator
+  acquisition](/home/sasha/linux-cve/drivers/regulator/devres.c:241) ·
+  [Bulk get](/home/sasha/linux-cve/drivers/regulator/core.c:5330) ·
+  [Bulk free](/home/sasha/linux-cve/drivers/regulator/core.c:5530)
+- **2.4 Record:** The ordering is sound in both directions. The supplies
+  exist before ASoC can probe the component. On I²C detach, reverse
+  devres order unregisters the component before releasing the supplies.
+  The material behavior change is that a supplier error, including probe
+  deferral, now surfaces at I²C probe. [Component
+  registration](/home/sasha/linux-cve/sound/soc/soc-devres.c:29) ·
+  [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540)
 
-**Step 1.4:** Record: This is an explicit bug fix, not a disguised
-cleanup. “Make each layer unwind the resources it successfully set up”
-is the mechanism, and the failure mode is a callback racing with
-`phy_port_destroy()`.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame attributes the current call spelling to
+  `69b626e68207c`, the 2018 codec-to-component conversion. The lifetime
+  bug originated in `e90c7b456b58a`, which adopted managed acquisition
+  and removed explicit bulk frees from error and removal paths. The
+  first mainline release containing that change was v3.16.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  `e90c7b456b58a` and its ancestry independently establishes that the
+  introducing change is in local `HEAD`.
+- **3.3 Record:** Recent local file history includes the Treble Cutoff
+  control fix, I²C ID initializer changes, and DAPM changes. None
+  supplies a prerequisite for this move.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
+  history includes `de27e0cadcce0`, which moved FSL card setup to
+  `late_probe`, and `d091132889c13`, a resume fix. `MAINTAINERS` lists
+  Mark Brown and Liam Girdwood for ASoC. [ASoC
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** The candidate introduces no helper, field, or external
+  symbol. Its neighboring series commits change WM8985 and ES8389
+  independently. The WM8955 patch builds on its own.
 
-**Step 2.1:** Record: [drivers/net/phy/phy_device.c only, about +38/−11]
-[functions: `phy_sfp_probe`, new `phy_sfp_release`, `phy_setup_ports`,
-`phy_probe`, `phy_remove`] [single-file error-path fix].
+### Phase 4 — Mailing-list investigation
 
-**Step 2.2:**
-- `phy_sfp_probe`: on `phy_setup_sfp_port()` failure, call
-  `sfp_bus_del_upstream()` and clear `phydev->sfp_bus`. The failed port
-  is already destroyed inside `phy_setup_sfp_port()` and was never
-  linked.
-- `phy_sfp_release`: drop the upstream first, then destroy only `is_sfp`
-  ports.
-- `phy_setup_ports`: SFP-probe failure jumps to `err_ports`
-  (`phy_cleanup_ports()` only, upstream already cleared). A later
-  failure (`phy_default_setup_single_port()`) jumps to `err_sfp`, which
-  releases the SFP upstream and its port before the remaining ports.
-- `phy_probe`: a `phy_setup_ports()` failure skips SFP/port cleanup,
-  because that function already rolled it back. Later failures use
-  `phy_sfp_release()` then `phy_cleanup_ports()`.
-- `phy_remove`: same helper, preserving “unregister, then destroy.”
+- **4.1 Record:** `b4 dig` matched patch 16/21 by patch ID. It found v1
+  on September 21 and v2 on September 23, 2026. Both WM8955 diffs have
+  patch ID `d7e2522eb5bdcf4178ef7a2ce244bb8ebfb58692`. Charles Keepax
+  reviewed v1 and v2 carries his review. I found no WM8955 objection,
+  later revision, or reviewer request for stable in the retrieved
+  discussion. [Keepax review](https://lore.kernel.org/linux-
+  sound/arEN3gmxqxc3G0oA@opensource.cirrus.com/) · [v2
+  submission](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-17-chancel.liu@oss.nxp.com/)
+- **4.2 Record:** `b4 dig -w` identified Mark Brown, Liam Girdwood,
+  Charles Keepax, Jaroslav Kysela, Takashi Iwai, the Linux sound list,
+  and the Cirrus patches list among the recipients. Keepax provided the
+  explicit review. Brown signed the commit.
+- **4.3 Record:** The author says the WM8955 finding came from code
+  inspection and that these individual fixes lacked hardware testing.
+  The earlier WM8962 hardware exercise demonstrated the broader card-
+  rebind lifetime problem with different resources. No WM8955 field
+  report or affected-user count was found. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Earlier
+  hardware report](https://lore.kernel.org/linux-
+  sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/)
+- **4.4 Record:** The 21-patch series fixes resource lifetimes in
+  individual codecs. The v2 cover letter attributes the common subject-
+  prefix change to review. The identical WM8955 patch IDs and standalone
+  build confirm that the other patches are unnecessary here.
+- **4.5 Record:** A stable-list search for `s:wm8955 AND regulator`
+  returned no matches. A broader search found release and review
+  traffic. I found no separate stable-specific technical objection or
+  nomination for this change.
 
-**Step 2.3:** Record: [race / use-after-free] SFP ops
-(`phy_sfp_module_insert`, `phy_sfp_module_remove`, `phy_sfp_link_up`,
-`phy_sfp_link_down`) call `phy_get_sfp_port()` and touch
-`port->supported` / `port->ops`. Those ops run under RTNL from the SFP
-state machine (`sfp_check_state`, `sfp_timeout`).
-`sfp_bus_del_upstream()` also takes RTNL and clears `upstream_ops`
-before returning. `phy_cleanup_ports()` frees list nodes with no RTNL.
-Freeing first, then unregistering, lets a callback hold a port that
-`kfree()` already released. `sfp_bus_del_upstream(NULL)` is a no-op, so
-a second cleanup after a full rollback does not double-free.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4:** Record: [obviously correct, matches the order already
-required by `4497f5028675`] [low regression risk]. `phy_sfp_release()`
-only removes `is_sfp` ports, then `phy_cleanup_ports()` frees whatever
-remains. No new API, no locking change, no success-path behavior change.
-The `phy_probe` hunk assumes the `out_sfp_release` / `out_reset` labels
-from series patch 1/6, which this tree does not have (Phase 6).
+- **5.1 Record:** The modified functions are `wm8955_probe()` and
+  `wm8955_i2c_probe()`.
+- **5.2 Record:** Each has one callback registration in this driver.
+  ASoC invokes `wm8955_probe()` through
+  `soc_component_dev_wm8955.probe`. The I²C core invokes
+  `wm8955_i2c_probe()` through `wm8955_i2c_driver.probe`. These are card
+  and device initialization paths. [Callback
+  registrations](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:944) ·
+  [I²C dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:593)
+- **5.3 Record:** I²C probe allocates driver state, sets up regmap, and
+  registers the component. The patch places bulk-get immediately before
+  registration. Component probe enables supplies, resets and configures
+  the codec, sets standby bias, and disables the extra enable. Its
+  reset-error path also disables the supplies. [Component
+  probe](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:868)
+- **5.4 Record:** `snd_soc_bind_card()` → `soc_probe_link_components()`
+  → `soc_probe_component()` → `snd_soc_component_probe()` →
+  `wm8955_probe()`. Card cleanup removes the component from the card and
+  clears `component->card`, allowing the next bind to probe it again.
+  The I²C device remains the devres owner throughout. [Card
+  bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2006) · [Component
+  removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [Component
+  device assignment](/home/sasha/linux-cve/sound/soc/soc-component.c:32)
+- **5.5 Record:** Local WM8904, WM8962, and WM8993 drivers already
+  acquire supplies in I²C probe. Local WM8985 has the analogous
+  component-probe pattern and received its own series patch.
+  [WM8904](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:2510) ·
+  [WM8985](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1038)
 
-## Phase 3: Git history
+### Phase 6 — Applicability to this checkout
 
-**Step 3.1:** Record: The buggy sequence is in this tree.
-`phy_setup_sfp_port()` and the “probe SFP, then on error
-`phy_cleanup_ports()`” path come from `07f3ca9e092cb` and `589e934d2735`
-(2026-01-13). `phy_probe`’s `out:` label does `sfp_bus_del_upstream()`
-then `phy_cleanup_ports()` (`48774e87bbaa0`, `b1e780bb37c64`,
-2026-06-08). `phy_remove` already unregisters before
-`phy_cleanup_ports()` (`4497f5028675`, 2026-06-08). `phy_sfp_release` is
-not present.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The affected managed get is present in the component
+  probe at line 878. [Local acquisition](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8955.c:878)
+- **6.2 Record:** `git apply --check --index --verbose` accepted all
+  three upstream hunks at an offset of −18 lines. No edits or
+  prerequisite cherry-picks were needed. The differences from the
+  upstream parent concern DAI formats and the Treble Cutoff control,
+  outside the changed probes.
+- **6.3 Record:** The local component still reacquires the supplies, its
+  driver has no component removal callback to free them, and the card
+  core does not release the I²C device’s devres on card unbind. The
+  local code and path-limited history establish that no equivalent fix
+  covers this case.
 
-**Step 3.2:** The provided message has no Fixes: tag. The original
-submission does: `Fixes: 589e934d2735 ("net: phy: Introduce PHY ports
-representation")`. That commit is an ancestor of HEAD. `4497f5028675` is
-also an ancestor; it fixed `phy_remove()` only and left the
-`phy_setup_ports()` error path unchanged. No later commit in this file
-repairs that path.
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Recent related commits on this file, all already
-in HEAD: `5a0082ec20a05` (skip SFP setup for genphy, deadlock
-avoidance), `4497f5028675`, `b1e780bb37c64`, `48774e87bbaa0`. This
-change is patch 2/6 of “net: phy: fix cleanup after probe failure”.
-Patch 1 only renames `phy_probe` labels; it does not change
-`phy_sfp_probe` or `phy_setup_ports`. The race fix does not depend on
-patches 3–6.
+- **7.1 Record:** **PERIPHERAL**, an individual Wolfson ASoC codec
+  driver. The patch changes one driver and leaves the shared ASoC and
+  regulator implementations untouched.
+- **7.2 Record:** The last 20 local codec commits show active
+  maintenance, including power-down, runtime-PM, clocking, and control
+  fixes. The WM8955 acquisition lifetime itself dates to 2014.
 
-**Step 3.4:** Record: Xuanqiang Luo has other phylib fixes in this tree
-(dp83640 PTP lifetime / probe failure), not this SFP series. Andrew Lunn
-(phylib maintainer) reviewed it. Maxime Chevallier, author of the
-phy_port / generic SFP work and of `4497f5028675`, also reviewed the
-series patch.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: Needed symbols are all in this tree:
-`sfp_bus_del_upstream`, `phy_del_port`, `phy_port_destroy`,
-`phy_cleanup_ports`, `phydev->ports`, `port->is_sfp`.
-`sfp_bus_del_upstream(NULL)` returns immediately. Standalone in
-substance. A literal apply of the `phy_probe` hunk needs patch 1/6’s
-labels (`out_sfp_release`, `out_reset`, `out_unreg_led_triggers`), which
-are not in v7.3.6. The pre-change bodies of `phy_sfp_probe`,
-`phy_setup_ports`, and `phy_remove` match this tree.
+- **8.1 Record:** Exposure is limited to systems using this I²C codec
+  with `CONFIG_SND_SOC_WM8955` and regulator support. When
+  `CONFIG_REGULATOR` is disabled, the bulk-get stub returns success
+  without allocating consumer handles. [Codec
+  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2667) ·
+  [Regulator stub](/home/sasha/linux-
+  cve/include/linux/regulator/consumer.h:446)
+- **8.2 Record:** The trigger is a card rebind while the codec’s I²C
+  driver stays bound. Each successful reacquisition replaces the
+  previous handles. The administrative driver bind/unbind attributes
+  have mode `0200`. No direct unprivileged playback trigger was
+  verified, and real-world rebind frequency is unknown. [Driver
+  attributes](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **8.3 Record:** **MEDIUM severity.** Each successful rebind strands
+  four consumer objects and their provider references. This is a
+  cumulative resource leak on a device-lifecycle path. A WM8955 crash,
+  system hang, or security impact was not established. [Consumer
+  allocation](/home/sasha/linux-cve/drivers/regulator/core.c:2024) ·
+  [Provider reference accounting](/home/sasha/linux-
+  cve/drivers/regulator/core.c:2509)
+- **8.4 Record:** **Moderate benefit, low regression risk.** Affected
+  systems avoid a deterministic leak. The principal trade-off is earlier
+  supply lookup, which can defer I²C registration even before a card
+  requests the codec. The patched probe returned the supplier error
+  before registration in the mocked test.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1:** Record: `b4 mbox` for
-`20260823035600.188864-3-xuanqiang.luo@linux.dev` saved the v5 thread
-(11 messages). Cover letter: https://lore.kernel.org/all/20260823035600.
-188864-1-xuanqiang.luo@linux.dev/ — “[PATCH net v5 0/6] net: phy: fix
-cleanup after probe failure”. This commit is v5 2/6. Revisions v1
-through v5 exist; v2 split the SFP ordering out of the label-cleanup
-patch at Andrew Lunn’s and Maxime Chevallier’s request, and introduced
-`phy_sfp_release()`. No NAK on this patch. Applied commit on net-next:
-https://git.kernel.org/netdev/net-next/c/f558204abcb9 (the bot reports
-the series landed in net-next, not net). The original patch carries
-`Fixes: 589e934d2735`.
+- **9.1 Record:** Evidence for backporting includes the demonstrated
+  local ownership bug, cumulative loss of four handles per successful
+  rebind, independent review, clean application, successful object
+  build, and passing callback tests. The limits are narrow hardware
+  exposure, earlier supplier lookup, and the absence of WM8955 hardware
+  validation or field-frequency data.
+- **9.2 Record:** The six requested criteria are assessed against the
+  local stable rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-**Step 4.2:** Record: Reviewed-by Andrew Lunn on the patch; Reviewed-by
-Maxime Chevallier on the v5 thread. Jakub Kicinski applied the series.
-Paolo Abeni asked for more phylib review on patch 6/6 only, not on this
-one.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Ownership and teardown order
+  verified in source. Patched object compiled, and mocked success and
+  error paths passed. |
+  | Fixes a real user-affecting bug | PASS | Card rebind overwrites live
+  regulator handles on affected configurations. |
+  | Important issue | PASS | Repeated, permanent consumer-reference
+  loss, assessed as medium severity. |
+  | Small and contained | PASS | One driver, two probes, 12 lines added
+  and 12 removed. |
+  | No new feature or API | PASS | Reuses the existing regulator call,
+  supply names, and private array. |
+  | Applies to this tree | PASS | Exact upstream diff applies and the
+  patched local source compiles. |
 
-**Step 4.3:** Record: No syzbot, bugzilla, or user crash report. The bug
-is identified by code inspection against `4497f5028675`. Severity is a
-probe-time UAF, not a filed multi-user report.
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary resource-leak fix.
+- **9.4 Record:** The demonstrated leak and low-risk correction justify
+  backporting to v7.3.6.
 
-**Step 4.4:** Record: Patch 1/6 splits `phy_probe()` labels and is the
-apply context for this diff’s `phy_probe` hunk. Patches 3–6 (PHY_READY
-placement, driver `remove` on core failure, propagate `phy_add_port()`
-errors, LED-trigger double-free) are separate fixes. This patch’s SFP
-ordering does not need them to be correct.
+### Verification
 
-**Step 4.5:** Record: The netdev thread has no `Cc: stable` and no
-stable-list discussion. A lore stable search returned HTTP 403, so a
-prior stable rejection was not confirmed.
-
-## Phase 5: Code paths
-
-**Step 5.1:** Record: `phy_sfp_probe`, `phy_sfp_release` (new),
-`phy_setup_ports`, `phy_probe`, `phy_remove`.
-
-**Step 5.2:** Record: `phy_setup_ports()` is called only from
-`phy_probe()`. `phy_probe` / `phy_remove` are the mdio driver probe and
-remove callbacks. SFP upstream callbacks are reached from
-`sfp_module_insert`, `sfp_module_remove`, `sfp_link_up`, and
-`sfp_link_down`, invoked by the SFP state machine under RTNL
-(`sfp_attach` during `sfp_register_bus`, plus `sfp_timeout` and
-`sfp_check_state` from delayed work and IRQ). Non-genphy probe does not
-hold RTNL; the file comments that genphy binding holds RTNL and
-therefore skips `sfp_bus_add_upstream()` to avoid deadlock. So the
-cleanup and the callback are not mutually excluded.
-
-**Step 5.3:** Record: `sfp_bus_add_upstream` / `sfp_bus_del_upstream`
-take RTNL, register or clear upstream ops, and can run `sfp_attach`
-synchronously. `phy_port_destroy()` is `kfree()`. `phy_get_sfp_port()`
-walks `phydev->ports` with no lock.
-
-**Step 5.4:** Record: Reachable whenever a non-genphy PHY with an SFP
-fwnode fails port setup after `sfp_bus_add_upstream()` succeeds. That
-includes every probe of SFP-capable PHYs already in this tree (Marvell
-88E1510, 88X3310, 88X2222, QCA807x, AT8031). In this tree
-`phy_default_setup_single_port()` fails only with `-ENOMEM`
-(`phy_add_port()`’s error is ignored). `phy_setup_sfp_port()` can also
-fail with `-ENOMEM` or `-EBUSY` when `n_ports == max_n_ports` (default
-`max_n_ports` is 1). Not an unprivileged syscall, but it is ordinary
-device probe, including a module that is already inserted and whose
-state machine was started inside `sfp_bus_add_upstream()`.
-
-**Step 5.5:** Record: `phy_remove()` already uses the safe order.
-`phy_probe`’s shared `out:` label also unregisters before
-`phy_cleanup_ports()`, but that runs only after `phy_setup_ports()` has
-already freed the ports. No sibling driver has a second copy of this
-bug; the generic path is the one place.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION 7`,
-`PATCHLEVEL 3`, `SUBLEVEL 6`). The buggy `phy_sfp_probe` /
-`phy_setup_ports` / `phy_probe` sequence is present. The introducing
-commits `589e934d2735` and `07f3ca9e092cb`, and the partial fix
-`4497f5028675`, are ancestors of HEAD. `phy_sfp_release` is absent, so
-this fix is not already applied.
-
-**Step 6.2:** Record: [minor conflict]. `phy_sfp_probe`,
-`phy_setup_ports`, and `phy_remove` match the pre-change text.
-`phy_probe` in v7.3.6 still has one `out:` label (SFP release, port
-cleanup, LED-trigger unregister, reset). The commit edits
-`out_sfp_release` / `out_reset`, which patch 1/6 adds and this tree does
-not have. A backport keeps reset and LED unregister on the local label,
-and skips a second SFP/port teardown only when `phy_setup_ports()`
-already rolled them back. Doing that second teardown anyway is safe:
-`sfp_bus` is NULL and the port list is empty.
-
-**Step 6.3:** Record: No other fix for this error-path order. `git log
---grep` on `phy_device.c` does not contain “unregister SFP upstream”.
-`4497f5028675` fixed remove only.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: [phylib, drivers/net/phy] [IMPORTANT]. It sits on
-every MDIO PHY probe. The buggy window is only PHYs that are not genphy-
-driven and that have an SFP fwnode.
-
-**Step 7.2:** Record: The file is actively changing (phy_port, generic
-SFP, probe-failure cleanup through mid-2026). The bad order has been in-
-tree since the January 2026 phy_port work and was only partly fixed in
-June 2026.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: [driver-specific]. Systems with a PHY-driven SFP
-cage (the Marvell and Qualcomm drivers above). Not every network user.
-
-**Step 8.2:** Record: Trigger is probe or rebind failure after the
-upstream is registered: allocation failure, or `-EBUSY` because port
-slots are already full, overlapping an SFP timeout or presence IRQ. Not
-the success path. Not a typical unprivileged syscall. A bound SFP module
-makes the callback side realistic, because `sfp_attach()` runs the state
-machine and arms timers before `sfp_bus_add_upstream()` returns.
-
-**Step 8.3:** Record: [use-after-free of `struct phy_port` or list
-corruption in `phy_get_sfp_port()`] [HIGH]. Failure mode is an oops
-during PHY probe, which drops the interface and can take down boot-time
-networking. Not a demonstrated privilege escalation.
-
-**Step 8.4:** Record: [benefit high for the affected devices, because it
-is a kernel UAF and the remove path was already judged worth fixing]
-[risk low: one file, error and remove unwind, no new userspace ABI]. The
-`phy_probe` context adjustment is mechanical. Ratio favors inclusion.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: the race is real in this tree; callbacks and cleanup
-do not share RTNL; `4497f5028675` already documented that SFP callbacks
-use these ports and fixed only `phy_remove()`; the original patch has
-`Fixes: 589e934d2735`, which is in v7.3.6; Andrew Lunn and Maxime
-Chevallier reviewed it; the change is small and does not alter the
-success path. Against: no crash report; the trigger is a failed probe
-rather than every boot; the `phy_probe` hunk does not apply until labels
-from series patch 1/6 exist or are adapted; the series was merged to
-net-next rather than the fixes tree; lore stable search was blocked
-(403). Unresolved: whether anyone asked stable to reject it. That does
-not change the code in this tree.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Same order as the in-tree remove
-   fix; two subsystem reviewers; `NULL` upstream and an empty port list
-   are safe.
-2. Fixes a real bug that affects users? PASS. v7.3.6 still frees ports
-   before unregistering the upstream on the `phy_setup_ports()` error
-   path.
-3. Important? PASS. Use-after-free in PHY probe, severity HIGH.
-4. Small and contained? PASS. One file, on the order of 40 lines, error
-   unwind only.
-5. No new features or APIs? PASS. `phy_sfp_release()` is static.
-6. Can apply to this tree? PASS with a small backport. The SFP and
-   remove hunks match; `phy_probe` needs the local `out:` label instead
-   of `out_sfp_release` / `out_reset`.
-
-**Step 9.3:** Record: [no exception category]. Not a device ID, quirk,
-DT update, build fix, or documentation change. It qualifies as a normal
-bug fix.
-
-**Step 9.4:** Backport it to v7.3.6. The missing half of the June
-ordering fix is still open here, the objects it touches exist, and a
-label adjustment in `phy_probe` is enough to apply it. Skipping the
-second cleanup after `phy_setup_ports()` fails must not skip
-`phy_device_reset()`.
-
-Verification:
-- [Phase 1] Parsed the provided tags: Reviewed-by Andrew Lunn, Link
-  msgid `20260823035600.188864-3`, SOB Xuanqiang Luo and Jakub Kicinski.
-  No Fixes: or Cc: stable in the provided text.
-- [Phase 2] Diff is `drivers/net/phy/phy_device.c` only: unregister on
-  `phy_setup_sfp_port()` failure, add `phy_sfp_release()`, call it
-  before `phy_cleanup_ports()` on the later setup error, and use it from
-  `phy_probe` / `phy_remove`.
-- [Phase 2] Read `sfp_bus_del_upstream()`: `if (bus)` then RTNL,
-  unregister, `sfp_upstream_clear()`, unlock. NULL is safe.
-- [Phase 2] Read `phy_setup_sfp_port()` / `phy_add_port()`: the port is
-  linked only after `attach_*_port` succeeds; failure destroys it before
-  it is on the list.
-- [Phase 3] `git blame` on `phy_sfp_probe`, `phy_setup_ports`,
-  `phy_probe`’s `out:`, and `phy_remove`: bug from `589e934d2735` /
-  `07f3ca9e092cb`; remove-path order from `4497f5028675`; probe still
-  cleans ports inside `phy_setup_ports()` before
-  `sfp_bus_del_upstream()`.
-- [Phase 3] `git merge-base --is-ancestor`: `589e934d2735`,
-  `07f3ca9e092cb`, `4497f5028675`, `48774e87bbaa0`, `b1e780bb37c64`,
-  `c8dbdc6e380e7`, and series base `746fc0787f616` are all in HEAD. `git
-  grep phy_sfp_release` is empty.
-- [Phase 4] `b4 mbox` retrieved the v5 thread. Subject in the mbox is
-  `[PATCH net v5 2/6]`. Original body includes `Fixes: 589e934d2735`.
-  Maxime Chevallier replied Reviewed-by. Patchwork bot: series applied
-  to net-next as `f558204abcb9`. No stable Cc and no NAK in the mbox.
-- [Phase 4] Stable lore query returned HTTP 403. UNVERIFIED: no
-  confirmation of a stable-list discussion.
-- [Phase 5] `git grep phy_setup_ports(`: only definition and
-  `phy_probe`. SFP ops read in `phy_device.c` lines 1551–1618. Callers
-  run under RTNL in `sfp.c` (`sfp_timeout`, `sfp_check_state`).
-  `phy_cleanup_ports()` does not take RTNL.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Local `phy_probe` uses a
-  single `out:` label, so the commit’s `goto out_sfp_release` /
-  `out_reset` hunk does not match. The other three hunks match the
-  current functions.
-- [Phase 7] Subsystem is phylib. `max_n_ports` defaults to 1; marvell10g
-  and qca807x set 2. Their `attach_mii_port` callbacks return 0, so the
-  practical setup failures here are `-ENOMEM` and `-EBUSY`.
-- [Phase 8] Failure mode verified as a port-list walk concurrent with
-  `phy_del_port()` + `kfree()`, severity HIGH, probe-time, not a
-  success-path bug.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited upstream history. `git
+show --format=fuller` confirmed the commit identity, author, committer,
+message, trailers, and blob IDs. |
+| 2 | Compared the supplied blobs and inspected the complete upstream
+patch, both local probes, regulator get/free, component registration,
+and reverse devres teardown. Confirmed the line counts, shared-array
+overwrite, and cleanup ordering. |
+| 3 | Ran bounded `git blame`, file-limited `git log -S`, subject
+searches, recent file history, and author history. Inspected
+`e90c7b456b58a` and `69b626e68207c`. Ancestry checks and tagged source
+confirmed explicit frees in v3.15, managed acquisition in v3.16, and the
+introducing commit in local `HEAD`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes.
+Direct web fetches failed, and `b4 -m` encountered HTTP 503. Recovered
+the 61-message archive discussion with `lei`, read the cover letters and
+Keepax reply, and calculated identical patch IDs from both submissions.
+Searched the stable archive separately. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace both callback registrations, card bind/unbind, I²C dispatch,
+and sibling drivers. |
+| 6 | Checked the HEAD tag, Makefile version, ancestry, file history,
+and upstream-parent diff. Checked the patch against the local index and
+applied it only to a temporary source copy. The tracked checkout
+remained clean. |
+| 7 | Read `MAINTAINERS`, codec Kconfig and Makefile entries, and the
+last 20 path-limited codec commits. |
+| 8 | Checked regulator stubs, consumer allocation, provider reference
+accounting, and sysfs permissions. Built the patched `wm8955.o` against
+this checkout with regulator support enabled for the compile. `nm`
+confirmed references to the real regulator APIs. A host harness using
+both patched probe bodies and mocked kernel calls passed supplier
+deferral, registration ordering, three component probes sharing one
+acquisition, enable failure, and reset-error unwind. |
+| 9 | Compared the results with the checked-out stable rules.
+**Unverified:** physical WM8955 operation after the change, deployment
+frequency of card rebinds, and affected-user count. The decision rests
+on the verified local leak. |
 
 **YES**
 
- drivers/net/phy/phy_device.c | 49 ++++++++++++++++++++++++++++--------
- 1 file changed, 38 insertions(+), 11 deletions(-)
+ sound/soc/codecs/wm8955.c | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index f204ed1eeae4e..720d13162f433 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -1723,12 +1723,41 @@ static int phy_sfp_probe(struct phy_device *phydev)
- 			phydev->sfp_bus = NULL;
- 	}
+diff --git a/sound/soc/codecs/wm8955.c b/sound/soc/codecs/wm8955.c
+index d872d4e00529e..e973c79ae1475 100644
+--- a/sound/soc/codecs/wm8955.c
++++ b/sound/soc/codecs/wm8955.c
+@@ -870,17 +870,7 @@ static int wm8955_probe(struct snd_soc_component *component)
+ 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
+ 	struct wm8955_priv *wm8955 = snd_soc_component_get_drvdata(component);
+ 	struct wm8955_pdata *pdata = dev_get_platdata(component->dev);
+-	int ret, i;
+-
+-	for (i = 0; i < ARRAY_SIZE(wm8955->supplies); i++)
+-		wm8955->supplies[i].supply = wm8955_supply_names[i];
+-
+-	ret = devm_regulator_bulk_get(component->dev, ARRAY_SIZE(wm8955->supplies),
+-				 wm8955->supplies);
+-	if (ret != 0) {
+-		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
+-		return ret;
+-	}
++	int ret;
  
--	if (!ret && phydev->sfp_bus)
-+	if (!ret && phydev->sfp_bus) {
- 		ret = phy_setup_sfp_port(phydev);
-+		if (ret) {
-+			sfp_bus_del_upstream(phydev->sfp_bus);
-+			phydev->sfp_bus = NULL;
-+		}
-+	}
- 
- 	return ret;
- }
- 
-+/**
-+ * phy_sfp_release - release resources set up by phy_sfp_probe()
-+ * @phydev: the PHY device
-+ *
-+ * Release the SFP resources set up by a successful phy_sfp_probe(). Unregister
-+ * the upstream before destroying its phy_port, so SFP upstream callbacks cannot
-+ * race with port destruction.
-+ */
-+static void phy_sfp_release(struct phy_device *phydev)
-+{
-+	struct phy_port *port, *tmp;
-+
-+	sfp_bus_del_upstream(phydev->sfp_bus);
-+	phydev->sfp_bus = NULL;
-+
-+	list_for_each_entry_safe(port, tmp, &phydev->ports, head) {
-+		if (!port->is_sfp)
-+			continue;
-+
-+		phy_del_port(phydev, port);
-+		phy_port_destroy(port);
-+	}
-+}
-+
- static bool phy_drv_supports_irq(const struct phy_driver *phydrv)
+ 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8955->supplies),
+ 				    wm8955->supplies);
+@@ -972,7 +962,7 @@ static const struct regmap_config wm8955_regmap = {
+ static int wm8955_i2c_probe(struct i2c_client *i2c)
  {
- 	return phydrv->config_intr && phydrv->handle_interrupt;
-@@ -3566,13 +3595,13 @@ static int phy_setup_ports(struct phy_device *phydev)
- 	if (!phydev->is_genphy_driven) {
- 		ret = phy_sfp_probe(phydev);
- 		if (ret)
--			goto out;
-+			goto err_ports;
- 	}
+ 	struct wm8955_priv *wm8955;
+-	int ret;
++	int i, ret;
  
- 	if (phydev->n_ports < phydev->max_n_ports) {
- 		ret = phy_default_setup_single_port(phydev);
- 		if (ret)
--			goto out;
-+			goto err_sfp;
- 	}
+ 	wm8955 = devm_kzalloc(&i2c->dev, sizeof(struct wm8955_priv),
+ 			      GFP_KERNEL);
+@@ -989,6 +979,16 @@ static int wm8955_i2c_probe(struct i2c_client *i2c)
  
- 	linkmode_zero(ports_supported);
-@@ -3599,7 +3628,9 @@ static int phy_setup_ports(struct phy_device *phydev)
+ 	i2c_set_clientdata(i2c, wm8955);
  
- 	return 0;
++	for (i = 0; i < ARRAY_SIZE(wm8955->supplies); i++)
++		wm8955->supplies[i].supply = wm8955_supply_names[i];
++
++	ret = devm_regulator_bulk_get(&i2c->dev, ARRAY_SIZE(wm8955->supplies),
++				      wm8955->supplies);
++	if (ret != 0) {
++		dev_err(&i2c->dev, "Failed to request supplies: %d\n", ret);
++		return ret;
++	}
++
+ 	ret = devm_snd_soc_register_component(&i2c->dev,
+ 			&soc_component_dev_wm8955, &wm8955_dai, 1);
  
--out:
-+err_sfp:
-+	phy_sfp_release(phydev);
-+err_ports:
- 	phy_cleanup_ports(phydev);
- 	return ret;
- }
-@@ -3763,7 +3794,7 @@ static int phy_probe(struct device *dev)
- 
- 	err = phy_setup_ports(phydev);
- 	if (err)
--		goto out_sfp_release;
-+		goto out_reset;
- 
- 	phy_advertise_supported(phydev);
- 
-@@ -3835,9 +3866,7 @@ static int phy_probe(struct device *dev)
- 		phy_led_triggers_unregister(phydev);
- 
- out_sfp_release:
--	sfp_bus_del_upstream(phydev->sfp_bus);
--	phydev->sfp_bus = NULL;
--
-+	phy_sfp_release(phydev);
- 	phy_cleanup_ports(phydev);
- 
- out_reset:
-@@ -3861,9 +3890,7 @@ static int phy_remove(struct device *dev)
- 
- 	phydev->state = PHY_DOWN;
- 
--	sfp_bus_del_upstream(phydev->sfp_bus);
--	phydev->sfp_bus = NULL;
--
-+	phy_sfp_release(phydev);
- 	phy_cleanup_ports(phydev);
- 
- 	if (phydev->drv && phydev->drv->remove)
 -- 
 2.53.0
 
