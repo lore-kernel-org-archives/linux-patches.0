@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869121;
-	b=FHOAMcRDPR7sSRU+gjc8i4ziAVqC1ppxN9xRzCONmpIvJxGjfzyGd+fiLUPLBas7mZd2
-	 RYXW8cREhzwXoDbfbIvrt/n36+gqdjahmHyEfl5fiHxrmd8tEwoXj/yJ1Ek9ZCSKdmZjK
-	 XXepAXYDF3HU/tHMlFzG86N05we343bD6gSQlBzAIz6edJ6sddavEmWVcO6kWy0IkPMtN
-	 k6ZU4HJOth9x7macdoY3nrTwEBxsyeLkV2GYj6VSZxWA/MLpWX5aQBaQQAvWPxri8BjvU
-	 ThnG18Yf8bWw+fAy4h6kRHt+hOuvX3yEGvD9ehnOkSVM3Ir1aJP7W1IbsKK424PFq1w==
+	t=1797869124;
+	b=xHlcMtgMHVK2+pc6da4bews8CYT2v4+LrA4FRY+lh3Xpv15unarnJSYGXSWstsBhAkMy
+	 1zImjI/lsS2B0+DDC5hVtDzrMhsMy8FouMbmgZnYSXR41Q7bsMEG+frdgxB+81I7lpuYx
+	 FXQQ7MGTzNfsjazGIFfc39c7mrSjuJdLl6vMK0Imk3dscPaHGI0zUYp9w/BaqjUspZY2Q
+	 SdIVbQD2ntQSUr3Zh0UI/KyCx9lGtYAzRy9Ebbabb7NIJEFvOHQxrjF4yPGddklLShIi6
+	 qrqcVIm/qS6qQ2s4e2OoAMuH/PrULejjLLLqLuqgUVLygZsd3+NnB/P0ES6AZyqNA3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869124;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dc/VmtWE7/1L2p/SAReU9bsTJYu/7b7xZTP7Pd9uvw4=;
-	b=5jKurYDqRV6HbI+zBHAKmNKW5AAOHuFBqChYJwMwIIxb2KawL06PfPF4Jen9Wzf5g0YW
-	 CqgUKm+inrQvARyd+esTYqCcfK6iCwi+T+aSsQ2KppXJqRXID2O3nJZ09HHNVWulRDU50
-	 7bXKBTZrB9m+d5dBjTMXdH/m1ii28tDp11su97nqByBW6+Uzz48zCheLRLanfZ1ycU71z
-	 nwcAmS9o9pDuWSlrjJnE7gHdCEVCLJWCvZvxTYO9rptv05ADu42nvVCB8SZvi7fTlfGmK
-	 0pc2+r0fe3PnVkf9LsFuwbw3soaX60wI9vuRhmp9y6EpfNzX2kylFE7dLA8Y2KIY83g==
+	bh=RypQGdCYYRhO5Rp+CEOIOyVsaSC/5gEjV1OOgotMSPs=;
+	b=ix06TQXM9PhSfXCWCdEwHKcWvkZ7mwSoRgBDP81jZQNRSPofxjVGgnqh8Bre/jU4Hmqp
+	 ctofGlrTWj8ZcjPxWVbE8Is45myqXCzdZMEpfKjlxdz+vWyZPJAll5SqDIVAT+cCw0t3q
+	 mEhzZknFm5H7zAvhVnucwBZTqoXKKTMnREk6cOB8cOIIB01nynqDxsBwlwWuJCdSmP/4M
+	 XGWkWrPS9ymzmIoyjjRvKRD6i4FIoWh3EVrCgAPqM8dFmClAJ7Y3uO4GWTmR4c95Jr4TT
+	 mNsj6WxFapblXOglsfcAC1vKFYZ2u+z/pH6AvjhyivZTtIH9pz7JHeqTJMs7BRsTxZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oR1gLMj+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0920zQkf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB77C606A31A;
-	Mon, 21 Dec 2026 16:05:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A802606A31A;
+	Mon, 21 Dec 2026 16:05:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oR1gLMj+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7C681F000D9;
-	Mon, 21 Dec 2026 16:05:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0920zQkf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB101F000D9;
+	Mon, 21 Dec 2026 16:05:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869121;
-	bh=dc/VmtWE7/1L2p/SAReU9bsTJYu/7b7xZTP7Pd9uvw4=;
+	s=korg; t=1797869123;
+	bh=RypQGdCYYRhO5Rp+CEOIOyVsaSC/5gEjV1OOgotMSPs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oR1gLMj+Wn99Lw/Qx7YAZ8a9f12nOw/IAb5cveVu2lBEiMgU8PcIgaSMvKBm1C1Nz
-	 SfniCWAiMkiuhtde8tk0DpWo7nnzwthz0cmVnh79WHDGS/FrqFAWFMnj8Mw1pYFCYs
-	 sbvBAFVe5Fra34Si5mv0ebyM0PpV2mk/xVtDkKUg=
+	b=0920zQkf8RLtKZwi/JTbR+yNgvq54jSdD0/GpDEql8foKoIjjWaRCOOS0Dr5JDPZP
+	 /LnKRqkwxIRjNJte8o1CES5k7/mbh22gz8zPIUIBENQma/xMC0WX4BkfS6a0AnkElL
+	 VVhMtBYGh8v5M6BRBoPuMc0XKA7XxfFqqGsPe5L8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
 	Dan Carpenter <dan@pereq.eu>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
 	Marc Zyngier <maz@kernel.org>
-Subject: [PATCH 7.3 225/359] KVM: arm64: nv: Reset MMIO state when committing a nested exception
-Date: Mon, 21 Dec 2026 16:52:05 +0100
-Message-ID: <20261221155111.287732346@linuxfoundation.org>
+Subject: [PATCH 7.3 226/359] KVM: arm64: nv: Upgrade sub-page TTL hint to maximum size
+Date: Mon, 21 Dec 2026 16:52:06 +0100
+Message-ID: <20261221155111.310710596@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,74 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dan Carpenter <dan@pereq.eu>
+From: Marc Zyngier <maz@kernel.org>
 
-commit 551e73d9e21ee2a6d045736246eafcd79b32d9c4 upstream.
+commit 8980b5ce58246e7663ac73f1ae73492da1b6d554 upstream.
 
-KVM has two ways to commit a pending exception, commit_pending_events()
-which also resets the MMIO emulation state, and a direct call to
-__kvm_adjust_pc() which doesn't.  The EL1 to EL2 path in
-kvm_inject_nested() uses __kvm_adjust_pc(), but it needs to use
-commit_pending_events() instead.
+Should a guest be slightly foolish and submit a S2 TLBI with a TTL hint
+that describe a base granule size smaller than the host's page size,
+we take the resulting size at face value and feed it to the S2 unmapping
+code. Which legitimately screams about something not being page-aligned.
 
-The scenario is: the vcpu exits to userspace for an MMIO access and
-userspace then injects a synchronous external abort or an SError using
-the KVM_SET_VCPU_EVENTS ioctl.  If the vcpu is in L2 context and L1 has
-asked for the exception, then kvm_inject_nested() enters the exception
-straight away and vcpu->mmio_needed stays set.  On the next KVM_RUN,
-kvm_handle_mmio_return() completes the access in L1's context so it
-skips the first instruction of L1's exception vector and writes the
-MMIO data to one of L1's registers.
+The architecture allows us to drop the TLBI on the floor, as we don't
+support a S2 granule size smaller than the host's page size. But it turns
+out that doing so is proving pretty hard (we call compute_tlb_inval_range
+from a number of places, none of which is amenable to an early out).
 
-Replace the __kvm_adjust_pc() with commit_pending_events() so that the
-MMIO emulation state is cleared.
+Instead, detect the annoying case, and pretend that we don't have a TTL
+hint at all, leaving the size upgrade mechanism to take place and use
+the largest possible size for the guest's S2 granule size.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-221074@kernel.org/
-Fixes: 9aba641b9ec2 ("KVM: arm64: nv: Respect exception routing rules for SEAs")
-Fixes: 77ee70a07357 ("KVM: arm64: nv: Honor SError exception routing / masking")
+This will still allow nonsensical stuff to get through, such as a 4kB
+level 2 (aka 2MB) from a guest with a 64kB S2 base granule size running
+on a 16kB page size host, but that's not worse than doing nothing, and
+the host code won't get shouty.
+
+Reported-by: Dan Carpenter <dan@pereq.eu>
+Link: https://lore.kernel.org/r/20261123-inval_range-v1-1-815e15797089@pereq.eu
+Fixes: d1de1576dc21 ("KVM: arm64: nv: Handle FEAT_TTL hinted TLB operations")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
-Link: https://patch.msgid.link/20261123-stale_mmio-v1-1-73f9c67a1bb0@pereq.eu
+Reviewed-by: Leonardo Bras <leo.bras@arm.com>
+Reviewed-by: Wei-Lin Chang <weilin.chang@arm.com>
+Tested-by: Dan Carpenter <dan@pereq.eu>
+Link: https://patch.msgid.link/20261123182312.4842-1-maz@kernel.org
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/include/asm/kvm_host.h |    1 +
- arch/arm64/kvm/emulate-nested.c   |    2 +-
- arch/arm64/kvm/guest.c            |    2 +-
- 3 files changed, 3 insertions(+), 2 deletions(-)
+ arch/arm64/kvm/nested.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -1251,6 +1251,7 @@ int __kvm_arm_vcpu_get_events(struct kvm
- 
- int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 			      struct kvm_vcpu_events *events);
-+void commit_pending_events(struct kvm_vcpu *vcpu);
- 
- void kvm_arm_halt_guest(struct kvm *kvm);
- void kvm_arm_resume_guest(struct kvm *kvm);
---- a/arch/arm64/kvm/emulate-nested.c
-+++ b/arch/arm64/kvm/emulate-nested.c
-@@ -2913,7 +2913,7 @@ static int kvm_inject_nested(struct kvm_
- 	 * Make sure the exception actually took place before we load
- 	 * the new context.
+--- a/arch/arm64/kvm/nested.c
++++ b/arch/arm64/kvm/nested.c
+@@ -701,6 +701,13 @@ unsigned long compute_tlb_inval_range(st
  	 */
--	__kvm_adjust_pc(vcpu);
-+	commit_pending_events(vcpu);
+ 	max_size = __ttl_to_size(ttl);
  
- 	kvm_arch_vcpu_load(vcpu, smp_processor_id());
- 	vcpu_clear_flag(vcpu, IN_NESTED_EXCEPTION);
---- a/arch/arm64/kvm/guest.c
-+++ b/arch/arm64/kvm/guest.c
-@@ -764,7 +764,7 @@ int __kvm_arm_vcpu_get_events(struct kvm
- 	return 0;
- }
- 
--static void commit_pending_events(struct kvm_vcpu *vcpu)
-+void commit_pending_events(struct kvm_vcpu *vcpu)
- {
- 	if (!vcpu_get_flag(vcpu, PENDING_EXCEPTION))
- 		return;
++	/*
++	 * IMPDEF behaviour: treat subpage TTL-annotated TLBI as the largest
++	 * possible invalidation. Don't try this at home, kids!
++	 */
++	if (max_size < PAGE_SIZE)
++		max_size = 0;
++
+ 	if (!max_size) {
+ 		/* Compute the maximum extent of the invalidation */
+ 		switch (vtcr_to_tg0_pgsize(kvm, mmu->tlb_vtcr)) {
 
 
