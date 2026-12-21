@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873594;
-	b=01M5Rce9KHq3pvuI8rJv9wyvCaXd1zV52WNG0UYzwitjPegFi42U3J/yYOc4dFKkCrsW
-	 yF41lTVurXsjGgLLNh90H6Sxidjy1Q4D529U0MuzGuq8kHxXcBx2PxkoE5Le+YS0b0qRK
-	 14SGsl7aj7ojmKW5TSUvgB7Rltj2m7uC1AnrUo/laRlTEl8bN+E/HXH9e9mdUUpp62k3T
-	 cdHE+ag7+dXR7KSyP7Bh7bMgbvu5TyE69UIbcddf2GPN2L95lQ1CzwM+DcTkokQkj7059
-	 mWScqqF4yue2QX1KgO7eLV0Tm9z8RaigMU+tBKsW9mffPlD57+1sL7TO5JHTQIJg5Kw==
+	t=1797873595;
+	b=vfvez4HZ1aG7A+nL2f3QeAxMsaZxgckGfoZfMs7UH48u0fE12dHwbH6wDpBccsru6xRT
+	 mXJJnit25xQFSQkasmrlq0BerMXwTSKJQiicBNAajqeHBhPP5t+hofTT+2ZrV57m1XKuC
+	 tmJskcn1oAsJeu0j7cvc7YwoycO6b6EcEQdMEi4qhRHHc1bHGB2nkWuETDTg7Rh5+zwFg
+	 gCtZ2L3gaDu9gH4uV71vqPamgWMpb9VoOq0re1BbqusnXYIT4OXDXWgMSqpKI1m8zMIUv
+	 TKkHQQrkmnmBgYan7bA7DmOwWqJ735NAqDVu/OE+CPyzn0ZEk2kr8XxHz3BLrrb9nZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873595;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cVAmzNcoOUydQf+j8lTDCZzaKpF+cWGDKEvFs4lllo0=;
-	b=tJ3nFtDUQq+E6ccMDmAeJQpMCnHXKOR3Mr4wcwnVxX78+zg/NGzcCZB3NwdaZjD6qEb4
-	 9SAsy4l/EgaqEiYXqeDhT1+viqZna+1I+Ac64R5GTXNvaRz1JscpPC8F7OFwSpPiBcnGe
-	 Q/gyfE3DZLv/t5K+mV4MkY0xyLbOthyQUtWJ5/csmTQ9Vi/ME54mVKgVCxx7fCwJdU0GE
-	 vR/LYPQesAS1JKMHo9UPzCmSHjjr9Ber9tF51aMFK7OgS4zv3l8C/lqqHNAA3PeJtQiQ6
-	 y2K7LWkpb6yu4YIbp8IUA4stjfxP1jRQKm9IqoiYEIfev4gkdSIWPGR/42BFgbeRY2w==
+	bh=GElrI1zUj8RGUBOAs9LMjI0U9TNqgFttY1AAJYXwEc8=;
+	b=r7xi+WzNkifAu8nRmSgZjxOTmcTKy/hcLBJIvq7z2bCFacRhPEeAM4HCga+a+S7RT8ZD
+	 FOf8y2q0R6ksoWO/d1uMoLv1HBOe+J5iDw0cJ6+ypz1vScyceK8kSQerQZBSSPjbO6bJJ
+	 AaCu3lORRhzPV5EFc6bofHft3HK6OD4aMBchPn4MpE1/tdOoG0T4oXAa/w5UWsD6im5QE
+	 H7tH+dQK7n4VfKwir8EwM0db570ST4yPj+MheiGP/PSnO0md7yt5V29nE9nhHARFDVmxL
+	 fGJXHug2XJ+yd61vzxzGYKSAV3WiE+Kd4N3M5hiWnpzVamyZRGD7cPT5cfXF9inLOaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQ819vfL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="faJG/dmy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19FC7606DA59;
-	Mon, 21 Dec 2026 17:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4962606DA7C;
+	Mon, 21 Dec 2026 17:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQ819vfL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB6E1F000D9;
-	Mon, 21 Dec 2026 17:19:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faJG/dmy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD871F000D9;
+	Mon, 21 Dec 2026 17:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873594;
-	bh=cVAmzNcoOUydQf+j8lTDCZzaKpF+cWGDKEvFs4lllo0=;
+	s=k20260515; t=1797873595;
+	bh=GElrI1zUj8RGUBOAs9LMjI0U9TNqgFttY1AAJYXwEc8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BQ819vfLEGhXS4OTF8OeILNSNny6w4SnTAZ4WnrSsxCWmMp4C2smfsPh0raxnVaHp
-	 RUapEWoMeri8DeOL94v1ESPZw5B01beZrEeHy3qULurWKKj1VgTZ8Y+fKamMgKRhwg
-	 IqNP+4KevjBSRHhyca/fHIjnrxe0FSBS1ioqE2IdI2lDheEoGo2RWPa/hDVku3Gx5d
-	 yFio6SZKBLXkxrX6qtLixbECBEDaYhQ5hef54D9f2+m0jkmpO+EgX+OdUAcqtr0EsY
-	 8UN3K1APtKfxEel1agUm+iNpubolP5dMt7vTOzG9j3Ako60VjdZZ/ZI04nQhZncPbt
-	 UrT3JL8RF2QGw==
+	b=faJG/dmy0InwlK1klpFa5ZUaJCEfluCIHn0EC2yFBM5Jhnas2iQk4cQA3ifBfsj2k
+	 sHyoSFjB0b/I8wloUPbEvONMvOT0atAttry1Bugal5yQTtuIKZbA9+7llxLel/8TAO
+	 KRY0JMsBCuxH3i7ps6oQ1/S2xXD25SnaFRJbvM3P7FdSbU8BT9O5rusV1BMY+UjVZc
+	 MwVB8MH7fuYq/+ESTnGtbKEFwLW/VPEsNfnsTt3TV3iAjA2thg8320xkmhsLI++8N/
+	 mcX/2Py4sw1oV9sGJKR+d/6ZqnSUzEpzLlTGUktvlazhQ0OiogQSfQAd07TaZfFHL2
+	 VERtaKJO/2bcw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Dimitri Daskalakis <daskald@meta.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: handle shorter S1G TIM when parsing elements
-Date: Mon, 21 Dec 2026 11:52:08 -0500
-Message-ID: <20261221171316.1184659-213-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests: drv-net: remove duplicate functions in hds.py
+Date: Mon, 21 Dec 2026 11:52:09 -0500
+Message-ID: <20261221171316.1184659-214-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,314 +70,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
+From: Dimitri Daskalakis <daskald@meta.com>
 
-[ Upstream commit 8662a5ecd6f991d81772f33d0fbec3050901c2f6 ]
+[ Upstream commit 3661253d2253b92d30e3734aa46e5ad41df7043d ]
 
-An S1G TIM, unlike the regular TIM, can exclude both the bitmap
-control and the PVB. As a result it's minimum length is actually 2.
-Fix this by allowing a shorter TIM for S1G connections.
+There were duplicate definitions of the enabled_set_xdp and set_xdp
+test methods. The two enabled_set_xdp copies were identical apart from
+a comment and whitespace.
 
-Suggested-by: Johannes Berg <johannes@sipsolutions.net>
-Signed-off-by: Lachlan Hodges <lachlan.hodges@morsemicro.com>
-Link: https://patch.msgid.link/20261008030939.474493-2-lachlan.hodges@morsemicro.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+The set_xdp copies differed by a reset of the hds configuration.
+commit ee3ae27721fb ("selftests: drv-net: hds: restore hds settings")
+introduced the config reset, but this was shadowed by the copy.
+
+Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
+Link: https://patch.msgid.link/20260911224255.3675903-1-dimitri.daskalakis1@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `8662a5ecd6f9` to the checked-out **v7.3.6** tree. Its access-
-point code emits valid two- and three-byte S1G traffic indication maps
-(TIMs), yet its station parser rejects both. The managed-station beacon
-path already supplies S1G mode, so this commit independently restores
-the advertised delivery traffic indication message (DTIM) count and
-period. The separate scan-cache warning also needs companion commit
-`44f2345f476cf`. [Local transmitter](/home/sasha/linux-
-cve/net/mac80211/tx.c:5230) · [Local parser](/home/sasha/linux-
-cve/net/mac80211/parse.c:447) · [Managed-station
-caller](/home/sasha/linux-cve/net/mac80211/mlme.c:8130) · [Companion
-submission](https://lore.kernel.org/linux-
-wireless/20261008030939.474493-3-lachlan.hodges@morsemicro.com/)
+**Backport `3661253d2253` to the checked-out v7.3.6 tree.** The active
+`set_xdp()` can change a NIC’s TCP header/data split (HDS) setting and
+finish without restoring it. The candidate removes the duplicate
+definition that bypasses cleanup. It applies without adjustment. In a
+model using the local `ice` driver’s HDS semantics, the current test
+left HDS disabled after starting with it enabled. The patched test
+restored it after both XDP success and simulated failure. [Local
+selftest](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:213) · [Driver
+semantics](/home/sasha/linux-
+cve/drivers/net/ethernet/intel/ice/ice_ethtool.c:3224)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `wifi: mac80211`, verb `handle`. Accept the shorter TIM
-format on S1G connections. |
-| 1.2 Tags | `Suggested-by: Johannes Berg <johannes@sipsolutions.net>` ·
-`Signed-off-by: Lachlan Hodges <lachlan.hodges@morsemicro.com>` · `Link:
-https://patch.msgid.link/20261008030939.474493-2-
-lachlan.hodges@morsemicro.com` · `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>`. These are all four trailers. |
-| 1.3 Body | S1G permits omission of both bitmap control and the partial
-virtual bitmap (PVB). The remaining DTIM count and period occupy two
-bytes. The author identifies the wrong minimum length. The message gives
-no affected release, crash trace, or hardware test result. |
-| 1.4 Hidden fix | Explicit protocol-correctness fix. The body says what
-valid input the parser rejects and why. [Original
-submission](https://lore.kernel.org/linux-
-wireless/20261008030939.474493-2-lachlan.hodges@morsemicro.com/) |
+| 1.1 Subject | Subsystem `selftests: drv-net`. Action `remove`. The
+stated intent is to remove duplicate definitions of two HDS/XDP tests. |
+| 1.2 Tags | `Signed-off-by: Dimitri Daskalakis <daskald@meta.com>`,
+`Link: https://patch.msgid.link/20260911224255.3675903-1-
+dimitri.daskalakis1@gmail.com`, `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`. These are the only trailers. |
+| 1.3 Body | The author identifies `ee3ae27721fb` as the change that
+added restoration to the first `set_xdp()`. Python binds the name to the
+later definition, so that restoration never runs. The message gives no
+affected version, crash trace, or hardware test result. |
+| 1.4 Hidden fix | Removing the duplicate `set_xdp()` changes the NIC
+state that the test leaves behind. Removing the duplicate
+`enabled_set_xdp()` preserves its behavior. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `net/mac80211/parse.c`, **+5/−2**. One hunk
-in `_ieee802_11_parse_elems_full()`, confined to `WLAN_EID_TIM`. |
-| 2.2 Before and after | Previously, every mode required four payload
-bytes. The patch admits lengths 2 and 3 in S1G mode. Lengths 0 and 1
-still produce `IEEE80211_PARSE_ERR_BAD_ELEM_SIZE`. Every other mode
-retains the four-byte minimum. Successful parsing records the TIM
-pointer and its actual length. |
-| 2.3 Mechanism | The parser used the size of the **non-S1G** wire
-format for S1G. A false size error prevents
-`ieee802_11_parse_elems_full()` from copying either DTIM field from an
-otherwise valid TIM. [TIM layout](/home/sasha/linux-
-cve/include/linux/ieee80211.h:919) · [DTIM
-extraction](/home/sasha/linux-cve/net/mac80211/parse.c:1164) |
-| 2.4 Quality | The relaxed check matches the fields the parser reads.
-The S1G bitmap reader returns before bitmap access at length 2. At
-length 3 its bitmap start equals the element end, so its block loop
-reads nothing. The patched parser compiled, and the focused boundary
-test passed. [S1G bitmap reader](/home/sasha/linux-
-cve/include/linux/ieee80211-s1g.h:537) · [Bounded block
-loop](/home/sasha/linux-cve/include/linux/ieee80211-s1g.h:402) |
+| 2.1 Inventory | One file,
+`tools/testing/selftests/drivers/net/hds.py`. One deletion hunk, **0
+additions and 29 deletions**. It removes the later definitions of
+`set_xdp()` and `enabled_set_xdp()`. |
+| 2.2 Before and after | When the device reports `enabled`, both
+versions of `set_xdp()` request `unknown` before exercising XDP. The
+surviving version first calls `_defer_reset_hds()` to snapshot the
+reported settings and queue restoration. Both copies of
+`enabled_set_xdp()` have identical executable Python syntax. |
+| 2.3 Mechanism | This is a test-isolation bug. The runner invokes the
+later definition, which discards the opportunity to save the pre-test
+state. A subsequent test can therefore start with HDS in a different
+state. |
+| 2.4 Quality | The deletion restores the existing cleanup path without
+changing test registration, the XDP operations, or kernel code. The
+helper works from driver-reported state, which can differ from the
+configured policy. Its restoration is therefore best-effort. [Reset
+helper](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:64) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Blame initially identifies `9d0480a7c05b`, which moved the
-parser into `parse.c`. Following the line through its older locations
-reaches `e7ec86f54e51`, which installed the generic `sizeof` check. The
-S1G mismatch became reachable when `09a740ce352e` routed S1G station
-beacons through that parser, first released in **v5.10**. |
-| 3.2 Fixes target | No `Fixes:` trailer. The introduction point above
-comes from blame, the S1G receive diff, and release ancestry. |
-| 3.3 Related changes | The local tree contains `ee6360945483` for S1G
-TIM encoding and `af72b5946d49` for emitting bitmap control with
-buffered multicast traffic. They corroborate the two short forms. Recent
-parser history showed no replacement for the receive-side size check. |
-| 3.4 Author | Lachlan Hodges is a recurring S1G contributor. His local
-history includes `af72b5946d49` and `5dc6975566f5` on S1G beacon
-reception. `MAINTAINERS` names Johannes Berg, who suggested and signed
-this patch. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 3.5 Prerequisites | The local tree has the mode enum, parser
-parameter, and managed-station caller needed by this hunk. Patch 2,
-`44f2345f476cf`, supplies the mode to an additional caller in `scan.c`.
-Patch 1 works independently for managed-station parsing. |
+| 3.1 Blame | `29b036be1b0b` introduced both pairs of definitions. It
+first appears in v6.14-rc5. `ee3ae27721fb` later added the reset call to
+the first copy only. Both commits are ancestors of the checked-out
+`HEAD`. |
+| 3.2 Referenced fix | There is no `Fixes:` trailer. I followed the
+commit named in the body. `ee3ae27721fb` explicitly explains that
+residual HDS settings could cause later tests to pass or fail
+incorrectly. It is present by v6.18-rc1. [Original restoration patch](ht
+tps://patch.msgid.link/20250825175939.2249165-1-kuba@kernel.org) |
+| 3.3 File history | The only local change to `hds.py` after
+`ee3ae27721fb` was `b615879dbfea`, which changed the `random` import.
+The duplicate definitions survived it. |
+| 3.4 Author | Dimitri Daskalakis is a recurring driver-selftest
+contributor. The scoped history includes fixes for RSS test flakiness
+(`690043b95c18`) and error calculation (`f85db97bc5d4`). Jakub Kicinski,
+the final signatory, is a listed maintainer for this directory.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:18896) |
+| 3.5 Dependencies | The functional prerequisite is the earlier
+definition containing `_defer_reset_hds()`, together with its helper.
+Both exist locally. The deletion stands alone. |
 
 ### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-`b4 dig -a` found v1, posted October 8, 2026, as patch 1 of 2. The
-matched mailbox contained the cover letter and both patches. It
-contained no reviewer objection, revision request, or stable nomination.
-[Series cover](https://lore.kernel.org/linux-
-wireless/20261008030939.474493-1-lachlan.hodges@morsemicro.com/) |
-| 4.2 Recipients | `b4 dig -w` listed Lachlan Hodges, Johannes Berg,
-`linux-wireless@vger.kernel.org`, and `arien.judge@morsemicro.com`.
-Berg’s maintainer sign-off is present in the commit. No `Reviewed-by:`
-or `Tested-by:` trailer was recorded. |
-| 4.3 Report | Patch 2 contains the author’s before-and-after
-association log. The station reported a valid beacon as **“corrupt
-beacon”**. The diagnostic disappeared with the series. The log shows an
-association attempt and does not establish an association failure.
-Independent reporter count and hardware prevalence are unverified.
-[Author’s report](https://lore.kernel.org/linux-
-wireless/20261008030939.474493-3-lachlan.hodges@morsemicro.com/) |
-| 4.4 Series context | `ieee80211_inform_bss()` uses a wrapper that sets
-`IEEE80211_CONN_MODE_HIGHEST`. Patch 2 derives the mode from the BSS
-channel band. This explains why the scan diagnostic requires both
-changes even though patch 1 corrects the managed-station path by itself.
-[Scan caller](/home/sasha/linux-cve/net/mac80211/scan.c:79) ·
-[Wrapper](/home/sasha/linux-cve/net/mac80211/ieee80211_i.h:2538) |
-| 4.5 Stable discussion | Scoped stable-list searches for the subject
-and for S1G, TIM, beacon, and corruption terms returned no matches. No
-stable-specific objection or nomination was found in those searches. |
+| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
+revision, a standalone `[PATCH net-next]` posted September 11, 2026. The
+thread contains the submission and a Patchwork bot reply. It records no
+objection, requested revision, test result, or reviewer nomination for
+stable. [Original
+submission](https://lists.openwall.net/netdev/2026/09/11/444) |
+| 4.2 Recipients | `b4 dig -w` identified David S. Miller, Andrew Lunn,
+Eric Dumazet, Jakub Kicinski, Paolo Abeni, Shuah Khan, `netdev`, and
+`linux-kselftest`. The thread supplies no individual `Reviewed-by` or
+`Tested-by` endorsement. |
+| 4.3 Bug report | The commit link leads to the patch. A netdev search
+for `shadowed` and `set_xdp` returned the same two messages. I found no
+independent incident report or affected-user count. |
+| 4.4 Related work | A later series addresses a limitation of
+`_hds_reset()` on drivers that report effective state and a separate
+missing reset in `ioctl_set_xdp()`. Its first patch starts from this
+candidate’s resulting file blob. Those are follow-ups, and this
+candidate has independent value for `set_xdp()`. [Later series](https://
+lore.kernel.org/netdev/20261106031208.465456-1-
+dimitri.daskalakis1@gmail.com/) |
+| 4.5 Stable discussion | A direct stable-archive subject search found
+the earlier HDS restoration patch. Searches for this candidate’s subject
+and for `hds.py` with `shadowed` returned no messages. I found no
+stable-specific technical objection or nomination for this candidate. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Function | `_ieee802_11_parse_elems_full()` is the sole modified
-function. |
-| 5.2 Callers | Its direct caller is `ieee802_11_parse_elems_full()`,
-which invokes it for the outer elements and, when present, an overriding
-profile. `ieee80211_rx_mgmt_beacon()` calls that wrapper with
-`link->u.mgd.conn.mode`. [Parser calls](/home/sasha/linux-
-cve/net/mac80211/parse.c:1143) · [Beacon caller](/home/sasha/linux-
-cve/net/mac80211/mlme.c:8172) |
-| 5.3 Callees and consumers | The changed TIM case calls no functions.
-It records a pointer and length or a size error. The wrapper then copies
-DTIM count and period. The station’s buffered-traffic check takes the
-recorded length, as does the mesh caller. [DTIM
-extraction](/home/sasha/linux-cve/net/mac80211/parse.c:1164) · [Station
-consumer](/home/sasha/linux-cve/net/mac80211/mlme.c:8264) · [Mesh
-consumer](/home/sasha/linux-cve/net/mac80211/mesh_ps.c:588) |
-| 5.4 Reachability | An incoming S1G beacon goes through
-`ieee80211_rx_h_ext()`, queued interface work, station extension-frame
-dispatch, and `ieee80211_rx_mgmt_beacon()`. A station waiting for a
-beacon before association copies a nonzero parsed DTIM period into its
-managed-link state. The first-beacon configuration path also consumes
-the parsed period and can fall back to 1 when it is missing. [RX
-queue](/home/sasha/linux-cve/net/mac80211/rx.c:4145) · [Station
-dispatch](/home/sasha/linux-cve/net/mac80211/mlme.c:8905) · [DTIM
-update](/home/sasha/linux-cve/net/mac80211/mlme.c:8178) ·
-[Fallback](/home/sasha/linux-cve/net/mac80211/mlme.c:8367) |
-| 5.5 Similar patterns | The separate cached-beacon helper
-`ieee80211_get_dtim()` already accepts two bytes to read these exact
-fields. The local AP encoder writes count and period, omits both
-optional fields when there is no buffered traffic, and emits only bitmap
-control for multicast-only indication. [Cached-beacon
-reader](/home/sasha/linux-cve/net/mac80211/mlme.c:6848) · [S1G
-encoder](/home/sasha/linux-cve/net/mac80211/tx.c:5230) |
+| 5.1 Functions | The two affected names are `set_xdp()` and
+`enabled_set_xdp()`. Both remain registered after the deletion. |
+| 5.2 Callers | `hds.py` is listed in the driver-selftest Makefile. Its
+`main()` passes each function once to `ksft_run()`. The runner calls
+them as userspace test cases. [Registration](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:310) |
+| 5.3 Callees | `set_xdp()` reads HDS through ethtool netlink,
+conditionally changes it, and calls `_xdp_onoff()` to attach and detach
+the dummy XDP program. The surviving copy queues `_hds_reset()` before
+the change. `enabled_set_xdp()` sets HDS to enabled, queues a reset to
+`unknown`, and expects XDP installation to fail. |
+| 5.4 Reachability | Running the selftest on a device reporting HDS
+`enabled` reaches the affected branch. `ksft_run()` flushes deferred
+callbacks after each case, including after a caught exception. The ring-
+setting operation requires `CAP_NET_ADMIN` in the relevant namespace.
+[Runner](/home/sasha/linux-
+cve/tools/testing/selftests/net/lib/py/ksft.py:418) · [Ethtool
+permission](/home/sasha/linux-cve/net/ethtool/netlink.c:1287) |
+| 5.5 Similar patterns | Other HDS tests already call
+`_defer_reset_hds()`. The local `ioctl_set_xdp()` also requests
+`unknown` without saving state. It is a distinct test and is the subject
+of the later follow-up. [Sibling test](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:280) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Target and bug | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The Makefile independently reports 7.3.6. The local TIM
-case still applies the four-byte minimum unconditionally.
-[Makefile](/home/sasha/linux-cve/Makefile:2) · [Target
-line](/home/sasha/linux-cve/net/mac80211/parse.c:448) |
-| 6.2 Application | `git apply --check --verbose` succeeded with a four-
-line offset. Applying to a temporary copy with zero fuzz also succeeded,
-and the complete patched `parse.c` compiled with the checkout’s x86-64
-build flags. No backport edit was required. |
-| 6.3 Equivalent fixes | The two-byte check in `ieee80211_get_dtim()`
-covers its own cached-IE path. The general parser retains the bug. The
-companion scan change is absent from `HEAD` and also passed a separate
-dry run. |
+| 6.1 Affected checkout | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The local file has `set_xdp()` definitions at lines 213
+and 243. The first contains the reset at line 220. The active second
+definition omits it. [Active definition](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:243) |
+| 6.2 Application | The working file and `HEAD` both hash to
+`c4fe049e9baaa…`, the candidate’s exact preimage. `git apply --check
+--verbose` succeeded. |
+| 6.3 Equivalent fix | The path-limited history and the active function
+body show that the earlier restoration is present but still shadowed.
+The before-and-after execution confirmed the difference. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** — mac80211 station management and
-beacon parsing. The changed behavior is confined to S1G mode. |
-| 7.2 Activity | The latest 20 file-scoped and subsystem-scoped commits
-show active maintenance, including beacon parsing, multi-link handling,
-RX fixes, and power-management work. The four-byte test predates that
-activity. |
+| 7.1 Criticality | **PERIPHERAL** in runtime scope. This is a
+networking driver selftest. Its practical significance is that it writes
+settings on the interface under test. |
+| 7.2 Activity | The latest 20 local commits under
+`tools/testing/selftests/drivers/net` include work on PSP, netdevsim,
+ethtool statistics, and traffic scheduling. The affected file itself has
+only seven commits in the local path history. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Stations using `CONFIG_MAC80211` on an S1G connection
-whose AP sends a short TIM. |
-| 8.2 Trigger | Ordinary beacon reception is sufficient. The checked-out
-AP encoder produces a two-byte TIM with no buffered traffic and a three-
-byte TIM for multicast-only indication. No timing race or local syscall
-is required. Deployment frequency and a separate unprivileged local
-trigger are unverified. |
-| 8.3 Severity | **MEDIUM** — the receiver rejects valid protocol data
-and can use a fallback DTIM period instead of the advertised value. DTIM
-period is a power-save configuration input. The source and mailing-list
-evidence establish neither packet loss nor a crash. [Power-save
-consumer](/home/sasha/linux-cve/net/mac80211/mlme.c:3852) |
-| 8.4 Risk versus benefit | **Meaningful benefit for affected stations,
-low regression risk.** The only newly accepted mode/length combinations
-are S1G at 2 and 3 bytes. The local transmitter generates both, and the
-affected readers respect their lengths. |
+| 8.1 Affected population | Operators and CI systems running this driver
+selftest on an HDS-capable interface. |
+| 8.2 Trigger | The device reports `enabled`, and the test successfully
+requests `unknown`. The omission is deterministic and requires no race.
+Whether the effective setting changes depends on the driver. |
+| 8.3 Severity | **MEDIUM for test reliability and device
+configuration.** The local `ice` driver treats `unknown` as header
+splitting off. In a model of that behavior, the unpatched test left an
+initially enabled interface disabled on both success and failure. The
+candidate restored the enabled state in both cases. No physical-NIC run
+was performed. |
+| 8.4 Trade-off | **Moderate, targeted benefit and low regression
+risk.** A test can otherwise pass while leaving a NIC setting changed.
+The patch corrects that side effect using an existing helper and removes
+only duplicate code. |
 
 ### Phase 9 — Synthesis
 
 | Step | Record: |
 |---|---|
-| 9.1 Evidence weighed | **For inclusion:** local TX/RX disagreement,
-reachable managed-station consumer, maintainer involvement, clean
-application, successful object build and boundary test. **Limit:** patch
-1 alone leaves the scan-cache warning. **Unverified:** independent
-hardware testing, deployment prevalence, and any effect on packet
-delivery. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** Source
-inspection, compiled parser, focused test. **2. Real bug — PASS.** Local
-TX emits data local RX rejects. **3. Important issue — PASS.** Incorrect
-DTIM handling affects station power-save configuration and meets the
-local rules’ functional-bug criterion. **4. Small and contained —
-PASS.** One case, +5/−2. **5. No new feature or API — PASS.** Existing
-S1G format. **6. Applies locally — PASS.** Zero-fuzz application and
-successful compilation. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| 9.3 Exceptions | None needed. This is a receive-side correctness fix
-for an existing protocol. |
-| 9.4 Decision | Include `8662a5ecd6f9` in v7.3.6. Its managed-station
-benefit stands independently. Include `44f2345f476cf` alongside it to
-address the documented scan-cache symptom as well. |
+| 9.1 Evidence balance | In favor are a verified state change, a working
+cleanup path, exact local applicability, and deletion-only scope. The
+limits are the narrow test population, driver-dependent readback, and
+the absence of physical-NIC validation or an independent incident count.
+|
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Executed both
+versions with the real deferred-cleanup framework and modeled NIC
+operations. **2. Real bug — PASS.** The active test can leave HDS
+changed. **3. Important issue — PASS.** Persistent device state can
+invalidate subsequent test results. **4. Contained — PASS.** One file,
+29 deletions. **5. No new feature or API — PASS.** Existing test names
+and operations are retained. **6. Applies locally — PASS.** Exact
+preimage and successful dry run. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | No exception is needed. This qualifies as a functional
+selftest fix. |
+| 9.4 Decision basis | The checked-out tree has both the bug and its
+prerequisite. Removing the shadowing definition restores the intended
+per-test cleanup without a backport adjustment. |
 
 ### Verification
 
-- **Phase 1:** Matched the supplied message and all trailers against
-  `git show 8662a5ecd6f9`. The local `master` search had no match; a
-  file-scoped search of the upstream release-candidate history located
-  the commit.
-- **Phase 2:** Checked `git show --numstat`, the complete diff, the
-  packed TIM definition, and both bitmap readers. Compiled a temporary
-  copy of the complete patched parser. A separate executable tested the
-  actual extracted old and new TIM cases and DTIM-copy code across **7
-  modes × 256 lengths × 2 implementations = 3,584 cases**. It verified
-  the error, pointer, length, count, and period. All passed. The initial
-  compile used incomplete flags; the successful run used flags from the
-  checkout’s generated Kbuild command.
-- **Phase 3:** Followed `git blame` across the parser moves, inspected
-  the original validation and S1G receive commits, and used `git merge-
-  base --is-ancestor` to bracket the S1G introduction and confirm local
-  ancestry. Checked recent file history, author history, related TX
-  commits, and `MAINTAINERS`.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the cover
-  letter and both patches from the matched mailbox. Direct web access to
-  lore failed. Scoped `lei` queries succeeded after correcting temporary
-  storage and query options. A wireless-list control query returned the
-  original submission; the stable-list queries returned no matches.
-- **Phase 5:** Used scoped source searches and read the RX queue,
-  interface worker, station dispatch, mode assignment, parser calls,
-  error propagation, DTIM consumers, cached-beacon reader, and S1G
-  encoder.
-- **Phase 6:** Checked `git describe HEAD`, the Makefile, the actual
-  target lines, relevant ancestry, both patch dry runs, zero-fuzz
-  application in scratch space, and the final diff. The reviewed
-  checkout files were untouched. Initial sandbox startup failed because
-  `/tmp` had exhausted its inodes; the checkout checks subsequently
-  completed.
-- **Phases 7–9:** Checked `CONFIG_MAC80211`, the latest 20 subsystem
-  commits, the AP emission conditions, the DTIM fallback and power-save
-  assignment, and the checkout’s stable rules. The runtime test covered
-  the extracted parser logic. No end-to-end radio test was performed.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `git describe HEAD`, and Makefile
+version fields. A path-limited subject search located `3661253d2253`.
+`git show` confirmed its message and trailers. The matching project
+directory had no memory index. |
+| 2 | Read the complete Git diff, `--numstat`, and both local function
+bodies. Python syntax-tree comparison confirmed the two
+`enabled_set_xdp()` definitions are equivalent and that the candidate
+retains the first copy of each function. |
+| 3 | Ran line-limited `git blame`, inspected `29b036be1b0b`,
+`ee3ae27721fb`, and `b615879dbfea`, and checked release boundaries with
+`git merge-base --is-ancestor`. File-, function-, and author-scoped logs
+established the history and prerequisites. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read both thread messages,
+queried netdev and stable with `lei`, and read the later series. Direct
+web fetches of lore failed, and initial sandbox and mailbox operations
+hit `/tmp` inode exhaustion. The Git reads, thread retrieval, and
+archive searches subsequently completed. |
+| 5 | Semcode was unavailable. Used `git grep`, the selftest Makefile,
+`hds.py`, the Python runner and `defer` implementation, and the ethtool
+and generic-netlink permission checks to verify registration, call
+paths, teardown, and privileges. |
+| 6 | Compared the working-file and `HEAD` blob IDs with the candidate
+preimage, checked scoped history for another fix, and ran `git apply
+--check --verbose`. The target file matched `HEAD` after verification. |
+| 7 | Checked `MAINTAINERS`, the latest 20 driver-selftest commits, and
+the complete local `hds.py` history for ownership, activity, and scope.
+|
+| 8 | Ran 12 combinations across both blobs, three modeled starting
+modes, and XDP success or failure. Then ran four cases using `ice`-style
+readback. With HDS initially enabled, the latter ended **disabled
+before** and **enabled after** on both paths. Physical-hardware behavior
+and incident frequency remain unverified. |
+| 9 | Compared the measured scope, functional results, upstream
+ancestry, and local apply check with the checked-out stable rules. |
 
 **YES**
 
- net/mac80211/parse.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ tools/testing/selftests/drivers/net/hds.py | 29 ----------------------
+ 1 file changed, 29 deletions(-)
 
-diff --git a/net/mac80211/parse.c b/net/mac80211/parse.c
-index 4388ea0ec0507..0a240670c658f 100644
---- a/net/mac80211/parse.c
-+++ b/net/mac80211/parse.c
-@@ -445,12 +445,15 @@ _ieee802_11_parse_elems_full(struct ieee80211_elems_parse_params *params,
- 					IEEE80211_PARSE_ERR_BAD_ELEM_SIZE;
- 			break;
- 		case WLAN_EID_TIM:
--			if (elen >= sizeof(struct ieee80211_tim_ie)) {
-+			if ((params->mode == IEEE80211_CONN_MODE_S1G &&
-+			     elen >= 2 /* control/PVB are optional */) ||
-+			    elen >= sizeof(struct ieee80211_tim_ie)) {
- 				elems->tim = (void *)pos;
- 				elems->tim_len = elen;
--			} else
-+			} else {
- 				elem_parse_failed =
- 					IEEE80211_PARSE_ERR_BAD_ELEM_SIZE;
-+			}
- 			break;
- 		case WLAN_EID_VENDOR_SPECIFIC:
- 			if (elems_parse->skip_vendor)
+diff --git a/tools/testing/selftests/drivers/net/hds.py b/tools/testing/selftests/drivers/net/hds.py
+index c4fe049e9baaa..606e26d75951f 100755
+--- a/tools/testing/selftests/drivers/net/hds.py
++++ b/tools/testing/selftests/drivers/net/hds.py
+@@ -240,35 +240,6 @@ def enabled_set_xdp(cfg, netnl) -> None:
+         _xdp_onoff(cfg)
+ 
+ 
+-def set_xdp(cfg, netnl) -> None:
+-    """
+-    Enable single-buffer XDP on the device.
+-    When HDS is in "auto" / UNKNOWN mode, XDP installation should work.
+-    """
+-    mode = _get_hds_mode(cfg, netnl)
+-    if mode == 'enabled':
+-        netnl.rings_set({'header': {'dev-index': cfg.ifindex},
+-                         'tcp-data-split': 'unknown'})
+-
+-    _xdp_onoff(cfg)
+-
+-
+-def enabled_set_xdp(cfg, netnl) -> None:
+-    """
+-    Enable single-buffer XDP on the device.
+-    When HDS is in "enabled" mode, XDP installation should not work.
+-    """
+-    _get_hds_mode(cfg, netnl)  # Trigger skip if not supported
+-
+-    netnl.rings_set({'header': {'dev-index': cfg.ifindex},
+-                     'tcp-data-split': 'enabled'})
+-    defer(netnl.rings_set, {'header': {'dev-index': cfg.ifindex},
+-                            'tcp-data-split': 'unknown'})
+-
+-    with ksft_raises(CmdExitFailure) as e:
+-        _xdp_onoff(cfg)
+-
+-
+ def ioctl(cfg, netnl) -> None:
+     mode1 = _get_hds_mode(cfg, netnl)
+     _ioctl_ringparam_modify(cfg, netnl)
 -- 
 2.53.0
 
