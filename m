@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869526;
-	b=i1AMhEpQGaWkg3PfUxpU3OmAUFv2RBYcHC1kDk7C2kbzobjq8IIp4laDjWDEWz300e0F
-	 t3EIBKqa3MtssVDAlIkeGyR/gTfl2vpCsR8NDCGuEVP//bs/7ZyOQ/nDVo30rpaU+oQcW
-	 EQ5TrkiZUiWa0Lolcy1e7s4+ucb28JMU7O67M8nV+0luXc4Ar0oJFjF3v73nwD+0L0X5O
-	 pI9dvaRpE8nsntrJxbo1d8wafxE5ABDD72JmE2uFTdSP05m6twftF/+Zty2Nk/4yuFwn3
-	 fXX5CRkZL2WF2Pl1fwWOv5wJURpwbJko2ewbQR5Y2JqgyRQGkV6SqJKNVu0tEdoKwiA==
+	t=1797869528;
+	b=km9V3VMQ+BnPtmbbh94DUorgXYOW13zUGhviN02P1U1uEUrlIK+AUcTpwV37qHfQvpb6
+	 LK7sgJlj5HBXoEs1OupdkR11bmpta5amfKnUVxoIRyygynVYWpw9B7GmshExIVfjTIZle
+	 6DlfRyeJHn97fP62eTpi6Ve9XulfDXD6+VWgMR+BJTbd3mJNYw5ETtWOjnU+JxssAUtAA
+	 JED/WfrO9LYMCu9zRH/Dh/mehvFS31/zbLwquwKgBongjQg6oBibZ8pUThuSPbbSvR+E2
+	 P+8nIFqynz1UZ276y5rjVtUVSRQRttslMFjwKn2PbuF5ZJakqVGsQdIqSeQlkcp9Evw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869528;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9zVGwvNt5/+DwqEQAKo9gc2pPGElvR0GaWqdJSBJmkQ=;
-	b=VGJThuV/ISvNQLiGNjPeg5McsqiRmMqCN75FD6Y4h81GtPE455ScCVfvmRf1FG531NbL
-	 efPRTtqxaJWbnUcVTUqwE1VoNnGbR+UZCujtcojyleOGlI6cRwDbm1y4P8U5N8qmuaivu
-	 /x7GthFfQoKYNcsNNs5bHBPQDuk5+W1xMOmoYTcxUq+4y1/ek5pLC0pmutpwGKYvJ89Qi
-	 Y5EC5WsHZMf/cmOQoQvGfVJRAsFAASTWkmPWf/ze75wpcdH1JXrPUPf6B8suhB4VA2z1R
-	 e3WOMQCzuRE4I9y8uUekry7v9zKdRCJgD9cVFZ7lWH3Uw9NdU2Bj14lUJZJTOS9/2nQ==
+	bh=6wn26uVJjkq5sARAw1548kJg7VvdS/DrtMDxpSBeKZA=;
+	b=SR/j2mxq+7gb52sG8GRd7qDTdwkDz4h2S4MKB7hC6aLkVwxACbKY02wkky0L6aA+efpZ
+	 KoZRVRWm4Ik/2D5MQD846b7mrkyOFcAhTLnU9PXT5t+cDqry7+Ck4QT2TMgcWgZpF8WuU
+	 rEPTZv1HTA/E2iCvaAw0y3sjR/83WDuGE3lYi+hHFpkAy6pqhwcFAJIvYMr71hMgoM2Jz
+	 GPsLDVtG3zIhjbiTGDGgmVFEAE1cPUSDT7hZCsNMbq7ZjjhJR7v7Kxkwd8K67ldrJv+FO
+	 KKchoLJkB08WSjjum4fTwoqtLc8zVXT6BUuJJqhb3RFluMfMdbqjupKM4nF8+OvQUzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6S3SItr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=siZIg2nA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BBB606A339;
-	Mon, 21 Dec 2026 16:12:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77548606A337;
+	Mon, 21 Dec 2026 16:12:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6S3SItr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 611CA1F000D9;
-	Mon, 21 Dec 2026 16:12:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=siZIg2nA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D702E1F000D9;
+	Mon, 21 Dec 2026 16:12:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869525;
-	bh=9zVGwvNt5/+DwqEQAKo9gc2pPGElvR0GaWqdJSBJmkQ=;
+	s=korg; t=1797869528;
+	bh=6wn26uVJjkq5sARAw1548kJg7VvdS/DrtMDxpSBeKZA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z6S3SItrUJbrSJ5SrURq/HKzI2uoktplEjj3KH+pW73+qT9/YxHBPHf6ofWBVk5nX
-	 jjUn4EU34q9qQdwcNL6z987GEpY6JcJRFYaWM2lq6xZu+JA/uNe+EF7UDpwu3TdlTt
-	 pWrRzrkxMzj5jxVBgG5NxnHDrnnPdL35Vdu9GekY=
+	b=siZIg2nAvMuHB3o2649EZEGhLK5S432FadNw0S6rKC2cGnZBh9zCHAUPESudSjjzS
+	 sLtzbdBOcsj/9Y6r/eqIVHgLISWMz2OGaWURl3BOId6lb8e4rcsypGoo9d7IE6LLdi
+	 z1/MFXxXiItNYYv8pZdW61iUW8Op09ttGmVK97ig=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Swark Yang <syang@axiado.com>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Frank Li <Frank.Li@nxp.com>,
 	Andi Shyti <andi.shyti@kernel.org>
-Subject: [PATCH 6.18 069/336] i2c: cadence: Preserve control register settings when clearing slave FIFO
-Date: Mon, 21 Dec 2026 16:50:10 +0100
-Message-ID: <20261221155104.929235656@linuxfoundation.org>
+Subject: [PATCH 6.18 070/336] i2c: imx: do not carry the interrupt status over to the next transfer
+Date: Mon, 21 Dec 2026 16:50:11 +0100
+Message-ID: <20261221155104.952200205@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,42 +68,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Swark Yang <syang@axiado.com>
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-commit 79c87fd0ab2745f48922830fa24f804aa2ff5e8a upstream.
+commit ddee1e5c8c392d6672604b098ab12f8a7f44316c upstream.
 
-When the slave interrupt handler sees a NACK or a FIFO overflow or
-underflow, it clears the FIFO by writing CDNS_I2C_CR_CLR_FIFO to the
-control register. That write replaces the whole register, so it also
-clears the DIV_A and DIV_B fields that cdns_i2c_set_mode() programmed
-when it enabled slave mode. The controller then keeps operating as a
-slave with both clock divisors at zero until the next mode switch.
+A failed DMA transfer, such as a DMA write whose address is not
+acknowledged, leaves its status in i2c_imx->i2csr. The next DMA read
+then finds IIF set, returns before the address byte is sent and reads
+0xff for every byte without an error. Clear the status when a transfer
+starts.
 
-CLR_FIFO clears itself one clock after it is set, so a read-modify-write
-of the control register is enough to flush the FIFO and the transfer
-size register while keeping the divisor settings.
-
-Fixes: 1a351b10b967 ("i2c: cadence: Added slave support")
-Signed-off-by: Swark Yang <syang@axiado.com>
-Cc: <stable@vger.kernel.org> # v5.8+
+Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Cc: <stable@vger.kernel.org> # v3.19+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261207-cadence-slave-fifo-fix-v1-1-6b111a1cc8b6@axiado.com
+Link: https://patch.msgid.link/20261208181036.1795541-2-mehmet.fide@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-cadence.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/i2c/busses/i2c-imx.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/i2c/busses/i2c-cadence.c
-+++ b/drivers/i2c/busses/i2c-cadence.c
-@@ -444,7 +444,8 @@ static irqreturn_t cdns_i2c_slave_isr(vo
- 			  CDNS_I2C_IXR_RX_UNF | CDNS_I2C_IXR_TX_OVF)) {
- 		id->slave_state = CDNS_I2C_SLAVE_STATE_IDLE;
- 		i2c_slave_event(id->slave, I2C_SLAVE_STOP, NULL);
--		cdns_i2c_writereg(CDNS_I2C_CR_CLR_FIFO, CDNS_I2C_CR_OFFSET);
-+		cdns_i2c_writereg(cdns_i2c_readreg(CDNS_I2C_CR_OFFSET) |
-+				  CDNS_I2C_CR_CLR_FIFO, CDNS_I2C_CR_OFFSET);
- 	}
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -1583,6 +1583,8 @@ static int i2c_imx_xfer_common(struct i2
+ 	struct imx_i2c_struct *i2c_imx = i2c_get_adapdata(adapter);
+ 	int use_dma = 0;
  
- 	return IRQ_HANDLED;
++	i2c_imx->i2csr = 0;
++
+ 	/* Start I2C transfer */
+ 	result = i2c_imx_start(i2c_imx, atomic);
+ 	if (result) {
 
 
