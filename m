@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869249;
-	b=0u/o2lgpS8FAL0FBXtD9Jgp/RSlSgm58L3uYLeF10OaenhkaBDann5C8U/QLv6GNLGzY
-	 34CcTwXXf1WwD6oRugUuFYU9+kyy2Eucuu13EKG6ARaXJVUqG/0eqFfm5ni7GKzjTW4Y9
-	 K/6kpjg4rH/OyRUK6cLrekhmo86jf0FO0nDP+lrLIZx/pLeXOvULNQPyubzoqHHCtkwuA
-	 fL6llHRG8rWDD0jD1aqOR2mhINWouPtFLo03PlrGken03lvSqbSfoSa3yHOO1Fcvis8d3
-	 Q2cZWXzMEi09ug/FDVjJlqEcqsEoN59q+Lxfls2rh1DBhfAO9MrVeA35cGOaIRIQoog==
+	t=1797869252;
+	b=f8XymaGE8lXuHU7fDXqDM7aVSnAi1FpDLZW/RIRjdwpOYzoPh/VAixn/UrAGR9ERxN94
+	 ToCuQc+1cf6dRJtpPmmhsQAyzdx3DWQPfaNvLBnyPzNsFWuN/uHKM2uPzFjlXh/nkxXS6
+	 yr3eZOaA21HDHcO/NwgkJhP7byTWABmonUtp06U/umA38nBy0Hy0V7uDKJvHDxLp/9mCY
+	 WeA5CcKJsgFW7LE/WLnnKBd455kxmuRjrMlpq4wePbNPhklbAkdLsvvfpCgOANXTNm3bC
+	 oMWIMBgaVJQeOlQ5aPr8dehU5i1e9GD14bBk//yGf0J2mu19VBKCXfK+SWYPQ56OUAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869252;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9z0u7zbrfWU6jB7YnYtKUZSJdeNnyjzm6lAIzXCOies=;
-	b=O4h77gBQj3C2dZDiiM+hAEU8AGHYRQNaAlrIRolD7KkyOk1NMCryYvaZWho3aAnPvacu
-	 RgkpT5Z+avtjUwsvZDfcCmuZdn4KOqVP4MZ2sKUtSsnoMUDOjHrdVYPswHlty/KFZfCLb
-	 DM7yySH1LEDeYmus4OFcnyv8SykUHL86phNexwPtjUmvwNgwrHHoWRko7I4U7ky1SXY1i
-	 EwNR6qILfMkLtaqzIAD0Tif3x8BTLd984GcQcCU6M1KA7Wyj/z4W8Fdu+zxBWbaL6NRHF
-	 p+9ixTf5CGpZo6/rg9fkYfpThloCd7zGwYIVWp/kN/GkWYb6LzYW8Z3CQiBygydcybQ==
+	bh=0a1ch62VIhMHrZ6NNMPzKA/XH8efWVEIzjkYveTYSaY=;
+	b=WFAN2M70hlSwYN4etAWGeWSkGL/t9yd4fGspoB29087oH7QLJMgtj7YQbKMoUan38N5Z
+	 eMvp4Ys4+VDrmt1jqTNuBUWg/ZVTZXRadZXWDwDv4EX1y38REwvHHQALYUbCv1OGTkn7R
+	 P9MoC4HPefdJ9tzFW1UKdl1kFc24y32dnGuYkvH9USSjw9pVvkahl0Y/R1eBMl7tHDWsI
+	 ehXgydDLZ4+64EpQF1o5qNS0IK2rq7UF0ivsgrCGr0j4z3fTVrf/FQJ8zOAFcPZ8gOb1/
+	 JxeHWYqJliGMVs4wkZaGQx88BJ+/zfDiOqOfY4KzPCnx3AD8SglE7yca1pdgpscijxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lNMD7/DS";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=liLgLHjp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D805D606A31A;
-	Mon, 21 Dec 2026 16:07:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47DA7606A31A;
+	Mon, 21 Dec 2026 16:07:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lNMD7/DS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 309A61F000D9;
-	Mon, 21 Dec 2026 16:07:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=liLgLHjp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8CF11F000D9;
+	Mon, 21 Dec 2026 16:07:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869249;
-	bh=9z0u7zbrfWU6jB7YnYtKUZSJdeNnyjzm6lAIzXCOies=;
+	s=korg; t=1797869252;
+	bh=0a1ch62VIhMHrZ6NNMPzKA/XH8efWVEIzjkYveTYSaY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lNMD7/DSoUPLY8dVn2q7SwtK+Ns0UsX54+6HAz6N72aztwoFPZNvBqkSWNfwXpiKg
-	 wfPVe5RfKFrh3aLTXiyZTFY+CY2eF4yflzmPLukNRCn8xCW+Dalcv4zSwnhlrr6O29
-	 vAlBX2vNOjnvT1iv+4KYO+fmC/6d/Uuu/y52FNP8=
+	b=liLgLHjp2IV4O7polX+v4Y1dNo9xsJLSxvIZc5YEnBnz0oHJoJxkaRH3DIhyMPYIY
+	 VKAc02/ve5QvdU0rEjMUDxrxz4gUqWIpHkALNbRJyODGEvLt3zj7YwXeSX3MpwuJ5r
+	 /hLFYdxdRsQ5bsMwNmURJ5tQnVdrIJDztA1OgkTc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shengjiu Wang <shengjiu.wang@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+	James Burton <jamesburton@meta.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 266/359] ASoC: fsl_sai: Enter cache-only mode before disabling clocks
-Date: Mon, 21 Dec 2026 16:52:46 +0100
-Message-ID: <20261221155112.227173810@linuxfoundation.org>
+Subject: [PATCH 7.3 315/359] tun: disallow CAIF and InfiniBand link types in TUNSETLINK
+Date: Mon, 21 Dec 2026 16:53:35 +0100
+Message-ID: <20261221155113.349863366@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,51 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shengjiu Wang <shengjiu.wang@nxp.com>
+From: James Burton <jamesburton@meta.com>
 
-[ Upstream commit c187bb58a2ca5e15b9fa53c96d066958477224cf ]
+[ Upstream commit f6e87caf0e30920d7397d6ce5792629e8cf3684b ]
 
-Runtime suspend disables the SAI bus clock before putting the regmap
-in cache-only mode. If the interrupt handler runs in that interval,
-its volatile status read can reach the hardware with the clock off.
+TUNSETLINK accepts link types whose consumers assume the device was
+initialized by the corresponding driver. An unprivileged user namespace can
+instead give a TUN device one of those types.
 
-Switch the regmap to cache-only mode before disabling the clocks. The
-regmap lock serializes the transition with in-flight register accesses,
-and subsequent status reads fail without touching the hardware. The
-interrupt handler already checks those read errors.
+Relabeling a TUN device as CAIF made the CAIF notifier overwrite TUN
+private state and led to an oops in tun_device_event on Ubuntu 22.04.
+Relabeling one as InfiniBand let IPoIB child creation cast the TUN parent
+private area and caused a NULL dereference in ipoib_new_child_link on
+AlmaLinux 9.
 
-Fixes: 2277e7e36b4b ("ASoC: fsl_sai: Don't use devm_regmap_init_mmio_clk")
-Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
-Link: https://patch.msgid.link/20261210020957.2465166-1-shengjiu.wang@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+TUN devices cannot implement either type. Extend the existing TUNSETLINK
+deny list, matching checks for other types whose consumers trust
+driver-specific state.
+
+Fixes: ff4cc3ac93e1 ("[TUNTAP]: Allow setting the linktype of the tap device from userspace")
+Signed-off-by: James Burton <jamesburton@meta.com>
+Link: https://patch.msgid.link/20261210013223.3467998-2-jamesburton@meta.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/fsl/fsl_sai.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/net/tun.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/fsl/fsl_sai.c b/sound/soc/fsl/fsl_sai.c
-index d232c8f530615..566719c28ece5 100644
---- a/sound/soc/fsl/fsl_sai.c
-+++ b/sound/soc/fsl/fsl_sai.c
-@@ -1928,6 +1928,9 @@ static int fsl_sai_runtime_suspend(struct device *dev)
- {
- 	struct fsl_sai *sai = dev_get_drvdata(dev);
- 
-+	/* Block register access before disabling the clocks. */
-+	regcache_cache_only(sai->regmap, true);
-+
- 	if (sai->mclk_streams & BIT(SNDRV_PCM_STREAM_CAPTURE))
- 		clk_disable_unprepare(sai->mclk_clk[sai->mclk_id[0]]);
- 
-@@ -1939,8 +1942,6 @@ static int fsl_sai_runtime_suspend(struct device *dev)
- 	if (sai->soc_data->flags & PMQOS_CPU_LATENCY)
- 		cpu_latency_qos_remove_request(&sai->pm_qos_req);
- 
--	regcache_cache_only(sai->regmap, true);
--
- 	return 0;
- }
- 
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index cd0438a2695b0..908740340ab60 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3422,7 +3422,9 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 		} else if ((unsigned short)arg == ARPHRD_IEEE802154 ||
+ 			   (unsigned short)arg == ARPHRD_IEEE802154_MONITOR ||
+ 			   (unsigned short)arg == ARPHRD_6LOWPAN ||
+-			   (unsigned short)arg == ARPHRD_MCTP) {
++			   (unsigned short)arg == ARPHRD_MCTP ||
++			   (unsigned short)arg == ARPHRD_CAIF ||
++			   (unsigned short)arg == ARPHRD_INFINIBAND) {
+ 			ret = -EINVAL;
+ 		} else {
+ 			unsigned char addr_len = tun_get_addr_len(arg);
 -- 
 2.53.0
 
