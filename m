@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868811;
-	b=2914IUMKV889vxl31CtIKrAggIPGMCTBL6eE41xF/tHsZUDR2ITBD2REib6hvDgr3TIn
-	 pRSil3/vyRtJ7++7+PmdMHuGbgnMWZcai8GwXO5toEP9TNtXYl/fIOmEuBSfFm30pQu45
-	 RZSmKreMclXQ/DB2PqLjmD8R5Qj7x8tlcla3bsCDHuo2edFzbhQn6zLRGaymJpLT93fBA
-	 q/yFvawMEkitRy9HQ17A9/zLL7hvmmo/iZUFHRz0/jiVSu7kyK2Xn7Z6FM9tgMmB5odYm
-	 ZkPtryLJth2uTZYvjkmyuF3cOCzwA7+gd/qWZNTqhZ8p+8T891IYyXfsCzjCxTSVD6A==
+	t=1797868814;
+	b=bCR+nGEcYbKCARqWejb3UzIicZ2sBC5akIUg6aDOOWAR4waNJVNJjYVpR7WGM1VjCl7b
+	 AovKZoKJ3RUA8mnUbFBMkYnVUzzxWrgndOFqc6P6Y3V2F90oc4MJ20pTE8QsX1ThC1evi
+	 wLIHNZiKIslg792E/neuru+CbUE5POQr3JpGoXrhytsHh6BtDm/mITLb9n/47EuNt78eW
+	 lGl+Ah5N4BMCsiY7qcPvYIYwq8ROBo8ut5/whvnLKVSkb0CbORAgRX/nQ71eIiVdSXfdz
+	 vkf6QcFYvEmu/HFUa4Bu/ha+/zcfxt/cGTMzpvtdrNrQcCZIs2tFIaz9SVhUK//THvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868814;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ktERkiqPH+7KhsvkY6VLw5lQjZE5qyzsg3MCB8SfMHw=;
-	b=eifiXo4H1sgb5eIPIGWVADMUTXPByaJVFa4TbBqOUtgq0WF7dSS2ISR5g1QJfUhvZXAl
-	 fte5LFCT3jM6Cus+Iw2IyIDWjrTQUU5EjtDG7uIvhV3WQXDRqzUkUSmJbOP26dK2m3if6
-	 o8/BAasUg+RejcBxKCjy63Fekn2njUeRH/iIKRl8ZB0JU83PlYz9Sxs8p0MvYRcrDpyvy
-	 i1alG6EV1LjOx2hkAicENPNby4SNhj5RYJTSiTJztf6m54ZQXpFYXLeLthIOEvTCfNNhM
-	 FrcMZ5SM5vCbhCkCysWRSN7ujnR00qA/lK3MclQYcOTa+Fncp9ZCkUNkzyMQa3qgw3A==
+	bh=cNO7ea1H8dCC1cxN0ZC0GIbw93ddkysZI6iufP/N9Zk=;
+	b=mFYaVHBcb5xFB+UYVdkvLFn6qfBM0mTXpg1W81FpQho8WnDDM8qDlTBZthVaZg7HHV0L
+	 ASTLfCrOe7ueRz7SkGkmTtZmhmf/VurcN9536nVFs4JdO+gsJGZAHIz5vfV3F6jLmX7DT
+	 WmWuMRoOJH3jJ2Fxnxz0azv5Ow04HcramTWmr2Rc13RaavStwQCcm0K91j5tDnSMQisgj
+	 TEdHNB07bYCB/WsDmcpPUOaSDqXZDi55+9kienqN5Z/7ITk+9f9rvjdm9V+eVWxzFD3D2
+	 I/iTChojH4mHeWPD9uNLTiI9AZHie/Qe09vVjAztafZFFUTk4f/CdaOwRxmmRQqeoaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1e/gf0lJ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lvp26BkW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2AAA606A31A;
-	Mon, 21 Dec 2026 16:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211BC606A33A;
+	Mon, 21 Dec 2026 16:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1e/gf0lJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9F21F000D9;
-	Mon, 21 Dec 2026 16:00:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lvp26BkW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838BF1F000D9;
+	Mon, 21 Dec 2026 16:00:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868811;
-	bh=ktERkiqPH+7KhsvkY6VLw5lQjZE5qyzsg3MCB8SfMHw=;
+	s=korg; t=1797868814;
+	bh=cNO7ea1H8dCC1cxN0ZC0GIbw93ddkysZI6iufP/N9Zk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1e/gf0lJ/GZN+QSxu5X8sh5o1CbuMFjin15rn44obCcTRc8JtbssVLcmnNvQBmSkS
-	 0xxfsWXxc1mhAJsrxRmjPXhnuckTOF24xNBTVwZBj/2juhKC/wSYq3zqMjbPoqsRAm
-	 s3Xf8fFThZpPWxnXgmmVq0UpM2i1ttWif2CxuZoY=
+	b=Lvp26BkWKodeFEhRr8FEdT/h4cGlEgW1fXIH9hQ4A/tE+5ZHG9XgotbWXDgDn0dTg
+	 GhuBiF8oYJzioyW/TiKt6fLh5wBec/SAfq88Y8fgNRggUYUhAAFnFH7fuOeeSY4REZ
+	 RY8s4NdlUgqcgTKfAJrxGrd+W8lqTmpivP1KTrF0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
+	Changhuang Liang <changhuang.liang@starfivetech.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 7.3 146/359] pmdomain: samsung: Fix potential stale domain on probe failure
-Date: Mon, 21 Dec 2026 16:50:46 +0100
-Message-ID: <20261221155109.468205073@linuxfoundation.org>
+Subject: [PATCH 7.3 147/359] pmdomain: starfive: Fix potential stale domains on probe failure
+Date: Mon, 21 Dec 2026 16:50:47 +0100
+Message-ID: <20261221155109.491566408@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -69,59 +70,64 @@ Content-Transfer-Encoding: 8bit
 
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-commit b5121862f4dc9e35d724fb71093573170f2f619c upstream.
+commit 2af50f4fd55aeba8ae12239ae905a403521ebc2f upstream.
 
-A provider-registration failure releases the managed domain while
-leaving it on the generic power-domain list. Subsequent list traversal
-can access freed memory.
+If initializing a later domain or registering the provider fails, probe
+cleanup frees domains already linked into the generic power-domain list.
+A later domain-list traversal can then access freed memory.
 
-Remove the domain on that error path and unmap its registers. Also
-handle domain initialization failure before attempting to publish the
-provider.
+Check domain initialization errors and remove successfully initialized
+domains before returning a probe error.
 
-Fixes: c09a3e6c97f0 ("soc: samsung: pm_domains: Convert to regular platform driver")
+Fixes: 08b9a94e8654 ("soc: starfive: Add StarFive JH71XX pmu driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Reviewed-by: Changhuang Liang <changhuang.liang@starfivetech.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pmdomain/samsung/exynos-pm-domains.c |   17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/pmdomain/starfive/jh71xx-pmu.c |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
---- a/drivers/pmdomain/samsung/exynos-pm-domains.c
-+++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-@@ -139,11 +139,18 @@ static int exynos_pd_probe(struct platfo
+--- a/drivers/pmdomain/starfive/jh71xx-pmu.c
++++ b/drivers/pmdomain/starfive/jh71xx-pmu.c
+@@ -309,7 +309,9 @@ static int jh71xx_pmu_init_domain(struct
  
- 	on = readl_relaxed(pd->base + 0x4) & pd->local_pwr_cfg;
- 
--	pm_genpd_init(&pd->pd, NULL, !on);
-+	ret = pm_genpd_init(&pd->pd, NULL, !on);
+ 	pmd->genpd.power_on = jh71xx_pmu_on;
+ 	pmd->genpd.power_off = jh71xx_pmu_off;
+-	pm_genpd_init(&pmd->genpd, NULL, !is_on);
++	ret = pm_genpd_init(&pmd->genpd, NULL, !is_on);
 +	if (ret)
-+		goto unmap;
-+
- 	ret = of_genpd_add_provider_simple(np, &pd->pd);
-+	if (ret) {
-+		pm_genpd_remove(&pd->pd);
-+		goto unmap;
-+	}
++		return ret;
  
--	if (ret == 0 && of_parse_phandle_with_args(np, "power-domains",
--				      "#power-domain-cells", 0, &parent) == 0) {
-+	if (of_parse_phandle_with_args(np, "power-domains",
-+				       "#power-domain-cells", 0, &parent) == 0) {
- 		child.np = np;
- 		child.args_count = 0;
+ 	pmu->genpd_data.domains[index] = &pmd->genpd;
  
-@@ -157,6 +164,10 @@ static int exynos_pd_probe(struct platfo
+@@ -362,19 +364,24 @@ static int jh71xx_pmu_probe(struct platf
+ 		ret = jh71xx_pmu_init_domain(pmu, i);
+ 		if (ret) {
+ 			dev_err(dev, "failed to initialize power domain\n");
+-			return ret;
++			goto remove_domains;
+ 		}
  	}
  
- 	pm_runtime_enable(dev);
-+	return 0;
+ 	ret = of_genpd_add_provider_onecell(np, &pmu->genpd_data);
+ 	if (ret) {
+ 		dev_err(dev, "failed to register genpd driver: %d\n", ret);
+-		return ret;
++		goto remove_domains;
+ 	}
+ 
+ 	dev_dbg(dev, "registered %u power domains\n", i);
+ 
+ 	return 0;
 +
-+unmap:
-+	iounmap(pd->base);
- 	return ret;
++remove_domains:
++	while (i--)
++		pm_genpd_remove(pmu->genpd_data.domains[i]);
++	return ret;
  }
  
+ static const struct jh71xx_domain_info jh7110_power_domains[] = {
 
 
