@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874430;
-	b=tU2mDT9ucP92feN/kiXniQ6d58kQwAsEmNoc2leLnb9rZ6wzHtQoUDB9UzkvriLxJZg4
-	 F9q/3C2vEYHhxLTRs6JjdmtmbSAmu6UK8+U3Ut3IUZlaMQnEKW4XAr7qWkzKXOjFVbGnd
-	 mCdzbKN4lTk3MRBaHW9kLtNFB7O5EycrhCZ9lKG7ltGLgwiMrVT79uUUNYf35BR/QtJTR
-	 86l7cWa9y7XDQlXj2TvFMX/ljb1s0wCVfy1Pf/wDIds83NC+eZTqzYGRfE2CgTAgYj1HA
-	 ieZ98MI4+wEWqE1ilj76ez8AwLqDVcmiBattvqlP79u8yiX/16R7A+wAwswGmH0Kwfg==
+	t=1797874432;
+	b=q+0vOIftaB2DM2T4GEHlAL2rI6RjSIrfXdRTnZ3et2po+3KnxThjguV0rAjRz5w5p32s
+	 Kk893fZ+eP32ugRvnRE9QCpEzOBehr0/qU07pKwdBCm0YBXjhP9U1khMtr4SksI/drI0S
+	 09OosTfCJKbiUJ03GE2HqI+cWTxklzqPQGFEa0Vb60Qdxvgx+BsnLwQAH362QuW8mCF9V
+	 tb2s7Pexa9VsRrmDr8yJ0EyGT794lEHE6985SeT0XrTSNr1HtOGx5OsmC7yF20aZJz/M0
+	 ehsra8n3y1WpLq4htfET93eE2/1LPJ7bhFX3DAmURfPtRRhfmOnu/P2vQwdT8qMG2xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874432;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4lABSSdwSxaS2b9tCVOo4QsDwdnJRDqGW7ipUsQnoTI=;
-	b=D16O504jnBOf6ItkLbxT8hjtiTBDsjllZO7NZwF8il8uP2zVIxME7PQ61H/X3eM/skzi
-	 t1IapcKD0Nougvyl1p+6hQCqs4KCk9yT6oFpC+VqR3NDdEQWrSesdcjwAWlJGJGf05+9e
-	 LkYB5+/cMTVyPXEwNsj1usWMIdDqPguBmsefNcb4FfJQe4ouNioEz8z2Mm4SWjwhQ+/Aa
-	 bI4QSzcQP4Ot3lfCc+JQQFGIOJO5qnFJgBhExd5XtPfsNHovfAf2AnbNNu3qNVPrbYgOK
-	 LAXP5Ew6Zluby9fMG3qb2EpxgaKAagknz7Ci74b3qXjxSna0CqXCHKda7MpW4AhSnQg==
+	bh=seZlTHDHqyQA7LczrFeL64xPCr4vFBiapbmS4F+xuy0=;
+	b=1L+W5KqA+XrYE7NT11kVjnYJy8XS1Y1Z3aR6qJQyc/xUOpQffsHtAb7nWFkTUT436QOs
+	 2OUZNRb4s8Dsz/h6sY05A2BmrlGn8BplPMyZMzfMT6yohuICbZ2JO4kWYIDz5ApgOO9Sh
+	 wA5fvVfFUOEi0xyex+V2yzgzFOWHJ5JQLtnC4Pws6U8blN/yQ3K8yXIqlsDHMPeUAEajC
+	 SSQJVQ6s2wvFl/2tDJTXA5Nd0UctVaLn8df71miaSSmxj+yFhnJnn3VW3fOMwcK5rRIpW
+	 fHDpu667BOdgVcExrS7D5yT3rpz3tTJKUNk1lXZ2rnnq00Da8kdOdFfS8q2FfYWZLBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dboDliIU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdJHfri9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69AAB606EB05;
-	Mon, 21 Dec 2026 17:33:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7639C60A2BCD;
+	Mon, 21 Dec 2026 17:33:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dboDliIU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5B0F1F000DC;
-	Mon, 21 Dec 2026 17:33:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdJHfri9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DFAF1F000DC;
+	Mon, 21 Dec 2026 17:33:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874430;
-	bh=4lABSSdwSxaS2b9tCVOo4QsDwdnJRDqGW7ipUsQnoTI=;
+	s=k20260515; t=1797874432;
+	bh=seZlTHDHqyQA7LczrFeL64xPCr4vFBiapbmS4F+xuy0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dboDliIUbkHuKpwz/VK907CHydHHkLbYqhr8x3xXz3YuumSq4GndYHJcHv6UPCoSf
-	 3HXIbpbTjhEXlggxdn8jyECqRtNfXwMWJ1TfcLgS4SdoBGF92u3jF/g9LNYNWNpguL
-	 /6tzquNoOl6SWeS6k4D81WsjYa5Cl+bSvtw9A3S0pHsyTNsSUNHToLqPRNsx02SbYZ
-	 Jx3E83jMerouhva+gSCA1rWXPvkg1a4a4iHFQPoAxDQARlhZ1/dQZfHV/DOHJnWLtm
-	 G6G2FdOS3XJev3ks/qTL5LzphQRE8bzWrg/Ufe4nEgdWRnJkH2Gsr1PskgE4r+ZRup
-	 KpzwsSHYAh7Ig==
+	b=MdJHfri9FkxvFUz827dYbYeRfcM+3Y5mm0MiHoay7uaP1cFf9B8ahnMP73tZHI3vg
+	 eKGMzt93ZPdX7CcmwwT4XfWje5kSaKY4ydurOJ0qBbW9M5MeYYL5V7b5M/pGISw6x1
+	 iDT3AKH0HWxMGnYe5zGOAC7CIdqDiR6sUkINoRcblnT6tkvqnjdkuCh6pEiHi9vQKT
+	 CG7ykMJP+hki0NJyvG5MOoRTB1LUUw8o4gIZH0rVWvwho8nEWZY6h5/wRQJKcPxOGG
+	 LqPgSbwzNdgJ4ZBEeZ76LLlyROVpVR+NcfF2ncr5h8K0pdyuifR5ZMANnBUNV8qHyi
+	 Y0NrZZ0oK3jLw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Alex Hung <alex.hung@amd.com>,
-	Mariia Nikitash <nikitash.mariiaw@gmail.com>,
-	Kees Cook <kees@kernel.org>,
+Cc: YuBiao Wang <YuBiao.Wang@amd.com>,
+	Lijo Lazar <lijo.lazar@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	anton.ivanov@cambridgegreys.com,
-	linux-um@lists.infradead.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: fix CONFIG_GCOV for built-in code
-Date: Mon, 21 Dec 2026 11:59:32 -0500
-Message-ID: <20261221171316.1184659-657-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu/gfx12: read xccs-per-xcp from RLC_IMU_AID_CONFIG for VFI
+Date: Mon, 21 Dec 2026 11:59:33 -0500
+Message-ID: <20261221171316.1184659-658-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,298 +75,359 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes@sipsolutions.net>
+From: YuBiao Wang <YuBiao.Wang@amd.com>
 
-[ Upstream commit 760f96b7f54beb8dc6f85d97ac7854fddba86835 ]
+[ Upstream commit 5e63e435b951a287c97d2d47f075c825e5d87505 ]
 
-With contemporary toolchains, CONFIG_GCOV doesn't work because
-gcov now relies on both init and exit handlers, but those are
-discarded from the binary. Fix the linker scripts to keep them
-instead, so that CONFIG_GCOV can work again.
+gfx_v12_1_get_xccs_per_xcp() supplies the compute partition layout that
+gfx_v12_1_cp_resume() needs on a VF. Once VFI is enabled the VF reaches
+registers through RLCG, which cannot access the GFX_IMU registers, so the
+GFX_IMU_PARTITION_SWITCH read stops working. Take the same field from
+RLC_IMU_AID_CONFIG instead, and read it with a direct MMIO access rather
+than RREG32_SOC15, which would route back into the RLCG path.
 
-Note that this does not make it work in modules yet, since we
-don't call their exit handlers.
-
-Note: the .init_array.* wildcard and the RUNTIME_DISCARD_EXIT
-define are already present in this tree; only the matching
-.fini_array.* wildcard remained to be added.
-
-Signed-off-by: Johannes Berg <johannes@sipsolutions.net>
-Signed-off-by: Alex Hung <alex.hung@amd.com>
-Tested-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Link: https://patch.msgid.link/20260727195515.2306731-1-alex.hung@amd.com
-Signed-off-by: Kees Cook <kees@kernel.org>
+Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `760f96b7f54be` to the checked-out **Linux v7.3.6** tree. Its
-UML linker script omits GCC’s coverage finalizer from the exit-handler
-array. The patch applies unchanged, and a local GCC 16.2 test with the
-checkout’s linker rules produced no `.gcda` file before the change and a
-valid coverage-data file afterward. An independent x86-64 UML KUnit test
-found the same failure with two GCC versions. [KUnit test
-report](https://lore.kernel.org/linux-
-um/20260923050510.204386-1-nikitash.mariiaw@gmail.com/)
+**Backport `5e63e435b951a` to the checked-out Linux v7.3.6 tree.** On a
+GFX 12.1.0 virtual function with indirect GC register access enabled,
+the driver asks RLCG to read a GFX_IMU register it cannot access. A
+failed read can leave the driver unable to determine the compute
+partition mode, causing graphics hardware initialization to return
+`-EINVAL`. The local tree needs a one-hunk context adjustment. I
+verified that the adjusted patch applies, compiled the affected object,
+and tested both register-selection paths with mocked reads. [Verified
+v7.3.6 backport patch](/tmp/gfx121-vfi-
+review.XsKxcdAr/gfx121-vfi-v7.3.6.patch)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | `um` · `fix` · Restore `CONFIG_GCOV` coverage output for built-
-in User-Mode Linux code. |
-| 1.2 | `Signed-off-by` Johannes Berg `<johannes@sipsolutions.net>`,
-Alex Hung `<alex.hung@amd.com>`, and Kees Cook `<kees@kernel.org>`.
-`Tested-by` Mariia Nikitash `<nikitash.mariiaw@gmail.com>`. The `Link`
-trailer points to the [July submission](https://patch.msgid.link/2026072
-7195515.2306731-1-alex.hung@amd.com). These are all the trailers. |
-| 1.3 | The author attributes missing coverage to compiler-generated
-initialization and exit handlers being omitted. The commit narrows the
-outstanding defect to the exit array because this tree already has the
-initialization wildcard and `RUNTIME_DISCARD_EXIT`. The body gives no
-affected release or crash trace and limits the fix to built-in code. |
-| 1.4 | This is an explicit functional fix. The observable symptom is
-that a completed coverage run produces no execution-count files for LCOV
-to read. |
+- **1.1 Record:** Subsystem `drm/amdgpu/gfx12`. Action verb `read`. The
+  intent is to obtain the number of compute complexes per partition from
+  a register accessible to the virtual function (VF).
+- **1.2 Record:** All three trailers, in order, are `Signed-off-by:
+  YuBiao Wang <YuBiao.Wang@amd.com>`, `Reviewed-by: Lijo Lazar
+  <lijo.lazar@amd.com>`, and `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`.
+- **1.3 Record:** The author identifies two requirements. The count must
+  come from `RLC_IMU_AID_CONFIG`, and the read must bypass RLCG. The
+  message describes a failed partition read after VFI is enabled. It
+  gives no kernel release, crash trace, reproducer, or hardware test
+  result. [Original submission](https://www.mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg152393.html)
+- **1.4 Record:** This is a correctness fix despite the neutral subject
+  verb. The caller needs the returned value to initialize the VF’s
+  compute partitions.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, one insertion, zero deletions, zero functions changed.
-The only hunk is in the `.fini_array` output-section definition. [Local
-linker script](/home/sasha/linux-
-cve/arch/um/include/asm/common.lds.S:91) |
-| 2.2 | Before the change, the script collects only `*(.fini_array)`
-between `__fini_array_start` and `__fini_array_end`. The added
-`*(.fini_array.*)` collects priority-suffixed entries inside the same
-bounds. This affects final linking and normal process exit. |
-| 2.3 | The defect is linker-section placement. Local GCC 16.2 emitted a
-`.fini_array.00100` entry for a wrapper calling `__gcov_exit`. With the
-old rule, GNU ld retained that entry in a separate ELF section outside
-the finalizer array. This explains how the executable can link and run
-yet write no coverage data. |
-| 2.4 | The change directly matches the missing input-section family.
-Its scope extends to any UML input named `.fini_array.*`, so other
-priority-suffixed finalizers can also run. The static and dynamic link
-tests both produced the expected coverage output. |
+- **2.1 Record:** `gfx_v12_1.c` gains 13 lines, `gc_12_1_0_offset.h`
+  gains two, and `gc_12_1_0_sh_mask.h` gains four. Total **19
+  insertions, zero deletions**, all in AMDGPU.
+  `gfx_v12_1_get_xccs_per_xcp()` is the only modified function.
+- **2.2 Record:** The driver hunk adds an early return for
+  `amdgpu_sriov_vf(adev)`. It maps logical GC instance zero, reads the
+  new register with `RREG32_NO_KIQ`, and extracts `TOTAL_XCCS_IN_XCP`.
+  The offset hunk defines register `0x4e18` in base index `1`. The mask
+  hunk defines shift `2` and mask `0x3c`, selecting bits 5 through 2.
+  Physical functions continue through the existing read.
+- **2.3 Record:** The bug is a hardware register-access error. Changing
+  only the register name would leave the VF using the SOC15 accessor,
+  which can dispatch GC reads through RLCG. The proposed accessor
+  bypasses that dispatch and uses `readl()` for an offset inside the
+  mapped MMIO aperture. [SOC15 accessor](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/soc15_common.h:66) · [Low-level
+  read](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_reg_access.c:363)
+- **2.4 Record:** The change is narrow and uses existing accessors. Its
+  main regression exposure is that the new branch selects direct access
+  for **every GFX 12.1 VF**, including one whose host has disabled
+  indirect GC access. Actual hardware behavior across those host
+  configurations remains unverified.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the current finalizer block to `c7ec16da5adc1`,
-present in v2.6.23. Its parent already matched only `.fini_array`, and
-the same rule is visible in the initial v2.6.12-rc2 Git import,
-`1da177e4c3f41`. That dates the rule. The first kernel/compiler
-combination to lose coverage is unverified. |
-| 3.2 | There is no `Fixes` trailer to follow. |
-| 3.3 | Relevant local history includes `5b301409e8bc5`, which added
-`*(.init_array.*)`, and `b99ddbe8336ee`, which defined
-`RUNTIME_DISCARD_EXIT`. Both are ancestors of this checkout. |
-| 3.4 | `MAINTAINERS` lists Johannes Berg as a UML maintainer. His local
-history includes `87c9366e17259`, concerning UML constructor handling,
-and `ad3d19911632d`, which disabled this GCOV mode with modules. [UML
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28498) |
-| 3.5 | The older series also addressed a `mangle_path` symbol
-collision. This checkout already has the rename in `4902e56525076`. The
-candidate needs no companion patch for built-in coverage. |
+- **3.1 Record:** Blame identifies `a0702a514f68f` as the commit that
+  replaced a placeholder return value of `1` with the local GFX_IMU
+  read. It first appeared in the v7.2 development cycle, absent from
+  `v7.1` and present in `v7.2-rc1`. `bb418f99e6174` introduced the VF
+  partition-initialization consumer. The adjacent definitions in both
+  register headers trace to `91c93c090dfc5`.
+- **3.2 Record:** The candidate has no `Fixes:` trailer. I inspected
+  `a0702a514f68f` from blame and verified it is an ancestor of this
+  checkout.
+- **3.3 Record:** The relevant local history includes `0dd72af5528a4`,
+  which implemented GFX 12.1 VFI, and `6eadd448d7e7d`, which selected
+  SOC15 accessors at initialization. Upstream commit `6028808e373c2`
+  later switched the fallback to a read-only shadow register. That
+  explains the textual conflict.
+- **3.4 Record:** YuBiao Wang has other AMDGPU SR-IOV contributions,
+  including `39c21b8111232` on VF firmware loading and `89749f1d9e077`
+  on VFI XCC addressing. Alex Deucher is a listed AMDGPU maintainer.
+  Lijo Lazar reviewed this patch and authored the shadow-register
+  change. [AMDGPU maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:22684)
+- **3.5 Record:** The shadow-register commit is unnecessary for the VF
+  fix. The added branch returns before the fallback and supplies its own
+  register definitions. I verified this by building the adapted change
+  without the shadow-register commit.
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched Alex Hung’s July 27 standalone submission. `-a`
-also found Johannes Berg’s March 2021 series. The six-message July
-thread contains testing, follow-up requests, and a question from Kees
-Cook about broader coverage. It contains no NAK, stable nomination, or
-request to change the one-line fix. No later revision turned up.
-[Submission and replies](https://lore.kernel.org/linux-
-um/20260727195515.2306731-1-alex.hung@amd.com/T/) |
-| 4.2 | `b4 dig -w` identified all three listed UML maintainers, Richard
-Weinberger, Anton Ivanov, and Johannes Berg, plus `linux-um`. Nikitash
-provided the independent test. The commit carries no `Reviewed-by` or
-`Acked-by` trailer. |
-| 4.3 | Hung reported missing `.gcda` files in a KUnit workflow in May.
-Nikitash later tested the one-line candidate on x86-64 UML
-`v7.3-rc3-61-gbc77531b2a6f`. With GCC 13.3.0 and 16.2.0, each unpatched
-run produced **731 `.gcno` and zero `.gcda`**. Each patched run produced
-**731 `.gcno` and 704 `.gcda`**, and LCOV succeeded. These are two named
-accounts of the symptom. [May report](https://lore.kernel.org/linux-
-um/20260512232640.1937941-1-alex.hung@amd.com/) · [September test
-results](https://lore.kernel.org/linux-
-um/20260923050510.204386-1-nikitash.mariiaw@gmail.com/) |
-| 4.4 | The predecessor was patch 5/6 in 2021. Module destructor support
-was separate, and Berg’s later concerns concerned full module coverage.
-The July 2026 submission reduced the built-in fix to the missing
-wildcard. [Original series](https://lore.kernel.org/all/20210312095526.1
-97739-1-johannes@sipsolutions.net/) |
-| 4.5 | Hung asked about merging for the upcoming 7.3 release. I found
-no stable-specific technical objection or nomination. Direct stable-
-archive queries returned HTTP 403, and mirror and indexed searches did
-not establish the full stable-list history. |
+- **4.1 Record:** `b4 dig -c 5e63e435b951a` could not retrieve a match
+  from lore. I recovered the original submission by Message-ID and
+  independently matched its Git patch ID,
+  `3a7a636fcc7ef23c963252cb447a24c0e22f53ce`, to the candidate. The
+  subject search found the September 30 submission and one reply. The
+  reply adds recipients. Neither message contains an objection or a
+  stable nomination. [Original thread](https://lore.kernel.org/amd-
+  gfx/20260930024711.70728-1-YuBiao.Wang@amd.com/T/)
+- **4.2 Record:** `b4 dig -w` also failed. The raw headers show that
+  Wang sent the original to `amd-gfx@lists.freedesktop.org`. His reply
+  copied Alex Deucher, Hawking Zhang, and Lijo Lazar. Lazar’s review was
+  already on the original submission. [Follow-up](https://www.mail-
+  archive.com/amd-gfx%40lists.freedesktop.org/msg152395.html)
+- **4.3 Record:** The commit has no `Reported-by:` or `Link:` trailer.
+  Searching the AMDGPU archive for the register and VFI found the patch
+  and reply. I found no separate incident report, affected-user count,
+  or observed crash.
+- **4.4 Record:** `b4 dig -a` did not return revision data. The
+  recovered submission is a standalone `[PATCH]` whose diff matches the
+  commit. The archive search found no subsequent revision.
+- **4.5 Record:** An unsaved `lei` query against the stable list for
+  `RLC_IMU_AID_CONFIG` returned no matches. Stable archive mirror
+  searches for the subject and original register also found no
+  discussion.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | No C function changes. The affected construct is the UML ELF
-finalizer array. |
-| 5.2 | Both the static and dynamic UML linker scripts include the
-common definition. In the dynamic script it comes before the second,
-exact-name `.fini_array` rule, so editing the common definition covers
-both. [Static inclusion](/home/sasha/linux-
-cve/arch/um/kernel/uml.lds.S:71) · [Dynamic
-inclusion](/home/sasha/linux-cve/arch/um/kernel/dyn.lds.S:99) |
-| 5.3 | The relevant compiler-generated calls are `__gcov_init` and
-`__gcov_exit`. Object relocations verified both, along with their
-`.init_array.00100` and `.fini_array.00100` entries. |
-| 5.4 | UML’s `CONFIG_GCOV` supplies GCC coverage flags at compile and
-link time. On a normal halt, `main()` returns after `linux_main()`.
-Process finalization can then invoke the registered GCOV exit wrapper
-and write `.gcda` files. This is reachable by running a coverage-enabled
-UML executable as an ordinary host user. [Build
-flags](/home/sasha/linux-cve/arch/um/Makefile-skas:9) · [UML exit
-path](/home/sasha/linux-cve/arch/um/os-Linux/main.c:153) · [UML
-execution privileges](/home/sasha/linux-
-cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:37) |
-| 5.5 | The adjacent initialization array already matches suffixed
-entries. The generic linker header also recognizes `.fini_array.*` in
-`EXIT_DATA`, but UML defines `RUNTIME_DISCARD_EXIT` and its own
-`.exit.data` rule collects only `.exit.data`. Neither places the missing
-entry in UML’s finalizer array. |
+- **5.1 Record:** The changed callback is
+  `gfx_v12_1_get_xccs_per_xcp()`. GFX 12.1 registers it through
+  `.get_xccs_per_xcp`. [Callback and operations
+  table](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:844)
+- **5.2 Record:** Three relevant local consumers use the callback.
+  `gfx_v12_1_cp_resume()` computes the partition count,
+  `__soc_v1_0_calc_xcp_mode()` derives the partition mode, and
+  `mes_v12_1_setup_coop_mode()` reads it during multi-XCC cooperative
+  scheduling setup. [Command processor](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:2862) · [SoC partition
+  query](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c:403) · [MES
+  setup](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c:1845)
+- **5.3 Record:** On the affected path, `RREG32_SOC15` dispatches to
+  `amdgpu_sriov_rreg()`. During non-runtime VF access, the host’s
+  indirect-GC flag selects an RLCG read. GC 12.1 dispatches that read to
+  the VFI handler. The handler initializes read data to zero and returns
+  it on invalid-address status. [Access selection](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1384) · [VFI
+  handler](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1417) · [VF read
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1665)
+- **5.4 Record:** `gfx_v12_1_hw_init()` calls `gfx_v12_1_cp_resume()`,
+  and `gfx_v12_1_resume()` reuses hardware initialization. On an
+  uncached VF mode query, a zero count yields
+  `AMDGPU_UNKNOWN_COMPUTE_PARTITION_MODE`, and CP resume returns
+  `-EINVAL`. A valid cached mode can bypass that first check, after
+  which CP resume reads the count again and uses it as a divisor without
+  a zero check. **Initialization failure is supported by the code. A
+  divide fault on hardware is unverified.** The read-only sysfs query
+  can also consult the mode cache. I found no evidence establishing an
+  unprivileged crash trigger. [Hardware init](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:3136) · [Mode
+  cache](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c:258) · [VF error and
+  division](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:2869)
+- **5.5 Record:** The GFX 9.4.3 sibling reads its count from
+  `CP_HYP_XCP_CTL`. A local AMD driver search found the affected
+  `GFX_IMU_PARTITION_SWITCH` read in the GFX 12.1 callback. [Sibling
+  implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_3.c:786)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`; the Makefile confirms
-7.3.6. HEAD is `1a0388846138`. The incomplete rule is present at
-[common.lds.S line 93](/home/sasha/linux-
-cve/arch/um/include/asm/common.lds.S:93). |
-| 6.2 | The target file matches the upstream patch’s parent blob
-exactly, `fd481ac371de0b5fd6b58f896dfeb6a3b2b17816`. `git apply --check
---verbose` succeeded. No adjustment is needed. |
-| 6.3 | File history and inspection of both UML link paths found no
-equivalent rule that collects the missing entries. The constructor and
-runtime-discard changes address different parts of the layout. |
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138e`. Both the VFI implementation and the affected GFX_IMU
+  read are present. The local register is `regGFX_IMU_PARTITION_SWITCH`
+  at `0x5f8c`. [Local read](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:839)
+- **6.2 Record:** `git apply --check` on the upstream diff failed only
+  on the C hunk, where the context names
+  `regGFX_IMU_PARTITION_SWITCH_SHADOW`. Both header hunks passed. Re-
+  anchoring the same 13 added C lines above the local fallback produced
+  a patch that passed `git apply --check`, `git diff --check`, and an
+  x86-64 Kbuild compile of `gfx_v12_1.o`.
+- **6.3 Record:** Path-limited history and direct inspection found no
+  equivalent fix in this checkout. The callback still performs the SOC15
+  GFX_IMU read unconditionally.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** under the requested classification. The change is
-architecture-specific to User-Mode Linux. |
-| 7.2 | The last 20 `arch/um` commits show active maintenance, including
-recent timing and host-compatibility fixes. The common linker script’s
-latest local change was the 2022 KASAN update. |
+- **7.1 Record:** **PERIPHERAL** under the requested classification.
+  This is hardware-specific AMDGPU graphics and compute initialization.
+  IP discovery selects this implementation for GC version 12.1.0. [IP
+  selection](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:2812)
+- **7.2 Record:** The local 20-commit AMDGPU history shows active
+  maintenance. Recent changes to this file include GFX 12.1 SPM VMID
+  initialization and clock-gating fixes. Neither changes this getter.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | The demonstrated failure affects developers collecting built-in
-UML coverage with GCC, including KUnit users. Locally, `CONFIG_GCOV`
-requires `DEBUG_INFO`, `!KCOV`, and `!MODULES`.
-[Configuration](/home/sasha/linux-cve/arch/um/Kconfig.debug:16) |
-| 8.2 | The trigger is an ordinary completed run of an affected
-instrumented executable. It requires neither special host privileges nor
-a timing window. |
-| 8.3 | **MEDIUM severity.** The affected run loses its entire
-execution-count output. The reported tests completed, but LCOV could not
-generate coverage from the unpatched output. |
-| 8.4 | **High benefit for affected users, low regression risk.** One
-linker rule restores the purpose of a documented configuration. The
-residual risk is the inclusion of other matching UML finalizers. |
+- **8.1 Record:** The affected population is guests using the AMDGPU
+  driver with a GFX 12.1.0 SR-IOV VF and host-enabled indirect GC reads.
+- **8.2 Record:** The trigger is a partition query during initialization
+  or resume under those access conditions. It requires no timing race.
+  Deployment frequency and an unprivileged way to force the failing
+  initialization path are unverified.
+- **8.3 Record:** **HIGH** for an affected guest. Failure to obtain a
+  usable partition mode propagates an error out of graphics hardware
+  initialization. The recommendation does not depend on a kernel panic,
+  data loss, or security impact.
+- **8.4 Record:** **High benefit for affected VFs, low backport risk.**
+  The adjustment corrects a required hardware read, changes one
+  callback, and adds six register-header lines. The residual risk is
+  firmware and host compatibility across VFs, which a compile or mocked
+  register test cannot establish.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** Evidence for backporting includes a user report, full
-UML KUnit results on two GCC versions, a local before/after linker test,
-and an exact patch preimage. The limiting factors are the specialized
-configuration and the wildcard’s reach across UML finalizers. A full
-KUnit run on this exact checkout, the earliest affected toolchain, and
-exhaustive stable-list history remain unverified.
-
-**9.2 Record:** The six requested criteria give the following results.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7)
+- **9.1 Record:** The evidence for backporting is the author’s hardware
+  diagnosis, the matching local VFI route and failure path, subsystem
+  review, and successful verification of the adapted code. The evidence
+  weighing against is limited to the scope of the VF predicate and the
+  absence of a hardware run. Actual host coverage, affected-user count,
+  and occurrence of a divide fault remain unresolved.
+- **9.2 Record:** Results against the six requested criteria follow.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The ELF entry moves into the
-finalizer array. Independent KUnit runs recover coverage. |
-| Real user-visible bug | PASS | Users obtained zero `.gcda` files from
-completed coverage runs. |
-| Important issue | PASS | Medium severity overall, with complete loss
-of the requested output for affected runs. |
-| Small and contained | PASS | One insertion in one UML linker script. |
-| No new feature or API | PASS | Restores the existing `CONFIG_GCOV`
-workflow. |
-| Applies to this tree | PASS | Identical parent blob and successful
-applicability check. |
+| Obviously correct and tested | PASS | Reviewed accessor and field
+change. The adapted object compiled. A mocked test checked accessor
+choice, mapped register offset, and all 16 field values on both
+branches. Hardware validation remains unverified. |
+| Fixes a real user-affecting bug | PASS | AMD identifies an
+inaccessible register, and the local driver depends on its value during
+VF initialization. |
+| Fixes an important issue | PASS | The affected VF can fail graphics
+hardware initialization or resume. |
+| Small and contained | PASS | 19 added lines in one driver function and
+its two register headers. |
+| No new feature or API | PASS | The callback retains its interface and
+returns the same hardware quantity. |
+| Applies to the local tree | PASS | The supplied context-adjusted
+backport applies and builds on v7.3.6. |
 
-**9.3 Record:** No exception is needed. This is a functional linker fix
-for an executable that can build successfully and still lose its
-coverage output.
-
-**9.4 Record:** Backport the one-line change unchanged to v7.3.6.
+- **9.3 Record:** Hardware-specific register-access workaround for an
+  existing driver.
+- **9.4 Record:** Backport the context-adjusted VF branch and both
+  register-header hunks to v7.3.6.
 
 ### Verification
 
-- **Phase 1:** Compared the supplied message and trailers with `git show
-  760f96b7f54be`. The upstream object matched. Initial sandbox reads
-  failed because `/tmp` had exhausted its inodes. The retried checkout
-  reads succeeded.
-- **Phase 2:** Inspected the full diff and used `readelf` and `nm` on
-  GCC 16.2 executables linked with the exact before/after UML array
-  definitions in a host linker script. Before the fix, both static and
-  dynamic executables had a separate `.fini_array.00100` and wrote no
-  `.gcda`. Afterward, each wrote a 72-byte `.gcda`.
-- **Phase 3:** Ran line-limited blame, inspected the blamed commit’s
-  parent and the initial import, checked release and prerequisite
-  ancestry, and searched path-limited file and author history. These
-  distinguish the age of the rule from the unknown first failing
-  toolchain.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the July
-  thread and the earlier series and RFC via `b4 mbox`. The patch-ID
-  query returned a server error, but the author/subject fallback found
-  the matching message and diff. Direct web access to several archive
-  pages failed; the retrieved mailboxes supplied the discussion and test
-  counts. The separate stable-list search remained inconclusive.
-- **Phase 5:** Semcode was unavailable. Used `git grep`, source
-  inspection, and object relocations to trace the linker-script
-  includes, instrumentation flags, callbacks, and normal UML exit path.
-- **Phase 6:** Checked `git describe HEAD`, the Makefile version, the
-  target blob, both linker scripts, scoped history, and `git apply
-  --check --verbose`. All local applicability checks passed.
-- **Phase 7:** Checked `MAINTAINERS` and the last 20 commits under
-  `arch/um` to establish ownership and activity.
-- **Phase 8:** Checked UML Kconfig, its KUnit coverage fragment, the
-  execution-privilege documentation, and the published before/after
-  counts to establish population, trigger, and severity.
-- **Phase 9:** Compared the findings with the checkout’s stable rules.
-  The local execution test was a focused linker test. The full UML KUnit
-  results came from Nikitash’s published report.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject and blob IDs to `5e63e435b951a`. Read the full
+Git message and all trailers. |
+| 2 | Inspected the three hunks, compared the before/after blobs,
+checked `--numstat`, and traced both access macros. Confirmed `+13`,
+`+2`, `+4`. |
+| 3 | Ran line-limited blame on the getter, its VF consumer, and both
+header insertion sites. Inspected the introducing, VFI, and shadow-
+register commits. Checked ancestry against `HEAD` and release tags.
+Reviewed path-limited file and author history and `MAINTAINERS`. |
+| 4 | Ran all three requested `b4 dig` modes. The archive endpoints
+returned errors, including HTML in place of an mbox on a mirror retry.
+Recovered both raw emails from a lore mirror, checked recipients, and
+matched the patch ID. Searched AMDGPU and stable archives and cross-
+checked with `lei`. |
+| 5 | Traced callback registration, all relevant GFX 12.1 call sites,
+mode caching, VFI error handling, direct MMIO dispatch, sysfs, and the
+GFX 9.4.3 sibling in local source. |
+| 6 | Confirmed the tag and Makefile version, tested the original and
+adapted diffs, and compiled the adapted object with
+`CONFIG_DRM_AMDGPU=m` and `CONFIG_PCI_IOV=y`. Initial temporary builds
+hit sparse-checkout omissions and `/tmp` inode exhaustion. The completed
+build produced an x86-64 ELF object. |
+| 7 | Checked IP discovery, AMDGPU Kconfig, maintainer coverage, and the
+latest 20 path-limited subsystem commits. |
+| 8 | Traced the zero result through mode derivation and CP resume. Ran
+32 mocked callback cases covering VF and physical-function reads. No GFX
+12.1 VF hardware run, observed crash, or deployment count was available.
+|
+| 9 | Checked the local stable rules, reconfirmed the adapted patch
+applies, and verified that the three target files in the user’s checkout
+match `HEAD`. |
 
 **YES**
 
- arch/um/include/asm/common.lds.S | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c              | 13 +++++++++++++
+ .../drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h  |  2 ++
+ .../drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h |  4 ++++
+ 3 files changed, 19 insertions(+)
 
-diff --git a/arch/um/include/asm/common.lds.S b/arch/um/include/asm/common.lds.S
-index fd481ac371de0..2ed213913afea 100644
---- a/arch/um/include/asm/common.lds.S
-+++ b/arch/um/include/asm/common.lds.S
-@@ -91,6 +91,7 @@
-   .fini_array : {
- 	__fini_array_start = .;
- 	*(.fini_array)
-+	*(.fini_array.*)
- 	__fini_array_end = .;
-   }
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+index 17b92a8316e66..24e086c1a9dfb 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+@@ -845,6 +845,19 @@ static int gfx_v12_1_get_xccs_per_xcp(struct amdgpu_device *adev)
+ 	u32 reg_data;
  
+ 	/* the register data is expected to be the same on all instances */
++	if (amdgpu_sriov_vf(adev)) {
++		/*
++		 * RLCG cannot access the GFX_IMU registers, so take the field
++		 * from RLC_IMU_AID_CONFIG and read it without going through
++		 * the RLCG path.
++		 */
++		reg_data = RREG32_NO_KIQ(SOC15_REG_OFFSET(GC, GET_INST(GC, 0),
++							 regRLC_IMU_AID_CONFIG));
++
++		return REG_GET_FIELD(reg_data, RLC_IMU_AID_CONFIG,
++				     TOTAL_XCCS_IN_XCP);
++	}
++
+ 	reg_data = RREG32_SOC15(GC, GET_INST(GC, 0),
+ 				regGFX_IMU_PARTITION_SWITCH_SHADOW);
+ 
+diff --git a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h
+index dbd497d9fac15..249ffb38c05a2 100644
+--- a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h
++++ b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h
+@@ -6649,6 +6649,8 @@
+ #define regRLC_IMU_MISC_BASE_IDX                                                                        1
+ #define regRLC_IMU_RESET_VECTOR                                                                         0x4e17
+ #define regRLC_IMU_RESET_VECTOR_BASE_IDX                                                                1
++#define regRLC_IMU_AID_CONFIG                                                                           0x4e18
++#define regRLC_IMU_AID_CONFIG_BASE_IDX                                                                  1
+ 
+ 
+ // addressBlock: CHIP_XCD_gfxip_xcc_gfx_cpwd_cpwd_rlcsdec
+diff --git a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h
+index 68dfafd8d027f..f4a21a8c4e1bd 100644
+--- a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h
++++ b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h
+@@ -20866,6 +20866,10 @@
+ #define RLC_IMU_RESET_VECTOR__VECTOR_MASK                                                                     0x000000FCL
+ #define RLC_IMU_RESET_VECTOR__RESERVED_MASK                                                                   0xFFFFFF00L
+ 
++//RLC_IMU_AID_CONFIG
++#define RLC_IMU_AID_CONFIG__TOTAL_XCCS_IN_XCP__SHIFT                                                          0x2
++#define RLC_IMU_AID_CONFIG__TOTAL_XCCS_IN_XCP_MASK                                                            0x0000003CL
++
+ 
+ // addressBlock: CHIP_XCD_gfxip_xcc_gfx_cpwd_cpwd_rlcsdec
+ //RLC_RLCS_DEC_START
 -- 
 2.53.0
 
