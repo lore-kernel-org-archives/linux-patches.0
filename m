@@ -1,65 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875392;
-	b=ZIZOoiU2/Gx6RAK4+R1QIqX4RuWtqjj3C29KMQKNliFJEGg7pwjrRERSQ7CsyGGuUHYv
-	 GYw77dDx1ZA9si1d8Fz0FO2cvpmiHsKPM8dhX74T3Y/2WujbzbDdDYlSVKwOc1Mkxcxq3
-	 uWjRrL1CnwbG7JZve/7sPTqfwBewDE5PWJ8lmsl15Ovyz62Y7y06nQ3KguemOVcxZfM/D
-	 0WF1jMIBctA9CnZQM7CQ2yyPQsEK5DEdKKZS0ESHVVypJkkn48XlALwQOA3pzsCUVXlDD
-	 Hi1bXOOhntqNMAE20LX6iEDuukLIPjiVa+KC6DinjOoTOT2KEifCmbSXCzNgL1HLtrQ==
+	t=1797875394;
+	b=G9sdi7rzUkCAZgn8QGvrYPn9l0WriVit0iPONJoAxETblKn/BGWG0n6eZJbVu5HPli0+
+	 Ta/KUS3jBsUB9B88SS1lrm4uFBkScEIMyFlqJgqxWLeui0D8p+eTcQ0Q/ldO1z9Ch8iKu
+	 aqxfD3G3BaApZEcNzDqq5i6jjKvTdE3D0lU1jVtL37IbSCXELhdfaoNnz6AB43ZUBjzSp
+	 lcSAq/9m1juaLUMGsMsn9b5seeBt/9Lwaf52QbHEGxG5fb9+TGtSXaVAKugOfbFP0L4dN
+	 mnxBR/r0gR47OftEQHNeSG+tJriYEZ5LDSsuSuBSwaf4kFXaNU3tAu7F8/iFKNQF5Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875394;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ug/+nt1nMOM/nLSSmUDGQ3p/XM7GmEoigSdcFCzZ1Zs=;
-	b=TkBR4Tscq57XK26/Z2tshv7CluSkcBjHTseHz9+YEGaYjH0pprnVJOED6ug2uwNc6+qA
-	 c1okZeruhiyDOX3cFiwqfat7BorE24yO65/UcHWWAMtbFO4b5a51gPKVej3n57o8T24ut
-	 CArMABCiPhG/er28dgyKLEtPXx+V48cCNfHwj9NkFp9aqnzNGwtdwggT0pDJ+YvxiT8QX
-	 Ki7iXLjqQRcAPBXRKZ9l9x9A/l31kqD+mtX/efFgXZkwmBdMVIgNlWLeW81QmA/TInIV9
-	 tS68pmVMuJ6SUVkj6xZgJppKcu2jfS15JaLgSZaOTLbp6ow1jGjXH6f3w9waEew8TkQ==
+	bh=wD0FzggB0NcSGwBgn+yHzxTx5dJMwIlTMmWS6KjleLY=;
+	b=wkIXNuv7wW5yI6BeMP53yjjIA20JMTAahMkrkrDeE2oPTdvpPQQZl44RZMLCpgHUmOIY
+	 nxhA+9bsxBFCSnVrHkj4bDWB6JfZ7VEv8aXX17Or2oU9JuCEfRhOLPKWhlQLIdcZRM0pY
+	 dK/wPsT2sJfQ9fXJ45jWozxXShcE8T9dpYGQ5jvR70fS8spimcP4TVKKrgWt0WL8RvDNf
+	 k8DWxZ36b5bgcSGLbd9kapAZpqRVz0lsRHoTm64pSUlbctM3+qJCOt0uokP7PJmHwzttO
+	 zjpoD0/p0G+TXQ9qKx5eNjZ8q27fS8ab5tpv+WuLrbZmhQu1dHVoHqmjfejvoqzAZWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHJjFDHw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCIrooJI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 982B360D8AF2;
-	Mon, 21 Dec 2026 17:49:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF092608EBC3;
+	Mon, 21 Dec 2026 17:49:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHJjFDHw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0F51F000D9;
-	Mon, 21 Dec 2026 17:49:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCIrooJI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3BF1F000D9;
+	Mon, 21 Dec 2026 17:49:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875392;
-	bh=ug/+nt1nMOM/nLSSmUDGQ3p/XM7GmEoigSdcFCzZ1Zs=;
+	s=k20260515; t=1797875394;
+	bh=wD0FzggB0NcSGwBgn+yHzxTx5dJMwIlTMmWS6KjleLY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OHJjFDHwVuDlPbH1ZCmUF8Cd7KuONxdwKwi5pW65eaT5UJMeMNsW/ChRXPCAFxbSt
-	 2v0PJ5yTIJVbv15gxe1qtuoOahRe62ZQ8rZq6j0152X0CJvA7c8hwwcaNQD9okiKwX
-	 KdDBoTiEX5X2tTDM3U4b/ptl90CQr8+uqc+Ex0xddRendqA+3lmRiKd6kK4yQxfrvr
-	 /N1KY76fM/JYRcCbmKpQsXOTkxbZEWjnU6kE3J3XrUZm9lAPFrmLkYsO9YIHAfYX6Y
-	 vVTnGBaF8pXQZWr+WdEAjHyCK/CKTTJ/2HYJsQGg/MOoqvUH1JzzseV6Gbq39CNPSa
-	 Di5zwCBZMltjg==
+	b=lCIrooJIrl8lZPH0HDBv4TG2v7mDiH84uo9kVBKraPjQqBDUEoCXba47ASk7FwXwJ
+	 fN9JQtMxe1qU2XekS7ZbYIeQrgTUfMCKsHVYb03aPJopB0hJrYLIvgzMjM2R9XSS1p
+	 yH48WtDcwWPaaGKZTefMJjvZG67NgDkQUvaZ/XPpmz8myh8JmG0WCqjvWWGmMw8Ozy
+	 Kkzq7UrxqPoW8GhI6K7pCLkXA15bLUtsaTnB1TOfvjZ3qbld5oQhUoS07THm+/yrl3
+	 ri9epYSU0iw2V1Am7Mj4xSxjAA6400TL8mcZYJmsLAFP6VoHnaNPbNnHZC0N+4s9Kr
+	 gxpfofQcFwYtA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Adi Prasan <itsadi2409@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>,
 	Sasha Levin <sashal@kernel.org>,
-	pierre-louis.bossart@linux.intel.com,
-	liam.r.girdwood@linux.intel.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	alex.aring@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wpan@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: intel: boards: Switch to use acpi_bus_get_primary_device()
-Date: Mon, 21 Dec 2026 12:08:29 -0500
-Message-ID: <20261221171316.1184659-1194-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net: mac802154: fix race between slave_close() and in-flight async tx
+Date: Mon, 21 Dec 2026 12:08:30 -0500
+Message-ID: <20261221171316.1184659-1195-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,454 +76,393 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+From: Adi Prasan <itsadi2409@gmail.com>
 
-[ Upstream commit e1aee48abfaeed1fe1a88018066d2f06c98c065f ]
+[ Upstream commit 8f382e9fe920d612e1159b8309d14be3a675bce7 ]
 
-Replace acpi_get_first_physical_node() that is slated for removal
-with acpi_bus_get_primary_device() that takes a reference to the
-device it is about to return.
+netif_stop_queue() prevents new packets from being sent to the driver,
+but it does not wait for a transmission that is already in progress.
 
-This addresses a potential use-after-free that may occur if the
-device returned by acpi_get_first_physical_node() is removed right
-after dropping its ACPI companion's physical_node_lock in that
-function.
+drv_xmit_async() can still be running on another CPU when
+mac802154_slave_close() calls drv_stop(). Stopping the queue only
+prevents new transmissions; it does not synchronize with an already
+running tx operation.
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Acked-by: Cezary Rojewski <cezary.rojewski@intel.com>
-Acked-by: Mark Brown <broonie@kernel.org>
-Link: https://patch.msgid.link/15844908.tv2OnDr8pf@rafael.j.wysocki
+This was checked against mac802154_hwsim as well. hwsim_hw_xmit() is
+synchronous, while hwsim_hw_stop() only sets a flag, so there is no
+pending work or locking in the driver that needs to be synchronized.
+
+The race is in the core between stopping the queue and an in-flight
+tx operation. The fix therefore belongs in the common mac802154 code,
+using the same handling already used by ieee802154_suspend(): hold and
+synchronize the queue around ieee802154_stop_device().
+
+Signed-off-by: Adi Prasan <itsadi2409@gmail.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://lore.kernel.org/20261002144827.3479-1-itsadi2409@gmail.com
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e1aee48abfaee` to the checked-out Linux v7.3.6 tree.** All
-six affected sites still use a physical-device pointer after ACPI
-releases the lock that protects the lookup. The replacement helper
-already exists in this tree and takes the device reference while holding
-that lock. The patch applies without edits, and all six patched objects
-compiled. Hardware runtime behavior remains unverified.
+The 7.3.6 tree still closes a mac802154 interface without waiting for an
+in-flight transmit. This patch closes that race the same way suspend
+already does, and it belongs in this tree.
 
-### Phase 1 — Commit message forensics
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | **ASoC: intel: boards**. The action is “Switch.” The claimed
-intent is to acquire a reference as part of locating the codec or
-amplifier device. |
-| 1.2 | `Signed-off-by` Rafael J. Wysocki
-`<rafael.j.wysocki@intel.com>`. `Acked-by` Cezary Rojewski
-`<cezary.rojewski@intel.com>` and Mark Brown `<broonie@kernel.org>`.
-There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or
-stable `Cc` tags. The sole `Link` identifies the [original submission](h
-ttps://patch.msgid.link/15844908.tv2OnDr8pf@rafael.j.wysocki). |
-| 1.3 | The author describes a potential use-after-free if the physical
-device disappears after `acpi_get_first_physical_node()` releases
-`physical_node_lock`. The message gives no observed crash, stack trace,
-reproducer, or affected release. |
-| 1.4 | This is a lifetime fix behind an API-migration subject. Moving
-the reference acquisition under the lock closes a specific interval in
-which the returned pointer can become stale. |
+**Step 1.1.** Record: [net: mac802154] [fix] [race between
+`slave_close()` and an in-flight asynchronous transmit].
 
-### Phase 2 — Diff analysis
+**Step 1.2.** Tags in the committed patch:
+- Reviewed-by: Miquel Raynal `<miquel.raynal@bootlin.com>` (mac802154
+  maintainer)
+- Link:
+  https://lore.kernel.org/20261002144827.3479-1-itsadi2409@gmail.com
+- Signed-off-by: Adi Prasan `<itsadi2409@gmail.com>`
+- Signed-off-by: Stefan Schmidt `<stefan@datenfreihafen.org>` (wpan
+  maintainer, applied it)
+- No Fixes: tag and no Cc: stable (expected for this review)
+- No Reported-by on the committed message
 
-**2.1–2.2 Record:** The seven hunks change six files under
-`sound/soc/intel/boards`, with **11 insertions and 12 deletions**. Every
-change affects device discovery during probe or card setup.
+The v1 mail in the same thread did carry `Reported-by:
+syzbot+adb0bf16414b8bb2d799@syzkaller.appspotmail.com` and a Closes:
+link. v2 dropped those lines when the commit text was rewritten.
 
-| Local file and changed function | +/− | Before and after |
-|---|---:|---|
-| [bytcht_es8316.c](/home/sasha/linux-
-cve/sound/soc/intel/boards/bytcht_es8316.c:604),
-`snd_byt_cht_es8316_mc_probe` | 2/2 | Previously took a reference after
-the lookup and `acpi_dev_put(adev)`. Now stores the reference returned
-by the lookup in `priv->codec_dev`. |
-| [bytcr_rt5640.c](/home/sasha/linux-
-cve/sound/soc/intel/boards/bytcr_rt5640.c:1747),
-`snd_byt_rt5640_mc_probe` | 2/2 | Makes the same ownership transfer on
-the successful ACPI path. A missing ACPI physical device still takes the
-existing Android-tablet I²C fallback. |
-| [bytcr_rt5651.c](/home/sasha/linux-
-cve/sound/soc/intel/boards/bytcr_rt5651.c:963),
-`snd_byt_rt5651_mc_probe` | 2/2 | Stores the already-referenced codec. A
-missing device still defers probe. |
-| [cht_bsw_rt5645.c](/home/sasha/linux-
-cve/sound/soc/intel/boards/cht_bsw_rt5645.c:587), `snd_cht_mc_probe` |
-2/3 | Removes the old declaration and borrowed-reference comment. The
-replacement local owns a reference across both `rt5645_components()`
-calls and releases it on function exit via `__free(put_device)`. |
-| [sof_cirrus_common.c](/home/sasha/linux-
-cve/sound/soc/intel/boards/sof_cirrus_common.c:171),
-`cs35l41_compute_codec_conf` | 1/1 | Replaces
-`get_device(acpi_get_first_physical_node(adev))` with one locked lookup
-per amplifier. The old nested expression still called `get_device()`
-*after* the inner function unlocked. |
-| [sof_es8336.c](/home/sasha/linux-
-cve/sound/soc/intel/boards/sof_es8336.c:705), `sof_es8336_probe` | 2/2 |
-Transfers the lookup reference to `priv->codec_dev`. The existing error
-and remove paths continue to release it. |
+**Step 1.3.** Record: `netif_stop_queue()` only blocks new sends.
+`drv_xmit_async()` can still be running, or the async operation it
+started can still be in flight, when `mac802154_slave_close()` calls
+`drv_stop()` through `ieee802154_stop_device()`. Symptom described in
+v1, and reproduced by syzbot: `WARN_ON(current_phy->suspended)` in
+`hwsim_hw_xmit()` from `packet_sendmsg`. On real hardware the same
+window lets a transmit continue after `->stop()` has shut the
+transceiver down. The author places the fix in common mac802154 code,
+matching `ieee802154_suspend()`. hwsim itself needs no extra locking:
+`hwsim_hw_xmit()` completes before it returns, and `hwsim_hw_stop()`
+only sets a flag. No kernel version is named in the message.
 
-| Step | Record: |
-|---|---|
-| 2.3 | **Reference acquisition race with potential use-after-free.**
-Both helpers select the same first physical node. Only
-`acpi_bus_get_primary_device()` executes `get_device()` under
-`physical_node_lock`. `acpi_unbind_one()` removes the node under that
-same lock and subsequently drops its device reference. The separate
-reference to `adev` protects the ACPI companion. [ACPI lookup
-helpers](/home/sasha/linux-cve/drivers/acpi/bus.c:778) · [ACPI
-unbind](/home/sasha/linux-cve/drivers/acpi/glue.c:324) · [Companion
-reference handling](/home/sasha/linux-cve/include/acpi/acpi_bus.h:934) |
-| 2.4 | The four private-pointer paths retain their existing release
-sites. RT5645’s scoped release is appropriate because
-`rt5645_components()` reads the device and returns a static string
-buffer. Cirrus retains one reference per successful lookup in both
-versions and stores `dev_name()` pointers. Its helper has no matching
-`put_device()` for that reference, a pre-existing lifetime concern
-outside this change. [RT5645 component handling](/home/sasha/linux-
-cve/sound/soc/codecs/rt5645.c:3979) · [Cirrus
-configuration](/home/sasha/linux-
-cve/sound/soc/intel/boards/sof_cirrus_common.c:157) |
+**Step 1.4.** Record: This is an explicit race fix, not a cleanup
+disguised as one.
 
-### Phase 3 — Git history
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame, introduction diffs, and release-tag ancestry trace the
-borrowed lookup to `d3409eb20d3ed` for ES8316, RT5640, and RT5651
-(v5.15-rc1), `42302b205f03c` for SOF ES8336 (v5.18-rc1), `1ca726424a129`
-for Cirrus (v6.1-rc1), and `f87b4402163be` for CHT RT5645 (v6.8-rc1).
-All four commits are ancestors of this checkout. |
-| 3.2 | There is no `Fixes` target to follow. Examining the introduction
-diffs distinguished the original borrowed lookups from later changes to
-`acpi_dev_put()` and the RT5640 fallback. |
-| 3.3 | Recent file history includes clock-error fixes and board quirks.
-`058924644f959` added a missing-device check to the Cirrus helper, but
-retained its unlocked `get_device()`. `1b41beaa7a584` fixed delayed-work
-cancellation in SOF ES8336 removal, a separate lifetime issue. |
-| 3.4 | Rafael J. Wysocki is the ACPI maintainer and authored both the
-replacement helper and related ACPI consumer conversions. The two
-acknowledgments cover Intel ASoC and the ASoC core. [ACPI
-maintainers](/home/sasha/linux-cve/MAINTAINERS:278) · [Intel ASoC
-maintainers](/home/sasha/linux-cve/MAINTAINERS:12988) · [ASoC
-maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 | The functional prerequisite is `72530e1f72b05`, which introduced
-and exported `acpi_bus_get_primary_device()`. It is an ancestor of
-`HEAD`. The local tree also defines `__free(put_device)`. The series-
-wide header change is addressed below. [Helper and
-export](/home/sasha/linux-cve/drivers/acpi/bus.c:801) · [Cleanup
-definition](/home/sasha/linux-cve/include/linux/device.h:1369) |
+**Step 2.1.** Record: `net/mac802154/iface.c` only, +5/−1. Function:
+`mac802154_slave_close()`. Single-file surgical change.
 
-### Phase 4 — Mailing-list investigation
+**Step 2.2.** Record: Before, the last open interface did
+`ieee802154_stop_device(local)` immediately after `netif_stop_queue()`.
+After, that path does `ieee802154_sync_and_hold_queue()`,
+`synchronize_net()`, `ieee802154_stop_device()`, then
+`ieee802154_release_queue()`. This is the normal `ndo_stop` path, and
+only when `open_count` drops to zero (the only time the PHY is stopped).
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID to **v1 15/17**, posted
-September 21, 2026. Its revision search found only v1. The two replies
-to patch 15 were acknowledgments. Neither requested changes, raised an
-objection, or nominated it for stable. [Patch thread](https://lore.kerne
-l.org/all/15844908.tv2OnDr8pf@rafael.j.wysocki/) |
-| 4.2 | Original recipients included `linux-acpi`, `linux-sound`, LKML,
-Cezary Rojewski, Mark Brown, and the Intel ASoC maintainers. Both
-acknowledgments were confirmed in the replies. [Rojewski’s reply](https:
-//lore.kernel.org/all/eda00412-92f6-4fce-b5d9-95e278aca04c@intel.com/) ·
-[Brown’s
-reply](https://lore.kernel.org/all/arI6QPLCu5zU0N3j@sirena.co.uk/) |
-| 4.3 | The commit link leads to the patch submission. The thread and
-targeted archive search yielded no independent Intel-board crash report,
-sanitizer trace, affected-user count, or hardware test result. |
-| 4.4 | The cover letter identifies patch 1, `e7280ab196ba4`, as
-preparation for exposing the helper with `CONFIG_ACPI=n`. That commit is
-absent from local ancestry. Every affected machine-driver configuration
-here requires ACPI, including the SSP amplifier driver that selects the
-Cirrus helper. With ACPI enabled, the local header already supplies the
-declaration. Patch 15 therefore builds independently. [Series cover lett
-er](https://lore.kernel.org/all/7995179.EvYhyI6sBW@rafael.j.wysocki/) ·
-[Local ACPI include](/home/sasha/linux-cve/include/linux/acpi.h:30) ·
-[Board Kconfig](/home/sasha/linux-
-cve/sound/soc/intel/boards/Kconfig:466) |
-| 4.5 | A stable-list search specific to Intel ASoC and the helper found
-no patch-specific discussion. The broader search found general review
-traffic. No technical objection or independent stable nomination was
-identified. |
+**Step 2.3.** Record: Synchronization race.
+`ieee802154_sync_and_hold_queue()` holds the queue,
+`netif_tx_disable()`s every interface (that takes the TX lock, so an in-
+progress `ndo_start_xmit` finishes), and `wait_event()`s until
+`ongoing_txs` is zero. `synchronize_net()` then waits for RCU packet
+processing. `ieee802154_stop_device()` flushes the sync-TX workqueue,
+cancels the IFS timer, and calls `drv_stop()`. The final
+`ieee802154_release_queue()` drops the extra hold so the next open is
+not stuck with `hold_txs > 0`. Suspend already does the same
+hold/sync/stop sequence and releases the queue on resume.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.4.** Record: The change is the existing suspend sequence plus
+the release that close needs because there is no resume. It does not
+change APIs or data structures. `ndo_stop` may sleep, and `wait_event` /
+`synchronize_net` match that. A driver that never completes a TX can now
+stall `ifdown` the same way suspend already can. `dev_deactivate_many()`
+has already swapped in `noop_qdisc` before `ndo_stop`, so the
+`netif_wake_queue()` inside `ieee802154_release_queue()` does not start
+a new transmit. These devices do not set `NETIF_F_LLTX`
+(`ieee802154_if_setup()` only sets `IFF_NOARP | IFF_BROADCAST`), so the
+TX lock really does cover `ndo_start_xmit`.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The changed functions are the five platform probes and one
-Cirrus configuration helper listed in Phase 2. |
-| 5.2 | Each of the five probes is registered as its platform driver’s
-`.probe`. For Cirrus, the verified chain is `sof_ssp_amp_probe()` →
-`sof_card_dai_links_create()` → `cs35l41_set_dai_link()` →
-`cs35l41_compute_codec_conf()`, on the `CODEC_CS35L41` branch. [Platform
-probe dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481) ·
-[SSP amplifier caller](/home/sasha/linux-
-cve/sound/soc/intel/boards/sof_ssp_amp.c:98) · [Cirrus helper
-caller](/home/sasha/linux-
-cve/sound/soc/intel/boards/sof_cirrus_common.c:190) |
-| 5.3 | The four private-pointer probes look up the ACPI companion and
-use the physical device during card setup. RT5645 reads codec
-configuration through `rt5645_get_pdata()`. Cirrus reads the physical
-device name for the DAI link and codec configuration. |
-| 5.4 | The competing removal path exists in this tree. ACPI removal can
-lead to I²C client unregister. Device deletion invokes ACPI unbinding,
-and the I²C client release callback frees the client when the last
-reference goes away. A platform probe can also be initiated through the
-owner-write-only driver `bind` attribute. Direct unprivileged triggering
-was not established. [I²C ACPI removal](/home/sasha/linux-
-cve/drivers/i2c/i2c-core-acpi.c:500) · [Device
-unregister](/home/sasha/linux-cve/drivers/base/core.c:4005) · [I²C
-client release](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:661) ·
-[Driver binding](/home/sasha/linux-cve/drivers/base/bus.c:258) |
-| 5.5 | The two AMD ES83xx ASoC paths in this checkout already use the
-reference-taking helper. All six Intel sites still use the borrowed
-lookup. [AMD ES8336 example](/home/sasha/linux-cve/sound/soc/amd/acp-
-es8336.c:201) |
+## Phase 3: Git history
 
-### Phase 6 — Applicability to the checkout
+**Step 3.1.** Record: In v7.3.6, `mac802154_slave_close()`’s stop call
+comes from `c4227c8a6246b` (2015-06-24, “mac802154: util: add
+stop_device utility function”). The surrounding close path dates to
+`19ec690a431d8` (2014). The helpers come from `f0feb34904735` and
+`ddd9ee7cda122` (both 2022-06-10). All three are ancestors of v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138e`.
-All six vulnerable call sites are present at the local source lines
-linked in Phase 2. |
-| 6.2 | `git apply --check --verbose` succeeded for all six files. The
-RT5651 hunk applied with a 17-line offset caused by a Chuwi Hi8 DMI
-entry elsewhere in the file. No edits were required. All six patched
-objects compiled with the affected drivers configured as modules. |
-| 6.3 | Direct source inspection and path-limited history found no
-equivalent fix at these sites. The existing Cirrus NULL check cannot
-protect a non-NULL pointer whose lifetime has ended. |
+**Step 3.2.** Record: No Fixes: tag. Not applicable. The missing
+synchronization has been in `slave_close()` since the stop-device helper
+was added.
 
-### Phase 7 — Subsystem context
+**Step 3.3.** Record: On this branch, after v7.3.6,
+`net/mac802154/iface.c` also has an ioctl-callback cleanup and a typo
+fix. Neither is a prerequisite. The upstream commit `8f382e9fe920` is in
+`origin/master` (Linux 7.4, 2026-12-20) and is not an ancestor of
+v7.3.6. Later mac802154 commits on `origin/master` (`b2c0ed45f1eab`,
+`f89a03c1e1db4`, and others) touch other bugs. None edits this close
+sequence or reverts it. The patch is standalone, not “patch X/Y”.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL**, in the requested impact classification. These
-are Intel ASoC machine drivers and an amplifier helper. The patch
-changes no shared ACPI or driver-core implementation. |
-| 7.2 | The last 20 commits under `sound/soc/intel/boards/` show active
-maintenance, including board quirks, codec support, and error-path
-fixes. The introduction history establishes that this lifetime issue
-predates that recent activity. |
+**Step 3.4.** Record: Adi Prasan has this one mac802154 commit. Miquel
+Raynal reviewed it; Stefan Schmidt applied it to wpan.git.
 
-### Phase 8 — Impact and risk
+**Step 3.5.** Record: No prerequisite commit.
+`ieee802154_sync_and_hold_queue()`, `synchronize_net()`,
+`ieee802154_stop_device()`, and `ieee802154_release_queue()` are all in
+v7.3.6 and already used by `ieee802154_suspend()` /
+`ieee802154_resume()`. The upstream diff and the candidate diff are
+identical.
 
-| Step | Record: |
-|---|---|
-| 8.1 | Exposure is hardware- and configuration-specific. It covers the
-listed Bay Trail/Cherry Trail codec drivers, SOF ES8336/ES8326 boards,
-and the SOF SSP amplifier path using CS35L41. |
-| 8.2 | The timing condition is physical-device removal during probe-
-time lookup or use. The code establishes both sides of that race. Its
-frequency on deployed hardware and unprivileged reachability are
-unverified. |
-| 8.3 | **HIGH severity** if triggered. A stale `struct device` can be
-used to acquire a reference or read codec properties. The evidence
-establishes a potential kernel use-after-free. I found no confirmed
-Intel-board crash or privilege escalation. |
-| 8.4 | **High benefit on exposed systems, low regression risk.** The
-fix acquires the reference while ACPI still guarantees the device is on
-the protected list. It changes 23 source lines, preserves the existing
-missing-device handling, and introduces no public interface. |
+## Phase 4: Mailing list
 
-### Phase 9 — Stable-rule decision
+**Step 4.1.** Record: `b4 dig` found the series.
+- v1 (2026-09-20): “mac802154: synchronize pending transmissions before
+  stopping the hardware” —
+  https://patch.msgid.link/20260920170655.608419-1-itsadi2409@gmail.com
+- v2 (2026-10-02), the applied patch:
+  https://patch.msgid.link/20261002144827.3479-1-itsadi2409@gmail.com
 
-**9.1 Record:** The strongest evidence for backporting is the verified
-lookup/removal race, the presence of the required helper, and a clean
-six-object build. The limits are the narrow hardware scope, unknown
-incidence, and lack of a hardware runtime test. The pre-existing Cirrus
-reference retention does not change the benefit of acquiring that
-reference safely.
+v1 cited syzbot `WARN_ON` at `mac802154_hwsim.c:266` from
+`packet_sendmsg` → `__netdev_start_xmit` → `ieee802154_subif_start_xmit`
+→ `drv_xmit_async`. Miquel Raynal asked for a real name, called the
+comment AI-generated and asked to drop it, and said hwsim is a test
+double so a hwsim-only fix might be enough. v2 dropped the comment,
+explained why the race is in the core, and kept the same five-line
+change. Miquel replied `Reviewed-by`. Stefan Schmidt applied it to
+wpan.git on 2026-11-26 (`8f382e9fe920`). No NAK on v2. Nobody added Cc:
+stable in the thread.
 
-**9.2 Record:**
+**Step 4.2.** Record: Recipients were Miquel Raynal, Alexander Aring,
+Stefan Schmidt, `linux-wpan@vger.kernel.org`, and `linux-
+kernel@vger.kernel.org`.
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** The shared mutex establishes
-the lifetime guarantee. All six patched objects compiled. Testing was
-compile-only. |
-| Fixes a real bug | **PASS.** The local lookup and teardown paths
-permit a physical-device pointer to outlive its reference. |
-| Important issue | **PASS.** Potential kernel use-after-free during
-device probe. |
-| Small and contained | **PASS.** Six Intel board files, seven hunks,
-+11/−12, or 77 source lines including standard diff context. |
-| No new features or APIs | **PASS.** Uses an existing exported helper
-and existing cleanup support. |
-| Applies to the local tree | **PASS.** Clean application and successful
-compilation against v7.3.6. |
+**Step 4.3.** Record: The bug report is the v1 syzbot mail. The live
+syzkaller page and lore web pages returned 403, so the report body is
+taken from the saved mbox, not from the website. One syzbot report, a
+WARN_ON, reached from `packet_sendmsg`. No separate user bugzilla report
+is in the thread.
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-memory-safety fix.
+**Step 4.4.** Record: Single patch, two revisions. v2 is what was
+applied. No companion patches are required.
 
-**9.4 Record:** Apply the candidate by itself to this checkout.
+**Step 4.5.** Record: lore.kernel.org/stable returned 403. No stable
+discussion was retrieved. UNVERIFIED whether anyone already asked for
+this on stable.
 
-### Verification
+## Phase 5: Code paths
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository identity, `git describe HEAD`, Makefile version
-fields, and the upstream commit message. Located `e1aee48abfaee` on
-`origin/master` and verified its ancestry there. |
-| 2 | Inspected `git show`, `--numstat`, each hunk, the board
-error/remove paths, both ACPI lookup implementations, unbinding, and the
-cleanup definition. Counted seven hunks and 77 source lines with three
-lines of context. |
-| 3 | Ran line-range `git blame` on all six files, path-limited `git log
--S`, introduction diffs, author and related-fix searches, and `git
-merge-base --is-ancestor` against release boundaries and `HEAD`. Checked
-maintainer roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The installed version
-required the latter modes as separate invocations. Direct web access
-failed and raw HTTP returned 403. `b4` recovered the 38-message thread,
-including the cover letter and both replies. Used `lei` for targeted
-revision, bug-report, and stable-list searches. [Retrieved
-thread](/tmp/asoc-736-review.wFZZYKa9/thread.mbox) |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to trace platform probe dispatch, the Cirrus caller chain,
-codec access, ACPI/I²C removal, physical-device release, and sibling
-ASoC users. |
-| 6 | Compared `HEAD` with the candidate parent, checked application
-against the checkout, then applied the patch to an isolated copy of the
-v7.3.6 sources. The checkout’s saved config had ASoC disabled, so I
-enabled the relevant drivers in the temporary build config. Initial
-snapshot/build attempts lacked build inputs. After restoring those
-inputs from `HEAD`, all six objects compiled. `nm -u` confirmed every
-object references the replacement helper and RT5645 references
-`put_device`. [Successful build
-log](/tmp/asoc-736-review.wFZZYKa9/compile3.log) |
-| 7 | Inspected board Kconfig and Makefile selections, `MAINTAINERS`,
-and the last 20 path-limited board commits. |
-| 8 | Checked the trigger against probe registration, ACPI notification,
-I²C unregister and release, and driver-bind permissions. Hardware
-incidence, an observed Intel crash, and unprivileged triggering remain
-**unverified**. |
-| 9 | Compared the findings with the checked-out stable rules. Verified
-the reviewed source files have no tracked changes from this
-investigation. [Local stable-kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6) |
+**Step 5.1.** Record: `mac802154_slave_close()` is the only function the
+diff changes. It calls `ieee802154_sync_and_hold_queue()`,
+`synchronize_net()`, `ieee802154_stop_device()`,
+`ieee802154_release_queue()`.
+
+**Step 5.2.** Record: `mac802154_slave_close` is `ndo_stop` for both
+`mac802154_wpan_ops` and `mac802154_monitor_ops` (`iface.c`).
+`__dev_close_many()` clears `__LINK_STATE_START`, calls
+`dev_deactivate_many()` (waits until the qdisc is not running), then
+`ndo_stop`. Trigger is `ip link set down`, interface removal, and
+`ieee802154_unregister_hw()` → `ieee802154_remove_interfaces()`.
+
+**Step 5.3.** Record: `ieee802154_tx()` does `ieee802154_hold_queue()`,
+increments `ongoing_txs`, and for async drivers calls `drv_xmit_async()`
+and returns. Completion is `ieee802154_xmit_complete()` /
+`ieee802154_xmit_error()`, which release the queue and decrement
+`ongoing_txs`. `ieee802154_stop_device()` only flushes the sync
+workqueue and cancels the IFS timer; it does not wait for async TX. That
+is why suspend already calls `ieee802154_sync_and_hold_queue()` first,
+and close did not.
+
+Concrete drivers in this tree:
+- `at86rf230_xmit()` stores `tx_skb` and starts an SPI async state
+  machine, then returns 0. `at86rf230_stop()` forces
+  `STATE_FORCE_TRX_OFF`, disables the IRQ, and sleeps the chip, with no
+  wait for that chain.
+- `atusb_xmit()` submits a USB control URB and returns.
+- `ca8210_xmit_async()` sets `async_tx_pending` and returns.
+- `hwsim_hw_xmit()` warns if `suspended` is already set, then completes
+  synchronously. `hwsim_hw_stop()` sets the flag. v7.3.6 has that
+  `WARN_ON` at line 266.
+
+`at86rf230_remove()` calls `ieee802154_unregister_hw()` (which closes
+the netdev) and then `ieee802154_free_hw()`. A completion that runs
+after free uses the freed local/phy. Waiting for `ongoing_txs == 0`
+before `drv_stop()` returns makes that completion finish first.
+
+**Step 5.4.** Record: Reachable from userspace. `packet_sendmsg` is the
+syzbot path. `ifdown` / unregister is the close path. An unprivileged
+process cannot down the interface; this needs the usual netadmin
+capability. The race window is real: async xmit returns while the driver
+is still transmitting, and `dev_deactivate_many()` only waits for
+`ndo_start_xmit` to return, not for `ongoing_txs`.
+
+**Step 5.5.** Record: The same hole is what `ieee802154_suspend()`
+already closed. No sibling function in this tree still stops the device
+without that wait. `ieee802154_mlme_tx_locked()` already syncs the queue
+after an async MLME send.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is 7.3.6. `Makefile` has `VERSION =
+7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6` is an ancestor of HEAD. v7.3.6’s
+`mac802154_slave_close()` still does the unsynchronized
+`ieee802154_stop_device()` call. v7.3.6’s suspend path already has the
+helper sequence. The bug has been in this tree since well before 7.3; it
+was not introduced after the branch point. Upstream `8f382e9fe920`
+(committed 2026-11-26, three days after 7.3.6 on 2026-11-23) is in
+`origin/master` and is not an ancestor of v7.3.6.
+
+**Step 6.2.** Record: Clean apply. The hunk context in v7.3.6 matches
+the patch, and the candidate diff is byte-identical to the upstream
+diff. No rework.
+
+**Step 6.3.** Record: `git log v7.3.6..HEAD -- net/mac802154/iface.c`
+shows no other fix for this race. Nothing in-tree already waits for
+async TX in `slave_close()`.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `net/mac802154`, IEEE 802.15.4 MAC. Criticality:
+IMPORTANT for 802.15.4 users (several in-tree radios share this core),
+not universal like TCP or the page allocator. Config-specific
+(`CONFIG_MAC802154` and a driver).
+
+**Step 7.2.** Record: The subsystem is mature. The close path is from
+2014/2015; queue flushing has existed since 2022. Recent history is
+small bugfixes, not a new subsystem.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver- and config-specific. Users of mac802154
+(at86rf230/231/233/212, atusb, ca8210, mrf24j40, mcr20a, hwsim, and
+others that use async xmit).
+
+**Step 8.2.** Record: Trigger is bringing the last interface down, or
+unregistering the PHY, while an async transmit is in flight. Common for
+`ip link set down` and module remove during traffic. Not an unprivileged
+trigger. Syzbot hit the hwsim WARN from `packet_sendmsg` racing with
+close.
+
+**Step 8.3.** Record: Failure mode is a kernel WARN on hwsim (syzbot)
+and, on async hardware, `->stop()` running while the driver’s TX is
+still using `tx_skb` and the bus. `at86rf230_remove()` then frees the
+hw. That is a use-after-free / hardware teardown race. Severity: HIGH.
+
+**Step 8.4.** Record: Benefit is high for that user population
+(crash/WARN and TX-after-stop on a normal admin path). Risk is low: five
+lines, same sequence suspend has used since 2022, maintainer reviewed,
+wpan maintainer applied, still present unchanged on Linux 7.4. Residual
+edge: if a driver arms the IFS timer (`ifs_handling == true`),
+`hrtimer_cancel()` inside `ieee802154_stop_device()` can skip the
+timer’s `ieee802154_release_queue()`. Suspend already has that behavior;
+most in-tree callers pass `ifs_handling = false` (`at86rf230`, hwsim,
+atusb).
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real race; syzbot WARN; async drivers stop the radio
+and can free the hw while TX completion is still pending; fix matches
+the existing suspend path; tiny; helpers present in 7.3.6 since 2022;
+reviewed and applied by the subsystem maintainers; still upstream with
+no revert; clean context in this tree.
+
+Against: limited to 802.15.4; needs netadmin to trigger; v1 reviewer
+wondered if hwsim-only was enough (withdrawn by the v2 Reviewed-by);
+ifdown can wait if a driver never completes; IFS-timer hold leak is
+copied from suspend.
+
+Unresolved: stable-list discussion (lore 403) and the live syzkaller
+page (not fetched). Neither changes the code evidence.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Same sequence as suspend;
+   maintainer Reviewed-by; applied to wpan and present in Linux 7.4.
+   Syzbot reproduced the WARN that v1 targeted. No separate Tested-by on
+   v2.
+2. Fixes a real bug that affects users? PASS. Close/unregister vs in-
+   flight async TX, confirmed in v7.3.6 and in
+   at86rf230/atusb/ca8210/hwsim.
+3. Important? PASS. WARN plus TX-after-stop / completion-after-free on
+   interface teardown. HIGH, not a universal core crash.
+4. Small and contained? PASS. One function, +5/−1.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Context matches v7.3.6; required helpers
+   are already here.
+
+**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bugfix.
+
+**Step 9.4.** Backport it to this 7.3.6 tree. The buggy close path is
+here, the helpers it uses have been here since 2022, and the patch is
+the suspend-path fix applied to the one caller that was missing it.
+
+Verification:
+- [Phase 1] Parsed the committed message: Reviewed-by Miquel Raynal,
+  Link to `20261002144827.3479-1`, SOB Adi Prasan and Stefan Schmidt. No
+  Fixes:, no Cc: stable, no Reported-by on the committed text.
+- [Phase 2] Diff is `net/mac802154/iface.c`, +5/−1 in
+  `mac802154_slave_close()`: hold queue, `synchronize_net()`,
+  `ieee802154_stop_device()`, `ieee802154_release_queue()`.
+- [Phase 2] Read `ieee802154_sync_and_hold_queue()`,
+  `ieee802154_sync_queue()`, `ieee802154_tx()`,
+  `ieee802154_stop_device()`, and `ieee802154_suspend()` in this tree.
+  Suspend already uses the same hold/`synchronize_net`/stop order.
+- [Phase 2] `ieee802154_if_setup()` sets `IFF_NOARP | IFF_BROADCAST` and
+  `tx_queue_len = 300`, not `NETIF_F_LLTX`.
+- [Phase 2] `__dev_close_many()` calls `dev_deactivate_many()` before
+  `ndo_stop`. `dev_deactivate_many()` installs `noop_qdisc` and waits
+  while `some_qdisc_is_busy()`.
+- [Phase 3] `git blame -L 298,325 v7.3.6 -- net/mac802154/iface.c`: stop
+  call is `c4227c8a6246b` (2015). Helpers `ddd9ee7cda122` and
+  `f0feb34904735` (2022) are ancestors of v7.3.6 (`merge-base --is-
+  ancestor` exit 0).
+- [Phase 3] Upstream `8f382e9fe920` is an ancestor of `origin/master`
+  and not of v7.3.6 or HEAD. `git diff` of the two patch bodies is
+  empty.
+- [Phase 3] `git log v7.3.6..HEAD -- net/mac802154/iface.c`: no other
+  fix of this race. `git log 8f382e9..origin/master -- net/mac802154`
+  shows later unrelated fixes, not a revert.
+- [Phase 4] `b4 dig -c e1bf584333af6` and `-a` / `-w`: v1 then v2; v2 is
+  the applied patch; recipients include Miquel Raynal, Alexander Aring,
+  Stefan Schmidt, linux-wpan. Mbox shows Miquel’s v1 comments and v2
+  Reviewed-by, and Stefan’s “Applied to wpan/wpan.git”.
+- [Phase 4] v1 mbox quotes the syzbot WARN at `hwsim_hw_xmit` from
+  `packet_sendmsg`.
+- [Phase 4] UNVERIFIED: lore and lore/stable HTTP returned 403, so the
+  website thread and any stable-list mail were not read. The mbox from
+  `b4 dig -m` was read instead.
+- [Phase 5] `ndo_stop` for wpan and monitor is `mac802154_slave_close`.
+  `at86rf230_xmit()` returns after `spi` async setup; `at86rf230_stop()`
+  forces TRX_OFF, `disable_irq`, and sleep. `at86rf230_remove()`
+  unregisters and frees the hw. v7.3.6 hwsim still has
+  `WARN_ON(current_phy->suspended)` at line 266.
+- [Phase 6] `Makefile` is 7.3.6. `git describe HEAD` is
+  `v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6:net/mac802154/iface.c` still
+  calls `ieee802154_stop_device()` with no queue sync. v7.3.6
+  `ieee802154_suspend()` already has the helper sequence.
+- [Phase 8] Failure mode is a WARN on hwsim and stop/free racing an
+  async TX completion on real radios. Severity HIGH. Trigger is
+  interface down or driver unregister during TX.
 
 **YES**
 
- sound/soc/intel/boards/bytcht_es8316.c     | 4 ++--
- sound/soc/intel/boards/bytcr_rt5640.c      | 4 ++--
- sound/soc/intel/boards/bytcr_rt5651.c      | 4 ++--
- sound/soc/intel/boards/cht_bsw_rt5645.c    | 5 ++---
- sound/soc/intel/boards/sof_cirrus_common.c | 2 +-
- sound/soc/intel/boards/sof_es8336.c        | 4 ++--
- 6 files changed, 11 insertions(+), 12 deletions(-)
+ net/mac802154/iface.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/intel/boards/bytcht_es8316.c b/sound/soc/intel/boards/bytcht_es8316.c
-index ea387dc742738..4d8d1d176a49f 100644
---- a/sound/soc/intel/boards/bytcht_es8316.c
-+++ b/sound/soc/intel/boards/bytcht_es8316.c
-@@ -601,11 +601,11 @@ static int snd_byt_cht_es8316_mc_probe(struct platform_device *pdev)
- 		return -ENOENT;
- 	}
+diff --git a/net/mac802154/iface.c b/net/mac802154/iface.c
+index bdd0e8753b0ff..1db2308a37e4f 100644
+--- a/net/mac802154/iface.c
++++ b/net/mac802154/iface.c
+@@ -313,8 +313,12 @@ static int mac802154_slave_close(struct net_device *dev)
  
--	codec_dev = acpi_get_first_physical_node(adev);
-+	codec_dev = acpi_bus_get_primary_device(adev);
- 	acpi_dev_put(adev);
- 	if (!codec_dev)
- 		return -EPROBE_DEFER;
--	priv->codec_dev = get_device(codec_dev);
-+	priv->codec_dev = codec_dev;
+ 	clear_bit(SDATA_STATE_RUNNING, &sdata->state);
  
- 	/* override platform name, if required */
- 	byt_cht_es8316_card.dev = dev;
-diff --git a/sound/soc/intel/boards/bytcr_rt5640.c b/sound/soc/intel/boards/bytcr_rt5640.c
-index 40da3eea5fa72..c84b9a0fe65a0 100644
---- a/sound/soc/intel/boards/bytcr_rt5640.c
-+++ b/sound/soc/intel/boards/bytcr_rt5640.c
-@@ -1744,11 +1744,11 @@ static int snd_byt_rt5640_mc_probe(struct platform_device *pdev)
- 		return -ENOENT;
- 	}
+-	if (!local->open_count)
++	if (!local->open_count) {
++		ieee802154_sync_and_hold_queue(local);
++		synchronize_net();
+ 		ieee802154_stop_device(local);
++		ieee802154_release_queue(local);
++	}
  
--	codec_dev = acpi_get_first_physical_node(adev);
-+	codec_dev = acpi_bus_get_primary_device(adev);
- 	acpi_dev_put(adev);
- 
- 	if (codec_dev) {
--		priv->codec_dev = get_device(codec_dev);
-+		priv->codec_dev = codec_dev;
- 	} else {
- 		/*
- 		 * Special case for Android tablets where the codec i2c_client
-diff --git a/sound/soc/intel/boards/bytcr_rt5651.c b/sound/soc/intel/boards/bytcr_rt5651.c
-index c9b1053205de5..fbfaf0b351c9f 100644
---- a/sound/soc/intel/boards/bytcr_rt5651.c
-+++ b/sound/soc/intel/boards/bytcr_rt5651.c
-@@ -960,11 +960,11 @@ static int snd_byt_rt5651_mc_probe(struct platform_device *pdev)
- 		return -ENOENT;
- 	}
- 
--	codec_dev = acpi_get_first_physical_node(adev);
-+	codec_dev = acpi_bus_get_primary_device(adev);
- 	acpi_dev_put(adev);
- 	if (!codec_dev)
- 		return -EPROBE_DEFER;
--	priv->codec_dev = get_device(codec_dev);
-+	priv->codec_dev = codec_dev;
- 
- 	/*
- 	 * swap SSP0 if bytcr is detected
-diff --git a/sound/soc/intel/boards/cht_bsw_rt5645.c b/sound/soc/intel/boards/cht_bsw_rt5645.c
-index 249be121be157..4f20928a3604a 100644
---- a/sound/soc/intel/boards/cht_bsw_rt5645.c
-+++ b/sound/soc/intel/boards/cht_bsw_rt5645.c
-@@ -529,7 +529,6 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
- 	const char *platform_name;
- 	struct cht_mc_private *drv;
- 	struct acpi_device *adev;
--	struct device *codec_dev;
- 	bool sof_parent;
- 	bool found = false;
- 	bool is_bytcr = false;
-@@ -583,8 +582,8 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
- 		return -ENOENT;
- 	}
- 
--	/* acpi_get_first_physical_node() returns a borrowed ref, no need to deref */
--	codec_dev = acpi_get_first_physical_node(adev);
-+	struct device *codec_dev __free(put_device) = acpi_bus_get_primary_device(adev);
-+
- 	acpi_dev_put(adev);
- 	if (!codec_dev)
- 		return -EPROBE_DEFER;
-diff --git a/sound/soc/intel/boards/sof_cirrus_common.c b/sound/soc/intel/boards/sof_cirrus_common.c
-index 88fc6cb2bfd49..a4ecb1f9a6154 100644
---- a/sound/soc/intel/boards/sof_cirrus_common.c
-+++ b/sound/soc/intel/boards/sof_cirrus_common.c
-@@ -168,7 +168,7 @@ static int cs35l41_compute_codec_conf(void)
- 				 cs35l41_name_prefixes[uid]);
- 			continue;
- 		}
--		physdev = get_device(acpi_get_first_physical_node(adev));
-+		physdev = acpi_bus_get_primary_device(adev);
- 		acpi_dev_put(adev);
- 		if (!physdev) {
- 			pr_devel("Cannot find physical node for HID %s UID %u (%s)\n", CS35L41_HID,
-diff --git a/sound/soc/intel/boards/sof_es8336.c b/sound/soc/intel/boards/sof_es8336.c
-index f1e62c2e79fef..d40f10c6ae54a 100644
---- a/sound/soc/intel/boards/sof_es8336.c
-+++ b/sound/soc/intel/boards/sof_es8336.c
-@@ -702,11 +702,11 @@ static int sof_es8336_probe(struct platform_device *pdev)
- 		return -ENOENT;
- 	}
- 
--	codec_dev = acpi_get_first_physical_node(adev);
-+	codec_dev = acpi_bus_get_primary_device(adev);
- 	acpi_dev_put(adev);
- 	if (!codec_dev)
- 		return -EPROBE_DEFER;
--	priv->codec_dev = get_device(codec_dev);
-+	priv->codec_dev = codec_dev;
- 
- 	ret = snd_soc_fixup_dai_links_platform_name(&sof_es8336_card,
- 						    mach->mach_params.platform);
+ 	return 0;
+ }
 -- 
 2.53.0
 
