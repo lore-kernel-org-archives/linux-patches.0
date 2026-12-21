@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874239;
-	b=zIvl8ed7dk3322dFVyMlPtS7Av/4IppoyqKNKozgpsOT+qAApAsG+BUhbZQ6o0FjmM0O
-	 etdIZz0wZMQzRxFLUCud0O6velc66y+P3Q2yfPTdLJ9730NQLSTFS8n3BfpJwg2vtxj6i
-	 uCU6fhJ4YdQy6BI2bI+VSCfX14XC6leoz5dk4wzz78igrsh8KuOC75hoDlxdyWnoXDsv8
-	 kAE4wOkbdTD1An4AiZffhEjWS8GJrXdDWmq/sqOctykpIMQZj51gwkEcRqiB+/ihkx1MW
-	 KBrcWCXsqePb9yBXKCZ2PuRbd3VHlQiUYi62bIgalcALr43F+dKDW8aLKyKIPuBu37A==
+	t=1797874240;
+	b=Cop87ZxPMpZ2R5q5X1iegYvPoubo3zf/xZqrTuGNXPgskimTEmHAGcQNQyTisOqTjDWX
+	 +mjR6CD/wLkIZliE5X9JLsLdCtOF5xQHALHj97hmTT00f6vfPzJk9N7QcWarg1CGTIw7Y
+	 Y2jXcG1k68xrrMkREC8RtJ527IZDY3IXoCZ5qUMHn0vh0S2uy9/bcyVYEzkl4bO20Ls+p
+	 GwNVojPQDnyVyvyNgQHANz3Jy6g6dGyYIrcfwfDYC+hwD08utMwRuJcihZn8sdbxzFUJ7
+	 SakMbB7BIdkjwhvk3FB8UHopB2Z54M/XtyyO8yfnxiF/0vY7mcFfI3R7YRrcyX0XOlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874240;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=Jxc+f8r9AwpmqhXm0m8efnXG9X7ylse0wtwE4PU0ENk=;
-	b=bPYt8tFn/SHDTm8YJGAld7sUblcgKr5EV7/VTBOwynKTB0bIc7YxiwSALssZNI9dQDIb
-	 CNdHSe4N25LR4qPfvoRU5uE0M4ODhBBab599x51dQZN8UA1AnLh2h0BBDubB8bxsAbpBs
-	 oK376HzB3c5IYT2SjTa4v8v4jJdPT5eR3qjZG4oW5czAeQ00qyCf+5mzGAdlmvqu4zZfl
-	 fCWWT8lJTk9B1GpPtsmIP6+beNujBPf3Cpyv0xjemT81glwy6no7CXdk4p/3A9amtRqPW
-	 v6/RgcdoOESy/i2ADkMSmFsAaJde1cTihdnwVVR/xH5OagIGce3F9lJ4pjUx/XChBJA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=uS2xVFBvnRuh8hQoULhCFNeDFjHJSDcDquU8LdX7d3c=;
+	b=dB7M5ny34drTJJGsdXuwl0R/FxBK7+Y6PbFMKX7+l8vGemAd+AwiqBn4IzLVGNehedyH
+	 f2uO7XPnNRVVSKNH+YrBoxCSfQ5qdDmaZMACrtavJMW6A7ULxY5PClvExz0g6sjmDKmMU
+	 vADiUaj1kiPB6AbcBi9RG2KCegzVBI/T0NChRQwOy15GWZ2FxRSHpyqp6ZyCCsVh8HWvS
+	 nGN0ZY++RI55+gHp4bz2gUXTuBCYOvskp3kxdHcu3FrX1XLjM11xoSK5tRDsx6mzIchnZ
+	 aDgM1lFkVfLeWUfT8lJXd2nTVGTSWuAd9EoAFBoDWJ2W6Rxsnzf+jkM8lUbwawpDeEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bh5wVZCS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRp2ZwMD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA64860F90FD;
-	Mon, 21 Dec 2026 17:30:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBEC360FB69D;
+	Mon, 21 Dec 2026 17:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bh5wVZCS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62E11F000DE;
-	Mon, 21 Dec 2026 17:30:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRp2ZwMD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C0FE1F008B4;
+	Mon, 21 Dec 2026 17:30:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874238;
-	bh=Jxc+f8r9AwpmqhXm0m8efnXG9X7ylse0wtwE4PU0ENk=;
+	s=k20260515; t=1797874240;
+	bh=uS2xVFBvnRuh8hQoULhCFNeDFjHJSDcDquU8LdX7d3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bh5wVZCS1/jd9+8UYPZQBdHJVuwoPJZEovyLZsiIXdNKLZojjFAhIKw6CbVBHuWIZ
-	 aXmq4JLxZKdK7izcAncxyKqaJWhv3Yqtsbx1MVKjJ5XFJ8UBAyt+YqmtLdCjSauE13
-	 4ffvuT7eHalUPKIHfLKFYOsmAg2cHSso+VLGIaZfdeE1FSyS80KjQYoubRDFfjCFRA
-	 e9Uzp8DFhzLp5i6a37sfCTqyjqcqrfwCR4MxCYkfi1hP9jmUXasGDjfiuYuxtdj5vb
-	 s/USVn5bCSonyqZEqxAMgISf4Yx8XPzcZSrc3TVh/HLShpho9+d/EnfqAqQwo/+uuD
-	 M+p8hD/q+6spQ==
+	b=nRp2ZwMDpBQwxlNxisZLkFO1zCPa3gMJbV5uZgUxjU5/091aSgM073OOQxo8Q7vF9
+	 eM/JDXIwBWpquCoX/zV3fQPPaYgxeRtguAzsKRE5zyMwU2DJrEehB3E8PXVxoDAX3P
+	 HkwrqROgITkKyfi+jCaqsNJpU28+wYJGD2qil58xneb3c//oorZd8n0ckYVf8/5/m3
+	 0YNLyv/m/J3FOAcFoyHzPsX+4HhTFNP+HOq0P+06GXMSTp9OceITkBAFoQw7esrEpC
+	 rbYHJRqFOQKrO6gvL/Xdos1P56khj0WkVKJM1MifJaSES9wvbWKT72uK1QJS+sTkXe
+	 5tJRev1quSbIg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Matthew Schwartz <matthew.schwartz@linux.dev>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Daniel Golle <daniel@makrotopia.org>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	linux@armlinux.org.uk,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] platform/x86/amd/pmc: Add spurious_8042 to ASUS ROG Flow Z13 GZ302EA
-Date: Mon, 21 Dec 2026 11:57:51 -0500
-Message-ID: <20261221171316.1184659-556-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: sfp: add quirk for TP-LINK SM410U
+Date: Mon, 21 Dec 2026 11:57:52 -0500
+Message-ID: <20261221171316.1184659-557-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,257 +69,227 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Matthew Schwartz <matthew.schwartz@linux.dev>
+From: Daniel Golle <daniel@makrotopia.org>
 
-[ Upstream commit dea72765985fc49519dcfcfe6a81e291e7242da1 ]
+[ Upstream commit 01b99e9d0d6260846e4256abb0d500d7985a8215 ]
 
-The ASUS ROG Flow Z13 (GZ302EA/GZ302EAC) wakes up from suspend-to-idle
-without any user input. With PM debug messages enabled, each unexpected
-wakeup shows the EC raising IRQ1 at the same time as the ACPI SCI:
+The TP-LINK SM410U is a 2.5G copper module which is based on RealTek
+RTL8221B, but doesn't seem to offer any way to access the PHY over I2C.
+Add a quirk to disable in-band which isn't supported by the PHY.
 
-  PM: Triggering wakeup from IRQ 9
-  PM: Triggering wakeup from IRQ 1
-  ACPI: EC: Query(0xa3) started
-  ACPI: PM: Wakeup after ACPI Notify sync
-
-EC query 0xa3 only notifies the battery of a status change, which
-happens when it transitions between Charging and Full while on AC.
-The ACPI core correctly treats that as a non-wakeup event and cancels
-the SCI wakeup, but the IRQ1 wakeup remains pending and resumes the
-system. i8042 debugging confirms that the keyboard controller has no
-data at that point ("Interrupt 1, without any data").
-
-The detachable keyboard on this device is a USB device, so disabling
-the i8042 wakeup source does not result in any functional loss. With
-serio0 wakeup disabled, the same battery event is processed during
-suspend-to-idle and the system stays asleep.
-
-Add the spurious_8042 quirk for it. The GZ302EAC reports sys_vendor
-"ASUS" while the GZ302EA reports "ASUSTeK COMPUTER INC.", so match on
-"ASUS" and on the "GZ302EA" board name to cover both models.
-
-Signed-off-by: Matthew Schwartz <matthew.schwartz@linux.dev>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Link: https://patch.msgid.link/20260929181655.26105-1-matthew.schwartz@linux.dev
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/172a4fed74d35b1be51f4e8aba2222aa33845b08.1791679663.git.daniel@makrotopia.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: platform/x86/amd/pmc: Add spurious_8042 to ASUS ROG Flow
-Z13 GZ302EA (upstream dea72765985fc)
+# net: sfp: add quirk for TP-LINK SM410U: backport to 7.3.6?
 
-**Local tree:** v7.3.6 (`git describe HEAD`; Makefile is 7.3.6). The
-commit is not in this tree (`merge-base --is-ancestor` fails). Upstream
-it went in with v7.4-rc1 through the `platform-drivers-x86-v7.4-1` pull.
+**Answer: YES.** This is a one-line SFP hardware quirk using a helper
+that already exists in this tree, and the patch applies cleanly.
 
-### Phase 1: Commit message
-- **1.1** Record: subsystem `platform/x86/amd/pmc`; verb "Add". It adds
-  a DMI quirk entry that disables the IRQ1 (i8042) wakeup source on one
-  ASUS model.
-- **1.2** Record:
-  - Author: Matthew Schwartz.
-  - Reviewed-by: Mario Limonciello (AMD), who wrote this quirk
-    framework.
-  - Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
-  - Link: patch.msgid.link/20260929181655.26105-1-….
-  - No Fixes:, Cc: stable, Reported-by or Tested-by tags.
-- **1.3** Record: the machine wakes from s2idle with no user input.
-  - The PM debug output shows IRQ 9 (SCI) and IRQ 1 firing together,
-    with EC query 0xa3. That query is a battery status notification,
-    sent when the battery moves between Charging and Full on AC.
-  - The ACPI core correctly cancels the SCI wakeup, but the pending IRQ1
-    wakeup still resumes the system.
-  - i8042 debug shows "Interrupt 1, without any data".
-  - The keyboard is USB, so dropping the serio0 wakeup loses nothing.
-  - The author confirmed the system stays asleep once serio0 wakeup is
-    disabled.
-- **1.4** Record: this is not a hidden fix. It is a plain hardware quirk
-  for broken firmware.
+## Phase 1: Commit message forensics
+- **Step 1.1** Record: subsystem `net: sfp:`. The verb is "add quirk".
+  It makes the TP-LINK TL-SM410U 2.5G copper SFP run without in-band
+  autonegotiation.
+- **Step 1.2** Record: tags are Signed-off-by Daniel Golle (author),
+  Reviewed-by Andrew Lunn (PHY/phylink maintainer), Link to
+  patch.msgid.link, and Signed-off-by Jakub Kicinski (netdev
+  maintainer). There is no Reported-by, Tested-by, Fixes: or Cc: stable.
+- **Step 1.3** Record: the module uses a RealTek RTL8221B PHY that
+  cannot be reached over I2C. The PHY does not support in-band
+  autonegotiation, so the host-side link has to run without it. The
+  symptom (a module that does not link properly) is implied, not stated.
+  No kernel versions are mentioned.
+- **Step 1.4** Record: this is not a hidden fix. It is an explicit
+  hardware quirk, which is an exception category.
 
-### Phase 2: Diff
-- **2.1** Record: one file, +8 lines, one new `fwbug_list[]` entry. No
-  code logic changes.
-- **2.2** Record:
-  - Before: the GZ302EA matches nothing, so `disable_8042_wakeup` stays
-    false and IRQ1 stays armed as a wakeup source.
-  - After: `amd_pmc_quirks_init()` matches the entry and sets
-    `dev->disable_8042_wakeup = true`. On `.suspend`,
-    `amd_pmc_wa_irq1()` then disables wake on serio0 and IRQ1.
-- **2.3** Record: category (h), a hardware workaround (DMI quirk table
-  entry).
-- **2.4** Record:
-  - The match uses `DMI_MATCH`, which is a substring match.
-    `DMI_SYS_VENDOR "ASUS"` covers both "ASUS" and "ASUSTeK COMPUTER
-    INC.", and `DMI_BOARD_NAME "GZ302EA"` covers GZ302EA and GZ302EAC.
-    Both conditions must match, so the scope is one model family.
-  - No earlier entry can shadow it. The only other ASUS entry needs
-    board RC73YA.
-  - Regression risk is essentially zero for every other machine. Users
-    can also turn it off with `disable_workarounds`.
+## Phase 2: Diff analysis
+- **Step 2.1** Record: `drivers/net/phy/sfp.c` gains one line (plus a
+  blank line) in the `sfp_quirks[]` table. No functions change. It is a
+  single-file surgical change.
+- **Step 2.2** Record:
+  - Before: a module with vendor "TP-LINK" and part "TL-SM410U" matches
+    no quirk.
+  - After: `sfp_lookup_quirk()` matches it, and `sfp_quirk_oem_2_5g()`
+    runs through `quirk->support` (`sfp-bus.c:328`). That sets
+    2500baseT_Full, sets the 2500BASE-X interface and clears the Autoneg
+    bit.
+  - Matching is exact on vendor and part (`sfp_match` with
+    prefix=false), so no other module is affected.
+- **Step 2.3** Record: the category is (h), hardware workaround (quirk
+  table entry). Clearing Autoneg in the SFP caps makes phylink leave in-
+  band AN off for this PHY-less module (`phylink.c:3818-3840`, the
+  `phylink_sfp_config_optical` path).
+- **Step 2.4** Record: the change is obviously correct: one table entry
+  that reuses an existing, long-used helper. Regression risk is
+  essentially zero outside modules whose EEPROM reads exactly "TP-
+  LINK"/"TL-SM410U".
 
-### Phase 3: Git history
-- **3.1** Record:
-  - The quirk infrastructure (`quirk_spurious_8042`, `fwbug_list`,
-    `amd_pmc_wa_irq1`) is present in this tree.
-  - The entry it sits next to (Xbox Ally RC73YA, c0ddc54016636) came in
-    with v6.18.
-- **3.2** Record: no Fixes: tag. The underlying problem is firmware
-  behaviour, not a kernel regression.
-- **3.3** Record:
-  - The file is pure quirk-list churn (L14 Gen3, T14 Gen2, MECHREVO,
-    TUXEDO, Legion Go 2, Xbox Ally).
-  - Upstream siblings from the same cycle (91fd0e5a4efbc, 4981fb7fe9eb1)
-    are not in 7.3.y, but this patch does not depend on them.
-- **3.4** Record: the author is an occasional contributor. The patch was
-  reviewed by the AMD PMC expert (Mario) and the subsystem maintainer
-  (Ilpo).
-- **3.5** Record: no prerequisites. `git apply --check` of the upstream
-  diff succeeds on v7.3.6.
+## Phase 3: Git history
+- **Step 3.1** Record:
+  - `sfp_quirk_oem_2_5g` was introduced by 50e96acbe1166 ("net: sfp: add
+    quirk for 2.5G copper SFP", ~v6.5) for an identical module class:
+    PHY not accessible, 2500base-X with no negotiation.
+  - It is also used by e27aca3760c08 (FS), cd4a32e600617 (FS), and
+    911e2c050963c (ZOERAX, YT8821-based).
+  - All of these are present in this tree.
+- **Step 3.2** Record: no Fixes: tag. This adds support for a device, so
+  there is no buggy commit to trace.
+- **Step 3.3** Record: the last sfp.c commits in this tree are
+  03fa69146f2fe (XGSPONST2001) and f53167e29b8e9 (prefix match), both
+  mainline v7.3. `git log v7.3..HEAD -- sfp.c` is empty. The patch is
+  standalone.
+- **Step 3.4** Record: Daniel Golle is a regular phy/sfp contributor
+  (OpenWrt/MediaTek). In linux-next his only other `drivers/net/phy`
+  commit is the unrelated 4b1d5d51528a2 (mii_bus hooks).
+- **Step 3.5** Record: the only dependency is `sfp_quirk_oem_2_5g` and
+  the `SFP_QUIRK_S` macro, and both exist in this tree. It can apply
+  standalone.
 
-### Phase 4: Mailing list
-- **4.1** Record:
-  - `b4 dig -a` finds only v1, so the applied version is the only one.
-  - Mario: "Good analysis of this issue. It sounds like the right
-    direction for this problem." plus his Reviewed-by.
-  - Ilpo applied it to review-ilpo-next. His reply notes that fixes now
-    mostly go through for-next, which explains why it reached mainline
-    in the merge window rather than as an rc fix.
-- **4.2** Record: the patch went to the AMD PMC maintainers (Shyam,
-  Mario), Hans de Goede, Ilpo and platform-driver-x86.
-- **4.3** Record: there is no separate bug report. The commit message
-  itself carries the debug evidence.
-- **4.4** Record: it is a standalone single patch.
-- **4.5** Record: the `lei` lore searches returned nothing (see the
-  unverified item below).
+## Phase 4: Mailing list
+- **Step 4.1** Record:
+  - `b4 dig` found a single v1, "[PATCH net-next] net: sfp: add quirk
+    for TP-LINK SM410U" (2026-10-11), with no other revisions.
+  - Andrew Lunn gave Reviewed-by. The patchwork bot confirms it was
+    applied to net-next as 01b99e9d0d62.
+  - The submitted version appended the line after ZOERAX. The committed
+    version sits in alphabetical order before Turris, so Jakub reordered
+    it when applying.
+  - There were no NAKs and no stable discussion.
+- **Step 4.2** Record: Russell King, Andrew Lunn, Heiner Kallweit and
+  the netdev maintainers were all on To/Cc.
+- **Step 4.3** Record: there is no Reported-by or bug link to follow.
+- **Step 4.4** Record: it is a standalone single patch, not part of a
+  series.
+- **Step 4.5** Record: nothing about this patch on the stable list. The
+  stable-queue release history shows many similar SFP quirk additions
+  shipped, which is the relevant precedent:
+  - 6.5.13 and 6.6.3 (FS 2.5G copper quirk, which uses the same helper)
+  - 6.12.24, 6.12.50, 6.12.75, 6.12.83, 6.12.111, 6.12.117
+  - 6.18.16, 6.18.24, 6.18.53, 6.18.61
+  - 6.19.6, 6.19.14
 
-### Phase 5: Code semantics
-- **5.1** Record: no functions are modified. Only data changes; it is
-  consumed by `amd_pmc_quirks_init()`.
-- **5.2** Record: `amd_pmc_quirks_init()` is called from
-  `amd_pmc_probe()` when CONFIG_SUSPEND is set and workarounds are not
-  disabled.
-- **5.3** Record: `amd_pmc_suspend_handler()` calls `amd_pmc_wa_irq1()`,
-  which does `bus_find_device_by_name(serio0)`, `disable_irq_wake(1)`
-  and `device_set_wakeup_enable(false)`.
-- **5.4** Record: this path runs on every s2idle suspend on that
-  machine.
-  - The quirk only matters if amd_pmc binds on this SoC. The GZ302 is
-    Strix Halo (family 1Ah, model 0x70).
-  - In this tree, `amd_pmc_get_ip_info` handles the 1AH M20H/M60H roots
-    and picks `amd_1ah_m70_cpu_info` when `x86_model == 0x70`. So the
-    driver binds and the quirk takes effect here.
-- **5.5** Record: about 15 other `quirk_spurious_8042` entries already
-  exist with exactly this pattern.
+## Phase 5: Code semantics
+- **Step 5.1** Record: no functions are modified, only table data.
+- **Step 5.2** Record: `sfp_lookup_quirk()` is called once at module
+  insertion (`sfp.c:2677`, `sfp_sm_mod_probe`).
+- **Step 5.3** Record: `quirk->support` is applied in
+  `sfp_module_parse_caps` (`sfp-bus.c:328`), and phylink consumes the
+  resulting caps.
+- **Step 5.4** Record: the path is reached when a user plugs this module
+  into an SFP cage. It is hardware-triggered, not a security path.
+- **Step 5.5** Record: four other entries use the same helper for the
+  same class of module.
 
-### Phase 6: Local tree
-- **6.1** Record: the infrastructure exists and the device's SoC is
-  supported in v7.3.6.
-- **6.2** Record: clean apply (verified).
-- **6.3** Record: there is no existing GZ302 entry (grep found nothing).
+## Phase 6: Local tree
+- **Step 6.1** Record: the tree is v7.3.6 (`git describe`, Makefile
+  7/3/6). `sfp_quirk_oem_2_5g` is at `sfp.c:486`, and the context lines
+  (XGSPONST2001, Turris) are present.
+- **Step 6.2** Record: `git apply --check` succeeds with "Hunk #1
+  succeeded at 632 (offset -13 lines)". The missing XikeStor entry sits
+  outside the diff context, so it applies cleanly.
+- **Step 6.3** Record: no TP-LINK entry exists in this tree, and none is
+  queued in `stable-queue/queue-*`.
 
-### Phase 7: Subsystem
-- **7.1** Record: x86 platform driver, AMD PMC. Peripheral criticality
-  (only one laptop/tablet model is affected).
-- **7.2** Record: the quirk list is actively maintained, and quirk
-  additions there go to stable routinely.
+## Phase 7: Subsystem
+- **Step 7.1** Record: `drivers/net/phy` (SFP). Importance is IMPORTANT
+  for routers and embedded networking (OpenWrt-class hardware).
+- **Step 7.2** Record: the quirk table is actively maintained, with
+  frequent device additions.
 
-### Phase 8: Impact and risk
-- **8.1** Record: owners of the ASUS ROG Flow Z13 GZ302EA/GZ302EAC, a
-  current shipping Strix Halo device.
-- **8.2** Record: the trigger is any battery Charging/Full transition
-  while suspended on AC. That is a common, routine situation and needs
-  no user action.
-- **8.3** Record: the failure mode is unwanted wakeups from suspend. The
-  consequences are battery drain and a device waking up inside a bag,
-  which is a real usability and thermal problem. Severity: MEDIUM-HIGH
-  for affected users.
-- **8.4** Record: real benefit for affected users at near-zero risk (8
-  data-only lines, DMI-scoped). The ratio is clearly favourable.
+## Phase 8: Impact and risk
+- **Step 8.1** Record: only owners of the TP-LINK TL-SM410U module are
+  affected.
+- **Step 8.2** Record: the trigger is inserting the module. It is
+  deterministic, not a race.
+- **Step 8.3** Record: without the quirk, phylink would set up the link
+  with in-band AN, which the PHY does not support. The likely result is
+  no link or a wrong mode; this is inferred from the identical
+  50e96acbe1166 case and not directly confirmed for this module.
+  Severity is MEDIUM: hardware does not work, no crash.
+- **Step 8.4** Record: the benefit is moderate (the module works). The
+  risk is negligible: a one-line exact-match table entry. The ratio is
+  clearly favorable.
 
-### Phase 9: Synthesis
-- **9.1** Record:
-  - For: a hardware quirk in the explicitly allowed category; root cause
-    analysed with debug evidence; reviewed by the AMD PMC expert and the
-    maintainer; clean apply; infrastructure and SoC support present in
-    7.3.y; many identical entries already shipped in stable.
-  - Against: it only affects one model family.
-- **9.2** Record:
-  1. Obviously correct and tested: PASS. Data-only change, and the
-     author validated the mechanism.
-  2. Fixes a real bug: PASS. Spurious s2idle wakeups.
-  3. Important issue: PASS under the hardware-quirk exception.
-  4. Small and contained: PASS. +8 lines.
-  5. No new features or APIs: PASS.
-  6. Applies to the local tree: PASS. Verified clean.
-- **9.3** Record: falls in the hardware quirk/workaround exception
-  category.
+## Phase 9: Synthesis
+- **Step 9.1** Evidence:
+  - For: a hardware quirk using an existing helper, applied the same way
+    as precedents already shipped in stable; reviewed by the phylink
+    maintainer; applies cleanly; zero risk to other hardware.
+  - Against: it went to net-next rather than net, and nobody tested it
+    besides the author.
+  - Unresolved: the exact failure symptom without the quirk.
+- **Step 9.2** Stable rules checklist:
+  1. Obviously correct and tested: PASS (one table line, maintainer-
+     reviewed).
+  2. Fixes a real issue for users: PASS (the module needs the quirk to
+     link correctly).
+  3. Important issue: PASS under the hardware quirk exception.
+  4. Small and contained: PASS (+2 lines, one file).
+  5. No new features or APIs: PASS (a quirk entry, no new code).
+  6. Applies to this tree: PASS (`git apply --check` clean).
+- **Step 9.3** Record: exception category is hardware quirk (an SFP
+  quirk table entry).
+- **Step 9.4** Record: YES.
 
-### Verification
-- [Phase 1] Read the full commit message (`git show dea72765985fc`).
-  Tags as listed above; no Fixes/Reported-by.
-- [Phase 2] Diff is one `fwbug_list` entry. Read `amd_pmc_quirks_init`,
-  `amd_pmc_wa_irq1` and `amd_pmc_suspend_handler` in the local tree.
-- [Phase 2] Only one other ASUS entry exists (RC73YA, board-name match),
-  so nothing shadows the new one.
-- [Phase 3] `git log` on pmc-quirks.c: a run of quirk additions. `git
-  describe --contains c0ddc54016636` gives platform-drivers-x86-v6.18-4.
-- [Phase 3] Upstream siblings 91fd0e5a4efbc and 4981fb7fe9eb1 are not in
-  7.3.y and are not prerequisites.
-- [Phase 3] `git apply --check` of the upstream diff on v7.3.6 succeeds.
-- [Phase 4] `b4 dig -a`: only v1 exists. Thread saved and read: Mario's
-  positive review, Ilpo's applied note about for-next routing.
-- [Phase 4] The commit is contained in the v7.4-1 pdx86 pull (ancestry-
-  path merges).
-- [Phase 5] `pmc.c` `amd_pmc_get_ip_info`: model 0x70 is handled on the
-  1AH M20H/M60H roots, so amd_pmc binds on Strix Halo in this tree.
-- [Phase 6] `git merge-base --is-ancestor dea72765985fc HEAD` fails, so
-  the commit is not yet in this tree.
-- UNVERIFIED: that the GZ302 uses the 0x1507/0x1122 root-complex IDs. It
-  is inferred from Strix Halo being family 1Ah model 0x70, which this
-  tree handles. Mario's review implies the quirk is effective on this
-  platform.
-- UNVERIFIED: whether anyone has discussed this on the stable list. The
-  `lei` lore queries returned no output (possibly a query or remote
-  problem).
+**Summary:** without this entry, a TP-LINK TL-SM410U 2.5G copper SFP (an
+RTL8221B PHY the host cannot reach) is configured with in-band
+autonegotiation that its PHY does not support. The entry routes it to
+the existing `sfp_quirk_oem_2_5g` handling, the same as the OEM, FS and
+ZOERAX 2.5G copper modules. This is the standard SFP quirk exception,
+with clear precedent in stable and no dependencies for 7.3.y.
 
-This is a small, tightly scoped DMI quirk for a firmware bug that causes
-spurious s2idle wakeups on a current ASUS device. It reuses the existing
-`spurious_8042` mechanism, which is present and effective in this tree,
-and it applies cleanly.
+## Verification
+- [Phase 1] Read 01b99e9d0d626 in linux-next and confirmed the tags as
+  listed.
+- [Phase 2] Read `sfp_quirk_oem_2_5g`, `sfp_match` and
+  `sfp_lookup_quirk` in this tree (exact match, prefix=false). Confirmed
+  `quirk->support` is applied at `sfp-bus.c:328`, and that phylink's
+  `phylink_sfp_config_optical` handles Autoneg/inband.
+- [Phase 3] `git log -S sfp_quirk_oem_2_5g` shows 50e96acbe1166,
+  e27aca3760c08, cd4a32e600617 and 911e2c050963c. Read the 50e96acbe1166
+  message: same PHY-inaccessible, no-negotiation scenario.
+- [Phase 3] `git log v7.3..HEAD -- drivers/net/phy/sfp.c` is empty.
+- [Phase 4] `b4 dig -a` found a single v1 net-next submission. The lei
+  thread fetch showed Andrew Lunn's Reviewed-by and the patchwork-bot
+  apply notice. The submitted placement differs from the committed one
+  (reordered on apply).
+- [Phase 4] grep of `stable-queue/releases` found the SFP quirk
+  backports listed in 4.5, including the FS 2.5G copper quirk with the
+  same helper in 6.5.13 and 6.6.3.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
+  format-patch succeeded with an offset of -13 lines.
+- UNVERIFIED: the exact runtime symptom on this module without the quirk
+  (no link vs. degraded mode). The commit only says in-band is
+  unsupported, and the conclusion does not depend on it.
 
 **YES**
 
- drivers/platform/x86/amd/pmc/pmc-quirks.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/net/phy/sfp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc-quirks.c b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-index 1592a45315cb9..fed6c51879fc1 100644
---- a/drivers/platform/x86/amd/pmc/pmc-quirks.c
-+++ b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-@@ -143,6 +143,14 @@ static const struct dmi_system_id fwbug_list[] = {
- 			DMI_MATCH(DMI_BOARD_NAME, "RC73YA"),
- 		}
- 	},
-+	{
-+		.ident = "ASUS ROG Flow Z13 GZ302EA",
-+		.driver_data = &quirk_spurious_8042,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "ASUS"),
-+			DMI_MATCH(DMI_BOARD_NAME, "GZ302EA"),
-+		}
-+	},
- 	/* https://bugzilla.kernel.org/show_bug.cgi?id=218024 */
- 	{
- 		.ident = "V14 G4 AMN",
+diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
+index 96361584791b4..85e57a16bb529 100644
+--- a/drivers/net/phy/sfp.c
++++ b/drivers/net/phy/sfp.c
+@@ -645,6 +645,8 @@ static const struct sfp_quirk sfp_quirks[] = {
+ 	// match the part as a prefix.
+ 	SFP_QUIRK_F_PREFIX("OEM", "XGSPONST2001", sfp_fixup_potron),
+ 
++	SFP_QUIRK_S("TP-LINK", "TL-SM410U", sfp_quirk_oem_2_5g),
++
+ 	SFP_QUIRK_F("Turris", "RTSFP-2.5G", sfp_fixup_rollball),
+ 	SFP_QUIRK_F("Turris", "RTSFP-10", sfp_fixup_rollball),
+ 	SFP_QUIRK_F("Turris", "RTSFP-10G", sfp_fixup_rollball),
 -- 
 2.53.0
 
