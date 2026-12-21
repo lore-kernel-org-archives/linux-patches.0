@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869830;
-	b=vN97ztDyr+vDw6hG6s+GnJugGEofaI+qxFAf5ZrzYig/tCBEf37fAgRtcDICSshC1bwJ
-	 Csai7ucMDBGp4Tox3gbEe4rP5hnU3i2cKokbQgHa31j8BamVdIYN8MRzuW1m6nAsxKtRk
-	 rd8Fq/6a+w1RJi35GP/udwTubprqpV6Z2GqVI91W6Jw3mPeRJx17DPIZ2V0V3UBhslq73
-	 v9GDlLCsLIXxX9MgEOCCZL+U1gv5Po1K2qQnEJB6Y4sG3ftI6M05oFQbn9VDwbrFMl36x
-	 cVU+fap+XbWS25mUAbnL/WmaLmek5a8b42g0kdtXiEeFAvkQFArl6IWlc1P2kX6VBbg==
+	t=1797869832;
+	b=3lE+56NuOHy9Z+uKEQnfdjDdJoOw/QlvLhvoptx8gl9bSOM0KYVFLRwHJEuZp0jXQILx
+	 WNA7/TVa5b+ZUZEZia+V4i7h8Uh0+5/8CaC72zr4J/vYL2/QvCIlpu6nUZWXBZHjLfJ7T
+	 EVj61w+MUTbxgT5eKVafx9JAxji3q1xcEEd9icqGEAGT7GgHGyS4WdeIcwNVT8itvoBAG
+	 BVFg1M7PRQ6XiWKOvt7YHij7HMRcIj/TZM5wt1gKCECX0TjTjA4EcGKM13ON6LcoeyAtp
+	 p3CjYrqqxtGJu6jjfHfDvTXp+67+2wJI5f99RD8kVmG6xy3uhDH4/q8wPRr6BEr3iUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869832;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ndtmb1jbykDTBUaaYPSFAnsD55FXTTO0ezqp0zi1+AE=;
-	b=xSiuDXWhH5+6Pr4Rz9lk0O72P+4PnzKn5QOlMnjZHTCK0cjo0s7/XblWHc8HWudacGVV
-	 Xc6od2okDZUSZ4hzjVVW4e76YLa29XE9HwtCueVXbh4m1xM0hrMATVMPv5mS0beENwEoj
-	 E4R8RouClnWXnHZiuvzC+1jH1p01Lu4eBYmNyrTTRYN45IdCyW74Cx8r09STjqsFPcano
-	 qRWbHxMm7bnwsicCvw0ncjbENT5/fkugnUKyanKWeqI8Gec+I+vFEgzZR2X/5GHjANNb9
-	 j/1iVI33HpJnYgwu3IgvEc/f49eQ8NeLRmxUr0TwTW5Ed0GKjoUYTlPoumk24D+8UeQ==
+	bh=r9SYNN7ilmto9rld8rqg3Sw5B8RJgltSpxUsUEvqPB0=;
+	b=bVtH6GYkbk4VDUGI74ADs+FDuTWrAbwDah+tdZKRvr+0KC2LYLtaoL+d8TH1QJZcLeig
+	 O9nhBbQQAQZIXt5IrTBfTSC2QKAErdRm6scGwUqHue7hTUY4/yEVon4/TIhd51QmFFzc7
+	 HBcjDRZln3z6COSxKJpyN5ImCKIMak1e/LWJvy0ba+K9506PGRfp+q5pMnFaaWduF/+Sn
+	 FVCzVuv1wFilzvLbLoinRB36wAYfjfywQ8HyqEYGx/IybTlCg1msRLdW8LltX9l5oSIr+
+	 KPzj9T8WohJHUQhC0rZ0rkdHYObitVilL5ghih+7EKmqb6uXCx34PsNmyOnMAHAw18g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJ13yDf2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="f7/lMCdX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 328CF606A333;
-	Mon, 21 Dec 2026 16:17:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74DB606A333;
+	Mon, 21 Dec 2026 16:17:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJ13yDf2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92CDA1F000DA;
-	Mon, 21 Dec 2026 16:17:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f7/lMCdX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15AEF1F000D9;
+	Mon, 21 Dec 2026 16:17:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869830;
-	bh=Ndtmb1jbykDTBUaaYPSFAnsD55FXTTO0ezqp0zi1+AE=;
+	s=korg; t=1797869832;
+	bh=r9SYNN7ilmto9rld8rqg3Sw5B8RJgltSpxUsUEvqPB0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uJ13yDf2O9Xnkr9C3coAYyoN7lZYtqZja1UN3r7B0dmhSD6ATnC/lEbIobfzLisaD
-	 YtQkS1W0L9mwvCj3F+kxhM1KaM6i3lJsaQSR/NucDweasFS+USkLT4kD2GJrkUxlmS
-	 VYhAkNF/EAEh2QAuKVb/dSwcDUdG2mb8VWcAxc9U=
+	b=f7/lMCdXRN66kM3vasSAtk4yIZo8Jz9vEvZ+iS6siwL56ZG4dYBbzbICfeYXTu89D
+	 UOJ1JpZSO/gWqrugEYr5fWVvnImk9cjb411bfmeo0NmKN0MOCVXeYO1490BPP7Oihk
+	 RfAUWnFeikX3muKMC+CajgjrVpv2sG3O5JNKMN9w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>,
-	Priya Hosur <Priya.Hosur@amd.com>,
 	Felix Kuehling <felix.kuehling@amd.com>,
+	Jesse Zhang <Jesse.Zhang@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 193/336] drm/amdkfd: bound the APU GTT pool size by KFDs system memory limit
-Date: Mon, 21 Dec 2026 16:52:14 +0100
-Message-ID: <20261221155107.855597233@linuxfoundation.org>
+Subject: [PATCH 6.18 194/336] drm/amdkfd: Report the full SDMA firmware version
+Date: Mon, 21 Dec 2026 16:52:15 +0100
+Message-ID: <20261221155107.878860070@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,119 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Priya Hosur <Priya.Hosur@amd.com>
+From: Jesse Zhang <Jesse.Zhang@amd.com>
 
-commit 90bdd84ebe984e1f633c819c21e2c83dd1cec557 upstream.
+commit 0241bc6db2207b2998b1d0b8a17e2f327dace167 upstream.
 
-With apu_prefer_gtt, KFD reports ttm_tt_pages_limit() as the local
-memory size, which HIP exposes as the device's total memory. TTM may
-legitimately be configured above physical memory, since it can swap
-buffers out, but KFD allocations are additionally bounded by
-kfd_mem_limit.max_system_mem_limit, which is derived from physical
-memory. KFD therefore advertises a pool it will never allocate from: on
-a Ryzen AI MAX+ 395 with 62 GiB RAM and ttm.pages_limit set to 80 GiB,
-HIP reports 80 GiB total while KFD caps allocations at 59.69 GiB, so
-applications sizing against a fraction of total fail.
+On Navi48, KFD topology truncates the SDMA firmware version from
+0x00798e96 to 0x8e96. Store the full 32-bit value returned by
+amdgpu_amdkfd_get_fw_version(). Use the same width for MEC and MEC2,
+which KFD reads through the same getter.
 
-Report the smaller of the TTM limit and KFD's system memory limit, via a
-new amdgpu_amdkfd_system_mem_limit() accessor, rounded down to PAGE_SIZE
-since max_system_mem_limit is not necessarily page aligned while KFD
-allocations are. When no_system_mem_limit is set to allow overcommit,
-the TTM limit is reported unchanged. GTT and TTM sizing are not
-affected.
+v3: Also widen the MEC and MEC2 firmware version fields to 32 bits
+v4: Print firmware versions as unsigned in the PCI atomics diagnostic.
 
-Co-developed-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
-Signed-off-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Priya Hosur <Priya.Hosur@amd.com>
+Fixes: 5ade6c9c35a8 ("drm/amdkfd: Report SDMA firmware version in the topology")
 Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 0406f7372fecac17eb33955de906eea3d1431aa3)
+(cherry picked from commit 9bf16f80de2226e6d797c6603fc9fc69e7fb1b05)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c       |   15 +++++++++++++--
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h       |    6 ++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c |    9 +++++++++
- 3 files changed, 28 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_device.c |    2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h   |    6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
-@@ -473,6 +473,17 @@ uint32_t amdgpu_amdkfd_get_fw_version(st
- 	return 0;
- }
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+@@ -748,7 +748,7 @@ bool kgd2kfd_device_init(struct kfd_dev
+ 	    (!kfd->device_info.no_atomic_fw_version ||
+ 	     kfd->mec_fw_version < kfd->device_info.no_atomic_fw_version)) {
+ 		dev_info(kfd_device,
+-			 "skipped device %x:%x, PCI rejects atomics %d<%d\n",
++			 "skipped device %x:%x, PCI rejects atomics %u<%u\n",
+ 			 kfd->adev->pdev->vendor, kfd->adev->pdev->device,
+ 			 kfd->mec_fw_version,
+ 			 kfd->device_info.no_atomic_fw_version);
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -354,9 +354,9 @@ struct kfd_dev {
+ 	bool init_complete;
  
-+/*
-+ * Size of the GTT-backed pool reported on APUs. TTM may be configured above
-+ * physical RAM, but KFD will not allocate beyond its system memory limit, so
-+ * don't report more than that.
-+ */
-+static u64 amdgpu_amdkfd_gtt_pool_size(void)
-+{
-+	return ALIGN_DOWN(min((u64)ttm_tt_pages_limit() << PAGE_SHIFT,
-+			      amdgpu_amdkfd_system_mem_limit()), PAGE_SIZE);
-+}
-+
- void amdgpu_amdkfd_get_local_mem_info(struct amdgpu_device *adev,
- 				      struct kfd_local_mem_info *mem_info,
- 				      struct amdgpu_xcp *xcp)
-@@ -487,7 +498,7 @@ void amdgpu_amdkfd_get_local_mem_info(st
- 			mem_info->local_mem_size_private =
- 					KFD_XCP_MEMORY_SIZE(adev, xcp->id);
- 	} else if (adev->apu_prefer_gtt) {
--		mem_info->local_mem_size_public = (ttm_tt_pages_limit() << PAGE_SHIFT);
-+		mem_info->local_mem_size_public = amdgpu_amdkfd_gtt_pool_size();
- 		mem_info->local_mem_size_private = 0;
- 	} else {
- 		mem_info->local_mem_size_public = adev->gmc.visible_vram_size;
-@@ -822,7 +833,7 @@ u64 amdgpu_amdkfd_xcp_memory_size(struct
- 		do_div(tmp, adev->xcp_mgr->num_xcp_per_mem_partition);
- 		return ALIGN_DOWN(tmp, PAGE_SIZE);
- 	} else if (adev->apu_prefer_gtt) {
--		return (ttm_tt_pages_limit() << PAGE_SHIFT);
-+		return amdgpu_amdkfd_gtt_pool_size();
- 	} else {
- 		return adev->gmc.real_vram_size;
- 	}
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-@@ -385,6 +385,7 @@ void amdgpu_amdkfd_release_notify(struct
- void amdgpu_amdkfd_account_vram_pin(struct amdgpu_bo *bo, int xcp_id);
- void amdgpu_amdkfd_account_vram_unpin(struct amdgpu_bo *bo, int xcp_id);
- void amdgpu_amdkfd_reserve_system_mem(uint64_t size);
-+u64 amdgpu_amdkfd_system_mem_limit(void);
- #else
- static inline
- void amdgpu_amdkfd_gpuvm_init_mem_limits(void)
-@@ -411,6 +412,11 @@ static inline
- void amdgpu_amdkfd_account_vram_unpin(struct amdgpu_bo *bo, int xcp_id)
- {
- }
-+
-+static inline u64 amdgpu_amdkfd_system_mem_limit(void)
-+{
-+	return U64_MAX;
-+}
- #endif
+ 	/* Firmware versions */
+-	uint16_t mec_fw_version;
+-	uint16_t mec2_fw_version;
+-	uint16_t sdma_fw_version;
++	uint32_t mec_fw_version;
++	uint32_t mec2_fw_version;
++	uint32_t sdma_fw_version;
  
- #if IS_ENABLED(CONFIG_HSA_AMD_SVM)
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-@@ -130,6 +130,15 @@ void amdgpu_amdkfd_gpuvm_init_mem_limits
- 		(kfd_mem_limit.max_ttm_mem_limit >> 20));
- }
- 
-+/* Returns U64_MAX if the system memory limit is disabled or not yet set up. */
-+u64 amdgpu_amdkfd_system_mem_limit(void)
-+{
-+	if (no_system_mem_limit || !kfd_mem_limit.max_system_mem_limit)
-+		return U64_MAX;
-+
-+	return kfd_mem_limit.max_system_mem_limit;
-+}
-+
- void amdgpu_amdkfd_reserve_system_mem(uint64_t size)
- {
- 	kfd_mem_limit.system_mem_used += size;
+ 	/* CWSR */
+ 	bool cwsr_enabled;
 
 
