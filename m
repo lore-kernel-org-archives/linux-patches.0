@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873648;
-	b=SYY4G45gl798JLhj+s2ArqD6kOO3uKyr1fDLDVSPGF7wOWhcrOdH2+En7anqdbtW8Kah
-	 NZoxT1vIoKyNQFqfqim1YxsvDbZUju2Oin1RkXCvoVpMBqiNW03KAl3/7oKx+iptfjh7W
-	 CesGtXr6wxAVB7gWXqIRh/zm3OdIjyZQpiwukUY5kflFSjTvP1BnLux+4YSnhsyaVBMnb
-	 27W96GSB/y03u+vj+J1pwWyFNld9xiRHQj1NNLCmsaa8XwvSKV7VuTWI4CSnWCd99X6aE
-	 BuZ2GIOYY3ROfUOUuDBKPl0ad1ysCuqnNqAUGaP5CQQnl/0e+Rn0AMWCvJIFgM+W46Q==
+	t=1797873650;
+	b=q54hZn0+4bAse00YS2lUJJdAcUymSLlr54HycVgd35ASTMpvzY1ZsAR2BfkS14bsB3O4
+	 RPt0jyj7b0WyDfirdFaMXNkuacI53Jj4/TdVpdv7jBfuMNHe0SAwRV0xzRwRhs8gu750B
+	 StZWVfcV9RMHPmlClarDMfDgQGKPpSLYM0jOOridKZBN3wHF1KUyTYD/cWW6KEbbJpD9E
+	 Aq0wK2hCdOGfdzZORalh5ttMBqc0Jj6rNqOrvHrWEK8MKD3K9ZyVC0IhDozRTwe8EbBd7
+	 fTMYRBjNRJpxuBjHtZYn1Wvo9JkVLNTq6KnmP8DOhx1p0Da5As1SGuXiMMRCf5wtAEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873650;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mbmy82hhz0W4kyat0ihdrIfL8PWVynkc71W/IwPI49g=;
-	b=rmXoSmDkWTzd2+Y+H1o+o+m+rUV71Yv1USYZ3mWHLrGer2M/eEJOe8BGMCg7MB+HK9OL
-	 aPrY3rC2fZ5YEk3/nLm8FKusVRc7ZEqdwRNbWJhHPUXDEMJvZc+QeoUtlpSbxQ/98g2H6
-	 FrfqVi87V80KlCxSvFx+vtdpE18XTeTQfXNN77Mh9vjnAXaRQFRZu9qihCzq5DdkqsVx7
-	 AP28Q3/PS95Gv7EB9ucNYYqJGpw00f9TC6o81nTqq4OyoSDa4MVWECx8UGKChVb2Zpt7L
-	 x5ALB0a188zea4aQnE18MdapevLirRfsIGWgrQL3ngxt0M0Ngyl+GzPG52i5TA/PWMw==
+	bh=wfzaX7XTLIBktNCYFLIACQW9s94FTLHCyg+XMjHskMk=;
+	b=zBHM70X0bzQNRhAGAqTGJ5S/+OFFfUhLSJsw8xTKX0eUn4pK+WkL0xxnM15Sm3Q8hor9
+	 Vh0mH1SC71jMndD6YiE+vqxmBj+EGGNxo6Qy2KXAUNz7fqynvXgOjJlg/bKwV2uCdycBo
+	 mXqx9EqbOGoQ/4PNUdNFopMnNhkl0S5gqNbm2Ix8CBHFZP9z9vRHoEOXBilCaSZDK7Y/G
+	 lxu+PApYRgEVRt/DDy8owva02jSBz/E7BIc5I8dmf52K7P5Bn73YqKP+Sv/tCgSIRcj7Z
+	 Xg0OD3PDrrMJeunezrKfOZuh4jceNyu+jGc6fxoQlcb4PoeE0GPD9b5lX296PdoU4Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaTcBUwR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrGmn0FR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D602607B8E1;
-	Mon, 21 Dec 2026 17:20:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24642607B8E8;
+	Mon, 21 Dec 2026 17:20:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaTcBUwR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CCD01F000DB;
-	Mon, 21 Dec 2026 17:20:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrGmn0FR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6A021F000DB;
+	Mon, 21 Dec 2026 17:20:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873648;
-	bh=mbmy82hhz0W4kyat0ihdrIfL8PWVynkc71W/IwPI49g=;
+	s=k20260515; t=1797873650;
+	bh=wfzaX7XTLIBktNCYFLIACQW9s94FTLHCyg+XMjHskMk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FaTcBUwR/o3NxdURPIszVYUsYnMRQPWye38cn1htFN2HAtcYL8WN/k43WWBg9TP/U
-	 x/PCFAgaZfdpH35Id4xtflBDENOtXGC2/9G5CygRVY1MEPhIJyzs8VbVmYU66rCDXI
-	 ZSu3h7jiWoDqyiyv1UqWwwcWQzdxgsg6YLfY3h6NzkRRYrTS/FzXpFYvUjSDzdS5yj
-	 fvOECG+kBwPFZKa1FvmyEwvo282xe9ZUYeg5aoCVE7fAntJhdHYWFjj0a1g8b7DyQN
-	 xd1Sp5CvbMMA9Sx137XHtHTjiMRMTZQounDx5ItvX6nPjFtKTKEd3CoYjIZesP3hYf
-	 I5IEOU/snPvYg==
+	b=NrGmn0FRHc+HBnJKfQX8b8rS7hkwYdN3MGZQ9eTzgRT0u7sPDci5KyfDrCk4u3Jv8
+	 6Q8DeYjXItfgQunc0SdXmnj/xbQbuF97hJG7ys+rgHvB5gtmtoqATGiAzmCHiZ8Zqy
+	 SfJmaqTpr0QRJk4k7glijfDEI9ToxfRmYEHV56uhuIrmiD7pPgEUUTJS+coH537t6D
+	 0n9LMo6kE40ogANU0vuYJP/bVmm3/YrQM9KMyHT4o1ZHexVJAYCjMu4i0gNWt84jeC
+	 49RQZEWL+hwnGmclGSvY6sUbc80HB2uQcPqi60w+HVY2aH7CDO61uczZ2zLD8nXjz9
+	 Q1SaZak2WMuUg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Yo-Jung <yo-jung@canonical.com>,
+	Saranya Gopal <saranya.gopal@intel.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	jdelvare@suse.com,
+	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests: forwarding: use KHDR_INCLUDES in CFLAGS
-Date: Mon, 21 Dec 2026 11:52:40 -0500
-Message-ID: <20261221171316.1184659-245-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] i2c: i801: Gate SPD instantiation on SPD Write Disable bit
+Date: Mon, 21 Dec 2026 11:52:41 -0500
+Message-ID: <20261221171316.1184659-246-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,305 +73,381 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+From: Yo-Jung <yo-jung@canonical.com>
 
-[ Upstream commit f1f4394a8bb466f05acd143057fbe2c5f6ed67a4 ]
+[ Upstream commit bf31dd72f0d50d5acc71d7777b5dae6c51b3ba17 ]
 
-KHDR_INCLUDES is typically used to include headers from the kernel
-source directory instead of only relying on the ones from the host: they
-can be missing or outdated.
+When DDR5 memory modules are present, probing the spd5118 hub requires
+page-selection write transactions. If the BIOS has set the SPD Write
+Disable (SPD_WD) bit in SMBHSTCFG, the transaction fails and wedges the
+controller into an unrecoverable "SMBus is busy" state.
 
-The kselftest doc recommends assigning KHDR_INCLUDES to CFLAGS in a
-target Makefile. lib.mk will set KHDR_INCLUDES to "-isystem
-$(top_srcdir)/usr/include" if the user didn't set it, e.g. if the kernel
-was built in a different build directory.
+Pass the PCH SPD Write Disable status into the SMBus core via
+i2c_register_spd_write_disable(). This safely skips spd5118 instantiation
+under write-protection while leaving legacy DDR4 (ee1004) functional.
 
-Other net targets have KHDR_INCLUDES added to their CFLAGS.
+Retain the original #ifdef CONFIG_I2C_I801_MUX preprocessor block around
+mux_pdev to prevent compile-time regressions when the multiplexer driver
+is disabled.
 
-Link: https://docs.kernel.org/dev-tools/kselftest.html#contributing-new-tests-details
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Ilya Maximets <i.maximets@ovn.org>
-Link: https://patch.msgid.link/20260904-net-sft-nf-khdr_includes-v1-2-92455af428e9@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=213345
+Co-developed-by: Saranya Gopal <saranya.gopal@intel.com>
+Signed-off-by: Saranya Gopal <saranya.gopal@intel.com>
+Signed-off-by: Yo-Jung <yo-jung@canonical.com>
+Tested-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261013080603.808196-1-saranya.gopal@intel.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `f1f4394a8bb4` to the checked-out **Linux v7.3.6** tree. I
-reproduced a build failure in its `ipmr` forwarding selftest. With older
-multicast-routing headers in the compiler’s system search path, the
-unpatched build failed on undefined `MRT_FLUSH` and `MRT6_FLUSH`. The
-exact candidate patch built the same source successfully. GCC’s header
-trace confirmed that it selected the kernel tree’s exported headers.
+# Analysis of "i2c: i801: Gate SPD instantiation on SPD Write Disable
+bit" for 7.3.y
 
-### Phase 1 — Commit message
+**Recommendation: backport to this tree (7.3.6).** The fix is 9 lines,
+uses an API this tree already has, applies cleanly, and stops a
+suspend/resume failure that users have reported on several platforms.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `selftests: forwarding`. Action `use`. The intent is
-to pass the configured kernel-header include path to the forwarding
-selftest compiler. |
-| 1.2 | The committed trailers, in order, are `Link` to the kselftest
-documentation, `Signed-off-by: Matthieu Baerts (NGI0)
-<matttbe@kernel.org>`, `Reviewed-by: Ilya Maximets
-<i.maximets@ovn.org>`, `Link` to the patch submission, and `Signed-off-
-by: Jakub Kicinski <kuba@kernel.org>`. There are no other committed
-trailers. [Documentation](https://docs.kernel.org/dev-
-tools/kselftest.html#contributing-new-tests-details) ·
-[Submission](https://patch.msgid.link/20260904-net-sft-nf-
-khdr_includes-v1-2-92455af428e9@kernel.org) |
-| 1.3 | The author identifies missing or outdated host headers as the
-problem. The target omits `KHDR_INCLUDES` from `CFLAGS`, so setting the
-header directory in the selftest build system does not pass it to GCC.
-The message gives no compiler diagnostic or affected version. |
-| 1.4 | The subject reads like Makefile consistency work. The before-
-and-after build establishes that it fixes a compilation failure. |
+## Phase 1: Commit message forensics
 
-### Phase 2 — Diff
+**Step 1.1. Subject line**
+- Record: subsystem `i2c: i801:`. Verb "Gate" (prevent or guard).
+  Intent: don't instantiate the spd5118 device when the BIOS has set SPD
+  Write Disable.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, one hunk, two insertions, zero deletions. The
-additions are `CFLAGS += $(KHDR_INCLUDES)` and a blank line. No function
-changes. [Forwarding Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/net/forwarding/Makefile:1) |
-| 2.2 | Before the patch, the normal `ipmr.c` compile command omitted
-the configured kernel-header directory. Afterward, it included
-`-isystem` with that directory. The change affects compilation of the
-generated test executable. |
-| 2.3 | Build-system correctness. `ipmr.c` uses IPv4 and IPv6 multicast-
-routing definitions that older host headers can lack. Both sets of
-definitions were missing in the controlled failing build. [IPv4
-use](/home/sasha/linux-
-cve/tools/testing/selftests/net/forwarding/ipmr.c:66) · [IPv6
-use](/home/sasha/linux-
-cve/tools/testing/selftests/net/forwarding/ipmr.c:96) |
-| 2.4 | The fix is surgical. `+=` preserves the target’s other flags and
-uses the existing selftest header-selection mechanism. Both the default
-path and an explicitly configured path worked in testing. |
+**Step 1.2. Tags**
+- Record:
+  - `Closes:` bugzilla.kernel.org #213345
+  - `Co-developed-by:` and `Signed-off-by:` Saranya Gopal (Intel)
+  - `Signed-off-by:` Yo-Jung (Canonical)
+  - `Tested-by:` Mark Pearson (Lenovo)
+  - `Reviewed-by:` Andy Shevchenko
+  - `Signed-off-by:` Andi Shyti (i2c host maintainer)
+  - `Link:` to the patch.msgid.link URL
+  - No `Fixes:` or `Cc: stable` tag (expected for this review). No
+    syzbot.
 
-### Phase 3 — Git history
+**Step 1.3. Commit body**
+- Record: DDR5 spd5118 hubs need page-select writes. With SPD_WD set,
+  the controller blocks writes to 0x50-0x57. The commit says this can
+  wedge the controller into "SMBus is busy". The fix passes the SPD_WD
+  state to `i2c_register_spd_write_disable()`, which skips spd5118 but
+  still registers DDR4 ee1004. No version information is given.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the `TEST_GEN_PROGS := ipmr` entry to
-`05068eaa67b2`, which introduced the C test without the include flag.
-Its first mainline release was v7.1, verified by ancestry across the
-release boundary. [Target declaration](/home/sasha/linux-
-cve/tools/testing/selftests/net/forwarding/Makefile:136) |
-| 3.2 | The committed message has no `Fixes` trailer. The **posted v1**
-did name `05068eaa67b2`. Inspecting that commit confirmed the Makefile
-omission, and `git merge-base --is-ancestor` confirmed it is in local
-`HEAD`. Subsequent commit `e02bf5e7aa4a` extended the test to IPv6.
-[Posted patch](https://lore.kernel.org/all/20260904-net-sft-nf-
-khdr_includes-v1-2-92455af428e9@kernel.org/) |
-| 3.3 | The latest local change to the forwarding Makefile is the
-addition of `ipmr`. The IPv6 extension changed `ipmr.c`. The candidate
-was patch 2/2, and patch 1/2 changed only the netfilter Makefile. |
-| 3.4 | Baerts is listed as an MPTCP maintainer. His local networking-
-selftest history includes MPTCP, OpenVPN, and Open vSwitch changes. He
-also authored the companion netfilter header fix.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:19210) |
-| 3.5 | The required `KHDR_INCLUDES` support exists locally in `lib.mk`.
-The forwarding patch applied and built independently of the netfilter
-patch. [Shared header selection](/home/sasha/linux-
-cve/tools/testing/selftests/lib.mk:77) |
+**Step 1.4. Hidden bug fix?**
+- Record: this is an explicit bug fix. It is the long-delayed second
+  half of a 2025 two-patch series. Patch 1/2 (the API) was merged; patch
+  2/2 was reverted at the time for a build failure with
+  `CONFIG_I2C_I801_MUX=n`. This v3 is that patch with the build fixed.
 
-### Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. Its revision search
-found v1 only. Maximets supplied his review on patch 2/2. The thread
-contained no forwarding objection or reviewer request for stable.
-Kicinski attributed a CI interruption to a separate Rust build picking
-up the wrong worktree. [Review](https://lore.kernel.org/all/4c350065-
-7efa-4301-b287-95c1c554d427@ovn.org/) · [CI explanation](https://lore.ke
-rnel.org/all/20260904115127.1c316a33@kernel.org/) |
-| 4.2 | `b4 dig -w` confirmed recipients included networking maintainer
-Jakub Kicinski, kselftest maintainer Shuah Khan, reviewer Ilya Maximets,
-`netdev`, and `linux-kselftest`. Maximets is listed as an Open vSwitch
-maintainer. [Submission](https://lore.kernel.org/all/20260904-net-sft-
-nf-khdr_includes-v1-2-92455af428e9@kernel.org/) |
-| 4.3 | Maximets’s original report specifically concerned **netfilter**.
-He needed `USERCFLAGS` to pick up a UAPI change. Baerts identified the
-same omission in forwarding. The report establishes one netfilter
-reporter. The forwarding failure is independently verified by the local
-build below. [Original report](https://lore.kernel.org/all/275ba183-
-49fd-45b1-881d-0f362b4c74c0@ovn.org/) · [Author’s follow-up](https://lor
-e.kernel.org/all/d456834a-3b3b-4c6b-9c36-d71f7faf5d2d@kernel.org/) |
-| 4.4 | The two patches update separate Makefiles. The cover letter
-identifies CI and developers validating stable kernels as intended
-beneficiaries. [Series cover
-letter](https://lore.kernel.org/all/20260904-net-sft-nf-
-khdr_includes-v1-0-92455af428e9@kernel.org/) |
-| 4.5 | Stable-archive searches for the exact subject and for `ipmr`
-with `KHDR_INCLUDES` returned no matches. A control query for the local
-kernel release returned results. No stable-specific objection or
-nomination surfaced in those searches. |
+**Step 2.1. Inventory**
+- Record: one file, `drivers/i2c/busses/i2c-i801.c`, +9/-1.
+  - New static helper `i801_register_spd()`.
+  - One call site changed in `i801_probe_optional_targets()`.
+  - Surgical, single-file change.
 
-### Phase 5 — Build path and reachability
+**Step 2.2. Code flow**
+- Record: before, the driver always called
+  `i2c_register_spd_write_enable()`. After, it calls
+  `i2c_register_spd_write_disable()` when `original_hstcfg &
+  SMBHSTCFG_SPD_WD` is set. This only runs on the probe path.
 
-| Step | Record: |
-|---|---|
-| 5.1 | No C function is modified. The affected build target is `ipmr`,
-the sole entry in forwarding’s `TEST_GEN_PROGS`. |
-| 5.2 | The selftests Makefile lists `net/forwarding` and invokes its
-submake. A developer can also invoke the directory Makefile directly.
-[Parent target](/home/sasha/linux-
-cve/tools/testing/selftests/Makefile:89) · [Submake](/home/sasha/linux-
-cve/tools/testing/selftests/Makefile:232) |
-| 5.3 | Forwarding includes `../../lib.mk`. Its `all` target depends on
-the generated programs, and its C pattern rule invokes `$(LINK.c)`. The
-compiler traces confirm the resulting flags. [Build
-dependency](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:100) ·
-[Compile rule](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:223)
-|
-| 5.4 | The path is selftest build → forwarding submake → `ipmr.c` →
-compiler header lookup. It is reachable by an ordinary build user. The
-failure occurs before the test runs. |
-| 5.5 | The local `net`, `net/mptcp`, and `net/openvswitch` Makefiles
-already include `$(KHDR_INCLUDES)` in `CFLAGS`. [Networking
-example](/home/sasha/linux-cve/tools/testing/selftests/net/Makefile:5) |
+**Step 2.3. Bug mechanism**
+- Record: logic/hardware-workaround category.
+  - In `i2c-smbus.c:i2c_register_spd()`, `write_disabled` only affects
+    the DDR5/LPDDR5 case (`instantiate = !write_disabled`).
+    DDR/DDR2/DDR3/DDR4 handling is unchanged.
+  - With spd5118 bound on a write-protected bus:
+    - `spd5118_resume()` → `regcache_sync()` writes MR11 and fails with
+      -ENXIO on every resume.
+    - The page-select write in `spd5118_i2c_init()` fails.
+    - NVMEM paging is unusable.
+    - hwmon limit writes fail.
 
-### Phase 6 — Local applicability
+**Step 2.4. Fix quality**
+- Record: obviously correct. It reads a bit the driver already caches
+  (`original_hstcfg`, read at probe) and already uses for the block-read
+  R/#W handling.
+  - The `#ifdef CONFIG_I2C_I801_MUX` structure is kept, so the 2025
+    build failure does not recur.
+  - Regression risk is small. On affected systems the spd5118 hwmon
+    device no longer appears, which is the outcome the hwmon maintainer
+    recommends.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe --exact-match HEAD` and `make -s kernelversion`
-identified **v7.3.6**, commit `1a0388846138`. This checkout contains
-both `ipmr.c` and the Makefile omission. |
-| 6.2 | The local Makefile and the candidate’s parent have the identical
-blob `bbaf4d937dd8b`. `git apply --check` passed. No backport adjustment
-is required. |
-| 6.3 | File history and the current compiler command show that no
-equivalent fix is effective here. The unpatched native build read both
-multicast-routing headers from `/usr/include/linux`. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem
+**Step 3.1. Blame**
+- Record:
+  - The unconditional SPD registration has been in i801 for many
+    releases.
+  - The write-disable-aware API, `4d6d35d3417dc` ("i2c: smbus: introduce
+    Write Disable-aware SPD instantiating functions"), went in for v6.16
+    and is in this tree.
+  - The SPD_WD print in probe and the cached `original_hstcfg` are also
+    in the tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** for production impact. The changed file builds
-userspace networking selftests. Its direct consumers are people and CI
-systems building forwarding tests. |
-| 7.2 | The last 20 directory commits show active work, including
-multicast and bridge tests, an IPv6 selftest fix, and the IPv6 extension
-to `ipmr`. The individual Makefile has had no change since `ipmr` was
-added. |
+**Step 3.2. Fixes: tag**
+- Record: none. The functional gap dates from when spd5118 auto-
+  instantiation via `i2c_register_spd()` began, and that is present in
+  this tree.
 
-### Phase 8 — Impact and risk
+**Step 3.3. File history**
+- Record: recent i801 commits in 7.3.6 include `10dd1a736d557` and
+  `cfc69c2e6c699`, plus device IDs. None conflict.
+  - `HEAD:drivers/i2c/busses/i2c-i801.c` is blob `b29c99ed3883`,
+    identical to the upstream pre-image (`bf31dd72f0d50~1`).
+  - The commit stands alone.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is builders of `net/forwarding` whose
-default headers lack definitions needed by `ipmr`, or who need to select
-headers from a separate kernel build directory. |
-| 8.2 | A normal unprivileged build triggered the failure when given
-older multicast-routing headers. This host’s native headers were
-sufficiently recent for the unpatched build to succeed. The frequency
-across build environments is unverified. |
-| 8.3 | **MEDIUM** severity. Compilation fails and the builder loses the
-`ipmr` test executable. The observed failure is confined to the selftest
-build. |
-| 8.4 | The benefit is concrete for affected builders. Regression risk
-is low because the patch adds one existing include-path variable to one
-test Makefile. The successful builds with both supported path selections
-favor backporting. |
+**Step 3.4. Author**
+- Record: the Canonical engineer who wrote the 2025 series, plus Intel
+  co-developer Saranya Gopal. Applied by Andi Shyti, the i2c host
+  maintainer.
 
-### Phase 9 — Synthesis
+**Step 3.5. Dependencies**
+- Record: `i2c_register_spd_write_disable()` and
+  `i2c_register_spd_write_enable()` exist in `drivers/i2c/i2c-smbus.c`
+  and `include/linux/i2c-smbus.h`. `SMBHSTCFG_SPD_WD` and
+  `original_hstcfg` exist in i801. No other prerequisites.
 
-**9.1 Record:** The evidence for backporting is the reproduced failure,
-successful patched builds, exact preimage match, and lack of a
-prerequisite patch. The limiting factors are the narrow build-only
-impact and the successful baseline on a host with suitable headers. The
-number of affected forwarding users is unknown, and runtime packet
-forwarding was not tested.
+## Phase 4: Mailing list research
 
-**9.2 Record:** Applying the requested criteria to v7.3.6 gives the
-following results. The local stable rules explicitly include build
-errors. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+**Step 4.1. Original thread**
+- Record: `b4 dig` found [PATCH v3] (2026-10-13), the only revision
+  under that subject.
+  - Its changelog records v2 → v3: build fix for `CONFIG_I2C_I801_MUX=n`
+    and the helper Andy asked for.
+  - Andy Shevchenko: "LGTM now, Reviewed-by". Andi Shyti: "pushed to
+    i2c/i2c".
+  - No NAKs.
 
-| Criterion | Result | Evidence |
+**Step 4.2. Reviewers**
+- Record: sent to linux-i2c and Andi Shyti, Cc Andy Shevchenko and Mark
+  Pearson (Lenovo, tester).
+
+**Step 4.3. Bug reports**
+- Record: lore shows repeated independent user reports of `spd5118 …:
+  Failed to write b = 0: -6 / PM: failed to resume async: error -6` on
+  systems logging "SPD Write Disable is set":
+  - Lenovo ThinkPad T14 Gen 6, kernel 7.0.13 (Delaida Muminović,
+    2026-06-30). She tested the v2 patch, confirmed it removes the
+    failure, and gave Tested-by.
+  - Gigabyte Z790 AORUS PRO X, kernel 7.1.8 (2026-08-17). It fails on
+    every suspend cycle.
+  - Dell Precision 7670, kernel 7.1.5 (2026-10-29).
+  - Dell and HP platforms (2025 cover letter).
+  - Armin Wolf, 2026-01-27: "yet another user having problems with
+    resuming from suspend".
+- Guenter Roeck (hwmon maintainer):
+  - "The driver must be black-listed on affected systems."
+  - Read-only mode cannot be supported because the BIOS may change the
+    page selection across suspend.
+- Armin Wolf, 2026-10-29: the upcoming 7.4 kernel "should contain a fix
+  that disables the spd5118 driver on platforms where the write-disable
+  bit is set". Guenter: "Correct."
+- The bugzilla #213345 content could not be fetched (bot challenge).
+
+**Step 4.4. Related patches**
+- Record:
+  - Earlier abandoned approaches: an adapter-quirk series (Tinsae
+    Tadesse, Feb 2026) and a read-only spd5118 mode (Kean Ren, Sep 2026,
+    rejected by Guenter).
+  - A separate driver-side fix landed in mainline v7.4: `d2e24a5bc9f18`
+    "hwmon: (spd5118) Select page 0 unconditionally during probe". It is
+    not in this tree. It complements this fix but neither depends on the
+    other.
+
+**Step 4.5. Stable discussion**
+- Record: no stable nomination or objection found for this commit.
+
+## Phase 5: Semantic analysis
+
+**Step 5.1. Functions**
+- Record: `i801_register_spd()` (new) and
+  `i801_probe_optional_targets()`.
+
+**Step 5.2. Callers**
+- Record: `i801_probe_optional_targets()` is called once, from
+  `i801_probe()` (line 1677). That is the boot/probe path on every Intel
+  PCH system with DMI.
+
+**Step 5.3. Callees**
+- Record: `i2c_register_spd()` walks DMI memory devices and calls
+  `i2c_new_scanned_device()` for 0x50 to 0x57. This change only affects
+  that path.
+
+**Step 5.4. Reachability**
+- Record: reached at boot. The failure then shows on every system
+  suspend/resume (s2idle/S3) through `spd5118_resume()`. No privilege
+  needed beyond normal suspend.
+
+**Step 5.5. Similar patterns**
+- Record: the mux notifier path (`i801_notifier_call`) still uses
+  `_write_enable`. That is unchanged upstream too, and only applies to
+  old ASUS Z8 multiplexed server boards.
+
+## Phase 6: Local tree
+
+**Step 6.1. Buggy code present?**
+- Record: yes. 7.3.6 calls `i2c_register_spd_write_enable()`
+  unconditionally, and spd5118 has the regcache-sync resume path
+  (`spd5118_resume` → `regcache_sync`).
+
+**Step 6.2. Backport complications**
+- Record: `git apply --check` succeeds. The pre-image blob is identical
+  to upstream's, so the result is byte-identical to mainline.
+
+**Step 6.3. Related fixes already here?**
+- Record: neither `d2e24a5bc9f18` nor any other SPD_WD gating is in this
+  tree.
+
+## Phase 7: Subsystem context
+
+**Step 7.1. Subsystem**
+- Record: i2c host driver i801 (Intel PCH SMBus) plus hwmon spd5118.
+  IMPORTANT tier: covers a very large share of Intel desktops and
+  laptops.
+
+**Step 7.2. Activity**
+- Record: actively maintained. The DDR5 SPD_WD issue has been open since
+  2025.
+
+## Phase 8: Impact and risk
+
+**Step 8.1. Who is affected**
+- Record: Intel PCH systems with DDR5/LPDDR5 whose BIOS sets SPD Write
+  Disable. Reports cover Dell, HP, Lenovo and Gigabyte machines, so this
+  is common on current laptops and desktops.
+
+**Step 8.2. Trigger**
+- Record: every suspend/resume cycle on affected systems, deterministic.
+  Also any hwmon limit write or NVMEM read beyond page 0.
+
+**Step 8.3. Failure mode**
+- Record:
+  - Device resume failure reported on every suspend cycle.
+  - Possibly wrong or inaccessible temperature data if the BIOS changes
+    the page.
+  - Broken NVMEM.
+  - The commit claims the SMBus controller can be wedged ("SMBus is
+    busy"); this is unverified.
+  - Severity: MEDIUM-HIGH (suspend/resume regression on common laptops).
+
+**Step 8.4. Risk vs benefit**
+- Record: benefit is high (common hardware, the maintainer-endorsed
+  remedy). Risk is very low: 9 lines on the probe path, and the only
+  behaviour change is not instantiating spd5118 on write-protected DDR5
+  systems, which the maintainer says is required.
+
+## Phase 9: Synthesis
+
+**Evidence for:**
+- Several independent user reports across vendors; Tested-by from Lenovo
+  and from a ThinkPad user (on v2).
+- The hwmon maintainer says the driver must not bind in this
+  configuration.
+- The fix is tiny, uses an API that has been in-tree since v6.16,
+  applies cleanly with an identical pre-image, and is reviewed and
+  maintainer-applied. In mainline since v7.4-rc1 with no follow-up
+  fixes.
+
+**Evidence against:**
+- Affected users lose the spd5118 temperature sensor. The maintainer
+  considers that sensor unreliable when writes are blocked.
+
+**Unresolved:**
+- The bugzilla #213345 contents.
+- The "SMBus is busy" wedge claim.
+
+**Stable rules checklist:**
+
+| # | Criterion | Result |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | GCC traced the intended
-headers and linked `ipmr` with both path selections. |
-| 2. Real bug affecting users | PASS | An unprivileged build of the
-local test failed with genuine older UAPI headers. |
-| 3. Important issue | PASS | The error prevents compilation of the
-forwarding test executable in the affected environment. |
-| 4. Small and contained | PASS | One Makefile, one functional line and
-one blank line. |
-| 5. No new features or APIs | PASS | Only compiler include-path
-selection changes. |
-| 6. Applies to the local tree | PASS | Identical preimage and clean
-application check. |
+| 1 | Obviously correct and tested | PASS (Tested-by, R-b, in mainline
+since 7.4-rc1) |
+| 2 | Fixes a real bug | PASS (multiple user reports) |
+| 3 | Important issue | PASS (resume failure on every suspend; broken
+device state) |
+| 4 | Small and contained | PASS (+9/-1, one file) |
+| 5 | No new features or APIs | PASS (uses existing API) |
+| 6 | Applies to the local tree | PASS (clean apply, identical pre-
+image) |
 
-**9.3 Record:** The applicable exception is a **build fix**.
+**Exception category:** effectively a hardware workaround for a BIOS-
+configured controller restriction.
 
-**9.4 Record:** The verified build failure and low-risk, standalone
-correction justify backporting to this checkout.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Exact-subject, path-limited history lookup located `f1f4394a8bb4`.
-`git show` verified the subject, body, author, and complete committed
-trailers. |
-| 2 | `git show --patch --stat` and `git diff-tree --numstat` verified
-the sole hunk and `+2/−0` count. Read the referenced definitions in
-`ipmr.c` and the local UAPI headers. |
-| 3 | Blamed the Makefile insertion area, the generated-target
-declaration, and the C include lines. Inspected the introducing commit,
-checked ancestry against release tags and `HEAD`, and examined path-
-limited file and author histories, the companion patch, and
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 10-message patch
-thread and used `b4 mbox` to retrieve the linked report’s 13-message
-thread. Direct lore page fetches failed, but the mailbox retrievals and
-public-inbox searches succeeded. Checked the linked documentation and
-used a positive control for the stable-archive search. |
-| 5 | Semcode was unavailable. Used `git grep` and read the parent,
-target, shared, and sibling Makefiles. GCC’s `-H` output verified which
-headers the build actually opened. |
-| 6 | Checked the release with Git and Make, compared the two blob IDs,
-searched local file history for an equivalent fix, and ran `git apply
---check`. The tracked forwarding files remained clean. |
-| 7 | Read the last 20 forwarding-directory commits and the Makefile-
-specific history to distinguish subsystem activity from changes to this
-build rule. |
-| 8 | Built as UID 1000. **Native, unpatched:** succeeded using host
-headers. **Older headers, unpatched:** exported the two multicast-
-routing headers from the v4.19 tag and supplied them through
-`C_INCLUDE_PATH`; compilation failed on both flush definitions. **Same
-setup, patched:** the exact candidate Makefile selected the checkout’s
-exported headers and linked successfully. **Explicit `KHDR_INCLUDES`:**
-the patched build selected a separate header directory and also linked
-successfully. The v4.19 headers served only as build input. |
-| 9 | Checked the six criteria against the local stable rules, patch
-scope, application check, and build results. Fleet prevalence and
-runtime behavior remain unverified and do not drive the decision. |
+## Verification
+- [Phase 1] Parsed the tags in the provided message. The upstream commit
+  is `bf31dd72f0d50` in `origin/master`; it is in v7.4-rc1 (merged via
+  `i2c-7.4-part1`, bb436f2a8568d).
+- [Phase 2] Read `i2c-smbus.c` lines 374-487. `write_disabled` only
+  gates the DDR5/LPDDR5 case; other memory types are unaffected.
+- [Phase 2] Read `spd5118.c`. `spd5118_i2c_init` can write MR11 on
+  probe, and `spd5118_resume` calls `regcache_sync`, which issues
+  writes.
+- [Phase 3] `4d6d35d3417dc` (API) is in this tree, `SMBHSTCFG_SPD_WD` is
+  defined at line 163, and `original_hstcfg` is read at line 1599.
+- [Phase 3] `git rev-parse` shows HEAD and the upstream parent have the
+  same i801 blob (`b29c99ed3883`).
+- [Phase 3] No later commits in `origin/master` reference
+  `bf31dd72f0d5`.
+- [Phase 4] `b4 dig -c bf31dd72f0d50 -a`: v3 thread found. Andy R-b,
+  Andi applied, no objections.
+- [Phase 4] lei/lore search: 2025 v1/v2 history (v2 2/2 reverted for the
+  MUX=n build break); user reports from Lenovo T14 Gen 6, Gigabyte Z790,
+  Dell Precision 7670; Guenter's "must be black-listed"; Armin's "7.4
+  should contain a fix".
+- [Phase 4] `d2e24a5bc9f18` (spd5118 page-0 probe) and `720e4bd86c656`
+  are not in this tree; neither is needed by this commit.
+- [Phase 5] `i801_probe_optional_targets` is called only from
+  `i801_probe` (line 1677). The header provides stubs when
+  `!CONFIG_DMI`, and `I2C_I801` selects `I2C_SMBUS`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` of the upstream
+  diff succeeds.
+- UNVERIFIED: bugzilla #213345 contents (Anubis bot challenge blocked
+  the fetch).
+- UNVERIFIED: the "SMBus is busy" controller wedge from the commit
+  message. The resume -ENXIO failure is confirmed by several user logs
+  and does not depend on it.
+- Not build-tested locally. The post-image is identical to mainline's
+  and every symbol it uses exists in this tree.
 
 **YES**
 
- tools/testing/selftests/net/forwarding/Makefile | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/i2c/busses/i2c-i801.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/forwarding/Makefile b/tools/testing/selftests/net/forwarding/Makefile
-index bbaf4d937dd8b..1bdfd141c0fb3 100644
---- a/tools/testing/selftests/net/forwarding/Makefile
-+++ b/tools/testing/selftests/net/forwarding/Makefile
-@@ -1,5 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0+ OR MIT
+diff --git a/drivers/i2c/busses/i2c-i801.c b/drivers/i2c/busses/i2c-i801.c
+index b29c99ed38839..810f61e39cad9 100644
+--- a/drivers/i2c/busses/i2c-i801.c
++++ b/drivers/i2c/busses/i2c-i801.c
+@@ -1170,6 +1170,14 @@ static void dmi_check_onboard_devices(const struct dmi_header *dm, void *adap)
+ 	}
+ }
  
-+CFLAGS += $(KHDR_INCLUDES)
++static void i801_register_spd(struct i801_priv *priv)
++{
++	if (priv->original_hstcfg & SMBHSTCFG_SPD_WD)
++		i2c_register_spd_write_disable(&priv->adapter);
++	else
++		i2c_register_spd_write_enable(&priv->adapter);
++}
 +
- TEST_PROGS := \
- 	bridge_activity_notify.sh \
- 	bridge_fdb_learning_limit.sh \
+ /* Register optional targets */
+ static void i801_probe_optional_targets(struct i801_priv *priv)
+ {
+@@ -1193,7 +1201,7 @@ static void i801_probe_optional_targets(struct i801_priv *priv)
+ #ifdef CONFIG_I2C_I801_MUX
+ 	if (!priv->mux_pdev)
+ #endif
+-		i2c_register_spd_write_enable(&priv->adapter);
++		i801_register_spd(priv);
+ }
+ #else
+ static void __init input_apanel_init(void) {}
 -- 
 2.53.0
 
