@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874311;
-	b=t5MPw8y7NOmQ+ysFlq0DcKM/RRGUlYm6ULS44+qcGGB4sZMQDkn2giycV90lVb2mZFUl
-	 D5ZBSOHDnQmuzjpNQUtTwqG3fHRV/8YQaBbGzUnwjLzJcicyqT4zaeT34BidSkWAjUI01
-	 jM1R37LBk5IZIFrm7gzOPmgimEq1UYY0JkjIiXoVk/CPTjMM62mrcnm3W+sPnKrVkTgsF
-	 0NtEK7gUndV+66l1NE3g8mZ6XT4DE/8zIjyKQMeR6mTPtu1Tnq6OSXGIVAQsf1cHrzovq
-	 KemXw/oeNX14J126VTADQubz0B7RAZAAtPBAHEpcyHpu6Q6MjjBg+UxyauIXSDI7Tzg==
+	t=1797874312;
+	b=azfPdvgV78+SfE5T8BJ2rCvNNKgvu9GTGkqf9TbciPo/hi2p7e6s8CBYZJ+9jmVcnt13
+	 oXt8RCRTM3gvPyKpKoJCmiX1jHmnOn8ggfNmDYgNxSV6Ovvcovy0HF791ZhCVvPg2UVmY
+	 g9JAtBjzAovH8p0VIFtVXRPQLg2OyuwnQXw78gWBKxFbuMg/091smHsmGaFWXdR+Y9ndP
+	 eLHrsQ3P/woRPIUjg4LpJr4e6HlyCW/kpw4VwhC8yq5xGuhjczRa5c//+43b+Ls/0Ax2Z
+	 hDSCr861OCWprG6i8iDAYQYue23GhMMJy1FOMRcVjnKuU36Z0WxQHN6ODC8JIQMr9nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874312;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=QqSGleE90nO1/2fq2ul0ET4gy0VdxBD1ukGzGKD50oA=;
-	b=UUQUL23+k3Ikdq5DgTP8dGer0+4alORW5JYbRnWvodbVMd6196RJAxIxw9j9FEdoaNjQ
-	 cHLnim6CgTBeiuYwjDd48R4jjJODqygWqQwlRU/H1p94qXr3fLmVh1C2v/BEAhgNBGeVf
-	 EuMw+H8TQ9kbI1CyncEus1ZJh8NWZ0sjCsi5YtXp0iY6zAsZ1ZJ3EjgjtBAwYjNoGxnl0
-	 SIeD7oMxeCroGslSwcWdZmhodUXvquDPo2OkzoogmTYaGDBT96XY8/tHA+orkgnVJOoIR
-	 jJX9U5hAWboierI5cmfFjDG4arw+KkiUGCJaQdTv0osXvBTTDaMOXOUJ+TDx9HzzTyw==
+	bh=9vBdsja0WjUWUKgm/gh9r2TTC8ygHh2W52EBAFM/thc=;
+	b=aHwlbdEqBpEzHLHiy655bp/P9UCME7fio3fCo9Ys/+CkWl9CehbRxGyXhEKogvU1J8ys
+	 NSZLA9Muar6Kfg/PBaebT3F4hYMQRWD6l1RIDKXneuRNzKEBc6rdLXtrdX4VhwK+ty+Ds
+	 wxGrWQJ/XriUou8i2WBON7ntMeEYtYyhipVr5GbIZUwdjnLVoaDJf8xmDZfZzJHJFuM2o
+	 BQBu28u2k4FQ/jDC9diM0fxAwPWINMBAb7dl3Jn/+wulLh3iGp0O1KcO8okSnt43cOBBx
+	 2Ne0b6Co74b838nWD3i7WkDOnkC2qrERGfvAlxaBta+6/gqHwaRSaBOndxloQi5VRtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3zDAYjx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YHPgjpK/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30934609B0B7;
-	Mon, 21 Dec 2026 17:31:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43286106ECE;
+	Mon, 21 Dec 2026 17:31:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3zDAYjx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C2291F000D9;
-	Mon, 21 Dec 2026 17:31:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHPgjpK/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D2C1F008B3;
+	Mon, 21 Dec 2026 17:31:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874311;
-	bh=QqSGleE90nO1/2fq2ul0ET4gy0VdxBD1ukGzGKD50oA=;
+	s=k20260515; t=1797874312;
+	bh=9vBdsja0WjUWUKgm/gh9r2TTC8ygHh2W52EBAFM/thc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n3zDAYjxXj5+GVcC2y5J6llpBkiJyUmv1Xa3OiytYMwzzGq7uxYsY6yfrUxX7DBaa
-	 FPCDXhyU48dbEf7n6rw3VpLXITNItC6btzhSdylpO1QvrPIN6iIGd6bKOi33YkpVAP
-	 KnZxGf74tYS2phOlIZsWyPcDtY4rWdz9zEPSuiS97/HLCiFshP/sMDAzxQXvGcRZVY
-	 1PGjgcbMSruPSdWTKOZgyJzFNFTFcMYMZ3+PekvwAoTVPHx7o5twEya1g29EI+xSAV
-	 /k3b3T5GFZWaYt21tnB42vTTVjG9Wu9uWc1VY4r2QCKJZG3heMaxQ4qIAX3g3flX7K
-	 bkG5vbiEj9q2Q==
+	b=YHPgjpK/yscoyd0weQX3hBhtW+nMzvyZmyX3wCBzMVlwtgrkcFBT0TJWAsP369ybM
+	 hbytmdZ+AyrmsXtqzZ0tNt5wkv6O0EuS+ognA/a3+R9uL0Nt5rpl2k5WshPLNEuR2M
+	 r4Q42FNmPflpmUzitJnhSH3hj9CLfIsDz2bC7LTfw3gCLRf3WpRKfcJM/d5jFucXWO
+	 esqwM58ep7xupWqJtG1Z7An0y9HkR6+g/dtFouRQTnpSEv4Kue/CdnjT7ydiTPU9ZQ
+	 nEx3Rjm6Ces+5uiak1/SbpyN7LGf4Z2/hq9olHltZG6TPos+m12eHdLjlojzFkoLgJ
+	 MyTW9LOGdsJQg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yonghao Zhang <hyz3367@gmail.com>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
+Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	John Stultz <jstultz@google.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andersson@kernel.org,
-	linux-remoteproc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] remoteproc: sysfs: Fix stale coredump attribute documentation
-Date: Mon, 21 Dec 2026 11:58:29 -0500
-Message-ID: <20261221171316.1184659-594-sashal@kernel.org>
+	tglx@linutronix.de,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests: timers: Count what tick is worth in the drift estimate
+Date: Mon, 21 Dec 2026 11:58:30 -0500
+Message-ID: <20261221171316.1184659-595-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,304 +72,230 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yonghao Zhang <hyz3367@gmail.com>
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-[ Upstream commit a020648a799bf0c9ee2c3d4d4748de3d110e777b ]
+[ Upstream commit a252cb93e1568d9f0754b9b2ac4829d896daa14e ]
 
-The documentation of the 'coredump' sysfs entry still advertises a
-"default" configuration option and describes it as the default value
-of the entry.  Both date back to before the option was renamed to
-"enabled" and the default configuration was changed to "disabled".
+raw_skew measures the drift between CLOCK_MONOTONIC and
+CLOCK_MONOTONIC_RAW and compares it against the adjustment adjtimex()
+reports, but for the latter it reads only tx.freq. The kernel takes
+the tick value into the adjustment as well, worth a microsecond of the
+tick length per unit, a hundred ppm each, and a time synchronisation
+daemon does put the coarse part of its correction there.  Where it
+does, the two numbers cannot meet:
 
-Update the comment to describe the three options the store callback
-actually accepts, "disabled", "enabled" and "inline", along with the
-real default value, and fix the coredump_show() comment which wrongly
-claims the configuration is exposed via debugfs.
+  # Estimating clock drift: -51.724(est) 48.277(act)	[FAILED]
 
-Assisted-by: Claude-Code:glm-5.3
-Signed-off-by: Yonghao Zhang <hyz3367@gmail.com>
-Link: https://lore.kernel.org/r/20260911030944.1645477-1-hyz3367@gmail.com
-Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
+On the machine measured, chronyd held freq at 48.278 ppm with tick at
+9999, so the correction really applied is -51.722 ppm, which is what
+the clocks show. The skip for an externally adjusted clock does not
+catch this: the clock is steady, the offset is zero, and neither freq
+nor tick moves during the run.
+
+Count what tick is worth alongside freq. On the same machine:
+
+  # Estimating clock drift: -51.724(est) -51.723(act)	[OK]
+
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Acked-by: John Stultz <jstultz@google.com>
+Link: https://patch.msgid.link/20260917015237.2462954-1-eva.kurchatova@virtuozzo.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a020648a799b` to the checked-out v7.3.6 tree.** Its source
-tells readers to write `default` to the remoteproc `coredump` attribute.
-On a writable device outside the crashed state, that value returns
-`-EINVAL`. The accepted value for buffered dumps is `enabled`, and the
-initial setting is `disabled`. The patch corrects those instructions and
-the interface name, applies cleanly, and changes only comments. It
-qualifies under the requested documentation-fix exception. [Local sysfs
-implementation](/home/sasha/linux-
-cve/drivers/remoteproc/remoteproc_sysfs.c:79)
+This one is a **YES** for 7.3.6. It only changes a test program, not the
+kernel. It stops the default `raw_skew` timers selftest from reporting a
+false FAILED when chronyd has adjusted the kernel's `tick` value. The
+patch applies cleanly here and carries no runtime risk to the kernel.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `remoteproc: sysfs`. Action `Fix`. The stated
-intent is to correct stale documentation for the `coredump` attribute. |
-| 1.2 Tags | `Assisted-by: Claude-Code:glm-5.3` · `Signed-off-by:
-Yonghao Zhang <hyz3367@gmail.com>` · `Link:` [original submission](https
-://lore.kernel.org/r/20260911030944.1645477-1-hyz3367@gmail.com) ·
-`Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>`. The
-committed message has no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-
-by`, `Acked-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies three errors: the advertised write
-value, the stated default, and the reference to debugfs above the sysfs
-read callback. The message attributes the stale wording to the
-historical rename and default change. It gives no affected release,
-crash trace, or user incident. |
-| 1.4 Hidden fix | The subject describes the defect accurately. Every
-edit is inside a C comment. |
+- **1.1 Subject:** the prefix is `selftests: timers:`. The verb "count"
+  means account for something that was being left out. The claimed
+  intent is to include the `tick` adjustment in the expected drift.
+- **1.2 Tags:**
+  - SoB from Eva Kurchatova (author) and Thomas Gleixner (tip
+    maintainer, who applied it).
+  - Acked-by John Stultz, who wrote the original test.
+  - `Link:` to patch.msgid.
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body:** `raw_skew` compares the measured MONOTONIC-vs-RAW drift
+  with the adjustment it reads from `adjtimex()`, but it reads only
+  `tx.freq`. When chronyd puts the coarse part of its correction into
+  `tick`, the test fails:
+  - Before: `-51.724(est) 48.277(act) [FAILED]`
+  - After: `-51.724(est) -51.723(act) [OK]`
 
-### Phase 2 — Diff
+  The SKIP path for an externally adjusted clock does not catch this
+case, because freq and tick stay constant during the run.
+- **1.4 Hidden fix?** It is openly a fix, but for a false test failure,
+  not a kernel bug.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/remoteproc/remoteproc_sysfs.c`,
-with 4 insertions and 3 deletions. The edits sit above `coredump_show()`
-and `coredump_store()`. |
-| 2.2 Hunks | The first hunk changes `debugfs` to `sysfs` above the read
-callback. The second changes the stated initial value from `default` to
-`disabled` and the command for a buffered dump from `default` to
-`enabled`. |
-| 2.3 Mechanism | `coredump_store()` accepts `disabled`, `enabled`, and
-`inline`. An unmatched string reaches `-EINVAL` after the crashed-state
-guard. `rproc_alloc()` zero-allocates the object, and
-`RPROC_COREDUMP_DISABLED` is enum value zero. [Write
-callback](/home/sasha/linux-
-cve/drivers/remoteproc/remoteproc_sysfs.c:104) ·
-[Allocation](/home/sasha/linux-
-cve/drivers/remoteproc/remoteproc_core.c:2509) ·
-[Enum](/home/sasha/linux-cve/include/linux/remoteproc.h:169) |
-| 2.4 Quality | Each replacement matches the implementation. A GCC
-comparison that stripped comments and suppressed line markers produced
-identical output for the two files. Runtime regression risk is
-negligible. |
+## Phase 2: The diff
 
-### Phase 3 — Git history
+- **2.1:** one file, `tools/testing/selftests/timers/raw_skew.c`,
+  +12/−0, all in `main()`.
+- **2.2:** after averaging `freq`, the patch adds `(tx1.tick + tx2.tick
+  − 2·tick_nom) · (USEC_PER_SEC/tick_nom) · 1000 / 2`, where `tick_nom =
+  USEC_PER_SEC / sysconf(_SC_CLK_TCK)`.
+- **2.3 Category:** a logic fix in the test's expected-value
+  calculation. The kernel counts `tick_usec` in the length of a second:
+  `second_length = tick_usec * NSEC_PER_USEC * USER_HZ <<
+  NTP_SCALE_SHIFT` (`kernel/time/ntp.c:267` in this tree). With
+  USER_HZ=100, one unit of tick is worth 100 ppm. The test ignored that.
+- **2.4 Quality:** I checked the arithmetic by hand. tick=9999 gives
+  (−2)·100·1000/2 = −100000, i.e. −100.000 ppm in the test's
+  thousandths-of-a-ppm units, so 48.277 − 100 = −51.723. That matches
+  the commit message. Only a userspace test changes, so there is no
+  kernel regression risk. The worst case is a wrong test verdict.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `f75c6043a38b8` introduced all three incorrect lines when
-it added the sysfs attribute. The parser already accepted `enabled` in
-that commit. Ancestry checks place the introduction in v5.10-rc1, after
-v5.9, and confirm it is in local `HEAD`. |
-| 3.2 Origin | The committed candidate has no `Fixes` trailer. The
-original submission names `bf41a0910cb2`, which renamed the mode and
-made disabled the default. That commit is in `HEAD`. The subsequent
-sysfs addition introduced the stale text. |
-| 3.3 File history | Later changes include `145e1da374bcb`, which
-switched the read callback to `sysfs_emit()`, and `26c9da5194991`, which
-added read-only attribute support. Both incorrect `default` references
-and the `debugfs` comment survive in v7.3.6. |
-| 3.4 Author | Yonghao Zhang also authored a remoteproc trace-buffer
-diagnostics change. Local `MAINTAINERS` lists Bjorn Andersson and
-Mathieu Poirier for remoteproc. Poirier signed this commit. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:23081) |
-| 3.5 Prerequisites | The correction introduces no symbol or data
-dependency. The checked-out file exactly matches the candidate’s parent
-blob. |
+## Phase 3: Git history
 
-### Phase 4 — Mailing-list research
+- **3.1 Blame:** the freq-only calculation dates to 51f91cbdf5450b (John
+  Stultz, 2015). The average was later fixed in e8b03aef194c3 (2023). So
+  the gap is old and present in this tree.
+- **3.2 Fixes: tag:** there isn't one; the gap has existed since the
+  test was written.
+- **3.3 Related commits:** this is patch 1/2. Patch 2/2 (b03638013add0)
+  only touches `posix_timers.c`, so this patch stands alone. The latest
+  change to `raw_skew.c` in this tree is 54200b87489b3.
+- **3.4 Author:** an occasional selftests contributor; Thomas Gleixner
+  applied the patch.
+- **3.5 Dependencies:** `USEC_PER_SEC` comes from
+  `tools/testing/selftests/clock-helpers.h` (1000000LL), which this tree
+  already includes. No other prerequisites.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch by exact patch
-ID. It found one revision, v1. The retrieved thread contains the
-submission and Poirier’s reply confirming application. Neither message
-raises an objection, requests a revision, or nominates it for stable. [S
-ubmission](https://lore.kernel.org/r/20260911030944.1645477-1-
-hyz3367@gmail.com) · [Maintainer
-reply](https://lore.kernel.org/r/aqlhPFma-h9TjRc6@p14s) |
-| 4.2 Recipients | `b4 dig -w` identified both remoteproc maintainers,
-Rishabh Bhatnagar, `linux-remoteproc`, and `linux-kernel` among the
-recipients. The thread records Poirier’s response. |
-| 4.3 Bug report | The commit links to the patch submission. The thread
-contains no separate incident report, test result, or affected-user
-count. |
-| 4.4 Series | Poirier mentioned two patches. The author/date archive
-search identified the other as the separately submitted trace-buffer
-naming change, `e23eab619b0d2`. It touches `remoteproc_core.c`. The
-comment correction applies independently. |
-| 4.5 Stable discussion | Stable-archive searches by subject and by
-issue keywords returned no matches. No separate stable rationale or
-objection was found in those searches. |
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1:** `b4 dig -a` finds a single version, picked up by tip-bot2
+  into timers/core on 2026-09-29.
+- **4.2:** I pulled the thread with lei (6 messages). John Stultz acked
+  it: "I've not closely reviewed the math, but it looks roughly ok to
+  me… Thanks for fixing this!" The CC list covered the timekeeping
+  maintainers, Miroslav Lichvar (chrony) and linux-kselftest.
+- **4.3–4.5:** there is no bug report beyond the author's own
+  measurement. Nobody objected, and nobody discussed stable in the
+  thread.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `coredump_show()` and `coredump_store()` are the two
-documented callbacks. Their bodies are identical before and after the
-patch. |
-| 5.2 Callers | `DEVICE_ATTR_RW(coredump)` binds the two callbacks.
-`rproc_attrs` includes the attribute in the remoteproc device class.
-[Declaration](/home/sasha/linux-
-cve/drivers/remoteproc/remoteproc_sysfs.c:128) · [Class
-registration](/home/sasha/linux-
-cve/drivers/remoteproc/remoteproc_sysfs.c:237) |
-| 5.3 Callees | The read callback uses `sysfs_emit()` and the mode-to-
-string table. The write callback checks for `RPROC_CRASHED`, compares
-strings with `sysfs_streq()`, and assigns `dump_conf` on a match. |
-| 5.4 Reachability | A userspace attribute read or permitted write
-reaches the corresponding callback through sysfs and `dev_attr_show()`
-or `dev_attr_store()`. The ordinary attribute mode is `0644`. Remoteproc
-can restrict it to `0444`. [Sysfs dispatch](/home/sasha/linux-
-cve/fs/sysfs/file.c:136) · [Device dispatch](/home/sasha/linux-
-cve/drivers/base/core.c:2483) · [Visibility rule](/home/sasha/linux-
-cve/drivers/remoteproc/remoteproc_sysfs.c:221) |
-| 5.5 Sibling interfaces | The separate debugfs implementation already
-documents `disabled` as the default. The published sysfs ABI already
-lists all three valid values. This limits the benefit to readers
-consulting the driver source. [Debugfs comment](/home/sasha/linux-
-cve/drivers/remoteproc/remoteproc_debugfs.c:55) · [Sysfs
-ABI](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-class-
-remoteproc:62) |
+## Phase 5: Code reach
 
-### Phase 6 — Local applicability
+The only function touched is `main()` of a userspace test. `raw_skew` is
+in the timers `TEST_GEN_PROGS` list, the non-destructive set that runs
+by default under `make run_tests`. CI systems that run kselftests on
+stable kernels will run it. No kernel code is reachable from this
+change.
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138e`. The incorrect text is present at lines 79, 90, and 97
-of the checked-out source. |
-| 6.2 Application | The local file and upstream parent both hash to
-`925b0cdbe57788cfedaef668868624293e42135b`. `git apply --check
---verbose` succeeded without adjustment. |
-| 6.3 Equivalent fix | File history and direct inspection confirm that
-the local tree still contains all three errors. |
+## Phase 6: This tree
 
-### Phase 7 — Subsystem context
+- **6.1:** the tree is v7.3.6. The context in the file is identical to
+  the patch's preimage. The commit is not in the tree; it first appears
+  in v7.4-rc1.
+- **6.2:** `git apply --check` of the upstream patch succeeds.
+- **6.3:** no other fix for this is already present.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in the supplied classification. This
-is the shared sysfs interface for remoteproc devices. Its build is gated
-by `CONFIG_REMOTEPROC`. [Build rules](/home/sasha/linux-
-cve/drivers/remoteproc/Makefile:6) |
-| 7.2 Activity | The latest 20 local remoteproc commits include core and
-platform-driver work through November 2026. Blame independently
-establishes the much older origin of these comments. |
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+This is the timers selftests: peripheral test code, but used to validate
+core timekeeping on stable kernels.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Developers and operators who consult the stable
-driver source for remoteproc coredump configuration benefit directly. |
-| 8.2 Trigger | Following the comment and writing `default` to a
-writable attribute reaches the invalid-value branch outside the crashed
-state. Other users can normally read the attribute. The frequency of
-mistaken writes is unverified. |
-| 8.3 Severity | **LOW.** The incorrect instruction describes a write
-the parser rejects before assigning a new mode. The evidence establishes
-a documentation error and a deterministic rejection. The thread reports
-no crash, corruption, or lost dump. |
-| 8.4 Trade-off | The benefit is modest and concrete: a source reader
-can identify the working command and the initial state. The exact
-preimage match, successful application check, and identical non-comment
-source make the backport risk negligible. |
+## Phase 8: Impact and risk
 
-### Phase 9 — Synthesis
+- **8.1–8.2 Who hits it:** anyone running the timers selftests while
+  chronyd (or similar) disciplines the clock through `tick`. Chrony on
+  Linux uses `tick` once the correction passes roughly 50 ppm, as in the
+  example. I did not check chrony's source for the exact threshold.
+- **8.3 Severity:** a false FAILED from a default selftest. That is low
+  severity for the kernel, but it is noise in stable validation.
+- **8.4 Risk vs benefit:** the benefit is small but real, and the risk
+  to the kernel is effectively zero.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** three verifiable inaccuracies, a maintainer-
-handled upstream correction, and an exact local fit. **Against:** the
-public ABI guide is already accurate, and the defect has low severity.
-**Unverified:** incidence in deployments and independent hardware
-testing. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS** for the
-documentation change: implementation cross-check and GCC comparison.
-**2. Real bug — PASS:** the source advertises a rejected command. **3.
-Important runtime issue — FAIL:** severity is low. **4. Small and
-contained — PASS:** one file, +4/−3. **5. No new feature or API — PASS.
-6. Applies locally — PASS:** dry-run succeeded. |
-| 9.3 Exception | **Documentation/comment correction.** The local stable
-rules exclude trivial edits without user benefit. Giving the actual
-command for enabling buffered dumps supplies a specific benefit under
-the documentation exception in the request. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15) |
-| 9.4 Decision | Include the correction in v7.3.6 under that exception.
-No prerequisite or backport adjustment is needed. |
+## Phase 9: Synthesis
 
-### Verification
+**For:**
+- It fixes a real, reproducible false failure in a default kselftest.
+- The change is small and obviously correct; the math checks out against
+  `ntp.c`.
+- The test's original author acked it.
+- It applies cleanly and needs nothing else.
+- It cannot affect the running kernel.
 
-- **Phase 1.** Located the upstream commit by path-limited subject
-  search and read its full message and trailers with `git show`. The
-  initial `master` lookup missed it. The named upstream release ref
-  resolved it to `a020648a799b`.
-- **Phase 2.** Inspected the upstream diff, local parser, string table,
-  allocator, and enum. GCC produced identical 4,983-byte output from
-  both source versions with comments and line markers removed and
-  includes unexpanded.
-- **Phase 3.** Ran line-limited blame, inspected both origin commits,
-  checked release and `HEAD` ancestry, and searched the file and author
-  histories. Compared the sign-off with local `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both
-  messages. A combined `-a -w` invocation was rejected, so the options
-  were run separately. The web reader could not open the archive pages,
-  and a direct raw fetch returned HTTP 403. The b4 mbox supplied the
-  full thread. Public-inbox searches returned the two separate author
-  submissions and no matching stable discussion.
-- **Phase 5.** Semcode was unavailable. Traced the callbacks through the
-  attribute macros, class registration, sysfs operations, and device
-  dispatch in source. Compared debugfs and the ABI guide.
-- **Phase 6.** Verified the checkout by `git describe`, `HEAD`, and the
-  Makefile version. Compared blob IDs, dry-ran the exact patch, and
-  searched local history for an equivalent correction. Initial sandbox
-  startup failed because `/tmp` had exhausted its inodes. The read-only
-  checks succeeded on retry.
-- **Phase 7.** Checked the remoteproc Kbuild entries, maintainer entry,
-  and latest 20 path-limited subsystem commits.
-- **Phase 8.** Checked permissions, the crashed-state guard, and the
-  invalid-value return path. The failure mode was verified from source.
-  No live hardware test was performed.
-- **Phase 9.** Compared the findings with the checked-out stable rules
-  and the requested documentation exception. The decision rests on the
-  verified mismatch, clean applicability, and limited scope.
+**Against:**
+- It does not fix a kernel bug.
+- It only shows up on systems where a time daemon has moved `tick`.
+
+**Stable rules:**
+1. Obviously correct and tested: PASS (the commit shows before and after
+   results; the arithmetic is verified).
+2. Fixes a real bug: PASS (a false test failure).
+3. Important issue: FAIL as written. Selftest fixes are routinely
+   accepted anyway because they keep stable test results clean.
+4. Small and contained: PASS (+12 lines, one file).
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS (checked with `git apply --check`).
+
+No exception category applies directly. The closest is a test or build-
+style fix with no runtime impact.
+
+## Verification
+- [Phase 1] Read the upstream commit message with `git show
+  a252cb93e1568`. Tags: two SoBs, Acked-by John Stultz, Link.
+- [Phase 2] Read the diff: +12 lines in `main()` of `raw_skew.c`.
+  Checked the formula against `kernel/time/ntp.c:267` in this tree.
+- [Phase 3] `git blame`: the freq-only average comes from 51f91cbdf5450b
+  (2015) and e8b03aef194c3 (2023).
+- [Phase 3] Confirmed `USEC_PER_SEC` is defined in
+  `tools/testing/selftests/clock-helpers.h`, which the test includes.
+- [Phase 3] Patch 2/2 (b03638013add0) only touches `posix_timers.c`, so
+  it is not needed here.
+- [Phase 4] `b4 dig -a`: single version, applied through tip
+  timers/core.
+- [Phase 4] Read the thread fetched with lei: John Stultz acked it, no
+  objections.
+- [Phase 5] Timers Makefile: `raw_skew` is in `TEST_GEN_PROGS` (the
+  default run).
+- [Phase 6] `git describe HEAD` gives v7.3.6. The preimage matches. The
+  commit is not an ancestor of HEAD (exit code 1) and first appears in
+  pm-7.4-rc1. `git apply --check` succeeds.
+- UNVERIFIED: chrony's exact threshold for moving `tick`, and how often
+  stable CI hits this failure.
 
 **YES**
 
- drivers/remoteproc/remoteproc_sysfs.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ tools/testing/selftests/timers/raw_skew.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/remoteproc/remoteproc_sysfs.c b/drivers/remoteproc/remoteproc_sysfs.c
-index 925b0cdbe5778..c37736ff4acc6 100644
---- a/drivers/remoteproc/remoteproc_sysfs.c
-+++ b/drivers/remoteproc/remoteproc_sysfs.c
-@@ -76,7 +76,7 @@ static const char * const rproc_coredump_str[] = {
- 	[RPROC_COREDUMP_INLINE]		= "inline",
- };
- 
--/* Expose the current coredump configuration via debugfs */
-+/* Expose the current coredump configuration via sysfs */
- static ssize_t coredump_show(struct device *dev,
- 			     struct device_attribute *attr, char *buf)
+diff --git a/tools/testing/selftests/timers/raw_skew.c b/tools/testing/selftests/timers/raw_skew.c
+index 0c87a8fb0d7f9..dfca3e2d50d2e 100644
+--- a/tools/testing/selftests/timers/raw_skew.c
++++ b/tools/testing/selftests/timers/raw_skew.c
+@@ -91,6 +91,7 @@ int main(int argc, char **argv)
  {
-@@ -87,14 +87,15 @@ static ssize_t coredump_show(struct device *dev,
+ 	struct timespec mon, raw, start, end;
+ 	long long delta1, delta2, interval, eppm, ppm;
++	long tick_nom;
+ 	struct timex tx1, tx2;
  
- /*
-  * By writing to the 'coredump' sysfs entry, we control the behavior of the
-- * coredump mechanism dynamically. The default value of this entry is "default".
-+ * coredump mechanism dynamically. The default value of this entry is
-+ * "disabled".
-  *
-  * The 'coredump' sysfs entry supports these commands:
-  *
-  * disabled:	This is the default coredump mechanism. Recovery will proceed
-  *		without collecting any dump.
-  *
-- * default:	When the remoteproc crashes the entire coredump will be
-+ * enabled:	When the remoteproc crashes the entire coredump will be
-  *		copied to a separate buffer and exposed to userspace.
-  *
-  * inline:	The coredump will not be copied to a separate buffer and the
+ 	setbuf(stdout, NULL);
+@@ -129,6 +130,17 @@ int main(int argc, char **argv)
+ 	/* Avg the two actual freq samples adjtimex gave us */
+ 	ppm = (long long)(tx1.freq + tx2.freq) * 1000 / 2;
+ 	ppm = shift_right(ppm, 16);
++
++	/*
++	 * The tick value holds the coarse part of the adjustment, a
++	 * microsecond of the tick length per unit, and time sync daemons
++	 * do put part of their correction there. What it is worth has to
++	 * be counted in as well, or a clock disciplined through it looks
++	 * off by a hundred ppm a unit against what the two clocks show.
++	 */
++	tick_nom = USEC_PER_SEC / sysconf(_SC_CLK_TCK);
++	ppm += (long long)(tx1.tick + tx2.tick - 2 * tick_nom) *
++	       (USEC_PER_SEC / tick_nom) * 1000 / 2;
+ 	printf(" %lld.%i(act)", ppm/1000, abs((int)(ppm%1000)));
+ 
+ 	if (llabs(eppm - ppm) > 1000) {
 -- 
 2.53.0
 
