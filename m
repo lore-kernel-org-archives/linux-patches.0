@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874774;
-	b=QxFT0rz/9cSuT693T8fLYfDEE2bqIlLinFfNmPWC6D55c/34ff0nh3Jj96VqyC6nM97A
-	 PrLZYQEye/kYECleO6rVZZjCpQF8W0m6XIqlfHTsJ8o0qbwqjZv6toVBuFDE/ttH2cBtQ
-	 B8KvqK4yz4swzzTc0I3cKz3ne/f8NuInzMSHyqd8MqmOOTaYvYDvsGj/PgdQhVoibq9xA
-	 SyuaVTIU2hRWrwXYyPuRvGUfwUbtjcs4a36lETDKuD/spUh2yzS0DMpOMxl7s0gXVmJgN
-	 7NbMKc7evNPF/s7d2nVnovNOrDj82+bJX1o4g8svtsSb7+207BFG9QXgHJ1YsmwhsKA==
+	t=1797874776;
+	b=uLZ8pkOHE1idQSgbgzRxPI7vJ9RtzAzW/wDJ7KoJiBDHbZvn6Nss7k5MTXdnnnGsNiVx
+	 AKxn6gNj61W5oDqOkyvn+iT3rCWlpdEHcx6A4B2NEr2WVZ31ynjUfNkukLoZ/ZEe5Ehc7
+	 D9vfcHVP6+zRTLWKvzsLeu2xLszqEyuPx3OhSmAabPNCEXz/p8RQEIo9CoMXg0a7op8jP
+	 kff+OTzrSklaww7rkOoxyIBfHRkwJtCB8RL59kfNUMLZHeKTytm4m+9lCr7Dal65YWwMD
+	 rftpSvzdxMfomc6bhAqeTG4o+66I8APi0dXy19OLpLAbOo7pSQInC0X6Rg9NdEZcRAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874776;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=v7mAketnkPf9yty9flpa0Az4n1O0HIY6FyYVUIou3gg=;
-	b=xpmYV3Yo1Soujp9JDmqwtbsURK6e3KTnBGsdwbBUc63Qb6OIin0gFLrZMuAem/ncQkVh
-	 ufXxaqv6irXSkaDmHskFNOOfrWDcE6ARKEfbhTGyUMWHgdHySzzRDzw3GaTZalnEe8t+I
-	 SC/IjLX5vmuqQ26A0rSuSeNdT5eDiIdmdRpd9VeWytN31c12O8AawScI3L3l7q64+065D
-	 u0z1/ZnLd886dD3CQen/bcCkbo3Crr/kBsBE/GwsdoIlxOvkUiHvDo5Y8Qak24ge2sJIp
-	 aFYJ0D0+3UeeOVMkswrbFhtDYW2s9YOUguuq4eio54OR18E0am6EUGROK1oTjn95nuw==
+	bh=hXTtoon7H6m5oi349xZa1L5r4M1AEUV7Z4GBmdVQC9g=;
+	b=fxfN9D/R71zVUDgbBcwZ9VSUBqgT5OfM/2l4wF50rWdXY3bgpWuUekdEvNvQ4WV+cv1G
+	 FkBeLLnj0qJU44AatU7Fobb8nWD19YC5UNfNvOEzbXajsrUlQaYI+AGLJHbvMAW4+IHUP
+	 9GPVJeqnmn0GFw+rxG7tb5il96h186r0p+SdiwXo5btmeDh8xBZNF82BphQNuUnLABPTQ
+	 lVk29NwZuTv3zvrldrWTS/9kJeUpFAarvCMDlF5Tp5J7AWbwzhR3GUPwz6mZuNxTw6Igy
+	 rV323VwEh+HOX0cQJhZ8orlZe3oFTYP8/dqsI/t+vO4k9SJjZr4xeFNtLdlJOoriGEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkSn9tp5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8GwCu45;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C40A56148050;
-	Mon, 21 Dec 2026 17:39:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1541D60B833F;
+	Mon, 21 Dec 2026 17:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkSn9tp5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685D61F000DA;
-	Mon, 21 Dec 2026 17:39:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8GwCu45
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D70E41F000DD;
+	Mon, 21 Dec 2026 17:39:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874774;
-	bh=v7mAketnkPf9yty9flpa0Az4n1O0HIY6FyYVUIou3gg=;
+	s=k20260515; t=1797874775;
+	bh=hXTtoon7H6m5oi349xZa1L5r4M1AEUV7Z4GBmdVQC9g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hkSn9tp5VqtxzPPUT6RpOmtLZo1yAJVQyklTblFnBMDL9S+X5gT60LbPo4r2dYM8+
-	 Mbnt+zvpslcA+Vbeg0RCezRJi42CsATR3z+j4Qhk1Whs351Vu4p583ko12g3RF7ln4
-	 fYVgaEAoC13+WwgG+I6gZdr5hKOPO1aK2Sl6MJBg6rJ4HuT0lFhopmohklSGQO3bQq
-	 w5S9P5IV9opYUuCgZm8BaOgEsPIO3ictHjPxiPLk8BDTgL0C3EpbUR7E1uQiuZ9BvO
-	 UJqjX8qr4t82gglvcYUpNvhQI3YS5QaMP7vmLtjMv5RwtwzyXP/2/UmZoZ/uEW9I4r
-	 8ZEp9YVWojZ4w==
+	b=d8GwCu45MVz8EkbQcMSXa5InsrFUoRurCTR8U66yAuL4bBGnWRz/olANkAIbhFxuM
+	 O6V4WM4qItHUcQbqSba+noT/2nRh7DZdQHfZfnunoDQKJpCgDtQSsN0oVzKPQFotMe
+	 /O+KxEs+SUI8v6VawjzvMfF8MO0+cQ8lx3qWesN1USkVH3GEUcikjumHrIbulZxR9W
+	 kQR0fjovnVc/UzwTcf7hDLbeBgnEI+amIZLyVIM+vEPzF0DX1hRZq8jSukg2oVCLRT
+	 ikbnRXV8iTllTbcf1oHGdkfj1j2FvlKXJmGe8u2W7AGMh2slgSeTtyg9xCdKyGpfJ5
+	 4BTnGHf/MHYOw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bob Song <songxiebing@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda: Reset response counter when a verb times out
-Date: Mon, 21 Dec 2026 12:02:49 -0500
-Message-ID: <20261221171316.1184659-854-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Wait for the last maps of map_kptr to be freed
+Date: Mon, 21 Dec 2026 12:02:50 -0500
+Message-ID: <20261221171316.1184659-855-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,214 +72,204 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bob Song <songxiebing@kylinos.cn>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 51ee6ce2418cb41698f1bfb9fc2f08d0e274c68e ]
+[ Upstream commit 2ad395a3847113289e443aafd51f2a751bc32ea2 ]
 
-On some controllers the HDA link reports a verb timeout and the driver
-falls back to polling mode.  After that, every subsequent verb sent to
-that codec address keeps timing out (roughly one second per verb), while
-the hardware itself looks perfectly healthy: the RIRB write pointer keeps
-advancing, interrupts are still delivered, and verbs that carry no reply
-payload -- notably writes -- still take effect on the codec.
+map_kptr_race/htab_leak fails occasionally in a complete run of test_progs:
 
-The reason is that bus->rirb.cmds[addr] is incremented for every verb and
-only decremented in snd_hdac_bus_update_rirb() when a matching RIRB
-response is read, without any rollback for a response that never arrives.
-A controller that cannot fall back to the single-command mode
-(chip->fallback_to_single_cmd == 0, e.g. the ACPI platform, Tegra and CIX
-controllers) returns an error right away and never performs the bus reset
-that would reinitialize CORB/RIRB and clear the counter, so a single lost
-response leaves bus->rirb.cmds[addr] non-zero forever.  Each following
-verb then still gets one response that only brings the count back to the
-stale baseline of 1, and snd_hdac_bus_get_response() keeps timing out even
-though the codec answers normally.
+  test_htab_leak:FAIL:htab refcount unexpected htab refcount:
+  actual 6 != expected 2
 
-Handle it in the core helper snd_hdac_bus_exec_verb_unlocked(): whenever
-get_response() reports an error, reset the pending counter for the codec
-address, so a late response is simply treated as a spurious response and
-the following verbs recover.  Doing it here covers all HD-audio
-controllers instead of relying on each controller's fallback setting.
+This is a race between two tests. It is not a leak in the kernel.
+ - map_kptr runs immediately before htab_leak. The two tests examine the
+   refcount of the same test object.
+ - The kernel frees maps asynchronously. Thus the maps drop their
+   references some time after close().
+ - map_kptr waits for that after each subtest, but not after the last one.
 
-Add a small helper snd_hdac_bus_reset_response_counter() for this.
+Wait after the last subtest too.
 
-Signed-off-by: Bob Song <songxiebing@kylinos.cn>
-Link: https://patch.msgid.link/20261010082724.1653199-1-songxiebing@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261027190314.1440199-10-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Verdict: backport ALSA: hda: Reset response counter when a verb times
-out (mainline 51ee6ce2418cb) to v7.3.6
+I'm done with the checks. Here is the full analysis.
 
-**Bug and impact.** Every verb sent through CORB/RIRB increments
-`bus->rirb.cmds[addr]`. The counter only goes down when a matching RIRB
-response arrives, and nothing rolls it back when a response is lost.
-Only the Intel controller sets `fallback_to_single_cmd`, so on every
-other HDA controller (Tegra, ACPI, CIX and the rest) a timeout returns
-`-EIO` with no bus reset. One lost response then leaves the counter
-stuck at 1 or more for good. Every later verb to that codec waits out
-the full 1 second in `snd_hdac_bus_get_response_rirb()`, even though the
-codec answers normally. Audio on that codec stays degraded or unusable
-until reboot. This is a lasting, user-visible failure on real platforms,
-including NVIDIA Tegra.
+## Phase 1: Commit message
 
-**The fix.** It adds a 3-line helper that zeroes `bus->rirb.cmds[addr]`
-under `reg_lock`, and calls it in the two error paths of
-`snd_hdac_bus_exec_verb_unlocked()`. A response that arrives late is
-then logged as "spurious" by the existing rate-limited message and
-dropped.
+- **1.1 Subject.** The subsystem is `selftests/bpf`. The verb is "Wait
+  for", which is a test-reliability fix. It adds a missing wait after
+  the last `map_kptr` subtest.
+- **1.2 Tags.** There is one SoB (Alexei Starovoitov, BPF maintainer)
+  and a `Link:` to patch.msgid.link 20261027190314.1440199-10. There is
+  no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3 Body.** `map_kptr_race/htab_leak` fails now and then in a full
+  `test_progs` run with "htab refcount: actual 6 != expected 2". The
+  author says this is a race between two tests, not a kernel leak:
+  - `map_kptr` runs just before `map_kptr_race`, and both count
+    references on the same test object.
+  - Maps are freed asynchronously, so their references drop some time
+    after close.
+  - `map_kptr` waits for the release after every subtest except the last
+    one.
+- **1.4 Hidden fix?** No. It is openly a selftest flake fix, with no
+  kernel bug behind it.
 
-**Stable rules check:**
-1. Obviously correct and tested: PASS. Small and easy to read; Takashi
-   Iwai applied it after v1→v3 review, and v3 is the version that went
-   in.
-2. Real bug: PASS. A permanent per-codec timeout after one lost
-   response.
-3. Important: PASS. HDA audio stops working properly, with about 1 s of
-   stall per verb.
-4. Small and contained: PASS. About 25 lines across 3 files in
-   `sound/hda/core`.
-5. No new features or APIs: PASS. The helper is internal (declared in
-   `local.h`, not exported).
-6. Applies to this tree: PASS. It applies cleanly.
+## Phase 2: Diff
 
-**Risks:**
-- If a response comes back late, right after the next verb is issued,
-  that next verb could read the stale value. This is minor compared with
-  the current state, where the codec is broken until reboot.
-- On Intel, the timeout path already resets the bus or switches to
-  single_cmd mode. Zeroing the counter there just repeats work the reset
-  already does, so it changes nothing.
+- **2.1** One file, `tools/testing/selftests/bpf/prog_tests/map_kptr.c`,
+  +5/-0, in `serial_test_map_kptr()`.
+- **2.2** Before: the "success-map" subtest ends with
+  `test_map_kptr_success(true)` and returns. The maps it created may
+  still hold references to the testmod object while the next serial test
+  starts. After: the same three-step wait used between the earlier
+  subtests runs at the end too (`kern_sync_rcu_tasks_trace`,
+  `kern_sync_rcu`, `wait_for_map_release`).
+- **2.3** The bug is in the test, not the kernel: a missing wait lets
+  one test's leftover references show up in the next test's count.
+- **2.4** The change copies an existing pattern from the same function.
+  It touches no kernel code and adds no new helpers. The only possible
+  cost is a slightly longer test run.
 
-### Phase notes
-- **Phase 1:** Subject "ALSA: hda: Reset response counter…" is an
-  implicit fix. Tags: author SoB, Link (v3), maintainer SoB from Takashi
-  Iwai. No Reported-by or Fixes tag. The body explains the mechanism
-  (counter increments with no rollback, no bus reset when fallback is
-  off) and the symptom (about 1 s timeout per verb, permanently). It is
-  a real bug fix.
-- **Phase 2:** In `bus.c`, the error branches of both `get_response()`
-  calls now reset the counter. In `controller.c`, the new helper
-  `snd_hdac_bus_reset_response_counter()` bounds-checks `addr` and takes
-  `reg_lock` with irqs disabled, the same locking that
-  `get_response_rirb` uses. Bug class: state/accounting logic leading to
-  a lasting hang-like failure. Fix quality is good; it is minimal.
-- **Phase 3:** The counter logic dates back to the original hdac core
-  and is present in 7.3.6. No prerequisites: `guard()` locking is
-  already in this tree (39f374ce54ca2). Mainline has no follow-up or
-  revert after 51ee6ce2418cb. The fix is standalone. The author is an
-  occasional contributor; the maintainer applied it.
-- **Phase 4:** `b4 dig -a` shows v1 (2026-10-09), v2 and v3
-  (2026-10-10); the applied commit is v3, the latest. I did not read the
-  full review thread or check the stable list.
-- **Phase 5:** Caller is `codec_exec_verb()` in
-  `sound/hda/common/codec.c:51`, which every HDA codec access goes
-  through. It runs on the normal path (probe, mixer, jack, PM),
-  reachable through ordinary audio use. `rirb.cmds[addr]` is decremented
-  only in `snd_hdac_bus_update_rirb()` and zeroed only in
-  `snd_hdac_bus_init_cmd_io()`, which confirms the commit message's
-  analysis.
-- **Phase 6:** The tree is v7.3.6 and the buggy code is present
-  unchanged (`bus.c:104-133`, `controller.c:243`, `:290-293`). `git
-  apply --check` of the mainline patch: CLEAN. No equivalent fix is
-  already in the tree.
-- **Phase 7:** `sound/hda` is an IMPORTANT subsystem, since HDA audio is
-  on most x86 and many ARM platforms. It is actively maintained.
-- **Phase 8:** Affected: all non-Intel HDA controllers, plus Intel
-  during transient conditions. Trigger: any single lost RIRB response.
-  Severity: HIGH, because audio on that codec stays broken. Benefit is
-  high and risk is low.
+## Phase 3: Git history
 
-### Verification
-- [Phase 6] `git describe HEAD` gave v7.3.6. Read `bus.c:100-133` and
-  `controller.c:225-360`; the code is unchanged from the patch's
-  preimage.
-- [Phase 2/5] `grep fallback_to_single_cmd` finds it set only in
-  `sound/hda/controllers/intel.c:1826`. `azx_rirb_get_response()`
-  returns `-EIO` with no reset when it is 0 (`common/controller.c:805`).
-- [Phase 5] Caller confirmed: `sound/hda/common/codec.c:51`.
-- [Phase 3] `git log origin/master` in `~/linux`: commit 51ee6ce2418cb
-  is upstream, with no later fix or revert touching these files.
-- [Phase 4] `b4 dig -a`: v1, v2 and v3 exist; the applied version is v3.
-- [Phase 6] `git apply --check` of the upstream patch on 7.3.6: clean.
-- UNVERIFIED: I did not read the reviewer comments on v1/v2, how often
-  responses are lost on non-Intel hardware in practice, or the stable
-  list history.
+- **3.1** The wait-free tail of the subtest goes back to `efad162f5a840`
+  and `2669dde7a8c67`. The test that exposes the race,
+  `map_kptr_race.c`, came from `2939d7b3b0e5f` (v7.0-rc2~). Both are
+  ancestors of HEAD.
+- **3.2** No Fixes: tag. The test that exposes the race
+  (`2939d7b3b0e5f`) is in this tree.
+- **3.3** `2e7c6cb4d8437` ("Exercise kptr map update lifetime") is also
+  in this tree. The local function body matches upstream's pre-image,
+  and nothing has touched `map_kptr.c` since v7.3.
+- **3.4** The author is the BPF maintainer.
+- **3.5** It needs `wait_for_map_release()`,
+  `kern_sync_rcu_tasks_trace()` and the `rcu_tasks_trace_gp` skeleton.
+  All three are already used in the local function, so there are no
+  prerequisites.
+
+## Phase 4: Mailing list
+
+- **4.1** `b4 dig` found "[PATCH v2 bpf 09/19] selftests/bpf: Wait for
+  the last maps of map_kptr to be freed" in the series "bpf: Remove
+  BPF_F_ARENA_SCALAR, fix scalar evolution and scalar forks". It was
+  posted to the `bpf` (fixes) tree.
+- **4.2** The cover letter says "Patches 9-10 make two selftests
+  reliable: map_kptr and rcu_reentry." I found no reviewer comments, no
+  NAK and no stable nomination for this patch.
+- **4.3** No external bug report. The failure output is quoted in the
+  commit message.
+- **4.4** The rest of the series is verifier and arena work that this
+  patch does not depend on.
+- **4.5** I found no stable discussion in the thread.
+
+## Phase 5: Code semantics
+
+- **5.1–5.3** Only `serial_test_map_kptr()` changes.
+  `wait_for_map_release()` (local line 127) loops on `count_ref` until
+  the refcount drops.
+- **5.4** The shared state is real. Both `map_kptr` and `map_kptr_race`
+  (`progs/map_kptr_race.c:182`) read `p->cnt.refs` on the object
+  returned by `bpf_kfunc_call_test_acquire()`, which is the same global
+  testmod object. `serial_test_map_kptr_race` then asserts
+  `read_refs(watcher) == 2`, so leftover map references from `map_kptr`
+  make it fail.
+- **5.5** The earlier subtests in the same function already use this
+  exact wait, as does `test_map_update_kptr()`.
+
+## Phase 6: Local tree (v7.3.6)
+
+- **6.1** Both tests exist here and the race is present.
+- **6.2** `git apply --check` of the upstream patch succeeds cleanly.
+- **6.3** No equivalent fix is in the tree.
+
+## Phase 7: Subsystem
+
+BPF selftests. This is peripheral to kernel runtime, but CI systems that
+test stable kernels run these tests.
+
+## Phase 8: Impact and risk
+
+- **Affected:** anyone running BPF `test_progs` on 7.3.y, such as stable
+  CI and distribution QA.
+- **Trigger:** a timing-dependent race during a normal full run.
+- **Failure mode:** an intermittent false FAIL in
+  `map_kptr_race/htab_leak`. That is LOW severity for users, but such
+  failures cost stable-testing triage time.
+- **Risk:** essentially zero. It is five lines in a selftest, with no
+  effect on kernel code.
+
+## Phase 9: Synthesis
+
+**For:**
+- It fixes a real intermittent failure of a selftest that exists in this
+  tree.
+- It is tiny, copies an existing pattern and applies cleanly.
+- It comes from the BPF maintainer and was sent to the `bpf` fixes tree.
+- It has no prerequisites.
+
+**Against:**
+- There is no kernel bug.
+- There is no explicit stable request.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS.
+2. Fixes a real bug: PASS (a test false-failure).
+3. Important issue: FAIL in the strict sense. Its value is reliable
+   stable testing.
+4. Small and contained: PASS (+5 lines).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS.
+
+Stable trees routinely take selftest fixes that remove false failures,
+because a flaky BPF selftest creates noise in every stable test cycle.
+The fix carries no risk to kernel behavior.
+
+## Verification
+- [Phase 1] Read the upstream commit `2ad395a384711` in origin/master
+  (v7.4-rc5). `git describe --contains` gives v7.4-rc1~42^2~2^2~10.
+- [Phase 2] Diff: +5 lines in `serial_test_map_kptr()` only, copying the
+  existing wait sequence.
+- [Phase 3] `git merge-base --is-ancestor`: `2939d7b3b0e5f` (adds
+  `map_kptr_race.c`) and `2e7c6cb4d8437` are both in HEAD. `git log
+  v7.3..HEAD -- map_kptr.c` is empty.
+- [Phase 4] `b4 dig -c`: v2 bpf 09/19 found. The 25-message mbox has no
+  stable mention, no NAK, and the cover letter describes the patch as a
+  selftest-reliability fix.
+- [Phase 5] `progs/map_kptr_race.c:182` `count_ref` uses
+  `bpf_kfunc_call_test_acquire`, the same object `map_kptr`'s
+  `wait_for_map_release()` watches. `prog_tests/map_kptr_race.c:76`
+  asserts refs == 2.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
+  upstream patch passes.
+- UNVERIFIED: I did not reproduce the flake on 7.3.y. That relies on the
+  author's report and on the shared-object analysis above.
 
 **YES**
 
- sound/hda/core/bus.c        |  6 +++++-
- sound/hda/core/controller.c | 19 +++++++++++++++++++
- sound/hda/core/local.h      |  2 ++
- 3 files changed, 26 insertions(+), 1 deletion(-)
+ tools/testing/selftests/bpf/prog_tests/map_kptr.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/sound/hda/core/bus.c b/sound/hda/core/bus.c
-index 5ccfa0b6c7ca9..1c570b4c1588e 100644
---- a/sound/hda/core/bus.c
-+++ b/sound/hda/core/bus.c
-@@ -121,11 +121,15 @@ int snd_hdac_bus_exec_verb_unlocked(struct hdac_bus *bus, unsigned int addr,
- 			break;
- 		/* process pending verbs */
- 		err = bus->ops->get_response(bus, addr, &tmp);
--		if (err)
-+		if (err) {
-+			snd_hdac_bus_reset_response_counter(bus, addr);
- 			break;
-+		}
- 	}
- 	if (!err && res) {
- 		err = bus->ops->get_response(bus, addr, res);
-+		if (err)
-+			snd_hdac_bus_reset_response_counter(bus, addr);
- 		trace_hda_get_response(bus, addr, *res);
- 	}
- 	return err;
-diff --git a/sound/hda/core/controller.c b/sound/hda/core/controller.c
-index b37ae60621581..cd236a54d8591 100644
---- a/sound/hda/core/controller.c
-+++ b/sound/hda/core/controller.c
-@@ -396,6 +396,25 @@ int snd_hdac_bus_get_response(struct hdac_bus *bus, unsigned int addr,
- }
- EXPORT_SYMBOL_GPL(snd_hdac_bus_get_response);
+diff --git a/tools/testing/selftests/bpf/prog_tests/map_kptr.c b/tools/testing/selftests/bpf/prog_tests/map_kptr.c
+index 17e707dddda8d..f103f8cd458b7 100644
+--- a/tools/testing/selftests/bpf/prog_tests/map_kptr.c
++++ b/tools/testing/selftests/bpf/prog_tests/map_kptr.c
+@@ -225,6 +225,11 @@ void serial_test_map_kptr(void)
  
-+/**
-+ * snd_hdac_bus_reset_response_counter - reset the pending response count
-+ * @bus: HD-audio core bus
-+ * @addr: codec address
-+ *
-+ * Drop the number of commands that are still waiting for a response from
-+ * the given codec address.  This is called when a verb is known to be dead,
-+ * e.g. after a response timeout, so that a lost response won't leave the
-+ * counter non-zero forever and block all later verbs to the same codec.
-+ */
-+void snd_hdac_bus_reset_response_counter(struct hdac_bus *bus, unsigned int addr)
-+{
-+	if (addr >= HDA_MAX_CODECS)
-+		return;
+ 		/* Observe refcount dropping to 1 on map release. */
+ 		test_map_kptr_success(true);
 +
-+	guard(spinlock_irq)(&bus->reg_lock);
-+	bus->rirb.cmds[addr] = 0;
-+}
-+
- #define HDAC_MAX_CAPS 10
- /**
-  * snd_hdac_bus_parse_capabilities - parse capability structure
-diff --git a/sound/hda/core/local.h b/sound/hda/core/local.h
-index 5f03b203c4163..b9e58395decb0 100644
---- a/sound/hda/core/local.h
-+++ b/sound/hda/core/local.h
-@@ -16,6 +16,8 @@ int snd_hdac_bus_add_device(struct hdac_bus *bus, struct hdac_device *codec);
- void snd_hdac_bus_remove_device(struct hdac_bus *bus,
- 				struct hdac_device *codec);
- void snd_hdac_bus_queue_event(struct hdac_bus *bus, u32 res, u32 res_ex);
-+void snd_hdac_bus_reset_response_counter(struct hdac_bus *bus,
-+					 unsigned int addr);
- int snd_hdac_bus_exec_verb(struct hdac_bus *bus, unsigned int addr,
- 			   unsigned int cmd, unsigned int *res);
++		/* The next test counts the same references */
++		ASSERT_OK(kern_sync_rcu_tasks_trace(skel), "sync rcu_tasks_trace");
++		ASSERT_OK(kern_sync_rcu(), "sync rcu");
++		wait_for_map_release();
+ 	}
  
+ 	rcu_tasks_trace_gp__destroy(skel);
 -- 
 2.53.0
 
