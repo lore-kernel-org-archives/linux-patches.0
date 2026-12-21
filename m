@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869450;
-	b=Kvk6i30SSP/laIII7L0GVv0akpojAZysscoE9G/xP/7VXaOJOXXamHjOUt+ZTE0HQq4D
-	 wbnx5vWwG+rAhHMWAF5pPNB/MHv10J0rZQnI1xYvM36ZsvbJvL2wCwejTAbu+jK95jUeM
-	 KejuoNhlvawNIamwxcpgz4T14pzsmIjA8Un6U/Pzk+OY0n15TVPosWQVJZTNdrx63Nxy3
-	 2hOtcuLY2z7/+Iecw2WP81rUepLR0hc1meUUGE6XHrsN2rhQKaTuQnS7GjWq7AenNMk/Y
-	 dQfwPV4E94Si33tTGKXk8ZwpJVeixLw4KW+kO47ir6zycShM0Ru9JXYJySNedaI8Aiw==
+	t=1797869453;
+	b=cdK/w7s7YlmtsosnxT7L6NICOpxiXRrPhreMcEpi90YZf1Ma4QYaQUZmgaZzIyJIl+UZ
+	 x41W9rhgix+VvMj4EKkfeOEBxBamhDn7Cyu5gy8qbGRWhMb7OLDWY09Xa0PiwYfb3EN8g
+	 f8wOok+4lL6hm8s7VBREb/KCLLEJ4gQGeT8d+WCDuOkqrXbWBl1H9pwTznNezrFb5uBTe
+	 3k+yp4REbhW48o02qvYzWACf1cJDnO0iLPUilOefHK5ivgKtdfBrfFi6MwcmuvysqE3Rq
+	 TiQLGoS0+ravV/7l6s7zl89Hy1j4HX96n9vVaNUvQdcU1cb/sUDKwJf8qSfqTz5g8qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869453;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CjS/ZVc/3xCDKNY657lgmCk7zFVw2N01xSNLoN01jGE=;
-	b=LQQcwpexR3Wlqf+MgqvsYv5xbILQi99NqP0ZzabPq9S53mMuPTrChaNQ+A+AJZ4THaiK
-	 qwV3bK+bkCHakuJoPoCiZCJAMBp3pXYbHwfG1F+BJJwrcyTO83RQN2cR9wOaNeBILru0R
-	 9QSK11erqjycVJHFejTAVbNE34D50inEs+Op0H1V2LgsERdYCKt5WUP9OoUs2Wvajf5T1
-	 rY4LrIM00tjZRr3IiS2u/vhKA36ftXwN+WSqXh2I8CoHabnpdQBQJg0IQwS2cnbRauBEN
-	 OzLVDuqR6aBncq7SozJh6Aq1g7tTseQelQdpg4yOGwzh9cxz/rSS1KGZCvn68Z+SN0A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=y5ablxP9/3il0vuwfiXhAFIsX4EKB9qxPD7OZ/+QADc=;
+	b=xIX7OwP0rlmBO8WjrKAeQaFf5KrA8Me8e63gSJv4rcOHR85ap659q3+tPzsEydk24m9w
+	 boeQ9oVb8jhcLaNQhFriVALrj3pQegLT15cStk0Ws4GryYoz3u/gUK+rzmo7aogGGx/kb
+	 C5+f977GuXlFfFFIeDLbhIXmOYMALPLQgYOQev5kBDULgUkKnLQEGOyftCZjLC6qTdJkI
+	 fPXQxI5fp23WAsk/p2lcq3r/8G9dpjvvsvIgEkufllOw/7pbduJZssONoa5Rh7nV53bYa
+	 ycVx5JGRUAaJrTevu67UPhprbqqepMUBeqMgFJwLbsZxTamcPUofeUweUpISgoQtZdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NISxZ88x;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QQyebpX1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94196606A31A;
-	Mon, 21 Dec 2026 16:10:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18511606A31A;
+	Mon, 21 Dec 2026 16:10:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NISxZ88x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2EBF1F000D9;
-	Mon, 21 Dec 2026 16:10:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QQyebpX1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762FC1F000D9;
+	Mon, 21 Dec 2026 16:10:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869450;
-	bh=CjS/ZVc/3xCDKNY657lgmCk7zFVw2N01xSNLoN01jGE=;
+	s=korg; t=1797869452;
+	bh=y5ablxP9/3il0vuwfiXhAFIsX4EKB9qxPD7OZ/+QADc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NISxZ88xWDfwTJP2kfFsQ0OfUL9jrEORK2I8QXN5DyXT8b8CCw4vE4DloZznyowa+
-	 2Uv0+Vqvje+7jUdgNx69N6PB131ZwgngAYtj+bLTGsr5zJVR8xEGlLB9w5Xfcuk3uJ
-	 8F+7pqM9TNWltFoVMMttJFrwq8QxXnABNt+SMb1Q=
+	b=QQyebpX1FfiR3QXAZ1e5HRWqIl4SEwYS7SqYKJoWkmRHncVBt25EFdxCKDlVlXNy/
+	 bjkKULHghr+G0xu4W4EzNJvacyQrSlQ+h+M7E6wZn9OfapvLeskPscmotIM0MeOqWR
+	 9Rn+stc15sPZCnA0pDbxpE/C8yvjSQZMMKpmaHaE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?=C3=96zg=C3=BCn=20K=C3=BCltekin?= <ozgunkultekin@gmail.com>,
+	James Hageman <jhageman@janestreet.com>,
+	Eric Hagberg <ehagberg@janestreet.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Ido Schimmel <idosch@nvidia.com>,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 042/336] ipmr: Fix use-after-free when resolving queued packets
-Date: Mon, 21 Dec 2026 16:49:43 +0100
-Message-ID: <20261221155104.304326181@linuxfoundation.org>
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.18 043/336] ipv4: igmp: do not send empty MODE_IS_INCLUDE records
+Date: Mon, 21 Dec 2026 16:49:44 +0100
+Message-ID: <20261221155104.326675307@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -63,90 +64,95 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ido Schimmel <idosch@nvidia.com>
+From: Eric Hagberg <ehagberg@janestreet.com>
 
-commit 091fd658d7b2db6de0536e994f9ad76f1dc40731 upstream.
+commit 6cb22dc8d3d2b03d5396d4a31879b79da64756e6 upstream.
 
-UDP early demux attaches the socket's cached dst to the skb without
-taking a reference. Such a dst is only valid in the current RCU
-read-side critical section.
+RFC 3376 section 5.2 describes the reply to a Group-and-Source-Specific
+Query. The Current-State Record carries the queried sources that are
+in the interface's source list, and:
 
-When a multicast packet does not match an MFC entry, ip_mr_input()
-queues it (or a clone of it) on the unresolved queue of the (S, G) until
-user space installs a matching entry or the unresolved entry expires. If
-the socket is closed in the meantime, the dst is freed and when the
-entry is later resolved the queued packets are forwarded with a dangling
-dst, resulting in a use-after-free [1].
+   If the resulting Current-State Record has an empty set of source
+   addresses, then no response is sent.
 
-Unlike in ip6mr, the dst cannot simply be dropped before queueing the
-packet as ip_mr_forward() uses it to identify looped back packets.
+add_grec() does not do this. When no source qualifies (stotal == 0) it
+emits a bare group record header for both query response types, so the
+host sends MODE_IS_INCLUDE with zero sources. Commit ad12583f46bc
+("[IPV4]: Fix multiple bugs in IGMPv3") added this for a source list
+that is not empty but has no source to report. That is right for the
+other record types, but not for MODE_IS_INCLUDE.
 
-Fix by taking a reference on the dst before queueing the packet and drop
-the packet if this fails. Do it before taking the unresolved queue lock
-since it is a global lock and we want to avoid doing unnecessary work
-while holding it. This also avoids creating an unresolved entry and
-notifying user space about a packet that is going to be dropped.
+This happens when the queried source is dropped while the response is
+pending:
 
-[1]
-BUG: KASAN: slab-use-after-free in skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
-Write of size 4 at addr ffff88800b852080 by task d5-ipmr-noref/328
+  1. A socket has joined (S1, G) and (S2, G).
+  2. The querier sends Q(G, {S2}), for example because another host on
+     the link has just left (S2, G).
+  3. igmp_marksources() marks S2 (sf_gsresp) and sets pmc->gsquery, and
+     the group timer is armed.
+  4. Before the timer fires the socket leaves (S2, G). S2 is removed
+     from pmc->sources but pmc->gsquery stays set.
+  5. The timer fires. is_in() rejects S1 because it is not marked, so
+     stotal is 0 and IS_IN(G, {}) is sent.
 
-Call Trace:
-<TASK>
-[...]
-skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
-__sock_queue_rcv_skb (net/core/sock.c:512)
-sock_queue_rcv_skb_reason (net/core/sock.c:535 net/core/sock.c:526)
-ipmr_cache_report (include/net/sock.h:2553 net/ipv4/ipmr.c:1154)
-ipmr_prepare_xmit (net/ipv4/ipmr.c:1949)
-ipmr_queue_fwd_xmit.isra.0 (net/ipv4/ipmr.c:2016)
-ip_mr_forward (net/ipv4/ipmr.c:2182)
-ipmr_cache_resolve (net/ipv4/ipmr.c:1063)
-ipmr_mfc_add (net/ipv4/ipmr.c:1341)
-ip_mroute_setsockopt (net/ipv4/ipmr.c:1550)
-[...]
+A querier that follows RFC 3376 section 6.4.1 adds nothing for an
+IS_IN record with no sources. Some IGMP snooping switches do act on it.
+We found this on a network where several hosts drop the same source of
+an SSM group within about a second of each other. After the empty
+record the switch (Arista EOS 4.35.4M) removed the host's port from
+every (S, G) entry of the group. The host then lost the traffic from S1
+until the next General Query, which can take the whole query interval
+(125 seconds by default).
 
-Freed by task 0:
-[...]
-kmem_cache_free (include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:6637 mm/slub.c:6764)
-dst_destroy (net/core/dst.c:122)
-rcu_do_batch (kernel/rcu/tree.c:2650)
-rcu_core (kernel/rcu/tree.c:2919)
-handle_softirqs (kernel/softirq.c:669)
-[...]
+MODE_IS_INCLUDE with no sources is never useful. INCLUDE with an empty
+source list is how RFC 3376 (sections 3.1 and 5.1) describes an
+interface that has no reception state for the group. So skip the record
+header whenever the type is MODE_IS_INCLUDE and there is no source to
+report, whichever query asked for it. pmc->gsquery is still cleared, so
+later queries are answered in full. Empty MODE_IS_EXCLUDE,
+CHANGE_TO_INCLUDE and CHANGE_TO_EXCLUDE records are valid and are still
+sent.
 
-Fixes: d24406c85d12 ("udp: call dst_hold_safe() in udp_sk_rx_set_dst()")
+The problem was found from packet captures while debugging
+intermittent multicast loss. The fix was tested on 6.12.117 hosts
+behind that switch: 0 of 76 staggered leaves lost traffic on two
+patched hosts, against 8 of 38 on an unpatched host that ran next to
+them. It was also tested on 7.3.7 (UML) with a veth pair and a script
+that injects the queries. Without the patch the host answers the raced
+query with IS_IN(G, {}). With the patch it sends nothing, and it still
+answers the next General Query with IS_IN(G, {S1}).
+
+Fixes: ad12583f46bc ("[IPV4]: Fix multiple bugs in IGMPv3")
 Cc: stable@vger.kernel.org
-Reported-by: Özgün Kültekin <ozgunkultekin@gmail.com>
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
-Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Link: https://patch.msgid.link/20261208070600.821420-1-idosch@nvidia.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Reported-by: James Hageman <jhageman@janestreet.com>
+Tested-by: James Hageman <jhageman@janestreet.com>
+Signed-off-by: Eric Hagberg <ehagberg@janestreet.com>
+Link: https://patch.msgid.link/20261211192103.207547-2-ehagberg@janestreet.com
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/ipmr.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ net/ipv4/igmp.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/net/ipv4/ipmr.c
-+++ b/net/ipv4/ipmr.c
-@@ -1159,6 +1159,11 @@ static int ipmr_cache_unresolved(struct
- 	bool found = false;
- 	int err;
- 
-+	if (!skb_dst_force(skb)) {
-+		kfree_skb(skb);
-+		return -EINVAL;
-+	}
-+
- 	spin_lock_bh(&mfc_unres_lock);
- 
- 	if (!check_net(net)) {
+--- a/net/ipv4/igmp.c
++++ b/net/ipv4/igmp.c
+@@ -609,7 +609,8 @@ empty_source:
+ 		if (type == IGMPV3_ALLOW_NEW_SOURCES ||
+ 		    type == IGMPV3_BLOCK_OLD_SOURCES)
+ 			return skb;
+-		if (pmc->crcount || isquery) {
++		if (type != IGMPV3_MODE_IS_INCLUDE &&
++		    (pmc->crcount || isquery)) {
+ 			/* make sure we have room for group header */
+ 			if (skb && AVAILABLE(skb) < sizeof(struct igmpv3_grec)) {
+ 				igmpv3_sendpack(skb);
 
 
