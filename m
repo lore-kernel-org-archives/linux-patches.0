@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873840;
-	b=KUMXhrViR0ENGIsMi+hUgaGbL3bkqgEIr30H+MUzGdXUE/MgFUZPFyttcT3FMiSLPECY
-	 CBTKKeDJMUBKnRattiBUc1QF3QGJRFEwfUqG8mM3UPx3fJQmJ3gjP0AgOekWREfMqx0eO
-	 G5ueXlJt2/LD4R9klrtFdUFr3kG9h5Soln1AS4CnTQvIeX3lThY38KiewqqJMzfO6jPCL
-	 Lco3SOseCl6UVMm4J2aGMIpiFsPsrNWNkoLVJatnJQlVgd5/1ut1ktNZBzB8gwRCA2W2o
-	 0USl6L8u2jmh97z8HSis+I73ZN4ITYpTyOL4eQPzRb/p6FCxUCnrjUKMe1eD0L/w8Nw==
+	t=1797873842;
+	b=jvon9IMFQzWIQN+OvgMzDc9O32O3z1prQkSiM/Y+V9DskkFLwH6Y3rqEzGb8OaCABOpn
+	 0SLTId1qunMqUhKXydf1veDgL8uL/AnTHCyscnnblNH1pWuJV7+2DRgBkBNZxxWe6YxSJ
+	 1fwOKYakEdOc9LbpPu2DZcP/Yil44ccMlhE9Nq9qJ6QN+VCT/hCAk9wcAccROEFuOMyje
+	 O2Z3nfIDcjs5f9VPLR5qh/kLfj4UMLrwnTFBGeEuEENffTuyZazC2viHhpYxLJLSz4nzN
+	 70EXEE5stcvE/ONRqp0eQhk4csAZmN7cjeTPncWM3dnaaEZYUtOHnyJ6iStuZ3W3tOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873842;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=x66nntQviUQltONhbSlGqi8WLFhWdK4Z75lqQH7owTo=;
-	b=Mkc1LW0Bt8WTUeuF/FpXxyIzcZ6Tq5Zo4sNWHObGdMcEiCanwD6Ayw1fmvYSYq6dbD0H
-	 ChPnEzILNe7or/txpOJfzZAgvsVxQH+VVv/4Fn9LcFMc+uaiItD9JNKPOOb8Q0Dd1bel2
-	 QLpI8D1Ii0xqs5gWDGLy/BbtPGVTIn+8i/g75FtuSI/qovCqQPU5/XRlkZUlQ17V4KzyR
-	 DCL5LJmNtoNqOZS/oMCtmk8ZtH4yrnHpl6J/HZtk4nWd8nJMqAX/RyhSHAzpx3yJ32Bon
-	 YcOCyFikgcIziZVqbyAZAXf9TcJ2moRjf9PvhtCq/+yQJxjqIpU1wu6/AUf8R4i4KQg==
+	bh=1zdmTKmryzIl6098cOBZa6nNC549k9qYMurR3HBVpAA=;
+	b=R6n314gpW+hct3qnXpqzkRCHLpGY/egPjTZEI6Tw1BLoQsfrTS5ijzRNNufFyZ7KrEU7
+	 M2PO9y1Y7U7fzX0fpSzbeAOohhLn7EZW9p1wAC83arz5NVYFLtNqdsEnyRIz1dQu/vWjz
+	 KDRmrPeQWIxDBPU4fcZJF7IoByHEkRJn9blJBjBu6ChEGgc1Ml6otM9H5ytaRPCpvTvmk
+	 a5To90D6/UNmpsyO+tYua0ZHvEA8dISwRtMVnDsgW/IfeWuiLCrZPP5Mi2uERTBf+lgUh
+	 xkCg1/QFVgVsx034fiSEaejrvkvBvBAvX5yk1bvueplFjzYzuwBASpO8T6eRYthZCJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C80dLyNo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D93BOXaC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FC2606A33A;
-	Mon, 21 Dec 2026 17:24:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E5F6084F38;
+	Mon, 21 Dec 2026 17:24:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C80dLyNo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4951F00AE7;
-	Mon, 21 Dec 2026 17:23:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D93BOXaC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828141F008B5;
+	Mon, 21 Dec 2026 17:24:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873840;
-	bh=x66nntQviUQltONhbSlGqi8WLFhWdK4Z75lqQH7owTo=;
+	s=k20260515; t=1797873841;
+	bh=1zdmTKmryzIl6098cOBZa6nNC549k9qYMurR3HBVpAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C80dLyNoGPWLCt8gTlQmhVo8psPnoXXPCnmUKUqItKUMZ75kpMROfTPcKrpSKJV/0
-	 s2D+xTZZO4bE2095c5lYu15PEhMa1Orcjd8IMaz4/h8uK2wNEuYJcP0KG5aJIf69lv
-	 CJsN3AWiEjYc9sR6r5FlpuWABAPKpBTZB6u4OWs1mkYXRUPi9ZUVb4w3/G5zDRfUT4
-	 NVaMfz1+MJGBQ8Hnbus1Bu/PX0s2Ed4t5sRp6Av3szCmLkZwrXIG26zzTL/pDEiRvw
-	 +dI0Fa9PRODChkqdDvTMNVWoHOTySHc1sRlOMN/L3wWZ+u+MkoOWznEnsCMAgJUTWh
-	 BgEPHu24vibDA==
+	b=D93BOXaC5xk9mFflZ2anDHeMFrf35+BdElmaC1pA9Z3t+tJ5rXfVdgcdRBp4wSMsB
+	 5nUPy9sVcAndQ8BXXYBvCxgyWVW0CygQocG4Byc03WXhv3kgMBk6U1P0Li4B926c2u
+	 9rVPTHoaf7BrsxZYO145Xb3+YavK6CrXt1bLRtLStafZ8jt9h3vIaU73Cd06tE9agb
+	 8b3uS5qsMXMjPA8nMxh357D07dET0yhSM2Vd9B4NIY/YgWSNzonNoYvmiaBlHimPgX
+	 39vbWk5eGC5GnqHS1h3gt1FxtMvSQekQLVYWmPSc/jlJk1fYYRg+DnrcOnpm+kFBhg
+	 gzSRqWQoODJew==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Artem Maksimov <okuroshioffc@gmail.com>,
+Cc: Dennis Nilsson <kontakt@dennisnilsson.se>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	jlee@suse.com,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: hp-bioscfg: Support allocating large number of BIOS vars
-Date: Mon, 21 Dec 2026 11:54:26 -0500
-Message-ID: <20261221171316.1184659-351-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: acer-wmi: Add support for Acer Nitro AN16-41
+Date: Mon, 21 Dec 2026 11:54:27 -0500
+Message-ID: <20261221171316.1184659-352-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,30 +72,23 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Artem Maksimov <okuroshioffc@gmail.com>
+From: Dennis Nilsson <kontakt@dennisnilsson.se>
 
-[ Upstream commit ae53bb89b9703e2a691651368411988782e9b1a7 ]
+[ Upstream commit 164de1f81266bcac60ccc1580b02241447047621 ]
 
-On HP systems with a large number of BIOS attribute instances, the
-kzalloc_objs() allocation in hp_alloc_ordered_list_data() and
-hp_alloc_string_data() can fail when physical memory is fragmented,
-leaving the driver unable to register those attributes.
+The Acer Nitro AN16-41 supports the Predator Sense v4 platform profile,
+hwmon sensors and fan control, but currently needs the predator_v4
+module parameter to expose them. Add a DMI quirk for it, reusing the
+Nitro AN515-58 quirk entry since the feature set is the same.
 
-The same failure mode was already fixed for enumeration_data in
-hp_alloc_enumeration_data() by commit 916727cfdb72 ("platform/x86:
-hp-bioscfg: Support allocations of larger data"), reported on HP
-Z2 Tower G9 and Z4 G5 Workstation systems:
+Tested on BIOS V1.03: all five platform profiles are offered by the
+firmware and switching them changes the fan curve, both fan speeds and
+the temperature sensors read correctly, and pwm1/pwm2 work in custom,
+maximum and automatic mode.
 
-  https://bugs.debian.org/1127612
-
-order-list-attributes.c and string-attributes.c use the identical
-allocation pattern and are still affected. Apply the same fix: fall back
-to kvzalloc_objs()/kvfree() instead of kzalloc_objs()/kfree(), and
-return -EINVAL early when the instance count is zero.
-
-Link: https://bugs.debian.org/1127612
-Signed-off-by: Artem Maksimov <okuroshioffc@gmail.com>
-Link: https://patch.msgid.link/20260925194454.6850-1-okuroshioffc@gmail.com
+Assisted-by: LLM
+Signed-off-by: Dennis Nilsson <kontakt@dennisnilsson.se>
+Link: https://patch.msgid.link/20261017-acer-nitro-an16-41-v1-2-c2e7a0ee7303@dennisnilsson.se
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -102,252 +96,182 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: platform/x86: hp-bioscfg: Support allocating large number
-of BIOS vars
+I have what I need. Writing up the analysis.
 
-The local tree is **v7.3.6** (Makefile 7.3.6). Upstream this is
-`ae53bb89b9703` in linux-next, applied by Ilpo through review-ilpo-next
-/ for-next.
+## Analysis: platform/x86: acer-wmi: Add support for Acer Nitro AN16-41
+(upstream 164de1f81266b)
+
+**Tree:** `git describe HEAD` gives v7.3.6 (Makefile 7.3.6).
 
 ### Phase 1: Commit message
-- **1.1 Subject.** Subsystem: `platform/x86: hp-bioscfg`. Verb:
-  "Support". The real intent is to stop a large allocation from failing
-  at module init. Record: hp-bioscfg; "support"; switch two
-  `kzalloc_objs()` allocations to `kvzalloc_objs()` so the string and
-  ordered-list attributes still register.
-- **1.2 Tags.** Link: bugs.debian.org/1127612. Link: patch.msgid
-  20260925194454.6850-1-okuroshioffc@gmail.com. Reviewed-by and Signed-
-  off-by from Ilpo Järvinen, the pdx86 maintainer. SoB from the author,
-  Artem Maksimov. There is no Reported-by, Tested-by, Fixes: or Cc:
-  stable.
-- **1.3 Body.** The array allocation in `hp_alloc_ordered_list_data()`
-  and `hp_alloc_string_data()` can fail on fragmented memory. When it
-  does, the driver cannot register that whole class of BIOS attributes.
-  The message points to sibling fix 916727cfdb72, which fixed the same
-  pattern for `enumeration_data` after the Debian report on HP Z2 Tower
-  G9 and Z4 G5.
-- **1.4 Hidden fix?** Record: yes. Despite the "Support" wording, this
-  fixes an allocation failure that drops functionality, and it is the
-  same class as a sibling fix that was tagged for stable.
+- **1.1** Subsystem `platform/x86: acer-wmi`. The verb is "Add support
+  for". This is a DMI model quirk that turns on features the driver
+  already has.
+- **1.2** Tags: Assisted-by: LLM, Signed-off-by from the author (Dennis
+  Nilsson), Link: patch.msgid.link/…-v1-2-…, plus Reviewed-by and
+  Signed-off-by from Ilpo Järvinen (pdx86 maintainer). There is no
+  Fixes:, Reported-by:, or Cc: stable.
+- **1.3** On the AN16-41, the Predator Sense v4 platform profile, hwmon
+  sensors and fan control only work if the user passes the
+  `predator_v4=1` module parameter. Without it, users get no platform
+  profiles, no fan/temperature sensors and no fan control. The author
+  tested it on the hardware (BIOS V1.03): all 5 profiles, both fans,
+  temperatures, and pwm1/pwm2 in custom, maximum and automatic modes.
+- **1.4** This is not a hidden fix for a crash or corruption. It is a
+  hardware-enablement quirk, which falls under the stable "quirks /
+  device IDs" exception.
 
 ### Phase 2: Diff
-- **2.1** Two files, +16/-6. `hp_alloc_ordered_list_data()`,
-  `hp_exit_ordered_list_attributes()`, `hp_alloc_string_data()` and
-  `hp_exit_string_attributes()` change. Single driver, surgical.
-- **2.2**
-  - Alloc: `kzalloc_objs` becomes `kvzalloc_objs`, plus an early
-    `-EINVAL` when the count is 0.
-  - Exit: `kfree` becomes `kvfree`.
-  - Before the change, a count of 0 gave `ZERO_SIZE_PTR`, and the caller
-    then got `-ENODEV` from `hp_get_wmiobj_pointer()`. After it, the
-    caller gets `-EINVAL`. `hp_init()` only `pr_debug`s that error, so
-    nothing visible changes.
-- **2.3 Category.** Allocation failure / robustness, the "large kmalloc
-  → kvmalloc" pattern. From the `bioscfg.h` layouts (computed by hand,
-  no pahole), `common_data` is about 11.3 KB:
-  - `string_data` is about 12.3 KB per instance.
-  - `ordered_list_data` is about 20.5 KB per instance (it adds
-    `elements[16][512]`).
-  - So 3 or more string instances, or 2 or more ordered-list instances,
-    already need an order-4 kmalloc. Typical counts need order 5–6.
-    These allocations are above `PAGE_ALLOC_COSTLY_ORDER` and fail
-    readily on fragmented memory. When they fail you get an allocation-
-    failure splat and the whole attribute class is missing from
-    `/sys/class/firmware-attributes`.
-- **2.4 Quality.** Obviously correct: `kvfree()` handles both kmalloc
-  and vmalloc memory. The arrays are only touched by the CPU (strscpy
-  and sysfs), with no DMA or `virt_to_phys`, so vmalloc backing is safe.
-  Regression risk is negligible.
+- **2.1** One file, +9 lines. It adds one `dmi_system_id` entry to
+  `acer_quirks[]` (`__initconst`).
+- **2.2** Before: the AN16-41 matches no entry, so `quirks` stays at
+  `quirk_unknown` and the features stay off. After: `dmi_matched()` sets
+  `quirks = &quirk_acer_nitro_an515_58`.
+- **2.3** Category (h), hardware quirk / DMI match entry.
+- **2.4** The change is obviously correct and data-only. In this tree,
+  `quirk_acer_nitro_an515_58` is `{ .predator_v4 = 1, .pwm = 1 }` (acer-
+  wmi.c:458). Through `set_quirks()` that enables
+  `ACER_CAP_PLATFORM_PROFILE | ACER_CAP_HWMON | ACER_CAP_PWM`. Upstream,
+  after the 4bee415640e9f split, the same entry enables platform_profile
+  + hwmon + pwm, so the behaviour here is identical. `DMI_MATCH` does a
+  substring match on "Nitro AN16-41", and no existing entry overlaps
+  with it. The only thing at risk is the AN16-41 itself, and that
+  hardware was tested.
 
 ### Phase 3: Git history
-- **3.1 Blame.** The allocation lines come from 4b2672ec71a3b4 and
-  e6c7b3e1555969 (Jorge Lopez, June 2023, the v6.6 driver introduction).
-  They were later converted to `kzalloc_objs` by 69050f8d6d075 and
-  189f164e573e1, both in this tree.
-- **3.2 Fixes:** there is no tag. The sibling 916727cfdb72 has `Fixes:
-  6b2770bfd6f92` and `Cc: stable`, and it is in this tree (`merge-base
-  --is-ancestor` passes). In this tree `enum-attributes.c` already uses
-  `kvzalloc_objs`, the `!count` early return and `kvfree`.
-- **3.3** Recent file history is a run of hp-bioscfg hardening fixes,
-  all present. This commit stands alone and is not part of a series.
-- **3.4** The author has no other commits under `drivers/platform/x86`
-  in linux-next. The maintainer reviewed the patch.
-- **3.5 Dependencies.** Only the `kvzalloc_objs` macro, which exists
-  here (`include/linux/slab.h:1173`). `git apply --check` succeeds
-  cleanly; hunk 2 lands at a 48-line offset in both files.
+- **3.1** The quirk it reuses came from 549fcf58cf583 (add AN515-58
+  support) and 40901719bd28a (platform-drivers-x86-v6.19-3, which added
+  `.pwm`). Both are in this tree. The fan control code (0cc5153f13391)
+  and the capability fixes (4b11f2336e23d, caf8342512c30) are also
+  present.
+- **3.2** No Fixes: tag, so not applicable.
+- **3.3** Mainline (origin/master, 7.4-rc5) carries several acer-wmi
+  changes that this tree lacks: 93f8ae8a26ba5 (bool fields),
+  4bee415640e9f (hwmon split), 3bd07ec2893be, 9319f8ff83941 (ANV15-51),
+  c9efe2acd24da, and d92df6048d227 (patch 1/2 of this series). None of
+  them is needed for this entry, because it references a struct that
+  already exists here with equivalent semantics.
+- **3.4** The author is an occasional contributor. The maintainer
+  reviewed and applied the patch.
+- **3.5** Prerequisites: none. `git format-patch -1 164de1f81266b | git
+  apply --check` succeeds at offset -28 with no fuzz.
 
 ### Phase 4: Mailing list
-- **4.1** `b4 dig -a` found three postings: 2026-09-23 "Support
-  allocations of larger data", 2026-09-24 "support large bios data", and
-  2026-09-25 "Support allocation bios vars", which is the applied one.
-  The final version only adds the explanation and the Debian reference.
-  The code is unchanged from the earlier postings, as far as the fetched
-  threads show.
-- **4.2** Ilpo's only reply is the b4 "applied to review-ilpo-next"
-  thank-you. There were no objections, no NAK and no stable discussion.
-- **4.3 Debian bug 1127612.** It reports a WARN at
-  `mm/page_alloc.c:4802` (order > MAX_PAGE_ORDER) on 6.12.69 when
-  hp_bioscfg loads, caused by the enumeration array (>200 instances ×
-  ~20 KB). Workaround: blacklist the module. That report is about
-  enumeration. It does not cite string or ordered-list failures.
-- **4.4/4.5** It is a single patch. A lore search found no stable-list
-  discussion, and it is not in ~/stable-queue.
+- **4.1** `b4 dig` found v1 only: a 2-patch series (0/2, 1/2 "Cycle
+  platform profile on mode key 0x4", 2/2 this patch). Ilpo applied both
+  on 2026-10-21 with no objections. The cover letter says both were
+  tested together on an AN16-41 running **7.0**, which is older than
+  this tree.
+- **4.2** The patch was sent to the acer-wmi and pdx86 maintainers (Lee
+  Chun-Yi, Hans de Goede, Ilpo) and to the platform-driver-x86 list.
+- **4.3** There is no separate bug report. The motivation is the owner's
+  own hardware.
+- **4.4** Patch 1/2 makes the mode key (key_num 0x4) cycle profiles. It
+  is independent of this patch. Without it, the mode key does nothing,
+  which is also the case today with `predator_v4=1`. This quirk does not
+  need it.
+- **4.5** Precedent: the AN515-58 DMI quirk addition shipped in stable
+  (`~/stable-queue/releases/6.12.14/` and `6.13.3/platform-x86-acer-wmi-
+  add-support-for-acer-nitro-an5.patch`).
 
-### Phase 5: Semantics
-- **5.1–5.4** Call chain: `hp_init()` (module init, autoloaded on HP
-  systems with the BIOS WMI GUIDs) → `hp_init_bios_attributes()` →
-  `hp_alloc_attributes_data()` →
-  `hp_alloc_{string,ordered_list}_data()`. This runs once per module
-  load, so it is not a hot path. If the alloc fails,
-  `hp_init_bios_attributes()` returns early and `hp_init()` only logs at
-  debug level, so the attributes silently disappear. A zero count is
-  harmless either way, because `wmi_instance_count` and
-  `wmidev_block_query` bound the instance loop consistently.
-- **5.5** `int-attributes.c` and `passwdobj-attributes.c` still use
-  `kzalloc_objs`. The upstream fix doesn't cover them, so they are left
-  as they are.
+### Phase 5: Code semantics
+- `dmi_matched()` runs once from `dmi_check_system(acer_quirks)` at
+  module init (`__init`). `set_quirks()` then sets the capability bits.
+  All of this is reached only on hardware whose DMI matches.
+- The `predator_v4` module parameter path (line 861) already enables the
+  same profile/hwmon code on any machine, and the author verified those
+  features on this one.
 
 ### Phase 6: Local tree
-- **6.1** The buggy code is present in 7.3.6 and has been there since
-  v6.6.
-- **6.2** Applies cleanly with an offset only.
-- **6.3** The enumeration sibling fix is already here. Nothing for
-  string or ordered-list is.
+- The driver and the reused quirk struct are both present. The patch
+  applies cleanly with an offset, and no equivalent entry already
+  exists.
 
 ### Phase 7: Subsystem
-- **7.1** PERIPHERAL, but on a widely deployed platform: HP business
-  desktops, workstations and laptops, where the module autoloads.
-- **7.2** Actively maintained, with many recent hp-bioscfg fixes in
-  7.3.y.
+- This is a platform/x86 laptop driver (peripheral, but common on Acer
+  gaming laptops). The subsystem is under active development.
 
 ### Phase 8: Impact and risk
-- **8.1** Affects HP systems with BIOS WMI attributes.
-- **8.2** Triggered by an order-4 to order-6 kmalloc failing at module
-  load. This is more likely with a later modprobe or reload on a long-
-  running, fragmented system than at early boot. It is not user-
-  triggerable in a security sense.
-- **8.3** Severity MEDIUM: an allocation-failure warning splat plus loss
-  of the string and ordered-list firmware-attribute sysfs interfaces
-  (for example, boot order). No crash.
-- **8.4** Benefit is moderate. Risk is very low: 16 lines, a well-
-  understood kv* conversion that copies the sibling fix the maintainer
-  already tagged for stable.
+- **Who benefits:** only owners of the Acer Nitro AN16-41.
+- **When it matters:** every boot on that model.
+- **What they get:** platform profiles, sensors and fan control work
+  without a module parameter. The severity is functional, not a crash,
+  but it is the kind of hardware enablement the quirk exception exists
+  for.
+- **Risk:** very low. It is a 9-line table entry scoped to one DMI
+  product name and reuses an already-validated quirk.
 
 ### Phase 9: Synthesis
-- **For:** it is the same failure mode and the same fix as 916727cfdb72,
-  which was `Cc: stable` and is already in this tree. It is trivial,
-  obviously correct, maintainer-reviewed and applies cleanly. The
-  allocations are genuinely high-order (≥ order 4), and the failure
-  removes user-facing functionality.
-- **Against:** no specific report for string or ordered-list failures.
-  The Debian report was about enumeration, and string or ordered-list
-  counts large enough to exceed MAX_PAGE_ORDER are unlikely. It went
-  through for-next, not fixes.
+- **For:** it is a DMI quirk for an existing driver; it is small and
+  data-only; the maintainer reviewed it; it was tested on real hardware
+  on an older kernel (7.0); it applies cleanly; a sibling AN515-58 quirk
+  went to stable.
+- **Against:** it fixes no crash. It enables existing features on one
+  model.
+- **Unresolved:** I did not test whether patch 2 alone was ever run
+  without patch 1. The code shows the two are independent.
 - **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS, though only for the fragmentation case.
-  3. Importance: PASS (moderate). It is lost functionality and a
-     warning, not a crash.
-  4. Small: PASS.
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** none. It falls in the "large allocation →
-  kvmalloc" robustness pattern that stable routinely takes.
-
-The fix has near-zero risk. It finishes, for the two remaining large-
-struct arrays, a fix that was already judged stable-worthy and is
-already in this tree.
+  1. Correct and tested: PASS.
+  2. Real user issue (features missing on this hardware): PASS.
+  3. Importance: PASS under the quirk exception.
+  4. Small: PASS (+9 lines).
+  5. No new APIs: PASS.
+  6. Applies here: PASS.
+- **Exception category:** hardware quirk / DMI match addition to an
+  existing driver.
 
 ### Verification
-- [Phase 1] Read the upstream commit `ae53bb89b9703` in linux-
-  next/master: tags as listed, no Fixes: or Cc: stable.
-- [Phase 2] Read the diff: alloc/free conversion plus the zero-count
-  early return. Struct sizes computed by hand from `bioscfg.h` (string ≈
-  12.3 KB, ordered_list ≈ 20.5 KB per instance).
-- [Phase 3] `git blame`: lines from 4b2672ec71a3b4 and e6c7b3e1555969
-  (2023, v6.6), later the kmalloc_obj conversions. `merge-base --is-
-  ancestor 916727cfdb72 HEAD` passes, and `git show` confirms it carries
-  Cc: stable and the same pattern.
-- [Phase 3] `git apply --check` of the upstream diff on v7.3.6 succeeds
-  (offset 48 on hunk 2). `kvzalloc_objs` is defined at
-  `include/linux/slab.h:1173`.
-- [Phase 4] `b4 dig -a`: three postings; the 2026-09-25 one was applied.
-  The lei-fetched threads show only Ilpo's applied reply, with no
-  concerns.
-- [Phase 4] Debian bug mbox: the WARN at page_alloc.c:4802 comes from
-  the enumeration array exceeding MAX_PAGE_ORDER; workaround is
-  blacklisting hp_bioscfg.
-- [Phase 4] lei search plus `grep` of ~/stable-queue: no prior stable
-  discussion or queueing.
-- [Phase 5] Read `hp_init()`, `hp_init_bios_attributes()` and
-  `hp_get_instance_count()`: the failure only `pr_debug`s and the
-  attributes go missing. Zero count is benign before and after.
-- UNVERIFIED: real-world string or ordered-list instance counts on HP
-  machines, and whether anyone actually hit this failure for those two
-  types. The commit cites no specific report.
+- [Phase 1] Read the commit message with `git show 164de1f81266b`: tags
+  as listed, no Fixes:/Reported-by:.
+- [Phase 2] Read acer-wmi.c:400-500 and 640-730 in this tree:
+  `quirk_acer_nitro_an515_58 = {.predator_v4=1, .pwm=1}` exists, and
+  `set_quirks()` maps it to PLATFORM_PROFILE|HWMON|PWM.
+- [Phase 3] `git log -- acer-wmi.c` on HEAD and on origin/master:
+  40901719bd28a, 4b11f2336e23d and caf8342512c30 are present;
+  4bee415640e9f, 9319f8ff83941 and d92df6048d227 are absent and not
+  needed.
+- [Phase 3] `git describe --contains 164de1f81266b` gives platform-
+  drivers-x86-v7.4-1~11.
+- [Phase 4] `b4 dig -a` found a single v1 2-patch series. The saved
+  thread mbox has the cover letter (tested on 7.0) and Ilpo's applied
+  note. No NAKs.
+- [Phase 4] Read d92df6048d227: it only changes how key_num 0x4 is
+  handled in `acer_wmi_notify()`, so it is independent of this patch.
+- [Phase 4] The stable-queue releases contain the AN515-58 quirk
+  addition (6.12.14, 6.13.3).
+- [Phase 6] `git apply --check` passes (Hunk #1 at offset -28).
+- UNVERIFIED: runtime behaviour on the AN16-41 with this exact 7.3.y
+  tree. The tester's results on 7.0 cover the same code paths.
+
+This is a small, maintainer-reviewed DMI quirk for an existing driver.
+It makes an existing feature set work on a specific laptop and applies
+cleanly here, which puts it in the standard quirk exception for stable.
 
 **YES**
 
- .../x86/hp/hp-bioscfg/order-list-attributes.c         | 11 ++++++++---
- .../platform/x86/hp/hp-bioscfg/string-attributes.c    | 11 ++++++++---
- 2 files changed, 16 insertions(+), 6 deletions(-)
+ drivers/platform/x86/acer-wmi.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-index 5bf8d40bdf816..80ac15435a187 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-@@ -98,8 +98,13 @@ int hp_alloc_ordered_list_data(void)
- {
- 	bioscfg_drv.ordered_list_instances_count =
- 		hp_get_instance_count(HP_WMI_BIOS_ORDERED_LIST_GUID);
--	bioscfg_drv.ordered_list_data = kzalloc_objs(*bioscfg_drv.ordered_list_data,
--						     bioscfg_drv.ordered_list_instances_count);
-+
-+	if (!bioscfg_drv.ordered_list_instances_count)
-+		return -EINVAL;
-+	bioscfg_drv.ordered_list_data =
-+			kvzalloc_objs(*bioscfg_drv.ordered_list_data,
-+						bioscfg_drv.ordered_list_instances_count);
-+
- 	if (!bioscfg_drv.ordered_list_data) {
- 		bioscfg_drv.ordered_list_instances_count = 0;
- 		return -ENOMEM;
-@@ -438,6 +443,6 @@ void hp_exit_ordered_list_attributes(void)
- 	}
- 	bioscfg_drv.ordered_list_instances_count = 0;
- 
--	kfree(bioscfg_drv.ordered_list_data);
-+	kvfree(bioscfg_drv.ordered_list_data);
- 	bioscfg_drv.ordered_list_data = NULL;
- }
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-index f3dfba270f7e8..095201004d87b 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-@@ -101,8 +101,13 @@ static const struct attribute_group string_attr_group = {
- int hp_alloc_string_data(void)
- {
- 	bioscfg_drv.string_instances_count = hp_get_instance_count(HP_WMI_BIOS_STRING_GUID);
--	bioscfg_drv.string_data = kzalloc_objs(*bioscfg_drv.string_data,
--					       bioscfg_drv.string_instances_count);
-+
-+	if (!bioscfg_drv.string_instances_count)
-+		return -EINVAL;
-+	bioscfg_drv.string_data =
-+			kvzalloc_objs(*bioscfg_drv.string_data,
-+					bioscfg_drv.string_instances_count);
-+
- 	if (!bioscfg_drv.string_data) {
- 		bioscfg_drv.string_instances_count = 0;
- 		return -ENOMEM;
-@@ -390,6 +395,6 @@ void hp_exit_string_attributes(void)
- 	}
- 	bioscfg_drv.string_instances_count = 0;
- 
--	kfree(bioscfg_drv.string_data);
-+	kvfree(bioscfg_drv.string_data);
- 	bioscfg_drv.string_data = NULL;
- }
+diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
+index 61ae622c93d94..5b5fdc939d9cc 100644
+--- a/drivers/platform/x86/acer-wmi.c
++++ b/drivers/platform/x86/acer-wmi.c
+@@ -653,6 +653,15 @@ static const struct dmi_system_id acer_quirks[] __initconst = {
+ 		},
+ 		.driver_data = &quirk_acer_travelmate_2490,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "Acer Nitro AN16-41",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN16-41"),
++		},
++		.driver_data = &quirk_acer_nitro_an515_58,
++	},
+ 	{
+ 		.callback = dmi_matched,
+ 		.ident = "Acer Nitro AN515-58",
 -- 
 2.53.0
 
