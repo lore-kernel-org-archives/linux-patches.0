@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874932;
-	b=OjiSvI6RTRbfB1IsUOqIj9f3mDQOHJdWZz0QqQD0me8nkVTgJvwPTFrnnBDyKjrtKQ5l
-	 PeIEp9AobvSkz18kuUntBvSU6yA3wl1hRff4E4IMQIM/i7ULKbSlcuulq+W2RgFeM+9XG
-	 bE4nrO0HywsIzvseoYEbMtuoenSaCRd/ruR97jkA9VF5G9+p9FVIWlPkGs/mR7pjrGWXt
-	 WSzbpU6O6Q31QO8y0Jx09xVzHN6Vjm5qPAfdlBTatR+NrycYJTWHzdmG8AyxgzB4yYLs6
-	 as7ASJwn6w2leNhBat4J4VFUeTFld2i2vGmjfh/PrLEiozmlcqqzQEToVj8pQkZo4JA==
+	t=1797874934;
+	b=ab1AD1L0zc1kCGGHYfxAw9+nwvCZFXHlYVp5q6ehSyPxOUsxaD4sVycYAGQRKxzryiQ3
+	 YwsS/EWKMQZykuUCw01WNOUZzCSGSLCv7NN7Q9uXrm1wmLIMK/Jll5trLAYinCQUS406I
+	 YDB8gFEWhdM+Q9qZu5nDtw6VKdOoJfC3LfRawIdLBaIjPoCXjRlhh7+UdOOvkzMmkcNv4
+	 Efe03fzC5fH+ytk8wfp1/fQVMMg0W7704QXUzr3yS8BTbyrST/Q7TJIGG6xe5MVTVfMcA
+	 pU1VVpfd2Hyy0rrT5GA6NpekX/Wth2yg2XGKjE3BhGg2S0Kgma+XmWkstSvtmuhzKBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874934;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=V4qHduf1qUBD6bVgbRhlFciQUN+927IZuNlCMVMkpLE=;
-	b=iCMxNqdOwP4sn6xS0FXdyl6Fc0zyUEoM7m+47juNa95tBOOA9VawEK3EfMIwA+KnmK+S
-	 hlVhJsBq8mcpJED2c0Msg0cwNpxSfAC9IUQfU9nrfm8YTzG1DrSoNd/+GyZOBJqW47I28
-	 p+VPvVOXX/U0itxaVEsFxWxXMYT5ddayYnAiic1nR0Axq0o+hF102+ASJq2ZNveodAywb
-	 rZOA25uFd9A1vxQfbVmR9lBDcD/eEOSZYwUsmARLb+e061ex8JcgbPftR5U+00sKmdBIA
-	 kdyEQjkWSCL93nPRO1bq6DcXkfLiCUJMTknFMf1w9lJu4UGrRYU9up1EWekN8oT0z/A==
+	bh=T2VIPhfHtzJavdcTZ3HJyt+/HIdmzkBzKEZeLkierY4=;
+	b=uK+wzy3McDVT8CshXozT4WrzVBz0nUkwl4cgolM717nPruQHSXxP34fJ85qYs8voZAVk
+	 ALUQot+/5Oe/coyiX9qcK8O7fQTLkKwnj6N1U0JjHsiN5//CZE7wURDHrNxHdpZi1Sc0s
+	 tjUsg++MrnQEVYUdRIFUpxICQPExwm+bJLrCexf1Baq5mUPasG0BK9POqu/LK1p72ZwIS
+	 3rg0yvryqYS9m6S22kARyjoAGPsMVni9j3mlC9cKfOeFJrSaUXkIEjibnY8Q/rDFxAxfH
+	 63XNwmEKEdZApnKjk9WCm9o3ZZ2ty7MDGQI5SYzNy3KBQbhe0HBM+bb93jleAheTERw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=finoR4Rm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pu44r9+2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDCF60730CB;
-	Mon, 21 Dec 2026 17:42:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74B061635A5;
+	Mon, 21 Dec 2026 17:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=finoR4Rm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB22A1F000DA;
-	Mon, 21 Dec 2026 17:42:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pu44r9+2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF311F000D9;
+	Mon, 21 Dec 2026 17:42:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874932;
-	bh=V4qHduf1qUBD6bVgbRhlFciQUN+927IZuNlCMVMkpLE=;
+	s=k20260515; t=1797874934;
+	bh=T2VIPhfHtzJavdcTZ3HJyt+/HIdmzkBzKEZeLkierY4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=finoR4RmqR0seONhOV8QzSW0eGVZrh13wdhvVvlvE6CdnZJxqW8Edj4iyaXWl25qO
-	 0h4r4RBnzFGR6p8linKWTxzp5JkaLzlFBe9NjgxMgrVpNhsLd3Iy7Qsz3ZToARwFbd
-	 a3dz66B0fygsOfpdp1KdLRyC2qZ7lx5ANseZmZElD9d4g9v75uoTGsmXRZ3Vg+80tN
-	 PiK0ZvtPFbPuCpYDq7EQkGzWljapJXpyi4OyW4XCu22B7gpKA7BI9OhqPiCVVOlFZT
-	 hBYgG6Qq6ghH8DLMySuo5IiTwJdMPYBFm0gEguCa2ZUDSiHiilzBuo00ZWaVF61/GB
-	 yasCfwAHSQtKA==
+	b=Pu44r9+2bLtXbQ3pF5OaP3Qe27XKtYhYe52juQhQeFE+jEUN8QiP6q7fVwNzfGBo7
+	 9YFWMSMJ2VH5QBwLvd+qb9Dla78H6KcgFFyJt6hpWMnrNnoOxvqM7/m6O7fqyKS9LH
+	 O2pNBweB3yzCbQQ1AJLocA97+G5v5gC12K0dYKedTajzLEe2d53i/Esg6flnne7zvp
+	 YEGI3hDlolNilk2i7NBETUd4clOqkPwPyrPsJtDfBcinJqDD+WzS2XvcIehY6FeznE
+	 4qWCvyfSnX6aTA/AAFyqRr/7qa6l9ulVcpbzgmiGFdGIfwWGDcfT4Xgsgc2Q0txwLD
+	 NzMGAAOPETCDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Steve Kaznak <skaznak@protonmail.com>,
-	Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
+Cc: Chris Lu <chris.lu@mediatek.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	matthias.bgg@gmail.com,
+	linux-bluetooth@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] media: ipu-bridge: Add OV01A1B sensor config
-Date: Mon, 21 Dec 2026 12:04:20 -0500
-Message-ID: <20261221171316.1184659-945-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] Bluetooth: btmtk: Route firmware debug event to the diag channel
+Date: Mon, 21 Dec 2026 12:04:21 -0500
+Message-ID: <20261221171316.1184659-946-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,304 +75,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Steve Kaznak <skaznak@protonmail.com>
+From: Chris Lu <chris.lu@mediatek.com>
 
-[ Upstream commit df36316fdd9753799304395b69fc70ddbb45e1a9 ]
+[ Upstream commit 13095bb5ce1f3b5d720de252e1410d178cf1155b ]
 
-Add the Omnivision OV01A1B (ACPI HID OVTI01AB) to the
-ipu_supported_sensors[] table, with the same single 400 MHz link
-frequency as the OV01A10 and OV01A1S entries it shares a comment with.
+MediaTek controllers may emit a firmware debug event on the ACL channel
+using the reserved handle 0x0efd, which shows up in the ACL header as
+0x2efd once the start fragment flag is included.
 
-The sensor is the IR camera in the Dell XPS 13 Plus 9320, behind an
-Intel Vision Sensing Controller (IVSC). Commit 36eab90d3f4f ("media:
-i2c: ov01a10: Add ov01a1b support") added driver support for it, but
-without a bridge entry no fwnode graph endpoint is created, so the
-driver never binds and the camera is not enumerated.
+Neither btmtk_usb_recv_acl() nor btmtksdio_recv_acl() recognizes it, so
+the packet is passed to the HCI core, which has no connection with that
+handle and complains:
 
-Tested on an XPS 13 Plus 9320: the sensor binds and streams 1296x816
-Y10 at 30 fps.
+  Bluetooth: hci0: ACL packet for unknown connection handle 3837
 
-Signed-off-by: Steve Kaznak <skaznak@protonmail.com>
-Reviewed-by: Mehdi Djait <mehdi.djait@linux.intel.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Handle it the same way as the existing firmware debug logging packets and
+forward it to the diagnostic channel instead.
+
+Confirmed with MTK internally that this event's wire format is fixed:
+firmware always sends it as a single ACL_START packet and never splits
+it into a continuation (ACL_CONT, which would show up as 0x1efd). Add a
+comment above the switch spelling that out for this and the other
+vendor-reserved handles already handled here (0xfc6f, 0x05ff, 0x05fe),
+so review tooling doesn't keep flagging the apparent lack of a matching
+continuation case.
+
+Verified on MT7922: under the condition that triggers this firmware
+debug event, it is now routed to the diag channel instead of reaching
+the host as an unknown ACL packet.
+
+Signed-off-by: Chris Lu <chris.lu@mediatek.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `df36316fdd97` to the checked-out v7.3.6 tree.** Its
-`ov01a10` driver already recognizes `OVTI01AB` and supports the required
-400 MHz link frequency. The IPU bridge omits that ID, so the Dell XPS 13
-Plus 9320 IR sensor waits for an endpoint the bridge never creates. The
-upstream patch applies unchanged and the patched bridge object compiles
-against this checkout. The author also verified capture on the affected
-laptop. [Local bridge table](/home/sasha/linux-
-cve/drivers/media/pci/intel/ipu-bridge.c:78) · [Local sensor probe
-check](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:943) ·
-[Hardware test](https://lore.kernel.org/linux-
-media/20260815022320.728925-1-skaznak@protonmail.com/)
+I have what I need. My recommendation for 7.3.6 is **YES**: it's a two-
+line change with no realistic risk, it applies cleanly, and the error
+message it silences on popular MediaTek Bluetooth chips has been
+reported by many users. It's a borderline call, because the bug causes
+log noise and lost debug data, not a crash or corruption. The full
+walkthrough follows.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `media: ipu-bridge`. Action `Add`. The change supplies
-the bridge configuration for the OV01A1B IR sensor. |
-| 1.2 | `Signed-off-by: Steve Kaznak <skaznak@protonmail.com>` ·
-`Reviewed-by: Mehdi Djait <mehdi.djait@linux.intel.com>` · `Reviewed-by:
-Hans de Goede <johannes.goede@oss.qualcomm.com>` · `Signed-off-by:
-Sakari Ailus <sakari.ailus@linux.intel.com>`. These are the four
-trailers. The hardware test is in the body. |
-| 1.3 | The author identifies the missing firmware-node graph endpoint
-as the reason the sensor fails to bind. He names driver-support commit
-`36eab90d3f4f` and reports **1296×816 Y10 at 30 fps** after the change.
-The message gives no affected kernel version.
-[Submission](https://lore.kernel.org/linux-
-media/20260815022320.728925-1-skaznak@protonmail.com/) |
-| 1.4 | “Add” describes a functional fix. The sensor already has a
-matching driver, but users lose the entire IR camera on the reported
-system. |
+**1.1 Subject.** Subsystem `Bluetooth: btmtk:`; verb "Route" (no "fix").
+Intent: send the MediaTek firmware debug event (ACL handle 0x2efd) to
+the diag channel instead of the HCI core.
 
-### Phase 2 — Diff
+**1.2 Tags.**
+- Signed-off-by: Chris Lu (MediaTek, the author) and Luiz Augusto von
+  Dentz (Bluetooth maintainer, who applied it).
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc:
+  stable. That's expected for a commit under review.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/media/pci/intel/ipu-bridge.c`, **+2/−1**, one
-hunk in `ipu_supported_sensors[]`. No function changes. |
-| 2.2 | The hunk updates the family comment and inserts
-`IPU_SENSOR_CONFIG("OVTI01AB", 1, 400000000)` between `OVTI01A0` and
-`OVTI01AS`. During initialization, the bridge can now match this HID and
-publish its single link frequency. |
-| 2.3 | Hardware enumeration omission. On a system relying on the
-bridge, skipping the HID leaves the sensor without an endpoint.
-`ov01a10_check_hwcfg()` then returns `-EPROBE_DEFER` before V4L2 sensor
-registration. [Probe check](/home/sasha/linux-
-cve/drivers/media/i2c/ov01a10.c:943) · [Registration](/home/sasha/linux-
-cve/drivers/media/i2c/ov01a10.c:1061) |
-| 2.4 | The ID matches the local driver’s OV01A1B configuration, and 400
-MHz is the sole entry in its frequency menu. The patch uses the existing
-initializer and preserves HID ordering. Regression risk is low and
-concentrated on systems exposing the added ID. [ACPI
-match](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:1105) ·
-[Frequency menu](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:213)
-|
+**1.3 Body.**
+- MTK firmware sends a debug event on the ACL channel using reserved
+  handle 0x0efd (0x2efd with the start-fragment flag).
+- Neither `btmtk_usb_recv_acl()` nor `btmtksdio_recv_acl()` recognises
+  it, so it reaches the HCI core, which logs `Bluetooth: hci0: ACL
+  packet for unknown connection handle 3837`.
+- MTK confirms the event is always one ACL_START packet. The new comment
+  documents that for all the vendor-reserved handles.
+- Verified on MT7922.
 
-### Phase 3 — Git history
+Record: symptom is a spurious error-level kernel message, and the
+firmware debug data never reaches the diag/monitor channel.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the adjacent bridge rows to `6fca71fac4c8` and
-`440de616e76e`. The omission became consequential when `36eab90d3f4f`
-added the `OVTI01AB` driver match. Ancestry and tagged source establish
-that the mismatch was present by **v7.0-rc1**, first released in
-**v7.0**. |
-| 3.2 | There is no `Fixes:` trailer. I followed the body reference
-instead. `36eab90d3f4f` added the ACPI match and
-`MEDIA_BUS_FMT_Y10_1X10` configuration. It is an ancestor of local
-`HEAD`. |
-| 3.3 | Local bridge history includes other sensor entries, such as
-OV5675 in `d6576b85d3fe`, and separate IVSC lookup and error-path fixes.
-The candidate is a standalone table change. |
-| 3.4 | Path-limited author history found this submission in Steve
-Kaznak’s upstream media history and no earlier media commit by him in
-local `HEAD`. Hans de Goede authored the prerequisite. Sakari Ailus is
-listed as a maintainer of both the sensor driver and IPU6. [Sensor
-maintainers](/home/sasha/linux-cve/MAINTAINERS:20136) · [IPU6
-maintainer](/home/sasha/linux-cve/MAINTAINERS:13238) |
-| 3.5 | The required sensor support, bridge macro, and graph-building
-code are present. Upstream changes to other sensors’ clock handling are
-unnecessary for this entry. The unchanged patch passed both an
-applicability check and object compilation. |
+**1.4 Hidden fix?** Yes, in a mild sense: it's quirk-style handling of a
+vendor-reserved handle, not a feature.
 
-### Phase 4 — Mailing lists
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the committed diff to v2 by exact patch ID. It
-found v1 on August 5 and v2 on August 15, 2026. Mehdi requested HID sort
-order in v1. Steve corrected it in v2, and Hans reviewed v2. Neither
-retrieved thread contained a NAK or a stable nomination. [v1
-discussion](https://lore.kernel.org/linux-
-media/20260805021154.51404-1-skaznak@protonmail.com/) · [v2
-review](https://lore.kernel.org/linux-media/6d0b08b4-c786-46be-
-bf03-ed957d52bc72@oss.qualcomm.com/) |
-| 4.2 | `b4 dig -w` confirmed the recipients included Sakari Ailus, Hans
-de Goede, Mehdi Djait, Mauro Carvalho Chehab, Hans Verkuil, `linux-
-media`, and `linux-kernel`. Mehdi and Hans supplied the recorded
-reviews. |
-| 4.3 | An independent XPS 9320 report records `i2c-OVTI01AB:00` pending
-deferred probe while waiting for the graph endpoint. It also describes a
-separate camera-ownership timeout. The deferred-probe observation
-corroborates this fix. The author’s successful stream and this second
-user’s observation provide two firsthand accounts. [Independent hardware
-report](https://lore.kernel.org/all/bf3226bd-
-cf95-40c1-8440-47c8d622df16@gmail.com/) |
-| 4.4 | Both revisions were single-patch submissions. The archive search
-by author and bridge returned those two revisions. |
-| 4.5 | The stable-list archive returned “No results found” for `OV01A1B
-OR OVTI01AB`. That establishes the result of this search only. |
+**2.1 Inventory.**
+- `drivers/bluetooth/btmtk.c`: +8 lines (7 comment, 1 `case 0x2efd:`) in
+  `btmtk_usb_recv_acl()`.
+- `drivers/bluetooth/btmtksdio.c`: +8 lines, same shape, in
+  `btmtksdio_recv_acl()`.
 
-### Phase 5 — Code semantics
+Record: two files, one real line each, surgical.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The only changed symbol is the static data table
-`ipu_supported_sensors[]`. |
-| 5.2 | Its two direct readers are `ipu_bridge_ivsc_is_ready()` and
-`ipu_bridge_connect_sensors()`, both called by `ipu_bridge_init()`. The
-affected platform reaches initialization from IPU6 PCI probe through
-`ipu6_isys_init()`, and the IVSC `mei_csi_probe()` also calls it.
-[Bridge initialization](/home/sasha/linux-
-cve/drivers/media/pci/intel/ipu-bridge.c:947) · [IPU6
-caller](/home/sasha/linux-cve/drivers/media/pci/intel/ipu6/ipu6.c:378) ·
-[IVSC caller](/home/sasha/linux-
-cve/drivers/media/pci/intel/ivsc/mei_csi.c:657) |
-| 5.3 | `ipu_bridge_connect_sensor()` matches enabled ACPI devices by
-HID, creates the firmware-node properties and connection nodes,
-registers the node group, and attaches the secondary firmware node. The
-table supplies the values for the endpoint’s `link-frequencies`
-property. [Connection path](/home/sasha/linux-
-cve/drivers/media/pci/intel/ipu-bridge.c:813) · [Property
-construction](/home/sasha/linux-cve/drivers/media/pci/intel/ipu-
-bridge.c:543) |
-| 5.4 | On the sensor side, `ov01a10_probe()` calls
-`ov01a10_check_hwcfg()` and propagates its error. A missing endpoint
-therefore stops probe before registration. This happens during device
-enumeration without a userspace capture request. [Probe error
-propagation](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:1019) |
-| 5.5 | The two neighboring bridge entries use precisely the same one-
-frequency initializer. The OV5675 addition is another instance of
-supplying a missing bridge configuration for an existing sensor driver.
-|
+**2.2 Flow.**
+- Before: handle 0x2efd → `hci_recv_frame()` → `hci_acldata_packet()` →
+  `l2cap_recv_acldata()` finds no connection → `kfree_skb` →
+  `bt_dev_err(... 3837)`.
+- After: handle 0x2efd → `hci_recv_diag()` → marked `HCI_DIAG_PKT` →
+  `hci_rx_work` sends it to the monitor (btmon "vendor diag") →
+  `default: kfree_skb`.
 
-### Phase 6 — Applicability to this checkout
+**2.3 Mechanism.** Category (h), hardware workaround: a missing vendor-
+reserved handle in an existing quirk table. It is handled exactly like
+0x05ff and 0x05fe.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138`.
-The bridge table skips `OVTI01AB`, while the local sensor driver
-explicitly matches it. |
-| 6.2 | `git apply --check --index --verbose` accepted the upstream hunk
-at line 75 with a 13-line offset. No edits were required. An isolated
-build of the patched `ipu-bridge.o` succeeded against the checkout’s
-generated 7.3.6 headers. |
-| 6.3 | Searching local driver, architecture, and include sources found
-`OVTI01AB` only in the sensor driver. Path-limited history and the
-current bridge table showed no equivalent bridge fix. |
+**2.4 Quality.** Obviously correct and identical to the neighbouring
+cases. The only theoretical risk is a real link that the controller
+assigns handle 0x0efd. MTK says the handle is reserved, and this path
+runs only for MTK controllers (`btusb_main.c:4393`, `btmtksdio.c:489`).
 
-### Phase 7 — Subsystem
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL.** This is Intel camera bridge code with a
-hardware-specific impact. |
-| 7.2 | The recent Intel media and bridge histories show active
-maintenance, including sensor additions, IVSC corrections, and IPU6
-fixes. |
+- **3.1 Blame.** The `btmtk.c` switch comes from 6dc22ab9f085a (Chris
+  Lu, 2024, moved from btusb). The `btmtksdio.c` switch comes from
+  db57b625912ab (Sean Wang, 2021). Both are in 7.3.6.
+- **3.2 Fixes: tag.** None.
+- **3.3 Series.** Patch 1/3 of v2 "firmware debug event routing and WMT
+  FUNC_CTRL status fixes". The cover letter calls the three patches
+  "independent fixes". Patches 2/3 (78b6abd6c7a75) and 3/3
+  (8879e3e0a84a8) carried Fixes: tags and are already in this tree.
+- **3.4 Author.** Chris Lu is MediaTek's Bluetooth driver engineer and a
+  regular contributor to these files (he also wrote 857bb01373d39 here).
+- **3.5 Prerequisites.** None. `git apply --check` of upstream
+  13095bb5ce1f3 on v7.3.6 succeeds for both files.
 
-### Phase 8 — Impact and risk
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is systems with an enabled `OVTI01AB`
-sensor that rely on the IPU bridge to construct the graph. The verified
-example is the Dell XPS 13 Plus 9320. Relevant configuration includes
-`CONFIG_IPU_BRIDGE` and `CONFIG_VIDEO_OV01A10`. [Bridge
-configuration](/home/sasha/linux-cve/drivers/media/pci/intel/Kconfig:7)
-· [Sensor configuration](/home/sasha/linux-
-cve/drivers/media/i2c/Kconfig:409) |
-| 8.2 | The trigger is ordinary device probe on that configuration. The
-missing table entry is deterministic and requires neither special timing
-nor an unprivileged user action. |
-| 8.3 | **MEDIUM system severity, complete loss of the affected
-camera.** The sensor cannot finish probing, so users cannot capture IR
-frames from it. The observed failure is sufficient to justify a
-hardware-specific stable fix. |
-| 8.4 | **High benefit on affected hardware, low regression risk.** The
-author demonstrated working capture. The only executable effect of the
-diff comes from the added HID being considered by the existing bridge
-logic. |
+- **4.1 Revisions.** `b4 dig -a` shows v1 (2026-08-26, standalone, only
+  bluez.test.bot replied), v1 as 1/3 (2026-09-11), and v2 1/3
+  (2026-09-14, applied). The only v1→v2 change is the comment, added
+  after a review question about the missing ACL_CONT case. No NAKs.
+- **4.2 Recipients.** marcel, johan.hedberg, luiz.dentz, sean.wang
+  (MTK), linux-bluetooth, linux-mediatek, LKML. The patchwork bot
+  confirms it was applied to bluetooth-next.
+- **4.3 Bug reports.** `lei` on lore found the exact message on MediaTek
+  hardware in many reports:
+  - bugzilla 80791, comments 2023–2026 (one titled `must be hidden
+    behind "debug"`)
+  - bugzilla 220564, "ACL packet for unknown connection handle 3837 and
+    sound interruption", MT7925 0489:e111, several reporters
+  - bugzilla 221706/221707 (MT7921), where the reporter blamed the
+    message as the "root cause"
+  - bugzilla 222151 (MT7925), where the reporter notes it "doesn't
+    correlate with the failures"
+  - an MT7925 HFP report that ties 0x0EFD to firmware diag data
 
-### Phase 9 — Stable decision
+  Frequency ranges from a few per minute to every few minutes. It's
+error level and not rate-limited, and it repeatedly sends people looking
+at the wrong cause.
+- **4.4** Siblings are independent and already in this tree.
+- **4.5** No stable-specific discussion found. Lore web search hit an
+  anti-bot page; `lei` worked.
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** confirmed local omission, prerequisite present,
-independently observed probe failure, successful hardware test, two
-reviews, clean application, and successful object compilation.
-**Limits:** the benefit is hardware-specific. I did not independently
-boot the patched checkout on an XPS 9320. |
-| 9.2 | **1. PASS** — ID and frequency verified, hardware test reported.
-**2. PASS** — independent deferred-probe report and matching local code.
-**3. PASS** — the omission disables the IR camera. **4. PASS** — one
-file, +2/−1. **5. PASS** — existing driver and API. **6. PASS** — exact
-upstream patch applies and compiles. |
-| 9.3 | **Device-ID exception.** The local stable rules explicitly admit
-a device-ID addition. The accompanying frequency is required by this
-bridge table’s format and matches the existing driver. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15) · [Initializer](/home/sasha/linux-cve/include/media/ipu-
-bridge.h:20) |
-| 9.4 | Backport the upstream commit unchanged to this checkout. |
+## Phase 5: Semantics
 
-### Verification
+- **Callers.** `btmtk_usb_recv_acl` is reached through `data->recv_acl`
+  for every MTK USB controller (MT7921/7922/7925 and others), on the RX
+  path for every ACL packet. `btmtksdio_recv_acl` is reached through the
+  H4 receive table.
+- **Callees.** `hci_recv_diag()` (hci_core.c:2953) only queues to `rx_q`
+  as a diag packet; `hci_rx_work` copies it to the monitor and frees it.
+- **Reachability.** The firmware emits it on its own; no user action is
+  needed beyond normal Bluetooth use.
+- **Similar pattern.** Qualcomm 0x2EDC (0b00bee940cb1, "Reclassify
+  Qualcomm WCN6855 debug packets"). It is not in the 6.18.y, 6.12.y,
+  6.6.y or 6.1.y stable branches, so that precedent was not backported.
 
-- **Phase 1.** Matched the supplied subject and body to
-  `df36316fdd9753799304395b69fc70ddbb45e1a9` by path-limited history and
-  inspected its author, committer, message, and trailers with `git
-  show`.
-- **Phase 2.** Inspected the complete patch and `--numstat`. Compared
-  the initializer with the local ACPI ID, Y10 configuration, and
-  frequency menu.
-- **Phase 3.** Blamed the bridge rows and sensor match, inspected
-  `36eab90d3f4f`, and checked ancestry against `HEAD` and release tags.
-  Reviewed path-limited file, author, and prerequisite histories plus
-  `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`; read both revision
-  threads and the independent hardware report. Direct web access to lore
-  failed, but `b4` and public-inbox mailbox queries supplied the
-  messages. A separate September report was available only through a
-  maintainer reply; its parent returned HTTP 404 and was excluded from
-  the firsthand evidence.
-- **Phase 5.** Semcode was unavailable. `git grep` and source inspection
-  identified both table readers, bridge callers, graph construction,
-  frequency propagation, and the sensor’s early probe return.
-- **Phase 6.** Checked the tag, Makefile version, target-file status,
-  local HID occurrences, related history, and indexed patch
-  applicability. Applied the patch to a temporary copy and compiled
-  `ipu-bridge.o` with bridge support enabled for that object. The
-  resulting ELF object contains `OVTI01AB`. This was an object build;
-  the streaming result is the author’s hardware test.
-- **Phase 7.** Reviewed the latest 20 path-limited commits in the Intel
-  media directory and the bridge file.
-- **Phase 8.** Checked Kconfig, the enabled-ACPI-device filter, probe
-  error propagation, and both firsthand hardware accounts. Deployment-
-  wide prevalence remains unverified.
-- **Phase 9.** Compared the diff, hardware evidence, and local
-  applicability results with this checkout’s
-  `Documentation/process/stable-kernel-rules.rst`.
+## Phase 6: Local tree
+
+- `git describe` gives v7.3.6. Both switch statements exist without
+  0x2efd, so the bug is present.
+- The patch applies cleanly. The sibling fixes are already here; no
+  other fix for 0x2efd exists in the tree.
+
+## Phase 7: Subsystem
+
+Bluetooth driver for very common laptop Wi-Fi/BT combo chips. Importance
+is IMPORTANT. The driver is actively maintained, with many recent btmtk
+fixes in 7.3.y.
+
+## Phase 8: Impact and risk
+
+- **Who is affected:** users of MediaTek MT79xx Bluetooth (USB and
+  SDIO), common in current laptops (Lenovo Legion and others).
+- **Trigger:** firmware-initiated during normal use; frequency varies by
+  firmware and conditions.
+- **Failure mode:** a spurious error-level dmesg line, plus lost diag
+  data for btmon. Severity LOW-MEDIUM: no crash and no corruption, but
+  widely reported and it misleads debugging.
+- **Risk:** extremely low. One `case` label is added, behaviour is
+  identical to the existing debug handles, and the rest is a comment.
+
+## Phase 9: Synthesis
+
+**For:**
+- Many user reports of the spurious error on popular hardware.
+- Quirk-like hardware handling with a one-line functional change.
+- Tested by the vendor on MT7922.
+- Clean apply; siblings from the same series are already in 7.3.y.
+- It also makes the firmware debug data visible to btmon again.
+
+**Against:**
+- Cosmetic in effect: the packet was dropped either way.
+- No stable nomination from the author or maintainer.
+- The comparable Qualcomm fix was not taken into stable.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (vendor-verified, mirrors the
+   existing cases).
+2. Fixes a real bug that bothers people: PASS (multiple bugzilla
+   reports).
+3. Important issue: FAIL in the strict sense. It's log noise and lost
+   diagnostics, not a crash.
+4. Small and contained: PASS (2 functional lines).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS.
+
+**Exception category:** close to a hardware quirk (a vendor-reserved
+handle filtered for one chip family).
+
+**Decision:** borderline. The near-zero risk, the many real user reports
+on common hardware, and the quirk-like nature outweigh the low severity.
+
+## Verification
+
+- [Phase 1] Read the upstream commit 13095bb5ce1f3 message: no Fixes,
+  Reported-by or stable tags.
+- [Phase 2] Diff read: one `case 0x2efd:` in each driver, plus a
+  comment.
+- [Phase 3] `git blame`: the switch statements come from 6dc22ab9f085a
+  and db57b625912ab, both in the tree.
+- [Phase 3] `git log` on both files: sibling patches 78b6abd6c7a75 and
+  8879e3e0a84a8 are already in 7.3.6.
+- [Phase 3] `git describe --contains`: first upstream release is
+  v7.4-rc1.
+- [Phase 3] `git apply --check` on v7.3.6: clean.
+- [Phase 4] `b4 dig -a`: v1 (08-26), v1 1/3 (09-11), v2 1/3 (09-14,
+  applied); v2 changes only the comment.
+- [Phase 4] v1 and v2 thread mboxes: only CI bot replies, no NAKs;
+  patchwork bot confirms the bluetooth-next apply; cover letter says the
+  three patches are independent.
+- [Phase 4] `lei` search found reports of "handle 3837" in bugzilla
+  80791, 220564, 221706/221707 and 222151 and in an MT7925 HFP report.
+- [Phase 5] `hci_acldata_packet` (hci_core.c:3843) and
+  `l2cap_recv_acldata` (l2cap_core.c:7985) confirmed: an unknown handle
+  means free plus `bt_dev_err`.
+- [Phase 5] `hci_recv_diag` and `hci_rx_work` confirmed: copy to
+  monitor, then free.
+- [Phase 5] `btmtk_usb_recv_acl` is wired only for MTK devices
+  (btusb_main.c:4393).
+- [Phase 5] Qualcomm precedent 0b00bee940cb1 is not present in the
+  stable 6.18.y, 6.12.y, 6.6.y or 6.1.y branches.
+- [Phase 6] `git describe HEAD` gives v7.3.6; the code without 0x2efd is
+  present at btmtk.c:1063 and btmtksdio.c:472.
+- UNVERIFIED: exact frequency of the event on any given firmware
+  version. It's based only on user reports, which range from several per
+  minute to roughly every 10 minutes.
+- UNVERIFIED: the "sound interruption" in bugzilla 220564 is not caused
+  by this. One reporter fixed it with a speaker factory reset, and the
+  bugzilla 222151 reporter found the message doesn't correlate with
+  their failures, so the fix is not claimed to fix audio.
 
 **YES**
 
- drivers/media/pci/intel/ipu-bridge.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/bluetooth/btmtk.c     | 8 ++++++++
+ drivers/bluetooth/btmtksdio.c | 8 ++++++++
+ 2 files changed, 16 insertions(+)
 
-diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
-index a88c05edbddcd..90aa67c5b9ab0 100644
---- a/drivers/media/pci/intel/ipu-bridge.c
-+++ b/drivers/media/pci/intel/ipu-bridge.c
-@@ -75,8 +75,9 @@ static const struct ipu_sensor_config ipu_supported_sensors[] = {
- 	IPU_SENSOR_CONFIG("INT3537", 1, 437000000),
- 	/* Lontium lt6911uxe */
- 	IPU_SENSOR_CONFIG("INTC10C5", 0),
--	/* Omnivision OV01A10 / OV01A1S */
-+	/* Omnivision OV01A10 / OV01A1B / OV01A1S */
- 	IPU_SENSOR_CONFIG("OVTI01A0", 1, 400000000),
-+	IPU_SENSOR_CONFIG("OVTI01AB", 1, 400000000),
- 	IPU_SENSOR_CONFIG("OVTI01AS", 1, 400000000),
- 	/* Omnivision OV02C10 */
- 	IPU_SENSOR_CONFIG("OVTI02C1", 1, 400000000),
+diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
+index ed53e1d8902ca..3ea0d1ef90168 100644
+--- a/drivers/bluetooth/btmtk.c
++++ b/drivers/bluetooth/btmtk.c
+@@ -1061,6 +1061,13 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 	struct btmtk_data *data = hci_get_priv(hdev);
+ 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
+ 
++	/* The handles below are vendor-reserved values MTK firmware uses to
++	 * tag out-of-band debug/dump data on the ACL channel rather than a
++	 * real connection. Each is always sent as a single, complete
++	 * ACL_START packet, so unlike genuine connection data they never
++	 * arrive fragmented (e.g. 0x2efd is never followed by an ACL_CONT
++	 * continuation, 0x1efd).
++	 */
+ 	switch (handle) {
+ 	case 0xfc6f:		/* Firmware dump from device */
+ 		/* When the firmware hangs, the device can no longer
+@@ -1082,6 +1089,7 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 		fallthrough;
+ 	case 0x05ff:		/* Firmware debug logging 1 */
+ 	case 0x05fe:		/* Firmware debug logging 2 */
++	case 0x2efd:		/* Firmware debug event */
+ 		return hci_recv_diag(hdev, skb);
+ 	}
+ 
+diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
+index 4d996d18652c0..f7bdaebf660d1 100644
+--- a/drivers/bluetooth/btmtksdio.c
++++ b/drivers/bluetooth/btmtksdio.c
+@@ -469,6 +469,13 @@ static int btmtksdio_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
+ 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
+ 
++	/* The handles below are vendor-reserved values MTK firmware uses to
++	 * tag out-of-band debug/dump data on the ACL channel rather than a
++	 * real connection. Each is always sent as a single, complete
++	 * ACL_START packet, so unlike genuine connection data they never
++	 * arrive fragmented (e.g. 0x2efd is never followed by an ACL_CONT
++	 * continuation, 0x1efd).
++	 */
+ 	switch (handle) {
+ 	case 0xfc6f:
+ 		/* Firmware dump from device: when the firmware hangs, the
+@@ -478,6 +485,7 @@ static int btmtksdio_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 		fallthrough;
+ 	case 0x05ff:
+ 	case 0x05fe:
++	case 0x2efd:		/* Firmware debug event */
+ 		/* Firmware debug logging */
+ 		return hci_recv_diag(hdev, skb);
+ 	}
 -- 
 2.53.0
 
