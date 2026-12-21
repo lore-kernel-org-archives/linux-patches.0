@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875039;
-	b=fZ8/WH2CCKWb+K+9QhroUWEiKmfGkxKbQ9YWBjA2PkPejXGHfBAXyoJCy6Gf+JTewk0p
-	 YNELZqyIHEJDxcdQambGRQKu1zLyPHwuvqxnwui+mkzQjZB1HrmsgxwkvJwqIHQFrq9Ff
-	 Zhq6d86QdWfsHg/2i2XZ8diorpvXaDf+CBWJfliR6fZ98e0ctadzmKRTh3HaeLxC2l0mi
-	 cOr+1sYDoWPNeUOuxFwLDn6tha5S3gywALEBzpreLnsk2N2RiHNTpsqOzKtLaOtfyZQK5
-	 te3jvP4XEU1DGkeH3Wya8PhbxYu9ly1zeIFxXG3S4vzHpsTeo2lTnonKxbCBuk8U6wg==
+	t=1797875041;
+	b=Tf3k9bwHhfA2P0jAO4hpUDYlXDpwjZMUQ+tNSgVIYmggh2L8AcuEKonfhRf55KfZ5MkQ
+	 a2LFhL5RBhaQw6/UgIPMZf2DEDI2OsWoKuvckCaYbCO5ki0eAG676Zbsa3GvRP6sDaypL
+	 jzZXyIb+A5SyfQopreluiF/9af1s4SM8xP7MpkdQzEFoQsFPoboeSHOLVuZNOSPrhmbvE
+	 WZRC3brEtc0O1+l8VNw5+vCfYsSK/vA3KZNgXyt5nW6wFRn9qYRgRDHlUDnZolrTR+4sY
+	 B8ybwDsrN88dMCJVuQzMIfTW/EOq1tUkoMuJ1WkO++LCJR1aVpimT+HjwQ1xASowZAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875041;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=i//h8LkvAgpsZAvgLp2hsaZUeZ31NatEO+2drmCxmv8=;
-	b=D1aV9uDUiyV9HPiqOyG1msAPAkqrTj+s8HQA3J/yOvDPROsMq2ZPLASLnvIbOD0CLSs8
-	 B7DEHL4WSNpI7wmvg2swBWQgh24yCi87+8dEt/EEBi+wGV8o5D9ELtQVNXAXnEnSCSXpd
-	 nGtRfoGl1lPefQn8TE25hhjRLrASVX9NhejyKhAdKPCnd/ne3kIywivzY2T3gHNmCEmad
-	 8QdgJJbfup66OeLXJDOJB74xO4yhk/v5Xb9JJ9RCnbW3EEMTti6Fy0YFeOEaQsudfz7Hu
-	 L5/syAGQRJMcSv2fibRGtlJaJ+6k2G8K2HxZ+qkC86S0JQaLRn5vNjsUD9lkgeSRLdQ==
+	bh=H3OejecROPdHA0Wwa1vNaU1pjV9KiV0sV2S/k34kBU0=;
+	b=amykUNJU0M8kdx6HEahdC1VMG3Nj7Xlv3lDmoPRlPPYnc+J2r5UVUHxGz/ArBJ363EIj
+	 ZAVx4g5MvnXxIW35wJah8KcyV898Ppfn7KeVfV4b/Gs05iVd8m62usmmeZrzdtN/xZ+ws
+	 YmliLaRM+E+GnxwSh4n6kHZ4m/9f9LYxC3N5UwKrRhEqCFKLSr25wZupr1//gnur6Rl2l
+	 2TRO5IjlMOU9HoTIp6rOPSqgFhEZMuxSeFMKlF6c7QWsX8M9BA++QQq5q5rj/wXIou7VR
+	 CMOiwTZyJFoOBbQXld+FH8Yz0116q3UxaDsy5l3EpON1SGpgfZZy/MHDPACNAzOdTaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T1ury//Q";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CghR+QXd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6803B6087939;
-	Mon, 21 Dec 2026 17:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CC560883C1;
+	Mon, 21 Dec 2026 17:44:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1ury//Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 940891F00AEA;
-	Mon, 21 Dec 2026 17:43:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CghR+QXd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7D6F1F000DC;
+	Mon, 21 Dec 2026 17:43:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875039;
-	bh=i//h8LkvAgpsZAvgLp2hsaZUeZ31NatEO+2drmCxmv8=;
+	s=k20260515; t=1797875041;
+	bh=H3OejecROPdHA0Wwa1vNaU1pjV9KiV0sV2S/k34kBU0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T1ury//Q0Xpc6Kxoa0DHDRiYkP1OFHd0Z6XRMYGzcfnC2F21u3tqvTrdF/kP4FmC/
-	 GuHxheq9muwwwxQYRRlxQNmQ9K4ReLzVIJZbZhMj9FN0QlLEsOLtmcltI6UCCBhhgE
-	 S8PPmqapUhgmSNwY6/V6q78MM834Xu1x7N2b1yVWqgMWWBodxvIdt0I2DGaOZHqXMu
-	 ilHF8PUNeKw1s/ynnMRLjLLn0Drb9MwgMbYMcvVRkm3thT5dksgLZClzYTYxbGUS6t
-	 BrujEmpCVeTmHN4pEZ01eilCE8Gd+MCHq54yAgzMzSLSYM6wef9k7Y8e49MPehRuK9
-	 MEcug0hjebXbQ==
+	b=CghR+QXdkEWdZKhILkP2nesje9zEGv/Zwlm4vmDFNzoJ3M/uHItHKRTwNmkt4GZNK
+	 q6eVdSSWh7/N1t1z50GHTvuF/Pz6EvB3vvDp5899DhFhfN1ew0VJyGk608Q/H9TC6I
+	 Y9BtRF3f6aRSyUNofjbQR/C5pTFibe39ijRH4KMeul2Bv6aIoIT6FYLI5Usc1SXgLk
+	 V04FWCgEdXTB9vrEekIHnppXzPXXsAO0nWbEa8NzyFhwsDCN6lldiMehzlEqboCy7/
+	 T3XQJnukKHwks3uQeIIIUeVAarB718d/aUxnXgUZGTNircAMkzWYhJr7Rfc9Q5JrAy
+	 PuV3+nqu9KgEw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Walleij <linusw@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ulli.kroll@googlemail.com,
-	linus.walleij@linaro.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	linux-arm-kernel@lists.infradead.org,
-	netdev@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: ethernet: cortina: Bound RX descriptor processing
-Date: Mon, 21 Dec 2026 12:05:21 -0500
-Message-ID: <20261221171316.1184659-1006-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: don't propagate nodatacow mount option on files with inherited compression
+Date: Mon, 21 Dec 2026 12:05:22 -0500
+Message-ID: <20261221171316.1184659-1007-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,466 +72,403 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Walleij <linusw@kernel.org>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit c5faf1d4df8f5be608267dfa87cc819dde0bef97 ]
+[ Upstream commit 356217202a30e58b02c49c1027874a13e011c822 ]
 
-NAPI budgets received packets, so gmac_rx() only consumes budget when an
-EOF descriptor completes a frame. A malformed descriptor stream without
-EOF can consequently make one poll consume the entire snapshotted RX ring,
-which may contain up to 32768 descriptors. The error paths can also flood
-the kernel log while doing so.
+If we set the compression property on a directory and the filesystem was
+mounted with the nodatacow option, then when creating a file under that
+directory we get both the compression and nodatacow attributes set on the
+file. These are incompatible attributes as compression requires COW.
 
-Keep the packet budget EOF-based, but impose a separate descriptor limit
-which allows MAX_SKB_FRAGS descriptors for every packet in the budget. If
-the limit is reached with descriptors still pending, return the full NAPI
-budget to retain ownership and continue in another poll. Ratelimit errors
-reported from malformed descriptor paths.
+This has a couple unexpected behaviours:
 
-Signed-off-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20260914-b4-gemini-ethernet-fixes-2-v2-2-5ab39a047b90@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+1) If later a user sets another attribute on the file, like immutability
+   or append writing mode for example, the chattr command will fail with
+   -EINVAL since we in the setattr callback (btrfs_fileattr_set()) we do
+   some validation, through a call to check_fsflags(), that rejects having
+   both the nodatacow and compression flags set.
+
+   I.e, doing a simple:
+
+     $ chattr +i file
+     /usr/bin/chattr: Invalid argument while setting flags on file
+
+2) The file ends up not being compressed, which is unexpected since the
+   compression attribute set on a directory/file should have precedence
+   over the global nodatacow mount option.
+
+Example reproducer:
+
+   $ cat test.sh
+   #!/bin/bash
+
+   DEV=/dev/sdi
+   MNT=/mnt/sdi
+
+   mkfs.btrfs -f $DEV
+   mount -o nodatacow $DEV $MNT
+
+  # Create a directory with the compression attribute, so that all files
+  # created under it inherit the compression attribute.
+  mkdir $MNT/dir
+  chattr +c $MNT/dir
+
+  # Now create a file with some data inside the directory.
+  xfs_io -f -c "pwrite 0 128K" $MNT/dir/foo
+
+  # Now try to make the file immutable, it should work.
+  chattr +i $MNT/dir/foo
+
+  umount $MNT
+
+  # Check the file has a compressed extent. It should have since
+  # despite the fs being mounted with nodatacow, the directory has
+  # the compression flag set and so that should take priority and
+  # it's what makes sense.
+  btrfs inspect-internal dump-tree -t 5 $DEV | grep -A 5 'EXTENT_DATA 0'
+
+Running it:
+
+  $ ./test.sh
+  (...)
+  chattr: Invalid argument while setting flags on /mnt/sdi/dir/foo
+        item 11 key (258 EXTENT_DATA 0) itemoff 15529 itemsize 53
+             generation 9 type 1 (regular)
+             extent data disk byte 13631488 nr 131072
+             extent data offset 0 nr 131072 ram 131072
+             extent compression 0 (none)
+             extent encryption 0
+
+Fix this by updating btrfs_create_new_inode() to not apply the mount
+options nodatacow and nodatasum on a file that has inherited compression
+from its parent directory.
+
+A test case will follow soon for fstests.
+
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c5faf1d4df8f` to the checked-out v7.3.6 tree.** Its Gemini
-RX loop can process every pending descriptor in a large ring without
-charging any NAPI packet budget when end-of-frame markers are missing.
-The patch gives the networking core a chance to service other work
-between polls and limits four repetitive diagnostics. It applies without
-modification, and the patched driver builds for ARM with
-`gemini_defconfig`. The evidence establishes excessive poll work and
-logging. A hardware lockup or an unprivileged trigger remains
-unverified.
+**Backport `356217202a30e` to the checked-out Linux v7.3.6 tree.** On
+this tree, Btrfs can create a regular file whose flags both request
+compression and prohibit it. The result is observable in two places:
+compressible data is written uncompressed, and an otherwise valid
+`chattr +i` fails with `EINVAL`. The patch applies cleanly. A focused
+before-and-after test against v7.3.6 confirmed that the new guard fixes
+both flag decisions.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message forensics
 
-| Step | Record: |
+- **1.1 Record:** Subsystem `btrfs`. Action “don't propagate.” The
+  stated intent is to give compression inherited from a directory
+  precedence over the `nodatacow` mount option when creating a file.
+- **1.2 Record:** The complete trailers, in order, are `Reviewed-by: Qu
+  Wenruo <wqu@suse.com>`, `Signed-off-by: Filipe Manana
+  <fdmanana@suse.com>`, `Reviewed-by: David Sterba <dsterba@suse.com>`,
+  and `Signed-off-by: David Sterba <dsterba@suse.com>`. There is no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or `Cc`
+  trailer.
+- **1.3 Record:** The author mounted Btrfs with `nodatacow`, set `+c` on
+  a directory, and wrote 128 KiB to a new child. `chattr +i` returned
+  `Invalid argument`, and the extent dump reported compression type `0`.
+  The message identifies the order of inode initialization as the cause
+  and gives no affected-version range. [Original submission and
+  output](https://lore.kernel.org/linux-btrfs/1c729c63075e727042efdeb07d
+  f10a70b0ba1a0d.1793647368.git.fdmanana@suse.com/)
+- **1.4 Record:** This is an explicit correctness fix. The author
+  demonstrates a failed operation and an on-disk result that contradicts
+  the file’s compression attribute.
+
+## Phase 2 — Diff analysis
+
+- **2.1 Record:** One file, `fs/btrfs/inode.c`, one hunk, one function,
+  `btrfs_create_new_inode()`. The diff adds 14 lines and removes 5. The
+  functional change is one guard around the existing mount-option
+  assignments.
+- **2.2 Record:** On v7.3.6, `btrfs_inherit_iflags()` first copies
+  `BTRFS_INODE_COMPRESS` from the parent. The regular-file branch then
+  applies `NODATASUM` and `NODATACOW` from the mount. With the patch,
+  that branch applies those defaults only when the new inode lacks
+  `BTRFS_INODE_COMPRESS`. The mapping-flags update still runs for every
+  regular file. [Local inode creation]( /home/sasha/linux-
+  cve/fs/btrfs/inode.c:6688)
+- **2.3 Record:** The bug is a flag-precedence error. `check_fsflags()`
+  rejects `FS_COMPR_FL | FS_NOCOW_FL`, even when the caller only wants
+  to change an unrelated attribute. Independently,
+  `btrfs_inode_can_compress()` rejects either `BTRFS_INODE_NODATACOW` or
+  `BTRFS_INODE_NODATASUM`. This explains why the guard must cover both
+  mount defaults. [Attribute validator](/home/sasha/linux-
+  cve/fs/btrfs/ioctl.c:221) · [Compression
+  eligibility](/home/sasha/linux-cve/fs/btrfs/btrfs_inode.h:474)
+- **2.4 Record:** The guard runs during creation, before the inode flags
+  are written to the inode item. It adds no allocation, lock, error
+  path, or disk-format change. Its material compatibility effect is that
+  a new file under an explicitly compressed directory can use
+  checksummed COW and compression even on a `nodatasum` or `nodatacow`
+  mount. Existing files receive no repair from this patch.
+
+## Phase 3 — Git history
+
+- **3.1 Record:** Blame attributes the present mount-default lines to
+  `305eaac009113` (2022). Its diff shows that it **moved** existing
+  logic. The underlying conflict dates to `75e7cb7fe0c39`, which
+  introduced per-file compression controls. The v2.6.39 source already
+  inherits the compression bit and then applies mount `NODATACOW`. The
+  later commit `f37c563bab429`, present in local `HEAD`, added the
+  explicit ioctl rejection of compression plus NOCOW. These are distinct
+  origins for the two symptoms.
+- **3.2 Record:** There is no `Fixes` target to follow. I verified the
+  historical commits directly through their diffs, release-tag source,
+  and ancestry.
+- **3.3 Record:** Local file history includes changes to inode mapping
+  flags and compressed inline extents. The most relevant adjacent fix is
+  `658741fce4212`, which handles unrelated attribute updates on
+  `nodatasum` files. It changes `btrfs_fileattr_set()`. It does not
+  correct the flags assigned at creation.
+- **3.4 Record:** Filipe Manana is a regular Btrfs contributor. His
+  path-limited local history includes error-handling fixes such as
+  `2efc6bf370d9e` and `41c8899d59898`. Local `MAINTAINERS` lists David
+  Sterba, who reviewed and signed this patch, as the Btrfs maintainer.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:5675)
+- **3.5 Record:** The candidate references no prerequisite and
+  introduces no helper or flag. All operands and surrounding calls exist
+  in v7.3.6. The standalone submission and successful application check
+  confirm that no companion kernel patch is needed.
+
+## Phase 4 — Mailing list and external research
+
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  Its revision search found one unnumbered v1, dated November 2, 2026.
+  The retrieved thread contains the submission and Qu Wenruo’s review.
+  His reply gives `Reviewed-by` without requesting changes, raising an
+  objection, or nominating the patch for stable. [Kernel patch
+  thread](https://lore.kernel.org/linux-btrfs/1c729c63075e727042efdeb07d
+  f10a70b0ba1a0d.1793647368.git.fdmanana@suse.com/T/)
+- **4.2 Record:** `b4 dig -w` and the saved mail headers identify
+  `fdmanana@kernel.org` as sender and `linux-btrfs@vger.kernel.org` as
+  recipient. Qu reviewed on-list. David Sterba’s review is recorded in
+  the commit trailers.
+- **4.3 Record:** The author’s submission is the primary bug report and
+  includes the reproducer and observed output. I found no independent
+  reporter count for this exact failure.
+- **4.4 Record:** The promised fstests case was submitted separately as
+  `tests/btrfs/364`. It writes 128 KiB, changes an unrelated attribute
+  with `chattr +A`, and checks that FIEMAP reports an encoded extent.
+  David Disseldorp and Zorro Lang reviewed the test. It is independent
+  of the kernel patch. [fstests submission and reviews](https://lore.ker
+  nel.org/fstests/19d06a11c66590ec2a053781c79bf00e39361a70.1793648537.gi
+  t.fdmanana@suse.com/T/)
+- **4.5 Record:** The stable archive yielded a related discussion in
+  which Qu confirmed that an explicit compression property takes
+  precedence over a mount default and explained the separate concern for
+  files that already contain data. I could not verify a candidate-
+  specific stable nomination or objection. [Related precedence discussio
+  n](https://lore.kernel.org/stable/841e395e-f85d-4359-b680-
+  1eee502ec2f0@suse.com/)
+
+## Phase 5 — Code semantics and reachability
+
+- **5.1 Record:** `btrfs_create_new_inode()` is the only modified
+  function.
+- **5.2 Record:** Its five direct callers are `btrfs_create_common()`,
+  `btrfs_rename()` for whiteouts, `btrfs_symlink()`, `btrfs_tmpfile()`,
+  and `create_subvol()`. The changed branch is restricted to regular
+  files. Ordinary named-file and temporary-file creation both reach it.
+  [Named creation](/home/sasha/linux-cve/fs/btrfs/inode.c:6949) ·
+  [Temporary-file creation](/home/sasha/linux-cve/fs/btrfs/inode.c:9374)
+- **5.3 Record:** The relevant sequence is `btrfs_inherit_iflags()`,
+  mount-default assignment, `btrfs_update_inode_mapping_flags()`, inode
+  insertion, and `fill_inode_item()`. The last function writes the
+  resulting flags to the B-tree. Subsequent compression-property
+  validation also consults `btrfs_inode_can_compress()`. [Inode-item
+  flags](/home/sasha/linux-cve/fs/btrfs/inode.c:4293) · [Property
+  validation](/home/sasha/linux-cve/fs/btrfs/props.c:295)
+- **5.4 Record:** An `O_CREAT` open on a new name reaches the
+  directory’s `.create` operation, then `btrfs_create()`,
+  `btrfs_create_common()`, and the changed function. Separately,
+  `FS_IOC_SETFLAGS` reaches `vfs_fileattr_set()`,
+  `btrfs_fileattr_set()`, and `check_fsflags()`. An ordinary user with
+  directory creation permission can create the affected inode. Changing
+  immutability itself requires `CAP_LINUX_IMMUTABLE`. [VFS
+  creation](/home/sasha/linux-cve/fs/namei.c:4573) · [File-attribute
+  permissions](/home/sasha/linux-cve/fs/file_attr.c:184)
+- **5.5 Record:** Both inline and regular delayed-allocation write paths
+  check compression eligibility. The regular path also checks
+  `should_nocow()` before attempting compression. These checks
+  independently corroborate the author’s uncompressed extent. [Btrfs
+  writeback](/home/sasha/linux-cve/fs/btrfs/inode.c:2418)
+
+## Phase 6 — Applicability to the local tree
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138e`. The Makefile agrees. The conflicting assignments are
+  present at local lines 6693–6697. [Affected code](/home/sasha/linux-
+  cve/fs/btrfs/inode.c:6693)
+- **6.2 Record:** `git apply --check --index --verbose` accepted the
+  upstream diff. The single hunk applied with a one-line offset and
+  required no edits. I also applied it to a temporary copy of the local
+  source for testing.
+- **6.3 Record:** The local `658741fce4212` fix skips rewriting an
+  unchanged compression property **after** `check_fsflags()` succeeds. A
+  `nodatacow` child with both exported flags fails at that earlier
+  check. A `nodatasum`-only child can pass the flag validator but still
+  fails compression eligibility. The candidate addresses both at
+  creation. [Validation order](/home/sasha/linux-
+  cve/fs/btrfs/ioctl.c:302) · [Existing property fix](/home/sasha/linux-
+  cve/fs/btrfs/ioctl.c:378)
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT** — Btrfs inode creation, file attributes,
+  and data compression. The impact is filesystem-specific.
+- **7.2 Record:** The latest 20 local `fs/btrfs/` commits show active
+  maintenance across writeback, checksums, error handling, and
+  subvolumes. Blame and historical source establish that this particular
+  flag conflict is longstanding.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** Affected users create regular files under compression-
+  marked directories on Btrfs mounts using `nodatacow` or `nodatasum`.
+  The `EINVAL` demonstrated here is specific to the incompatible
+  compression-plus-NOCOW flag pair.
+- **8.2 Record:** Once the mount and directory are configured, normal
+  file creation triggers the bug deterministically. No race or resource
+  pressure is required. Deployment prevalence is unverified.
+- **8.3 Record:** **MEDIUM severity.** An authorized user cannot set
+  immutability through the demonstrated operation, and compressible data
+  occupies an uncompressed extent. The evidence establishes a filesystem
+  correctness failure without establishing a crash, corruption, or
+  privilege escalation.
+- **8.4 Record:** **Moderate benefit, low risk.** The patch restores the
+  explicitly requested behavior at the point where the conflict
+  originates. The following focused test used the local inheritance,
+  flag-export, flag-validation, and compression-eligibility code. Across
+  24 combinations of parent flags, mount options, and inode types, only
+  the two intended cases changed.
+
+| New regular file inheriting compression | `+i` flag validation, before
+→ after | Compression eligibility, before → after |
+|---|---:|---|
+| `nodatacow` mount | `-EINVAL` → `0` | Ineligible → eligible |
+| `nodatasum` mount | `0` → `0` | Ineligible → eligible |
+
+## Phase 9 — Synthesis and stable rules
+
+- **9.1 Record:** Evidence for backporting includes the author’s
+  observed failure, two independently traceable consequences in v7.3.6,
+  maintainer review, a published regression test, a passing local flag
+  test, and clean application. The main trade-off is the deliberate
+  change to data handling for newly created children of compression-
+  marked directories. The patch does not repair existing inodes. A
+  mounted, patched-v7.3.6 fstests result remains unverified.
+- **9.2 Record:** The six criteria below use the checked-out tree’s
+  stable rules, which include concrete user-visible correctness
+  failures. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Assessment |
 |---|---|
-| 1.1 Subject | `net: ethernet: cortina:` is the subsystem prefix.
-“Bound” is the action. The stated intent is to limit RX descriptor work
-per NAPI poll. |
-| 1.2 Tags | The commit has three trailers, in order. `Signed-off-by:
-Linus Walleij <linusw@kernel.org>`, `Link:` to the v2 submission, and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. It has no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
-trailer. The posted v2 additionally carried `Fixes: 4d5ae32f5e1e` and
-`Assisted-by: LLM`. [Commit’s Link
-trailer](https://patch.msgid.link/20260914-b4-gemini-ethernet-
-fixes-2-v2-2-5ab39a047b90@kernel.org) · [Posted
-v2](https://lists.openwall.net/netdev/2026/09/14/430) |
-| 1.3 Body | The author describes a mismatch between the unit of work
-performed, one descriptor, and the unit charged, one frame ending at
-EOF. A missing EOF lets the poll drain its snapshot, with repeated
-logging on malformed descriptors. The message gives a maximum ring size
-of 32,768 slots. It supplies no affected release, crash trace,
-reproducer, or timing measurement. |
-| 1.4 Hidden fix | This is an explicit correctness fix. The packet
-budget remains meaningful for valid traffic, while a second limit covers
-work that can otherwise go uncharged. |
+| Obviously correct and tested | **PASS** — both consumers enforce the
+invariant, and the extracted-code test passed 24 cases. End-to-end local
+execution remains unverified. |
+| Fixes a real user bug | **PASS** — the author recorded both `EINVAL`
+and an uncompressed extent. |
+| Important issue | **PASS** — silently losing requested compression and
+refusing an authorized immutability change are material user-visible
+failures. |
+| Small and contained | **PASS** — one guard, one function, one file,
++14/−5. |
+| No new feature or API | **PASS** — the patch reconciles existing inode
+attributes and mount defaults. |
+| Applies to the local tree | **PASS** — the exact upstream diff passed
+the index and working-tree application check. |
 
-### Phase 2 — Diff
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary filesystem bug fix.
+- **9.4 Record:** Backport the upstream change as written to this
+  checkout.
 
-| Step | Record: |
+## Verification
+
+| Phase | Actions and results |
 |---|---|
-| 2.1 Inventory | One file, `drivers/net/ethernet/cortina/gemini.c`,
-with **21 additions and 11 deletions**. The changes touch an include and
-three private functions: `gmac_get_queue_page()`, `gmac_rx()`, and
-`gmac_napi_poll()`. |
-| 2.2 Hunk behavior | The include supplies `net_ratelimit()`. The page
-lookup helper rate-limits its missing-page-list error. `gmac_rx()` gains
-a reschedule output, computes the descriptor allowance once from the
-incoming packet budget, and checks `consumed` on each iteration. It
-rate-limits the zero-DMA-address, missing-mapping, and zero-length
-messages. At exit it records whether both packet budget and pending
-descriptors remain. `gmac_napi_poll()` uses that result to skip the exit
-statistic and NAPI completion, keep the RX interrupt masked, and return
-the original budget when another poll is needed. |
-| 2.3 Mechanism | Every descriptor increments `consumed`. Only EOF
-decrements `budget`, including on the drop path. The old `MAX_SKB_FRAGS`
-check limits fragments attached to one skb, but dropping that skb still
-advances to the next descriptor. The new loop condition bounds the
-entire poll. [Local RX loop]( /home/sasha/linux-
-cve/drivers/net/ethernet/cortina/gemini.c:1478) |
-| 2.4 Quality | The driver saves the partial skb, fragment index, drop
-state, and read pointer before returning. Free-queue refill uses the
-actual descriptor count. A drained snapshot completes normally when
-packet budget remains. A zero budget consumes no RX descriptor and skips
-completion. The principal regression-sensitive point is the transition
-between NAPI ownership and IRQ re-enable. [Local NAPI
-contract](/home/sasha/linux-cve/Documentation/networking/napi.rst:83) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `4d5ae32f5e1e` introduced the snapshot walk and EOF-
-dependent budget consumption in the original Gemini driver. The file is
-absent at v4.15 and present with that loop at v4.16-rc1, making
-**v4.16** the first mainline release affected. |
-| 3.2 Introducing commit | The `Fixes` target from the posted patch is
-an ancestor of local `HEAD`. Its original loop charged successfully
-delivered EOFs. Later, `b856c552f556` made dropped frames count at EOF
-too. That fixed accounting for bad *completed* frames while leaving the
-missing-EOF case reachable. |
-| 3.3 Related history | `a0de06d0da78` corrected the work count,
-`baa26841cb9a` moved RX updates before NAPI completion, `6520198c430c`
-counted drops once per frame, and `e89e88ad41d9` counted descriptors for
-refill. All are local ancestors. |
-| 3.4 Author | Linus Walleij is a listed Gemini co-maintainer and
-authored the related RX fixes. Jakub Kicinski is a listed networking-
-driver maintainer and signed the commit. [Gemini
-maintainers](/home/sasha/linux-cve/MAINTAINERS:2876) · [Networking
-maintainers](/home/sasha/linux-cve/MAINTAINERS:18896) |
-| 3.5 Dependencies | The candidate uses the existing descriptor counter
-and the per-port state needed to resume a partial frame. Both exist
-locally. Its series companion, `1dd85662fee6`, changes an interrupt-
-status acknowledgement in `gmac_irq()`. It is independent of the
-descriptor limit and is also present locally. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Revisions and review | The archive contains v1 on September 9 and
-v2 on September 14, 2026. Simon Horman reported that v1 failed to apply
-in CI and asked for a repost. Walleij’s v2 cover letter identifies the
-missing merge-base prerequisites. Patchwork records the same patch hash
-for both revisions and maps v2 to `c5faf1d4df8f`. The retrieved
-discussion contains no technical NAK of the descriptor limit. [v1 review
-exchange](https://patchwork.kernel.org/api/1.3/covers/14148772/comments/
-) · [v2 cover letter](https://lists.openwall.net/netdev/2026/09/14/428)
-· [v2 commit
-match](https://patchwork.kernel.org/api/1.3/patches/14815481/) |
-| 4.2 Recipients and tests | The submission went to Hans Ulli Kroll,
-Andrew Lunn, David Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni,
-and Michał Mirosław, with `netdev` copied. There was no formal review or
-hardware-test trailer. Patchwork recorded successful 32-bit, Clang, and
-allmodconfig build checks. It also recorded a missing ARM-list Cc
-warning and warnings on aggregate CI runs. [Submission
-headers](https://lists.openwall.net/netdev/2026/09/14/430) · [CI
-checks](https://patchwork.kernel.org/api/1.3/patches/14815481/checks/) |
-| 4.3 Bug report | The commit links to the patch submission. I found no
-separate user report, syzbot report, measured poll delay, or affected-
-user count for this condition. |
-| 4.4 Series | This was patch 2/2. Patch 1 acknowledges an RX FIFO
-overrun using the correct status bit. The local source and apply check
-establish that the descriptor fix can be taken independently. [Series
-cover](https://lists.openwall.net/netdev/2026/09/14/428) |
-| 4.5 Stable discussion | The stable-list subject search returned no
-matches for this candidate. A broader Cortina/EOF/descriptor query found
-the earlier drop-accounting patch. I found no stable-specific
-nomination, objection, or reason to exclude this fix. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `gmac_get_queue_page()` looks up a DMA buffer page.
-`gmac_rx()` consumes descriptors and assembles frames.
-`gmac_napi_poll()` controls completion, refill, and the work count
-reported to NAPI. |
-| 5.2 Callers | `gmac_napi_poll()` is the sole caller of `gmac_rx()` and
-is registered by `gemini_ethernet_port_probe()`. Both `gmac_rx()` and
-`gmac_cleanup_rxq()` call the page lookup helper. The latter runs during
-interface shutdown and open-error cleanup. [Callback
-registration](/home/sasha/linux-
-cve/drivers/net/ethernet/cortina/gemini.c:2562) · [Cleanup
-caller](/home/sasha/linux-cve/drivers/net/ethernet/cortina/gemini.c:790)
-|
-| 5.3 Callees | The lookup scans `freeq_pages`. RX reads the hardware
-queue pointers, handles skb fragments, calls `napi_gro_frags()` on
-delivery, releases pages on drops, and writes back the read pointer. The
-poll callback calls `geth_fill_freeq()`, `napi_complete_done()`, and
-`gmac_enable_rx_irq()` as appropriate. |
-| 5.4 Reachability | Opening the port registers `gmac_irq()` and enables
-NAPI and DMA. An RX queue interrupt masks RX interrupts and schedules
-NAPI directly or through the coalescing timer. The networking core then
-calls the registered poll function. Ordinary reception reaches this
-code. I found no evidence that ordinary packets or an unprivileged
-application can force the hardware to omit EOF. [RX interrupt
-path](/home/sasha/linux-cve/drivers/net/ethernet/cortina/gemini.c:1779)
-· [Port open](/home/sasha/linux-
-cve/drivers/net/ethernet/cortina/gemini.c:1844) |
-| 5.5 Similar patterns | The Cortina directory contains one RX NAPI poll
-loop. The nearby cleanup loop also walks a ring snapshot, but its
-purpose is to release the queue during teardown. Its separate missing-
-page diagnostic is outside the poll path. |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The local loop still tests `budget && w != r` and
-decrements budget only under `EOF_BIT`. [Loop
-condition](/home/sasha/linux-
-cve/drivers/net/ethernet/cortina/gemini.c:1478) · [Budget
-charge](/home/sasha/linux-
-cve/drivers/net/ethernet/cortina/gemini.c:1571) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index`
-passed. The only `gemini.c` difference between the candidate’s parent
-and local `HEAD` is the unrelated overrun-acknowledgement line. I
-applied the patch to a temporary copy of local `HEAD` and compiled
-`gemini.o` with `ARCH=arm LLVM=1` and `gemini_defconfig`. |
-| 6.3 Equivalent fixes | The related local fixes count completed frames
-and consumed buffers. Neither places `consumed` in the loop condition or
-requests another poll on descriptor exhaustion. The candidate itself is
-not an ancestor of `HEAD`. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in system-wide scope. This is the
-Ethernet datapath for Cortina/StorLink Gemini hardware, gated by
-`CONFIG_GEMINI_ETHERNET`. [Driver Kconfig](/home/sasha/linux-
-cve/drivers/net/ethernet/cortina/Kconfig:14) |
-| 7.2 Activity | The path-limited 20-commit history shows active RX
-maintenance in May and September 2026, including fragment carry-over,
-budget accounting, refill, and interrupt handling. The underlying loop
-predates that work. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users running the Gemini Ethernet driver on an active
-port. |
-| 8.2 Trigger | The descriptor cap matters when a ring snapshot contains
-more descriptor work than the allowance and too few EOFs to exhaust the
-packet budget first. The default ring has **512 slots**. With the
-registered NAPI weight of 64 and `gemini_defconfig` fragment limit of
-17, the cap is **1,088 descriptors**. At those defaults, rate-limiting
-is the immediate benefit. The cap matters for larger configured rings,
-advertised up to **32,768 slots**, or smaller poll budgets. Trigger
-frequency on hardware is unknown. [Ring defaults](/home/sasha/linux-
-cve/drivers/net/ethernet/cortina/gemini.c:69) · [Ring
-maximum](/home/sasha/linux-
-cve/drivers/net/ethernet/cortina/gemini.c:2205) · [NAPI
-weight](/home/sasha/linux-cve/include/linux/netdevice.h:2899) |
-| 8.3 Severity | **MEDIUM.** A poll can perform a long sequence of
-descriptor operations and repeated error prints before the networking
-core gets to check its softirq time limit. This can delay other receive
-work on that CPU. The snapshot bounds the old walk for valid ring
-indices. I found no measured stall, panic, corruption, or security
-impact. [Core time-budget check](/home/sasha/linux-
-cve/net/core/dev.c:8091) |
-| 8.4 Balance | **Moderate benefit, low regression risk.** The patch
-bounds a specific source of receive latency and log flooding. It
-preserves actual frame and descriptor accounting. The trade-offs are an
-additional poll when the cap is reached and suppression of repeated
-diagnostics. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The evidence for backporting is the local EOF-only loop,
-the size of the configurable ring, the core’s between-poll time check,
-the clean application, and successful ARM compilation and callback
-tests. The limits on the benefit are the smaller default ring, hardware-
-specific scope, and lack of a measured field incident. Hardware
-frequency and worst-case latency remain unresolved.
-
-**9.2 Record:** I applied the requested criteria against the checkout’s
-[stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:7).
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | The loop and completion
-conditions agree with the NAPI contract. The ARM driver built, and seven
-isolated callback cases passed. Hardware behavior was not tested. |
-| Fixes a real bug | **PASS** | A pending descriptor advances the ring
-even when it consumes no packet budget. Several error paths can print
-once per descriptor. |
-| Important issue | **PASS** | Bounding receive work and repeated
-logging addresses a concrete availability and latency issue of medium
-severity. |
-| Small and contained | **PASS** | One driver, three private functions,
-32 changed lines. The standard three-line-context rendering has 104
-hunk-body lines. The identical change with two context lines is 97 lines
-including headers and also passes the apply check. |
-| No new features or APIs | **PASS** | The interface change is private
-to `gmac_rx()` and its sole caller. |
-| Applies to the local tree | **PASS** | Verified against the index and
-by compiling the patched local source without adjustment. |
-
-**9.3 Record:** No exception category is needed. This is a receive-path
-correctness fix.
-
-**9.4 Record:** Recommend inclusion in v7.3.6 on the demonstrated work
-bound and clean local fit. The decision does not depend on an assumed
-crash, exploit, or stable nomination.
-
-### Verification
-
-| Phase | Checks performed and results |
-|---|---|
-| 1 | Checked the repository root, `HEAD`, `git describe`, and Makefile
-version. Path-limited subject searches located the upstream commit. Read
-its full message and compared its trailers with the posted v2. |
-| 2 | Compared the supplied preimage and postimage with `git diff-tree`,
-`git diff`, and `--numstat`. Read the local RX loop, error branches,
-state writeback, and callback. Verified the rate-limiter declarations
-and implementations. |
-| 3 | Ran line-limited `git blame`, inspected the introducing driver and
-later EOF-accounting diff, and checked release-tag file contents. Ran
-path-limited file, function, and author histories. Used `git merge-base
---is-ancestor` to verify the named prerequisites and checked maintainer
-roles. |
-| 4 | `b4 dig -c` and `-w` encountered HTTP 503, including on retry.
-`-a` recovered partial revision information. Direct archive fetches also
-failed. `lei` retrieved both complete threads, and Patchwork supplied
-the revision hashes, comments, commit match, and CI results. Initial
-quoted stable searches timed out. The successful subject and mechanism
-searches gave the results in 4.5. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-traced registration, IRQ and timer scheduling, the poll callback, page
-lookup, cleanup, and the NAPI core’s repoll path. Searched the Cortina
-directory for sibling poll loops. |
-| 6 | Compared the candidate parent’s file with `HEAD`, searched related
-local fixes, and ran both apply checks. Two preliminary scratch builds
-lacked unrelated kernel build inputs. After including them, the target
-produced a 32-bit ARM EABI5 `gemini.o` with `CONFIG_GEMINI_ETHERNET=y`.
-The checkout’s driver file remained unchanged. |
-| 7 | Read the driver Kconfig, Makefile, `MAINTAINERS`, and last 20
-directory commits to verify hardware scope and maintenance activity. |
-| 8 | Checked the ring allocation, default order, ethtool maximum, NAPI
-registration weight, fragment configuration, and core time-limit check.
-These establish the work bounds. Field frequency, elapsed latency, and
-unprivileged control of EOF are **unverified**. |
-| 9 | Read the local stable rules and counted both diff renderings.
-Tested the actual patched `gmac_napi_poll()` body with mocked RX results
-and core helpers. All seven cases passed, covering zero budget, empty
-ring, under-budget completion, declined completion, full packet budget,
-and descriptor exhaustion with zero or some completed frames. These are
-callback tests. On-device DMA and IRQ behavior remain **unverified**. |
+| 1 | Located the exact non-merge commit by path-limited subject search.
+Read its complete message, trailers, reproducer, and extent dump. |
+| 2 | Compared the supplied blob IDs and upstream `git show` diff.
+Confirmed one hunk, +14/−5, and a clean `git show --check`. Read both
+flag consumers. |
+| 3 | Ran line-range blame, inspected original and moved code with `git
+show`, checked release-tag source and `merge-base --is-ancestor`, and
+searched file, function, and author history with path limits. Confirmed
+the distinction between the original conflict, later ioctl validation,
+and the adjacent `nodatasum` fix. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the original thread,
+the fstests submission and replies, and the related stable discussion.
+Direct web archive requests had access errors. The mailing-list tools
+recovered the cited messages. Candidate-specific stable discussion and a
+merged fstests revision were not verified. |
+| 5 | Used `git grep`, `rg`, and source reads to trace all five direct
+callers, VFS create and ioctl dispatch, capability checks, inode-item
+persistence, property validation, and writeback. No semcode tool was
+available. |
+| 6 | Verified `HEAD` and Makefile version, inspected the live
+assignments, checked candidate and related-commit ancestry, and dry-
+applied against the index and working tree. The reviewed source file
+matched `HEAD` after testing. |
+| 7 | Read the Btrfs `MAINTAINERS` and Kconfig entries and the latest 20
+path-limited subsystem commits. |
+| 8 | Compiled and ran a userspace harness using code extracted before
+and after applying the patch to a temporary v7.3.6 source copy. The
+first harness build missed a tab-separated UAPI definition. After
+correcting the extraction, all 24 cases passed. This tested flag logic.
+The local `.config` disables Btrfs, and I did not run a mounted-
+filesystem test on a patched v7.3.6 kernel. |
+| 9 | Compared the observed impact, diff scope, test results, and clean
+application with the local stable rules. The decision rests on technical
+behavior in v7.3.6. |
 
 **YES**
 
- drivers/net/ethernet/cortina/gemini.c | 32 ++++++++++++++++++---------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+ fs/btrfs/inode.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-index 2dd2fa801829c..2fe7fd0202d26 100644
---- a/drivers/net/ethernet/cortina/gemini.c
-+++ b/drivers/net/ethernet/cortina/gemini.c
-@@ -16,6 +16,7 @@
- #include <linux/kernel.h>
- #include <linux/init.h>
- #include <linux/module.h>
-+#include <linux/net.h>
- #include <linux/platform_device.h>
- #include <linux/spinlock.h>
- #include <linux/slab.h>
-@@ -736,7 +737,8 @@ gmac_get_queue_page(struct gemini_ethernet *geth,
- 	mapping = addr & PAGE_MASK;
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 705e6b0635c96..4a8fc72fc80de 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -6683,11 +6683,20 @@ int btrfs_create_new_inode(struct btrfs_trans_handle *trans,
  
- 	if (!geth->freeq_pages) {
--		dev_err(geth->dev, "try to get page with no page list\n");
-+		dev_err_ratelimited(geth->dev,
-+				    "try to get page with no page list\n");
- 		return NULL;
+ 	btrfs_set_inode_mapping_order(BTRFS_I(inode));
+ 	if (S_ISREG(inode->i_mode)) {
+-		if (btrfs_test_opt(fs_info, NODATASUM))
+-			BTRFS_I(inode)->flags |= BTRFS_INODE_NODATASUM;
+-		if (btrfs_test_opt(fs_info, NODATACOW))
+-			BTRFS_I(inode)->flags |= BTRFS_INODE_NODATACOW |
+-				BTRFS_INODE_NODATASUM;
++		/*
++		 * If we inherited compression from the parent directory, it
++		 * takes precedence to nodatacow/nodatasum and we don't set
++		 * compression along with nodatacow/nodatasun, otherwise if a
++		 * user attempts to change some other attribute (say chattr +i),
++		 * it will fail at -EINVAL.
++		 */
++		if (!(BTRFS_I(inode)->flags & BTRFS_INODE_COMPRESS)) {
++			if (btrfs_test_opt(fs_info, NODATASUM))
++				BTRFS_I(inode)->flags |= BTRFS_INODE_NODATASUM;
++			if (btrfs_test_opt(fs_info, NODATACOW))
++				BTRFS_I(inode)->flags |= BTRFS_INODE_NODATACOW |
++					BTRFS_INODE_NODATASUM;
++		}
+ 		btrfs_update_inode_mapping_flags(BTRFS_I(inode));
  	}
  
-@@ -1441,7 +1443,7 @@ static struct sk_buff *gmac_skb_if_good_frame(struct gemini_ethernet_port *port,
- }
- 
- static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
--			    unsigned int *freeq_consumed)
-+			    unsigned int *freeq_consumed, bool *reschedule)
- {
- 	struct gemini_ethernet_port *port = netdev_priv(netdev);
- 	unsigned short m = (1 << port->rxq_order) - 1;
-@@ -1449,6 +1451,8 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
- 	void __iomem *ptr_reg = port->rxq_rwptr;
- 	unsigned int frag_nr = port->rx_frag_nr;
- 	struct sk_buff *skb = port->rx_skb;
-+	/* Bound malformed chains while allowing maximum fragments per frame. */
-+	unsigned int desc_limit = budget * MAX_SKB_FRAGS;
- 	unsigned int consumed = 0;
- 	unsigned int frame_len, frag_len;
- 	struct gmac_rxdesc *rx = NULL;
-@@ -1475,7 +1479,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
- 	r = rw.bits.rptr;
- 	w = rw.bits.wptr;
- 
--	while (budget && w != r) {
-+	while (budget && consumed < desc_limit && w != r) {
- 		page = NULL;
- 		rx = port->rxq_ring + r;
- 		word0 = rx->word0;
-@@ -1502,15 +1506,18 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
- 		}
- 
- 		if (!mapping) {
--			netdev_err(netdev,
--				   "rxq[%u]: HW BUG: zero DMA desc\n", r);
-+			if (net_ratelimit())
-+				netdev_err(netdev,
-+					   "rxq[%u]: HW BUG: zero DMA desc\n",
-+					   r);
- 			goto err_drop;
- 		}
- 
- 		/* Freeq pointers are one page off */
- 		gpage = gmac_get_queue_page(geth, port, mapping + PAGE_SIZE);
- 		if (!gpage) {
--			dev_err(geth->dev, "could not find mapping\n");
-+			dev_err_ratelimited(geth->dev,
-+					    "could not find mapping\n");
- 			goto err_drop;
- 		}
- 		page = gpage->page;
-@@ -1535,7 +1542,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
- 		if (frag_nr == MAX_SKB_FRAGS)
- 			goto err_drop;
- 
--		if (frag_len == 0)
-+		if (frag_len == 0 && net_ratelimit())
- 			netdev_err(netdev, "Received fragment with len = 0\n");
- 
- 		skb_fill_page_desc(skb, frag_nr, page, page_offs, frag_len);
-@@ -1579,6 +1586,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
- 	port->rx_frag_nr = frag_nr;
- 	port->rx_dropping = dropping;
- 	*freeq_consumed = consumed;
-+	*reschedule = budget && w != r;
- 	writew(r, ptr_reg);
- 	return received;
- }
-@@ -1590,12 +1598,13 @@ static int gmac_napi_poll(struct napi_struct *napi, int budget)
- 	unsigned int freeq_threshold;
- 	unsigned int freeq_consumed;
- 	unsigned int received;
-+	bool reschedule;
- 
- 	freeq_threshold = 1 << (geth->freeq_order - 1);
- 	u64_stats_update_begin(&port->rx_stats_syncp);
- 
--	received = gmac_rx(napi->dev, budget, &freeq_consumed);
--	if (received < budget)
-+	received = gmac_rx(napi->dev, budget, &freeq_consumed, &reschedule);
-+	if (!reschedule && received < budget)
- 		++port->rx_napi_exits;
- 
- 	u64_stats_update_end(&port->rx_stats_syncp);
-@@ -1606,10 +1615,11 @@ static int gmac_napi_poll(struct napi_struct *napi, int budget)
- 		geth_fill_freeq(geth, true);
- 	}
- 
--	if (received < budget && napi_complete_done(napi, received))
-+	if (!reschedule && received < budget &&
-+	    napi_complete_done(napi, received))
- 		gmac_enable_rx_irq(napi->dev, 1);
- 
--	return received;
-+	return reschedule ? budget : received;
- }
- 
- static void gmac_dump_dma_state(struct net_device *netdev)
 -- 
 2.53.0
 
