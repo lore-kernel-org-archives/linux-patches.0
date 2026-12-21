@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875404;
-	b=k7szwuTxo4UcxswZ8nhoPgGDuIb7VAgQDsMvadAe4yAPtNXEUFzHHtg/2Xva+Up3StXi
-	 GvT0hplWoK2Dq6GeKcwruFqs4RVCJBabuASkAUina4+tFw5S2Tp33oUVQyWXE1/ZRUmNB
-	 acwsoghxNrPocHExb9t7yF/egwdICqeB/PiTDhIWtIi2faDf9fHlxkSWQzCwaaFq3tSIz
-	 jTQKq/vHD19w1lV2Ks8wiyqaCGYKK1X2LvPkM3mD+LM/KU+qXNu4Ip2KpAO0FS9jE0HGF
-	 +tHr2LQbPX5gqMGNAQDFvBhElqVjrW8Szf7kCLkC6s74CgGtnGVO88XdUS1PO2S93wA==
+	t=1797875397;
+	b=KCJ+0iW5V2c8KYOy8DOeueI63LaycWa5VmIHOWyNvzCoyXO1kqKHaZdWRYd9btSwXqRS
+	 9YCHVVrPuYKuT2EPOSFTcdLE5olDvh9GplIaePnrTRThb/mOK34bmKec+XwvLth7clt2P
+	 8CL5IeshXsBjNwBru3Pb2lh5hxjVCdbCHV7b/r64FrRVIMOOtLDdfSTAR9PYv3yHNZJJu
+	 h1jXhx/Mqo1haLmN3np9lPMBdhXUouRU102vysFvDs9/ymOeP6tFRECPQrT0OgWA6bKwl
+	 CB69gtbEy/FldZfLibvuYlSS/H7orrrIDfx7+RsC+CDlnslD/styiUg+ylgrpcapa7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875397;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=5odN2dvs4QWJPejJWgCuV3veV41CHyBmD9JKpSlu/Ag=;
-	b=FXhRapp5+0auBHejsGWeu39CLzBnbLxP8e44i0oGqSTeoCGGCI/+vbjIoav2+mbcyQ0s
-	 IlmNiRN9+kqX3JKK8WLxI/0Vy13Mbywp+Ga/C47/a9+htgqOtKsrQdDYXOA2R0FNyZU6j
-	 08MV4+wOZHyYveiuEPHXi+34HSFgPcEnyP1aUU+ksZV8rb12ZFKxJYCuEaVBs+k+5Icny
-	 J0xqh/F4oWcERIO5WLCXRYQGY8fMcamD68YlV6ohvV3q9ImTGlWQFJLVnqg4+SrJr3ZMN
-	 Bw1retIHHxYBQCjSPmlf3h8AcsshXTYu5XY/XTHHIBJescO5tPQF6SGA+38/K1PFfqw==
+	bh=r6yDIPicy181kq073bm7hArgJA2dlHiZXPaGxnfpnBM=;
+	b=PWDbqmXmFbBrFDjgVDfolEC70lcC8MtvhkVdyiasr74IhR0ZG9j6jxqrEmI3VlWsWjc2
+	 2RgVS68QObRZUJbLS2ppkXGdn7ZhCqN4YMlHdJ+TRHlV5xMe2eFaIsLl/8FD2w/AsIAHW
+	 dxI8Aq8ZMY3VnrlEcNa9qwbVi+7Cu3zYD0qv4emAn6ckqEZ4xio9E5i/946V8S+C8HhQm
+	 MvCWgUR06QkuY79L7x7QIT091gpL2OXmAKCfS5zgD8+Et7uqqUmQDgQ89a5nlpbeWShzK
+	 PZxYEvAeMsoBVCkUncyOASYl2Z5X5w/z52RBFdlDTVDnnY+SU+q8O0sSNyBDEnYc+Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaajjGC+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbqD3ju9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E35A3608EBE4;
-	Mon, 21 Dec 2026 17:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA806608EBC4;
+	Mon, 21 Dec 2026 17:49:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaajjGC+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3BE1F000DA;
-	Mon, 21 Dec 2026 17:50:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbqD3ju9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634E41F000DC;
+	Mon, 21 Dec 2026 17:49:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875403;
-	bh=5odN2dvs4QWJPejJWgCuV3veV41CHyBmD9JKpSlu/Ag=;
+	s=k20260515; t=1797875397;
+	bh=r6yDIPicy181kq073bm7hArgJA2dlHiZXPaGxnfpnBM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AaajjGC+XjCJUWItWwxJ98foR+tbtlDYXdCZyqAe9BRY9Sj7pjEMFgGnqRiKY7ukh
-	 a0nfTYHL8IvMjUlbAGpxakGYkDDYwgP7Rx1zFG4aH7E6O/TtFs6GXXxLoROuhJvxeb
-	 q2R52J1sGk6jPM0iSQLHEPFlnhrRe0ScD/dsT1LJAPr5QON3ESRj/ZMyxoXD+veEOI
-	 acvtIXAcjLDid0bz/MtJFka735yvg2DZJohjLHcNidYszu0ko+AF5yqoIAUfgOspKJ
-	 Cf044/X1yIAYdUqDOwspd2HAXGAW9Z2/CfUYNJ38DGrQiSab6SguB1IKIzWF3+2+z9
-	 aCDAWr/5ZUHoQ==
+	b=AbqD3ju9sNoBzGMDAJKecsWJ2/YC5UiYFdY+XZMkVGUp201pbzdqQ3VcRdAKtbvwv
+	 0sUCphUG7wckh1J9g/hN2ZD5Uqr1B5T7LeTzXNbu3ETa02IOQqb7mWHyEHl/oS1KeL
+	 AIRFt5FzFw46APbyESu2NyKsoNBZCiFNkY1aQ/UVSvfQW+t4JfNmFJVV8ZHbtjUdch
+	 A4m2qMDFbKVRBIt1kb8B2Gj4dNOASSgWcLVsYQtGdC2ayL8C+cJRsv4W7fitLE287c
+	 0wLnu961cgkxTXro4h7eOd4wqJRFIWtwBvDbP0NI59UlIj9OhNKoRGVzOSIz6k6+/F
+	 nfVfGiXxoDhTQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: Andre Eikmeyer <dev@deq.rocks>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gilad@benyossef.com,
-	davem@davemloft.net,
-	linux-crypto@vger.kernel.org,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] crypto: ccree - use crypto_memneq() to compare AEAD tag
-Date: Mon, 21 Dec 2026 12:08:36 -0500
-Message-ID: <20261221171316.1184659-1201-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] HID: apple-touchbar: avoid nested runtime PM in PM callbacks
+Date: Mon, 21 Dec 2026 12:08:32 -0500
+Message-ID: <20261221171316.1184659-1197-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,326 +71,398 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>
+From: Andre Eikmeyer <dev@deq.rocks>
 
-[ Upstream commit 97e5869514bd4800593d5b13dc01c42f7d6a1ccc ]
+[ Upstream commit 2dc4e4317684b541f89e77da06de59bdf508f362 ]
 
-cc_aead_complete() compares the computed MAC against the received ICV
-with memcmp(), which short-circuits on the first differing byte and
-leaks tag-match length via timing. Use crypto_memneq() instead.
+Runtime suspend of the Touch Bar display stalls because its HID suspend
+callback requests a runtime PM resume while already running as part of the
+same USB PM transition. The nested request waits for the transition that
+invoked the callback to finish.
 
-Assisted-by: gregkh_clanker_t1000
-Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+The matching resume callback has the same problem. It can stall after the
+virtual host controller has successfully resumed the port.
+
+The mode update is therefore split into an active-device helper and a
+runtime-PM-managed wrapper. Both PM callbacks call the active-device
+helper and no longer acquire a nested runtime PM reference.
+
+We maintain the apple-bce/t2bce virtual host controller used on these
+systems. Although that module is not yet upstream, its runtime PM path has
+already been adjusted so the complete suspend and resume cycle works with
+this change.
+
+Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The AEAD tag check in this 7.3.6 tree still uses a short-circuiting
-`memcmp()`. Replacing it with `crypto_memneq()` is a two-line security
-fix that applies cleanly here.
+**Backport `2dc4e4317684` to the checked-out v7.3.6 tree.** Its Touch
+Bar driver can synchronously request a USB resume from inside the very
+power transition that must finish to satisfy that request. The patch
+removes that circular wait from suspend, resume, and reset-resume while
+preserving power management for ordinary mode changes. The upstream diff
+applies cleanly, and the patched driver object compiled against this
+checkout.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message forensics
 
-**Step 1.1:** Record: [crypto: ccree] [use] [constant-time compare of
-the AEAD authentication tag in `cc_aead_complete()`]. The verb is not
-"fix", but the body describes a timing leak.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `HID: apple-touchbar`, action `avoid`. The stated intent
+is to remove nested runtime PM requests from the Touch Bar’s PM
+callbacks. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Andre Eikmeyer
+<dev@deq.rocks>` and `Signed-off-by: Jiri Kosina <jkosina@suse.com>`.
+There are no reporter, tester, reviewer, acknowledgement, link, fixes,
+or stable trailers. |
+| 1.3 Body | Eikmeyer reports that runtime suspend stalls and that
+resume can stall even after the virtual host controller resumes the
+port. He reports a working suspend/resume cycle with the HID change and
+an adjusted `apple-bce`/`t2bce` controller. The message gives no
+affected kernel version, stack trace, or reproduction procedure. |
+| 1.4 Hidden fix | The helper split fixes an explicitly described
+deadlock. Its purpose is to let callbacks update the mode without
+synchronously reacquiring power. |
 
-**Step 1.2:** Record: No `Fixes:`, no `Reported-by:`, no `Tested-by:`,
-no `Reviewed-by:`, no `Link:`, no `Cc: stable`. Sign-offs are David
-C.C.M. Gall and Herbert Xu (crypto maintainer). `Assisted-by:
-gregkh_clanker_t1000` is in the submitted patch itself. Absence of
-`Fixes:` and `Cc: stable` is expected for this review and is not a
-negative signal.
+### Phase 2 — Diff analysis
 
-**Step 1.3:** Record: On AEAD decrypt, `cc_aead_complete()` compares the
-computed MAC (`mac_buf`) with the received ICV (`icv_virt_addr`) using
-`memcmp()`. `memcmp()` returns at the first differing byte, so
-completion latency leaks how long the tag prefix matched. The
-replacement is `crypto_memneq()`. No stack trace, no named kernel
-version, no reproducer in the message.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/hid/hid-appletb-kbd.c`, with **23
+insertions and 14 deletions**. The patch changes
+`appletb_kbd_set_mode()`, `appletb_kbd_suspend()`, and
+`appletb_kbd_resume()`, and adds the static helper
+`appletb_kbd_set_mode_active()`. |
+| 2.2 Before and after | **First hunk:** the old setter acquired
+`PM_HINT_FULLON`, set the HID field, requested the report, updated
+`current_mode`, and released power. The wrapper still balances a
+successful power acquisition even if setting the field fails. The new
+helper performs only the mode update. **Second hunk:** suspend still
+saves the current mode and requests OFF. Resume still requests the saved
+mode. Both callbacks now use the helper directly and return its status.
+|
+| 2.3 Mechanism | This is a synchronous PM self-deadlock. On USB HID,
+`PM_HINT_FULLON` requests an interface resume. That can require resuming
+the parent USB device, whose current transition is waiting for the HID
+callback to return. |
+| 2.4 Quality and risk | The change removes the synchronous acquisition
+at the affected call sites. Two details matter for review: USB HID can
+defer the OFF report until resume, and a `hid_set_field()` failure can
+now reject runtime suspend. USB core explicitly ignores interface
+suspend errors during system sleep. |
 
-**Step 1.4:** Record: This is a bug fix stated directly, not a cleanup
-disguised as one. It changes only the comparison primitive used for
-authentication.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `8e9b9152cfbdc` introduced the powered setter and calls
+from suspend and reset-resume. It first appears in the v6.15 release
+cycle. `1965445e13c09` subsequently wired the same restore path to
+ordinary resume. Both commits are ancestors of local `HEAD`. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. Inspecting the
+introducing commit independently confirmed the original callback bodies.
+|
+| 3.3 File history | `1965445e13c09` is the relevant intervening PM
+change. More recent local changes moved inactivity work to workqueues
+and changed the workqueue used. The candidate’s parent and local `HEAD`
+have the identical driver file. |
+| 3.4 Author | Eikmeyer identifies himself as a maintainer of the
+external controller. Local HID history also credits him with
+`2b5d1495bd101`, preserving the T2 keyboard backlight across resume, and
+`42b31c80e4bee`, changing its LED name. `MAINTAINERS` lists Kosina and
+Benjamin Tissoires for HID. |
+| 3.5 Prerequisites | The helper uses interfaces already called by the
+local driver. No companion kernel patch is required to apply or compile
+it. The author’s end-to-end result used the adjusted external
+controller. |
 
-**Step 2.1:** Record: `drivers/crypto/ccree/cc_aead.c`, +2/−2. One
-function, `cc_aead_complete()`. Single-file surgical change.
+### Phase 4 — Mailing-list research
 
-**Step 2.2:** Record: On the decrypt completion path, after a successful
-hardware operation, the tag check changes from `if (memcmp(...) != 0)`
-to `if (crypto_memneq(...))`. Mismatch handling is unchanged: debug
-message, `sg_zero_buffer()` of the destination, `err = -EBADMSG`.
-Encrypt and error paths are untouched.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID and
+found one revision, v1. Sashiko-bot raised three concerns: deferred OFF
+delivery, callback error propagation, and the pre-existing Fn input
+handler calling a potentially sleeping function. Kosina’s reply records
+a changelog edit and acceptance. The thread contains no NAK or stable
+nomination. [Original submission](https://patch.msgid.link/2026081014035
+2.35866-1-dev@deq.rocks) · [Full review thread](https://lore-
+kernel.gnuweeb.org/linux-
+input/20260810144325.58EF01F000E9@smtp.kernel.org/T/) |
+| 4.2 Recipients | `b4 dig -w` confirmed both HID maintainers received
+the submission, with `linux-input` and `linux-kernel` copied. Kosina
+replied. The record establishes receipt by Tissoires, without an
+individual review from him. |
+| 4.3 Bug report | The author’s submission is the first-hand report. The
+archive search found no separate report establishing a user count or
+independent hardware test. [Author’s
+report](https://lists.openwall.net/linux-kernel/2026/08/10/1454) |
+| 4.4 Series | `b4 dig -a` and the archived subject show a single
+standalone patch. The thread identifies the external controller
+adjustment but gives no revision for it. |
+| 4.5 Stable discussion | The stable archive mirror returned no exact-
+subject match. A broader search returned an unrelated review cover
+letter. I found no stable-specific technical objection or nomination in
+those results. [Stable archive search](https://lore-kernel.gnuweeb.org/s
+table/?q=s%3A%22avoid+nested+runtime+PM+in+PM+callbacks%22) |
 
-**Step 2.3:** Record: Memory-safety / cryptographic correctness.
-`lib/string.c` `memcmp()` breaks out of both the word loop and the byte
-loop on the first mismatch, so the running time tracks the matching
-prefix length. `crypto_memneq()` (`include/crypto/utils.h`) returns 0
-when equal and 1 otherwise, and `__crypto_memneq()` XORs every byte with
-`OPTIMIZER_HIDE_VAR`. The boolean condition stays "mismatch".
-`cc_aead.c` already includes `<crypto/algapi.h>`, which includes
-`<crypto/utils.h>`.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4:** Record: Obviously correct and minimal. Polarity matches.
-No new lock, no API change, no extra error path. Regression risk is a
-few extra cycles on every AEAD verify, which is the point of a constant-
-time compare. `authsize == 0` is already rejected in
-`cc_aead_setauthsize()`.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The affected functions are the powered mode setter,
+the new active-device setter, suspend, and the resume function shared by
+`.resume` and `.reset_resume`. |
+| 5.2 Callers | The sysfs mode store, Fn input handler, probe, and
+remove continue through the powered wrapper. USB HID dispatches suspend
+and both resume variants through the registered HID callbacks. The Fn
+handler’s power acquisition predates this patch. |
+| 5.3 Callees | The new helper calls `hid_set_field()` and then
+`hid_hw_request(HID_REQ_SET_REPORT)`. The latter returns `void`, so
+helper success does not establish USB delivery. During autosuspend, USB
+HID sets `HID_SUSPENDED` before calling the driver. Both output and
+control queue restart functions check that flag, and resume restarts the
+queues. [USB HID queue handling](/home/sasha/linux-
+cve/drivers/hid/usbhid/hid-core.c:193) · [Suspend
+ordering](/home/sasha/linux-cve/drivers/hid/usbhid/hid-core.c:1605) |
+| 5.4 Call chain | USB runtime suspend/resume enters
+`usb_suspend_both()` or `usb_resume_both()`, which dispatches to the
+interface driver and then the Touch Bar callback. The old return path
+into PM was `hid_hw_power()` → `usbhid_power()` →
+`usb_autopm_get_interface()` → `pm_runtime_resume_and_get()`. The PM
+core can synchronously resume the parent and wait while it is
+`RPM_SUSPENDING` or `RPM_RESUMING`. This establishes the circular wait
+on the local tree. [USB interface power acquisition](/home/sasha/linux-
+cve/drivers/usb/core/driver.c:1866) · [Runtime PM
+wait](/home/sasha/linux-cve/drivers/base/power/runtime.c:829) |
+| 5.5 Similar code | The sibling Touch Bar backlight driver uses
+`hid_hw_power()` in its brightness path. Its HID driver has no
+corresponding suspend/resume callbacks. The specific callback recursion
+is present in the keyboard-mode driver. |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: `git blame` attributes the `memcmp()` to
-`ff27e85a85bbd` ("crypto: ccree - add AEAD support", Gilad Ben-Yossef,
-2018-02-15). That commit is an ancestor of HEAD. The compare has been in
-this driver since AEAD support was added.
+| Step | Record: |
+|---|---|
+| 6.1 Target and bug presence | Local `HEAD` is `1a0388846138e`, tagged
+**v7.3.6**. `make -s kernelversion` returned `7.3.6`. The powered call
+and both affected callback bodies are present. [Local
+setter](/home/sasha/linux-cve/drivers/hid/hid-appletb-kbd.c:90) · [Local
+callbacks](/home/sasha/linux-cve/drivers/hid/hid-appletb-kbd.c:485) |
+| 6.2 Backport difficulty | **Clean apply.** Local `HEAD` and the
+upstream parent both use driver blob `5cc27066f6026`. `git apply
+--check` passed. An isolated Kbuild compile of the patched file produced
+an x86-64 object containing the PM callbacks. |
+| 6.3 Equivalent fixes | The path-limited history search found the
+earlier resume registration. Inspection of the current callback bodies
+and the exact preimage match establish that the nested acquisition
+remains. |
 
-**Step 3.2:** Record: No `Fixes:` tag. The introducing commit is the one
-above, and it is in this tree.
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Recent `cc_aead.c` history is comment, DMA-
-alignment, and string cleanups. None of them touch this compare. The
-patch is standalone, not "patch X/Y".
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in breadth. The change is confined to
+the Apple Touch Bar HID keyboard-mode driver. USB core, HID core, and
+runtime PM core are callers or callees under investigation. The patch
+changes none of them. |
+| 7.2 Activity | The latest 20 local `drivers/hid/` commits show active
+maintenance, including November 2026 device-specific crash and teardown
+fixes. File-specific blame independently dates this defect to the
+original driver. |
 
-**Step 3.4:** Record: The author is not the ccree maintainer (Gilad Ben-
-Yossef, `MAINTAINERS`). The same author landed the same class of fix in
-this tree for other drivers, all committed by Herbert Xu on 2026-08-15:
-`7064af16d2b41` (sa2ul), `353b3a85136f2` (keembay GCM), `ff2ac77a034e0`
-(keembay CCM). Older precedent with an explicit stable tag:
-`79960943fdc11` (talitos) and `cb8affb55c7e6` (nx), both "Fix timing
-leak" and `Cc: stable@vger.kernel.org`.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: No prerequisite commit. `CRYPTO` selects
-`CRYPTO_LIB_UTILS`, which builds `lib/crypto/memneq.c`.
-`CRYPTO_DEV_CCREE` depends on `CRYPTO`, so `__crypto_memneq()` is linked
-whenever this driver is built. The patch can be applied on its own.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Hardware- and configuration-specific. The driver
+matches Apple USB `05ac:8302`, identified in its match table as the T2
+iBridge display on 2018/2019 MacBook Pros. Exposure requires the
+keyboard-mode driver and PM. [HID match and
+callbacks](/home/sasha/linux-cve/drivers/hid/hid-appletb-kbd.c:504) ·
+[Kconfig](/home/sasha/linux-cve/drivers/hid/Kconfig:171) |
+| 8.2 Trigger | The device must reach an eligible runtime PM transition.
+USB HID checks for conditions including idle output/control queues and
+no pressed keys before autosuspend. Once eligible, the failure follows
+from callback ordering without a timing race. Userspace can influence
+runtime PM policy through `power/control`. Trigger frequency and a
+direct unprivileged trigger were unverified. |
+| 8.3 Severity | **CRITICAL for the affected device transition:** the
+callback can wait indefinitely, preventing Touch Bar suspend or resume
+from completing. The evidence establishes a device PM hang. A machine-
+wide lockup was unverified. |
+| 8.4 Trade-off | **High benefit on affected hardware, low and localized
+backport risk.** The concrete trade-off is that OFF can remain queued
+until resume. A field-validation error can also reject autosuspend. On
+this tree, USB core discards interface errors during system suspend, and
+ordinary USB HID resume returns success after recording the driver
+status. No hardware-visible flicker was established. [System-sleep error
+handling](/home/sasha/linux-cve/drivers/usb/core/driver.c:1449) · [USB
+HID resume handling](/home/sasha/linux-cve/drivers/hid/usbhid/hid-
+core.c:1662) |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1:** Record: The submission is
-https://lists.openwall.net/linux-kernel/2026/08/15/573 and
-https://patchew.org/linux/aoCdZiqJjb5XDHHz@david.gall/ (Message-ID
-`<aoCdZiqJjb5XDHHz@david.gall>`, 2026-08-15). Single v1 patch. Herbert
-Xu replied on 2026-09-04 (`<apqXG0nEOByk-ABA@gondor.apana.org.au>`):
-"Patch applied. Thanks." No NAK, no requested changes, no stable
-nomination in the thread. `b4 dig` cannot be pointed at this commit
-because it is not in this checkout; the same tool on the sibling sa2ul
-commit found one v1 and an apply mail. lore.kernel.org returned 403 to
-direct fetch.
+**9.1 Record:** The evidence for backporting is the reported stall, the
+locally verified circular wait, the author-reported working cycle, the
+exact preimage match, and the successful object build. The
+countervailing evidence is the deferred OFF report and the changed
+field-error handling. Independent hardware testing, the exact external-
+controller revision, and any visible effect of deferred delivery remain
+unverified.
 
-**Step 4.2:** Record: To/Cc on the submission: Gilad Ben-Yossef (ccree
-maintainer), Herbert Xu, David S. Miller, `linux-crypto`, `linux-
-kernel`, and `gregkh@linuxfoundation.org`. The crypto maintainer applied
-it.
+**9.2 Record:**
 
-**Step 4.3:** Record: No bug-report `Link:` or `Reported-by:`. The
-defect is identified by code inspection. The driver itself documents the
-check as a CPU compare (`cc_buffer_mgr.c`: "ICV verification is made by
-CPU compare").
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The change removes the
+synchronous wait from both callbacks. The author reports a working full
+cycle with the adjusted controller. The patched object compiled locally.
+|
+| Fixes a real user-affecting bug | PASS | First-hand Touch Bar
+suspend/resume stall report, corroborated by the local call chain. |
+| Important issue | PASS | A device power transition can deadlock. |
+| Small and contained | PASS | One driver file, +23/−14, in two diff
+hunks. |
+| No new feature or public API | PASS | One file-local helper. Existing
+mode controls and report format are preserved. |
+| Applies to this tree | PASS | Identical preimage, successful apply
+check, and successful compile. |
 
-**Step 4.4:** Record: Not a multi-patch series. Sibling driver fixes are
-independent and already present in this tree. This ccree change does not
-depend on them.
+**9.3 Record:** No exception category is needed. The patch qualifies
+under the ordinary stable rule for a fix to a real hang. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
 
-**Step 4.5:** Record: No stable-list discussion of this ccree patch
-turned up. Nothing indicates it was rejected for stable.
+**9.4 Record:** Backport the upstream change to v7.3.6 as written. The
+external controller affects which systems can exercise the full cycle.
+The erroneous synchronous acquisition is in the driver shipped by this
+tree.
 
-## Phase 5: Code semantic analysis
+### Verification
 
-**Step 5.1:** Record: Only `cc_aead_complete()` is modified.
-
-**Step 5.2:** Record: The sole assignment is `cc_req.user_cb =
-cc_aead_complete` in `cc_proc_aead()`. Decrypt entry points that reach
-it: `cc_aead_decrypt`, `cc_rfc4309_ccm_decrypt`,
-`cc_rfc4106_gcm_decrypt`, `cc_rfc4543_gcm_decrypt`. Those are the
-`.decrypt` callbacks of the registered AEAD algorithms (authenc, CCM,
-GCM, and the IPsec RFC 4106/4309/4543 variants).
-
-**Step 5.3:** Record: On decrypt success the function unmaps DMA,
-restores `req->iv`, compares `mac_buf` (hardware digest written to
-`mac_buf_dma_addr`) with `icv_virt_addr` (received tag from the request
-scatterlist), and then calls `aead_request_complete()`. The compare sits
-on the request-completion latency path.
-
-**Step 5.4:** Record: Reachable from in-kernel AEAD users of this
-hardware, including IPsec ESP via the RFC algorithms, and from
-unprivileged userspace when `CRYPTO_USER_API_AEAD` is enabled (its
-Kconfig text says it gives unprivileged programs access to kernel AEAD
-algorithms). Only systems with a CryptoCell REE device and
-`CONFIG_CRYPTO_DEV_CCREE` (713, 703, 712, 710, 630) actually dispatch
-requests here. Tag lengths in this driver are 4–16 bytes for CCM/GCM and
-up to the hash size for authenc.
-
-**Step 5.5:** Record: This is the only `memcmp()` left under
-`drivers/crypto/ccree/`. The same tag compare in atmel-aes, talitos,
-sa2ul, keembay, stm32, tegra, and others already uses `crypto_memneq()`.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`, 2026-11-23). `cc_aead_complete()`
-still calls `memcmp()` at `drivers/crypto/ccree/cc_aead.c:229`. The bug
-is present. It was introduced with AEAD support in 2018.
-
-**Step 6.2:** Record: The hunk context in the candidate matches this
-file line for line (`@@ -209,42 +209,42 @@`). Expected to apply cleanly,
-with no local divergence around the compare.
-
-**Step 6.3:** Record: `git log --grep='memneq' -- drivers/crypto/ccree/`
-is empty. No earlier fix for this compare is in this tree. The sa2ul and
-keembay fixes are different drivers.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: Hardware crypto driver (`drivers/crypto/ccree/`).
-Criticality IMPORTANT for CryptoCell platforms, PERIPHERAL relative to
-the whole kernel. The failing property is AEAD integrity (INT-CTXT): a
-forged tag is accepted as authentic.
-
-**Step 7.2:** Record: The driver is still maintained (Gilad Ben-Yossef,
-status Supported) but the compare itself has been stable since 2018.
-Recent commits in the file are small cleanups.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific and config-specific. Users of Arm
-TrustZone CryptoCell REE AEAD (IPsec on those SoCs, and AF_ALG AEAD if
-that interface is on).
-
-**Step 8.2:** Record: Every successful decrypt completion runs the
-compare. An observer who can submit ciphertexts and time completion
-learns the matching tag prefix, then extends it. Unprivileged
-reachability requires `CRYPTO_USER_API_AEAD` plus this hardware being
-the chosen implementation. IPsec use requires the ability to send
-traffic through an SA that uses this driver. DMA unmap runs before the
-compare and adds noise; that does not remove the data-dependent early
-exit from the completion path. No public ccree-specific exploit was
-found.
-
-**Step 8.3:** Record: Timing oracle on authentication-tag verification.
-Failure mode is tag recovery / forgery, not a crash. Severity HIGH
-(security). The same class was backported for talitos and nx with `Cc:
-stable`.
-
-**Step 8.4:** Record: Benefit is high for CryptoCell AEAD users: it
-closes a tag oracle with the helper the crypto API provides for this.
-Risk is very low: two lines, same control flow, symbol already
-available, maintainer applied the identical patch. Benefit outweighs
-risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real timing leak in the actual CPU ICV check; generic
-`memcmp()` early-outs; `crypto_memneq()` is constant-time and already
-the local idiom; two-line change matches this file; present since 2018;
-crypto maintainer applied it; sibling fixes for the same bug are already
-in this tree; older identical fixes carried `Cc: stable`; reachable from
-AEAD decrypt, including unprivileged AF_ALG where that API is enabled.
-Against: limited to CryptoCell hardware; no dedicated bug report or
-exploit; completion-path noise makes a practical attack harder than the
-`memcmp()` leak itself; no `Tested-by`. Unresolved: lore.kernel.org
-fetches returned 403, so the thread was read via the openwall and
-patchew copies; arch-specific `memcmp()` overrides were not each
-disassembled (the generic implementation, and the `memcmp()` contract,
-do early-exit).
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Polarity and includes checked in
-   this tree. Maintainer applied it. No separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Decrypt tag check is data-
-   dependent in time on hardware that ships this driver.
-3. Important issue? PASS. Security (AEAD tag oracle), severity HIGH.
-4. Small and contained? PASS. +2/−2, one function.
-5. No new features or APIs? PASS.
-6. Can apply to the local tree? PASS. Context matches `v7.3.6` exactly,
-   and `crypto_memneq()` is already built with `CRYPTO`.
-
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception. It qualifies as an ordinary security bugfix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The authentication
-decision for ccree AEAD is a CPU `memcmp()` of the tag, that compare
-leaks the matching prefix, and the replacement is the constant-time
-helper this tree already uses for the same check in other drivers.
-
-Verification:
-- [Phase 1] Parsed the subject and body from the candidate. Tags
-  present: `Assisted-by`, two `Signed-off-by`. No `Fixes:`, `Reported-
-  by:`, `Cc: stable`, or `Link:`.
-- [Phase 2] Diff is `memcmp()` → `crypto_memneq()` in
-  `cc_aead_complete()` only. `include/crypto/utils.h` documents return 0
-  if equal, 1 otherwise. `lib/crypto/memneq.c` folds every byte with
-  `OPTIMIZER_HIDE_VAR`. `lib/string.c` `memcmp()` breaks on the first
-  differing word and byte.
-- [Phase 2] `cc_aead.c` includes `<crypto/algapi.h>`, which includes
-  `<crypto/utils.h>`. `authsize == 0` is rejected in
-  `cc_aead_setauthsize()`.
-- [Phase 3] `git blame -L 209,250 drivers/crypto/ccree/cc_aead.c`:
-  compare introduced by `ff27e85a85bbd`. `git merge-base --is-ancestor
-  ff27e85a85bbd HEAD` succeeded.
-- [Phase 3] `git log --oneline -20 -- drivers/crypto/ccree/cc_aead.c`:
-  no related tag-compare change. `git log --grep='memneq' --
-  drivers/crypto/ccree/` empty.
-- [Phase 3] Sibling commits in this tree: `7064af16d2b41`,
-  `353b3a85136f2`, `ff2ac77a034e0`. Stable precedent: `79960943fdc11`,
-  `cb8affb55c7e6`, both with `Cc: stable`.
-- [Phase 3] `crypto/Kconfig` `CRYPTO` selects `CRYPTO_LIB_UTILS`;
-  `lib/crypto/Makefile` builds `memneq.o` into `libcryptoutils.o`.
-  `CRYPTO_DEV_CCREE` depends on `CRYPTO`.
-- [Phase 4] Web search and openwall/patchew: v1 submitted 2026-08-15,
-  Herbert Xu "Patch applied" 2026-09-04. No NAK. `b4 dig -c
-  7064af16d2b41` and `-a`: sa2ul sibling is a single v1. lore.kernel.org
-  fetch of the ccree message returned 403.
-- [Phase 4] Stable-list web search for this subject did not find a
-  discussion.
-- [Phase 5] Call site: `cc_proc_aead()` sets `cc_req.user_cb =
-  cc_aead_complete`. Decrypt callers: `cc_aead_decrypt`,
-  `cc_rfc4309_ccm_decrypt`, `cc_rfc4106_gcm_decrypt`,
-  `cc_rfc4543_gcm_decrypt`.
-- [Phase 5] `cc_buffer_mgr.c` sets `icv_virt_addr` from the request SGL
-  and comments that ICV verification is a CPU compare. Hardware writes
-  the computed MAC to `mac_buf_dma_addr`.
-- [Phase 5] `crypto/Kconfig` `CRYPTO_USER_API_AEAD` is documented as
-  unprivileged userspace access. GCM auth sizes 4–16 and RFC4106 sizes
-  8/12/16 read from `cc_gcm_setauthsize` / `cc_rfc4106_gcm_setauthsize`.
-- [Phase 5] `git grep` of `memcmp` under `drivers/crypto/ccree` finds
-  only this call. Other crypto drivers already call `crypto_memneq` for
-  AEAD tags.
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`; local
-  source still has `memcmp` at line 229. Hunk context matches. No
-  existing ccree memneq commit.
-- [Phase 7] `MAINTAINERS` CCREE entry: Gilad Ben-Yossef, Supported,
-  `drivers/crypto/ccree/`.
-- [Phase 8] Failure mode is a tag timing oracle on decrypt completion,
-  severity HIGH. No ccree-specific exploit located.
-- UNVERIFIED: Did not fetch the lore thread directly (HTTP 403). Did not
-  measure whether DMA-unmap noise makes the oracle impractical on real
-  CryptoCell silicon. Those gaps do not change the verdict: the leak is
-  in the source, and the fix is the standard two-line replacement.
+- **Phase 1.** Read the upstream commit object with `git show -s
+  --format=fuller` and compared its subject, body, and trailers with the
+  submission.
+- **Phase 2.** Examined both upstream diff hunks, `--numstat`, the
+  complete local setter and PM callbacks, and `hid_set_field()` error
+  returns. `git show --check` passed.
+- **Phase 3.** Ran line-limited `git blame`, inspected the driver
+  introduction and resume-registration commits, checked ancestry against
+  `HEAD` and release boundaries, and searched path-limited file and
+  author history. Read the HID entry in `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Read the three-message thread. Direct Lore web requests failed with
+  HTTP 403 or fetch errors, so I checked the retrieved mbox and public-
+  inbox mirror. Exact-subject, author, symptom, and stable-list searches
+  gave the results recorded above. Searches of the controller
+  repositories did not identify the precise tested revision.
+- **Phase 5.** Semcode was unavailable. Traced callers and callees in
+  the Touch Bar, HID, USB, input, and runtime PM sources. Checked USB
+  interface parentage, synchronous versus asynchronous PM requests,
+  queue restart conditions, error handling, and the sibling backlight
+  driver.
+- **Phase 6.** Checked the exact `HEAD` tag, Makefile version, generated
+  build version, driver blob IDs, relevant ancestry, recent local
+  history, and `git apply --check`. Built the patched driver as an
+  isolated Kbuild object and inspected it with `file` and `nm`. The
+  checkout’s `.config` disables this optional driver, so the compile
+  explicitly targeted the object.
+- **Phase 7.** Read the driver’s Kconfig and Makefile entries and the
+  latest 20 path-limited HID commits.
+- **Phase 8.** Checked the USB IDs, PM callback registration,
+  autosuspend eligibility, sysfs policy permissions, and system-sleep
+  error handling. No matching HID device was exposed on the review host,
+  so local hardware behavior, frequency, and visible display effects
+  remain unverified.
+- **Phase 9.** Compared the findings with the checked-out stable rules.
+  The recommendation rests on the verified deadlock and local
+  applicability, with hardware-cycle evidence attributed to the author.
 
 **YES**
 
- drivers/crypto/ccree/cc_aead.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/hid/hid-appletb-kbd.c | 37 ++++++++++++++++++++++-------------
+ 1 file changed, 23 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/crypto/ccree/cc_aead.c b/drivers/crypto/ccree/cc_aead.c
-index 088c4603047f0..d57a98f89e536 100644
---- a/drivers/crypto/ccree/cc_aead.c
-+++ b/drivers/crypto/ccree/cc_aead.c
-@@ -226,8 +226,8 @@ static void cc_aead_complete(struct device *dev, void *cc_req, int err)
- 		goto done;
+diff --git a/drivers/hid/hid-appletb-kbd.c b/drivers/hid/hid-appletb-kbd.c
+index 5cc27066f6026..a8d6cf3983f98 100644
+--- a/drivers/hid/hid-appletb-kbd.c
++++ b/drivers/hid/hid-appletb-kbd.c
+@@ -87,29 +87,37 @@ static const struct key_entry appletb_kbd_keymap[] = {
+ 	{ KE_END, 0 }
+ };
  
- 	if (areq_ctx->gen_ctx.op_type == DRV_CRYPTO_DIRECTION_DECRYPT) {
--		if (memcmp(areq_ctx->mac_buf, areq_ctx->icv_virt_addr,
--			   ctx->authsize) != 0) {
-+		if (crypto_memneq(areq_ctx->mac_buf, areq_ctx->icv_virt_addr,
-+				  ctx->authsize)) {
- 			dev_dbg(dev, "Payload authentication failure, (auth-size=%d, cipher=%d)\n",
- 				ctx->authsize, ctx->cipher_mode);
- 			/* In case of payload authentication failure, MUST NOT
+-static int appletb_kbd_set_mode(struct appletb_kbd *kbd, u8 mode)
++static int appletb_kbd_set_mode_active(struct appletb_kbd *kbd, u8 mode)
+ {
+ 	struct hid_report *report = kbd->mode_field->report;
+ 	struct hid_device *hdev = report->device;
+ 	int ret;
+ 
+-	ret = hid_hw_power(hdev, PM_HINT_FULLON);
+-	if (ret) {
+-		hid_err(hdev, "Device didn't resume (%pe)\n", ERR_PTR(ret));
+-		return ret;
+-	}
+-
+ 	ret = hid_set_field(kbd->mode_field, 0, mode);
+ 	if (ret) {
+ 		hid_err(hdev, "Failed to set mode field to %u (%pe)\n", mode, ERR_PTR(ret));
+-		goto power_normal;
++		return ret;
+ 	}
+ 
+ 	hid_hw_request(hdev, report, HID_REQ_SET_REPORT);
+ 
+ 	kbd->current_mode = mode;
++	return 0;
++}
++
++static int appletb_kbd_set_mode(struct appletb_kbd *kbd, u8 mode)
++{
++	struct hid_device *hdev = kbd->mode_field->report->device;
++	int ret;
++
++	ret = hid_hw_power(hdev, PM_HINT_FULLON);
++	if (ret) {
++		hid_err(hdev, "Device didn't resume (%pe)\n", ERR_PTR(ret));
++		return ret;
++	}
++
++	ret = appletb_kbd_set_mode_active(kbd, mode);
+ 
+-power_normal:
+ 	hid_hw_power(hdev, PM_HINT_NORMAL);
+ 
+ 	return ret;
+@@ -487,18 +495,19 @@ static int appletb_kbd_suspend(struct hid_device *hdev, pm_message_t msg)
+ 	struct appletb_kbd *kbd = hid_get_drvdata(hdev);
+ 
+ 	kbd->saved_mode = kbd->current_mode;
+-	appletb_kbd_set_mode(kbd, APPLETB_KBD_MODE_OFF);
+ 
+-	return 0;
++	/* This callback already runs as part of a USB PM transition. Taking a
++	 * nested runtime-PM reference would wait for that transition to complete
++	 * and deadlock the USB PM state machine.
++	 */
++	return appletb_kbd_set_mode_active(kbd, APPLETB_KBD_MODE_OFF);
+ }
+ 
+ static int appletb_kbd_resume(struct hid_device *hdev)
+ {
+ 	struct appletb_kbd *kbd = hid_get_drvdata(hdev);
+ 
+-	appletb_kbd_set_mode(kbd, kbd->saved_mode);
+-
+-	return 0;
++	return appletb_kbd_set_mode_active(kbd, kbd->saved_mode);
+ }
+ 
+ static const struct hid_device_id appletb_kbd_hid_ids[] = {
 -- 
 2.53.0
 
