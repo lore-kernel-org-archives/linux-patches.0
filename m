@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875050;
-	b=sKZbAKzpRSnuIFnXKUDXsp41vkIoCd1n1+O/wxjQKTG0/V12UlxaxgZKGnzF1kbUaBZu
-	 rJbSy/sDRnK9+wPd7h5M+u5VD1V+KBJp+z3zpmjVTtgASJZAz3po8aCyzi/WkY0VHnnNu
-	 1Y8R+FV26Dx3yb9lmVXU4mAmX1vvHl+c1zET6zYQ623veWkBslg5pJ4eZ2gmqwQoqvV+M
-	 +WzCnHCQhxrMeGUnQov3UjcRjvn4p/PSOoPPND+3FUYO2BGuVXdT2NcU+HVqUhVByjbXT
-	 3XO0mk6InX8S1jLa/q8r643Q861W90jXV7Undr2YmNJ3wQPMdUyGzmv1c6kp1kzO/Uw==
+	t=1797875051;
+	b=tv0lUwTVk7egNfX4nKgAgs+0lZmmJ9+S4H15HT8KwqALlU2pc1w1edDNY8nxnQn3tI9/
+	 B9TuGRQJE3UCebAiJM10ydP7mx59DiJrs5w+KAu01fufW4xJ4FwP85ecezgoXMsbTYw2Y
+	 +1dQQ8qb61Uc+xPPoI30WwkLUYhMdvuDNn6PDcrOaU2nQT72n6sCvEG74pjU0apIWi4nb
+	 P8vs1Y6wHibslKzc6eCv8ysQDHtEiQU8OnJL0Qpbz/aTAwbFoFQb7R1eWIRZOFuCZcznQ
+	 MC6jmj0QDI87G3SRRG4j5IG39zrWNTwh7boaz423B4iR6n4O/EdB65FoS+cNEVPcrVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875051;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=moN77sNwRC+bD/mWlX24e1xszy4ZhQDnS7QMvmycSMA=;
-	b=WYwZf4w2TLptqOcBtj9f9MjmcacKMsavBx9HKgQBP4SDn7d0kW6H39p1P1zNAqePzuOw
-	 XE0ftyuXOyoa6YrIxsPBvaFeFfan8IGh35N7LRG0NrKX0SJVzHoKspHYyUtYdmaQSYKVc
-	 yOituXh24FspWN7zjEUoxLrOnKOalZMcJi1L7Ee+qPB4l59+oV9kLWRzBRDF567H0f3Ym
-	 ddGyVs6HqGf/h5Ec/I8OAnjDKBYzQJd1/v2fqeV8TgApou+GHOgSkU+tz7vZppC7B2LFC
-	 lXjb0enVzvXTV9E3cBDwEDe0dUiOZ7sGkUE26in2IX4x/KngKTmYGliR341heR2DwtA==
+	bh=cq70QVwfigKYuJbfYfmWkQWpS0ZNbg+8hYhnuPGKyRk=;
+	b=XpPPVdwtty2GF/ikMkRyNoXtgN1MpybktC1juGgN65T5vDN0SKMT5q4efsGi5gEfxajv
+	 3Cv8bBphQdFU1IQX78xGt/BGXPq31D/BILkhzJiEFC+GM6FVbv5i96XiM+sMqDTLl1cYg
+	 CdZd2Kq0/Sqb6yVX45QOsBoqwp/YPvAQ1JdQDcejXQqJjKEoyOm7sf85EXggTUbAL/3Nn
+	 3aI4ep1o8Y/Dv2Eh6L42E1aW/szsXxOxXJilXfq5iOClHgVccYsID/LBjcmWbVMKG8kuT
+	 p0oZ1g/MtD4DsBoXN2QYHvWv0mluoJWmm15q0NCleAJ/CBoXmT1QxIG5aC57BWOwMdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHVDykWM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3SZO0iy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FD260C9813;
-	Mon, 21 Dec 2026 17:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D151560C9C6D;
+	Mon, 21 Dec 2026 17:44:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHVDykWM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB1671F000DA;
-	Mon, 21 Dec 2026 17:44:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3SZO0iy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959A51F000DE;
+	Mon, 21 Dec 2026 17:44:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875050;
-	bh=moN77sNwRC+bD/mWlX24e1xszy4ZhQDnS7QMvmycSMA=;
+	s=k20260515; t=1797875051;
+	bh=cq70QVwfigKYuJbfYfmWkQWpS0ZNbg+8hYhnuPGKyRk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dHVDykWMA7F9407bs2wdDycQaGrxUjkUWPM0tfPfdw3gsS05li6d6rON3oiz/+Jyz
-	 Am0Yjz0Gp7jXQhy6iCqqlI9RP1+/qWedFydR6ZI/Q4uSvGG8muidl4aeCyOKq2pNBq
-	 WXNS1kXm0SCdnS4fIP5QgaF8CX7XVhdN+My0QLxy2dvHwF3OHoudnYg+lQSVfaMHc9
-	 3B9xq5ATPhmkEkHQEVFnnwysa7NnnH2x2uH6/ENSUFjeY1l3lRDnQP1quagQ0HxgCs
-	 1oEhQq56AYItXYVkQ9d32yeZOfeQvGs14dcPw8LSfAJ6Womm3v1GgONRpyEYdEKLw3
-	 FXoAm3/Ijh3rQ==
+	b=D3SZO0iyEwMN0CiWLVjL+SRuMc83JMlF0TnbGP20IY0O2VBgxSDB/48/lWqaZ5SNH
+	 E3xWWSQSrZ5aJBk5aEzvPZKgAQJgV0dv7daBEWEXaVInxwUjcg65JMG+c+QAxMeWaS
+	 dZWJjxEmHdG3exAAsxBuC4+d/5bJKQjlcv5owutvjCqTC5Gy1VgYmX1aDkIdao+64U
+	 jm81rNeiRtE5DQHZl6f0/asjQg9oI22DLh1KTup3WR5M9/dvY21B0ac1qcfbk8Zrug
+	 eVr+ngbmKEebkFVqOO1k0a5UCrbghBNy+TLRLRrEZSNhNwyvt8LWGpzCEmx6Gip1p4
+	 pWcgWbh/TUiWQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kir Kolyshkin <kolyshkin@gmail.com>,
-	Tejun Heo <tj@kernel.org>,
+Cc: ChenXiaoSong <chenxiaosong@kylinos.cn>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lizefan.x@bytedance.com,
-	hannes@cmpxchg.org,
-	shuah@kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	sfrench@samba.org,
+	linux-cifs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/cgroup: test cgroup.kill with an exited thread group leader
-Date: Mon, 21 Dec 2026 12:05:27 -0500
-Message-ID: <20261221171316.1184659-1012-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] smb/server: support compound fid in notify requests
+Date: Mon, 21 Dec 2026 12:05:28 -0500
+Message-ID: <20261221171316.1184659-1013-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,395 +70,253 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kir Kolyshkin <kolyshkin@gmail.com>
+From: ChenXiaoSong <chenxiaosong@kylinos.cn>
 
-[ Upstream commit 3cf2ab17d1ede9d143b7be115e0dd30545050eaf ]
+[ Upstream commit 6a382d59995175136639bf502fd53050e45d5400 ]
 
-Add two tests for cgroup.kill and a process whose thread group leader
-has exited while another thread is still running:
+A Windows client can send a compound request containing:
 
- - test_cgkill_exited_leader kills the cgroup the process is in;
- - test_cgkill_exited_leader_migrated moves the remaining thread to
-   another cgroup, where the process is not listed in cgroup.procs, and
-   kills that cgroup.
+  Create Request, File: <share>; Notify Request
 
-Both check that the cgroup is no longer populated afterwards.
+The Notify Request uses FFFF...FFFF as the compound FID.
 
-Signed-off-by: Kir Kolyshkin <kolyshkin@gmail.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should 3cf2ab17d1ede be backported to 7.3.y? Analysis of the
-cgroup.kill exited-leader selftest
+# Analysis: 6a382d599951 "smb/server: support compound fid in notify
+requests" for 7.3.y
 
-**Short answer: yes.** This tree is v7.3.6. The commit adds the
-regression tests for a cgroup.kill container-escape bug, and both kernel
-fixes for that bug are already in this tree. It is test-only code,
-applies cleanly, and compiled here without warnings. I did not run the
-two tests.
+**Recommendation: backport (YES).** The commit removes a wrong special
+case that 152036e875e8 added in v7.3-rc1. That code is in this v7.3.6
+tree. It mishandles the normal way Windows clients ask for change
+notifications, and the person who wrote it later said on the list that
+it was a mistake. The patch only deletes code and applies cleanly here.
 
 ## Phase 1: Commit message
+- **1.1** Subsystem `smb/server` (ksmbd). The verb is "support", but the
+  change removes code that intercepts all-ones (FFFF) FileIds. Record:
+  ksmbd; "support"; honor the compound FileId in CHANGE_NOTIFY.
+- **1.2** Tags: only author and maintainer sign-offs (ChenXiaoSong,
+  Namjae Jeon). There is no Fixes:, Reported-by:, Link: or Cc: stable.
+  The patch is 1/3 of the series "ksmbd: refactor smb2_notify() to a
+  blocking wait".
+- **1.3** Windows sends the related compound `CREATE <share>;
+  CHANGE_NOTIFY`, and the Notify carries FFFF...FFFF, meaning "use the
+  FileId the Create just produced". The message does not describe a
+  symptom.
+- **1.4** Record: this is a hidden fix. The removed block treats every
+  FFFF Notify as a "macOS share-root sentinel" and completes it at once
+  with STATUS_NOTIFY_CLEANUP, even when FFFF stands for the handle the
+  Create just opened.
 
-- **1.1 Subject.** `selftests/cgroup:`, verb "test". It adds two
-  cgroup.kill tests for a process whose thread group leader has exited
-  while another thread keeps running.
-- **1.2 Tags.** `Signed-off-by: Kir Kolyshkin` (author) and `Signed-off-
-  by: Tejun Heo` (cgroup maintainer). There are no Fixes:, Reported-by:,
-  Tested-by: or Link: tags. In the thread, Tejun added `Cc: stable #
-  v5.14+` to patch 1 (the kernel fix) only, not to this patch.
-- **1.3 Body.** It describes two tests:
-  - `test_cgkill_exited_leader` kills the process's own cgroup.
-  - `test_cgkill_exited_leader_migrated` moves the surviving thread to a
-    cgroup where `cgroup.procs` is empty, then kills that cgroup.
-
-  Both tests check that the cgroup ends up with `populated 0`.
-- **1.4 Hidden fix?** No. This is test code only. It is patch 2/2 of a
-  series whose patch 1 is a security-relevant kernel fix.
-
-## Phase 2: Diff
-
-- **2.1 Scope.** One file, `tools/testing/selftests/cgroup/test_kill.c`,
-  +158/−0. It adds three includes, the helpers `sleep_forever()`,
-  `exit_leader_fn()` and `wait_for_zombie_leader()`, the two tests, and
-  two entries in the `tests[]` table.
-- **2.2 Flow.**
-  - `exit_leader_fn()` uses `clone(CLONE_THREAD…)` to start a thread,
-    then calls `SYS_exit`, which ends only the leader.
-  - The test waits until `/proc/<pid>/stat` shows `) Z `, writes
-    `cgroup.kill`, and waits for `populated 0`.
-  - The migrated variant moves the process with `cg_enter(dst, pid)`.
-    That moves only the live thread, because the exiting leader is
-    skipped. It then checks that `dst` has an empty `cgroup.procs`
-    before killing it.
-- **2.3 Bug category.** None in the kernel. This is regression coverage
-  for "cgroup.kill does not kill a process with an exited leader" (the
-  container-escape bug).
-- **2.4 Quality.** The code is self-contained and the cleanup paths are
-  correct (SIGKILL and wait on the pid, destroy the cgroups). It cannot
-  affect kernel runtime.
+## Phase 2: The diff
+- **2.1** One file, `fs/smb/server/smb2pdu.c`: 41 lines removed, none
+  added, all in `smb2_notify()`.
+- **2.2** Before: any Notify with FFFF in both FileId fields got
+  STATUS_PENDING and then an immediate STATUS_NOTIFY_CLEANUP, and was
+  never attached to a handle. After: it goes through
+  `ksmbd_lookup_fd_slow()`, which maps FFFF to `work->compound_fid`. A
+  compound Notify is then parked on the Create's handle like any other
+  watch. A standalone FFFF Notify now gets STATUS_FILE_CLOSED.
+- **2.3** Record: logic/protocol correctness. A spurious special case
+  cut off the MS-SMB2 related-operation FileId inheritance.
+- **2.4** Record: the remaining path is the generic one this tree
+  already uses for every normal Notify. `in_work` and `in_hdr` are still
+  used further down, so no variable becomes unused. Regression risk is
+  very low.
 
 ## Phase 3: Git history
-
-- **3.1 Blame.** `test_kill.c` came from 85e3b86ed0b7e ("tests/cgroup:
-  test cgroup.kill", v5.14). The previous test in the file,
-  3f4b7d1a49c5c (the clone3 test), is already in v7.3.
-- **3.2 Fixes: tag.** None. The kernel commits under test are:
-  - da13e0e72a732, "cgroup: fix cgroup.kill for exited thread group
-    leader". Its backport, **d148bc1f49ac7, is in v7.3.6**.
-  - 5f4a3f743acc9, "cgroup: don't kill migrated processes through their
-    exiting threads". Its backport, **91139c72c3e07, is in v7.3.6**.
-- **3.3 Related commits.** This commit is the newest change to
-  `test_kill.c` on `an/linus-next`, `all-next` and `fixes-next`, so
-  there are no follow-up fixes to the test. In this tree,
-  `HEAD..an/linus-next` for `test_kill.c` is exactly this +158 lines.
-- **3.4 Author.** Kir Kolyshkin is a runc/crun maintainer and also wrote
-  patch 1. Tejun Heo applied both patches.
-- **3.5 Dependencies.** The test uses `cg_run_nowait`,
-  `proc_read_strstr`, `cg_read_strcmp_wait`, `cg_enter` (all in
-  `lib/include/cgroup_util.h`) and `wait_for_pid` (in `pidfd/pidfd.h`).
-  All of them exist in this tree. `git apply --check` passes, and the
-  patched file compiled cleanly with the selftest CFLAGS (`-Wall
-  -pthread -D_GNU_SOURCE=`).
+- **3.1** Blame: the block comes from 152036e875e8 ("ksmbd: defer
+  CHANGE_NOTIFY completion instead of STATUS_NOT_IMPLEMENTED"), which is
+  in v7.3-rc1 and not in v7.2. Line 12417 was later touched by
+  2a0e037648da (encrypted interim responses). Record: introduced in
+  v7.3-rc1 and present in this tree.
+- **3.2** No Fixes: tag. The effective target is 152036e875e8, which is
+  in this tree.
+- **3.3** Upstream the series is 6a382d599951 → fe16b8f4ce34 (blocking-
+  wait refactor) → 74e609fed57f. This patch stands alone: it needs
+  nothing from the refactor. Related prerequisites are already here:
+  477cb2b01949e (FileId inheritance for related requests, with
+  CHANGE_NOTIFY in `smb2_get_file_ids`) and
+  `smb2_send_interim_compound_prefix()`.
+- **3.4** ChenXiaoSong is actively working on ksmbd change notification
+  and Windows compound handling. Namjae Jeon, the ksmbd maintainer,
+  applied it.
+- **3.5** Record: no missing dependencies.
 
 ## Phase 4: Mailing list
-
-- **4.1 Thread.** `b4 dig` finds `20261018-cgroup-kill-exited-
-  leader-v1-2-c71ad94c20cc@gmail.com`, which is v1 2/2 and the only
-  revision. The cover letter says the tests "fail without the fix" and
-  that they were run 30 times on v7.3-rc7.
-- **4.2 Reviewers.** The patch went to Tejun, Johannes, Michal Koutný,
-  Shakeel, Roman, Christian Brauner, Shuah, Eric Biederman, Oleg, and
-  the cgroups, LKML and kselftest lists. Oleg acked patch 1.
-- **4.3 Bug report.** The issue was found in crun. Per patch 1, a
-  process inside a container can survive the container being killed.
-- **4.4 Series.** 2/2. Patch 1 and the follow-up from Oct 23 are both
-  already in this tree. Tejun replied "Applied 1-2 to
-  cgroup/for-7.4-fixes", so the test went in through the fixes branch.
-- **4.5 Stable discussion.** Explicit `Cc: stable` exists only on patch
-  1. There were no objections to the test.
+- **4.1** `b4 dig` shows revisions v3 (2026-08-08), v4 (2026-08-09) and
+  v5 (2026-08-25). The v5 thread is at patch.msgid.link/20260825135108.7
+  16663-2-chenxiaosong@chenxiaosong.com. The key exchange is in the
+  earlier v2 thread of Gael's blocking-wait patch:
+  - 2026-07-25, ChenXiaoSong: "When Windows is used as the client, this
+    check must be removed because Windows sends a compound request:
+    CREATE dir; CHANGE_NOTIFY, fid = compound fid."
+  - 2026-07-26, ChenXiaoSong tested a macOS client: "this check is not
+    needed either."
+  - 2026-07-26, Gael Blivet, who wrote the sentinel: "I also confirmed
+    after testing that it is not needed. The initial analysis was based
+    on packet capture and I mistook it as a macOS requirement."
+- **4.2** Recipients were Namjae Jeon, Tom Talpey, Sergey Senozhatsky
+  and linux-cifs. Namjae applied the series.
+- **4.3** No bug report link. ChenXiaoSong's earlier compound-prefix
+  series says Windows Explorer can stall when this Create+Notify
+  compound is mishandled.
+- **4.4** The smbtorture failures Namjae reported on v4 (session expire
+  tests) were traced to patch 2/3's signing path, not this patch.
+- **4.5** No stable-specific discussion found.
 
 ## Phase 5: Code semantics
+- **5.1** Modified function: `smb2_notify()`.
+- **5.2** It is called through `smb2ops.c:231` for every SMB2
+  CHANGE_NOTIFY, so any authenticated client can reach it.
+- **5.3** Callees involved: `ksmbd_lookup_fd_slow()` (`vfs_cache.c:954`,
+  maps FFFF to `compound_fid`), `setup_async_work`,
+  `smb2_send_interim_resp` and the deferred `notify_pendings` path.
+- **5.4** Record: Windows Explorer watching a share sends this compound
+  in normal use.
+- **5.5** `init_chained_smb2_rsp()` sets `compound_fid` from a
+  successful CREATE response, so the generic lookup resolves the
+  compound case correctly.
 
-- **5.1–5.3.** The new test functions are called only from the test
-  program's `main()` loop. In the kernel they exercise
-  `__cgroup_kill()`.
-- **5.4.** In this tree, `__cgroup_kill()` iterates with
-  `CSS_TASK_ITER_THREADED` and uses `send_sig()`, which is the final
-  mainline state. The live thread gets SIGKILL, which takes down the
-  whole group. `task_can_queue_signal()` exists in `kernel/signal.c` and
-  drops a signal sent to the exiting leader. Both scenarios should
-  therefore pass here.
-- **5.5.** Its sibling regression test, `test_cgkill_clone_into_killed`,
-  is already in this tree.
-
-## Phase 6: Local tree
-
-- **6.1.** The kernel bug was present from v5.14 and is fixed in v7.3.6.
-  The test file exists in this tree.
-- **6.2.** The patch applies cleanly.
-- **6.3.** Both kernel fixes are present. The tests are not.
+## Phase 6: This tree
+- **6.1** The tree is v7.3.6, and the sentinel block is at
+  `fs/smb/server/smb2pdu.c:12383-12421`.
+- **6.2** `git apply --check` succeeds, hunk 1 at offset 446.
+- **6.3** No equivalent fix is already here. This tree has the companion
+  compound fixes (prefix send, FileId inheritance), and 73 ksmbd commits
+  have landed since v7.3.
 
 ## Phase 7: Subsystem
-
-- **7.1.** cgroup selftests, which are a test peripheral, covering a
-  kernel interface that container runtimes depend on.
-- **7.2.** cgroup is actively developed.
+- **7.1** ksmbd, the in-kernel SMB server. Record: IMPORTANT for anyone
+  serving Windows or macOS clients.
+- **7.2** Very active; 7.3.y tracks ksmbd fixes closely.
 
 ## Phase 8: Impact and risk
-
-- **8.1–8.3.** There is no runtime impact on users. The benefit is that
-  kselftest users and CI systems running 7.3.y can detect any regression
-  of a security-relevant fix that was already backported.
-- **8.4.** Risk is essentially zero (userspace test only). The benefit
-  is moderate: regression coverage for a container-escape fix shipped in
-  this stable series.
+- **8.1** Affected: ksmbd users with Windows clients.
+- **8.2** Triggered by the standard Windows Create+Notify compound when
+  a client watches a directory.
+- **8.3** The watch is completed with STATUS_NOTIFY_CLEANUP while its
+  handle is still open, which is wrong protocol behavior. The in-tree
+  comment says early completion makes macOS Finder re-enumerate the
+  directory forever. A similar loop or stall on Windows is plausible but
+  I could not verify it. Severity: MEDIUM interop bug, a regression from
+  v7.3-rc1.
+- **8.4** Benefit is moderate. Risk is very low: a pure removal that
+  falls back to an existing, already-used path. The one behavior change,
+  a standalone FFFF Notify now getting STATUS_FILE_CLOSED, was checked
+  against macOS by both developers.
 
 ## Phase 9: Synthesis
-
-**For:**
-- It accompanies two security-relevant fixes that are already in v7.3.6.
-- It applies cleanly and compiled without warnings.
-- It is userspace-only, so it carries no kernel risk.
-- The maintainer applied it through the fixes branch.
-- An earlier regression test in the same file is already present.
-
-**Against:**
-- It is not itself a bug fix.
-- It does not carry an explicit `Cc: stable` (only patch 1 does).
-
-**Stable rules:**
-
-| Criterion | Result |
-|---|---|
-| 1. Correct | PASS |
-| 2. Real bug | PASS, as coverage for a real bug |
-| 3. Important | PASS by association (container escape) |
-| 4. Small | PASS (+158, test only) |
-| 5. No new features | PASS (new tests, no kernel API) |
-| 6. Applies | PASS |
-
-**Exception category:** selftest for a fix already backported to this
-tree, which stable routinely accepts.
+- **For:**
+  - Fixes behavior added in v7.3-rc1 that is present in this tree.
+  - The removed code's own author said it was based on a misread packet
+    capture.
+  - Deletion only, with the fallback path already in use.
+  - Applies cleanly and needs no other commits.
+- **Against:**
+  - The commit message gives no concrete symptom.
+  - It is part of a larger refactor series, though it does not depend on
+    the rest of it.
+- **Stable rules checklist:**
+  1. Obviously correct and tested: PASS. Tested against Windows and
+     macOS clients per the thread; the maintainer applied it.
+  2. Fixes a real bug: PASS. Windows' related-compound Notify is wrongly
+     completed at once.
+  3. Important issue: PASS, but marginal. This is client interop, not a
+     crash.
+  4. Small and contained: PASS. 41 lines removed.
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **Exception category:** none applies.
 
 ## Verification
-
-- [Phase 1] `git describe HEAD` gives v7.3.6. The Makefile says 7.3.6.
-- [Phase 3] `git log an/linus-next -- test_kill.c` shows the upstream
-  commit is 3cf2ab17d1ede, and it is the newest change to the file.
-- [Phase 3] `merge-base --is-ancestor`: da13e0e72a732 and 5f4a3f743acc9
-  are NOT ancestors, but their backports d148bc1f49ac7 and 91139c72c3e07
-  are in HEAD (confirmed by the `[ Upstream commit ]` lines from `git
-  show`).
-- [Phase 3] 3f4b7d1a49c5c and 0c893d170ff8e are already in the tree.
-- [Phase 3] `grep` confirmed the helpers are present in `cgroup_util.h`
-  and `pidfd.h`.
-- [Phase 3] `git apply --check` passes. gcc compiled the file with
-  `-Wall -pthread -D_GNU_SOURCE=` with no warnings or errors.
-- [Phase 4] `b4 dig -a`: v1 2/2, the only revision.
-- [Phase 4] Thread mbox: Tejun wrote "Applied 1-2 to
-  cgroup/for-7.4-fixes", with Cc: stable added to patch 1 only. The
-  cover letter says the tests fail without the fix.
-- [Phase 5] `__cgroup_kill()` in this tree uses `CSS_TASK_ITER_THREADED`
-  plus `send_sig()`, matching mainline. `task_can_queue_signal()` exists
-  in `kernel/signal.c`.
-- **UNVERIFIED:** I did not run the tests on a v7.3.6 kernel. The pass
-  expectation is inferred from the matching kernel code.
+- [Phase 1] Read the full message of 6a382d599951 in fs-next: only two
+  sign-offs.
+- [Phase 2] Compared the diff with the local `smb2_notify()` (lines
+  12362-12530). `in_work` and `in_hdr` are still used after the removal.
+- [Phase 3] Blamed the block to 152036e875e8. It is an ancestor of v7.3
+  but not v7.2 (describe: v7.3-rc1~77^2~94). The candidate describes as
+  v7.4-rc1~91^2~86.
+- [Phase 3] `git show 477cb2b01949e`: it adds `SMB2_CHANGE_NOTIFY` to
+  the FileId-bearing commands and is in this tree.
+- [Phase 3] No commit in fs-next after the candidate references
+  6a382d599951 or 152036e875e8.
+- [Phase 4] Ran `b4 dig -a` and `-m`, and fetched the v3, v4 and July
+  threads with lei. The quotes from Gael and ChenXiaoSong above are
+  taken from those mails.
+- [Phase 5] `vfs_cache.c:954` maps FFFF to `compound_fid`.
+  `ksmbd_work.c:56` sets it to KSMBD_NO_FID for standalone requests.
+  `smb2pdu.c:584-587` sets it from the CREATE response.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds at
+  offset 446.
+- UNVERIFIED: what Windows clients actually do when the early
+  NOTIFY_CLEANUP arrives (loop, stall or silent stop). The commit does
+  not say.
+- UNVERIFIED: not compile-tested here. The change is a pure removal and
+  every remaining use of its variables is still in place.
 
 **YES**
 
- tools/testing/selftests/cgroup/test_kill.c | 158 +++++++++++++++++++++
- 1 file changed, 158 insertions(+)
+ fs/smb/server/smb2pdu.c | 41 -----------------------------------------
+ 1 file changed, 41 deletions(-)
 
-diff --git a/tools/testing/selftests/cgroup/test_kill.c b/tools/testing/selftests/cgroup/test_kill.c
-index bac1ddd8cb948..756bc7193d4b3 100644
---- a/tools/testing/selftests/cgroup/test_kill.c
-+++ b/tools/testing/selftests/cgroup/test_kill.c
-@@ -2,10 +2,13 @@
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index ef64567ea0f57..74fc9e610fe55 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -12442,47 +12442,6 @@ int smb2_notify(struct ksmbd_work *work)
+ 		return -EIO;
+ 	}
  
- #include <errno.h>
- #include <linux/limits.h>
-+#include <sched.h>
-+#include <signal.h>
- #include <stdbool.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-+#include <sys/syscall.h>
- #include <sys/types.h>
- #include <sys/wait.h>
- #include <unistd.h>
-@@ -315,6 +318,159 @@ static int test_cgkill_clone_into_killed(const char *root)
- 	return ret;
- }
- 
-+static int sleep_forever(void *arg)
-+{
-+	for (;;)
-+		pause();
-+	return 0;
-+}
-+
-+/*
-+ * Start a thread and exit the main thread only, leaving behind a zombie
-+ * thread group leader with a live thread.
-+ */
-+static int exit_leader_fn(const char *cgroup, void *arg)
-+{
-+	const size_t stack_size = 64 * 1024;
-+	char *stack = malloc(stack_size);
-+
-+	if (!stack)
-+		return EXIT_FAILURE;
-+
-+	if (clone(sleep_forever, stack + stack_size,
-+		  CLONE_VM | CLONE_FS | CLONE_FILES | CLONE_SIGHAND |
-+		  CLONE_THREAD | CLONE_SYSVSEM, NULL) < 0)
-+		return EXIT_FAILURE;
-+
-+	syscall(SYS_exit, 0);
-+	return EXIT_FAILURE;
-+}
-+
-+static int wait_for_zombie_leader(pid_t pid)
-+{
-+	int i;
-+
-+	for (i = 0; i < 100; i++) {
-+		if (!proc_read_strstr(pid, false, "stat", ") Z "))
-+			return 0;
-+		usleep(10000);
-+	}
-+
-+	return -1;
-+}
-+
-+/*
-+ * Test that cgroup.kill kills a process whose thread group leader has
-+ * already exited while its other threads are still running.
-+ */
-+static int test_cgkill_exited_leader(const char *root)
-+{
-+	int ret = KSFT_FAIL;
-+	char *cgroup = NULL;
-+	pid_t pid = -ESRCH;
-+
-+	cgroup = cg_name(root, "cg_test_exited_leader");
-+	if (!cgroup)
-+		goto cleanup;
-+
-+	if (cg_create(cgroup))
-+		goto cleanup;
-+
-+	pid = cg_run_nowait(cgroup, exit_leader_fn, NULL);
-+	if (pid < 0)
-+		goto cleanup;
-+
-+	if (wait_for_zombie_leader(pid))
-+		goto cleanup;
-+
-+	if (cg_read_strcmp(cgroup, "cgroup.events", "populated 1\n"))
-+		goto cleanup;
-+
-+	if (cg_write(cgroup, "cgroup.kill", "1"))
-+		goto cleanup;
-+
-+	if (cg_read_strcmp_wait(cgroup, "cgroup.events", "populated 0\n"))
-+		goto cleanup;
-+
-+	ret = KSFT_PASS;
-+
-+cleanup:
-+	if (pid > 0) {
-+		kill(pid, SIGKILL);
-+		wait_for_pid(pid);
-+	}
-+	if (cgroup)
-+		cg_destroy(cgroup);
-+	free(cgroup);
-+	return ret;
-+}
-+
-+/*
-+ * Test that cgroup.kill kills the threads of a process that were migrated
-+ * to the cgroup after their thread group leader had exited, and so are
-+ * not listed in its cgroup.procs.
-+ */
-+static int test_cgkill_exited_leader_migrated(const char *root)
-+{
-+	char *parent = NULL, *src = NULL, *dst = NULL;
-+	int ret = KSFT_FAIL;
-+	pid_t pid = -ESRCH;
-+
-+	parent = cg_name(root, "cg_test_exited_leader_migrated");
-+	if (!parent)
-+		goto cleanup;
-+
-+	src = cg_name(parent, "src");
-+	if (!src)
-+		goto cleanup;
-+
-+	dst = cg_name(parent, "dst");
-+	if (!dst)
-+		goto cleanup;
-+
-+	if (cg_create(parent) || cg_create(src) || cg_create(dst))
-+		goto cleanup;
-+
-+	pid = cg_run_nowait(src, exit_leader_fn, NULL);
-+	if (pid < 0)
-+		goto cleanup;
-+
-+	if (wait_for_zombie_leader(pid))
-+		goto cleanup;
-+
-+	/* The exiting leader stays behind, only the live thread is moved. */
-+	if (cg_enter(dst, pid))
-+		goto cleanup;
-+
-+	if (cg_read_strcmp(dst, "cgroup.events", "populated 1\n") ||
-+	    cg_read_strcmp(dst, "cgroup.procs", ""))
-+		goto cleanup;
-+
-+	if (cg_write(dst, "cgroup.kill", "1"))
-+		goto cleanup;
-+
-+	if (cg_read_strcmp_wait(dst, "cgroup.events", "populated 0\n"))
-+		goto cleanup;
-+
-+	ret = KSFT_PASS;
-+
-+cleanup:
-+	if (pid > 0) {
-+		kill(pid, SIGKILL);
-+		wait_for_pid(pid);
-+	}
-+	if (dst)
-+		cg_destroy(dst);
-+	if (src)
-+		cg_destroy(src);
-+	if (parent)
-+		cg_destroy(parent);
-+	free(dst);
-+	free(src);
-+	free(parent);
-+	return ret;
-+}
-+
- #define T(x) { x, #x }
- struct cgkill_test {
- 	int (*fn)(const char *root);
-@@ -324,6 +480,8 @@ struct cgkill_test {
- 	T(test_cgkill_tree),
- 	T(test_cgkill_forkbomb),
- 	T(test_cgkill_clone_into_killed),
-+	T(test_cgkill_exited_leader),
-+	T(test_cgkill_exited_leader_migrated),
- };
- #undef T
- 
+-	/*
+-	 * macOS backupd sends CHANGE_NOTIFY with FileId=FFFF...FFFF (share-root
+-	 * sentinel) to watch for changes on the share root without holding an
+-	 * open handle. Respond STATUS_PENDING + STATUS_NOTIFY_CLEANUP immediately;
+-	 * without this, backupd aborts Time Machine setup on STATUS_FILE_CLOSED.
+-	 */
+-	if (req->VolatileFileId == SMB2_NO_FID &&
+-	    req->PersistentFileId == SMB2_NO_FID) {
+-		in_work = ksmbd_alloc_work_struct();
+-		if (!in_work || allocate_interim_rsp_buf(in_work)) {
+-			if (in_work)
+-				ksmbd_free_work_struct(in_work);
+-			rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
+-			smb2_set_err_rsp(work);
+-			return 0;
+-		}
+-		if (setup_async_work(work, NULL, NULL)) {
+-			ksmbd_free_work_struct(in_work);
+-			rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
+-			smb2_set_err_rsp(work);
+-			return 0;
+-		}
+-		smb2_send_interim_resp(work, STATUS_PENDING);
+-		in_work->conn = work->conn;
+-		in_hdr = smb_get_msg(in_work->response_buf);
+-		memcpy(in_hdr, ksmbd_resp_buf_next(work),
+-		       __SMB2_HEADER_STRUCTURE_SIZE);
+-		in_hdr->Flags |= SMB2_FLAGS_ASYNC_COMMAND;
+-		in_hdr->Id.AsyncId = cpu_to_le64(work->async_id);
+-		smb2_set_err_rsp(in_work);
+-		in_hdr->Status = STATUS_NOTIFY_CLEANUP;
+-		in_work->async_id = work->async_id;
+-		work->async_id = 0;
+-		release_async_work(work);
+-		if (smb2_send_interim_work(in_work, work, false))
+-			ksmbd_debug(SMB, "failed to send notify cleanup\n");
+-		ksmbd_free_work_struct(in_work);
+-		work->send_no_response = 1;
+-		return 0;
+-	}
+-
+ 	/*
+ 	 * KSMBD does not implement a real change-notification backend.
+ 	 * Genuine SMB2 servers (and macOS smbfs) never complete a
 -- 
 2.53.0
 
