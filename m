@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868721;
-	b=5oyrHOgXqWYFEwMz2doZNZK43BsHZujOgaLjIkk2Clj4qRktTF4v/HMBwlSLKIbo0yT2
-	 RsdehEMgju3IXpIMZfp40x/uzpDBhl2wU6+oLj+3jFO7ZUxTyXd2rNZDPVGiuWhcOnhKx
-	 ocD4njz1qnCmOvC3a+J8Y1w5MID4HRQ2T3XvenNv+CmOtbC5rLty+lhMko+xQbz8UPksJ
-	 IK/FHFneNVk2rPiQ7qMqLnB5jCb/B37VGk1fo5l6/tw9ycqbGkOLFlJ/61tuZ494RY4ha
-	 MUndYoUx/Df4rKVkKa6beLEkPq7QxfxaY+cLWl/7hSKc77iVaS5Def6bUkzg8qcdBVQ==
+	t=1797868723;
+	b=xuIl/obx7/wwS4KmLb0oeUuun7G0BwLy/ePDDA63WgJ7xbOTC5MHYY0qOGfv1CN9mMzM
+	 5597glVIrs/S5qW4mhYK9uzu4FAP/v04ksAdE08LLN/OLCH4Mk62Bv4ifWwOdCnfF3WQd
+	 3BM+ME5a0Ac+5jEd27/xr9nkNcductEkggqluaDEn03HfU+hRq3Zhc18U/gykU8dn5ww7
+	 p9haFsekxilZHW6yERum4TAhviYnu5//E2HQTtC2TPSEeLl8QaLVi7wdFOQlo790SVBm0
+	 DPB5uiFollORjZLzXbytMIL2OQHO4QRMgc2k4Ma7sAkEOuJNnEhpXXFWugWi3KMfNWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868723;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zCAUCDp/nN5cy1Ahrrn8Y+hCSvgKpQR+bv0S0daQq9g=;
-	b=A0ht3CUQfq7weTdB+l3p/aA/IyTbYyi1HaiIQMcqr/1svfVCEG6Xqe7C8XUI2tM0PQDq
-	 IDQ2wZJDX8Y7iKKQlWN7LX2U/ti7JCdZpehqkoLhnK0BNn5WOr3DElZru1Dst54pfgRIu
-	 6NsCN/t2nADx3eOtgYQWpOVpj754OCaLYONm1a08Axs/3mx622Y4ApGlbUh0hXo8VnJQJ
-	 gu1ymlUwI9e4pLJHop6t6YwvVfN6oxvOAuwtL+dev/JV0P5zFaHNZNGtKxR3pvue+eGsV
-	 riKs0D8hv/4bzpS5uKXh20ReFFO2EiVk7VmRIzC0kjU38pFAZQnPZ6r5kgDLF7ey3dg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=zsL3Q0gDiUHfg2eWUrxhRCkeTr8qIkqOUXjVmVnr+Kg=;
+	b=KzPqjH3hPlQx4WFFRIcrNF0oGwXBRLY4dZZC00i5LqEYP06a4BcJf2kDcsX9irm9BRnv
+	 /s1j4YHqcUrmH40oHI5zZsHmPWvsxYjslYDgxv0McWQ8ZlRGIfYwWrEyhp9cd0yeKoY06
+	 mNQBRGcWxkG7mNfdsuKrvfSK5JOCiR9DMAgC/Z+Rkgd/JEWBKa/hTLmQOVbtWfPjHsT/e
+	 QM7vG+rrC5SOmsSUCfBQgKF/Y0A/F+reeO8xoEVv5qK4AKk6cgiGQfpASsz2aZb6C1B7R
+	 IMwBzGum287T+yWPfAJ2AvmoxEPeEmM25y2AsjUwlYXH+7fDitERbJ25hkIxYs62XwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WCnkIrnS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WjcwZRr2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866E4606A333;
-	Mon, 21 Dec 2026 15:58:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D89CA606A31A;
+	Mon, 21 Dec 2026 15:58:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WCnkIrnS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4BC11F000D9;
-	Mon, 21 Dec 2026 15:58:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WjcwZRr2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E57A1F000D9;
+	Mon, 21 Dec 2026 15:58:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868721;
-	bh=zCAUCDp/nN5cy1Ahrrn8Y+hCSvgKpQR+bv0S0daQq9g=;
+	s=korg; t=1797868723;
+	bh=zsL3Q0gDiUHfg2eWUrxhRCkeTr8qIkqOUXjVmVnr+Kg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WCnkIrnSN91XfJW1polzd+Fi3MXZeQhc/Sx31PTf9CSKB9H/+2ZL6zA97ZaI3hTix
-	 hELuTqisHGyFhXmTmxfrQ61Q9qkXCSdZ10SyoUNHHXBUpzCsDoMWC+h58rLtp/dQJC
-	 RasKhumoyN9DaDtR8e0dzr+nI7dGlLIyWHznrFDY=
+	b=WjcwZRr2yMLtZZQWma6XsAAlEXENHLYE5WV+lwhENkPjSQjwZWHmBzupmUEa93y6P
+	 bY+64OuTQZT5lmQolYGyH2Yjj/4+5L6Jv57GDse5UWnr8wjZ3Wst45TERRwQD1DapD
+	 cuhWN8nBjGHK6P7GA+NLfhu2ns84AFW9m43b1s3k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
+	Tristan Madani <tristan@talencesecurity.com>,
+	=?UTF-8?q?Jan=20H=C3=B6ppner?= <hoeppner@linux.ibm.com>,
 	Alexander Gordeev <agordeev@linux.ibm.com>
-Subject: [PATCH 7.3 109/359] s390/dis: Mark insn_length() __always_inline
-Date: Mon, 21 Dec 2026 16:50:09 +0100
-Message-ID: <20261221155108.597986321@linuxfoundation.org>
+Subject: [PATCH 7.3 110/359] s390/tape: Cancel delayed work on device removal
+Date: Mon, 21 Dec 2026 16:50:10 +0100
+Message-ID: <20261221155108.621860325@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -62,39 +62,51 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Sven Schnelle <svens@linux.ibm.com>
+From: Tristan Madani <tristan@talencesecurity.com>
 
-commit 5db7715ccefe8639a631f19c795f0cdc833261e6 upstream.
+commit ba86e97e95bef022fc3a63a1abfed6c4d7599dac upstream.
 
-insn_length() is used during kprobes single stepping. To avoid
-recursion, mark it __always_inline.
+tape_generic_remove() drops the device reference without cancelling
+the pending delayed work tape_dnr. If tape_delayed_next_request() is
+still scheduled or running when the struct is freed on the final
+reference drop, the work function dereferences freed memory.
 
-Fixes: a882b3b0676f ("s390/kprobes: use insn_length helper function")
+The cancel cannot go in tape_put_device() because that function is
+called from atomic context (under get_ccwdev_lock with interrupts
+disabled) and from within the work function itself, both of which
+would deadlock or sleep in atomic context with cancel_delayed_work_sync().
+
+Add cancel_delayed_work_sync() in tape_generic_remove() after
+dev_set_drvdata() clears the device pointer and before dropping the
+final reference. At this point the spinlock is not held and the device
+is no longer reachable for new operations.
+
+Fixes: 4111796d89b8c ("[PATCH] s390: channel tape fixes")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
-Acked-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+Reviewed-by: Jan Höppner <hoeppner@linux.ibm.com>
 Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/s390/include/asm/dis.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/s390/char/tape_core.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/arch/s390/include/asm/dis.h
-+++ b/arch/s390/include/asm/dis.h
-@@ -11,7 +11,7 @@
- 
- #include <asm/dis-defs.h>
- 
--static inline int insn_length(unsigned char code)
-+static __always_inline int insn_length(unsigned char code)
- {
- 	return ((((int) code + 64) >> 7) + 1) << 1;
+--- a/drivers/s390/char/tape_core.c
++++ b/drivers/s390/char/tape_core.c
+@@ -662,6 +662,7 @@ tape_generic_remove(struct ccw_device *c
+ 	if (device) {
+ 		sysfs_remove_group(&cdev->dev.kobj, &tape_attr_group);
+ 		dev_set_drvdata(&cdev->dev, NULL);
++		cancel_delayed_work_sync(&device->tape_dnr);
+ 		tape_put_device(device);
+ 	}
  }
 
 
