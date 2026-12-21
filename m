@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869455;
-	b=oOTIDq4dJL16OMnhLy17bbVx85hETS6b+MeB16jCVMAGAlDtnKB60BbDob7bUdCqK78F
-	 MgqT57afShV1sDSqZuDD4RfUBSn5Y1U+HRSW0c8HlKpvDMhT1cYVkJ+CnBfV1YaHgufVb
-	 gaxTm2Gu9Pzl4TFo3gAMV3u19kl03WS/4p3VAWYS3YTsBOARxGq2OOFRxM0fPNmLuL5+p
-	 fgViroK6RPGD9echEUpUQGxrw2mFlnQWeQ5SKrH/Hq7oYSe98E9x1OboJIeuO3zPVlt4u
-	 sRVuBH4ojZXG/EdVdK4A911pNdWZrGxMfwRWy593ZHioMKepXHypV7pNxVGMorWsZOg==
+	t=1797869458;
+	b=wpEFu29lQ0tKfMOvt6G/+mWAAslr+IGs3M7Ah2yLhZZlwbeDBga9N+IJ3APQPPTFDokl
+	 9Wrrw9YBmHShN6gU/1Izq3Mk0YraCq9hD/AK7BSr5WHP3+qHVCmkibFg5WCeeN+J0y85K
+	 yct9edpq35sjulwiLDzTLqoKfJnsP6o0w9+RgtQyOL4HF5evDjW/wninAsJGObhhvp/Gn
+	 fkl3v4FP3sPqGf/twCYHFYgbNOrdm0Kd0/DxwDxDAWsxb/7LhEEuR/2zuLoayuEZrL2bW
+	 K9GYt1tB7i/Jk4eqskVsxeAl1e30O5FFJLrEBpIHv0RlUJhccGySqdtjXQEAzmyPBpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869458;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8hy93CjSXzyz9GnaS77vwxl4B3wgIW8mx79cy7yqNyw=;
-	b=xq1w5FTQ5WBEKw5t79SjKQwP18ymEbhEoC/2DOzustt5BnX5IGpGu4PPXsnSOAHmIDQo
-	 MweRsUIBM6euFL09IdGjavR8R8aZCZLK0L72NR9Yg9+Yd2s7uuDKuKHdjhm2WZ3po1aL2
-	 9zz+I3NaNJeKarSWAkriZmzG+gE9A1cuu6j5Onf2v2/lcVI0xEz3V/UeS8JDyUj1+nBsZ
-	 Fg9SMvqxtojyZGVeT2L0b5omthY34RwRt6epPGKCfft3EAsQbL8GVcUSAifiIPxOk0tpV
-	 45U39gtSW6TaaPT/c571khxK3xfeo8onOuPau9f6thXG306f6cziNbLrNyRLMffKjOQ==
+	bh=A/w1vmYnHh7qr/AyjmhYOep5qRxhfUzM0h5liUEq5kQ=;
+	b=zyEdoL9vOvU9aHN/kbIYuWteGXKqNNhjp1cIuTid2DUFUF54XBUfRmaSJnMl6HDjbQ/f
+	 iibLJYJFNU/WJz9QZ5pR/JwjpzjQb5NxLL2m7i1YtFWRuC3u3Jzn2cyYy5MYeWX5HH4ZJ
+	 wV8T2/Bgj+fcMb0wx4eNGGHfa+9vm6MLU+2wnbjInUp4ELz2DKMGz9a3YOCelvo+62O8U
+	 bbFj+y760LST2/r6c+UuCey5xSXXmuM+f2GRXyFfFP0xDNGmR1OR7bLlYjF/BQ+cTHzwM
+	 FDfVUb99e40x8I61XJNqZkGA6n+9nE5byY3VBJ824FE/ad8HrC4gq0txiNcTdyMHIEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xs+Nj+1t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=08Wyk5KM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E242606A333;
-	Mon, 21 Dec 2026 16:10:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2409E606A31A;
+	Mon, 21 Dec 2026 16:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xs+Nj+1t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 080AC1F000D9;
-	Mon, 21 Dec 2026 16:10:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=08Wyk5KM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 865F21F000D9;
+	Mon, 21 Dec 2026 16:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869455;
-	bh=8hy93CjSXzyz9GnaS77vwxl4B3wgIW8mx79cy7yqNyw=;
+	s=korg; t=1797869458;
+	bh=A/w1vmYnHh7qr/AyjmhYOep5qRxhfUzM0h5liUEq5kQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xs+Nj+1tu3uCbjcGjj7dyAe+MjzlPhGmaoBXegMTFjRleOKYiglv74flQHEZOXcTP
-	 816/GrUnR6IGGmpC4qeuAItW97qMEK4DuUwTA3fxqDJDm1/R+RkYdXQbAAQENrsSD2
-	 jM9/wxmfOPYqOob9SQA7yJwyYTqB74prfafIpz8k=
+	b=08Wyk5KM3tMG4/f/P3MVirlrFTlBNBDLUrLw0iK/7Dvw/akMkPxS4oT/afTbLMIeO
+	 ZGGAjlWosU+MW8Zp0tS3B4JEKXcl65Bc1F53fi9sntEJPNv7lh4ChZDPQdxbBqKQiU
+	 C0qy7dVdttsiaI4RioEvl37yZUZq24Fq+yXgFiTk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunwoo Kim <imv4bel@gmail.com>,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 044/336] ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4
-Date: Mon, 21 Dec 2026 16:49:45 +0100
-Message-ID: <20261221155104.351163292@linuxfoundation.org>
+	Sasha Levin <sashal@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Justin Iurman <justin.iurman@gmail.com>
+Subject: [PATCH 6.18 045/336] ipv6: ioam6: skip inline insertion when the payload would not fit
+Date: Mon, 21 Dec 2026 16:49:46 +0100
+Message-ID: <20261221155104.374729334@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,195 +68,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+From: Sasha Levin <sashal@kernel.org>
 
-commit 10d1066aa67c856816581a4c474dc57db092078e upstream.
+commit d473c03dba772d3e88a4f522dea2e954adaace0a upstream.
 
-tcp_v4_err() and udp_err() look up the socket that sent the quoted
-packet by its IPv4 address fields, and can find an IPv6 socket that
-never sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder
-(127.0.0.6) in those fields, which a remote sender can write in the
-quoted header, and a UDP socket bound to :: is found by port alone.
+Since commit 741d069aa488 ("net/ipv6: Drop HBH for BIG TCP on TX side")
+and commit 81be30c1f5f2 ("net/ipv6: Drop HBH for BIG TCP on RX side"),
+BIG TCP packets no longer start with a Hop-by-Hop header. ioam6_output()
+used to skip them in inline mode because of that header. Now it inserts
+the IOAM option into them, and ioam6_do_inline() stores
+skb->len - sizeof(struct ipv6hdr) in the 16-bit payload_len, which wraps
+for anything over 64K.
 
-The IPv4 handler then acts on the IPv6 socket. A Fragmentation Needed
-caches an IPv4 route in it, which the next IPv6 transmit reads as an
-rt6_info, 32 bytes past the end of the rtable:
+Software GSO rewrites payload_len per segment, but when the aggregate is
+handed over unsegmented, as on veth, the receiver trusts the wrapped
+value and trims the packet to it. With gso_max_size 185000 on a veth
+pair between two namespaces and an inline IOAM route on the sender, a
+64 MiB TCP transfer doesn't finish in 30 seconds and the sender keeps
+retransmitting. With either setting alone it finishes right away.
 
-  BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020
-  Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239
+Skip inline insertion when the resulting payload would not fit in
+payload_len, the same way we skip packets that already have a Hop-by-Hop
+header. This also covers packets just under 64K that the IOAM option
+would push over.
 
-A destination unreachable aborts a pending IPv6 handshake, and
-ipv4_sk_update_pmtu() reads a cached rt6_info as an rtable.
-
-This is remotely reachable in at least three ways. A TCP child that
-cookie_v6_check() creates from an ACK with a v4-mapped source address is
-hashed by the placeholder (2^29 guesses for the cookie). An ordinary IPv6
-connection is found the same way if its hash equals the hash of the
-placeholder tuple (2^32 attempts, as long as nothing leaks the keys).
-The third way is an L2TP tunnel socket over UDP/IPv6 bound to ::, which
-is found by port alone.
-
-Fix this where the handlers act on the socket:
-- tcp_v4_err() ignores the error if the socket sends IPv6: its
-  icsk_af_ops build an IPv6 header, or it is a request made from an
-  IPv6 SYN. The address alone is not enough, as an IPv6 connection can
-  have a v4-mapped local address.
-- udp_err() and __udp4_lib_err_encap() ignore an IPv6 socket whose
-  local address is neither :: nor v4-mapped, and ipv4_sk_update_pmtu()
-  leaves a cached route of another family alone. The latter covers an
-  unconnected kernel L2TP socket bound to ::, which sends IPv6.
-
-Also, make mptcpv6_handle_mapped() and mptcp_subflow_tcp_fallback() use
-WRITE_ONCE() so this can't introduce a data race with tcp_v4_err(),
-which now reads icsk_af_ops even while the user owns the socket.
-
-Tested on v7.4-rc7 and on stable 7.3, 6.18, 6.12, 6.6 and 6.1 with KASAN.
-Without the patch, a forged ICMPv4 error triggers the report above
-through each of the three routes; with it, none do. v4-mapped sockets
-and dual-stack sockets that send IPv4 still get their ICMP errors.
-
-I found the second and third remote routes during an LLM-based variant
-analysis of netdev patches that had KASAN reports. Hyunwoo Kim found the
-first route.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 741d069aa488 ("net/ipv6: Drop HBH for BIG TCP on TX side")
+Fixes: 81be30c1f5f2 ("net/ipv6: Drop HBH for BIG TCP on RX side")
 Cc: stable@vger.kernel.org
-Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
-Link: https://lore.kernel.org/netdev/avFvW7nn7GIZmZ-a@v4bel/
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Link: https://patch.msgid.link/20261216080634.11985-1-juanagusnicco@gmail.com
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
+Link: https://patch.msgid.link/20261209020744.3733546-1-sashal@kernel.org
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/route.c     |    3 ++-
- net/ipv4/tcp_ipv4.c  |   28 ++++++++++++++++++++++++++++
- net/ipv4/udp.c       |   15 ++++++++++++++-
- net/mptcp/protocol.h |    2 +-
- net/mptcp/subflow.c  |    2 +-
- 5 files changed, 46 insertions(+), 4 deletions(-)
+ net/ipv6/ioam6_iptunnel.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
---- a/net/ipv4/route.c
-+++ b/net/ipv4/route.c
-@@ -1173,7 +1173,8 @@ void ipv4_sk_update_pmtu(struct sk_buff
+--- a/net/ipv6/ioam6_iptunnel.c
++++ b/net/ipv6/ioam6_iptunnel.c
+@@ -375,8 +375,12 @@ static int ioam6_output(struct net *net,
+ 	switch (ilwt->mode) {
+ 	case IOAM6_IPTUNNEL_MODE_INLINE:
+ do_inline:
+-		/* Direct insertion - if there is no Hop-by-Hop yet */
+-		if (ipv6_hdr(skb)->nexthdr == NEXTHDR_HOP)
++		/* Direct insertion - if there is no Hop-by-Hop yet and the
++		 * payload length still fits in the IPv6 header
++		 */
++		if (ipv6_hdr(skb)->nexthdr == NEXTHDR_HOP ||
++		    skb->len - sizeof(struct ipv6hdr) +
++		    ipv6_optlen(&ilwt->tuninfo.eh) > IPV6_MAXPLEN)
+ 			goto out;
  
- 	odst = sk_dst_get(sk);
- 
--	if (sock_owned_by_user(sk) || !odst) {
-+	if (sock_owned_by_user(sk) || !odst ||
-+	    odst->ops->family != AF_INET) {
- 		__ipv4_sk_update_pmtu(skb, sk, mtu);
- 		goto out;
- 	}
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -495,6 +495,23 @@ EXPORT_IPV6_MOD(tcp_ld_RTO_revert);
-  *
-  */
- 
-+/* Checks the ops, not sk_family, because v4-mapped sockets and requests
-+ * made from an IPv4 SYN are AF_INET6 too but send IPv4.
-+ */
-+static bool tcp_sk_sends_ipv6(const struct sock *sk)
-+{
-+#if IS_ENABLED(CONFIG_IPV6)
-+	if (sk->sk_family != AF_INET6)
-+		return false;
-+	if (sk->sk_state == TCP_NEW_SYN_RECV)
-+		return inet_reqsk(sk)->rsk_ops->family == AF_INET6;
-+	return READ_ONCE(inet_csk(sk)->icsk_af_ops)->net_header_len ==
-+	       sizeof(struct ipv6hdr);
-+#else
-+	return false;
-+#endif
-+}
-+
- int tcp_v4_err(struct sk_buff *skb, u32 info)
- {
- 	const struct iphdr *iph = (const struct iphdr *)skb->data;
-@@ -534,6 +551,11 @@ int tcp_v4_err(struct sk_buff *skb, u32
- 
- 	seq = ntohl(th->seq);
- 	if (sk->sk_state == TCP_NEW_SYN_RECV) {
-+		if (unlikely(tcp_sk_sends_ipv6(sk))) {
-+			sock_gen_put(sk);
-+			__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);
-+			return -ENOENT;
-+		}
- 		tcp_req_err(sk, seq, type == ICMP_PARAMETERPROB ||
- 				     type == ICMP_TIME_EXCEEDED ||
- 				     (type == ICMP_DEST_UNREACH &&
-@@ -547,6 +569,12 @@ int tcp_v4_err(struct sk_buff *skb, u32
- 	}
- 
- 	bh_lock_sock(sk);
-+	if (unlikely(tcp_sk_sends_ipv6(sk))) {
-+		bh_unlock_sock(sk);
-+		sock_put(sk);
-+		__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);
-+		return -ENOENT;
-+	}
- 	/* If too many ICMPs get dropped on busy
- 	 * servers this needs to be solved differently.
- 	 * We do take care of PMTU discovery (RFC1191) special case :
---- a/net/ipv4/udp.c
-+++ b/net/ipv4/udp.c
-@@ -870,6 +870,17 @@ static int __udp4_lib_err_encap_no_sk(st
- 	return -ENOENT;
- }
- 
-+static bool inet6_sk_no_ipv4_addr(const struct sock *sk)
-+{
-+#if IS_ENABLED(CONFIG_IPV6)
-+	return sk->sk_family == AF_INET6 &&
-+	       !ipv6_addr_any(&sk->sk_v6_rcv_saddr) &&
-+	       !ipv6_addr_v4mapped(&sk->sk_v6_rcv_saddr);
-+#else
-+	return false;
-+#endif
-+}
-+
- /* Try to match ICMP errors to UDP tunnels by looking up a socket without
-  * reversing source and destination port: this will match tunnels that force the
-  * same destination port on both endpoints (e.g. VXLAN, GENEVE). Note that
-@@ -924,7 +935,7 @@ static struct sock *__udp4_lib_err_encap
- 		up = udp_sk(sk);
- 
- 		lookup = READ_ONCE(up->encap_err_lookup);
--		if (!lookup || lookup(sk, skb))
-+		if (!lookup || inet6_sk_no_ipv4_addr(sk) || lookup(sk, skb))
- 			sk = NULL;
- 	}
- 
-@@ -966,6 +977,8 @@ int __udp4_lib_err(struct sk_buff *skb,
- 			       iph->saddr, uh->source, skb->dev->ifindex,
- 			       inet_sdif(skb), udptable, NULL);
- 
-+	if (sk && unlikely(inet6_sk_no_ipv4_addr(sk)))
-+		sk = NULL;
- 	if (!sk || READ_ONCE(udp_sk(sk)->encap_type)) {
- 		/* No socket for error: try tunnels before discarding */
- 		if (static_branch_unlikely(&udp_encap_needed_key)) {
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -877,7 +877,7 @@ static inline void mptcp_subflow_tcp_fal
- 	sk->sk_write_space = sk_stream_write_space;
- 	sk->sk_error_report = ctx->tcp_error_report;
- 
--	inet_csk(sk)->icsk_af_ops = ctx->icsk_af_ops;
-+	WRITE_ONCE(inet_csk(sk)->icsk_af_ops, ctx->icsk_af_ops);
- }
- 
- void __init mptcp_proto_init(void);
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -1651,7 +1651,7 @@ void mptcpv6_handle_mapped(struct sock *
- 		return;
- 
- 	subflow->icsk_af_ops = icsk->icsk_af_ops;
--	icsk->icsk_af_ops = target;
-+	WRITE_ONCE(icsk->icsk_af_ops, target);
- }
- #endif
- 
+ 		err = ioam6_do_inline(net, skb, &ilwt->tuninfo, dst);
 
 
