@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873461;
-	b=jzbKxMOjZpPlO3baHgHV2QV5j8mmH1oCUyTpuUjPm+jC+UlvRVfDoVwF4ZbDoWxX4vjJ
-	 DtN4U1q6lk9tsTQaDC3LYbg1z21rUobiBjnWMp7CNcoZL+z9NJ5nVRL8jNeWK+V7EmLUk
-	 Z0v8IG+yNTd2wkKj5zfLekgVKrft0ETSRoTBq5ODON3C2aygh6dadOVRzoY00zdCvOMFf
-	 nquc2BK0Svr9j9wXVcs2TDp71S3usM+ujbSIdD1GmbfDgLIEAQ/0uteMtjeO7AUIct2v4
-	 UtI2FoqqrILrcWmWAACijQ8Dz/NS9/FMgE1NnYoGOaGIwk5I0/LRdUJdofgKqMG/giA==
+	t=1797873463;
+	b=AtHdBd9jCRCqC5lEuCO/YyjkXMb3yI5hSoBzrRqSzX/5GTz3Na7XzRUuUb5Qfnr+Rgxy
+	 Kr+44dQ7kxqcbLLB/S+FNImm3exNAlhtJPXl6axqnc99/W6TROGHfBUzdAupPnmwzSSxP
+	 CzA0q/uaOGo+M8hucExM4EOC/xpZFpOOCyLiH49xAWtL2ntCWY3e/WCnMJDOewYdCxQiD
+	 r2NdS9+aBQ5NQ24RTfc8vq4EPwvGB56r+g+J2t5gnTGhTDhkz6KeDyGHUMahnwCtYNR3K
+	 y286b3TMsLNfZ8tq1P4VjjaT1N2Js81Pk2XVG1a+/+KTsUcagsXpODDm0q7zrThZt3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873463;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=jroepwwjpm3uwEoZyIOzDno6mb3xETjfp7ZqYQk86jM=;
-	b=YfuSy6jCwdGWbZ9WOimzs3igkM7d/dy4gbDVWgTlXApAMmY7JCE61kFqeuSo2TL2ZywF
-	 4ry5YQb8SnpRKQols1p83q2n3Bin4TgPFefwWHS81CviZav8DvjDcwkP1XUEe6fYHEDTv
-	 vT6IXDF81RGve2zT4dWy/mCEmhhP6LStFSIyhko0j0rhJm20dUfmIRLeUKhEMtiCOsXpF
-	 YKBsYdyKJIWaGtuil/5rS+26+YDONWd0/GuH3Rp5HMC/tmEhj7RvPucNX0SOco3TpVa5i
-	 EyyuQ5y9TbffSzB54nGKBwnL0abAUT5LWexvZc4Mm7WW5EVoQbkMPhDJ8iEIbJ5e21A==
+	bh=O4D8c1gc0TxmWenBWwn7+uVf1r02acv3iSz9GEUtopA=;
+	b=B0jLtpbLvbzENGHnfPxL07exawGQ6r5L6YWeLKxPVjuHL7i6XO38apMa34J+lWe8Uq6/
+	 db3KOS3NSgsk8buDtyguMQCOsPhNKqrqWvOBNlMc1JQnKCnlbfr2JTwvqjc+iqv5ysc6p
+	 CWXoVFCuZXMK3vm6FqvfMq0DGUkAOLpRR9E8nCf4ugK1fYYVKkKf7S8eTWVFFUm3IoUM3
+	 De2rgOOgpKTzo05HukhtHw7Gi5zAAAu5ew2zEPIJE4ZlLyfdQQxcU582EqFZ4B50YnR4c
+	 PXZNSkbK/VlBjao+locq51ygC/BHtSmPqIMSZdM5vhnBpMSxl2eWzRG+XprfLbiX/Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eb0h/cz3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPYAFNv2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F6A86081B98;
-	Mon, 21 Dec 2026 17:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0886606F9EF;
+	Mon, 21 Dec 2026 17:17:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eb0h/cz3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C34CF1F000DD;
-	Mon, 21 Dec 2026 17:17:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPYAFNv2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF8D1F000DE;
+	Mon, 21 Dec 2026 17:17:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873461;
-	bh=jroepwwjpm3uwEoZyIOzDno6mb3xETjfp7ZqYQk86jM=;
+	s=k20260515; t=1797873462;
+	bh=O4D8c1gc0TxmWenBWwn7+uVf1r02acv3iSz9GEUtopA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eb0h/cz3RrxJknhhMJdN1D58kyKYJITlR6vFKca0luix8+0BghTnMlet0X+9/VQsD
-	 XsM4LSd54RemLa41OLGAQEsX+8QoS2T8CmPSdgx6QFoVgWg1WXBqcsnFE4/En2gzha
-	 rwCfmWOY16+HXCbvfv5T0ibPUpFAn3Xg41UsTV1uxytkU+/1QJSJ+nRZhBe613Rs0f
-	 NXl2x67FP6gXlOC2uThmaG/k1gB9MR+Hn9hVE4AJB5PhSFk88pAgKnQF0PAQD/VpMb
-	 bgU6QFhuEwsyOGj27pNHmVvylBx9KK9+Txu63MXt6v+iGvlp6w2DemXPQju9Cymjoh
-	 QBoqbcTEo2Pbw==
+	b=MPYAFNv27PSB2sy7lOOBtmZxRaRrguTdoSD/GmmPubK/MAviVkEFldtTKNr1/L/dG
+	 kULjogp3GPqUPIXCrwY4r8rZLaX86S6y3nuHG7/ZY6nQhnN2Hv3olDoRysqcKw05km
+	 OJtsIpc7EQZ26yJxk26zhIA+ksCqzDEq07Kv/VbZsVmoGVlddPxYOTGVkJPZtWRWYZ
+	 FMKJs++I4X9P0GDlR5acCxVjwe4E1Q/4ZvHK2vc8NafaibWTo7/r6o7vPtVoeb/OD9
+	 dZ2aeFNnMs7Wcty99nFBdO7uaFbIEujotaAv9YfNXdC+iiqMzyb3aHakr6MmMcvQkS
+	 u//Aijlf0uBWQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nigel Kirkland <nkirkland2304@gmail.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	james.smart@broadcom.com,
-	dick.kennedy@broadcom.com,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	linux-scsi@vger.kernel.org,
+	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] scsi: lpfc: Update correct ndlp refcnt when rejecting an unsolicited PLOGI
-Date: Mon, 21 Dec 2026 11:50:56 -0500
-Message-ID: <20261221171316.1184659-141-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] PCI: Add ACS quirk for Pericom PI7C9X2G304 switches [12d8:b304]
+Date: Mon, 21 Dec 2026 11:50:57 -0500
+Message-ID: <20261221171316.1184659-142-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,348 +71,301 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nigel Kirkland <nkirkland2304@gmail.com>
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-[ Upstream commit 8dbdaf88f4b991cb5b0e178fa18deefcb1380207 ]
+[ Upstream commit 7bff67d3d686be285b31b8b3d2b3739a5d4402b4 ]
 
-The domain controller FC_ID can change whenever a fabric switch with an
-ISL link is replaced or the admin reconfigures the fabric switch with
-active links. In such situations, reference count updates should be
-applied to the correct nodelist structure.
+According to the existing quirk the Pericom E5 errata for ACS P2P applies
+to PI7C9X2G404, PI7C9X2G304 and PI7C9X2G303 models.
 
-Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
-Link: https://patch.msgid.link/20261013001648.62289-8-nkirkland2304@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+The Arduino Ventuno Q board has a PI7C9X2G304 switch (verified from chip
+markings) with a product-id of 0xb304. Add 12d8:b304 to the existing list
+of quirks for this erratum.
+
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
+Link: https://patch.msgid.link/20260820082041.13470-1-johannes.goede@oss.qualcomm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to v7.3.6 (verdict YES). It applies cleanly
-and fixes a reference-count bug that has been in lpfc since v5.11. The
-commit message is vague and has no crash trace, so this is a judgement
-call, not a clear-cut case.
-
-I couldn't delete my scratch files: a safety check blocked removing
-`/tmp/lpfc-8dbdaf/` because it had become the session's working
-directory. It holds `thread.mbox` and `stable.mbox`, and
-`/tmp/lpfc-8dbdaf.patch` is also left. They are safe to delete.
-
-## Phase 1: Commit message
-
-- **1.1 Subject:** `scsi: lpfc:`, verb "Update correct", fixing which
-  node the reference-count changes are applied to when an unsolicited
-  PLOGI is rejected.
-- **1.2 Tags:**
-  - Author's Signed-off-by: Nigel Kirkland (Broadcom lpfc team).
-  - Link: patch 7/8 of v6 of "lpfc: Update lpfc to revision 15.0.0.1".
-  - Signed-off-by: Martin K. Petersen (SCSI maintainer).
-  - No Reported-by, Tested-by, Reviewed-by, Fixes or Cc: stable.
-- **1.3 Body:** a remote port's address (FC_ID) changes when a fabric
-  switch with an inter-switch link is replaced or reconfigured, and the
-  reference-count changes then land on the wrong node structure
-  (`ndlp`). It names no symptom.
-- **1.4 Hidden fix:** yes. A reference-count adjustment applied to the
-  wrong object is a lifecycle bug.
-
-## Phase 2: Diff
-
-- **2.1 Size:** 3 files, +49/−9.
-  - `lpfc_els.c`: the core fix in `lpfc_els_unsol_buffer()`, plus extra
-    logging in `lpfc_els_rsp_reject()`.
-  - `lpfc_hbadisc.c`: one log line in `lpfc_drop_node()`.
-  - `lpfc_nportdisc.c`: a guard in `lpfc_device_rm_npr_node()`.
-  - All in one driver.
-- **2.2 Before and after:**
-  - **Before:** when a PLOGI comes from an address with no node,
-    `lpfc_els_unsol_buffer()` allocates a node and sets `newnode=1`.
-    `lpfc_plogi_confirm_nport()` can then return a different, existing
-    node that matches the sender's port name (WWPN), and that replaces
-    `ndlp`. If the PLOGI is then rejected (discovery delayed, or
-    `port_state < LPFC_DISC_AUTH`), the code sends a remove event
-    (`NLP_EVT_DEVICE_RM`) to that existing, in-use node.
-  - **After:** the original allocation is kept in `alloc_ndlp` and the
-    remove event goes to it.
-  - **Second hunk:** `lpfc_device_rm_npr_node()` now refuses to drop a
-    node that is still registered with the SCSI or NVMe transport
-    (`SCSI_XPT_REGD | NVME_XPT_REGD`). The device-loss callback releases
-    it later instead.
-- **2.3 Mechanism (verified in this tree):**
-  `lpfc_plogi_confirm_nport()` copies the new node's state, which is
-  NPR, onto the existing node. The misdirected remove event therefore
-  runs the NPR handler, which calls `lpfc_drop_node()` on the existing
-  node. That marks it UNUSED, unregisters its remote-port ID with the
-  hardware (on SLI4 adapters) and drops its initial reference, while the
-  node may still be registered with the transport. Meanwhile the freshly
-  allocated node can leak.
-- **2.4 Quality:**
-  - Ordering is safe: the remove event on `alloc_ndlp` happens before
-    `lpfc_nlp_put(elsiocb->ndlp)`, and that reference keeps `alloc_ndlp`
-    alive. If `alloc_ndlp` was already dropped inside
-    `lpfc_plogi_confirm_nport()`, the UNUSED-state handler does nothing.
-  - The new guard copies a rule two callers in this tree already enforce
-    themselves (`lpfc_init.c:3078` and `:3872`, both skip the remove
-    when those flags are set).
-  - The extra logging carries no risk.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** the reject-path remove event comes from 9d76d4675159
-  ("Unsolicited ELS leaves node in incorrect state while dropping it",
-  v5.11). The `lpfc_plogi_confirm_nport()` call dates from 2007.
-- **3.2 Fixes: tag:** none to follow.
-- **3.3 Series:** this is 7/8. Patches 1–6 (`aef36d2e16f4`,
-  `86866706d0a9`, `e7e065ec672a`, `57b0a51937ef`, `5750b941ac75`,
-  `75ae9d50b843`) are independent fixes, and 8/8 is a version bump. None
-  is in HEAD, and none is needed for this patch to apply.
-- **3.4 Author:** Broadcom lpfc developer; the whole series is theirs.
-- **3.5 Dependencies:** none. The flags, `nlp_flag` as `unsigned long`
-  and `kref_read` all exist in this tree, and `git apply --check` passes
-  with only line offsets.
-
-## Phase 4: Mailing list
-
-- **4.1 Revisions:** `b4 dig -a` shows the series went through v5 and
-  v6. The applied commit matches v6 7/8.
-- **Automated review (sashiko-bot) on 7/8:** three findings.
-  - Two are described by the bot itself as existing before this patch: a
-    locking mismatch in `lpfc_findnode_did`, and an `nrport` leak in the
-    node swap.
-  - One medium finding: `alloc_ndlp` can still leak when it inherits a
-    non-NPR state.
-- **Author's reply:** the findings are existing flaws to be handled in a
-  future set. The series "address[es] real world crashes" and "undergone
-  many months of extensive testing without issue".
-- **4.2 Applied by:** Martin K. Petersen, to 7.4/scsi-queue.
-- **4.3 Bug report:** none public.
-- **4.4 Series content:** covered in 3.3.
-- **4.5 Stable list:** no earlier stable discussion of this patch.
-
-## Phase 5: Code semantics
-
-- **5.1–5.2:** `lpfc_els_unsol_buffer()` runs for every unsolicited ELS
-  frame from the fabric. `lpfc_device_rm_npr_node()` runs for every
-  remove event on a node in NPR state.
-- **5.3:** `lpfc_drop_node()` unregisters the remote-port ID and drops
-  the initial reference.
-- **5.4 Reachability:** the bug fires when another port sends us a PLOGI
-  from a new address while discovery is delayed or still running. That
-  happens after switch replacement or domain-ID changes. It needs a
-  remote port on the fabric, not a local user.
-- **5.5 Same pattern elsewhere:** sibling patch 4/8 applies the same
-  "transport registered, let device-loss drop it" rule to the FDISC
-  error path.
-
-## Phase 6: Local tree (v7.3.6)
-
-- **6.1:** the buggy code is present unchanged (`lpfc_els.c:10563` and
-  `:10880`).
-- **6.2:** applies cleanly.
-- **6.3:** no other fix for this bug is in the tree.
-
-## Phase 7: Subsystem
-
-- **7.1:** SCSI, Emulex/Broadcom Fibre Channel HBA driver. Peripheral,
-  but heavily used in enterprise storage networks.
-- **7.2:** actively maintained.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who:** lpfc users on switched fabrics.
-- **8.2 Trigger:** fabric reconfiguration, plus a PLOGI rejected during
-  discovery. Not triggerable by a local user.
-- **8.3 Failure mode:** an in-use remote-port node is wrongly dropped
-  and its hardware ID unregistered. That means I/O loss to the target
-  and broken node lifecycle (reference imbalance, possible use-after-
-  free; the use-after-free is not demonstrated). The freshly allocated
-  node can leak. Severity: high.
-- **8.4 Benefit vs risk:** medium-high benefit, low-medium risk. The
-  guard is the only real behaviour change, and existing callers already
-  follow the same rule.
-
-## Phase 9: Synthesis
-
-**For:**
-- Real reference-count misdirection, checked line by line in this tree.
-- Bug present since v5.11.
-- The fix is small, comes from the vendor, was applied by the
-  maintainer, is described as tested for months and as addressing real-
-  world crashes.
-- Applies cleanly; no prerequisites.
-
-**Against:**
-- Vague commit message, no crash trace.
-- Includes logging noise.
-- The bot noted the fix is incomplete for one case. In that case the new
-  code does no harm: the remove event goes to `alloc_ndlp`, which now
-  logs an "illegal transition" error, instead of dropping a live node.
-
-**Stable rules:**
-
-| Rule | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS (vendor-tested; ordering
-checked) |
-| 2. Fixes a real bug | PASS |
-| 3. Important issue | PASS (dropping an in-use node, reference
-imbalance) |
-| 4. Small and contained | PASS (~25 functional lines, one driver) |
-| 5. No new features | PASS |
-| 6. Applies to this tree | PASS |
-
-No exception category applies.
+**Backport `7bff67d3d686` to the checked-out v7.3.6 tree.** This tree
+already has the workaround for Pericom erratum E5, but its PCI fixup
+table misses `12d8:b304`. Arduino identifies the switch on the Ventuno Q
+as a PI7C9X2G304EV, and the chip manufacturer lists `12d8:b304` as its
+default PCI ID. The four-line patch applies cleanly. I compiled the
+patched PCI object and verified that both the enable and resume entries
+point to the existing workaround. [Local quirk table](/home/sasha/linux-
+cve/drivers/pci/quirks.c:6301) · [Arduino board diagram](https://docs.ar
+duino.cc/static/f1df6fa7ce6f84bf6db015137f9597e2/ABX00181-block-
+diagram.pdf) · [Diodes datasheet,
+§6.1.4](https://www.diodes.com/datasheet/download/PI7C9X2G304EV.pdf)
 
 ## Verification
-- [Phase 1] Located the commit as `8dbdaf88f4b99` on `origin/master`
-  (dated 2026-11-29) and read its tags: no Fixes, Cc: stable or
-  Reported-by.
-- [Phase 2] Read `lpfc_plogi_confirm_nport()` (lines 1712–1935): it
-  copies the allocated node's state onto the existing node and returns
-  the existing node.
-- [Phase 2] Read the DEVICE_RM handlers: NPR state drops the node,
-  UNUSED state does nothing, MAPPED state is logged as illegal.
-- [Phase 2] Confirmed `lpfc_init.c:3078` and `:3872` already skip
-  DEVICE_RM when transport flags are set, and that the device-loss paths
-  clear SCSI_XPT_REGD before sending DEVICE_RM.
-- [Phase 3] Blame: 9d76d4675159 is in v5.11; none of the 8 series
-  commits is in HEAD (`merge-base --is-ancestor`).
-- [Phase 3] Searched for commits referencing `8dbdaf88f4b9`: no follow-
-  up fixes.
-- [Phase 4] `b4 dig -a`: v5 and v6 found. lei fetched the v6 thread (17
-  messages): bot review of 7/8, author reply, and the maintainer's
-  "Applied".
-- [Phase 4] Searched the stable list: no match for this subject.
-- [Phase 6] `git describe` = v7.3.6. `git apply --check` clean (line
-  offsets only). The flags and fields used by the patch are defined in
-  `lpfc_disc.h`, which `lpfc_nportdisc.c` includes.
-- UNVERIFIED: that this exact bug causes a crash; the author only claims
-  crashes for the series as a whole.
-- UNVERIFIED: no compile test was run. Clean apply plus symbol checks
-  only.
+
+### Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | A path-limited history search located the upstream
+commit. `git show` confirmed the subsystem is PCI, the action is “Add,”
+and the requested change extends the ACS quirk to one switch ID. |
+| 1.2 Tags | `Signed-off-by` Hans de Goede
+`<johannes.goede@oss.qualcomm.com>` and Bjorn Helgaas
+`<bhelgaas@google.com>`. `Reviewed-by` Loic Poulain
+`<loic.poulain@oss.qualcomm.com>` and Manivannan Sadhasivam
+`<mani@kernel.org>`. One `Link` points to the August submission. The
+commit has no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
+`Cc` trailer. [Commit’s Link trailer](https://patch.msgid.link/202608200
+82041.13470-1-johannes.goede@oss.qualcomm.com) |
+| 1.3 Body | Hans identified the Ventuno Q switch from its chip markings
+and reported device ID `0xb304`. The body identifies the missing match
+and names the applicable erratum. It gives no affected kernel version,
+crash trace, or board-specific I/O failure. |
+| 1.4 Hidden fix | The subject describes an addition, but the functional
+defect is a missed hardware match. The local E5 comment explicitly names
+the PI7C9X2G304. [E5 description](/home/sasha/linux-
+cve/drivers/pci/quirks.c:6260) |
+
+### Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat --patch` found one hunk in
+`drivers/pci/quirks.c`, four insertions and zero deletions. It adds two
+file-scope registrations. No function body changes. |
+| 2.2 Before and after | Previously, neither the enable nor the resume
+table matched `12d8:b304` for this callback. The hunk registers
+`pci_fixup_pericom_acs_store_forward()` for both passes, following the
+adjacent `0x2304` and `0xb404` entries. |
+| 2.3 Mechanism | In cut-through mode, with ACS P2P Request Redirect
+enabled and upstream/downstream bandwidth imbalanced, E5 can leave
+packets queued instead of delivering them upstream. The existing
+callback selects store-and-forward mode through the switch’s upstream
+port. [Original quirk submission](https://lore.kernel.org/linux-
+pci/20210910025823.196508-1-nathan@nathanrossi.com/) |
+| 2.4 Quality | The match specifies both vendor and device. The callback
+checks for a downstream port, ACS capability, enabled Request Redirect,
+and an upstream bridge. It reads register `0x74` and sets bit 0 only if
+clear, preserving the other bits. This bounds the behavioral change to
+the intended hardware and configuration. [Callback](/home/sasha/linux-
+cve/drivers/pci/quirks.c:6270) |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame -L 6259,6320` traced the callback, E5
+description, and original three IDs to `acd61ffb2f167`. Ancestry checks
+place it outside v5.15 and inside v5.16-rc1 and local `HEAD`. The
+original table covered `0x2304` and omitted `0xb304`. This dates the
+coverage gap, not the hardware defect. |
+| 3.2 Introducing commit | There is no `Fixes` target. I inspected
+`acd61ffb2f167` directly. It records poor downstream performance and
+dropped device-generated data or interrupts, and carries Alex
+Williamson’s `Tested-by` for the original workaround. |
+| 3.3 Related history | The file history and blame identify
+`5907a90551e9f` for `0xb404` and `062fb7f816439` for `0x2608`. Both are
+ancestors of local `HEAD` and use the same paired registrations. The
+`0xb404` commit also records a network card failing under load. |
+| 3.4 Author | A path-limited author search found earlier PCI work by
+Hans, including the RocketRAID DMA-alias quirk `1903be8222b7c`. The
+upstream PCI author search covering June through October found only this
+candidate. `MAINTAINERS` identifies its committer, Bjorn Helgaas, as PCI
+maintainer. [PCI maintainership](/home/sasha/linux-
+cve/MAINTAINERS:21116) |
+| 3.5 Prerequisites | The callback, vendor constant, and both
+registration macros exist locally. The commit references no prerequisite
+patch. The local compile and object inspection in Phase 6 verify that it
+stands alone. |
+
+### Phase 4 — Mailing lists and hardware evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig -c` found the August 20
+submission. `b4 dig -a` found the June 18 original. I retrieved both
+threads and compared their `git patch-id --stable` results with the
+commit. All three matched `8a34a7ea5284`. Hans called August a resend.
+The threads contain no NAK, requested code change, or reviewer stable
+nomination. [June original](https://lore.kernel.org/linux-
+pci/20260618193030.69528-1-johannes.goede@oss.qualcomm.com/) · [August
+resend](https://lore.kernel.org/linux-
+pci/20260820082041.13470-1-johannes.goede@oss.qualcomm.com/) |
+| 4.2 Review | `b4 dig -w` and the message headers confirmed that Bjorn,
+Loic, Manivannan, and `linux-pci` received the patch. Loic checked the
+schematics and documentation. Manivannan also reviewed it. Bjorn
+acknowledged applying it upstream. [Loic’s hardware
+confirmation](https://lore.kernel.org/linux-
+pci/CAFEp6-2va6uTntquAaWjzVEeedAEbL0Dz43o5e-p526ZBU1sGQ@mail.gmail.com/)
+|
+| 4.3 Bug evidence | The Ventuno Q archive search returned the two
+submission threads, with no separate board failure report. Historical
+Bugzilla 177471 concerns `0x2404`. On that hardware, Alex observed NIC
+timeouts and delayed DHCP before the workaround, then normal operation
+on both ports afterward. The original author explicitly identified the
+304 as covered by the erratum but unvalidated in that test. The number
+of affected Ventuno Q users is unknown. [Bugzilla
+record](https://bugzilla.kernel.org/rest/bug/177471) · [Hardware test
+report](https://lore.kernel.org/linux-
+pci/20210909115618.53a4da68.alex.williamson@redhat.com/) |
+| 4.4 Series | Both submissions were standalone patches. The August
+resend carried forward the two reviews. Arduino’s block diagram
+identifies U34 as the PI7C9X2G304EV, and the Diodes datasheet
+independently confirms its PCI ID. [Board diagram](https://docs.arduino.
+cc/static/f1df6fa7ce6f84bf6db015137f9597e2/ABX00181-block-diagram.pdf) ·
+[Chip
+datasheet](https://www.diodes.com/datasheet/download/PI7C9X2G304EV.pdf)
+|
+| 4.5 Stable discussion | An exact `lei` stable-list subject search for
+`PI7C9X2G304` or `b304` returned no matches. A broader Pericom search
+found sibling-ID patches. I found no candidate-specific stable objection
+or nomination. |
+
+Direct web requests to lore and Bugzilla hit access controls, and some
+`b4` requests returned HTTP 503. `b4` mbox retrieval, `lei`, and
+Bugzilla’s REST endpoint supplied the records above. The web fetcher
+also exceeded its size limit on the full Arduino schematic. I verified
+the part number against Arduino’s block diagram.
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The only callback referenced by the diff is
+`pci_fixup_pericom_acs_store_forward()`. The change adds two ways for
+the PCI dispatcher to select it. |
+| 5.2 Callers | On enable, `do_pci_enable_device()` invokes the enable
+fixup pass. On resume, `pci_pm_default_resume()` and
+`pci_legacy_resume()` invoke the resume pass. `pci_fixup_device()`
+selects the table, and `pci_do_fixups()` checks vendor and device before
+calling the hook. [Enable](/home/sasha/linux-cve/drivers/pci/pci.c:2059)
+· [Default resume](/home/sasha/linux-cve/drivers/pci/pci-driver.c:606) ·
+[Legacy resume](/home/sasha/linux-cve/drivers/pci/pci-driver.c:724) ·
+[Dispatcher](/home/sasha/linux-cve/drivers/pci/quirks.c:159) |
+| 5.3 Callees | The helper uses `pci_pcie_type()`,
+`pci_read_config_word()`, `pci_upstream_bridge()`, `pci_info()`, and
+`pci_write_config_word()`. Its sole hardware write selects the
+forwarding mode. [Helper body](/home/sasha/linux-
+cve/drivers/pci/quirks.c:6270) |
+| 5.4 Reachability | The normal probe path runs from
+`pcie_portdrv_probe()` through `pcie_port_device_register()`,
+`pci_enable_device()`, and `pci_enable_device_flags()` to the enable
+fixup. System and runtime resume also reach the dispatcher. The explicit
+sysfs enable path requires `CAP_SYS_ADMIN` and an unbound device. [Port
+probe](/home/sasha/linux-cve/drivers/pci/pcie/portdrv.c:685) · [Enable
+path](/home/sasha/linux-cve/drivers/pci/pci.c:2118) · [Sysfs permission
+check](/home/sasha/linux-cve/drivers/pci/pci-sysfs.c:322) |
+| 5.5 Similar patterns | The local table registers enable and resume for
+`0x2404`, `0x2304`, `0x2303`, `0xb404`, and `0x2608`. Every pair uses
+this same callback. [Sibling registrations](/home/sasha/linux-
+cve/drivers/pci/quirks.c:6301) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned **v7.3.6** at
+`1a0388846138`. The Makefile and generated kernel release agreed.
+Searching local PCI code and `pci_ids.h` confirmed the Pericom vendor ID
+is `0x12d8` and found no `0xb304` match. |
+| 6.2 Apply and build | `git apply --check --index --verbose` succeeded
+at a 47-line offset with no conflict. I applied the exact diff to a
+temporary copy of the `HEAD` file and compiled `quirks.o` against the
+checkout’s x86-64 configuration with `CONFIG_PCI_QUIRKS=y`. `objdump`
+found one `12d8:b304` entry in each fixup section. Both relocations
+resolved to the callback address reported by `nm`. A temporary `/tmp`
+space failure cleared on retry. The final source diff against `HEAD` was
+empty. |
+| 6.3 Equivalent fix | The path-limited Pericom history search found the
+original quirk and the two sibling-ID extensions. Inspection of the
+actual dispatch table confirmed that none covers `0xb304`. No backport
+adjustment is needed. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, hardware-specific.** PCI core
+dispatches the quirk, but the new entry selects one vendor/device pair.
+`drivers/pci/Makefile` builds `quirks.o` under `CONFIG_PCI_QUIRKS`,
+which defaults on. [Kconfig](/home/sasha/linux-
+cve/drivers/pci/Kconfig:62) · [Makefile](/home/sasha/linux-
+cve/drivers/pci/Makefile:22) |
+| 7.2 Activity | The latest 20 local `drivers/pci/` commits include
+power-control, endpoint, sysfs, and quirk fixes. The file history shows
+recent fixes elsewhere in `quirks.c`, while blame dates this callback
+body to the original implementation. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems with a `12d8:b304` switch and PCI quirks
+enabled can benefit. The Ventuno Q is a verified example. The match does
+not extend to unrelated PCI IDs. |
+| 8.2 Trigger | E5 requires cut-through forwarding, enabled ACS P2P
+Request Redirect, and a bandwidth imbalance. The quirk runs at enable or
+resume so it can select the safe mode before affected traffic flows.
+Trigger frequency on the Ventuno Q and direct unprivileged control of
+the failure are unverified. |
+| 8.3 Severity | **HIGH for affected device I/O.** The original quirk
+records lost data or interrupts and severe slowdown. The historical NIC
+test demonstrates a user-visible timeout and recovery. A Ventuno Q
+crash, storage corruption, or security exploit is unverified and carries
+no weight in this verdict. |
+| 8.4 Trade-off | **High benefit on affected hardware, low regression
+risk.** The change addresses a documented packet-delivery failure using
+a tested callback. The remaining uncertainty is runtime behavior on this
+exact ID. Exact-ID matching, independent chip identification, and
+verification of both compiled registrations limit the backport risk. |
+
+### Phase 9 — Stable-rule decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** documented E5 coverage, independently
+verified hardware identity, a demonstrated workaround on sibling
+hardware, two reviews, clean application, and verified compiled entries.
+**Against:** no published before-and-after test on `12d8:b304` was
+found. Board-specific incidence remains unknown. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** The device ID and
+compiled registrations were verified, and the existing workaround has a
+published hardware test. **2. Real bug — PASS.** Local dispatch misses
+an affected model. **3. Important issue — PASS.** Failed packet delivery
+can disrupt downstream I/O. **4. Small and contained — PASS.** Four
+added lines in one file. **5. No new feature or API — PASS.** Two
+registrations reuse an existing callback. **6. Applies locally — PASS.**
+Clean apply and successful targeted build. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exception | Qualifies as both a device-ID addition and a hardware-
+erratum workaround under the local stable rules. |
+| 9.4 Decision | Backport the upstream commit as written to v7.3.6. |
 
 **YES**
 
- drivers/scsi/lpfc/lpfc_els.c       | 37 ++++++++++++++++++++++--------
- drivers/scsi/lpfc/lpfc_hbadisc.c   |  7 ++++++
- drivers/scsi/lpfc/lpfc_nportdisc.c | 14 +++++++++++
- 3 files changed, 49 insertions(+), 9 deletions(-)
+ drivers/pci/quirks.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
-index 1285a8959d339..d503c8f646b3f 100644
---- a/drivers/scsi/lpfc/lpfc_els.c
-+++ b/drivers/scsi/lpfc/lpfc_els.c
-@@ -5969,11 +5969,12 @@ lpfc_els_rsp_reject(struct lpfc_vport *vport, uint32_t rejectError,
- 	/* Xmit ELS RJT <err> response tag <ulpIoTag> */
- 	lpfc_printf_vlog(vport, KERN_INFO, LOG_ELS,
- 			 "0129 Xmit ELS RJT x%x response tag x%x "
--			 "xri x%x, did x%x, nlp_flag x%lx, nlp_state x%x, "
--			 "rpi x%x\n",
-+			 "xri x%x, ndlp x%px, did x%x, nlp_flag x%lx, "
-+			 "nlp_state x%x, rpi x%x ref_cnt %d\n",
- 			 rejectError, elsiocb->iotag,
--			 get_job_ulpcontext(phba, elsiocb), ndlp->nlp_DID,
--			 ndlp->nlp_flag, ndlp->nlp_state, ndlp->nlp_rpi);
-+			 get_job_ulpcontext(phba, elsiocb), ndlp,
-+			 ndlp->nlp_DID, ndlp->nlp_flag, ndlp->nlp_state,
-+			 ndlp->nlp_rpi, kref_read(&ndlp->kref));
- 	lpfc_debugfs_disc_trc(vport, LPFC_DISC_TRC_ELS_RSP,
- 		"Issue LS_RJT:    did:x%x flg:x%lx err:x%x",
- 		ndlp->nlp_DID, ndlp->nlp_flag, rejectError);
-@@ -10479,6 +10480,7 @@ lpfc_els_unsol_buffer(struct lpfc_hba *phba, struct lpfc_sli_ring *pring,
- 		      struct lpfc_vport *vport, struct lpfc_iocbq *elsiocb)
- {
- 	struct lpfc_nodelist *ndlp;
-+	struct lpfc_nodelist *alloc_ndlp = NULL;
- 	struct ls_rjt stat;
- 	u32 *payload, payload_len;
- 	u32 cmd = 0, did = 0, newnode, status = 0;
-@@ -10577,7 +10579,9 @@ lpfc_els_unsol_buffer(struct lpfc_hba *phba, struct lpfc_sli_ring *pring,
- 			did, vport->port_state, ndlp->nlp_flag);
- 
- 		phba->fc_stat.elsRcvPLOGI++;
-+		alloc_ndlp = ndlp;
- 		ndlp = lpfc_plogi_confirm_nport(phba, payload, ndlp);
-+
- 		if (phba->sli_rev == LPFC_SLI_REV4 &&
- 		    test_bit(FC_PT2PT, &phba->pport->fc_flag)) {
- 			vport->fc_prevDID = vport->fc_myDID;
-@@ -10893,13 +10897,28 @@ lpfc_els_unsol_buffer(struct lpfc_hba *phba, struct lpfc_sli_ring *pring,
- 		stat.un.b.lsRjtRsnCodeExp = rjt_exp;
- 		lpfc_els_rsp_reject(vport, stat.un.lsRjtError, elsiocb, ndlp,
- 				    NULL);
--		/* Remove the reference from above for new nodes. */
--		if (newnode)
--			lpfc_disc_state_machine(vport, ndlp, NULL,
--					NLP_EVT_DEVICE_RM);
-+
-+		/* Remove the safety reference from routine start. */
-+		if (newnode) {
-+			/* alloc_ndlp is assigned for an unsolicited PLOGI from
-+			 * the ndlp allocated by this routine. The routine
-+			 * lpfc_plogi_confirm_nport may have swapped the initial
-+			 * ndlp to an existing ndlp. In that case, alloc_ndlp
-+			 * is the pre-swap ndlp that needs a DEVICE_RM because
-+			 * it is the newnode. For all other paths to lsrjt
-+			 * (non-PLOGI ELS) that were rejected by the early
-+			 * port_state check, alloc_ndlp is NULL and ndlp is
-+			 * still the originally allocated node.
-+			 */
-+			lpfc_disc_state_machine(vport,
-+						alloc_ndlp ? alloc_ndlp : ndlp,
-+						NULL, NLP_EVT_DEVICE_RM);
-+		}
- 	}
- 
--	/* Release the reference on this elsiocb, not the ndlp. */
-+	/* This elsiocb is not the IOCB issued for a response. Remove
-+	 * the safety reference allocated earlier.
-+	 */
- 	lpfc_nlp_put(elsiocb->ndlp);
- 	elsiocb->ndlp = NULL;
- 
-diff --git a/drivers/scsi/lpfc/lpfc_hbadisc.c b/drivers/scsi/lpfc/lpfc_hbadisc.c
-index d105b8eb53faa..e3dc22f6c57b1 100644
---- a/drivers/scsi/lpfc/lpfc_hbadisc.c
-+++ b/drivers/scsi/lpfc/lpfc_hbadisc.c
-@@ -4960,6 +4960,13 @@ lpfc_drop_node(struct lpfc_vport *vport, struct lpfc_nodelist *ndlp)
- 	 */
- 	if (ndlp->nlp_state == NLP_STE_UNUSED_NODE)
- 		return;
-+
-+	lpfc_printf_vlog(vport, KERN_INFO, LOG_NODE | LOG_ELS | LOG_DISCOVERY,
-+			"3421 Mark ndlp x%px Dropped. DID x%06x, nflags x%lx "
-+			"xflags x%x ref_cnt %d\n",
-+			 ndlp, ndlp->nlp_DID, ndlp->nlp_flag,
-+			 ndlp->fc4_xpt_flags, kref_read(&ndlp->kref));
-+
- 	lpfc_nlp_set_state(vport, ndlp, NLP_STE_UNUSED_NODE);
- 	if (vport->phba->sli_rev == LPFC_SLI_REV4) {
- 		lpfc_cleanup_vports_rrqs(vport, ndlp);
-diff --git a/drivers/scsi/lpfc/lpfc_nportdisc.c b/drivers/scsi/lpfc/lpfc_nportdisc.c
-index 2c8d995a45bf8..3b8977356b98d 100644
---- a/drivers/scsi/lpfc/lpfc_nportdisc.c
-+++ b/drivers/scsi/lpfc/lpfc_nportdisc.c
-@@ -2871,6 +2871,20 @@ lpfc_device_rm_npr_node(struct lpfc_vport *vport, struct lpfc_nodelist *ndlp,
- 		set_bit(NLP_NODEV_REMOVE, &ndlp->nlp_flag);
- 		return ndlp->nlp_state;
- 	}
-+
-+	/* It is an error to drop a node while either of its transport
-+	 * registrations have not completed.
-+	 */
-+	if (ndlp->fc4_xpt_flags & (SCSI_XPT_REGD | NVME_XPT_REGD)) {
-+		lpfc_printf_vlog(vport, KERN_WARNING,
-+				 LOG_ELS | LOG_NODE | LOG_DISCOVERY,
-+				 "3423 Not dropping ndlp x%px, DID x%x xflags x%x "
-+				 "with dev_loss pending. ref_cnt %d\n",
-+				 ndlp, ndlp->nlp_DID, ndlp->fc4_xpt_flags,
-+				 kref_read(&ndlp->kref));
-+		return ndlp->nlp_state;
-+	}
-+
- 	lpfc_drop_node(vport, ndlp);
- 	return NLP_STE_FREED_NODE;
- }
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 96552a5c9d7bb..3affed5caa370 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -6311,6 +6311,10 @@ DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_PERICOM, 0x2303,
+ 			 pci_fixup_pericom_acs_store_forward);
+ DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_PERICOM, 0x2303,
+ 			 pci_fixup_pericom_acs_store_forward);
++DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_PERICOM, 0xb304,
++			 pci_fixup_pericom_acs_store_forward);
++DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_PERICOM, 0xb304,
++			 pci_fixup_pericom_acs_store_forward);
+ DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_PERICOM, 0xb404,
+ 			 pci_fixup_pericom_acs_store_forward);
+ DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_PERICOM, 0xb404,
 -- 
 2.53.0
 
