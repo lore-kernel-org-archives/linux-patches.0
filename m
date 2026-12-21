@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870165;
-	b=THEjvB44UuL+naDdEISCxe8OE7nsSKzQZ9bvgRTZFUc/ApudjSRc9FU9hwtdSCWTD7N0
-	 kw6sPwHP0KI8fQWd0xS2ACS7R4M71WxAhrLdFBELohaovdd/8pHdiVEUdFTpQ8zG2c1Wq
-	 1fcm1us1yX8GcTEf8lMPDWSlna7zsiFd+YL/E6/qaYjyfHO8i3DVxIPdPLDsKT6vCm0Ne
-	 PIKK1ZkbvN7L3S5ePSG8V7Lz3CFXbCUB0F0xBmMl+5w0T5PjCKAZxzQ78zTgl0kuwFRl0
-	 hS9x0YPhcBhFi2riOsOxiJauYa+kwV9g1EpZ9xL5U9IBEQeJQYXx3jt6MthBjBEY0ow==
+	t=1797870167;
+	b=gqdiwAUjcIPgD/Oc8QV0V2pafpUylODppSKc0M1q2yD/qDs2PFvnNygnB4ScjzldI7WH
+	 SfCQDruq2GwlJCoTmXmH9METuNKSCR4wXGVE3Xg3ZtfvDHbCxHU+bghHWw2lozUJd+wHF
+	 NjZP0iaexAlOgEumpdmXAK3HL+mOuU3YHNwTju0HgO518lXeTjtw7Ef/Vbxc89W3Lgwm/
+	 sqd+Itvf4j7UXsWbEBW+veMtyT52YP9rMZn6FjSE9UBjsLjlgSQUOkdL46xBrkiHh7gwO
+	 ksVKDhycxy/p0EtEcUiK0vtkd5bWEZ+FQ0z7JfUwuvFBwbnTzhzPUAEzHhav22S9skA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870167;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=K1hF3FRR+d9RQrbq+sV+H8c7tufW5TzjxKuG9eO8Uqo=;
-	b=TqiNX63PTwz/5xVhlz7jFGNucUprXTupghBp7iggGQaJeQAuNPowo3HDV+48wav+nLMf
-	 RI7hZdwEOQCBM3drYH2QfjBCCTqcwC+GM0wK79ssdnv/dE6PaUrD27Y697+YRj6+If81u
-	 mUHqEmlbw71P/WtypiCa3S88lvISCB2u+phuWZBQO2zwnmHdDijDVKJnWgr3AwJ6nD5Yz
-	 rqyHuVGberPnMQ/N+Izka0W/XJWnHJetibSoSTU/RCiR7K60H3rIr+bnh17z9whgEuR0a
-	 H/l6oy+Qn8bhYvJOz/aD1Dc6F9BlhdrwAbcB4TQKQKnKrlirM65xeiXQAcF98XXwoCw==
+	bh=HMGjDbu+dM9JzXpRBnAw5DiPes1LTZNYlWXn8y6jVPw=;
+	b=w/wb/bIxmVD9g4XgCFiwYHpf59i7FqCNOsW09OYjAswFo43VIukcH4qaSrNlsRiUbieO
+	 /b2OJs+eQjIFAjs5j/FfpN++1OrtcNSe8/wSLbTNoOBqCnUHhwL9dWE3VmMS+oUTj8mfM
+	 SfUN3tyfQFyDoYQAHzKSzJsSTk4Ghl3h5PBcx3OsAEUazsFPIhDsY6eFpUtco1NyFYrR7
+	 jP5RPV/9VVbXEKuGmJW2fGRicXqNCJcqBEch5VSwmJ9D4Lpb0UC9CZQXRCeNz+IIPNHHQ
+	 JSP2+mKdzaDAXW0joZJGGjw55qQmX8uly+JH7x+k+Biq4mwwpdjZBbJEBSE/3jCqYQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jVjlliiX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rplr4uxF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4475F606A31A;
-	Mon, 21 Dec 2026 16:22:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A49606A31A;
+	Mon, 21 Dec 2026 16:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jVjlliiX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5B7D1F000D9;
-	Mon, 21 Dec 2026 16:22:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rplr4uxF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268EB1F000D9;
+	Mon, 21 Dec 2026 16:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870165;
-	bh=K1hF3FRR+d9RQrbq+sV+H8c7tufW5TzjxKuG9eO8Uqo=;
+	s=korg; t=1797870167;
+	bh=HMGjDbu+dM9JzXpRBnAw5DiPes1LTZNYlWXn8y6jVPw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jVjlliiX/RJ3rwXQHsERgzfQMHAGX8W551DtPrct11/Pk3s5DV5zxSi7s7RvQL68h
-	 biVzoI61CyZlCiImu37GrmySLEtChu+SRG62ud+x7gjdGgcEOqdvHcjVZ/R+gkyIAL
-	 qXeOdCK0Y07Vosk02Gk+yLG3aBvpOhbaIjCIZGo8=
+	b=Rplr4uxFxeRz/b+Ia2r1t4dekm17iSW8hehU5gFXPD5GUWgxroPBbroz95AQbZpPn
+	 Qm6G9VRz+fLjKilUMFkfobRw1okthNCN+BXW6ajQrNRGCfA/zDau+Wlq3kkTyVMh89
+	 Ubf2Ius8dylH97UDUrFPw4P05v4x6fkajy5DtxXQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tariq Toukan <tariqt@nvidia.com>,
-	William Tu <witu@nvidia.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 328/336] net/mlx5e: Do not update BQL of old txqs during channel reconfiguration
-Date: Mon, 21 Dec 2026 16:54:29 +0100
-Message-ID: <20261221155111.014841481@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.18 329/336] hwmon: (npcm750-pwm-fan) serialize PWM register updates
+Date: Mon, 21 Dec 2026 16:54:30 +0100
+Message-ID: <20261221155111.038126051@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,59 +67,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tariq Toukan <tariqt@nvidia.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit c8591decd9dbf395cb8ae398e70b0438fdd24aee upstream.
+commit e1b3c2630d5b8bc755fe4ba86d20d08c734eb504 upstream.
 
-During channel reconfiguration (e.g., ethtool private flags changes),
-the driver can trigger a kernel BUG_ON in dql_completed() with the error
-"kernel BUG at lib/dynamic_queue_limits.c:99".
+npcm7xx_pwm_config_set() writes the channel's CMR register and then
+does a read-modify-write of the CR register that holds the enable and
+invert bits of all four channels of a PWM module. It is called from the
+hwmon pwm write path and from npcm7xx_pwm_cz_set_cur_state(), the
+set_cur_state callback of the thermal cooling devices the driver
+registers for channels with "cooling-levels".
 
-The issue occurs in the following sequence:
+The per-module pwm_lock serializing these updates was dropped on the
+assumption that the hwmon core serializes all attribute accesses. That
+only covers the hwmon attributes: the cooling devices are registered
+directly with the thermal core, which only holds the lock of the
+cooling device being updated. So a thermal zone update or a write to a
+cooling device's cur_state can run concurrently with a pwm write, or
+with the cooling device of another channel of the same module, and one
+CR update overwrites the other:
 
-During mlx5e_safe_switch_params(), old channels are deactivated via
-mlx5e_deactivate_txqsq(). New channels are created and activated, taking
-ownership of the netdev_queues and their BQL state.
+    CPU0 (pwmN write)               CPU1 (cooling dev, same module)
+    tmp = ioread32(CR)
+                                    tmp = ioread32(CR)
+                                    tmp |= ch1 enable
+                                    iowrite32(tmp, CR)
+    tmp |= ch0 enable
+    iowrite32(tmp, CR)              /* ch1 enable bit lost */
 
-When old channels are closed via mlx5e_close_txqsq(), there may be
-pending TX descriptors (sq->cc != sq->pc) that were in-flight during the
-deactivation.
+leaving a fan stopped or running at a duty cycle that no longer matches
+its enable state.
 
-mlx5e_free_txqsq_descs() frees these pending descriptors and attempts to
-complete them via netdev_tx_completed_queue().
+The bug was found by code inspection and has not been reproduced.
 
-However, the BQL state (dql->num_queued and dql->num_completed) have
-been reset in mlx5e_activate_txqsq and belong to the new queue owner,
-leading to dql->num_queued - dql->num_completed < nbytes.
+Fix by restoring a per-module mutex around the register updates; a
+driver lock is used instead of hwmon_lock() because the cooling devices
+are registered before the hwmon device exists.
 
-This triggers BUG_ON(count > num_queued - num_completed) in
-dql_completed().
-
-Fixes: 3b88a535a8e1 ("net/mlx5e: Defer channels closure to reduce interface down time")
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Signed-off-by: William Tu <witu@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Link: https://patch.msgid.link/1765284977-1363052-9-git-send-email-tariqt@nvidia.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: abfb05085177 ("hwmon: (corsair-psu) Rely on subsystem locking")
+Assisted-by: LLM
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_tx.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/hwmon/npcm750-pwm-fan.c |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
-@@ -914,7 +914,11 @@ void mlx5e_free_txqsq_descs(struct mlx5e
- 	sq->dma_fifo_cc = dma_fifo_cc;
- 	sq->cc = sqcc;
+--- a/drivers/hwmon/npcm750-pwm-fan.c
++++ b/drivers/hwmon/npcm750-pwm-fan.c
+@@ -7,6 +7,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of_address.h>
+ #include <linux/of_irq.h>
+ #include <linux/platform_device.h>
+@@ -197,6 +198,8 @@ struct npcm7xx_pwm_fan_data {
+ 	int pwm_modules;
+ 	struct clk *pwm_clk;
+ 	struct clk *fan_clk;
++	/* serializes CMR/CR updates from hwmon and the cooling devices */
++	struct mutex pwm_lock[NPCM7XX_PWM_MAX_MODULES];
+ 	spinlock_t fan_lock[NPCM7XX_FAN_MAX_MODULE];
+ 	int fan_irq[NPCM7XX_FAN_MAX_MODULE];
+ 	bool pwm_present[NPCM7XX_PWM_MAX_CHN_NUM];
+@@ -216,6 +219,8 @@ static int npcm7xx_pwm_config_set(struct
+ 	u32 module = (channel / NPCM7XX_PWM_MAX_CHN_NUM_IN_A_MODULE);
+ 	u32 tmp_buf, ctrl_en_bit, env_bit;
  
--	netdev_tx_completed_queue(sq->txq, npkts, nbytes);
-+	/* Do not update BQL for TXQs that got replaced by new active ones, as
-+	 * netdev_tx_reset_queue() is called for them in mlx5e_activate_txqsq().
-+	 */
-+	if (sq == sq->priv->txq2sq[sq->txq_ix])
-+		netdev_tx_completed_queue(sq->txq, npkts, nbytes);
- }
++	guard(mutex)(&data->pwm_lock[module]);
++
+ 	/*
+ 	 * Config PWM Comparator register for setting duty cycle
+ 	 */
+@@ -983,6 +988,12 @@ static int npcm7xx_pwm_fan_probe(struct
+ 	output_freq = npcm7xx_pwm_init(data);
+ 	npcm7xx_fan_init(data);
  
- #ifdef CONFIG_MLX5_CORE_IPOIB
++	for (i = 0; i < ARRAY_SIZE(data->pwm_lock); i++) {
++		ret = devm_mutex_init(dev, &data->pwm_lock[i]);
++		if (ret)
++			return ret;
++	}
++
+ 	for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
+ 		const char *name;
+ 
 
 
