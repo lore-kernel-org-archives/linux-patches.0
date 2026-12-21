@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874779;
-	b=jb5c7tyLZ04VUGJz4cL1ON8kJkMvlObt8kl4QfhV0cfbCfi/n2QIeEowiG9fDoVlI6Sj
-	 hylRTtKtn3tL8kT0kbiXJ+28YiHHBNKfZdK/jNCb4nXyUkmd9DSx9lubjLY6sD74JkCLq
-	 qoDLIB3k4Q95u7XVgtuoF0mCrtZEmQnyPm8ZD1PxHAb1Y2UOpOx+Ix8Vi3SmN4J1IZCOM
-	 E0FIGVG3uX5A4dmgP5KsQGY+6Avk+46npe5HSD2C63tkZKYso878WTQGNtZEqez9JzYLN
-	 dufuDMTmgrtERuQDBr3deokdrjT6k9OXAlLbUCktRDjn3v6IHxlQWE7OE4fKpIy7YOA==
+	t=1797874781;
+	b=21e+bX2PIf0s7v2o/R5PMEyPSIaZ0Zn04XvDU5mde+anQp8aEpmTpITsEpJNfvnR/V/G
+	 g82VYyOcdzYNSlrNFYQ0bh1cgQpZ9wyYwrsG9kWbHb/rviqmueP46wC8BxUUcozjLuLOB
+	 dntit9EsSLK7EFBkJmbCl98ZB5l3gJBErjZ/QeKeNrfTunjxYxgTYhYmdVIqVLDnuIjGF
+	 gxl9qVoX7ssElhaU/kWcVdaclT/+PsNdwWJxyfIDltgIk6iYiOuOMnnW2c8F8sbt1nxdi
+	 IzQMxsZRBhqiZd7DdQyW6CfohzI2tJ/q2tduF8YVral70L3/kaGsoER0qfaPw1M1yWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874781;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DF2IebqlrVAnc92W78GFWLUeePedNCujoltGWgza1K4=;
-	b=OSzR88hS4vc8XBBWbndG2YMb23tT96MsKYsJMhugsRbStwREgVDTanhklwNK0290g0VW
-	 7hXWAKHR1iCc29TbRZJxS939gnE0OMysy7IvMqW8uguLugMEHtK3nBsOFygqyonIcr2il
-	 b9w5PCVi0BaPMwd1aSBLndDBN9xt7tUW+p6gvJIPkdwSLG3PUtqk3AF5WS4mamIUarK82
-	 04Hm+lwJYq7vxMr4qDwHkgfobj54m1Q4rYAJhvqLJtoIF+3CS5F1Um6FUxDYcMqA4s1sC
-	 R85ecGusgQiroUlJOrcXlMgvkjVqBffK36+F5MsL1bsd55zHaA1WIZV3faOl4Jwfutw==
+	bh=tb9eXoE8K+Zp1Eq1nnILSJJmuZOVJsWkybx6hvb9+lU=;
+	b=JmA46m7rGEOz+FNhJzEwfxcwHcSB/81G0muxdiQB0AY5h2w64WzX5ioEiRKkCNSAJJKc
+	 SbVs6KoU1nmlCnwtURzvBcYJOmsLDwPWGDheGDupRwNl008zcdkCoMWQgJWkRjQcnoWj1
+	 LooI5osNzOOl2MSBuxIiC0CYpXW+evOpN+XRC3JmhPWETYn24uPzclinbIgJVDhK7obK8
+	 mAb4vymM9aqoEzZ/f2XIbEB5gLL5ib/HF/J9GygsxLhUHRw/iue4Gq4zLBOr/F3ufUEiN
+	 Li2CeZh7OI7fc+GDGon/zdyhX0OhLkpShsfkf+pOtCoWktSwKmAekHoDpg+VVkZ5JJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CO214DvD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZuw4pZj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED1C60BAE84;
-	Mon, 21 Dec 2026 17:39:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FE160BAE8F;
+	Mon, 21 Dec 2026 17:39:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CO214DvD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57CFB1F000E4;
-	Mon, 21 Dec 2026 17:39:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZuw4pZj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EACDA1F000DC;
+	Mon, 21 Dec 2026 17:39:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874779;
-	bh=DF2IebqlrVAnc92W78GFWLUeePedNCujoltGWgza1K4=;
+	s=k20260515; t=1797874781;
+	bh=tb9eXoE8K+Zp1Eq1nnILSJJmuZOVJsWkybx6hvb9+lU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CO214DvDg/TCjhq7VCGWK+6Yb+3C0A8NQ3TFDPomIG43KOxAm5zOBIpMNNGA++ym+
-	 AHVbgf6i8rLIuEtH6XcUeBdx7gfTrYAT2g8xuUvJspwmxQtMgx23i/FkQznchu4e/2
-	 lMZ398KJ/LN2udKAZoxm7BhEm+M23SYaoYB02zkBi3mTaPOv12qdEGAMk7bdG3ELVI
-	 QcT/AEuY5xGwjNKFcLDPG2ldaAjE6GZS622ydLFrFSHap7sWG6pIIvsEgQt9g9T2gs
-	 Ns+R/HirA4Siou91Fa1ZFAtrRsoNyAvyBIkfPy0PIZDMkicFHGoR2iB2GW9i7CtEag
-	 zDh+qrew9VO5g==
+	b=FZuw4pZjtu3de8ZE9J+CU7dtVOdR5hqH1a2DO8DaVo9pDdX3FzxApAceQV4bQ5RVT
+	 Pcw426epWtJICVT3w4zfKkXX9AiHrsaCyyLGUt8Hae4cFjf+LQ/irewC4KyzloJjbf
+	 M3SI+LBWyZqyqghOy/PIunHG9PiMs0HKxyIdNF5U6yP1U6Qf7FqWspBuqJN7jHQxJa
+	 vSls23L1XEwC/BEeSCIp5c8nunP7gJRXgL/qx99BIjV3/49dAcKtV9kLLHY6iVcSIa
+	 0ZkKhVgcnhV1I0O+REq9NSZK074G8+aOJyydDwtYy5nhR89G+Pk/naVbtHUY8bWLG2
+	 nFyhBVW6lgEaA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zenghui Yu <zenghui.yu@linux.dev>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	dhowells@redhat.com,
-	linux-cachefs@redhat.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] cachefiles: Fix path of the "debug" module parameter in help paragraph
-Date: Mon, 21 Dec 2026 12:02:52 -0500
-Message-ID: <20261221171316.1184659-857-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] page_pool: Fix page_pool_alloc_va() reference in kernel-doc
+Date: Mon, 21 Dec 2026 12:02:53 -0500
+Message-ID: <20261221171316.1184659-858-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,263 +72,252 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zenghui Yu <zenghui.yu@linux.dev>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit f26fefffe8b54028c1d4a2975fee5374f6419095 ]
+[ Upstream commit 47dbcfdf942a35dbf842ea05bb2248fcda411da7 ]
 
-The correct path of the "debug" module parameter should be
-/sys/module/cachefiles/parameters/debug. Fix it.
+The kernel-doc comment of page_pool_free_va() refers to
+page_pool_allo_va, which does not exist. The name is page_pool_alloc_va.
+Say page_pool_alloc_va.
 
-Signed-off-by: Zenghui Yu <zenghui.yu@linux.dev>
-Link: https://patch.msgid.link/20260620131425.8210-1-zenghui.yu@linux.dev
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+The wrong name came in with commit 8ab32fa1c794 ("page_pool: update
+document about fragment API").
+
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Link: https://patch.msgid.link/20260912060019.39902-1-kmehltretter@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `f26fefffe8b5` to the checked-out **v7.3.6** tree. Its
-`CONFIG_CACHEFILES_DEBUG` help sends administrators to a path the kernel
-does not create. The patch points them to the existing debug control,
-applies cleanly, and passed a before-and-after test of the rendered
-Kconfig help. [Local help text](/home/sasha/linux-
-cve/fs/cachefiles/Kconfig:20) · [CacheFiles debugging
-guide](/home/sasha/linux-
-cve/Documentation/filesystems/caching/cachefiles.rst:466)
+Backport `47dbcfdf942a` to the checked-out **Linux v7.3.6** tree. Its
+Page Pool API guide names a nonexistent allocator. I verified that the
+upstream patch applies cleanly and that running `kernel-doc` before and
+after changes exactly one thing in the generated entry:
+`page_pool_allo_va()` becomes `page_pool_alloc_va()`. The benefit is
+limited to documentation accuracy, and the patch qualifies under the
+requested documentation-fix exception.
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-- **1.1 Record:** Subsystem `cachefiles`, verb `Fix`. The stated intent
-  is to correct the debug module parameter’s path in configuration help.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Zenghui Yu
-  <zenghui.yu@linux.dev>`, `Link:
-  https://patch.msgid.link/20260620131425.8210-1-zenghui.yu@linux.dev`,
-  and `Signed-off-by: Christian Brauner (Amutable)
-  <brauner@kernel.org>`. There are no reporter, tester, reviewer,
-  acknowledgement, `Fixes`, or stable trailers. [Original submission](ht
-  tps://patch.msgid.link/20260620131425.8210-1-zenghui.yu@linux.dev)
-- **1.3 Record:** The author identifies the correct path. The message
-  gives no affected version, observed command failure, or crash report.
-- **1.4 Record:** This is an explicit documentation fix. The incorrect
-  string is an instruction a reader can act on.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `page_pool`. Action `Fix`. The subject identifies the
+allocator reference in kernel-doc. |
+| 1.2 | The complete trailers are `Signed-off-by: Karl Mehltretter
+<kmehltretter@gmail.com>`, `Link:
+https://patch.msgid.link/20260912060019.39902-1-kmehltretter@gmail.com`,
+and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. |
+| 1.3 | The author identifies a missing `c` in the allocator name
+documented for `page_pool_free_va()` and attributes it to
+`8ab32fa1c794`. The message reports no runtime symptom or affected
+version. |
+| 1.4 | The stated purpose accounts for the entire diff. No hidden
+runtime fix emerged. |
 
-### Phase 2 — Diff
+### Phase 2 · Diff
 
-- **2.1 Record:** One file, `fs/cachefiles/Kconfig`, with one insertion
-  and one deletion in the help paragraph for `CACHEFILES_DEBUG`. No
-  functions are modified.
-- **2.2 Record:** The only hunk changes
-  `/sys/modules/cachefiles/parameter/debug` to
-  `/sys/module/cachefiles/parameters/debug`. It corrects both directory
-  names.
-- **2.3 Record:** The defect is an incorrect pathname. CacheFiles
-  registers an unsigned parameter named `debug`. The kernel creates the
-  `module` kset and the `parameters` attribute group. [Parameter
-  declaration](/home/sasha/linux-cve/fs/cachefiles/main.c:27) · [Kset
-  creation](/home/sasha/linux-cve/kernel/params.c:953) · [Attribute
-  group](/home/sasha/linux-cve/kernel/params.c:641)
-- **2.4 Record:** The replacement matches the implementation and the
-  CacheFiles manual. A focused Kconfig test confirmed that the displayed
-  pathname was the only output difference. Runtime regression risk is
-  negligible.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, one hunk, +1/−1 in `include/net/page_pool/helpers.h`.
+The hunk edits the comment immediately above `page_pool_free_va()`. |
+| 2.2 | Before the change, the comment directs readers to
+`page_pool_allo_va()`. Afterward it names `page_pool_alloc_va()`,
+defined in the same header. [Allocator definition](/home/sasha/linux-
+cve/include/net/page_pool/helpers.h:191) |
+| 2.3 | Documentation identifier error. The misspelled identifier occurs
+only in this comment in the searched source tree. |
+| 2.4 | The correction is exact and minimal. The declaration, function
+body, and call sites receive no edits. |
 
-### Phase 3 — Git history
+### Phase 3 · Git history
 
-- **3.1 Record:** `git blame` attributes the current line to David
-  Howells’s driver rewrite, `77443f6171f3`, first released in v5.17. A
-  path-limited string search traced the identical typo to the original
-  CacheFiles driver, `9ae326a69004`, first released in v2.6.30. Both
-  commits are ancestors of local `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes` trailer to follow. The
-  history above was established independently.
-- **3.3 Record:** Recent changes to this Kconfig include removal of on-
-  demand mode (`949eb95d5bcc`) and the netfs/FS-Cache combination
-  (`915cd30cdea8`). Neither corrected this line. The candidate is
-  standalone.
-- **3.4 Record:** The author-filtered CacheFiles history found only this
-  change through the upstream candidate, and no commits by Zenghui Yu on
-  the local branch. The checkout lists David Howells as CacheFiles
-  maintainer and Christian Brauner as a VFS maintainer. [CacheFiles
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:5751) · [VFS
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:10061)
-- **3.5 Record:** No prerequisite is needed. The local Kconfig file is
-  byte-for-byte identical to the candidate’s parent version.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes line 420 to Yunsheng Lin’s `8ab32fa1c794` of
+October 20, 2023. Ancestry places its first mainline release in v6.7,
+already present at v6.7-rc1. |
+| 3.2 | There is no formal `Fixes:` trailer. The commit named in the
+body adds the misspelled sentence verbatim and is an ancestor of local
+`HEAD`. |
+| 3.3 | The header has subsequent API and documentation changes. An
+earlier typo cleanup, `fcb29877f7e18`, edited other sentences. Blame
+still attributes this sentence to its original commit. |
+| 3.4 | Karl Mehltretter also authored `bcf03907c5ec7`, a separate page-
+pool kernel-doc correction. The local `MAINTAINERS` file lists Jesper
+Dangaard Brouer and Ilias Apalodimas for Page Pool. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:20661) |
+| 3.5 | The candidate requires no prerequisite backport. The local
+header is byte-for-byte identical to the candidate’s parent version. |
 
-### Phase 4 — Mailing lists
+### Phase 4 · Mailing-list record
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID
-  and found one revision, v1. The three-message thread contains the
-  patch, an author follow-up, and Brauner’s upstream application reply.
-  It contains no requested changes, objection, or stable nomination.
-  [Original thread](https://lore.kernel.org/netfs/20260620131425.8210-1-
-  zenghui.yu@linux.dev/T/)
-- **4.2 Record:** `b4 dig -w` identified David Howells,
-  `netfs@lists.linux.dev`, and `linux-kernel@vger.kernel.org` among the
-  recipients. Howells received the patch. The thread records no formal
-  review from him.
-- **4.3 Record:** The commit link leads to the submission. Karl
-  Mehltretter independently posted the identical one-line correction and
-  identified the same pathname mismatch. Neither submission gives an
-  affected-user count or reports a runtime incident. [Independent submis
-  sion](https://lore.kernel.org/netfs/20260822075005.74963-1-
-  kmehltretter@gmail.com/)
-- **4.4 Record:** Brauner’s reply identifies the patch as `1/1`.
-  Mehltretter’s patch duplicates the correction and adds no dependency.
-  [Maintainer reply](https://lore.kernel.org/netfs/20260904-dahin-
-  zeitfaktor-deckname-e614210965bc@brauner/)
-- **4.5 Record:** Stable-list searches for both patch subjects and the
-  erroneous pathname found no matching discussion. A control query
-  returned CacheFiles messages from that archive. This establishes the
-  search result only.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by patch ID and found only v1.
+The thread contains the submission and a Patchwork bot reply confirming
+application to `net-next`. It contains no review objection, requested
+revision, or stable nomination. [Original thread](https://lore.kernel.or
+g/netdev/20260912060019.39902-1-kmehltretter@gmail.com/) |
+| 4.2 | Recipients included both Page Pool maintainers, networking
+maintainer Jakub Kicinski, `netdev`, and `linux-kernel`. Kicinski signed
+off. The thread records no separate review or test endorsement. |
+| 4.3 | The commit link leads to the patch submission. The archive
+search found no separate bug report establishing how many readers
+encountered the error. |
+| 4.4 | This was a standalone `[PATCH net-next]`. The author’s earlier
+kernel-doc directive correction was a separate submission. |
+| 4.5 | Targeted stable-archive searches for the misspelled identifier
+and the subject found no matching discussion. |
 
-### Phase 5 — Code semantics
+### Phase 5 · Code semantics
 
-- **5.1 Record:** The diff changes Kconfig help text. It adds or
-  modifies no callable function.
-- **5.2 Record:** The relevant consumers are configuration front ends.
-  `conf`, `mconf`, and `nconf` call `menu_get_ext_help()` to obtain
-  option help. [Help renderer](/home/sasha/linux-
-  cve/scripts/kconfig/menu.c:797)
-- **5.3 Record:** The renderer reads `menu->help` and prints it. The
-  separate module-parameter declaration grants owner write access, and
-  the `CONFIG_CACHEFILES_DEBUG` macros consult the debug mask.
-  [Parameter permissions](/home/sasha/linux-cve/fs/cachefiles/main.c:27)
-  · [Debug mask use](/home/sasha/linux-cve/fs/cachefiles/internal.h:334)
-- **5.4 Record:** `fs/Kconfig` sources the CacheFiles Kconfig.
-  Requesting help for the debug option displays the erroneous string in
-  userspace. I exercised that path with `conf --helpnewconfig`. [Kconfig
-  inclusion](/home/sasha/linux-cve/fs/Kconfig:137)
-- **5.5 Record:** The old spelling occurred only in this help paragraph
-  within the searched CacheFiles, netfs, and filesystem-documentation
-  paths. The CacheFiles manual uses the correct spelling three times.
-  [Manual example](/home/sasha/linux-
-  cve/Documentation/filesystems/caching/cachefiles.rst:116)
+| Step | Record: |
+|---|---|
+| 5.1 | No executable function is modified. `page_pool_free_va()` is the
+documented function. |
+| 5.2 | Its runtime callers include skb and XDP core code and the
+`mana`, `bnge`, and `bnxt` drivers. None consumes the edited text. |
+| 5.3 | The free helper still passes `virt_to_head_page(va)` to
+`page_pool_put_page()`. The correctly named allocator returns a virtual
+address on successful allocation. [Free helper](/home/sasha/linux-
+cve/include/net/page_pool/helpers.h:422) |
+| 5.4 | The affected path runs from the Page Pool API guide’s `kernel-
+doc` directive to the helper comment and then to the generated
+description. Reading that entry exposes the error. There is no runtime
+trigger. [Guide directive](/home/sasha/linux-
+cve/Documentation/networking/page_pool.rst:78) |
+| 5.5 | A repository search found one occurrence of `page_pool_allo_va`.
+The nearby `page_pool_dev_alloc_va()` wrapper calls the correctly
+spelled allocator. |
 
-### Phase 6 — Local applicability
+### Phase 6 · Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Line 20 of the checked-out Kconfig contains the
-  defective instruction. [Local Kconfig](/home/sasha/linux-
-  cve/fs/cachefiles/Kconfig:20)
-- **6.2 Record:** `git apply --check --verbose` succeeded with the
-  unmodified candidate diff. Local `HEAD`, the working file, and the
-  candidate’s parent all have blob `afb25b6af5aa`. No backport
-  adjustment is required.
-- **6.3 Record:** A path-limited history search found no equivalent
-  help-path correction. Direct inspection and the rendered-help test
-  confirmed the defect remains.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. The
+Makefile agrees, and the typo is present at line 420. [Local
+comment](/home/sasha/linux-cve/include/net/page_pool/helpers.h:420) |
+| 6.2 | `git apply --check --verbose` accepted the upstream diff. No
+adjustment is required. |
+| 6.3 | The local header and its generated kernel-doc entry both contain
+the old spelling. No equivalent correction is present. |
 
-### Phase 7 — Subsystem
+### Phase 7 · Subsystem
 
-- **7.1 Record:** **IMPORTANT**, filesystem-specific. CacheFiles
-  provides a mounted-filesystem cache for other filesystems. The
-  affected interface is its debug configuration help. [Subsystem
-  description](/home/sasha/linux-cve/fs/cachefiles/Kconfig:3)
-- **7.2 Record:** The last 20 local CacheFiles commits show active
-  maintenance, including file-reference, locking, and error-handling
-  fixes in 2026. Blame establishes that this particular text predates
-  that activity.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** subsystem: networking page-pool infrastructure.
+This particular change affects its developer documentation. |
+| 7.2 | The 20-entry path-limited history shows active maintenance,
+including allocation alignment, recycling fixes, and API documentation.
+|
 
-### Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-- **8.1 Record:** The affected population is kernel builders and
-  administrators who consult the CacheFiles debug option’s help to
-  locate the runtime control.
-- **8.2 Record:** Displaying the help is sufficient to encounter the
-  typo and requires no privilege. Following the printed path cannot
-  reach the registered parameter. Writing the actual parameter requires
-  owner write permission under its declared mode. The frequency of use
-  is unverified.
-- **8.3 Record:** **LOW** severity. The consequence is a failed
-  debugging instruction. The manual already provides a working path.
-- **8.4 Record:** The benefit is narrow and concrete. The correction
-  makes the control discoverable from Kconfig itself. The one-line prose
-  change and successful rendering test make the trade-off favorable.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected population: developers consulting the page-pool header
+or the generated Page Pool API guide. |
+| 8.2 | The local extractor emits the wrong identifier every time it
+processes this entry. Reading it requires no particular hardware,
+configuration, privilege, or timing. |
+| 8.3 | **LOW** severity. The reader gets an incorrect API name. Both
+the original and corrected entries passed `kernel-doc -Werror` without
+diagnostics. |
+| 8.4 | **Modest benefit, negligible regression risk.** The corrected
+entry identifies the allocator a reader can look up. The generated
+descriptions differ by one character, and the patch changes no
+executable code. |
 
-### Phase 9 — Synthesis
+### Phase 9 · Stable criteria and decision
 
-- **9.1 Record:** Evidence for backporting includes the locally
-  reproduced help defect, agreement between implementation and manual,
-  independent identification of the typo, and exact applicability. The
-  limiting factors are low severity and an existing correct reference in
-  the manual. Field incidence and independent runtime testing are
-  unverified and carry no weight in the decision.
-- **9.2 Record:** The six requested checks give the following results.
+**9.1 Record:** The concrete benefit is a verifiably correct API
+reference in the local guide. The case against backporting is its low
+severity. The number of affected readers and the result of a full Sphinx
+HTML build are unverified. Neither is needed to establish the error in
+the extracted entry.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The implementation confirms the
-path. Kconfig rendered the expected correction in a focused test. |
-| Fixes a real user-facing bug | PASS | Local option help directs
-readers to the wrong sysfs path. |
-| Important runtime issue | FAIL | The demonstrated impact is limited to
-debugging guidance. |
-| Small and contained | PASS | One help line in one file. |
-| No new feature or API | PASS | The named parameter and its permissions
-already exist. |
-| Applies to this tree | PASS | Identical source blob and successful
-clean-apply check. |
+**9.2 Record:**
 
-- **9.3 Record:** The requested documentation-fix exception applies. The
-  local stable rules exclude trivial spelling changes *without user
-  benefit*. Correcting the location of a writable control has a
-  verifiable user benefit. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:30)
-- **9.4 Record:** The technical merits support backporting this one-line
-  correction to v7.3.6.
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — the name matches the
+definition, and the before-and-after kernel-doc extraction verifies the
+correction. |
+| Fixes a real bug affecting users | **PASS** — the generated developer
+guide gives readers a nonexistent function name. |
+| Fixes an important operational issue | **FAIL** — the demonstrated
+impact is documentation accuracy. |
+| Small and contained | **PASS** — one character in one comment. |
+| No new feature or API | **PASS** — no declaration or implementation
+changes. |
+| Applies to this tree | **PASS** — exact parent-header match and
+successful dry-run application. |
+
+**9.3 Record:** The requested documentation-fix exception applies. The
+local stable rules exclude trivial spelling changes *without user
+benefit*. Here the changed character identifies the actual API a reader
+needs. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:30)
+
+**9.4 Record:** The verified reader benefit and clean application
+justify backporting this documentation correction to v7.3.6.
 
 ### Verification
 
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Located the exact subject with a file-limited upstream log. `git
-show --format=fuller` confirmed the author, committer, body, and
-complete trailers. |
-| 2 | `git show --numstat --patch` confirmed one help-line replacement.
-Checked the parameter declaration, sysfs directory creation, and manual
-examples. |
-| 3 | Ran line-limited blame, file-limited `git log -S`, original-commit
-inspection, and ancestry checks against `HEAD` and adjacent historical
-release tags. Checked file history, author history, related subjects,
-and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the three-message
-mbox. Direct web pages were inaccessible and a direct mbox fetch for the
-duplicate returned HTTP 503. Archive queries recovered the duplicate and
-its follow-up. The stable searches returned no matches, and the control
-query succeeded. |
-| 5 | Semcode was unavailable. Source searches traced Kconfig inclusion
-and rendering, parameter registration, write permissions, debug-mask
-use, and nearby pathname spellings. |
-| 6 | Checked `git describe HEAD`, the Makefile version, the working
-file, Git blob IDs, `git apply --check`, and local file history. Ran the
-checkout’s `conf --helpnewconfig` before and after applying the patch to
-a temporary copy. The pathname was the sole output difference. |
-| 7 | Read the subsystem’s Kconfig and maintainer entry, then inspected
-the last 20 local commits under `fs/cachefiles/`. |
-| 8 | Compared the rendered help, sysfs setup, declared write mode, and
-manual. They establish the failed lookup and its scope. No live
-parameter write or field-frequency measurement was performed. |
-| 9 | Checked the six criteria against the local stable rules, the
-requested documentation exception, the diff, and the test results. |
+- **Phase 1:** Located the commit by exact subject on a named branch and
+  inspected its full Git message, author, and trailers.
+- **Phase 2:** Checked `git show --numstat`, the complete hunk, and both
+  helper definitions. The diff contains one comment-line replacement.
+- **Phase 3:** Ran line-range blame, inspected the introducing diff,
+  checked release and `HEAD` ancestry with `git merge-base --is-
+  ancestor`, and examined path-limited file, subject, and author
+  histories. Checked maintainer roles against local `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Direct web fetches were inaccessible and direct HTTP GET returned 403.
+  The b4 thread retrieval succeeded. Unsaved `lei` queries verified the
+  related submission and stable-search results after retrying with a
+  usable temporary directory.
+- **Phase 5:** Searched the source for both spellings and the free
+  helper’s callers. Read the allocator, wrapper, free helper, and guide
+  directive.
+- **Phase 6:** Verified the tag, Makefile version, local line content,
+  and clean patch dry run. Compared the local header with the
+  candidate’s parent and the corrected header with the candidate’s
+  resulting Git blob. Both comparisons matched.
+- **Phase 7:** Checked the Page Pool and general networking maintainer
+  entries and the 20 most recent non-merge commits in the page-pool
+  paths.
+- **Phase 8:** The extractor rejected `/dev/stdin` as an input file.
+  Retested using temporary regular headers. Both runs exited zero with
+  empty diagnostics, and the extracted text differed only in the
+  allocator name.
+- **Phase 9:** Read the checked-out stable rules, confirmed candidate
+  ancestry in Torvalds’ `origin/master`, and verified that the reviewed
+  local header had no edits after testing. Initial sandbox startup
+  failed because `/tmp` had exhausted its inodes. The checkout checks
+  completed on retry.
 
 **YES**
 
- fs/cachefiles/Kconfig | 2 +-
+ include/net/page_pool/helpers.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/cachefiles/Kconfig b/fs/cachefiles/Kconfig
-index afb25b6af5aa1..c9c168c7e0726 100644
---- a/fs/cachefiles/Kconfig
-+++ b/fs/cachefiles/Kconfig
-@@ -17,7 +17,7 @@ config CACHEFILES_DEBUG
- 	help
- 	  This permits debugging to be dynamically enabled in the filesystem
- 	  caching on files module.  If this is set, the debugging output may be
--	  enabled by setting bits in /sys/modules/cachefiles/parameter/debug or
-+	  enabled by setting bits in /sys/module/cachefiles/parameters/debug or
- 	  by including a debugging specifier in /etc/cachefilesd.conf.
- 
- config CACHEFILES_ERROR_INJECTION
+diff --git a/include/net/page_pool/helpers.h b/include/net/page_pool/helpers.h
+index e2730dd273b28..87a4e13886e15 100644
+--- a/include/net/page_pool/helpers.h
++++ b/include/net/page_pool/helpers.h
+@@ -417,7 +417,7 @@ static inline void page_pool_recycle_direct_netmem(struct page_pool *pool,
+  * @va: va to be freed
+  * @allow_direct: freed by the consumer, allow lockless caching
+  *
+- * Free a va allocated from page_pool_allo_va().
++ * Free a va allocated from page_pool_alloc_va().
+  */
+ static inline void page_pool_free_va(struct page_pool *pool, void *va,
+ 				     bool allow_direct)
 -- 
 2.53.0
 
