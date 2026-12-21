@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868948;
-	b=AmUhyDRZIyUOVGlxs0zbR6N0kU+3qGJKqhAz5KmRQuSVNXJcyBEdQQpyJ2TpMVbvy3df
-	 cGmKmAR6chHn+i7ZPpZtxywg8w04iyiJpZYD8VzPSuWYeHHIsBM4WrW/qJVutgOWIMTLj
-	 bPvkWJ9EhZ9xfCAPNO6FvZILaaac/qb55wP7E17m0v9SuRTe+agv0ZL9/gb6GIJqBrEa/
-	 tk5h2SnyJDAOPtCZDw8f/87y+g87C6pNsL1O5+Jl4IIPfPPnBHRlm1+HziI6G1ku+jUGR
-	 VHC+MzESYwgIQkSwZVlzpiEbCfZZO5pv9LUM/+BDKwH/NVP6OiRl+K4EqXib8qFghYg==
+	t=1797868951;
+	b=h75xbZXIjHh2dJqOY9CDh2SGGaVLTcw9ZYojVPhrR3oOgNPQLwJdsl0R4x1lUFFqOxJB
+	 t897p0VpywNBiqeUGYtGqpMsmxAmfvjXcyyoI1E3Gtch1D9Wsbm0jCNU7wUsTJhLQVZnQ
+	 eQs6MeCVHG2z10U89PL0n5rdtGjH2KETetHbB6zPppjFvRtKuq7RlCP8R5QaUFWX6uM+0
+	 YAqdMQ7QMH+KzCTs+Iv8stQiCZ6haSHs3JNxaYzMBWYR4JuTuzZ0b/s8vnJI7351tHxRh
+	 9MrmpC87myf4B79jWedCtPjjqYs4xd237rJCU/zxYHmUYGwCfBK9bI0CZuhFhG4Q7fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XkHUuMVPaRFh6B/uK4h5a/yVsdZNT2Q9Jzx9wwZ742M=;
-	b=So0zPxGsiYPq70smywV4oW3UZz11Qkak8PW16ZDjzAyQ3srtiwuG9yM0YsdWpcqwgzJN
-	 yoq/Id0ZHPn2lIXcHFnTc9WZsAAuWEi31x4t9pV4veELyxraUf1cL/o06ZSGNH7GxLNIv
-	 dfYqZiyEVQxDdTwuv1h8JwbF7vuNyTcwPxpxosibD/fI0I6Fx4f9VuKFuBXwJB7QIWSpG
-	 1pwbGMtRfY4WM+0JfWXrCtaMG9krvu+VupKt7T9Pong4pEQXCjGGUktyqR3gZRVaK6Xdg
-	 bk+3Z9cQME6KK6YR/1B/cqnZlhVcrJ3o/KrQYbbLdj+xz2WVxlKki8c7OTRmt/ez2YQ==
+	bh=USLb2RCtDIwIAQIyDN79vGWyIQzCeRHw76+v0PtLjXA=;
+	b=zeWzSCFuKweV83sMsxXOMu5LQmPizJfPD/ftwzxcdL0/ewrgEvPIKXoBOXCROBVRKxbe
+	 ULHX6Pd+zdGQApvX2G1UjEO2i6vQBoUQWuVHImWtkvGqH+0pIM1H3XzXfZilY7JtkcKD7
+	 2LN6xoylWsg6XqT4yWqK9pHgIJgMF22oCjb9GpkQwpqKldqL+kwiGWJIsUmENdMmKqfrw
+	 V09UGZ4DsVZl75HBoLPkFJUBK+0nIQGe1gfKqLBBoyuiiiFE5EMw/lcLqhK5B+KxsgNuS
+	 H2u0+5JE+TsTozH3p8nwRCD4yuXdfI+cRrUq7hL7RepMffmKKaEGGU2+GLAV7DdVWvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E4SnHgfg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bDI2ptJq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54A9606A31A;
-	Mon, 21 Dec 2026 16:02:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621DF606A333;
+	Mon, 21 Dec 2026 16:02:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E4SnHgfg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33BF51F000D9;
-	Mon, 21 Dec 2026 16:02:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bDI2ptJq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE9DF1F000D9;
+	Mon, 21 Dec 2026 16:02:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868948;
-	bh=XkHUuMVPaRFh6B/uK4h5a/yVsdZNT2Q9Jzx9wwZ742M=;
+	s=korg; t=1797868951;
+	bh=USLb2RCtDIwIAQIyDN79vGWyIQzCeRHw76+v0PtLjXA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E4SnHgfgdnuklDMI/xpDVD2PZpOYR32Ip8jlA/pcqPYTLsS+ZTWJ8CAedtbnUuNRB
-	 usYy7/k6fJDHMOEmT2uqHT5lEErF/gNDok8Z+shjVETlR1xSm96pdYXjPVwjwhFfpT
-	 s6QQPedKrlaPzg7w3fj5t1vP1zjfxvzFSV4m56+0=
+	b=bDI2ptJqDZvIlKLfFGGA1ccxoBo4hS0tTqtVagynPuyOtea06tc5EKsk5fjUqZ/AO
+	 HCnSSTs2rXuZ+rRd4VaCbfrbUDi7YI15OH91FPJN5vG9yZT9SXUTI2rjd3xfJduqe3
+	 2sQBXWuXKgAPcyvyiTkJzu5fXxYvdzQrd5TuNxSs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yongqiang Sun <Yongqiang.Sun@amd.com>,
-	Philip Yang <philip.yang@amd.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Jesse Zhang <Jesse.Zhang@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 200/359] drm/amdkfd: reject KFD fd inherited across execve
-Date: Mon, 21 Dec 2026 16:51:40 +0100
-Message-ID: <20261221155110.713154126@linuxfoundation.org>
+Subject: [PATCH 7.3 201/359] drm/amdkfd: Report the full SDMA firmware version
+Date: Mon, 21 Dec 2026 16:51:41 +0100
+Message-ID: <20261221155110.735818514@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,66 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yongqiang Sun <Yongqiang.Sun@amd.com>
+From: Jesse Zhang <Jesse.Zhang@amd.com>
 
-commit e8a4c8ce53b52a870b92f100adc1bdb20a4e8982 upstream.
+commit 0241bc6db2207b2998b1d0b8a17e2f327dace167 upstream.
 
-A /dev/kfd fd opened without O_CLOEXEC survives execve() of the group
-leader. The old mm is then released through the MMU notifier, which
-destroys the process queue manager and sets p->mm to NULL. kfd_ioctl()
-and kfd_mmap() still accepted the fd, because they only checked the
-group leader.
+On Navi48, KFD topology truncates the SDMA firmware version from
+0x00798e96 to 0x8e96. Store the full 32-bit value returned by
+amdgpu_amdkfd_get_fw_version(). Use the same width for MEC and MEC2,
+which KFD reads through the same getter.
 
-A later AMDKFD_IOC_CREATE_QUEUE then reached find_available_queue_slot()
-with a NULL queue_slot_bitmap and oopsed in find_first_zero_bit() with
-p->mutex held. The mutex stays locked after the oops, which can block
-the release worker.
+v3: Also widen the MEC and MEC2 firmware version fields to 32 bits
+v4: Print firmware versions as unsigned in the PCI atomics diagnostic.
 
-Require process->mm to match current->mm in kfd_ioctl() and
-kfd_mmap(), so only the task that owns the address space can use the
-fd. This also covers a clone(CLONE_VM) sibling that keeps the old mm
-alive after exec.
-
-Signed-off-by: Yongqiang Sun <Yongqiang.Sun@amd.com>
-Reviewed-by: Philip Yang <philip.yang@amd.com>
+Fixes: 5ade6c9c35a8 ("drm/amdkfd: Report SDMA firmware version in the topology")
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 81f329a9bab1fe0c24e6daa3e758c20f9a71124b)
+(cherry picked from commit 9bf16f80de2226e6d797c6603fc9fc69e7fb1b05)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |   15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_device.c |    2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h   |    6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-@@ -3676,8 +3676,15 @@ static long kfd_ioctl(struct file *filep
- 		ptrace_attached = true;
- 	rcu_read_unlock();
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+@@ -779,7 +779,7 @@ bool kgd2kfd_device_init(struct kfd_dev
+ 	    (!kfd->device_info.no_atomic_fw_version ||
+ 	     kfd->mec_fw_version < kfd->device_info.no_atomic_fw_version)) {
+ 		dev_info(kfd_device,
+-			 "skipped device %x:%x, PCI rejects atomics %d<%d\n",
++			 "skipped device %x:%x, PCI rejects atomics %u<%u\n",
+ 			 kfd->adev->pdev->vendor, kfd->adev->pdev->device,
+ 			 kfd->mec_fw_version,
+ 			 kfd->device_info.no_atomic_fw_version);
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -354,9 +354,9 @@ struct kfd_dev {
+ 	bool init_complete;
  
--	if (process->lead_thread != current->group_leader
--	    && !ptrace_attached) {
-+	/*
-+	 * The fd must be used by the task that opened it, with the address
-+	 * space it was opened in. A fd that survives execve() (no O_CLOEXEC)
-+	 * keeps the group leader, but current->mm is then a new mm and the old
-+	 * one is torn down by the MMU notifier, which also destroys the
-+	 * queue manager.
-+	 */
-+	if ((process->lead_thread != current->group_leader ||
-+	     process->mm != current->mm) && !ptrace_attached) {
- 		dev_dbg(kfd_device, "Using KFD FD in wrong process\n");
- 		retcode = -EBADF;
- 		goto err_i1;
-@@ -3800,7 +3807,9 @@ static int kfd_mmap(struct file *filep,
- 	if (!process)
- 		return -ESRCH;
+ 	/* Firmware versions */
+-	uint16_t mec_fw_version;
+-	uint16_t mec2_fw_version;
+-	uint16_t sdma_fw_version;
++	uint32_t mec_fw_version;
++	uint32_t mec2_fw_version;
++	uint32_t sdma_fw_version;
  
--	if (process->lead_thread != current->group_leader)
-+	/* Same check as kfd_ioctl(): refuse a fd inherited across execve() */
-+	if (process->lead_thread != current->group_leader ||
-+	    process->mm != current->mm)
- 		return -EBADF;
- 
- 	mmap_offset = vma->vm_pgoff << PAGE_SHIFT;
+ 	/* CWSR */
+ 	bool cwsr_enabled;
 
 
