@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869046;
-	b=EEJnGuQW9p8A94R6vF2eUUBrXe1NKrfTk0E1kMEr8H/Ne6zY2MIeOJyXyAPAtNzAtiJb
-	 pnbwq7/sT2+GkG9EcHF7dCDc5fmSq7bvpn9JlyPbFmg3R0do8mzfuEHXnopBqq/08DQCq
-	 LiKmIkytFVzArIsbgkEVgwqHPNyd4i6XgM+t5/FeToeD6pUBv2zYq7E4Em5wBMtKLhv3G
-	 DdbjOPq32jHTngZ4P+nKWG9/nkga+UeTx+PONTWOlnSS6NWAayM21cWZ7xsuaRFK+y3cN
-	 7Q92ljjoJ+rFXYL6bs1A0aE3peSM2yA0Nb3M5Ol6giIV+db/gNqJuHrsrC+iYGTMuYQ==
+	t=1797869049;
+	b=1GEHRAZByYzfqcPWksm5jJDJH5wivN/uRbA6XWCzJwNg6gPHTyzX7ey4ICRROi7aMXcN
+	 dA4zUsiOK5xh2Q4EFJSwczyCS/SfxKBKle+k6LnyxojYASRFaUoZubZfVkVSnJXiTKb3i
+	 ephsxgz+/zh9W+1BeG2M5aGJC/M+qqth63NrVYdE4x0H+CyWEycj2TvNzd1W59+V6m+DW
+	 0pI3Xx/vWNKE3bPUxfsy647MTzSW4W6XLsnXjACkStGlL6AfX7hG/khCm2cPaRnn3klg5
+	 +GPy6fJLkjZxrMxdAWDf6vQlwJbQ9IAOi5VsBC9vAYMkmGUGRRUIFWaMemdSi6eE4Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869049;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uMkVp2+jQXbhGIcbuIm6tBo/yv8EcsKfjNCxiarKGzQ=;
-	b=amtV0MhOChZG56U2B5V8gAmgT6E+0fOPUWMYfNZxYG4PQoKskUhlRR89Wbj9MO+MtncE
-	 6MO6R+tsyDRuL4sEN+9WvFQ6aNDGT34VcXrXMQgLF961hjRCcLN1JRTF1TK/0cN15gWhX
-	 nTl/GfUqBmAksuucXRhPEI+74lPlRzUhNxIxTcQu8bIJqqbft3Fukjj1oP2zq0TOweM9S
-	 9QrcSco1F4Yx9INswUpTIjG0gUYKagriWbe3kAYI8DUazjyy3Q21sEMYzQ9752iroMxDa
-	 k1aSiDURAFn2MBdqSDliyxf7LAtUj5JcIncLCuNwj0+T3SuQTQni+zWLal8iuDwsqYg==
+	bh=srCoqSoQxl7mmOoo8/RJ/MCFQ0uyUswoI5pA4ZuSi0E=;
+	b=G7QuizXLimmW2o234SdOTwW85SSc5wIVwNhvd7OmO3lp5rO5GteRzem7Drpr89rO9KpF
+	 DYyfpMOn8Qtlas0QmuFLEWeNLyG/PbOac6kbARydKesFrX4oH+oeNrJ6r7ROJqcRKJ5HX
+	 v+Ex/ENGCvu0Sl+ofWUBp7PVaR1y5ok1u91CaONx/v10HPoQF8wijGEHPnD3HtyoF4SI4
+	 EURoqmvcceDG5y3zSR1jOIs7nXBUQsCCuHogKwaAGLWouwvs+pgL/7g3pxRtrAnB/IQJ7
+	 25ojMr5hSiTRow0kt21CQn3mArpQDPIon9YBSY7LgCBabtYUbnM1y2FBeKho7UVZYdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gfJlMtcm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jNTJhlMs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBEC606A686;
-	Mon, 21 Dec 2026 16:04:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10ACF606A33F;
+	Mon, 21 Dec 2026 16:04:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gfJlMtcm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AC5B1F000DA;
-	Mon, 21 Dec 2026 16:04:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jNTJhlMs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7438A1F000D9;
+	Mon, 21 Dec 2026 16:04:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869046;
-	bh=uMkVp2+jQXbhGIcbuIm6tBo/yv8EcsKfjNCxiarKGzQ=;
+	s=korg; t=1797869048;
+	bh=srCoqSoQxl7mmOoo8/RJ/MCFQ0uyUswoI5pA4ZuSi0E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gfJlMtcmEu5zJ4rJq/QupumI89FJfIMsBVgEDFVArGLviSPU1ZkRpfMsjnf10GTgx
-	 /Mbw7MlySplwuqwjth1PJqDDYovP33gzaWc1RwKOP7d4KWLv50UkjjyQpxJtTCqK+8
-	 UsAQNQ38NGXbsYB+iGztXKYqw+PeiV1zN0iChqr8=
+	b=jNTJhlMsg7HfUCieHkaz70nK0DXmRBGCnj1ioa7prYVNC/4qh1ytChbsQntdQ6suH
+	 DhNGUEevqSV+vCi8OPHSI/lKT2f0jxCOiTovvJfgWr9V3XEoUC+PUHuGShgBz23hK9
+	 0hU+O3EP44bC4M9NcnpAGiWE4KxxEhrHoebcW/uQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Claudio Imbrenda <imbrenda@linux.ibm.com>,
 	Janosch Frank <frankja@linux.ibm.com>,
 	Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: [PATCH 7.3 240/359] KVM: s390: Only allocate page table when cmma is enabled
-Date: Mon, 21 Dec 2026 16:52:20 +0100
-Message-ID: <20261221155111.632920877@linuxfoundation.org>
+Subject: [PATCH 7.3 241/359] KVM: s390: Properly adjust page size before calling _gmap_link()
+Date: Mon, 21 Dec 2026 16:52:21 +0100
+Message-ID: <20261221155111.655752827@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,116 +70,132 @@ Content-Transfer-Encoding: 8bit
 
 From: Claudio Imbrenda <imbrenda@linux.ibm.com>
 
-commit 902c7ba6a48cb396b02d7f56ad0a1115e6469f86 upstream.
+commit 2259446123d1760de050061536385de9cf71975c upstream.
 
-When a guest-originated page fault happens, if CMMA is enabled, and if
-the fault looks like it is the first fault in the segment, allocate
-only the page table, and do not attempt to also actually fault-in the
-memory. Whether the fault is the first one is determined by checking
-that the gmap tables have neither page tables nor large pages for the
-faulting address.
+Checking the size of the folio alone is not enough to determine the
+maximum allowed page size for a mapping. Multiple vmas with different
+permissions could be sharing a single large folio.
 
-For a CMMA-enabled guest, the first fault in a segment is almost surely
-caused by the guest running ESSA. Once the page table is in place, even
-if all the entries within are not present, ESSA will not cause any
-further page faults.
+Fix by checking the actual size of the userspace mapping if the folio
+was large enough, and adjust the size accordingly before attempting to
+use large pmds or puds.
 
-If the origin of the fault was not ESSA, a new DAT fault will occur
-immediately, which will then go through the normal path (since the ptes
-are now reachable) and actually fault-in the memory.
+This reflects the behaviour on other architectures.
 
-Without this fix, ESSA will cause a fault on the first page of each
-segment (1M block). If userspace is backing the guest with huge pages
-(hugetlbfs or THP), the page fault will be resolved by faulting in the
-whole huge page. The result is that, at guest startup, the whole guest
-memory is faulted in, since the guest will usually mark all of its
-memory at boot using ESSA.
-
-With this fix, no extra guest memory is allocated. This will also
-prevent the first page in each segment from being faulted in, regardless
-of hugepages.
-
-Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
-Cc: stable@vger.kernel.org
+Fixes: 4204067f9982 ("KVM: s390: Add alignment checks for hugepages")
+Fixes: a2c17f9270cc ("KVM: s390: New gmap code")
+Cc: stable@vger.kernel.org # gmap_get_userspace_page_size() needs interrupt disabled before 7.1
 Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
 Acked-by: Janosch Frank <frankja@linux.ibm.com>
 Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/s390/kvm/gmap/dat.h     |    1 +
- arch/s390/kvm/gmap/faultin.c |   27 +++++++++++++++++++++++++--
- arch/s390/kvm/s390/s390.c    |    1 +
- 3 files changed, 27 insertions(+), 2 deletions(-)
+ arch/s390/kvm/gmap/gmap.c |   88 +++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 79 insertions(+), 9 deletions(-)
 
---- a/arch/s390/kvm/gmap/dat.h
-+++ b/arch/s390/kvm/gmap/dat.h
-@@ -505,6 +505,7 @@ struct guest_fault {
- 	bool attempt_pfault;	/* Attempt a pfault first */
- 	bool valid;		/* This entry contains valid data */
- 	bool crste_region3;     /* Whether crstep refers to a region3 entry */
-+	bool guest_originated;	/* Fault event actually generated by guest operation */
- 	void (*callback)(struct guest_fault *f);
- 	void *priv;
- };
---- a/arch/s390/kvm/gmap/faultin.c
-+++ b/arch/s390/kvm/gmap/faultin.c
-@@ -37,8 +37,8 @@ int kvm_s390_faultin_gfn(struct kvm_vcpu
- 	struct kvm_s390_mmu_cache *mc = NULL;
- 	struct kvm_memory_slot *slot;
- 	unsigned long inv_seq;
--	int rc = -EAGAIN;
--	int foll;
-+	bool cmm_first_fault;
-+	int foll, rc;
+--- a/arch/s390/kvm/gmap/gmap.c
++++ b/arch/s390/kvm/gmap/gmap.c
+@@ -745,22 +745,92 @@ static int _gmap_link(struct kvm_s390_mm
+ 	return rc;
+ }
  
- 	foll = f->write_attempt ? FOLL_WRITE : 0;
- 	foll |= f->attempt_pfault ? FOLL_NOWAIT : 0;
-@@ -53,6 +53,8 @@ int kvm_s390_faultin_gfn(struct kvm_vcpu
- 	scoped_guard(read_lock, &kvm->mmu_lock) {
- 		if (gmap_try_fixup_minor(kvm->arch.gmap, f) == 0)
- 			return 0;
-+		cmm_first_fault = uses_cmm(kvm->arch.gmap) && f->guest_originated && !f->ptep &&
-+				  f->crstep && crste_none(READ_ONCE(*f->crstep));
- 	}
- 
- 	if (!mc) {
-@@ -62,6 +64,27 @@ int kvm_s390_faultin_gfn(struct kvm_vcpu
- 		mc = local_mc;
- 	}
- 
-+	/*
-+	 * For guest-originated faults when CMMA is active, if no leaf
-+	 * tables were present, allocate the page table only, do not also
-+	 * fault-in the memory.
-+	 */
-+	if (cmm_first_fault) {
-+		int flags = DAT_WALK_ALLOC;
++/**
++ * gmap_get_userspace_page_size() - Check the actual page size of the mapping
++ * @kvm: the guest
++ * @gfn: the guest address whose page size is to be checked
++ * @slot: the KVM memslot containing @gfn
++ *
++ * Manually walk the userspace page tables to find out the page size.
++ *
++ * This is safe because kvm->mmu_lock is being held; being a (r/w) spinlock,
++ * preemption is disabled while it is being held.
++ * Due to RCU-deferred freeing of page tables, that is enough to guarantee
++ * that the userspace tables won't disappear while being walked.
++ *
++ * Context: kvm->mmu_lock must be held.
++ * Return:
++ * * TABLE_TYPE_REGION3 if userspace is mapping with a large pud,
++ * * TABLE_TYPE_SEGMENT if userspace is mapping with a large pmd,
++ * * TABLE_TYPE_PAGE_TABLE otherwise, including missing mappings.
++ */
++static int gmap_get_userspace_page_size(struct kvm *kvm, gfn_t gfn, struct kvm_memory_slot *slot)
++{
++	hva_t hva;
++	pgd_t pgd;
++	p4d_t p4d;
++	pud_t pud;
++	pmd_t pmd;
 +
-+		rc = kvm_s390_mmu_cache_topup(mc);
-+		if (rc)
-+			return rc;
-+		scoped_guard(read_lock, &kvm->mmu_lock) {
-+			flags |= uses_skeys(kvm->arch.gmap) ? DAT_WALK_USES_SKEYS : 0;
-+			rc = dat_entry_walk(mc, f->gfn, kvm->arch.gmap->asce, flags,
-+					    TABLE_TYPE_PAGE_TABLE, &f->crstep, &f->ptep);
-+			if (!rc)
-+				return 0;
-+		}
-+	}
++	lockdep_assert_held(&kvm->mmu_lock);
 +
-+	rc = -EAGAIN;
- 	while (rc == -EAGAIN) {
- 		f->valid = false;
- 		inv_seq = kvm->mmu_invalidate_seq;
---- a/arch/s390/kvm/s390/s390.c
-+++ b/arch/s390/kvm/s390/s390.c
-@@ -4616,6 +4616,7 @@ static int vcpu_dat_fault_handler(struct
- 	struct guest_fault f = {
- 		.write_attempt = wr,
- 		.attempt_pfault = pfault_enabled(vcpu->arch.gmap),
-+		.guest_originated = true,
- 	};
- 	int rc;
++	hva = __gfn_to_hva_memslot(slot, gfn);
++
++	pgd = READ_ONCE(*pgd_offset(kvm->mm, hva));
++	if (pgd_none(pgd))
++		return TABLE_TYPE_PAGE_TABLE;
++
++	p4d = READ_ONCE(*p4d_offset(&pgd, hva));
++	if (p4d_none(p4d) || !p4d_present(p4d))
++		return TABLE_TYPE_PAGE_TABLE;
++
++	pud = READ_ONCE(*pud_offset(&p4d, hva));
++	if (pud_none(pud) || !pud_present(pud))
++		return TABLE_TYPE_PAGE_TABLE;
++	if (pud_leaf(pud))
++		return TABLE_TYPE_REGION3;
++
++	pmd = READ_ONCE(*pmd_offset(&pud, hva));
++	if (pmd_none(pmd) || !pmd_present(pmd))
++		return TABLE_TYPE_PAGE_TABLE;
++	if (pmd_leaf(pmd))
++		return TABLE_TYPE_SEGMENT;
++
++	return TABLE_TYPE_PAGE_TABLE;
++}
++
++static int gmap_determine_fault_page_size(struct gmap *gmap, struct guest_fault *f,
++					  struct kvm_memory_slot *slot)
++{
++	unsigned int order;
++	int level;
++
++	if (!f->page)
++		return TABLE_TYPE_PAGE_TABLE;
++
++	order = folio_order(page_folio(f->page));
++	level = TABLE_TYPE_PAGE_TABLE;
++
++	if (order >= get_order(_REGION3_SIZE) && gmap_2g_allowed(gmap, f, slot))
++		level = TABLE_TYPE_REGION3;
++	else if (order >= get_order(_SEGMENT_SIZE) && gmap_1m_allowed(gmap, f, slot))
++		level = TABLE_TYPE_SEGMENT;
++
++	if (level == TABLE_TYPE_PAGE_TABLE)
++		return level;
++
++	return min(level, gmap_get_userspace_page_size(gmap->kvm, f->gfn, slot));
++}
++
+ int gmap_link(struct kvm_s390_mmu_cache *mc, struct gmap *gmap, struct guest_fault *f,
+ 	      struct kvm_memory_slot *slot)
+ {
+-	unsigned int order;
+ 	int level;
+ 
+ 	lockdep_assert_held(&gmap->kvm->mmu_lock);
+ 
+-	level = TABLE_TYPE_PAGE_TABLE;
+-	if (f->page) {
+-		order = folio_order(page_folio(f->page));
+-		if (order >= get_order(_REGION3_SIZE) && gmap_2g_allowed(gmap, f, slot))
+-			level = TABLE_TYPE_REGION3;
+-		else if (order >= get_order(_SEGMENT_SIZE) && gmap_1m_allowed(gmap, f, slot))
+-			level = TABLE_TYPE_SEGMENT;
+-	}
++	level = gmap_determine_fault_page_size(gmap, f, slot);
++
+ 	return _gmap_link(mc, gmap, level, f);
+ }
  
 
 
