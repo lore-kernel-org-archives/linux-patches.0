@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873585;
-	b=L+YROR6R05lzgpqa0lMcr1E/O8LekhST5pZeVW5dd/Y/rkyHQKqGpWD8GgX8M4+ZqnUY
-	 LurFmUt1g1CZvzpdXKWv9FstRYrguCqA+zddEkWpJm5cyAW2reW6rc1l5L3KzgsMpbu8u
-	 ZrRI9WRbSFVhRk+nv0dtSdDuEvVGv1L0p7wdHS4V/0FM6q4Cab45lrs/Uy3LMx2Sd3sTu
-	 Xbwt+mRtwgu3Kwhu+U02fgPPKmK3B1isztTIWToCDUNRjidpgYh2jk6SziEq2o8bFM2l5
-	 ApoIMJ0HXYuluFsvySXcKFXptZyv7250zfH8SybqWe24BKnUv2Zg0MnBUllp8Fkc85w==
+	t=1797873586;
+	b=OiWvBzUCaoRZj8+MAugnWOupwtjKH0qWVdhQ6+FVbwv6/Z1RrvNBNSkuTlIDoWqjhpSa
+	 2vyEeTOn/M75lM3cRq09W03R456ods1EO4YgYOTm/DoVLwOOCzpu0fqGiggeVzw9I59X7
+	 mJQOZ0cX0x+JJLw+z8GrsdYwYFxPY2MO9sRNSr0OlnBKHlAlTPTZziSWx23hPzmGhthOl
+	 C0cjLJdKgWgERTgDO+MFKva3c2buD4LqFrT9C5PgBPgsQ7S0eS1v4s8hsV04C1iytcov6
+	 uXkiJCMwFbTZaa9hP4vmkPDLXRgGMbQqaHnDl/jbzvaOIu0ZwlfBkIWaKFSgfVEqvFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873586;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=tDLrDWknbc2aSg3BO2M4se9oMESKx9VkQstB6NbKvIM=;
-	b=psuUcGxcFoJey00x1JySDwT3g2mzonJrMXFuExqYL8EmEHiD3yb/TQ9EApp+cRan+OSs
-	 9CoOluLoyosN8hi3kEUO9gZnCgyH0a4A8K7+Tusk/hAB/HhGuw4gUNJDnzv03VLR8CUUn
-	 tkQTv3+eAas6m7ghEdrF5GZBlRWVa0NUFnLdBFdMOHAGc64JkcB5hh7zAIPduU8GQO5JT
-	 Xoxe9HEk+xUmvJYM/62Y980z3NGLzPzyI3IsZv+sXh+WnYNqvSSdgu1lqFkJT1n1EkpEZ
-	 +txnLsZKbfoUgxv1oqVJr4fKI884Vn/fd/hQGxS6ZDXwN2ep0K5+DidLPV4YZZk4xxw==
+	bh=dcR1qrhj1mDbO4ffvi0EHL2GaSZjkyZVReZZkSxHoFI=;
+	b=QfqqL2h1OIlWw9C1UfuBOsUKJfW6Tiyko3PaWr9uDj0ZxGvRafXbQRPXz08bWwsa9g5E
+	 m3htqdn6GGDWfviyhTRNhPvmZbOZ99QziavH3Lm4cVqESI+GgyPQVqYQT5PkXsCkZdwFr
+	 jqE+n9DoSAUAX8Uh7utuvtIJdaMDYYdXnWgHj7E+axutWx/0tVt8zg9upjhcRxKn7ntmP
+	 mQL3Un8JLGs+eY1ZYX3znlxRxzgm1UuN6hPkxFnjTqtDB2vIhuQYmhUnH/ceINtJjEwdx
+	 C14jy2p1C7WYHyFXVfU0x2ZeWTvRjf853aIO3gMBP/tK2xquZFylPQvMlmKeFEL6Oaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMKdFEnF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtjZ4VLX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE81606CBBE;
-	Mon, 21 Dec 2026 17:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E566078432;
+	Mon, 21 Dec 2026 17:19:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMKdFEnF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9085F1F000E8;
-	Mon, 21 Dec 2026 17:19:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtjZ4VLX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DCA31F000DC;
+	Mon, 21 Dec 2026 17:19:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873584;
-	bh=tDLrDWknbc2aSg3BO2M4se9oMESKx9VkQstB6NbKvIM=;
+	s=k20260515; t=1797873586;
+	bh=dcR1qrhj1mDbO4ffvi0EHL2GaSZjkyZVReZZkSxHoFI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aMKdFEnFt3WIpBpWF3eqr+4SaAgIw0xoQrVJXrJvM0dSTs3oGPAPL0T7q9b3aOqoZ
-	 YywVLEcazIHB9PR69oTKgMKwoN0eym4FfKIpGQJuW6GYZOJN2pjIo0TfMS010pTPf2
-	 a4iAI1bykQj1yX4JSlVwa4+pblj6skAwGsIW/pXskDgiqxstGWT987lzh0SxzD6HMb
-	 mBb4ZG8rPjPET3XDZK6oZYLijP0+Ox8Az3UzOhIAelZJGUwoKeAM0NEgNJVeO5mZod
-	 ovn6fhf02TXP0coMHvPBa31BIqUDUZBp6BMfcFzr7TcM42e4GOC9nPWV2J3Vf4iJXp
-	 GQougZFqCX/hQ==
+	b=MtjZ4VLX1VNAF7PMbjelaSApXSeoJw9wguVJjvki0CpWJv6pfvIm0tIw0lAh+TZfA
+	 cQMAOmpPHB9JPIutFeeEXTEMzwNysbABqX8tvIVXx4uFpniab2DYmK4gE7cZw4fgtC
+	 egyLNunKjpDYqMgT3zo54MOdI2HyUZqiEhIoN6EDD7tBNXX+UC0jV8wpaWnFSKU2ge
+	 LI5YNEXFW4196oKvo5HOEIZYfv5Ms2L6u0S9Ss9o9HqLDbn6YyNtikZsqtd4sax28s
+	 zrJhqij1cKVEjzkRo2egmYS3/DNUUsohNYYpdITudBba0t/Gtb4YxUu+WbSQvFECi4
+	 W6zPnuQmJsQmg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Catalonia_State <alejandrolibre@disroot.org>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix pop noise on ASUS PRIME B650M-K
-Date: Mon, 21 Dec 2026 11:52:03 -0500
-Message-ID: <20261221171316.1184659-208-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: vector: reject too many interface arguments
+Date: Mon, 21 Dec 2026 11:52:04 -0500
+Message-ID: <20261221171316.1184659-209-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,360 +72,299 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit 81c4b0e3545805f18334273d1d0f72ac50f633ef ]
+[ Upstream commit 9756ecdbffe61797fe1c81bc62ca48eaa27d4055 ]
 
-The ASUS PRIME B650M-K motherboard with the ALC897 codec produces a
-loud "pop" noise from the audio outputs when the driver initializes
-the codec during boot.
+uml_parse_vector_ifspec() stores parsed key/value pairs in the fixed
+struct arglist token and value arrays, which are both sized to MAXVARGS.
+The parser increments numargs as it discovers pairs, but it never checks
+whether another slot is still available before writing into the arrays.
 
-Add a specific fixup to toggle the EAPD pin (disable, wait 200ms,
-then re-enable) during the initialization phase to eliminate the pop.
+Reject interface specifications that exceed MAXVARGS instead of writing
+past the end of the fixed argument arrays.
 
-Tested-by: Catalonia_State <alejandrolibre@disroot.org>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222096
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261104100427.474270-3-zhangheng@kylinos.cn
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Link: https://patch.msgid.link/20260424070106.1-uml-vector-v2-pengpeng@iscas.ac.cn
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `81c4b0e35458` to the checked-out v7.3.6 tree.** The ASUS
-PRIME B650M-K owner reported a loud pop on every boot and a quiet boot
-with the corrected driver. The quirk matches the board’s exact subsystem
-ID. Two upstream hunks need a context adjustment, but all 21 added lines
-can be preserved unchanged. I verified that the adjusted patch applies
-and that the affected driver object builds. [Verified v7.3.6
-patch](/tmp/alc897-review.xx8809ht/asus-b650m-k-v7.3.6.patch) ·
-[Hardware test
-report](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c15)
+**Backport `9756ecdbffe61` to the checked-out Linux `v7.3.6` tree.** Its
+UML vector interface parser can write beyond a heap-allocated argument
+list. The upstream patch applies cleanly, preserves all 20 valid
+argument slots, and rejects excess input through an error path both
+callers already handle. I verified those boundaries on the patched
+parser.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Verb `Fix`. The stated
-intent is to suppress a loud pop during boot on the ASUS PRIME B650M-K.
-|
-| 1.2 Tags | `Tested-by: Catalonia_State <alejandrolibre@disroot.org>` ·
-`Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222096` · `Signed-
-off-by: Zhang Heng <zhangheng@kylinos.cn>` · `Signed-off-by: Takashi
-Iwai <tiwai@suse.de>` · `Link:
-https://patch.msgid.link/20261104100427.474270-3-zhangheng@kylinos.cn`.
-No `Fixes`, `Reported-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
-trailer. |
-| 1.3 Body | The author identifies ALC897 initialization as the point
-where the audio outputs pop and describes an external-amplifier control
-sequence that suppresses it. The message gives no affected kernel
-version or electrical diagnosis. |
-| 1.4 Hidden fix | The fix is explicit. The symptom, board, codec, and
-workaround are all named. [Upstream commit](https://linux.googlesource.c
-om/linux/kernel/git/torvalds/linux/+/81c4b0e3545805f18334273d1d0f72ac50f
-633ef) |
+- **1.1 Record:** Subsystem `um: vector`. Action verb `reject`. The
+  intent is to reject interface specifications that exceed the parser’s
+  fixed capacity.
+- **1.2 Record:** The committed message has three trailers, in order:
+  `Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>`, `Link:` to the
+  v2 submission, and `Signed-off-by: Johannes Berg
+  <johannes.berg@intel.com>`. It has no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. The posted
+  version does identify the introducing commit. [Linked v2
+  submission](https://patch.msgid.link/20260424070106.1-uml-
+  vector-v2-pengpeng@iscas.ac.cn)
+- **1.3 Record:** The author describes an unchecked count used to index
+  two fixed arrays. The stated failure is an out-of-bounds write. The
+  message gives no affected kernel version, observed crash, or sanitizer
+  trace.
+- **1.4 Record:** This is an explicit memory-safety fix. The subject
+  describes the input policy and the body explains the unsafe write it
+  prevents.
 
-## Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/hda/codecs/realtek/alc662.c`, **21
-additions, 0 deletions**. The only new function is
-`alc897_fixup_asus_b650m_depop()`. |
-| 2.2 Four hunks | **1.** Add the callback. On `HDA_FIXUP_ACT_INIT`, it
-disables the usual EAPD outputs and explicitly disables node `0x1b`,
-sleeps 200 ms, then re-enables both. Other actions return immediately.
-**2.** Append a fixup ID. **3.** Map that ID to the callback. **4.**
-Select it for subsystem ID `1043:87fb`. |
-| 2.3 Mechanism | Board-specific amplifier sequencing. The local generic
-EAPD helper skips node `0x1b`. The reporter’s codec dump identifies
-`0x1b` as the front headphone output and confirms that it supports EAPD.
-[EAPD helper](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:343) · [Reporter’s codec
-dump](https://bugzilla.kernel.org/attachment.cgi?id=311007) |
-| 2.4 Quality and risk | The callback uses existing driver operations
-and an exact subsystem match. The material cost is the 200 ms sleep each
-time this board runs codec initialization, including reinitialization on
-resume. |
+- **2.1 Record:** One file, `arch/um/drivers/vector_user.c`, changes by
+  **+3/−0**, including one blank line. The only modified function is
+  `uml_parse_vector_ifspec()`.
+- **2.2 Record:** Previously, the parser stored a token or value pointer
+  whenever a new field started. The single hunk checks `numargs >=
+  MAXVARGS` before either store. At capacity it enters `cleanup`, logs
+  the parse failure, frees the argument list, and returns `NULL`.
+  [Parser and existing cleanup]( /home/sasha/linux-
+  cve/arch/um/drivers/vector_user.c:81)
+- **2.3 Record:** This is a heap out-of-bounds write. `MAXVARGS` is 20,
+  both arrays have 20 elements, and `values` is the final member of
+  `struct arglist`. An excess value store therefore extends beyond the
+  allocated structure. [Array declarations]( /home/sasha/linux-
+  cve/arch/um/drivers/vector_user.h:52)
+- **2.4 Record:** The guard is correctly placed. The twentieth pair uses
+  index 19, and the count advances only after its value is stored. A
+  sanitizer-enabled test of the patched function verified all accepted
+  keys and values and confirmed cleanup on overflow. Regression risk is
+  very low.
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Blame traces the surrounding quirk table to the
-Realtek driver split, `aeeb85f26c3b`. Following the codec ID into the
-old driver identifies `e5782a5d5054` as introducing ALC897 support in
-v5.10. That establishes the age of codec support. The first kernel
-exhibiting the board-specific pop is unknown. |
-| 3.2 Introducing commit | There is no `Fixes:` target to follow. The
-bug report also marks the issue as non-regressive. |
-| 3.3 File history | Local history includes a timed amplifier quirk for
-the CSL Unity BF24B (`de65275fc94e`, simplified by `ef27d8ce0a3b`) and a
-Beelink amplifier quirk (`2ce1d17dcbb3`). The upstream parent also
-contains `159294c01a0d`, a DECENTA line-in gain fix absent from HEAD. |
-| 3.4 Author | Zhang Heng previously contributed the CSL amplifier quirk
-and other Realtek fixes. `MAINTAINERS` lists Takashi Iwai, the committer
-and second signatory, as a sound maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:25609) |
-| 3.5 Dependencies | The ASUS callback uses no symbol from the DECENTA
-change. The other two patches in the submission change Lenovo DAC
-routing in `alc269.c`. The ASUS fix stands alone. |
+- **3.1 Record:** Blame attributes the parser, both unchecked stores,
+  and both array declarations to Anton Ivanov’s `49da7e64f33e8`, “High
+  Performance UML Vector Network Driver.” Release-tag ancestry
+  establishes **v4.17** as the first final release containing it. The
+  commit is an ancestor of local `HEAD`.
+- **3.2 Record:** The committed message has no `Fixes` trailer to
+  follow. Both mailing-list revisions name `49da7e64f33e` in a `Fixes`
+  trailer, independently matching blame. Inspection of that commit
+  confirmed the unchecked parser was present from the driver’s
+  introduction.
+- **3.3 Record:** Subsequent file history includes VDE support, string-
+  copy changes, and transport error handling. None corrected the
+  argument count. The candidate is a standalone patch.
+- **3.4 Record:** Pengpeng Hou also contributed UML fixes for bounded
+  mconsole version formatting (`5bde583d13efe`) and argument-separator
+  accounting (`2f897199494f8`). The UML maintainer list names Johannes
+  Berg, Richard Weinberger, and Anton Ivanov. Berg committed this patch.
+  [UML maintainer entry](/home/sasha/linux-cve/MAINTAINERS:28498)
+- **3.5 Record:** No prerequisite backport is needed. The constant,
+  count, and cleanup label all exist locally. The entire local target
+  file matches the upstream patch’s preimage byte for byte.
 
-## Phase 4 — Mailing list and hardware report
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch by patch ID as
-**v1, patch 3/3**. `b4 dig -a` found one revision. In the four-message
-thread, Iwai accepted all three patches upstream. The thread contains no
-objection, requested revision, or stable nomination. [Submission](https:
-//patch.msgid.link/20261104100427.474270-3-zhangheng@kylinos.cn) ·
-[Maintainer reply](https://lore.kernel.org/r/87zevou09a.wl-
-tiwai@suse.de) |
-| 4.2 Recipients | `b4 dig -w` identified both sound maintainers,
-Takashi Iwai and Jaroslav Kysela, as well as `kailang@realtek.com`,
-`linux-sound`, `linux-kernel`, Zhang Heng, and the hardware tester. The
-thread records Iwai’s acceptance. |
-| 4.3 Bug report | One board owner reported the pop on **every boot**
-with default parameters on Bazzite `7.2.7-ogc1.1.fc44.x86_64`. An
-initial test with module blacklisting still popped. After repeating the
-test without blacklisting, the owner reported a quiet boot and
-apparently normal audio. Other system functions failed during that test,
-and the owner could not repeat it. The attached codec patch contains the
-same hardware operations and subsystem match as the candidate. [Initial
-report](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c0) ·
-[Corrected test](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c15)
-· [Final follow-
-up](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c17) |
-| 4.4 Series | Patches 1 and 2 are `df6cc85923d9` and `994cd0af4dcd`.
-Neither changes the ASUS driver file or supplies a helper used by patch
-3. |
-| 4.5 Stable discussion | Searches of the stable archive for the board
-name and of the stable list index for the board name or bug number
-returned no matches. A control query returned results from the same
-archive. |
+- **4.1 Record:** `b4 dig` matched v2 by patch ID. Its revision listing
+  displayed v2, and the retrieved three-message thread contained v1,
+  Berg’s reply, and v2. Berg requested removal of a blank line between
+  trailers. Both revisions have the same code diff. The thread contains
+  no technical objection, NAK, or stable nomination. [v1 and review
+  thread](https://lore.kernel.org/linux-
+  um/20260417073704.1817-1-pengpeng@iscas.ac.cn/) · [Berg’s reply](https
+  ://patch.msgid.link/453f5e190ee7bc03c5e9c6326982559e40bed0ab.camel@sip
+  solutions.net)
+- **4.2 Record:** `b4 dig -w` identified all three UML maintainers,
+  `linux-um`, and `linux-kernel` among the recipients. Berg replied and
+  signed off. Receipt alone provides no review or testing evidence from
+  the other recipients.
+- **4.3 Record:** The commit links to the patch submission. The thread
+  contains no separate incident report, crash trace, or count of
+  affected users. An archive search found no independent crash report
+  that I could verify.
+- **4.4 Record:** V1 and v2 are revisions of one patch. The thread
+  identifies no companion patch or dependency. [v2
+  submission](https://patch.msgid.link/20260424070106.1-uml-
+  vector-v2-pengpeng@iscas.ac.cn)
+- **4.5 Record:** The stable archive search surfaced an earlier
+  `vector_config()` memory-leak fix. I found no stable-specific
+  nomination, objection, or technical discussion about this bounds check
+  in the records retrieved.
 
-## Phase 5 — Code semantics
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `alc897_fixup_asus_b650m_depop()` is the only added or
-modified function. |
-| 5.2 Callers | `alc662_probe()` selects the matching fixup.
-`alc_init()` requests `HDA_FIXUP_ACT_INIT`, and
-`__snd_hda_apply_fixup()` dispatches the registered function pointer.
-[Quirk selection](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc662.c:1047) ·
-[Dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:784) |
-| 5.3 Callees | `alc_auto_setup_eapd()` handles EAPD-capable pins in its
-fixed list. `snd_hda_codec_write()` sends values `0` and `2` to node
-`0x1b`. `msleep(200)` separates disable from enable. |
-| 5.4 Reachability | At boot, HDA probe builds controls, which calls
-`snd_hda_codec_init()` and reaches `alc_init()`. `alc_resume()` also
-calls `snd_hda_codec_init()`. Opening an accessible PCM device can wake
-a runtime-suspended codec and take that resume path.
-[Probe](/home/sasha/linux-cve/sound/hda/common/bind.c:124) · [Control
-initialization](/home/sasha/linux-cve/sound/hda/common/codec.c:3097) ·
-[Realtek resume](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:818) · [PCM power-
-up](/home/sasha/linux-cve/sound/hda/common/controller.c:630) |
-| 5.5 Similar patterns | The adjacent CSL initialization quirk sleeps
-between amplifier GPIO writes. The shared Realtek shutdown helper
-already uses EAPD disable and a 200 ms delay for pop suppression. [CSL
-quirk](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc662.c:258) ·
-[Realtek shutdown helper](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:441) |
+- **5.1 Record:** `uml_parse_vector_ifspec()` is the only changed
+  function.
+- **5.2 Record:** There are two direct callers. `vector_init()`
+  configures interfaces during late boot and skips an interface when
+  parsing returns `NULL`. `vector_config()` handles runtime
+  configuration, frees its copied input on parse failure, and returns
+  `-EINVAL`. [Boot caller](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1679) · [Runtime
+  caller](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:733)
+- **5.3 Record:** The parser uses `uml_kmalloc()` to allocate the fixed-
+  size object, `strlen()` to traverse the input, and `printk()` and
+  `kfree()` on failure. `uml_kmalloc()` delegates to `kmalloc()`.
+  [Allocator](/home/sasha/linux-cve/arch/um/kernel/mem.c:108)
+- **5.4 Record:** At boot, `vector_setup()` saves the interface
+  specification for `vector_init()`. At runtime, the UML management
+  console dispatches configuration to the registered `vector_config()`
+  callback. Both paths take operator-supplied configuration. Packet
+  reception is outside these call chains. [Boot and callback
+  registration](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1700) · [Console
+  dispatch](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:473)
+- **5.5 Record:** A scoped search found the parser is the only UML code
+  writing these arrays. `uml_vector_fetch_arg()` subsequently reads them
+  using `numargs` as its bound. Enforcing capacity at the writer also
+  protects that reader’s assumption. [Reader](/home/sasha/linux-
+  cve/arch/um/drivers/vector_user.c:69)
 
-## Phase 6 — Local applicability
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. This tree binds codec ID `0x10ec0897` to the
-ALC662-family driver and lacks the ASUS sequence. The checkout’s
-existing `.config` disables Realtek codec support. The issue applies to
-builds of this tree that enable the driver. [Codec
-ID](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc662.c:1126) ·
-[Driver configuration](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/Kconfig:54) |
-| 6.2 Backport difficulty | **Minor context adjustment.** The unmodified
-patch failed `git apply --check` because it expects the DECENTA enum and
-table entry. I placed the ASUS entries after the local Beelink entries,
-preserving all 21 upstream additions exactly. The adjusted patch passed
-`git apply --check --whitespace=error` and `checkpatch.pl`. With Realtek
-and ALC662 enabled as modules in an isolated build configuration,
-`alc662.o` compiled and contained the new callback. [Verified
-patch](/tmp/alc897-review.xx8809ht/asus-b650m-k-v7.3.6.patch) |
-| 6.3 Equivalent fix | Board-name, subsystem-ID, and file-history
-searches found no equivalent local quirk. The generic initialization
-code enables EAPD but lacks the board-specific off/wait/on sequence.
-[Local initialization](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:765) |
+- **6.1 Record:** `HEAD` is `1a0388846138e`, tagged exactly `v7.3.6`.
+  The Makefile independently reports `7.3.6`. The unchecked stores are
+  present in this checkout. [Local parser](/home/sasha/linux-
+  cve/arch/um/drivers/vector_user.c:95)
+- **6.2 Record:** **Clean application.** `git apply --check --verbose`
+  succeeded on the upstream diff. Local `HEAD` and the upstream parent
+  both identify the target file as blob `2ea67e6fd067d`.
+- **6.3 Record:** No equivalent guard exists locally. The earlier fix
+  `8f88c73afe481` added `kfree(params)` to the runtime caller’s failure
+  path. It complements this change by releasing the caller’s allocation
+  when parsing fails. [Caller cleanup](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:754)
 
-## Phase 7 — Subsystem and maintainer context
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects analog
-audio on matching hardware in the ALSA Realtek HDA driver. |
-| 7.2 Activity | The 20 most recent local Realtek driver commits include
-board-specific fixes for hiss, silent speakers, headset microphones, and
-LEDs. The ASUS change follows the driver’s established quirk mechanism.
-|
+- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. The affected code
+  belongs to the architecture-specific User-Mode Linux vector network
+  driver, built with `CONFIG_UML_NET_VECTOR`. [Driver
+  Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:127)
+- **7.2 Record:** The UML drivers directory remains active. Its recent
+  local history includes a vector receive-path use-after-free fix
+  (`af421e9aed392`) and other driver changes. Blame shows the argument
+  stores themselves date to the original implementation.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of the affected ASUS board with the ALC897
-codec and its Realtek driver enabled. The quirk uses the full 16-bit
-subdevice mask for `1043:87fb`. |
-| 8.2 Trigger | The documented failure occurs during normal boot without
-user action. An ordinary PCM user with device access can also cause
-codec reinitialization through runtime resume. The report establishes
-the audible symptom at boot only. |
-| 8.3 Severity | **MEDIUM.** A loud transient through connected analog
-outputs on every reported boot is a recurring hardware defect. The
-report documents an audible disturbance. |
-| 8.4 Trade-off | **High benefit on the affected board, low regression
-risk.** The principal cost is 200 ms on each matching initialization,
-potentially noticeable on a runtime wake. The exact match confines that
-cost, and the reporter verified relief in one corrected test. |
+- **8.1 Record:** The affected population is operators of UML instances
+  with vector networking enabled. The runtime management-console path
+  additionally requires `CONFIG_MCONSOLE`. [Build
+  rules](/home/sasha/linux-cve/arch/um/drivers/Makefile:30) · [Console
+  configuration](/home/sasha/linux-cve/arch/um/Kconfig:195)
+- **8.2 Record:** The trigger is an over-capacity interface
+  specification during configuration. It is deterministic and requires
+  no race. UML can run under an unprivileged host account, so an
+  operator can reach the boot path in their own instance. Reachability
+  from an ordinary guest account was not established. [UML execution
+  model](/home/sasha/linux-
+  cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:36)
+- **8.3 Record:** **CRITICAL for the affected UML instance under the
+  requested memory-corruption rubric.** The source establishes a write
+  outside a UML kernel heap object. A specific crash, privilege
+  escalation, or host impact remains unverified and carries no weight in
+  the verdict.
+- **8.4 Record:** **High benefit for affected users, very low regression
+  risk.** One comparison protects both writes. The maximum valid
+  configuration still parses correctly, and both callers already handle
+  rejection.
 
-## Phase 9 — Synthesis
+### Phase 9 — Final synthesis
 
-**9.1 Record:** The case for inclusion rests on the reproducible boot
-symptom, matching codec dump, successful hardware test, narrow scope,
-and verified local build. The limitations are the single successful
-test, the reporter’s other system failures during that test, and the
-extra resume latency. The first affected release, independent hardware
-reproduction on v7.3.6, and the measured effect on resume remain
-unverified.
+- **9.1 Record:** Evidence for backporting is the verified out-of-bounds
+  write, two reachable configuration paths, exact preimage match, clean
+  application, and successful boundary test. The limiting factors are
+  the UML-specific scope and need for an over-capacity configuration.
+  Outstanding uncertainties are incident frequency and full-system
+  runtime testing.
+- **9.2 Record:** The requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6)
 
-**9.2 Record:** I applied the criteria against the [checked-out stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9).
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | **PASS** | Guard precedes both
+  stores. The isolated patched-parser test passed under ASan and UBSan.
+  |
+  | Fixes a real user-affecting bug | **PASS** | Both configuration
+  callers reach the unchecked parser in this tree. |
+  | Fixes an important issue | **PASS** | Prevents a write outside an
+  allocated kernel object. |
+  | Small and contained | **PASS** | Three inserted lines, one function,
+  one file. |
+  | No new feature or API | **PASS** | Enforces the existing array
+  capacity through the existing error path. |
+  | Applies to the local tree | **PASS** | Identical preimage and
+  successful `git apply --check`. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The dump confirms EAPD on the
-explicitly addressed pin. The board owner reported a quiet boot with the
-equivalent sequence. The adjusted object compiled. |
-| Fixes a real user bug | PASS | The reporter documented a loud pop on
-every default boot. |
-| Important enough for stable | PASS | A recurring audible hardware
-defect falls within the rules’ explicit hardware-quirk category. |
-| Small and contained | PASS | 21 additions in one codec file. |
-| No new feature or API | PASS | One internal callback, registered
-through existing tables. |
-| Applies to this tree | PASS | The context-adjusted backport applies
-and compiles on v7.3.6. |
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  direct memory-safety fix.
+- **9.4 Record:** Backport the upstream change as written to the
+  checked-out tree.
 
-**9.3 Record:** The applicable exception is a hardware-specific audio
-quirk for an already-supported codec.
-
-**9.4 Record:** Include the context-adjusted ASUS fix by itself. The
-DECENTA gain change and the Lenovo series members are unnecessary.
-
-## Verification
+### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, HEAD, Makefile version, and project-
-memory location. The matching project had no memory index. A path-
-limited subject search found the candidate on `origin/master`; `git
-show` verified its message and trailers. |
-| 2 | Read all four diff hunks and checked `git show --numstat`.
-Verified one file, 21 additions, and the exact verb and delay sequence.
+| 1 | Read the upstream commit object and compared its subject, body,
+author, committer, and three trailers with the supplied candidate. The
+exact-subject lookup found `9756ecdbffe61` on `origin/master`. |
+| 2 | Inspected `git show --stat --patch`, the local parser, the
+structure definition, and the cleanup label. Confirmed one hunk, +3/−0,
+20 slots per array, and the guard before both writes. |
+| 3 | Ran line-range blame, inspected the introducing commit, checked
+ancestry against `HEAD` and release tags, and reviewed path-limited file
+and author histories. The introduction is absent from `v4.16` and
+present in `v4.17-rc1` and `v4.17`. Checked the UML entry in
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and retrieved both revision threads
+with `b4 mbox`. Compared diffs, trailers, recipients, and Berg’s reply.
+Direct web access failed, but `b4` retrieved the messages. Exact stable-
+subject and crash-report queries returned HTTP 404. A broader stable
+parser query succeeded and identified the distinct caller leak fix. |
+| 5 | Used `git grep` and source inspection to locate both callers, the
+array reader and writers, the allocator, boot registration, mconsole
+dispatch, and both callers’ failure handling. |
+| 6 | Checked the exact tag, Makefile version, file blobs, target-file
+diff, guard-related history, and ancestry. Ran `git apply --check
+--verbose` successfully. Inspected the separate caller cleanup with
+blame. |
+| 7 | Read UML Kconfig, Makefile, and the last 20 path-limited UML
+driver history entries to establish build scope and subsystem activity.
 |
-| 3 | Used line-range blame, path-limited file and author histories, a
-codec-ID history search, `git show`, and `git merge-base --is-ancestor`.
-These established codec-support history, neighboring quirks, the missing
-DECENTA context, and the scope of the Lenovo commits. |
-| 4 | Ran `b4 dig` and its `-a`, `-w`, and `-m` modes and read the four-
-message mbox. Direct web views failed; the mbox, Bugzilla HTML and REST
-responses, and attachments provided the original evidence. Compared the
-attached test patch with the candidate and inspected the codec dump.
-Verified the stable search’s empty response and a successful control
-query. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-inspection to trace quirk selection, dispatch, boot initialization, PCM
-power-up, and runtime resume. Checked neighboring amplifier sequences
-and the EAPD helper’s pin list. |
-| 6 | Verified the exact tag and kernel version, compared HEAD with the
-upstream parent, checked ancestry, and searched for an equivalent fix.
-Tested raw and adjusted patch application. The bare diff produced a
-missing-description warning; the formatted backport passed checkpatch.
-Built the object in isolation and verified the callback with `nm`. |
-| 7 | Read the sound entry in `MAINTAINERS`, the codec Kconfig and
-Makefile, and the 20 most recent path-limited Realtek commits. |
-| 8 | Cross-checked the reported frequency and test outcome against
-Bugzilla, the exact match against `SND_PCI_QUIRK`, and the latency
-exposure against the resume call chain. No local hardware or latency
-test was performed. |
-| 9 | Compared those results with the local stable rules, including
-their explicit provision for hardware quirks and adjusted upstream
-backports. |
+| 8 | Checked UML’s documented host privilege model. Compiled the exact
+fixed parser with the local header and host allocation/logging stubs
+under ASan and UBSan. Tests with 0, 1, 19, and 20 pairs verified every
+returned field. The 21-pair test verified `NULL` and exactly one cleanup
+free. No full UML boot or mconsole integration test was run. |
+| 9 | Compared the findings with the checkout’s stable rules and
+verified mainline ancestry. Initial sandbox startup failed because
+`/tmp` had exhausted its inodes. The repository checks and isolated test
+completed on retry. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc662.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ arch/um/drivers/vector_user.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc662.c b/sound/hda/codecs/realtek/alc662.c
-index c1c7277b6754a..a0efd4596c880 100644
---- a/sound/hda/codecs/realtek/alc662.c
-+++ b/sound/hda/codecs/realtek/alc662.c
-@@ -284,6 +284,21 @@ static void alc662_fixup_csl_amp(struct hda_codec *codec,
- 	}
- }
- 
-+static void alc897_fixup_asus_b650m_depop(struct hda_codec *codec,
-+					  const struct hda_fixup *fix, int action)
-+{
-+	if (action != HDA_FIXUP_ACT_INIT)
-+		return;
+diff --git a/arch/um/drivers/vector_user.c b/arch/um/drivers/vector_user.c
+index 2ea67e6fd067d..3bee634f21027 100644
+--- a/arch/um/drivers/vector_user.c
++++ b/arch/um/drivers/vector_user.c
+@@ -93,6 +93,9 @@ struct arglist *uml_parse_vector_ifspec(char *arg)
+ 	len = strlen(arg);
+ 	for (pos = 0; pos < len; pos++) {
+ 		if (next_starts) {
++			if (result->numargs >= MAXVARGS)
++				goto cleanup;
 +
-+	alc_auto_setup_eapd(codec, false);
-+	snd_hda_codec_write(codec, 0x1b, 0,
-+			    AC_VERB_SET_EAPD_BTLENABLE, 0);
-+	msleep(200);
-+	alc_auto_setup_eapd(codec, true);
-+	snd_hda_codec_write(codec, 0x1b, 0,
-+			    AC_VERB_SET_EAPD_BTLENABLE, 2);
-+}
-+
- enum {
- 	ALC662_FIXUP_ASPIRE,
- 	ALC662_FIXUP_LED_GPIO1,
-@@ -345,6 +360,7 @@ enum {
- 	ALC662_FIXUP_CSL_GPIO,
- 	ALC897_FIXUP_BEELINK_SER6_AMP,
- 	ALC897_FIXUP_LIMIT_LINEIN_BOOST,
-+	ALC897_FIXUP_ASUS_B650M_DEPOP,
- };
- 
- static const struct hda_fixup alc662_fixups[] = {
-@@ -810,6 +826,10 @@ static const struct hda_fixup alc662_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc897_fixup_limit_linein_boost,
- 	},
-+	[ALC897_FIXUP_ASUS_B650M_DEPOP] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc897_fixup_asus_b650m_depop,
-+	},
- };
- 
- static const struct hda_quirk alc662_fixup_tbl[] = {
-@@ -858,6 +878,7 @@ static const struct hda_quirk alc662_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1043, 0x1b73, "ASUS N55SF", ALC662_FIXUP_BASS_16),
- 	SND_PCI_QUIRK(0x1043, 0x1bf3, "ASUS N76VZ", ALC662_FIXUP_BASS_MODE4_CHMAP),
- 	SND_PCI_QUIRK(0x1043, 0x8469, "ASUS mobo", ALC662_FIXUP_NO_JACK_DETECT),
-+	SND_PCI_QUIRK(0x1043, 0x87fb, "ASUS PRIME B650M-K", ALC897_FIXUP_ASUS_B650M_DEPOP),
- 	SND_PCI_QUIRK(0x105b, 0x0cd6, "Foxconn", ALC662_FIXUP_ASUS_MODE2),
- 	SND_PCI_QUIRK(0x144d, 0xc051, "Samsung R720", ALC662_FIXUP_IDEAPAD),
- 	SND_PCI_QUIRK(0x14cd, 0x5003, "USI", ALC662_FIXUP_USI_HEADSET_MODE),
+ 			if (parsing_token) {
+ 				result->tokens[result->numargs] = arg + pos;
+ 			} else {
 -- 
 2.53.0
 
