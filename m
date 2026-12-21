@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868569;
-	b=Q/XflbW9j1Uab9GcVYfRwVi/oDwZqiyvmnFGs+A1fMduxe2uUVEOJh3M1xhCq1yAlGSl
-	 PBXjq6CdgLAJU4knvCHCl5icG6QFH281p6FOH7787lOBVc780sExdeOtRgslicHI3epvn
-	 Sbutu27byNfjH5DTXkljFcIjMUR1tvAdeys1GL7mvEkJ7c14gzIGf1uFwTC11V2IwILFz
-	 wymFHrmgxCZviHokg6RDR6qvaD19X8PpBc7IdWhCEYarv63Xx4pVpWEfu7/bziESqjrcQ
-	 q4aXDmNsChYI/KI7l55aHuxW/4Ca8Agv3t8mS61ggL0yel86HlvV04ogbcMJpi9BDOw==
+	t=1797868571;
+	b=fjy3HL0gp/A3xUogOmE0PJy0WkLpebDgGiPTGyKA/4XHx2LA942qbkUOF4QjLVYYvDKN
+	 Iq5/XTLG+dR0aFpVsT3X9TVZlM+vcAxhEkIl703rno14fsWqFmUTzwVWkt/sV3yaaFym4
+	 TmxEcmUtwuBeFS00TfF/OBlhd3D88bxZZ3wOqd8njSW7zGYfB60PpI2oIWk9b5BvYh3cG
+	 7V2hImzGhA2csKURAaCl/lzbizubJNz8puM9k7i1gKI8+T4EO6b5FTvsq7dk/3ZjHn98O
+	 NQ/nEcTY3+4CBsGghnas+heWaIdwW0eY+GMEUHQiD9rHY1MZ4eY6Rc0DO65i2vB88Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868571;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BHFDSRD0rK3nw+EC1NoHKTQBEeUzEZxVoRZiTWBAMRo=;
-	b=xJsn62J+m1PApEVG/MUBd0ZCTEL3vDMjhv5HLnOhuznk1H2Of7uncBNKeUaYxjQa11u5
-	 pIcJrefs6YVx62nf+kIXy8z+c0Tuwz+KYGLvWa9yn2dSRwMDu6LsoxIe3z+OVwCwFWHns
-	 cJ3SofgJRDL0KfoP+vHaMHj4QJro2YDB/QCRMlXXPQGZwOW8ZOLgz3R7YjQf7ZCpvGJXT
-	 RbPQSDJJLTs1Uf2WPS+uDiupbQAlcuEbO1SZyW4nCUBJs9QcxLhtn6ESQi42UZMbrcSfE
-	 dKxOAH/kC6Vd3Li6MZitjqJ3Vw9DwF53ZgHy6/K2n9Zo1UlKVWGTJovoWucPNxmeT/w==
+	bh=sl/9SKUXr7H4HYrow8RELi6LpE4pFOl9tD7+RpSlhrE=;
+	b=0WXOaQokPRNDX3LXMxsLvbjNx2/fxmDJ4pPoKqj+hPH/J4vkgDFpTj3dlYt2VTy3I9b2
+	 hdEkY/KVYulRWwTn9M73AfamLjCqPjfJ7peEwOjDQRT6YG6WZJl/wzTeCqXGfeIIn7R21
+	 oJsuDjBubzarJc2n+vih61/PdVFddNCb+QDgV0u/iGo5+1jEFZGuVxIdlFjxojaULuR9b
+	 HGfPFxUOuA+CWRWmg3HGV+IEU2trtQZ21C09roILsbRZ2d/RFX/w40L0/7XL7mu9fHVuT
+	 j99ZwTDf9mKGsBf8zZwifdZtNddefUJ7ipNrC9vNo5LfsVvADhnFGlB59auN4A2i8YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BI5Dss/7";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K16ZMrey;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13218606A338;
-	Mon, 21 Dec 2026 15:56:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89C33606A31A;
+	Mon, 21 Dec 2026 15:56:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BI5Dss/7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75A9C1F000D9;
-	Mon, 21 Dec 2026 15:56:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K16ZMrey
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC58A1F000D9;
+	Mon, 21 Dec 2026 15:56:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868568;
-	bh=BHFDSRD0rK3nw+EC1NoHKTQBEeUzEZxVoRZiTWBAMRo=;
+	s=korg; t=1797868571;
+	bh=sl/9SKUXr7H4HYrow8RELi6LpE4pFOl9tD7+RpSlhrE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BI5Dss/7SHzSUB1zSn7e12brIM6Dg/tBulp11enBIuTi/1N6gyRUroKVcaNZ6mnC5
-	 6T0PAs1IhwYgQ1QxgJEa0sq13Ao0BVjrxXX/AdAZzKQ16N5gaG2l4nBJwv8r+8VhEr
-	 bubmgMC8JtL+oPEQx6dqwFB9xvNybNBCfS0feG6U=
+	b=K16ZMreyc0D/lEHo6YF6PXV4EWkCqyj4dEfXCH6+P4ibVlDchKoPiWmo/jAIzR0nI
+	 z44LpFMTObHKi9LBWRan3FqEKsC3wf6Y3Xvsynsw/XOcLVLMiex374N3DZJLILhCrF
+	 GwSNdO0DTijNN/7vuJ50LIe3L4/+ijJwfSZBBbYw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ayush Kumar <ayushkumar2.0ds@gmail.com>,
+	Minase Ray <nemu1.2500.o.o@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 049/359] hwmon: (lm93) fix out-of-bounds read of lm93_interval_map
-Date: Mon, 21 Dec 2026 16:49:09 +0100
-Message-ID: <20261221155107.151581686@linuxfoundation.org>
+Subject: [PATCH 7.3 050/359] hwmon: (max6639) Fix NULL pointer dereference in suspend/resume
+Date: Mon, 21 Dec 2026 16:49:10 +0100
+Message-ID: <20261221155107.174933947@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,53 +67,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+From: Minase Ray <nemu1.2500.o.o@gmail.com>
 
-commit 06a514a3a8002195be545e99c5b9e9208a955e3e upstream.
+commit 4ed2256743af12f2f2912ab38e633c01078889ac upstream.
 
-LM93_INTERVAL_FROM_REG() indexes lm93_interval_map[], which has 10
-entries, with a 4-bit field of the PROCHOT interval register. A value
-of 10 to 15 reads past the table, and prochot1_interval and
-prochot2_interval report whatever follows it in kernel memory:
+The suspend and resume callbacks get their data from the driver data of
+the I2C client, but the driver never sets it. Registering the hwmon
+device only sets the driver data of the hwmon class device. Both
+callbacks therefore dereference a NULL pointer.
 
-  UBSAN: array-index-out-of-bounds in drivers/hwmon/lm93.c:706:26
-  index 11 is out of range for type 'int [10]'
+Set the client data in probe.
 
-With the register at 0xfb the two files read 1685091679 and 7105653.
+Found by code inspection with the help of Claude Code, which also
+drafted the fix and this message.
+The Sashiko AI review had reported the same problem before.
 
-Report the longest interval for the values the table does not cover.
-
-Found by running the driver against random register contents with
-UBSAN enabled, and checked with the register set to 0xfb: 37200 for
-both, and no UBSAN report.
-
-Tested on Linux 6.8 with a simulated chip only, not on hardware.
-
-The patch was written with the help of an AI coding assistant (Claude),
-which also found the bug with a test harness that runs the driver's
-own source against simulated chips.
-
-Fixes: e46957edfb85 ("hwmon: Add LM93 support")
+Fixes: 4e2271ea2751 ("hwmon: (max6639) Add regulator support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Link: https://patch.msgid.link/20261211202757.72180-1-ayushkumar2.0ds@gmail.com
+Link: https://lore.kernel.org/r/20260905134840.424E51F00A3D@smtp.kernel.org
+Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+Link: https://patch.msgid.link/20261215-hwmon-max6639-suspend-v1-1-a5c282e3a844@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/lm93.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/hwmon/max6639.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/hwmon/lm93.c
-+++ b/drivers/hwmon/lm93.c
-@@ -703,7 +703,8 @@ static int lm93_interval_map[10] = {
+--- a/drivers/hwmon/max6639.c
++++ b/drivers/hwmon/max6639.c
+@@ -710,6 +710,8 @@ static int max6639_probe(struct i2c_clie
+ 	if (!data)
+ 		return -ENOMEM;
  
- static int LM93_INTERVAL_FROM_REG(u8 reg)
- {
--	return lm93_interval_map[reg & 0x0f];
-+	return lm93_interval_map[min_t(u8, reg & 0x0f,
-+				       ARRAY_SIZE(lm93_interval_map) - 1)];
- }
- 
- /* round up to nearest match */
++	i2c_set_clientdata(client, data);
++
+ 	data->regmap = devm_regmap_init_i2c(client, &max6639_regmap_config);
+ 	if (IS_ERR(data->regmap))
+ 		return dev_err_probe(dev,
 
 
