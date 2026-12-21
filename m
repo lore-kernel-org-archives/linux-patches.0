@@ -1,67 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874034;
-	b=VZwgJGHQC7BWqjUbO61hicEY7RkfmD7N2mzSZ0gdxSBVCzhetVHLw1A4t4cuv3b+Nfa3
-	 TEG2f6CfA5YFENh0e6feyBrM+QIpakTYQCP51p/0upT9vGGaFk7K90K2rqyNwcAYxMAfs
-	 K2XqJh8vcjr/JwyrJ9TEdAM9YXRX8Rx7jC8NjRPYAqpEhQbbjvppkCGxNunByCxOb/apB
-	 if3pOk9O09WD4fCRKXySFNZMHam7jCwcGVghwBdqpNF4BTjXAccgeQomUVh9xyumhnl6A
-	 0am2TCQiZ1NO5LUCZiWcB4QB+4BlbQf94M6uqljhBKVdlxJnu6lSTuoXAqc4aaT5OvA==
+	t=1797874035;
+	b=XxsDqiN/4DjJY21nhkXY6IkZMgU7nMX/3+WUEn5Iw+voA1R4dO/QxRs6zUOLpzNEVSty
+	 LHoZF1s/r0spSLEin8QLQ7K2Aw/HQ7M0g19rj7qCaLJ1TI4IsP2golkDH6iYgAyhnK//8
+	 xJbnYDIC7MM5wc3rMyxwFc/1oZONSF+p7hfl3+LGKD9OL4PZ/JJ1I6IIKAAH4AhouSG0K
+	 gZDrRCtadqsz/p8PPy8EfeYJY78V7mwSpTY+dCp1j0sL+RwF0+dysiiNXVqI5PS/zRJ6y
+	 KX3rRioxC9vE7BZ3gkEaeMP+bN0YLLY5PFseIejAhpp+mIKmGwxoP/R+X1KUr8Llb1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874035;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2ED67FREOraN9znU86CoLyRlN8aGRegISCEyZYRCYsY=;
-	b=kgM5RfyvklxLKNQ/dGuFmBshlD9Wl5Y+pjf1FgU3on5MzbE1NaxnrqfRLoeTJYwga6Zn
-	 6jfSqWul95R44Y/odtENCRhwT8PUuvbDexMb4DZ0nWBmrAvtsqpa+UAnAUD8lBwyDYG8J
-	 wGFwKZv9rryoojdQfNLu12r2v61DbEVtVpzAtjJlp+oB6GMpHpU2LUFJD70VuYohTr41A
-	 eTmihDMAFS7iurn8YiWphvYp800f/yRSO5khtiJguWDRoYMEJSxAHOdO3EPmeQM5D0Wvo
-	 hn9a+QJ9kg/0kwmgt5Lc5gM0nO9/6RbfMFPC8z/dC1ItvAVC4MvdOMrgt12/LTu225g==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=Z/R42yWadJo4CTIarRCvKbjwqBZX8XcHo8Mh4D7xgpI=;
+	b=Pxg8PnTf14o1+VADBaeKWbEYEL2XYtuG5YRWMm1wxytUuO2U+ADDsE6gLw/T9gfzXRqK
+	 h2Wf/58xWsCweuPcZe8uSH31pxYH3kBEwBAHJRCWJRlvLuPS+apcJKkp36yUXFZJOim9n
+	 ldx7J0RUuqNIos8CV6Q74gmMFPYvP+NSjd2w4fx2ac23O+rZcopuPFbrki4b4siDCAFGy
+	 P073c4yhQk3rxE+tOpF430KLusV11/DT//a3B8KqOtfPbn95D0aIG7xW60gAry7MfEHLY
+	 hNWQ9ncW6lPy2CgClJ5FVCkxrlK9l0x57G3zgkOZPZUXnJfqZA3Rj+pJUeDRgrO1RhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LF2ijyOB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VBXZZED/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ECAD6075436;
-	Mon, 21 Dec 2026 17:27:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6795B608ECB5;
+	Mon, 21 Dec 2026 17:27:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LF2ijyOB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11C801F000D9;
-	Mon, 21 Dec 2026 17:27:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBXZZED/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5219A1F000DE;
+	Mon, 21 Dec 2026 17:27:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874033;
-	bh=2ED67FREOraN9znU86CoLyRlN8aGRegISCEyZYRCYsY=;
+	s=k20260515; t=1797874035;
+	bh=Z/R42yWadJo4CTIarRCvKbjwqBZX8XcHo8Mh4D7xgpI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LF2ijyOBaZL8DTXLa0P192KfJEXaCzUGRqf+p1E4CoI1WaEqafiy4Q3ok1JK1l8tb
-	 pkKhqJZB+HNlgaS4lccUFJf2CBy0QL7ic+1e9c0W1Gl87kTxLHH395/K9FQDo3JdEj
-	 taPQGkZZTAYUyW3xMikOHzst2gxS7Ge31YKAxRad0GQKdkrZc5lqRup5nJ4qF4q9ro
-	 QFgpsl7PbHH//r+04tDAHjErHzZuksh4aVSG+h+LXdm7eUvHlkuDC5CUEI/raRJ2zs
-	 c9znYHIq5P5+RUCL7+5HTde8UHBNeh48E82J+sclJqJt1+XxH2yMS1esusxH20vozi
-	 i1xJ20IILYNDw==
+	b=VBXZZED/SheYy50fhp3D1HZCxRGYID+5Z4AI606uRzvYWQ/kL4dzzAyXAL47FfCi1
+	 phSQ8zGBilCSN5ElD3DS2NrSaFtYjnZDSuebtVFSjoScXWMcTwzXoKrg05f0gqXbPQ
+	 d1MeZ2LJpPI4en0WTzT8P0aE+pCqEq3cnttzxGgbrVr0plal75oeMfRIfc5C3wrWBb
+	 zu8sLDArJI4iHcA9a7gdbJ6L1nCPSovTIVYhz0dYU0I5Pm5llS+OpuwZkRgMQUi/XY
+	 LjrCCnZYN7JkXHJgP8HY8wcuJZ41dvOyqVRLTiqcUSdfevWkzGYL1jD/GUsgDohN3Y
+	 zz5GVyi+LcXxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alvin Lee <Alvin.Lee2@amd.com>,
-	Taimur Hassan <syed.hassan@amd.com>,
-	Alex Hung <alex.hung@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Marco Scardovi <scardracs@disroot.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix DPP PRE_GAM register offset on DCN60
-Date: Mon, 21 Dec 2026 11:55:57 -0500
-Message-ID: <20261221171316.1184659-442-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for FA608PM
+Date: Mon, 21 Dec 2026 11:55:58 -0500
+Message-ID: <20261221171316.1184659-443-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,422 +65,237 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alvin Lee <Alvin.Lee2@amd.com>
+From: Marco Scardovi <scardracs@disroot.org>
 
-[ Upstream commit 75a139cb8bf1d8b6e2a7339f9ae320d8f71b1244 ]
+[ Upstream commit 43e909d10d5d5704efcd51d2b5c4659655efe8ab ]
 
-[WHY]
-dcn60 uses dpp50_set_pregam_state, which reads PRE_GAM through the
-dcn50_dpp_registers layout. PRE_GAM sat at a different offset in
-dcn50 (based on DCN401) vs dcn60 (based on DCN42), so the cast
-landed on the wrong register which causes the wrong address to be
-used
+Add a power limits quirk entry for the ASUS FA608PM laptop. The limits
+are extracted from the device's ThrottleGear XML configuration.
 
-[HOW]
-Rebase the DPP macro inheritance so PRE_GAM shares a common offset:
-DCN50 lists now inherit from DCN42, and DCN60 lists inherit from
-DCN50. The dcn60 struct layout is unchanged, so PRE_GAM aligns
-between the two and dpp50_set_pregam_state programs the correct
-address.
-
-Reviewed-by: Taimur Hassan <syed.hassan@amd.com>
-Signed-off-by: Alvin Lee <Alvin.Lee2@amd.com>
-Signed-off-by: Alex Hung <alex.hung@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Marco Scardovi <scardracs@disroot.org>
+Link: https://patch.msgid.link/20261021070948.19916-3-scardracs@disroot.org
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The DCN60 pre-gamma path programs the wrong DPP register. This 7.3.6
-tree still has that layout mismatch, and the fix only realigns the
-shared DCN50 view so the existing DCN60 tables are read at the right
-offsets.
+# Should "asus-armoury: add power limits quirk for FA608PM" go to 7.3.y?
 
-## Phase 1: Commit message forensics
+**Recommendation: YES.** The commit is upstream 43e909d10d5d5. It adds
+one DMI table entry so that the power-limit controls work on the ASUS
+FA608PM laptop. It is data only, touches only that one model, and
+applies cleanly here. That puts it in the same class as a device-ID or
+quirk addition, which stable accepts.
 
-**Step 1.1:** Record: [drm/amd/display] [Fix] DPP `PRE_GAM` register
-offset on DCN60. The subject is an explicit bug fix, not a feature or
-cleanup.
+## Phase 1: Commit message
+- **1.1 Subject.** Subsystem `platform/x86: asus-armoury`. Verb "add".
+  Claimed intent: add a power-limits table entry for the ASUS FA608PM.
+- **1.2 Tags.** Signed-off-by Marco Scardovi (author). Link to the v4
+  series, patch 2/7. Reviewed-by and Signed-off-by Ilpo Järvinen, who
+  maintains platform/x86. There is no Reported-by, Tested-by, Fixes: or
+  Cc: stable.
+- **1.3 Body.** The limits are taken from the laptop's ThrottleGear XML
+  (the vendor's own power configuration). The cover letter says each
+  model in the series was requested by users in asusctl issue #124.
+- **1.4 Hidden fix?** It is not a code fix. It is a hardware-enablement
+  table entry, comparable to a device-ID or DMI quirk addition.
 
-**Step 1.2:** Record: Tags present:
-- Reviewed-by: Taimur Hassan `<syed.hassan@amd.com>`
-- Signed-off-by: Alvin Lee `<Alvin.Lee2@amd.com>` (author)
-- Signed-off-by: Alex Hung `<alex.hung@amd.com>`
-- Tested-by: Dan Wheeler `<daniel.wheeler@amd.com>`
-- Signed-off-by: Alex Deucher `<alexander.deucher@amd.com>` (amdgpu
-  maintainer)
-
-No `Fixes:`, no `Cc: stable`, no `Reported-by`, no syzbot. Absence of
-those tags is expected for this review. No Sasha Levin sign-off on the
-patch itself.
-
-**Step 1.3:** Record: DCN60 calls `dpp50_set_pregam_state`, which
-indexes `PRE_GAM` through the `dcn50_dpp_registers` layout. DCN50
-appends `PRE_GAM` after the DCN401 register list; DCN60 appends it after
-the DCN42 list. The cast therefore uses the wrong member and the wrong
-MMIO address. The fix rebases DCN50’s lists onto DCN42 and DCN60’s lists
-onto DCN50 so the offsets match, and states that the DCN60 struct layout
-itself does not change. No stack trace, no version range, no crash
-description.
-
-**Step 1.4:** Record: Not a hidden bug fix. The message describes a real
-wrong-register programming bug directly.
-
-## Phase 2: Diff analysis
-
-**Step 2.1:** Record: Two headers only.
-- `drivers/gpu/drm/amd/display/dc/dpp/dcn50/dcn50_dpp.h`: include
-  `dcn42/dcn42_dpp.h`; `DPP_REG_LIST_SH_MASK_DCN50_COMMON`,
-  `DPP_REG_FIELD_LIST_DCN50`, and `DPP_REG_VARIABLE_LIST_DCN50` inherit
-  from DCN42 instead of DCN401; trailing semicolon moves from the
-  variable-list macro onto `struct dcn50_dpp_registers`.
-- `drivers/gpu/drm/amd/display/dc/dpp/dcn60/dcn60_dpp.h`:
-  `DPP_REG_FIELD_LIST_DCN60` inherits `DPP_REG_FIELD_LIST_DCN50` instead
-  of repeating DCN42 plus `PRE_GAM_MODE` / `PRE_REGAM_SELECT`;
-  `DPP_REG_VARIABLE_LIST_DCN60` inherits `DPP_REG_VARIABLE_LIST_DCN50`
-  instead of repeating DCN42 plus `PRE_GAM`.
-
-Scope: single-subsystem, macro-inheritance fix. The large DCN60 hunk is
-context; the UPSP field list is unchanged.
-
-**Step 2.2:** Record:
-- Before: `dcn50_dpp_registers.PRE_GAM` sits immediately after
-  `DPP_REG_VARIABLE_LIST_DCN401`. `dcn60_dpp_registers.PRE_GAM` sits
-  after `DPP_REG_VARIABLE_LIST_DCN42`, which is the DCN401 list plus 15
-  extra `uint32_t`s (`ALPHA_2BIT_LUT01` through `CM_HIST_BIAS_SRC3`).
-  Same split for the shift/mask structs: DCN42 inserts 23 `CM_HIST_*`
-  fields before `PRE_GAM_MODE` / `PRE_REGAM_SELECT`.
-- After: both structs place `PRE_GAM` (and those two fields) immediately
-  after the DCN42 list. Expanding the new DCN60 macros yields the same
-  member order as today: DCN42 fields, then `PRE_GAM` / `PRE_GAM_MODE` /
-  `PRE_REGAM_SELECT`, then the DCN60-only scaler and UPSP members.
-- Path affected: the shared pre-gamma programming path, not DCN60’s own
-  register initializer.
-
-**Step 2.3:** Record: Logic / hardware-register correctness. `SRI_ARR`
-and `TF_SF` are designated initializers (`REG_STRUCT[id].reg_name = ...`
-and `.field_name = ...`), so the DCN60 object stores the real `PRE_GAM`
-address and the real `PRE_GAM_MODE` shift/mask in the members of that
-name. `dpp50_set_pregam_state` does `TO_DCN50_DPP()` and then
-`REG_SET_2(PRE_GAM, ...)`, which reads those members through the DCN50
-type. A 60-byte register-struct gap means that read returns
-`ALPHA_2BIT_LUT01`’s address. A 23-byte shift-struct gap means
-`PRE_GAM_MODE`’s shift is read from `CM_HIST_SEL`. The write hits the
-2-bit alpha LUT register with the wrong bit positions, and the real
-`CNVC_CFG0_PRE_GAM` register is left alone.
-
-**Step 2.4:** Record: The fix is obviously correct and minimal. DCN60
-member order is preserved, so every DCN60 function that uses the DCN60
-type keeps the same offsets, and the designated initializers still fill
-the same names. DCN50’s inner register/shift/mask structs grow. That is
-safe here because nothing in this tree constructs a DCN50 DPP (see Phase
-5). Regression risk is low: no new lock, no API, no change to the DCN60
-initializer list `DPP_REG_LIST_DCN60_RI` or
-`DPP_REG_LIST_SH_MASK_DCN60`. `dcn42_dpp.h` only includes
-`dcn401_dpp.h`, so the new include is not a cycle.
+## Phase 2: The diff
+- **2.1 Scope.** One file, `drivers/platform/x86/asus-armoury.h`,
+  +31/-0. It adds one entry to the `power_limits[]` dmi_system_id table
+  and changes no code.
+- **2.2 Behaviour on an FA608PM.**
+  - **Before:** `dmi_first_match()` finds nothing and the driver logs
+    "No matching power limits found for this system".
+    - `ac_rog_tunables` stays NULL, so `asus_fw_attr_add()` still
+      creates the PPT and NV sysfs groups (`should_create` stays true).
+    - Every read or write of those groups then returns `-ENODEV` (asus-
+      armoury.h:228, 242, 261, 278).
+  - **After:** AC and DC limits are populated, so the PPT and NV
+    tunables work, with input checked against the vendor's min/max.
+- **2.3 Category.** DMI quirk or hardware-table entry.
+- **2.4 Quality.** It follows the same pattern as the roughly 80
+  existing entries and uses only fields that already exist in `struct
+  power_limits` / `struct power_data`.
+  - No `_def` values are given, so the default shown to userspace is the
+    max, as in other entries.
+  - Nothing is sent to firmware at init. `armoury_set_devstate()` is
+    reached only from sysfs store handlers (line 310 and others).
 
 ## Phase 3: Git history
+- **3.1 Origin.** The driver was added in v6.19 (f99eb098090e4) and is
+  in this tree. The neighbouring entries FA607P, FA608UM, FA608WI and
+  FA608WV are all present.
+- **3.2 Fixes: tag.** None, so there is nothing to follow.
+- **3.3 Series.** v4 patches 1–7 each add an independent table entry
+  (G713QR, FA608PM, FA608UH, FA608UP, GA402NV, G533QS, GU605CM). None
+  depends on another.
+- **3.4 Author.** A regular contributor adding models in batches; the
+  maintainer applied them.
+- **3.5 Dependencies.** None. `adf0e74e7cf19` ("let attribute groups
+  decide their own visibility") is upstream but not needed by a data-
+  only entry.
 
-**Step 3.1:** Record: `git blame` shows the mismatched macros were
-introduced together by `7f7d7ea1fa515` (`drm/amd/display: Add new
-sources for DCN6`, Aurabindo Pillai, committed 2026-08-06). `git merge-
-base --is-ancestor 7f7d7ea1fa515 HEAD` succeeds. `git describe
---contains` reports `amd-drm-next-7.3-2026-08-06~67`. The bug has been
-in this tree since DCN6 support landed in 7.3.
+## Phase 4: Mailing list
+- **4.1 Revisions.** `b4 dig -a` shows v1 (2026-09-19), then v3 and v4
+  (2026-10-21). The changes were adding the nv_tgp min/max values (v3)
+  and fixing indentation (v4). The applied version is the latest.
+- **4.2 Review.** Ilpo applied the whole series (b4-ty reply
+  2026-10-21). Hans de Goede, Corentin Chary, Luke Jones, Denis Benato
+  and platform-driver-x86 were on Cc. There were no objections.
+- **4.3 User request.** The cover letter points to asusctl issue #124. I
+  did not open that issue.
+- **4.5 Stable history.** No armoury table entries appear in any 7.x
+  stable release in `~/stable-queue/releases`. The only armoury patches
+  there are bug fixes (mini-LED in 7.0.11, dGPU in 7.3.6), so there is
+  no precedent either way.
 
-**Step 3.2:** Record: No `Fixes:` tag. Not applicable. The introducing
-commit is the DCN6 addition above, and it is in this tree.
-
-**Step 3.3:** Record: `git log --oneline -20` on the two headers shows
-only `7f7d7ea1fa515`. `git log --grep=PRE_GAM --
-drivers/gpu/drm/amd/display/dc/dpp/` is empty. The fix is not already in
-this tree. It is standalone, not a “patch X/Y”.
-
-**Step 3.4:** Record: Alvin Lee has other amdgpu display commits in this
-tree (`518a368c57a0e`, `285a7054bf81f` under `dc/dpp/`). Alex Deucher is
-the amdgpu maintainer and signed off. This is a subsystem author’s fix,
-carried through the display and amdgpu trees.
-
-**Step 3.5:** Record: No prerequisite commit. The patch only retargets
-macros that already exist (`DPP_REG_*_DCN42` is in `dcn42_dpp.h`). It
-can apply on its own. The current file text matches the pre-change side
-of the diff.
-
-## Phase 4: Mailing list and external research
-
-**Step 4.1:** Record: No commit SHA was supplied and the patch is not in
-HEAD, so `b4 dig -c` could not be run. `https://lore.kernel.org/amd-
-gfx/?q=Fix+DPP+PRE_GAM+register+offset+on+DCN60` returned HTTP 403. A
-web search found the subject in Alex Deucher’s amd-drm-next-7.4 pull of
-2026-09-10 (`https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html`), listed under Alvin Lee. A yocto
-`dcn60_dpp.h` snapshot already has the post-fix form
-(`DPP_REG_FIELD_LIST_DCN50` / `DPP_REG_VARIABLE_LIST_DCN50`). No NAK, no
-revision series, and no reviewer objection was visible in that pull
-listing.
-
-**Step 4.2:** Record: `b4 dig -w` could not be run without a SHA. The
-committed tags show display review (Taimur Hassan), display sign-off
-(Alex Hung), display testing (Dan Wheeler), and maintainer sign-off
-(Alex Deucher).
-
-**Step 4.3:** Record: No bugzilla, syzbot, or `Reported-by` link. The
-bug is from code inspection of the layout mismatch, not a public user
-report. Severity is still concrete: every DCN60 gamma program writes the
-wrong register (Phase 5).
-
-**Step 4.4:** Record: In the 7.4 pull it sits among other Alvin Lee DCN6
-patches (clock manager, SOP, alt-ch, LSDMA). Those are separate
-subjects. This diff does not depend on them; it only rewires the two DPP
-headers that 7.3.6 already has.
-
-**Step 4.5:** Record: No stable-list discussion found. The 7.4 pull is
-mainline/drm-next, not a stable nomination. That does not weigh against
-the fix.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: No function body is edited. The layouts consumed
-by `dpp50_set_pregam_state` change. DCN60’s
-`dpp_funcs.dpp_set_pregam_state` stays pointed at that function.
-
-**Step 5.2:** Record: Call chain, verified in this tree:
-- `dcn60_init.c` sets `.set_input_transfer_func =
-  dcn32_set_input_transfer_func`
-- `dc_hw_sequencer.c` queues `DPP_SET_INPUT_TRANSFER_FUNC` when
-  `plane_state->update_bits.gamma_change` is set
-- `dcn32_set_input_transfer_func` calls
-  `dpp->funcs->dpp_set_pregam_state` unconditionally if the pointer is
-  non-NULL
-- `dcn60_dpp.c` sets that pointer to `dpp50_set_pregam_state`
-- `dc_resource.c` selects `DCN_VERSION_6_0` for
-  `AMDGPU_FAMILY_GC_13_0_1` and creates the DCN60 resource pool, which
-  calls `dpp60_construct`
-
-This is the normal plane color-management path (modeset and gamma
-updates), not an error path and not module unload.
-
-**Step 5.3:** Record: `dpp50_set_pregam_state` writes `PRE_GAM` with
-`PRE_GAM_MODE` plus either `PRE_REGAM_SELECT` (source-linear scaling) or
-`PRE_DEGAM_SELECT` (degamma for sRGB, gamma 2.2/2.4/2.6, BT.709, PQ,
-HLG, or bypass). `PRE_DEGAM_SELECT` already lives in the shared DCN401
-ancestor, so its offset matches. `PRE_GAM`, `PRE_GAM_MODE`, and
-`PRE_REGAM_SELECT` do not.
-
-**Step 5.4:** Record: Reachable from userspace atomic commits that
-update plane gamma on GC 13.0.1. Not an unprivileged-security bug. It is
-a wrong-register MMIO on a supported GPU.
-
-**Step 5.5:** Record: `dpp50_construct` and
-`DPP_REG_LIST_SH_MASK_DCN50_COMMON` have no callers outside the DCN50
-header and `dcn50_dpp.c`. `dcn50_dpp_funcs` (which uses
-`dpp50_dpp_setup`) is installed only by `dpp50_construct`. There is no
-DCN50 resource pool. Changing the DCN50 layout does not retarget a live
-DCN50 register table. Other DCN60 ops that cast to DCN401/DCN42 keep
-working because the DCN60 layout does not move.
+## Phase 5: Code semantics
+- `power_limits[]` is read only by `init_rog_tunables()`, called from
+  `asus_fw_init()` at module init (line 1161).
+- That function feeds `get_current_tunables()`, which the PPT/NV sysfs
+  show and store handlers use. Those files are root-writable.
+- The match is a DMI substring match. I checked every existing board
+  name: none is a substring of "FA608PM", and "FA608PM" matches no other
+  model.
 
 ## Phase 6: This tree
+- The tree is v7.3.6. The driver, the table and the neighbouring entries
+  are all present.
+- `git apply --check` of the upstream commit succeeds, offset 74 lines,
+  no conflicts.
+- No earlier FA608PM entry exists in this tree.
 
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Both headers exist and
-still inherit DCN50 from DCN401 and DCN60 from DCN42, which is the buggy
-state. The bug was introduced in 7.3 by `7f7d7ea1fa515` and is still
-present at 7.3.6.
-
-**Step 6.2:** Record: Clean apply expected. The pre-change lines match
-the checkout. No later local edit of these macros.
-
-**Step 6.3:** Record: No other `PRE_GAM` fix under `dc/dpp/`. The 7.4
-form of the header is not in this tree.
-
-## Phase 7: Subsystem context
-
-**Step 7.1:** Record: `drivers/gpu/drm/amd/display` — AMD display core.
-Criticality: IMPORTANT for GC 13.0.1 / DCN 6.0 users, peripheral for
-everyone else. Not core mm/vfs/net.
-
-**Step 7.2:** Record: DCN6 support is new in 7.3 (one commit owns these
-headers) and still actively fixed in drm-next 7.4. The bug is from the
-initial DCN6 import, not from later churn.
+## Phase 7: Subsystem
+- PERIPHERAL: a laptop platform driver that only affects ASUS laptops
+  matching this DMI board name.
+- The driver is very active, with a steady stream of per-model entries.
 
 ## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific. Users of
-`AMDGPU_FAMILY_GC_13_0_1` (display version DCN 6.0). Other DCN
-generations do not call this function through the mismatched layout.
-
-**Step 8.2:** Record: Trigger is a plane update with `gamma_change`,
-which is how input transfer functions are programmed. That includes
-modeset and color-management updates. Not every frame. Not triggerable
-as a memory-safety bug by an unprivileged user; it is hardware
-misprogramming once the display driver runs that path.
-
-**Step 8.3:** Record: Failure mode is incorrect display programming, not
-an oops. Pre-gamma (degamma/regamma before scale) is not applied, and
-the 2-bit alpha LUT register is written with a shift taken from a
-histogram field. Wrong colors, broken HDR/sRGB transfer, and possible
-alpha corruption. Severity: HIGH for DCN 6.0 display correctness, not
-CRITICAL panic/security.
-
-**Step 8.4:** Record: Benefit is high for that GPU: the input transfer
-function starts hitting `CNVC_CFG0_PRE_GAM`. Risk is low: two headers,
-DCN60 layout unchanged, DCN50 DPP not instantiated, no new API. Benefit
-outweighs risk.
+- **Who benefits:** FA608PM owners only.
+- **Problem it fixes:** on 7.3.y the CPU and NVIDIA power-tuning
+  interface (used by asusctl, for example) is visible but every read or
+  write fails with `-ENODEV`.
+- **Severity:** a functional gap on real hardware. It is not a crash or
+  data corruption.
+- **Risk:** close to zero. It is static data and only DMI-matched
+  machines are affected. Values are bounded by vendor data and are only
+  written when root asks for them.
 
 ## Phase 9: Synthesis
+**For:**
+- Same class as a device-ID or quirk addition.
+- 31 lines of data with no code change.
+- Reviewed and applied by the subsystem maintainer.
+- Applies cleanly with no dependencies.
+- No effect on any other machine.
+- The model was requested by users.
 
-**Step 9.1:** Record:
+**Against:**
+- It enables a feature for a model rather than fixing broken behaviour.
+- There is no precedent: no table entry from this driver has gone to 7.x
+  stable.
 
-For: real wrong-register bug on a GPU this tree supports; triggered from
-the normal gamma path; fix is a layout alignment that preserves DCN60;
-maintainer sign-off and `Tested-by`; already merged for 7.4; applies to
-7.3.6 as-is; introducing commit is in this tree.
+**Stable-rules checklist:**
 
-Against: no public user report; not a crash or CVE; DCN50’s struct
-layout does change (no live DCN50 DPP user in this tree).
+| Criterion | Result |
+|---|---|
+| Obviously correct | PASS |
+| Fixes a real user-visible problem | PASS (interface fails with
+`-ENODEV` on this hardware) |
+| Important issue | FAIL in the strict sense; covered by the
+quirk/device-ID exception |
+| Small | PASS (+31) |
+| No new API | PASS (no new code or attributes) |
+| Applies to this tree | PASS |
 
-Unresolved: original lore thread body and any stable@ discussion were
-not readable (403 / no SHA for `b4 dig`). The pull-request listing and
-the yocto post-fix header were readable. That gap does not affect the
-code-level conclusion.
-
-**Step 9.2:** Stable rules:
-1. Obviously correct and tested? PASS. Offset math matches the macros;
-   Dan Wheeler tested it; Alex Deucher merged it for 7.4.
-2. Fixes a real bug that affects users? PASS. DCN60 gamma programming
-   writes `ALPHA_2BIT_LUT01` instead of `PRE_GAM`.
-3. Important issue? PASS. Broken input transfer function and a stray
-   write to another DPP register on every gamma update for GC 13.0.1.
-   Not a panic, but it is user-visible display failure on supported
-   hardware.
-4. Small and contained? PASS. Two display headers, inheritance only,
-   DCN60 order unchanged.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. Buggy code is present and matches the
-   pre-image.
-
-**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bug fix.
-
-**Step 9.4:** Backport to this 7.3.6 tree. The hardware support shipped
-in 7.3 with the bad cast, and the repair is the small layout alignment
-that 7.4 already took.
+**Exception category:** hardware quirk / DMI table entry for an existing
+driver.
 
 ## Verification
-
-- [Phase 1] Parsed the supplied message: Fix subject; Reviewed-by Taimur
-  Hassan; Tested-by Dan Wheeler; SOB Alvin Lee, Alex Hung, Alex Deucher.
-  No Fixes, Cc stable, or Reported-by.
-- [Phase 2] Read `dcn50_dpp.h`, `dcn60_dpp.h`, `dcn42_dpp.h`
-  (`DPP_REG_VARIABLE_LIST_DCN42` adds 15 `uint32_t`s after DCN401,
-  including `ALPHA_2BIT_LUT01`; `DPP_REG_FIELD_LIST_DCN42` adds 23
-  `CM_HIST_*` fields). Confirmed current tree matches the pre-change
-  diff.
-- [Phase 2] Read `SRI_ARR` in `dcn60_resource.c` (designated:
-  `REG_STRUCT[id].reg_name = ...`) and `TF_SF` in `dcn10_dpp.h`
-  (designated `.field_name = ...`). Confirmed `DPP_REG_LIST_DCN60_RI`
-  contains `SRI_ARR(PRE_GAM, ...)` and `SRI_ARR(ALPHA_2BIT_LUT01, ...)`.
-- [Phase 3] `git blame` on both headers: `7f7d7ea1fa515`. `git merge-
-  base --is-ancestor` is true. `git describe --contains` is `amd-drm-
-  next-7.3-2026-08-06~67`. `git log --grep=PRE_GAM --
-  drivers/gpu/drm/amd/display/dc/dpp/` returned nothing.
-- [Phase 4] Web search: subject is in the 2026-09-10 amd-drm-next-7.4
-  pull. Yocto `dcn60_dpp.h` shows the post-fix inheritance. Lore search
-  URL returned 403. `b4 dig` not run: commit is not in HEAD and no SHA
-  was given.
-- [Phase 5] `dcn60_dpp.c:318` assigns `dpp50_set_pregam_state`.
-  `dcn60_init.c:134` uses `dcn32_set_input_transfer_func`.
-  `dcn32_hwseq.c:549-550` calls it. `dc_hw_sequencer.c:1476` gates on
-  `gamma_change`. `dc_resource.c:267-268` maps `AMDGPU_FAMILY_GC_13_0_1`
-  to `DCN_VERSION_6_0`.
-- [Phase 5] Grep: `dpp50_construct` and
-  `DPP_REG_LIST_SH_MASK_DCN50_COMMON` are unused outside the DCN50
-  header/source. No DCN50 resource pool instantiates these registers.
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`. Buggy
-  inheritance is still in the checkout.
-- [Phase 8] Failure mode is a wrong DPP register write on gamma updates,
-  not a crash. Severity HIGH for DCN 6.0 display correctness.
-- UNVERIFIED: full lore review thread and any stable@ discussion (403 /
-  no SHA). Not used as a reason to reject the patch.
+- [Phase 1] Read the commit message and tags of 43e909d10d5d5 with `git
+  show`. The body matches the candidate.
+- [Phase 2] The diff only adds one dmi_system_id entry and uses existing
+  `power_limits` fields (struct at asus-armoury.h:310 and 338).
+- [Phase 2] Without a match, `init_rog_tunables()` returns 0 and
+  `asus_fw_attr_add()` still creates the PPT groups. The show and store
+  handlers return `-ENODEV` when tunables are NULL.
+- [Phase 2] `asus_wmi_set_devstate` is called only from
+  `armoury_set_devstate()`, which is reached only from sysfs store
+  handlers, so nothing is written to firmware at init.
+- [Phase 3] `git log --diff-filter=A` shows the driver was added in
+  v6.19 (f99eb098090e4).
+- [Phase 3] `git log origin/master`: the series is commits 1d1efe6391263
+  through 61be8edd585af, each an independent table entry.
+- [Phase 4] `b4 dig -a`: v1, v3 and v4 found. The v4 thread mbox shows
+  the cover letter (changes per version, asusctl #124) and Ilpo's
+  applied message for all 7 patches, with no objections.
+- [Phase 4] `~/stable-queue/releases`: no armoury table entries in any
+  7.x stable release.
+- [Phase 5] Caller chain is `asus_fw_init()` → `init_rog_tunables()` →
+  `dmi_first_match(power_limits)`.
+- [Phase 5] Checked all board names in the table: no DMI substring
+  collision with FA608PM.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds at
+  offset -74.
+- UNVERIFIED: the contents of asusctl issue #124, and whether the vendor
+  limits are accurate. Neither affects the decision.
 
 **YES**
 
- drivers/gpu/drm/amd/display/dc/dpp/dcn50/dcn50_dpp.h | 11 ++++++-----
- drivers/gpu/drm/amd/display/dc/dpp/dcn60/dcn60_dpp.h |  7 ++-----
- 2 files changed, 8 insertions(+), 10 deletions(-)
+ drivers/platform/x86/asus-armoury.h | 31 +++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dpp/dcn50/dcn50_dpp.h b/drivers/gpu/drm/amd/display/dc/dpp/dcn50/dcn50_dpp.h
-index efa76579dc9ba..7f5d3fa6bbeff 100644
---- a/drivers/gpu/drm/amd/display/dc/dpp/dcn50/dcn50_dpp.h
-+++ b/drivers/gpu/drm/amd/display/dc/dpp/dcn50/dcn50_dpp.h
-@@ -11,28 +11,29 @@
- #include "dcn30/dcn30_dpp.h"
- #include "dcn32/dcn32_dpp.h"
- #include "dcn401/dcn401_dpp.h"
-+#include "dcn42/dcn42_dpp.h"
- 
- 
- #define TO_DCN50_DPP(dpp)\
- 	container_of(dpp, struct dcn50_dpp, base)
- 
- #define DPP_REG_LIST_SH_MASK_DCN50_COMMON(mask_sh)\
--	DPP_REG_LIST_SH_MASK_DCN401_COMMON(mask_sh), \
-+	DPP_REG_LIST_SH_MASK_DCN42_COMMON(mask_sh), \
- 	TF_SF(CNVC_CFG0_PRE_GAM, PRE_GAM_MODE, mask_sh), \
- 	TF_SF(CNVC_CFG0_PRE_GAM, PRE_DEGAM_SELECT, mask_sh), \
- 	TF_SF(CNVC_CFG0_PRE_GAM, PRE_REGAM_SELECT, mask_sh)
- 
- #define DPP_REG_FIELD_LIST_DCN50(type) \
--	DPP_REG_FIELD_LIST_DCN401(type); \
-+	DPP_REG_FIELD_LIST_DCN42(type); \
- 	type PRE_GAM_MODE; \
- 	type PRE_REGAM_SELECT
- 
- #define DPP_REG_VARIABLE_LIST_DCN50 \
--	DPP_REG_VARIABLE_LIST_DCN401; \
--	uint32_t PRE_GAM;
-+	DPP_REG_VARIABLE_LIST_DCN42; \
-+	uint32_t PRE_GAM
- 
- struct dcn50_dpp_registers {
--	DPP_REG_VARIABLE_LIST_DCN50
-+	DPP_REG_VARIABLE_LIST_DCN50;
- };
- 
- struct dcn50_dpp_shift {
-diff --git a/drivers/gpu/drm/amd/display/dc/dpp/dcn60/dcn60_dpp.h b/drivers/gpu/drm/amd/display/dc/dpp/dcn60/dcn60_dpp.h
-index 96ff26a5ed65b..a0cc57e79ff78 100644
---- a/drivers/gpu/drm/amd/display/dc/dpp/dcn60/dcn60_dpp.h
-+++ b/drivers/gpu/drm/amd/display/dc/dpp/dcn60/dcn60_dpp.h
-@@ -414,9 +414,7 @@
- 	TF_SF(CNVC_CFG0_CNVC_UPSP_CLAMP, UPSP_CLAMP_MIN, mask_sh)
- 
- #define DPP_REG_FIELD_LIST_DCN60(type) \
--	DPP_REG_FIELD_LIST_DCN42(type); \
--	type PRE_GAM_MODE; \
--	type PRE_REGAM_SELECT; \
-+	DPP_REG_FIELD_LIST_DCN50(type); \
- 	type AUTOCAL_FRAC_MODE; \
- 	type SCL_BLACK_COLOR_RGB_Y; \
- 	type SCL_BLACK_COLOR_CBCR; \
-@@ -448,8 +446,7 @@
- 	type UPSP_CLAMP_MIN
- 
- #define DPP_REG_VARIABLE_LIST_DCN60 \
--	DPP_REG_VARIABLE_LIST_DCN42; \
--	uint32_t PRE_GAM; \
-+	DPP_REG_VARIABLE_LIST_DCN50; \
- 	uint32_t SCL_BLACK_COLOR; \
- 	uint32_t UPSP_MODE; \
- 	uint32_t UPSP_V_COEF_P0; \
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index 8b4ff0a931386..08081e25ef308 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -713,6 +713,37 @@ static const struct dmi_system_id power_limits[] = {
+ 			},
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_NAME, "FA608PM"),
++		},
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.nv_dynamic_boost_max = 15,
++				.nv_dynamic_boost_min = 10,
++				.nv_temp_target_max = 87,
++				.nv_temp_target_min = 75,
++				.nv_tgp_max = 100,
++				.nv_tgp_min = 55,
++				.ppt_pl1_spl_max = 100,
++				.ppt_pl1_spl_min = 45,
++				.ppt_pl2_sppt_max = 115,
++				.ppt_pl2_sppt_min = 60,
++				.ppt_pl3_fppt_max = 135,
++				.ppt_pl3_fppt_min = 80,
++			},
++			.dc_data = &(struct power_limits) {
++				.nv_temp_target_max = 87,
++				.nv_temp_target_min = 75,
++				.ppt_pl1_spl_max = 68,
++				.ppt_pl1_spl_min = 35,
++				.ppt_pl2_sppt_max = 71,
++				.ppt_pl2_sppt_min = 36,
++				.ppt_pl3_fppt_max = 74,
++				.ppt_pl3_fppt_min = 70,
++			},
++		},
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "FA608UM"),
 -- 
 2.53.0
 
