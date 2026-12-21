@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875222;
-	b=gmko9641vspKMdR1Ydkx5U57OA2fcFQlceh7GUl2XQlKu1udngZCZD2BAVdllPcoVKgy
-	 Pk3VfV8iz9zWhj1tGXIoAAQNjoaQRy64NMmBuTlU+NmYaKof4KY2ZuIx+PF7VcicwoqND
-	 5rwYTIa/ogfI+aZqYyoUuRzwWI3wsAce9ev5G3X/TLiNR9fNi9FoNP+ahw6VWWOgSkVPh
-	 RsI2KaavMaPlxk8B/prjRhZgQS6aSv1r+5Ec8TJlypxxME4ft6x/RyQzz3D+Ai2QG875b
-	 Mzn4I/W+CLLqDLYuCAJvkAQC7UVgQQXLcknXZSdDlvrmA5Za2fOP6d87a2StKCmtSKw==
+	t=1797875224;
+	b=FddnoNMvmX6efLb1UKQpew0hLHT/xM5vPBonkHJ+vAcV1cNsATZubgCKnhZ1/JF5r3de
+	 KUM+t7qi5kqXYALfneXht7ecgneGuGOAIN3H78Cuo/W9V5S2YcqLfnGATt9BOBgmucUad
+	 fPPDJNAy1t9jYO+o3Ag3q0PQXt2e/2/rvQcO38RRB71AfjVDyQzov8a/im6dImbKAMHCb
+	 7QYC/DPGTPJ68s+sFZoi/LWBMEfVfwIv90381j1Q8XPnOReMOvvWVL127aCGWCVwzofd5
+	 Yr1tTyiGF9iukhM85A35MP00xW5dTBx8aXLMWJec+dUEyvSQe/cIVOiYGBMmcK83qvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875224;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=QUeMth/TVnN1GmN2xfNg4ryxjiTmTbtytrqouXpEXss=;
-	b=GlRhmYHzHeRlChaj/KeWw4w6pnVCi2yigcKLHXZsHuAX6zZ83fX1Gg+/cbWKsBm0E+c1
-	 2gZfZK1Q7nUETZCllWrwvD1WymzgkGz3qhFrZn+wMit4XyJpal+hvhmWmN4v41agifmEd
-	 bPW8I5CJf7hJc597q11SHe4j1HE+ZBKheE0RB+3pned2dpOCu2k3I6h6JZq14215GDILe
-	 J+sjguA9uEhDp/ZdMkEWwiw7ECevRWfclBYV45v6COos9+67Xl4Zicx9sh7cjH5OG20Lk
-	 KVXo0iqq5Vzrao2Mpprr/b0d/+t8dJjgZosMuK7gOEvdC8xHUntrjqIQynEJpHYmV5A==
+	bh=JhEyY6IT1rjfg9Gug2YwHCbi9/4PZeyfsh6z+hYTwL8=;
+	b=IL89n1ydaG+V6ommWC1ZfT2Cyzyw2FO11/7lwaHPCRanAKw/cetESwuyS/WGcOO3nyoW
+	 swWm11Y+pG7WSlRnx22EFuCg1oJACMn2gHf/iJOmEDTXJJ9t0Lfdh2JYGs8/jNmQLBqOS
+	 WgXJjgioA3ZNV6FChqhy95dOrUnzdBZRIJsFkn0B2j90vzdomcSJRZDlm70WMIecH+FlG
+	 xNXc9GiKrorJy7Rr8OYk8qbtWIS9iqZ8kO0ig5RmUw6c+S/f42cy8M0Qg+6UGX2Q+RMoR
+	 7wi/m430ru4FIp6V7TtFEeJYzM3WExowWnVKAxD19MV+h4DjaBTrWiNWncl86gTJrWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjunPE9b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTt4kTIZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C03608C0D0;
-	Mon, 21 Dec 2026 17:47:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87D160D1464;
+	Mon, 21 Dec 2026 17:47:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjunPE9b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7500A1F008B5;
-	Mon, 21 Dec 2026 17:47:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTt4kTIZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D681F008B4;
+	Mon, 21 Dec 2026 17:47:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875222;
-	bh=QUeMth/TVnN1GmN2xfNg4ryxjiTmTbtytrqouXpEXss=;
+	s=k20260515; t=1797875224;
+	bh=JhEyY6IT1rjfg9Gug2YwHCbi9/4PZeyfsh6z+hYTwL8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TjunPE9bxRZUsFLkhqad6jCfYIGkUS82mz0tEMkAM2QZSYQDUZBlWtPIeJByKIdHA
-	 zXg7/zUgUE0RaH622tt5inNrwoBbzjxET1/tQf15tPNKPCP8I/OFgDD84olgLsgoTC
-	 xPnhnchsWBa/bHX57qdBLQ41b07WT2IAhZk8+rHWm2Z0UFtQ9Z70nKh8w/1nOoLuvR
-	 lVbAg7rk9MXLgVLkpyyXwJ+zTURBZ+vX8tMqg6pNUZb/YTlnsYHYMs8MrRhQ5bZqwy
-	 aq/u55XZQ9iYl9nT37hqoeN+uF+CXjX9eHu3VuTBIwNSg8rctdur0tlhDDWk5JeKke
-	 1Y3DwG9jgO1JA==
+	b=KTt4kTIZRax6vP06EN5u1zWRjf6hUwMV57Seh2V42H4wMT6Clly1sKrH0CXxv6L0M
+	 0Bv42cC5H7GgkpdA+YtWMQQR164z/eGYhjf8/k9Y8w9aY7ZuiIeRk6dj871LQs+IDL
+	 MvysqNVTkUvlrd4G3E5ZP5aEQpgXKhV5KCFtDcEeuAVcZEgOXiiC0viei6Zdy5CWMX
+	 c0wVZBY9ZwIM7t0sKQtzVQ3vjeccBmDA0RcHTEJpyD9BxdIj866IQVO7sQAVL6Cwpi
+	 fmtb2dbp4wJ4TQ7hs4nTS28l85uLlb7EkH8rm8sgpcOpEjIfweMpdeNuSBiHt4zXkc
+	 jTdHQdtsKzsnQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: David Engraf <david.engraf@sysgo.com>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>,
-	Petr Mladek <pmladek@suse.com>,
-	John Ogness <john.ogness@linutronix.de>,
+Cc: Nigel Kirkland <nkirkland2304@gmail.com>,
+	"Ewan D. Milne" <emilne@redhat.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	senozhatsky@chromium.org,
+	james.smart@broadcom.com,
+	dick.kennedy@broadcom.com,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] printk: Remove console options before decoding the name
-Date: Mon, 21 Dec 2026 12:07:01 -0500
-Message-ID: <20261221171316.1184659-1106-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] scsi: lpfc: Early return out of lpfc_els_abort() when HBA_SETUP flag is not set
+Date: Mon, 21 Dec 2026 12:07:02 -0500
+Message-ID: <20261221171316.1184659-1107-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,338 +74,206 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: David Engraf <david.engraf@sysgo.com>
+From: Nigel Kirkland <nkirkland2304@gmail.com>
 
-[ Upstream commit b80fc54890d44cd35360ca122b72224fe78061bf ]
+[ Upstream commit 86866706d0a9bf0dc4261b6b05b7ec42459e5931 ]
 
-This fixes a regression when a console option includes ':'. Commit
-7640f1a44eba ("printk: Add match_devname_and_update_preferred_console()")
-introduced console=DEVNAME:0.0 hardware style addressing by looking for a
-colon. If the colon is part of an option the name is handled as devname
-instead of ttyname.
+It is possible that a dev_loss_tmo callback fires during an HBA reset.
+The ELS pring structure is cleared by the HBA reset path and the
+dev_loss_tmo callback executing lpfc_els_abort() could be using a stale
+ELS pring pointer. To significantly reduce exposure, check if HBA_SETUP
+flag is set before proceeding to use the ELS pring pointer in
+lpfc_els_abort(). There is no point to issue aborts when the SLI port is
+not setup anyways.
 
-Fix by handling the options first which will add a NULL terminator to the
-string. Note that parsing the options first means that also idx parsing
-needs changing. Handle the idx parsing by refactoring the code (thanks to
-Petr Mladek).
-
-Signed-off-by: David Engraf <david.engraf@sysgo.com>
-Reviewed-by: Tony Lindgren <tony.lindgren@linux.intel.com>
-Reviewed-by: Petr Mladek <pmladek@suse.com>
-Reviewed-by: John Ogness <john.ogness@linutronix.de>
-Link: https://patch.msgid.link/20260924070153.250783-2-david.engraf@sysgo.com
-[pmladek@suse.com: Updated the commit message as suggested by Tony Lindgren]
-Signed-off-by: Petr Mladek <pmladek@suse.com>
+Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
+Reveiwed-by: Ewan D. Milne <emilne@redhat.com>
+Tested-by: Ewan D. Milne <emilne@redhat.com>
+Link: https://patch.msgid.link/20261013001648.62289-3-nkirkland2304@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "printk: Remove console options before decoding the name" go to
-7.3.6?
-
-**Tree:** v7.3.6 (`git describe HEAD`; Makefile says 7.3.6).
-**Upstream commit:** b80fc54890d4. It is in mainline for 7.4; `git
-describe --contains` gives next-20261009.
-
-**Recommendation: backport to 7.3.6.** It fixes a regression that has
-been in the tree since v6.11. With the old code, a `console=` argument
-whose options contain a ':' is ignored without any message, so that
-console never becomes preferred. The patch applies cleanly here. For
-every input without a ':' in the options, the new parsing gives exactly
-the same result as the old one.
-
-The main point against it: no in-tree console driver is known to put a
-':' in its options. The reporter hit the bug with their own out-of-tree
-hypervisor console.
+I recommend backporting this to 7.3.6 (YES). It adds a 5-line early
+return that greatly reduces, but does not fully close, a real use-after-
+free window in lpfc during HBA reset. It applies cleanly here and is low
+risk.
 
 ## Phase 1: Commit message
-
-- **1.1 Record:** Subsystem is `printk`. The verb is "Remove … before
-  decoding", which is a parse-order fix. Intent: options containing ':'
-  must not cause the name to be parsed as a DEVNAME.
-- **1.2 Record:** Tags are listed below. There is no Fixes: tag, no
-  Reported-by:, no Tested-by: and no Cc: stable.
-  - Signed-off-by: David Engraf (author).
-  - Reviewed-by: Tony Lindgren (author of the commit that caused the
-    bug), Petr Mladek (printk maintainer), John Ogness.
-  - Link:
-    patch.msgid.link/20260924070153.250783-2-david.engraf@sysgo.com.
-  - Petr Mladek added a note that he edited the commit message, and his
-    SoB.
-- **1.3 Record:**
-  - The bug: 7640f1a44eba ("printk: Add
-    match_devname_and_update_preferred_console()") decides a `console=`
-    argument is DEVNAME:0.0 style by looking for any ':' in the whole
-    string. A ':' inside the options makes the name be treated as a
-    devname instead of a tty name.
-  - Symptom: the requested console is not selected.
-  - The body says the idx refactoring is required by the fix, not a
-    separate cleanup.
-- **1.4 Record:** The commit message plainly calls it a regression fix,
-  so nothing is hidden.
+- **1.1 Subject:** The subsystem is `scsi: lpfc`. The verb is "Early
+  return", which is a guard against touching a stale `pring`, i.e. a
+  hidden race/UAF fix.
+- **1.2 Tags:**
+  - Author: Nigel Kirkland (Broadcom lpfc team). Committed by Martin K.
+    Petersen, the SCSI maintainer.
+  - Tested-by: Ewan D. Milne (Red Hat). There is also a misspelled
+    "Reveiwed-by" from the same person.
+  - Link points to v6 patch 2/8 of the "Update lpfc to revision
+    15.0.0.1" series.
+  - No Reported-by, no syzbot.
+- **1.3 Body:** A `dev_loss_tmo` callback can fire during an HBA reset.
+  The reset path clears the ELS `pring`, so `lpfc_els_abort()` can end
+  up using a stale `pring` pointer. The author says the change
+  "significantly reduces exposure", so it narrows the race rather than
+  closing it.
+- **1.4 Hidden fix?** Yes. This is a UAF mitigation.
 
 ## Phase 2: Diff analysis
-
-- **2.1 Record:** One file, `kernel/printk/printk.c`, +19/−17, all
-  inside `console_setup()`. It is a surgical, single-function change.
-- **2.2 Record:**
-  - **Hunk 1.** Before: the ':' check runs on the full string, options
-    included, and `buf` is copied before the options are cut off. After:
-    the string is cut at the first ',' first, so the ':' check only sees
-    the name part.
-  - **Hunk 2.** Before: one loop breaks on a digit (tty case) or a ','
-    (devname case), then `*s = 0` runs. After:
-    - tty case: the name is truncated at the first digit and idx is
-      parsed, as before.
-    - devname case: idx = −1, as before.
-    - The ',' break became unreachable now that `buf` never contains
-      options. Petr Mladek reworked the code because Sashiko had flagged
-      exactly that.
-- **2.3 Record:** A logic/parse-order bug. A ':' in the options made
-  `devname` get set. The name was then copied into `c->devname` with
-  `name` = NULL and idx = −1. A devname entry only becomes active when
-  `match_devname_and_update_preferred_console()` finds a matching
-  serial-core `"%s:%d.%d"` string (`serial_base_bus.c`). A plain name
-  like "ttyS0" never matches, so the `console=` entry is silently dead.
-- **2.4 Record:** Quality is high. I checked equivalence with a
-  userspace copy of the old and new code over 18 inputs:
-  - Identical results for every input without a ':' in the options:
-    ttyS0, `ttyS0,115200n8`, `0,115200`, tty0, hvc0, ttyAMA0,
-    uart8250/uart early forms, `00:04:0.0[,opts]`,
-    `serial8250:0.1,9600`, and bare ttyS/tty.
-  - Only `ttyS0,foo:bar`, `hvc0,a:b` and `ttyX,1:2` change, from a wrong
-    devname to the correct tty name and idx.
-  - The code only runs at `__init` time, during command-line parsing.
-    Regression risk is minimal.
+- **2.1 Scope:** One file, `drivers/scsi/lpfc/lpfc_nportdisc.c`, +5/-0,
+  in `lpfc_els_abort()` only.
+- **2.2 Behaviour:**
+  - Before: the function went straight to `lpfc_phba_elsring()`. It only
+    bailed if `pring` was NULL.
+  - After: on SLI4, it returns immediately if `HBA_SETUP` is clear.
+- **2.3 Mechanism:** This is a race/UAF fix. In this tree,
+  `lpfc_sli_brdrestart_s4()` runs `clear_bit(HBA_SETUP)`, then
+  `lpfc_sli4_queue_unset()`, which calls `lpfc_wq_destroy()`. That
+  function frees the ring (`kfree(wq->pring)`, `lpfc_sli.c:17899`).
+  After that, `lpfc_sli4_queue_destroy()` frees `els_wq`. A caller that
+  reads `pring` and then takes `pring->ring_lock` could touch freed
+  memory. Because `HBA_SETUP` is cleared *before* the teardown, checking
+  it first closes most of that window.
+- **2.4 Quality:** Trivially correct and self-contained. The same check
+  (`sli_rev == LPFC_SLI_REV4 && !test_bit(HBA_SETUP, ...)`) is already
+  used in `lpfc_dev_loss_tmo_callbk()` (`lpfc_hbadisc.c:186-187`) in
+  this tree.
+  - Regression risk is minimal. While `HBA_SETUP` is clear, the reset or
+    teardown path flushes the rings itself, so skipping software aborts
+    there loses nothing.
+  - `HBA_SETUP` is set at the end of `lpfc_sli4_hba_setup()`
+    (`lpfc_sli.c:9131`), after `init_link` is issued. Skipping ELS
+    aborts in that tiny window is harmless.
 
 ## Phase 3: Git history
-
-- **3.1 Record:** Blame shows the faulty ':' check came from
-  7640f1a44eba (Tony Lindgren, 2024-07-03). The surrounding code dates
-  from 2006–2014, plus e0550222e03b (strscpy, 2024).
-- **3.2 Record:** There is no Fixes: tag, but the body names
-  7640f1a44eba. That commit is in this tree (`merge-base --is-ancestor`
-  succeeds) and was merged for v6.11. No intermediate fix exists.
-- **3.3 Record:** Recent printk.c changes in 7.3.6 (Postpone kthread
-  startup, the console-registration cleanups) don't touch
-  `console_setup()`. The fix is standalone, not part of a series.
-- **3.4 Record:** The author (David Engraf) contributes occasionally
-  across subsystems and is not the printk maintainer. The patch was
-  reviewed and applied by Petr Mladek, who is.
-- **3.5 Record:** No prerequisites. Every identifier used already exists
-  in `console_setup()` in 7.3.6.
+- **3.1 Blame:** The `pring` lookup and NULL check date from 2017
+  (895427bd012ce5, 7c9fdfb7000715, 1234a6d54fed8a). The exposure is
+  long-standing and present in this tree.
+- **3.2 Fixes: tag:** None.
+- **3.3 File history:** This is patch 2/8 of a series. The other patches
+  touch different code. The patch applies standalone, and no lpfc
+  changes landed between v7.3 and v7.3.6.
+- **3.4 Author:** Broadcom lpfc developer who posted the v4–v6 series.
+- **3.5 Dependencies:** None. `HBA_SETUP` and the bitmap `hba_flag` with
+  `test_bit` both exist here.
 
 ## Phase 4: Mailing list
+- **4.1 Thread:** `b4 dig -a` shows the series went v1 → v6. The applied
+  version is v6.
+  - On v6 patch 2/8, the Sashiko bot flagged that the lockless check
+    still leaves a TOCTOU race.
+  - The author replied that these findings are preexisting flaws, and
+    that the set "contains important fixes that address real world
+    crashes. In some cases the window is significantly narrowed… The
+    changes have undergone many months of extensive testing."
+  - No NAK. MKP applied it to 7.4/scsi-queue.
+- **4.2 Reviewers:** The SCSI maintainer applied it, and Red Hat tested
+  it.
+- **4.3 Bug report:** No public report is linked. The real-world crash
+  claim comes from the author's cover-letter reply.
+- **4.4 Series:** The other patches are independent fixes. This one does
+  not need them.
+- **4.5 Stable discussion:** A lei search found nothing.
 
-- **4.1 Record:** `b4 dig -a` finds three versions:
-  - v1, 2026-09-16: Tony asked for a better code comment.
-  - v2, 2026-09-17: Tony gave R-b. Petr relayed Sashiko's note about the
-    now-dead ',' check and proposed the idx refactor.
-  - v3, 2026-09-24: the version applied. Tony asked for one message
-    tweak, which Petr made while committing.
-  - No NAKs and no explicit stable nomination.
-- **4.2 Record:** Reviewers were the printk maintainer (Petr Mladek),
-  John Ogness, and Tony Lindgren (author of the commit that caused the
-  bug).
-- **4.3 Record:**
-  - Tony asked which console the author hit this with. Answer: "a self-
-    developed console driver to access our hypervisor".
-  - Tony then asked whether any in-tree console drivers are affected.
-    The author said he knows of none, but there is no restriction on ':'
-    in console options, so it is a bug fix.
-  - So the only reported user is out of tree.
-- **4.4 Record:** Single patch, not a series.
-- **4.5 Record:** A `lei` search of the stable list returned only fuzzy
-  matches, i.e. release mails. The 7.3.7-rc2 review shortlog does not
-  mention this patch. No stable discussion found.
+## Phase 5: Semantic analysis
+- **Callers:** `lpfc_els_abort()` has about 16 callers. They include
+  `lpfc_cleanup_node()` (reached from the node release and dev-loss
+  paths), the discovery timeout handler, and many state-machine handlers
+  in `lpfc_nportdisc.c`.
+- **Reachability:** The race needs an HBA reset concurrent with node
+  cleanup or `dev_loss_tmo`. That happens through firmware errors, link
+  resets, or admin resets, on a fabric with remote ports going away.
 
-## Phase 5: Code semantics
-
-- **5.1 Record:** One function modified: `console_setup()`.
-- **5.2 Record:** It is registered with `__setup("console=", …)` and
-  called once per `console=` argument during early boot.
-- **5.3 Record:** Callees are `strchr`, `scnprintf`/`strscpy`,
-  `simple_strtoul` and `__add_preferred_console()`. Devname entries are
-  matched later through
-  `serial_base_match_and_update_preferred_console()` →
-  `match_devname_and_update_preferred_console()`.
-- **5.4 Record:** It can be triggered only from the kernel command line
-  (admin/bootloader), not by unprivileged users.
-- **5.5 Record:** The documented `console=` forms (ttyS, ttyUSB,
-  DEVNAME:n.n, uart[8250] io/mmio, hvc, brl) don't use ':' in options. A
-  grep of tty/netconsole/console code found no driver parsing ':' out of
-  console options.
-
-## Phase 6: This tree
-
-- **6.1 Record:** The buggy code is in v7.3.6 at
-  `kernel/printk/printk.c:2649-2684`, identical to the upstream parent
-  of the fix. The bug has been present since v6.11.
-- **6.2 Record:** `git apply --check` of the upstream patch exits 0. It
-  applies cleanly.
-- **6.3 Record:** No other fix for this bug is in this tree, and there
-  are no upstream follow-ups referencing b80fc54890d4.
+## Phase 6: This tree (v7.3.6)
+- **6.1** The code is present and identical to the patch's context.
+- **6.2** `git apply --check` is clean.
+- **6.3** No equivalent fix is already in this tree.
 
 ## Phase 7: Subsystem
-
-- **7.1 Record:** `kernel/printk` is core code, but this path only
-  matters at boot, for `console=` parsing.
-- **7.2 Record:** printk is actively developed (several for-7.4 merges),
-  and the parsing code itself is mature.
+The lpfc FC HBA driver (IMPORTANT tier). It is widely used in enterprise
+SAN deployments, which are core stable users. The driver is actively
+maintained.
 
 ## Phase 8: Impact and risk
-
-- **8.1 Record:** Affected: anyone booting with `console=<name>,<options
-  containing ':'>`. No known in-tree driver uses such options; out-of-
-  tree console drivers do.
-- **8.2 Record:** It triggers deterministically on every boot with such
-  a command line. Only the boot command line can trigger it, so an
-  unprivileged user cannot.
-- **8.3 Record:** The requested console is silently not selected, so
-  kernel messages and `/dev/console` go elsewhere. This is a functional
-  regression in a documented interface, not a crash. Severity is MEDIUM-
-  LOW.
-- **8.4 Record:** Benefit is low-moderate: it restores pre-6.11
-  behaviour for a documented parameter. Risk is very low: 36 lines in
-  one `__init` parser, equivalent for every input without a ':' in the
-  options. The trade favours backporting.
+- **Who:** Users of Emulex/Broadcom LPe SLI4 HBAs.
+- **Trigger:** An HBA reset racing a dev-loss or node-cleanup abort. It
+  is a timing race, but resets during fabric events are realistic.
+- **Severity:** Use-after-free on a freed `pring`, specifically
+  `spin_lock` on freed memory and a list walk. That means an oops or
+  memory corruption, so HIGH.
+- **Risk:** Very low. Five lines, an early return mirroring an existing
+  guard, applies cleanly.
 
 ## Phase 9: Synthesis
+**For:**
+- Real UAF exposure, with real-world crashes per the author.
+- Tested by Red Hat and accepted by the maintainer.
+- Tiny and obviously safe, standalone, applies cleanly.
+- The buggy code has been present since 2017.
 
-**9.1 Evidence**
-- *For:*
-  - Real regression from 7640f1a44eba, present here since v6.11.
-  - Deterministic trigger and a clear mechanism.
-  - Reviewed by the printk maintainer, the original author and John
-    Ogness; went through three revisions.
-  - Clean apply; behaviour verified equivalent for every input without a
-    ':' in the options.
-- *Against:*
-  - The only reported user runs an out-of-tree driver.
-  - No in-tree driver is known to hit it.
-  - The maintainers didn't tag it Fixes:/stable, and Tony asked "fix or
-    feature".
-- *Unresolved:* whether any in-tree console takes options with ':'. None
-  found in the grep or the docs.
+**Against:**
+- It narrows the race rather than closing it; the TOCTOU remains.
+- No public crash report.
 
-**9.2 Stable rules**
-1. Obviously correct and tested: PASS. Three reviewers, and my harness
-   shows equivalence.
-2. Fixes a real bug: PASS. A user hit the regression, though with an
-   out-of-tree driver.
-3. Important issue: PASS, weakly. The documented `console=` option is
-   silently lost; this is not a crash.
-4. Small and contained: PASS. +19/−17 in one function.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Clean apply.
+Narrowing a crash window with a near-zero-risk guard is still a net win.
 
-**9.3 Exception category:** None.
+**Stable rules:**
+1. Obviously correct and tested: PASS
+2. Real bug: PASS
+3. Important (UAF/oops): PASS
+4. Small (+5): PASS
+5. No new features: PASS
+6. Applies: PASS
 
-**9.4 Decision:** It fixes a well-understood regression in a documented
-boot parameter with almost no risk. Nothing changes for normal command
-lines, and command lines with a ':' in the options work again as they
-did before 6.11.
+**Exception category:** none applies.
 
 ## Verification
-- [Phase 1] Read the commit message and tags of b80fc54890d4 in
-  `~/linux`: no Fixes:, Reported-by: or Cc: stable; three Reviewed-by.
-- [Phase 2] Compiled a userspace copy of the old and new parsing and ran
-  18 inputs. Results are identical except where the options contain ':',
-  where the old code returns a wrong devname.
-- [Phase 2] Read `match_devname_and_update_preferred_console()` and
-  `serial_base_match_and_update_preferred_console()`. A devname entry
-  only activates on a `"%s:%d.%d"` match, so a misparsed "ttyS0" entry
-  never does.
-- [Phase 3] `git blame`: the ':' check comes from 7640f1a44eba
-  (2024-07-03). `merge-base --is-ancestor` confirms it is in this tree;
-  `describe --contains` places it in the v6.11 merge window.
-- [Phase 3] `git log -- kernel/printk/printk.c`: no related or
-  prerequisite changes. No upstream commits reference b80fc54890d4.
-- [Phase 4] `b4 dig -a`: v1 → v2 → v3, and v3 was applied.
-- [Phase 4] Read the thread from `b4 dig -m`: R-b from Tony, Petr and
-  John; the Sashiko-driven refactor; the out-of-tree hypervisor console;
-  no NAKs.
-- [Phase 4] `lei` on the stable list: no request or discussion. The
-  7.3.7-rc2 shortlog does not mention it.
-- [Phase 5] Grepped the `console=` documentation and console drivers: no
-  in-tree option format uses ':'.
-- [Phase 6] `git describe HEAD` = v7.3.6. `console_setup()` there
-  matches the upstream parent, and `git apply --check` exits 0.
-- UNVERIFIED: whether any in-tree or common distro setup passes ':' in
-  `console=` options. The full-lore `lei` query timed out.
+- [Phase 1] Read the commit at upstream 86866706d0a9b (`git describe
+  --contains` gives next-20261014; it is in v7.4-rc via scsi-misc).
+  Parsed tags: Tested-by Ewan Milne, misspelled Reviewed-by, Link to v6
+  2/8.
+- [Phase 2] Confirmed `lpfc_sli_brdrestart_s4()` clears `HBA_SETUP`
+  before `lpfc_sli4_queue_unset()` and `lpfc_sli4_queue_destroy()`
+  (`lpfc_sli.c:5263-5285`). `lpfc_wq_destroy()` frees `wq->pring`
+  (`lpfc_sli.c:17899`). `lpfc_phba_elsring()` returns `els_wq->pring`
+  (`lpfc.h:1645`).
+- [Phase 2] Confirmed the same `HBA_SETUP` guard already exists in
+  `lpfc_dev_loss_tmo_callbk()` (`lpfc_hbadisc.c:186`).
+- [Phase 3] `git blame`: the `pring` lookup and NULL check date from
+  2017. `git log v7.3..HEAD -- drivers/scsi/lpfc/` is empty. `git merge-
+  base --is-ancestor` shows the commit is not in this tree.
+- [Phase 4] `b4 dig -a` showed v1 through v6. `b4 mbox` of the v6 thread
+  showed the Sashiko TOCTOU comment, the author's "real world crashes /
+  months of testing" reply, and MKP's "Applied" mails. No NAK.
+- [Phase 5] `git grep`: about 16 callers of `lpfc_els_abort()`,
+  including `lpfc_cleanup_node()` and `lpfc_disc_timeout_handler`.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
+  upstream patch succeeds.
+- UNVERIFIED: the specific real-world crash reports the author mentions;
+  there is no public stack trace.
 
 **YES**
 
- kernel/printk/printk.c | 36 +++++++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+ drivers/scsi/lpfc/lpfc_nportdisc.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-index a14ab648ee9bc..6566de0a46c46 100644
---- a/kernel/printk/printk.c
-+++ b/kernel/printk/printk.c
-@@ -2646,24 +2646,25 @@ static int __init console_setup(char *str)
- 	if (_braille_console_setup(&str, &brl_options))
- 		return 1;
+diff --git a/drivers/scsi/lpfc/lpfc_nportdisc.c b/drivers/scsi/lpfc/lpfc_nportdisc.c
+index 9c449055a55e6..2c8d995a45bf8 100644
+--- a/drivers/scsi/lpfc/lpfc_nportdisc.c
++++ b/drivers/scsi/lpfc/lpfc_nportdisc.c
+@@ -227,6 +227,11 @@ lpfc_els_abort(struct lpfc_hba *phba, struct lpfc_nodelist *ndlp)
+ 	struct lpfc_iocbq *iocb, *next_iocb;
+ 	int retval = 0;
  
-+	/*
-+	 * Decode str into name, index and options. Start with options, since
-+	 * it might also contain a ':' used for DEVNAME.
-+	 */
-+	options = strchr(str, ',');
-+	if (options)
-+		*(options++) = 0;
++	/* Exit early to prevent race with queue teardown. */
++	if (unlikely(phba->sli_rev == LPFC_SLI_REV4 &&
++		     !test_bit(HBA_SETUP, &phba->hba_flag)))
++		return;
 +
- 	/* For a DEVNAME:0.0 style console the character device is unknown early */
- 	if (strchr(str, ':'))
- 		devname = buf;
- 	else
- 		ttyname = buf;
+ 	pring = lpfc_phba_elsring(phba);
  
--	/*
--	 * Decode str into name, index, options.
--	 */
- 	if (ttyname && isdigit(str[0]))
- 		scnprintf(buf, sizeof(buf), "ttyS%s", str);
- 	else
- 		strscpy(buf, str);
- 
--	options = strchr(str, ',');
--	if (options)
--		*(options++) = 0;
--
- #ifdef __sparc__
- 	if (!strcmp(str, "ttya"))
- 		strscpy(buf, "ttyS0");
-@@ -2671,17 +2672,18 @@ static int __init console_setup(char *str)
- 		strscpy(buf, "ttyS1");
- #endif
- 
--	for (s = buf; *s; s++)
--		if ((ttyname && isdigit(*s)) || *s == ',')
--			break;
--
--	/* @idx will get defined when devname matches. */
--	if (devname)
--		idx = -1;
--	else
-+	if (ttyname) {
-+		/* Detect @idx in ttyname and remove it. */
-+		for (s = ttyname; *s; s++) {
-+			if (isdigit(*s))
-+				break;
-+		}
- 		idx = simple_strtoul(s, NULL, 10);
--
--	*s = 0;
-+		*s = 0;
-+	} else {
-+		/* @idx will get defined when devname matches. */
-+		idx = -1;
-+	}
- 
- 	__add_preferred_console(ttyname, idx, devname, options, brl_options, true);
- 	return 1;
+ 	/* In case of error recovery path, we might have a NULL pring here */
 -- 
 2.53.0
 
