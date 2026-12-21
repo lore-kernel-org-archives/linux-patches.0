@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873572;
-	b=riwTEpa/QrXNgkZuX1inf1ieXVBH6nEGQ2+ivLz1gUUYXbfrNsPgEczoMUHvd+mdNOCi
-	 Tu3i7Ro9eO4woBprPwNGy3yA8gCTBHh7ZLyTad9oqIuzyhZm5jrWnf1uzVDmpFqNWmHMO
-	 9EN7E9xW1hfvTy4gnfMTidy0j5R3E1CAVV4CLThmQP/JcrA5dXpVPp40pYKllESqdJxz0
-	 MZsl7W0i8clFolhERe4He2FY2hebwMcXUkoCOwJlyYskMLrHuVd7ijaeEU76r6YSjUUOJ
-	 oAaGujh0aOTVduAitTGqd1MLINPQxv2rcFZai0KKvbClFo98G1X7ySIXUWjGrsWn2ew==
+	t=1797873574;
+	b=ZrccCTVZeOnT9ZZ/8RpHtf+6JdchirA040U7/lB5kUJJB145J2wzsdCQICnzh+dMNHwd
+	 wj1AbB3swGUEfvNxNvWmD8LmRTWyHgRY/RID5F8FjYqumJCedObwXAO0/Kr+v0yihZ4W1
+	 /mUijvO83MWnkHol82F+zx/MZ0uvzCS/lanIru7t2nz2qvx+XcCiD2foE7CPrB/cLpBbT
+	 bAaoQOr0Fc9/NaAJ+weqZWYj7Qx2wOumrKJw2Zzm6g2tGi8xbd9RnvovYA53Z/8WMDOSw
+	 UY7lmiyxfIAYNCXj8LuTBb4Nbsdmjwa8QVPVnAeBG9+xZHKb5ROGOUwvKeDnvW+bzMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873574;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=wvqy9VKeNlKU7DTinGkbSiOlxw4OR5zn65ms4WracTk=;
-	b=cvXrnhg/rvFaO2klzwUFTDBVopwfy6ZyZYyoH6yI0ovdkfYn1ouMp7vQDQVTnBzPEGan
-	 S9Iteh3PJ5AS+8kg3lYtRcahK0DFceJodixVJhsnc6GexlEKmHLJGTLynyC7B2K2UMsDD
-	 uIlbH3Sk1MpV8vc80Na1zV3NG+6MeO17B/WDHadB/lSQVbe7q+ynoESKr+xkyijfxsB3T
-	 eBAtne5UWLvM08i9hoYKUekAF3wiD/qTalI2tDjiPAoNph814JXBLMX7vGLzrrMyDq0cR
-	 cXKf4t3egNROz63XpQ8ufGskfGb6mcwl//jNK82fQVX+IEJdHYxm9oHOQMGItfecxsA==
+	bh=hOLUWZ/w18jTVp6GSIzN0AV8c/qnl8zvotGx+jfDVYM=;
+	b=43sumA+Ii3TdkLZJIX+v5hsWTbQZf5ONdjqJaRTIEnmRkX9EOJvn31YVF8CFz1bqoGHN
+	 DxxbB/4WeMXhPuu3qxjgK1NlHND5CEZNElclcFn/49Qf8zWtUjg7GyjWih9kxlEE/S+xa
+	 9yPrNZ9dmCCf434LFJIvYvv9IYdgK0jj7awVfFBA3VYdSy/mml8GkFC/Xc8kQN5/W74oi
+	 UfOIQRa5sEYQq+WhU+nsry1MsHqenG8H9oH2284Xej2/+z9WdxJqhOioR/ZSokKwHO1Ca
+	 LNfpsN/OMFaB7xU/vaf+cDlLgquNj1hFRWaHzzEi8QI4lOQfTjWF5zeWweqxwv3X/qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJoDoKc9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VElwmYS+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2716606CB9E;
-	Mon, 21 Dec 2026 17:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEF56077796;
+	Mon, 21 Dec 2026 17:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJoDoKc9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 483F81F000DB;
-	Mon, 21 Dec 2026 17:19:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VElwmYS+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C24C1F000E8;
+	Mon, 21 Dec 2026 17:19:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873572;
-	bh=wvqy9VKeNlKU7DTinGkbSiOlxw4OR5zn65ms4WracTk=;
+	s=k20260515; t=1797873574;
+	bh=hOLUWZ/w18jTVp6GSIzN0AV8c/qnl8zvotGx+jfDVYM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gJoDoKc9/LIlOA5yyYuXlT3+d+5wgeBfQ+QR1K0A7+D65lGn+/+ByGcIV6ld8jI07
-	 mVF4YhkdW/VJZ8I9/fwakHFOMzafafj1DAlukNA1HJb4AFZaaEjZM4NPNBeyaRVwJo
-	 MoqX3WFnSz4UoU4bl0CL2bJxPFaQ0FLt8PuekwJVPdUteldGOfq2qWpKCJB88yuKqX
-	 nI/p+O1gAJddB5tVqjVgh2gLmJMMS2ozImOAea5Wu07q0Jna1/r7dr40Q2Bd30bC8E
-	 Vp9gGXAmVzKhgu+tgI6Nl6/ZcDI3WcWDK91ueY3KgtY3LcvUSnd2D+Us/ALq/RXRIi
-	 n2D3SFI6Ww4Ow==
+	b=VElwmYS+hIZlKeDKs7i6+I0j2Hh8g57jtpurKv0r8k6T1tYjE6KcIk0i6ccl/D8Uy
+	 lucUMpi7WRiiOhQTm8wjTrzJQBSYYVP3/Hzt6nRG7Ll2ZW8ZxqDAi6Z9JupiS6LtUS
+	 K6nzzjrH6mtjHz1YuJW4SgsywHycApgEefEgBSa7PQL1bnS8op0w7lWUt5xh66Yks9
+	 MLR3I9QPez7OtE9C49jvbzZ16ru96TxUFN+Hh9U9jxYEW0VWJNwk4Bkz+H7pZXUgwe
+	 FrGsszkwO8iTIU/GT88bVFXQBSo01HHM1eQYyo3L4wcaiJb69zCOn8syI3TdHxH+fY
+	 Vg2aZbGQESomA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Eric Dumazet <edumazet@google.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	leoyang.li@nxp.com,
-	zw@zh-kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	dmaengine@vger.kernel.org,
+	davem@davemloft.net,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: fsldma: fix kernel-doc param names to match function signatures
-Date: Mon, 21 Dec 2026 11:51:56 -0500
-Message-ID: <20261221171316.1184659-201-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests: icmp_redirect: remove xfail support
+Date: Mon, 21 Dec 2026 11:51:57 -0500
+Message-ID: <20261221171316.1184659-202-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,337 +74,360 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit eb18901d481971c4ee938f59b0256ee8f02e0ce7 ]
+[ Upstream commit b5a252adbe4a7c611c8a131383f278852a2773d2 ]
 
-Fix kernel-doc warnings where the documented parameter names
-(@chan) no longer match the actual function signatures (@dchan),
-and add the missing @cookie and @txstate parameters to
-fsl_tx_status.
+Commit 0a36a75c6818 ("selftests: icmp_redirect: support expected failures")
+added xfail support to icmp_redirect.sh because the test "IPv6: mtu
+exception plus redirect" was failing at the time due to a perceived
+kernel bug described in commit 99513cfa16c6 ("selftest: Fixes for
+icmp_redirect test").
 
-Assisted-by: opencode:big-pickle
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260910202453.47887-1-rosenp@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+However, commit 0e02bf5de46a ("selftests: icmp_redirect: IPv6 PMTU info
+should be cleared after redirect") subsequently fixed the test logic:
+after redirecting to a new path, the old PMTU information should indeed
+be cleared, so the test was adjusted to verify the redirect without the
+old PMTU.
+
+Since that fix, the test has been passing and is no longer expected to
+fail.
+
+Leaving xfail=1 in log_test() for all IPv6 tests was not only obsolete,
+but had the undesirable side effect of masking any future IPv6 failure
+as XFAIL instead of FAIL. Furthermore, commit 3748939bce3f ("selftests:
+icmp_redirect: pass xfail=0 to log_test()") had to work around a bash
+syntax error caused by the empty xfail argument on IPv4 tests.
+
+Remove the obsolete xfail support from log_test() and restore standard
+pass/fail reporting across all tests.
+
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20260908091327.349091-1-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `eb18901d48197` to the checked-out **Linux v7.3.6** tree. Its
-copy of `drivers/dma/fsldma.c` exactly matches the candidate’s preimage.
-The patch removes **10 distinct kernel-doc parameter warnings** and
-changes the strict checker’s exit status from **3 to 0**. It applies
-cleanly, changes only comments, and qualifies under the documentation-
-fix exception.
+**Backport `b5a252adbe4a` to the checked-out v7.3.6 tree.** I verified
+that when an IPv6 route incorrectly retains its old path MTU after a
+redirect, the local selftest prints `[XFAIL]`, counts zero failures, and
+exits `0`. The kselftest runner records that as a pass. With the
+candidate, the same input produces `[FAIL]`, counts one failure, and
+exits `1`. The patch applies cleanly and changes only the selftest.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `dmaengine: fsldma`, action `fix`. The
-  stated intent is to make four kernel-doc comments agree with their
-  function signatures.
-- **1.2 Record:** The complete trailers are `Assisted-by: opencode:big-
-  pickle`, `Signed-off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-
-  by: Frank Li <Frank.Li@nxp.com>`, `Link:
-  https://patch.msgid.link/20260910202453.47887-1-rosenp@gmail.com`, and
-  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
-  [Original submission](https://patch.msgid.link/20260910202453.47887-1-
-  rosenp@gmail.com)
-- **1.3 Record:** Four comments document `chan` where the formal
-  parameter is `dchan`. The status callback also omits `cookie` and
-  `txstate`. The reported symptom is kernel-doc warnings. The message
-  gives no affected release, crash trace, or runtime symptom.
-- **1.4 Record:** The fix is explicit. Inspection of every changed line
-  found only kernel-doc parameter entries.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `selftests: icmp_redirect` · `remove` · Restore ordinary
+pass/fail reporting by removing the obsolete expected-failure branch. |
+| 1.2 Tags | `Signed-off-by: Eric Dumazet <edumazet@google.com>`;
+`Reviewed-by: Ido Schimmel <idosch@nvidia.com>`; `Link:` to the v2
+submission; `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. No
+`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+[Linked submission](https://patch.msgid.link/20260908091327.349091-1-
+edumazet@google.com) |
+| 1.3 Body | The exception was intended for one IPv6 case, “mtu
+exception plus redirect.” Commit `0e02bf5de46a` corrected that case to
+require the old path MTU to disappear. The script continued accepting
+status `1` for every IPv6 route assertion. The message gives no affected
+release range or crash report. |
+| 1.4 Hidden fix | This is a test correctness fix. Removing the branch
+changes the process exit status on a genuine assertion failure, which
+changes the result seen by automated test runners. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/dma/fsldma.c`, with **6 insertions
-  and 4 deletions** across four comment blocks. No function body or
-  declaration changes. [Driver source](</home/sasha/linux-
-  cve/drivers/dma/fsldma.c:683>)
-- **2.2 Record:** The allocation, free, and issue-pending hunks each
-  replace `@chan` with `@dchan`. The `fsl_tx_status` hunk makes the same
-  replacement and adds `@cookie` and `@txstate`. All four edits affect
-  documentation processing only.
-- **2.3 Record:** Each name mismatch produces two distinct diagnostics:
-  an undocumented `dchan` and an excess `chan`. The two missing status
-  arguments produce one each, accounting for all ten.
-- **2.4 Record:** Every replacement matches the local declaration. The
-  patched file passes `scripts/kernel-doc -none -Werror`. The edits are
-  confined to the reported problem and present negligible runtime
-  regression risk.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`tools/testing/selftests/net/icmp_redirect.sh`, with 2 insertions and 8
+deletions. The edits touch `log_test()`, two calls in
+`check_exception()`, and top-level counter initialization and reporting.
+|
+| 2.2 Hunk behavior | `log_test()` drops its fourth argument and the
+XFAIL branch. The IPv4 call drops its redundant `0`; the IPv6 call drops
+its `1`. The final two hunks remove `nxfail=0` and the `Tests xfailed`
+summary. |
+| 2.3 Mechanism | A route-output `grep` returns `1` on a mismatch. The
+old IPv6 call classified that value as expected and bypassed `ret=1` and
+`nfail++`. The candidate sends the mismatch through the existing failure
+branch. |
+| 2.4 Quality | The patch leaves the route queries, match expressions,
+and network setup intact. Its observable effects are failure
+classification, the exit status, the failed-test count, and activation
+of the existing pause-on-failure option for these failures. Regression
+risk is low. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `173acc7ce8538` introduced the driver in **v2.6.25**
-  with channel comments that already named the wrong variable and a
-  status callback that omitted `cookie`. `a1c0331901806` established the
-  current `@chan`/`dchan` spelling in **v2.6.34**. `0793448187643`
-  introduced `fsl_tx_status` and its undocumented `txstate` argument in
-  **v2.6.35**. All three commits are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. The three contributing
-  changes above were identified from blame and checked against their
-  actual diffs.
-- **3.3 Record:** Recent file history includes allocation-helper
-  conversions `bf4afc53b77ae` and `69050f8d6d075` and DMA-mask
-  correction `00ff4d68a9ae4`. The four mismatches persist at `HEAD`. The
-  mailing-list series history is relevant to provenance, but none of its
-  other patches is required here.
-- **3.4 Record:** Rosen Penev is a recurring DMAengine contributor. The
-  author-filtered history includes `fsl_raid` and `mv_xor` changes
-  around the submission date. Local `MAINTAINERS` lists Zhang Wei for
-  this driver, Vinod Koul as DMAengine maintainer, and Frank Li as
-  DMAengine reviewer. [Driver maintainership](</home/sasha/linux-
-  cve/MAINTAINERS:10379>) · [DMAengine
-  maintainership](</home/sasha/linux-cve/MAINTAINERS:7700>)
-- **3.5 Record:** The candidate references no prerequisite commit. The
-  patch uses only parameter names already present locally, and the
-  unmodified upstream diff passes `git apply --check`.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `0a36a75c6818` introduced both the XFAIL branch and the
+`1` at the common IPv6 call site. Ancestry checks place its first
+mainline release at v5.14 and confirm it is in local `HEAD`. |
+| 3.2 Introducing commit | The candidate has no `Fixes` trailer. I
+followed its four explicit references. `99513cfa16c6` documented the
+original failure, `0a36a75c6818` added XFAIL, `0e02bf5de46a` corrected
+the PMTU expectation, and `3748939bce3f` supplied the IPv4 fourth
+argument to avoid a shell diagnostic. All four are ancestors of `HEAD`.
+|
+| 3.3 File history | Subsequent changes converted the test to unique
+namespaces (`c1516b3563ac`) and removed redundant `rp_filter`
+configuration (`50ad88d57631`). The common IPv6 XFAIL call survived
+both. |
+| 3.4 Author | The local `MAINTAINERS` lists Eric Dumazet and Jakub
+Kicinski under networking and Ido Schimmel under IPv4/IPv6. Dumazet’s
+path-limited history includes other network selftests, including PMTU
+exception coverage in `e5c8e301b497`. |
+| 3.5 Dependencies | The relevant prerequisite is the corrected IPv6
+expectation in `0e02bf5de46a`, present in the checkout. The candidate
+needs no companion patch or kernel networking change. |
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the September 10 standalone
-  `[PATCHv2]` by patch ID. Its revision search also found the June v1,
-  v3, and v4 series. The retrieved v3 and v4 postings contain this fix
-  as patch 15/15. The v1 message identified by `b4` concerns a different
-  change. In June, Frank Li reviewed the documentation fix and asked
-  that it appear first so it could be picked independently. In
-  September, Vinod Koul confirmed the standalone patch’s upstream commit
-  ID. The retrieved patch-specific replies contain no objection or
-  explicit stable nomination. [Frank Li’s
-  review](https://lore.kernel.org/dmaengine/airYBcTxaSuCMIhj@lizhi-
-  Precision-Tower-5810/) · [September
-  submission](https://lists.openwall.net/linux-kernel/2026/09/10/2798) ·
-  [Maintainer reply](https://lists.openwall.net/linux-
-  kernel/2026/09/15/2708)
-- **4.2 Record:** `b4 dig -w` lists Rosen Penev, Zhang Wei, Vinod Koul,
-  Frank Li, and the `dmaengine`, `linuxppc-dev`, and `linux-kernel`
-  lists. Frank Li supplied the review. [Submission
-  headers](https://lists.openwall.net/linux-kernel/2026/09/10/2798)
-- **4.3 Record:** The `Link` identifies the patch submission. It
-  describes the warnings directly. No separate bug report or affected-
-  user count was identified. [Original submission](https://patch.msgid.l
-  ink/20260910202453.47887-1-rosenp@gmail.com)
-- **4.4 Record:** The earlier series included driver lifecycle and
-  resource-management changes. The author explicitly recorded that the
-  September revision split this fix from the series. The exact preimage
-  match and local apply check independently establish that it stands
-  alone. [June series](https://lists.openwall.net/linux-
-  kernel/2026/06/11/177) · [Standalone
-  revision](https://lists.openwall.net/linux-kernel/2026/09/10/2798)
-- **4.5 Record:** No stable-specific rationale surfaced in the
-  accessible results. Direct stable-archive searches returned access or
-  retrieval errors, so the existence of a separate stable-list
-  discussion is **unverified**.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4` located v1 and v2. Both have the
+same patch ID. V1 reports **40 passed, 0 failed**. Schimmel reviewed the
+change and questioned v1’s attribution to a later UDP/RAW socket fix.
+Dumazet corrected the changelog in v2. I found no objection to the code
+or stable nomination in either thread. [V1 and test results](https://lor
+e.kernel.org/netdev/20260907132423.3353361-1-edumazet@google.com/) · [Re
+view](https://lore.kernel.org/netdev/20260907153733.GA755346@shredder/)
+· [V2](https://lore.kernel.org/netdev/20260908091327.349091-1-
+edumazet@google.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that netdev, Schimmel, David
+Ahern, David Miller, Kicinski, Paolo Abeni, and Simon Horman were
+included. Schimmel supplied the review. |
+| 4.3 Bug report | Ahern’s original submission records failures in the
+plain and VRF variants of “mtu exception plus redirect.” The subsequent
+PMTU correction explains the intended result. I found no report
+identifying a particular deployed kernel regression missed by the stale
+XFAIL, and no affected-user count. [Original report](https://lore.kernel
+.org/netdev/20190524233707.19509-1-dsahern@kernel.org/) |
+| 4.4 Series | Both revisions were single patches. Hangbin Liu said he
+would rebase his own `log_test()` cleanup on this change, placing that
+work downstream of the candidate. [Follow-
+up](https://lore.kernel.org/netdev/ap91kK58_DL2P9DH@fedora/) |
+| 4.5 Stable history | Targeted stable-list searches found historical
+postings of the PMTU correction and the IPv4 argument workaround. I
+found no stable-specific nomination or objection for this candidate in
+those results. [PMTU correction](https://lore.kernel.org/stable/20210726
+153847.101750697@linuxfoundation.org/) · [IPv4 workaround](https://lore.
+kernel.org/stable/20211220143042.254284802@linuxfoundation.org/) |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The four documented functions are
-  `fsl_dma_alloc_chan_resources`, `fsl_dma_free_chan_resources`,
-  `fsl_dma_memcpy_issue_pending`, and `fsl_tx_status`.
-- **5.2 Record:** `fsldma_of_probe` installs all four as DMAengine
-  callbacks. `dma_chan_get` and `dma_chan_put` dispatch allocation and
-  release. Pending work is dispatched through `dma_async_issue_pending`,
-  `dma_issue_pending_all`, and `dma_run_dependencies`. Status is queried
-  through `dmaengine_tx_status` and `dma_async_is_tx_complete`.
-  [Callback registration](</home/sasha/linux-
-  cve/drivers/dma/fsldma.c:1245>) · [DMAengine core](</home/sasha/linux-
-  cve/drivers/dma/dmaengine.c:477>) · [DMAengine
-  wrappers](</home/sasha/linux-cve/include/linux/dmaengine.h:1375>)
-- **5.3 Record:** Allocation calls `dma_pool_create`. Release cleans
-  descriptors and destroys the pool. Issue-pending calls
-  `fsl_chan_xfer_ld_queue` under `desc_lock`. Status passes `dchan`,
-  `cookie`, and `txstate` to `dma_cookie_status` and can clean
-  descriptors before querying again. These bodies confirm the meaning of
-  the documented arguments. [Allocation](</home/sasha/linux-
-  cve/drivers/dma/fsldma.c:690>) · [Release](</home/sasha/linux-
-  cve/drivers/dma/fsldma.c:743>) · [Issue and
-  status](</home/sasha/linux-cve/drivers/dma/fsldma.c:878>)
-- **5.4 Record:** The diagnostic path is Kbuild’s optional extra-warning
-  check, or a direct userspace invocation of kernel-doc, parsing the
-  driver source. It requires neither a syscall into the driver nor
-  Freescale hardware. [Kbuild checker](</home/sasha/linux-
-  cve/scripts/Makefile.build:170>) · [Compile rule](</home/sasha/linux-
-  cve/scripts/Makefile.lib:270>)
-- **5.5 Record:** Nearby `fsldma_free_desc_list` correctly documents its
-  actual `chan` argument. The full-file checker found no parameter
-  warnings after the patch. With `-Wall`, four distinct return-value
-  documentation warnings persist outside the parameter corrections.
-  [Sibling function](</home/sasha/linux-cve/drivers/dma/fsldma.c:715>)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `log_test()` and `check_exception()` are the only
+modified functions. |
+| 5.2 Callers | `check_exception()` contains both calls to `log_test()`.
+`do_test()` calls `check_exception()` at five checkpoints. Main runs
+legacy routing with and without VRF, then both nexthop-object variants
+when supported. |
+| 5.3 Callees | `check_exception()` queries routes with `ip` and matches
+the output with `grep`. `log_test()` consumes the match status, prints
+the result, and updates counters and `ret`. The script ends with `exit
+$ret`. |
+| 5.4 Reachability | The net selftests Makefile registers the script in
+`TEST_PROGS`. The kselftest runner uses the process exit status. An
+isolated IPv6 assertion failure can therefore produce a passing result
+for the entire script. [Test registration](/home/sasha/linux-
+cve/tools/testing/selftests/net/Makefile:50) ·
+[Runner](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/runner.sh:142) |
+| 5.5 Similar patterns | The neighboring `fib_tests.sh` logger already
+sets `ret=1` and increments `nfail` on an unexpected result. A search
+under the net selftests found `nxfail` only in `icmp_redirect.sh`.
+[Sibling logger](/home/sasha/linux-
+cve/tools/testing/selftests/net/fib_tests.sh:25) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Local tree applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile independently reports `7.3.6`. The
-  incorrect entries are present at lines 684, 741, 876, and 889.
-  [Version](</home/sasha/linux-cve/Makefile:2>) · [First affected
-  comment](</home/sasha/linux-cve/drivers/dma/fsldma.c:684>)
-- **6.2 Record:** **Clean apply.** Local `HEAD` and the candidate’s
-  parent both use file blob `22d62d958abd9`. `git apply --check
-  --verbose` accepted the upstream patch. No backport adjustment is
-  needed.
-- **6.3 Record:** A path-limited history search found no equivalent
-  correction. The local preimage and reproduced diagnostics directly
-  confirm the issue persists.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The checkout contains both the corrected PMTU assertion
+and the fourth argument that masks its failure. [Local assertion and
+logger call](/home/sasha/linux-
+cve/tools/testing/selftests/net/icmp_redirect.sh:308) |
+| 6.2 Application | The working file, the `HEAD` blob, and the
+candidate’s parent blob all match `b13c89a99ecb`. `git apply --check
+--verbose` succeeded. No backport adjustment is needed. |
+| 6.3 Equivalent fixes | The file history and direct execution both
+confirm the false pass persists. The earlier IPv4 workaround and IPv6
+PMTU correction addressed different parts of the script. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL**, specific to the Freescale Elo
-  DMAengine driver. `CONFIG_FSL_DMA` selects `fsldma.o` and depends on
-  `FSL_SOC`. [Kconfig](</home/sasha/linux-cve/drivers/dma/Kconfig:207>)
-  · [Driver Makefile](</home/sasha/linux-cve/drivers/dma/Makefile:36>)
-- **7.2 Record:** The last 20 local `drivers/dma/` changes show active
-  subsystem maintenance, including `ste_dma40` fixes. The most recent
-  local change to `fsldma.c` itself dates to February 2026. Blame
-  establishes the much greater age of these particular comments.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for networking regression testing. The
+changed file is a userspace kselftest for IPv4/IPv6 redirect and PMTU
+behavior. Its direct impact is on test results. |
+| 7.2 Activity | The local 20-entry net-selftest history shows active
+maintenance, including a November 2026 subtest return-value fix
+(`1c7e736601bf`). This script’s most recent local change was in May
+2025. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The direct beneficiaries are people reading or
-  validating this driver’s documentation and builders running kernel-doc
-  checks on this file.
-- **8.2 Record:** Parsing the source reproduced the warnings
-  deterministically as an ordinary user. Kbuild invokes this check for
-  in-tree sources with extra warnings enabled and accepts checker flags
-  through `KDOCFLAGS`. [Kbuild rule](</home/sasha/linux-
-  cve/scripts/Makefile.build:170>) · [KDOCFLAGS
-  documentation](</home/sasha/linux-
-  cve/Documentation/kbuild/kbuild.rst:180>)
-- **8.3 Record:** **LOW severity.** The ordinary checker exits
-  successfully while reporting ten distinct parameter warnings. With
-  `-Werror`, the same file fails with exit status 3. The patched file is
-  silent and exits 0 in both modes. No runtime failure is claimed.
-- **8.4 Record:** The benefit is narrow and demonstrated: accurate
-  parameter documentation and a passing strict check. Regression risk is
-  negligible because all ten changed lines are inside comments. That
-  trade-off favors inclusion under the requested documentation
-  exception.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Developers, stable testers, and CI systems running
+`net/icmp_redirect.sh`. |
+| 8.2 Trigger | An IPv6 route assertion returns `1`. The reporting error
+is deterministic. The complete network test creates four namespaces and
+configures links and routes, requiring network setup privileges; the
+reporting path can be exercised unprivileged with controlled route
+output. |
+| 8.3 Severity | **MEDIUM**. A failed IPv6 routing assertion can yield a
+successful test-program exit. No production crash, corruption, or
+security impact was established. |
+| 8.4 Trade-off | The benefit is restoring failure detection at all five
+IPv6 checkpoints in each routing mode. The risk is low because only
+result handling changes. Both the passing control and the IPv4 failure
+control retained their exit statuses. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for inclusion is the reproduced strict-check
-  failure, verified correction, subsystem review, exact file match, and
-  lack of dependencies. The limiting factor is low severity for ordinary
-  builds and deployed kernels. A separate stable-list discussion and a
-  full kernel build were not verified. Neither is needed to establish
-  the measured documentation defect.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local rules require user benefit and exclude trivial edits without it.
-  The strict-check result supplies a concrete benefit here. [Local
-  stable rules](</home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8>)
+**9.1 Record:** The evidence for backporting is the demonstrated false
+pass, the presence of the PMTU prerequisite, the clean application, the
+reviewer’s endorsement, and the author’s successful full run. The
+limitation is scope: the benefit accrues to users of the selftest. I
+independently tested the reporting path with controlled route output. A
+live namespace run on this exact kernel remains unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Entries match the
-  declarations. The before/after checker test passes. |
-  | Fixes a real bug affecting users | PASS | Ten distinct diagnostics
-  reproduced, including a failing strict check. |
-  | Important operational issue | FAIL | Low-severity documentation
-  defect. No crash, corruption, or runtime malfunction identified. |
-  | Small and contained | PASS | One file, four comments, +6/−4. |
-  | No new feature or API | PASS | Every edited line is a comment. |
-  | Applies to the local tree | PASS | Identical preimage and successful
-  apply check. |
+**9.2 Record:** The six requested criteria, assessed against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9), are:
 
-- **9.3 Record:** **Documentation correction.** The user’s stated
-  exception covers incorrect comments. The measured strict-check
-  improvement gives this correction value beyond wording alone.
-- **9.4 Record:** The technical evidence supports backporting the
-  standalone patch to v7.3.6 as written.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Identical v1/v2 patch IDs, 40
+passing tests reported by the author, and a locally verified failure
+case. |
+| Fixes a real user-visible bug | PASS | A failed IPv6 assertion
+produced exit `0` and zero failures. |
+| Important issue | PASS | A false success defeats the regression check.
+This meets the documented provision for consequential correctness
+issues, at medium severity. |
+| Small and contained | PASS | One shell script, 2 insertions and 8
+deletions. |
+| No new feature or API | PASS | Removes obsolete test-result handling.
+|
+| Applies to the local tree | PASS | Exact parent blob match and
+successful apply check. |
+
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies.
+
+**9.4 Record:** The false pass is reproducible in v7.3.6, and the
+candidate corrects it without changing the routing behavior under test.
 
 ### Verification
 
-| Phase | Actions performed and results |
+| Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, Makefile, `HEAD`, and project-memory
-location. The matching project has no `memory/` directory. Initial
-sandbox commands could not start because `/tmp` had exhausted its
-inodes. Read-only retries succeeded. A path-limited search on `master`
-returned no match and the `linus/master` ref was unavailable. Named
-release and origin refs identified `eb18901d48197`; its message and
-trailers match the supplied candidate. |
-| 2 | Inspected the commit stat, blob diff, all four hunks, and adjacent
-declarations. Confirmed +6/−4 in one file. The candidate passed the diff
-whitespace check. |
-| 3 | Ran bounded line-range blame, inspected the three historical
-changes, and checked ancestry against `HEAD` and adjacent release tags.
-Examined the last 20 file changes, path-limited subject searches, ten
-author-filtered DMAengine commits, and the two maintainer entries. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Checked the submission, June
-review, September reply, and original recipients using b4 and archive
-copies. Some direct web and b4 fetches failed. A b4 library query
-initially lacked configuration and succeeded after initialization.
-Direct stable-list and mirror queries did not yield a verifiable result.
-|
-| 5 | Semcode was unavailable. Used source searches and function-body
-reads to trace callback registration, dispatch, callees, the neighboring
-comment, and Kbuild’s checker invocation. |
-| 6 | Compared the working file, `HEAD` blob, and candidate-parent blob.
-Ran the upstream diff through `git apply --check --verbose`. Confirmed
-the working driver file was unchanged after the tests. |
-| 7 | Read the driver Kconfig and Makefile entries and compared path-
-limited driver and subsystem histories. |
-| 8 | Ran the local checker on the working source and a temporary copy
-of the exact candidate blob. `-none` returned 0 before and after, with
-ten distinct parameter diagnostics before and zero after. `-none
--Werror` changed from 3 to 0. The checker printed each diagnostic twice.
-With `-Wall`, four distinct return-value warnings persisted. |
-| 9 | Read the checkout’s stable rules and assessed all six requested
-criteria against the diff, checker output, and apply test. No full
-kernel build or hardware test was performed. |
+| 1 | Located the exact subject with path-limited Git history. Read the
+upstream commit object, complete message, and trailers; the v2 message
+ID matches the supplied link. |
+| 2 | Inspected `git show --numstat --patch` and every hunk. Confirmed
+one file, two modified functions, and the two top-level counter edits. |
+| 3 | Ran line-limited `git blame`, inspected all four referenced
+commits, checked ancestry with `git merge-base --is-ancestor`, and
+searched file and author history. The XFAIL introduction is absent from
+v5.13, present at v5.14-rc1, and present in `HEAD`. Checked maintainer
+roles against the local `MAINTAINERS`. |
+| 4 | Ran `b4 dig` with the commit, revision, recipient, and mbox
+options. Read both threads and compared their `git patch-id --stable`
+results. Queried the stable archive by subject terms and commit ID.
+Direct web fetches were inaccessible, and some historical queries
+returned HTTP 503; exact-message `lei` queries recovered the 2019 and
+2021 discussions. |
+| 5 | With semcode unavailable, used `git grep` and read both functions,
+their callers, the Makefile registration, the kselftest runner, its
+status constants, and the sibling logger. Confirmed the runner maps exit
+`0` to pass. |
+| 6 | Checked `git describe HEAD`, `git rev-parse HEAD`, the Makefile
+version fields, file history, blob identities, and `git apply --check
+--verbose`. All identify the expected v7.3.6 preimage. |
+| 7 | Read the latest 20 path-limited commits under
+`tools/testing/selftests/net` and compared them with the individual
+script history. |
+| 8 | Ran `bash -n` on both script versions. Exercised their actual
+`check_exception()`, `log_test()`, counters, and exit code with
+controlled `ip` output. A valid route exited `0` in both; an IPv4
+mismatch exited `1` in both; stale IPv6 PMTU changed from `[XFAIL]`/`0`
+to `[FAIL]`/`1`. The local process had no effective capabilities, so the
+full privileged topology run is **unverified locally**. |
+| 9 | Compared the observed behavior, diff size, test evidence, and
+application result against the checkout’s `Documentation/process/stable-
+kernel-rules.rst`. No claim about a missed production incident is needed
+for the decision. |
 
 **YES**
 
- drivers/dma/fsldma.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ tools/testing/selftests/net/icmp_redirect.sh | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/dma/fsldma.c b/drivers/dma/fsldma.c
-index 22d62d958abd9..6ce0e5668dc2a 100644
---- a/drivers/dma/fsldma.c
-+++ b/drivers/dma/fsldma.c
-@@ -681,7 +681,7 @@ static void fsldma_cleanup_descriptors(struct fsldma_chan *chan)
+diff --git a/tools/testing/selftests/net/icmp_redirect.sh b/tools/testing/selftests/net/icmp_redirect.sh
+index b13c89a99ecba..35357d02e823b 100755
+--- a/tools/testing/selftests/net/icmp_redirect.sh
++++ b/tools/testing/selftests/net/icmp_redirect.sh
+@@ -64,14 +64,10 @@ log_test()
+ 	local rc=$1
+ 	local expected=$2
+ 	local msg="$3"
+-	local xfail=$4
  
- /**
-  * fsl_dma_alloc_chan_resources - Allocate resources for DMA channel.
-- * @chan : Freescale DMA channel
-+ * @dchan : Freescale DMA channel
-  *
-  * This function will create a dma pool for descriptor allocation.
-  *
-@@ -738,7 +738,7 @@ static void fsldma_free_desc_list_reverse(struct fsldma_chan *chan,
+ 	if [ ${rc} -eq ${expected} ]; then
+ 		printf "TEST: %-60s  [ OK ]\n" "${msg}"
+ 		nsuccess=$((nsuccess+1))
+-	elif [ ${rc} -eq ${xfail} ]; then
+-		printf "TEST: %-60s  [XFAIL]\n" "${msg}"
+-		nxfail=$((nxfail+1))
+ 	else
+ 		ret=1
+ 		nfail=$((nfail+1))
+@@ -303,7 +299,7 @@ check_exception()
+ 		ip -netns $h1 ro get ${H1_VRF_ARG} ${H2_N2_IP} | \
+ 		grep -E -v 'mtu|redirected' | grep -q "cache"
+ 	fi
+-	log_test $? 0 "IPv4: ${desc}" 0
++	log_test $? 0 "IPv4: ${desc}"
  
- /**
-  * fsl_dma_free_chan_resources - Free all resources of the channel.
-- * @chan : Freescale DMA channel
-+ * @dchan : Freescale DMA channel
-  */
- static void fsl_dma_free_chan_resources(struct dma_chan *dchan)
- {
-@@ -873,7 +873,7 @@ static int fsl_dma_device_config(struct dma_chan *dchan,
+ 	# No PMTU info for test "redirect" and "mtu exception plus redirect"
+ 	if [ "$with_redirect" = "yes" ] && [ "$desc" != "redirect exception plus mtu" ]; then
+@@ -319,7 +315,7 @@ check_exception()
+ 		ip -netns $h1 -6 ro get ${H1_VRF_ARG} ${H2_N2_IP6} | \
+ 		grep -v "mtu" | grep -q "${R1_LLADDR}"
+ 	fi
+-	log_test $? 0 "IPv6: ${desc}" 1
++	log_test $? 0 "IPv6: ${desc}"
+ }
  
- /**
-  * fsl_dma_memcpy_issue_pending - Issue the DMA start command
-- * @chan : Freescale DMA channel
-+ * @dchan : Freescale DMA channel
-  */
- static void fsl_dma_memcpy_issue_pending(struct dma_chan *dchan)
- {
-@@ -886,7 +886,9 @@ static void fsl_dma_memcpy_issue_pending(struct dma_chan *dchan)
+ run_ping()
+@@ -485,7 +481,6 @@ which ping6 > /dev/null 2>&1 && ping6=$(which ping6) || ping6=$(which ping)
+ ret=0
+ nsuccess=0
+ nfail=0
+-nxfail=0
  
- /**
-  * fsl_tx_status - Determine the DMA status
-- * @chan : Freescale DMA channel
-+ * @dchan : Freescale DMA channel
-+ * @cookie : DMA transaction identifier
-+ * @txstate : DMA transaction state
-  */
- static enum dma_status fsl_tx_status(struct dma_chan *dchan,
- 					dma_cookie_t cookie,
+ while getopts :pv o
+ do
+@@ -530,6 +525,5 @@ fi
+ 
+ printf "\nTests passed: %3d\n" ${nsuccess}
+ printf "Tests failed: %3d\n"   ${nfail}
+-printf "Tests xfailed: %3d\n"  ${nxfail}
+ 
+ exit $ret
 -- 
 2.53.0
 
