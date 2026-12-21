@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874888;
-	b=zbd9/EeQwOTHj8fEDWzu1spu+M396Vvbluh2GTYzUS2+RLZ9jr9p5cz6MiPKIa1Z36um
-	 bQUz93vRPN2Rs28VmF1uLosbW3TemG1+SmprX3k7bzU9ZfOADlbgEBGGSryaadarCWCCr
-	 7uRoeJG2cKV1olxfCLjDQhXowErPfMlahvwsY9U5AfrDzRnjpfNMM4sfNM4U/B9spd/La
-	 vHUwH1IbveRz+cBjPnf7vYrXBdSPLT1BIjtObQqocxhL+CBaOf3DQKmVfhYGViUwgpgM6
-	 +zkyWvrxUD+2uGJvLR97KeJVdrAvJPqyaNwTt41jfJPHiAXFM50VnyS1cd//cbqiWXg==
+	t=1797874890;
+	b=5dUtmzbo9/veISfOi0LrrZNkoUTjsaAv+ARFGKZH/Is3wrMFswyh/5khsKU2W1Fg6SCY
+	 xIHTpvX1G5im9kgMcTMYZwwWSbkukAbKZliJbZS/PKAtlDR9sObkW4feEH29VHlrUFvL+
+	 x2DnNL5LfS5KY9hmAo2lm/MjxDYERn6jfxo8k8whUK7PeqU0mDvAi/lpI+zz7KEcAROcx
+	 TIyzL+D0qG1+IrwLkC6wciyisFN9sdUYxzanqverP5S422csoPGq5k8BQ7gd+5qTrIFOB
+	 UiC9pdYEL/d84pXUDR9n9ICwOd/dsMuYvST1j9c0gExFcZRwz6BX+pKmDzxyNuhU39A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ahKNnQ0kiIXBQzuPaG87a4qdo1bZtDo93matYa3IOdc=;
-	b=wpS2hHFG2dP+EvpFCw1LEfHuiEJhMnS1p4lBYNoq0FcJUNroXN1oEewq3R3odbBv3DYy
-	 8ZqV3p9/Wru/BRyb9ZbZcnQhd/OOI53zUpCK/U7M06pWBQqcKwlrQmBX71e70z4b4thjb
-	 tu32oozDXIxXXUsuFOwNlndyQsd7g8RxFOiAosmW0jDLjzdrnCO/zwgGJPxIhQkpF3FNh
-	 846PcTWrzEMq2AkCNdKdeaqJSmFaEzK6Yprn/WVJuvVXM6snSM8NB0v2wxFMYD/PcwNUK
-	 z742AHxrm7Bl0qFR9FEpx6Auy3s6KGKd9pxMLjQZASo+ScmPUC8IAEmjzC4/ST2z7dA==
+	bh=Om8Kpzhy7hCtfbVZ8bxjIfrFcGU8cnIv/j37KGKxWng=;
+	b=sG5iuG344XzuxOvHL39iuXGbhzXE7rK2lEp4TEZtGe1xHcNYNvK28A8so+ts+USQlafA
+	 k2metaw+5wWgyKGotCkz9cLJJ4Zu53pWW0MWumMvQx91aOyLEjm6K3+BdsYR6OCwSjexv
+	 3EQyH57JuCOOINfig1v/lUCOVftG3+H+l+oNkoDYLrlV5qKDCyuuUN0zBlI9jir7Vvk2M
+	 3990StYIXWURcqjzypUO+qa2DkbdlPYbMaqvdPhh1IBb3pdKF9M+eXDty0kAoE1lbl1VF
+	 qZGMnMw5bLUHfythYqq1rOZqMsaABIMeOwipPk3CUnRmtoMZssA8s4vrHiXShdGxNEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGHcacHY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvLbjcNN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067E860C0449;
-	Mon, 21 Dec 2026 17:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF9E60C045A;
+	Mon, 21 Dec 2026 17:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGHcacHY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78E01F000DA;
-	Mon, 21 Dec 2026 17:41:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvLbjcNN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B8141F000DE;
+	Mon, 21 Dec 2026 17:41:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874887;
-	bh=ahKNnQ0kiIXBQzuPaG87a4qdo1bZtDo93matYa3IOdc=;
+	s=k20260515; t=1797874889;
+	bh=Om8Kpzhy7hCtfbVZ8bxjIfrFcGU8cnIv/j37KGKxWng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BGHcacHYwBPkztcjTYNPNH0CcJzX6tdgSdKM+kanvugC13S5VnCLQg00+OkjOkDnk
-	 ubBhZOHgwLAUxliYfCoZH6Uhs/8KONo4whWYGj9eKlVp+rWi696YObkITaT3TDNDV/
-	 uvAUJ/oIlLEg07BkNuY5PBT/GFUYwvtwQlcbc8G8aQM0UnZnIH+w8s9sZ6n1XX+Bsh
-	 OQg/RjrKDyOXp7WV+DgdGFqEZhYgBGV6vhYcBP57OMVV6UvkfDcmBsRy2E07kaBEvD
-	 8ww/IQ62apuk4F701/vadSjj0yNkfSpkHK+b5bAdM3gnSJOionQdg6cZ+myvoqCcuj
-	 PwBoQKSHfs5yw==
+	b=PvLbjcNNv08RMtFMJa88R5hsKcrWbhV9DKzwo2DQi+KEbKE6xeR+zD5KL28Ha+wgQ
+	 qELG2C3NQ3ArW8tREfVrZTMGY6q6Zm1sGIhD3Ao7Jl6b0A5SqCcUZgkAzzAMTBQMV2
+	 lhVL4l+PbD5A/Qb6AIkrxo2D1sa1ZYwFFGca/VXoF8f0lEML0XD0aY3/INf1p3/8Z6
+	 ioHfL1uU8BEzNmJWauuMNY57EujBVy+3yXb01+nryfW8y+TORnd66UABzZXggO36ao
+	 zTvPsO+u4CBlR3Fc+fVMH3GUQ5Xg1igJVN6qlgSAX/rwRrrfTvONlZ1PG80TMWbeLU
+	 mn8pPjYY6EQIA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Aksh Garg <a-garg7@ti.com>,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lpieralisi@kernel.org,
-	linux-pci@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] PCI: keystone: Remove device links to PHY
-Date: Mon, 21 Dec 2026 12:03:54 -0500
-Message-ID: <20261221171316.1184659-919-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: libertas_tf: validate firmware block extents
+Date: Mon, 21 Dec 2026 12:03:55 -0500
+Message-ID: <20261221171316.1184659-920-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,394 +75,362 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit 0e279797d044f1afc962bff4a76a02711525c3bc ]
+[ Upstream commit f2e8260ad4093f9921b07686eb5cc027c38b1c7d ]
 
-This is a partial revert of the device link pieces from commit
-49229238ab47 ("PCI: keystone: Cleanup PHY handling").
+check_fwfile_format() reads each block header and trusts its data length
+before proving that both fit in the firmware image. A truncated header or
+oversized block can therefore pass malformed extents to the download path.
 
-The trouble with this is that a PHY consumer driver dereferences fields
-from struct phy, which will become no longer possible.
+Require the remaining image to contain the complete header and payload
+before accepting each block.
 
-Since commit 987351e1ea77 ("phy: core: Add consumer device link support")
-from 2019, the PHY core also adds a device link to order PHY provider and
-consumer suspend/resume operations. The reverted functionality is from
-2018 and is redundant with the PHY core now.
-
-Signed-off-by: Vladimir Oltean <vladimir.oltean@nxp.com>
-Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Reviewed-by: Aksh Garg <a-garg7@ti.com>
-Link: https://patch.msgid.link/20260912161440.1032188-4-vladimir.oltean@nxp.com
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Link: https://patch.msgid.link/20260830124810.97223-1-pengpeng@iscas.ac.cn
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0e279797d044` to the checked-out `v7.3.6` tree.** Keystone
-accepts a lane with no optional PHY, leaves its device-link pointer
-`NULL`, and later passes that pointer to `device_link_del()` during
-removal. The local implementation dereferences it. The AM654 endpoint
-binding even gives an example with no PHY property. The patch eliminates
-that teardown fault and a separate link-reference leak on probe failure.
-It applies without adjustment and cross-compiles for arm64. [Keystone
-removal](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
-keystone.c:1348) · [Device-link deletion](/home/sasha/linux-
-cve/drivers/base/core.c:1019) · [AM654 endpoint
-example](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/pci/ti,am65-pci-ep.yaml:64)
+The firmware-block bounds check should be backported to this tree. It is
+v7.3.6, the buggy parser is still the 2008 code, and the preimage blob
+matches the patch, so the change applies as written.
 
-### Phase 1 — Commit message
+`check_fwfile_format()` walks `lbtf_usb.bin` during USB probe and treats
+each block header’s `datalength` as trustworthy. A short image reads
+past the firmware buffer. A length that wraps a `u32` (`sizeof(struct
+fwheader) + blksize` stored in a `u32`) spins forever in
+`if_usb_probe()`. A last block whose length does not fit is still
+accepted, and `if_usb_send_fw_pkt()` then `memcpy()`s that length out of
+the image and into the 1574-byte `ep_out_buf`. The patch rejects a block
+unless the remaining bytes hold both the 16-byte `struct fwheader` and
+its payload, and returns failure before download.
 
-| Step | Record |
-|---|---|
-| 1.1 Record: | `PCI: keystone` · `Remove` · Drop the controller’s
-private references to PHY device links. |
-| 1.2 Record: | `Signed-off-by: Vladimir Oltean
-<vladimir.oltean@nxp.com>` and `Signed-off-by: Bjorn Helgaas
-<bhelgaas@google.com>`. `Reviewed-by: Aksh Garg <a-garg7@ti.com>`. The
-`Link:` trailer points to the [original submission](https://patch.msgid.
-link/20260912161440.1032188-4-vladimir.oltean@nxp.com). There are no
-`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-trailers. |
-| 1.3 Record: | The author explains that Keystone has accessed `struct
-phy` directly since `49229238ab47` and that `987351e1ea77` gave the PHY
-core responsibility for suspend/resume ordering. The stated motivation
-is a future change to `struct phy`. The message gives no crash trace,
-affected release, or field report. |
-| 1.4 Record: | There is a hidden fix. Probe explicitly accepts an
-absent PHY. Removal assumes every lane acquired a link. The probe-error
-loop makes a different incorrect assumption, stopping at the first empty
-slot even when earlier slots hold references. |
+## Phase 1: Commit message forensics
 
-### Phase 2 — Diff
+**Step 1.1.** Record: [wifi: libertas_tf] [validate] [reject firmware
+blocks whose header or payload extends past the image].
 
-| Step | Record |
-|---|---|
-| 2.1 Record: | One file, `drivers/pci/controller/dwc/pci-keystone.c`,
-with **4 insertions and 27 deletions**. The changes affect `struct
-keystone_pcie`, `ks_pcie_probe()`, and `ks_pcie_remove()`. |
-| 2.2 Record: | The six hunks remove the structure member, remove the
-probe-local pointer, remove allocation and per-lane link acquisition,
-redirect the reset-GPIO error, redirect the PHY-enable error, and remove
-manual deletion from both probe unwind and removal. PHY lookup errors
-still propagate. |
-| 2.3 Record: | **NULL dereference on removal.** `devm_kcalloc()` zeroes
-the array and probe skips link creation for an absent PHY. Removal
-deletes every slot. **Reference leak on probe failure.** With a
-populated lower lane and an empty higher lane, the reverse cleanup loop
-stops before dropping the lower lane’s private reference. The PHY core
-drops only its own reference. [Probe loop](/home/sasha/linux-
-cve/drivers/pci/controller/dwc/pci-keystone.c:1205) · [Error
-unwind](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
-keystone.c:1341) · [Link reference increment](/home/sasha/linux-
-cve/drivers/base/core.c:886) |
-| 2.4 Record: | The patch removes the faulty bookkeeping at its source.
-One behavior change matters for risk assessment. `phy_get()` logs a
-debug message and returns the PHY if link creation fails. Keystone
-previously made a second attempt and failed probe if that attempt
-failed. The patched driver therefore can continue without the ordering
-link in that failure case. [PHY core behavior](/home/sasha/linux-
-cve/drivers/phy/phy-core.c:820) |
+**Step 1.2.** The prepared commit message has `Signed-off-by: Pengpeng
+Hou <pengpeng@iscas.ac.cn>`, `Link:
+https://patch.msgid.link/20260830124810.97223-1-pengpeng@iscas.ac.cn`,
+and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. No
+`Reported-by:`, `Tested-by:`, `Reviewed-by:`, or `Cc: stable`. The
+mailing-list copy also has `Fixes: c305a19a0d0a ("libertas_tf: usb
+specific functions")`.
 
-### Phase 3 — Git history
+**Step 1.3.** Record: [The checker reads a block header and trusts
+`datalength` before proving the header and payload lie inside the image.
+A truncated header or an oversized block is then handed to the download
+path.] [Failure mode is malformed extents reaching
+`if_usb_send_fw_pkt()`.] [No version range in the message.] [Root cause
+is missing remaining-length checks in `check_fwfile_format()`.]
 
-| Step | Record |
-|---|---|
-| 3.1 Record: | Blame identifies `49229238ab47` as the origin of
-optional lookup, skipped link slots, and both cleanup loops. Release-tag
-ancestry places it first in v4.20. `ffdd27d36265` later changed the
-allocator to `devm_kcalloc()` and preserved zero initialization. |
-| 3.2 Record: | There is no `Fixes:` trailer. I inspected both commits
-cited in the body and verified both are ancestors of local `HEAD`. Core
-link management from `987351e1ea77` first appears in v5.6.
-`1d7cb11e1090` subsequently made core link-creation failure nonfatal. |
-| 3.3 Record: | Recent Keystone history includes module support, probe
-error handling, and an OF-node reference fix. The private link loops
-survive those changes. The candidate was submitted as patch 3/3 and
-changes only Keystone. |
-| 3.4 Record: | Oltean is listed as a Lynx SerDes PHY maintainer. His
-path-limited PCI history includes the matching DRA7xx change and PHY-
-header work. Helgaas is the listed PCI subsystem maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:21116) |
-| 3.5 Record: | The functional prerequisite is PHY-core consumer-link
-management. It exists locally. Neither sibling PCI patch nor the future
-PHY-header change is required to apply or build this one. |
+**Step 1.4.** Record: [This is an explicit bounds fix, not a cleanup
+disguised as one.]
 
-### Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-| Step | Record |
-|---|---|
-| 4.1 Record: | `b4 dig` matched the exact patch ID. `-a` found v1 of
-the controller-split series. Its cover letter identifies an earlier
-combined v9 submission. Helgaas requested the split to resolve DRA7xx
-conflicts. Garg reviewed the split series. An automated review raised
-pre-existing PM, IRQ, and DWC teardown concerns. I found no objection to
-removing the Keystone PHY links and no later Keystone revision in the
-matched discussion. [Cover letter](https://lists.openwall.net/linux-
-kernel/2026/09/12/660) · [Review thread](https://kernelthread.org/t/2026
-0912161440.1032188-1-vladimir.oltean%40nxp.com) |
-| 4.2 Record: | `b4 dig -w` confirmed that Helgaas, Manivannan
-Sadhasivam, Garg, TI contributors, and the PCI, ARM, OMAP, and kernel
-lists received the submission. Garg supplied the review trailer. |
-| 4.3 Record: | The linked message is a patch submission. The retrieved
-discussions and bug-report search yielded no Keystone hardware crash
-report, sanitizer trace, or affected-user count. |
-| 4.4 Record: | Patches 1/3 and 2/3 cover Cadence and DRA7xx. The link-
-leak reports cited in the earlier discussion concern DRA7xx. The
-evidence for the Keystone defects comes from the local Keystone code.
-[Earlier series](https://kernelthread.org/t/20260810124315.433448-1-
-vladimir.oltean%40nxp.com) |
-| 4.5 Record: | Searches of the stable archive by exact Keystone subject
-and by device-link terms returned no matches. I found no stable-specific
-nomination or objection in the retrieved material. |
+**Step 2.1.** Record:
+[`drivers/net/wireless/marvell/libertas_tf/if_usb.c`, +9/−1, function
+`check_fwfile_format()` only. Single-file surgical fix.]
 
-### Phase 5 — Code semantics
+**Step 2.2.** Record:
+- Before the header load, `totlen - len < sizeof(*fwh)` breaks out and
+  leaves `ret == 1` (failure). Previously the code cast `data` to
+  `struct fwheader` and read `dnldcmd` and `datalength` with no
+  remaining-length test.
+- After those fields are read, `blksize > totlen - len - sizeof(*fwh)`
+  likewise fails the image. Previously `FW_HAS_LAST_BLOCK` set `ret = 0`
+  for any `datalength`, and `FW_HAS_DATA_TO_RECV` did `offset =
+  sizeof(struct fwheader) + blksize` and advanced `data` and `len` with
+  no cap.
+- The `switch` and the caller in `if_usb_prog_firmware()` are unchanged.
+  Nonzero still goes to `release_fw` and skips `if_usb_send_fw_pkt()`.
 
-| Step | Record |
-|---|---|
-| 5.1 Record: | The modified functions are `ks_pcie_probe()` and
-`ks_pcie_remove()`. No function is added. |
-| 5.2 Record: | `ks_pcie_driver` registers both callbacks. The platform
-bus invokes them during driver binding and removal. Both host and
-endpoint configurations use these callbacks. [Callback
-registration](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
-keystone.c:1362) · [Platform dispatch](/home/sasha/linux-
-cve/drivers/base/platform.c:1481) |
-| 5.3 Record: | `devm_phy_optional_get()` maps `-ENODEV` to `NULL`. For
-a present PHY, `phy_get()` attempts the stateless link and devres later
-calls `phy_put()`, which removes the core reference. The PHY power and
-exit helpers accept `NULL`. In contrast, `device_link_del()` reaches
-`device_link_test()`, which reads `link->flags`. [Optional
-lookup](/home/sasha/linux-cve/drivers/phy/phy-core.c:874) · [Core
-release](/home/sasha/linux-cve/drivers/phy/phy-core.c:727) · [Flags
-access](/home/sasha/linux-cve/include/linux/device.h:1394) |
-| 5.4 Record: | Administrative driver detach reaches the removal
-callback through the driver core and platform bus. The sysfs unbind
-attribute has mode `0200`. `CONFIG_DEBUG_TEST_DRIVER_REMOVE` can also
-exercise removal after successful probe. I verified no unprivileged
-trigger. [Unbind permissions](/home/sasha/linux-
-cve/drivers/base/bus.c:235) · [Debug removal path](/home/sasha/linux-
-cve/drivers/base/dd.c:741) |
-| 5.5 Record: | The DRA7xx sibling already uses core-managed links in
-this checkout. Its PHY lookup is mandatory. Keystone’s optional lookup
-is what makes empty slots part of its normal input. [DRA7xx
-lookup](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
-dra7xx.c:736) |
+**Step 2.3.** Record: [Memory safety / logic. Out-of-bounds header read
+on a short tail; `u32` truncation of `sizeof(header) + blksize` to 0
+when `blksize == 0xfffffff0`, so `len` never reaches `totlen` and the
+`do/while` never exits; last-block success with a payload that does not
+fit, so the later `memcpy()` uses a bad length. The fix rejects those
+extents before the download path.]
 
-### Phase 6 — Local applicability
+**Step 2.4.** Record: [Obviously correct for valid images: a real
+block’s payload is copied from the file, so it already has to fit. Exact
+fit still passes (`>` rather than `>=`). Failure still prints the
+existing error and skips download. No API or locking change. Residual:
+`if_usb_send_fw_pkt()` still copies `datalength` into `ep_out_buf` with
+no `FW_MAX_DATA_BLK_SIZE` (600) cap. A block that fits in the file but
+is larger than 1554 bytes (`1574 - 20`) can still overrun that buffer.
+Mainline’s copy of this commit has the same scope.]
 
-| Step | Record |
-|---|---|
-| 6.1 Record: | `git describe HEAD` returned **`v7.3.6`**, at
-`1a0388846138`. The checked-in Keystone source contains both faulty
-loops. Its blob matches the upstream patch’s preimage exactly. |
-| 6.2 Record: | `git apply --check` passed. Applying the patch to a
-temporary copy produced the exact upstream postimage, `bd736a1624bc`.
-The patched driver cross-compiled for arm64 with Keystone host,
-endpoint, and generic PHY support enabled. |
-| 6.3 Record: | The local source and file history show no equivalent
-Keystone fix. The related DRA7xx commit changes a different driver. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem
+**Step 3.1.** Record: [`git blame` attributes the checker body to
+`c305a19a0d0a47` (`libertas_tf: usb specific functions`, 2008-08-22).
+That commit is an ancestor of HEAD. The bug has been in this driver
+since it was added.]
 
-| Step | Record |
-|---|---|
-| 7.1 Record: | **PERIPHERAL** in the requested classification. The code
-is specific to TI Keystone/AM654 DesignWare PCIe controllers. [Driver
-configuration](/home/sasha/linux-
-cve/drivers/pci/controller/dwc/Kconfig:525) |
-| 7.2 Record: | The path-limited 20-commit history shows active
-DesignWare controller maintenance, including recent probe-error, PM, and
-reference-leak fixes. Blame establishes that these particular Keystone
-loops are longstanding. |
+**Step 3.2.** Record: [The mailed patch’s `Fixes:` target is
+`c305a19a0d0a47`, present here. `git show -s` matches the title. No
+later commit in this file repairs the same checker.]
 
-### Phase 8 — Impact and risk
+**Step 3.3.** Record: [Recent history of `if_usb.c` is endpoint lookup,
+timer renames, and unrelated leak fixes. Nothing in that list is a
+prerequisite. The subject is not `N/M`. Standalone.]
 
-| Step | Record |
-|---|---|
-| 8.1 Record: | Affected users need a bound Keystone-family PCIe
-controller with an absent optional per-lane PHY. The AM654 endpoint
-binding supplies a concrete configuration example. |
-| 8.2 Record: | The removal fault follows deterministically when the
-callback visits an empty slot. The separate leak requires probe failure
-with a populated slot below an empty one. Neither depends on race
-timing. Field frequency is unknown. |
-| 8.3 Record: | **CRITICAL** under the requested oops classification.
-The source establishes a kernel NULL dereference during removal. A
-hardware oops, system-wide panic, and exploitability were not verified.
-|
-| 8.4 Record: | **High benefit on affected configurations, low
-regression risk.** The patch removes the invalid deletion and unbalanced
-link reference. Normal link creation and release stay with the PHY core.
-The residual risk is the nonfatal core link-creation failure described
-in step 2.4. |
+**Step 3.4.** Record: [`git log --author='Pengpeng Hou' --
+drivers/net/wireless/marvell/libertas_tf/` is empty in this tree.
+`MAINTAINERS` lists libertas_tf as Orphan, lists `linux-wireless` and
+`libertas-dev`, and lists Johannes Berg as maintainer of 802.11. The
+commit’s second SOB is his.]
 
-### Phase 9 — Stable rules and synthesis
+**Step 3.5.** Record: [No prerequisite commit. `struct fwheader`,
+`FW_HAS_DATA_TO_RECV`, and `FW_HAS_LAST_BLOCK` are already in
+`if_usb.h`. The same missing checks exist in
+`drivers/net/wireless/marvell/libertas/if_usb.c`; a separate libertas
+patch was posted and is not required for this one.]
 
-| Step | Record |
-|---|---|
-| 9.1 Record: | **For inclusion:** a documented optional-PHY
-configuration, a source-verified removal fault and error-path leak, an
-existing core implementation, independent review, a clean apply, and a
-successful build. **Against:** narrow hardware scope and the change in
-behavior if core link creation fails. **Unresolved:** field incidence
-and physical-board removal and suspend/resume testing. |
-| 9.2 Record: | **1. Correct and tested — PASS.** The arm64 object
-built, and an isolated test of the patched removal and PHY-disable
-callbacks passed all six one- and two-lane presence combinations using
-stubbed PM and PHY operations. **2. Real bug — PASS.** Optional lookup
-can leave a slot empty. **3. Important issue — PASS.** Removal
-dereferences that empty slot. **4. Small and contained — PASS.** One
-driver, +4/−27. **5. No new feature or API — PASS.** Only private
-bookkeeping is removed. **6. Applies locally — PASS.** Exact preimage
-and postimage verified. |
-| 9.3 Record: | No exception category is needed. This qualifies as a
-runtime correctness fix. |
-| 9.4 Record: | The removal fault gives this commit standalone stable
-value on `v7.3.6`, independent of upstream’s planned PHY API change. |
+## Phase 4: Mailing list and external research
 
-### Verification
+**Step 4.1.** Record: [Message-id
+`20260830124810.97223-1-pengpeng@iscas.ac.cn` (30 Aug 2026), archived at
+https://lists.openwall.net/linux-kernel/2026/08/30/383 and
+https://patchew.org/linux/20260830124810.97223-1-pengpeng@iscas.ac.cn/.
+Single revision, base `08dbfad3f5040f5bdb6c529da20d6d4e81fefd72`
+(present in this tree). lore.kernel.org returned 403, so replies that
+exist only there were not read. Openwall and patchew show the patch with
+no replies. No NAK found. Syzbot CI
+https://ci.syzbot.org/series/e6fc1ebc-accc-4dfc-9239-b44dd75bd7ee built
+and booted the patched tree; the KASAN fuzz session was skipped.]
 
-- **Phase 1.** Read the local Makefile, identified the release tag, and
-  located the exact non-merge commit by a path-limited subject search.
-  Compared its full message and trailers with the supplied text. The
-  matching project directory had no `memory/` index.
-- **Phase 2.** Checked `git show --numstat` and every diff hunk against
-  the complete local probe and removal functions. Read the zeroing
-  allocator, optional-PHY lookup, link reference increment, and deletion
-  implementation.
-- **Phase 3.** Ran line-limited blame, inspected the two cited commits
-  and the later PHY-core error-handling change, checked ancestry against
-  `HEAD` and release tags, and searched file and author history with
-  path limits.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read the 10-message split thread and the 14-message earlier
-  thread. Direct web fetches of lore failed, but `b4` recovered the
-  correspondence. The archive’s mbox search returned no matching stable
-  discussion and returned known messages for control queries.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function bodies to trace platform callbacks, unbind permissions,
-  devres cleanup, PHY calls, and the device-link dereference. Checked
-  the sibling driver and DT bindings.
-- **Phase 6.** Verified the local source hash, clean application, and
-  patched hash. The first isolated build attempts lacked supporting
-  kernel headers, a syscall table, and vDSO sources. After adding those
-  files from the same `HEAD`, the build produced an AArch64 object. Its
-  undefined symbols include the expected PHY helpers and no private
-  device-link calls.
-- **Phases 7–8.** Checked Kconfig, the OF match table, the endpoint
-  binding example, the DesignWare directory history, and both cleanup
-  loops. Ran the six-layout callback test against the patched functions.
-  Physical-board behavior and affected-user counts remain unverified.
-- **Phase 9.** Checked the findings against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8). The checkout’s driver source was unchanged by
-  verification.
+**Step 4.2.** Record: [To `linux-wireless@vger.kernel.org`. Cc
+`libertas-dev@lists.infradead.org` and `linux-kernel@vger.kernel.org`.
+Those are the lists in `MAINTAINERS`.]
+
+**Step 4.3.** Record: [No `Reported-by` and no syzbot bug URL on this
+patch. An earlier 25 Aug 2026 mail from Yang Zi,
+https://lists.openwall.net/linux-kernel/2026/08/25/706, describes
+`if_usb_send_fw_pkt()` copying `hdr.datalength` into the 1574-byte
+`ep_out_buf` and calls that a slab-out-of-bounds write. That mail
+contains no pasted KASAN splat and no syzbot id. Its patch was a
+different, larger change and is not this commit.]
+
+**Step 4.4.** Record: [This submission is one patch. A sibling, `wifi:
+libertas: validate firmware block extents` (`20260830140420.26399-1`),
+touches the other driver. Current mainline `if_usb.c` contains these two
+checks and does not add an `FW_MAX_DATA_BLK_SIZE` cap in the sender.]
+
+**Step 4.5.** Record: [No stable-list discussion was retrieved.
+lore.kernel.org stable search was not available (403). Absence of a
+stable tag was not treated as a reason to reject.]
+
+## Phase 5: Code semantic analysis
+
+No semantic-code index is available in this session. Call sites were
+taken from `git grep` and the file.
+
+**Step 5.1.** Record: [`check_fwfile_format()` only.]
+
+**Step 5.2.** Record: [One caller, `if_usb_prog_firmware()`, after
+`request_firmware()`. That function is `if_usb_ops.hw_prog_firmware`.
+`lbtf_add_card()` calls it directly from `if_usb_probe()`. Probe matches
+USB `1286:2001` and `05a3:8388`. This is process context on the USB
+probe path, not a packet hot path.]
+
+**Step 5.3.** Record: [The checker only reads the image and may
+`pr_err`. On success, `if_usb_prog_firmware()` reaches
+`if_usb_send_fw_pkt()`, which `memcpy()`s `sizeof(struct fwheader)` and
+then `le32_to_cpu(fwdata->hdr.datalength)` bytes from the image into
+`ep_out_buf` (`MRVDRV_ETH_TX_PACKET_BUFFER_SIZE` = `ETH_FRAME_LEN +
+sizeof(struct txpd) + EXTRA_LEN` = 1574). `usb_tx_block()` then submits
+that buffer; the copy happens first. `if_usb_send_fw_pkt()` is also
+called again from `if_usb_receive_fwload()`.]
+
+**Step 5.4.** Record: [Plug-in or boot with a matching USB device loads
+`lbtf_fw_name` (default `lbtf_usb.bin`, module param mode `0644`) and
+runs the checker before any firmware command is sent. A bad image is
+enough; no scan or data-path packet is required. Whether an unprivileged
+user can replace that file on a given distro was not verified. The
+default path is root-owned firmware plus a root-writable parameter.]
+
+**Step 5.5.** Record: [`drivers/net/wireless/marvell/libertas/if_usb.c`
+still has the unchecked loop. `FW_MAX_DATA_BLK_SIZE` is defined in
+`libertas_tf/if_usb.h` and is not used by the checker or the sender in
+this tree.]
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: [`git describe HEAD` is `v7.3.6`
+(`VERSION`/`PATCHLEVEL`/`SUBLEVEL` = 7.3.6, tagged 2026-11-23).
+`check_fwfile_format()` at
+`drivers/net/wireless/marvell/libertas_tf/if_usb.c:762` is the pre-patch
+loop. The bug dates to v2.6.28-era commit `c305a19a0d0a47`.]
+
+**Step 6.2.** Record: [Clean apply. `git rev-parse
+HEAD:drivers/net/wireless/marvell/libertas_tf/if_usb.c` is
+`b85c6d783bf7b282ca27f8ff5061dfa6f437dd70`, the same prefix as the patch
+index `b85c6d783bf7b`. The surrounding lines match the hunk context.]
+
+**Step 6.3.** Record: [`git log --grep='firmware block' --
+drivers/net/wireless/marvell/` found nothing. No other fix for this
+checker is in this tree. Raw mainline `if_usb.c` already contains both
+new checks.]
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: [Wi-Fi USB driver,
+`drivers/net/wireless/marvell/libertas_tf/`. Criticality: PERIPHERAL.
+In-tree defconfigs that set `LIBERTAS_THINFIRM_USB`:
+`arch/arm/configs/sama5_defconfig` only. Kconfig is `Marvell Libertas
+8388 USB` with thin firmware, depending on `MAC80211` and `USB`.]
+
+**Step 7.2.** Record: [The file is quiet. The checker itself is
+unchanged since 2008; later commits are tree-wide timer/allocator sweeps
+and small driver fixes. The bug is old, not a regression from a recent
+refactor.]
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: [Driver-specific and config-specific. Users of
+`LIBERTAS_THINFIRM_USB` with a matching USB device.]
+
+**Step 8.2.** Record: [Trigger is firmware programming at probe, once
+per device attach. A image shorter than 16 bytes, a tail shorter than
+one header, a `datalength` of `0xfffffff0` on `FW_HAS_DATA_TO_RECV`, or
+a last block whose `datalength` exceeds the remaining bytes all hit it.
+A normal `lbtf_usb.bin` whose blocks already fit is unaffected.
+Unprivileged reachability was not verified.]
+
+**Step 8.3.** Record: [Short image: out-of-bounds read of the firmware
+allocation in probe. Wrapping `datalength`: tight loop in
+`if_usb_probe()` with no sleep, so the probe thread stalls (soft
+lockup). Last block accepted with a length past EOF: `memcpy()` reads
+past the firmware buffer and can write past `ep_out_buf`. Severity: HIGH
+(oops / hang / out-of-bounds write). The in-file length that is still
+larger than `ep_out_buf` is a leftover hole in the sender, not a
+behavior this patch adds.]
+
+**Step 8.4.** Record: [Benefit: high for anyone who hits a truncated or
+corrupt image, because probe oopses or hangs instead of the existing
+“firmware file format check FAIL” path. Risk: very low. Nine lines,
+failure path only, valid in-file blocks still pass. Benefit outweighs
+risk.]
+
+## Phase 9: Synthesis
+
+Evidence for backporting:
+- Out-of-bounds read, probe hang, and a bad length passed into
+  `memcpy()` are present in this tree and reachable from USB probe.
+- The introducing commit is in this tree. The patch blob matches.
+  Mainline already has the same two checks.
+- The change is small, local, and fails closed.
+- Syzbot CI built and booted it. The wireless maintainer’s SOB is on the
+  commit.
+
+Evidence against:
+- Orphan driver, one in-tree defconfig, and the image is normally root-
+  installed firmware.
+- No user `Reported-by` and no pasted KASAN splat on this patch.
+- `if_usb_send_fw_pkt()` can still overrun `ep_out_buf` when
+  `datalength` fits in the file and is greater than 1554. That needs a
+  later cap; it is not a reason to keep the unfixed parser.
+
+Unresolved: public review replies on lore (403). Whether a non-root user
+can supply the firmware file on a given distribution.
+
+Stable-rules checklist:
+1. Obviously correct and tested? PASS. The inequalities match the bytes
+   the sender copies. Syzbot CI build and boot passed. Fuzz was skipped.
+2. Fixes a real bug that affects users? PASS. Corrupt or truncated
+   firmware on this hardware takes the probe path.
+3. Important issue? PASS. Out-of-bounds access and a probe hang.
+   Severity HIGH.
+4. Small and contained? PASS. One function, about 10 lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Identical preimage.
+
+Exception category: none. This is a bugfix, not a device-id, quirk, DT,
+build, or documentation change.
+
+## Verification
+
+- [Phase 1] Parsed the supplied message: Pengpeng Hou SOB, msgid link,
+  Johannes Berg SOB. No reporter, tester, or stable tag.
+- [Phase 1] Openwall copy of `20260830124810.97223-1` includes `Fixes:
+  c305a19a0d0a`.
+- [Phase 2] Read `check_fwfile_format()` at `if_usb.c:762-800` and the
+  hunk: two remaining-length checks, failure leaves `ret == 1`.
+- [Phase 2] Read `if_usb_send_fw_pkt()` at `if_usb.c:288-304`: unbounded
+  `memcpy` of `hdr.datalength` into `ep_out_buf`.
+- [Phase 2] `struct fwheader` is four `__le32`s (16 bytes).
+  `MRVDRV_ETH_TX_PACKET_BUFFER_SIZE` is `ETH_FRAME_LEN + sizeof(struct
+  txpd) + EXTRA_LEN` = 1574. `struct txpd` is 24 bytes packed. Safe
+  payload in that buffer is 1554. `FW_MAX_DATA_BLK_SIZE` is 600 and
+  unused.
+- [Phase 2] `u32` store of `16 + 0xfffffff0` truncates to 0, so the old
+  loop does not advance `len`.
+- [Phase 3] `git blame -L 762,800` → `c305a19a0d0a47`. `git merge-base
+  --is-ancestor c305a19a0d0a47 HEAD` succeeded. `git show -s` title is
+  `libertas_tf: usb specific functions`.
+- [Phase 3] `git log -20 -- if_usb.c` shows no prerequisite and no prior
+  checker fix. Author log for Pengpeng Hou in this directory is empty.
+- [Phase 3] `git merge-base --is-ancestor
+  08dbfad3f5040f5bdb6c529da20d6d4e81fefd72 HEAD` succeeded (2026-08-29
+  scsi merge).
+- [Phase 4] Openwall and patchew show a single v1. Syzbot CI: KASAN
+  build and boot passed, fuzz skipped. Yang Zi’s 25 Aug mail describes
+  the sender overflow; no splat attached.
+- [Phase 4] lore.kernel.org fetch returned 403. UNVERIFIED: review
+  replies that were not mirrored to Openwall or patchew.
+- [Phase 5] `git grep` callers: `if_usb_probe` → `lbtf_add_card` →
+  `hw_prog_firmware` → `check_fwfile_format` → `if_usb_send_fw_pkt`.
+  Second sender call from `if_usb_receive_fwload()`.
+- [Phase 5] Firmware name `lbtf_usb.bin`, `module_param_named(...,
+  0644)`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Blob `b85c6d783bf7b…`
+  matches the patch index. Checker in this tree is still the old loop.
+- [Phase 6] Raw mainline `if_usb.c` contains both `totlen - len` checks
+  and no `FW_MAX` cap in the sender.
+- [Phase 7] `MAINTAINERS`: libertas_tf Orphan; 802.11 maintainer
+  Johannes Berg. Only `sama5_defconfig` enables `LIBERTAS_THINFIRM_USB`.
+- [Phase 8] Failure modes confirmed from the probe call and the `memcpy`
+  lengths above.
+- UNVERIFIED: unprivileged firmware injection. Not used as the basis of
+  the decision; a corrupt root-installed image is enough to oops or hang
+  probe.
 
 **YES**
 
- drivers/pci/controller/dwc/pci-keystone.c | 31 +++--------------------
- 1 file changed, 4 insertions(+), 27 deletions(-)
+ drivers/net/wireless/marvell/libertas_tf/if_usb.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pci/controller/dwc/pci-keystone.c b/drivers/pci/controller/dwc/pci-keystone.c
-index 602516239a573..bd736a1624bc7 100644
---- a/drivers/pci/controller/dwc/pci-keystone.c
-+++ b/drivers/pci/controller/dwc/pci-keystone.c
-@@ -129,7 +129,6 @@ struct keystone_pcie {
- 	int			num_lanes;
- 	u32			num_viewport;
- 	struct phy		**phy;
--	struct device_link	**link;
- 	struct			device_node *msi_intc_np;
- 	struct irq_domain	*intx_irq_domain;
- 	struct device_node	*np;
-@@ -1131,7 +1130,6 @@ static int ks_pcie_probe(struct platform_device *pdev)
- 	enum dw_pcie_device_mode mode;
- 	struct dw_pcie *pci;
- 	struct keystone_pcie *ks_pcie;
--	struct device_link **link;
- 	struct gpio_desc *gpiod;
- 	struct resource *res;
- 	void __iomem *base;
-@@ -1202,31 +1200,17 @@ static int ks_pcie_probe(struct platform_device *pdev)
- 	if (!phy)
- 		return -ENOMEM;
+diff --git a/drivers/net/wireless/marvell/libertas_tf/if_usb.c b/drivers/net/wireless/marvell/libertas_tf/if_usb.c
+index b85c6d783bf7b..b9d1a33bddfce 100644
+--- a/drivers/net/wireless/marvell/libertas_tf/if_usb.c
++++ b/drivers/net/wireless/marvell/libertas_tf/if_usb.c
+@@ -769,10 +769,18 @@ static int check_fwfile_format(const u8 *data, u32 totlen)
+ 	exit = len = 0;
  
--	link = devm_kcalloc(dev, num_lanes, sizeof(*link), GFP_KERNEL);
--	if (!link)
--		return -ENOMEM;
--
- 	for (i = 0; i < num_lanes; i++) {
- 		snprintf(name, sizeof(name), "pcie-phy%d", i);
- 		phy[i] = devm_phy_optional_get(dev, name);
- 		if (IS_ERR(phy[i])) {
- 			ret = PTR_ERR(phy[i]);
--			goto err_link;
--		}
--
--		if (!phy[i])
--			continue;
--
--		link[i] = device_link_add(dev, &phy[i]->dev, DL_FLAG_STATELESS);
--		if (!link[i]) {
--			ret = -EINVAL;
--			goto err_link;
-+			goto err;
- 		}
- 	}
+ 	do {
+-		struct fwheader *fwh = (void *) data;
++		struct fwheader *fwh;
++
++		if (totlen - len < sizeof(*fwh))
++			break;
++
++		fwh = (void *)data;
  
- 	ks_pcie->np = np;
- 	ks_pcie->pci = pci;
--	ks_pcie->link = link;
- 	ks_pcie->num_lanes = num_lanes;
- 	ks_pcie->phy = phy;
- 
-@@ -1236,7 +1220,7 @@ static int ks_pcie_probe(struct platform_device *pdev)
- 		ret = PTR_ERR(gpiod);
- 		if (ret != -EPROBE_DEFER)
- 			dev_err(dev, "Failed to get reset GPIO\n");
--		goto err_link;
-+		goto err;
- 	}
- 
- 	/* Obtain references to the PHYs */
-@@ -1251,7 +1235,7 @@ static int ks_pcie_probe(struct platform_device *pdev)
- 
- 	if (ret) {
- 		dev_err(dev, "failed to enable phy\n");
--		goto err_link;
-+		goto err;
- 	}
- 
- 	platform_set_drvdata(pdev, ks_pcie);
-@@ -1338,25 +1322,18 @@ static int ks_pcie_probe(struct platform_device *pdev)
- 	pm_runtime_disable(dev);
- 	ks_pcie_disable_phy(ks_pcie);
- 
--err_link:
--	while (--i >= 0 && link[i])
--		device_link_del(link[i]);
--
-+err:
- 	return ret;
- }
- 
- static void ks_pcie_remove(struct platform_device *pdev)
- {
- 	struct keystone_pcie *ks_pcie = platform_get_drvdata(pdev);
--	struct device_link **link = ks_pcie->link;
--	int num_lanes = ks_pcie->num_lanes;
- 	struct device *dev = &pdev->dev;
- 
- 	pm_runtime_put(dev);
- 	pm_runtime_disable(dev);
- 	ks_pcie_disable_phy(ks_pcie);
--	while (num_lanes--)
--		device_link_del(link[num_lanes]);
- }
- 
- static struct platform_driver ks_pcie_driver = {
+ 		bincmd = le32_to_cpu(fwh->dnldcmd);
+ 		blksize = le32_to_cpu(fwh->datalength);
++		if (blksize > totlen - len - sizeof(*fwh))
++			break;
++
+ 		switch (bincmd) {
+ 		case FW_HAS_DATA_TO_RECV:
+ 			offset = sizeof(struct fwheader) + blksize;
 -- 
 2.53.0
 
