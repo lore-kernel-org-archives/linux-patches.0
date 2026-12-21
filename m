@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874353;
-	b=CmpqNfw+Wlq5NxRKiSlXspNmOf79axTQeHG1WUPUSyZGKsollVNI4ZansK5ktlzwGxOb
-	 NekVlW6MaseFJnuKIyaygw6cJVY1c1Eky6rPgRnqFq2MLXM6FkTecgofM7Wdv82Jg2qBm
-	 r2x2YMJO41KkXL44x77saoXRnGbEbPtGtWwfbgRSpH2kv3mhNbyLqEUgDZ6vYm+k79NIq
-	 4++6p8QQ7DLDF7W454gV/HA3eOJ9j+qVOWZST+4h7onpkgCUGySo4wGBgKIsHwH2DwRRu
-	 R88Z2k1Jv8FcH02oXfx2bCZOUhTdozrUCRHK9BOAuAESwyLRu5oxhGLJkBBAnUD0ydg==
+	t=1797874355;
+	b=TPqL0D+S1yJRnSFgA5V1lVW+9Hm15bpxRDmjLBht97QfA971aRGYUGgU1B9uMxr1wlzK
+	 EEhlrh47VoY2KeD3iN1f41fsdmucbuO58cSOWilaKZajY0xX30gcWziOA3T/BRIwR/1w7
+	 PcLl1Uu52TSrfKnRMCh7p9XeZhOO3LoLedI80zAjbPLPws4tj/qNX0vLxOksFFc4iFeKM
+	 GofrZlxiZsObnEFMRhiUBZ+bliJpVoAG9u3WwSDm0jJc6hpCMRBiTZ1/4Y8YDT7NGu8c6
+	 612PK2wrCk5wQP/b+xEWn2trWGiN1qYJcIeuhgYGWwpLRoEvKIksPERJ2do9P1zK1WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874355;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=i6TbqJR+txOwoIOn5tBaqzGiguSlz7EACh6CFtJiW58=;
-	b=gpVL2D8o7cE2KBWph4HOMHi1l8LsYXkOHm5sy4dZ85POIO6xbXDYckTbkWaa9Oe2kpI4
-	 RJdDjzI9/51IslIyBkAowj/WgGZyxLAZQqOOZq5yYtKztliLRYvzYVNMI1LTJg7XHhTea
-	 tSixEIKfANpRR6s9j6vynrr8Y0kaCSy9eqo3XEfLV0qwqxUMHgnrzQx2MMYjH1KarESb8
-	 U+niQdviZH65aEgNwUIXdjmjhAjpOV0m0JFyPxLzvQcQdvPCHTZLc9bWlJV43+dREVq3N
-	 Sw/J2mmTSOgTyIspHu7VDV0AMXLl6K4TPW0moT8HzBvxo55bePEL1wwmMIw3eOS15Pw==
+	bh=tNdi9cgbmp1B+CgQRiAJ6fxMMA9bZy8+1aIbU/UM3/s=;
+	b=TES9FWGaIxz8hOCy3gI4P7tdLit9zgop2rHsO+dbfxmTiV4Rglvz7LiYPVXjT5Anvknb
+	 VM4LhcgxzorynW0YLAnNKi43BEmA/LkcOKh+mK/MaLOqB/1vE5FJWYR3ZAbT9JsUiEKjN
+	 W9d/01/skm/dKylg+Wl2jfTN3BwPbqKfYG92t4d8oZsnLkRIhCouzN/szhTGQjKfsVKdv
+	 ojwcQLjKnp/cYJnzgyHh6o7Ed0zdkOa9OchyEvnudQF9lUgj0A4ST211Y1l5UjMQd+nWB
+	 BVNyZEZ38qbu7hhdjG+KlmjrmlKMmIwVz+dV9eamB3R7guM3LvCls1S86ikUP+ud3Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOXyI1xD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gACtI2ip;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89ACB607B8C8;
-	Mon, 21 Dec 2026 17:32:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07959610BD6F;
+	Mon, 21 Dec 2026 17:32:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOXyI1xD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419101F000DD;
-	Mon, 21 Dec 2026 17:32:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gACtI2ip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9271F000D9;
+	Mon, 21 Dec 2026 17:32:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874353;
-	bh=i6TbqJR+txOwoIOn5tBaqzGiguSlz7EACh6CFtJiW58=;
+	s=k20260515; t=1797874354;
+	bh=tNdi9cgbmp1B+CgQRiAJ6fxMMA9bZy8+1aIbU/UM3/s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WOXyI1xDcfONyjldsMWASgYQDa+TaIOwUqOWImDuLSA+6pJS6Ou8vo9j81UfmGUHZ
-	 s968XoifIUb7GS6aRj4tMQjG8brbletx1QI/q5qASeWTCjeAkwvjLPPvE/MzeO6ebA
-	 bZSsfQr/F697J6gY4fCiGOUErSlYhuNRNHnv2lZPwB3sx1tcKF/+ULIQrpR3ZSD3/m
-	 5oZGxIATcNV8c5J3JCnPh83zu0V2CWnjF2MTpajgx9ORQ/2DeYPwsZPosmTJ+80CYI
-	 5t8yaVZdkVo4blSLm40MrRxn9gjml6wtvLtL5zRZN/aP16WTJhvGQm5/YlYtxFoqia
-	 Kzcm8mQP3EH9Q==
+	b=gACtI2ipZIwY4/MHS40cDlfY0z4RPRgsQ6imUTjT86aQ1nTzJC+tgNGuTK1enBb7z
+	 1bm0aLDx8Af1ZGIA1/N/7ZS3/bjR79pDIZ/El8HOdmjlvmcYh6jcsBerqcEbAY9W6v
+	 7fS2qkZhyd0QlSTcnkjF67ssWjWu09KodmJvbcGgP2R0k/hUwlqPKft8TiVrWjABLz
+	 sxXrQzH25KCFcnFWuBAXo5M686EgFUFCYPk4YsLiDTVHeoeF/rZriolOxoBeoU5lsg
+	 9YliGLOgZycrIOQV7vkoXTQ7ZH5xRJdGuec5No0LYaR2YdHvCF4AzmF3wNEueOnbGx
+	 bDZJ5Ce4IyD7g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Muhammad Haris Awan <m.harisawan@icloud.com>,
+	syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: tlv320aic3x: Register regulator notifier from the bus probe
-Date: Mon, 21 Dec 2026 11:58:50 -0500
-Message-ID: <20261221171316.1184659-615-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] media: cx25840: return -EOPNOTSUPP instead of WARN_ON in cx25840_init
+Date: Mon, 21 Dec 2026 11:58:51 -0500
+Message-ID: <20261221171316.1184659-616-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,351 +71,349 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Muhammad Haris Awan <m.harisawan@icloud.com>
 
-[ Upstream commit 3efb5b99f642736d132c10d368e6a9818dfd0bd8 ]
+[ Upstream commit 75352cab0e264560da82420aaefdb818140f9cfe ]
 
-aic3x registers its regulator disable notifiers from the ASoC component
-probe, but the associated devres cleanup is tied to the underlying bus
-device.
+cx25840_init() implements generic mode video output configuration only
+for cx2584x chips. For other chips, it triggers a WARN_ON(1) and returns
+0, falsely indicating successful initialization while leaving the chip
+unconfigured and marking generic_mode as true.
 
-The notifiers are only mishandled when the sound card is unregistered
-and re-registered while the bus device stays bound. On that path the
-component probe runs again and re-registers the same notifier_block on
-the still-registered regulator notifier chain and corrupts the chain.
+Using WARN_ON() for unsupported hardware variants is discouraged as it
+triggers kernel warnings and syzbot alerts on faulty or unsupported
+devices.
 
-Move the notifier registration to aic3x_probe(), the shared bus probe
-helper called from the I2C and SPI probes, so it runs once per bus
-device bind, right after the supplies are requested there.
+Return -EOPNOTSUPP early if the chip is not a cx2584x variant so callers
+(such as cxusb_medion_register_analog_subdevs()) can handle the error
+cleanly.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260913101531.2787654-5-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Reported-by: syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9123948aef13fe92d706
+Tested-by: syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com
+Signed-off-by: Muhammad Haris Awan <m.harisawan@icloud.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+[hverkuil: fixed the mangled patch]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3efb5b99f642` to the checked-out Linux v7.3.6 tree.** When a
-sound card is re-registered while its TLV320AIC3x codec stays bound, the
-driver tries to register the same regulator notifier twice. On this
-tree, the notifier core warns and returns `-EEXIST` before modifying the
-chain. ASoC propagates that error, so the sound card fails to come back.
-That loss of audio is sufficient reason to backport the fix. The patch
-applies unchanged. [Notifier duplicate check](/home/sasha/linux-
-cve/kernel/notifier.c:17) · [ASoC card failure path](/home/sasha/linux-
-cve/sound/soc/soc-core.c:2063)
+Backport `75352cab0e26` to the checked-out **Linux v7.3.6** tree. During
+Medion USB probe, the decoder can warn, mark generic mode active, and
+report success even though it did not configure the requested video
+output. The bridge already handles an error from this call. The patch
+makes that error path work, applies cleanly, and compiled against
+v7.3.6.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ASoC: tlv320aic3x`. Action verb `Register`.
-The intent is to register regulator notifiers once per codec bus bind. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Link:
-https://patch.msgid.link/20260913101531.2787654-5-
-chancel.liu@oss.nxp.com` · `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete trailers. |
-| 1.3 Body | The author identifies a mismatch between component-probe
-registration and bus-device cleanup. The message claims chain corruption
-on card rebind. The local code establishes a more precise consequence:
-duplicate rejection and failed card registration. The message gives no
-affected version, codec-specific trace, or test result. |
-| 1.4 Hidden fix | The neutral subject describes a real lifecycle fix.
-Repeating component probe encounters a still-live registration owned by
-the bus device. |
+- **1.1 Record:** Subsystem `media: cx25840`. Action `return`. The patch
+  makes `cx25840_init()` return `-EOPNOTSUPP` when the detected chip
+  cannot provide generic-mode video output.
+- **1.2 Record:** `Reported-by` and `Tested-by` both name
+  `syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com`. `Closes`
+  identifies the syzbot report. The two `Signed-off-by` entries are
+  Muhammad Haris Awan `<m.harisawan@icloud.com>` and Hans Verkuil
+  `<hverkuil+cisco@kernel.org>`. Verkuil also recorded that he repaired
+  the mangled submission. The commit has no `Fixes`, `Reviewed-by`,
+  `Acked-by`, `Link`, or `Cc` trailer. [Syzbot
+  report](https://syzkaller.appspot.com/bug?extid=9123948aef13fe92d706)
+- **1.3 Record:** The author describes an unconditional state change
+  followed by a chip-specific configuration branch. On an unsupported
+  chip, the function warns and falls through to `return 0`. The message
+  gives neither an affected release nor a stack trace. The linked report
+  supplies the trace.
+- **1.4 Record:** The subject explicitly identifies the warning. The
+  additional correctness fix is preventing the caller from continuing
+  initialization on a false success.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/tlv320aic3x.c`, **13
-insertions and 15 deletions**. Two existing functions change. |
-| 2.2 Hunk behavior | `aic3x_component_probe()` loses the registration
-loop and its two local variables. `aic3x_probe()` gains that loop
-immediately after successful `devm_regulator_bulk_get()` and before
-component registration. A notifier-registration error now fails bus
-probe. |
-| 2.3 Mechanism | The four notifier blocks are embedded in the bus
-device’s private state. The fix gives registration the same lifetime as
-the blocks, the regulator handles, and their managed cleanup. |
-| 2.4 Quality and risk | The callback can now run before component
-probe. I checked its actual inputs: it uses the initialized private
-back-pointer, optional reset GPIO, and regmap. It never dereferences the
-ASoC component. On partial bus-probe failure, devres unregisters
-successful notifiers before releasing the supplies.
-[Callback](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic3x.c:1381) ·
-[Notifier cleanup](/home/sasha/linux-cve/drivers/regulator/devres.c:629)
-· [Reverse release order](/home/sasha/linux-
-cve/drivers/base/devres.c:540) |
+- **2.1 Record:** One file, `drivers/media/i2c/cx25840/cx25840-core.c`,
+  one hunk, one function, **19 additions and 21 deletions**. Most
+  changed lines unindent the supported-chip configuration.
+- **2.2 Record:** Previously, every call set `generic_mode`. Only
+  CX2584x chips received the defaults and caller overrides. Other chips
+  took `WARN_ON(1)` and returned zero. The new guard rejects those chips
+  before either state write. CX2584x chips still receive the same
+  defaults, the same overrides, and a zero return. [Local initialization
+  function](./drivers/media/i2c/cx25840/cx25840-core.c#L2288)
+- **2.3 Record:** This is an initialization-state and error-propagation
+  bug. The flag has consequences beyond this function. Video-standard
+  setup consults `generic_mode` when choosing timing values. [Local
+  timing code](/home/sasha/linux-
+  cve/drivers/media/i2c/cx25840/cx25840-core.c:1132)
+- **2.4 Record:** The guard uses the same chip predicate that already
+  controlled configuration. The diff adds no allocation, locking,
+  register I/O, or API. The material behavior change is that unsupported
+  hardware can now fail probe through the caller’s existing error path.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `5a895f8a0921` introduced the notifier loop.
-**`0bb423f2eaaf` introduced the lifetime mismatch** by converting
-registration to devres and deleting explicit unregistration from
-component removal. Ancestry checks place that change first in v5.1 and
-confirm it is in local `HEAD`. |
-| 3.2 Fixes tag | The candidate has no `Fixes:` trailer. I inspected the
-blame-identified introducing commit directly, including the deleted
-remove callback. |
-| 3.3 File history | `b015df6ac03e` renamed the probes and
-`a96d2ba2d824` separated the I²C interface. Later local changes include
-class-D initialization, endpoint support, and a clock-divider fix. The
-registration loop still lives in component probe. |
-| 3.4 Author | Chancel Liu is a recurring ASoC contributor. Local
-history includes `de27e0cadcce` on bound-component setup and
-`d091132889c1` on FSL SAI resume. Mark Brown, the final signatory, is a
-listed ASoC maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:25662) |
-| 3.5 Dependencies | The common bus helper, supply handles, callback,
-and managed notifier API all exist locally. The other series members
-change separate codec drivers. No prerequisite or adaptation is needed.
-|
+- **3.1 Record:** Blame attributes the flag assignment, `WARN_ON(1)`,
+  and `return 0` to `e81a9076b4d6`, which introduced generic-mode output
+  configuration. Its first mainline release was **v5.3**, verified
+  against the v5.2 and v5.3 tags. It is an ancestor of the local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
+  the blame-identified introducing commit independently confirms the
+  origin.
+- **3.3 Record:** `10a34367ce09` restyled the branch and preserved its
+  behavior. Later file changes include video-standard corrections
+  (`36200241f5a3`) and entity cleanup (`634be628b5cc`). Neither repairs
+  this initialization path.
+- **3.4 Record:** The author-filtered `drivers/media` history through
+  the candidate returned this commit alone. The local maintainer lookup
+  names Mauro Carvalho Chehab for this file. Hans Verkuil is credited in
+  the driver and signed off the fix.
+- **3.5 Record:** The chip predicate, configuration helper, and bridge
+  error handling are all present locally. The patch has no missing
+  prerequisite. The older search hit `35378ce14307` concerns firmware
+  workqueue allocation in other functions.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and bug report
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-**v1, patch 4/6**. Its revision search returned only v1. Mark Brown
-acknowledged applying the series upstream. The retrieved thread
-contained no objection, requested revision, or stable nomination for
-patch 4. [Submission](https://lore.kernel.org/all/20260913101531.2787654
--5-chancel.liu@oss.nxp.com/) · [Maintainer reply](https://lore.kernel.or
-g/all/178939428864.1239410.292115422550832572.b4-ty@b4/) |
-| 4.2 Review | Original recipients included ASoC maintainers Liam
-Girdwood and Mark Brown, TI and Cirrus developers, `linux-sound`, and
-`linux-kernel`. Charles Keepax reviewed patches 1, 2, 5, and 6. I found
-no individual `Reviewed-by` for patch 4. |
-| 4.3 Report and testing | The cover letter explicitly identifies
-**WM8962** as the codec the author verified. It describes TLV320AIC3x as
-another driver with the same pattern. I found no separate TLV320AIC3x
-runtime report or affected-user count. [Series cover letter](https://lor
-e.kernel.org/all/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
-| 4.4 Series | The siblings cover WM8962, WM8995, TLV320AIC31xx,
-CS42L52, and CS42L56. None supplies code used by patch 4. |
-| 4.5 Stable discussion | Targeted stable-archive searches found no
-discussion nominating or objecting to this specific fix. [Stable archive
-search](https://lore.kernel.org/stable/?q=s%3Atlv320aic3x+AND+s%3Anotifi
-er) |
+- **4.1 Record:** `b4 dig` recovered the September 4, 2026 standalone
+  submission. Its revision search found **v1**. The recovered patch
+  thread contained the submission alone. The committed note records
+  Verkuil’s formatting repair. I found no technical objection or
+  reviewer stable nomination in the material retrieved. [Original
+  submission on lore](https://lore.kernel.org/linux-media/CACaF87XKQbdLE
+  HTCLFZh=TAt__dZzWf_d1vneKU9Lnx8kAHEiA@mail.gmail.com/) · [Archived
+  copy](https://lists.openwall.net/linux-kernel/2026/09/04/1256)
+- **4.2 Record:** `b4 dig -w` confirmed that Awan addressed Mauro
+  Carvalho Chehab and copied `linux-media`, `linux-kernel`, and syzbot.
+  The maintainer was included. The available record establishes no
+  formal `Reviewed-by`.
+- **4.3 Record:** Syzbot recorded the warning at `cx25840-core.c:2313`
+  on upstream commit `940de590b839`, in the USB hub worker during Medion
+  probe. The dashboard lists reproductions and an **OK** patch test. I
+  compared the tested hunk with the local and committed function bodies.
+  Both sides match after ignoring whitespace. The number of affected
+  physical-device users is unknown. [Syzbot report and patch-test
+  result](https://syzkaller.appspot.com/bug?extid=9123948aef13fe92d706)
+- **4.4 Record:** Both `b4` and the author/subject archive lookup found
+  one unnumbered patch. No companion patch was identified.
+- **4.5 Record:** Stable-list searches by function name and syzbot
+  identifier returned no matching discussion. Archive access was
+  intermittent, so this is a bounded search result.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The changed functions are `aic3x_component_probe()`
-and `aic3x_probe()`. The unchanged `aic3x_regulator_event()` determines
-whether the earlier registration is safe. |
-| 5.2 Callers | `aic3x_i2c_probe()` and `aic3x_spi_probe()` directly
-call `aic3x_probe()`. ASoC calls the component probe through
-`soc_component_dev_aic3x.probe` when binding card components.
-[I²C](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic3x-i2c.c:40) ·
-[SPI](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic3x-spi.c:35) ·
-[Component dispatch](/home/sasha/linux-cve/sound/soc/soc-
-component.c:328) |
-| 5.3 Callees | `devm_regulator_register_notifier()` calls
-`regulator_register_notifier()`, which uses the blocking notifier chain.
-Successful registration attaches cleanup to `regulator->dev`, the
-codec’s consumer device. Duplicate registration propagates `-EEXIST` to
-the codec probe. [Managed registration](/home/sasha/linux-
-cve/drivers/regulator/devres.c:646) · [Regulator
-core](/home/sasha/linux-cve/drivers/regulator/core.c:5279) |
-| 5.4 Reachability | Card cleanup removes its components and clears
-`component->card`. A later `snd_soc_register_card()` reaches
-`snd_soc_bind_card()`, `soc_probe_link_components()`, and the codec
-probe again. The bus device can remain bound throughout. The DA850 EVM
-device tree supplies a concrete configuration with a separate sound card
-and I²C codec. [Component removal](/home/sasha/linux-cve/sound/soc/soc-
-core.c:1425) · [Card registration](/home/sasha/linux-cve/sound/soc/soc-
-core.c:2431) · [Board wiring](/home/sasha/linux-
-cve/arch/arm/boot/dts/ti/davinci/da850-evm.dts:146) |
-| 5.5 Similar patterns | Local WM8962, WM8995, and TLV320AIC31xx code
-also registers managed regulator notifiers from component probe. Their
-separate upstream patches address the same ownership pattern. |
+- **5.1 Record:** `cx25840_init()` is the only modified function. The
+  driver installs it as the V4L2 subdevice `core.init` operation.
+  [Operations table](/home/sasha/linux-
+  cve/drivers/media/i2c/cx25840/cx25840-core.c:3682)
+- **5.2 Record:** The verified caller is
+  `cxusb_medion_register_analog_subdevs()`. It calls `core.init` on the
+  `cx25840` subdevice, checks every nonzero return, logs the error, and
+  returns it before attaching the tuner. [Bridge call and error
+  check](/home/sasha/linux-cve/drivers/media/usb/dvb-usb/cxusb-
+  analog.c:1730)
+- **5.3 Record:** `to_state()` retrieves the driver state.
+  `is_cx2584x()` accepts CX25840, CX25841, CX25842, and CX25843.
+  `cx25840_vconfig_add()` merges caller-supplied fields into the stored
+  defaults. The new rejection occurs before that work. [Chip
+  predicate](/home/sasha/linux-
+  cve/drivers/media/i2c/cx25840/cx25840-core.h:118) · [Configuration
+  helper](/home/sasha/linux-
+  cve/drivers/media/i2c/cx25840/cx25840-core.c:2252)
+- **5.4 Record:** USB interface probe → `cxusb_probe()` →
+  `cxusb_medion_register_analog()` →
+  `cxusb_medion_register_analog_subdevs()` → `cx25840_init()`. On error,
+  analog registration releases the V4L2 device before video or radio
+  registration, and `cxusb_probe()` calls `dvb_usb_device_exit()` and
+  returns the error. The syzbot stack independently confirms the
+  incoming path. [Analog registration](/home/sasha/linux-
+  cve/drivers/media/usb/dvb-usb/cxusb-analog.c:1793) · [USB
+  probe](/home/sasha/linux-cve/drivers/media/usb/dvb-usb/cxusb.c:1615)
+- **5.5 Record:** The sibling `cx25840_s_video_routing()` also gates
+  output configuration on `is_cx2584x(state)` and `generic_mode`. A
+  driver-directory search found only the initialization site assigning
+  `generic_mode` and only this literal `WARN_ON(1)`. [Routing
+  code](/home/sasha/linux-
+  cve/drivers/media/i2c/cx25840/cx25840-core.c:2533)
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The offending call is present at
-[tlv320aic3x.c:1637](/home/sasha/linux-
-cve/sound/soc/codecs/tlv320aic3x.c:1637). |
-| 6.2 Backport difficulty | **Clean apply.** The local driver blob
-`b38393a8130ff` exactly matches the upstream patch preimage. `git apply
---check --verbose` succeeded. |
-| 6.3 Equivalent fix | The local component still registers the
-notifiers, and its driver has no component-remove callback to unregister
-them. File history and direct source inspection found no equivalent fix.
-|
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The checkout contains the original flag assignment,
+  warning, and success return. Its saved `.config` disables media
+  support, so that particular configuration does not exercise the
+  driver.
+- **6.2 Record:** The local driver file and the candidate’s parent have
+  the identical blob `8b7dd43ed208`. `git apply --check --verbose`
+  passed. Applying the patch to a temporary copy produced the upstream
+  result `159231b80daf`. No backport adjustment is needed.
+- **6.3 Record:** The local source and path-limited history show no
+  equivalent fix. With Medion analog support enabled in a temporary
+  v7.3.6 configuration, the baseline decoder and bridge objects
+  compiled, and the patched decoder object compiled.
 
 ### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | ASoC codec driver. **Peripheral** in kernel-wide
-scope, with a direct availability impact on cards using this codec
-family. |
-| 7.2 Activity | The latest 20 local codec-directory commits include
-power-down GPIO, unbind, clocking, and control fixes. The specific
-ownership mismatch dates to v5.1. |
+- **7.1 Record:** **PERIPHERAL.** The change is in a Conexant I²C
+  audio/video decoder. The verified affected deployment uses the Medion
+  MD95700 USB bridge’s analog support. [Local
+  Kconfig](/home/sasha/linux-cve/drivers/media/usb/dvb-usb/Kconfig:96)
+- **7.2 Record:** The driver sees occasional maintenance. Its last 20
+  local directory changes span 2019–2026. Blame shows that the faulty
+  control flow survived those changes.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using this codec through I²C or SPI with
-regulator support enabled. With `CONFIG_REGULATOR` disabled, managed
-notifier registration is a success-returning stub. The workspace
-`.config` has both `SND_SOC` and `REGULATOR` disabled. [Codec
-configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2356) ·
-[Regulator stub](/home/sasha/linux-
-cve/include/linux/regulator/consumer.h:608) |
-| 8.2 Trigger | Card re-registration while the codec stays bound. This
-is a sequential lifecycle issue and requires no timing race. The
-verified manual userspace path uses owner-write-only driver bind
-attributes. I found no ordinary unprivileged PCM trigger. Field
-frequency is unknown. [Driver attributes](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **Medium overall**: the affected card cannot
-instantiate after rebind, so its audio is unavailable. The local
-duplicate check preserves the chain. The evidence establishes neither
-memory corruption nor a system-wide crash. |
-| 8.4 Trade-off | **High benefit on the affected path, low backport
-risk.** Registration moves earlier, which changes callback availability
-and when allocation errors surface. The required callback state is
-already initialized, error handling remains device-managed, and both
-transports use the corrected helper. |
+- **8.1 Record:** Exposure is driver- and configuration-specific.
+  `CONFIG_DVB_USB_CXUSB_ANALOG` selects `CONFIG_VIDEO_CX25840` on the
+  verified path.
+- **8.2 Record:** The failure occurs when Medion analog probe requests
+  generic output and the decoder identifies as a variant outside the
+  supported set. Syzbot demonstrated it during enumeration. Physical-
+  device frequency and direct unprivileged userspace reachability are
+  unverified.
+- **8.3 Record:** **MEDIUM** for the observed warning, incorrect driver
+  state, and false success. On systems configured with
+  `panic_on_warn=1`, the same warning can cause a **CRITICAL** system
+  panic. The report establishes the warning. The conditional panic
+  follows directly from the local warning handler. [Kernel warning
+  policy](/home/sasha/linux-cve/Documentation/admin-
+  guide/sysctl/kernel.rst:893) · [Panic check](/home/sasha/linux-
+  cve/kernel/panic.c:528)
+- **8.4 Record:** Benefit is concrete for affected configurations and
+  regression risk is low. The main compatibility consideration is that
+  the entire Medion probe can now fail when its decoder cannot supply
+  the requested mode. The bridge already implements that unwind, and the
+  supported-chip path retains its previous behavior.
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-**9.1 Record:** The case for backporting rests on a verified card-
-registration failure, an exact source match, correct cleanup ordering,
-and a focused test of the patched probes. The limits are the narrow
-trigger, unknown field frequency, and absence of a TLV320AIC3x hardware
-rebind test.
-
-**9.2 Record:** I evaluated the six requested criteria against the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8).
+- **9.1 Record:** Evidence for backporting includes the reproduced
+  warning, incorrect success return, existing caller cleanup, successful
+  syzbot test, exact preimage match, and local compilation. The trade-
+  off is probe rejection on unsupported hardware. No physical-device
+  runtime test or field incidence count was verified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Callback inputs and teardown
-order verified. Patched object compiled with regulator support. A mocked
-lifecycle test exercised the exact patched probe bodies. Hardware
-testing reported upstream covered WM8962. |
-| Fixes a real user-visible bug | **PASS** | `-EEXIST` propagates
-through component probe and prevents card registration. |
-| Important issue | **PASS** | The affected sound card loses
-functionality after rebind. |
-| Small and contained | **PASS** | One file, two functions, `+13/−15`. |
-| No new features or APIs | **PASS** | Moves an existing loop using the
-existing callback and API. |
-| Applies to the local tree | **PASS** | Identical preimage and
-successful apply check. |
+| Obviously correct and tested | PASS | Existing chip predicate,
+matching syzbot-tested function, successful object build |
+| Fixes a real bug | PASS | Recorded warning and a verified caller that
+accepts the old false success |
+| Important issue | PASS | Hardware probe proceeds with an unconfigured
+decoder, with a conditional panic on warning |
+| Small and contained | PASS | One hunk in one function, +19/−21
+including indentation |
+| No new feature or API | PASS | Existing callback, signature,
+capability test, and caller error path |
+| Applies to this tree | PASS | Exact preimage, clean apply, matching
+result blob, successful compilation |
 
-**9.3 Record:** No exception category is needed. This is a driver
-correctness fix.
-
-**9.4 Record:** The verified loss of card functionality outweighs the
-limited change in probe timing.
+- **9.3 Record:** No exception is needed. This qualifies as a driver
+  correctness fix.
+- **9.4 Record:** The tested change addresses a reachable v7.3.6 defect
+  with a clean, standalone backport.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in `origin/master`, confirmed
-  upstream ancestry, and read the complete commit message and trailers
-  with `git show`.
-- **Phase 2.** Compared the before/after blobs, checked `--numstat`, and
-  read both changed functions, the callback, managed notifier cleanup,
-  and driver-core failure cleanup.
-- **Phase 3.** Blamed both probe regions, inspected `5a895f8a0921` and
-  `0bb423f2eaaf`, and checked ancestry against v5.0, v5.1, and local
-  `HEAD`. Path-limited file, author, and follow-up history supported the
-  provenance and dependency findings.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the cover letter, six patches, four review replies, and maintainer
-  reply. Direct web fetches failed and direct HTTP archive searches
-  returned 403. `b4` retrieved the thread, and `lei` completed the
-  report and stable-list searches.
-- **Phase 5.** Semcode was unavailable. Source searches traced both bus
-  probes, card removal and re-registration, error propagation, consumer
-  ownership, and sibling drivers. Checked the DA850 EVM card-to-codec
-  link.
-- **Phase 6.** Verified the tag and Makefile version, compared the local
-  and upstream preimage hashes, ran the apply check, and inspected
-  current code for alternative cleanup.
-- **Phase 7.** Read the ASoC `MAINTAINERS` entry and the latest 20 local
-  commits under `sound/soc/codecs`.
-- **Phase 8.** Checked codec Kconfig, regulator stubs, workspace
-  configuration, bind-attribute modes, and the notifier core’s duplicate
-  check. Traced `-EEXIST` through ASoC’s error and cleanup paths.
-- **Phase 9.** Compiled the patched codec object against the checkout’s
-  headers with ASoC and regulator support enabled for that compilation.
-  Confirmed the object references the real regulator registration API. A
-  host test using the patched probe and callback bodies with mocked
-  services passed four registrations, an early disable callback, two
-  successive component probes without re-registration, and registration
-  failure at each of the four supplies. **Unverified:** physical
-  TLV320AIC3x rebind behavior and deployment frequency.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject in path-limited mainline history. `git show`
+verified the message, author, trailers, and maintainer note for
+`75352cab0e26`. |
+| 2 | Inspected the full diff, whitespace-insensitive diff, `--numstat`,
+and local uses of `generic_mode`. Confirmed scope, both return paths,
+and the identical supported-chip settings. |
+| 3 | Ran line-limited blame, inspected the introducing and style
+commits, checked release-tag contents and ancestry, and searched file
+and author history. Confirmed the v5.3 origin and the absence of a
+missing dependency. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Initial HTTP 503s and direct
+web-fetch failures were recovered through retries, the archived
+submission, and `lei`. Corrected an unsupported `lei` text-output
+invocation and repeated the stable searches in JSON. Read the syzbot
+dashboard and test patch. Its advertised preimage hash did not resolve
+locally, so I compared both hunk bodies directly and verified both
+matches. |
+| 5 | Searched callback registrations and `core.init` calls, then
+inspected the chip predicate, V4L2 dispatch, configuration helper,
+sibling routing operation, and bridge cleanup. Compared the call chain
+with syzbot’s stack. |
+| 6 | Checked `git describe`, Makefile version fields, ancestry, file
+hashes, application, and path history. An initial forced object build
+against the media-disabled configuration failed in existing media-entity
+code. A temporary media-enabled configuration built the baseline
+decoder, both bridge objects, and the patched decoder. A scratch
+`.gitattributes` warning did not affect the verified output hash. |
+| 7 | Checked `MAINTAINERS`, `get_maintainer.pl`, bridge Kconfig, and
+the last 20 driver-directory commits for ownership, hardware scope, and
+maintenance activity. |
+| 8 | Checked the probe conditions, error returns, syzbot trace, and
+`__warn()` panic handling. Physical-hardware behavior after patching and
+unprivileged reachability remain unverified. |
+| 9 | Compared the verified results with the checkout’s stable rules.
+The recommendation rests on the driver behavior, test evidence, and
+local applicability. |
 
 **YES**
 
- sound/soc/codecs/tlv320aic3x.c | 28 +++++++++++++---------------
- 1 file changed, 13 insertions(+), 15 deletions(-)
+ drivers/media/i2c/cx25840/cx25840-core.c | 40 +++++++++++-------------
+ 1 file changed, 19 insertions(+), 21 deletions(-)
 
-diff --git a/sound/soc/codecs/tlv320aic3x.c b/sound/soc/codecs/tlv320aic3x.c
-index b38393a8130ff..405c60ec1448a 100644
---- a/sound/soc/codecs/tlv320aic3x.c
-+++ b/sound/soc/codecs/tlv320aic3x.c
-@@ -1627,24 +1627,9 @@ static int aic3x_init(struct snd_soc_component *component)
- static int aic3x_component_probe(struct snd_soc_component *component)
+diff --git a/drivers/media/i2c/cx25840/cx25840-core.c b/drivers/media/i2c/cx25840/cx25840-core.c
+index 8b7dd43ed208f..159231b80dafb 100644
+--- a/drivers/media/i2c/cx25840/cx25840-core.c
++++ b/drivers/media/i2c/cx25840/cx25840-core.c
+@@ -2289,29 +2289,27 @@ static int cx25840_init(struct v4l2_subdev *sd, u32 val)
  {
- 	struct aic3x_priv *aic3x = snd_soc_component_get_drvdata(component);
--	int ret, i;
+ 	struct cx25840_state *state = to_state(sd);
  
- 	aic3x->component = component;
- 
--	for (i = 0; i < ARRAY_SIZE(aic3x->supplies); i++) {
--		aic3x->disable_nb[i].nb.notifier_call = aic3x_regulator_event;
--		aic3x->disable_nb[i].aic3x = aic3x;
--		ret = devm_regulator_register_notifier(
--						aic3x->supplies[i].consumer,
--						&aic3x->disable_nb[i].nb);
--		if (ret) {
--			dev_err(component->dev,
--				"Failed to request regulator notifier: %d\n",
--				 ret);
--			return ret;
--		}
--	}
--
- 	regcache_mark_dirty(aic3x->regmap);
- 	aic3x_init(component);
- 
-@@ -1845,6 +1830,19 @@ int aic3x_probe(struct device *dev, struct regmap *regmap, kernel_ulong_t driver
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to request supplies\n");
- 
-+	for (i = 0; i < ARRAY_SIZE(aic3x->supplies); i++) {
-+		aic3x->disable_nb[i].nb.notifier_call = aic3x_regulator_event;
-+		aic3x->disable_nb[i].aic3x = aic3x;
-+		ret = devm_regulator_register_notifier(aic3x->supplies[i].consumer,
-+						       &aic3x->disable_nb[i].nb);
-+		if (ret) {
-+			dev_err(dev,
-+				"Failed to request regulator notifier: %d\n",
-+				ret);
-+			return ret;
-+		}
-+	}
++	if (!is_cx2584x(state))
++		return -EOPNOTSUPP;
 +
- 	aic3x_configure_ocmv(dev, aic3x);
+ 	state->generic_mode = true;
  
- 	ret = devm_snd_soc_register_component(dev, &soc_component_dev_aic3x, &aic3x_dai, 1);
+-	if (is_cx2584x(state)) {
+-		/* set datasheet video output defaults */
+-		state->vid_config = CX25840_VCONFIG_FMT_BT656 |
+-				    CX25840_VCONFIG_RES_8BIT |
+-				    CX25840_VCONFIG_VBIRAW_DISABLED |
+-				    CX25840_VCONFIG_ANCDATA_ENABLED |
+-				    CX25840_VCONFIG_TASKBIT_ONE |
+-				    CX25840_VCONFIG_ACTIVE_HORIZONTAL |
+-				    CX25840_VCONFIG_VALID_NORMAL |
+-				    CX25840_VCONFIG_HRESETW_NORMAL |
+-				    CX25840_VCONFIG_CLKGATE_NONE |
+-				    CX25840_VCONFIG_DCMODE_DWORDS |
+-				    CX25840_VCONFIG_IDID0S_NORMAL |
+-				    CX25840_VCONFIG_VIPCLAMP_DISABLED;
+-
+-		/* add additional settings */
+-		cx25840_vconfig_add(state, val);
+-	} else {
+-		/* TODO: generic mode needs to be developed for other chips */
+-		WARN_ON(1);
+-	}
++	/* set datasheet video output defaults */
++	state->vid_config = CX25840_VCONFIG_FMT_BT656 |
++		CX25840_VCONFIG_RES_8BIT |
++		CX25840_VCONFIG_VBIRAW_DISABLED |
++		CX25840_VCONFIG_ANCDATA_ENABLED |
++		CX25840_VCONFIG_TASKBIT_ONE |
++		CX25840_VCONFIG_ACTIVE_HORIZONTAL |
++		CX25840_VCONFIG_VALID_NORMAL |
++		CX25840_VCONFIG_HRESETW_NORMAL |
++		CX25840_VCONFIG_CLKGATE_NONE |
++		CX25840_VCONFIG_DCMODE_DWORDS |
++		CX25840_VCONFIG_IDID0S_NORMAL |
++		CX25840_VCONFIG_VIPCLAMP_DISABLED;
++
++	/* add additional settings */
++	cx25840_vconfig_add(state, val);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
