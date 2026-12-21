@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874095;
-	b=PH+RJb62BXptOAFNMEuSQE15FOy3728YiNu08hjGyzwci05pl9x/riG3Y8HdsTD4LBu1
-	 4znzYACU4wXwqfj6AFjFcrsNrwIgz2mEhIDcG0x/N3N9LCU34o0BkGKEBbREJeqWcHcqy
-	 suo9xxillyBKNh5CXZMdvHR9n2/xN58lf3k8sLZgjGbz8urlU/T3E6ZbOT8dZfFzGu+Dh
-	 +smpgHwhfnJInNBbaRt2OKJAx7fg4uWjn9F5tzNoXWnud2Lo89A09+LhI+154CAhJ2fyO
-	 B0iVVMWCmjqWOCE4zVC1ObcGwCngoKeQTMsdC0qIG2C8FOq7xtaFoGwv4jofhDC7mzw==
+	t=1797874097;
+	b=jTWSqN3xJ67zICnj8jQUsLy8iIet2DL7/vReBc3QlylOLfg2qbix5zWux3TF6iHRTATh
+	 orUjNccpdcQx1QKb+uAtIAUF/Va+veayYdO7w/DlbwrUyIXlalbVdajT2KWgxKQWMWOCA
+	 iFMdFZCCFRNnIqpdNKuUua31IpYSVmbSXuCrxewT+FwIX6jfeWoehHze/OiazF3o2oB0A
+	 aPVsB6HEe7oTcmx0AQ9l2iuaQrY/vzATjQnUnlvKKu0hEfRQLqfOVy4Zu0aX2ZXpw0xL2
+	 HsCFVh5ZqVz70ZPD+pxJlJhgkxREpP95zLQZ5oXaGwlTPXY7vJPGGmCKWw0nc9yFUXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874097;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=t0DCChrCMEXfAQDeYS3+2MP9P/vkp2RQGKUkm1MEPp0=;
-	b=BepiOWrhB3MKzg6hLlk7lIL326vY30o50qzb82ecAU0nNQcSAo+Y1vMr0sLaDBs4m7Dm
-	 ThpPGyqNX59xu/LaKC8W4RMvL6s5RPBULUkroU2CQmGhdIdbzU9CRB77Xk4hWdRRzW61g
-	 aemv9QjQSK8J9nanjXSpBvRPixi7/lMXqT18huOVG3rZ0wVGlzxmJa4zUuCMZeVedFpB7
-	 IghwwUFTGS/wt2CMQDdg/lqsUWbw19dWZPk0mlig7rzFUBu+2RuolazVOVKuNecK/umVk
-	 ApcV3O3K3FEOiQg48siDg2uV5aOpR5hiR2dnivgZ71ZqT4Yceb/1aNU2Njr+figy8Iw==
+	bh=XNm7yoIbz8WEfce/B+ap744iw3qxaYUDRbqFzB7rsdg=;
+	b=MpfFBAOWbjGGUzkoVqFWZtJo/iR1zNpd+OsFgJPdA86o0H5WAEvT6FSQGytC+YTwG02z
+	 yUa0D7wFZ2EYyVqX6BA/qAssCEn04BU0a2tM5d2AvGq/oRdfOdMc/rrjClFtPCSrQFcPD
+	 RdixEcaIjeJRxaSQH3LRS70h5kSMyWyL1tmNtg3yCeWRDdXMQKgyWCYne0sUUMu5jyuGF
+	 q/0pJUgSp5oNS7ZoC4pa10MnrLf2SS70XMW822A068oWyqm6Lg9V5X5lj/iTObb6tMsgu
+	 MRZpryWSCmAjHB4zKIAPnyqD7rjxwAwD1cFR53tkD+U3tEVtLbzMWskNi/q/1d4o7Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbhI2lAb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2F26iyG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C5160A2614;
-	Mon, 21 Dec 2026 17:28:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01744606C89E;
+	Mon, 21 Dec 2026 17:28:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbhI2lAb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB78C1F000DB;
-	Mon, 21 Dec 2026 17:28:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2F26iyG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E89E1F000DD;
+	Mon, 21 Dec 2026 17:28:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874095;
-	bh=t0DCChrCMEXfAQDeYS3+2MP9P/vkp2RQGKUkm1MEPp0=;
+	s=k20260515; t=1797874096;
+	bh=XNm7yoIbz8WEfce/B+ap744iw3qxaYUDRbqFzB7rsdg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XbhI2lAbM9uVvxbQGHDdrHQj6HrSXHe7NuYv+9T6ft8QSpEJi4FQ4WZYgsL4nx0ib
-	 KWONBAMxWkLnHR1A2Cu+/00D2wyA8Cx17MN2H5GUIhlJBAFyD5IEle0f6auVjLhLFI
-	 EmwL27BJKQmlvnEpkEYrwfO3+1wgNymrxK46uCfb6IcVT6iXqT+ZksSdpInrJJXlUj
-	 VCr49v9IePW+59Xw5gme9h8I0qU7Ug1OP001UKeBywcjM61izDxOjKTGVLSaKf5y9F
-	 XL1aAy2PbIQONt5no2rxegHAlwgUVa0sMZSrjpe4PntlC4xs659frJbZzCqoEOo+PO
-	 OpCgjs76Oc7tQ==
+	b=a2F26iyGYnWU+aARU6+y98NFtHgvhVUdLC5y4tHRlrLQ/Gi5xMTQWGKSog1lwEunC
+	 J3feez2Lk/rssAQasZMZqhR6bxHDgnD9PsHQEjXcOeFuweEeE4PaIRDH1XYKF3DOcV
+	 VSNQrmBRqXTKLHvZqOu1wPljBOKeja+ElM8HRMax5No/N+Ih6KMDxGbUBiLV3lqMKZ
+	 /xrWBQCZTNFFfxhCw3x7jSl/L5jCc5Df4Ocdg/0hJsVIAdcjSYdnhggFonPri/evXl
+	 8+JGFYn3cLNqamoFH+jgufq6chxYCbhh1LHMYtaF6rSVZVuSOp+1vsGY7yCvSMMvrD
+	 Dwv01Sp3g32dQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chih-Kang Chang <gary.chang@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: sandrees2007-ctrl <sandrees2007@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: ps: send H2C command related to MLO info when FWIPS
-Date: Mon, 21 Dec 2026 11:56:32 -0500
-Message-ID: <20261221171316.1184659-477-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/realtek: Add quirk for Infinix BL51A7H
+Date: Mon, 21 Dec 2026 11:56:33 -0500
+Message-ID: <20261221171316.1184659-478-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,375 +71,264 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chih-Kang Chang <gary.chang@realtek.com>
+From: sandrees2007-ctrl <sandrees2007@gmail.com>
 
-[ Upstream commit 64331a0ce58e3e4c9e604fe11c890275f6c3424a ]
+[ Upstream commit 4e3cca6e4c445a4a3fac73100386754a58e67543 ]
 
-When entering FWIPS, also send the H2C command related to MLO info, the
-same as in LPS. Otherwise, the firmware cannot get enough information.
+The Infinix BL51A7H (Realtek ALC233, SSID 2782:a24a) has its internal
+speakers wired to pin 0x1b, but the BIOS pin configuration reports the
+speaker on 0x14 and leaves 0x1b disabled.  As a result the analog
+output is silent.
 
-Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260930064524.39403-2-pkshih@realtek.com
+Apply the existing ALC233_FIXUP_MEDION_MTL_SPK quirk, which maps pin
+0x1b as an internal speaker.  The same quirk is already used for the
+related Colorful L1 Plus (2782:a248) and Medion E15443 (2782:4900).
+
+Tested on the Infinix BL51A7H: the internal speakers work after the
+quirk.
+
+Signed-off-by: sandrees2007-ctrl <sandrees2007@gmail.com>
+Link: https://patch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `64331a0ce58e` to the checked-out **v7.3.6**
-tree. Its disconnected Wake-on-WLAN path enables firmware idle power
-save (FWIPS) but omits the channel or multi-link information that
-Realtek says the firmware needs to configure the hardware. The patch
-supplies that information using the command format this tree already
-selects for leisure power save (LPS). It applies cleanly, the relevant
-objects compile, and all 12 host-side routing checks passed. A missed
-wakeup or other end-to-end failure was not verified on hardware. [Local
-FWIPS path](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/wow.c:753) · [Patch
-discussion](https://lore-kernel.gnuweeb.org/linux-
-wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
+Backport `4e3cca6e4c44` to the checked-out **Linux v7.3.6** tree. The
+author verified that the quirk restores the Infinix BL51A7H’s internal
+speakers. This tree already has the required pin fixup. The only
+backport adjustment is to insert the upstream line after the Lunnen
+Ground 14 entry, because the neighboring Colorful entry is absent. I
+verified that the adjusted patch applies cleanly. [Patch for
+v7.3.6](/tmp/infinix-bl51a7h.l2MMKe1C/infinix-bl51a7h-v7.3.6.patch)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `wifi: rtw89: ps`. Action verb `send`. The
-  stated intent is to provide firmware with multi-link operation (MLO)
-  information on entry to FWIPS.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Chih-Kang
-  Chang <gary.chang@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-  <pkshih@realtek.com>`, and `Link:
-  https://patch.msgid.link/20260930064524.39403-2-pkshih@realtek.com`.
-  There are no reporter, tester, reviewer, acknowledgment, `Fixes`, or
-  stable trailers. [Original submission](https://patch.msgid.link/202609
-  30064524.39403-2-pkshih@realtek.com)
-- **1.3 Record:** The author identifies a missing firmware input. The
-  cover letter explains that firmware uses it to configure the hardware
-  during WoWLAN entry. Neither gives an affected firmware version,
-  observed wake failure, crash trace, or reproducer. [Cover letter and
-  patch](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
-- **1.4 Record:** This is a correctness fix despite the neutral subject.
-  Moving the LPS selector into a helper preserves its existing behavior.
-  Calling that helper on FWIPS entry corrects the omission.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Action `Add`. Select an
+existing speaker-pin quirk for the Infinix BL51A7H. |
+| 1.2 Tags | `Signed-off-by: sandrees2007-ctrl <sandrees2007@gmail.com>`
+· `Link:
+https://patch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com`
+· `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are all the
+trailers. The hardware test is recorded in the body. |
+| 1.3 Failure | The author reports that the BIOS identifies `0x14` as
+the speaker and disables `0x1b`, where the speakers are wired. The
+speakers were silent before the change and worked afterward. The report
+gives no affected kernel version or crash trace. |
+| 1.4 Fix behind the wording | “Add quirk” fixes a demonstrated loss of
+playback on hardware the driver already recognizes. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `fw.h` adds 11 lines, `ps.c` adds 1 and removes 6, and
-  `wow.c` adds 4 and removes 2. Total **16 additions and 8 deletions**,
-  confined to one driver. The patch adds
-  `rtw89_fw_h2c_lps_ch_ml_info_routing()` and changes
-  `rtw89_enter_lps()` and `rtw89_wow_enter_ps()`.
-- **2.2 Record:** The `fw.h` hunk moves the existing selection order
-  into the helper. `LPS_CH_INFO` takes precedence, followed by
-  `LPS_ML_INFO_V1`, then the original multi-link common-info format. The
-  `ps.c` hunk calls the helper at the same point as before. The `wow.c`
-  hunk adds one operation on the normal no-link suspend path,
-  immediately after `rtw89_fw_h2c_fwips(..., true)`. [Three-hunk
-  diff](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
-- **2.3 Record:** The bug is incomplete firmware configuration. The
-  FWIPS command encodes the MAC ID and enable bit. The separate commands
-  carry channel, bandwidth, and MLO mode information, with additional
-  fields depending on format. Sending FWIPS alone does not transmit that
-  payload. [FWIPS encoder](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:11206) · [Channel and
-  multi-link encoders](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:3244)
-- **2.4 Record:** The change is surgical and reuses the existing chip
-  guards and encoders. Its concrete regression exposure is one extra
-  allocation, firmware transaction, and completion poll on affected
-  chips during suspend. The poll has a nominal 5 ms timeout. The helper
-  does not propagate send errors to the suspend caller, consistent with
-  the existing LPS path. [Firmware transaction and
-  poll](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:3295)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c`, **+1/−0**. One
+initializer in `alc269_fixup_tbl[]`. No function changes. |
+| 2.2 Before and after | During normal codec probe, the table previously
+had no entry for `2782:a24a`. The new entry selects
+`ALC233_FIXUP_MEDION_MTL_SPK` for that subsystem ID. |
+| 2.3 Mechanism | Hardware workaround. The existing `HDA_FIXUP_PINS`
+entry supplies exactly one override, `{ 0x1b, 0x90170110 }`, identifying
+a fixed internal speaker. It makes no change to `0x14`. |
+| 2.4 Quality | The override agrees with the reported wiring and
+hardware test. The match checks the vendor and all 16 subsystem-device
+bits. The one-line change introduces no new control flow. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `0f683c2cf673` introduced the no-link FWIPS branch
-  with only the enable command. `1de40069417e` enabled net-detect on
-  RTL8922AE. Both first reached the v6.12 release cycle. LPS already had
-  a channel-info command from `e58e3117019c`. Later, `5b4ca804792a`
-  added format selection and `20380a039ddd` added the v1 choice. The
-  precise firmware revision that first needed the missing FWIPS
-  information is unverified.
-- **3.2 Record:** The candidate has no `Fixes:` target. Inspection of
-  the introducing diff confirms that the omission existed in the
-  original FWIPS branch. The subsequent `2f7dae17c48c` changed the
-  interface argument during an MLO rename.
-- **3.3 Record:** Relevant local history includes `f6409a8a0aab`, which
-  added the wait for FWIPS acknowledgment, and `c1eabaaa088d`, which
-  corrected the link ID in the LPS payload. Neither sends that payload
-  on FWIPS entry. The candidate is patch 1 of 6 and stands alone.
-- **3.4 Record:** Chih-Kang Chang is a recurring `rtw89` contributor.
-  Related work includes `dbff9040587e`, a WoWLAN RF initialization fix.
-  Ping-Ke Shih, the second signatory and submitter, is the listed
-  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:23044)
-- **3.5 Record:** All three encoders and both feature checks exist
-  locally. A nearby upstream change, `95f4fee98572a`, extends the v1
-  payload for newer firmware behind a separate feature bit. The
-  candidate uses none of its added interfaces and builds against the
-  local encoders without it.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame leads through the Realtek driver split
+`aeeb85f26c3b`. The original Medion fixup was introduced by
+`31917b7bd892`, first present in mainline v6.13. That dates the reusable
+fixup. The evidence does not establish a kernel commit or release that
+introduced the Infinix firmware mismatch. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer. The relevant history check
+was whether the existing fixup reached this tree. `31917b7bd892` is an
+ancestor of local `HEAD`. |
+| 3.3 Related changes | Upstream `ecefaa2dc097` reused the same fixup
+for the Colorful L1 Plus. Local history also contains `4d7046b68b9c`, a
+separate Acer speaker quirk. Neither supplies code needed by the Infinix
+entry. |
+| 3.4 Author | The scoped Realtek author search found this submission
+only. The SOUND maintainers listed in this checkout are Jaroslav Kysela
+and Takashi Iwai. Iwai signed and committed the change. |
+| 3.5 Prerequisites | The fixup enum, implementation, lookup table, and
+probe path all exist locally. The Colorful entry is adjacent upstream
+diff context only. |
 
 ### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search found v1 only. The sole reply to patch 1 was Ping-Ke Shih’s
-  upstream application notice. The thread contains no objections,
-  requested changes, test results, or stable nomination. [Full
-  thread](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
-- **4.2 Record:** `b4 dig -w` identified Ping-Ke Shih, `linux-
-  wireless@vger.kernel.org`, and the Realtek addresses for `gary.chang`,
-  `echuang`, `wenjie.tsai`, and `kevin_yang`. Maintainer participation
-  is verified. Independent review is undocumented. [Submission headers](
-  https://patch.msgid.link/20260930064524.39403-2-pkshih@realtek.com)
-- **4.3 Record:** The commit link leads to the patch posting. The thread
-  and targeted wireless-list search yielded no separate incident report,
-  affected-user count, or measured impact.
-- **4.4 Record:** The five siblings concern a PCI typo, RX naming, 6 GHz
-  probe cancellation, gain-table metadata, and RF initialization I/O.
-  None supplies a prerequisite for patch 1. [Series cover
-  letter](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260930064524.39403-1-pkshih@realtek.com/T/)
-- **4.5 Record:** Targeted stable-list searches for the subject and
-  `rtw89` with `FWIPS` returned no matches. I found no stable-specific
-  rationale in either direction.
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the patch by patch ID and
+found one revision, v1, submitted November 24, 2026. Iwai replied the
+next day confirming application. The two-message thread contains no
+objection, change request, or stable nomination. [Submission](https://pa
+tch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com) ·
+[Maintainer reply](https://lore.kernel.org/linux-sound/87wlq16n6i.wl-
+tiwai@suse.de/) |
+| 4.2 Recipients | The author sent the patch to Iwai and copied Kysela
+and `linux-sound@vger.kernel.org`. Iwai replied. There is no independent
+`Reviewed-by` or `Tested-by` trailer. |
+| 4.3 Bug report | The submission itself documents the before-and-after
+test on the named laptop. The model search found no separate user
+report. One hardware test is documented. |
+| 4.4 Series | A standalone, unnumbered patch. The revision search and
+author/subject archive search found no companion patch. |
+| 4.5 Stable discussion | A stable-archive search for `BL51A7H` or
+`2782:a24a` returned zero messages. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The two affected entry points are `rtw89_enter_lps()`
-  and `rtw89_wow_enter_ps()`. Both call the new routing helper in the
-  patched source.
-- **5.2 Record:** `rtw89_enter_lps()` has two driver callers, periodic
-  power-save tracking and the linked WoWLAN branch.
-  `rtw89_wow_enter_ps()` has one caller, `rtw89_wow_enable()`, during
-  suspend after WoW firmware startup. [Tracking
-  caller](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:5310) · [Suspend
-  caller](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/wow.c:1736)
-- **5.3 Record:** The helper selects `rtw89_fw_h2c_lps_ch_info()`,
-  `rtw89_fw_h2c_lps_ml_cmn_info_v1()`, or
-  `rtw89_fw_h2c_lps_ml_cmn_info()`. Each returns immediately for chips
-  outside `RTW89_CHIP_BE`. On BE hardware, the selected function builds
-  and transmits the corresponding command. [Channel
-  format](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:3244) · [Common
-  format](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:3314) · [Common v1
-  format](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:3486)
-- **5.4 Record:** The reachable path is configured WoWLAN → system
-  suspend → mac80211 `drv_suspend()` → `rtw89_ops_suspend()` →
-  `rtw89_wow_suspend()` → `rtw89_wow_enable()` → `rtw89_wow_enter_ps()`.
-  The driver selects a disconnected station only when preferred-network
-  offload is initialized with match sets and channels. [mac80211
-  dispatch](/home/sasha/linux-cve/net/mac80211/pm.c:117) · [Station
-  selection](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/wow.c:857) · [Net-detect
-  initialization](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/wow.c:1115)
-- **5.5 Record:** A driver-wide call-site search found one FWIPS enable
-  site and the corresponding disable site. Ordinary LPS provides the
-  existing example of the required sequence. I found no second FWIPS
-  entry site needing the same change.
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The changed object is the static
+`alc269_fixup_tbl[]` array. |
+| 5.2 Caller | `hda_codec_driver_probe()` invokes the registered codec
+probe. This driver registers `alc269_probe()`, covers ALC233, and passes
+the table to `snd_hda_pick_fixup()`. [HDA binding](/home/sasha/linux-
+cve/sound/hda/common/bind.c:124) · [Realtek probe](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9458) |
+| 5.3 Callees | `snd_hda_apply_fixup()` processes `HDA_FIXUP_PINS` at
+`HDA_FIXUP_ACT_PRE_PROBE`. `snd_hda_apply_pincfgs()` calls
+`snd_hda_codec_set_pincfg()` to store the driver override. [Fixup
+dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:797) ·
+[Pin override](/home/sasha/linux-cve/sound/hda/common/codec.c:516) |
+| 5.4 Reachability | Probe applies the override before
+`alc269_parse_auto_config()`. The pin parser reads the effective
+configuration, skips disconnected pins, and records speaker pins. Users
+experience the result during ordinary playback. [Probe
+ordering](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9481)
+· [Pin parser](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:207)
+|
+| 5.5 Similar cases | Local Medion E15443 `2782:4900` and Medion NM14LNL
+`1e39:ca14` select this exact fixup. The Colorful `2782:a248` example is
+verified in upstream history. [Local quirk table](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:8536) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and `make -s
-  kernelversion` returned `7.3.6`. At `HEAD` (`1a0388846138`), the no-
-  link branch ends immediately after the FWIPS enable call. [Local
-  branch](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/wow.c:759)
-- **6.2 Record:** `git apply --check --verbose` succeeded on all three
-  files with only line offsets. In a temporary copy of the driver from
-  `HEAD`, the patched `ps.o`, `wow.o`, and `fw.o` compiled against this
-  checkout. No backport edits were needed.
-- **6.3 Record:** Inspection of the current callers and file history
-  found no equivalent fix. The local link-ID correction changes what an
-  encoder writes when called. The FWIPS branch still omits the call.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The ALC233 driver and pin override are present. A search
+of `sound/` found no BL51A7H or matching subsystem-ID entry. [Existing
+fixup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7099) |
+| 6.2 Application | `git apply --check` rejected the original hunk. I
+retained its added line byte-for-byte and placed it after `2782:a212`,
+before `7017:2014`. The resulting patch passed `git apply --check
+--whitespace=error` and `checkpatch.pl`. [Local insertion
+point](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8563) |
+| 6.3 Equivalent fix | The local table, sound-tree ID search, and path-
+limited model-history search found no equivalent Infinix fix. The
+existing Medion entry matches a different subsystem device. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
-  affected code is Realtek `rtw89` wireless power management. RTL8922A
-  and RTL8922D both advertise WoWLAN net-detect in this tree. [RTL8922A
-  capabilities](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:3118) · [RTL8922D
-  capabilities](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3599)
-- **7.2 Record:** The driver is actively maintained. The last 20 local
-  subsystem changes include WoWLAN, scan offload, firmware parsing,
-  coexistence, and USB fixes.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It concerns a board-
+specific mapping in the ALSA Realtek HDA codec driver. |
+| 7.2 Activity | The last 20 local Realtek commits include recent
+speaker, microphone, and LED fixes. Examples include the ASUS ExpertBook
+speaker fix `99ccb7bc18e8` and Acer Aspire speaker fix `4d7046b68b9c`. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is hardware- and configuration-specific. It
-  requires the `rtw89` driver, power-management support, a BE chip using
-  WoWLAN net-detect, and a selected no-link station. An active multi-
-  link association is not required. [WoWLAN
-  configuration](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:7551) · [No-link
-  predicate](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/wow.h:105)
-- **8.2 Record:** The omission occurs on every successful entry into
-  this branch. It is independent of timing. Configuring the WoWLAN
-  trigger through `NL80211_CMD_SET_WOWLAN` requires `CAP_NET_ADMIN` in
-  the applicable namespace. How frequently users suspend with net-detect
-  enabled is unknown. [nl80211 permission](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20284) · [Capability
-  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-- **8.3 Record:** **MEDIUM** for the verified failure mode. Firmware
-  enters this power-save path without driver-supplied hardware
-  configuration data that the vendor identifies as needed. The evidence
-  does not establish a missed network, failed resume, crash, or security
-  impact.
-- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
-  corrects a repeatable omission in an advertised suspend feature using
-  the driver’s existing firmware-version selection. The extra
-  transaction and bounded poll are the material costs. The residual
-  uncertainty is firmware behavior on physical devices.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of the matching BL51A7H audio hardware with
+the ALC269-family driver enabled through `CONFIG_SND_HDA_CODEC_ALC269`.
+|
+| 8.2 Trigger | Normal codec probe on the affected firmware establishes
+the routing. An unprivileged user with PCM playback access can encounter
+the silence during ordinary use. The quirk lookup runs at probe time. |
+| 8.3 Severity | **MEDIUM** overall. The documented failure is complete
+loss of built-in speaker playback on the affected laptop. |
+| 8.4 Trade-off | **High benefit on the affected hardware, very low
+regression risk.** The author observed restored sound, the subsystem
+match is exact, and the selected fixup changes one pin. |
 
 ### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for inclusion is the confirmed omission, the
-  vendor’s explanation of the data’s purpose, a reachable path on
-  supported hardware, and a clean, build-tested backport. Evidence
-  limiting the benefit is the narrow trigger and lack of a documented
-  end-user symptom. On-device behavior, failure frequency, and exact
-  affected firmware revisions remain unverified.
-- **9.2 Record:**
-
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Existing selection order
-  preserved, three objects compiled, and 12 host-side cases passed.
-  Testing covered routing and call order only. |
-  | Fixes a real bug affecting users | PASS | The advertised net-detect
-  path omits firmware configuration identified as necessary by the
-  driver vendor. |
-  | Important issue | PASS | Functional correctness of an existing
-  hardware suspend feature, assessed as medium severity. |
-  | Small and contained | PASS | 16 additions and 8 deletions within
-  `rtw89`. |
-  | No new feature or public API | PASS | Reuses existing firmware
-  commands, feature checks, and WoWLAN support. |
-  | Applies to this tree | PASS | Clean application and successful
-  object builds on v7.3.6. |
-
-- **9.3 Record:** No special exception is needed. This is a
-  driver–firmware protocol correction for an existing feature.
-- **9.4 Record:** The verified defect is sufficient for inclusion. The
-  decision does not depend on inferring a crash or a missed wakeup.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | Hardware test, maintainer acceptance, exact ID
+match, existing implementation, and verified local application favor
+inclusion. The only integration issue was the missing context line. The
+first affected kernel, wider user count, and an independent v7.3.6
+hardware retest remain unverified. |
+| 9.2 Stable criteria | **1 PASS** — code matches the wiring correction
+and the author tested the hardware. **2 PASS** — silent speakers are a
+demonstrated user-visible bug. **3 PASS** — loss of a hardware function
+qualifies under the explicit hardware-quirk rule. **4 PASS** — one line
+in one table. **5 PASS** — no feature or API addition. **6 PASS** — the
+context-adjusted patch applies to this checkout. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exception | Hardware-specific quirk in an existing driver,
+implemented by adding one subsystem ID. |
+| 9.4 Decision basis | Restoring a tested hardware function justifies
+the narrow change. The local backport needs only the Infinix entry. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact commit with a subject- and path-limited Git
-search. Read its full message and trailers. Checked the project-memory
-location. This checkout has no matching `memory/` directory. |
-| 2 | Read `git show --numstat --patch` and all three hunks. Compared
-the selector order and inspected the local FWIPS and LPS payloads, chip
-guards, error handling, and polling. |
-| 3 | Ran line-limited blame on `wow.c`, `ps.c`, and the `fw.h`
-insertion context. Read the introducing and related commits, checked
-release ancestry, and searched path-limited file, function, and author
-history. Verified the maintainer in `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
-the eight-message thread and checked its archive mirror. Direct web and
-Atom fetches failed, and initial archive-library calls needed
-configuration initialization. The working list-qualified searches
-returned the wireless series and pull requests, and no stable match. A
-control query for a known `rtw89` stable subject succeeded. |
-| 5 | Semcode was unavailable. Used `git grep` and direct source reads
-to trace callers, suspend dispatch, station selection, feature routing,
-firmware encoders, and FWIPS enable/disable sites. |
-| 6 | Verified the tag, Makefile version, ancestry, and local driver
-contents. Dry-applied the exact diff, then applied it to a temporary
-copy. Built the three relevant objects with power management enabled and
-`CONFIG_RTW89_CORE=m` for the external build. Confirmed the expected H2C
-symbol references in `wow.o`. The checkout’s driver files remained
-clean. |
-| 7 | Inspected the last 20 local driver commits and both RTL8922 chip
-capability tables. |
-| 8 | Checked nl80211 permissions, net-detect prerequisites, and
-completion timeouts. Exercised the patched routing code with stubbed
-command senders across three link states and four firmware feature-bit
-combinations. All 12 cases passed, including FWIPS-first ordering and
-format precedence. The host’s wireless device uses `mt7925e`, so Realtek
-suspend/wake behavior remains unverified. |
-| 9 | Compared the findings against the checked-out stable rules. The
-recommendation rests on the missing firmware input and verified local
-applicability. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6) |
+- **Phase 1.** Located the exact subject on `origin/master`. `git show
+  -s --format=fuller` verified the commit, author, committer, message,
+  test statement, and trailers.
+- **Phase 2.** `git show --numstat --patch` confirmed one insertion and
+  identified the table. Read the full local fixup, the quirk macro, the
+  ID matcher, and the HDA pin definitions to verify the pin value and
+  match scope.
+- **Phase 3.** Blamed the local fixup and both versions of the insertion
+  area. Inspected the Medion, driver-split, and Colorful commits. Used
+  `git merge-base --is-ancestor` for local membership and release
+  boundaries. Reviewed path-limited file, author, and related-subject
+  histories and the SOUND entry in `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Read both messages from the retrieved mbox. Direct web retrieval
+  failed, but `b4` recovered the discussion and live `lei q --no-save`
+  queries verified the model, author, and stable-list search results.
+- **Phase 5.** Semcode was unavailable. Source searches and reads
+  verified codec registration, the probe callback, SSID selection, fixup
+  dispatch, pin-cache precedence, parser behavior, and sibling quirk
+  entries.
+- **Phase 6.** Checked the Makefile version, `git describe HEAD`,
+  relevant source against `HEAD`, sound-tree identifiers, and file
+  history. Dry-ran both patch forms and compared their added lines. The
+  raw diff alone drew a missing-description warning from
+  `checkpatch.pl`; the complete adjusted patch passed.
+- **Phase 7.** Read the driver Kconfig and Makefile and the latest 20
+  local commits under `sound/hda/codecs/realtek/` to verify
+  configuration, subsystem scope, and activity.
+- **Phase 8.** Checked ALSA PCM playback registration and the codec
+  probe path. The severity and risk ratings are judgments based on those
+  paths, the exact-match macro, and the author’s hardware result.
+- **Phase 9.** Checked the decision against the local stable rules.
+  Local verification covered source semantics and patch application. I
+  did not build the kernel or rerun the hardware test.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/fw.h  | 11 +++++++++++
- drivers/net/wireless/realtek/rtw89/ps.c  |  7 +------
- drivers/net/wireless/realtek/rtw89/wow.c |  6 ++++--
- 3 files changed, 16 insertions(+), 8 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/fw.h b/drivers/net/wireless/realtek/rtw89/fw.h
-index d99cd5563b6f5..6c65527bb7bd2 100644
---- a/drivers/net/wireless/realtek/rtw89/fw.h
-+++ b/drivers/net/wireless/realtek/rtw89/fw.h
-@@ -5824,6 +5824,17 @@ int rtw89_chip_h2c_wow_cam_update(struct rtw89_dev *rtwdev,
- 	return chip->ops->h2c_wow_cam_update(rtwdev, cam_info);
- }
- 
-+static inline void rtw89_fw_h2c_lps_ch_ml_info_routing(struct rtw89_dev *rtwdev,
-+						       struct rtw89_vif *rtwvif)
-+{
-+	if (RTW89_CHK_FW_FEATURE(LPS_CH_INFO, &rtwdev->fw))
-+		rtw89_fw_h2c_lps_ch_info(rtwdev, rtwvif);
-+	else if (RTW89_CHK_FW_FEATURE(LPS_ML_INFO_V1, &rtwdev->fw))
-+		rtw89_fw_h2c_lps_ml_cmn_info_v1(rtwdev, rtwvif);
-+	else
-+		rtw89_fw_h2c_lps_ml_cmn_info(rtwdev, rtwvif);
-+}
-+
- /* Must consider compatibility; don't insert new in the mid.
-  * Fill each field's default value in rtw89_regd_entcpy().
-  */
-diff --git a/drivers/net/wireless/realtek/rtw89/ps.c b/drivers/net/wireless/realtek/rtw89/ps.c
-index 31bb5dcd284ae..2a35bf2e54dba 100644
---- a/drivers/net/wireless/realtek/rtw89/ps.c
-+++ b/drivers/net/wireless/realtek/rtw89/ps.c
-@@ -187,12 +187,7 @@ void rtw89_enter_lps(struct rtw89_dev *rtwdev, struct rtw89_vif *rtwvif,
- 
- 	rtw89_fw_h2c_rf_ps_info(rtwdev, rtwvif);
- 
--	if (RTW89_CHK_FW_FEATURE(LPS_CH_INFO, &rtwdev->fw))
--		rtw89_fw_h2c_lps_ch_info(rtwdev, rtwvif);
--	else if (RTW89_CHK_FW_FEATURE(LPS_ML_INFO_V1, &rtwdev->fw))
--		rtw89_fw_h2c_lps_ml_cmn_info_v1(rtwdev, rtwvif);
--	else
--		rtw89_fw_h2c_lps_ml_cmn_info(rtwdev, rtwvif);
-+	rtw89_fw_h2c_lps_ch_ml_info_routing(rtwdev, rtwvif);
- 
- 	if (ps_mode && can_ps_mode)
- 		__rtw89_enter_ps_mode(rtwdev);
-diff --git a/drivers/net/wireless/realtek/rtw89/wow.c b/drivers/net/wireless/realtek/rtw89/wow.c
-index c3ac4c313fd05..b74fdbb035771 100644
---- a/drivers/net/wireless/realtek/rtw89/wow.c
-+++ b/drivers/net/wireless/realtek/rtw89/wow.c
-@@ -757,10 +757,12 @@ static void rtw89_wow_enter_ps(struct rtw89_dev *rtwdev)
- {
- 	struct rtw89_vif_link *rtwvif_link = rtwdev->wow.rtwvif_link;
- 
--	if (rtw89_wow_mgd_linked(rtwdev))
-+	if (rtw89_wow_mgd_linked(rtwdev)) {
- 		rtw89_enter_lps(rtwdev, rtwvif_link->rtwvif, false);
--	else if (rtw89_wow_no_link(rtwdev))
-+	} else if (rtw89_wow_no_link(rtwdev)) {
- 		rtw89_fw_h2c_fwips(rtwdev, rtwvif_link, true);
-+		rtw89_fw_h2c_lps_ch_ml_info_routing(rtwdev, rtwvif_link->rtwvif);
-+	}
- }
- 
- static void rtw89_wow_leave_ps(struct rtw89_dev *rtwdev, bool enable_wow)
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 1765e05ad5a77..fd728ff58075d 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8808,6 +8808,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x2782, 0xa128, "Positivo N15RPE-S", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
+ 	SND_PCI_QUIRK(0x2782, 0xa212, "Lunnen Ground 14", ALC269VC_FIXUP_LUNNEN_GROUND_14),
+ 	SND_PCI_QUIRK(0x2782, 0xa248, "COLORFUL L1 Plus", ALC233_FIXUP_MEDION_MTL_SPK),
++	SND_PCI_QUIRK(0x2782, 0xa24a, "Infinix BL51A7H", ALC233_FIXUP_MEDION_MTL_SPK),
+ 	SND_PCI_QUIRK(0x7017, 0x2014, "Star Labs StarFighter", ALC233_FIXUP_STARLABS_STARFIGHTER),
+ 	SND_PCI_QUIRK(0x8086, 0x2073, "Intel NUC 8 Hades Canyon",
+ 		      ALC700_FIXUP_INTEL_HADES_CANYON),
 -- 
 2.53.0
 
