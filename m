@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868604;
-	b=2SaE3itH60mIomw9Z9njVVhBiG0mc20AG73VgKnSZ1GrbVoPYrVaziQtO0z/KJ9zwjl4
-	 +EHbQM2+t5FD3XI1immy1GTpmWndu0mhKo+nPDiJrAKdGyoWJrxY73XLaHQzbC4YR6FNN
-	 rRz3sM7eA1mJNiVS5BipCrkKnxqFPfA8R+8vuIWiLdlYZrqUk8r+aH3jEQh1jN4wapBPG
-	 ZqwdtD0j4sBlVzuKb1wFiTO/X+cmHmsfUxp6eY2QlA3QQxuXG1UZ0AQzFA8Gmun3qsv50
-	 JpMcD70p1qR/oAJXPchKPXw+8hATXDHBbXDO0mjV7/k3uB1/QqS+FoQQRaX0tHnBRFg==
+	t=1797868606;
+	b=oLLwcc0QddoqwjBS22NEsZ8wxznHRFKOOqMvmfhsuKVnaxUevznm1F+VMVXIPI7Xsdw5
+	 Drf1dsYpCxaQlVz5uzDdUgQRQL5H0LCfTvbAxRA8F6rX8r//NfN5nOJtbxG3QPwEh/IiD
+	 aZvaFEFkZi2H1MbVDC4liwO1VtPrsqcDxhV3oXRb5/C74WeC2KgkPFENbeno9wnIGoaGV
+	 JD71ANg+HaeTqFY4yHk1yK5OOwccdH2EBz0aLDlPjpS5aR4NZ/BGFbMzMxSBDN5l6tAL6
+	 OKfr0o/YQQsLT12Puybj0VqKCoD9C2t++MKvc5p9SB/AAV/6bEanYbqk3cDBToFMLtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868606;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aivojwBbyWI+iSrBgQszlx9wdrtuEfogsRiqact5Ul8=;
-	b=4QS3M97FLJKZeR620aP8nop17kjDBmlzlyBpGnKC6/I7nDVHGETV1tPe+ThGsaggFaAC
-	 IY8jP1K4EjUKjo+rTzHNisK7Zn1pqKJEm3hvzyBGXiuWCvxjFwUBzuSgPEu6vtDWTHjam
-	 XO7CtlLw4kqBdAr2EJEsW2uUzu6GB6hfI71zTfz/NvhEl98KHBpO6P1IhoUHMYiG/JPT8
-	 NJpuxtLRsfASyRCwZEx+rE5k2zDEcW6KYk50mVqxqVFUZgdQ3rDOm4OOf4Jr7HS6Q+Jtp
-	 ZOYV+firn5mKRhT0x6T4nrZk+FadCehM9x+R1HLAX1s2pVMgOGNckf5ew9A99QClUEg==
+	bh=JcfKxTmyTcskZo0MR1v+Wpvus4KKKXJpjwIALkWYqSA=;
+	b=39gQuK1XuXyNDTPhjfvWMDlRFw9SgQjvaDaOnaGG2V+TrF6xaWA6C7jnS6z12sdwsDTA
+	 nViuUd60ZJc8hA10VSirbvOuAyseaGCLzmDOqWQZlTmevNMlgHgd/CQUG/jZTXUULw9r0
+	 rJl4QoWeIHiXFZq2wH3eBWqtTIAMmmuz86GNXqhYmt7s5l8JPSYa4/OFdTO5rU4v/ikio
+	 fLx77l6jI8aKmkBX6QabaRZtFO4N8CTNoQSP4bn93EUcPnT0rOzSre1eF4tcJ8og8wKWp
+	 +haTB7aIzT5pIvussGJjdwSRkhHHBsaL9Fa5ZcdbL7EfukToZrVUliXEp24Nsszu4MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i+EJ1zrN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwATeV+j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED35606A31A;
-	Mon, 21 Dec 2026 15:56:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A225606A31A;
+	Mon, 21 Dec 2026 15:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i+EJ1zrN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 803E21F000D9;
-	Mon, 21 Dec 2026 15:56:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwATeV+j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 065421F000D9;
+	Mon, 21 Dec 2026 15:56:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868604;
-	bh=aivojwBbyWI+iSrBgQszlx9wdrtuEfogsRiqact5Ul8=;
+	s=korg; t=1797868606;
+	bh=JcfKxTmyTcskZo0MR1v+Wpvus4KKKXJpjwIALkWYqSA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i+EJ1zrNNMbiw5Fr3fbqNBw0wyvzSM6062J2vFgkey6N9/KWef45fjkvrX+r8dNT0
-	 4T0hourcGwF0OyAgW3V/EWuGK5a/ulII/EsejMYWJQrrPZDSfd3uHZnPaCAXCeX9J8
-	 ng6INoQQfKyAkaVsRKan2u/Ci97HQOca32e9lal8=
+	b=zwATeV+jgOLIpB0UaITnfI86oJjRDZXXrRcvkrR35ZLtgcveg94NlBCQzh7gfoNke
+	 mrg6nbO3vXu3v1PgMVRZJHqa/qxQLv0fxcNIJjjmmUXsTjeNk1c8JX7+YfJrTsKw/v
+	 BAisQBeYjSP6/0K6OI0vvS8l9OMVrJmP8/fY7buU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 062/359] tcp_metrics: use SipHash to fix remote infoleak of client addresses
-Date: Mon, 21 Dec 2026 16:49:22 +0100
-Message-ID: <20261221155107.451490563@linuxfoundation.org>
+	kernel test robot <lkp@intel.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Kees Cook <kees@kernel.org>
+Subject: [PATCH 7.3 063/359] lkdtm/bugs: Remove volatile from element_count
+Date: Mon, 21 Dec 2026 16:49:23 +0100
+Message-ID: <20261221155107.475800270@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,236 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+From: Nathan Chancellor <nathan@kernel.org>
 
-commit 49e60a8b61018f6882b6f81935f57f1495a8c613 upstream.
+commit 848eef0b4eda2ebe6dc44edcfdd225f97a016226 upstream.
 
-The tcp_metrics bucket is derived from a fold of the peer address.
-For IPv4 the fold is ipv4_addr_hash(), which returns the address
-unchanged. For IPv6 it is ipv6_addr_hash(), which XORs the four
-32-bit words of the address. net_hash_mix() is only XORed in after
-that fold, so two addresses of either family with the same fold share
-a bucket in every netns.
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appears in lkdtm_FAM_BOUNDS(), which
+can break the build with CONFIG_WERROR=y / W=e:
 
-A remote attacker with an IPv6 /64 can thus compute, without knowing
-net_hash_mix(), addresses that collide with a chosen IPv4 or IPv6 address:
+  drivers/misc/lkdtm/bugs.c:493:31: error: unsequenced accesses to volatile qualified 'element_count' [-Werror,-Wunsequenced]
+    493 |         inst->array[element_count] = element_count;
+        |                     ~~~~~~~~~~~~~    ^
 
-  w3 = w2 ^ p0 ^ p1 ^ target    /* p0, p1: prefix, w2: free */
+Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
+6.5.2, unsequenced side effects on the same scalar object are undefined
+behavior. Per C11 6.5.16.3, the value computations of the left and
+right operands of the assignment operator are unsequenced.
 
-A bucket holds six entries and the seventh insert replaces the oldest.
-tcp_init_metrics() seeds the initial RTO from the cached RTT, so the
-attacker can tell whether an entry it planted was evicted.
+This variable is marked volatile to hide its value from the compiler at
+compile time. The same thing can be accomplished with
+OPTIMIZER_HIDE_VAR. Drop volatile from element_count to clear up the
+warning. The tests still pass and there are no warnings at compile time.
 
-This primitive can observe whether two folds share a bucket. Each answer
-rules out values of net_hash_mix(), the only unknown, and since XOR and
-multiply is not a PRF a few hundred answers recover it. The attacker can
-then fill every bucket and observe evictions, each leaking 14 bits of
-the client's address. Intersecting multiple observations from 3-5 hosts
-recovers the full addresses.
-
-Remote net_hash_mix() recovery followed by remote bucket eviction
-observation was tested under different levels of legitimate traffic and
-with the attacker machine and victim server being in different
-continents:
-
- legit      attacker    evictions         false or
- conn/s     conn/s      detected          misclassified
- -----      ------      ---------         -------------
- 1          944         214 / 214         0
- 10         927         2146 / 2165       0
- 100        864         22356 / 23576     0
- 999        1239        167213 / 286754   0
- 2974       1412        118665 / 809618   0
-
-Note that while the attacker must send about 10 times as many
-connections to capture all evictions, these cause negligible load on the
-victim server. Observing connections made by a specific address does not
-need net_hash_mix() recovery and costs about 1 conn/s.
-
-Fix this by hashing the address with SipHash and a random key, as commit
-2ee66e948717 ("inetpeer: randomize RB-tree node comparison using SipHash")
-did for inet_peer. net_hash_mix() is fed into the SipHash input, as
-inet_ehashfn() feeds it into its seed, so each netns gets its own bucket
-map. hash_32() is kept to reduce the result to the table size.
-
-Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261210075201.78370-1-juanagusnicco@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 5d207e83ca41 ("lkdtm: Add FAM_BOUNDS test for __counted_by")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/202611140405.wMowxoPE-lkp@intel.com/
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2194
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Link: https://patch.msgid.link/20261114-lkdtm-bugs-wunsequenced-v1-1-b24f15ce1328@kernel.org
+Signed-off-by: Kees Cook <kees@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/tcp_metrics.c |   49 ++++++++++++++++++++++++++++++-------------------
- 1 file changed, 30 insertions(+), 19 deletions(-)
+ drivers/misc/lkdtm/bugs.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/net/ipv4/tcp_metrics.c
-+++ b/net/ipv4/tcp_metrics.c
-@@ -8,6 +8,7 @@
- #include <linux/init.h>
- #include <linux/tcp.h>
- #include <linux/hash.h>
-+#include <linux/siphash.h>
- #include <linux/tcp_metrics.h>
- #include <linux/vmalloc.h>
+--- a/drivers/misc/lkdtm/bugs.c
++++ b/drivers/misc/lkdtm/bugs.c
+@@ -472,12 +472,14 @@ struct lkdtm_cb_fam {
+ 	int array[] __counted_by(count);
+ };
  
-@@ -95,6 +96,25 @@ static unsigned int		tcp_metrics_hash_lo
- static DEFINE_SPINLOCK(tcp_metrics_lock);
- static DEFINE_SEQLOCK(fastopen_seqlock);
+-static volatile int element_count = 4;
++static int element_count = 4;
  
-+static siphash_aligned_key_t tcpm_hash_key __read_mostly;
-+
-+static u32 tcpm_addr_hash(const struct inetpeer_addr *a, const struct net *net)
-+{
-+	u32 mix = net_hash_mix(net);
-+
-+	net_get_random_once(&tcpm_hash_key, sizeof(tcpm_hash_key));
-+
-+	if (a->family == AF_INET)
-+		return siphash_2u32((__force u32)a->a4.addr, mix,
-+				    &tcpm_hash_key);
-+
-+	return siphash_3u64(((u64)(__force u32)a->a6.s6_addr32[1] << 32) |
-+			    (__force u32)a->a6.s6_addr32[0],
-+			    ((u64)(__force u32)a->a6.s6_addr32[3] << 32) |
-+			    (__force u32)a->a6.s6_addr32[2],
-+			    mix, &tcpm_hash_key);
-+}
-+
- static void tcpm_suck_dst(struct tcp_metrics_block *tm,
- 			  const struct dst_entry *dst,
- 			  bool fastopen_clear)
-@@ -270,13 +290,11 @@ static struct tcp_metrics_block *__tcp_g
- 	case AF_INET:
- 		inetpeer_set_addr_v4(&saddr, inet_rsk(req)->ir_loc_addr);
- 		inetpeer_set_addr_v4(&daddr, inet_rsk(req)->ir_rmt_addr);
--		hash = ipv4_addr_hash(inet_rsk(req)->ir_rmt_addr);
- 		break;
- #if IS_ENABLED(CONFIG_IPV6)
- 	case AF_INET6:
- 		inetpeer_set_addr_v6(&saddr, &inet_rsk(req)->ir_v6_loc_addr);
- 		inetpeer_set_addr_v6(&daddr, &inet_rsk(req)->ir_v6_rmt_addr);
--		hash = ipv6_addr_hash(&inet_rsk(req)->ir_v6_rmt_addr);
- 		break;
- #endif
- 	default:
-@@ -284,7 +302,7 @@ static struct tcp_metrics_block *__tcp_g
- 	}
- 
- 	net = sock_net(req_to_sk(req));
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 
- 	for (tm = rcu_dereference(tcp_metrics_hash[hash].chain); tm;
-@@ -310,18 +328,15 @@ static struct tcp_metrics_block *tcp_get
- 	if (sk->sk_family == AF_INET) {
- 		inetpeer_set_addr_v4(&saddr, inet_sk(sk)->inet_saddr);
- 		inetpeer_set_addr_v4(&daddr, inet_sk(sk)->inet_daddr);
--		hash = ipv4_addr_hash(inet_sk(sk)->inet_daddr);
- 	}
- #if IS_ENABLED(CONFIG_IPV6)
- 	else if (sk->sk_family == AF_INET6) {
- 		if (ipv6_addr_v4mapped(&sk->sk_v6_daddr)) {
- 			inetpeer_set_addr_v4(&saddr, inet_sk(sk)->inet_saddr);
- 			inetpeer_set_addr_v4(&daddr, inet_sk(sk)->inet_daddr);
--			hash = ipv4_addr_hash(inet_sk(sk)->inet_daddr);
- 		} else {
- 			inetpeer_set_addr_v6(&saddr, &sk->sk_v6_rcv_saddr);
- 			inetpeer_set_addr_v6(&daddr, &sk->sk_v6_daddr);
--			hash = ipv6_addr_hash(&sk->sk_v6_daddr);
- 		}
- 	}
- #endif
-@@ -329,7 +344,7 @@ static struct tcp_metrics_block *tcp_get
- 		return NULL;
- 
- 	net = sock_net(sk);
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 
- 	tm = __tcp_get_metrics(&saddr, &daddr, net, hash);
-@@ -813,15 +828,13 @@ done:
- }
- 
- static int __parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
--			   unsigned int *hash, int optional, int v4, int v6)
-+			   int optional, int v4, int v6)
+ static void lkdtm_FAM_BOUNDS(void)
  {
- 	struct nlattr *a;
+ 	struct lkdtm_cb_fam *inst;
  
- 	a = info->attrs[v4];
- 	if (a) {
- 		inetpeer_set_addr_v4(addr, nla_get_in_addr(a));
--		if (hash)
--			*hash = ipv4_addr_hash(inetpeer_get_addr_v4(addr));
- 		return 0;
- 	}
- 	a = info->attrs[v6];
-@@ -830,24 +843,22 @@ static int __parse_nl_addr(struct genl_i
- 
- 		in6 = nla_get_in6_addr(a);
- 		inetpeer_set_addr_v6(addr, &in6);
--		if (hash)
--			*hash = ipv6_addr_hash(inetpeer_get_addr_v6(addr));
- 		return 0;
- 	}
- 	return optional ? 1 : -EAFNOSUPPORT;
- }
- 
- static int parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
--			 unsigned int *hash, int optional)
-+			 int optional)
++	OPTIMIZER_HIDE_VAR(element_count);
++
+ 	inst = kzalloc_flex(*inst, array, element_count + 1);
+ 	if (!inst) {
+ 		pr_err("FAIL: could not allocate test struct!\n");
+@@ -534,6 +536,8 @@ static void lkdtm_PTR_BOUNDS(void)
  {
--	return __parse_nl_addr(info, addr, hash, optional,
-+	return __parse_nl_addr(info, addr, optional,
- 			       TCP_METRICS_ATTR_ADDR_IPV4,
- 			       TCP_METRICS_ATTR_ADDR_IPV6);
- }
+ 	struct lkdtm_cb_ptr *inst;
  
- static int parse_nl_saddr(struct genl_info *info, struct inetpeer_addr *addr)
- {
--	return __parse_nl_addr(info, addr, NULL, 0,
-+	return __parse_nl_addr(info, addr, 0,
- 			       TCP_METRICS_ATTR_SADDR_IPV4,
- 			       TCP_METRICS_ATTR_SADDR_IPV6);
- }
-@@ -863,7 +874,7 @@ static int tcp_metrics_nl_cmd_get(struct
- 	int ret;
- 	bool src = true;
- 
--	ret = parse_nl_addr(info, &daddr, &hash, 0);
-+	ret = parse_nl_addr(info, &daddr, 0);
- 	if (ret < 0)
- 		return ret;
- 
-@@ -880,7 +891,7 @@ static int tcp_metrics_nl_cmd_get(struct
- 	if (!reply)
- 		goto nla_put_failure;
- 
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 	ret = -ESRCH;
- 	rcu_read_lock();
-@@ -949,7 +960,7 @@ static int tcp_metrics_nl_cmd_del(struct
- 	int ret;
- 	bool src = true, found = false;
- 
--	ret = parse_nl_addr(info, &daddr, &hash, 1);
-+	ret = parse_nl_addr(info, &daddr, 1);
- 	if (ret < 0)
- 		return ret;
- 	if (ret > 0) {
-@@ -960,7 +971,7 @@ static int tcp_metrics_nl_cmd_del(struct
- 	if (ret < 0)
- 		src = false;
- 
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 	hb = tcp_metrics_hash + hash;
- 	pp = &hb->chain;
++	OPTIMIZER_HIDE_VAR(element_count);
++
+ 	inst = kzalloc_obj(*inst);
+ 	if (!inst) {
+ 		pr_err("FAIL: could not allocate struct lkdtm_cb_ptr!\n");
 
 
