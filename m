@@ -1,64 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874976;
-	b=KBvgnq37yqT0RmD+Ho+wZEp9Fsn6MfF8HqHn2HaNVpkPsZEPXtuoNIMxSD12eSgGmOoP
-	 IwHcLkyEPAEcB/S3Nor7BAwKIjiVoHHY3u9jAwPaOnj3/17xK5oNuuF+kbQSAVNsGgtdo
-	 eMYPX934aumoXK+9J/wDkn/CaR3ba05sR4xzPZWoAkhOl5IU0IThyS0u/UVIe9IibEKed
-	 girF+ZlDpi/NDImMz3N9yW6D4Q3N9uOKcnyPzC6tkFlKBpmc78LtT+EmdvcgpZSjJFNLy
-	 7yf4evGs5hsLFeiHNsKoI2OpmCEGG5kID8MhaEzmvI7TP/8N5S1Az4PF93zUQZtnetw==
+	t=1797874977;
+	b=VYwiq3QKLtzG776hgqOnMh3RSsm+yGlOTr6bDqPc000Ez/ukXMYQwWQ+0cHEoQjq9AqX
+	 Wope5cLS2LBOMeOf8nPod2Ef9g+dawB+uE6m0+U7Ae5yF8XCtgkc0Tn4sh0bQwzvpdpWG
+	 RKalQUfdI3LsU+UEojXCBJCGahuJur2RTqHado5JW9C9DsxrOCXZ7Rsd/s5USJHthYCGw
+	 IEWiWeq5PF1K+KzGSCgb1SK+Xxkl8kEnttRAUDZBQ/YXu37lqTAr2nA5sDiVX06CKBrNw
+	 JEtD9imH0fzMNN6SBcqUFR21uArYZeh9KxTyzpjzIpsH0cJxW4sWhu5g9yQB8FFbUSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874977;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=43CtioXCpEQIpKCXDcvhxsv/V43KedYVRv7P0yro/70=;
-	b=VTTLFkzift/WxnY1SsDq8z5mthLF6Dv0PSoAuZYvsvvCwx3wwoBXaeCsRY7OhgFEDykG
-	 oMXypbQnP+APG7edyyM5ZAq7viwglX8EcrmfFxCCykFx8vGIN5b1f3xA8d8KBDMuI5HJ1
-	 tVwnyfaOXUNvBPEg08KdKfPQy3lLsjXxn2M2akOqElT4lEk1Pj5r334Dbr7eJyn2B0YNg
-	 ukp1iQEkK6opXJm5d0JNIjbEEc79Kti4KEhfLtk/6HxrmReZW9zjRtrNtrgbf0tJ8Ai/J
-	 rBMzCwnTtmF0h5xrqESpMT9GnhiJ9rGNtiYzQ0mNwvEQ9+RFT0YGWkPeLkr1Du2+cAA==
+	bh=C+eaLfpq4g2yWgxxn16fedLnuxO59bfI31wfoKeOvp4=;
+	b=boiz0z1xX4c9PyLri5z5Kbmnon2dm4hFJInhXAsg+dC6dYQwWm6FSV7YZdBANtWwsv5E
+	 KsVId9HnvEKnoKXUd+y83Oh/2fnCw3vuQpeielH8MTGXiAFzspNXnTGyRmtjuz/PgSg5t
+	 ukVsFcPnEi45TxhM/pmRFM9BJwmblVfT6nQjHjSp5wnXOnEgC7v4iaTo9C4HXERARnMPY
+	 L4YjqLEYJ1AZmUgzDCa33BeIU42hBF42B4Bx6I2sR5bvSlGjps29Bo5dUUy6sX37fbWZ9
+	 S9xLx6cypaF4vPyiivbpVX9JWVdIew9QHVTQaYfVwKuosDBDprCbrxflgMsOvxB7t9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVUV5bAl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSin3quF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395DD60730F7;
-	Mon, 21 Dec 2026 17:42:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC8C616AF99;
+	Mon, 21 Dec 2026 17:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVUV5bAl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40BAA1F000DA;
-	Mon, 21 Dec 2026 17:42:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSin3quF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87BF31F000DA;
+	Mon, 21 Dec 2026 17:42:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874975;
-	bh=43CtioXCpEQIpKCXDcvhxsv/V43KedYVRv7P0yro/70=;
+	s=k20260515; t=1797874977;
+	bh=C+eaLfpq4g2yWgxxn16fedLnuxO59bfI31wfoKeOvp4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jVUV5bAlUFa8aDuhv2eLhTVC7e2SWIfNRM7cNVCSsoBJyHtRHgIF2gkdPCZY/oJur
-	 4WYZRcWyh+6VfyBps/mhsga4qpaTj8bfcmbz4CX6yB2cyEIvthHyOMHrl+q0RAlMUb
-	 /PO45MChapkUfw0pgG2PHPX2pzJQI1MgfhgRk8JyGh7hZ2tipT0sMoPGCgbT2kj3kC
-	 WkSw7CPuK5gnHKqBuNzH1q+EaYv6HHKnyIY0ob6lKGlJyaS+SjXzldy+vcDce/Bt6w
-	 QcDtjQ40EWMnnkieZ0adSa7uibO6FJndEiMjz+NJqTHVsLeTo3QzETTg6/RkHrVLNh
-	 K/Z0O28kxlkBg==
+	b=YSin3quFV/KQ32X20AuONJAc0A9TmpjrPRL6dioRjAzRGTDa2B5uAHmpaDaDkkQDN
+	 4SO9H5i2iiaoMTtDI6AcWMAAiGNRKkZidPRECZ5iHNb1wow7HHHUlcsRr7aQZFkSjz
+	 k9ctX/kCEoDNuNkx6+Snl1VTBtHXaE2zJd/pWVojVrfHjBdLP8QSs8eUt8EblxhvtP
+	 MlL0ywwDl/sxoP5AnFiz3QUGwr1s6q8QVO6RabnmDBU9jOInjh/0L14hiAvfqzjkeC
+	 9op8usl7ATuqIgXzylKJOeE60lApSaixYfQj+wNeOsYZSXP/dhWiNvmkxq7lqUvnqH
+	 PwYafP86e3DZg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	pierre-louis.bossart@linux.intel.com,
-	lgirdwood@gmail.com,
-	yung-chuan.liao@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	daniel.baluta@nxp.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	sound-open-firmware@alsa-project.org,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: SOF: sof-audio: Fix the pipeline_list population
-Date: Mon, 21 Dec 2026 12:04:45 -0500
-Message-ID: <20261221171316.1184659-970-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: control: Clear user-provided numid before adding a control
+Date: Mon, 21 Dec 2026 12:04:46 -0500
+Message-ID: <20261221171316.1184659-971-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,335 +71,286 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-[ Upstream commit be887709bd9980ec2e3a5361a59e60f2e5038028 ]
+[ Upstream commit 1b5e85fd6cd25825c39e4385df7fb55f64b4520f ]
 
-Two issues with the way sof_set_up_widgets_in_path() adds a pipeline to
-the list of pipelines to be triggered:
+Clear the user-provided numid before checking for duplicate controls.
 
-The count is incremented before the array entry is written, so the last
-entry of the list is NULL for a short window. A concurrent user of the
-list, like sof_ipc4_trigger_pipelines(), can see the incremented count
-with the entry still unset.
+A non-existing numid can cause the duplicate control ID check to be
+skipped, allowing a control with the same name and index to be added.
 
-A widget which is not part of a pipeline has no spipe, but it is still
-added to the list, resulting in a NULL entry within the count.
+Since the kernel assigns the numid when adding a control,
+ignore the value provided by userspace.
 
-Store the entry before incrementing the count and skip the widgets
-without a pipeline.
-
-Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
-Link: https://patch.msgid.link/20261007084955.1256-11-peter.ujfalusi@linux.intel.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Link: https://patch.msgid.link/20261102135034.2751-1-sreekuttan2156239@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `be887709bd998` to the checked-out **Linux v7.3.6** tree. Its
-SOF audio driver can count a NULL pointer as a pipeline, retain that
-entry after setup fails, and later hand the list to IPC4 code that
-dereferences each counted entry. The NULL guard fixes a concrete
-bookkeeping error independently of the concurrency claim. The patch
-applies cleanly, and the patched list-building function passed focused
-behavioral tests. [List construction](/home/sasha/linux-
-cve/sound/soc/sof/sof-audio.c:627) · [Setup error
-handling](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:832) · [IPC4
-consumer](/home/sasha/linux-cve/sound/soc/sof/ipc4-pcm.c:439)
+**Backport commit `1b5e85fd6cd2` to the checked-out Linux v7.3.6 tree.**
+An ALSA control add can succeed when it should return `-EBUSY`, leaving
+two controls on the same card that an application cannot distinguish by
+name and index. Moving one assignment restores the existing duplicate
+check. The local file matches the upstream patch’s preimage byte for
+byte, the patched file compiled, and focused tests passed.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `ASoC: SOF: sof-audio` is the subsystem prefix. The
-  verb is *Fix*. The stated intent is to ensure the PCM trigger list
-  counts only populated pipeline entries.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Peter
-  Ujfalusi <peter.ujfalusi@linux.intel.com>`, the `Link:` below, and
-  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  `Cc` trailers. [Original submission](https://patch.msgid.link/20261007
-  084955.1256-11-peter.ujfalusi@linux.intel.com)
-- **1.3 Record:** The author describes two ways a reader can encounter
-  NULL. The writer increments `count` before filling the slot, and it
-  can explicitly store a widget’s NULL `spipe`. The message identifies
-  the IPC4 trigger as a consumer. It gives no affected version, crash
-  trace, or reproducer.
-- **1.4 Record:** This is an explicit correctness fix. The second defect
-  requires no timing coincidence to create the invalid entry.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ALSA: control` · `Clear` · Ignore the caller’s numeric
+control ID before adding a userspace control. |
+| 1.2 Tags | `Signed-off-by: Sreeraj S Kurup
+<sreekuttan2156239@gmail.com>` · `Link:` to the original submission ·
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
+trailers. [Original submission](https://patch.msgid.link/20261102135034.
+2751-1-sreekuttan2156239@gmail.com) |
+| 1.3 Body | The author describes a duplicate control being accepted
+because a nonexistent numeric ID directs lookup away from the name and
+index. The kernel assigns the numeric ID itself. The message gives no
+affected version, crash trace, or test result. |
+| 1.4 Hidden fix | This is an explicit correctness fix. The observable
+error is successful registration where the exclusive-add operation
+should report a conflict. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `sound/soc/sof/sof-audio.c`, changes by
-  **+5/−1**. Both hunks are in `sof_set_up_widgets_in_path()`.
-- **2.2 Record:** The first hunk checks `swidget->spipe` after
-  successful widget setup. A widget without a pipeline now goes directly
-  to `sink_setup`, so its downstream widgets are still visited. The
-  second hunk stores a newly discovered pipeline in `pipelines[i]`
-  before incrementing `count`. Duplicate detection and source-to-sink
-  ordering are preserved. [Widget traversal](/home/sasha/linux-
-  cve/sound/soc/sof/sof-audio.c:599)
-- **2.3 Record:** The verified defect is a NULL entry inside the counted
-  portion of the array. IPC4 checks the array pointer and count, then
-  dereferences `pipelines[0]`. It also dereferences later entries while
-  building the trigger list. [First entry](/home/sasha/linux-
-  cve/sound/soc/sof/ipc4-pcm.c:442) · [Later entries](/home/sasha/linux-
-  cve/sound/soc/sof/ipc4-pcm.c:503) · [Dereference in
-  helper](/home/sasha/linux-cve/sound/soc/sof/ipc4-pcm.c:176)
-- **2.4 Record:** The guard is surgical and correct for the trigger
-  list. The store reorder also produced the intended instruction order
-  in the local x86-64 build. Two ordinary C stores alone provide no
-  portable cross-CPU publication guarantee. I give the patch credit for
-  excluding NULL entries without treating it as a complete
-  synchronization fix. [Kernel memory-ordering
-  documentation](/home/sasha/linux-cve/Documentation/memory-
-  barriers.txt:268)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `snd_ctl_elem_add()` in
+`sound/core/control.c`, with two insertions and one deletion. One
+insertion is a blank line. |
+| 2.2 Before and after | Previously, only replacement cleared
+`info->id.numid`. The patch moves the assignment just after name
+validation, so both add and replace clear it before using the ID.
+[Changed function](/home/sasha/linux-cve/sound/core/control.c:1744) |
+| 2.3 Mechanism | `snd_ctl_find_id()` takes the numeric lookup path
+whenever `numid` is nonzero. A numeric miss returns directly. Clearing
+the field selects lookup by interface, device, subdevice, name, and
+index. `__snd_ctl_add_replace()` then returns `-EBUSY` on a match and
+assigns a fresh numeric ID on successful insertion. [ID
+lookup](/home/sasha/linux-cve/sound/core/control.c:843) · [Exclusive-add
+check](/home/sasha/linux-cve/sound/core/control.c:461) |
+| 2.4 Quality | The change restores the check at the point where
+userspace input enters control creation. Replacement already cleared the
+field before removal. The diff changes no locks, allocation, driver
+callbacks, or UAPI structures. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame identifies `19137532dbe32` as introducing the
-  count-before-store append and `9c04363d222bc` as converting its
-  payload to `swidget->spipe`. Both entered mainline in the v6.3 cycle
-  and are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes:` target. I inspected both blame
-  origins. A related fix, `251a2b1185153`, added the IPC4 zero-count
-  check after an earlier setup-failure issue. A positive count
-  containing NULL still passes that check.
-- **3.3 Record:** Local file history includes `f462697680aa1`, which
-  split widget preparation and setup, and `74b11b22b5942`, which changed
-  traversal of aggregated DAIs. The candidate fits the resulting local
-  function. It was posted in a series and has standalone value here.
-- **3.4 Record:** Peter Ujfalusi is a listed SOF maintainer. His local
-  history also includes IPC4 topology fixes `94648dc65e66d` and
-  `c599f0f52139f`. Mark Brown is a listed ASoC maintainer. [SOF
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25691) · [ASoC
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **3.5 Record:** The candidate uses existing fields and the existing
-  `sink_setup` label. The adjacent commits `9d16a6633f460` and
-  `973851a710c12` address trigger/free serialization and widget teardown
-  respectively. Neither is a prerequisite for fixing list population.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `2225e79b9b03` moved the reset inside `if
+(replace)` during a stack-usage refactor. That refactor also omitted the
+ID copy. `e79d74ab2533` restored the copy, which let the uncleared
+numeric ID reach duplicate lookup on add. Both commits are ancestors of
+local `HEAD`. The combination first shipped in v4.1 and was present by
+v4.1-rc1. |
+| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. Its
+origin was verified from blame, both historical diffs, and release
+ancestry. |
+| 3.3 File history | The recent local fix `aa7e5d71f90c` added a card-
+shutdown check in the same function. It addresses disconnect handling.
+Inspection of its diff and the current file confirms the duplicate-ID
+issue persists. |
+| 3.4 Author | Sreeraj S Kurup also authored ALSA compress and memory-
+allocation fixes, `8794e2454799` and `9a4a81718b05`. The `SOUND`
+maintainers listed locally are Jaroslav Kysela and Takashi Iwai. Iwai
+committed this patch. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:25610) |
+| 3.5 Dependencies | The patch uses an existing field, assignment, and
+lookup path. It applies standalone, and the original submission is a
+single patch. |
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v5
-  10/28**. The series went through v1–v5. This fix first appeared
-  separately in v3, and its v3, v4, v5, and committed diffs have
-  identical patch IDs. In v2, Pierre-Louis Bossart asked whether the
-  related teardown change could move earlier or be submitted separately.
-  I found no patch-specific NAK or stable nomination in the retrieved
-  threads. [v2 review](https://lore.kernel.org/r/3fa25bea-1525-41d6-
-  b4e3-2b16ddd59e92@linux.dev) · [v5 cover
-  letter](https://lore.kernel.org/linux-
-  sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/)
-- **4.2 Record:** `b4 dig -w` and the original headers confirm that Mark
-  Brown, Liam Girdwood, and `linux-sound` received the patch, alongside
-  SOF maintainers and reviewers including Bard Liao, Daniel Baluta, Kai
-  Vehmanen, and Pierre-Louis Bossart. Brown acknowledged applying the
-  series. The individual patch carries no formal review trailer.
-  [Maintainer reply](https://lore.kernel.org/r/179137184235.2423942.7003
-  058373537926327.b4-ty@b4)
-- **4.3 Record:** The commit link leads to the patch submission. I found
-  no independent crash report or affected-user count. The cover letter
-  reports series testing on Arrow Lake IPC4 speaker and headphone
-  playback, plus IPC3 testing by NXP. It does not identify a test of
-  this specific fault. [Series test
-  report](https://lore.kernel.org/linux-
-  sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/)
-- **4.4 Record:** The series adds IPC4 compressed audio. Its revision
-  notes explicitly explain the split between correcting list population
-  and serializing teardown. The ordinary PCM caller and IPC4 consumer
-  already exist in v7.3.6. [Series revision
-  notes](https://lore.kernel.org/linux-
-  sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/)
-- **4.5 Record:** Stable-list searches by subject and function were
-  inconclusive. Direct archive queries returned HTTP 403 or server
-  errors, and indexed web searches returned no results. Independent
-  stable discussion remains unverified.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the patch ID. `-a` found
+one revision, v1. The three-message thread contains the submission,
+Iwai’s November 3 acceptance, and the author’s November 4
+acknowledgement. No objection, requested change, or stable nomination
+appeared in that thread. [Review thread](https://lore.kernel.org/linux-
+sound/20261102135034.2751-1-sreekuttan2156239@gmail.com/T/) |
+| 4.2 Recipients | `b4 dig -w` confirmed both sound maintainers, `linux-
+sound`, and `linux-kernel` were included. Iwai replied. The commit has
+no formal `Reviewed-by` or `Tested-by` trailer. |
+| 4.3 Bug report | The commit link leads to the patch itself. The bug-
+description search found the same three messages. An independent report,
+affected-user count, and field frequency remain unverified. |
+| 4.4 Series | The author/subject search and the saved thread identified
+one patch. The November 4 message was a thank-you, not a revised
+submission. |
+| 4.5 Stable discussion | Stable-list searches for the subject and
+underlying duplicate-control issue returned no matches. This had no
+weight in the decision. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `sof_set_up_widgets_in_path()` is the only modified
-  function.
-- **5.2 Record:** Its direct callers are `sof_walk_widgets_in_order()`
-  in the `SOF_WIDGET_SETUP` case and the function’s own recursive sink
-  traversal. `sof_pcm_prepare()` reaches it through
-  `sof_widget_list_setup()`. [Prepare callback](/home/sasha/linux-
-  cve/sound/soc/sof/pcm.c:361) · [Setup dispatch](/home/sasha/linux-
-  cve/sound/soc/sof/sof-audio.c:694)
-- **5.3 Record:** `sof_widget_setup_unlocked()` can return success
-  immediately for a widget without private data. Topology loading
-  initializes widgets with zeroed storage and assigns non-scheduler
-  widgets to pipelines by matching pipeline ID. Consequently, successful
-  widget setup alone does not establish that `spipe` is valid. [Widget
-  setup](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:152) ·
-  [Topology association](/home/sasha/linux-
-  cve/sound/soc/sof/topology.c:2247)
-- **5.4 Record:** ALSA PCM prepare and trigger operations reach the SOF
-  callbacks through ASoC. There is an important constraint on the crash
-  claim. Ordinary DSP-backed setup subsequently rejects a missing
-  pipeline with `-EINVAL`. Its rollback frees and unprepares widgets
-  without resetting `pipeline_list->count`, and the normal count reset
-  is gated by `setup_done`. Thus a failed prepare can leave the counted
-  NULL behind. Separately, ALSA gates normal START on prepared state,
-  and DPCM defers triggers during a front-end update. I could verify the
-  invalid retained state and the unsafe consumer, but not a same-stream
-  setup/trigger overlap on hardware. [Completion and
-  rollback](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:797) ·
-  [Count reset](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:846) ·
-  [ALSA START checks](/home/sasha/linux-
-  cve/sound/core/pcm_native.c:1474) · [DPCM trigger
-  deferral](/home/sasha/linux-cve/sound/soc/soc-pcm.c:2577)
-- **5.5 Record:** The IPC4 chained-DMA trigger also dereferences every
-  counted pipeline. A nearby trigger-list builder already stores its
-  pipeline instance ID before incrementing its count. [Chained-DMA
-  consumer](/home/sasha/linux-cve/sound/soc/sof/ipc4-pcm.c:368) ·
-  [Sibling append](/home/sasha/linux-cve/sound/soc/sof/ipc4-pcm.c:165)
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `snd_ctl_elem_add()` is the only function
+changed. |
+| 5.2 Callers | The native ioctl handler calls it through
+`snd_ctl_elem_add_user()`. The 32-bit compat handler calls it through
+`snd_ctl_elem_add_compat()`. Both paths copy the caller’s control ID.
+[Native wrapper](/home/sasha/linux-cve/sound/core/control.c:1875) ·
+[Compat wrapper](/home/sasha/linux-cve/sound/core/control_compat.c:378)
+|
+| 5.3 Callees | After validation, `snd_ctl_new()` allocates the control,
+the caller’s ID is copied into it, and `__snd_ctl_add_replace(...,
+CTL_ADD_EXCLUSIVE)` checks and inserts it under `controls_rwsem`.
+Replacement first calls `snd_ctl_remove_user_ctl()`. |
+| 5.4 Reachability | The control-device file operations expose the add
+and replace ioctls. A process with access to the sound card’s control
+device can reach the affected path without a capability check in the
+handler. Both fast and ordinary lookup give a nonzero `numid`
+precedence. [Ioctl dispatch](/home/sasha/linux-
+cve/sound/core/control.c:2031) · [Lookup](/home/sasha/linux-
+cve/sound/core/control.c:843) |
+| 5.5 Similar patterns | The driver-side `snd_ctl_new1()` builds a
+control from identifying fields and leaves numeric-ID assignment to
+registration. The existing userspace replacement path also clears
+`numid`. Both support the proposed placement. [Driver-side
+constructor](/home/sasha/linux-cve/sound/core/control.c:263) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The checked-out producer contains both original
-  statements in their original order and has no `spipe` check before
-  append. [Local producer](/home/sasha/linux-cve/sound/soc/sof/sof-
-  audio.c:636)
-- **6.2 Record:** `git apply --check --verbose` passed both hunks with a
-  one-line offset. No edits were required. A patched temporary copy
-  compiled as an x86-64 kernel object against this checkout’s prepared
-  headers.
-- **6.3 Record:** The older empty-list guard is present. Inspection of
-  the current producer and consumer confirms that it cannot protect a
-  nonempty list containing NULL. [Local IPC4 guard](/home/sasha/linux-
-  cve/sound/soc/sof/ipc4-pcm.c:438)
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The local add path still copies the input ID with the
+reset confined to the replacement branch. |
+| 6.2 Backport difficulty | Clean application. The local `control.c`
+blob and the upstream parent blob are both `535ceba294acf`. `git apply
+--check --verbose` passed. The exact patched file compiled against the
+checkout’s configured kernel headers. |
+| 6.3 Equivalent fix | The local source retains the faulty behavior. A
+path-limited history search found no equivalent correction, and the
+candidate is not an ancestor of local `HEAD`. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT, driver-specific.** The changed code
-  belongs to ASoC Sound Open Firmware. The verified consumer is the IPC4
-  PCM implementation, built with `CONFIG_SND_SOC_SOF_IPC4`. [SOF build
-  rules](/home/sasha/linux-cve/sound/soc/sof/Makefile:13)
-- **7.2 Record:** The subsystem is active. The latest 20 local SOF
-  commits include DMA teardown, IPC4 topology, and event-handler locking
-  fixes. Blame nevertheless dates this particular append logic to 2023.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** This is shared ALSA control code
+built into `snd` under `CONFIG_SND`. Its scope spans sound-card drivers
+that expose the control interface. [ALSA build rules](/home/sasha/linux-
+cve/sound/core/Makefile:7) |
+| 7.2 Activity | The latest 20 local `sound/core/` commits show active
+maintenance across PCM, jack, timer, and control code. The age of this
+particular defect is established separately by its history. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of SOF audio with the
-  IPC4 pipeline list and a relevant widget topology. The defect is in
-  per-stream playback or capture setup.
-- **8.2 Record:** The persistent defect requires an allocated list and a
-  visited widget whose setup succeeds with `spipe == NULL`. A process
-  with PCM device access can reach the ordinary callbacks. The frequency
-  of affected topologies and an independently demonstrated unprivileged
-  crash are unknown.
-- **8.3 Record:** **HIGH potential impact.** Reading such an entry in
-  the IPC4 trigger path dereferences NULL and can cause a kernel oops.
-  The faulty append and error-path retention are visible in source. A
-  field oops or system-wide panic was not verified.
-- **8.4 Record:** **Favorable benefit at low regression risk.** The
-  patch excludes an entry that cannot represent a triggerable pipeline
-  while preserving widget setup, downstream traversal, and valid
-  pipeline order. It changes no allocation, lock, ABI, or firmware
-  message.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Applications that create userspace ALSA controls,
+and applications that subsequently enumerate or look up controls on the
+affected card. |
+| 8.2 Trigger | An add supplies an unused nonzero numeric ID alongside a
+compound ID that already identifies a control. This is deterministic and
+requires access to the control device. Its frequency in deployed
+applications is unknown. |
+| 8.3 Severity | **MEDIUM.** Enumeration walks the registered controls,
+while lookup by compound ID returns one match. Applications can
+therefore see both entries yet cannot distinguish them by that ID. The
+evidence establishes a userspace-visible correctness failure. It does
+not establish a crash or security impact.
+[Enumeration](/home/sasha/linux-cve/sound/core/control.c:950) ·
+[Control-info lookup](/home/sasha/linux-cve/sound/core/control.c:1219) |
+| 8.4 Trade-off | **Moderate benefit, very low regression risk.** The
+fix restores control identity and the expected `-EBUSY` result. Adds
+with zero `numid` already follow this path, and replacement already
+clears it. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The case for backporting rests on the local
-  producer/consumer mismatch, retention across setup failure, clean
-  application, and focused tests. The limitations are the lack of a
-  field crash report, unknown incidence, and incomplete evidence for the
-  concurrency claim. The verified NULL-entry defect is sufficient on its
-  own.
-- **9.2 Record:** The six criteria below are assessed against the
-  checkout’s stable rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The NULL guard preserves sink
-traversal. The patched function passed focused tests, and upstream
-reported series-level hardware testing. |
-| Fixes a real bug affecting users | PASS | PCM setup can retain a
-counted NULL in a list whose IPC4 consumers require valid pointers. |
-| Important issue | PASS | A counted NULL can cause a kernel oops when
-consumed. |
-| Small and contained | PASS | One function, one file, +5/−1. |
-| No new feature or API | PASS | Only existing list-population logic
-changes. |
-| Applies to this tree | PASS | Both hunks passed the apply check, and
-the patched object compiled. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness fix.
-- **9.4 Record:** Recommend the standalone backport to **v7.3.6** on the
-  verified NULL-entry defect.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence weighed | **For:** verified local defect, observable
+ioctl behavior, maintainer acceptance, exact preimage, successful
+compilation, and passing focused tests. **Limitations:** field frequency
+is unknown, and no live-device test was performed. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Source trace,
+compilation, and focused tests support the change. **2. Real user-
+visible bug — PASS.** Exclusive add can admit a duplicate. **3.
+Important issue — PASS.** Ambiguous control identity is a concrete
+interface failure covered by the local rules’ broader correctness
+criterion. **4. Small and contained — PASS.** One assignment moves
+within one function. **5. No new feature or API — PASS.** **6. Applies
+to this tree — PASS.** [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exceptions | None needed. This qualifies as a functional bug fix.
+|
+| 9.4 Decision | Backport the upstream change as written to v7.3.6. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located `be887709bd998` with a date- and path-limited lookup. `git
-show` confirmed the author, subject, body, and all three trailers. |
-| 2 | Compared the before/after blobs, inspected both hunks, and checked
-`--numstat`. Applied the diff to a temporary copy, compiled it, and
-inspected the append instructions. The x86-64 object stores the pointer
-before incrementing the count. |
-| 3 | Ran line-limited blame, inspected both origin commits and the
-older empty-list fix, and used `merge-base --is-ancestor` against
-release tags and HEAD. Examined path-limited file, author, and adjacent
-series history and checked `MAINTAINERS`. |
-| 4 | The first bounded `b4 dig` timed out. Its retry, `-a`, and `-w`
-completed. Direct web/raw access failed, but the v5 thread mbox and
-earlier threads retrieved through `b4` provided the cover letter,
-recipients, review, and test report. Compared patch IDs across v3–v5 and
-the commit. Stable-specific archive searches remained inconclusive. |
-| 5 | Semcode was unavailable. Used source searches and function bodies
-to trace topology assignment, recursive setup, error rollback, PCM state
-checks, trigger dispatch, and both IPC4 consumers. |
-| 6 | Verified the tag, Makefile version, clean target file, local
-source, and related file history. `git apply --check` passed. The
-temporary object build succeeded. The checkout’s `.config` disables
-ASoC, so this was an isolated object build. |
-| 7 | Checked SOF build rules, maintainer entries, and the latest 20
-path-limited subsystem commits. |
-| 8 | Ran the actual patched traversal function with stubbed hardware
-and graph helpers. It passed checks for a pipeline-less intermediate
-widget, downstream traversal, valid pipeline order, duplicate
-suppression, an absent array, and setup-error propagation. No hardware
-crash or concurrent interleaving was tested. |
-| 9 | Compared the verified defect, test scope, patch size,
-dependencies, and applicability with the local stable rules. Field
-incidence, same-stream concurrency, and independent stable-list
-discussion were excluded from the decision. |
+- **Phase 1.** Identified the checkout with `git describe HEAD`, `git
+  rev-parse`, and the Makefile. A path-limited subject search located
+  the upstream commit on `origin/master`. `git show` confirmed its body,
+  author, committer, and trailers. The matching local project directory
+  had no `memory/` index.
+- **Phase 2.** `git show --numstat`, the complete diff, and reads of the
+  local add, match, lookup, and insertion functions confirmed the line
+  count, control flow, duplicate error, and kernel ID assignment.
+- **Phase 3.** Targeted `git blame`, historical file reads, and `git
+  show` distinguished the refactor from the subsequent ID-copy fix. `git
+  merge-base --is-ancestor` checked both commits against v4.0, v4.1-rc1,
+  and local `HEAD`. Path-limited file, author, and function-history
+  searches and `MAINTAINERS` established the surrounding changes and
+  maintainer roles.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
+  read all three saved messages. Direct web and HTML archive requests
+  failed. The b4/public-inbox interface retrieved the thread and
+  completed the author, bug-description, and stable-list searches.
+- **Phase 5.** Semcode was unavailable. Local source searches traced
+  native and compat dispatch, device registration, both lookup
+  implementations, the exclusive-add guard, and the driver-side
+  constructor.
+- **Phase 6.** Compared the local and upstream-parent blob IDs, checked
+  candidate ancestry, searched local history, and ran `git apply
+  --check`. Built the patched `control.o` in a temporary directory. The
+  tracked ALSA source remained clean.
+- **Phase 7.** Read `sound/core/Makefile`, the `SOUND` maintainer entry,
+  and the latest 20 path-limited `sound/core/` commits.
+- **Phase 8.** Traced control enumeration and lookup. Focused tests
+  exercised the patched function’s opening block, the actual ID matcher,
+  and the exclusive-add guard with stubbed storage. Matching indices
+  returned `-EBUSY`, a distinct index passed the guard, and replacement
+  preserved removal errors. The first harness build used a raw UAPI
+  header and failed. Exporting the checkout’s header resolved it, and
+  the tests passed.
+- **Phase 9.** Compared these results with the checked-out stable rules.
+  End-to-end ioctl behavior on a running patched kernel remains
+  unverified. The environment had no `/dev/snd`.
 
 **YES**
 
- sound/soc/sof/sof-audio.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ sound/core/control.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/sof/sof-audio.c b/sound/soc/sof/sof-audio.c
-index af64e2f1170bb..00c7970d9384b 100644
---- a/sound/soc/sof/sof-audio.c
-+++ b/sound/soc/sof/sof-audio.c
-@@ -628,6 +628,10 @@ static int sof_set_up_widgets_in_path(struct snd_sof_dev *sdev, struct snd_soc_d
- 		if (!pipeline_list->pipelines)
- 			goto sink_setup;
+diff --git a/sound/core/control.c b/sound/core/control.c
+index 535ceba294acf..42f16d2d0e798 100644
+--- a/sound/core/control.c
++++ b/sound/core/control.c
+@@ -1759,9 +1759,10 @@ static int snd_ctl_elem_add(struct snd_ctl_file *file,
+ 	if (strnlen(info->id.name, sizeof(info->id.name)) >= sizeof(info->id.name))
+ 		return -EINVAL;
  
-+		/* a widget which is not part of a pipeline has nothing to trigger */
-+		if (!swidget->spipe)
-+			goto sink_setup;
++	info->id.numid = 0;
 +
- 		/*
- 		 * Add the widget's pipe_widget to the list of pipelines to be triggered if not
- 		 * already in the list. This will result in the pipelines getting added in the
-@@ -640,8 +644,8 @@ static int sof_set_up_widgets_in_path(struct snd_sof_dev *sdev, struct snd_soc_d
- 		}
- 
- 		if (i == pipeline_list->count) {
--			pipeline_list->count++;
- 			pipeline_list->pipelines[i] = swidget->spipe;
-+			pipeline_list->count++;
- 		}
- 	}
- 
+ 	/* Delete a control to replace them if needed. */
+ 	if (replace) {
+-		info->id.numid = 0;
+ 		err = snd_ctl_remove_user_ctl(file, &info->id);
+ 		if (err)
+ 			return err;
 -- 
 2.53.0
 
