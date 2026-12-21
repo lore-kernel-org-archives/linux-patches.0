@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873629;
-	b=3sDnMzHYEF7nnR23Nqk1ORD1xYZtWAyCvt8+wekxPLS3oiETlUD69O4blFqx3Nag9fkl
-	 T0+4VSbp9THZ59JIFt2namzcQai2/YYVhg0wwXbcdlDjox5Bu/s0qhcSeJ87HFKL46Kn5
-	 z5SX1YeA09oHYw1UYQDRjVW+7A0TIx3W+A+sG+S3YnORlYqV4PF0ET4juWXn+LiPaNqpU
-	 lXfg5iLWOJO/YqIXyY2/MaNndh/39J0klnt4pNBNr2TcKdUSpQeZvK3Uj31RiXOlv1DSm
-	 /1Jvm7lwIMUxcEbwYvndNC0vb+UbFNwq1Ylj7H5oC9FmQrASLb6RwYSWxzW5GqG4GGg==
+	t=1797873630;
+	b=x6HCzS330eZIqF29j7Sa0VL+pV4DDOsU8f3xB86kK+tBOxwIWSd2KWvjdx/PagKuDM11
+	 KTntpnngCsFfW6iRD8oKdG7KG7zXfAS7Xfc1j/uJaht+iGpsqsogp6AythRANr9JX2h2m
+	 v9xTtkPLOr1x8yQKaPt9YHJ3oIKFsNhqbws/i1sQ2BLffYaNrzDiEKGoe4NZVFoLaDeEa
+	 QwQ35iZLWUdEETIUmkxCsMQDHHEjPzl1jbPZ1hOHB2VRKwlwOFwvTfHr6Cw8s9ySFzsGa
+	 OYKUNxhzzn0wumJAcjPUu6ShhNSjlGRJkra3Zpe7Z4yEQVBAKkadfrLD2xNEYZQM90w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873630;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=foe1M4Dgk0bAGO+UVNG7Em0ncCTzlm9NItcJESSGrrQ=;
-	b=ld4egcVgkXBY4s9Nk6Uf1xyXqUmx+nHrgo2pCZsunwGQsYwvEcsj0dDyJVPaB3kY7Om3
-	 ACjGgxR+D+Awp00wcuzM0zkEt5n86MK64ya4BB9qwi5W6/Dz/it+/P15C7R8l88KiM9H1
-	 ibUhRIs8ttmOWMTXC9UnRyJCzaxdkkFjr38ck2vp4kwclmjRsDaL9U656RgIjyK/+vg1P
-	 sQUdY+V9vH3mELbthXkQlrctyzYp4GwuYoX6mysXZ57jzltfp7Nu0tnQb5CZFDJzsCW7T
-	 3rocpaand+u/W3IC1t8eEhVXhSJRa3FwtrKX/HyfmUvVu151MZkM+yOyqbx7oaqGlqg==
+	bh=1NEBF65MwV2z1lOaTZ+Uhf6IAiXE2tQsDvhrBrIUDwk=;
+	b=IVkXwSL9+m+1xmtB40NCSyC44hWZSD/w8moB66o/POnSTYbbdko7uTs1XRBFukopiOrC
+	 MNVeyLxiBdA6w6sjYIgWv24ZpdGOxWzm4mzvlkDAHXGeqEQcKuFYAOokYtVAo4Zu3mvc2
+	 +GR+Ptz+tI+eP7pmH5cTzwROKHZn3wmPGc3MfUkzzbHV+QHA3c2Zzw+q/b+urrCFs4b+X
+	 w7l6iWUBGymfa/vsTRC+UE0acbpmPC54ya01bBmk5bkjjTmGSyWylzRXSZJfATp6AFHqk
+	 bE2cuSo5XNu/QDjEuC8SNRA5JIG/32k3duQL3KEPIN9tY91lJDFji92dWVR/0PEzIAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Laeh9d4O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui5VLJEh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0469A606E110;
-	Mon, 21 Dec 2026 17:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DAE9606E119;
+	Mon, 21 Dec 2026 17:20:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Laeh9d4O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C99E41F00AC4;
-	Mon, 21 Dec 2026 17:20:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui5VLJEh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 752C81F00AF0;
+	Mon, 21 Dec 2026 17:20:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873628;
-	bh=foe1M4Dgk0bAGO+UVNG7Em0ncCTzlm9NItcJESSGrrQ=;
+	s=k20260515; t=1797873630;
+	bh=1NEBF65MwV2z1lOaTZ+Uhf6IAiXE2tQsDvhrBrIUDwk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Laeh9d4O2Uo+UsZxH4xPMmRztfi+OXlw5WTYVvpIJ37V5ISFIuxLDc24gJ2QcbtVB
-	 eUK3XU+ZU2saYDZGKB5RSvoO2GdX9F+BDnfuJfptN2NC7GiYuhnwN7JxUc3g61v4Ci
-	 ZOa1PCjzkYuo9zR6l5CiHJqfmd2iVbOenBW/1/JWXBs8zHv+Ug5o3ERI7l6t4UPc0i
-	 PjU3ov4ab75UbZBlKHfjC1rq8T46L9P4NbvGu1PzrDTyFU7gpVt9w8htmYHiwOXTA8
-	 Unx6T5YVmgmLagpXc7dBWrOE/ljS0CPZX2GuAolGfA2EtDSR2i/6lO1WTpGzLqYBgE
-	 zdzIQ/fSxkIJg==
+	b=Ui5VLJEhARPgnfR1clU1H91TZhywaQMB3ST2pb55E9NbImjXQv43SF3GwVI9o82LL
+	 kvM2TO0zr85WlA1L5mGqwvF2oNJpr3B6yR4POS1BR/vglVjqQd8e7Zh8Zwr2m2oJPg
+	 7dabPQM4SjowTeDJxE3yMD0vC3xrj00d/OIJDXlJoIsDDQ0ZGwt3D3Gk0C77Vi04tt
+	 eRY2ReiU2J/s+zA59/VsyDv8LbipWp4iIFBYXSBRDhX2/eUshf4dn3ToBoqyeLT7oA
+	 BGDFoK2jwme8f2BSw3rUkjQGsW3CWU+U7eATGvugbF8jO+FAeV6zLL9vEi8i2g0Hyf
+	 09Ba7TrG40QGg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Razvan Dinculescu <razvandinculescu@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Henrik Grimler <henrik.grimler@axis.com>,
+	Andrew Davis <afd@ti.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	sre@kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/hdmi: Don't share an assigned converter on NVIDIA codecs
-Date: Mon, 21 Dec 2026 11:52:29 -0500
-Message-ID: <20261221171316.1184659-234-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] power: supply: bq27xxx: add support for bq27z746
+Date: Mon, 21 Dec 2026 11:52:30 -0500
+Message-ID: <20261221171316.1184659-235-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,458 +71,384 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Razvan Dinculescu <razvandinculescu@gmail.com>
+From: Henrik Grimler <henrik.grimler@axis.com>
 
-[ Upstream commit 459e02b74c51cd24ca437da2fa4668806150af1b ]
+[ Upstream commit abe09806ef8b76f47e6248c82abc1d1623e9f985 ]
 
-All pins of the NVIDIA HDMI/DP codecs share one connection list, so a
-converter can be selected by several pins at once. Unlike the Intel
-codecs (intel_not_share_assigned_cvt()), the NVIDIA ones never move an
-idle pin off the converter that another pin streams on, and the display
-that should play stays silent.
+bq27z746 is similar to bq27z561, but has additional battery protection
+logic. The standard register map is a subset of the one found in
+bq27z561. There are some more differences among the ManufacturerAccess
+registers, but the ManufacturerAccess registers are currently not
+handled by the driver in any way. Therefore use the same regs and
+props for bq27z746 and bq27z561.
 
-Seen on an RTX 5090 (codec 0x10de00aa) with a DP monitor on pin 0x04
-and an HDMI TV on pin 0x05. PipeWire probes every PCM at start-up: the
-monitor's PCM got converter 0x08 and kept it selected after closing,
-then the TV's PCM got 0x08 as well when it was opened. With both pins
-on 0x08 the TV played nothing, although its PCM was running and its
-ELD was valid. Opening the monitor's PCM while the TV's was running
-moved the monitor to 0x09 and the TV played at once. Restarting
-PipeWire put both pins back on 0x08.
-
-Implement pin_cvt_fixup for the generic NVIDIA model as Intel does:
-restore the pin's own converter selection, which
-snd_hda_hdmi_generic_pcm_prepare() relies on after the hardware drops
-it, then move every other connected pin that selects the assigned
-converter to an unassigned one. Look the converter up in each pin's
-own connection list instead of assuming the same order on every pin.
-
-Tested on that system with the TV's PCM on 0x08 and the monitor's on
-0x09, both pins then forced onto 0x08 with hda-verb: a prepare on the
-TV's PCM moved the monitor off 0x08, and a prepare on the monitor's
-PCM put it back on 0x09.
-
-Signed-off-by: Razvan Dinculescu <razvandinculescu@gmail.com>
-Link: https://patch.msgid.link/20261102190417.2661176-1-razvandinculescu@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
+Acked-by: Andrew Davis <afd@ti.com>
+Link: https://patch.msgid.link/20260818-bq27z746-v2-3-0371e206665f@axis.com
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `459e02b74c51` to the checked-out v7.3.6 tree.** A
-normal PipeWire startup can leave the selected HDMI TV silent on an RTX
-5090 even though ALSA reports a running stream. This tree supports the
-exact codec, has the routing behavior that explains the failure, and
-accepts the upstream diff cleanly. The author verified both parts of the
-fix on the affected hardware. [Hardware report and v2
-test](https://lore.kernel.org/linux-
-sound/20261102190417.2661176-1-razvandinculescu@gmail.com/)
-
-There is one backport adjustment worth making. The upstream diff is 109
-lines with context, nine over the limit in this checkout’s stable rules.
-I verified that shortening one explanatory comment brings it to 99 lines
-with context, preserves every executable line, and still applies
-cleanly. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) · [Verified 99-line
-diff](/tmp/nvhdmi-review.lR2N9lqn/short-comment.patch)
+**Backport `abe09806ef8b7` to the checked-out Linux v7.3.6 tree.** A
+board that identifies its gauge as `ti,bq27z746` currently cannot bind
+it to the BQ27xxx driver. The patch supplies the missing I²C and Device
+Tree IDs and selects an existing gauge profile. It applies cleanly. I
+built both driver objects and verified that the new ID selects the
+intended profile and that all 31 existing I²C IDs retain theirs. This
+qualifies under the local stable rules’ explicit device-ID exception.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ALSA: hda/hdmi`. The action is “Don't share”:
-prevent another NVIDIA display pin from retaining the converter assigned
-to the requested output. |
-| 1.2 Tags | `Signed-off-by: Razvan Dinculescu
-<razvandinculescu@gmail.com>` · `Link: https://patch.msgid.link/20261102
-190417.2661176-1-razvandinculescu@gmail.com` · `Signed-off-by: Takashi
-Iwai <tiwai@suse.de>`. These are all the trailers. The test is described
-in the body. |
-| 1.3 Failure and cause | On codec `0x10de00aa`, the DP monitor on pin
-`0x04` retained converter `0x08` after its PCM closed. The HDMI TV on
-pin `0x05` then received `0x08` and stayed silent despite valid display
-audio capabilities (ELD) and a running PCM. Opening the monitor PCM
-moved it to `0x09` and immediately restored TV audio. Restarting
-PipeWire recreated the conflict. The author gave no kernel release or
-crash trace. |
-| 1.4 Hidden fix | The message explicitly describes a playback failure.
-The second part of the fix is important in its own right: a pin whose
-hardware selection has changed must recover its assigned converter on
-its next prepare. |
+| 1.1 Subject | `power: supply: bq27xxx`, verb `add`. The stated intent
+is to support the TI BQ27Z746 battery fuel gauge. |
+| 1.2 Tags | `Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>` ·
+`Acked-by: Andrew Davis <afd@ti.com>` · `Link:` [original patch](https:/
+/patch.msgid.link/20260818-bq27z746-v2-3-0371e206665f@axis.com) ·
+`Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>`.
+These are all the trailers. |
+| 1.3 Body | The author explains that the BQ27Z746 has additional
+battery protection logic and a subset of the BQ27Z561 standard register
+map. The driver uses the shared registers. The message gives no affected
+kernel version, crash trace, or reproduction report. |
+| 1.4 Hidden fix | This is explicit hardware enablement. The user-
+visible problem is missing driver binding for a device identified by its
+own name. |
 
 ### Phase 2 — Diff
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `sound/hda/codecs/hdmi/nvhdmi.c`,
-**+97/−0**. Three new static helpers and one callback assignment in
-`probe_generic()`. |
-| 2.2 Before and after | The first upstream diff hunk adds the routing
-helpers. With a target pin, the callback selects its device entry,
-checks its hardware mux against the saved `mux_idx`, and restores it if
-needed. It then scans other PCM-attached pins for the same converter.
-With no target pin, it scans for the supplied converter ID. The second
-hunk installs the callback in the generic NVIDIA probe. |
-| 2.3 Mechanism | This is a hardware-routing logic bug. Closing a PCM
-releases the software converter assignment while the pin can retain its
-hardware selection. The fix reads each peer’s actual selector, bounds-
-checks it, and looks up a free replacement in **that peer’s** connection
-list. It saves and restores the peer’s device selection around the
-operation. |
-| 2.4 Quality and risk | The scan skips the target pin/device pair,
-invalid device entries, and assigned replacement converters. If no
-reachable free converter exists, it leaves the peer’s route alone. The
-change is confined to one driver, but the callback runs for the generic
-NVIDIA model class, which is broader than the one tested GPU. |
+| 2.1 Inventory | `drivers/power/supply/bq27xxx_battery.c` **+6**,
+`drivers/power/supply/bq27xxx_battery_i2c.c` **+2**,
+`include/linux/power/bq27xxx_battery.h` **+1**. Nine insertions, zero
+deletions, zero function bodies changed. |
+| 2.2 Before and after | The five core-driver hunks add the product
+reference, alias the register map, alias the property list, set the
+data-memory table to `NULL`, and add a chip descriptor with a zero
+unseal key and `BQ27Z561_O_BITS`. Two bus-driver hunks add the I²C ID
+and OF compatible. The header hunk adds the chip enum used by the
+tables. Together they connect normal device enumeration to the existing
+battery setup path. |
+| 2.3 Mechanism | Before the patch, neither table matches the BQ27Z746’s
+own identifier. Afterward, the I²C entry supplies `BQ27Z746` as
+`driver_data`, and that index selects the shared profile. |
+| 2.4 Quality | The change is confined to device identification and
+profile selection. Inserting the enum shifts three later numeric values,
+so I checked the compiled mappings for every existing I²C ID. All
+retained their original profiles. One inherited measurement convention
+remains unverified on this chip, as recorded in Phase 8. |
 
 ### Phase 3 — Git history
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 3.1 Blame and age | `384a48d71520` introduced dynamic converter
-assignment and release, first present in v3.1. `e0a911ac8685` added
-explicit support for the reported codec ID in v6.16; that release’s
-NVIDIA path already lacked the fixup. Blame on today’s probe points to
-the later driver split `73cd0490819d` and probe rewrite `ad781b550f9a`.
-The first release on which a user actually observed this failure is
-unverified. |
-| 3.2 Introducing tag | The candidate has no `Fixes:` trailer to follow.
-The history above establishes the allocator’s origin and the reported
-device’s support independently. |
-| 3.3 File history | The local file history contains the vendor split,
-the probe rewrite and `1148bb0c5827`, which restored missing codec IDs
-including `0x10de00aa`. The candidate is a standalone change. |
-| 3.4 Author | The scoped `origin/master` history for `sound/hda`
-returned this candidate as Razvan Dinculescu’s only match. The local
-`SOUND` entry names Jaroslav Kysela and Takashi Iwai as maintainers.
-Iwai is the candidate’s committer and final signatory. |
-| 3.5 Prerequisites | `4846a67eb5a1` introduced `pin_cvt_fixup` and is
-an ancestor of local `HEAD`. The callback signature, per-pin routing
-lists, converter assignment state and HDA selector helpers are all
-present. No prerequisite backport was identified. |
+| 3.1 Blame | `6f24ff97e3231` introduced the BQ27Z561 profile, chip
+enum, and OF match. It first appeared in the v5.9 development cycle and
+is an ancestor of local `HEAD`. There is no identified bug-introducing
+commit for the BQ27Z746 omission. |
+| 3.2 `Fixes:` | The candidate has no `Fixes:` target to follow. |
+| 3.3 Nearby history | `2da28b059e0dd` corrected the BQ27Z561
+AverageEnergy register and is present locally. The checkout also has the
+recent suspend and removal polling fixes. The candidate was patch 3 of 3
+in v2. |
+| 3.4 Author | Henrik Grimler previously contributed register
+corrections for the BQ27Z561, BQ28Z610, and BQ27520G4. `MAINTAINERS`
+lists Sebastian Reichel as the power-supply maintainer. He signed the
+candidate. |
+| 3.5 Dependencies | No driver prerequisite is missing. The three
+touched files at local `HEAD` are byte-for-byte identical to the
+candidate’s parent. Companion commit `122e0246f5bd5` adds the compatible
+to the DT schema. It matters for schema validation and is independent of
+driver compilation and runtime matching. |
 
-### Phase 4 — Mailing lists and testing
+### Phase 4 — Mailing-list record
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the commit to v2 by patch
-ID. It found v1 and v2, both submitted November 2. Sashiko’s automated
-v1 review identified missing verification of the active pin’s own mux.
-V2 added that check and a targeted hardware test. Iwai replied that he
-had applied v2 upstream. Neither retrieved thread contained a NAK or
-stable nomination. [V1 review](https://lore.kernel.org/linux-
-sound/sashiko-outbox-193962@kernel.org/) · [Maintainer
-reply](https://lore.kernel.org/linux-sound/87wlquvuka.wl-tiwai@suse.de/)
-|
-| 4.2 Recipients | `b4 dig -w` and the message headers identify Takashi
-Iwai and Jaroslav Kysela as recipients, with `linux-sound` and `linux-
-kernel` copied. Iwai replied. Kysela’s inclusion establishes receipt
-only. |
-| 4.3 Bug report and test | One reporter and one RTX 5090 system are
-documented. V1 survived three successive PipeWire restarts. For v2, the
-author forced both pins onto `0x08`, then verified that preparing the TV
-moved the monitor away and preparing the monitor restored its own
-`0x09`. The author explicitly said the restart test was not repeated on
-v2. [V1 test](https://lore.kernel.org/linux-
-sound/20261102182213.2154560-1-razvandinculescu@gmail.com/) · [V2 test
-and revision notes](https://lore.kernel.org/linux-
-sound/20261102190417.2661176-1-razvandinculescu@gmail.com/) |
-| 4.4 Series | The archive returned two revisions of one patch and their
-replies. V2 is the latest revision found and matches the committed diff.
-There is no companion patch in either submission. |
-| 4.5 Stable discussion | Searches of the stable archive by subject and
-by RTX 5090/converter terms returned no matches. A control query against
-the same archive returned results. I found no stable-specific request,
-objection or technical reason to exclude the fix. |
+| 4.1 Discussion and revisions | `b4 dig` matched the patch by patch ID.
+It was v1 2/5 on August 11 and v2 3/3 on August 18, 2026. V2 was the
+latest revision found. Krzysztof Kozlowski requested a clearer
+explanation of chip compatibility. The author identified six
+BQ27Z561-only registers outside the set this driver uses. Andrew Davis
+acknowledged the driver patch. An automated review raised the existing
+fallback-compatible probe issue discussed below. I found no human NAK or
+stable nomination in either thread. [V1 discussion](https://lore.kernel.
+org/all/20260811-bq27z746-v1-0-3a4fa38205cc@axis.com/) · [V2 discussion]
+(https://lore.kernel.org/all/20260818-bq27z746-v2-0-
+0371e206665f@axis.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that Reichel, Davis, Pali
+Rohár, Dan Murphy, DT reviewers, `linux-pm`, `devicetree`, and LKML
+received the patch. Davis is also listed as a maintainer in the local
+binding. [Binding maintainers](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/power/supply/bq27xxx.yaml:10) |
+| 4.3 Bug report | The `Link:` leads to the submission. The threads
+contain no separate user incident, affected-user count, or BQ27Z746
+hardware test results. |
+| 4.4 Series | V2 patch 1 corrects the BQ27Z561 interrupt binding. Its
+equivalent is already in this checkout as `7763d28b0403d`. Patch 2
+documents `ti,bq27z746` and also passes a local clean-apply check. Patch
+3 independently enables runtime matching. |
+| 4.5 Stable archive | The stable-list search returned 23 messages
+concerning the sibling interrupt binding and three register corrections.
+I found no stable-specific endorsement or objection for this driver ID.
+[Stable archive search](https://lore.kernel.org/stable/?q=bq27z746) |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 5.1 Functions | `probe_generic()` changes. The new functions are
-`nvhdmi_pin_cvt_fixup()`, `nvhdmi_verify_pin_cvt_connect()` and
-`nvhdmi_not_share_assigned_cvt()`. |
-| 5.2 Callers | `nvhdmi_probe()` dispatches to `probe_generic()`, which
-installs the callback. The generic HDMI wrapper calls it on PCM open and
-prepare, including their no-pin paths, and when valid ELD returns for an
-already configured pin. The other wrapper call is in silent-stream
-setup, which only Intel enables in this checkout. The two new worker
-helpers are private to the NVIDIA callback. |
-| 5.3 Callees | The callback uses existing HDA device-select helpers,
-`AC_VERB_GET_CONNECT_SEL` and cached `AC_VERB_SET_CONNECT_SEL`.
-`get_pin()` and `get_cvt()` access the driver’s existing arrays. The
-patch adds no allocation or lock. The local PCM open and prepare paths
-hold `spec->pcm_lock`. |
-| 5.4 User reachability | `SNDRV_PCM_IOCTL_PREPARE` reaches
-`snd_pcm_prepare()`, the HDA controller’s `azx_pcm_prepare()`,
-`snd_hda_codec_prepare()`, and `snd_hda_hdmi_generic_pcm_prepare()`,
-which invokes the fixup. A process with playback-device access can take
-this path during ordinary audio use. The raw HDA verbs in the report
-were used to validate v2. |
-| 5.5 Sibling implementation | Intel’s `i915_pin_cvt_fixup()` already
-restores the active route and moves peers off the assigned converter.
-The NVIDIA implementation resolves converter IDs against each peer’s own
-mux list, avoiding Intel’s assumption about identical selector ordering.
-[Intel implementation](/home/sasha/linux-
-cve/sound/hda/codecs/hdmi/intelhdmi.c:329) |
+| 5.1 Modified functions | None. The relevant consumers are
+`bq27xxx_battery_i2c_probe()`, `bq27xxx_battery_setup()`, and
+`bq27xxx_battery_get_property()`. |
+| 5.2 Callers | I²C core calls the registered probe on device binding.
+The probe calls battery setup. Power-supply core invokes the property
+callback. Existing delayed work and the optional threaded IRQ refresh
+battery state. The separate HDQ caller selects `BQ27000`. |
+| 5.3 Callees | Probe calls `i2c_client_get_device_id()` and copies
+`id->driver_data` into `di->chip`. Setup selects the register map,
+options, and properties, then calls `devm_power_supply_register()`. The
+`NULL` data-memory table prevents the settings path from programming
+gauge data memory. [I²C probe](/home/sasha/linux-
+cve/drivers/power/supply/bq27xxx_battery_i2c.c:151) · [Battery
+setup](/home/sasha/linux-
+cve/drivers/power/supply/bq27xxx_battery.c:2228) |
+| 5.4 Reachability | For a DT node whose first compatible is
+`ti,bq27z746`, OF derives the client name `bq27z746`. The added I²C
+entry therefore satisfies probe’s exact-name lookup. Once registered,
+ordinary users can read advertised properties through power-supply
+sysfs. The automated warning concerns a different case: an *unknown
+first compatible* followed by a known fallback can match OF while
+failing the I²C name lookup. The unchecked dereference exists in local
+`HEAD`; the exact new identifier resolves successfully. [OF name
+derivation](/home/sasha/linux-cve/drivers/of/base.c:1254) · [I²C
+lookup](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:2425) ·
+[Review warning](https://lore.kernel.org/all/20260818095739.7EBFF1F000E9
+@smtp.kernel.org/) |
+| 5.5 Similar patterns | The local driver already shares register and
+property arrays between BQ27530/BQ27531 and between BQ27541/BQ27542,
+among others. The candidate uses that same mechanism. |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The ID table maps `0x10de00aa` to `MODEL_GENERIC`. Its
-probe inherits a default ops table with no converter fixup. Local PCM
-close frees the converter and can disable pin output, but leaves the
-connection selector intact. [Codec ID](/home/sasha/linux-
-cve/sound/hda/codecs/hdmi/nvhdmi.c:215) · [PCM close](/home/sasha/linux-
-cve/sound/hda/codecs/hdmi/hdmi.c:1730) |
-| 6.2 Backport difficulty | **Clean apply.** The local NVIDIA file is
-byte-identical to the upstream preimage, blob `94671ad24b5eb`. `git
-apply --check --index` passed. The patched NVIDIA object compiled
-against this checkout’s prepared headers. |
-| 6.3 Equivalent fixes | The local default ops, NVIDIA probe and path-
-limited history show no equivalent correction. The nearby converter-
-count clamp bounds a connection-list copy. It does not reprogram a peer
-that still selects an assigned converter. |
+| 6.1 Target and affected code | `git describe HEAD` returned
+**v7.3.6**, commit `1a0388846138e`. The Makefile agrees. The BQ27Z561
+profile exists; searches found no BQ27Z746 match in the local driver,
+binding, or architecture trees. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted every hunk. I also applied the patch to temporary
+copies of the three `HEAD` files and compiled the core and I²C objects
+with OF matching enabled. |
+| 6.3 Equivalent fix | No equivalent BQ27Z746 driver ID was found. The
+local AverageEnergy correction improves the profile being reused. The
+local interrupt-binding correction concerns the sibling chip. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL, driver-specific.** The affected
-subsystem is ALSA HDA display audio on the generic NVIDIA codec path.
-The local configuration symbol is `CONFIG_SND_HDA_CODEC_HDMI_NVIDIA`. |
-| 7.2 Activity | The HDMI codec directory has recent work on ELD,
-converter counts, keep-alive and device quirks. The specific NVIDIA file
-has only the three historical changes identified in step 3.3 on local
-`HEAD`. |
+| 7.1 Criticality | **Peripheral, device-specific.** This changes the TI
+fuel-gauge driver under `drivers/power/supply`. |
+| 7.2 Activity | The last 20 local power-supply commits include active
+maintenance across multiple drivers. The BQ27xxx file history includes
+recent register corrections and polling fixes. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 8.1 Population | Confirmed on an RTX 5090 with a DP monitor and HDMI
-TV. The patch covers generic-model NVIDIA HDMI/DP codecs. The legacy
-model follows a separate probe. The number of other affected models is
-unknown. |
-| 8.2 Trigger | Opening and closing the monitor PCM before opening the
-TV PCM lets the allocator reuse a converter that the monitor pin still
-selects. The author reproduced this through PipeWire startup. The
-trigger depends on device access and routing order; it requires no
-privileged operation or timing race. |
-| 8.3 Severity | **MEDIUM, functional failure.** The selected TV loses
-playback entirely while its PCM appears healthy. The report establishes
-loss of audio on that output. It supplies no evidence of a kernel crash,
-corruption or security impact. |
-| 8.4 Trade-off | **High benefit on affected systems, low-to-moderate
-regression risk.** Restoring a silent output during normal operation is
-material. The conditional hardware writes, per-pin lookup and existing
-Intel precedent limit the risk. The main residual uncertainty is
-hardware coverage across the generic NVIDIA model class. |
+| 8.1 Affected users | Systems with a BQ27Z746 described under its own
+ID, I²C support, and the BQ27xxx I²C driver enabled. The compiled
+comparison covered the other 31 I²C IDs. |
+| 8.2 Trigger | The missing match occurs deterministically at
+enumeration. No race or special workload is required. Unprivileged users
+can observe the absence of battery telemetry; normal triggering is
+device enumeration. |
+| 8.3 Severity | **Medium for an affected board.** The driver cannot
+expose that gauge’s battery status, capacity, voltage, or other readings
+under its proper ID. The review found no crash, corruption, or
+protection failure caused by the missing ID. |
+| 8.4 Benefit and risk | **High benefit on affected hardware, low
+regression risk for existing devices.** One uncertainty is `power_avg`:
+TI documents `AveragePower()` at `0x22` in mW, while the shared driver
+converts each count as 10 mW. Commit `c4d57c22ac65b` records a similar
+manual discrepancy verified on a different gauge. I found no measurement
+settling the BQ27Z746 scale, so a tenfold reporting error on this chip
+remains **unverified**. [TI technical reference,
+§15.1.15](https://www.ti.com/lit/ug/sluuca6/sluuca6.pdf#page=100) ·
+[Local conversion](/home/sasha/linux-
+cve/drivers/power/supply/bq27xxx_battery.c:1973) |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the repeatable loss of
-playback, the exact local codec match, the verified routing mechanism,
-the v2 hardware test, the existing callback and the clean applicability
-check. The evidence against taking the upstream diff verbatim is its
-contextual line count. The principal testing limit is one documented
-hardware configuration.
+**9.1 Record:** The evidence for backporting is the missing exact match,
+an existing compatible driver profile, the TI acknowledgment, clean
+application, and the compiled-table comparison. The limits are the lack
+of an identified in-tree board or physical-gauge test, the average-power
+units question, and the separate schema entry needed to validate a DT
+using the new name.
 
 **9.2 Record:**
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Correct and tested | PASS | Code inspection confirms both routing
-corrections. The author exercised each on hardware, and the patched
-object compiled locally. |
-| Fixes a real user bug | PASS | An ordinary PipeWire startup left the
-selected TV silent. Changing the conflicting route restored playback
-immediately. |
-| Important issue | PASS | Complete loss of a supported audio output
-qualifies as a user-visible hardware failure. |
-| Small and contained | FAIL as submitted | One driver, +97/−0, but
-**109 lines with context** against a limit of 100. The verified comment-
-only adjustment brings the backport to **99**. |
-| No new feature or API | PASS | Three static helpers implement an
-existing internal callback. |
-| Applies to the local tree | PASS | Both the upstream diff and the
-shortened-comment diff passed the indexed apply check on v7.3.6. |
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS for ID selection.** Both objects
+compiled. The new ID resolves to the same register and property
+pointers, flags, and 17-property count as BQ27Z561. Physical readings
+were not tested. |
+| Fixes a real user issue or adds a device ID | **PASS.** The missing
+identifier prevents binding on correctly described hardware. |
+| Fixes a serious crash, security, corruption, or deadlock issue |
+**FAIL.** The impact is loss of gauge support. The local rules
+independently admit device IDs. |
+| Small and contained | **PASS.** Nine added lines across one driver and
+its chip header. |
+| No new feature or API beyond device identification | **PASS.** The new
+match uses existing properties and operations. |
+| Applies to this tree | **PASS.** Exact source preimage, clean
+application, successful object builds. |
 
-**9.3 Record:** This qualifies as a hardware routing workaround for an
-already-supported codec.
+**9.3 Record:** The applicable exception is a **new device ID for an
+existing driver**.
 
-**9.4 Record:** Backport the tested routing logic to v7.3.6 using the
-comment-only size adjustment. It addresses the sole failed checklist
-item without changing behavior.
+**9.4 Record:** The verified binding benefit and the limited change to
+existing devices support taking this commit in v7.3.6. The companion
+schema entry can be assessed separately.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the upstream commit by exact subject and path on
-`origin/master`. Read its full message, author, committer and trailers,
-and compared them with the supplied candidate. |
-| 2 | Inspected the upstream commit diff and both named Git blobs. `git
-diff --numstat` confirmed +97/−0. Counting default-context hunk bodies
-and running `checkpatch.pl` independently produced 109 lines. |
-| 3 | Ran line-limited blame on the NVIDIA probe, codec ID, allocator,
-open, prepare and close paths. Inspected the originating diffs, checked
-release ancestry with `git merge-base --is-ancestor`, and searched path-
-limited file, function and author history. Read the local `SOUND`
-maintainer entry. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Read both archived threads,
-including the v1 review and v2 maintainer reply. Direct web and initial
-archive-search requests failed. The thread mboxes and correctly formed
-`liblore` queries supplied the results, including a successful stable-
-archive control search. |
-| 5 | Traced the ALSA prepare ioctl through the HDA controller and codec
-ops. Enumerated the generic fixup call sites, read the ELD and silent-
-stream guards, and compared the NVIDIA diff with the Intel
-implementation and local selector helpers. [Generic HDMI
-callback](/home/sasha/linux-cve/sound/hda/codecs/hdmi/hdmi.c:823) · [PCM
-prepare](/home/sasha/linux-cve/sound/hda/codecs/hdmi/hdmi.c:1643) |
-| 6 | Verified the release using `git describe HEAD` and the Makefile.
-Compared the driver and private header to the candidate’s parent,
-checked the indexed apply, and searched local history for equivalent
-fixes. Built the patched `nvhdmi.o` in a temporary directory and
-verified its new fixup symbol with `nm`. This was an object build
-against prepared headers; the workspace `.config` has HDMI codec support
-disabled. |
-| 7 | Inspected the local codec Kconfig, Kbuild, probe dispatch, ID
-table, `MAINTAINERS`, and the most recent 20 HDMI-directory history
-entries. |
-| 8 | Cross-checked the author’s observations against local converter
-allocation, close, prepare and device-access paths. **Unverified:**
-prevalence on other GPUs, the first affected runtime release, and
-independent hardware reproduction on v7.3.6. |
-| 9 | Read the checkout’s stable rules. Compared the shortened diff’s
-source after stripping comments, ran `git apply --check --index`, and
-obtained **0 errors, 0 warnings, 99 lines checked** from
-`checkpatch.pl`. The tracked driver file remained clean. |
+| 1 | Located the candidate by path-limited subject search on
+`origin/master`. `git show -s` confirmed its full message, authorship,
+and four trailers. The matching project-memory location had no `memory/`
+directory. |
+| 2 | `git show --numstat` and the complete diff established the
+**+6/+2/+1** inventory, eight hunks, enum placement, and data-only
+scope. |
+| 3 | Range-limited `git blame`, `git show`, path-limited file and
+author logs, and `git merge-base --is-ancestor` established profile
+provenance, first release, local register correction, and series
+context. A three-file diff against the candidate’s parent returned
+empty. |
+| 4 | Ran `b4 dig` by commit, with `-a`, `-w`, and `-m`. Read the v1 and
+v2 mailboxes, including the compatibility discussion, acknowledgment,
+and bot warning. Browser access and initial archive requests failed;
+lore’s mailbox endpoint succeeded. The stable inbox and the list-
+filtered global query both returned the same 23 sibling-patch messages.
+|
+| 5 | Semcode was unavailable. Traced the named functions through local
+OF, I²C, power-supply sysfs, core, I²C-driver, and HDQ sources. Checked
+exact-name matching, the fallback warning, the data-memory guard,
+property dispatch, IRQ and polling paths, and sibling aliases. |
+| 6 | `git describe`, `git rev-parse`, the Makefile, local source
+searches, and path-limited logs established target and applicability.
+Both the driver patch and companion binding passed separate dry runs.
+Built before/after x86-64 driver objects in `/tmp`. `nm`, `readelf`, and
+`objcopy` verified the compiled match tables and profiles. The
+checkout’s three source files remained unchanged. |
+| 7 | Read `MAINTAINERS`, the DT binding’s maintainer list, and the
+20-entry local subsystem history to verify responsibility and activity.
+|
+| 8 | Checked Kconfig dependencies, sysfs read permissions, TI’s command
+table and flag definitions, the local conversion function, and its
+originating commit. **Unverified:** BQ27Z746 readings on physical
+hardware, its actual average-power scale, and deployment count. |
+| 9 | Compared the verified scope and test results with the checked-out
+stable rules. The device-ID exception supplies the basis for the
+decision. |
 
 **YES**
 
- sound/hda/codecs/hdmi/nvhdmi.c | 97 ++++++++++++++++++++++++++++++++++
- 1 file changed, 97 insertions(+)
+ drivers/power/supply/bq27xxx_battery.c     | 6 ++++++
+ drivers/power/supply/bq27xxx_battery_i2c.c | 2 ++
+ include/linux/power/bq27xxx_battery.h      | 1 +
+ 3 files changed, 9 insertions(+)
 
-diff --git a/sound/hda/codecs/hdmi/nvhdmi.c b/sound/hda/codecs/hdmi/nvhdmi.c
-index 94671ad24b5eb..e61ad1624dfba 100644
---- a/sound/hda/codecs/hdmi/nvhdmi.c
-+++ b/sound/hda/codecs/hdmi/nvhdmi.c
-@@ -66,6 +66,102 @@ static const struct drm_audio_component_audio_ops nvhdmi_audio_ops = {
- 	.master_unbind = snd_hda_hdmi_acomp_master_unbind,
+diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
+index cd30993b8a89e..17f5b58609beb 100644
+--- a/drivers/power/supply/bq27xxx_battery.c
++++ b/drivers/power/supply/bq27xxx_battery.c
+@@ -37,6 +37,7 @@
+  * https://www.ti.com/product/bq27441-g1
+  * https://www.ti.com/product/bq27621-g1
+  * https://www.ti.com/product/bq27z561
++ * https://www.ti.com/product/bq27z746
+  * https://www.ti.com/product/bq28z610
+  * https://www.ti.com/product/bq34z100-g1
+  * https://www.ti.com/product/bq78z100
+@@ -502,6 +503,7 @@ static u8
+ 		[BQ27XXX_REG_AP] = 0x22,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
++#define bq27z746_regs bq27z561_regs
+ 	bq28z610_regs[BQ27XXX_REG_MAX] = {
+ 		[BQ27XXX_REG_CTRL] = 0x00,
+ 		[BQ27XXX_REG_TEMP] = 0x06,
+@@ -837,6 +839,8 @@ static enum power_supply_property bq27z561_props[] = {
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
  };
  
-+/*
-+ * All pins of these codecs share one connection list, as on Intel.  An idle
-+ * pin left selecting the converter that another pin streams on takes that
-+ * stream: the display that plays stays silent and the audio goes to the
-+ * other display instead.  Seen on GB202 (0x10de00aa) with an HDMI TV and a
-+ * DP monitor: whenever the monitor's PCM was opened first (PipeWire probes
-+ * every PCM at start-up), its pin kept the converter the TV got next.
-+ *
-+ * Move every other connected pin off the converter just assigned, to a
-+ * converter nobody uses.
-+ */
-+static void nvhdmi_not_share_assigned_cvt(struct hda_codec *codec,
-+					  hda_nid_t pin_nid, int dev_id,
-+					  hda_nid_t cvt_nid)
-+{
-+	struct hdmi_spec *spec = codec->spec;
-+	struct hdmi_spec_per_pin *per_pin;
-+	struct hdmi_spec_per_cvt *per_cvt;
-+	int pin_idx, cvt_idx, mux_idx, curr, dev_id_saved;
++#define bq27z746_props bq27z561_props
 +
-+	if (!cvt_nid)
-+		return;
-+
-+	for (pin_idx = 0; pin_idx < spec->num_pins; pin_idx++) {
-+		per_pin = get_pin(spec, pin_idx);
-+		/* no display on this pin */
-+		if (!per_pin->pcm)
-+			continue;
-+		if (per_pin->pin_nid == pin_nid && per_pin->dev_id == dev_id)
-+			continue;
-+		if (per_pin->dev_id >=
-+		    snd_hda_get_num_devices(codec, per_pin->pin_nid) + 1)
-+			continue;
-+
-+		dev_id_saved = snd_hda_get_dev_select(codec, per_pin->pin_nid);
-+		snd_hda_set_dev_select(codec, per_pin->pin_nid, per_pin->dev_id);
-+		curr = snd_hda_codec_read(codec, per_pin->pin_nid, 0,
-+					  AC_VERB_GET_CONNECT_SEL, 0);
-+		if (curr < 0 || curr >= per_pin->num_mux_nids ||
-+		    per_pin->mux_nids[curr] != cvt_nid)
-+			goto restore;
-+
-+		for (cvt_idx = 0; cvt_idx < spec->num_cvts; cvt_idx++) {
-+			per_cvt = get_cvt(spec, cvt_idx);
-+			if (per_cvt->assigned || per_cvt->cvt_nid == cvt_nid)
-+				continue;
-+			for (mux_idx = 0; mux_idx < per_pin->num_mux_nids; mux_idx++)
-+				if (per_pin->mux_nids[mux_idx] == per_cvt->cvt_nid)
-+					break;
-+			if (mux_idx == per_pin->num_mux_nids)
-+				continue;
-+			codec_dbg(codec,
-+				  "hdmi: move pin 0x%x off cvt 0x%x to cvt 0x%x\n",
-+				  per_pin->pin_nid, cvt_nid, per_cvt->cvt_nid);
-+			snd_hda_codec_write_cache(codec, per_pin->pin_nid, 0,
-+						  AC_VERB_SET_CONNECT_SEL,
-+						  mux_idx);
-+			break;
-+		}
-+restore:
-+		snd_hda_set_dev_select(codec, per_pin->pin_nid, dev_id_saved);
-+	}
-+}
-+
-+/*
-+ * The hardware can drop a pin's converter selection, e.g. on a display
-+ * reset.  snd_hda_hdmi_generic_pcm_prepare() relies on pin_cvt_fixup() to
-+ * restore it, as i915_pin_cvt_fixup() does on Intel.
-+ */
-+static void nvhdmi_verify_pin_cvt_connect(struct hda_codec *codec,
-+					  struct hdmi_spec_per_pin *per_pin)
-+{
-+	int curr;
-+
-+	curr = snd_hda_codec_read(codec, per_pin->pin_nid, 0,
-+				  AC_VERB_GET_CONNECT_SEL, 0);
-+	if (curr != per_pin->mux_idx)
-+		snd_hda_codec_write_cache(codec, per_pin->pin_nid, 0,
-+					  AC_VERB_SET_CONNECT_SEL,
-+					  per_pin->mux_idx);
-+}
-+
-+static void nvhdmi_pin_cvt_fixup(struct hda_codec *codec,
-+				 struct hdmi_spec_per_pin *per_pin,
-+				 hda_nid_t cvt_nid)
-+{
-+	if (per_pin) {
-+		snd_hda_set_dev_select(codec, per_pin->pin_nid, per_pin->dev_id);
-+		nvhdmi_verify_pin_cvt_connect(codec, per_pin);
-+		nvhdmi_not_share_assigned_cvt(codec, per_pin->pin_nid,
-+					      per_pin->dev_id, per_pin->cvt_nid);
-+	} else {
-+		nvhdmi_not_share_assigned_cvt(codec, 0, 0, cvt_nid);
-+	}
-+}
-+
- static int probe_generic(struct hda_codec *codec)
- {
- 	struct hdmi_spec *spec;
-@@ -77,6 +173,7 @@ static int probe_generic(struct hda_codec *codec)
- 	codec->dp_mst = true;
+ static enum power_supply_property bq28z610_props[] = {
+ 	POWER_SUPPLY_PROP_STATUS,
+ 	POWER_SUPPLY_PROP_PRESENT,
+@@ -995,6 +999,7 @@ static struct bq27xxx_dm_reg bq27621_dm_regs[] = {
+ #endif
  
- 	spec = codec->spec;
-+	spec->ops.pin_cvt_fixup = nvhdmi_pin_cvt_fixup;
- 
- 	err = snd_hda_hdmi_parse_codec(codec);
- 	if (err < 0) {
+ #define bq27z561_dm_regs NULL
++#define bq27z746_dm_regs NULL
+ #define bq28z610_dm_regs NULL
+ #define bq34z100_dm_regs NULL
+ #define bq78z100_dm_regs NULL
+@@ -1053,6 +1058,7 @@ static struct {
+ 	[BQ27441]   = BQ27XXX_DATA(bq27441,   0x80008000, BQ27XXX_O_UTOT | BQ27XXX_O_CFGUP | BQ27XXX_O_RAM),
+ 	[BQ27621]   = BQ27XXX_DATA(bq27621,   0x80008000, BQ27XXX_O_UTOT | BQ27XXX_O_CFGUP | BQ27XXX_O_RAM),
+ 	[BQ27Z561]  = BQ27XXX_DATA(bq27z561,  0         , BQ27Z561_O_BITS),
++	[BQ27Z746]  = BQ27XXX_DATA(bq27z746,  0         , BQ27Z561_O_BITS),
+ 	[BQ28Z610]  = BQ27XXX_DATA(bq28z610,  0         , BQ27Z561_O_BITS),
+ 	[BQ34Z100]  = BQ27XXX_DATA(bq34z100,  0         , BQ27XXX_O_OTDC | BQ27XXX_O_SOC_SI | \
+ 							  BQ27XXX_O_HAS_CI | BQ27XXX_O_MUL_CHEM),
+diff --git a/drivers/power/supply/bq27xxx_battery_i2c.c b/drivers/power/supply/bq27xxx_battery_i2c.c
+index c4e7a9521d086..2a6b4534cb28a 100644
+--- a/drivers/power/supply/bq27xxx_battery_i2c.c
++++ b/drivers/power/supply/bq27xxx_battery_i2c.c
+@@ -253,6 +253,7 @@ static const struct i2c_device_id bq27xxx_i2c_id_table[] = {
+ 	{ .name = "bq27441", .driver_data = BQ27441 },
+ 	{ .name = "bq27621", .driver_data = BQ27621 },
+ 	{ .name = "bq27z561", .driver_data = BQ27Z561 },
++	{ .name = "bq27z746", .driver_data = BQ27Z746 },
+ 	{ .name = "bq28z610", .driver_data = BQ28Z610 },
+ 	{ .name = "bq34z100", .driver_data = BQ34Z100 },
+ 	{ .name = "bq78z100", .driver_data = BQ78Z100 },
+@@ -290,6 +291,7 @@ static const struct of_device_id bq27xxx_battery_i2c_of_match_table[] = {
+ 	{ .compatible = "ti,bq27441" },
+ 	{ .compatible = "ti,bq27621" },
+ 	{ .compatible = "ti,bq27z561" },
++	{ .compatible = "ti,bq27z746" },
+ 	{ .compatible = "ti,bq28z610" },
+ 	{ .compatible = "ti,bq34z100" },
+ 	{ .compatible = "ti,bq78z100" },
+diff --git a/include/linux/power/bq27xxx_battery.h b/include/linux/power/bq27xxx_battery.h
+index d56e1276aafe5..0b833c4bb5839 100644
+--- a/include/linux/power/bq27xxx_battery.h
++++ b/include/linux/power/bq27xxx_battery.h
+@@ -33,6 +33,7 @@ enum bq27xxx_chip {
+ 	BQ27441,
+ 	BQ27621,
+ 	BQ27Z561,
++	BQ27Z746,
+ 	BQ28Z610,
+ 	BQ34Z100,
+ 	BQ78Z100,
 -- 
 2.53.0
 
