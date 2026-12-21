@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870077;
-	b=4nGglurivjJ1TMMB+pzfUwXblE6fMaECD2vDjDvOdLMAEVdjx0kmE6691vqdgyJGYzCh
-	 Loa+DAd4Aezi9aKPmegynD0AoACDQyvnYGVhjT4UGHc7ZcTWViS8KyK+9JL1KvZ9CKBCz
-	 HLPdhnzRFG0cVsLfOu8z3VrNp4DlT1emmAsO6g3wYIFJDGgSrUzLeiYeZi4KPnDropK19
-	 52Z1pAx+GmpFgFLdFsJg26USVjHTA+1/VT0GOZzAVuzMeZognN3pdFzSLpOJsDzp/1r/U
-	 im+sMl3DxjL5SdTXUpaXlZ5CmD7b77FDdZfHxAJnBpbplNiVr/g6t/Ked1IjHZ+H0qw==
+	t=1797870080;
+	b=lLtBkacTkZJ3O2HxoCjbLNsgFkocl/RVxnkyKxT89cv6aQ77Ygq/8D+tNO2xahpNFgUH
+	 66cZRklOJia26J98Wl6jRNDwTMGkPdg/VPrm6lVE4Ur5lF3ofhH8mXIQ/iR8Soi0R7Ik9
+	 8Jee6n8vvhYbOR2tHgRcY2YaxgGY5Tw8U/ImEXVGsTi6BSQ5T2aOqSZjaQjksucQx/+E+
+	 63617JHU+m7BslBYJlmwwbP3o0lJFHZYaEk8eA0rYW8l4ckFEMkkfn46R0C+FljUE+JuB
+	 clq4luPWPQ9zUqPAwML3442lAFuGodgxrVqZlAUaueiA9XS0n/JLIGuPFewjQGHIJlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870080;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+oWMOz9fwhivcJDnOTCkIipA6SbwEo9s0sak7C7WJf8=;
-	b=QTaKd8p3mp7WBvZ1MAhBa4deecK1yL6Bpa75nQskVMoIjDdJyZajOorSD7eQDYd7ivp9
-	 fQZd1crkn13164iJflGCqXnoQLBq3sBVjcFwr/DvwvRLQ/B/a+GFe8zDqCUUMC+MvZyvE
-	 EJ/nuRy7prG/yRGKj6rKrPXrdn6+0WIRA/lj2WmGa00RX42roaCWG/dNE7gN8PX1MF5BS
-	 uZxO/NltOPUMNTVaTFcbKvpfpqcPjPGNLVraN5pyS6A7y3lw3dcLqr//ePAzPSEFN3zwm
-	 tGQT+e6NgtGl/+2zxN2mDKhv37bDpslM/xm8e7KgHcqiaJuuRG1jkCdTaFt4lro6xpg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=lGcjqe3RF48viVfwP0PScVv12X9w9q9rH7uUpM7oZK8=;
+	b=IBtioFapzki6G15/sp4rkmmPsI49XxNnkA8o3zh3FHO7y3V3gEgXW5DvywT70EuOLjcK
+	 +djzxsuKaXRzdPHEYAxgU6Sm+0diuf1gsbpAmxsxTEHYafY80YCSy+v3ero+7nK35Y9Y/
+	 rTnDGpDxr+7qfZmyrxd2cd134lRlbDwqCvkF4llBRDtNsYNAZ5k0QU9RgMYp16vdsU5gQ
+	 sdALiiuCOtW/GR7ZiDRNbvwLBWgNiYco3pTqEPbJiO7wdPbgHJ707NfjqQY6S71UXxRQg
+	 Wyp2DlZ55VM+Iaqa4uSW4EjUj1xiGaJgHDM9XL6ErA97GJHTYauc3xPYnRrZIcVeEcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xSjDvF7J;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jvl3Pibr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D728606A31A;
-	Mon, 21 Dec 2026 16:21:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1227F606A31A;
+	Mon, 21 Dec 2026 16:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xSjDvF7J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA381F000D9;
-	Mon, 21 Dec 2026 16:21:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jvl3Pibr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7394A1F000DA;
+	Mon, 21 Dec 2026 16:21:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870077;
-	bh=+oWMOz9fwhivcJDnOTCkIipA6SbwEo9s0sak7C7WJf8=;
+	s=korg; t=1797870079;
+	bh=lGcjqe3RF48viVfwP0PScVv12X9w9q9rH7uUpM7oZK8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xSjDvF7Joi9t5eC2y4ntN648PqN6bbC8hyvjo1C3IHNKLDGFvq9kGb3i8SkXASk0d
-	 P24ZDtE/WNp2qFBKOE88OSRSzdSawOOe/Gao3tZRe0PVvWgZejA8pKr5BXabiwz/4b
-	 fs01EyJqw1Yl0PX/ioFKKDoVN5WUfUGIsUoqcWbY=
+	b=Jvl3PibrorqeJmHgWEVBafpx+MuILnbQCDp482QuQDKeVOArvZv5I//9KZr0jSiEe
+	 pTa23wDaziLLwhgoY8huHbpEH/qvXEBmNa0hxTejhPjyGREVUsMqcWK+4sT9ASjew5
+	 qTaxy8AfhPadqa/g2g2ydxtdSxUaJkoArbhnHEyQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Karthik Poosa <karthik.poosa@intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Nathan Chancellor <nathan@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 292/336] drm/xe/xe_late_bind_fw: Correct fan count parsing
-Date: Mon, 21 Dec 2026 16:53:53 +0100
-Message-ID: <20261221155110.163786505@linuxfoundation.org>
+Subject: [PATCH 6.18 293/336] kbuild: inhibit all Python bytecode writing
+Date: Mon, 21 Dec 2026 16:53:54 +0100
+Message-ID: <20261221155110.185619586@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -63,55 +62,51 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Karthik Poosa <karthik.poosa@intel.com>
+From: Thomas Weißschuh <linux@weissschuh.net>
 
-[ Upstream commit d55db23d4785f36cbc339e6c48c2c14ceada4688 ]
+[ Upstream commit 0af5ee5b900dd8e810bd5898bc3ae51f690d157e ]
 
-FSC_READ_NUM_FANS returns a bitmask of enabled fans rather than the fan
-count. Count the set bits in the mask to determine the number of fans.
+By default Python will write bytecode of imported modules next to its
+source file. This is undesirable in kbuild in general and specifically
+it modifies the source directory in out of tree builds.
 
-Fixes: 45832bf9c10f ("drm/xe/xe_late_bind_fw: Initialize late binding firmware")
-Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Link: https://patch.msgid.link/20261203163646.2672136-1-karthik.poosa@intel.com
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-(cherry picked from commit ce99cb112eb6ce9d723a41b6af51c5098f4f399c)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Currently the problem is solved on an ad-hoc bases by prefixing a few
+commands with PYTHONDONTWRITEBYTECODE=1. This is a lot of work, ugly
+to look at and still many places are missed.
+
+Solve the problem by exporting the environment variable globally.
+
+Fixes: 48ebe1cbbeb5 ("kbuild: compress the kernel with pigz if available")
+Fixes: a8cccdd95473 ("init: lto: ensure initcall ordering")
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+Link: https://patch.msgid.link/20261217-kbuild-python-bytecode-v1-1-0649c7388288@weissschuh.net
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_late_bind_fw.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ Makefile | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_late_bind_fw.c b/drivers/gpu/drm/xe/xe_late_bind_fw.c
-index 1bddfaf0fb9f0..53e0713fca5a7 100644
---- a/drivers/gpu/drm/xe/xe_late_bind_fw.c
-+++ b/drivers/gpu/drm/xe/xe_late_bind_fw.c
-@@ -188,9 +188,17 @@ static int xe_late_bind_fw_num_fans(struct xe_late_bind *late_bind, u32 *num_fan
- {
- 	struct xe_device *xe = late_bind_to_xe(late_bind);
- 	struct xe_tile *root_tile = xe_device_get_root_tile(xe);
-+	int ret = 0;
+diff --git a/Makefile b/Makefile
+index 1c5aef42c674d..e7d1ab80aca46 100644
+--- a/Makefile
++++ b/Makefile
+@@ -635,6 +635,9 @@ export RUSTC_BOOTSTRAP := 1
+ # Allows finding `.clippy.toml` in out-of-srctree builds.
+ export CLIPPY_CONF_DIR := $(srctree)
  
--	return xe_pcode_read(root_tile,
--			     PCODE_MBOX(FAN_SPEED_CONTROL, FSC_READ_NUM_FANS, 0), num_fans, NULL);
-+	ret = xe_pcode_read(root_tile,
-+			    PCODE_MBOX(FAN_SPEED_CONTROL, FSC_READ_NUM_FANS, 0), num_fans, NULL);
-+	if (ret) {
-+		*num_fans = 0;
-+		return ret;
-+	}
-+	*num_fans = hweight32(*num_fans);
++# Don't leave .pyc files in the source tree.
++export PYTHONDONTWRITEBYTECODE := 1
 +
-+	return 0;
- }
- 
- void xe_late_bind_wait_for_worker_completion(struct xe_late_bind *late_bind)
+ export ARCH SRCARCH CONFIG_SHELL BASH HOSTCC KBUILD_HOSTCFLAGS CROSS_COMPILE LD CC HOSTPKG_CONFIG
+ export RUSTC RUSTDOC RUSTFMT RUSTC_OR_CLIPPY_QUIET RUSTC_OR_CLIPPY BINDGEN
+ export HOSTRUSTC KBUILD_HOSTRUSTFLAGS
 -- 
 2.53.0
 
