@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873807;
-	b=p30oRr588l8SvhRMMJQ5dwISJFdVraTcX7M9cKux32p1kt6pcSLQz1JS7tab+LJIpKVL
-	 bqC7GEK031po1w6eVGeFtaOn4WumayH1JTd/lW13tWgNvoVWlkurP8Ekv0hDO15D9X0+Q
-	 D6Xxfj9Op3Bm2qXmtbG0kJSmR2ZcH/bXePWoEYmJ7p6dQLvKFLN2mPArrb1L0ah3wqual
-	 UVYR9ueqBHsr6EIYHeHNlKT2B6mXXAC14sVPlzYbeAkiK5PU8sEgAqIS21chZcx9W/0L2
-	 wmTvpglfTiPHA8E0N0t7wPZ75tDCHkB2lvwxJp/jfvV3N5UUaJB9LjeRSgUt2jM02cg==
+	t=1797873809;
+	b=w8p5r0nNLtrF5qms/ACYj+h6bEsxOnu3aF5hVdog49r5T6QaFVrhwJvGBcPBbyhN8Ft3
+	 FGtg8Y6bxs8dUYgjlOAWz206gUuDEn6PIPM0ngDBQiWQtbhDOwdJf2f8/nzbpcLew/F4s
+	 VDsz4Ks4spvef1g66vwKyi83gzaJC+U8sULq4HG1p3W7pgn/b2JvQ6VVCV/IzJAAk+62D
+	 sI5Ourq23gHN0Sp6rFiQShAChfiIwl3lBfC1gvg0QQ8U59Bub6dMnASTBY/pvyC2kB9Yc
+	 RrGYlrAvS97qmmyWBqqFvXrJLBiD7Lpn181DXPKnxNxQjR8m3JC8hHYEvANmiJD9EMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873809;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PxI8voKRYlQjfllv9KWTSMsPKy83Mr45E0cIFuoeemQ=;
-	b=UPqMwuIYiFOC9EVnU2a5U7A5at0xsk1Us2asF1rhZzNllrjnkWkjylaiOwQ33UJlFSiD
-	 sYg4d1uxfsVvgkkWh9AReln4+HoaAvgrMSl2rWAnp1jvZmXwQKM8IRVqflUI26Hq2kb16
-	 rp1Gsf+CvwsFgxl8rlX1h01pgHaB7CFNS0yFKHIKTo0ynEYypoUxVvuYHAdg7sCRmjHAK
-	 Hf2+P1lB1f6BDbkrtLfCg53vaUiqpfDNy8JlubqC9Lj88N5AcaQTFIgFgdPf0EUA0n7da
-	 JtSoC25hqN3XgwZ7pgNN+4KvjQxcvCZCVU6t9OeYTrFhi4db+T7IfXwwsOsPEWgBlUQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=xjcyISVJpKqdMzOTNvxv80DmYpyhBtBDc+QC+devr7I=;
+	b=kw0DZAeEGSGP4KI75uX0ZlQiWrf2psGrfTUqDDgJuNpcIoLX2tGNhOGhXY9+NW+D9Cd8
+	 t3hgWFKisqTtQV9w1sZAApHCI6b04wmat+hrmY7q0U/9+UwiNGcwxky5i+qY6x87dk5QN
+	 G9SiY02VpsntoQrjb05yPCMjwvVvSfhcNy72166PpgUanVJEtL5cXKNdik22GPdUXeTuc
+	 /cSpfVo9GsDUQPrdOJPUc1VwQVdUaIXzPWNPrlDudsXIV1g7eglLAW5U508DRVmHpkx7b
+	 TL0D6/UQVgL5XX97BADX+wgcnJnGS79+vtCYSPULygrlC4mxhoOPnLMAyZcUWVMWCfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcdPKCJL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpy1YoOC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AA2607207D;
-	Mon, 21 Dec 2026 17:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDFFB60839C6;
+	Mon, 21 Dec 2026 17:23:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcdPKCJL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D48C1F000DC;
-	Mon, 21 Dec 2026 17:23:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpy1YoOC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243E21F000D9;
+	Mon, 21 Dec 2026 17:23:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873807;
-	bh=PxI8voKRYlQjfllv9KWTSMsPKy83Mr45E0cIFuoeemQ=;
+	s=k20260515; t=1797873809;
+	bh=xjcyISVJpKqdMzOTNvxv80DmYpyhBtBDc+QC+devr7I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DcdPKCJLgqsuv2NClqoFl7ExS6gT1qscJL9qBPWI0wXgso+cgHROeIrd/emtznf77
-	 xtywQCkL+QpfRGuCeGKF+K8kfcnMxflj4fvvEZgvxZa+6TEi6wPWXaykZ+G/UlbQY0
-	 7DZqcZTBcrSzs9yEAm3p8JZ8nzhleZNxvfejACaiqMWwKMg9lOHzoQ1TDI1qJ/iZbV
-	 UsHustgGElqU1nP6uZjsGIRGNaEfDwdir0IBlDpn+3xqZn/mRRNwU379tRIAg3e/5Y
-	 gjNeRGmFnxVhCIbZ+rVO5oacZScQ8RmrM0dzh8fdn93+HiiJ4lgl6to5FVZKDTo5qM
-	 qCvKH3DjIjsWg==
+	b=jpy1YoOCWRv+/4QI07KXBE6V6xHCxav9QWApujYkgtMHTZ+FnRfqQNO9vC421dZ9q
+	 8Rr37XAHsPnSiNvXEu/3xYXQLiZgkwdHR2UYtgRj005Wra+0IRDw35V0ZGuHy7WWkS
+	 XFF3QhXrFsfwsW1SeVOqxmv5t6wlBrh13hgfD/beHAp/GuoFlMTkeWOpJVYJbcJsYj
+	 EYt8hTGA6F/IsQoXyfE4/ctcj5B0rTomCyaLy2pop5uvkjg9JGunb1TBk1XHHHPGRa
+	 +EKkOCBn48+MP2IaCRloN4mI8dd/hjfqgS55K3c3E1hFVhD6qtAccAEPQI6kSK0Mlg
+	 Wren0SF7kDJdA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shengyu Qu <wiagn@4d2.org>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Chen-Yu Yeh <chenyou910331@gmail.com>,
+	Weijie Yuan <wy@wyuan.org>,
+	Alex Shi <alexs@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	src.res@email.cn,
+	corbet@lwn.net,
+	linux-doc-tw-discuss@lists.sourceforge.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add native DSD support for NiceHCK Octave
-Date: Mon, 21 Dec 2026 11:54:07 -0500
-Message-ID: <20261221171316.1184659-332-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] docs/zh_TW: process: localize terminology in programming-language.rst
+Date: Mon, 21 Dec 2026 11:54:08 -0500
+Message-ID: <20261221171316.1184659-333-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,323 +67,427 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shengyu Qu <wiagn@4d2.org>
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-[ Upstream commit d2636407bf8c056619e0d975f49bd27778e0dca6 ]
+[ Upstream commit 948224c58c73f27490d789c1ddfc69f98b3ade7b ]
 
-NiceHCK Octave is an OEM of TTGK TT39039F01-PROMAX[1] and supports DSD64/
-DSD128/DSD256/DSD512[2].
+Localize mainland terms to Taiwanese Mandarin (內核→核心, 變量→變數,
+函數→函式, ...) and sync with the English original: drop the stale
+icc/architecture paragraph, switch to footnote-style references as in
+the English text, and add the Rust section, which now states Rust is
+supported (no longer experimental) per commit 9fa7153c31a3 ("rust:
+conclude the Rust experiment").
 
-It advertises the UAC2 RAW_DATA format on altsetting 4 of its playback
-interface, but without the DSD_RAW quirk flag the driver exposes it only as
-a SPECIAL format that cannot be used.
+update to commit 26a4cfaff82a ("Merge tag 'docs-7.0-2' of
+ git://git.kernel.org/pub/scm/linux/kernel/git/docs/linux")
 
-Add QUIRK_FLAG_DSD_RAW for the device (USB ID 3302:39c3), so the altsetting
-is exposed as DSD_U32_BE, enabling native DSD playback.
-
-[1] https://www.audiosciencereview.com/forum/index.php?threads/nicehck-octave-dongle-dac.65535/post-2390027
-[2] https://szttgk.com/product/HIFIAUDIOMODULE/846.html
-
-Signed-off-by: Shengyu Qu <wiagn@4d2.org>
-Link: https://patch.msgid.link/20261112173131.86655-1-wiagn@4d2.org
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Signed-off-by: Alex Shi <alexs@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d2636407bf8c` to the checked-out Linux v7.3.6 tree
-(`1a0388846138`).** The driver already knows how to expose native DSD.
-It is missing the NiceHCK Octave’s USB ID. I tested the reported
-descriptor against the local parser before and after applying the two-
-line change. The Octave’s format changed from `SPECIAL` to `DSD_U32_BE`,
-and all three control cases passed. The patched kernel object also
-compiled. Physical playback remains unverified.
+**Backport `948224c58c73` to the checked-out Linux v7.3.6 tree.** Its
+Traditional Chinese guide tells readers that building with Clang
+requires third-party patches, omits the supported Rust configuration,
+and gives `pure` as the kernel attribute. The candidate corrects all
+three against this checkout. It applies cleanly. I found one cosmetic
+defect in the rendered page and verified a one-space correction for it.
+[Current translation](/home/sasha/linux-
+cve/Documentation/translations/zh_TW/process/programming-
+language.rst:14) · [English original](/home/sasha/linux-
+cve/Documentation/process/programming-language.rst:6)
 
-### Phase 1 — Commit message forensics
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Add`. The stated
-intent is to enable native DSD playback on the NiceHCK Octave. |
-| 1.2 Tags | `Signed-off-by: Shengyu Qu <wiagn@4d2.org>` · `Link:
-https://patch.msgid.link/20261112173131.86655-1-wiagn@4d2.org` ·
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
-trailers. |
-| 1.3 Body | The author reports that playback altsetting 4 advertises
-UAC2 `RAW_DATA`. Without the device quirk, ALSA exposes only `SPECIAL`
-for that setting, so an application cannot select native DSD. The
-message gives the USB ID `3302:39c3`, identifies the OEM module, and
-cites its supported rates. It gives no affected kernel version or crash
-report. [Original submission](https://patch.msgid.link/20261112173131.86
-655-1-wiagn@4d2.org) |
-| 1.4 Hidden fix | The word *Add* describes the table edit. The user-
-visible problem is a missing format on an already-supported USB DAC. The
-local before-and-after test reproduced that distinction. |
-
-### Phase 2 — Diff analysis
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `sound/usb/quirks.c`, **+2/−0**, one hunk in the
-static `quirk_flags_table[]` initializer. No function body changes.
-[Upstream commit](https://linux.googlesource.com/linux/kernel/git/torval
-ds/linux/+/d2636407bf8c056619e0d975f49bd27778e0dca6) |
-| 2.2 Behavior | Before the change, the default table lookup supplies no
-DSD flag for `3302:39c3`. Afterward, that exact ID receives
-`QUIRK_FLAG_DSD_RAW`. During format discovery, the existing helper
-returns `DSD_U32_BE` when the parsed altsetting also has `fp->dsd_raw`.
+| 1.1 Subject | Subsystem `docs/zh_TW: process`. Action `localize`. The
+stated intent is to use Taiwanese Mandarin terminology and synchronize
+the programming-language guide with its English original. |
+| 1.2 Tags | `Reviewed-by: Weijie Yuan <wy@wyuan.org>` · `Assisted-by:
+Claude:claude-opus-5` · `Signed-off-by: Chen-Yu Yeh
+<chenyou910331@gmail.com>` · `Signed-off-by: Alex Shi
+<alexs@kernel.org>`. These are all the trailers. |
+| 1.3 Body | The author identifies the obsolete compiler paragraph,
+outdated reference style, and missing Rust section. The body names
+`9fa7153c31a3` for Rust support status and `26a4cfaff82a` as the English
+baseline. It gives no affected release range or runtime failure report.
 |
-| 2.3 Mechanism | Device identification and format classification. The
-parser already recognizes `RAW_DATA` and records it as potentially DSD-
-capable. The missing table entry prevents the second half of that check
-from succeeding. [UAC2 parser](/home/sasha/linux-
-cve/sound/usb/format.c:60) · [DSD quirk check](/home/sasha/linux-
-cve/sound/usb/quirks.c:2113) |
-| 2.4 Quality | The patch follows an existing exact-ID pattern. The flag
-applies to raw-marked settings on that device. It adds no rate, transfer
-operation, lock, or allocation. Regression risk is very low. The
-physical device’s interpretation of the selected wire format is the
-remaining hardware assumption. |
+| 1.4 Hidden fix | The subject understates the change. A reader
+consulting this page to choose a compiler gets factually incorrect Clang
+guidance. The diff also corrects the attribute spelling to `__pure`. |
+
+### Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`Documentation/translations/zh_TW/process/programming-language.rst`,
+with 43 insertions and 55 deletions in one hunk. No functions change. |
+| 2.2 Before and after | The hunk adds translator credit, localizes the
+title and terminology, replaces the joint Clang/ICC caveat with a link
+to the Clang build guide, corrects `pure` to `__pure`, adds the Rust
+section covering `CONFIG_RUST`, `rustc`, edition 2021 and unstable
+features, and converts the reference list to named citations. |
+| 2.3 Mechanism | Documentation drift. The local Makefile selects Clang
+under `LLVM`, passes `-std=gnu11`, and uses `--edition=2021` for kernel
+Rust. The attribute header defines `__pure`.
+[Makefile](/home/sasha/linux-cve/Makefile:483) · [Compiler attribute
+definition](/home/sasha/linux-
+cve/include/linux/compiler_attributes.h:323) |
+| 2.4 Quality | All 11 citations resolve and match the English page’s
+URLs. The Clang guide link resolves. A focused Sphinx build exposed one
+blemish that produces no warning: the missing space between `用` and the
+opening backticks around `gcc` displays the backticks to readers. Adding
+that space restored code formatting in a second render. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `3a572d94bcff` introduced the UAC2 raw-DSD marker, first
-present in v4.18. `68e851ee4cfd` moved recognition into
-`QUIRK_FLAG_DSD_RAW`, first present in v5.15. Both are ancestors of
-local HEAD. These date the mechanism. An omitted device ID has no
-identifiable introducing line or first affected release. |
-| 3.2 Fixes target | No `Fixes:` trailer, so there is no claimed
-regression commit to follow. Blame and ancestry independently establish
-that the necessary code is local. |
-| 3.3 File history | Local commit `d24b03248ac6` added the adjacent HiBy
-FC4 DSD quirk. `2149c011510c` added reset and delay flags for the
-different TTGK product `3302:17c2`. Neither supplies a DSD match for the
-Octave. |
-| 3.4 Author | The path-limited author search found this submission in
-its upstream history and no earlier `sound/usb` commit by Shengyu Qu in
-local HEAD. `MAINTAINERS` lists Jaroslav Kysela and Takashi Iwai for
-sound. Iwai signed off and replied to the submission. |
-| 3.5 Prerequisites | The device-entry macro, flag, parser, and format-
-mask replacement are all present locally. The commit references no
-prerequisite patch. Applying and compiling it standalone confirmed that
-no accompanying table edits are needed. |
+| 3.1 Blame | `390f915a12a66` introduced the translation, including the
+stale Clang wording and `pure` example. Ancestry brackets its first
+mainline release at v5.15. The English Clang correction,
+`905705a8fd432`, predates the translation. |
+| 3.2 Introducing commit | There is no `Fixes:` target. I followed both
+body references. `9fa7153c31a3` removed “experimental” from the English
+Rust description. Both it and `26a4cfaff82a` are ancestors of local
+`HEAD`. |
+| 3.3 Related changes | English commit `38484a1d0c505` removed the ICC
+paragraph and `0b02076f99533` added Rust. The local translation’s
+subsequent file history contains the GNU11 update and two email edits.
+The compiler paragraph survived those edits. |
+| 3.4 Author | The local `MAINTAINERS` file lists both author Chen-Yu
+Yeh and reviewer Weijie Yuan as Traditional Chinese documentation
+maintainers. The author’s path-limited history at the candidate includes
+companion updates to the email-client, licensing and other process
+guides. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:27795) |
+| 3.5 Dependencies | The English page at the cited baseline and at local
+`HEAD` has the identical Git blob. The existing LLVM label, Rust guide
+and Kconfig entry satisfy the page’s references independently of the
+companion patches. |
 
-### Phase 4 — Mailing list and hardware evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the submission by patch ID. Its
-revision search found only **v1**. The complete thread contains the
-patch and Iwai’s acceptance. Neither message raises an objection,
-requests a revision, nominates it for stable, or reports a playback
-test. [Submission](https://patch.msgid.link/20261112173131.86655-1-
-wiagn@4d2.org) · [Maintainer reply](https://lore.kernel.org/linux-
-sound/87h5hlrj16.wl-tiwai@suse.de/) |
-| 4.2 Review coverage | `b4 dig -w` and the message headers confirm both
-sound maintainers were addressed and `linux-sound` and `linux-kernel`
-were copied. Iwai is the maintainer who replied. |
-| 4.3 Report and specifications | The author documents the Linux
-symptom. An owner identifies the OEM module, and an independent device
-table corroborates the exact USB ID. NiceHCK lists **DSD64, DSD128, and
-DSD256** for the retail Octave. TTGK also lists **DSD512** for its
-module. DSD512 on the retail unit is unverified. The patch adds no
-sample rates, so that discrepancy does not affect applicability. No
-affected-user count was established. [Owner’s post](https://www.audiosci
-encereview.com/forum/index.php?threads/nicehck-octave-dongle-
-dac.65535/post-2390027) · [Device ID
-table](https://github.com/Mooling0602/nicehck-linux) · [NiceHCK
-specifications](https://www.nicehck.cn/en/store/octave) · [TTGK
-specifications](https://szttgk.com/product/HIFIAUDIOMODULE/846.html) |
-| 4.4 Series | The archive and `b4` identify one standalone patch. The
-author-and-DSD search on `linux-sound` returned that submission alone. |
-| 4.5 Stable discussion | Targeted stable-list searches for the product
-name and `3302:39c3` returned no matches. The technical assessment rests
-on the local code and tests. |
-
-### Phase 5 — Code semantics and reachability
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | Only table data changes. The relevant functions are
-`snd_usb_init_quirk_flags_table()`, `parse_audio_format_i_type()`, and
-`snd_usb_interface_dsd_format_quirks()`. |
-| 5.2 Callers | During USB probe, `snd_usb_audio_create()` calls
-`snd_usb_init_quirk_flags()`, which reads the built-in table on the
-default path. USB stream discovery later reaches the type-I parser,
-which calls the DSD helper. [Card initialization](/home/sasha/linux-
-cve/sound/usb/card.c:724) · [Format parser](/home/sasha/linux-
-cve/sound/usb/format.c:158) |
-| 5.3 Callees and results | The table lookup ORs the matching flags into
-`chip->quirk_flags`. The parser sets `fp->dsd_raw` from the descriptor.
-For this combination, the helper returns `SNDRV_PCM_FMTBIT_DSD_U32_BE`,
-and the parser uses it as the setting’s format mask. A separate function
-discovers supported rates. [Table lookup](/home/sasha/linux-
-cve/sound/usb/quirks.c:2739) · [Rate discovery](/home/sasha/linux-
-cve/sound/usb/format.c:790) |
-| 5.4 Userspace reachability | Probe creates the streams, the UAC2 path
-reads `bmFormats`, and `snd_usb_add_audio_stream()` accumulates the
-format bits. On PCM open, `setup_hw_info()` exposes that mask to
-applications. Local ALSA defines a 32-bit physical width for
-`DSD_U32_BE`. `SPECIAL` has no defined physical width. [Stream
-registration](/home/sasha/linux-cve/sound/usb/stream.c:520) · [PCM
-hardware capabilities](/home/sasha/linux-cve/sound/usb/pcm.c:1119) ·
-[ALSA format definitions](/home/sasha/linux-
-cve/sound/core/pcm_misc.c:149) |
-| 5.5 Similar patterns | The local HiBy FC4 entry uses the same single
-flag. It served as a positive control. The neighboring TTGK product
-served as a same-vendor negative control. |
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID
+to v3, patch 06/16. Its revision search found v1, v2 and v3. On v1,
+Weijie Yuan raised commit-message wrapping and supplied `Reviewed-by`.
+On v3, Yuan said the v2 issues had been resolved. The author reported
+building the translated HTML without new warnings. [Patch
+review](https://lore.kernel.org/all/amDY41uKaPWM0Vqj@wyuan.org/) · [v3
+cover letter and test report](https://lore.kernel.org/all/20260806181949
+.65648-1-chenyou910331@gmail.com/) · [v3 review
+conclusion](https://lore.kernel.org/all/anx4SPAL0Yx13xk5@wyuan.org/) |
+| 4.2 Recipients | `b4 dig -w` identified Jonathan Corbet, Alex Shi,
+Dongliang Mu, Yanteng Si, Weijie Yuan, Hu Haowen, the author, `linux-
+doc` and `linux-kernel`. Yuan supplied the recorded review. [Original su
+bmission](https://lore.kernel.org/all/20260806181949.65648-7-
+chenyou910331@gmail.com/) |
+| 4.3 Bug report | The commit has no `Reported-by:` or bug-report link.
+The discrepancy is directly verifiable in the checkout. The number of
+affected readers is unknown. |
+| 4.4 Series | The cover letter identifies this as a per-document update
+within a 16-patch translation series. The page builds and its citations
+resolve without the series glossary or sibling edits. |
+| 4.5 Stable discussion | Searches of the stable archive for the
+filename and localization subject returned zero matches. I found no
+stable nomination or patch-specific objection in the retrieved
+discussion. |
 
-### Phase 6 — Applicability to the local tree
+### Phase 5 — Semantic analysis
 
 | Step | Record: |
 |---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, consistent
-with the Makefile. The local driver has the reported default behavior.
-Searches found neither `3302:39c3` nor a vendor-wide `0x3302` DSD match.
+| 5.1 Functions | None. The complete change is reStructuredText. |
+| 5.2 Callers | The documentation equivalent is the existing
+`programming-language` entry in the translated process index. [Process
+index](/home/sasha/linux-
+cve/Documentation/translations/zh_TW/process/index.rst:33) |
+| 5.3 Callees | The page points readers to the English original, the
+LLVM build guide, compiler attributes, and the Rust guide. The local
+targets exist. The eight old reference labels occur only in the page
+being replaced. |
+| 5.4 Reachability | Readers can navigate from the translations index
+through Traditional Chinese → process → programming language. No
+syscall, boot, or device path executes this file. [Traditional Chinese
+index](/home/sasha/linux-
+cve/Documentation/translations/zh_TW/index.rst:31) |
+| 5.5 Similar patterns | The local Simplified Chinese page also uses
+locale-prefixed citations and has a Rust section, though it still
+describes support as experimental. The English original establishes the
+correct wording for this checkout. [Simplified Chinese
+guide](/home/sasha/linux-
+cve/Documentation/translations/zh_CN/process/programming-
+language.rst:30) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both the committed and working-tree translation match
+the candidate preimage `d2c64a5599e83`. The obsolete paragraph is
+present at lines 19–20. [Affected text](/home/sasha/linux-
+cve/Documentation/translations/zh_TW/process/programming-
+language.rst:19) |
+| 6.2 Backport difficulty | `git apply --check --verbose` passed on this
+checkout. No prerequisite patch or conflict resolution is needed. The
+optional one-space rendering correction is independent of applicability.
 |
-| 6.2 Application | The upstream commit’s ordinary diff passes `git
-apply --check` at a line offset of −272 and applies cleanly to a copy of
-the local file. The expanded 20-line-context diff in the question fails
-strict matching because surrounding entries differ. It passes with
-`-C3`. **Use the upstream commit as-is.** |
-| 6.3 Equivalent fixes | Local ID, product-name, and path-history
-searches found no equivalent built-in fix. The unpatched test returned
-exactly `SPECIAL` for the reported raw descriptor. |
+| 6.3 Equivalent fix | File history and direct content inspection
+confirm that the local translation still lacks the Clang correction, the
+`__pure` spelling and the Rust section. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for this decision. The code belongs
-to the maintained ALSA USB-audio driver, while the changed behavior is
-scoped to one DAC ID. |
-| 7.2 Activity | The last 20 local `sound/usb` changes include ongoing
-device quirks, descriptor handling, and mixer fixes. The local quirk-
-file history includes comparable native-DSD additions. |
+| 7.1 Criticality | **PERIPHERAL** for runtime impact. The affected
+component is the Traditional Chinese developer documentation. |
+| 7.2 Activity | The last 20 path-limited entries show ongoing
+translation and reference maintenance, including terminology and
+malformed-table fixes. This specific page has only four commits in local
+history. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Owners of USB device `3302:39c3` using
-`CONFIG_SND_USB_AUDIO` and native DSD playback. |
-| 8.2 Trigger | With default quirks, enumeration classifies the reported
-raw setting as `SPECIAL`. An application with access to the playback PCM
-encounters the missing format when requesting native DSD. The tested
-result is deterministic and requires no timing race. |
-| 8.3 Severity | **MEDIUM**, a complete loss of a documented playback
-mode for affected users. The reported symptom is confined to that
-function. |
-| 8.4 Risk–benefit | **High benefit for affected owners, very low
-regression risk.** In the test, the two-line entry corrected the Octave
-raw setting. Ordinary PCM on the Octave, raw data on the other TTGK
-product, and native DSD on the HiBy all retained their expected results.
-|
+| 8.1 Population | Readers of the Traditional Chinese process guide,
+particularly developers choosing a toolchain or looking up kernel
+attributes. |
+| 8.2 Trigger | Reading the existing page exposes the incorrect
+guidance. There is no configuration, privilege or timing requirement to
+read it. Readership frequency is unverified. |
+| 8.3 Severity | **LOW**. The demonstrated failure is misleading
+developer guidance. No failed build, crash, corruption or security
+impact was reported for this translation. |
+| 8.4 Trade-off | The benefit is accurate, release-specific build
+guidance. Runtime regression risk is negligible because the diff changes
+one document. The observed downside is cosmetic and has a verified one-
+space remedy. |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** Evidence for backporting includes a documented hardware
-capability, a confirmed local format mismatch, an exact-ID fix, an
-existing driver precedent, a successful object build, and a passing
-behavioral test. The main limitation is the absence of end-to-end
-playback evidence. The retail DSD512 claim and the first affected
-release remain unresolved. Neither is required for this format fix.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** three verifiable factual corrections,
+an exact local preimage, matching English baseline, maintainer review
+and successful rendering. **Against:** low severity, a literal markup
+blemish, and a large hunk for stable. **Unverified:** readership and any
+actual failed build attributable to the old text. Neither is needed to
+establish the documentation error. |
+| 9.2 Stable criteria | The six results appear below. |
+| 9.3 Exception | The requested documentation-fix exception applies. The
+compiler-support statement and attribute spelling give this patch value
+beyond terminology preferences. |
+| 9.4 Decision basis | The corrected guidance describes v7.3.6
+accurately and can be taken independently. That benefit outweighs the
+presentation defect and the hunk-size overrun for this single
+documentation page. |
 
-**9.2 Record:** The local stable rules expressly include device IDs and
-hardware quirks. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
-
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | **PASS** | Patched `quirks.o`
-compiled. Before-and-after parser tests passed for the target and three
-controls. Test coverage ends at format selection. |
-| 2. Real user-visible bug | **PASS** | The local parser lacks the
-native DSD format bit for the author-reported descriptor on a DAC sold
-with DSD support. |
-| 3. Important issue | **PASS** | Device-specific loss of native DSD
-qualifies under the documented hardware-quirk rule. |
-| 4. Small and contained | **PASS** | Two added lines in one existing
-table. |
-| 5. No new feature or API | **PASS** | The driver flag, native DSD
-implementation, and userspace format already exist. |
-| 6. Applies to this tree | **PASS** | The upstream commit applies
-directly to v7.3.6 and the patched object builds. |
-
-**9.3 Record:** The applicable exception is an exact device ID enabling
-an existing hardware quirk.
-
-**9.4 Record:** Backport the upstream commit without modification to
-this checkout.
+| 1. Correct and tested | **PASS** | The technical claims match local
+sources. The author reported a documentation build, and the focused
+local build passed. The `gcc` rendering caveat is cosmetic. |
+| 2. Real user-facing bug | **PASS** | The translation explicitly tells
+readers third-party patches are needed for Clang. The local build guide
+documents `make LLVM=1`. [LLVM instructions](/home/sasha/linux-
+cve/Documentation/kbuild/llvm.rst:29) |
+| 3. Important runtime or security issue | **FAIL** | Severity is low
+and confined to documentation. |
+| 4. Small and contained | **FAIL** on the literal size limit | Scope is
+one page, but the default unified hunk has 114 lines including context:
+43 added, 55 removed and 16 context. The local rule specifies 100
+including context. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 5. No new feature or API | **PASS** | Rust support and `CONFIG_RUST`
+already exist in this tree. [Kconfig](/home/sasha/linux-
+cve/init/Kconfig:2257) |
+| 6. Applies to the local tree | **PASS** | Exact preimage match and
+successful `git apply --check`. |
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified the repository and version with `git rev-parse`, `git
-describe HEAD`, and the Makefile. Located the candidate with a path-
-limited subject search on `origin/master`. Read its full message and
-trailers with `git show`. |
-| 2 | Inspected the complete diff, stat, table initializer, flag lookup,
-and parser branches. Confirmed one file, one hunk, +2/−0. `git diff
---check` passed. |
-| 3 | Ran targeted blame on the table neighbors, raw marker, flag
-predicate, and mask replacement. Rechecked against the pinned checkout
-SHA. Compared release-tag source for the historical first appearances,
-checked ancestry with `git merge-base --is-ancestor`, and searched file,
-author, and function history with paths restricted to USB audio. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both messages.
-Initial web and Atom archive requests did not return the thread or
-search results. The `b4` mailbox and archive mailbox searches succeeded.
-Retrieved the cited owner post and OEM page directly, and checked the
-retail specifications and independent USB ID listing. |
-| 5 | Semcode was unavailable. Used `git grep` and pinned source reads
-to trace probe, descriptor parsing, stream registration, PCM open,
-hardware-parameter handling, physical widths, and separate rate
-discovery. |
-| 6 | Compared the working file’s blob hash to pinned HEAD. Checked the
-ordinary and expanded diffs, applied the ordinary diff to a temporary
-copy, and searched local code and history for the ID or an equivalent
-match. The checkout’s source file remained clean. |
-| 7 | Read the sound entry in `MAINTAINERS`, USB-audio `Kconfig`, and
-the last 20 path-limited subsystem and quirk-file commits. |
-| 8 | Built the patched `quirks.o` with Kbuild. Compiled and ran an
-isolated host test using the local quirk table, lookup, and parser
-function bodies with synthetic descriptors. The Octave raw mask changed
-from `0x80000000` (`SPECIAL`) to `0x10000000000000` (`DSD_U32_BE`). All
-three controls passed before and after. |
-| 9 | Checked the six criteria against the local stable rules.
-**Unverified:** physical USB descriptors, audible playback, retail
-DSD512 operation, and affected-user count. No Octave was attached to the
-test host. |
+| 1 | Located the exact subject in path-limited upstream history. `git
+show` confirmed the hash, author, full body, two cited commits and four
+trailers. |
+| 2 | Inspected `git show --numstat`, the full hunk, and the local
+English page, Makefile, Kconfig, Rust source and attribute header. `git
+diff --check` passed. Compared all 11 citation definitions and URLs and
+inspected their HTML targets. Before-and-after focused Sphinx builds
+passed. A kernel-configured focused build reproduced the visible
+backticks, and a separately rendered one-space edit corrected them. The
+initial kernel-configured attempt required retrying with the temporary
+source under a directory named `Documentation`. |
+| 3 | Blamed both language pages, inspected the introducing and follow-
+up commits, bracketed the translation’s introduction with release
+ancestry checks, ran path-limited file and author histories, checked
+`MAINTAINERS`, and verified both body references with `git merge-base
+--is-ancestor`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`, read the archived thread and
+retrieved the patch-specific v1 review with `lei`. Direct web fetch
+failed, one broader archive query returned HTTP 503, and the initial
+revision lookup timed out. The narrower archive queries and retried `b4
+-a` completed. The stable subject searches returned zero results. |
+| 5 | With no semcode tool available, searched the documentation
+indexes, old labels, new citation names and sibling translations.
+Inspected the actual LLVM label, Rust guide, and generated link
+destinations. |
+| 6 | Checked `git describe HEAD`, Makefile version fields, committed
+and working-tree blob IDs, English baseline blob identity, local file
+history and forward patch application. The reviewed working-tree file
+was unchanged. |
+| 7 | Checked the last 20 translation-subsystem history entries and the
+complete local history of the affected page to distinguish subsystem
+activity from page-specific churn. |
+| 8 | Traced the documentation navigation path and checked the full
+changed-file inventory. These establish who encounters the text and
+bound the impact to documentation. Reader counts and downstream build
+failures remain unverified. |
+| 9 | Read the checkout’s stable rules and counted the unified hunk
+including context. Assessed the size overrun explicitly alongside the
+requested documentation exception. |
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ .../zh_TW/process/programming-language.rst    | 98 ++++++++-----------
+ 1 file changed, 43 insertions(+), 55 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index d94422e1b424f..1ed7e84ae7474 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2751,6 +2751,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_DSD_RAW),
- 	DEVICE_FLG(0x3302, 0x17c2, /* TTGK Technology USB-C Audio */
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
-+	DEVICE_FLG(0x3302, 0x39c3, /* NiceHCK Octave */
-+		   QUIRK_FLAG_DSD_RAW),
- 	DEVICE_FLG(0x339b, 0x3a07, /* Synaptics HONOR USB-C HEADSET */
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x3443, 0x930d, /* NexiGo N930W 60fps Webcam */
+diff --git a/Documentation/translations/zh_TW/process/programming-language.rst b/Documentation/translations/zh_TW/process/programming-language.rst
+index d2c64a5599e83..a5466047b90c1 100644
+--- a/Documentation/translations/zh_TW/process/programming-language.rst
++++ b/Documentation/translations/zh_TW/process/programming-language.rst
+@@ -5,71 +5,59 @@
+ :Original: :ref:`Documentation/process/programming-language.rst <programming_language>`
+ :Translator: Alex Shi <alex.shi@linux.alibaba.com>
+              Hu Haowen <2023002089@link.tyut.edu.cn>
++             Chen-Yu Yeh <chenyou910331@gmail.com>
+ 
+ .. _tw_programming_language:
+ 
+-程序設計語言
+-============
++程式語言
++========
+ 
+-內核是用C語言 :ref:`c-language <tw_c-language>` 編寫的。更準確地說，內核通常是用 :ref:`gcc <tw_gcc>`
+-在 ``-std=gnu11`` :ref:`gcc-c-dialect-options <tw_gcc-c-dialect-options>` 下編譯的：ISO C11的 GNU 方言
++Linux核心是用C程式語言 [zh_tw_c-language]_ 編寫的。更準確地說，核心通常使
++用``gcc`` [zh_tw_gcc]_ 編譯，並且使用 ``-std=gnu11``
++[zh_tw_gcc-c-dialect-options]_：這是 ISO C11 的 GNU 方言。``clang``
++[zh_tw_clang]_ 也得到了支援，詳見文件：
++:ref:`使用 Clang/LLVM 建置 Linux <kbuild_llvm>`。
+ 
+-這種方言包含對語言 :ref:`gnu-extensions <tw_gnu-extensions>` 的許多擴展，當然，它們許多都在內核中使用。
+-
+-對於一些體系結構，有一些使用 :ref:`clang <tw_clang>` 和 :ref:`icc <tw_icc>` 編譯內核
+-的支持，儘管在編寫此文檔時還沒有完成，仍需要第三方補丁。
++這種方言包含對C語言的許多擴展 [zh_tw_gnu-extensions]_，當然，它們許多都在核心
++中使用。
+ 
+ 屬性
+ ----
+ 
+-在整個內核中使用的一個常見擴展是屬性（attributes） :ref:`gcc-attribute-syntax <tw_gcc-attribute-syntax>`
+-屬性允許將實現定義的語義引入語言實體（如變量、函數或類型），而無需對語言進行
+-重大的語法更改（例如添加新關鍵字） :ref:`n2049 <tw_n2049>`
+-
+-在某些情況下，屬性是可選的（即不支持這些屬性的編譯器仍然應該生成正確的代碼，
+-即使其速度較慢或執行的編譯時檢查/診斷次數不夠）
+-
+-內核定義了僞關鍵字（例如， ``pure`` ），而不是直接使用GNU屬性語法（例如,
+-``__attribute__((__pure__))`` ），以檢測可以使用哪些關鍵字和/或縮短代碼, 具體
+-請參閱 ``include/linux/compiler_attributes.h``
+-
+-.. _tw_c-language:
+-
+-c-language
+-   http://www.open-std.org/jtc1/sc22/wg14/www/standards
+-
+-.. _tw_gcc:
+-
+-gcc
+-   https://gcc.gnu.org
+-
+-.. _tw_clang:
+-
+-clang
+-   https://clang.llvm.org
++在整個核心中使用的一個常見擴展是屬性（attributes）
++[zh_tw_gcc-attribute-syntax]_。屬性允許將實作定義的語義引入語言實體（如變
++數、函式或型別），而無需對語言進行重大的語法更改（例如添加新關鍵字）
++[zh_tw_n2049]_。
+ 
+-.. _tw_icc:
++在某些情況下，屬性是可選的（即不支援這些屬性的編譯器仍然應該產生正確的程式碼，
++即使其速度較慢或執行的編譯時檢查/診斷次數不夠）。
+ 
+-icc
+-   https://software.intel.com/en-us/c-compilers
++核心定義了偽關鍵字（例如， ``__pure`` ），而不是直接使用GNU屬性語法（例如,
++``__attribute__((__pure__))`` ），以檢測可以使用哪些關鍵字和/或縮短程式碼，
++具體請參閱 ``include/linux/compiler_attributes.h``
+ 
+-.. _tw_gcc-c-dialect-options:
+-
+-c-dialect-options
+-   https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html
+-
+-.. _tw_gnu-extensions:
+-
+-gnu-extensions
+-   https://gcc.gnu.org/onlinedocs/gcc/C-Extensions.html
+-
+-.. _tw_gcc-attribute-syntax:
+-
+-gcc-attribute-syntax
+-   https://gcc.gnu.org/onlinedocs/gcc/Attribute-Syntax.html
+-
+-.. _tw_n2049:
+-
+-n2049
+-   http://www.open-std.org/jtc1/sc22/wg14/www/docs/n2049.pdf
++Rust
++----
+ 
++核心支援 Rust 程式語言 [zh_tw_rust-language]_，並可以透過設定選項
++``CONFIG_RUST`` 來啟用。Rust 程式碼使用 ``rustc`` [zh_tw_rustc]_ 編譯器在
++``--edition=2021`` [zh_tw_rust-editions]_ 選項下進行編譯。版本（Editions）是
++一種在語言中引入非後向相容的小型變更的方式。
++
++除此之外，核心中還使用了一些不穩定的特性 [zh_tw_rust-unstable-features]_。
++這些不穩定的特性將來可能會發生變化，因此，一個重要的目標是達到僅使用穩定特性
++的程度。
++
++具體請參閱 Documentation/rust/index.rst
++
++.. [zh_tw_c-language] http://www.open-std.org/jtc1/sc22/wg14/www/standards
++.. [zh_tw_gcc] https://gcc.gnu.org
++.. [zh_tw_clang] https://clang.llvm.org
++.. [zh_tw_gcc-c-dialect-options] https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html
++.. [zh_tw_gnu-extensions] https://gcc.gnu.org/onlinedocs/gcc/C-Extensions.html
++.. [zh_tw_gcc-attribute-syntax] https://gcc.gnu.org/onlinedocs/gcc/Attribute-Syntax.html
++.. [zh_tw_n2049] http://www.open-std.org/jtc1/sc22/wg14/www/docs/n2049.pdf
++.. [zh_tw_rust-language] https://www.rust-lang.org
++.. [zh_tw_rustc] https://doc.rust-lang.org/rustc/
++.. [zh_tw_rust-editions] https://doc.rust-lang.org/edition-guide/editions/
++.. [zh_tw_rust-unstable-features] https://github.com/Rust-for-Linux/linux/issues/2
 -- 
 2.53.0
 
