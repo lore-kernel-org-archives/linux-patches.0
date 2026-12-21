@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875355;
-	b=lzQhcLORYgMZLjZbKvDH24punAz0n/SoTjrtlsf0VZxWLIUGKGIl2giLTNcOvxwQBdjF
-	 J9+AsCy6LZ43jVwxnhO7FBKRgbQ5IpveZCfsEa+C7q/N8NWbERLoNiLEOLqt9hs3WKacI
-	 KHgebfEY4m/aWo5+3zoAyVVyDJ0k9TR6uRGPKbDMd5n0qXgRJYuSbcpwxFLWWanizrowI
-	 8zE6XDFWz54T7sOmzFMuHadCou1/72SYtbvWfDk8Cxaj4ueHg2NDaKRQGAjfZhGsLYJSR
-	 I5kFTHDDBdJyRIU/pJR+Q5EIr/RIOHD2obB2FxR3gscPI6NcdirJXFcinrC+KJwwjcA==
+	t=1797875356;
+	b=Al5cRx1oF9M36zBCxk+aMGb44g/IAzGZmQ0umlwbuE5kfBq5V9XSu6RaeeQng6sp98L9
+	 0sAtRNM4SimnWRrbPjCg8sW5ZcaED+/b0qXNVfwsMgfR9zlSSlO0ikcF5jX3kNqZ4hub0
+	 sD2v0+cU7vwMlcdG1fZXtq327cKtNlg2PoRmMIf5fsjjdFyEjZ3BKIhBl9DS90jQsd73B
+	 eQdt0HhW7LkOckXA3t2CXVQFhwwaCZVXDK0SwInzQZB48AfmUyknh2CijG5C/WwZPceSq
+	 Uy/ijXFw6Vuf3xxEFjKdY4bSalVohxycDiZS4L2EOiG59N8hzFWCpb9Ju0mh+CbYNZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875356;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=typuecoUNO5WCjnHzCzSkePPDIdHtin3hyrgBZ3yOSU=;
-	b=gJEqIlMO1RIGviROS4g+6TFF29/H5kLVTMWXZ6QoSsBCGjEweOoI9LrggV9+3Wc0EpRt
-	 PxxbnrlfoEiYkiZRvPu/TBTcqkFOZp7ojnZdrZHZj7l1DqoVD+ekIClbEfLYQMUPA48g4
-	 7KdnJFVVfro/hAA4c5umNojgB7maqQjZJAsnaeD8Yc9tyEWKZ2iH/zDEkfVaKPBHrw5Xw
-	 S5rcP1Ms66wChlQtIhFC/E/7ZyW48I8T/7EQ8p6OYG8g4GLBjchTF0/16y2uCYSwD3AYX
-	 2lJkotpx6f7+HbXu2eXElu74XLE0mEy9+1P6lArpgbowKWLypFd76obh8zX5D8CXT2Q==
+	bh=SOLzZ/KlNM9J2QUPTBrM4odkRzOpkufAaPRwWeJsvJo=;
+	b=rUG2AABkGpUZFwPQw+PXM3gNS6IIHbweNTZSRlLlhVPq4KLisYaH6m+C/zFhlhTkF/II
+	 s2r2TH4/uOLOccT23//9rVvXWCvvX0op3RB8rfFomxJhogaXK5qE13cZmS4EC/gOaB1VA
+	 HZm4V7DBrcdkbDUvVgyzQtQtzbtN5+QWDtdlWmXbu9rv8wf7aPa6fqUcgAmbPtNhg3VRE
+	 BhNUlJf+JseDFpuVGkw3vlhePWfQt1nNoXMSMX40TC5gyVIvqgf/CMlFWMckyCZF8GmVs
+	 stq8SOBUph0nCTB+OM7eN4lmFBnnad67qUn6gr0FHZg27LC5+5xHHAmSCvjiOZ7olmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DjyY6/eh";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7QhZlSE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC9260D70ED;
-	Mon, 21 Dec 2026 17:49:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C93A61A8100;
+	Mon, 21 Dec 2026 17:49:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjyY6/eh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF59A1F000E8;
-	Mon, 21 Dec 2026 17:49:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7QhZlSE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4426F1F000DB;
+	Mon, 21 Dec 2026 17:49:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875354;
-	bh=typuecoUNO5WCjnHzCzSkePPDIdHtin3hyrgBZ3yOSU=;
+	s=k20260515; t=1797875356;
+	bh=SOLzZ/KlNM9J2QUPTBrM4odkRzOpkufAaPRwWeJsvJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DjyY6/eh7xo2FBQa/b24kO27sI1QdSOrPllaZTFGRm3gGdcnRA1YoYWmC3oqPZjOx
-	 jQ+EkEQ1Tp27HsSTy22veKNkYYb3NlzCPse3FBG1W5FWwt3tt+aZEjaG2pnHHjPor8
-	 zj1ORFs9GCCZL1yvWfdX75Sd2zH31dRjPsFdozvPHE83o6FJdwGdXaI1AehZ6qzfI8
-	 hwngX23CwMRpzp3SSEWEL95svlWlVrrpeB4Wgq4hN9mOA9J8aDOpBrnxWL8Swu5aQX
-	 TmShErE8SXhfOWjMCUXOd05hC8xC430f4j4BtjSKe+Was8XVioflhe2JmeCByVDKKU
-	 ZAlFEwXzCotAA==
+	b=F7QhZlSEAwdAZVch8qcvUkd6CgHmHOaiIOYo7G+HFeVK8Vq8VLXE3g/xwiLEagE+y
+	 5dSDZUeJCor2COC08+6jb60HwE+JhZW5X5qTIwdIu5Ab5z42q4xpSe1OOxFBq27JkK
+	 YCOe2cgPDR4Ohs06x2rSQZ8TmBwu2IRqWLSbHJCrY8IzFjKQX3+kNt6sQb7+oqJK9a
+	 qOy7+/3ftuXjcwXaaGjRwSusP1xoN9Qud1tLhhlWoUN/bYupOSWkhUHYcip7+yZGrg
+	 7LLg9AFLPMQQTn0VKFVJwKQaZWCO7nX34/bKYgKXpWJQJfexVNzMN4qSE5/gkMprqD
+	 cBqKroHqapy+g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	dmaengine@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: bestcomm: gen_bd: split struct bcom_psc_params from array definition
-Date: Mon, 21 Dec 2026 12:08:10 -0500
-Message-ID: <20261221171316.1184659-1175-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: tcp_metrics: fix the attribute length checks
+Date: Mon, 21 Dec 2026 12:08:11 -0500
+Message-ID: <20261221171316.1184659-1176-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,293 +71,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 152fd3f4a2456221abb5b07e1682ca8a0b7798bb ]
+[ Upstream commit 4358a3e8e7cc986f3a589bc0251b7d6d73090faf ]
 
-The combined struct-definition-with-initializer pattern confuses the
-kernel-doc parser. Split into separate struct definition and array
-declaration.
+TCP_FASTOPEN_COOKIE_MAX is the longest cookie we accept, not the shortest
+one. Cookies are even sized, from 4 bytes up, and the ones Linux itself
+generates are 8 bytes, so a 16 byte minimum declares all but the longest
+cookie invalid. The reference policy kept under #if 0 in tcp_metrics.c
+spells it as a maximum, which is what .len means for NLA_BINARY.
 
-Also now that it's fixed, it warns on missing members. Add those as
-well.
+The IPv6 addresses err the other way. The policy uses
+NLA_POLICY_EXACT_LEN() for both, so a request carrying a longer address is
+rejected with -ERANGE, even though the spec advertises 16 bytes as a mere
+minimum. Were the policy generated from this spec, as kernel-policy: global
+promises, the check would turn into NLA_POLICY_MIN_LEN() and start
+accepting over-long addresses, of which nla_get_in6_addr() would take the
+first 16 bytes.
 
-Since this is just a lookup table and not modified, make it const so
-that it can be moved to read only memory.
+Nothing generated changes. fopen-cookie is reply-only so it never gets a
+policy entry, and exact-len only feeds the policy (and the fixed size array
+form, which needs a sub-type).
 
-Assisted-by: Opencode:Big-pickle
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260817015903.137062-1-rosenp@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260912234337.308298-1-kuba@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `152fd3f4a245` to the checked-out **v7.3.6** tree. I reproduced
-a build failure for `drivers/dma/bestcomm/gen_bd.o` with `W=1
-KDOCFLAGS=-Werror`. The original source builds with default checks and
-warns with `W=1`. With the patch, the strict build succeeds. The PowerPC
-objects have byte-identical `.text`, `.rela.text`, and `.rodata`
-sections. The benefit is specific to documentation and strict builds,
-with very low driver regression risk.
+**Backport `4358a3e8e7cc` to the checked-out Linux v7.3.6 tree.** Its
+published TCP metrics specification describes Linux’s own 8-byte Fast
+Open cookie as invalid and a 17-byte IPv6 address as valid. Both
+descriptions contradict the implementation. The patch corrects three
+YAML lines, applies cleanly, and leaves the running kernel and generated
+userspace code unchanged. It qualifies under the documentation-fix
+exception.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `dmaengine: bestcomm: gen_bd`. The
-  action is “split.” The author separates the PSC parameter type from
-  its lookup table so kernel-doc can parse the type.
-- **1.2 Record:** The complete trailers are `Assisted-by: Opencode:Big-
-  pickle`, `Signed-off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-
-  by: Frank Li <Frank.Li@nxp.com>`, the submission `Link`, and `Signed-
-  off-by: Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
-  [Submission link](https://patch.msgid.link/20260817015903.137062-1-
-  rosenp@gmail.com)
-- **1.3 Record:** The author describes a parser warning, missing field
-  descriptions once parsing succeeds, and an opportunity to mark the
-  table `const`. The message gives no affected version, crash, or
-  hardware symptom.
-- **1.4 Record:** The build consequence is easy to miss from the
-  subject. The local parser skips the original type and returns an error
-  when warnings are fatal.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `netlink: specs: tcp_metrics` · `fix` · Correct the
+length checks for two IPv6 address attributes and the Fast Open cookie.
+|
+| 1.2 Tags | `Signed-off-by: Jakub Kicinski <kuba@kernel.org>` ·
+`Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>` · `Signed-off-by:
+Paolo Abeni <pabeni@redhat.com>`. The fourth trailer is the `Link` to
+the [original submission](https://patch.msgid.link/20260912234337.308298
+-1-kuba@kernel.org). |
+| 1.3 Body | The author identifies two mistakes in the YAML. It treats
+the maximum cookie length as a minimum and the exact IPv6 address length
+as a minimum. The message gives the ordinary 8-byte Linux cookie as a
+counterexample and `-ERANGE` as the kernel response to an oversized IPv6
+request attribute. It names no affected release or reported client
+failure. |
+| 1.4 Hidden fix | The subject states the fix directly. The defect is in
+the machine-readable description of the interface. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, one hunk, 9 insertions and 3 deletions. The
-  hunk follows `bcom_gen_bd_tx_release()` and changes no function.
-  [Changed declaration](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/gen_bd.c:256)
-- **2.2 Record:** The old comment names `bcom_psc_parameters`, and the
-  type definition runs directly into the array initializer. The patch
-  names `struct bcom_psc_params` correctly, documents its four fields,
-  ends the type definition, and declares the array separately as `static
-  const`.
-- **2.3 Record:** This fixes documentation extraction. The original
-  parser reports `cannot understand function prototype: 'struct
-  bcom_psc_params'`. The patched parser emits the type and all four
-  members. Removing just the new member descriptions from a test copy
-  reproduces the missing-member warnings.
-- **2.4 Record:** All six initializers and both lookup functions are
-  byte-for-byte unchanged in the source. Clang placed the 96-byte table
-  in `.rodata` both before and after the patch. The `const` qualifier
-  accurately describes existing use.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`Documentation/netlink/specs/tcp_metrics.yaml`, with 3 additions and 3
+deletions. No function changes. |
+| 2.2 Hunks | `addr-ipv6` changes from minimum 16 to exactly 16 bytes.
+`fopen-cookie` changes from minimum 16 to maximum 16 bytes. `saddr-ipv6`
+changes from minimum 16 to exactly 16 bytes. The addresses are request
+selectors and reply fields. The cookie is a reply field. |
+| 2.3 Mechanism | Both live IPv6 policy entries use
+`NLA_POLICY_EXACT_LEN(sizeof(struct in6_addr))`. Binary range validation
+returns `-ERANGE` outside that range. The Fast Open parser accepts
+nonempty cookies of even length from 4 through 16 bytes, Linux generates
+8-byte cookies, and the metrics reply emits the stored cookie length.
+The disabled reference policy also gives the cookie a 16-byte maximum. |
+| 2.4 Quality | Each edit corrects a demonstrated mismatch. The cookie
+edit describes the upper bound without purporting to encode every TCP
+option constraint. Both YAML versions pass schema validation. The
+generated userspace C source and header were byte-identical before and
+after. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the comment and combined declaration to
-  Grant Likely’s `7ba6d6dc8d58`, “powerpc/mpc5200: Add PSC helpers for
-  bestcomm engine.” Ancestry checks place its first mainline release at
-  v2.6.27. This dates the source pattern. The first parser version to
-  warn on it is unverified.
-- **3.2 Record:** There is no `Fixes` target. The independently
-  identified introducing commit is an ancestor of local `HEAD`.
-- **3.3 Record:** Local file history shows the 2012 driver move, a 2019
-  license edit, and `adec566b05288`, a 2021 boot-lockup fix in the RX/TX
-  reset functions. That fix changed `memset` to `memset_io` and did not
-  touch this table.
-- **3.4 Record:** Path-limited author history shows other DMA fixes by
-  Rosen Penev. His nearby BestComm probe-failure fix, `140ebb6d10559`,
-  touches `bestcomm.c`. The local maintainer entry lists Vinod Koul as
-  maintainer and Frank Li as reviewer. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:7700)
-- **3.5 Record:** The patch requires no prerequisite. The local file is
-  byte-identical to the candidate’s upstream parent, and `git apply
-  --check` succeeds.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | All three incorrect lines came from `85674625e0bc2`, which
+introduced the YAML specification. The file is absent at v6.10 and
+present at v6.11-rc1 and v6.11. The introducing commit is an ancestor of
+local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow. Blame
+and the introducing diff independently identify the origin. |
+| 3.3 File history | The only subsequent local changes to the file added
+a YAML document marker and adjusted bracket spacing. The candidate was
+submitted as patch 1 of 2. |
+| 3.4 Author | Jakub Kicinski authored the original TCP metrics spec and
+is listed as a YNL and networking maintainer. His path-limited history
+also includes corrections to conntrack and devlink specifications. |
+| 3.5 Prerequisites | The checkout’s legacy Generic Netlink schema and
+generator already understand both replacement keys. The candidate
+applies independently of patch 2. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` matched the August submission by patch ID.
-  May v1 removed the documentation block and drew a review objection.
-  May v2 retained the documentation, described the fields, and added
-  `const`. The August posting is the latest revision found. Frank Li
-  reviewed it. A bot also raised pre-existing indexing concerns, which
-  the author identified as separate work. The candidate changes no
-  indexing. [May v1](https://lore.kernel.org/all/20260528203534.137794-
-  1-rosenp@gmail.com/) · [May v2](https://lore.kernel.org/all/2026053001
-  2554.68605-1-rosenp@gmail.com/) · [August thread](https://lore.kernel.
-  org/all/20260817015903.137062-1-rosenp@gmail.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that Vinod Koul, Frank Li,
-  `dmaengine@vger.kernel.org`, and `linux-kernel@vger.kernel.org` were
-  included. Frank supplied the review trailer in his reply.
-  [Review](https://lore.kernel.org/all/aoM2W6jtsdbjzRNt@SMW015318/)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  retrieved discussion contains no separate user crash or build report.
-  The number of affected builders is unknown.
-- **4.4 Record:** The maintainer’s reply identifies the patch as `1/1`.
-  The retrieved revisions show a standalone change. [Maintainer reply](h
-  ttps://lore.kernel.org/all/178904941537.118320.17351318651836951944.b4
-  -ty@kernel.org/)
-- **4.5 Record:** Stable-archive searches for the symbol and subject
-  returned no matches. I found no explicit stable nomination or stable-
-  specific objection in the retrieved threads.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the patch ID and found
+one revision, v1. Hangbin Liu reviewed patch 1. The five-message thread
+contains no objection, change request, or stable nomination. [Review thr
+ead](https://lore.kernel.org/netdev/20260912234337.308298-1-
+kuba@kernel.org/T/) |
+| 4.2 Recipients | `b4 dig -w` identified Jakub Kicinski, David Miller,
+Eric Dumazet, Paolo Abeni, Andrew Lunn, Simon Horman, Donald Hunter, and
+`netdev@vger.kernel.org`. The recipients included both listed YNL
+maintainers. |
+| 4.3 Bug report | The commit links to the patch submission. Neither the
+commit nor the retrieved thread identifies a failing application, a
+reporter, or an affected-user count. |
+| 4.4 Series | Patch 2, `1a523f29fe4f`, corrects the RTT shift and unit
+descriptions. It changes separate fields and supplies no prerequisite.
+[Companion
+patch](https://patch.msgid.link/20260912234337.308298-2-kuba@kernel.org)
+|
+| 4.5 Stable discussion | **Unverified beyond the original thread.** The
+stable archive returned HTTP 403, b4’s stable-list searches returned
+server errors, and the mirror requests failed. The web index returned no
+matches. This did not affect the decision. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** No function is added or modified. The affected
-  declarations are the private type and table named `bcom_psc_params`.
-- **5.2 Record:** The table has two readers, `bcom_psc_gen_bd_rx_init()`
-  and `bcom_psc_gen_bd_tx_init()`. The in-tree caller of both is
-  `mpc5200_audio_dma_create()`. [Readers](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/gen_bd.c:315) · [Caller](/home/sasha/linux-
-  cve/sound/soc/fsl/mpc5200_dma.c:356)
-- **5.3 Record:** Each reader passes its initiator and priority values
-  by value to `bcom_gen_bd_rx_init()` or `bcom_gen_bd_tx_init()`.
-  Neither writes to the table.
-- **5.4 Record:** The MPC5200 I²S and AC97 platform probes call the
-  audio DMA setup function. The warning occurs when a host tool reads
-  the source and can be reproduced without hardware. [I²S
-  probe](/home/sasha/linux-cve/sound/soc/fsl/mpc5200_psc_i2s.c:165) ·
-  [AC97 probe](/home/sasha/linux-
-  cve/sound/soc/fsl/mpc5200_psc_ac97.c:264)
-- **5.5 Record:** Nearby BestComm code already uses separate type
-  definitions and `static const` tables. I found no sibling change
-  needed for this fix.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The diff modifies no functions. The relevant
+implementation is the family policy, the GET and DEL handlers, and the
+metrics reply formatter. |
+| 5.2 Callers | `tcp_metrics_nl_cmd_get()` and
+`tcp_metrics_nl_cmd_del()` call the address parsers. GET calls
+`tcp_metrics_fill_info()` for a matching entry. Dumps reach the same
+formatter through `tcp_metrics_nl_dump()` and `tcp_metrics_dump_info()`.
+|
+| 5.3 Callees | `__parse_nl_addr()` reads IPv6 attributes with
+`nla_get_in6_addr()`. `tcp_metrics_fill_info()` emits IPv6 addresses
+with `nla_put_in6_addr()` and positive-length cookies with `nla_put()`
+using `tfom->cookie.len`. [TCP metrics
+implementation](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:628) |
+| 5.4 Reachability | Userspace reaches these handlers through the
+registered Generic Netlink family. GET and dump carry no administrative
+permission flag. DEL requires `CAP_NET_ADMIN`. For a single GET or DEL,
+Generic Netlink parses the attributes against the policy before calling
+the handler. |
+| 5.5 Similar pattern | The local MPTCP path-manager spec already uses
+`exact-len: 16` for its binary IPv6 address. [MPTCP
+specification](/home/sasha/linux-
+cve/Documentation/netlink/specs/mptcp_pm.yaml:108) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` reports `v7.3.6`, at
-  `1a0388846138`. The checked-out file retains the combined declaration
-  and reproduces the warning.
-- **6.2 Record:** Clean application with no adjustment. The working
-  file, `HEAD`, and the upstream parent all have blob `8a24a5cbc263`.
-- **6.3 Record:** File history, the matching blob, and the live parser
-  test confirm that this tree has no equivalent fix for the diagnostic.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. All three incorrect bounds are present in the [local TCP
+metrics spec](/home/sasha/linux-
+cve/Documentation/netlink/specs/tcp_metrics.yaml:32). |
+| 6.2 Apply check | The local spec and the candidate’s parent have the
+identical Git blob `13144aeed31a5`. `git apply --check --verbose`
+passed. No backport adjustment is needed. |
+| 6.3 Equivalent fix | The file history and current contents confirm
+that no local change corrected these fields. The handwritten kernel
+policy already implements the intended address bounds. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** for this decision. The file implements
-  BestComm generic buffer-descriptor tasks. `CONFIG_PPC_BESTCOMM_GEN_BD`
-  depends on BestComm, which depends on `CONFIG_PPC_MPC52xx`. [Driver
-  Kconfig](/home/sasha/linux-cve/drivers/dma/bestcomm/Kconfig:5)
-- **7.2 Record:** The local BestComm directory has continued to receive
-  maintenance, including allocation changes in 2026. The latest local
-  change to `gen_bd.c` itself dates to 2021.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — TCP metrics is a userspace
+networking interface. The change is confined to its published YNL
+specification. |
+| 7.2 Activity | The latest 20 non-merge changes under
+`Documentation/netlink/specs` include active corrections to several
+families. The TCP metrics file itself has only three commits in local
+history. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is people extracting this
-  driver’s documentation or building the enabled driver with kernel-doc
-  checks. MPC5200 audio users receive the same lookup values.
-- **8.2 Record:** An unprivileged source build reproduces the problem
-  deterministically. On the tested object, `W=1` emits the warning and
-  succeeds. Adding `KDOCFLAGS=-Werror` makes Kbuild fail and delete the
-  object. The patched source succeeds with those same flags. [Kbuild
-  check](/home/sasha/linux-cve/scripts/Makefile.build:170) · [Documented
-  build flag](/home/sasha/linux-cve/Documentation/kbuild/kbuild.rst:180)
-- **8.3 Record:** **MEDIUM** for affected builders because strict builds
-  stop. The ordinary warning has **LOW** severity. No runtime failure
-  was demonstrated.
-- **8.4 Record:** The benefit is narrow and reproducible. Regression
-  risk is very low given the clean application, identical table values,
-  and identical compiled code and data in the tested configuration.
+| Step | Record: |
+|---|---|
+| 8.1 Population | The direct beneficiaries are developers and tools
+reading the TCP metrics YAML. The YNL installation rules distribute this
+file. |
+| 8.2 Trigger | Evaluating the published bounds is sufficient to expose
+the defect. Before the patch, an 8-byte cookie fails its declared
+minimum and a 17-byte IPv6 address satisfies its declared minimum.
+Afterward, both are classified correctly. No timing condition is
+involved. How often an application enforces these checks is unverified.
+|
+| 8.3 Severity | **LOW** — the shipped specification gives incorrect
+guidance. No runtime crash, corruption, or security failure was
+established. |
+| 8.4 Trade-off | The benefit is an accurate, installable description of
+an existing interface. Regression risk is very low. Generated userspace
+source, userspace header, UAPI header, and rendered RST were identical.
+Explicitly requesting *kernel-policy* generation changed exactly the two
+IPv6 entries from minimum to exact length. The running family uses its
+handwritten policy. |
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the reproduced build
-  failure, corrected generated documentation, subsystem review, clean
-  application, and matching object sections. The limiting factor is
-  reach: default builds succeed. How often builders enable fatal kernel-
-  doc warnings is unknown. Hardware behavior was assessed from source
-  and object comparison without a device test.
-- **9.2 Record:** The six requested criteria are assessed against the
-  local rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Parser output and a targeted
-  PowerPC build verified before and after |
-  | Fixes a real bug affecting users | PASS | The original type is
-  omitted from generated output and breaks strict builds |
-  | Fixes an important issue | PASS | Reproduced build error for an
-  enabled driver under documented build flags |
-  | Small and contained | PASS | One declaration and its comment, +9/−3
-  |
-  | No new feature or API | PASS | No function, exported interface, or
-  table entry changes |
-  | Applies to this checkout | PASS | Exact preimage and successful `git
-  apply --check` |
-
-- **9.3 Record:** Both the documentation-fix and build-fix exceptions
-  apply. The strict-build result gives this change a concrete benefit
-  beyond comment accuracy.
-- **9.4 Record:** The verified build benefit and very low regression
-  risk support backporting this commit to v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** concrete counterexamples in both directions,
+agreement with the implementation, independent review, clean
+application, and identical generated userspace artifacts. **Against:**
+low severity and no demonstrated application failure. **Unresolved:**
+downstream incidence and any separate stable-list discussion. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Source
+inspection, schema validation, boundary checks, and generation
+comparisons agree. **2. Real user-facing bug — PASS.** The installable
+spec misdescribes values the interface actually produces and accepts.
+**3. Serious runtime issue — FAIL.** The verified impact is
+documentation correctness. **4. Small and contained — PASS.** Three
+replacements in one file. **5. No new feature or API — PASS.** Existing
+attributes retain their meaning. **6. Applies locally — PASS.** The
+preimage matches and the apply check succeeds. |
+| 9.3 Exception | The requested **documentation-fix exception** applies.
+Correcting which byte lengths the published interface declares valid
+gives users a concrete benefit. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 Decision | Take the standalone specification correction for
+v7.3.6. |
 
 ### Verification
 
-| Phase | Checks performed and results |
-|---|---|
-| 1 | Located the exact subject on `origin/master`. `git show` verified
-the author, subject, body, and trailers of `152fd3f4a245`. |
-| 2 | `git show --numstat --patch`, direct source comparison, and
-kernel-doc text generation verified the single hunk, unchanged
-initializers, missing original output, and corrected four-member output.
-|
-| 3 | Line-limited `git blame`, `git show`, path-limited file and author
-logs, release-tag ancestry checks, and `MAINTAINERS` verified
-provenance, related work, and reviewer roles. |
-| 4 | Ran `b4 dig` in match, revisions, recipients, and mbox modes.
-Direct web fetches failed, so I read the archived messages through `b4`
-and `lei`. A subject search confirmed the revision sequence. Two stable-
-archive searches returned no matches. |
-| 5 | Semcode was unavailable. Source searches, caller bodies, and
-sibling declarations verified both table readers, the audio probe paths,
-and the absence of writes. |
-| 6 | `git describe`, the Makefile version, blob hashes, path history,
-`git diff`, and `git apply --check` verified the target, exact preimage,
-and clean application. The checkout’s driver file remained unchanged. |
-| 7 | Driver and audio Kconfig entries, the BestComm Makefile, and the
-last 20 directory commits verified platform scope and maintenance
-history. |
-| 8 | Built `gen_bd.o` in isolation with Clang for 32-bit PowerPC using
-a Lite5200B configuration with I²S and GenBD enabled. Default and
-warning-only builds passed before the patch. The strict build failed
-before and passed after. Kernel-doc itself changed from exit `3` to `0`
-under `-Werror`. |
-| 9 | Compared the two `W=1` objects with LLVM tools. All 1,880 bytes of
-`.text`, 600 bytes of `.rela.text`, and 96 bytes of `.rodata` matched.
-Checked the local stable rules against those results. No full kernel or
-hardware run was performed. |
+- **Phase 1:** Read the Git commit object, author, committer, full
+  message, and trailers. Matched the supplied subject and patch to
+  `4358a3e8e7cc986f3a589bc0251b7d6d73090faf`.
+- **Phase 2:** Inspected the three Git hunks, `--numstat`, the YAML
+  operation lists, `tcp_metrics_nl_policy`, Netlink range validation,
+  the Fast Open constants, parser, and cookie generator. [Fast Open
+  constants](/home/sasha/linux-cve/include/linux/tcp.h:85) · [Binary
+  range validation](/home/sasha/linux-cve/lib/nlattr.c:197)
+- **Phase 3:** Ran line-limited blame, inspected the introducing commit,
+  compared release-tag trees, checked ancestry, and searched file- and
+  author-scoped history. Checked the YNL and networking entries in
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:30079).
+- **Phase 4:** Ran `b4 dig` in match, revision, recipient, and mbox
+  modes. Read both submissions, both review replies, and the patchwork
+  reply. The direct web viewer could not open the thread, but the b4
+  mbox supplied it. Separate stable-list searches through HTTP, b4,
+  public mirrors, and the web index yielded no verifiable discussion.
+- **Phase 5:** Semcode was unavailable. Used Git and source searches to
+  trace family registration, permissions, policy parsing, GET, DEL,
+  dump, and reply emission. Checked the sibling MPTCP declaration.
+  [Generic Netlink dispatch](/home/sasha/linux-
+  cve/net/netlink/genetlink.c:1182)
+- **Phase 6:** Verified the tag, Makefile version, `HEAD`, matching
+  preimage blobs, clean apply, unchanged working copy of the spec, and
+  absence of a local equivalent. Initial sandbox commands failed during
+  mount setup. The checkout checks succeeded on retry.
+- **Phase 7:** Inspected the last 20 non-merge subsystem changes, the
+  target file’s local history, and the YNL build and install rules. [YNL
+  build rules](/home/sasha/linux-
+  cve/tools/net/ynl/generated/Makefile:25)
+- **Phase 8:** Validated both specs against `genetlink-legacy.yaml`.
+  Evaluated 16- and 17-byte addresses and 4-, 8-, 16-, and 18-byte
+  cookies. Ran the checkout’s generators on both inputs and compared the
+  outputs byte for byte. These were specification and generator tests.
+  No live client failure was reproduced.
+- **Phase 9:** Checked upstream ancestry and read the checkout’s stable
+  rules. The decision rests on the verified documentation defect, the
+  clean local application, and the requested documentation exception.
 
 **YES**
 
- drivers/dma/bestcomm/gen_bd.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ Documentation/netlink/specs/tcp_metrics.yaml | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/dma/bestcomm/gen_bd.c b/drivers/dma/bestcomm/gen_bd.c
-index 8a24a5cbc2633..61b5746e1a972 100644
---- a/drivers/dma/bestcomm/gen_bd.c
-+++ b/drivers/dma/bestcomm/gen_bd.c
-@@ -254,17 +254,23 @@ EXPORT_SYMBOL_GPL(bcom_gen_bd_tx_release);
-  */
- 
- /**
-- * bcom_psc_parameters - Bestcomm initialization value table for PSC devices
-+ * struct bcom_psc_params - Bestcomm initialization value table for PSC devices
-+ * @rx_initiator: RX initiator ID
-+ * @rx_ipr: RX interrupt priority register value
-+ * @tx_initiator: TX initiator ID
-+ * @tx_ipr: TX interrupt priority register value
-  *
-  * This structure is only used internally.  It is a lookup table for PSC
-  * specific parameters to bestcomm tasks.
-  */
--static struct bcom_psc_params {
-+struct bcom_psc_params {
- 	int rx_initiator;
- 	int rx_ipr;
- 	int tx_initiator;
- 	int tx_ipr;
--} bcom_psc_params[] = {
-+};
-+
-+static const struct bcom_psc_params bcom_psc_params[] = {
- 	[0] = {
- 		.rx_initiator = BCOM_INITIATOR_PSC1_RX,
- 		.rx_ipr = BCOM_IPR_PSC1_RX,
+diff --git a/Documentation/netlink/specs/tcp_metrics.yaml b/Documentation/netlink/specs/tcp_metrics.yaml
+index d42e8571efe00..779e8a22b765e 100644
+--- a/Documentation/netlink/specs/tcp_metrics.yaml
++++ b/Documentation/netlink/specs/tcp_metrics.yaml
+@@ -32,7 +32,7 @@ attribute-sets:
+         name: addr-ipv6
+         type: binary
+         checks:
+-          min-len: 16
++          exact-len: 16
+         byte-order: big-endian
+         display-hint: ipv6
+       -
+@@ -63,7 +63,7 @@ attribute-sets:
+         name: fopen-cookie
+         type: binary
+         checks:
+-          min-len: tcp-fastopen-cookie-max
++          max-len: tcp-fastopen-cookie-max
+       -
+         name: saddr-ipv4
+         type: u32
+@@ -73,7 +73,7 @@ attribute-sets:
+         name: saddr-ipv6
+         type: binary
+         checks:
+-          min-len: 16
++          exact-len: 16
+         byte-order: big-endian
+         display-hint: ipv6
+       -
 -- 
 2.53.0
 
