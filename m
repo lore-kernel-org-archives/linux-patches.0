@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868801;
-	b=k5m91bvuHRL4/xDDZkU+ThXT2BfZ0+xD2jVycZ+xL22puKnCbNIsp/ZiqCI8ouO3j/AR
-	 VR3S7TdAHZwBfDRxZrI+U/TtvukEpqXJJ6rRoKsaRkHSARWKNEYMaUdvNnbAMyCWotGKj
-	 MIYxTaxVmgtDYvgyUr8cqYGBz5jezBkPRw2UdG5lzcogMwqdLwD0Ayd0TCA4iLn9nHkZt
-	 7PCI3/PqQLnzFRkRcUe/XdxQGrAKHOtPnVDuWTf0JRM+M4lCzGPX5Luwf0jkCzCshGNF/
-	 bD6MZj/iBwf0pVrnDLBrbPc/Bsl1Eph1xhJ4R3I/6rz3AzSZc7I5WrgzjRfhIci5w9A==
+	t=1797868804;
+	b=gB2e8V+yC4oDwJzSS20hJ+HCEepCuuo6Mf5eKCN9hQ2htvIpGO2XHiDhboYeZzNC9coK
+	 cayiuybuYaO6kCFqDH9BRsvibuRhHOafy5w0stLuumvaCt4851ecp+gjckK9MdQzIvBIf
+	 Sz2ZhD83lWwWv+bRrdWpep/n4rtS4FJBCJSBH5ad6ltTZrfiA+v6em8Qn33qBRadg6HdV
+	 si5eTtRrKt9cv7ETmGeeQPiHcJbYO+tOvikqL3wIwnJkaWHvJowqlkP481wQHbGt4UeLt
+	 2HDEJ58NrEeJRH0cHF/ARsQ9QFdRsg8c5KIiJhhAK5oY1ophNZ4xNbMUplQElAgK87Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868804;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SBlBCk/7qk5TtLaq3l4B1eHbO/Zm8LFi5GDYAdpS8/c=;
-	b=gC1516wz9MigTxs/x7QH6D4aKuoWCSMtHpSL03jXnlPWVT4ypOTUUZxjgJ6/G/TOmxUI
-	 HehC+wWJ9zJg3niAjaxzMH8vP28EUKFX4qzBtJdw6en6VPh6ChqpuHv8ozLICtuDeInnx
-	 wQztxa3cAubNzcEKfZYWTSZhvretw0swLmUxlCnO/SDPlOGljAhzBLvakF9tTOkywETwM
-	 HOROcn5nAUBLfbj5Pu/ICF533GoWy8sXxPcFQzHvq/F5Gxb2yDJ6dc0af97DkpWlWY912
-	 utu+l8A6ysiuuR+tfT2gaxXVfOHUXd0mHOSJ0xnJdK7JajvKbRm9nDhRmet44lWHkPw==
+	bh=Caiv2FXQejqWxznR8plPr/M9xqtnsTPMk4iDiLkiQi0=;
+	b=kQ7m+XlzYoQm6ewwj9PFeRHKU5nUZ7cDSRT61Lqny9WYnwWnMScvfhTUfPlUXehvHG/v
+	 s/uoZs5/HvwHRFQT+mYFu1aOWYTm1u4p9fZpu/84y9T2gY4wlHGsM5KbB/cX8olXwb+WE
+	 cg/iO0+SFJIH6oAjgObUrojPbStnZqR91u40dBu7D2s/26HNy2+zk6qqPqCDijCaSPHBX
+	 Sx5QwbnHvpxnFFaPJtznE28m9Q+BmeiBncoya3J7+whqGMe5e/Doh5wFMDi43h1+qFSZ4
+	 XcLLlio8VDkcf5FmMonk0CjHi/lFbf+d/kFTMjKyBR5+bR0sxuUrFjSFFcvNF7b+pEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=saEce6Nh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lbtDYEzW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D8C6606A333;
-	Mon, 21 Dec 2026 16:00:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 273AC606A31A;
+	Mon, 21 Dec 2026 16:00:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=saEce6Nh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3F901F000D9;
-	Mon, 21 Dec 2026 16:00:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lbtDYEzW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A856F1F000D9;
+	Mon, 21 Dec 2026 16:00:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868801;
-	bh=SBlBCk/7qk5TtLaq3l4B1eHbO/Zm8LFi5GDYAdpS8/c=;
+	s=korg; t=1797868804;
+	bh=Caiv2FXQejqWxznR8plPr/M9xqtnsTPMk4iDiLkiQi0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=saEce6Nh/P0eIzE9h0w/paqPrhDP0cDG0yeeR2LlGSeQzz2bjbkeGuNu8XCD+hjpj
-	 Ic3wGvUL/n+MNoY8Jj+ztijNxT7oNxDbdC+GDIAOg/b7s1bmLOeqRrkDWfThhQeoq1
-	 bpaK/t0hIdVMetFNze/eCDm7rCtROe3+VaM6GHME=
+	b=lbtDYEzWYyvsjKwkHKjhE9omhHKycgmFag/WSAGOj0iWynkLgwYkrbRgNH8Kwu4hz
+	 dQ8hlCSH3TdnB1yW+fHIvikmxnCjDBMePCKhrAD5jD336XEs9aYITodCUcp5XVMk21
+	 W+L9GuzWLegxZJun0F+Rxpnl5qLBeMhoYQIrOyRc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 142/359] mptcp: dont resend data acked without MPTCP opts
-Date: Mon, 21 Dec 2026 16:50:42 +0100
-Message-ID: <20261221155109.374804372@linuxfoundation.org>
+	Jiawen Liu <liu1298662399@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 7.3 143/359] pmdomain: imx: gpc: Abort power-on on reset clock failure
+Date: Mon, 21 Dec 2026 16:50:43 +0100
+Message-ID: <20261221155109.399205056@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,146 +67,109 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+From: Jiawen Liu <liu1298662399@gmail.com>
 
-commit 2bf5f1f400fa7dfd44ec1a0a6a966ce7c070960b upstream.
+commit 7da45eb5258e22755aa877e35053a64a207a8a2c upstream.
 
-The previous commit resets the subflow, instead of resending data that
-has been acked without MPTCP options, but only if this data had already
-been resent. Data acked without these options the first time was still
-resent once: a peer that had fallen back to TCP alone, e.g. because a
-middlebox removed the DSS of new data after a zero window probe,
-delivered it a second time to the application, without error.
+The i.MX6 GPC needs the domain's reset clocks running during power-up
+so reset can propagate to its peripherals. On i.MX6SX, the PU domain's
+GPU clock can fail to prepare when it uses a PLL3-derived parent and
+PLL3 times out waiting for lock on first prepare. The driver still
+requests power-up, disables and unprepares the failed clock, and reports
+success. The unmatched cleanup can trigger clock framework warnings.
 
-Track the TCP sequence number acked with MPTCP options, to also catch
-data acked without them the first time. Only before any MP_JOIN subflow
-has been established, also for the data already resent: after that, the
-peer can no longer fall back to TCP, and the Data ACK can be omitted
-when its value does not advance, see RFC 8684, sections 3.7 and 3.3.2.
-On a single subflow, a peer omitting the Data ACK like this can then see
-its subflow reset if this Data ACK is lost, as before at the next
-resend, or if it drops data after having acked it at the TCP level.
+Abort before issuing the GPC request if clk_prepare_enable() fails.
+Unwind the previously enabled clocks in reverse order, call
+regulator_disable() if the domain supply was enabled, and return the
+original error. Have both DT initialization paths release their clock
+handles and return the error before initializing or registering the
+domain.
 
-This issue has been reported by Clashiko, and reproduced with a new
-Packetdrill test: data acked without MPTCP options was resent at the
-MPTCP level, instead of a reset:
+The tool traced the error paths,
+ran git diff --check and checkpatch, and built the ARM i.MX6 GPC object
+with generic PM domains enabled and with PM disabled. Runtime and
+hardware reproduction were not performed.
 
-  dss_resend_after_bare_ack_reset_server.pkt:28: error handling packet: live packet payload: expected 0 bytes vs actual 1000 bytes
-
-Two other new tests check that this data is still resent after a join,
-but not after a join rejected by the peer.
-
-Fixes: 119d51e225fe ("mptcp: fallback when MPTCP opts are dropped after 1st data")
+Fixes: 00eb60a8b4f7 ("ARM: imx6: gpc: Add PU power domain for GPU/VPU")
 Cc: stable@vger.kernel.org
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-9-60e7d20d3bb6@kernel.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/options.c  |   19 ++++++++++++++-----
- net/mptcp/protocol.c |   11 ++++++++---
- net/mptcp/protocol.h |    2 ++
- net/mptcp/subflow.c  |    2 ++
- 4 files changed, 26 insertions(+), 8 deletions(-)
+ drivers/pmdomain/imx/gpc.c |   28 +++++++++++++++++++++++-----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
 
---- a/net/mptcp/options.c
-+++ b/net/mptcp/options.c
-@@ -1046,6 +1046,10 @@ static bool check_fully_established(stru
- 		pr_warn_once("bogus mpc option on established client sk");
- 
- set_fully_established:
-+	/* the peer can no longer fall back to TCP */
-+	if (subflow->request_join)
-+		set_bit(MPTCP_JOINED, &msk->flags);
-+
- 	if (mp_opt->deny_join_id0)
- 		WRITE_ONCE(msk->pm.remote_deny_join_id0, true);
- 
-@@ -1278,11 +1282,16 @@ bool mptcp_incoming_options(struct sock
- 	if (!check_fully_established(msk, sk, subflow, skb, &mp_opt))
- 		return sk->sk_state != TCP_CLOSE;
- 
--	/* MPTCP opt acking the old data, not an infinite map: no fallback */
--	if (unlikely(subflow->old_data_pending) && mp_opt.suboptions &&
--	    !(mp_opt.use_map && !mp_opt.data_len) &&
--	    !before(TCP_SKB_CB(skb)->ack_seq, subflow->old_data_end))
--		subflow->old_data_pending = 0;
-+	/* MPTCP opts, not an infinite map: the peer did not fall back */
-+	if (mp_opt.suboptions && !(mp_opt.use_map && !mp_opt.data_len)) {
-+		u32 ack_seq = TCP_SKB_CB(skb)->ack_seq;
-+
-+		if (after(ack_seq, subflow->opt_ack_seq))
-+			subflow->opt_ack_seq = ack_seq;
-+		if (unlikely(subflow->old_data_pending) &&
-+		    !before(ack_seq, subflow->old_data_end))
-+			subflow->old_data_pending = 0;
-+	}
- 
- 	if (unlikely(mp_opt.suboptions != OPTION_MPTCP_DSS)) {
- 		if ((mp_opt.suboptions & OPTION_MPTCP_FASTCLOSE) &&
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -1038,6 +1038,9 @@ static void mptcp_subflow_joined(struct
- {
- 	mptcp_subflow_ctx(ssk)->map_seq = READ_ONCE(msk->ack_seq);
- 	msk->allow_infinite_fallback = false;
-+	/* an active join is added once fully established, see options.c */
-+	if (!mptcp_subflow_ctx(ssk)->request_join)
-+		set_bit(MPTCP_JOINED, &msk->flags);
- 	mptcp_event(MPTCP_EVENT_SUB_ESTABLISHED, msk, ssk, GFP_ATOMIC);
- }
- 
-@@ -1500,10 +1503,12 @@ alloc_skb:
- 		copy = 1;
+--- a/drivers/pmdomain/imx/gpc.c
++++ b/drivers/pmdomain/imx/gpc.c
+@@ -101,8 +101,11 @@ static int imx6_pm_domain_power_on(struc
  	}
  
--	/* old data acked without MPTCP opts: the peer may have fallen back */
-+	/* data acked without MPTCP opts: the peer may have fallen back, only
-+	 * possible before a join, see RFC 8684
-+	 */
- 	if (unlikely(before64(data_seq, msk->snd_nxt) &&
--		     subflow->old_data_pending &&
--		     !before(tcp_sk(ssk)->snd_una, subflow->old_data_end))) {
-+		     !test_bit(MPTCP_JOINED, &msk->flags) &&
-+		     after(tcp_sk(ssk)->snd_una, subflow->opt_ack_seq))) {
- 		tcp_remove_empty_skb(ssk);
- 		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_FALLBACKFAILED);
- 		subflow->reset_transient = 0;
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -118,6 +118,7 @@
- #define MPTCP_WORK_CLOSE_SUBFLOW 3
- #define MPTCP_RTX_ENABLED	4
- #define MPTCP_ORPHAN_COUNTED	5
-+#define MPTCP_JOINED		6
+ 	/* Enable reset clocks for all devices in the domain */
+-	for (i = 0; i < pd->num_clks; i++)
+-		clk_prepare_enable(pd->clk[i]);
++	for (i = 0; i < pd->num_clks; i++) {
++		ret = clk_prepare_enable(pd->clk[i]);
++		if (ret)
++			goto disable_clks;
++	}
  
- /* MPTCP socket release cb flags */
- #define MPTCP_PUSH_PENDING	1
-@@ -631,6 +632,7 @@ struct mptcp_subflow_context {
- 	int     cached_sndbuf;	    /* sndbuf size when last synced with the msk sndbuf,
- 				     * protected by the msk socket lock
- 				     */
-+	u32	opt_ack_seq;	    /* highest TCP ack_seq with MPTCP opts */
+ 	/* Gate off domain when powered down */
+ 	regmap_update_bits(pd->regmap, pd->reg_offs + GPC_PGC_CTRL_OFFS,
+@@ -126,6 +129,14 @@ static int imx6_pm_domain_power_on(struc
+ 		clk_disable_unprepare(pd->clk[i]);
  
- 	struct	sock *tcp_sock;	    /* tcp sk backpointer */
- 	struct	sock *conn;	    /* parent mptcp_sock */
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -586,6 +586,7 @@ static void subflow_finish_connect(struc
+ 	return 0;
++
++disable_clks:
++	while (i--)
++		clk_disable_unprepare(pd->clk[i]);
++	if (pd->supply)
++		regulator_disable(pd->supply);
++
++	return ret;
+ }
  
- 	msk = mptcp_sk(parent);
- 	subflow->rel_write_seq = 1;
-+	subflow->opt_ack_seq = tcp_sk(sk)->snd_una;
- 	subflow->conn_finished = 1;
- 	subflow->ssn_offset = TCP_SKB_CB(skb)->seq;
- 	pr_debug("subflow=%p synack seq=%x\n", subflow, subflow->ssn_offset);
-@@ -2154,6 +2155,7 @@ static void subflow_ulp_clone(const stru
- 	new_ctx->tcp_state_change = old_ctx->tcp_state_change;
- 	new_ctx->tcp_error_report = old_ctx->tcp_error_report;
- 	new_ctx->rel_write_seq = 1;
-+	new_ctx->opt_ack_seq = tcp_rsk(req)->snt_isn + 1;
+ static int imx_pgc_get_clocks(struct device *dev, struct imx_pm_domain *domain)
+@@ -191,8 +202,11 @@ static int imx_pgc_power_domain_probe(st
+ 	}
  
- 	if (subflow_req->mp_capable) {
- 		/* see comments in subflow_syn_recv_sock(), MPTCP connection
+ 	/* initially power on the domain */
+-	if (domain->base.power_on)
+-		domain->base.power_on(&domain->base);
++	if (domain->base.power_on) {
++		ret = domain->base.power_on(&domain->base);
++		if (ret)
++			goto put_clocks;
++	}
+ 
+ 	if (IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)) {
+ 		pm_genpd_init(&domain->base, NULL, false);
+@@ -207,6 +221,7 @@ static int imx_pgc_power_domain_probe(st
+ 
+ genpd_err:
+ 	pm_genpd_remove(&domain->base);
++put_clocks:
+ 	imx_pgc_put_clocks(domain);
+ 
+ 	return ret;
+@@ -375,7 +390,9 @@ static int imx_gpc_old_dt_init(struct de
+ 			if (ret)
+ 				goto clk_err;
+ 
+-			domain->base.power_on(&domain->base);
++			ret = domain->base.power_on(&domain->base);
++			if (ret)
++				goto put_clocks;
+ 		}
+ 	}
+ 
+@@ -394,6 +411,7 @@ static int imx_gpc_old_dt_init(struct de
+ genpd_err:
+ 	for (i = 0; i < num_domains; i++)
+ 		pm_genpd_remove(&imx_gpc_domains[i].base);
++put_clocks:
+ 	imx_pgc_put_clocks(&imx_gpc_domains[GPC_PGC_DOMAIN_PU]);
+ clk_err:
+ 	return ret;
 
 
