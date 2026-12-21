@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875426;
-	b=44rxV7WHA165qxg1qqQBnMrN9hWEsJikeZkN8HDA5rU92EZY5rcSSY9Bdx3iKvC9lSD6
-	 /tbu/+Kb5muqAP3x6sUimWWIK1Cfqiwp/sI4YzSll9DlEbVzo3baalgutRgVfB2czj76F
-	 shHELhp3ctXLC048Z5dYkjJep//mUABsSZiULxH1OYtN5mRRyWexexomFeVkBQsPMm8oo
-	 Ea47+0uchS/gb4efGDkkYVGULpi0ik3O1g/dsvYWCTptyU9PoU8DigxHpYvwVFbbS2/Yh
-	 40vNDCD+TapPG5xQ8wqgRXOhLjEI94VbI9vfzAoY0ZzRKqDDShDOwwMK4Np95rK90Gw==
+	t=1797875428;
+	b=x5WDCH576lOFj8usTl3pqBy7QmCK/iNkHb+9XTY0kULDarBw57GKcTP5PQHE2AIO9g96
+	 K9UfLjYFFxsGgzB4Yv8hmkjtQBacFdSmFIn3hjwUmPLYvZc2CzeCIqwQzBAKgiCMkB9YR
+	 7PtT+yTXkYdc8Av9v9gA2EWceycIGROIR9v2hutQjreBy68wbBGSn83evNhBJdS2HqZla
+	 rSjTpge/5xzRKm81mwu4sIbB2LOkhsPASCUN//iNepGFN3HblewhbolYOFnDc+G50vym8
+	 JJOiRALJFWNUGrVyvsQV8Fy+JpeDGGVjGuLLIV5zS+J6fSo4n6RbJwu5MfsUff166Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875428;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UgwNTlw3GrPYc/OMC8gB5ywkEMJz4GowrTvK3cjXkLo=;
-	b=OUNWGGXq5FrpZdR59G7D2PFnZ1B7nOdkhk4xrcfEOmmydI2FwEs4bDB3jSPNDuCRGcVk
-	 tUAA1tQhDtviFhWDjnlcxOCxnxVyLp0e1puVK2ZSrUPgtk+ASjREzk3klUqYAsVT+kePK
-	 AVaOZo8xn6bbbumWmqlEJYrmsHBHWDFvA+c/3hvcRg446F+LjxQcpA59qgWx2HbYyvNAn
-	 8MxgwQGqHiaXbhlp6RS5L/YSA3GORsqP2Jw2U4EfU7uhGUc8m/c+AHmCx7cjSzkELUefU
-	 gBl1EBGA0zkQMVlqK1xJjOrsEVBRmawxVs+AxDpM5//pKT02+zSduP1rXnrb8DKgIyQ==
+	bh=PmkaVjdS5ewH3KnkrOmPQZ0p633kNc+VlzU/5+QmNRE=;
+	b=ufDLqo+02t0tAMXXSweUI9QzXgRJX/5K2GeCHO37W7YIA9zg6jBrUqjl6UQNaVJqW6ml
+	 gz5hzFtYVu+CbrVpNkcnGcTMFGce7FwKQdj/Dy/sAA7wR9NPdXMx2VgHfHrB5CpztszzN
+	 JO2lB+DOnkcQZypGBWjW8OLcNaOzFW8VNUQRSBCz20+3LcugGNMIUMiqdkwyWPI+S+NZG
+	 wF+mF/+4WC/chaHFonQXF4b/A0Ble8cDuweNlvb+LcKuaOweKcvmM9HQMBREzneK0XJbe
+	 jkyb4MmTdTdLNcKYeHO8j+0uVk6GFjJ6c3Sv619YCYhxD25QiVeNOTAm6+4uToB6fGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYWah+wy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhO6U6i7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95BB60DAA24;
-	Mon, 21 Dec 2026 17:50:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0E560DAA2B;
+	Mon, 21 Dec 2026 17:50:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYWah+wy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 947411F000DA;
-	Mon, 21 Dec 2026 17:50:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhO6U6i7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247C41F000DA;
+	Mon, 21 Dec 2026 17:50:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875426;
-	bh=UgwNTlw3GrPYc/OMC8gB5ywkEMJz4GowrTvK3cjXkLo=;
+	s=k20260515; t=1797875428;
+	bh=PmkaVjdS5ewH3KnkrOmPQZ0p633kNc+VlzU/5+QmNRE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UYWah+wyIV3zQd/sY8kvlTbRmfFtkwO7v0Qt9U3JXmjCO7ahLuLNTAP2Tst0Zk3re
-	 JHWSWuV1BPAQOEuIL5ugp2UEtZtJnI71O+hz2sT3qRHrBjnP0fOcYrRmC9DnUWkhDP
-	 KL4d/v0Uj27FkkNFLA2mwrYYE8JuG8fszhOcubgcPJwtplAwxfKlLZ+S5k4KmMJh4U
-	 Jt/wri5wQ6rfrCCmvncFJTcorqa+M7OG+XvWA0hdJ8B+wWYeBttQI0Jx8fNyLUOAS1
-	 i4Z8GPNbjUYEO3z9CG0etgFJu6U1DSA1iqW8ozjO/sMKv5jm3cMKipM800KpSwu+I0
-	 MZES0wF3dov6A==
+	b=NhO6U6i7PSOHoo8xxgkM6w3p6OavqtSiRmEyLFT9otmasycTs5xXWNHeZkPeR8Z4V
+	 nKBKN+7Z8KoxmD36lWtF7Vl7tfakdIf7Q2ZAawO1xJyQYoTeBthyepuTv8kwQrf+Do
+	 sO/+UrBs+vFhRWLjWKwVdcRFhVoOCVP8sbzPeAuUAHN2hga1O+SAdfvPCHXrvXkwKC
+	 TkKqlzVZf5qwGwXLOm0AA5nGZNW5L6U1TVvaxqXAEhimPbi337uG2tnMqlpyEMzQiW
+	 j7lKMvPRQM24MTbVKQdHFfirjdNOd9qg6SCplOI/rRDo3ogn9XAUMbPUzFSVkmoqjl
+	 tlaI7md+0tKmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kuangyi Chiang <ki.chiang65@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add delay quirk for HIK camera
-Date: Mon, 21 Dec 2026 12:08:49 -0500
-Message-ID: <20261221171316.1184659-1214-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] libbpf: Defer arena map size check to load time
+Date: Mon, 21 Dec 2026 12:08:50 -0500
+Message-ID: <20261221171316.1184659-1215-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,292 +72,332 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kuangyi Chiang <ki.chiang65@gmail.com>
+From: Mykyta Yatsenko <yatsenko@meta.com>
 
-[ Upstream commit 7786d2f00871d9647c5c5fd883580a2b570ffbd1 ]
+[ Upstream commit a4c6292256f1172aaed795af9e0dbd2aab6de6ec ]
 
-Audio control requests that set the volume sometimes time out on the
-HIK 1080P Camera (2bdf:0280).
+init_arena_map_data() used the build-host page size while it opened an
+object. This could reject skeleton generation when the build host and
+target use different page sizes.
 
-Adding a 1ms delay between control messages avoids the issue. Apply
-QUIRK_FLAG_CTL_MSG_DELAY_1M for this device.
+Validate the size during load, before libbpf calculates the arena data
+offset. This uses the running kernel page size and rejects an
+undersized map before relocation.
 
-Signed-off-by: Kuangyi Chiang <ki.chiang65@gmail.com>
-Link: https://patch.msgid.link/20261029032856.7100-1-ki.chiang65@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+This problem manifested when cross compiling BPF selftests for
+arm64 (64K page) on x86 (4K page). In this setup skeleton generation
+fails.
+
+Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Reviewed-by: Emil Tsalapatis <emil@etsalapatis.com>
+Link: https://lore.kernel.org/bpf/20260908-libbpf_arena_thing-v1-1-0092c0e0d91b@meta.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7786d2f00871` to the checked-out v7.3.6 tree.** The HIK
-1080P Camera (`2bdf:0280`) has a documented intermittent volume-control
-timeout. The patch enables an existing ALSA workaround for that exact
-USB ID. It applies cleanly, and the patched `quirks.o` builds. The main
-uncertainty is hardware verification on v7.3.6 itself. The author tested
-on 7.2.4, and no matching camera was attached locally. [Author’s
-hardware test report](https://lore.kernel.org/linux-
-usb/CAHN5xi3NY2AUQK2=M80RYkx1N-bA8=zPEE6Y5400EYyMv1=aCg@mail.gmail.com/)
+**Backport `a4c6292256f1` to the checked-out Linux 7.3.6 tree.** On a 4
+KiB-page x86 host, I reproduced the skeleton-generation failure with
+this tree’s `verifier_arena_globals2` selftest compiled for 64 KiB
+pages. Its 32-page arena holds 2 MiB on the intended target, but
+unpatched libbpf calculated a capacity of 128 KiB and rejected the
+object. Patched bpftool generated a working skeleton from the same
+object. The 4 KiB control produced byte-identical skeletons before and
+after the patch.
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ALSA: usb-audio:` is the subsystem. “Add” enables a
-control-message delay for one camera. |
-| 1.2 Tags | `Signed-off-by: Kuangyi Chiang <ki.chiang65@gmail.com>` ·
-`Link:
-https://patch.msgid.link/20261029032856.7100-1-ki.chiang65@gmail.com` ·
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
-trailers. |
-| 1.3 Body | Setting volume sometimes times out. The author reports that
-spacing control messages by 1 ms avoids the failure. The commit gives no
-affected kernel version, failure rate, or underlying hardware diagnosis.
-|
-| 1.4 Hidden fix | The subject describes a table addition. The body
-identifies the user-visible operation it repairs. |
+- **1.1 Record:** `git log` located
+  `a4c6292256f1172aaed795af9e0dbd2aab6de6ec`. The subsystem is `libbpf`,
+  the verb is *defer*, and the stated intent is to validate arena
+  capacity when preparing to load the object.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Mykyta
+  Yatsenko <yatsenko@meta.com>`, `Signed-off-by: Andrii Nakryiko
+  <andrii@kernel.org>`, `Reviewed-by: Emil Tsalapatis
+  <emil@etsalapatis.com>`, and the `Link` below. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. [Original su
+  bmission](https://lore.kernel.org/bpf/20260908-libbpf_arena_thing-v1-
+  1-0092c0e0d91b@meta.com/)
+- **1.3 Record:** The author reports that skeleton generation failed
+  while cross-compiling BPF selftests on 4 KiB-page x86 for 64 KiB-page
+  arm64. Opening the ELF object used the build host’s page size to judge
+  a map whose capacity is specified in pages. The message gives no
+  affected kernel version or crash trace.
+- **1.4 Record:** This is an explicit build fix. The message identifies
+  the failing build step, and the before-and-after test reproduced it.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `sound/usb/quirks.c`, **+2/−0**. One initializer in
-`quirk_flags_table[]`. No function changes. |
-| 2.2 Before and after | The default lookup currently finds no HIK
-entry. With the patch, device initialization sets
-`QUIRK_FLAG_CTL_MSG_DELAY_1M` for `2bdf:0280`. Subsequent USB audio
-class control transfers through `snd_usb_ctl_msg()` request a 1–2 ms
-sleep after the transfer. |
-| 2.3 Mechanism | This is a hardware timing workaround. It spaces
-successive requests from the caller. The USB transfer timeout and retry
-logic stay as implemented. |
-| 2.4 Quality and risk | The product ID is nonzero, so this entry
-requires an exact vendor/product match. The cost is added latency on all
-qualifying audio class control requests for this camera, including
-requests other than volume writes. [Local delay
-implementation](/home/sasha/linux-cve/sound/usb/quirks.c:1993) · [Local
-matching logic](/home/sasha/linux-cve/sound/usb/quirks.c:2739) |
+- **2.1 Record:** `git show --numstat` and `git diff-tree` found one
+  changed file, `tools/lib/bpf/libbpf.c`, with 13 insertions and 18
+  deletions across three functions. The supplied blob IDs match the
+  commit.
+- **2.2 Record:** `init_arena_map_data()` loses the open-time capacity
+  check and still allocates and copies the ELF data.
+  `bpf_object__init_user_btf_maps()` drops the two obsolete section
+  arguments at its call site. `bpf_object__relocate()` now compares
+  page-rounded data size with arena capacity and returns `-E2BIG` if it
+  exceeds capacity. Only the subsequent end-of-arena offset calculation
+  depends on `FEAT_LDIMM64_FULL_RANGE_OFF`.
+- **2.3 Record:** The bug is a validation-timing error. For arenas,
+  `bpf_map_mmap_sz()` returns `max_entries × sysconf(_SC_PAGE_SIZE)`. An
+  open-only build tool therefore made a target-dependent decision using
+  its own kernel. [Arena size calculation](/home/sasha/linux-
+  cve/tools/lib/bpf/libbpf.c:1848)
+- **2.4 Record:** The new check runs after any CO-RE pass, before the
+  offset subtraction, ordinary data relocations, and arena map creation.
+  It protects the subtraction and preserves rejection of genuinely
+  undersized maps. The compatibility cost is that an open-only caller
+  can now copy an object’s arena data before a later prepare/load
+  reports the size error. [Relocation ordering](/home/sasha/linux-
+  cve/tools/lib/bpf/libbpf.c:7493) · [Prepare
+  ordering](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9116)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The missing HIK entry has no line to blame.
-`f748385471f72` introduced the flag-based delay in the v5.15 development
-cycle and is an ancestor of local `HEAD`. The adjacent VIVO entries date
-to 2024. The first kernel on which the HIK audio symptom occurred is
-unknown. |
-| 3.2 Introducing commit | There is no `Fixes:` target. The author
-describes a device timing requirement and identifies no kernel
-regression that introduced it. |
-| 3.3 File history | The last 20 local changes include other device-
-specific workarounds, including `19eadf550ba51` for SPACETOUCH control-
-message timing. The HIK change has no companion change in its diff. |
-| 3.4 Authorship | The path-limited author search found this commit on
-`origin/master` and no earlier `sound/usb` commit by Kuangyi Chiang on
-local `HEAD`. Takashi Iwai, listed as a sound maintainer, committed it
-upstream. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610) |
-| 3.5 Prerequisites | `DEVICE_FLG`, the flag definition, the table
-lookup, and the post-transfer sleep all exist locally. The ALSA
-workaround can be backported on its own. |
+- **3.1 Record:** Bounded `git blame` and `git show` traced the original
+  open-time check to `2e7ba4f8fd1f`, *libbpf: Recognize __arena global
+  variables*. Ancestry checks placed it after v6.8 and in v6.9-rc1,
+  making v6.9 its first mainline release. Blame traced the current
+  prepare-time offset calculation to `d7988720ef3e`.
+- **3.2 Record:** There is no `Fixes` target to follow. Independently,
+  `git merge-base --is-ancestor` confirmed the introducing commit is in
+  local `HEAD`.
+- **3.3 Record:** Path-limited file history and blame identified
+  `0238c45fbbf8` for arena relocations, `c1f61171d44b` for end
+  placement, `728ff167910e` for feature gating, and `d7988720ef3e` for
+  moving the feature check to preparation. All four are ancestors of
+  local `HEAD`. The last change moved the feature probe while leaving
+  the size check at open.
+- **3.4 Record:** The author-filtered libbpf history shows Mykyta
+  Yatsenko previously split object preparation from loading
+  (`1315c28ed809`) and exported the prepare function (`2693227c1150`).
+  `MAINTAINERS` lists signer Andrii Nakryiko as a libbpf maintainer and
+  reviewer Emil Tsalapatis as a BPF reviewer.
+  [Maintainers](/home/sasha/linux-cve/MAINTAINERS:5019)
+- **3.5 Record:** The function-name history search, ancestry checks, and
+  successful patched build identified no missing prerequisite. The
+  change works standalone on this checkout.
 
-### Phase 4 — Mailing lists and hardware evidence
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the upstream patch by
-patch ID and found one revision, v1. The audio thread contains the
-submission and Iwai’s acceptance. Neither message raised an objection or
-requested stable inclusion. [Original
-patch](https://lore.kernel.org/linux-
-sound/20261029032856.7100-1-ki.chiang65@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-sound/875wyhswk6.wl-tiwai@suse.de/)
-|
-| 4.2 Recipients | `b4 dig -w` identified Kuangyi Chiang, sound
-maintainers Jaroslav Kysela and Takashi Iwai, `linux-sound`, and `linux-
-kernel`. Iwai replied. There is no formal `Reviewed-by` or independent
-`Tested-by` trailer. |
-| 4.3 Bug evidence | The author reported failures on ASMedia ASM1142,
-Etron EJ168, Etron EJ188, and Intel xHCI. The tested EHCI host worked
-without the delay. A published log records an audio control request
-returning `-110`. These are observations from one reporting team. An
-affected-user count is unavailable. [Controller results and audio error
-log](https://lore.kernel.org/linux-
-usb/CAHN5xi1M+g3Sy8YkRKpZuU7EtTxiyi0ZD6y5TCcAZTrpxUpHNw@mail.gmail.com/)
-|
-| 4.4 Related work | A separate UVC patch addressed video controls on
-the same camera. The author tested delays in each driver and reported
-that the other driver could still time out. Delaying both paths
-prevented both symptoms in their tests. A media reviewer requested root-
-cause analysis for the UVC change. The ALSA entry has no code dependency
-on it. [Cross-driver tests](https://lore.kernel.org/linux-media/CAHN5xi1
-_T=C1v=hDqoHxLtc9uuZO5Evsv2hS2-ZSGd3_mo=qSA@mail.gmail.com/) · [Media
-review](https://lore.kernel.org/linux-
-media/20261029085610.GC2673734@killaraus.ideasonboard.com/) |
-| 4.5 Stable discussion | Stable archive searches by camera name and USB
-ID returned no match. I found no stable-specific objection or nomination
-in the reviewed material. |
+- **4.1 Record:** `b4 dig -c a4c6292256f1` found the submission after
+  its patch-ID queries returned server errors. `-a` found a single
+  posted v1. `-m` retrieved five messages. Review identified a redundant
+  `obj->arena_data` condition, which Andrii removed when applying the
+  patch. Emil reviewed it and disputed a bot’s `SHT_NOBITS` concern. The
+  local ELF parser records arena data in the nonempty `SHT_PROGBITS`
+  branch. The thread contains no NAK or explicit stable nomination.
+  [Review thread](https://lore.kernel.org/bpf/20260908-
+  libbpf_arena_thing-v1-1-0092c0e0d91b@meta.com/#r) · [ELF section
+  handling](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:4038)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included the BPF
+  list, both listed libbpf maintainers, Alexei Starovoitov, Daniel
+  Borkmann, and Kumar Kartikeya Dwivedi. Emil supplied the review;
+  Andrii confirmed the edit. The linked CI failure was an automated
+  review job whose failing step checked for a review file. [CI
+  run](https://github.com/kernel-patches/bpf/actions/runs/34258328082)
+- **4.3 Record:** The linked submission contains the author’s firsthand
+  build-failure report. The number of other affected users is
+  unverified.
+- **4.4 Record:** The submission was one unnumbered patch. Neither the
+  retrieved thread nor the revision listing identified a companion
+  patch.
+- **4.5 Record:** Direct stable-lore searches returned HTTP 403. A
+  stable-list mirror returned zero matches for the subject and for the
+  combination of arena, skeleton generation, and page size. Wider
+  stable-list discussion remains unverified and carries no weight in the
+  verdict. [Stable-list mirror search](https://www.mail-archive.com/sear
+  ch?l=stable%40vger.kernel.org&q=%22Defer+arena+map+size+check%22)
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | The sole changed object is
-`quirk_flags_table[]`. Its direct consumer is
-`snd_usb_init_quirk_flags_table()`. |
-| 5.2 Callers | At probe, `usb_audio_probe()` calls
-`snd_usb_audio_create()`, which calls `snd_usb_init_quirk_flags()`. The
-default initialization path consults the table. At transfer time,
-`snd_usb_ctl_msg()` calls `snd_usb_ctl_msg_quirk()`. [Card
-initialization](/home/sasha/linux-cve/sound/usb/card.c:710) · [Transfer
-wrapper](/home/sasha/linux-cve/sound/usb/helper.c:71) |
-| 5.3 Callees | The lookup ORs the matched flags into
-`chip->quirk_flags`. The transfer wrapper calls `usb_control_msg()` and
-then the quirk hook. With an initialized chip, a class request, and this
-flag, the hook calls `usleep_range(1000, 2000)`. |
-| 5.4 Reachability | An ALSA `SNDRV_CTL_IOCTL_ELEM_WRITE` on a writable
-volume control reaches `mixer_ctl_feature_put()`. A changed value goes
-through `snd_usb_set_cur_mix_value()` and
-`snd_usb_mixer_set_ctl_value()` to the USB class request. The setter
-returns `-ETIMEDOUT` immediately on that error. A user with the
-requisite control-device access can exercise this path. [ALSA
-ioctl](/home/sasha/linux-cve/sound/core/control.c:2057) · [Mixer
-callback](/home/sasha/linux-cve/sound/usb/mixer.c:1569) · [USB
-setter](/home/sasha/linux-cve/sound/usb/mixer.c:474) |
-| 5.5 Precedent | The two adjacent VIVO products, `2d95:8011` and
-`2d95:8021`, already select the same flag. [Existing
-entries](/home/sasha/linux-cve/sound/usb/quirks.c:2546) |
+- **5.1 Record:** No semcode tool was available. I used the diff, `git
+  grep`, and function bodies to inspect `init_arena_map_data()`,
+  `bpf_object__init_user_btf_maps()`, and `bpf_object__relocate()`.
+- **5.2 Record:** On open, `bpf_object__init_maps()` calls
+  `bpf_object__init_user_btf_maps()`, which calls
+  `init_arena_map_data()` for an arena with ELF data. On prepare/load,
+  `bpf_object_prepare()` calls `bpf_object__relocate()`. These are
+  userspace libbpf paths. [Open path](/home/sasha/linux-
+  cve/tools/lib/bpf/libbpf.c:3136) · [Prepare path](/home/sasha/linux-
+  cve/tools/lib/bpf/libbpf.c:9116)
+- **5.3 Record:** The relevant operations are `malloc()` and `memcpy()`
+  at open, followed during preparation by page-size lookup,
+  `bpf_map_mmap_sz()`, validation, and the feature-gated offset
+  calculation. Data relocation consumes that offset. Map creation
+  subsequently uses it when copying globals into the mapping. [Data
+  relocation](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:6503) ·
+  [Arena initialization](/home/sasha/linux-
+  cve/tools/lib/bpf/libbpf.c:5730)
+- **5.4 Record:** The selftest Makefile invokes `bpftool gen skeleton`.
+  Its `do_skeleton()` calls `bpf_object__open_mem()`, reaching the
+  faulty check during a normal unprivileged build. I verified this path
+  under UID 1000 with no effective capabilities. [Selftest build
+  rule](/home/sasha/linux-cve/tools/testing/selftests/bpf/Makefile:640)
+  · [bpftool open call](/home/sasha/linux-
+  cve/tools/bpf/bpftool/gen.c:1309)
+- **5.5 Record:** A nearby-code search found one arena-capacity
+  diagnostic. Array maps have a separate sizing helper. The local light-
+  skeleton change `2f81905d912b` addresses the mapping size emitted into
+  generated loaders and leaves this arena open-time check in place.
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree and code | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The driver contains the affected control path and lacks
-a HIK device or vendor match. The checkout’s `.config` disables
-`CONFIG_SND_USB_AUDIO`. The issue concerns users who enable that driver
-when building this tree. |
-| 6.2 Application | `git apply --check --index --verbose` accepted the
-upstream diff at line 2543 with a −266-line offset. No edits were
-needed. I also applied the patch to a temporary copy of the local source
-and compiled `quirks.o`. |
-| 6.3 Other fixes | Local history and source searches found no
-equivalent HIK workaround. The reporter was asked about `7c0c31c66a7f9`,
-which **is** in this tree. It changes xHCI dequeue handling after
-transfer cancellation. It adds no inter-request delay, and the thread
-provides no HIK retest establishing that it resolves the symptom.
-[Reporter’s response about the test
-kernel](https://lore.kernel.org/linux-
-usb/CAHN5xi3NY2AUQK2=M80RYkx1N-bA8=zPEE6Y5400EYyMv1=aCg@mail.gmail.com/)
-|
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`; the Makefile
+  confirmed 7.3.6 at `1a0388846138`. The checked-out file contains both
+  the host-size rejection and the later offset calculation. [Open-time
+  rejection](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:3030)
+- **6.2 Record:** `git apply --check --verbose` accepted all three
+  upstream hunks with line offsets only. I applied the exact patch to a
+  temporary copy of `HEAD` and rebuilt libbpf and bootstrap bpftool
+  successfully. The checkout’s `libbpf.c` remained identical to `HEAD`.
+- **6.3 Record:** Path-limited history and direct inspection found no
+  equivalent local fix. The unpatched binary’s failure on the same
+  object independently confirmed that the bug remains present.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — ALSA USB audio. The patch’s runtime
-impact is limited to one camera ID within that subsystem. |
-| 7.2 Activity | The last 20 local `sound/usb` commits include mixer,
-probe, and device-quirk fixes. The subsystem is actively maintained. |
+- **7.1 Record:** **IMPORTANT** for BPF tooling. The changed file
+  belongs to the maintained userspace libbpf library used by bpftool.
+  The patch changes one library source file and no kernel execution
+  path.
+- **7.2 Record:** The last 20 commits under `tools/lib/bpf/` show active
+  maintenance, including fixes for CO-RE relocation, BTF bounds
+  checking, and skeleton loading.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of camera `2bdf:0280` with `snd-usb-audio`
-enabled. The author’s tests show that the host controller also affects
-whether the symptom appears. |
-| 8.2 Trigger | Changing a writable hardware volume control can produce
-the timeout intermittently. It is reachable in ordinary userspace with
-ALSA device access. Its frequency on v7.3.6 is unverified. |
-| 8.3 Severity | **MEDIUM** — a requested volume change can fail. The
-audio evidence establishes a functional failure. It provides no evidence
-of a kernel crash, corruption, or security impact. |
-| 8.4 Trade-off | The benefit is reliable hardware volume control on
-affected setups. Regression risk is low. The observable cost is the 1–2
-ms sleep requested for each qualifying transfer, including on HIK setups
-that previously worked. |
+- **8.1 Record:** Affected users include cross-builders generating
+  ordinary skeletons for objects with arena globals. The local
+  `verifier_arena_globals2` test declares a 32-page arena and fills it
+  with a 32-page global. Its test runner includes the generated
+  skeleton. [Selftest declaration](/home/sasha/linux-
+  cve/tools/testing/selftests/bpf/progs/verifier_arena_globals2.c:12) ·
+  [Test runner](/home/sasha/linux-
+  cve/tools/testing/selftests/bpf/prog_tests/verifier.c:13)
+- **8.2 Record:** I compiled that selftest with the arm64 target define
+  and 4 KiB and 64 KiB page constants. An initial attempt with host BTF
+  failed on an architecture-specific `thread_info` field. For the
+  successful comparison I used an arm64 BTF header and changed only its
+  page-size constant for the 64 KiB case. `readelf` confirmed arena
+  sections of 131,072 and 2,097,152 bytes. Both objects passed the
+  selftest rule’s three link passes. [Arm64 header used for compilation]
+  (https://github.com/libbpf/vmlinux.h/blob/main/include/aarch64/vmlinux
+  _6.19.h)
+- **8.3 Record:** **MEDIUM severity, deterministic build failure.** On
+  the 64 KiB object, unpatched bpftool reported 131,072 bytes of
+  capacity for 2,097,152 bytes of globals and emitted an empty skeleton
+  file. Patched bpftool emitted the header, and a program compiled
+  against it successfully opened and destroyed the skeleton. On the 4
+  KiB control, `cmp` confirmed byte-identical headers.
+- **8.4 Record:** **High benefit for the affected build, low backport
+  risk.** I also exercised the patched load path using `gen skeleton -L`
+  on the 4 KiB host. It reached the new map-specific diagnostic and
+  rejected the 2 MiB object at load. This confirms the ordinary skeleton
+  build succeeds while the capacity check still operates when loading is
+  requested.
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For** — documented audio timeout, physical-
-device tests, exact-ID scope, existing mechanism, clean application,
-successful object build. **Against** — added control latency on this
-camera. **Unresolved** — underlying hardware cause, first affected
-release, and physical reproduction on v7.3.6. The video-control symptom
-has separate coverage. |
-| 9.2 Stable criteria | **1 PASS** — the implementation matches the
-workaround tested by the author. **2 PASS** — a real volume-control
-operation fails. **3 PASS** — the local rules expressly recognize
-hardware quirks. **4 PASS** — two added lines in one table. **5 PASS** —
-the existing flag and API suffice. **6 PASS** — the patch applies
-cleanly and the changed object compiles. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.3 Exception | Device-specific hardware timing workaround in an
-existing driver. |
-| 9.4 Decision basis | The demonstrated audio benefit and exact device
-match justify the small latency cost. The local tree has every
-prerequisite. |
+- **9.1 Record:** The decisive evidence is the reproduced failure,
+  successful patched build, byte-identical control, preserved load-time
+  rejection, and clean application. The trade-off is later error
+  reporting for callers that open a genuinely undersized object.
+  **Unverified:** actual program loading on a 64 KiB arm64 kernel, a
+  full selftest-suite run, and wider stable-list discussion. The verdict
+  rests on the verified build failure and its correction.
+- **9.2 Record:** I checked the six requested criteria against the local
+  rules, which explicitly include build errors. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
 
-### Verification
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Same-object before/after test,
+  matching-page control, and load-path rejection |
+  | Fixes a real user-visible bug | PASS | Reproduced the reported
+  skeleton-generation failure |
+  | Important issue | PASS | Blocks building an existing BPF selftest
+  for the intended target |
+  | Small and contained | PASS | One file, three functions, +13/−18 |
+  | No new feature or API | PASS | Moves an existing internal check;
+  public interfaces are unchanged |
+  | Applies to this tree | PASS | All hunks applied and the patched
+  tools built successfully |
 
-- **Phase 1.** Matched the supplied subject and blob IDs to upstream
-  commit `7786d2f00871d9647c5c5fd883580a2b570ffbd1`. Read the complete
-  message and trailers with `git show` and verified upstream ancestry.
-- **Phase 2.** Inspected `git show --numstat` and the full diff.
-  Confirmed one table entry, +2/−0. `git diff --check` passed.
-  `checkpatch.pl` reported 0 errors and 0 warnings.
-- **Phase 3.** Blamed the neighboring entries, flag branch, and table
-  macro. Used path-limited file, function-name, flag, and author
-  history. Ancestry checks placed `f748385471f72` between v5.14 and
-  v5.15-rc1 and in local `HEAD`. Checked the sound maintainer listing.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the matched
-  two-message mailbox and the related linux-usb and linux-media threads.
-  Direct browser access failed and archive feed requests returned HTTP
-  403. Lore’s mailbox interface succeeded. Stable searches returned no
-  matches, and a known release query confirmed the stable archive was
-  responding.
-- **Phase 5.** Traced probe, table lookup, ALSA ioctl dispatch, the
-  writable mixer callback, USB transfer, timeout return, and delay hook
-  in local source. Checked both neighboring VIVO entries.
-- **Phase 6.** Checked `git describe`, `HEAD`, Makefile version,
-  `.config`, file status, patch applicability, local HIK history, and
-  relevant ALSA, USB core, xHCI, and UVC source. Read `7c0c31c66a7f9`
-  and verified its ancestry. Compiled the patched object in `/tmp`. With
-  Python ELF tooling unavailable, used `objdump` and `objcopy` to verify
-  exactly one compiled HIK entry with flag `0x200`, identical to both
-  VIVO entries.
-- **Phase 7.** Checked `MAINTAINERS`, the driver’s Kconfig and Makefile,
-  and the last 20 local subsystem commits.
-- **Phase 8.** Cross-checked the reported controllers and timeouts
-  against the author’s test reports and the local control-write path.
-  USB sysfs enumeration found no attached `2bdf:0280`. **Unverified:** a
-  hardware run on v7.3.6, the failure rate on this tree, and the
-  underlying hardware cause.
-- **Phase 9.** Compared those results with the checkout’s stable rules,
-  including their explicit hardware-quirk provision.
+- **9.3 Record:** The applicable stable category is a **build fix**.
+- **9.4 Record:** The exact candidate corrects a demonstrated build
+  failure on Linux 7.3.6 with no prerequisite or backport adjustment.
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/lib/bpf/libbpf.c | 31 +++++++++++++------------------
+ 1 file changed, 13 insertions(+), 18 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 7ce242ba0461d..bab30b0a4b223 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2727,6 +2727,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
- 	DEVICE_FLG(0x2b73, 0x0047, /* AlphaTheta EUPHONIA */
- 		   QUIRK_FLAG_PLAYBACK_FIRST | QUIRK_FLAG_GENERIC_IMPLICIT_FB),
-+	DEVICE_FLG(0x2bdf, 0x0280, /* HIK 1080P Camera */
-+		   QUIRK_FLAG_CTL_MSG_DELAY_1M),
- 	DEVICE_FLG(0x2d95, 0x8011, /* VIVO USB-C HEADSET */
- 		   QUIRK_FLAG_CTL_MSG_DELAY_1M),
- 	DEVICE_FLG(0x2d95, 0x8021, /* VIVO USB-C-XE710 HEADSET */
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index 81d4e0e4c265a..db9f790333cc7 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -3031,20 +3031,8 @@ static int bpf_object__init_user_btf_map(struct bpf_object *obj,
+ }
+ 
+ static int init_arena_map_data(struct bpf_object *obj, struct bpf_map *map,
+-			       const char *sec_name, int sec_idx,
+ 			       void *data, size_t data_sz)
+ {
+-	const long page_sz = sysconf(_SC_PAGE_SIZE);
+-	const size_t data_alloc_sz = roundup(data_sz, page_sz);
+-	size_t mmap_sz;
+-
+-	mmap_sz = bpf_map_mmap_sz(map);
+-	if (data_alloc_sz > mmap_sz) {
+-		pr_warn("elf: sec '%s': declared ARENA map size (%zu) is too small to hold global __arena variables of size %zu\n",
+-			sec_name, mmap_sz, data_sz);
+-		return -E2BIG;
+-	}
+-
+ 	obj->arena_data = malloc(data_sz);
+ 	if (!obj->arena_data)
+ 		return -ENOMEM;
+@@ -3120,8 +3108,7 @@ static int bpf_object__init_user_btf_maps(struct bpf_object *obj, bool strict,
+ 		obj->arena_map_idx = i;
+ 
+ 		if (obj->efile.arena_data) {
+-			err = init_arena_map_data(obj, map, ARENA_SEC, obj->efile.arena_data_shndx,
+-						  obj->efile.arena_data->d_buf,
++			err = init_arena_map_data(obj, map, obj->efile.arena_data->d_buf,
+ 						  obj->efile.arena_data->d_size);
+ 			if (err)
+ 				return err;
+@@ -7509,12 +7496,20 @@ static int bpf_object__relocate(struct bpf_object *obj, const char *targ_btf_pat
+ 		bpf_object__sort_relos(obj);
+ 	}
+ 
+-	/* place globals at the end of the arena (if supported) */
+-	if (obj->arena_map_idx >= 0 && kernel_supports(obj, FEAT_LDIMM64_FULL_RANGE_OFF)) {
++	if (obj->arena_map_idx >= 0) {
+ 		struct bpf_map *arena_map = &obj->maps[obj->arena_map_idx];
++		size_t data_sz = roundup(obj->arena_data_sz, sysconf(_SC_PAGE_SIZE));
++		size_t mmap_sz = bpf_map_mmap_sz(arena_map);
++
++		if (data_sz > mmap_sz) {
++			pr_warn("map '%s': declared ARENA map size (%zu) is too small to hold global __arena variables of size %zu\n",
++				arena_map->name, mmap_sz, obj->arena_data_sz);
++			return -E2BIG;
++		}
+ 
+-		obj->arena_data_off = bpf_map_mmap_sz(arena_map) -
+-				      roundup(obj->arena_data_sz, sysconf(_SC_PAGE_SIZE));
++		/* place globals at the end of the arena (if supported) */
++		if (kernel_supports(obj, FEAT_LDIMM64_FULL_RANGE_OFF))
++			obj->arena_data_off = mmap_sz - data_sz;
+ 	}
+ 
+ 	/* Before relocating calls pre-process relocations and mark
 -- 
 2.53.0
 
