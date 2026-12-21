@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873436;
-	b=deMhXIuzVdqObqCE7Ep0nTJTQxB9Xy7y1i5JS5qDuRAB4eIUAAn8JEvCkAjcle8d0Wut
-	 p9gWCUqFv+T9rudQWkEeZSK/eJEa/ee/B5cF6c+fny00MxOC+kaHwBMPvPrsp/3+7Zjlg
-	 11D1MmCvCi4pJy9B+YIqNlq3WR+Ovm5M/63EEIUuxssxgirn5ZVM5koogvR4GkJvj/Mn9
-	 yEBLUg45i7fY2rMxV9S4pn3pFO9VzwkKRyshIZsZxfHGiyFpleR4Vs5zGpNeT6yR7xf20
-	 DTQgM1PsS1SFsypKmxwXc5t2WlNIKlJ83n+iAb//FNxupZ4xYwU84bunRE3ffpgGy+A==
+	t=1797873438;
+	b=Bu0DwfbYT7TJuT131fwKLzCm+hYDzNK6HcyHp7c50dT7MCfECzobABIVKkIQjFDQ+iU1
+	 ggcsCt7R5s51Rg93RFuZkCn73YIWq8tvdKTGmkgDJu82oA/JnbadJpDeZGPYspMV9JKjn
+	 VVzqX7rP3ubP8G2MyJkqwfo0O5hlVoq18HnRt0l/BL1J7x4dmUlzJwd+wX5wPFpaFHYCN
+	 9JZLx9kus/G51BV+FLxxY78bsuQmSXWObcWmaqnOpz+dVJWofxLmpG9B5TJ0g/59mYgSh
+	 fNDpTjXo+TDB8q5wmR4JTyumOjuQ+JZsPP43L9xLK1jPAMiK28vRO+eoyeHhcXmkfkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ouCUliK8+0A4NCo/IoHjZQ9xYjBRjHsPiTTo6RgGAUA=;
-	b=Xw1JvYJDfGBOtPu/LaDaqJkZakgjaQLSapUu2b41qAbHftUpaWEhlKf2yUZEgIceAhNh
-	 dHS+6EWb9wGIFYotahL/gYrRgBQ0mZVHPvLbNPggG10c3VemHxf5ymmF7cVGoPOgWj+hW
-	 1HejuV2O2KL9/9wnDKCunjWG/p3k7q8RqDwd/Crzs2KDYZJ+xIEv3uWtlz4tKGvQc4S8E
-	 FxY6SL6CgLXQ4XcCYacuX5JtBBr0czg4xv3ePSOh2NrkSQ+jku8uMkyZFrX0MSnfgmn/H
-	 41/IZuiEGRLqBqa3BJkR9jfeq1vIEcA0Hl0ixlCTo2KAcvAZLJ4pQg6ybZ1sagYjcPw==
+	bh=jARK5BhyOk16WdbpPdjLbDu06z6VLLjQs/vCGLEyaJ4=;
+	b=B+3oyPZJzVTbRHnYYa6rSbGX+FWmniWi5hSReNoHt9SC0Um2+bTJu7c4Qm5febqlvs8q
+	 ysQlbeqblw2td35RGHvMrGapNwWKkWckC2+2WvWbLS4j03bNedG+X65T1XhoxqJCwjiNk
+	 PDgmQNdPaZpt3YMLGEkn2ZGF8VQyEPPDAj+3fwfwX4sXKOLDEA+VsXgxLt0GRafM/4mi4
+	 QC/s9G3j+OIzaCx22Cda479BI6PUHS55w/xpUN+8GwWytDeA+e4g0q6xVeIynBeU5KHvk
+	 BFXAH9EeqCKvGUKjrYvlS0wj49cwjDuqDKyqDymoTKB5+uJKYnReAwJh2CVK/42tEkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SS62rLIz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDGxjaK9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E97560A261B;
-	Mon, 21 Dec 2026 17:17:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B1A1606F9C1;
+	Mon, 21 Dec 2026 17:17:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SS62rLIz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772251F000DA;
-	Mon, 21 Dec 2026 17:17:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDGxjaK9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98C81F008B3;
+	Mon, 21 Dec 2026 17:17:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873436;
-	bh=ouCUliK8+0A4NCo/IoHjZQ9xYjBRjHsPiTTo6RgGAUA=;
+	s=k20260515; t=1797873437;
+	bh=jARK5BhyOk16WdbpPdjLbDu06z6VLLjQs/vCGLEyaJ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SS62rLIzu4sTxU3TuJWrgMtHa75ThdjLbUPr+xsw5oikp7pP/QBvmS9BL48Ad9zht
-	 PQpO8x6g5uJ0x7hGnrQUD5oZI8dMlIaNV30LcXJZZTA46tPmbvHof6tPGgqoA/nTHA
-	 bO6Yw/bD8+TaXeNzqNs0i0He+0c77hEMzo3dEOdOligEt5xe+ZUVk5jjIhvJfDsJ7c
-	 CQ3NczufsE/cSijZUzMDWcJRSBHhM1awoIzxrSfypzP2Gl2TLiN5H59HZLrdd4Hpoa
-	 nn86MvDcSB+aTfSaIrDdvDqIjJnZROKY3wx/HpGGk2ag5rWRmk+CM/xPilEHG+GsK7
-	 wIOxEj3tZt8nQ==
+	b=BDGxjaK9NYnv1TIfu3wkTP6w6/dmw7ZM0OfHGyd1rDJzY/IuVUlZq12Y9H4rchcbS
+	 9S+8e9nbu5Mghyaqd0ineFUTVTnCeR0KHCSQLLX7yFDoiyWwkA7lIejSIG0MMCKXkh
+	 7Hyou0YDxVgMQjOlJqpOYXzhgOA6+H41ITn8fjYRVHRmWSTcra1Gjg/bD6l/RO4Kys
+	 SJPh3qmcCkq5jObm2fiOkarnRb6wpL2Pcebu4XUDTxmvVoxQkCDMToIf3VHVtHqxxi
+	 +Bz6K65bq7yCSMFud/7Cn9x6Ud8UD/VkfTsAei2ClFY39Jxyp9W76FByVJJWCrzFPg
+	 FTtnAsxEhSeFw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tianyi Chen <hi@tychen.cc>,
-	Mike Rapoport <rppt@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Ivan Vecera <ivecera@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] tools: use __pa() in virt_to_phys()
-Date: Mon, 21 Dec 2026 11:50:42 -0500
-Message-ID: <20261221171316.1184659-127-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] dpll: do not truncate the requested pin frequency before checking it
+Date: Mon, 21 Dec 2026 11:50:43 -0500
+Message-ID: <20261221171316.1184659-128-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,301 +68,308 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tianyi Chen <hi@tychen.cc>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit a10f3a08d248fcb3006f587faf42437837fd12c6 ]
+[ Upstream commit 7f92b7f381ffa83800bba6d535ac36a764f3abeb ]
 
-With 32-bit pointers and a 64-bit phys_addr_t, GCC warns about the
-pointer-to-integer cast in virt_to_phys(). It can also sign-extend
-pointers whose top bit is set, turning 0x80000000 into 0xffffffff80000000.
+DPLL_A_PIN_FREQUENCY is a u64 on the wire and dpll_pin_freq_set() keeps it
+as one, but dpll_pin_is_freq_supported() takes a u32 while the ranges it
+compares against are u64. The supported-frequency check therefore only
+looks at the low 32 bits, and the full value is what reaches the driver.
 
-Use __pa() to convert through unsigned long before widening the result.
-This preserves the unsigned pointer value and matches the other address
-conversion helpers.
+Nothing is hitting this today. Reaching it at all needs a pin-set above
+U32_MAX, which no sane caller sends, and the outcome is mild: a pin
+advertising 10 kHz accepts 0x1_0000_2710, ice narrows it straight back to
+10 kHz in ice_dpll_pin_freq_set(), so the hardware still ends up on an
+advertised frequency and only the "frequency is not supported by the
+device" rejection goes missing. The other direction - a legitimate request
+above U32_MAX wrapping out of the pin's range - needs a driver advertising
+such a range, and none does; zl3073x_pin_check_freq() refuses one outright.
 
-Reported-by: Mike Rapoport <rppt@kernel.org>
-Link: https://lore.kernel.org/r/179007180279.508753.4595268983388589280.b4-review@b4
-Assisted-by: LLM
-Signed-off-by: Tianyi Chen <hi@tychen.cc>
-Link: https://patch.msgid.link/20260923023126.1910311-4-hi@tychen.cc
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+So this is types rather than a live bug. Widen the check to match the
+attribute, the ranges and the driver callback instead of adding a U32_MAX
+rejection, so that the second case stays right if such a driver appears.
+dpll_pin_esync_set() already keeps u64 throughout its equivalent loop.
+
+Reviewed-by: Ivan Vecera <ivecera@redhat.com>
+Link: https://patch.msgid.link/20260924231211.568213-2-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a10f3a08d248` to the checked-out v7.3.6 tree.** I reproduced
-both the GCC diagnostic and the incorrect address using this checkout’s
-tools header. With 32-bit pointers and a 64-bit `phys_addr_t`,
-`virt_to_phys()` returned `0xffffffff80000000` for `0x80000000`. The
-one-line patch returned `0x0000000080000000`, passed the same strict
-compilation check, and applied cleanly. The verified benefit is to users
-building and testing the memblock simulator.
+I recommend backporting `7f92b7f381ff` to the checked-out **Linux
+v7.3.6** tree. An unsupported frequency can pass validation and change a
+physical clock output. On ZL3073x, it can also leave embedded sync
+enabled at a carrier frequency where the driver can no longer disable it
+through DPLL. The one-line fix rejects the request before either change
+occurs. [DPLL validation](/home/sasha/linux-
+cve/drivers/dpll/dpll_netlink.c:1106) · [ZL3073x output
+setter](/home/sasha/linux-cve/drivers/dpll/zl3073x/dpll.c:1040)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `tools`, action `use`. The subject proposes using the
-existing `__pa()` helper in `virt_to_phys()`. |
-| 1.2 | `Reported-by: Mike Rapoport <rppt@kernel.org>` · `Assisted-by:
-LLM` · `Signed-off-by: Tianyi Chen <hi@tychen.cc>` · `Signed-off-by:
-Mike Rapoport (Microsoft) <rppt@kernel.org>`. There are two `Link:`
-trailers. No `Fixes:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or
-`Cc:` trailer appears. [Linked report](https://lore.kernel.org/r/1790071
-80279.508753.4595268983388589280.b4-review@b4) · [Linked submission](htt
-ps://patch.msgid.link/20260923023126.1910311-4-hi@tychen.cc) |
-| 1.3 | The author describes a GCC warning for a direct pointer-to-
-integer cast across widths and an incorrect result when pointer bit 31
-is set. The message identifies the affected type widths and gives the
-failing value. It specifies no kernel release and reports no crash. |
-| 1.4 | This is a correctness fix despite the neutral subject verb. The
-original and patched helpers returned different numerical values for the
-same input in local testing. |
+| 1.1 | Subsystem `dpll`. Action “do not truncate.” The stated intent is
+to validate the entire requested pin frequency. |
+| 1.2 | The complete trailers are `Reviewed-by: Ivan Vecera
+<ivecera@redhat.com>`, `Link:` to the original submission, and `Signed-
+off-by: Jakub Kicinski <kuba@kernel.org>`. [Original submission](https:/
+/patch.msgid.link/20260924231211.568213-2-kuba@kernel.org) |
+| 1.3 | The author describes a `u64` request narrowed to `u32` for
+validation, followed by dispatch of the original `u64` to the driver.
+The stated symptom is a missing rejection. The message gives an
+arithmetic example, identifies no affected release, and reports no
+observed failure. |
+| 1.4 | This is a functional fix despite the message characterizing it
+as type consistency. The local setter can reach a hardware write after
+validating a different value from the one requested. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, one hunk, one function, `+1/−1` in `virt_to_phys()`.
-[Local tools header](/home/sasha/linux-cve/tools/include/linux/mm.h:31)
-|
-| 2.2 | The old return expression casts `address` directly to
-`phys_addr_t`. The new expression evaluates `__pa(address)`, which casts
-to `unsigned long`, then converts that unsigned value to the function’s
-return type. This affects the ordinary return path on every call. |
-| 2.3 | Integer-conversion bug. On the tested 32-bit ABI, the
-intermediate `unsigned long` preserves the 32 pointer bits. Widening
-that unsigned value to 64 bits clears the upper half. [Macro
-definition](/home/sasha/linux-cve/tools/include/linux/mm.h:19) ·
-[Physical address type](/home/sasha/linux-
-cve/tools/include/linux/types.h) |
-| 2.4 | The fix reuses an existing conversion and changes no signature,
-control flow, allocation, or locking. Both equal-width configurations
-also passed the local boundary checks before and after the change. |
+| 2.1 | One file, `drivers/dpll/dpll_netlink.c`, with one insertion and
+one deletion. The only function changed is
+`dpll_pin_is_freq_supported()`. |
+| 2.2 | Before the change, the helper compares the low 32 bits with the
+advertised minimum and maximum. Afterward, it compares the full request
+against the same inclusive bounds. On failure, the existing setter
+returns `-EINVAL` before calling the driver. |
+| 2.3 | Integer narrowing causes incorrect range validation. A request
+above `U32_MAX` can alias an advertised frequency. It can also cause a
+false rejection in a hypothetical range above `U32_MAX`, although I
+found no such range on a writable local pin. |
+| 2.4 | Widening the private parameter matches the Netlink attribute,
+both bounds, and the driver callback. Requests representable in `u32`
+compare identically. The change introduces no lock, allocation, or
+public interface. [Helper](/home/sasha/linux-
+cve/drivers/dpll/dpll_netlink.c:611) · [Range type](/home/sasha/linux-
+cve/include/linux/dpll.h:163) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame identifies Wei Yang’s `39f64e402f659` as introducing the
-direct cast when defining the missing simulator helper. Ancestry checks
-place its first mainline release in v6.12. It is an ancestor of this
-checkout. The `__pa()` macro predates it in `2473bc35ba554`. |
-| 3.2 | No `Fixes:` target to follow. I inspected the blame-identified
-introducing commit instead. It added the helper for the allocation
-fallback introduced by `94ff46de4a73`. |
-| 3.3 | Subsequent local header changes included a sizes header and
-memblock declarations. They left the direct cast intact. The candidate
-belongs to a four-patch series. |
-| 3.4 | Path-limited author history shows Tianyi Chen contributed
-related memblock simulator changes, including low-address allocation
-tests and simulated-address handling. The local `MAINTAINERS` entry
-names Mike Rapoport as memblock maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:17030) |
-| 3.5 | No prerequisite is needed here. Both the helper and macro exist,
-and the entire local header matches the candidate’s parent byte-for-
-byte. The two preceding series commits change test source files. |
+| 3.1 | Blame identifies `9d71b54b65b1f`, “dpll: netlink: Add DPLL
+framework base functions.” Its original source already paired a `u64`
+caller with the `u32` helper. It first appeared in the v6.7 development
+cycle and is an ancestor of this checkout. |
+| 3.2 | There is no `Fixes:` trailer to follow. I verified the
+introducing commit directly. |
+| 3.3 | `20f6677234d81` changed frequency-setting behavior,
+`830ead5fb0c58` changed pin-property access, and `84e85c325e5ed` changed
+owner lookup. The narrow parameter survived all three. |
+| 3.4 | Jakub Kicinski is a listed networking maintainer and previously
+authored DPLL changes, including `d798162eb364d` on reference-sync
+validation. Ivan Vecera is a listed DPLL reviewer and ZL3073x
+maintainer. [DPLL maintainers](/home/sasha/linux-cve/MAINTAINERS:7914) ·
+[ZL3073x maintainers](/home/sasha/linux-cve/MAINTAINERS:18030) |
+| 3.5 | The patch references no prerequisite. The existing caller and
+range fields already use `u64`, and the candidate’s pre-change file is
+byte-for-byte identical to the file at `HEAD`. |
 
-### Phase 4 — Mailing list
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID to **v2 3/4**. It found a
-two-patch v1 and a four-patch v2. Rapoport reported GCC warnings with
-`BUILD=32` and asked Chen to fix them. Chen confirmed the sign extension
-separately. The archived v2 reply identifies the exact committed SHA. I
-found no later revision, outstanding objection, or stable nomination in
-those threads. [Original review](https://lore.kernel.org/r/179007180279.
-508753.4595268983388589280.b4-review@b4) · [Maintainer reply](https://lo
-re.kernel.org/r/179023665438.508753.12271049963919722675.b4-ty@b4) |
-| 4.2 | `b4 dig -w` lists Tianyi Chen, Mike Rapoport, `linux-
-mm@kvack.org`, and `linux-kernel@vger.kernel.org`. Rapoport personally
-raised the warning and signed off on the change. |
-| 4.3 | One named reporter. Chen’s v2 cover letter reports that GCC
-failed a dedicated `0x80000000` boundary check before the change. It
-also reports GCC 13.3.0 and Clang 18.1.3 passing the corrected boundary
-check and the full series passing seven simulator configurations with
-`-Werror`, ASan, and UBSan. The number of affected users is unknown.
-[Test
-report](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
-|
-| 4.4 | Patch 1 fixes synthetic physical region removal, patch 2 fixes
-dummy-memory address registration and reporting, and patch 4 initializes
-a merge index. The maximum-address free and low-address allocation test
-failures belong to the companion patches. This candidate has its own
-independently verified failure. [Series cover
-letter](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
-|
-| 4.5 | Searches scoped to the stable list for the candidate subject,
-series subject, and memblock/helper terms found no matching discussion.
-A control query returned the v7.3.6 release messages from that list. |
-
-### Phase 5 — Code semantics and reachability
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 5.1 | `virt_to_phys()` is the only modified function. |
-| 5.2 | The simulator builds the checkout’s `mm/memblock.c`. Its
-`memblock_alloc_range_nid()` calls the helper in the late-allocation
-fallback, after `slab_is_available()` succeeds and `kzalloc_node()`
-returns a pointer. The virtio tools have their own `virt_to_phys` macro.
-[Call site](/home/sasha/linux-cve/mm/memblock.c:1572) · [Simulator
-build](/home/sasha/linux-cve/tools/testing/memblock/Makefile) |
-| 5.3 | The changed helper calls no function and dereferences no
-pointer. Its only operation is the address conversion. |
-| 5.4 | The userspace runner reaches `memblock_alloc_range_nid()`
-through its allocation tests. The simulator’s `slab_state` starts at
-`DOWN`, and I found no assignment raising it to `UP`. The stock runner
-therefore leaves the conversion branch inactive. GCC still diagnoses the
-inline body when compiling the header, and the dedicated userspace
-boundary check exercises it directly. [Runner](/home/sasha/linux-
-cve/tools/testing/memblock/main.c) · [Slab stub](/home/sasha/linux-
-cve/tools/testing/memblock/lib/slab.c:4) |
-| 5.5 | Nearby `__pa_symbol()` also uses `unsigned long`. Three direct
-casts of `memory_block.base` exist in the local simulator’s
-`tests/common.c`. Series patch 2 addresses those separately. [Simulator
-casts](/home/sasha/linux-cve/tools/testing/memblock/tests/common.c:70) |
+| 4.1 | `b4 dig` matched the patch by patch ID. It found v1, submitted
+September 24, 2026, as patch 1/3 for `net-next`. Vecera replied with his
+review. The retrieved thread contained no objection, revision request,
+or stable nomination. [Review reply](https://lore.kernel.org/netdev/702b
+7b8a-d9a2-4ceb-9013-b94aeaf85ee8@redhat.com/) |
+| 4.2 | Original recipients included `netdev`, the three listed DPLL
+maintainers Vadim Fedorenko, Arkadiusz Kubalewski, and Jiri Pirko, and
+reviewer Ivan Vecera. Vecera supplied the recorded review. |
+| 4.3 | The link leads to the patch submission. The cover letter
+attributes discovery to a Netlink specification scan. I found no field
+report, affected-user count, or hardware test of this particular fix in
+the thread. [Cover letter](https://lore.kernel.org/netdev/20260924231211
+.568213-1-kuba@kernel.org/) |
+| 4.4 | Patches 2 and 3 concern Netlink specification padding and a
+reference to an undefined DPLL mode. Neither supplies code used by patch
+1. |
+| 4.5 | I found no stable-specific discussion of this defect. A broader
+archive query returned two July release messages predating the
+submission. Direct archive access was incomplete, so this is a search
+result rather than an exhaustive finding. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | The modified function is the private range predicate
+`dpll_pin_is_freq_supported()`. |
+| 5.2 | Its sole caller is `dpll_pin_freq_set()`, in the Netlink pin-
+configuration path. |
+| 5.3 | The helper calls no functions. It reads the pin’s range array.
+After a successful check, the caller resolves the owning DPLL, reads the
+current frequency, and can invoke `ops->frequency_set()` with the
+original request. |
+| 5.4 | The userspace path is `DPLL_CMD_PIN_SET` →
+`dpll_nl_pin_set_doit()` → `dpll_pin_set_from_nlattr()` →
+`dpll_pin_freq_set()`. The pre-handler checks pin availability. Generic
+Netlink requires `CAP_NET_ADMIN` in the initial user namespace.
+[Operation](/home/sasha/linux-cve/drivers/dpll/dpll_nl.c:151) ·
+[Permission check](/home/sasha/linux-cve/net/netlink/genetlink.c:1182) ·
+[Namespace check](/home/sasha/linux-cve/net/netlink/af_netlink.c:883) |
+| 5.5 | The sibling `dpll_pin_esync_set()` already compares at full
+width. I found writable frequency callbacks in ICE, PTP OCP, and
+ZL3073x. ICE narrows before programming hardware. PTP OCP independently
+compares the full request with its selector table. ZL3073x filters
+oversized values when constructing its advertised list, but its output
+setter relies on the core to validate each request.
+[ICE](/home/sasha/linux-
+cve/drivers/net/ethernet/intel/ice/ice_dpll.c:210) · [PTP
+OCP](/home/sasha/linux-cve/drivers/ptp/ptp_ocp.c:4982) · [ZL3073x
+property filter](/home/sasha/linux-cve/drivers/dpll/zl3073x/prop.c:331)
+|
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. The
-direct cast is present at line 33. [Affected line](/home/sasha/linux-
-cve/tools/include/linux/mm.h:33) |
-| 6.2 | Clean application. `git apply --check` succeeded with the actual
-commit diff. The local header and the upstream parent both have blob ID
-`84b5954f66c3d5c6d97e8cdf4e1ca4b0083bf6f9`. |
-| 6.3 | Local file history and direct inspection found no equivalent
-fix. Running the original local header reproduced the defect. |
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138e`. The
+narrow helper is present at line 611 and its full-width caller at line
+1100. |
+| 6.2 | `git apply --check --verbose` passed without adjustment. The
+patched translation unit also compiled against this checkout’s headers
+with DPLL enabled for the build. |
+| 6.3 | I found no equivalent core fix. Local commit `9a247ad49dd20`
+excludes zero from ZL3073x’s advertised list. `63f66c8d5ef0c` makes
+embedded sync follow carrier changes. Both address distinct issues. The
+latter is directly relevant to the consequence below. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** for this patch’s impact. The changed header
-serves userspace tooling. The production kernel’s architecture-specific
-address conversions are outside the diff. [Simulator
-description](/home/sasha/linux-cve/tools/testing/memblock/README) |
-| 7.2 | The subsystem is active. The last 20 path-limited changes
-include simulator NUMA test repairs, a `MIGRATE_CMA` stub update, and
-memblock fixes. The individual conversion line has remained intact since
-its introduction. |
+| 7.1 | **IMPORTANT**, scoped to the DPLL hardware clock-management
+subsystem. The affected operation configures a registered pin. |
+| 7.2 | The local 20-commit subsystem history shows active work on
+reference-sync validation, pin ownership, output divisors, and embedded
+sync. The narrow helper predates those changes. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected population is configuration-specific: developers and CI
-building the memblock simulator with 32-bit pointers and its default
-64-bit `phys_addr_t`. The Makefile explicitly supports `BUILD=32`. |
-| 8.2 | Compiling the header with those widths triggers the GCC warning
-regardless of the input value. The incorrect numerical result requires a
-call with bit 31 set. Both can be demonstrated in ordinary userspace
-without special privileges or timing. |
-| 8.3 | **MEDIUM for tooling.** The diagnostic becomes a build error
-under `-Werror=pointer-to-int-cast`, and a direct call demonstrably
-produces a wrong address. I found no production-kernel crash,
-corruption, or security impact attributable to this header change. |
-| 8.4 | **Targeted benefit, very low regression risk.** The patch
-removes a verified strict-build failure and gives the correct value for
-both tested high-bit inputs. It changes one expression, applies
-unchanged, and preserved the tested 32/32 and 64/64 results. |
+| 8.1 | Exposure is hardware- and configuration-specific. It concerns
+administrators or management software configuring writable DPLL pins. |
+| 8.2 | The verified false acceptance requires a request above `U32_MAX`
+whose low bits match an advertised range. It is independent of timing.
+An unprivileged caller cannot issue the operation, and I found no
+evidence establishing how often management software sends such values. |
+| 8.3 | **MEDIUM severity, functional hardware misconfiguration.** On a
+non-N-divided ZL3073x output with embedded sync enabled, an oversized
+request that aliases 1 Hz can select the 1 Hz carrier. The driver
+computes the divider from `(u32)frequency` but tests the full `frequency
+== 1` to disable embedded sync. It therefore keeps embedded sync enabled
+and can commit that state. At 1 Hz the driver’s eSync getter returns
+`-EOPNOTSUPP`, which also blocks the ordinary DPLL eSync setter. The
+local binding documents an output with eSync control and advertised
+rates of 1 Hz and 10 kHz. This is a source-verified consequence, without
+a hardware reproduction. [Binding example](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/dpll/microchip,zl30731.yaml:82) ·
+[Output setter](/home/sasha/linux-cve/drivers/dpll/zl3073x/dpll.c:1037)
+· [Hardware commit](/home/sasha/linux-
+cve/drivers/dpll/zl3073x/out.c:137) · [eSync getter](/home/sasha/linux-
+cve/drivers/dpll/zl3073x/dpll.c:903) |
+| 8.4 | The benefit is narrow but concrete: an invalid management
+request fails before it can retune an output or leave its sync
+configuration inconsistent. Regression risk is very low because all
+currently advertised writable rates fit in `u32` and retain their
+existing comparison results. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** Evidence for backporting includes the maintainer’s
-warning report, the author’s boundary test, an independent local
-reproduction, an exact preimage match, and a one-line correction. The
-limiting factor is the narrow runtime impact of this simulator helper.
-The full simulator suite could not be rerun locally because the host
-lacks the required 32-bit libc headers.
+**9.1 Record:** The strongest evidence for backporting is the reachable
+hardware write, the ZL3073x mixed-width decision, and the exact one-line
+correction. The strongest evidence against is the unusual privileged
+input and the absence of a reported incident. Field incidence and
+physical behavior under this particular request remain unverified. The
+decision rests on the local control flow and register-write path.
 
-**9.2 Record:** I applied the requested checklist against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8)
+**9.2 Record:**
 
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The unsigned intermediate
-preserves the pointer value. Local before/after tests and the author’s
-boundary test agree. |
-| Fixes a real bug affecting users | PASS | Maintainer-reported build
-warning and independently reproduced wrong result. |
-| Important issue | PASS | A supported tools build configuration
-encounters a diagnostic that fails strict builds. The severity is medium
-and confined to tooling. |
-| Small and contained | PASS | One return expression, one header,
+| Obviously correct and tested | PASS | Patched object compiled. Twelve
+isolated before/after range cases passed, including inclusive bounds and
+values on both sides of `U32_MAX`. |
+| Fixes a real user-visible bug | PASS | An unsupported request can
+succeed and program a different carrier. |
+| Important issue | PASS | The local driver can commit an inconsistent
+clock-output configuration. |
+| Small and contained | PASS | One parameter type in one private helper,
 `+1/−1`. |
-| No new features or APIs | PASS | Existing helper, macro, signature,
-and return type. |
-| Applies to this tree | PASS | Identical preimage and successful `git
-apply --check`. |
+| No new feature or API | PASS | The existing `u64` request and range
+contract is preserved. |
+| Applies to this tree | PASS | Exact source preimage and clean
+application check. |
 
-**9.3 Record:** The build-fix exception applies. The separately
-demonstrated numerical error also gives the patch value beyond warning
-suppression.
+**9.3 Record:** No exception category is needed. This is an input-
+validation fix.
 
-**9.4 Record:** The verified build and conversion fixes justify
-backporting this commit independently to v7.3.6.
+**9.4 Record:** The hardware configuration consequence justifies the
+backport to v7.3.6 even without relying on a future driver or an
+unverified field incident.
 
 ### Verification
 
-- **Phase 1.** Located the non-merge commit by an exact, path-limited
-  subject search and read its full message and trailers with Git.
-- **Phase 2.** Inspected the patch, numstat, parent header,
-  `phys_addr_t` typedef, and simulator Makefile. Confirmed one changed
-  return expression and the supported width combination.
-- **Phase 3.** Ran line-limited blame, inspected the introducing commit
-  and companion commits, and checked release ancestry. `39f64e402f659`
-  is absent from v6.11 and present in v6.12-rc1 and local `HEAD`.
-  Checked path-limited file, function-name, and author history.
-- **Phase 4.** Used `b4 dig`, `-a`, `-w`, and `-m`, then retrieved the
-  original review with `b4 mbox`. Read the v1 review, author reply, v2
-  patches, cover letter, and maintainer reply. Direct web fetches
-  failed, but the mbox retrievals succeeded. Repeated the stable-list
-  search with b4’s configured archive client and verified the list
-  filter with a positive control.
-- **Phase 5.** Semcode was unavailable. Searched local sources for
-  callers, duplicate definitions, direct pointer casts, and slab-state
-  writes. Read the allocation chain, simulator stubs, and the Makefile
-  that imports `mm/memblock.c`.
-- **Phase 6.** Checked the release tag, Makefile version, `HEAD`, header
-  blob IDs, file history, and unmodified working-tree header. Dry-run
-  application succeeded.
-- **Phase 7.** Read `MAINTAINERS`, the simulator README, and the last 20
-  commits touching the simulator or `mm/memblock.c`.
-- **Phase 8.** Built and ran freestanding GCC 16.2.0 executables against
-  the original and patched headers. Tested `0`, `0x7fffffff`,
-  `0x80000000`, and `0xffffffff`. Only the original 32-bit-
-  pointer/64-bit-physical-address build failed strict compilation and
-  returned incorrect values. Both equal-width controls passed all four
-  values before and after the patch.
-- **Phase 9.** Read the checked-out stable rules. Attempted the normal
-  `BUILD=32` simulator target in an isolated directory. It stopped at
-  missing `bits/libc-header-start.h`, so the full-suite results are
-  attributed to the author. The independent header tests completed, and
-  the temporary verification directory was removed.
+- **Phase 1.** Located the subject with path-limited history and read
+  the complete commit with `git show`. Checked the subject, author,
+  body, and every trailer against the submission.
+- **Phase 2.** Inspected the commit diff, blob diff, line counts,
+  Netlink policy, range definitions, and callback signature. `git show
+  --check` reported no errors.
+- **Phase 3.** Blamed the helper and caller, read the introducing
+  source, checked ancestry with `git merge-base --is-ancestor`, and
+  searched path-limited file, function, and author histories. Checked
+  author and reviewer roles in `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
+  read the eight-message thread. Direct web fetches failed and direct
+  archive queries returned HTTP 403. The `b4` retrieval succeeded. List-
+  filtered archive searches returned unrelated July messages or no
+  match, with some archive requests also returning HTTP 503.
+- **Phase 5.** Semcode was unavailable. Source searches identified the
+  caller, dispatch and capability checks, sibling validation loop,
+  driver registrations, frequency tables, and callback implementations.
+- **Phase 6.** Checked the version, `HEAD` blob identity, relevant
+  working files, and local fix history. Ran the clean application check
+  and compiled the patched `dpll_netlink.o` in a temporary directory.
+- **Phase 7.** Read the DPLL Kconfig, Makefile, maintainer entry, and 20
+  most recent path-limited subsystem commits.
+- **Phase 8.** Traced ZL3073x from advertised properties through divisor
+  and eSync selection to the register write. Checked the getter, core
+  eSync setter, and binding example. Compiled and ran the 12-case
+  comparison test using the actual old and new helper bodies. Physical
+  hardware behavior and field frequency were not measured.
+- **Phase 9.** Compared the verified impact, test results, scope, and
+  clean application against the checked-out [stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:10).
 
 **YES**
 
- tools/include/linux/mm.h | 2 +-
+ drivers/dpll/dpll_netlink.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/include/linux/mm.h b/tools/include/linux/mm.h
-index 84b5954f66c3d..480526de8d65d 100644
---- a/tools/include/linux/mm.h
-+++ b/tools/include/linux/mm.h
-@@ -30,7 +30,7 @@ static inline void *phys_to_virt(unsigned long address)
- #define virt_to_phys virt_to_phys
- static inline phys_addr_t virt_to_phys(volatile void *address)
- {
--	return (phys_addr_t)address;
-+	return __pa(address);
+diff --git a/drivers/dpll/dpll_netlink.c b/drivers/dpll/dpll_netlink.c
+index fb24fd53f2e19..e5380d95f238b 100644
+--- a/drivers/dpll/dpll_netlink.c
++++ b/drivers/dpll/dpll_netlink.c
+@@ -608,7 +608,7 @@ dpll_msg_add_pin_ref_sync(struct sk_buff *msg, struct dpll_pin *pin,
+ 	return -EMSGSIZE;
  }
  
- static inline void totalram_pages_inc(void)
+-static bool dpll_pin_is_freq_supported(struct dpll_pin *pin, u32 freq)
++static bool dpll_pin_is_freq_supported(struct dpll_pin *pin, u64 freq)
+ {
+ 	int fs;
+ 
 -- 
 2.53.0
 
