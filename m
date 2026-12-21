@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869225;
-	b=t+Retp84A5M6ujQ0SdsmgZb1HJOqO12BN+6TGSWBwVHX4O1R/0HK6WjfBrwZ6MWYZ5Ni
-	 gAbhiJQ5bmPeOz9MDrafB7bW4bUr5BkFl/k4GKGkdw5SPDpeeFp20zfv5slEf9PQ7MocM
-	 JPRR9HoecSFGV7ik+VG0eI+CVDQgu8VKDHgVoq0C866yam1pFUGHI//n1RAXUJvSXcypd
-	 xHHrGYI+QiU3jGtNTLopAnLGblCZow7l0y+67sA04Nt3i5miRLdYDGBLGK+8etUTMNdLV
-	 omCaFZp1AZuKH1s6T1VxK4mPjTAfeGqMtH1t3ayregAWuPl4Pfm/kSQer6B5qu2Nfuw==
+	t=1797869227;
+	b=34iqTyIrh6j4eVzKLlvlJPNwKNHx2TPBKkIgX/3911UxWcPE4wW2ZxHcvWLe8aQ65ZNc
+	 Y9eqsi1K/EpvM0bRWc4zlWSM0l9aH8fA4/+JBEF3ryp6+yaBFi0Wb3RgWBE7fZ+F9oSMV
+	 HUpaK0CRn/DzWNDYF+K9vMlN5I2u620WaCtYtFCdVWM63FuFcyxgIqiVJbH1Uc1w8qHSQ
+	 IciaJObqdRrVo3jwAb9KhNNU0Fm56BPbbnhsfOnlYgdsbx1YPCZK3emV6ueOFed7H5tim
+	 7HlXy6EiaPBI3c9dG1g34RY72WedDibmr01pQVEVUQou9a2uHihiLm/NEtBfatQxfVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869227;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H2Jf6pJos2CXK3GHJeCj+gQhq+Wyt1sJdFhxiVzuPv4=;
-	b=RJJGWpg3g+/vpdGlJ0kv32KZi6DUNiw5KCfxk+0BB85FI3H2CCzmbUCdT4NBeIRlYNab
-	 bP/Sp/ZD4q3/9RGKlxH7SkSldNe9btuCXlr8SWYeY1b42j3pPb2jqNNG/heCqtr08wEJ0
-	 uQJvW6Chq4Df9l5eQCjCblPsxHUAX6W2Xj8Joxc153RpLSwuZ/asA0w81Hl51/zLG1emH
-	 X33F3QMKGG0qqU/dtfy6vd0teTj3nB2z9N3+/3kKBmenO/4BkC5/rl2UREE/vBHubvoin
-	 qkU/e8rJ26eqPu22aLXtJmx9/qYALu6tP9A12Lwt5vC03FIalkEQocbbbCdnFEH4X1w==
+	bh=j5+ezUoEznBaUQwZyOYyV7dK1Bl/RrdFlSmzGl9EMJ0=;
+	b=xKMOctF0qmPS3AmqVxKMJeL/sLtwE0K3oUHCJqhknHIEIDBHy4Z2DmmuxEpC+z0dwt/y
+	 0PE4l9ABtBUcqHozRFzViJN8vCgPHOjZBejSbSY8yvLtwaIVgITTK+ngItUUSoNME1Zap
+	 rDlTp5xnsz/ZSvK8khci8Rr5gWLZIiEXHDjXPu4T3uvGvPgnCW+pkbF+D1qQ1Ocd+EZu9
+	 HOgMXarAKxvfWzms3UCECAoh+WRsm7tVrSuNep/eAhBNK1IW4ZbVP2Ay3W0GzhirXO9hw
+	 znnW6YfQOXFvFNGtyHHtGxqeAOmp6ShjiAaiv8C4V4jAEsCuLk40OFr4kEPbm2bwK0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BU5Acsv7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="o2fQ3Q/B";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E64A6606A333;
-	Mon, 21 Dec 2026 16:07:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535EC606A31A;
+	Mon, 21 Dec 2026 16:07:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BU5Acsv7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C1C81F000D9;
-	Mon, 21 Dec 2026 16:07:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o2fQ3Q/B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B527D1F000DA;
+	Mon, 21 Dec 2026 16:07:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869224;
-	bh=H2Jf6pJos2CXK3GHJeCj+gQhq+Wyt1sJdFhxiVzuPv4=;
+	s=korg; t=1797869227;
+	bh=j5+ezUoEznBaUQwZyOYyV7dK1Bl/RrdFlSmzGl9EMJ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BU5Acsv7veNyAjcKJ1BpOwgrLiOo5OA4a+MuDAWxX4mgprie3AMC4iUKiGeG36eUv
-	 Z5zRHcGYOplxtqoPYXBjR3OZpI9k57B5J1Jgks+HBrihbwHkscVOrBN4zv3nv46jEQ
-	 FKi8EzELIVElDQ0Mj5kxyLYNhqH/cOdAoG2nPpmM=
+	b=o2fQ3Q/Bbvx+Ko/RtDz+rwTiTWDNjp92117GhX4j5bGLsf3ElW73nhdHJjI1FjKT1
+	 ivDKNhB+iwMXF/j+dE2IrjzkwVk97gKwm+llH7axAAZfUfb1Opqpaqrx1dS96tjVzX
+	 j8j9AxnMxzs56TymkNlXYIMQgiMj57oBvy7cSKUU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	mahuixin <enjoyyourlife615@gmail.com>,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 309/359] tools/bootconfig: Add tests for unclosed brace position and mixed-kv limits
-Date: Mon, 21 Dec 2026 16:53:29 +0100
-Message-ID: <20261221155113.213689001@linuxfoundation.org>
+Subject: [PATCH 7.3 310/359] tools/bootconfig: Return parse errors for standalone configs
+Date: Mon, 21 Dec 2026 16:53:30 +0100
+Message-ID: <20261221155113.236941472@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,69 +68,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: mahuixin <enjoyyourlife615@gmail.com>
 
-[ Upstream commit ce26f15d878137e30c1dfc7c4fce9aac88a08c5c ]
+[ Upstream commit 002a3dcb5ed496158fe372343b094db1418c6619 ]
 
-Add regression test cases to test-bootconfig.sh for:
-1. Unclosed brace error position reporting in xbc_verify_tree()
-   (verifying both samples/bad-tree.bconf and a multi-block config).
-2. XBC_DEPTH_MAX (16) and XBC_KEYLEN_MAX (256) enforcement on subkeys
-   under a key node that also has a value (mixed value+subkey).
+When a standalone bootconfig file fails to parse, show_xbc() reports the
+error but returns the file size. If the size is a multiple of 256, the
+shell sees a zero exit status. In particular, Kbuild can accept the empty
+output from bootconfig -C as the generated embedded kernel command line.
 
-Link: https://lore.kernel.org/all/179530931973.109991.15787416583892751589.stgit@devnote2/
+Return the parser's error instead of the file size. Keep returning
+success for an empty file, which can also be an initrd with no bootconfig.
 
+Add coverage for all three display modes with a 256-byte config missing
+a closing brace. The new cases fail before the change and all 115 checks
+pass afterwards on arm64 Linux. Also exercised Kbuild's
+lib/embedded_cmdline.bin target. With the same invalid config, make now
+fails and removes the output file. A valid config produces the expected
+command line.
+
+AI assistance: OpenAI Codex identified the error path, prepared the
+change and changelog, and wrote and ran the regression tests.
+
+Link: https://lore.kernel.org/all/20261214173105.84738-1-enjoyyourlife615@gmail.com/
+
+Fixes: d052e1c6909f ("tools/bootconfig: Show bootconfig compact tree from bootconfig file")
+Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Stable-dep-of: 002a3dcb5ed4 ("tools/bootconfig: Return parse errors for standalone configs")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/test-bootconfig.sh | 33 +++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ tools/bootconfig/main.c             | 5 ++++-
+ tools/bootconfig/test-bootconfig.sh | 7 +++++++
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
+diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+index 1d3dff09a5c37..ca29743e501eb 100644
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -378,7 +378,10 @@ static int show_xbc(const char *path, bool list, bool render_cmdline)
+ 			pr_err("Failed to load a boot config: %d\n", ret);
+ 			goto out;
+ 		}
+-		if (init_xbc_with_error(buf, ret) < 0)
++		if (!ret)
++			goto out;
++		ret = init_xbc_with_error(buf, ret);
++		if (ret < 0)
+ 			goto out;
+ 	}
+ 	if (render_cmdline)
 diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index 8624bbbf39347..54930c364f0dd 100755
+index 54930c364f0dd..401ad90879924 100755
 --- a/tools/bootconfig/test-bootconfig.sh
 +++ b/tools/bootconfig/test-bootconfig.sh
-@@ -253,6 +253,39 @@ xpass $BOOTCONF -a $TEMPCONF $INITRD
- $BOOTCONF $INITRD > $OUTFILE
- xpass grep -q "value" $OUTFILE
+@@ -269,6 +269,13 @@ xpass grep -q "Brace.is.not.closed.at.4:1" $OUTFILE
+ $BOOTCONF -a samples/bad-tree.bconf $INITRD > $OUTFILE 2>&1
+ xpass grep -q "Brace.is.not.closed.at.2:1" $OUTFILE
  
-+echo "Unclosed brace error position"
-+cat > $TEMPCONF << EOF
-+a {
-+  b = 1
-+}
-+c {
-+  d = 2
-+EOF
-+echo > $INITRD
++echo "Display commands must fail on invalid bootconfig files"
++# A 256-byte file size would be truncated to a zero exit status.
++printf '%-256s' 'kernel { loglevel = 4;' > "$TEMPCONF"
++xfail "$BOOTCONF" "$TEMPCONF"
++xfail "$BOOTCONF" -l "$TEMPCONF"
++xfail "$BOOTCONF" -C "$TEMPCONF"
 +
-+xfail $BOOTCONF -a $TEMPCONF $INITRD
-+$BOOTCONF -a $TEMPCONF $INITRD > $OUTFILE 2>&1
-+xpass grep -q "Brace.is.not.closed.at.4:1" $OUTFILE
-+$BOOTCONF -a samples/bad-tree.bconf $INITRD > $OUTFILE 2>&1
-+xpass grep -q "Brace.is.not.closed.at.2:1" $OUTFILE
-+
-+echo "Mixed value and subkey depth/length limits"
-+cat > $TEMPCONF << EOF
-+k1 = v1
-+k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17 = v2
-+EOF
-+xfail $BOOTCONF -a $TEMPCONF $INITRD
-+
-+awk '
-+BEGIN {
-+  printf("root = v\nroot.")
-+  for (i = 0; i < 255; i += 1)
-+      printf("a")
-+  printf(" = v2\n")
-+}
-+' > $TEMPCONF
-+xfail $BOOTCONF -a $TEMPCONF $INITRD
-+
- echo "=== expected failure cases ==="
- for i in samples/bad-* ; do
-   xfail $BOOTCONF -a $i $INITRD
+ echo "Mixed value and subkey depth/length limits"
+ cat > $TEMPCONF << EOF
+ k1 = v1
 -- 
 2.53.0
 
