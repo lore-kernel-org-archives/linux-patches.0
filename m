@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868478;
-	b=Nc8mVo3JW5AHUN+GDozg9vVBghlhG7u5TupX0P2rqdJp/QRxOus+gx+BK5NDwvGxXm/L
-	 7D9rUmMZgUT3u5FyDKQx1Eq7HQRd/yXMMP2XWI6FedvJK5/AhJLViGtDppBY2MBUFWIIj
-	 2tt76Fvslhgm4EGWX3gQCqp9aP7aHWJL/P5Xd7tu/vtajXE2Xk4YGNb8mdAFOyn3TtAyz
-	 ZPRUN9fhdLBmrXewhG/PCUvadkc915Z8vVeX7cZQkanlLttwjMwQjTZNN2m/cbESUdt5r
-	 z2RMGDHdBOoYKXzNFFbQ/CS7UWwT593P0cVtJKlBR3d5y5p0dZbo5qYPV1uCtcZ3vqg==
+	t=1797868481;
+	b=LWckJZ219HiqPUU87fFzLDZ7QE8fQE9vlXLTIzQgLvB2Of9XgO0DptwVNXSCLtIyvas2
+	 xfZbygZQ4PEjfJIcLQy15AhpzyzwVw5LXDYqKn15yWMwUpVF8TsLZPTJPWetTogxCE64G
+	 465u/YEY1T/GRUidvOlNwvxPwijc7Vr2wE59GKVTXCKhpK619+LkoppcuOjfr0CbhZKMR
+	 Wt7koRB/JlK6shH2ywNBtj3S4mlDNxyEppdYYursD15BmvdeudcOfaFvII05agsnUagR7
+	 kDo1qcYowceXQbo1JyrHo802BoJznRaZ/W5H6clTWhe6nkoANPLTGXros94tw95M9uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868481;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gz/62eA32cTtw87+xGshm10ehvJQUn6y8P4OhuLqZnA=;
-	b=AsUezwkrZFsy5qCGZphh6Y/nz5fZg9SCaHf/aJeGzEwOVCoVdE/3H6aI/FSuBBx1zmfE
-	 qaIpN2G5eEgjVP2EuPqPfapkq0n3ZupV2r6UXLZVodAEUsLoSdNrdRYICTP5iATTNPgr1
-	 B6ltU6eMLSwvAKc+gNBX0yvEs3570aQqSgIeSVBiCyijtK2XZ/nAkdjqzUlg2D+2VoTHD
-	 aQwRZy8cm17i9rVTG0tqvonf53oc09t7dSzX4GO/Lgl0+IarXNOqaP1jHYNYBUtmnfEkt
-	 Yu/EXg3QgD47k/w42CCjzPvMjuog2CtlzTEzu0HHjwgSHE6T3q8XvLqTmBnPgcSAMwg==
+	bh=JXRZ6+Mn5aa4KUqXojbNbBBOw/XjCHNxBPWxjl31k+0=;
+	b=Ox/ilwLqBm83DfV5LitsRkRy+06PHWV8WdU5SyhN+Lk1vbAJpI5eE54P3fm/URYBNZhG
+	 7RCzWCDI8QtAlxQZTUzjoSzfRT6wrE2+TCaULaVHeTvzWs7neX4EGwywruwLoSGShNu8H
+	 ZaSoeJ4GSwInn8DUGLsqx0qrkIzLwMt91v38rTMTW/fFi040HLrdmpVmCDiDg4/xWn9wt
+	 doB/G52lCZ9VrfMRUMsKARnV42gFPJfNpPZS1eAXEj6C4fEsobhJ1tKxHOuFc1JQ+m8fP
+	 n7Q+ktFnwtgctjir+zbj4J1YB0OfN9I+Sk5CF4cZCpMGcsnNRmy9bTte22yibsLiiqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LHhSTWxp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvWMtgTa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E560606A33B;
-	Mon, 21 Dec 2026 15:54:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2451C606A333;
+	Mon, 21 Dec 2026 15:54:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LHhSTWxp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F21901F008B3;
-	Mon, 21 Dec 2026 15:54:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvWMtgTa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 720ED1F000E4;
+	Mon, 21 Dec 2026 15:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868478;
-	bh=gz/62eA32cTtw87+xGshm10ehvJQUn6y8P4OhuLqZnA=;
+	s=korg; t=1797868480;
+	bh=JXRZ6+Mn5aa4KUqXojbNbBBOw/XjCHNxBPWxjl31k+0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LHhSTWxpaaoKWtxzS7G4DhL9/PBjl6ouMANlk5EjZZN7s4E3kTXKAMKxYiiDnrrLT
-	 NET036NH8UdnLDQP2DLtQIT8V3k119R4K2p52hIDC/tRFlklgJOiCBLTLjOkRVoUCf
-	 FTYtwfWVSXqBAeofsNPatEIf7AkRN+2CmveEraOk=
+	b=GvWMtgTawVgjdSG5Lvw6eE/sESPWuYB7uBim40mQbtahF4ppEPBaXTj/pQWTO5yTa
+	 R1pYY17IGSq1zDTieF8syNg0DTLVQZe0EyDB/TI+5UhxMPDKFkcI0sikHszm4om2Od
+	 gX+BgArRcKK7tx4JOakCq0Ja4cwc/P79Ahelyagw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fei Yu <fei.yu@intel.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Subject: [PATCH 7.3 014/359] crypto: iaa - Only set cache control when the device supports it
-Date: Mon, 21 Dec 2026 16:48:34 +0100
-Message-ID: <20261221155106.338403856@linuxfoundation.org>
+	Yige Jiang <yigejiang86@gmail.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>
+Subject: [PATCH 7.3 015/359] s390/zcrypt: Put the opened zcdn device in zcrypt_release()
+Date: Mon, 21 Dec 2026 16:48:35 +0100
+Message-ID: <20261221155106.362090829@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,96 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fei Yu <fei.yu@intel.com>
+From: Yige Jiang <yigejiang86@gmail.com>
 
-commit ac88f4eb828a3fc03b52105f07618f674b2f9770 upstream.
+commit 1624c4127d3a9e846cd1fbf5afcfc48b90453461 upstream.
 
-iaa_crypto sets IDXD_OP_FLAG_CC in every compress, decompress and
-verify descriptor. Cache control is optional: GENCAP bit 2 (Cache
-Control Support (Memory), cache_control_mem) tells whether the device
-accepts CC=1. The IAA on Nova Lake does not advertise it (GENCAP
-0x671f00801f1411), and fails each descriptor with status 0x11 (invalid
-flags) and invalid_flags 0x100, so no request is ever offloaded:
+zcrypt_open() keeps the device reference returned by
+find_zcdndev_by_devt() and stores a pointer to that device's permissions
+in filp->private_data. zcrypt_release() instead looks the device up
+again by its devt and drops two references on the result.
 
-  total_comp_calls: 654612
-  total_completion_einval_errors: 654612
+If the original zcdn device is destroyed while the file is open, the
+lookup can find no device or a new device using the same minor. The
+original reference then leaks. In the latter case the replacement
+device also loses a reference it never handed out, which can cause
+use-after-free when it is subsequently destroyed.
 
-zswap then stores every page uncompressed, which hides the failure
-apart from the error counter and a "cmp-rec" dump per request.
+Recover the originally opened device from filp->private_data and put
+only that device. The global ap_perms pointer identifies files for
+which zcrypt_open() took no zcdn reference.
 
-Set IDXD_OP_FLAG_CC only when the device advertises Cache Control
-Support (Memory). The capability is read once when the IAA device is
-added, and stored in struct iaa_device. Devices that support it, such
-as the Sapphire Rapids IAA (GENCAP 0x71f10901f0105), keep the current
-behavior.
-
-Fixes: 2ec6761df889 ("crypto: iaa - Add support for deflate-iaa compression algorithm")
+Fixes: 00fab2350e6b ("s390/zcrypt: multiple zcrypt device nodes support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Fei Yu <fei.yu@intel.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Reviewed-by: Harald Freudenberger <freude@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/crypto/intel/iaa/iaa_crypto.h      |    3 +++
- drivers/crypto/intel/iaa/iaa_crypto_main.c |   16 +++++++++++++---
- 2 files changed, 16 insertions(+), 3 deletions(-)
+ drivers/s390/crypto/zcrypt_api.c |   17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
---- a/drivers/crypto/intel/iaa/iaa_crypto.h
-+++ b/drivers/crypto/intel/iaa/iaa_crypto.h
-@@ -68,6 +68,9 @@ struct iaa_device {
- 	struct list_head		list;
- 	struct idxd_device		*idxd;
+--- a/drivers/s390/crypto/zcrypt_api.c
++++ b/drivers/s390/crypto/zcrypt_api.c
+@@ -528,17 +528,14 @@ static int zcrypt_open(struct inode *ino
+  */
+ static int zcrypt_release(struct inode *inode, struct file *filp)
+ {
+-	if (filp->f_inode->i_cdev == &zcrypt_cdev) {
+-		struct zcdn_device *zcdndev;
++	struct ap_perms *perms = filp->private_data;
  
-+	/* IDXD_OP_FLAG_CC if the device supports cache control, else 0 */
-+	u32				cache_control;
+-		mutex_lock(&ap_attr_mutex);
+-		zcdndev = find_zcdndev_by_devt(filp->f_inode->i_rdev);
+-		mutex_unlock(&ap_attr_mutex);
+-		if (zcdndev) {
+-			/* 2 puts here: one for find, one for open */
+-			put_device(&zcdndev->device);
+-			put_device(&zcdndev->device);
+-		}
++	/* put the reference zcrypt_open() took on this zcdn device */
++	if (perms != &ap_perms) {
++		struct zcdn_device *zcdndev =
++			container_of(perms, struct zcdn_device, perms);
 +
- 	struct iaa_device_compression_mode	*compression_modes[IAA_COMP_MODES_MAX];
- 
- 	int				n_wq;
---- a/drivers/crypto/intel/iaa/iaa_crypto_main.c
-+++ b/drivers/crypto/intel/iaa/iaa_crypto_main.c
-@@ -545,6 +545,14 @@ static struct iaa_device *add_iaa_device
- 		return NULL;
- 
- 	iaa_device->idxd = idxd;
-+	/*
-+	 * Cache control (CC=1) hints the device to allocate its writes in the
-+	 * cache. It is optional: a device that does not advertise Cache Control
-+	 * Support (Memory) in GENCAP fails each descriptor with CC=1 with an
-+	 * invalid flags error.
-+	 */
-+	if (idxd->hw.gen_cap.cache_control_mem)
-+		iaa_device->cache_control = IDXD_OP_FLAG_CC;
- 
- 	list_add_tail(&iaa_device->list, &iaa_devices);
- 
-@@ -1194,7 +1202,7 @@ static int iaa_compress(struct crypto_tf
- 	desc = idxd_desc->iax_hw;
- 
- 	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
--		IDXD_OP_FLAG_RD_SRC2_AECS | IDXD_OP_FLAG_CC;
-+		IDXD_OP_FLAG_RD_SRC2_AECS | iaa_device->cache_control;
- 	desc->opcode = IAX_OPCODE_COMPRESS;
- 	desc->compr_flags = IAA_COMP_FLAGS;
- 	desc->priv = 0;
-@@ -1347,7 +1355,8 @@ static int iaa_compress_verify(struct cr
- 
- 	/* Verify (optional) - decompress and check crc, suppress dest write */
- 
--	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR | IDXD_OP_FLAG_CC;
-+	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
-+		      iaa_device->cache_control;
- 	desc->opcode = IAX_OPCODE_DECOMPRESS;
- 	desc->decompr_flags = IAA_DECOMP_FLAGS | IAA_DECOMP_SUPPRESS_OUTPUT;
- 	desc->priv = 0;
-@@ -1431,7 +1440,8 @@ static int iaa_decompress(struct crypto_
++		put_device(&zcdndev->device);
  	}
- 	desc = idxd_desc->iax_hw;
  
--	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR | IDXD_OP_FLAG_CC;
-+	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
-+		      iaa_device->cache_control;
- 	desc->opcode = IAX_OPCODE_DECOMPRESS;
- 	desc->max_dst_size = PAGE_SIZE;
- 	desc->decompr_flags = IAA_DECOMP_FLAGS;
+ 	atomic_dec(&zcrypt_open_count);
 
 
