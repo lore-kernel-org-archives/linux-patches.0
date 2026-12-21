@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870155;
-	b=ee4X4mTvXoDjlVr07O5Ki6hYZXM+RXdpeTnBki123YAIs1WeRBFNybQdDI5xGGXuCEnB
-	 dWKCdVrQ/Wo+9gw2KH4a22LLaxslDKdwS00Mnm+9NnhStL5yd4KCj/kmhfztdliHlK2um
-	 BHAHBALmVJai4LKfBFHOh9h1N8xXpnqWJMnTEP2WmpA2nwJQNUu28EGj1Zt1J8aR29gZu
-	 VBB7LkjhBbjiZi59JzLRhT3KsCGiiiEic9OKtKtvauvOHrvSKsSIn2o9kGIFas8FdeUWf
-	 ioefqsG8ay2l3V/uOtKVZxNFY6QQjG1RpdUTOl+rXQLr18Efocm9fpl3OqRyA3U2Yxw==
+	t=1797870157;
+	b=AEQUjLG6beby6WurI8tZ4B6dJlUIHgDmEh48PfDZL7zVk1nV6sm/auOPi6rmn5KY1LFt
+	 NIitiyupXldZlmQfW30aSq6C8/zUa7PaNzLhc6l91I71rTFYgqsi3OmSIB/u/IganHQ+m
+	 lk/B0+dBNLeAzRv/esR3SaIE2qnaoWjFVnwwq85HAckaVNnNUzx3FzHo0pooSdOirdH8+
+	 84HsZOl7BadZsfiU6QCnFhvCnw8W1p9ONgiFdpIh2iMUy3Wk4u2cs2xuwiGYlJNwVFmD6
+	 KbkUp1AlXuNwJ04wouP1oWN/HK/HXFE84K+SW4jvooOcWMaE/bY1SSjw1nY+v3+kOqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870157;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=W32sD/0Q7/6VJkpcaFTjrSTo+87ip1sbCdiVy4KtdDw=;
-	b=SL/+ZlXQwKBC2odr1pheRnzqSF4FuxY7NtCcy9O2Yhi4D/IdLKeA/LAM6imjrJG9ec3c
-	 Bmr1PqjTAoN3+Bo1rW9XdD8LLMFSRf0kT+xAxyf0Apv4VGWWDapm+tfwhfnOxpPWkVou3
-	 gw4n8HL+V97nCHoYKVyBf7bbLk7NsvJ+Wc9zdyNq+0+bTeJ3oWWsOerUakPkatMDpV7IC
-	 0RxEzcsjufMKm7x154EAT/jrrAYbfSJrtJDWzZVzOplLsRI2bZL+JMqjm9iUhLyoI4a9J
-	 sjWkffDOzBDc8c20xwbIUZFCOyLyVVldNqFe3d4Jh2LZ0rY9DL1QukDAes53rfaW9Qg==
+	bh=l9LUQGv3tqQsOvnM2ZKpmeXgoB0ffT6TTpA8qdxwI/0=;
+	b=pcIV0z/14bmz1LDb3xTqLey8zSjwpqUVakps3YerelzKlVkZNmfpTBYMJkuljSeowFVh
+	 xqEqNnsGRgdyZdBhoIoRiQa+lgWUX6zPkKVk78xssVgbdaS7I3Ymz6gsFqupILkn/6m+C
+	 5y1wsyLQAyz03tg3uN5heN7+yjqCNkZQzbTPWLqQ8Ig8QFm0M/TmyUlmA74j3M67dpcOh
+	 iPMviJjRp4iw6f92N4ZqSr+J8zzF3zuhe8RTrdkeB24esA6E1aRtWpeQMa25EjhA45O9L
+	 kCjQFgqX8UfpOpDYYMyFi6N1x1y//mm0dtYW4scB5ALZjAoxoTuUOQ5OfTLfLGvRBCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06QUzboh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1bliW+fF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49087606A31A;
-	Mon, 21 Dec 2026 16:22:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77C1606A31A;
+	Mon, 21 Dec 2026 16:22:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06QUzboh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8D8E1F000D9;
-	Mon, 21 Dec 2026 16:22:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1bliW+fF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33AC81F000D9;
+	Mon, 21 Dec 2026 16:22:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870155;
-	bh=W32sD/0Q7/6VJkpcaFTjrSTo+87ip1sbCdiVy4KtdDw=;
+	s=korg; t=1797870157;
+	bh=l9LUQGv3tqQsOvnM2ZKpmeXgoB0ffT6TTpA8qdxwI/0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=06QUzbohYVsFsXhaB/oNCto1k7Bl6lGuMVW8qhWv699XMcJRjK42Yt8BKHmynKoJm
-	 oxgLWNSqYem9NLPJDTlkgtA2AxXc1yBm+BZ4d5a24dpvYex0riOmNZZF8hSL9xlvzW
-	 fUB16xxQf4yQrVpk0yzkStOzQnbiJwodsI5uApnw=
+	b=1bliW+fFVl0FIoHThKbebEHNU1ncXHcz03ovXw9JLk02vtWDfduoq1xkTymVMskc7
+	 9vrGw2H1mm1OKpq0+cxgMDF5pdE5r9BpHGallR6kx3l+1wasaQPXzHonDPenhcwcCM
+	 a6RAPfEgDQriy+rsz7/Z7zccgGSLJTQepP04AL4k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gwanhyun Lee <gwanhyunlee@gmail.com>,
-	Junyoung Jang <graypanda.inzag@gmail.com>,
+	Chris Mason <mason@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
 	Willem de Bruijn <willemb@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 278/336] tap: clamp zero-copy copylen to remaining payload length
-Date: Mon, 21 Dec 2026 16:53:39 +0100
-Message-ID: <20261221155109.843560231@linuxfoundation.org>
+Subject: [PATCH 6.18 269/336] tls: fix length underflow in tls_enc_record()
+Date: Mon, 21 Dec 2026 16:53:30 +0100
+Message-ID: <20261221155109.630582668@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,55 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Junyoung Jang <graypanda.inzag@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit b8803d4874ac87bc98e5fd14392d472841c4507f ]
+[ Upstream commit 4ad0bfe9eb2d89fe40f23ab09fa4d3a7d85810b3 ]
 
-tap_get_user() chooses GOODCOPY_LEN when the virtio hdr_len is zero,
-without limiting it to the payload remaining after the virtio header.
-A 246-byte padded header and a 14-byte Ethernet frame give vhost-net a
-260-byte TX descriptor, above its 256-byte zero-copy threshold. The
-128-byte skb head then contains only 14 copied bytes; the rest can be
-transmitted as stale kernel heap contents.
+The software fallback for TLS offload can panic the host if a record is
+too short for its IV and tag.
 
-The original macvtap zero-copy support introduced the copylen choice.
-Commit bab632d69ee4 ("vhost: vhost TX zero-copy support") connected
-the in-tree vhost-net caller, so this case predates the v6.15 header
-validation regression.
+tls_enc_record() subtracts their sizes from the record length without
+checking that they fit.  A length of 20, for example, becomes 65532, and
+the cipher runs past the end of the packet.  Lengths that are too long
+are already trimmed to the packet.
 
-Clamp copylen to the remaining payload before allocating the skb. This
-also covers cases where the entire frame fits in the skb's linear area.
+TLS never builds a record that short.  But if a send() from before TLS is
+still under way, its data can end up between the records, and be mistaken
+for one.
 
-An AI-assisted code review found this issue. An x86-64 QEMU/vhost-net
-reproducer observed a 128-byte frame from 14 input bytes, including a
-114-byte uncopied tail. The patched kernel delivered 14 bytes in the
-same test and in 400 repeated short-frame sends.
+The fix used here is to drop packets whose record is too short.
 
-Fixes: 97bc3633bec7 ("macvtap: macvtapTX zero-copy support")
-Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261119144241.360238-3-graypanda.inzag@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Found by LLM code inspection, and confirmed with LLM generated
+reproducers, which use a module that emulates TLS offload on veth.  Fixed
+by LLM, and tested with the reproducers and existing kernel selftests.
+
+Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Sabrina Dubroca <sd@queasysnail.net>
+Link: https://patch.msgid.link/20261209193735.17030-1-mason@kernel.org
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tap.c | 2 ++
+ net/tls/tls_device_fallback.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/tap.c b/drivers/net/tap.c
-index 26b9c44516c7d..388ce4a6ff4fc 100644
---- a/drivers/net/tap.c
-+++ b/drivers/net/tap.c
-@@ -615,6 +615,8 @@ static ssize_t tap_get_user(struct tap_queue *q, void *msg_control,
- 		struct iov_iter i;
+diff --git a/net/tls/tls_device_fallback.c b/net/tls/tls_device_fallback.c
+index 03d508a45aaee..a60961f986507 100644
+--- a/net/tls/tls_device_fallback.c
++++ b/net/tls/tls_device_fallback.c
+@@ -66,6 +66,8 @@ static int tls_enc_record(struct aead_request *aead_req,
+ 		return 0;
  
- 		copylen = clamp(hdr_len ?: GOODCOPY_LEN, ETH_HLEN, good_linear);
-+		/* The remaining payload may be shorter than copylen. */
-+		copylen = min_t(unsigned long, copylen, len);
- 		linear = copylen;
- 		i = *from;
- 		iov_iter_advance(&i, copylen);
+ 	len = buf[4] | (buf[3] << 8);
++	if (len < cipher_desc->iv + cipher_desc->tag)
++		return -EINVAL;
+ 	len -= cipher_desc->iv;
+ 
+ 	tls_make_aad(aad, len - cipher_desc->tag, (char *)&rcd_sn, buf[0], prot);
 -- 
 2.53.0
 
