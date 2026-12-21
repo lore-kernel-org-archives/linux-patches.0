@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874467;
-	b=OKjREYzt39e2moUGU2wWoWlGCcoL3MBFeVBxVkn0sqLSFMy6OpLa19NP7K4GvtiFeNff
-	 kkilEvEBI3YnEIfNWOOZiu/W3KvrRtVU/GCc1AFKJNNZHaQd2q6v4UsdrEg/VI72avx+o
-	 4lL2B92c+NZ1vdhWGngzo1qVg/avna2z9GUt+MeSJlhZyQyIHwo/c8EfxqBTdd6FbPCnO
-	 9YXQD/zZ/aiGSh2j8XZYEb2E3wvnZiXGum2CBOHutumAUhb9ZUMgioAFJ7lLF+Q3Ohjjg
-	 AvijbOS44PmsaxCXaUH33N2G9FOvL0WW5lqizT3wBksXEBJuocIIwZNHLSISO20jCcg==
+	t=1797874468;
+	b=x3PVidBEObOsFSqcrwc3h4ugFb6H66Ck77t//XZ7X0HyD4EjVYCt+p6gTKqU+RbpHld9
+	 sRQ1q6pNLTWv9glN7Uuh8x2r6huCQ4E1k5VgZM7qvEls5M1zByyMCXH2WTXqiqqlNXLUO
+	 +0HIMnKy+Rv7ObKSJYBJ3+2IvYW7CFlr3S/yt4dAzr8Ok1y0zLidj1cvoCl242hpMEkaw
+	 WxMCCFuaXll8Prw7EIoHBOqhGOUpMI3dkMJbt2Rqwk0pkFjJJannnzf70gq+l9Er/M/0Y
+	 JcV4y8tuhnRfAVg7Egkkx7AOq/dQdWiMI4bc2dqvfX6j/FUOzEJpNzQghKHEHAI3gwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874468;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=F9YKKkEIybtA0wywAvZL5+xxa2XDZrztyf93CbNdgOY=;
-	b=RUcLOvUl+0jxEC08i09l32h/UEIb3PUW8cIXCI/Ai1mLzuGuxyJgeB3Gj+1hoKPEmKw3
-	 E5FaNY8Ytj1Fa+31+3cfXS5kwoiu3PeDG/qWG78iyauSVOxAKsxoDR4ETVFQXkuLpoWkD
-	 t7sbdANVZ13RnnCI7Ov8Yvfl6E/dvZp4MCUyYzGt2Paq8RJrTHAIpBiMvgjG1lM1qDGn7
-	 /37XDwDVn8yybNOq7ankYENSPG4UM2H3gA8Owq3w9a2cQWKzdj68cDPWN4h9eHZBFEIDH
-	 t7Cl9S7OrT5HywowF3O/IqAC8TgIgWaYfjB5v2uW2HIQJ6bRk4bhwNL/0EeoRe92qtA==
+	bh=T1Qjs4E04WdvQZFyzYIHgjB6z0ZlzbnG+pYyg+8AC+U=;
+	b=4NnXbFRtian2z8bm2pQCCDBdXytvTdukNAuOlUB2W4xYTyeuYgfSR7Fhbrkw/4nm96L9
+	 a08eJW5kj7dFHavWlDCnBIKrodW/maG8MXCMUpfu1WHT2mEGELfhIHXHm99WJuZHSlSm9
+	 wl9oU5wdtuVRsDhDYbjXfF1cSfLD39/JS69vSL2jfybF182JA0mEsi1SkvOSuzmGWHoec
+	 jxMEJvT9hUjkXA9Q7I/RGPjk1Px7PdJmJW6cLKODWFynQrBQcaUCLIKXwPYM3rV43zFgS
+	 KHTpihy3/Ngp2pwNq6fIayWjAmvoP2Gi99Fta+ucKsom7nzFIO7aBB4LrRoMNF851aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxP8YPBK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9hqZNvY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C8E60A86D6;
-	Mon, 21 Dec 2026 17:34:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AF160A86E1;
+	Mon, 21 Dec 2026 17:34:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxP8YPBK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0EDE1F000DB;
-	Mon, 21 Dec 2026 17:34:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9hqZNvY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BBCC1F000DE;
+	Mon, 21 Dec 2026 17:34:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874466;
-	bh=F9YKKkEIybtA0wywAvZL5+xxa2XDZrztyf93CbNdgOY=;
+	s=k20260515; t=1797874468;
+	bh=T1Qjs4E04WdvQZFyzYIHgjB6z0ZlzbnG+pYyg+8AC+U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RxP8YPBKqYlmQwGZxQL/3CupHMqsAbxFuSFP5YJSCSFrXXNmxZRSt4ZPdFfKv2U7w
-	 4WtHiRZOFYyC4bQeak+zD0ynhJjLmNDSvaia27p72yiirjcTvPjGhjI5DMbQ6yq33j
-	 iKTM2BK10RailM7Q+4FXbuYKm97kaH3Jpclwb5VomoAVQB55nAfXhWKYeq4BYEexMs
-	 VGE/wDEaHddNcPy8UGLNsetGNCaN2uCRU73upJ4icVVQf3vdMBxMAqSHWxc8zUIFKg
-	 0o3gjqCEaP2ibqcwhlbPBrcDt1HSMFCClsO13KfHR4fLV2KNFOWJTTDKdVPypHHJu8
-	 z/T6xwB7+1DoQ==
+	b=B9hqZNvYgKt6U/TZ2BDm4MpwfeJLevYqvnqYoreSRynb71gv78pGLXop34MR4urqX
+	 gY0gJwi67XN5MrDkHc9iiQJ+b8Nk0eNjPuemrYqKqxsEMRKCnhtsLS13XaQUCB0nSz
+	 fyuAJRbbFiOldpGfj11FhYLXpVkienhEFbpXzMAO46ztiCCduivnShGIXrdHM+Uhr3
+	 LyQrBw8wCSMK7/qtT/JeOu59B52x7zxzJylcvdYe2RoGiiiMWbOc/Yk+QbOXesd6Bp
+	 OZgfn8jHxXG/i0ZeypEnxRCd+qVNFMzwX8PcD+nfpHZl62PHo7KbbvArPijm9jvnR9
+	 055/83Bh1LBQA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Teshan Kannangara <tpk.teshan@gmail.com>,
+	Juergen Gross <jgross@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mips@vger.kernel.org,
+	sstabellini@kernel.org,
+	xen-devel@lists.xenproject.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: boot: compressed: fix the vmlinuz link with ld.lld
-Date: Mon, 21 Dec 2026 11:59:56 -0500
-Message-ID: <20261221171316.1184659-681-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] xen/platform-pci: Disable device before releasing PCI regions
+Date: Mon, 21 Dec 2026 11:59:57 -0500
+Message-ID: <20261221171316.1184659-682-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,309 +70,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Teshan Kannangara <tpk.teshan@gmail.com>
 
-[ Upstream commit 960bb0eea66a5ce3828a83212357c17a430f432f ]
+[ Upstream commit 8fd530e85649c9cfb974605c8482aee5ff6d8091 ]
 
-ld.lld cannot link a 32-bit executable at a sign-extended address. With
-a sign-extended ZBOOT_LOAD_ADDRESS, such as the BCM47XX default of
-0xffffffff80400000, the vmlinuz link fails:
+   The probe error paths release the PCI regions before disabling the
+   device. Documentation/PCI/pci.rst specifies that drivers should disable
+   the device before releasing its regions to prevent devices from
+   colliding on the same address range.
 
-  ld.lld: error: section .text at 0xffffffff80400000 of size 0x35a4
-  exceeds available address space
+   Track successfully requested BARs in a bitmask and use a common cleanup
+   path to disable the device before releasing those regions.
 
-arch/mips/Makefile already avoids this for vmlinux by linking at
-LINKER_LOAD_ADDRESS, which drops the upper 32 bits on 32-bit kernels.
-Do the same for vmlinuz. The address computed by calc_vmlinuz_load_addr
-is already derived from LINKER_LOAD_ADDRESS, which is why only an
-explicit ZBOOT_LOAD_ADDRESS is affected.
-
-Assisted-by: LLM
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Signed-off-by: Teshan Kannangara <tpk.teshan@gmail.com>
+Reviewed-by: Juergen Gross <jgross@suse.com>
+Signed-off-by: Juergen Gross <jgross@suse.com>
+Message-ID: <20261013053614.1337340-1-tpk.teshan@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `960bb0eea66a` to the checked-out **Linux v7.3.6** tree. I
-reproduced the BCM47XX compressed-image link failure with LLD 21.1.8.
-Applying only this patch made the same link succeed. The resulting MIPS
-ELF32 image had both its entry point and `.text` at the intended
-address, `0x80400000`.
+I recommend backporting `8fd530e85649` to the checked-out **Linux
+v7.3.6** tree. On a failed Xen platform probe, this tree can make a PCI
+address range available for another claimant before calling
+`pci_disable_device()`. The patch keeps each successfully requested BAR
+reserved through that call. It applies cleanly, the patched driver
+builds, and a controlled test verified the cleanup order. An actual
+address collision in a Xen guest remains unverified.
+
+## Verification
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `MIPS: boot: compressed`. Action `fix`. The patch
-corrects the address passed to `ld.lld` when linking `vmlinuz`. |
-| 1.2 | All trailers were `Assisted-by: LLM`, `Signed-off-by: Rosen
-Penev <rosenp@gmail.com>`, and `Signed-off-by: Thomas Bogendoerfer
-<tsbogend@alpha.franken.de>`. There were no `Fixes`, `Reported-by`,
-`Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers. |
-| 1.3 | The author reports that a 32-bit link fails because the BCM47XX
-default supplies the sign-extended address `0xffffffff80400000`. LLD
-reports that `.text` exceeds the available address space. The body
-identifies the existing `vmlinux` workaround and gives no affected
-release range. |
-| 1.4 | This is an explicit build fix. The diagnostic identifies the
-failing target, address, and linker. |
+| 1.1 Subject | `xen/platform-pci` is the subsystem. **Disable** is the
+action. The stated intent is to disable the PCI device before releasing
+its regions on probe failure. |
+| 1.2 Tags | `git show` found `Signed-off-by: Teshan Kannangara
+<tpk.teshan@gmail.com>`, `Reviewed-by: Juergen Gross <jgross@suse.com>`,
+`Signed-off-by: Juergen Gross <jgross@suse.com>`, and `Message-ID:
+<20261013053614.1337340-1-tpk.teshan@gmail.com>`. There are no other
+trailers. |
+| 1.3 Body | The author identifies premature release as the defect and
+an address-range collision as the hazard. The body gives no incident,
+crash trace, reproducer, or affected version. The cited PCI guide does
+prescribe this exact ordering. [Local PCI
+documentation](/home/sasha/linux-cve/Documentation/PCI/pci.rst:246) |
+| 1.4 Hidden fix | The fix is explicit. The bitmask and common exit
+implement the ordering change while preserving which regions each
+failure path releases. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff and fix quality
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `arch/mips/boot/compressed/Makefile`, with 9
-insertions and 1 deletion. The changes add a make variable and edit
-`cmd_zld`. No C or assembly function changes. |
-| 2.2 | The first change derives `VMLINUZ_LINK_ADDRESS` from the load
-address. A 64-bit build passes the value through. A 32-bit build removes
-the literal `0xffffffff` prefix when present. The second change passes
-this value to `-Ttext` on the normal `vmlinuz` link. |
-| 2.3 | The bug is an address-width mismatch. The configured BCM47XX
-address reaches the ELF32 linker directly. The calculated-address path
-already starts from `LINKER_LOAD_ADDRESS`. |
-| 2.4 | The fix uses the same expression as the local `vmlinux` build
-and confines it to the linker argument. uImage and FIT metadata still
-use `VMLINUZ_LOAD_ADDRESS`. The before-and-after link test and address
-checks support a low regression risk. [Compressed-image
-rule](/home/sasha/linux-cve/arch/mips/boot/compressed/Makefile:87) ·
-[Existing MIPS conversion](/home/sasha/linux-cve/arch/mips/Makefile:311)
-|
+| 2.1 Inventory | `git show --numstat` reports **7 insertions and 7
+deletions** in `drivers/xen/platform-pci.c`. All three hunks are in
+`platform_pci_probe()`. |
+| 2.2 Hunk behavior | The first hunk initializes an empty BAR mask. The
+second sets bit 1 after the BAR 1 request succeeds and bit 0 after the
+BAR 0 request succeeds. The third disables the device, then releases the
+recorded BARs. Missing resources or a failed BAR 1 request release
+nothing. A failed BAR 0 request releases only BAR 1. Later failures
+release BAR 0 followed by BAR 1. [Local probe](/home/sasha/linux-
+cve/drivers/xen/platform-pci.c:94) |
+| 2.3 Mechanism | This is a resource-lifetime ordering bug.
+`__release_region()` removes the busy reservation and drops
+`resource_lock` before returning. In the old probe, the subsequent
+disable call therefore runs after that reservation has ended. [Resource
+release](/home/sasha/linux-cve/kernel/resource.c:1409) |
+| 2.4 Quality | `pci_release_selected_regions()` iterates set bits in
+ascending BAR order and calls the same `pci_release_region()` helper the
+driver used directly. Inspection and the tests below verified the return
+codes, acquired resource sets, IRQ and grant cleanup, and successful
+probe behavior. Regression risk is low. [PCI helper](/home/sasha/linux-
+cve/drivers/pci/pci.c:3957) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | `b76a4c1ae192` introduced the platform-supplied decompressor
-address in v4.1. `6507831f0e00` enabled BCM47XX ZBOOT with this exact
-sign-extended address in v4.16. `79876cc1d7b8` moved that value into
-Kconfig in v5.17. These dates establish the code history. The linker
-failure itself was verified on v7.3.6. |
-| 3.2 | The candidate has no `Fixes` target. Blame, commit diffs, and
-ancestry checks independently confirm that the fixed-address path and
-BCM47XX default are in this checkout. |
-| 3.3 | `ff487d410360` normalized the `vmlinux` link address and passed
-it to the compressed-image address calculator. The explicit-address
-branch bypasses that calculator. The candidate’s immediate parent,
-`07cd3ed41539`, changes orphan-section placement in `ld.script`. |
-| 3.4 | Rosen Penev has prior MIPS commits, including `aeaa898780a4` and
-`e5d64f868e48`, and authored the companion linker-script fix.
-`MAINTAINERS` lists Thomas Bogendoerfer, the candidate’s committer and
-second signatory, as the MIPS maintainer. [MIPS maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:18207) |
-| 3.5 | The companion commit is absent from local `HEAD`. The patched
-link succeeded with the original v7.3.6 `ld.script`, establishing that
-the companion is independent of this address fix. |
+| 3.1 Blame and origin | `git blame` and `git show` trace release-
+before-disable to `183d03cc4ff39` (“xen: Xen PCI platform device
+driver.”). Its original cleanup released the I/O and memory regions
+before disabling. Ancestry checks place it in v2.6.36, outside v2.6.35,
+and in local `HEAD`. `00f28e4037c8d` later switched to PCI
+request/release helpers and retained the order. |
+| 3.2 Introducing tag | There is no `Fixes:` target to follow. The
+original driver and the helper conversion were independently verified
+from their diffs and ancestry. |
+| 3.3 File history | The path-limited 20-commit history includes
+`c53717e1e3f0d`, which added missing IRQ cleanup, and `74b94fc5bb7a5`,
+which simplified the device ID table. The candidate preserves the IRQ
+cleanup. Neither change supplies a missing prerequisite. |
+| 3.4 Author | A path-limited author search through the candidate found
+this commit as Teshan Kannangara’s only match under `drivers/xen`.
+`MAINTAINERS` lists reviewer Juergen Gross as a Xen hypervisor interface
+maintainer covering this file. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:29780) |
+| 3.5 Dependencies | The function-name history search, local helper
+declaration and implementation, and successful build establish that the
+candidate can stand alone. [PCI declaration](/home/sasha/linux-
+cve/include/linux/pci.h:1586) |
 
-### Phase 4 — Mailing-list research
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. `-a` found one
-revision, v1, posted October 9, 2026. The sole reply was Bogendoerfer’s
-November 5 confirmation that he applied it to `mips-fixes`. The thread
-contained no objection, requested revision, or stable nomination.
-[Submission](https://lore.kernel.org/linux-
-mips/20261009232923.655907-1-rosenp@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-mips/auyfuLr4Vdc40uzt@alpha.franken.de/) |
-| 4.2 | `b4 dig -w` and the message headers show that Penev sent the
-patch to `linux-mips` and copied Bogendoerfer and `linux-kernel`. The
-maintainer replied. No independent testing or formal review trailer was
-recorded. |
-| 4.3 | An archive search for the configuration symbol and linker
-diagnostic returned the submission and reply. The author supplied the
-build failure. The number of affected users is unknown. |
-| 4.4 | The orphan-section fix was a separate, unnumbered submission. It
-addresses excess image size and section placement, a distinct issue also
-visible in the test image. [Companion
-submission](https://lore.kernel.org/linux-
-mips/20261009232857.655265-1-rosenp@gmail.com/) |
-| 4.5 | Searches of the stable archive for the patch subject and for
-`ZBOOT_LOAD_ADDRESS` with `ld.lld` returned no matches. A control query
-against the same archive returned results. |
-
-### Phase 5 — Code semantics
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 | The affected executable rule is `cmd_zld`.
-`VMLINUZ_LINK_ADDRESS` is a make variable. The host helper
-`calc_vmlinuz_load_addr` is relevant to the alternative address path. |
-| 5.2 | The `$(objtree)/vmlinuz` recipe invokes `cmd_zld`. The
-architecture Makefile dispatches compressed-image targets to this
-directory and adds `vmlinuz` to the default build when
-`CONFIG_SYS_SUPPORTS_ZBOOT=y`. [Target selection](/home/sasha/linux-
-cve/arch/mips/Makefile:85) · [Build dispatch](/home/sasha/linux-
-cve/arch/mips/Makefile:408) |
-| 5.3 | `cmd_zld` invokes `$(LD)` with `-Ttext`, `ld.script`, and the
-decompressor objects, including `piggy.o`. A successful link is followed
-by `$(STRIP)`. On the calculated path, the host helper reads the payload
-size and computes the load address. [Link recipe](/home/sasha/linux-
-cve/arch/mips/boot/compressed/Makefile:103) · [Address
-calculator](/home/sasha/linux-
-cve/arch/mips/boot/compressed/calc_vmlinuz_load_addr.c:15) |
-| 5.4 | The verified path is `bcm47xx_defconfig` → 32-bit kernel with
-ZBOOT enabled → `make vmlinuz` → compressed-image link. It runs as part
-of an ordinary user’s build. There is no running-kernel call path
-involved. |
-| 5.5 | The sibling `vmlinux` path already uses the same substitution,
-and its linker script consumes `LINKER_LOAD_ADDRESS`. [MIPS linker
-script](/home/sasha/linux-cve/arch/mips/kernel/vmlinux.lds.S:60) |
+| 4.1 Submission and review | `b4 dig -c 8fd530e85649` matched the
+October 13 submission by patch ID. `-a` identified v1. The `-m` thread
+contains the patch and Gross’s November 9 `Reviewed-by` reply. There was
+no objection, change request, test report, or stable nomination in that
+thread. [Original submission](https://lore.kernel.org/all/20261013053614
+.1337340-1-tpk.teshan@gmail.com/) · [Review
+reply](https://lists.xen.org/archives/html/xen-
+devel/2026-11/msg00776.html) |
+| 4.2 Recipients | `b4 dig -w` and the message headers identify Juergen
+Gross, Stefano Stabellini, Oleksandr Tyshchenko, `xen-devel`, and
+`linux-kernel`. Gross supplied the review. |
+| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
+retrieved discussion supplies no affected-user count or observed
+collision. |
+| 4.4 Series | The author-and-subsystem archive search returned two
+unnumbered October 13 postings. I fetched both and computed their patch
+IDs. Both are `937500455f9ba4d19a524cc1428ddd7e850d189c`. They contain
+the same diff. No companion patch or later revision surfaced. |
+| 4.5 Stable discussion | Direct archive HTML fetches failed. The
+public-inbox mailbox endpoint worked. Stable-list searches for the exact
+subject and for Xen platform PCI address-range collisions both returned
+“No results found.” |
 
-### Phase 6 — Local applicability
+### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138e`. The
-local BCM47XX default is `0xffffffff80400000`, and local `cmd_zld`
-passes it directly to `-Ttext`. [Kconfig default](/home/sasha/linux-
-cve/arch/mips/Kconfig:2104) · [Affected command](/home/sasha/linux-
-cve/arch/mips/boot/compressed/Makefile:104) |
-| 6.2 | `git apply --check --verbose` passed. The only Makefile
-difference between local `HEAD` and the candidate’s parent was an
-unrelated `+` on the compression recipe. The patch needs no adjustment.
-|
-| 6.3 | The earlier `ff487d410360` fix is present. The direct-address
-branch still failed in the local before-test, confirming that the
-earlier change did not cover it. |
+| 5.1 Changed function | Hunk headers identify only
+`platform_pci_probe()`. No function is added. Semcode was unavailable,
+so I traced symbols in the checkout. |
+| 5.2 Callers | `platform_driver.probe` points to
+`platform_pci_probe()`. The PCI core invokes it through
+`local_pci_probe()` after matching a device. This is driver-binding
+context. [Driver registration](/home/sasha/linux-
+cve/drivers/xen/platform-pci.c:186) · [PCI callback
+invocation](/home/sasha/linux-cve/drivers/pci/pci-driver.c:354) |
+| 5.3 Callees | The probe enables PCI, requests BAR 1 then BAR 0,
+optionally sets up an IRQ and event callback, and sets up grant frames
+and the grant table. Verified failure returns include `-EBUSY` from a
+region request and `-ENOMEM` from grant setup. Both can reach cleanup
+after at least one successful BAR request. [PCI
+request](/home/sasha/linux-cve/drivers/pci/pci.c:3900) · [Grant
+setup](/home/sasha/linux-cve/drivers/xen/grant-table.c:819) |
+| 5.4 Reachability | Driver attach reaches `pci_device_probe()` →
+`__pci_device_probe()` → `pci_call_probe()` → `local_pci_probe()` → the
+Xen probe. Manual binding also enters through an owner-write-only sysfs
+attribute, mode `0200`. I found no direct unprivileged trigger. [PCI
+matching](/home/sasha/linux-cve/drivers/pci/pci-driver.c:467) · [Sysfs
+bind](/home/sasha/linux-cve/drivers/base/bus.c:258) |
+| 5.5 Similar code | A search under `drivers/xen` found the relevant
+BAR-release sequence in this driver. The local `hpsa` driver provides an
+independent example of disabling PCI before releasing regions. [hpsa
+teardown](/home/sasha/linux-cve/drivers/scsi/hpsa.c:7934) |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Target and defect | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile agrees. The checked-out probe releases BARs
+at lines 168 and 170 and disables at line 172. [Local
+teardown](/home/sasha/linux-cve/drivers/xen/platform-pci.c:167) |
+| 6.2 Backport difficulty | The working file, `HEAD` blob, and
+candidate-parent blob all hash to
+`f2438232518c2cc93572e18643ea53f6dab39ac7`. `git apply --check
+--verbose` succeeded. No adjustment is needed. |
+| 6.3 Equivalent fixes | The local file history and cleanup body
+establish that the earlier IRQ fix is present and the BAR ordering
+defect persists. The candidate’s commit is outside local `HEAD`
+ancestry. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **Peripheral** in tree-wide scope. This is MIPS compressed boot-
-image construction. For the affected platform configuration, it is part
-of the default build. |
-| 7.2 | The last 20 path-limited `arch/mips` commits show active
-maintenance, including build, platform, and MM fixes. File-specific
-history and blame establish that this particular fixed-address path is
-longstanding. |
+| 7.1 Criticality | **IMPORTANT, platform-specific.** This built-in Xen
+guest driver handles event callback and grant-table setup for matching
+Xen platform PCI devices. Its build is gated by
+`CONFIG_XEN_PVHVM_GUEST`, which depends on Xen and PCI. [Build
+rule](/home/sasha/linux-cve/drivers/xen/Makefile:25) ·
+[Kconfig](/home/sasha/linux-cve/arch/x86/xen/Kconfig:53) |
+| 7.2 Activity | The local 20-commit Xen directory history shows active
+maintenance, including `gntdev` and `xen-pciback` fixes. The narrower
+file history and blame show that this specific teardown order dates back
+to the original driver. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected users include people building 32-bit BCM47XX compressed
-kernels with LLD. The generated defconfig selected `CONFIG_32BIT=y`,
-`CONFIG_SYS_SUPPORTS_ZBOOT=y`, `CONFIG_LD_IS_LLD=y`, and the failing
-address. |
-| 8.2 | The failure occurs at the final compressed-image link with those
-settings. It requires neither special privileges nor a timing condition.
-|
-| 8.3 | **High for the affected build.** The unmodified linker exited
-with an error and could not produce `vmlinuz`. The observed failure is
-at build time. |
-| 8.4 | **High benefit for affected builders, low backport risk.** The
-same decompressor objects linked after the one-file fix. Make expansion
-also preserved the already-short 32-bit address, the calculated 32-bit
-address, and the tested 64-bit address. |
+| 8.1 Affected population | Xen guests with this driver enabled and a
+matching platform device. The table contains the Xen platform and
+XenServer 6.1 platform device IDs. [Device table](/home/sasha/linux-
+cve/drivers/xen/platform-pci.c:176) |
+| 8.2 Trigger | Probe must fail after at least one BAR request has
+succeeded. The faulty order occurs deterministically on those exits. A
+competing claim during the interval would be timing-dependent. Its
+frequency is unknown. |
+| 8.3 Severity | **MEDIUM for the verified defect.** The driver
+surrenders its busy reservation before completing its PCI disable call.
+The PCI guide identifies overlapping use as the hazard. The generic
+disable path conditionally clears bus mastering and calls platform
+hooks. The x86 hook handles IRQ disable. Neither establishes that this
+patch turns off BAR decoding or that a guest experienced corruption.
+[Generic PCI disable](/home/sasha/linux-cve/drivers/pci/pci.c:2218) ·
+[x86 hook](/home/sasha/linux-cve/arch/x86/pci/common.c:703) |
+| 8.4 Benefit and risk | **Targeted benefit, low regression risk.** I
+compiled and ran the original and patched probe bodies with mocked
+PCI/Xen services across 20 cases each, covering partial acquisition,
+later failures, both callback modes, and success. Eight original cases
+released a BAR before disable. Zero patched cases did. All expected
+return values, resource sets, and teardown sequences passed. I also
+built the patched `platform-pci.o` against the local tree with x86-64,
+Xen PVHVM guest support, and PCI enabled. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The evidence for backporting is a reproducible failure
-on a shipped defconfig, a successful link after the isolated change, an
-existing same-tree precedent, and a clean application. The benefit is
-limited to affected builds. The companion section-layout issue remains
-relevant to image size. The test used a small ELF payload with the real
-kernel decompressor objects. Full-kernel bootability and hardware
-behavior were unverified.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Before-and-after link with LLD
-21.1.8. `llvm-readelf` confirmed ELF32, entry point, and `.text`
-address. |
-| Fixes a real user bug | PASS | The local BCM47XX configuration
-produces the failing linker argument. |
-| Important issue | PASS | The failure prevents production of the
-compressed image. The local stable rules explicitly include build
-errors. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| Small and contained | PASS | One Makefile, 9 insertions and 1
-deletion. |
-| No new feature or API | PASS | One internal make variable changes the
-existing linker invocation. |
-| Applies to this tree | PASS | Clean apply check and successful patched
-link against v7.3.6 sources. |
-
-**9.3 Record:** The build-fix exception applies.
-
-**9.4 Record:** The candidate independently fixes the demonstrated local
-link failure and meets the stable criteria.
-
-### Verification
-
-| Phase | Verification action and result |
+| Step | Record: |
 |---|---|
-| 1 | Located `960bb0eea66a5ce3828a83212357c17a430f432f` by path-limited
-subject search. `git show` confirmed the message, author, committer, and
-complete trailer list. |
-| 2 | `git show --numstat` and the parent diff confirmed the line counts
-and both edits. Read the local Makefiles, Kconfig, calculator, and
-linker script to verify each address consumer. |
-| 3 | Ran line-limited `git blame`, inspected the historical diffs, and
-checked ancestry against `HEAD` and adjacent release tags. Path-limited
-file, author, and dependency searches identified the earlier
-normalization and the companion commit. |
-| 4 | Ran `b4 dig` with `-a`, `-w`, and `-m` and read both archived
-messages. Direct web fetches were inaccessible. The b4/public-inbox
-interface recovered the thread, related submission, and search results.
-An initial archive API call needed configuration initialization and
-succeeded on retry. |
-| 5 | Semcode was unavailable. `git grep` and direct reads traced target
-selection, the sole `cmd_zld` invocation, the calculator, the metadata
-consumers, and the sibling linker rule. |
-| 6 | Checked the tag, Makefile version, local file history, preimage
-difference, and clean patch application. The first out-of-tree
-configuration attempt encountered existing build artifacts. A temporary
-source view allowed testing without cleaning the checkout. |
-| 7 | Read `MAINTAINERS` and the 20 most recent path-limited MIPS and
-compressed-Makefile history entries. |
-| 8 | Generated `bcm47xx_defconfig`, ran `prepare`, and built the
-compressed wrapper around the test payload. Before the patch, LLD
-rejected `.text` at `0xffffffff80400000`. Afterward, link and strip
-succeeded, and `llvm-readelf` showed `.text` and entry at `0x80400000`.
-Compared make expansion for explicit, calculated, and 64-bit addresses.
-|
-| 9 | Checked the results against the local stable rules. The source
-checkout’s affected files remained unchanged. No full kernel or hardware
-boot test was performed. |
+| 9.1 Evidence balance | The documented ordering violation, reachable
+error exits, exact source match, maintainer review, successful build,
+and controlled tests favor inclusion. The benefit is confined to failed
+probes. **Unverified:** live Xen behavior, occurrence of a competing
+claim, and any resulting guest-visible damage. The recommendation rests
+on the verified reservation-lifetime defect. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Driver-object
+build and 20 patched control-flow cases. **2. Real bug — PASS.**
+Reachable exits give up an acquired reservation prematurely. **3.
+Important issue — PASS.** Preserving ownership of I/O and MMIO ranges
+through teardown meets the local rules’ correctness threshold. **4.
+Small and contained — PASS.** One function, +7/−7. **5. No new feature
+or API — PASS.** Uses the existing PCI release helper. **6. Applies
+locally — PASS.** Identical preimage and successful dry-run application.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:7) |
+| 9.3 Exceptions | No exception is needed. This is a driver error-path
+correction. |
+| 9.4 Decision | Backport the candidate unchanged to **v7.3.6**. |
 
 **YES**
 
- arch/mips/boot/compressed/Makefile | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/xen/platform-pci.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/arch/mips/boot/compressed/Makefile b/arch/mips/boot/compressed/Makefile
-index e0b8ec9a95162..ee554eaaa18f4 100644
---- a/arch/mips/boot/compressed/Makefile
-+++ b/arch/mips/boot/compressed/Makefile
-@@ -96,12 +96,20 @@ VMLINUZ_LOAD_ADDRESS = $(shell $(obj)/calc_vmlinuz_load_addr \
- endif
- UIMAGE_LOADADDR = $(VMLINUZ_LOAD_ADDRESS)
+diff --git a/drivers/xen/platform-pci.c b/drivers/xen/platform-pci.c
+index f2438232518c2..a12ac57274a69 100644
+--- a/drivers/xen/platform-pci.c
++++ b/drivers/xen/platform-pci.c
+@@ -95,6 +95,7 @@ static int platform_pci_probe(struct pci_dev *pdev,
+ 			      const struct pci_device_id *ent)
+ {
+ 	int i, ret;
++	int requested_bars = 0;
+ 	long ioaddr;
+ 	long mmio_addr, mmio_len;
+ 	unsigned int max_nr_gframes;
+@@ -115,16 +116,18 @@ static int platform_pci_probe(struct pci_dev *pdev,
+ 	if (mmio_addr == 0 || ioaddr == 0) {
+ 		dev_err(&pdev->dev, "no resources found\n");
+ 		ret = -ENOENT;
+-		goto pci_out;
++		goto out;
+ 	}
  
-+# Like LINKER_LOAD_ADDRESS in arch/mips/Makefile: ld.lld cannot link a
-+# 32-bit executable at a sign-extended address, so drop the upper 32 bits.
-+ifdef CONFIG_64BIT
-+VMLINUZ_LINK_ADDRESS = $(VMLINUZ_LOAD_ADDRESS)
-+else
-+VMLINUZ_LINK_ADDRESS = $(subst 0xffffffff,0x,$(VMLINUZ_LOAD_ADDRESS))
-+endif
-+
- vmlinuzobjs-y += $(obj)/piggy.o
+ 	ret = pci_request_region(pdev, 1, DRV_NAME);
+ 	if (ret < 0)
+-		goto pci_out;
++		goto out;
++	requested_bars |= BIT(1);
  
- targets += ../../../../vmlinuz
+ 	ret = pci_request_region(pdev, 0, DRV_NAME);
+ 	if (ret < 0)
+-		goto mem_out;
++		goto out;
++	requested_bars |= BIT(0);
  
- quiet_cmd_zld = LD      $@
--      cmd_zld = $(LD) $(KBUILD_LDFLAGS) -Ttext $(VMLINUZ_LOAD_ADDRESS) -T $< $(vmlinuzobjs-y) -o $@
-+      cmd_zld = $(LD) $(KBUILD_LDFLAGS) -Ttext $(VMLINUZ_LINK_ADDRESS) -T $< $(vmlinuzobjs-y) -o $@
- quiet_cmd_strip = STRIP   $@
-       cmd_strip = $(STRIP) -s $@
+ 	platform_mmio = mmio_addr;
+ 	platform_mmiolen = mmio_len;
+@@ -165,11 +168,8 @@ static int platform_pci_probe(struct pci_dev *pdev,
+ 	if (!xen_have_vector_callback)
+ 		free_irq(pdev->irq, pdev);
+ out:
+-	pci_release_region(pdev, 0);
+-mem_out:
+-	pci_release_region(pdev, 1);
+-pci_out:
+ 	pci_disable_device(pdev);
++	pci_release_selected_regions(pdev, requested_bars);
+ 	return ret;
+ }
  
 -- 
 2.53.0
