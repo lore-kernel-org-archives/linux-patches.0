@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873680;
-	b=MJZvA6MmJqwAAtSlnHvFO61BjznINwexM0bCYoqTZ3OCLF1ppCv6NjqiAvTuDWp/XOIO
-	 zOZ/K10+DuheRy+aDF4ijPJEo9syQ14nVfGiQyOjvLb+JnmhKvIKqMYlTEuFe9KBLgpBx
-	 nkv7KijMNg11JeAxExqgGeBdyYofM02XPh33to4Ij3U9T0Mhhwi0/SxlOArk/qAYI1qq9
-	 mT0hZKZvN1NZd9XgXJA1iuvd+vA5YI33zPc9+7C7u8cuxscA3wSC4QUi+KwQDTmF93WTA
-	 BJ3IXcLtToqBpr76djZ4ilkpUrd9fAyjw7FLYf7Ie4gUMiD7EdbG/sWE4msxUnENFKg==
+	t=1797873682;
+	b=v1g2GyOZ3iIXuLspgeOyq7BaT3j0XM0TDDwUmF9bawkrXR88EWNcS0ghLvH10HiSPGja
+	 Czse8HNZei9Fnz4iWPqaA+tducDxJJj9OEJan4lXH4RdpAFap4zeHlilTQrEw+njPeN6F
+	 EmJvx48Ab6Ys5fFbE3iLftnBGen32FzE9wyEjVmaBTN+ts3pchsPG5yYNLeFlpi+eC1Hc
+	 nasse8UGDy49UGFCJDJRxLT3/rH6AFLHCma3ycqnrJycuN0qVEYM+Xtvoi79tfoivw3Qp
+	 erdDBIGNLHkYaQeINVmisNma6ROebLjd/f1RV7x5H/IzZ8U2Ft/tvn6uyGtWXW+63Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873682;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6JRDwuH9oiqQbToSFpAUvcojwfPutVpeCPMry0aiQzY=;
-	b=5rSaBed20Apg09Evj5dNwJkgoITWyxMElS6XW4yEvnj9anbsJ9i7YCbBihW0+8rb3AJG
-	 +FRZfRs7xN4SRGo/6oo8Gmkf3Z0Huc4uR16d5smA4+v2t6P/+earDorvK1sf07EaAljCi
-	 SF9kjST6qF7K6iW+9fvuWjIXyqpr+k9lZR9YOVQIZjIcWcqluaji0TnM7ajM1iAkBERL9
-	 5BhF1VgdLqVCfaXMqpOrmjxMVFemTR6dJk8L05wj8FgJJYqez3nmQSX0Q71+OBwuBKII3
-	 6NHrSHrOWmRHtld0W7JRrhS5BVB+BtWH/fOekcAHtIOk99JaWIAaBC7LwR8u0Au1UPA==
+	bh=y0SoyA1Q6ANZP3BxCJXWBlFqL5R4eP0IsR1i2Pn+1Vg=;
+	b=KVw5LYOJsBcJ+LwzRQdYNosU9VpuqM9qiAppUtM+Ean/EUBscFRKm9T4CO1bSiASNfcv
+	 wHOfTTezLzW+IEn7Lf1ePUXqg99+pJMzAK8nttiYNha3gjgljwFJJBZHLxQ8iulAyFHxt
+	 MIPKUXhPfozjI/VHktSx0UIUjmQjpZ9b1pJDXZzbg8FVFVKZLkTWCwbL3nJ+8jprEPhhe
+	 pD0CdH23HFOQIoyuFKRimhXPlOOQsr9o3tGoTBOteoRdkckN/c8kT8pyEcht6eCkQ8m2W
+	 /5Dtq1FFJYESStoBL0wYUPfxtuLKzrLuCAYDiz05Pwo9jeDdM7fkXDDPSqFHGLaWAKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIbSzz6T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5PmLgIi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F6D60A2BCC;
-	Mon, 21 Dec 2026 17:21:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EEFF60A2BFA;
+	Mon, 21 Dec 2026 17:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIbSzz6T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3531F1F000D9;
-	Mon, 21 Dec 2026 17:21:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5PmLgIi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED3C11F008B3;
+	Mon, 21 Dec 2026 17:21:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873680;
-	bh=6JRDwuH9oiqQbToSFpAUvcojwfPutVpeCPMry0aiQzY=;
+	s=k20260515; t=1797873682;
+	bh=y0SoyA1Q6ANZP3BxCJXWBlFqL5R4eP0IsR1i2Pn+1Vg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mIbSzz6Tq+o7oLGaVSNvk9GvaF+MHL7ySnf+oLNgg3vmF+aLWYTRBcYDZ1EArn6sU
-	 Suy047ZYWG6fXNg8lsI9UHL5VjQ3vomZwOISWUFF4mUTF9Dwls67W0jP8m2SJqYllj
-	 eMV/SlM4bXPjib1FfgEYGzJ1yMgwu3onUB2pnRmqWp3GSaTedlwroQB+JOWDyfN2/m
-	 GjtNpjs03bq7hVZ6DX3mj7Q314+dnT23YKIT+MYNKrzvnjbPmSELpKq3JlafN2d8FA
-	 1cqWcRsClinD3JxNvCwF5Y8lnZENzRy76L/r9nAzdrweUmj14cKg7UZjEoLoOgp3UP
-	 2hUYEP5UDEvjQ==
+	b=F5PmLgIiCf82MEan/zMh6WHw7I8iR1RDVO4JPkAAS3ZsTcOHSOe9IY6BHEDtqtnX4
+	 VB0f9Irm7Ek3Xhxvfl6DMRRWMcjWS2AshMVEfuQvWZW8mVjc0r2dJSVKEs6lzCk1+6
+	 iEOa+VmkiszeLz/FF/UZAyuOb6huJk8xmlM9UO8mL1VymYPk59v2+AbtLWwgQi6evq
+	 kEgS/b7/o7MqmUScaLCY7XFB4a77BWBRzKacRwNDF2QdWoHOLpcqiVaPyy0mabzAk0
+	 fnpVlbNMYDkkoxA1YrC1UoRQfqL/hZKrWtWmufGL+BWQ+WUZOqdyVW5KddLCQpTAlt
+	 4HRQBUYtRRNFg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
+Cc: Haseeb Malik <haseebulhaq55@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	magnus.damm@gmail.com,
-	linux-renesas-soc@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] soc: renesas: Kconfig: Enable ICU support for RZ/G3E and RZ/V2N
-Date: Mon, 21 Dec 2026 11:52:57 -0500
-Message-ID: <20261221171316.1184659-262-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] macsec: check the resolved SCI for duplicates
+Date: Mon, 21 Dec 2026 11:52:58 -0500
+Message-ID: <20261221171316.1184659-263-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,242 +72,317 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+From: Haseeb Malik <haseebulhaq55@gmail.com>
 
-[ Upstream commit a251a759b52082627f2e78068560e29765de1ae7 ]
+[ Upstream commit 2554c08e16aaeeaa7284bce64e16618f4b8cb0b7 ]
 
-Explicitly select the RZ/V2H ICU driver for RZ/G3E and RZ/V2N, as GPIO
-and IRQ interrupts are routed through the ICU block on these SoCs.
+An all-ones IFLA_MACSEC_SCI selects the default SCI derived from the
+MACsec device's MAC address and port 1. macsec_init_secy() resolves this
+value and stores the result in secy.sci, but macsec_newlink() checks for
+duplicates using the unchanged local sci argument.
 
-Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Link: https://patch.msgid.link/20260925224927.14951-1-prabhakar.mahadev-lad.rj@bp.renesas.com
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Consequently, an all-ones request can create a second MACsec device with
+the same transmit SCI on the same lower device, while requesting that
+SCI explicitly returns -EBUSY.
+
+Resolve an undefined SCI in macsec_newlink() before initializing the
+SecY, so initialization and duplicate detection use the same value.
+Preserve the all-ones fallback when the resulting SCI is available.
+
+The duplicate acceptance was flagged by Sashiko, an LLM review bot,
+during review of an earlier MACsec initialization fix. Source and history
+inspection, followed by raw-netlink checks and selftests on the unfixed
+kernel, confirmed the issue.
+
+Link: https://lists.openwall.net/netdev/2026/09/16/11
+Signed-off-by: Haseeb Malik <haseebulhaq55@gmail.com>
+Link: https://patch.msgid.link/20261001-fix-macsec-duplicate-sci-v3-1-0f179fbe1f2d@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should a251a759b5208 ("soc: renesas: Kconfig: Enable ICU support for
-RZ/G3E and RZ/V2N") go to v7.3.6?
+**Backport `2554c08e16aa` to the checked-out v7.3.6 tree.** This kernel
+can accept two MACsec devices with the same transmit Secure Channel
+Identifier (SCI) on one lower device. The patch makes initialization and
+duplicate detection use the same resolved SCI, while preserving the
+default when it is available. All three hunks apply cleanly, and the
+patched driver object compiled against this checkout.
 
-Yes. It is a two-line Kconfig fix that adds a missing `select`. Without
-it, an arm64 config that enables RZ/G3E or RZ/V2N but not RZ/V2H(P)
-builds a kernel whose pinctrl/GPIO driver never probes on those boards.
-The ICU driver, the ICU DT nodes and the pinctrl dependency on the ICU
-are all already in this tree.
+## Phase 1 — Commit message
 
-## Phase 1: commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `macsec`, action `check`. The intent is to
+check uniqueness using the SCI the device will actually transmit. |
+| 1.2 Tags | The commit has four trailers, in order. `Link` to the
+[original report](https://lists.openwall.net/netdev/2026/09/16/11),
+`Signed-off-by` Haseeb Malik `<haseebulhaq55@gmail.com>`, `Link` to the
+[v3 submission](https://patch.msgid.link/20261001-fix-macsec-duplicate-
+sci-v3-1-0f179fbe1f2d@gmail.com), and `Signed-off-by` Jakub Kicinski
+`<kuba@kernel.org>`. The committed message has no `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | An all-ones SCI requests the default derived from the
+MACsec device’s MAC address and port 1. The initializer resolves its
+private copy. The caller still checks all ones. Consequently, creation
+can succeed where explicitly requesting the same effective SCI returns
+`-EBUSY`. The author reports raw-netlink and selftest confirmation. The
+message names no affected release and describes no crash. |
+| 1.4 Hidden fix | This is a direct correctness fix. The observable
+difference is whether the kernel accepts a duplicate link. |
 
-- **1.1 Subject.** `soc: renesas: Kconfig:`; verb "Enable"; adds a
-  missing Kconfig select of the ICU irqchip driver for two SoCs.
-- **1.2 Tags.**
-  - Author SoB: Lad Prabhakar (Renesas).
-  - Reviewed-by and committer SoB: Geert Uytterhoeven, the Renesas SoC
-    maintainer.
-  - Link: patch.msgid.link/20260925224927.14951-1-...
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body.** On these SoCs, GPIO and IRQ interrupts are routed
-  through the ICU, so the ICU driver must be selected. The message gives
-  no symptom.
-- **1.4 Hidden fix.** Yes. It is phrased as "enable", but it fixes a
-  missing dependency: the hardware cannot route GPIO/IRQ interrupts
-  without the ICU driver.
+## Phase 2 — Diff
 
-## Phase 2: diff
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/net/macsec.c`, with 3 insertions
+and 5 deletions across `macsec_init_secy()` and `macsec_newlink()`. |
+| 2.2 Hunk behavior | Hunk 1 removes the private fallback from
+`macsec_init_secy()`. Hunk 2 initializes the caller’s `sci` to
+`MACSEC_UNDEF_SCI`. Hunk 3 resolves that sentinel after reading the SCI
+or port attribute and after MAC-address inheritance. The resolved value
+then reaches both consumers. |
+| 2.3 Mechanism | A value passed by copy was normalized for storage but
+compared in its original form. `sci_exists()` compares its argument
+directly with the SCIs stored on the lower device. [Local duplicate
+comparison](/home/sasha/linux-cve/drivers/net/macsec.c:4128) |
+| 2.4 Quality | The fix preserves explicit SCIs, port-derived SCIs, and
+an available default. Collisions take the existing `-EBUSY` cleanup
+path. The diff changes no locking, allocation, packet-processing code,
+or public interface. |
 
-- **2.1 Inventory.** One file, `drivers/soc/renesas/Kconfig`, +2/−0.
-  `select RENESAS_RZV2H_ICU` is added to `ARCH_R9A09G047` and
-  `ARCH_R9A09G056`.
-- **2.2 Before and after.**
-  - Before: `RENESAS_RZV2H_ICU` is only selected by `ARCH_R9A09G057`.
-  - After: G3E and V2N select it too, matching what G057 already does.
-- **2.3 Mechanism.** Kconfig dependency fix. `RENESAS_RZV2H_ICU` is
-  `bool "..." if COMPILE_TEST` with no default, so a normal user cannot
-  enable it by hand.
-  - In this tree, the pinctrl node in `r9a09g047.dtsi` and
-    `r9a09g056.dtsi` has `interrupt-parent = <&icu>`.
-  - `rzg2l_gpio_register()` returns `-EPROBE_DEFER` when
-    `irq_find_host()` finds no ICU domain, and `rzg2l_pinctrl_probe()`
-    passes that up. With no ICU driver, pinctrl defers forever and every
-    device that needs pinmux or GPIO waits on it.
-  - DMAC request routing (`rzv2h_icu_register_dma_req`) also silently
-    falls back to an empty inline stub.
-- **2.4 Quality.** Obviously correct: it copies the existing G057 line.
-  The selected symbol has no `depends on`, and it only selects
-  `GENERIC_IRQ_CHIP` and `IRQ_DOMAIN_HIERARCHY`, so no unmet-dependency
-  warnings are possible. Regression risk is close to zero.
+## Phase 3 — Git history
 
-## Phase 3: git history
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `c09440f7dcb3`, which introduced the MACsec driver,
+contained both the raw duplicate check and the helper-local fallback. It
+first appeared in v4.6. The original source and release-tag ancestry
+confirm this independently of the submitted description. |
+| 3.2 Introducing commit | The emailed v3 patch names `c09440f7dcb3` in
+a `Fixes` trailer. That commit is an ancestor of local `HEAD`. The later
+`c2de369c5c5b8` moved initialization before registration and retained
+the mismatch. [Submitted
+patch](https://lore.kernel.org/netdev/20261001-fix-macsec-duplicate-
+sci-v3-1-0f179fbe1f2d@gmail.com/) |
+| 3.3 Related changes | The local tree contains the initialization
+change. A separate follow-up, `de3ef6921c00`, moves duplicate rejection
+before registration to avoid link notifications for a rejected device.
+It builds on this candidate. |
+| 3.4 Author | Haseeb Malik also authored the earlier initialization fix
+and the later registration-order change. `MAINTAINERS` names Sabrina
+Dubroca as MACsec maintainer and Jakub Kicinski as a networking
+maintainer. |
+| 3.5 Dependencies | All required helpers and the expected
+initialization order exist locally. The driver fix stands alone. The
+companion selftest and later notification fix are independent of its
+ability to reject duplicates. |
 
-- **3.1 Blame.** The G057 select came from 0d7605e75ac2d (ICU driver,
-  v6.13 merge window, irq-core-2024-11-18). The G047/G056 entries never
-  had the select.
-  - RZ/G3E driver support is 399b279998523 (irq-drivers-2025-03-23,
-    v6.15); its DT node is b7509775670d6 (v6.16 cycle).
-  - RZ/V2N driver support is 8d4c354bef3cc (irq-drivers-2026-02-09,
-    v7.0); its DT node is b449dbc0bb030 (v7.0 cycle).
-- **3.2 Fixes: tag.** None. The bug is effectively present since the ICU
-  DT node landed for each SoC, and both are in v7.3.
-- **3.3 Related changes.** The sibling commit 1bea7e94bf09e ("Enable ICU
-  support on RZ/N2H") made the same kind of change for RZ/N2H. This
-  patch is standalone, not part of a series.
-- **3.4 Author.** Lad Prabhakar is a Renesas engineer and a regular
-  contributor to the rzv2h ICU driver and the RZ SoC code.
-- **3.5 Dependencies.** None. Both selected and selecting symbols exist
-  in this tree.
+## Phase 4 — Mailing-list research
 
-## Phase 4: mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the exact patch ID and found v1, v2,
+and v3. Sabrina suggested resolving the fallback in the caller. V2
+adopted that design. Jakub requested a separate test patch, and v3 split
+the series without changing the v2 driver code. I found no NAK or stable
+nomination in those threads. [Maintainer
+review](https://lore.kernel.org/netdev/ar2KmwhtCMbOKLsG@krikkit/) · [V3
+submission](https://lore.kernel.org/netdev/20261001-fix-macsec-
+duplicate-sci-v3-1-0f179fbe1f2d@gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed Sabrina Dubroca, Jakub
+Kicinski, other networking maintainers, Shuah Khan, and the netdev,
+linux-kselftest, and linux-kernel lists received the patch. Sabrina’s
+design feedback is documented in her reply. |
+| 4.3 Report | Sashiko flagged duplicate acceptance as a pre-existing,
+medium-severity issue during review of the earlier fix. The author
+subsequently confirmed it. Production incidence and the number of
+affected users are unknown. [Original
+report](https://lists.openwall.net/netdev/2026/09/16/11) |
+| 4.4 Series and tests | Patch 2, `2dcf7c1af689`, covers duplicate
+rejection, valid fallback, and SCI reuse after deletion. The author
+reported **5 pass / 2 fail before and 7 pass / 0 fail after**, plus
+**15/15** for the full MACsec selftest on arm64/virtme with KASAN and
+lockdep. These are author-reported runtime results. [Test
+submission](https://lore.kernel.org/netdev/20261001-fix-macsec-
+duplicate-sci-v3-2-0f179fbe1f2d@gmail.com/) |
+| 4.5 Stable discussion | A stable-list search from September 1 through
+November 29 found discussion of the earlier initialization change. I
+found no nomination, objection, or exclusion rationale specific to this
+duplicate-SCI fix in the results. |
 
-- **4.1 Thread.** `b4 dig` found a single v1 with one reply. Geert gave
-  his Reviewed-by and said he would queue it in renesas-devel for v7.4,
-  not as an urgent fix. No NAKs and no stable nomination.
-- **4.2 Recipients.** Geert, Magnus Damm, linux-renesas-soc, LKML, Biju
-  Das and Fabrizio Castro (author of the ICU driver).
-- **4.3 Bug report.** None exists; the issue was found by the vendor.
-- **4.4 Series.** Standalone.
-- **4.5 Stable discussion.** No stable-list search was run (UNVERIFIED).
+## Phase 5 — Code semantics
 
-## Phase 5: code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `macsec_newlink()` chooses the transmit SCI.
+`macsec_init_secy()` stores it in the MACsec security entity. |
+| 5.2 Callers | `macsec_link_ops.newlink` points to `macsec_newlink()`,
+the sole caller of `macsec_init_secy()`. The change runs during link
+creation. [Driver link operations](/home/sasha/linux-
+cve/drivers/net/macsec.c:4445) |
+| 5.3 Callees | `dev_to_sci()` combines the device address and port.
+`sci_exists()` scans the lower device’s registered security entities. On
+successful creation, `register_macsec_dev()` adds the new entity to that
+list. [Driver implementation](/home/sasha/linux-
+cve/drivers/net/macsec.c:4101) |
+| 5.4 Reachability | Userspace `RTM_NEWLINK` reaches `rtnl_newlink()`,
+`__rtnl_newlink()`, `rtnl_newlink_create()`, and the driver callback.
+Rtnetlink requires `CAP_NET_ADMIN` in the applicable namespace context.
+[Callback dispatch](/home/sasha/linux-cve/net/core/rtnetlink.c:3977) ·
+[Capability check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068) |
+| 5.5 Similar patterns | The receive-side `create_rx_sc()` also enforces
+SCI uniqueness on the lower device, comparing the SCI it subsequently
+stores. [Receive-side check](/home/sasha/linux-
+cve/drivers/net/macsec.c:1465) |
 
-- **5.1–5.3 Affected code.** `irq-renesas-rzv2h.c` matches both
-  `renesas,r9a09g047-icu` and `renesas,r9a09g056-icu` in this tree.
-  Users of the ICU:
-  - the pinctrl-rzg2l GPIO irqchip, whose parent domain is the ICU;
-  - rz-dmac, via `.icu_register_dma_req`.
-- **5.4 Reachability.** The failure happens at boot, on every boot of an
-  affected board with an affected config.
-- **5.5 Similar cases.** `ARCH_RZG2L` selects `RENESAS_RZG2L_IRQC` the
-  same way, and RZ/N2H got the same fix in 1bea7e94bf09e.
+## Phase 6 — Local applicability
 
-## Phase 6: this tree
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The local initializer resolves its copy at line 4151.
+The caller later checks its original value at line 4262.
+[Fallback](/home/sasha/linux-cve/drivers/net/macsec.c:4151) · [Duplicate
+check](/home/sasha/linux-cve/drivers/net/macsec.c:4262) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted all three hunks with a 27-line offset. I applied the
+patch to a temporary copy and compiled `macsec.o` against the checkout’s
+prepared x86-64 headers with MACsec enabled for the object build. |
+| 6.3 Equivalent fixes | File history and direct inspection found no
+equivalent fix in `HEAD`. The recent local packet-number-wrap fix,
+`504eaccdb56f2`, changes `tx_sa_update_pn()` and leaves SCI selection
+untouched. |
 
-- **6.1 Present?** Tree is v7.3.6. `ARCH_R9A09G047` and `ARCH_R9A09G056`
-  lack the select; the ICU driver, the DT nodes and the pinctrl
-  dependency on the ICU are all present.
-- **6.2 Applies?** `git apply --check` succeeds, both hunks at an 8-line
-  offset.
-- **6.3 Already fixed?** No other fix for this is in the tree.
+## Phase 7 — Subsystem context
 
-## Phase 7: subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** MACsec implements IEEE 802.1AE
+Ethernet protection. The defect is specific to configuring this driver.
+[Driver configuration](/home/sasha/linux-cve/drivers/net/Kconfig:318) |
+| 7.2 Activity | The last 20 path-limited commits show active
+maintenance, including fixes for SecY initialization, promiscuity
+accounting, replay protection, and packet-number wrap. |
 
-- **7.1** Renesas arm64 SoC Kconfig, which is PERIPHERAL (platform-
-  specific).
-- **7.2** An actively developed SoC family.
+## Phase 8 — Impact and risk
 
-## Phase 8: impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Population | Administrators configuring MACsec links with
+`CONFIG_MACSEC` built in or loaded as a module. |
+| 8.2 Trigger | An all-ones SCI request resolves to an SCI already used
+on the same lower device. This is a deterministic configuration error
+requiring network-administration capability. Field frequency is unknown.
+|
+| 8.3 Severity | **MEDIUM.** The kernel silently accepts two transmit
+channels with the same identifier. That identity has a packet-level
+purpose: the transmit path copies it into the MACsec tag when the SCI is
+included. The evidence establishes duplicate identity; traffic loss,
+compromise, and crashes were not demonstrated. [Transmit tag
+construction](/home/sasha/linux-cve/drivers/net/macsec.c:306) |
+| 8.4 Benefit and risk | **Moderate benefit, low regression risk.** The
+patch restores an existing uniqueness rule for a confirmed failure.
+Tests cover the important compatibility case where the default SCI is
+free, as well as reuse after deletion. |
 
-- **8.1 Who is affected.** Users of RZ/G3E or RZ/V2N boards whose config
-  leaves out `ARCH_R9A09G057`. Defconfig users are not affected, because
-  every `ARCH_R9A09G0*` defaults to y under `ARCH_RENESAS`. Trimmed
-  product or BSP configs are the case that breaks.
-- **8.2 Trigger.** Every boot with such a config. The user cannot work
-  around it without enabling `COMPILE_TEST` or an unrelated SoC.
-- **8.3 Severity.** HIGH for affected boards: pinctrl never probes, so
-  there are no GPIOs or GPIO interrupts and every pinctrl consumer
-  defers forever. DMA request routing also silently does nothing.
-- **8.4 Benefit vs. risk.** The benefit is moderate (a narrow
-  population, but a total functional failure for it). The risk is very
-  low: a two-line `select` with no dependencies, and no change for
-  configs that already build the ICU.
+## Phase 9 — Synthesis
 
-## Phase 9: synthesis
-
-**For:**
-- It fixes a real missing dependency that leaves pinctrl/GPIO unable to
-  probe on G3E/V2N-only configs.
-- The ICU symbol cannot be enabled manually without `COMPILE_TEST`.
-- Two lines, the same pattern as the G057 entry, reviewed by the
-  maintainer, and applies cleanly.
-- Kconfig dependency fixes are an accepted stable category.
-
-**Against:**
-- No Fixes:, no bug report, and the maintainer queued it for the next
-  merge window rather than as a fix.
-- Defconfig users are unaffected.
-
-**Stable rules checklist:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct | PASS |
-| 2 | Fixes a real bug | PASS (missing select leads to pinctrl probe
-deferral) |
-| 3 | Important issue | PASS (affected boards lose pinctrl/GPIO
-entirely), though for a narrow set of configs |
-| 4 | Small and contained | PASS (+2 lines) |
-| 5 | No new features | PASS |
-| 6 | Applies to this tree | PASS (verified) |
-
-**Exception category:** build/Kconfig dependency fix.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** the local bug is present, the author
+demonstrated it, the maintainer proposed the implemented design,
+regression tests passed upstream, and the patch applies and compiles
+locally. **Limits:** the trigger is narrow and privileged. Rejection
+still occurs after registration, which the later follow-up addresses.
+Production incidence and a runtime test on this exact checkout remain
+unverified. |
+| 9.2 Stable rules | **1. Correct and tested — PASS** (source trace and
+upstream before/after tests). **2. Real user-visible bug — PASS**
+(duplicate creation succeeds). **3. Important issue — PASS** (two
+transmit channels can acquire the same identity, a medium-severity
+configuration failure). **4. Small and contained — PASS** (+3/−5, one
+driver). **5. No new feature or API — PASS. 6. Applies locally — PASS**
+(clean application and object build). [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exceptions | None needed. This qualifies as a functional bug fix.
+|
+| 9.4 Decision | Backport the driver change to v7.3.6 as submitted. |
 
 ## Verification
 
-- [Phase 1] Read the commit message and tags of a251a759b5208 in
-  origin/master (next-20261030).
-- [Phase 2] Read the diff (+2 select lines). Confirmed in
-  `drivers/irqchip/Kconfig:323` that `RENESAS_RZV2H_ICU` is promptable
-  only under `COMPILE_TEST`, has no default, and selects only
-  `GENERIC_IRQ_CHIP` and `IRQ_DOMAIN_HIERARCHY`.
-- [Phase 2] `git grep RENESAS_RZV2H_ICU`: the only selector in this tree
-  is `ARCH_R9A09G057`.
-- [Phase 2] `include/linux/irqchip/irq-renesas-rzv2h.h`: the DMA req/ack
-  helpers become empty inline stubs when the symbol is off.
-- [Phase 2] `pinctrl-rzg2l.c:3191-3194`: `irq_find_host()` returning
-  NULL gives `-EPROBE_DEFER`. Lines 3332-3334: the probe passes that
-  error up.
-- [Phase 3] `git blame`: the G057 select came from 0d7605e75ac2d. `git
-  describe --contains` dated the G3E/V2N driver support and DT nodes as
-  listed in Phase 3, all before v7.3.
-- [Phase 3] Looked at the sibling commit 1bea7e94bf09e (RZ/N2H ICU
-  select).
-- [Phase 4] `b4 dig -c` and `-a`: one revision, v1. `b4 dig -m`: Geert's
-  Reviewed-by, queued for v7.4 via renesas-devel, no objections, no
-  stable request.
-- [Phase 5] DT check: the pinctrl nodes in `r9a09g047.dtsi` and
-  `r9a09g056.dtsi` use `interrupt-parent = <&icu>`, and the ICU driver
-  matches both compatibles. Boards that use these SoCs:
-  r9a09g047e57-smarc and r9a09g056n48-rzv2n-evk.
-- [Phase 6] `git describe HEAD` = v7.3.6; current Kconfig lacks both
-  selects; `git apply --check` succeeds.
-- UNVERIFIED: I could not run a Kconfig-only reproduction, because an O=
-  build from this worktree is refused while the source tree is not
-  clean. The claim that the ICU symbol drops out when G057 is off rests
-  on reading the Kconfig: it has no default and G057 is its only
-  selector.
-- UNVERIFIED: no stable-list search was run.
-- UNVERIFIED: no runtime boot test showing the pinctrl deferral; it is
-  inferred from reading the code.
-
-The fix is two lines, obviously correct, and applies cleanly. It
-restores working pinctrl/GPIO on RZ/G3E and RZ/V2N configs that leave
-out RZ/V2H(P), with essentially no regression risk.
+- **Phase 1:** Located the upstream object by path-limited subject
+  search and read its full message and trailers with `git show`.
+- **Phase 2:** Compared the supplied blob IDs and inspected the upstream
+  diff, hunk by hunk. The commit statistics confirmed one file, +3/−5.
+- **Phase 3:** Ran line-limited `git blame`, inspected the original
+  driver and initialization-order diffs, and checked ancestry against
+  v4.5, v4.6, and local `HEAD`. Searched path-limited file, function,
+  and author history and checked maintainer assignments.
+- **Phase 4:** Ran `b4 dig` in match, revision, recipient, and saved-
+  thread modes. Read the v1–v3 correspondence, original report, and
+  companion test. Some browser and archive requests failed. Direct
+  archive downloads recovered the review and report, and a successful
+  stable-list query returned 160 messages for the bounded MACsec search.
+- **Phase 5:** Used `git grep`, `rg`, and direct source reads to verify
+  link dispatch, privilege checks, helper callers, SCI construction,
+  duplicate lookup, registration, transmit-tag use, and the receive-side
+  comparison.
+- **Phase 6:** Checked the release tag, Makefile, unchanged driver
+  source, related commit ancestry, and equivalent-fix history. Dry-ran
+  the actual patch, compiled the patched temporary source, and verified
+  the resulting x86-64 object.
+- **Phase 7:** Checked the driver Kconfig and Makefile entries,
+  `MAINTAINERS`, and the last 20 commits touching the MACsec subsystem
+  paths.
+- **Phase 8:** Cross-checked the trigger and severity against local
+  control flow, transmit-tag construction, and the published test
+  results. **Unverified:** production frequency, downstream traffic
+  loss, and any security compromise.
+- **Phase 9:** Compared those findings with the checked-out stable
+  rules. Local validation covered patch application and compilation. The
+  runtime test results came from the upstream submission.
 
 **YES**
 
- drivers/soc/renesas/Kconfig | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/macsec.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/soc/renesas/Kconfig b/drivers/soc/renesas/Kconfig
-index eb8ac0d47d9d4..7036e506ddaa3 100644
---- a/drivers/soc/renesas/Kconfig
-+++ b/drivers/soc/renesas/Kconfig
-@@ -410,6 +410,7 @@ config ARCH_R9A09G011
- config ARCH_R9A09G047
- 	bool "ARM64 Platform support for R9A09G047 (RZ/G3E)"
- 	default y if ARCH_RENESAS
-+	select RENESAS_RZV2H_ICU
- 	select SYS_R9A09G047
- 	help
- 	  This enables support for the Renesas RZ/G3E SoC variants.
-@@ -417,6 +418,7 @@ config ARCH_R9A09G047
- config ARCH_R9A09G056
- 	bool "ARM64 Platform support for R9A09G056 (RZ/V2N)"
- 	default y if ARCH_RENESAS
-+	select RENESAS_RZV2H_ICU
- 	select SYS_R9A09G056
- 	help
- 	  This enables support for the Renesas RZ/V2N SoC variants.
+diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
+index 34eaea102d353..4751f37869b65 100644
+--- a/drivers/net/macsec.c
++++ b/drivers/net/macsec.c
+@@ -4153,9 +4153,6 @@ static void macsec_init_secy(struct net_device *dev, sci_t sci, u8 icv_len)
+ 	struct macsec_dev *macsec = macsec_priv(dev);
+ 	struct macsec_secy *secy = &macsec->secy;
+ 
+-	if (sci == MACSEC_UNDEF_SCI)
+-		sci = dev_to_sci(dev, MACSEC_PORT_ES);
+-
+ 	secy->netdev = dev;
+ 	secy->operational = true;
+ 	secy->key_len = DEFAULT_SAK_LEN;
+@@ -4188,7 +4185,7 @@ static int macsec_newlink(struct net_device *dev,
+ 	u8 icv_len = MACSEC_DEFAULT_ICV_LEN;
+ 	struct net_device *real_dev;
+ 	int err, mtu;
+-	sci_t sci;
++	sci_t sci = MACSEC_UNDEF_SCI;
+ 
+ 	if (!tb[IFLA_LINK])
+ 		return -EINVAL;
+@@ -4241,7 +4238,8 @@ static int macsec_newlink(struct net_device *dev,
+ 		sci = nla_get_sci(data[IFLA_MACSEC_SCI]);
+ 	else if (data && data[IFLA_MACSEC_PORT])
+ 		sci = dev_to_sci(dev, nla_get_be16(data[IFLA_MACSEC_PORT]));
+-	else
++
++	if (sci == MACSEC_UNDEF_SCI)
+ 		sci = dev_to_sci(dev, MACSEC_PORT_ES);
+ 
+ 	/* Registration can notify listeners before returning. */
 -- 
 2.53.0
 
