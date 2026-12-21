@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873453;
-	b=d+atK5AiM52iUwoPFAoWTqPgsu7iM2NoUJZJY/zqbjgtoB1cDujGLSuPg5lgtBxIWsWz
-	 V6h4PlvYnSvLDUeYcJBO7eYpMXazLrGFviN09/7hRFC/QzOHeVdbo4OPCIRySAzAwTbki
-	 cVfcg/blnfuqLgfMUa/uA3vtfuqARb2F7Ee4vA0z/bp6FL/r0WyjdynfI47Bg3tloCgD2
-	 6Tlg/1Yps1dt66GhdE+7Csrg5wmzqt5zb3l66RyAipMrf3o76NtsXFeWc4/I3YM38L8W0
-	 UuC+Czs7B7w2jjdpQSpQobNlhQEGRxy9AAeIjfyXmbzglm61esax76GpzbUbJ2JsqxQ==
+	t=1797873456;
+	b=z5R0YBqv5X2MybGX1pwHon+DYVMuydZ+J4bD31Fd2mOsY88z/116/jG6cFlt81s8MY9/
+	 XMNbkOezsKLk9wmOmAT6FBYc8vGLt2uQXLYMDWLSB+KH6Wrjxb5Y44BGJOaMqPsyXck05
+	 LsrMKNpVAuibWXjzcuJWMzt7cQ/LWcnDDEHl/CKOkOYj5W917+D5RJoW0veC0+VA6jZ8d
+	 5JqeID7e2d3BNZNVQhaxoCD8/PUez6GZXL5exvpyIPDUhxseNsXYkZuP3DWoI+6w3j0og
+	 eJJZQ5xk/6mronIMlTKwAmfHXLJOjd+uMvL/XZ3zmiNESylWtlcs2lB2N2B4Ri99JGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873456;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bZre7xDBODlPyUfN6by2H7X3QWv272oEp1aOpxEU6e8=;
-	b=48CRtu1aQD/c1vXpiIhI1Cav4W1XIcj2+hUUmPtjdFXFCji05tNsixKWSVMnSQp0O4sL
-	 LmgzqhF2ZaREX5Wy9k0Cj55FmrG9xCwCyS7hHrEBrosow3FT3D79vAWJEhnVLvDmamLIv
-	 WUHraDGIga3AjdhAN8ggs7N73HTk90kkFNdA9OZakH5WX5AEwdLLPqZpVHrkZe6+EGUvo
-	 TEXWQXClkM9KelTuccFpbzNe3PVc0UKrxMCz5dS4wADVz9es1ptYZViMCPf9P2stqx0C3
-	 sxGFHN89um1Rxxl9BLvruUprxnL1IfzcRSDKZTFe0+v9O/evQJ/9auxQX9XQ1CGXlrg==
+	bh=Sp3Z0uNIsUvLfQso8hrc6hYiHIagS3d/cOB1u1AZLJg=;
+	b=eEOba+iXM/Hqt0qNo5NZ3BiC98GZ+GCfUudvsDQT0DKyNLpZzYJ3q5IKIlzMFJpo/+6o
+	 s7BE+aLw6LpeFeloD5nX7nWpwnR77hoLPm6grMsg6p9W7u/OcF6CKL8/Upb8NJZAUk/E9
+	 BbXHy7DrlEtZUTosFpZpq6RIC/JVqbAGk4K7JYhED2JDYQMYNleiR15SbW9lpPNkJyoSd
+	 ylg3ZQKdqhxxfI0y9DDGqs0tQ/jax1tin6nRi/EjFSK/Zy8dG/Icw5+7SX7zTVjdJg0oU
+	 Ko5I6ryCxEVcTaI7qmPpSwCd+wIUG4GNa17RPqwWy/fqNjv9Axk9iliL36+aVYO2R6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iggFGCCd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahybCVPW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9274606F662;
-	Mon, 21 Dec 2026 17:17:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1391A606F9EF;
+	Mon, 21 Dec 2026 17:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iggFGCCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDBAD1F000E8;
-	Mon, 21 Dec 2026 17:17:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahybCVPW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6EE1F00AC4;
+	Mon, 21 Dec 2026 17:17:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873453;
-	bh=bZre7xDBODlPyUfN6by2H7X3QWv272oEp1aOpxEU6e8=;
+	s=k20260515; t=1797873455;
+	bh=Sp3Z0uNIsUvLfQso8hrc6hYiHIagS3d/cOB1u1AZLJg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iggFGCCdN7xjqtEE7OXVaBf+2MwuTKs7xTovGXcB4EYwkmqBOQAt2hMX/kjwqq+7c
-	 34f2VdVUux3AuhAkCMCXTg1rLyUmZy10cfh5P1MfHP5VQEuVwmr4OKk2/hTdswOrq3
-	 4EVBBt7OnXYcvX1LQut6RTbAY/4A3LRHZgsWgEBnu6xTS08DpRl246jxO7/SsNPlr4
-	 6P7+LeMUuc1gGoXvcy3j5xo/SsyNZLOB2lqnrvYb95IDHkx901hHrorxQsQK3FiFhf
-	 LcV8+pQRsmiR7dvOQQk4/dVUw4/pOiGBHrZPS5SLLjOtF3BZ0hSwB+dTGZHDzoX4eL
-	 LviCyB0OFRWFA==
+	b=ahybCVPWwzHqITnFIVAE/lHds5ZaPEFDpNp805YPeSR3kxhBYXVYm6+GHynr1OElQ
+	 U7Hofwkw48xlfqhj0xkyf6OiJbVUBPIub0fUF27BWamSP21Grp6kbyQYzJucYgi3fo
+	 dSCJIcXynuJyvlYfAPFGCm21rBpYnPna/WENgG8QBFTVEq3GyZ3UD+CrgG3B7jNQ0m
+	 1esXk0PYXF3jRxJGjHcYRKqRr6GDTGg+/l/cH6mOugQ+r8MUllNNCzW2WBLBw1mj+4
+	 t0zeoEMUSTOPuAA4UZrfxgxU19hYbuLlbrL2RyxlTMOByle5+cQE1n6LNazc7ZNw8D
+	 uWVnRdQPv0utA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Greg Ungerer <gerg@linux-m68k.org>,
+Cc: Michael Ellerman <mpe@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	geert@linux-m68k.org,
-	linux-m68k@lists.linux-m68k.org,
+	paul.walmsley@sifive.com,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] m68knommu: fix compile breakage for 5407 cleopatra board
-Date: Mon, 21 Dec 2026 11:50:52 -0500
-Message-ID: <20261221171316.1184659-137-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] riscv: defconfig: Disable COMPAT_BRK
+Date: Mon, 21 Dec 2026 11:50:53 -0500
+Message-ID: <20261221171316.1184659-138-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,203 +72,340 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Greg Ungerer <gerg@linux-m68k.org>
+From: Michael Ellerman <mpe@kernel.org>
 
-[ Upstream commit 8b08200528431dbe4fce3ff2351ee2bc7830a357 ]
+[ Upstream commit 0d0c6a49d80669176f721403916df0b1e32afeef ]
 
-Compiling for the Cleopatra target and specifying the ColdFire 5407 SoC
-will fail with the following errors:
+COMPAT_BRK defaults to y, which disables brk (heap) randomisation by
+default (ie. randomize_va_space=1 by default) for compatibility with
+"ancient" binaries, in particular libc5 based binaries.
 
-  m68k-linux-ld: arch/m68k/coldfire/nettel.o: in function `init_nettel':
-  nettel.c:(.init.text+0x74): undefined reference to `ppdata'
-  m68k-linux-ld: nettel.c:(.init.text+0x9c): undefined reference to `ppdata'
-  m68k-linux-ld: nettel.c:(.init.text+0x6a): undefined reference to `ppdata'
-  m68k-linux-ld: nettel.c:(.init.text+0x7a): undefined reference to `ppdata'
-  m68k-linux-ld: nettel.c:(.init.text+0x92): undefined reference to `ppdata'
+libc5 predates RISC-V, so there can't be any libc5 binaries for RISC-V.
 
-The fix is to define "ppdata" in the same way as is done for the 5307 and
-5272 - it is the same register setup in the 5407 as those other SoC parts.
+COMPAT_BRK was introduced in 2008, commit 32a932332c8b
+("brk randomization: introduce CONFIG_COMPAT_BRK"). But even then the
+only non-libc5 binaries mentioned as being broken were ~5 year old
+versions of emacs (see commit c1d171a00294 ("x86: randomize brk")).
 
-Signed-off-by: Greg Ungerer <gerg@linux-m68k.org>
+Distro kernels for riscv64 also disable it, including Debian, Fedora,
+openSUSE and Ubuntu. So even if there were riscv binaries out there
+that rely on it, no mainstream distro would support them.
+
+Most other architectures already disable COMPAT_BRK in their primary
+defconfigs, including arm64, x86_64, powerpc, s390, loongarch and
+sparc64, as do the riscv nommu defconfigs. It is also disabled in
+kernel/configs/hardening.config.
+
+So disable COMPAT_BRK in the riscv defconfig so that brk is randomised
+by default, matching distro and other arch configs.
+
+Signed-off-by: Michael Ellerman <mpe@kernel.org>
+Link: https://patch.msgid.link/20261029-compat-brk-v1-1-5b2cf86eb453@kernel.org
+Signed-off-by: Paul Walmsley <pjw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: **YES** for the local tree, v7.3.6. This is a real link
-failure fixed by five added lines, and the patch applies cleanly here.
-The fix is upstream as 8b08200528431, first released in v7.4, and is not
-in this tree.
+**Backport `0d0c6a49d806` to the checked-out Linux v7.3.6 tree.** Its
+RISC-V defconfig builds a kernel that skips independent `brk` heap
+randomization during ordinary ELF execution. The patch corrects that
+default with one line. I generated the local RV64 and RV32
+configurations before and after applying it. In both, `COMPAT_BRK` was
+the only symbol that changed. An existing RV64 `.config` with
+`COMPAT_BRK=y` retained that choice under `olddefconfig`.
 
-## Phase 1: Commit message
-- **1.1 Subject:** `m68knommu:`, verb "fix". It fixes a build break for
-  the Cleopatra board on the 5407 SoC.
-- **1.2 Tags:** only `Signed-off-by: Greg Ungerer`, who is the m68knommu
-  maintainer. There is no Reported-by, Tested-by, Reviewed-by or Link
-  tag.
-- **1.3 Body:** the commit quotes the linker errors: `undefined
-  reference to 'ppdata'` from `init_nettel` in `nettel.o`. The fix
-  defines `ppdata` in `m5407.c` the same way `m5307.c` and `m5272.c`
-  already do.
-- **1.4 Hidden fix?** No. It openly says it fixes a build break.
+### Phase 1 — Commit message
 
-## Phase 2: The diff
-- **2.1 Scope:** one file, `arch/m68k/coldfire/m5407.c`. Five lines
-  added: one global `unsigned short ppdata;` and a comment.
-- **2.2 Before and after:** before, the 5407 had no definition of
-  `ppdata`, so the link failed. After, the symbol exists and the link
-  succeeds.
-- **2.3 Bug type:** build fix (missing symbol definition).
-  - `CLEOPATRA` depends on `M5307 || M5407`
-    (`arch/m68k/Kconfig.machine:299`).
-  - `obj-$(CONFIG_CLEOPATRA) += nettel.o`
-    (`arch/m68k/coldfire/Makefile:39`).
-  - `nettel_smc91x_init()` calls `mcf_setppdata()` (`nettel.c:126,129`).
-  - Under `CONFIG_M5307 || CONFIG_M5407`, that inline uses `extern
-    volatile unsigned short ppdata` (`asm/nettel.h:43,60`).
-  - Only `m5272.c:30` and `m5307.c:29` define it.
-- **2.4 Risk:** essentially none.
-  - `m5407.o` is only built with `CONFIG_M5407`, and M5407 is an
-    exclusive entry in the SoC choice block (`Kconfig.cpu`, lines
-    135–310), so the new definition cannot clash with the 5307 or 5272
-    ones.
-  - The extern says `volatile` but the definition does not. That
-    mismatch already exists for the 5307 and 5272.
+- **1.1 Record:** Subsystem `riscv: defconfig`. Action `Disable`. The
+  stated intent is to enable heap randomization by default on RISC-V.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Michael
+  Ellerman <mpe@kernel.org>`, `Link:
+  https://patch.msgid.link/20261029-compat-
+  brk-v1-1-5b2cf86eb453@kernel.org`, and `Signed-off-by: Paul Walmsley
+  <pjw@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+  `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Original
+  submission](https://patch.msgid.link/20261029-compat-
+  brk-v1-1-5b2cf86eb453@kernel.org)
+- **1.3 Record:** The author identifies an inherited compatibility
+  setting intended for old binaries that expect the heap immediately
+  after the executable’s data. The observable symptom is a boot default
+  of `randomize_va_space=1`, which skips the additional heap
+  randomization provided by level `2`. The message cites the 2008 origin
+  and historical Emacs behavior. It gives no affected stable release,
+  RISC-V crash, or incident report.
+- **1.4 Record:** The security purpose is explicit. The RISC-V
+  maintainer subsequently described the compatibility setting as
+  inappropriate for this architecture’s defconfig. [Maintainer’s pull
+  request](https://lore-kernel.gnuweeb.org/linux-
+  riscv/1a74c335-ead7-bf62-b35b-d2afd06599ca@kernel.org/)
 
-## Phase 3: Git history
-- **3.1 Blame:** 136f148f61fb7 ("m68knommu: move the 5307 platform code
-  into the common ColdFire code directory", 2012, v3.5 merge window)
-  added `obj-$(CONFIG_CLEOPATRA) += nettel.o` to the common Makefile.
-  From then on, CLEOPATRA with M5407 builds `nettel.o` without a
-  `ppdata` definition. Nothing related to `ppdata` has changed since the
-  2011 directory merge.
-- **3.2 Fixes tag:** none. The cause identified in 3.1 is in this tree.
-- **3.3 File history:** the latest change to `m5407.c` here is
-  e1f3a00670d13 (coldfire IO accessor conversion), which is the same as
-  upstream right before the fix. No prerequisites; the fix is
-  standalone.
-- **3.4 Author:** Greg Ungerer, the m68knommu maintainer, who also wrote
-  the surrounding coldfire IO series.
-- **3.5 Dependencies:** none. `git apply --check` succeeds on this tree.
+### Phase 2 — Diff
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig`: v1 only, <20260923143538.2076420-1-gerg@kernel.org>,
-  sent 2026-09-24. The thread mbox has a single message: no replies, no
-  NAKs, no stable nomination.
-- **4.2** Sent to linux-m68k@lists.linux-m68k.org.
-- **4.3** No external bug report; the author found it.
-- **4.4** Standalone single patch.
-- **4.5** A lei search turned up no stable discussion. The query matched
-  loosely, so this check is limited.
+- **2.1 Record:** `arch/riscv/configs/defconfig` is the only file
+  changed, with **1 insertion and 0 deletions**. No function is
+  modified. [Local defconfig at the insertion point](/home/sasha/linux-
+  cve/arch/riscv/configs/defconfig:54)
+- **2.2 Record:** Before the patch, omitting the symbol accepts
+  Kconfig’s `default y`. The new line, `# CONFIG_COMPAT_BRK is not set`,
+  explicitly selects `n`. That changes the compiled initial value of
+  `randomize_va_space` from `1` to `2`. [Kconfig
+  definition](/home/sasha/linux-cve/mm/Kconfig:342) · [Sysctl
+  initializer](/home/sasha/linux-cve/mm/memory.c:121)
+- **2.3 Record:** This is a security configuration defect. With process
+  randomization enabled, the ELF loader applies the independent heap
+  offset only when the sampled sysctl value exceeds `1`. Level `1` still
+  provides other address randomization. [ELF loader](/home/sasha/linux-
+  cve/fs/binfmt_elf.c:1332) · [Sysctl semantics](/home/sasha/linux-
+  cve/Documentation/admin-guide/sysctl/kernel.rst:1208)
+- **2.4 Record:** The edit is minimal, but the compatibility choice has
+  a second effect. Disabling the option also allows the loader to move
+  the heap of a static PIE without an interpreter to `ELF_ET_DYN_BASE`,
+  and `brk(2)` then uses `start_brk` as its lower bound. Lowering the
+  sysctl alone would therefore only partially reproduce the old
+  behavior. An explicit `CONFIG_COMPAT_BRK=y` build retains it. [Static
+  PIE handling](/home/sasha/linux-cve/fs/binfmt_elf.c:1314) · [`brk(2)`
+  lower bound](/home/sasha/linux-cve/mm/mmap.c:132)
 
-## Phase 5: Semantic impact
-- **5.1–5.4** Affected path: `init_nettel()` (arch_initcall) →
-  `nettel_smc91x_init()` → `mcf_setppdata()`. The problem shows up at
-  link time, so the impact is "this kernel config cannot be built".
-- **5.5** Same pattern already exists in `m5307.c` and `m5272.c`; the
-  5407 was the only SoC missing it.
+### Phase 3 — History
 
-## Phase 6: Local tree
-- **6.1** v7.3.6 has the build break: `m5407.c` has no `ppdata`, and the
-  Kconfig and Makefile allow CLEOPATRA with M5407.
-- **6.2** Applies cleanly (verified with `git apply --check`).
-- **6.3** No other fix for this is present.
+- **3.1 Record:** The missing override has no line to blame. `git blame`
+  attributes its neighboring lines to unrelated commits `ba6cfef057e1`
+  and `82b461680651`. `32a932332c8b` introduced the generic default in
+  v2.6.25. The RISC-V defconfig dates to `fbe934d69eb7` in v4.15. The
+  architecture selected the generic top-down layout that supplies its
+  current heap randomizer in `54c95a11cc1b`, first present in v5.4. This
+  distinguishes the age of the config omission from the age of the
+  applicable mechanism.
+- **3.2 Record:** There is no `Fixes` target. I checked both historical
+  references in the body. `32a932332c8b` deliberately preserved old
+  binary compatibility. `c1d171a00294` documents the old Emacs
+  assumption on x86. Both are ancestors of local `HEAD`.
+- **3.3 Record:** Recent file history includes GPIO enablement
+  (`020e209272be`), UltraRISC enablement (`3fb29495b486`), and config
+  reordering (`125c62df09a3`). None supplies a prerequisite. The
+  submission was a standalone patch.
+- **3.4 Record:** The author-filtered `arch/riscv` history returned this
+  change at the candidate revision and no earlier matching commit at
+  local `HEAD`. Local `MAINTAINERS` lists Ellerman as a PowerPC reviewer
+  and Walmsley as a RISC-V maintainer. [PowerPC
+  entry](/home/sasha/linux-cve/MAINTAINERS:15018) · [RISC-V
+  entry](/home/sasha/linux-cve/MAINTAINERS:23495)
+- **3.5 Record:** The Kconfig symbol, sysctl, ELF handling, and RISC-V
+  randomization support are present locally. The candidate parent and
+  local `HEAD` have the identical defconfig blob, `04ae305d5511`. No
+  prerequisite or backport adjustment is needed.
 
-## Phase 7: Subsystem
-- **7.1** arch/m68k ColdFire (nommu). Peripheral: one board/SoC
-  combination.
-- **7.2** Moderately active; the IO accessor rework landed recently.
+### Phase 4 — Mailing list and external evidence
 
-## Phase 8: Impact and risk
-- **8.1** Who is affected: anyone building m68knommu with M5407 +
-  CLEOPATRA, including randconfig build bots.
-- **8.2** The trigger is deterministic: every build of that config fails
-  to link.
-- **8.3** Severity is a build failure, so the config is unusable. It is
-  not a runtime crash.
-- **8.4** Benefit is low to medium (obscure board, but a real build
-  break). Risk is close to zero: five lines that only compile into 5407
-  builds. That ratio favours backporting.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
+  revision search found only v1, posted October 29. The two-message
+  thread contains Walmsley’s November 4 acceptance for mainline. It
+  contains no objection, requested revision, or stable nomination.
+  [Submission](https://patch.msgid.link/20261029-compat-
+  brk-v1-1-5b2cf86eb453@kernel.org) · [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/11/04/1009)
+- **4.2 Record:** `b4 dig -w` identified Paul Walmsley, Palmer Dabbelt,
+  Albert Ou, Alexandre Ghiti, `linux-riscv`, and `linux-kernel` among
+  the recipients. Walmsley replied. Receipt alone establishes no review
+  by the others. [Thread](https://lists.openwall.net/linux-
+  kernel/2026/11/04/1009)
+- **4.3 Record:** The `Link` points to the patch. The thread and
+  targeted archive search yielded no separate RISC-V bug report,
+  reproducer, or affected-user count. Distribution evidence supports the
+  compatibility argument: Fedora and openSUSE’s RISC-V configs
+  explicitly disable the option, as does Ubuntu’s packaged RISC-V
+  `.config`. Debian’s common config disables it and its RISC-V fragment
+  has no override. [Fedora config](https://src.fedoraproject.org/rpms/ke
+  rnel/raw/rawhide/f/kernel-riscv64-fedora.config) · [openSUSE
+  config](https://raw.githubusercontent.com/openSUSE/kernel-
+  source/master/config/riscv64/default) · [Ubuntu package
+  inspected](https://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux-
+  riscv/linux-headers-7.3.0-11-generic_7.3.0-11.12.1_riscv64.deb) ·
+  [Debian common config](https://salsa.debian.org/kernel-
+  team/linux/-/raw/debian/latest/debian/config/config) · [Debian RISC-V
+  fragment](https://salsa.debian.org/kernel-
+  team/linux/-/raw/debian/latest/debian/config/riscv64/config)
+- **4.4 Record:** The mbox contains one patch and one reply. The later
+  maintainer pull request identifies the defconfig correction
+  independently and reports RISC-V defconfig build sizes for the
+  combined changes. [Pull request](https://lore-
+  kernel.gnuweeb.org/linux-
+  riscv/1a74c335-ead7-bf62-b35b-d2afd06599ca@kernel.org/)
+- **4.5 Record:** Stable-list searches for the subject and for RISC-V
+  heap randomisation returned no matches. This finding is limited to
+  those queries.
 
-## Phase 9: Synthesis
-**For:**
-- The link failure is real and confirmed by reading this tree.
-- It has existed since about v3.5.
-- Five lines, copying the existing 5307 and 5272 pattern.
-- Written by the subsystem maintainer.
-- Applies cleanly.
-- Build fixes are an explicit stable exception.
+### Phase 5 — Code semantics
 
-**Against:**
-- The board is obscure.
-- There was no review on the list.
+- **5.1 Record:** No function is added or edited. The relevant consumers
+  are `load_elf_binary()` and the `brk` syscall implementation.
+- **5.2 Record:** `execve()` and `execveat()` enter
+  `do_execveat_common()`. The path continues through `bprm_execve()`,
+  `exec_binprm()`, and `search_binary_handler()` to the ELF handler’s
+  `load_binary` callback. This is normal process execution. [Exec
+  dispatch](/home/sasha/linux-cve/fs/exec.c:1763) · [ELF
+  callback](/home/sasha/linux-cve/fs/binfmt_elf.c:98)
+- **5.3 Record:** `load_elf_binary()` samples `randomize_va_space`,
+  checks the process personality, and calls `arch_randomize_brk()` when
+  the randomization conditions hold. The RISC-V MMU configuration
+  selects the generic implementation, which calls `randomize_page()`.
+  [Loader policy](/home/sasha/linux-cve/fs/binfmt_elf.c:1020) · [RISC-V
+  selection](/home/sasha/linux-cve/arch/riscv/Kconfig:86) · [Heap
+  randomizer](/home/sasha/linux-cve/mm/util.c:390)
+- **5.4 Record:** An unprivileged user reaches this path by executing an
+  ordinary ELF program. The decision is made at exec time. An
+  administrator can already enable independent heap randomization on the
+  existing kernel by setting `kernel.randomize_va_space=2`. [ELF heap
+  setup](/home/sasha/linux-cve/fs/binfmt_elf.c:1330) · [Sysctl
+  registration](/home/sasha/linux-cve/mm/memory.c:128)
+- **5.5 Record:** I verified the explicit `n` setting in the local
+  arm64, x86-64, PowerPC, s390, LoongArch, and SPARC64 configs named by
+  the author, all three RISC-V NOMMU configs, and the generic hardening
+  fragment. The MMU-enabled RISC-V configs are the relevant runtime
+  comparison. [Hardening fragment](/home/sasha/linux-
+  cve/kernel/configs/hardening.config:103)
 
-**Unresolved:** I could not run an m68k build because no cross toolchain
-is installed.
+### Phase 6 — Local applicability
 
-Stable rules checklist:
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile independently identifies 7.3.6. Both
+  freshly generated local RISC-V configs had `CONFIG_COMPAT_BRK=y`
+  before the patch. [Version](/home/sasha/linux-cve/Makefile:2)
+- **6.2 Record:** `git apply --check --verbose` passed against the
+  checkout. I then applied the patch to an isolated copy of the local
+  sources and regenerated both configs. `scripts/diffconfig` reported
+  exactly `COMPAT_BRK y -> n` for each. The RV32 target inherits the
+  edited defconfig. [RV32 build rule](/home/sasha/linux-
+  cve/arch/riscv/Makefile:195)
+- **6.3 Record:** Path-limited history searches found no equivalent
+  override. The generated pre-patch configs independently establish that
+  the weaker default remains effective in this tree.
 
-| Rule | Result |
+### Phase 7 — Subsystem
+
+- **7.1 Record:** **PERIPHERAL** by the requested scope classification.
+  The edit is architecture-specific, although its effect reaches
+  ordinary ELF processes on kernels built from that configuration.
+- **7.2 Record:** The last 20 local `arch/riscv` changes show active
+  maintenance across BPF, device trees, KVM, MM, and architecture fixes.
+  The history in phase 3 establishes that this particular config default
+  is longstanding.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The beneficiaries are users of MMU-enabled RISC-V
+  kernels freshly configured from the affected defconfig or its RV32
+  derivative. Regenerating an existing RV64 configuration with
+  `olddefconfig` preserved its explicit `y`.
+- **8.2 Record:** The trigger is an ordinary ELF exec with address
+  randomization permitted and the boot default in effect. It requires
+  neither elevated privilege nor unusual timing. A sysctl override or
+  the `ADDR_NO_RANDOMIZE` personality can change the outcome.
+- **8.3 Record:** **MEDIUM severity** for a verified gap in exploit
+  mitigation. The local loader skips the independent heap offset on each
+  qualifying exec at level `1`. The evidence does not establish a
+  particular exploited vulnerability, crash, or data loss.
+- **8.4 Record:** **Meaningful benefit and low regression risk.** The
+  patch enables an existing protection for fresh default builds. The
+  specific compatibility risk is software that assumes the old heap
+  layout. Distribution configurations provide evidence that the stronger
+  setting is usable on RISC-V. The source checks and `olddefconfig` test
+  establish how to retain the old behavior where required.
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** In favor are the demonstrated missing mitigation, the
+  maintainer’s identification of the default as erroneous, existing
+  RISC-V distribution practice, and a clean one-symbol change. Weighing
+  against it are the observable layout change and the narrower benefit
+  for systems that already set level `2` or carry their own config.
+  Compatibility with every private RISC-V binary and the number of
+  exposed deployments remain unverified.
+- **9.2 Record:** Assessment against the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9):
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Both local config-generation
+  tests produced exactly the intended change. Runtime behavior was
+  traced in source. |
+  | Real issue affecting users | PASS | The stock defconfig selects a
+  level that skips independent heap randomization on normal exec. |
+  | Important issue | PASS | The omission weakens an existing userspace
+  security mitigation across qualifying processes. |
+  | Small and contained | PASS | One line in one architecture defconfig.
+  |
+  | No new feature or API | PASS | The loader mechanism, Kconfig option,
+  and sysctl already exist locally. |
+  | Applies to this tree | PASS | Identical preimage, clean apply check,
+  and successful configuration generation. |
+
+- **9.3 Record:** No device-ID, quirk, device-tree, build-failure, or
+  documentation exception applies. The justification is the security
+  configuration defect itself.
+- **9.4 Record:** The verified loss of independent heap randomization in
+  fresh default builds outweighs the limited compatibility risk on this
+  tree.
+
+### Verification
+
+| Phase | Actions and results |
 |---|---|
-| Obviously correct | PASS (same as the 5307 and 5272 definitions) |
-| Fixes a real bug | PASS (link failure) |
-| Important issue | PASS under the build-fix exception |
-| Small and contained | PASS (+5 lines, one file) |
-| No new features or APIs | PASS |
-| Applies to this tree | PASS (clean apply) |
-
-**Exception category:** build fix.
-
-## Verification
-- [Phase 1] `git show 8b08200528431` on `origin/master`: message and
-  tags match. The only tag is Greg Ungerer's Signed-off-by.
-- [Phase 2] `asm/nettel.h:28-62`: `extern volatile unsigned short
-  ppdata` is used by `mcf_setppdata()` under `CONFIG_M5307 ||
-  CONFIG_M5407`.
-- [Phase 2] grep: `ppdata` is defined only in `m5272.c:30` and
-  `m5307.c:29`, not in `m5407.c`.
-- [Phase 2] `Kconfig.machine:297-301`: `CLEOPATRA` depends on `(M5307 ||
-  M5407)`. `coldfire/Makefile:30,39`: `m5407.o` is built for M5407 and
-  `nettel.o` for CLEOPATRA.
-- [Phase 2] `Kconfig.cpu`: M5407 sits in the SoC choice block (lines
-  135–310), so there is no duplicate-symbol risk.
-- [Phase 3] `git show 136f148f61fb7`: added `nettel.o` for CLEOPATRA to
-  the common coldfire Makefile in 2012. `git describe --contains` gives
-  for-linus-20120531~….
-- [Phase 3] `git log -S ppdata`: only touched by the 2009 and 2011
-  directory/header merges since then.
-- [Phase 3] `git merge-base --is-ancestor 8b08200528431 HEAD`: not in
-  this tree. `git describe --contains` places it in v7.4.
-- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -m`: one message, no replies.
-- [Phase 4] lei search of lore: no stable discussion found (the query
-  matched loosely).
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
-  upstream patch succeeds.
-- UNVERIFIED: I did not reproduce the link error with a real build
-  because no m68k cross toolchain is installed. The code reading above
-  shows the undefined reference directly.
+| 1 | Located the upstream object with a path-limited subject search.
+Read its full message and trailers with `git show`. Both matched the
+supplied candidate. |
+| 2 | Checked the numstat and full hunk. Read `mm/Kconfig`,
+`mm/memory.c`, `fs/binfmt_elf.c`, `mm/mmap.c`, and the sysctl
+documentation to verify both the advertised default and the additional
+compatibility effects. |
+| 3 | Blamed the insertion neighbors and Kconfig definition. Inspected
+the original defconfig, both cited 2008 commits, and the RISC-V top-
+down-layout commit. Used release ancestry checks, file history, symbol-
+history searches, author-filtered logs, and `MAINTAINERS` to establish
+provenance and prerequisites. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both mbox messages and
+the maintainer pull request. Direct lore HTML requests failed, but
+lore’s mbox interface returned the thread and completed the targeted
+searches. Checked distribution sources and extracted Ubuntu’s packaged
+`.config` after direct source lookups were inconclusive. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace exec dispatch, the ELF callback, randomization helpers, `brk(2)`,
+and sibling config settings. |
+| 6 | Compared `git describe`, Makefile version, ancestry, and defconfig
+blob IDs. Ran `git apply --check`, isolated before-and-after config
+builds, `scripts/diffconfig`, and an RV64 `olddefconfig` test. An
+initial time-limited RV32 run expired. Both RV32 builds completed on
+retry. The checkout’s defconfig remained unchanged. |
+| 7 | Inspected the local RISC-V maintainer entry and the last 20 path-
+limited subsystem commits. |
+| 8 | Cross-checked the generated MMU and ELF settings with the loader’s
+sysctl and personality gates, the `brk` lower bound, distribution
+settings, and the saved-config result. |
+| 9 | Read the checked-out stable rules and applied them to those
+results. **Unverified:** I did not boot a patched RISC-V kernel, measure
+runtime heap placement, establish a specific security incident, or test
+private legacy binaries. The decision rests on the config tests and the
+local code paths. |
 
 **YES**
 
- arch/m68k/coldfire/m5407.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ arch/riscv/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/m68k/coldfire/m5407.c b/arch/m68k/coldfire/m5407.c
-index 23a14416241c8..1f3e30b333982 100644
---- a/arch/m68k/coldfire/m5407.c
-+++ b/arch/m68k/coldfire/m5407.c
-@@ -22,6 +22,11 @@
- 
- /***************************************************************************/
- 
-+/*
-+ *	Some platforms need software versions of the GPIO data registers.
-+ */
-+unsigned short ppdata;
-+
- DEFINE_CLK(pll, "pll.0", MCF_CLK);
- DEFINE_CLK(sys, "sys.0", MCF_BUSCLK);
- 
+diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
+index 04ae305d5511b..933cbf2735eca 100644
+--- a/arch/riscv/configs/defconfig
++++ b/arch/riscv/configs/defconfig
+@@ -52,6 +52,7 @@ CONFIG_JUMP_LABEL=y
+ CONFIG_MODULES=y
+ CONFIG_MODULE_UNLOAD=y
+ CONFIG_BLK_DEV_THROTTLING=y
++# CONFIG_COMPAT_BRK is not set
+ CONFIG_SPARSEMEM_MANUAL=y
+ CONFIG_NET=y
+ CONFIG_PACKET=y
 -- 
 2.53.0
 
