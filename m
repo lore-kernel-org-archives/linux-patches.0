@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870138;
-	b=Ltu8hR6aOQKavE0pL6V/A2EMCB0PEv4KHqkXYDxPEZA0urAgSxG/K1Gg9WtL3n6JZu0b
-	 nnUWo0BytCfSQ2teDsBLVrI8fAQM34obgpl2C5ExT8YnnfNQ6+JB4FX65SEZmeypgnUUM
-	 gipp2DmDSjFXAbtpc4GRDP8WwvobUuvn87di6BsVU5AWEUl6tDoDbfzmtuewAD2/XqvlH
-	 U+bblls/5OiZsGYL5dYfbpEmx8NM1u4Nudt0e/XiD97gDm3Eg65Q8ArTDGb2exnYyzTp4
-	 vBWPsMXZkceDX4ejkJxWQ+qAJYoJoTRe5MiXRyOmK6VS1RAE1HYXgwf9APHc2SIeR0g==
+	t=1797870140;
+	b=Tjh/H90FWdF9qn2drMTy6tIA7Th94Hsd9LVFK8a7iyMdXqCFe+TK22xs4yu7Un0jADm/
+	 kVjt1gzr7nPwGrELLEtkG1l2rkm51zH2sSEfauqShMpoaEB9dSLga/LbF4c7qcNxSvOwb
+	 wCvXNK2UdfVCUeovS2WBKHYr5qR8QjkYfMpjvmW55a+DvDLwuMkmn1Lpk7c9oEliJbuPt
+	 kbIgDiW4K9LOS3jIWVhmIC4OoE7sP1h+FmeLwWNO6S8qe+y8pYnUDwUEnbtLRRaxhSXKE
+	 tp/S0/KbPQ5q+H6pGNKbOvsiuzscSRhT+AzWa2CRhrIlWKgD5r8iX0VXGVby/APkK/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870140;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7FMvuD79eRUwRMCl9MsLiUlWYmHR7t+DrNv+STdNFQU=;
-	b=Vy9lxdn9tci3X+JMDJNmgUnfKygp00RITUEz2TEUDgSQaCZi3DK6UyLBQJDPwK4DMIS7
-	 mZjyJzQI5glRJsev+lvSwXms3dIeuWfNhXnHuKEF3JisoVdc7JvCUAW8escd1mjuPiY0v
-	 07m92lCkQMNi0yh9V4s57ox+7Ic7jHzq/bAjSJUlyTlamQGhv94tkkXM+Opd32UVvqmvk
-	 KEnAA3m3fj+61vhIgb39XIMCDj04bQDo0BrVxSfDZ3g+i6pN8Q1UaA7ibTJTPC9ZQgb/S
-	 RMAiDKZQErleGE20f+jI/mfsNVolAX9wHEE1dM6Zxg9nkoLmWHf+v5RLrSDrUaPC5nA==
+	bh=wcsmTDDumTLDM8Dow0GQBSdpMZEdoalXvKDwiFOqwjA=;
+	b=MmBsYHGB5ofWogWI0/oOJx5DUE6PzGPj3Fp1Y2ZbZ+vKM/O5kWOzeUMNYqmMpYhZNRQF
+	 B9wdBJJlq29iW3eVqgmb0WgBQBTFvTV5S2TzfSxogMvb2f9DUkMvmIsFQzxJ9jJ4xTktI
+	 ZCQf9V8SPL8ne8A8eXHmiwT34gxNnkkCwrksnlA7IddbZ73C3rZii4+Wy6LZ7pClrWXgT
+	 3hvEjI8AOFRadqBj6OOilXE6LMlhUx7NiuODENS91QhmIhP5VcJJBNo/vw6XtTlMBUCpz
+	 pUWcCUXJSr6d/AgJU4htfAhQXpDEi1A8XlUesxAO3MI/lfzdlW0b1UN5Lh/7vQkG94w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j20j8Yzs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qRvsW2hf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04447606A31A;
-	Mon, 21 Dec 2026 16:22:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 284DD606A31A;
+	Mon, 21 Dec 2026 16:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j20j8Yzs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 194721F000D9;
-	Mon, 21 Dec 2026 16:22:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qRvsW2hf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D8B91F000D9;
+	Mon, 21 Dec 2026 16:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870137;
-	bh=7FMvuD79eRUwRMCl9MsLiUlWYmHR7t+DrNv+STdNFQU=;
+	s=korg; t=1797870140;
+	bh=wcsmTDDumTLDM8Dow0GQBSdpMZEdoalXvKDwiFOqwjA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j20j8YzsHHgv/Q/DDshPNLZhiHWlMQOuxd3zvTIOs+ON/VqvWhXs69rcXcJyI0I1D
-	 +SHzMguaKZjepvqV583Yv2v4+JHK2GQmGb6xQqw3uaJekJ2hgzAJPbLqUwYfMBeJP8
-	 rRg2002MT7nzps2CmTBLF+hNnx6enkjfesveStFg=
+	b=qRvsW2hfYPosyhQXhRfjg3QpxnNXB3VWMXo0Pn9+ulWtUhPsDFNW8mi10zVZ6W+p2
+	 4V/n6PmqUejUTdTk32phHe+Tpf+BQT3qPxfqAb/GLv0gMM2NNY3PA85kbVGO4/DbRy
+	 hPX07nAGXXzWtVTiXpJ154MqfehQIIpuwMAWYbb4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fengnan Chang <changfengnan@bytedance.com>,
-	Christoph Hellwig <hch@lst.de>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Zhenwen Liang <zhenwenliang@google.com>,
+	Zi Yan <ziy@nvidia.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 314/336] iomap: only poll direct I/O that is a single bio
-Date: Mon, 21 Dec 2026 16:54:15 +0100
-Message-ID: <20261221155110.682309081@linuxfoundation.org>
+Subject: [PATCH 6.18 315/336] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test before the huge_zero_folio load
+Date: Mon, 21 Dec 2026 16:54:16 +0100
+Message-ID: <20261221155110.705210746@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,183 +71,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fengnan Chang <changfengnan@bytedance.com>
+From: Zhenwen Liang <zhenwenliang@google.com>
 
-[ Upstream commit c71970a5af4a3fb8fb233a802215dc6da023663b ]
+[ Upstream commit 09462829c7cb71d458fe3214fbf169e15c031adf ]
 
-An io_uring IOPOLL ring sets IOCB_HIPRI, and iomap marks a bio
-REQ_POLLED and stores it in iocb->private. A polled bio raises no
-interrupt, and the caller can only poll it after __iomap_dio_rw()
-returns. If __iomap_dio_rw() instead waits for the dio itself, nothing
-polls the bio and the I/O stalls until the request times out. NVMe then
-reaps the completion from its timeout handler, after 30 seconds by
-default.
+With CONFIG_PERSISTENT_HUGE_ZERO_FOLIO=n, mm_get_huge_zero_folio() tests
+MMF_HUGE_ZERO_FOLIO with a plain test_bit() and then loads
+huge_zero_folio, ordered only by a control dependency.
 
-__iomap_dio_rw() already does not poll sync kiocbs, and a mapping that
-needs completion work clears IOCB_HIPRI. But it can still wait for a
-dio that has a polled bio:
+A reader can see the flag set by another thread of the same mm and still
+load a stale huge_zero_folio value.
 
-- IOMAP_DIO_FORCE_WAIT: for example, an XFS unaligned write ending at
-  or past i_size (such as 512 bytes at offset 7680 of an 8 KiB file,
-  which needs neither completion work nor tail zeroing), or an ext4
-  unaligned write over a written block followed by an unwritten block.
-  The first bio is submitted as polled before the dio waits for it.
+If that value is NULL, the fault falls back to a normal page. But the
+stale value can also be an old huge zero folio that the shrinker has
+already freed:
 
-- A short I/O that sets wait_for_completion after submission: -EFAULT
-  with IOMAP_DIO_PARTIAL (gfs2) and -ENOTBLK (gfs2 and f2fs direct
-  writes to a hole). The bio for the first mapping may already be
-  polled.
+    faulting thread                 other CPUs
+    ===============                 ==========
+    loads huge_zero_folio early
+                                    shrinker frees that folio
+                                    sibling thread installs a new one
+                                    and sets MMF_HUGE_ZERO_FOLIO
+    sees MMF_HUGE_ZERO_FOLIO
+    maps the freed folio
 
-In addition, a non-extending sub-block write ending at an unaligned
-i_size does not set IOMAP_DIO_COMP_WORK, so iomap_dio_bio_iter()
-submits a second tail-zeroing bio via iomap_dio_zero() after the data
-bio. Clearing IOCB_HIPRI before the loop in that case keeps the rule
-simple and strict: a polled dio never submits more than one bio.
+The faulting process then maps a freed page, through which it can
+read whatever data the page gets reused for.
 
-Move the single-bio polling check into iomap_dio_bio_iter_one(), keeping
-iomap_dio_zero() out of the polling path completely: only poll a bio
-that starts at iocb->ki_pos and carries all of iter->len, and only if
-!dio->wait_for_completion. Once that bio is submitted the iteration is
-done, so nothing can make __iomap_dio_rw() wait for it. Clear
-IOCB_HIPRI in iomap_dio_bio_iter() when a sub-block write at or beyond
-i_size will emit a tail-zeroing bio, initialize dio->wait_for_completion
-up front, and drop the now-redundant IOCB_HIPRI clears.
+Add mm_flags_test_acquire() and use it for this test; it pairs with the
+full barrier of mm_flags_test_and_set().
 
-Normal single-bio I/Os remain polled. Multi-mapping I/Os (such as
-fragmented files or reads whose initial mapped extent is followed by a
-hole or unmapped space past EOF) are no longer partially polled.
-
-Reproduced with io_uring IOPOLL on null_blk with poll queues and on
-NVMe:
-- XFS: a 512-byte write at offset 7680 of an 8 KiB file
-  (IOMAP_DIO_FORCE_WAIT, single bio).
-- gfs2: an 8 KiB read of a file whose second block is a hole, into a
-  buffer whose second page is not faulted in (-EFAULT with
-  IOMAP_DIO_PARTIAL), and an 8 KiB write over a mapped block followed
-  by a hole (-ENOTBLK).
-- ext4: a 4 KiB write at offset 2 KiB over a written block followed by
-  an unwritten one (IOMAP_DIO_FORCE_WAIT), and a 512-byte overwrite at
-  offset 512 ending at an unaligned 1024-byte i_size (verified via
-  submit_bio kprobe that neither data nor tail-zeroing bio sets
-  REQ_POLLED).
-Each case completes in sub-millisecond latency without timeouts and
-reads back correctly. 4 KiB random read and write with io_uring IOPOLL
-on ext4 stay polled with unchanged IOPS, and xfstests (-g aio -g rw
--g io_uring) shows no regressions on ext4, XFS, or gfs2.
-
-Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
+Fixes: 6fcb52a56ff6 ("thp: reduce usage of huge zero page's atomic counter")
 Cc: stable@vger.kernel.org
-Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
-Link: https://patch.msgid.link/20261202121922.1633960-1-changfengnan@bytedance.com
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: placed the polling check directly in iomap_dio_bio_iter() because iomomap_dio_bio_iter_one() is missing ]
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261130125301.211855-1-zhenwenliang@google.com
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+[ david: adjust description ]
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Placed the acquire operation after the existing persistence check in the shared mm_get_huge_zero_folio() implementation. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/iomap/direct-io.c |   45 ++++++++++++++++++++++-----------------------
- 1 file changed, 22 insertions(+), 23 deletions(-)
+ include/linux/mm.h |    5 +++++
+ mm/huge_memory.c   |    6 +++++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -61,16 +61,8 @@ static struct bio *iomap_dio_alloc_bio(c
- static void iomap_dio_submit_bio(const struct iomap_iter *iter,
- 		struct iomap_dio *dio, struct bio *bio, loff_t pos)
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -806,6 +806,11 @@ static inline bool mm_flags_test(int fla
+ 	return test_bit(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
+ }
+ 
++static inline bool mm_flags_test_acquire(int flag, const struct mm_struct *mm)
++{
++	return test_bit_acquire(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
++}
++
+ static inline bool mm_flags_test_and_set(int flag, struct mm_struct *mm)
  {
--	struct kiocb *iocb = dio->iocb;
--
- 	atomic_inc(&dio->ref);
+ 	return test_and_set_bit(flag, ACCESS_PRIVATE(&mm->flags, __mm_flags));
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -305,7 +305,11 @@ struct folio *mm_get_huge_zero_folio(str
+ 	if (IS_ENABLED(CONFIG_PERSISTENT_HUGE_ZERO_FOLIO))
+ 		return huge_zero_folio;
  
--	/* Sync dio can't be polled reliably */
--	if ((iocb->ki_flags & IOCB_HIPRI) && !is_sync_kiocb(iocb)) {
--		bio->bi_opf |= REQ_POLLED;
--		WRITE_ONCE(iocb->private, bio);
--	}
--
- 	if (dio->dops && dio->dops->submit_io) {
- 		dio->dops->submit_io(iter, bio, pos);
- 	} else {
-@@ -338,6 +330,7 @@ static inline bool iomap_dio_can_use_fua
+-	if (mm_flags_test(MMF_HUGE_ZERO_FOLIO, mm))
++	/*
++	 * Paired with the full barrier of mm_flags_test_and_set().
++	 * The flag implies huge_zero_folio is visible.
++	 */
++	if (mm_flags_test_acquire(MMF_HUGE_ZERO_FOLIO, mm))
+ 		return READ_ONCE(huge_zero_folio);
  
- static int iomap_dio_bio_iter(struct iomap_iter *iter, struct iomap_dio *dio)
- {
-+	struct kiocb *iocb = dio->iocb;
- 	const struct iomap *iomap = &iter->iomap;
- 	struct inode *inode = iter->inode;
- 	unsigned int fs_block_size = i_blocksize(inode), pad;
-@@ -424,10 +417,15 @@ static int iomap_dio_bio_iter(struct iom
- 	/*
- 	 * The rules for polled IO completions follow the guidelines as the
- 	 * ones we set for inline and deferred completions. If none of those
--	 * are available for this IO, clear the polled flag.
-+	 * are available for this IO, or if a sub-block write at or beyond EOF
-+	 * will submit a tail-zeroing bio (matching the check below), clear the
-+	 * polled flag.
- 	 */
--	if (!(dio->flags & (IOMAP_DIO_INLINE_COMP|IOMAP_DIO_CALLER_COMP)))
--		dio->iocb->ki_flags &= ~IOCB_HIPRI;
-+	if (!(dio->flags & (IOMAP_DIO_INLINE_COMP | IOMAP_DIO_CALLER_COMP)) ||
-+	    ((dio->flags & IOMAP_DIO_WRITE) &&
-+	     ((pos + length) & (fs_block_size - 1)) &&
-+	     pos + length >= i_size_read(inode)))
-+		iocb->ki_flags &= ~IOCB_HIPRI;
- 
- 	if (need_zeroout) {
- 		/* zero out from the start of the block to the write offset */
-@@ -453,7 +451,7 @@ static int iomap_dio_bio_iter(struct iom
- 					  GFP_KERNEL);
- 		bio->bi_iter.bi_sector = iomap_sector(iomap, pos);
- 		bio->bi_write_hint = inode->i_write_hint;
--		bio->bi_ioprio = dio->iocb->ki_ioprio;
-+		bio->bi_ioprio = iocb->ki_ioprio;
- 		bio->bi_private = dio;
- 		bio->bi_end_io = iomap_dio_bio_end_io;
- 
-@@ -494,10 +492,16 @@ static int iomap_dio_bio_iter(struct iom
- 		nr_pages = bio_iov_vecs_to_alloc(dio->submit.iter,
- 						 BIO_MAX_VECS);
- 		/*
--		 * We can only poll for single bio I/Os.
--		 */
--		if (nr_pages)
--			dio->iocb->ki_flags &= ~IOCB_HIPRI;
-+		 * Only async bios can be polled, and polling is only supported
-+		 * for a single bio covering the entire request.  Once that bio
-+		 * is submitted the iteration is done, so a short I/O can't make
-+		 * __iomap_dio_rw() wait for it later.
-+		 */
-+		if ((iocb->ki_flags & IOCB_HIPRI) && !dio->wait_for_completion &&
-+		    pos == iocb->ki_pos && n == iter->len) {
-+			bio->bi_opf |= REQ_POLLED;
-+			WRITE_ONCE(iocb->private, bio);
-+		}
- 		iomap_dio_submit_bio(iter, dio, bio, pos);
- 		pos += n;
- 	} while (nr_pages);
-@@ -656,6 +660,7 @@ __iomap_dio_rw(struct kiocb *iocb, struc
- 	dio->error = 0;
- 	dio->flags = 0;
- 	dio->done_before = done_before;
-+	dio->wait_for_completion = wait_for_completion;
- 
- 	dio->submit.iter = iter;
- 	dio->submit.waiter = current;
-@@ -758,15 +763,9 @@ __iomap_dio_rw(struct kiocb *iocb, struc
- 	inode_dio_begin(inode);
- 
- 	blk_start_plug(&plug);
--	while ((ret = iomap_iter(&iomi, ops)) > 0) {
-+	while ((ret = iomap_iter(&iomi, ops)) > 0)
- 		iomi.status = iomap_dio_iter(&iomi, dio);
- 
--		/*
--		 * We can only poll for single bio I/Os.
--		 */
--		iocb->ki_flags &= ~IOCB_HIPRI;
--	}
--
- 	blk_finish_plug(&plug);
- 
- 	/*
+ 	if (!get_huge_zero_folio())
 
 
