@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873668;
-	b=hIXC+r3+CWtLyK7pYRsKVPvDOkwPOU+nnW1j8yJJut9SRCEaBtPavjiBUkBdpNclkU4z
-	 z+85yfN5h4w8UzpJczT34pyandepH17DGfMO80lNOqwdn1QINe1YiJ4lm+ZoCHaHsLIaG
-	 RihNVmHC/+3SxaRkDGr9nS/BdYH1KoKbUDrbG2m753DnqaOGDUWtMFS+eTu/mASqn4lF1
-	 1AZXBkuWVBYmKflg31zjQZ1h5hLkaLCmQq8P8QFKSuqQ2XXGQ+Svv9bVeE3gmqYGBaxAd
-	 unN7ezzLpqQh9V+bSVBsDvF3F8Eq/A2IAhukw+d5kFdjv7mEkqInaWc9QO7Z87MBIHA==
+	t=1797873670;
+	b=VGJ/cP5O0nC9w1tF6sD4dD+AgnpmxrnG3FXRqgbQUFHJt6r7zkMgPMwZ2ExVYIm2zmIN
+	 7rBE5tFm6ES5ChH2IbPkJLHlDeGb10ToCTQx/dIyWHGwzSfLirmha3PFVyeWpYR1+LQ2v
+	 OUu48d06sTV3t4iLRf9+lg0dnjCs9HGGU1kVTEktSDoMsbZeM63W+hD8TbM5/Y6SEhYe9
+	 v85gP4zRKKLI+XaWkgYHKYyIvOgQTp1QjhDY6TresZ8RuXHU8pbcj/DdC/ZvphKtxthwn
+	 i/+RHpvhPQWypRKjpn41P+8L6/a4AU+45IjHHgIAYA4UnFnRUSWAHyJ3RHrrhzn+Ulg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873670;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mSXEbPn7Jy/olr6lRc62FCcM7/U53TR201iw1hORKjc=;
-	b=SVAyLJ3nGazFCEARTe4C833piT91vSc8jWBSLN594aAcE0UKl6uTfYbrBEfOBjcAJmKk
-	 uzv3qu2QVXmORjRQUtyuu90ZwLJk8KuEAJyQEPth4OlgJLErc4K0bxbqnluCmOS9aFPcB
-	 1o3kJDRFHYldE4/6Arb5lPdWV+OEaLWkUof5raW8KA3Smta8Id9opZkAg3LxtDWzodxiX
-	 L14z8UyEcWwGw8a223dB9fGGOr7ov9Yb4uXVJCwoRtjYvLedYWDbvQOdiNI1Qjv6oH7q1
-	 ILk/2/UQeAkvONH0UP74M2Sm3wSjRoFeXYYgCF1sL3RGP78938Ua/xc2mBH5hmd3WNg==
+	bh=LJeU8/jMgnnO4YWw63ThHefUBAXtyOB2TQPzCZZB43o=;
+	b=EMkMc+FREpJFuGDgjYg0vZLpSqEs2ZSUfMxSrdC4CMNE+fLvvFKarAlit404k8ml63ho
+	 bXNEKoY6XQyOuSqGvQSHh+AdC5x5tG+vtNafWBcxol3wBiKfAqfYqqkGCWlCJeTYpkcet
+	 Injolfb44Vdw9TzSenO9rLR7bGiYcNdAKj5n1i4WKvSuLhd+iRahBTA27YP/Nd5h031g5
+	 qcg7+jKi2nmcpeg4oJv2L7jsQsXHUNMnHZ1Zjj4DnX5N7ZgwRByCeQuyVQzq6pITDBvYC
+	 vZobjPaSqlh+4Qs61q2uitHV9rpegb8GiMe+LTzXBgnFqMLNq4RizCv8ldYjBCFV0+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpPffOnh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFZmb74I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE22560A0333;
-	Mon, 21 Dec 2026 17:21:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A89A607D6C1;
+	Mon, 21 Dec 2026 17:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpPffOnh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E211F000DC;
-	Mon, 21 Dec 2026 17:21:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFZmb74I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566DF1F000DC;
+	Mon, 21 Dec 2026 17:21:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873668;
-	bh=mSXEbPn7Jy/olr6lRc62FCcM7/U53TR201iw1hORKjc=;
+	s=k20260515; t=1797873670;
+	bh=LJeU8/jMgnnO4YWw63ThHefUBAXtyOB2TQPzCZZB43o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jpPffOnh2nXg7g0EvtxpXfDDmYgqutPOUkVGnQjkc4cK5FqjKmwq97oOeF0QQHhLd
-	 nhMx1ZhosQTEr0+qZKV7j/A20uMoqjw0A81mnpCa+koGzFySrScjhluKl3ItqjQNSs
-	 FdtDkuGM3vlYhym6BM5g8s2Brj9zmRxoQqiawLy33SKSIKRJIt+5/WyALxJkmVN2+D
-	 cRU6umIsH5UwNGLsoynpkMIihzrbOKpMHfiqsGHeeWP8V6pvd77Y+tXlhMk5Jdbfon
-	 XzjMWMpm99MYPuNrCdIqhbwWq9BSjDN2SVO/H2wtI60pEO+EuecYSvKPmfoQpYrVsV
-	 Oo0TB/23QgVuA==
+	b=WFZmb74Id7+E72F9M7UYNuFPiD05ky5zrkJJ5HbhF0e7Dk36mLDTWcCw4mXkbRNY/
+	 OxQzwwHOsHUhYbBxPjTq7x+HIuOIvqDdgvXgMwSWDYn6F9+dO4W9EF4KkhlUHuqkzD
+	 snDYV81SBB8IkreVlyHDpvNXG0cPyoUviMql6hHl5koJnJ0uB9j+njxgyQwZmN9QQ7
+	 GmdKNEcthpf4+wxWrYr0G0p+GJ6lc6aePomanrR1EGR5bb/vUmq01lWNe8LxhJHdQG
+	 qenil4zNw1Fb3SBx0pT1zA+ozzgEbqHZBemSndpLkn7TfYb/QqIgEjcePPLf+gJuC3
+	 fslRdBJLgwguA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alessio Faina <alessio.faina@canonical.com>,
-	Andrea Mayer <andrea.mayer@uniroma2.it>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Christian Brauner <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	viro@zeniv.linux.org.uk,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/net: skip srv6_end_dt[4/6]_l3vpn_test.sh if vrftable not available
-Date: Mon, 21 Dec 2026 11:52:51 -0500
-Message-ID: <20261221171316.1184659-256-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] coredump: refuse negative skips
+Date: Mon, 21 Dec 2026 11:52:52 -0500
+Message-ID: <20261221171316.1184659-257-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,378 +69,329 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alessio Faina <alessio.faina@canonical.com>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 6a64e9d76a794aacbe06f5a3fbf4e5d4542392f7 ]
+[ Upstream commit 15809d78acf4b79a8e3d77144a86abbf369f57df ]
 
-In case iproute2 is older than version 5.11.0, released ~Feb 23, 2021,
-the vrftable support is not available and the tests
-contained in the following 2 test files
- - srv6_end_dt4_l3vpn_test.sh
- - srv6_end_dt6_l3vpn_test.sh
-are failing in some kernel backports.
-This is the result of one of those tests in an unsupported environment:
+The dump_skip_to() helper calculates a relative skip based on the
+absolute positon of the coredump:
 
- ##########################################################################
- TEST SECTION: SRv6 VPN connectivity test among hosts in the same tenant
- ##########################################################################
+	cprm->to_skip = pos - cprm->pos;
 
-    TEST: Hosts connectivity: hs-t100-1 -> hs-t100-2 (tenant 100)    [FAIL]
+That's easy to mess up for callers and one already did. This risk
+endless zero PAGE_SIZE loops or overwriting already written coredump
+data thereby corrupting the dump.
 
-    TEST: Hosts connectivity: hs-t100-2 -> hs-t100-1 (tenant 100)    [FAIL]
+I don't think skipping backwards has any meaning. So warn and refuse.
 
-    TEST: Hosts connectivity: hs-t200-3 -> hs-t200-4 (tenant 200)    [FAIL]
-
-    TEST: Hosts connectivity: hs-t200-4 -> hs-t200-3 (tenant 200)    [FAIL]
-
-The test installs a route with the vrftable feature; if this feature is
-not available, the approach taken is to skip the test rather than
-failing it.
-
-Signed-off-by: Alessio Faina <alessio.faina@canonical.com>
-Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-Link: https://patch.msgid.link/20260907100631.1923148-1-alessio.faina@canonical.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20260820-work-coredump-sparse-v2-2-ba32dd718c51@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6a64e9d76a79` to the checked-out Linux v7.3.6 tree.** With
-iproute2 5.5.0, I reproduced four false connectivity failures in each
-selftest. The patch made both scripts return kselftest’s skip code `4`.
-With iproute2 7.3.0, both scripts passed all 18 checks before and after
-the change in the validation runs described below. The patch applies
-cleanly.
+Backport `15809d78acf4` to the checked-out **v7.3.6** tree. A PowerPC
+spufs coredump writer in this tree can emit eight bytes for a four-byte
+ELF note, then ask `dump_skip_to()` to move backward by four bytes. The
+next write can overwrite part of the note or start an enormous zero-fill
+on a pipe or socket. The two-line guard prevents both operations and
+applies cleanly. The spufs writer still needs its own size correction to
+guarantee a well-formed core file.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `selftests/net`, action `skip`. Check
-  whether the environment can install the required SRv6 route before
-  running the End.DT4 or End.DT6 VPN test.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Alessio
-  Faina <alessio.faina@canonical.com>`, `Reviewed-by: Andrea Mayer
-  <andrea.mayer@uniroma2.it>`, the `Link` below, and `Signed-off-by:
-  Jakub Kicinski <kuba@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link traile
-  r](https://patch.msgid.link/20260907100631.1923148-1-
-  alessio.faina@canonical.com)
-- **1.3 Record:** Before iproute2 5.11.0, the route parser rejects
-  `vrftable`. Setup continues without the decapsulation routes, and the
-  same-tenant pings fail in both directions for tenants 100 and 200. The
-  original report identifies `5.15.0-139-generic` as the kernel on which
-  the author observed this. The relevant version boundary is in the
-  userspace tool. [Original report and maintainer
-  diagnosis](https://lkml.rescloud.iu.edu/2608.3/06508.html)
-- **1.4 Record:** This is an explicit test-result correctness fix. The
-  existing failure tells the operator that VPN connectivity failed even
-  though setup could never establish the VPN being tested.
+- **1.1 Record:** Subsystem `coredump`, action **refuse**. The patch
+  rejects an absolute skip target behind the current coredump position.
+- **1.2 Record:** The commit has two trailers. `Signed-off-by: Christian
+  Brauner (Amutable) <brauner@kernel.org>` and `Link:` to the original
+  submission. There are no `Fixes`, `Reported-by`, `Tested-by`,
+  `Reviewed-by`, `Acked-by`, or `Cc` trailers in the commit. A separate
+  testing reply is recorded in Phase 4. [Original
+  submission](https://lore.kernel.org/all/20260820-work-coredump-
+  sparse-v2-2-ba32dd718c51@kernel.org/)
+- **1.3 Record:** The author identifies the unchecked subtraction `pos -
+  cprm->pos` and says a caller already supplied a backward target. The
+  reported consequences are repeated page-sized zero writes and
+  overwriting earlier dump data. The message gives no affected version,
+  stack trace, or reproduction results.
+- **1.4 Record:** This is an explicit correctness fix. The companion
+  submission identifies the caller, and the local source confirms the
+  arithmetic.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and mechanism
 
-- **2.1 Record:** `srv6_end_dt4_l3vpn_test.sh` and
-  `srv6_end_dt6_l3vpn_test.sh` each gain 21 lines, for **42 additions
-  and zero deletions**. Each gains one shell function and one top-level
-  call.
-- **2.2 Record:** Previously, passing the root, `ip`, and VRF sysctl
-  checks led straight to topology setup. Each new hunk inserts a probe
-  at that point. It creates a temporary network namespace, enables VRF
-  strict mode, brings up a VRF bound to table 100, and tries to install
-  an IPv6 route using the script’s own `End.DT4` or `End.DT6` action.
-  Both branches call `cleanup_ns`. A rejected route exits `4`; a
-  successful probe proceeds to the existing tests.
-- **2.3 Record:** The bug is a missing prerequisite check. An executable
-  `ip` and an available VRF sysctl do not establish that the installed
-  `ip` understands the route syntax. Trying the route also handles
-  versions that parse the feature before advertising it in help.
-  [Maintainer’s explanation](https://lore.kernel.org/netdev/202608280423
-  57.1d6e802448752a8fdff5a485@uniroma2.it/)
-- **2.4 Record:** The fix is contained and checks the operation both
-  tests need. Its principal weakness is diagnostic precision. **Any**
-  error from the probe’s route addition becomes a skip, including a
-  genuine kernel route-installation regression. The command suppresses
-  its error output. Packet-forwarding failures after a successful probe
-  still reach the existing assertions.
+- **2.1 Record:** One file, `fs/coredump.c`, **+2/−0**. The only changed
+  function is `dump_skip_to()`.
+- **2.2 Record:** Previously every call replaced `cprm->to_skip` with
+  the difference. The new guard warns once and returns when `pos <
+  cprm->pos`, preserving any existing pending skip. An equal target
+  still sets the skip to zero. A forward target still sets the requested
+  distance. [Local helper]( /home/sasha/linux-cve/fs/coredump.c:1259)
+- **2.3 Record:** This is a signed-offset and length bug. `to_skip` is
+  `loff_t`, but `__dump_skip()` takes `size_t`. On the affected 64-bit
+  path, a pending `-4` becomes a huge unsigned length. Nonseekable
+  output consumes that length in page-sized zero writes. Seekable output
+  passes it to `vfs_llseek()` as a signed relative offset, which can
+  move the file position back four bytes. The loop can exit on
+  interruption or write failure, so a permanent system hang is not
+  established. [Field types](/home/sasha/linux-
+  cve/include/linux/coredump.h:29) · [Skip
+  implementation](/home/sasha/linux-cve/fs/coredump.c:1227)
+- **2.4 Record:** The comparison acts before the invalid distance enters
+  either output path. It adds no locking, allocation, or interface
+  change. Two limitations matter for stable: the writer may already have
+  emitted a malformed note, and the new warning can panic a system
+  configured with `panic_on_warn=1`. [Warning
+  handling](/home/sasha/linux-cve/kernel/panic.c:528)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both the unguarded route commands and
-  the original prerequisite checks to Andrea Mayer’s `2195444e09b4` for
-  DT4 and `2bc035538e16` for DT6. Both first appeared in the v5.11
-  development cycle and are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. The two introduction
-  commits were verified independently through blame, their diffs, and
-  ancestry.
-- **3.3 Record:** Relevant local changes include `7844ec21a915` for
-  kselftest skip codes, `7b2d941c81bc` and `792cd1dbc8a2` for unique
-  namespaces, and `3f68f59e9593` for using `setup_ns` in SRv6 tests. The
-  candidate is a standalone patch.
-- **3.4 Record:** Faina previously fixed the sibling End.DT46 selftest’s
-  iproute2 prerequisite in `6217246bc5bf`. Mayer authored both tests
-  under review and is their listed SRv6 maintainer. [Local MAINTAINERS
-  entry](/home/sasha/linux-cve/MAINTAINERS:19230)
-- **3.5 Record:** Both scripts already source `lib.sh`, which supplies
-  `setup_ns`, `cleanup_ns`, and `ksft_skip=4`. No prerequisite backport
-  is needed. [Namespace helpers](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib.sh:189)
+- **3.1 Record:** Plain blame points to `9c7417b5ec44`, which moved the
+  helper. Move-aware blame and a path-limited history search trace the
+  subtraction to `d0f1088b31db`, first released in **v5.13**. The spufs
+  writer mismatch originated separately in `5456ffdee666`, first
+  released in **v5.8**. Both are ancestors of local `HEAD`.
+- **3.2 Record:** The candidate has no `Fixes:` target. The companion
+  spufs patch names `5456ffdee666`. Its diff confirms the conversion to
+  callbacks that emit the full saved fields while the note table
+  continues to declare four bytes.
+- **3.3 Record:** Recent local coredump changes cover signal
+  interruption and releasing parked threads. The candidate’s upstream
+  parent is v7.3-rc1. It was posted in a larger series, but its diff
+  uses only fields and helpers already present locally.
+- **3.4 Record:** `MAINTAINERS` lists Christian Brauner as a VFS
+  maintainer covering `fs/*`. His local history includes `2f22342b9f4c`
+  on interrupted coredumps and `b0eca0edddf4` on releasing parked
+  threads. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:10061)
+- **3.5 Record:** No prerequisite was identified for the guard. The
+  spufs note-size correction addresses the producer independently. The
+  later sparse-socket protocol changes are unnecessary for this
+  backport.
 
-### Phase 4 — Mailing-list review
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched v3 by patch ID. The threads establish
-  three revisions. V1 checked help text and included DX4/DX6. Mayer
-  identified the parser-versus-help distinction and explained why the DX
-  tests were outside scope. V2 probed a real route in the two DT tests.
-  V3 corrected the subject and commit message. Mayer reviewed v3. I
-  found no outstanding objection or reviewer stable nomination in those
-  threads. [V1 discussion](https://lore.kernel.org/netdev/20260824091537
-  .2305107-1-alessio.faina@canonical.com/) · [V2 review](https://lore.ke
-  rnel.org/netdev/20260904202546.a888aad9efbbf113aa1db900@uniroma2.it/)
-  · [V3 review](https://lore.kernel.org/netdev/20260909152418.b94e314757
-  b1a88dd5400b17@uniroma2.it/)
-- **4.2 Record:** Original recipients included Mayer, Kicinski, David
-  Miller, Eric Dumazet, Paolo Abeni, Shuah Khan, Simon Horman, and the
-  netdev, linux-kselftest, and linux-kernel lists. Mayer supplied the
-  recorded review.
-- **4.3 Record:** Faina supplied the route-parser error and packet-loss
-  output, then reported testing the proposed route probe with multiple
-  iproute2 versions. The discussion documents one reporter. [Bug
-  report](https://lore.kernel.org/netdev/ao7S04LkWVXAQpgq@cicciput/) ·
-  [Author’s probe
-  results](https://lore.kernel.org/netdev/apbe0PAvaes977l-@cicciput/)
-- **4.4 Record:** V3 contains one patch. The earlier End.DT46 change is
-  related precedent and supplies no code dependency.
-- **4.5 Record:** Searches of the stable archive by subject and by
-  script name plus `vrftable` found no matching stable-specific
-  discussion. That search result carries no weight in the technical
-  verdict.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **v2 02/22**.
+  It found an 11-patch v1 and a 22-patch v2. The v1 cover does not list
+  the guard. The committed diff matches v2, the latest submission found.
+  R Nageswara Sastry replied with `Tested-by` on a ppc64le IBM POWER
+  LPAR running 7.3-rc2. The reply does not say the Cell-specific failure
+  was exercised. I found no objection or stable nomination in the direct
+  replies to this patch. [v1
+  cover](https://lore.kernel.org/all/20260811-work-coredump-
+  sparse-v1-0-cd3e8b1e356d@kernel.org/) · [v2
+  patch](https://lore.kernel.org/all/20260820-work-coredump-
+  sparse-v2-2-ba32dd718c51@kernel.org/) · [Testing reply](https://lore.k
+  ernel.org/all/30360c50-0238-40e8-b598-bdfda1141cc8@linux.ibm.com/)
+- **4.2 Record:** Original recipients included VFS maintainers Alexander
+  Viro and Christian Brauner, VFS reviewer Jan Kara, and the fsdevel,
+  PowerPC, MM, kernel, and kselftest lists. The testing reply is the
+  independent endorsement I found for this individual patch.
+- **4.3 Record:** An earlier spufs submission credits Yuhao Jiang with
+  reporting the note-size mismatch. Its author followed up with a
+  successful PowerPC build and explicitly said they lacked Cell/PS3
+  hardware for runtime testing. No affected-user count or observed
+  production outage was verified. [Earlier
+  report](https://lore.kernel.org/all/20260814-spufs-
+  groupa-v1-3-f38f7549ce20@gmail.com/) · [Testing follow-up](https://lor
+  e.kernel.org/all/20260814162538.669042-1-whi4ed0g@gmail.com/)
+- **4.4 Record:** Patch 01/22 corrects the three spufs callbacks to emit
+  the declared four bytes. Patch 02/22 independently prevents an invalid
+  skip from reaching the output layer. Only the former corrects the
+  underlying ELF note contents. [Companion
+  patch](https://lore.kernel.org/all/20260820-work-coredump-
+  sparse-v2-1-ba32dd718c51@kernel.org/)
+- **4.5 Record:** The stable archive contains both the earlier spufs
+  proposal and patch 01/22, with explicit stable copies for the caller
+  bug. A separate subject search found no stable-list discussion of the
+  generic guard itself.
 
 ### Phase 5 — Code paths
 
-- **5.1 Record:** The only new function is
-  `test_vrftable_supp_or_ksft_skip()`, defined separately in each
-  script.
-- **5.2 Record:** Each definition has one caller, at script startup
-  after the VRF sysctl check. Both scripts are registered in the network
-  selftest `TEST_PROGS` list. [Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/net/Makefile:94)
-- **5.3 Record:** The probe calls the existing namespace helpers and
-  `ip`. On the original path, `setup()` calls `setup_vpn_config()` four
-  times. Each installation of the decapsulation route is unchecked, and
-  execution continues to the routing-rule setup. [DT4
-  route](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh:295) · [DT6
-  route](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh:305)
-- **5.4 Record:** The observed failure path is `host_vpn_tests()` →
-  `check_and_log_hs_connectivity()` → `check_hs_connectivity()` →
-  `ping`. `log_test()` records the unexpected ping status and sets the
-  script result to `1`. This path runs when an operator or test runner
-  invokes the selftest.
-- **5.5 Record:** `srv6_encap_lookup_l3vpn_test.sh` already probes route
-  installation in a temporary namespace. The DT46 sibling checks `ip`
-  help for its particular action. The maintainer explained why that help
-  check would incorrectly skip supported DT4/DT6 environments. [Existing
-  route probe](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_encap_lookup_l3vpn_test.sh:966) ·
-  [DT46 check](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_end_dt46_l3vpn_test.sh:539)
+- **5.1 Record:** `dump_skip_to()` is the sole modified function.
+- **5.2 Record:** A tree-wide symbol search found three direct source
+  call sites: `elf_core_dump()` and `elf_fdpic_core_dump()` skip to
+  their calculated segment-data offset, and `spufs_arch_write_note()`
+  skips to the calculated end of an SPU note. The compat ELF
+  implementation includes the ordinary ELF source.
+  [ELF](/home/sasha/linux-cve/fs/binfmt_elf.c:2101) ·
+  [FDPIC](/home/sasha/linux-cve/fs/binfmt_elf_fdpic.c:1639) ·
+  [spufs](/home/sasha/linux-
+  cve/arch/powerpc/platforms/cell/spufs/coredump.c:153)
+- **5.3 Record:** The original helper only assigns the pending distance.
+  The patch adds `WARN_ON_ONCE()`. `dump_emit()` and `dump_emit_page()`
+  later flush the distance through `__dump_skip()`, which performs the
+  seek or zero writes. [Emit path](/home/sasha/linux-
+  cve/fs/coredump.c:1248) · [Page path](/home/sasha/linux-
+  cve/fs/coredump.c:1283)
+- **5.4 Record:** The verified path runs from fatal-signal handling
+  through `vfs_coredump()`, `do_coredump()`, `coredump_write()`, the ELF
+  format callback, and the PowerPC extra-note callback to
+  `spufs_arch_write_note()`. This runs in the dumping task’s context.
+  [Signal entry](/home/sasha/linux-cve/kernel/signal.c:3086) · [Format
+  dispatch](/home/sasha/linux-cve/fs/coredump.c:1047) · [PowerPC
+  dispatch](/home/sasha/linux-
+  cve/arch/powerpc/platforms/cell/spu_syscalls.c:101)
+- **5.5 Record:** `signal1`, `signal2`, and `ibox_info` all declare
+  `sizeof(u32)` and can emit a `u64`. `spufs_dump_emit()` returns the
+  actual byte count. With the payload four-byte aligned, the caller’s
+  `roundup(current - 8 + 4, 4)` gives `current - 4`. The adjacent
+  `mbox_info` writer uses a `u32` field matching its declaration. [Note
+  table](/home/sasha/linux-
+  cve/arch/powerpc/platforms/cell/spufs/file.c:2585) · [Saved field
+  types](/home/sasha/linux-cve/arch/powerpc/include/asm/spu_csa.h:195) ·
+  [Byte-count return](/home/sasha/linux-
+  cve/arch/powerpc/platforms/cell/spufs/file.c:133)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. Both unguarded route commands are present.
-- **6.2 Record:** The local script blob IDs match both patch preimages
-  exactly. `git apply --check --index` succeeded. No adjustment is
-  required.
-- **6.3 Record:** Inspection of the scripts and their path-limited
-  history found no equivalent guard. The related DT46 fix covers a
-  separate script.
+- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. Both the unchecked helper and the
+  mismatched spufs callbacks are present.
+- **6.2 Record:** `git apply --check --verbose` succeeded with a two-
+  line location offset. No edit or prerequisite is needed.
+- **6.3 Record:** Local source and path-limited history show neither an
+  equivalent guard nor a correction to the three note widths. The later
+  upstream removal of the spufs extra-note writer, `5c2b4ab7f437`, is
+  outside this checkout’s ancestry.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** Network kselftests, SRv6/VRF. I rate this **IMPORTANT
-  for network validation**, with the direct impact confined to the two
-  test programs.
-- **7.2 Record:** The last 20 commits under
-  `tools/testing/selftests/net/` show active test development and fixes.
-  The narrower history of these two files shows their last local change
-  was the May 2025 namespace-helper conversion.
+- **7.1 Record:** **CORE** for the shared `fs/coredump.c` output helper.
+  The demonstrated bad input is **platform-specific** to PowerPC Cell
+  spufs.
+- **7.2 Record:** The latest 20 relevant local commits show active
+  maintenance in signal handling, coredump state, and ELF handling.
+  Move-aware history establishes that the unchecked calculation predates
+  this recent activity.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected users are people and CI systems running
-  these two selftests with an `ip` binary that cannot install the
-  required route.
-- **8.2 Record:** The failure is deterministic in the reproduced
-  environment. The scripts require effective UID 0. I exercised them
-  from an unprivileged host account mapped to root inside isolated user,
-  mount, and network namespaces.
-- **8.3 Record:** **MEDIUM for validation.** With Ubuntu iproute2 5.5.0,
-  each original script’s setup rejected all four decapsulation routes,
-  and all four same-tenant checks failed. Both patched scripts returned
-  `4` and left no named namespaces. With iproute2 7.3.0, both suites
-  passed **18/18** before and after the patch using the timing
-  adjustment recorded below.
-- **8.4 Record:** The benefit is reliable interpretation of a
-  demonstrated stable-test failure. Regression risk is low and confined
-  to test coverage. The main trade-off is that an unexpected route-
-  installation error can also produce a skip.
+- **8.1 Record:** The confirmed affected population is users of ELF
+  coredumps with Cell spufs enabled and in use. The checkout’s current
+  `.config` is x86-64. The source tree also supports the affected
+  PowerPC configuration. [spufs configuration](/home/sasha/linux-
+  cve/arch/powerpc/platforms/cell/Kconfig:9)
+- **8.2 Record:** The dumping task must hold a qualifying scheduled SPU
+  context, with data present for one of the affected notes. An ordinary
+  process with the necessary spufs access can reach this path. The
+  context matcher excludes `SPU_CREATE_NOSCHED` contexts. The failure
+  follows from the byte counts and does not require a race. Its field
+  frequency is unknown. [Context filter](/home/sasha/linux-
+  cve/arch/powerpc/platforms/cell/spufs/coredump.c:44) · [Context
+  creation](/home/sasha/linux-
+  cve/arch/powerpc/platforms/cell/spufs/inode.c:378)
+- **8.3 Record:** **HIGH for the affected dump.** A seekable core can
+  suffer an overwrite. A pipe or socket can spend an impractically long
+  time receiving zeros. Both streaming paths set the dump limit to
+  `RLIM_INFINITY`, although interruption and write failure can still
+  stop output. The evidence establishes neither filesystem-wide
+  corruption nor a system-wide lockup. [Socket limit](/home/sasha/linux-
+  cve/fs/coredump.c:728) · [Pipe limit](/home/sasha/linux-
+  cve/fs/coredump.c:995)
+- **8.4 Record:** **High benefit on the affected path, low regression
+  risk overall.** Valid targets retain their behavior. The material risk
+  is the first rejected request on a panic-on-warn system. The guard
+  also cannot retract eight bytes already emitted under a four-byte note
+  header.
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for inclusion is the reproduced false
-  failure, correct skip result, successful supported-tool runs,
-  maintainer review, and exact applicability. The evidence against is
-  the probe’s broad treatment of route errors. Runtime verification used
-  the host kernel `7.3.4+deb14-amd64`; the source and applicability
-  checks used the requested v7.3.6 checkout.
+- **9.1 Record:** The concrete local caller, serious output failure,
+  independent testing reply, and clean two-line application favor
+  backporting. The narrow hardware population, incomplete repair of the
+  malformed note, and panic-on-warn behavior weigh against it. Cell
+  runtime coverage and the number of affected installations remain
+  unverified.
 - **9.2 Record:** The six requested criteria are assessed against the
-  checkout’s [stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9).
+  [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Exercised both skip and proceed
-paths with real `ip` binaries. |
-| Fixes a real bug affecting users | PASS | Reproduced the reported
-parser errors and eight false connectivity failures. |
-| Important issue | PASS | Repeated false failures invalidate the
-affected stable validation results. Severity is medium. |
-| Small and contained | PASS | 42 added lines in two shell tests. |
-| No new feature or API | PASS | The only additions are test
-prerequisites. |
-| Applies to the local tree | PASS | Exact preimage matches and
-successful indexed apply check. |
+| Obviously correct and tested | PASS | The guard checks the offending
+relation directly. Four isolated boundary checks passed, and the patch
+received an independent testing reply. |
+| Fixes a real bug affecting users | PASS | The local spufs writer can
+supply a target four bytes behind the current position. |
+| Important issue | PASS | The invalid skip can overwrite dump data or
+produce prolonged zero output. |
+| Small and contained | PASS | Two insertions in one function. |
+| No new feature or API | PASS | The existing helper retains its
+signature and valid-input behavior. |
+| Applies to this tree | PASS | Clean application check against v7.3.6.
+|
 
-- **9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
-  documentation exception applies.
-- **9.4 Record:** The demonstrated improvement in test accuracy
-  outweighs the limited risk of a false skip.
+- **9.3 Record:** No exception category applies. This qualifies as a
+  correctness fix.
+- **9.4 Record:** The generic guard is worth backporting on its own
+  merits. The separate writer correction remains relevant to the
+  integrity of the SPU notes.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Read the commit object and trailers. Compared the tagged iproute2
-parser sources. The `vrftable` parsing branch appears in v5.11.0 and is
-absent in v5.10.0. [v5.10.0 parser](https://kernel.googlesource.com/pub/
-scm/network/iproute2/iproute2/+/refs/tags/v5.10.0/ip/iproute_lwtunnel.c)
-· [v5.11.0 parser](https://kernel.googlesource.com/pub/scm/network/iprou
-te2/iproute2/+/refs/tags/v5.11.0/ip/iproute_lwtunnel.c) |
-| 2 | Read both complete diffs, checked `--numstat`, and ran `bash -n`
-on both patched files. Both passed. |
-| 3 | Blamed both route commands and startup checks. Inspected the
-introduction commits, file and author histories, sibling patch, and
-maintainer entry. Ancestry checks placed both introductions in v5.11-rc1
-and local `HEAD`. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. `-a` listed only v3; the
-changelog and separately retrieved mboxes verified v1 through v3. A
-combined `-w -m` invocation was rejected, and both operations succeeded
-separately. Direct archive fetches returned HTTP 403; `b4` recovered the
-review threads, and targeted archive queries returned no stable match. |
-| 5 | Used Git searches and direct shell-source inspection to verify
-callers, callees, startup order, sibling probes, failure logging, and
-the runner’s handling of status `4`. |
-| 6 | Checked the tag, Makefile version, `HEAD` blobs, path history,
-worktree diff, and `git apply --check --index`. The reviewed local files
-matched `HEAD`. |
-| 7 | Read the SRv6 and general networking maintainer entries and
-compared the last 20 network-selftest commits with the history of the
-two scripts. |
-| 8 | Ran both scripts in isolated namespaces. Corrected an initial test
-`PATH` that omitted `sysctl`. An abbreviated one-second DT6 connectivity
-run missed two pings. Runs in normal suite order retained the scripts’
-original connectivity deadlines, shortened only the isolation-ping
-deadline to one second, and passed all 18 checks in both scripts before
-and after the patch. The old-tool skip tests used the complete patched
-scripts. The cause of the two abbreviated-run ping losses is unverified.
-|
-| 9 | Compared the measured outcomes, patch size, applicability, and
-remaining diagnostic risk against the local stable rules. All
-verification commands finished. |
+| 1 | Checked repository root, detached `HEAD`, `git describe HEAD`,
+Makefile version fields, and project-memory indexes. An exact-subject,
+path-limited lookup located the candidate. `git show` verified its
+author, body, and two trailers. |
+| 2 | Checked the full diff, blob IDs, and `--numstat`. Read the offset
+types, both emit paths, seek implementation, and warning handling.
+Applied the exact diff to a temporary source copy and compiled the
+patched helper with a warning-condition stub. All four assertions
+passed: backward with zero pending, backward with a prior pending skip,
+equal, and forward. |
+| 3 | Ran ordinary and move-aware blame, path-limited `-S`, file and
+author history, subject searches, `git show` on the origin commits, and
+`merge-base --is-ancestor` against release boundaries and `HEAD`. These
+distinguished the helper’s origin from its later move and from the
+earlier spufs regression. Checked the VFS maintainer entry. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 47-message matched
+mailbox, both series covers, the companion patch, and the candidate’s
+testing reply. Direct web fetches failed. Successful `b4` and `lei`
+archive retrievals supplied the messages. Repeated the stable subject
+search with separate terms and searched `dump_skip_to` for the
+underlying report. |
+| 5 | No semcode tool was available. Used `git grep`, `rg`, and source
+inspection to trace all three direct call sites, ELF callback
+registration, SPU callback dispatch, note declarations, saved field
+widths, emitted byte counts, and skip consumers. |
+| 6 | Compared the candidate parent with `HEAD`, inspected local caller
+source and history, checked ancestry of the later removal, and ran `git
+apply --check --verbose`. The hunk applied at offset two. The repository
+copy was not patched. |
+| 7 | Read the latest 20 path-limited history entries, VFS ownership,
+Kconfig gates, and build rules. Initial guessed PowerPC paths were
+absent. Repeated the checks using the actual Cell Kconfig, Makefile, and
+source paths. |
+| 8 | Checked context eligibility, capability handling, dumpability,
+stream limits, loop exit conditions, relative-seek behavior, and
+`panic_on_warn`. **Unverified:** no local Cell hardware run, production
+incident count, or evidence that the external tester exercised the
+specific bad-note path. The local test covered helper arithmetic only. |
+| 9 | Read the checkout’s stable rules and checked each requested
+criterion against the verified local source, application result, and
+testing evidence. |
 
 **YES**
 
- .../selftests/net/srv6_end_dt4_l3vpn_test.sh  | 21 +++++++++++++++++++
- .../selftests/net/srv6_end_dt6_l3vpn_test.sh  | 21 +++++++++++++++++++
- 2 files changed, 42 insertions(+)
+ fs/coredump.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh b/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
-index a649dba3cb771..037e5fe1da2a6 100755
---- a/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
-+++ b/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
-@@ -469,12 +469,33 @@ if [ ! -x "$(command -v ip)" ]; then
- 	exit $ksft_skip
- fi
+diff --git a/fs/coredump.c b/fs/coredump.c
+index 98f72f23331a0..7b32e73a10fb0 100644
+--- a/fs/coredump.c
++++ b/fs/coredump.c
+@@ -1258,6 +1258,8 @@ EXPORT_SYMBOL(dump_emit);
  
-+test_vrftable_supp_or_ksft_skip()
-+{
-+	local nsname
-+
-+	setup_ns nsname
-+	ip netns exec "${nsname}" sh -c "echo 1 > /proc/sys/net/vrf/strict_mode"
-+	ip -netns "${nsname}" link add vrf-100 type vrf table 100
-+	ip -netns "${nsname}" link set vrf-100 up
-+
-+	if ! ip -netns "${nsname}" -6 route add fc00::1/128 \
-+			encap seg6local action End.DT4 vrftable 100 dev vrf-100 2>/dev/null; then
-+		cleanup_ns "${nsname}"
-+		echo "SKIP: SRv6 End.DT4 vrftable not supported"
-+		exit "${ksft_skip}"
-+	fi
-+
-+	cleanup_ns "${nsname}"
-+}
-+
- modprobe vrf &>/dev/null
- if [ ! -e /proc/sys/net/vrf/strict_mode ]; then
-         echo "SKIP: vrf sysctl does not exist"
-         exit $ksft_skip
- fi
- 
-+test_vrftable_supp_or_ksft_skip
-+
- cleanup &>/dev/null
- 
- setup
-diff --git a/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh b/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
-index e408406d84898..9a29e0d6c9125 100755
---- a/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
-+++ b/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
-@@ -479,12 +479,33 @@ if [ ! -x "$(command -v ip)" ]; then
- 	exit $ksft_skip
- fi
- 
-+test_vrftable_supp_or_ksft_skip()
-+{
-+	local nsname
-+
-+	setup_ns nsname
-+	ip netns exec "${nsname}" sh -c "echo 1 > /proc/sys/net/vrf/strict_mode"
-+	ip -netns "${nsname}" link add vrf-100 type vrf table 100
-+	ip -netns "${nsname}" link set vrf-100 up
-+
-+	if ! ip -netns "${nsname}" -6 route add fc00::1/128 \
-+			encap seg6local action End.DT6 vrftable 100 dev vrf-100 2>/dev/null; then
-+		cleanup_ns "${nsname}"
-+		echo "SKIP: SRv6 End.DT6 vrftable not supported"
-+		exit "${ksft_skip}"
-+	fi
-+
-+	cleanup_ns "${nsname}"
-+}
-+
- modprobe vrf &>/dev/null
- if [ ! -e /proc/sys/net/vrf/strict_mode ]; then
-         echo "SKIP: vrf sysctl does not exist"
-         exit $ksft_skip
- fi
- 
-+test_vrftable_supp_or_ksft_skip
-+
- cleanup &>/dev/null
- 
- setup
+ void dump_skip_to(struct coredump_params *cprm, unsigned long pos)
+ {
++	if (WARN_ON_ONCE(pos < cprm->pos))
++		return;
+ 	cprm->to_skip = pos - cprm->pos;
+ }
+ EXPORT_SYMBOL(dump_skip_to);
 -- 
 2.53.0
 
