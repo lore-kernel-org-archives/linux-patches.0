@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869370;
-	b=MLwru46/lvgtQiViN2P0pWBaS9esq79cdl/4W7vSHBEl8ZMkLb04B8Hxo5Jo7q129+yS
-	 UK5mKvCG15OttYHljetBF0ERYwGOzJK7+5jLf5g+0NdbIiVJT9TgDHiL6MCX5Ew/Y3IFQ
-	 y8YEw+rbGTheWG8tEVvQhTh71xbpKiuIW+M/lB4wnjcBipi/iaWKCSqZVf4fciYFMf7V5
-	 rDks8V0bscXnHjjQCLtqAm3lf3dWJ019sb3Fw1xcCUushBnybVlthyQ9gHGfHNtOkc1Wk
-	 phRmgLn984h1QFoz6nbaUWPeh/9FwOSUGLxiaVfnlsR0Gsh6KJWzI3esBqcybm69f/A==
+	t=1797869372;
+	b=vbYfB1sMqrnRFXOPdKg0fNmdlqDtTKxFfjC/8trKowjEjgSrrrSsL/YjDTVTt6Vrdkpc
+	 msKUSoNjKME2ULnE+dRScJZ7AmGtaiu3GuhgaUankcnNYwGKsIOw38rQJcGvyrK7SBl1u
+	 YNb6NLDYOcvBlqJaBWO65vRuyR+BczhBtVpYlESB0gGk1oflVubQQIB0LWRBhC3PJBPP/
+	 +Y4RLa2U3sXITSh9vvjJIFiRLSCONhmFaA9Yf/grsnJ3JP8NrEG0vxpc5PNbwE0OmyRR7
+	 9mzoGaHNTYTBbznLwvGHIbtyIV3gRVroEngVtKvFDeZq1MUURQr+W8CcgGogUTcqnXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869372;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KOKzkoXUk38hP4Rso5RaUI+xCGUN2AZknQ/+ef7tAaI=;
-	b=NmnKvfFVWgxC//HcK07uIQ0BBnYUEMIohcXfgb9efSqyp+iWYynLMsieUW2oOr6jzu9C
-	 zwEGVaQxo9B1fdYO1/wqBwId5Q3PJxveOgABndzdK9qQoLkKYtfHaz622VwR/5LmtT73N
-	 JaI8SE2hYQJHre5rlmqepWVqaUF8COKsYwaiqcRM4STXZnwfuU+tpzK8jwEg7bV8hwpo9
-	 EQ5GdLTkBGgEaikKZ54C/gKH0TSjxMqzKULsYYoxXpWQk1Beunv2n6gRGoCrgghc7dpGw
-	 FH+owWpGKxls6ongafe/kO+uDZRFmPLDGQh8bXgQg0CJpoHVaCtcyDyt595dT91h3XQ==
+	bh=yrFG1D6sJTFaqkcoPssCPYZ0jk4XOhnhxQ4jVoY15aw=;
+	b=Dl3tC0Zr/f3WfKo0301zUEl8pxr6uUm2e1mhC4ujdJYc35is9dYK4Yl9LL6QxMnUEaJC
+	 bEidaHOL2GAsVfkM0bEo5q9Kq9hYOgC08vNlrgtjgtza+81ZBzSGZu01TxlDAvFQAFzIl
+	 J5LmAW2gSZpsXqJPeb51TJrDMqNnZDgQZ1lOO7iTnkinjASbLHe84Oz/cnXCJZC4EDLBg
+	 5FPyPTTJoSzZyEP/Ksk19LI98+D978rBXLeXNxXmzhPNXjxOGOSYW4zsZyfOF3mk63crq
+	 1tsZ0qj3HZ9WCwyzObdoZD2VNBXlU2KYAoNU1vAnQHpu7BjSEY4aEcqhyDLc3xx28KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v+uxoY4t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A7bEampm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 476D1606A33C;
-	Mon, 21 Dec 2026 16:09:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE1E606A31A;
+	Mon, 21 Dec 2026 16:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v+uxoY4t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9CA1F000DB;
-	Mon, 21 Dec 2026 16:09:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A7bEampm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0711F000D9;
+	Mon, 21 Dec 2026 16:09:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869370;
-	bh=KOKzkoXUk38hP4Rso5RaUI+xCGUN2AZknQ/+ef7tAaI=;
+	s=korg; t=1797869372;
+	bh=yrFG1D6sJTFaqkcoPssCPYZ0jk4XOhnhxQ4jVoY15aw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v+uxoY4t9TqqGIcMF6GPR+j26O8t757vgftItf6uX4dD3lZa2u15BnMji45QEUdFk
-	 nohAny7T1JrS1aApvyDPSFBm4Qv2rTl0LPd7A20TiLgWR8UX/V0db0iB8kIvP6MYWC
-	 s+I0qtUX2fe1v6cYGI3Z+4+ltwtXaCmdG8UrYBeQ=
+	b=A7bEampmp0Qd0DQcECIrXe54+oVL4gVagFOiDI0L6eV9wYuQ6SX4IV0PgOWM1nweJ
+	 elqoy1I1dlvJhG7PY5hQTu4izjfkTa5n+XBdtmP9VscT0R5ujHGYKt5eqH3YMOfHBU
+	 qdp20sjL9Tg+2QyJdm5BXGf4ywuNsn5qXUj6qXQw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Huang <jinhuieric.huang@amd.com>,
-	Kent Russell <kent.russell@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 010/336] drm/amdkfd: fix kernel crash on releasing NULL sysfs entry
-Date: Mon, 21 Dec 2026 16:49:11 +0100
-Message-ID: <20261221155103.557316780@linuxfoundation.org>
+	Avishek Sen <x0rzavi@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 6.18 011/336] ALSA: hda/realtek: Add mute LED quirk for HP Laptop 15s-gr0xxx
+Date: Mon, 21 Dec 2026 16:49:12 +0100
+Message-ID: <20261221155103.580654840@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,48 +67,35 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Huang <jinhuieric.huang@amd.com>
+From: Avishek Sen <x0rzavi@gmail.com>
 
-[ Upstream commit 4ea64d482fc2cc85009fce5abdf4780ece00c31c ]
+commit ff25daf0864e596581ac43a46549d66e7314e690 upstream.
 
-there is an abnormal case that When a process re-opens kfd
-with different mm_struct(execve() called by user), the
-allocated p->kobj will be freed, but missed setting it to NULL,
-that will cause sysfs/kernel crash with NULL pointers in p->kobj
-on kfd_process_remove_sysfs() when releasing process, and the
-similar error on kfd_procfs_del_queue() as well.
+The mute LED on HP Laptop 15s-gr0xxx (SSID 103c:87d1, ALC236 codec)
+does not work. It is driven by bit 0 of COEF 0x07, like on other HP
+15s models, so apply ALC236_FIXUP_HP_MUTE_LED_COEFBIT2.
 
-Signed-off-by: Eric Huang <jinhuieric.huang@amd.com>
-Reviewed-by: Kent Russell <kent.russell@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Confirmed on an HP 15s-gr0009au by toggling the COEF bit with
+hda-verb, then tested with the quirk applied on the same machine.
+
+Signed-off-by: Avishek Sen <x0rzavi@gmail.com>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261212190157.14579-1-x0rzavi@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_process.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/hda/codecs/realtek/alc269.c |    1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-index bf65fd9f7088b..3eb8ec7cffc78 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -680,7 +680,7 @@ static void kfd_procfs_add_sysfs_files(struct kfd_process *p)
- 
- void kfd_procfs_del_queue(struct queue *q)
- {
--	if (!q)
-+	if (!q || !q->process->kobj)
- 		return;
- 
- 	kobject_del(&q->kobj);
-@@ -845,6 +845,7 @@ int kfd_create_process_sysfs(struct kfd_process *process)
- 	if (ret) {
- 		pr_warn("Creating procfs pid directory failed");
- 		kobject_put(process->kobj);
-+		process->kobj = NULL;
- 		return ret;
- 	}
- 
--- 
-2.53.0
-
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -6968,6 +6968,7 @@ static const struct hda_quirk alc269_fix
+ 	SND_PCI_QUIRK(0x103c, 0x87c8, "HP", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x87cb, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x87cc, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
++	SND_PCI_QUIRK(0x103c, 0x87d1, "HP Laptop 15s-gr0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x87d3, "HP Laptop 15-gw0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x87df, "HP ProBook 430 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x87e5, "HP ProBook 440 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
 
 
