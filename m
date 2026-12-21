@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875361;
-	b=DOjVt0NwjgPujQzrz4oDe6TYVsAhvtuA4jFQ+BAWN+9lk7arPI0CBuc7gpRMdKmMYNLi
-	 eGcj7RoQ19Tk1jYH8oH5wTM2QNZqXQgHXFdqa53lfXjVv1YWX1AZZU/L5K+DKLxG/3RE2
-	 0IJyplUx4njW+CzcqodZmLXkjrudXoTWCBIjGydjrpU/JO2EErZmzVqNij/ca22O5eHUI
-	 DM7ZuMOthvC6pk9KjunUUeaLOu/bvGJligOsMxzOO5L1xexw98Qx22pAw9P1E/Ua1obMB
-	 zLzBlxY+HEjLRLN6P4Kto1KWLToXv8Gl1YsiGIPzaFUfF4AWU4JQuwKWWqGefqYPSPw==
+	t=1797875368;
+	b=gkjByWJaEQQDoEDTPRZD/7qERl4+GL0aTpFTnE0IpmnGwRRWTCIWkYFRIpf63W5Pwb4V
+	 SdHYXeluly2qu9sY/gfpE5wxRBQx95uko1OiR5nrKA0XeqCPWsW/Orf8fc/zevY3H9k5b
+	 k1HFC7XKjajQl/oFgKgCZmLTTG/E1VYV9A5iwsKDI9EsS1ab9he4nyyNKcfyDJaWmmi6V
+	 ninzmLvg5rREUuJZULBH5gD7lBxgQ27Dcvg15scADYGQXOyUpo7vja0DF6SWeghNLFGIt
+	 kMnZEYM9cy/dGkmdcpOG3t0Q7V64TnNXq3q0+1FSsqrYgqewGZH/lvAwrw0rpcVt3Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875368;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=BQ3dS8TrGlPOmOUzyrOYwUNvZ4pTWo4Ft145+JKZBto=;
-	b=I4lYVxVEJFRoJ+xWa/d7pjn6l6inC8ICC0VievpnCf4DKCSEM87GMQECSK2T3em7p2ge
-	 6RjR1/2Dxzjn08Rt/lTp7y3kzvFbi09MmF1vo0IN3maV7An0MXgJY7JfS9qnMBLErT/vX
-	 eSoYP74yIASmfGsV8yHMidaEPHSRTjQVsoVnAN8gHoNxyweQyTqHlANSyUK6kEWLWvbcq
-	 zIFUCdOwOTPxH0MqAdeq2c1R3lwx5GmHzNk4CUm8ZuGVHMf9yVOnEloVd8i/vaRlDKqz4
-	 1EzTMGgk+PTGIu3Vwro93UEBwtBpJPcWsE4LgwWWtV4Tb9E0MVK6yPoVvCywBwxeFGg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=TQ2x3rphMEDnQ374zNyfWQ1ogc/ZLHlz86llo0/p/gs=;
+	b=IoAOhARl/F8CJr0HP+93iOg67hRt0mQHwnMJNWmvcb5eDZJrlmbWeQoHOLqVQ6h8yDla
+	 IVqLfxE/JM1WUTZyAeL2EWmUajLgmyjp9Nc+S4xln0WTrPAm8MWIgaNc5n/CRdQOrmT1a
+	 OSuIv0b7/D5FMhxYFuL7onxN87AUJ9UtTKyhw3Jaa3Tl2Tgnobjb0xLlINUi21H6kixTu
+	 WuAugfrHY1aZAVbIPnBEvfLOSMv9rMWVoy9vHd4+Ofb6JIZIWxxOKn2NtSI9SldIuukkz
+	 NNB6CGnZzG+H5IY1wLgqgCxepScR/X0zFtHGGp58pWPfpWILbz1ZXpzN6ww0G+Z/EhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SciH4aBp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaUaQo0D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754C66075406;
-	Mon, 21 Dec 2026 17:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D076B6075AF8;
+	Mon, 21 Dec 2026 17:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SciH4aBp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED131F000D9;
-	Mon, 21 Dec 2026 17:49:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaUaQo0D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2FC1F000DD;
+	Mon, 21 Dec 2026 17:49:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875361;
-	bh=BQ3dS8TrGlPOmOUzyrOYwUNvZ4pTWo4Ft145+JKZBto=;
+	s=k20260515; t=1797875368;
+	bh=TQ2x3rphMEDnQ374zNyfWQ1ogc/ZLHlz86llo0/p/gs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SciH4aBpNk6YSGaDShyFKF7H4lKVkwrNhIP8/K5CPoaAX6Rs4INgqOZA1RCYnTmeE
-	 BSRfsXgqHM+4JJrEqfMw7t0o99EY73LW4U99S+41e+UgwZh+D97Qze/W8Mxu6RJLpQ
-	 v5JDHFM+S2GhB4XqgIjHSifgf+uX6IvG+qR1WoMaE31U3WSmyevXCYaBxVV8uya3OA
-	 0nhnnJsTXG8GMA/GEt5sTjIBBeKyBAVcTXwLnPa2mA3sNDP1eqlhWaaDosRIB+6VcQ
-	 15FsNB3b2cdNAplKMdBMPG3OBATg0bVFfaDOEvc3HYlh76WpoGJSJgAIUElUUcWtNA
-	 aeCGBmSqKx48w==
+	b=WaUaQo0D46tnCNSYBTtfun0BzhRkMZlVNT4j9o/U76RuDWZrQTnKJaUSgyMonF6+g
+	 E7ssNJXHf6lpkp6cDCbi8exLcF1g7lKTTA1t9YDkDFFlSI8HR6d6+4khbP4rXpj9UA
+	 caP3Zq8DDQtDayUmnSli+H9ss8RaVUvM0OklA9BrP+dzdMf8Mr5LYvy4lxrb8TkhGm
+	 Sahlhxch0VhZouXOQ3AX5soqmOolSkDct6+PSSQi7JnW5QJE6Fke+ATcQ+WSlCQJSN
+	 6exSycwL46/I5zmscbGn/mNjtER/JlTtjZObbvvhI8gPST4HzDpszTACDmEhYOZ2EW
+	 pgKgGV1AgVFRA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rickey Bartlett <subtexel@gmail.com>,
-	Kurt Borja <kuurtb@gmail.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86/dell: alienware-wmi-wmax: add Alienware Area-51 AAT2250
-Date: Mon, 21 Dec 2026 12:08:14 -0500
-Message-ID: <20261221171316.1184659-1179-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: amd: acp: Add Lenovo Legion 5 15AGP11 to ACP70 override table
+Date: Mon, 21 Dec 2026 12:08:18 -0500
+Message-ID: <20261221171316.1184659-1183-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,254 +66,310 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rickey Bartlett <subtexel@gmail.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit fee599880ac2d75117910e3741ff7426e4104735 ]
+[ Upstream commit 8f356232d0d563b82f201d75167a84f6c75a4554 ]
 
-Add the Alienware Area-51 (2025 desktop, model AAT2250) to the AWCC DMI
-table. G-Mode is not applicable to this desktop, so generic_quirks is
-used. The full product name is matched to avoid colliding with the
-"Alienware Area-51m" and "Alienware 16/18 Area-51" laptop entries.
+The internal DMIC on this ACP 7.0 laptop ("83Q6") captures a constant
+minimum sample value with no signal. Add the DMI entry so the ACP70
+ACPI flag override is applied.
 
-Tested on hardware with BIOS 1.6.0: loading with
-force_platform_profile=1 force_hwmon=1 exposes a working platform
-profile (quiet/balanced/balanced-performance/custom) and a fully
-functional hwmon interface (6 fans - CPU, 3 top, 2 front - with fan
-boost control and temperature sensors).
-
-Signed-off-by: Rickey Bartlett <subtexel@gmail.com>
-Reviewed-by: Kurt Borja <kuurtb@gmail.com>
-Link: https://patch.msgid.link/20260828145756.341733-1-subtexel@gmail.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222230
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261109022621.56376-1-zhangheng@kylinos.cn
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'd backport this to 7.3.6. It adds one 8-line, data-only entry to an
-existing driver's DMI table, so it falls under the device-ID/quirk
-exception. Earlier entries of the same kind in this file were tagged Cc:
-stable, and the patch applies cleanly here.
+**Backport `8f356232d0d5` to the checked-out Linux v7.3.6 tree.** The
+Lenovo Legion 5 15AGP11 exposes an ACP microphone that records a
+constant minimum value. The owner tested the proposed `83Q6` entry and
+confirmed that the unusable capture device disappeared and the internal
+microphone recorded normally through the Realtek ALC257 codec. The exact
+upstream patch applies cleanly to v7.3.6, and the patched source
+compiles. [Hardware
+test](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** The subsystem is `platform/x86/dell: alienware-wmi-
-  wmax`, the verb is "add", and the intent is to enable AWCC thermal and
-  fan control on the Alienware Area-51 AAT2250 desktop. It is a
-  hardware-enablement entry, not a fix.
-- **1.2 Tags.**
-  - Signed-off-by: Rickey Bartlett (author) and Ilpo Järvinen (the pdx86
-    maintainer who applied it).
-  - Reviewed-by: Kurt Borja (the driver's author) and Ilpo Järvinen.
-  - Link to the v2 posting.
-  - No Fixes:, Reported-by: or Cc: stable tags.
-- **1.3 Body.** The machine is a 2025 desktop. G-Mode doesn't apply to
-  it, so the entry uses `generic_quirks`. The full product name is
-  matched so it doesn't overlap the "Area-51m" and "16/18 Area-51"
-  laptop entries. The author tested it on BIOS 1.6.0 using
-  `force_platform_profile=1 force_hwmon=1`. That gave a working platform
-  profile (quiet/balanced/balanced-performance/custom) and full hwmon: 6
-  fans, fan boost and temperature sensors.
-- **1.4 Hidden fix?** No. Without the entry the machine gets no hwmon or
-  platform-profile support unless the user loads the module with unsafe
-  parameters. This is the DMI counterpart of a device-ID addition.
+- **1.1 — Record:** Subsystem `ASoC: amd: acp:`. Action `Add`. The
+  intent is to select the existing ACP70 configuration override for the
+  Lenovo Legion 5 15AGP11.
+- **1.2 — Record:** The complete trailers are `Closes:
+  https://bugzilla.kernel.org/show_bug.cgi?id=222230`, `Signed-off-by:
+  Zhang Heng <zhangheng@kylinos.cn>`, `Link:
+  https://patch.msgid.link/20261109022621.56376-1-zhangheng@kylinos.cn`,
+  and `Signed-off-by: Mark Brown <broonie@kernel.org>`. There is no
+  formal `Tested-by` trailer. The reporter documented the test in
+  Bugzilla. [Original submission](https://patch.msgid.link/2026110902262
+  1.56376-1-zhangheng@kylinos.cn) · [Test
+  result](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
+- **1.3 — Record:** The message identifies ACP revision 7.0, product
+  `83Q6`, and signal-free capture. It attributes the failure to missing
+  model coverage in the override table. It gives no kernel release,
+  stack trace, or exact firmware property value.
+- **1.4 — Record:** This is an explicit functional fix despite the verb
+  “Add.” The new entry corrects the driver choice for hardware with a
+  demonstrated recording failure.
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Scope.** One file, +8/−0, adding one `dmi_system_id` entry to
-  `awcc_dmi_table[]` (`__initconst`). It is a surgical, data-only
-  change.
-- **2.2 Behavior.**
-  - Before: on this desktop, `alienware_wmax_wmi_init()` finds no match
-    in `dmi_first_match()`, so `awcc` stays NULL and neither hwmon nor
-    platform profile is set up.
-  - After: the entry matches and `awcc = &generic_quirks` (hwmon=true,
-    pprof=true, gmode=false).
-- **2.3 Category.** (h) Hardware enablement through a DMI match table
-  entry.
-- **2.4 Quality.**
-  - `DMI_MATCH` is a substring match (`strstr()` in
-    `drivers/firmware/dmi_scan.c:869`).
-  - "Alienware Area-51 AAT2250" contains none of the earlier strings,
-    such as "Alienware 16 Area-51" or "Alienware 18 Area-51".
-  - "Alienware Area-51m" is not a substring of it either, and it is not
-    a substring of any other model name.
-  - So no existing machine changes behavior, and the regression risk
-    outside this one model is effectively zero.
+- **2.1 — Record:** One hunk adds seven lines and removes none in
+  `sound/soc/amd/acp-config.c`. It adds one initializer to
+  `acp70_acpi_flag_override_table`. No function changes.
+- **2.2 — Record:** Before the patch, `83Q6` falls through to
+  `snd_amd_acp_acpi_find_config()`, which reads `acp-audio-config-flag`
+  and defaults to `FLAG_AMD_LEGACY_ONLY_DMIC`. With the entry,
+  `snd_amd_acp_find_config()` returns `0` before that lookup. This
+  decision happens during PCI probe. [Local configuration
+  logic](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:263)
+- **2.3 — Record:** The bug is a missing hardware quirk. The legacy ACP
+  probe accepts either of two nonzero legacy flags. Returning `0` makes
+  it exit with `-ENODEV` before it can register the unusable capture
+  device. [Legacy probe](/home/sasha/linux-cve/sound/soc/amd/acp/acp-
+  pci.c:106)
+- **2.4 — Record:** The entry follows the adjacent Lenovo entries and
+  uses both board vendor `LENOVO` and product name `83Q6`. Both fields
+  match the reporter’s firmware data. The residual matching risk is
+  narrow: `DMI_MATCH` uses substrings, so another product would also
+  match if both strings occurred in its corresponding fields. [Reported
+  DMI
+  data](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2170513) ·
+  [Local DMI matcher](/home/sasha/linux-
+  cve/drivers/firmware/dmi_scan.c:847)
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** The table and the `generic_quirks` / `g_series_quirks`
-  structs already exist in this tree (lines 77–235).
-- **3.2 Fixes: tag.** None, as expected for an enablement entry.
-- **3.3 Related changes.** The file has a steady run of DMI enablement
-  commits. Four of them are in this tree and each carries `Cc:
-  stable@vger.kernel.org`:
+- **3.1 — Record:** Blame traces the ACP70 ACPI selection and legacy-
+  DMIC default to `8527ecc6cf254`, first released in v6.8.
+  `d0426510a9e1` introduced the override table in v7.0. Both are
+  ancestors of local `HEAD`. These dates establish the history of the
+  mechanism. The first kernel on which this particular laptop failed is
+  unknown.
+- **3.2 — Record:** There is no `Fixes:` trailer to follow. The report
+  establishes a model-specific omission without identifying a regression
+  commit.
+- **3.3 — Record:** Local file history includes the same override for
+  Lenovo Legion 7 `83V9` (`9ad4c2331d23`) and Yoga Pro 7 `83HN`
+  (`5d35f9be9b54`). The new entry is independent of their behavior.
+- **3.4 — Record:** Zhang Heng is a repeat AMD audio contributor. Local
+  history includes the `83HN` fix and ASUS ACP70 quirk `de0be324fcb9`.
+  `MAINTAINERS` lists Vijendar Mukunda for AMD ASoC and Mark Brown for
+  the broader ASoC layer. [AMD ASoC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:1047) · [ASoC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 — Record:** The required table, DMI macros, and zero-flag
+  handling all exist in v7.3.6. No prerequisite commit or companion
+  patch is needed.
 
-  | Commit | Subject | First in |
-  |---|---|---|
-  | `433f7744cb302` | "Add support for new Area-51 laptops" | v6.19 |
-  | `a584644a490d2` | "Add AWCC support for Alienware x16" | v6.19 |
-  | `7f3c2499da245` | "Add support for Alienware 16X Aurora" | v6.19 |
-  | `bd5914caeb4b2` | "Add G-Mode support to m18 laptops" | v7.0 |
+### Phase 4 — Mailing list and hardware report
 
-  So the maintainers already treat these entries as stable material.
-- **3.4 Author.** A new contributor. The driver's author (Kurt Borja)
-  and the subsystem maintainer (Ilpo) both reviewed it.
-- **3.5 Dependencies.** It only needs `generic_quirks` and the
-  surrounding table entries, all present. The patch applies cleanly
-  (`git apply --check` passed).
+- **4.1 — Record:** `b4 dig` found an exact patch-ID match. Its revision
+  search found one standalone v1, submitted November 9, 2026. The two-
+  message thread contains the submission and Mark Brown’s acceptance. It
+  contains no objection, requested change, or stable nomination. [Submis
+  sion](https://patch.msgid.link/20261109022621.56376-1-
+  zhangheng@kylinos.cn) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  sound/179427225317.3711751.17308143655014772269.b4-ty@b4/)
+- **4.2 — Record:** `b4 dig -w` and the message headers identify Mark
+  Brown as the direct recipient, with `linux-sound`, `linux-kernel`, and
+  Zhang Heng copied. Brown’s reply confirms maintainer acceptance.
+- **4.3 — Record:** One hardware owner, Jake Worden, documented the
+  failure on two Ubuntu kernel builds. Direct ALSA capture with PipeWire
+  stopped produced `-32768` in every 16-bit sample. After applying the
+  same entry, `arecord` captured real audio through the ALC257 and the
+  `acp-pdm-mach` card disappeared. The test used an Ubuntu kernel based
+  on 7.0.14 and retained the reporter’s HDA options. The Bugzilla patch
+  attachment has the same patch ID as the candidate. [Original
+  report](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0) ·
+  [Before-and-after
+  result](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
+- **4.4 — Record:** The submission and maintainer reply identify a
+  single patch, `[1/1]`. Archive searches for the author, model, and bug
+  number found the same thread.
+- **4.5 — Record:** The archive searches returned no stable-list
+  discussion for `83Q6` or `15AGP11`. Some direct archive requests
+  failed, so this establishes only what the searches found. The decision
+  rests on the hardware test and local code.
 
-## Phase 4: Mailing list
+### Phase 5 — Code semantics
 
-- **4.1** `b4 dig -a` shows a single-patch series, v2 (2026-08-28). v1
-  got one reply. v2 only reordered the commit message paragraphs at
-  Kurt's request and fixed whitespace damaged by the mail client. The
-  applied version is the latest.
-- **4.2 Reviewers.** Kurt Borja gave Reviewed-by. The patch went to Hans
-  de Goede, Ilpo Järvinen, the platform-driver-x86 list,
-  Dell.Client.Kernel@dell.com and LKML. Ilpo applied it to review-ilpo-
-  next (b4-ty dated 2026-09-18).
-- **4.3 Bug report.** None. The author tested on their own hardware.
-- **4.4 Series.** Standalone.
-- **4.5 Stable discussion.** A `lei` search for "AAT2250" found only the
-  v1/v2 threads. There was no stable discussion and no objections.
+- **5.1 — Record:** The only changed symbol is the table. Its direct
+  consumer is `snd_amd_acp_find_config()`.
+- **5.2 — Record:** A source search found 12 direct callers, all PCI
+  probes. Six are in AMD ASoC drivers for generic ACP, ACP7x, PS,
+  Renoir, Vangogh, and YC. Six are in AMD SOF drivers for ACP63, ACP70,
+  ACP7x, Rembrandt, Renoir, and Vangogh. The reporter identified the
+  generic legacy `snd_acp_pci` driver on this machine.
+- **5.3 — Record:** For revision `0x70`, the selector calls
+  `dmi_check_system()`. A match returns `0`; a miss invokes the ACPI
+  helper. Downstream, `acp_machine_select()` can register `acp-pdm-mach`
+  when the legacy-DMIC flag and PDM-device condition are set.
+  [Selector](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:275) ·
+  [Machine registration](/home/sasha/linux-cve/sound/soc/amd/acp/acp-
+  legacy-common.c:467)
+- **5.4 — Record:** PCI probe selects the configuration before creating
+  the ACP platform and machine devices. Users encounter the resulting
+  fault by recording from the exposed ALSA PCM device. The reporter
+  demonstrated that path with direct hardware capture. [Probe and device
+  creation](/home/sasha/linux-cve/sound/soc/amd/acp/acp-pci.c:180) ·
+  [Hardware
+  report](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0)
+- **5.5 — Record:** Local entries for `83W5`, `83V9`, and `83HN` use the
+  same `LENOVO` board-vendor and product-name pattern. [Neighboring
+  entries](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:48)
 
-## Phase 5: Code semantics
+### Phase 6 — Local applicability
 
-- **5.1** No functions change; only the table data does.
-- **5.2** The table's only consumer is `alienware_wmax_wmi_init()`,
-  which calls `dmi_first_match(awcc_dmi_table)` once at module init.
-- **5.3** The `awcc` flags then decide whether `alienware_awcc_setup()`
-  registers hwmon (`awcc->hwmon`) and platform profile
-  (`awcc_platform_profile_init()`).
-- **5.4** It is reached on module load, but only on Alienware machines
-  with this exact product name.
-- **5.5** The same pattern is used by about 20 entries in the same
-  table.
+- **6.1 — Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The local tree contains the affected probe and
+  override table, and the table lacks `83Q6`. The workspace `.config`
+  disables `CONFIG_SND_SOC`, so that particular build configuration does
+  not exercise the driver.
+- **6.2 — Record:** `git apply --check --verbose` accepted the exact
+  upstream diff against the checkout. I also applied it to an isolated
+  copy of the local source and compiled `acp-config.o` with the
+  checkout’s v7.3.6 Kbuild headers. The resulting x86-64 object contains
+  `83Q6`. No adjustment was needed.
+- **6.3 — Record:** Searches for `83Q6` and `15AGP11` in local sound
+  code and the target file’s history found no equivalent ACP fix. The
+  existing sibling entries do not match the reported product name.
 
-## Phase 6: Local tree
+### Phase 7 — Subsystem
 
-- **6.1** The tree is v7.3.6 (`git describe` = v7.3.6; Makefile 7.3.6).
-  The table and quirk structures are present, and the commit
-  (`fee599880ac2d`) is not yet an ancestor of HEAD.
-- **6.2** The patch applies cleanly; the context matches exactly (same
-  blob index `d1b4df91401b1`).
-- **6.3** No AAT2250 or desktop Area-51 entry exists here.
+- **7.1 — Record:** **PERIPHERAL** under the requested scale. The change
+  concerns AMD ASoC driver selection for a specific laptop model. [AMD
+  ASoC ownership](/home/sasha/linux-cve/MAINTAINERS:1047)
+- **7.2 — Record:** The last 20 local changes under `sound/soc/amd/`
+  include hardware quirks, DMA cleanup fixes, and probe/remove fixes.
+  The subsystem and its quirk tables are actively maintained.
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-- **7.1** `drivers/platform/x86/dell`. It is peripheral and only affects
-  Alienware/Dell gaming hardware.
-- **7.2** The file is actively maintained and gets regular DMI
-  additions, most of them Cc: stable.
+- **8.1 — Record:** The affected population is users of matching Lenovo
+  hardware running the ACP audio drivers. The reported device is PCI
+  `1022:15e2`, revision `0x70`. [Hardware
+  inventory](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0)
+- **8.2 — Record:** Probe establishes the bad device selection.
+  Recording exposes it under ordinary use, both after cold boot and
+  after resume on the reported machine. A user with access to the
+  capture device can observe it through ALSA. No timing race is
+  involved.
+  [Reproduction](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0)
+- **8.3 — Record:** **MEDIUM severity.** The advertised microphone input
+  delivers no usable audio. The owner confirmed restoration of normal
+  recording. [Test
+  result](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
+- **8.4 — Record:** **High benefit for affected users, low regression
+  risk.** The change removes a demonstrated recording failure through an
+  existing, hardware-tested override. The main residual risk is the two-
+  field substring match described in step 2.4.
 
-## Phase 8: Impact and risk
+### Phase 9 — Synthesis
 
-- **8.1 Who is affected.** Owners of the Alienware Area-51 AAT2250
-  desktop.
-- **8.2 Trigger.** Every boot or module load on that machine.
-- **8.3 Severity without the patch.** Fan control, fan and temperature
-  monitoring and thermal profiles are missing, unless the user loads the
-  module with unsafe force parameters. Functionally that is MEDIUM for
-  those users; it is not a crash.
-- **8.4 Risk and benefit.** The benefit is real hardware support on a
-  current shipping desktop. The risk is very low: 8 lines of
-  `__initconst` data, a full-string match that can't collide with other
-  models, and quirks the author tested on the hardware.
+- **9.1 — Record:** Evidence for backporting includes direct hardware
+  reproduction, a successful same-entry retest, verified DMI values, an
+  existing local implementation, a clean apply, and a successful object
+  build. The limitations are the substring match and the absence of a
+  hardware run using this exact v7.3.6 build. The precise BIOS property
+  value and total affected population remain unverified.
+- **9.2 — Record:** The six requested criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
 
-## Phase 9: Synthesis
-
-**For backporting:**
-- It is a DMI enablement entry, the counterpart of a device ID.
-- It was tested on real hardware and reviewed by the driver author and
-  the maintainer.
-- It applies cleanly.
-- Sibling entries in this same table were explicitly tagged for stable.
-- It cannot affect any other machine.
-
-**Against:** No bug fix in the narrow sense; it's enablement. That is
-the usual situation for quirk and ID additions.
-
-**Unresolved:** None that affects the decision.
-
-**Stable rules:**
-
-| # | Rule | Result |
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1 | Obviously correct and tested | PASS (hardware-tested, two reviews)
-|
-| 2 | Real issue | PASS (fan and thermal control unavailable on a real
-machine) |
-| 3 | Important | PASS under the quirk/ID exception |
-| 4 | Small | PASS (+8 lines) |
-| 5 | No new features or APIs | PASS (table entry for an existing
-driver) |
-| 6 | Applies to this tree | PASS (clean) |
+| Obviously correct and tested | PASS | Reported DMI fields match, the
+owner verified recording, and the patched local object compiles. |
+| Fixes a real user bug | PASS | Direct hardware capture returned one
+constant value before the change. |
+| Important issue | PASS | A hardware quirk restores usable internal
+microphone capture. |
+| Small and contained | PASS | Seven additions in one table, with zero
+deletions. |
+| No new feature or API | PASS | Uses the existing override and driver-
+selection interface. |
+| Applies to this tree | PASS | The upstream diff passes `git apply
+--check` on v7.3.6. |
 
-**Exception category:** device ID / hardware quirk (DMI match entry for
-an existing driver).
+- **9.3 — Record:** The applicable stable exception is a hardware-
+  specific quirk in an existing driver.
+- **9.4 — Record:** The hardware evidence and local applicability
+  support taking the commit unchanged.
 
-## Verification
+### Verification
 
-- [Phase 1] Read the commit message and tags with `git show
-  fee599880ac2d`: two Reviewed-by, the Link, no Fixes:/Cc: stable.
-- [Phase 2] Read the diff: +8 lines, one DMI entry using
-  `generic_quirks`. Confirmed `generic_quirks` = {hwmon, pprof, !gmode}
-  at `alienware-wmi-wmax.c:83`.
-- [Phase 2] Confirmed `DMI_MATCH` uses `strstr()` (`dmi_scan.c:869`) and
-  that no other table string is a substring of the new one, or the
-  reverse.
-- [Phase 3] `git log` on the file: identified siblings `433f7744cb302`,
-  `a584644a490d2`, `7f3c2499da245` and `bd5914caeb4b2`, all with Cc:
-  stable and all ancestors of HEAD.
-- [Phase 3] `git apply --check` of the format-patch on this tree passed.
-- [Phase 4] `b4 dig -a`: v2 is the only series match. The v2 changelog
-  shows only message and whitespace changes from v1.
-- [Phase 4] Saved the thread with `b4 dig -m`: Kurt Borja's review
-  reply, Ilpo's b4-ty applying it to review-ilpo-next. No NAKs and no
-  stable discussion.
-- [Phase 4] `lei q` for "AAT2250": only the v1/v2 threads exist.
-- [Phase 5] `alienware_wmax_wmi_init()` (line 1649) is the only consumer
-  of `awcc_dmi_table`. Without a match, `awcc` stays NULL unless force_*
-  parameters are given.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git merge-base --is-ancestor
-  fee599880ac2d HEAD` is false, so the commit is not yet in this tree.
-- UNVERIFIED: whether the BIOS behaves the same on versions other than
-  1.6.0. The author tested only 1.6.0, and this doesn't affect the
-  decision.
+| Phase | Verification actions and results |
+|---|---|
+| 1 | Identified the checkout with `git describe`, `git rev-parse`, and
+the Makefile. A path-limited subject search located the commit on
+`origin/master`; `git show` verified its body and trailers. The project-
+specific memory directory had no `memory/` index. |
+| 2 | `git show --numstat` and the diff confirmed `+7/−0`. Read the
+local selector, ACPI helper, flag constants, `DMI_MATCH` definition, and
+DMI matcher to verify the before-and-after behavior. |
+| 3 | Ran line-limited `git blame`, inspected the origin and sibling
+commits, and used `git merge-base --is-ancestor` against `HEAD` and
+release tags. Path-limited file, function, and author histories
+established the prerequisites and contributor record. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read the
+saved thread. Read Bugzilla, its comments and patch attachment, and the
+linked Launchpad DMI inventory. Compared attachment and commit with `git
+patch-id --stable`; both produced `316a51cb103c`. Direct web requests
+encountered access errors, and an initial archive API query failed to
+initialize. The saved thread, direct Bugzilla requests, and subsequent
+archive searches supplied the evidence. Stable-specific model searches
+returned 404 or no hits; a control query returned stable-list mail. |
+| 5 | Semcode was unavailable. Used `git grep`, Kconfig, and source
+inspection to enumerate the 12 probe callers, trace legacy machine
+registration and ALSA capture, and compare neighboring entries. |
+| 6 | Verified the target file matched `HEAD`, checked recent history
+and model-name searches, ran the clean-apply check, and compiled the
+patched translation unit in isolation. Two archive build-error hits
+referred to a different CI merge, `d986a3c94d54`; the local patched
+object compiled successfully. |
+| 7 | Read the relevant `MAINTAINERS` entries and the last 20 path-
+limited AMD ASoC commits. |
+| 8 | Cross-checked the reporter’s PCI revision, DMI fields, capture
+samples, and post-patch device selection against the local probe
+conditions. The hardware retest was on the reporter’s Ubuntu build.
+Runtime behavior on a physical 83Q6 running this exact checkout remains
+unverified. |
+| 9 | Compared the evidence with the checkout’s stable rules.
+`checkpatch.pl` reported zero errors and zero warnings. |
 
 **YES**
 
- drivers/platform/x86/dell/alienware-wmi-wmax.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ sound/soc/amd/acp-config.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/platform/x86/dell/alienware-wmi-wmax.c b/drivers/platform/x86/dell/alienware-wmi-wmax.c
-index d1b4df91401b1..2b0ffcb56a95e 100644
---- a/drivers/platform/x86/dell/alienware-wmi-wmax.c
-+++ b/drivers/platform/x86/dell/alienware-wmi-wmax.c
-@@ -121,6 +121,14 @@ static const struct dmi_system_id awcc_dmi_table[] __initconst = {
+diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
+index 22ab20802f995..841c94824efdf 100644
+--- a/sound/soc/amd/acp-config.c
++++ b/sound/soc/amd/acp-config.c
+@@ -65,6 +65,13 @@ static const struct dmi_system_id acp70_acpi_flag_override_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "83HN"),
  		},
- 		.driver_data = &g_series_quirks,
  	},
 +	{
-+		.ident = "Alienware Area-51 AAT2250",
++		/* Lenovo Legion 5 15AGP11 (ACP 7.0) */
 +		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Alienware"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Alienware Area-51 AAT2250"),
++			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "83Q6"),
 +		},
-+		.driver_data = &generic_quirks,
 +	},
  	{
- 		.ident = "Alienware Area-51m",
  		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "ASUSTeK COMPUTER INC"),
 -- 
 2.53.0
 
