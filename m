@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868708;
-	b=XsjN7ArCAHWHwWdwW6K//ABoAcMr6VcJ+81kPstOK1yZaGVjzS2yd+HJwK9nP7JjqOX0
-	 1/KMTk6Kh1S72y7i6RVsdO+8WtMd2vBX1P2aFOSJVbhh/fxZaWTMBNOk8IMoWczt8e5bN
-	 mEErdgz+6znj5Rz6nN4hCeQmuN9rCwSClnDbnAEJr/M4rnykxXXYiRmOVkeIQfs8+45XP
-	 Rs5VDoM5mGesSxq0erxxTOkI1sNI/UL8KncukhJOoJdPyAwjYeD90ZdV+JIz53g7ih5Zh
-	 inmCOSG8haErwcgoezHNN/l0FsdoTchL5LH9DDGORQKTIxSZO4pMYlxuKcojcWXKIew==
+	t=1797868711;
+	b=EXXuHC0coReYNPXrbDE7C9GnY+Ye1smqqc4Zng3faRjx9lO7SPLDK6Kw2aBUyrQ2hNYp
+	 QaUgNPu4WfNvFJfS2skHAlsYDWNiob5754mbWByJCNMBEdPhpPN8i9itsTtolODA3JESY
+	 BbRQd0llCEuIP454LUwxjWNPxtPOEQsDqy+iwhBNo02ZnUhG1QwG/kA71sX3HijEV8pqf
+	 JRCjh4oNyHEdpHB1Oo2TWMXLhezDzbwPrxeLX/NgUBb1rHmLgrVM/AgifBtBVKpsheUZD
+	 6DEoI5yISkxQV/3V8oaGfqzmLclNC21ME4+bOAvg/YcLHKx9ExR+AnehrT0WHSz89fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868711;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=14vskq2SY0fvflr3YX9w/pQCnU9XhPdMSGF++kOkSVQ=;
-	b=SaVgEtW9GN5i3aWOpaVyx209e6ob33mLPAZq6SfD4BhWQ97v+fnMl+p68WeT1G6sFwas
-	 cojML9Oqew3JGUAbDpA3wEwXbaO9ve0cY4fYe4lfao1kEEbX2OltCvs/sihpHvol9qEH0
-	 reKinlvoYXd3SyBEncmg8v3odpSSFkfcNLqaiyHQfOkvvTLymA651bjtGKhOPWEK1oksh
-	 xtCyP2JyjMmGjedp/FsdlzIozY21+GDJPbSQ+4N59MlwjnhNXB6BAb2UMtXh+o39Xlarr
-	 meWvIqzQqrxKqHunYyH0Vw+ojm75Wak+J2uX3TWU9u6p3EhfWFkg08r5Rdg9N+kXu2A==
+	bh=uU0U1fLUp1m93XFdkEDR/vnHwqhvjM+fmIuzRaikU0g=;
+	b=KgEqwLzmhdZEZQsHpNIJtbhwn4/DJnLxt4mKjWI5IchVwxI4PAzXALmr3nQRtBl2gjw8
+	 upp2s30yvaXInm31BXmF2hONONj847fsNlqMeH2G/PucaVnMMlFQ4zqF9zSXlqtjqqd9I
+	 GRsInAfgpZfwnAFcWvpJeSWp7+kqI+jN2BVQo2RByVm6Ss8CqsiIs7Fi7Bs+GBBndmi/q
+	 rKrOE+HbAP69Y00e/IvNQVQKAQ5a7GtMjcDfn4SitRRX8EgXOBfGhdNDnZ32od6NWjL9y
+	 kKONWRSOINmXGXekrmrHqT8Ni/nmbcI8TS0icMFgl3+cBJ6uETfy9zN5cpqifDyn9Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VDWcOIpM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K5AIYZ1K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6963606A31A;
-	Mon, 21 Dec 2026 15:58:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D643606A31A;
+	Mon, 21 Dec 2026 15:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VDWcOIpM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44CAA1F000D9;
-	Mon, 21 Dec 2026 15:58:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K5AIYZ1K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE0151F000D9;
+	Mon, 21 Dec 2026 15:58:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868708;
-	bh=14vskq2SY0fvflr3YX9w/pQCnU9XhPdMSGF++kOkSVQ=;
+	s=korg; t=1797868711;
+	bh=uU0U1fLUp1m93XFdkEDR/vnHwqhvjM+fmIuzRaikU0g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VDWcOIpM/jF3bEP934DSR7Qog8PU9zggksL8TKYa3zEGzB6rQ5c8G8mgwTQ6YOUs2
-	 EIGpYIqvfmHorb08woen/KmrZwjBuxsQJbGJ66gG7C/Ruo/yUioeTXzgO5PvwwZOa2
-	 /SstwbpviDUW9yrmUt80HWyYpfSETYpj1SWrK42I=
+	b=K5AIYZ1KlqPQamRBEmXn60ymdZenoFTVSKIawUDrjBfX8JHN0uIqUuxPf4qKP3Rq2
+	 Ido37ehHnD6NaTHKx8FP8hHR7e9np8QYL/R29yc/+hMMjjsYRNiQOQYe4brucFTsQ6
+	 4I/fMgbEgKAZFxOBRbMN4KPx6VIB0puy6uXD6Ciw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 104/359] watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume
-Date: Mon, 21 Dec 2026 16:50:04 +0100
-Message-ID: <20261221155108.478153356@linuxfoundation.org>
+	Yuho Choi <oss.patchbox@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: [PATCH 7.3 105/359] Revert "i2c: virtio: Avoid hang by using interruptible completion wait"
+Date: Mon, 21 Dec 2026 16:50:05 +0100
+Message-ID: <20261221155108.503517216@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,106 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Yuho Choi <oss.patchbox@gmail.com>
 
-[ Upstream commit dbece9ccb781cf8414d41c04046ff3cf367ad5d5 ]
+commit b707db9a2cb2c808f7012ad068941184eb4383e0 upstream.
 
-dw_wdt_irq() is registered with IRQF_SHARED and unconditionally reads
-WDOG_INTERRUPT_STATUS_REG_OFFSET.  Because dw_wdt_suspend() asserts
-reset and disables the clocks during normal dpm_suspend() before
-suspend_device_irqs() runs (and resume_device_irqs() runs before
-dw_wdt_resume() re-enables them), a shared interrupt firing in either
-window causes an unclocked register read while the watchdog is in reset.
+This reverts commit a663b3c47ab10f66130818cf94eb59c971541c3f.
 
-Track suspended state with WRITE_ONCE()/READ_ONCE() and full I/O-capable
-barriers (mb()/rmb()) so the posted MMIO read-back flush in
-dw_wdt_resume() and the status register read in dw_wdt_irq() are ordered
-portably across weakly-ordered architectures such as RISC-V, and
-synchronise with any in-flight IRQ handler via synchronize_irq() before
-asserting reset and gating clocks in dw_wdt_suspend().
+When a transfer is interrupted by a signal, virtio_i2c_complete_reqs()
+stops waiting for the remaining requests and virtio_i2c_xfer() frees the
+reqs array while the virtqueue descriptors are still in flight on the
+device.  The backend can then write into freed memory, and
+virtio_i2c_msg_done() calls complete() on already-freed requests.
 
-Fixes: 46a1946314bf ("watchdog: dw_wdt: Add pre-timeouts support")
-Cc: stable@vger.kernel.org # 6737912c236a, 7985dcee602d, 050604ae00f1
-Closes: https://sashiko.dev/#/bug/linux-f2a43bc3-4f5e-47b2-8d47-8fd4d6ed485f
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261210113032.2108990-1-lee@kernel.org
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Commit 84e1d0bf1d71 ("i2c: virtio: disable timeout handling") removed the
+exact same failure mode caused by timeouts, concluding there was no simple
+fix because the buffers must be held until the device returns them.  A hang
+due to an unresponsive backend is preferable to guest memory corruption.
+Restore the unconditional wait until request lifetime can be decoupled
+safely.
+
+Fixes: a663b3c47ab1 ("i2c: virtio: Avoid hang by using interruptible completion wait")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Cc: <stable@vger.kernel.org> # v6.16+
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20260922050251.403857-1-oss.patchbox@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/dw_wdt.c | 27 +++++++++++++++++++++++++--
- 1 file changed, 25 insertions(+), 2 deletions(-)
+ drivers/i2c/busses/i2c-virtio.c |   15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/watchdog/dw_wdt.c b/drivers/watchdog/dw_wdt.c
-index 16dd8d272ee33..b0b8f8c8f8f9a 100644
---- a/drivers/watchdog/dw_wdt.c
-+++ b/drivers/watchdog/dw_wdt.c
-@@ -88,6 +88,8 @@ struct dw_wdt {
- 	struct dw_wdt_timeout	timeouts[DW_WDT_NUM_TOPS];
- 	struct watchdog_device	wdd;
- 	struct reset_control	*rst;
-+	int			irq;
-+	bool			suspended;
- 	/* Save/restore */
- 	u32			control;
- 	u32			timeout;
-@@ -362,6 +364,12 @@ static irqreturn_t dw_wdt_irq(int irq, void *devid)
- 	struct dw_wdt *dw_wdt = devid;
- 	u32 val;
+--- a/drivers/i2c/busses/i2c-virtio.c
++++ b/drivers/i2c/busses/i2c-virtio.c
+@@ -116,16 +116,15 @@ static int virtio_i2c_complete_reqs(stru
+ 	for (i = 0; i < num; i++) {
+ 		struct virtio_i2c_req *req = &reqs[i];
  
-+	if (READ_ONCE(dw_wdt->suspended))
-+		return IRQ_NONE;
+-		if (!failed) {
+-			if (wait_for_completion_interruptible(&req->completion))
+-				failed = true;
+-			else if (req->in_hdr.status != VIRTIO_I2C_MSG_OK)
+-				failed = true;
+-			else
+-				j++;
+-		}
++		wait_for_completion(&req->completion);
 +
-+	/* Pairs with mb() in dw_wdt_resume() before accessing MMIO registers. */
-+	rmb();
++		if (!failed && req->in_hdr.status != VIRTIO_I2C_MSG_OK)
++			failed = true;
+ 
+ 		i2c_put_dma_safe_msg_buf(reqs[i].buf, &msgs[i], !failed);
 +
- 	/*
- 	 * We don't clear the IRQ status. It's supposed to be done by the
- 	 * following ping operations.
-@@ -383,9 +391,17 @@ static int dw_wdt_suspend(struct device *dev)
- 	dw_wdt->control = readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
- 	dw_wdt->timeout = readl(dw_wdt->regs + WDOG_TIMEOUT_RANGE_REG_OFFSET);
++		if (!failed)
++			j++;
+ 	}
  
-+	WRITE_ONCE(dw_wdt->suspended, true);
-+	if (dw_wdt->irq > 0)
-+		synchronize_irq(dw_wdt->irq);
-+
- 	err = reset_control_assert(dw_wdt->rst);
--	if (err)
-+	if (err) {
-+		/* Pairs with rmb() in dw_wdt_irq(). */
-+		mb();
-+		WRITE_ONCE(dw_wdt->suspended, false);
- 		return err;
-+	}
- 
- 	clk_disable_unprepare(dw_wdt->pclk);
- 	clk_disable_unprepare(dw_wdt->clk);
-@@ -415,6 +431,12 @@ static int dw_wdt_resume(struct device *dev)
- 
- 	dw_wdt_ping(&dw_wdt->wdd);
- 
-+	/* Flush posted MMIO writes before unmasking the shared IRQ handler. */
-+	readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
-+	/* Pairs with rmb() in dw_wdt_irq() to order MMIO before suspended. */
-+	mb();
-+	WRITE_ONCE(dw_wdt->suspended, false);
-+
- 	return 0;
- 
- unprepare_pclk:
-@@ -618,7 +640,8 @@ static int dw_wdt_drv_probe(struct platform_device *pdev)
- 	 */
- 	ret = platform_get_irq_optional(pdev, 0);
- 	if (ret > 0) {
--		ret = devm_request_irq(dev, ret, dw_wdt_irq,
-+		dw_wdt->irq = ret;
-+		ret = devm_request_irq(dev, dw_wdt->irq, dw_wdt_irq,
- 				       IRQF_SHARED | IRQF_TRIGGER_RISING,
- 				       pdev->name, dw_wdt);
- 		if (ret)
--- 
-2.53.0
-
+ 	return j;
 
 
