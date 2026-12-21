@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869793;
-	b=zKgAZC/1iIR+f4NbK25MuLKSfQ8NwOM63etRfolfllDzNfgXj8b556yfSDYCJYGHxr9m
-	 rOyg5C2YXtIeLiEmESshwFDZu9Nfxt8JGY3DxPOHE0dTWTFac1nRMwD2xXEfAp4CK250f
-	 OG8wkbDIjxAZSTzqNPPTJML7fquayTOnaJTz4u6vHpiVvbglThCfL5Ac+kM1VesU67ZvQ
-	 fw0D4AfUDI7xfblzTDEqi3VrwZL/CodyFl/3iECMulH7tSPa5fB3OWNUY7N46ek42TWIX
-	 kUkKJY8GpK72FpjtMs6T7U4vwQ3YU1D1kpFM4QiUESzZtXG/88ers8Yy1NSR/uzEQyQ==
+	t=1797869795;
+	b=VLbVnpvSoR09ERsMjB+znFUdDWQy7fE9MM58fGHtQEJ7pVsbowWQEmvCS3tCI4jrn5QB
+	 SO0m3B2+nSekpVnCVvjoqXw4D9tuG2YV92lX7o6QNE7R6u3mBSjd/6Enaypba02alykUh
+	 YK3NsNEYfRTTdjqtD7+Mq1/VIeRypsIkXqdBlCrYSEem2hhLBHw0pdZwT5SSstbFzL+Lt
+	 i1BaR7mflT2Rio4vf1uPUp+8s6Z7HakWPbQIjAlqhfaJXZeeVLsqzgz8wandjDMJnkmv6
+	 UYEkHXh/W0JT4T8+YqjXyl46+meopXTXvTKK/x8FcFFwTzkIlKKntZ/I/rqugIsgvmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869795;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BX+pEAzhGcGjDLq2XTxn79HUrPDV6JOuRBiKAzsLGhQ=;
-	b=v2tt4xBbwTNvllR7txYP8c2YSPuYUCrQfzlLRMhbscXzmZnDflI3UX4N7FFKrngZPuH8
-	 1h3IZadKUPjtY6x6zgMKj4JSKxexMRVw8nYM49UPuahzcciig9UUhvzITfDgDeCDhiqQ0
-	 JE38adrMe3HA2p/cQ+RlwwODEJ30RyR8z5FjnvHaaczopobU5n6zaAZmBsFibwQS6uh2n
-	 x5YLnuEsrUGnOOSK6BLtp0noDEUfpPt5jqLJ0MuBTcZfS9Md3O88LfvUWapOmkX1X1yGP
-	 /TsJXLI7g5ioWf/NLzmxucU50xkRUHmpREL4qJ9KasRmcln/9Jvs7y9mWaZNNGN+/Gg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qiKPOI9Pk049Ey7sgjnS+pWRZ+fN6vXXJ3M0g5B3IB0=;
+	b=GpQmM78ZJ9SzUlGX+lPcPUX98SB6VW0ysMVAWGE0ZKj6w0IFvFIKqXtpdoQwxk7i735+
+	 C3ujFCWhKVIcjzwO0CmRvgxpDDtclSHF2BQKDlaasPJsjL69EjF7PhlRwFZrXn09URnVL
+	 w+0xJJsQITNyrphy4DSQqTB5PLx2CHP9mLtdVwur9zI8HEa4z5/OowdX2ATtbv2GdRmiG
+	 8RFu/uX/teIHXCluWglGkJVEB2IWM4v2XSnHnqRJtHh4ad7yMKftyxO0vFlOwgd08QM46
+	 GgxuCMpGM55u3RCd75v5R9fRVtGwRXqCZ9nGKM/4aQxkD3jVjbgZed30YX9xwjxrB1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=esidYs5L;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JL7UwHpU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16296606A31A;
-	Mon, 21 Dec 2026 16:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EB6606A31A;
+	Mon, 21 Dec 2026 16:16:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=esidYs5L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76F4E1F000D9;
-	Mon, 21 Dec 2026 16:16:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JL7UwHpU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9EF81F000D9;
+	Mon, 21 Dec 2026 16:16:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869792;
-	bh=BX+pEAzhGcGjDLq2XTxn79HUrPDV6JOuRBiKAzsLGhQ=;
+	s=korg; t=1797869795;
+	bh=qiKPOI9Pk049Ey7sgjnS+pWRZ+fN6vXXJ3M0g5B3IB0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=esidYs5LsZaELGyi1ZUzdnBEsyhfgGSocaL1HYPGDRvD5rocLnW0QBx5HzlwTF57M
-	 zZu+x86Lsb6Q835VYqGFyzD+C31lZlaqmanXrREnA2yTa0bNM08iI/ejRra8aO+Rvd
-	 cTu/Ej1D+YWcfr2NjWu4ixwKDpqhe76Dt72LM/LA=
+	b=JL7UwHpUPyDiK4MnjR7/f6jRxY5CItBFpmN5lN3IW1vHCP8R+QH967ta5I7EtdiVH
+	 NK4hcznh7U4/YEqLaM2airwvF0L4WAWrme6R5jQMhtVlYYg8etOAZsN3VUC4XpwY4E
+	 +XC40IU05jli3LtuLQynJcuc/1TY9an/TsBIir+Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>
-Subject: [PATCH 6.18 133/336] vdpa/mlx5: Increase the maximum virtqueue size
-Date: Mon, 21 Dec 2026 16:51:14 +0100
-Message-ID: <20261221155106.428999619@linuxfoundation.org>
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Stefan Metzmacher <metze@samba.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 124/336] smb: smbdirect: give back the send credit if waiting for a recv credit fails
+Date: Mon, 21 Dec 2026 16:51:05 +0100
+Message-ID: <20261221155106.217146764@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -62,56 +66,86 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Dragos Tatulea <dtatulea@nvidia.com>
+From: Stefan Metzmacher <metze@samba.org>
 
-commit a58dcd2348ca95acac3cf49a1e217ff83e78c81b upstream.
+[ Upstream commit c432ba0c7cfc60f36d26cb1740158b309b73ce0a ]
 
-mlx5_vdpa has always advertised a maximum virtqueue size of 256 through
-.get_vq_num_max(), while accepting any queue size in .set_vq_num(). The
-hardware handles larger rings just fine and users have been running with
-1024-entry queues (e.g. QEMU's virtio-net rx_queue_size/tx_queue_size)
-since the driver was introduced.
+If smbdirect_connection_send_single_iter() got the last send credit
+and has no recv credits to grant, it waits for the refill work or for
+the peer to grant new credits. If that wait failed, it jumped to
+credit_failed, which only gives back the local credit, so the send
+credit it already took was lost.
 
-The commit in the fixes tag vhost-vdpa enforces the advertised maximum
-on VHOST_SET_VRING_NUM, so configuring a 1024-entry queue fails with
--EINVAL.
+As it was the last send credit, sc->send_io.credits.count stays at 0,
+so every following send waits until the connection is torn down,
+e.g. by the keepalive timeout.
 
-Advertise 1024 which is the max that qemu uses today. The device itself
-supports more but doesn't advertise it in any way.
+Jump to alloc_failed instead, which also gives back the send credit.
 
-The Fixes tag points at the vhost-vdpa commit rather than at the driver
-because that is where the mismatch became user visible. It also keeps
-this change out of trees without the vhost enforcement, where virtio-vdpa
-would otherwise start creating 1024-entry rings instead of 256.
+The error paths of smbdirect_connection_send_single_iter() also don't
+wake up the credit waiters and don't give back granted receive
+credits, that is fixed by "smb: smbdirect: wake up the credit waiters
+after a failed send" and "smb: smbdirect: give back granted receive
+credits if a send fails".
 
-Fixes: ccb1dc7c527f ("vhost/vdpa: reject VRING_NUM larger than device max")
+Fixes: 8cf2bbac6281 ("smb: server: fix last send credit problem causing disconnects")
+Fixes: 54abc694ebb8 ("smb: smbdirect: introduce smbdirect_connection_send_iter() and related functions")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dragos Tatulea <dtatulea@nvidia.com>
-Acked-by: Eugenio Pérez <eperezma@redhat.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261123135646.3962652-4-dtatulea@nvidia.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: Adapted the shared SMB Direct change to separate client and server implementations using their existing cleanup labels. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vdpa/mlx5/net/mlx5_vnet.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/smb/client/smbdirect.c      | 3 ++-
+ fs/smb/server/transport_rdma.c | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/vdpa/mlx5/net/mlx5_vnet.c
-+++ b/drivers/vdpa/mlx5/net/mlx5_vnet.c
-@@ -2948,7 +2948,7 @@ static void mlx5_vdpa_set_config_cb(stru
- 	ndev->config_cb = *cb;
- }
+diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
+index e2b20219ba2c7..5acbf17157545 100644
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -1438,10 +1438,11 @@ static int smbd_post_send_iter(struct smbdirect_socket *sc,
+ 					      sc->status != SMBDIRECT_SOCKET_CONNECTED);
+ 		if (sc->status != SMBDIRECT_SOCKET_CONNECTED)
+ 			rc = -ENOTCONN;
++		/* we already have a send credit to give back */
+ 		if (rc < 0) {
+ 			log_outgoing(ERR, "disconnected not sending on last credit\n");
+ 			rc = -EAGAIN;
+-			goto err_wait_credit;
++			goto err_alloc;
+ 		}
  
--#define MLX5_VDPA_MAX_VQ_ENTRIES 256
-+#define MLX5_VDPA_MAX_VQ_ENTRIES 1024
- static u16 mlx5_vdpa_get_vq_num_max(struct vdpa_device *vdev)
- {
- 	return MLX5_VDPA_MAX_VQ_ENTRIES;
+ 		new_credits = manage_credits_prior_sending(sc);
+diff --git a/fs/smb/server/transport_rdma.c b/fs/smb/server/transport_rdma.c
+index fed0c7db224f1..9875bc9cdbda2 100644
+--- a/fs/smb/server/transport_rdma.c
++++ b/fs/smb/server/transport_rdma.c
+@@ -1423,8 +1423,9 @@ static int smb_direct_post_send_data(struct smbdirect_socket *sc,
+ 					       sc->status != SMBDIRECT_SOCKET_CONNECTED);
+ 		if (sc->status != SMBDIRECT_SOCKET_CONNECTED)
+ 			ret = -ENOTCONN;
++		/* we already have a send credit to give back */
+ 		if (ret < 0)
+-			goto credit_failed;
++			goto header_failed;
+ 
+ 		new_credits = manage_credits_prior_sending(sc);
+ 	}
+-- 
+2.53.0
+
 
 
