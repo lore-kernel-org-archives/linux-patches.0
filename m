@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875379;
-	b=5kDHIuxgqX9Fbd31FIZZ+hDzIXAI9P2pXqZBUvZV+lPngd1Xw08FKmydEbbYN7+EU0s/
-	 5WcEEUEheOEhpY+DP5HaKQMuxM0bkDfgqeuIVb556upFeLguciRdUa0Yh9WOqmK/gG5M3
-	 BtNRiAtdzFYsNuirDeQk5VgUmKtgPoJ8WPYu4fCkaHt+5OQEJRUTbWSa1zdVuL3Jo71uz
-	 hNM+fKS+CWFD1Z3U5hDy3wDAvcyJMRTDT+2aP+FEOAZSWq4pAiKlSzWf7lElBc6766o2q
-	 XrEMkAI+8iftFrFN6Etsc2UZsvUEGBLaRzrf47b85N6SMHnJr4CC338Sxdx9jV8YzkA==
+	t=1797875388;
+	b=TX+8CTgnEBRiz3XVzYDonz2Ad+s+q5+Y5ISnN+jpLDSHWTomaUQO8OspKGVPtaw5Srtu
+	 prySgY6l6XnJhkwCPh34TQlX6M2lUS+IzzqTfxnENyKdSuj9cKNqXPu57O+Cm5wnWZJdf
+	 i5Z3/2VLbqS8ehRlnrJfoA07acYX0kUO55w/43T/ZAKrWii+y1N+tjSoCJQTwwQJD3xgC
+	 Udf0ULkxjlamjnyh0l4iD4YP9l9SoYR2FJxW/+P3ROvn338IZ2mCT8QoRqwA1bbiVyJVo
+	 +TA5UOK02U0JXMj2geBIpc0yPv+uVE3GD81g0G49fmNYmlt7yoYQlLxoaJQ7CM/2JxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875388;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=jGpDBzk9QQdiOYPsjKLesOLHZ72/2G2wWLA3MHcFOCg=;
-	b=2My3DplLBA0eEEUOsIwumsh4JV6yZ1ow5QQ+M8HaxFE8LHhpG66B/JngR3O0fHpA48a1
-	 u0KFEhdm8BIw18JQpBgs2Qc8pnTNEm6mLF+04Yy/L65ZGO7XP5wxfadQbRR3diwodO52D
-	 1P+F1vXvzA20PsGiYzVft9twGIf3FX1TZ7KRhVsEt+SnEqhJdS/Yq+zmoh+YTddAH+uKs
-	 1Jl8hY3EpWv7qL6IVOpX2C5lxmy9GRTEPFvUFC8C0ywuwVDED9VZClYK5arNMeO4rt53k
-	 rt4cxxb32Qn46Hf5X/C1DlyuF8PAibdSz2KnPzyTOq/oR6rn+qfMN5GI7+IgKQ1qu+Q==
+	bh=2i0xV8T5ddvNa9wvsgCzNe3yZirhOWGCxx0vWSHKA+c=;
+	b=0Mte/LRUUNTJuEKH4bU9nkYzuAGRdAmaLQa4ljiKBh01GHyE2v8D7QZ7dGdD2mg+J16l
+	 tLQbatsh1MJD17r0P/5ejfdbRWNoHE9mxY6bs2TAgbEmcln237ZK/t8LBEI5brJjaVgBI
+	 d+Arjuk3AknozFcc7x2Ba0ODBwO7y5e2wWRPEi9JULrSyEfEC8s3/SnjfBjCYYmRJapIu
+	 KsPKtjXmBjZsc/cds/SEOiB4VRXbVljhd4erNlRscv0PAf4RzcvBiLPD5ymVtH6kNSW0W
+	 A1xCEMoIvs9OK470lNjqEhOHdZHn4lWvWM2Azz6l9vG4e1cDJMMAww67D5hRn/bxSoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbXtfwZq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLT3snOg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED74460D89A1;
-	Mon, 21 Dec 2026 17:49:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C1E60D8ADF;
+	Mon, 21 Dec 2026 17:49:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbXtfwZq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EA131F000D9;
-	Mon, 21 Dec 2026 17:49:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLT3snOg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDBDC1F000D9;
+	Mon, 21 Dec 2026 17:49:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875378;
-	bh=jGpDBzk9QQdiOYPsjKLesOLHZ72/2G2wWLA3MHcFOCg=;
+	s=k20260515; t=1797875388;
+	bh=2i0xV8T5ddvNa9wvsgCzNe3yZirhOWGCxx0vWSHKA+c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BbXtfwZqmF5xbxUJwLHuMIKnGEIo8gsXf+yrRm291RW+oObV7LVn5btD5Fiao4ybu
-	 IhWcvXVm68NLZEfcWV47fflCjDUaMZBPNXFzVCEJ2gtVdAOOOjiWSWQmnDSB2KRppw
-	 OHtrVSESLv5xWPg5rdDSDCm1p7KJqaNFs3wViuryfGU47CrBgGV5W1rtrkWybnnai9
-	 D2XOsHy4Ml0VFZvHOiKXuHOXhjxUtkkxezPM4cDgJdOM05fU20GKfDWlbOpQ9gEBfQ
-	 2hKAwDOlc7P/OQ1X3cRDYxlRBhgN6xymyzrFBAFTpPzJ0V3zHdaaZg4En2dXex5vo/
-	 caWEgZ69+e7vw==
+	b=lLT3snOg7Q//TjFgE1AHY3jO3+WTWXOVBstXDmmP77hNRhg3gN6UbtD/CGdsf1dwo
+	 tiKr9ufIGPgm3Kso6bR8YYf/HmNCK7aDUeyDqJuLWzFXaWxmyFOY9E6q9mt/3NP3VS
+	 XtX70XCpJa0YgpZ8RBfYRFCrEDBsymTH8A525vqZqRfH7N/xHHYatujYoPB7iuxK5N
+	 OhSzbzc3zngElte/cXBKXV3cYnVP7ywa7HuLaACxbetUn25/aePg28iBV/Pt4ZXYDA
+	 IsyeWyqmN45uNM1KD0y7hHclAUe+viFmi3Od+uUCmu4T0U8xx2D8jIi6lVQqQ/16cG
+	 EMg+3yPXtenIg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ruide Cao <caoruide123@gmail.com>,
-	Vega <vega@nebusec.ai>,
-	Ren Wei <weir@nebusec.ai>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Kunihiko Hayashi <hayashi.kunihiko@socionext.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	kishon@kernel.org,
+	mhiramat@kernel.org,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: start next ROC after purging an interface
-Date: Mon, 21 Dec 2026 12:08:23 -0500
-Message-ID: <20261221171316.1184659-1188-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] phy: uniphier-usb3: no devm for nvmem_cell_get
+Date: Mon, 21 Dec 2026 12:08:27 -0500
+Message-ID: <20261221171316.1184659-1192-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,302 +74,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ruide Cao <caoruide123@gmail.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 1359b631c7c8455de947b2cc44b335b0ebc84d9e ]
+[ Upstream commit 83db6a55816f72a4cc20ce073d573efaf19ec0a4 ]
 
-When an interface owning the active hardware ROC is purged, a ROC
-queued for another interface can become the head of roc_list without
-being started. Subsequent requests only append to the non-empty list,
-so no driver work is scheduled and the entries are never freed.
+There is absolutely no reason to extend the lifetime of nvmem_cell_get
+to after removal of the driver. Use and free right after use.
 
-Flush pending ROC start work and cancel pending completion work before
-handing the remaining queue to the normal next-ROC path. This preserves
-the existing software ROC handling and avoids stale workers operating
-on the newly started ROC.
-
-Reported-by: Vega <vega@nebusec.ai>
-Assisted-by: LLM
-Signed-off-by: Ruide Cao <caoruide123@gmail.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
-Link: https://patch.msgid.link/6975ce9d8e9a153e8319d10e6e7c7be004d6df88.1787220252.git.vega.cover-letter@nebusec.ai
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
+Link: https://patch.msgid.link/20260304041602.7539-1-rosenp@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Verdict: backport to 7.3.y.** The patch applies cleanly here (offset
--5). It fixes a real stall of the off-channel (ROC) queue that also
-blocks all scans on the radio, and with repeated requests it lets kernel
-memory grow without bound. The fix is 11 lines.
+Backport `83db6a55816f` to the checked-out **v7.3.6** tree. Each full
+initialization of an affected PHY can retain three NVMEM cell handles
+and three device-managed resource records until the PHY driver unbinds.
+The PXs3 USB controller has a suspend/resume path that repeats those
+acquisitions while the driver stays bound. The patch fixes that
+accumulation, applies cleanly, and passed a targeted ARM64 build and
+isolated helper tests.
 
-(I couldn't delete my scratch directory `/tmp/roc-thread-1359`, which
-holds the two lore mboxes I fetched. A safety check blocked the `rm`
-because that path was my working directory at the time. You can remove
-it by hand.)
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `phy: uniphier-usb3` is the subsystem prefix. “no devm”
+expresses the action of replacing device-managed acquisition with an
+explicit release after use. |
+| 1.2 Tags | `Signed-off-by: Rosen Penev <rosenp@gmail.com>` ·
+`Reviewed-by: Manivannan Sadhasivam
+<manivannan.sadhasivam@oss.qualcomm.com>` · `Reviewed-by: Kunihiko
+Hayashi <hayashi.kunihiko@socionext.com>` · `Link:` to the [original sub
+mission](https://patch.msgid.link/20260304041602.7539-1-
+rosenp@gmail.com) · `Signed-off-by: Vinod Koul <vkoul@kernel.org>`.
+These are all the trailers. |
+| 1.3 Body | The author identifies an unnecessarily long cell lifetime
+and proposes freeing the cell after its read. The message gives no
+affected version, observed failure, stack trace, or test result. |
+| 1.4 Hidden fix | The message understates the consequence. The
+acquisition is inside a repeatable PHY initialization callback. Each
+successful acquisition adds a fresh managed resource, including when the
+subsequent read fails. |
 
-**1.1 Subject.** Subsystem `wifi: mac80211:`. The verb is "start" (start
-the next ROC), which describes restoring missing scheduling. It is a bug
-fix.
+### Phase 2 — Diff and ownership
 
-**1.2 Tags.**
-- Reported-by: Vega <vega@nebusec.ai>
-- Assisted-by: LLM
-- SoBs: Ruide Cao (author), Ren Wei (submitter), Johannes Berg (mac80211
-  maintainer, applied it)
-- Link: patch.msgid.link/6975ce9d8e9a…
-- No Fixes:, Cc: stable, Tested-by or Reviewed-by.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one function, one hunk, **+2/−1**. The
+change is confined to `uniphier_u3hsphy_get_nvparam()`. |
+| 2.2 Before and after | Previously, `devm_nvmem_cell_get()` attached
+the cell to `priv->dev`. The patch calls `nvmem_cell_get()`, reads the
+cell, then calls `nvmem_cell_put()` before checking the read result. A
+failed get returns directly. Both outcomes after a successful get now
+release the handle. |
+| 2.3 Mechanism | Resource and reference accumulation. The managed
+getter allocates a devres record, obtains a cell, and adds the record to
+the device. The driver's PHY exit callback handles clocks and resets
+without releasing those records. Driver unbind eventually releases them.
+|
+| 2.4 Quality | The put is correctly placed after the last use of
+`cell`. `nvmem_cell_read()` returns a separately allocated buffer, so
+`*val = *buf` and `kfree(buf)` remain valid. The patch changes neither
+the trim calculation nor the returned read error. [Driver
+helper](/home/sasha/linux-cve/drivers/phy/socionext/phy-uniphier-
+usb3hs.c:101) · [NVMEM read implementation](/home/sasha/linux-
+cve/drivers/nvmem/core.c:1665) |
 
-**1.3 Body.** Two interfaces, A and B, share one radio. A owns the
-active hardware ROC and a ROC for B is queued. When A is stopped,
-`ieee80211_roc_purge()` cancels and frees A's ROC but never starts B's.
-B's entry is then at the head of `roc_list` and not started. Every later
-request only appends to the non-empty list, so nothing is ever started
-and the entries are never freed.
+### Phase 3 — Git history
 
-The cover letter adds more:
-- ath10k's cancel path does not later call
-  `ieee80211_remain_on_channel_expired()`, so nothing outside mac80211
-  repairs the queue.
-- Scans are deferred while `roc_list` is non-empty, so scanning also
-  stalls.
-- Repeated nl80211 ROC requests build up `struct ieee80211_roc_work`
-  allocations without limit. A network-namespace administrator (`unshare
-  -Urn` plus mac80211_hwsim) can exhaust host memory. The included
-  reproducer reaches a `panic_on_oom` panic on 6.12.95.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `5ab43d0f86979`, Kunihiko Hayashi’s original UniPhier USB3
+PHY driver, introduced the managed get in the init path. Ancestry checks
+place its first mainline release at **v4.20**. It is an ancestor of
+local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. Inspection of
+the blame-identified commit independently confirmed both the acquisition
+and its initialization caller. The five later local commits touching the
+file left that ownership pattern in place. |
+| 3.3 File history | Later changes covered optional clocks, resource
+mapping, Pro5 support, RX sync configuration, and the NX1 compatible.
+The candidate’s parent and local `HEAD` have the identical driver blob,
+`8c8673df00842`. |
+| 3.4 Author | Rosen Penev has other PHY contributions, including
+MediaTek and MiPHY changes. Local `MAINTAINERS` lists Vinod Koul as
+generic PHY maintainer, Manivannan Sadhasivam as a PHY reviewer, and
+Kunihiko Hayashi as a UniPhier maintainer. Hayashi also authored this
+driver. |
+| 3.5 Prerequisites | The local NVMEM consumer API provides both the
+unmanaged getter and its matching put, including the disabled-
+configuration stubs. No prerequisite commit or companion patch is
+needed. |
 
-**1.4 Hidden fix?** No, it is stated openly as a fix.
+### Phase 4 — Mailing-list evidence
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the upstream diff by
+patch ID. It found one v1 submission and six thread messages. Hayashi
+explicitly identified repeated cell creation. Sadhasivam also reviewed
+it. Markus Elfring suggested scope-based cleanup, which Penev declined.
+The thread contains no NAK, correctness objection, or stable nomination.
+[Original thread](https://lore.kernel.org/all/20260304041602.7539-1-
+rosenp@gmail.com/) · [Hayashi’s
+review](https://lkml.iu.edu/hypermail/linux/kernel/2603.0/05962.html) |
+| 4.2 Recipients | `b4 dig -w` identified Vinod Koul, Neil Armstrong,
+Kunihiko Hayashi, Masami Hiramatsu, and the `linux-phy`, `linux-arm-
+kernel`, and `linux-kernel` lists, alongside the author. |
+| 4.3 Bug report | The `Link:` points to the patch submission. The
+retrieved thread provides a code-level explanation of repeated
+allocation. It contains no independent field report, affected-user
+count, or measured memory growth. |
+| 4.4 Series | `b4 dig -a` identified a standalone patch. Koul’s reply
+also identifies it as `[1/1]`. |
+| 4.5 Stable history | I found no stable-specific technical discussion
+or objection. Direct access to the stable archive search returned HTTP
+403. List-scoped subject and function searches returned HTTP 404, while
+a control query found a known stable release thread. This establishes
+the search result, not exhaustive absence. |
 
-**2.1** One file, `net/mac80211/offchannel.c`, function
-`ieee80211_roc_purge()`: +10/-0 lines, small and contained.
+### Phase 5 — Code paths and reachability
 
-**2.2 Hunk by hunk.**
-- **Flush (new):** for hardware-ROC drivers, flush `hw_roc_start` before
-  the loop. A late `ready_on_channel` for the purged ROC can then no
-  longer mark the next ROC as started.
-- **Flag (new):** set `start_next_roc` when a started hardware ROC is
-  destroyed.
-- **Restart (new):** after the loop, if no software work is needed,
-  cancel `hw_roc_done` and call `ieee80211_start_next_roc()` if the list
-  is non-empty.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `uniphier_u3hsphy_get_nvparam()` is the only
+modified function. |
+| 5.2 Callers | Its sole direct caller,
+`uniphier_u3hsphy_get_nvparams()`, requests `rterm`, `sel_t`, and `hs_i`
+in sequence, stopping on the first error.
+`uniphier_u3hsphy_update_config()` invokes it for SoC data with a trim
+callback. |
+| 5.3 Callees | The helper gets the cell, reads it, copies one byte, and
+frees the buffer. The added `nvmem_cell_put()` frees the cell handle and
+releases its NVMEM references. [NVMEM release
+implementation](/home/sasha/linux-cve/drivers/nvmem/core.c:1571) |
+| 5.4 Reachability | The PXs3 reference gadget board explicitly connects
+DWC3’s `usb2-phy` to `usb0_hsphy0`. In peripheral mode, DWC3 can exit
+its PHY on suspend and call `dwc3_core_init_for_resume()` on resume.
+That reaches `dwc3_phy_init()` → `phy_init()` →
+`uniphier_u3hsphy_init()` → trim reads. Generic PHY calls the driver’s
+init when `init_count` is zero. A matching exit allows a later init to
+run it again. This is a device power-management path. Direct
+unprivileged triggering is unverified. [PXs3 board
+wiring](/home/sasha/linux-cve/arch/arm64/boot/dts/socionext/uniphier-
+pxs3-ref-gadget0.dts:20) · [DWC3 resume](/home/sasha/linux-
+cve/drivers/usb/dwc3/core.c:2627) · [Generic PHY
+init](/home/sasha/linux-cve/drivers/phy/phy-core.c:225) |
+| 5.5 Similar patterns | The NVMEM core’s own
+`nvmem_cell_read_variable_common()` uses the same read → put → check-
+buffer ordering. The scoped search found no second cell-read helper in
+the Socionext PHY drivers. [NVMEM precedent](/home/sasha/linux-
+cve/drivers/nvmem/core.c:1883) |
 
-**2.3 Mechanism.** It is a logic fix for missing state-machine progress.
-The result is a hang (stalled ROC and scan queues) plus unbounded memory
-growth.
+### Phase 6 — Applicability to this checkout
 
-**2.4 Quality.** The fix copies existing patterns in the same file:
-- `ieee80211_cancel_roc()` already does `wiphy_work_cancel(hw_roc_done)`
-  followed by `ieee80211_start_next_roc()`.
-- `ieee80211_reconfig_roc()` already calls
-  `wiphy_work_flush(hw_roc_start)` with the wiphy lock held.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `HEAD` is `1a0388846138e`, tagged **v7.3.6**. The
+Makefile agrees. The affected driver still uses `devm_nvmem_cell_get()`
+at line 107. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check` passed.
+Applying the diff to an isolated copy of the local file produced the
+exact upstream postimage, `c8971eee36404`. The patched driver object
+compiled for ARM64 with UniPhier USB3 PHY and NVMEM enabled. |
+| 6.3 Equivalent fix | The current helper, driver exit path, and file
+history show no equivalent earlier release of the cells. The upstream
+candidate itself is not an ancestor of local `HEAD`. |
 
-Head-of-list safety:
-- Started ROCs are only combined for the same sdata and channel. Purging
-  that sdata therefore removes every started entry, so the new head is
-  unstarted and the `WARN_ON_ONCE(roc->started)` in `start_next_roc()`
-  cannot fire.
-- The software-ROC path is unchanged.
+### Phase 7 — Subsystem context
 
-Regression risk is low. One small side effect: the early flush can fire
-`ready_on_channel` (or transmit the pending mgmt frame) for a ROC that
-is about to be destroyed. That same ordering could already happen if the
-work ran just before `do_stop()`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** This is the Socionext UniPhier high-
+speed PHY driver for its USB3 controller. The change is local to that
+driver. |
+| 7.2 Activity | Local `drivers/phy/` history shows active maintenance.
+This particular driver has only six commits in local history, with the
+latest file change in November 2021. |
 
-## Phase 3: Git history
+### Phase 8 — Impact and risk
 
-- **3.1 Blame:** the purge logic comes from aaa016ccd5df ("mac80211:
-  rewrite remain-on-channel logic"), first in v4.5. The bug has existed
-  since 2015 and is present in this tree.
-- **3.2 Fixes: tag:** none. The logical origin is aaa016ccd5df, which is
-  in 7.3.
-- **3.3 Related commits:** 733f0fde95392 ("don't start a ROC while
-  scanning", syzbot) is already in 7.3.6. The local blob e30767853c36 is
-  exactly that commit's post-image. The only other difference from the
-  upstream parent is the unrelated `no_sta` mgmt_tx feature. Upstream
-  after the fix, the only changes to this file are mgmt-TX refactors
-  (c9f648b31b4d, bd3f374d0156) that don't touch `roc_purge`. No `Fixes:
-  1359b631c7c8` follow-up exists in origin/master.
-- **3.4 Author:** an external security researcher (nebusec), but the
-  patch was applied by maintainer Johannes Berg.
-- **3.5 Dependencies:** none. `wiphy_work_flush`, `wiphy_work_cancel`
-  and `ieee80211_start_next_roc` are already used in this file.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Platform- and configuration-specific. LD20 and PXs3
+provide the trim callback, and NX1 maps to the PXs3 data. Actual
+retention requires successful cell acquisition. The local ARM64
+defconfig enables the UniPhier USB3 PHY and eFuse drivers. |
+| 8.2 Trigger | A full trim pass acquires three cells per PHY. Each
+later init after the last matching exit can acquire three more while the
+PHY platform driver remains bound. The PXs3 peripheral suspend/resume
+path establishes a concrete trigger. Its frequency on deployed boards is
+unknown. |
+| 8.3 Severity | **MEDIUM.** The amount of retained kernel memory and
+the number of outstanding provider references grow with qualifying
+initializations. Driver unbind reclaims them. No crash, OOM, or security
+impact was verified. |
+| 8.4 Trade-off | **Moderate benefit on affected systems, very low
+regression risk.** The fix eliminates cumulative retention on a normal
+device lifecycle path. It changes three diff lines and follows an
+ownership pattern already used by the NVMEM core. |
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-- **4.1** `b4 dig -a` found a single v1 ("[PATCH 1/1] mac80211: start
-  next ROC after purging an interface", 2026-09-22). The applied version
-  is that v1.
-- **4.2** It went to linux-wireless with johannes@sipsolutions.net on
-  Cc. No replies, NAKs or objections; it was applied as-is.
-- **4.3** The cover letter has a C reproducer (hwsim radio plus second
-  interface plus a ROC loop), trace output, and a `panic_on_oom` crash
-  log on 6.12.95.
-- **4.4** Standalone single patch.
-- **4.5** A lore subject search found only the submission and the
-  "Networking for 7.4" pull. There was no stable discussion.
+**9.1 Record:** The evidence for backporting is the repeatable
+allocation, a concrete in-tree consumer, correct handling of both read
+outcomes, maintainer review, exact applicability, and successful local
+verification. The limiting factors are narrow hardware exposure and a
+small per-cycle cost. Hardware measurements, field frequency, and direct
+unprivileged reachability remain unverified.
 
-## Phase 5: Code semantics
+**9.2 Record:**
 
-- **5.1 Function changed:** `ieee80211_roc_purge()`.
-- **5.2 Callers:**
-  - `ieee80211_do_stop()` in `iface.c:502` (any interface going down).
-  - `__ieee80211_suspend()` in `pm.c:38`, with sdata NULL. Everything is
-    purged there, so the new branch is a no-op.
-- **5.3 Callees:** `ieee80211_start_next_roc()` leads to
-  `drv_remain_on_channel`. Its existing error path marks the entries
-  aborted and queues `hw_roc_done`, so a driver failure is handled.
-- **5.4 Reachability:**
-  - ROC is requested through `NL80211_CMD_REMAIN_ON_CHANNEL` / `FRAME`.
-  - The interface is removed through `NL80211_CMD_DEL_INTERFACE` or by
-    taking it down.
-  - Both need CAP_NET_ADMIN, which a user+net namespace grants for hwsim
-    radios that namespace creates.
-  - In real use this means drivers with a hardware `remain_on_channel`
-    op (ath10k/11k/12k, iwlwifi, mt76, rtw89 and others) running a
-    P2P-device or station interface alongside another interface.
-- **5.5 Scan blocking:** `ieee80211_can_scan()` returns false when
-  `roc_list` is non-empty (`scan.c:629`). The scan request is parked in
-  `local->scan_req`, and later scans get -EBUSY. The stall therefore
-  spreads to all scanning on the radio.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS.** Ownership verified against
+NVMEM core. The ARM64 driver object built, and an isolated test of the
+patched helper passed success, get-error, and read-error cases. Hardware
+testing remains unverified. |
+| Fixes a real bug affecting users | **PASS.** Ordinary PHY
+reinitialization can retain additional cells and devres records on an
+in-tree board configuration. |
+| Important issue | **PASS.** Repeated kernel resource accumulation
+persists for the driver binding’s lifetime. Severity is medium. |
+| Small and contained | **PASS.** One helper, one file, +2/−1. |
+| No new features or APIs | **PASS.** The patch uses existing NVMEM
+consumer calls. |
+| Applies to the local tree | **PASS.** Clean application, identical
+upstream postimage, successful targeted build. |
 
-## Phase 6: This tree
+**9.3 Record:** No exception category applies. This qualifies as a
+resource-lifetime fix.
 
-- **6.1** Running `git describe` gives v7.3.6. The buggy code (lines
-  1069-1096) is identical to the upstream pre-image. The fix is not in
-  v7.3 and first appears in v7.4-rc1.
-- **6.2** `git apply --check` succeeds on all three hunks with a -5 line
-  offset.
-- **6.3** No other fix for this problem is present.
+**9.4 Record:** Backport the upstream change as written to v7.3.6.
 
-## Phase 7: Subsystem
+### Verification
 
-The subsystem is mac80211, which is IMPORTANT tier because every softmac
-Wi-Fi device uses it. The ROC code is mature and actively maintained,
-with several 2026 fixes.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** users of hardware-ROC mac80211 drivers that
-  run more than one interface (P2P, Wi-Fi Direct, DPP/GAS off-channel
-  TX).
-- **8.2 Trigger:** an interface goes down while it owns the active ROC
-  and another interface has one queued. This is realistic, for example a
-  P2P device teardown during station GAS/DPP. It can also be forced
-  deliberately by a namespace admin.
-- **8.3 Failure:**
-  - ROC and mgmt-TX off-channel stall permanently.
-  - Scans stall (deferred forever, then -EBUSY).
-  - Memory grows without bound through repeated requests, and the
-    reporters reached OOM.
-  - Severity is HIGH: a functional hang plus a memory-exhaustion DoS.
-- **8.4 Risk/benefit:** high benefit, low risk. The change is 10 lines
-  and reuses patterns already in the same file.
-
-## Phase 9: Synthesis
-
-**Evidence for:**
-- Real bug since v4.5, with a reproducer and an OOM log.
-- Scans wedge on the whole radio.
-- Applied by the maintainer.
-- Small fix using existing patterns.
-- Applies cleanly; its only relevant neighbour, 733f0fde9539, is already
-  in the tree.
-
-**Evidence against:**
-- No reviewer comments on the list.
-- The demonstrated OOM path uses hwsim (test driver), though the stall
-  logic is driver-independent for hardware-ROC drivers.
-
-**Unresolved:** behaviour has not been tested on real hardware in this
-tree.
-
-**Stable rules:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct | PASS (mirrors `cancel_roc`/`reconfig_roc`) |
-| 2 | Fixes a real bug | PASS (reproducer in the cover letter) |
-| 3 | Important issue | PASS (hang plus memory-exhaustion DoS) |
-| 4 | Small and contained | PASS (+10 lines, one function) |
-| 5 | No new features | PASS |
-| 6 | Applies to this tree | PASS (clean, offset -5) |
-
-**Exception category:** none applies; this is a plain bug fix.
-
-## Verification
-
-- [Phase 1] Read the upstream commit 1359b631c7c84 on origin/master; the
-  tags are as listed above.
-- [Phase 2] Read `roc_purge`, `start_next_roc`, `_start_next_roc`,
-  `hw_roc_start`, `hw_roc_done`, `cancel_roc`, `reconfig_roc` and
-  `start_roc_work` in this tree. A new ROC appends without being started
-  when the list is non-empty (`offchannel.c` around line 640-700).
-- [Phase 2] Combining started ROCs is limited to the same sdata and
-  channel (`_ieee80211_start_next_roc`, `coalesce_hw_started_roc`).
-- [Phase 3] `git blame` traces the purge logic to aaa016ccd5df, first in
-  v4.5.
-- [Phase 3] `git merge-base`: 733f0fde95392 is in HEAD; the fix is not
-  in v7.3 and is in v7.4-rc1/rc2.
-- [Phase 3] The local file differs from the upstream parent only in the
-  `no_sta` mgmt_tx code. No upstream follow-up fix exists.
-- [Phase 4] `b4 dig -a`: single v1. Thread and cover letter fetched with
-  `lei`: no replies; reproducer and crash log present.
-- [Phase 4] lore subject search: no stable-list discussion.
-- [Phase 5] `git grep`: the callers are `iface.c:502` (`do_stop`) and
-  `pm.c:38` (suspend). `ieee80211_can_scan()` blocks scans on a non-
-  empty `roc_list` (`scan.c:629`, `scan.c:753`).
-- [Phase 6] `git apply --check`: clean, offset -5.
-- UNVERIFIED: no kernel build or runtime test in this tree (the helpers
-  it calls are already used in the same file). The real-hardware trigger
-  (for example ath10k) rests on the cover letter's claim.
+- **Phase 1.** A path-limited subject search located the upstream commit
+  on `origin/master`. `git show` confirmed the subject, body, author,
+  and complete trailer list.
+- **Phase 2.** `git show --numstat --patch` confirmed +2/−1. Reading the
+  NVMEM get, read, put, and managed-release implementations established
+  allocation ownership and error behavior. An isolated test compiled the
+  exact patched helper with mocked NVMEM calls and address/undefined-
+  behavior sanitizers. Return values, copied data, put counts, and
+  buffer frees passed in all three cases.
+- **Phase 3.** Range-limited `git blame`, `git show 5ab43d0f86979`,
+  file- and author-scoped logs, and `git merge-base --is-ancestor`
+  verified provenance. The introducing commit is absent from v4.19 and
+  present in v4.20-rc1, v4.20, and local `HEAD`. The consumer header and
+  `MAINTAINERS` verified API availability and review roles.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` established the patch-
+  ID match, revisions, recipients, and full discussion. Direct web
+  access to the submission failed, but the downloaded thread and public
+  review mirror supplied its contents. The separate stable and bug-
+  report searches yielded no matching discussion. [Archived submission](
+  https://lkml.iu.edu/hypermail/linux/kernel/2603.0/05650.html) ·
+  [Archived
+  review](https://lkml.iu.edu/hypermail/linux/kernel/2603.0/05962.html)
+- **Phase 5.** With no semcode tool available, source searches and
+  function-body inspection traced the board wiring, DWC3 suspend/resume,
+  generic PHY init/exit accounting, the three trim reads, device unbind
+  cleanup, and the analogous NVMEM core helper.
+- **Phase 6.** The exact tag, Makefile, ancestry, blob IDs, `git apply
+  --check`, and file-scoped history verified local applicability. After
+  supplying missing build inputs to the temporary source copy, the ARM64
+  object build passed. `nm` confirmed references to `nvmem_cell_get`,
+  `nvmem_cell_read`, and `nvmem_cell_put`. The reviewed checkout’s
+  driver remained unmodified.
+- **Phase 7.** The latest 20 path-scoped history entries for the PHY
+  subsystem and Socionext directory, plus the complete six-entry driver
+  history, established activity and file churn.
+- **Phase 8.** The driver match table, Kconfig, ARM64 defconfig, PXs3
+  device tree, and PM callbacks established the affected configurations
+  and repeatable lifecycle. The per-cycle count follows from the three
+  named gets and one devres registration per successful get.
+- **Phase 9.** Compared the verified resource behavior, patch size,
+  build, and helper tests with the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8). The decision does not depend on a field failure,
+  hardware test, or stable nomination.
 
 **YES**
 
- net/mac80211/offchannel.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/phy/socionext/phy-uniphier-usb3hs.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/mac80211/offchannel.c b/net/mac80211/offchannel.c
-index e30767853c361..36210e07cf494 100644
---- a/net/mac80211/offchannel.c
-+++ b/net/mac80211/offchannel.c
-@@ -1070,10 +1070,14 @@ void ieee80211_roc_purge(struct ieee80211_local *local,
- 			 struct ieee80211_sub_if_data *sdata)
- {
- 	struct ieee80211_roc_work *roc, *tmp;
-+	bool start_next_roc = false;
- 	bool work_to_do = false;
+diff --git a/drivers/phy/socionext/phy-uniphier-usb3hs.c b/drivers/phy/socionext/phy-uniphier-usb3hs.c
+index 8c8673df00842..c8971eee36404 100644
+--- a/drivers/phy/socionext/phy-uniphier-usb3hs.c
++++ b/drivers/phy/socionext/phy-uniphier-usb3hs.c
+@@ -104,11 +104,12 @@ static int uniphier_u3hsphy_get_nvparam(struct uniphier_u3hsphy_priv *priv,
+ 	struct nvmem_cell *cell;
+ 	u8 *buf;
  
- 	lockdep_assert_wiphy(local->hw.wiphy);
+-	cell = devm_nvmem_cell_get(priv->dev, name);
++	cell = nvmem_cell_get(priv->dev, name);
+ 	if (IS_ERR(cell))
+ 		return PTR_ERR(cell);
  
-+	if (local->ops->remain_on_channel)
-+		wiphy_work_flush(local->hw.wiphy, &local->hw_roc_start);
-+
- 	list_for_each_entry_safe(roc, tmp, &local->roc_list, list) {
- 		if (sdata && roc->sdata != sdata)
- 			continue;
-@@ -1083,6 +1087,7 @@ void ieee80211_roc_purge(struct ieee80211_local *local,
- 				/* can race, so ignore return value */
- 				drv_cancel_remain_on_channel(local, roc->sdata);
- 				ieee80211_roc_notify_destroy(roc);
-+				start_next_roc = true;
- 			} else {
- 				roc->abort = true;
- 				work_to_do = true;
-@@ -1093,4 +1098,9 @@ void ieee80211_roc_purge(struct ieee80211_local *local,
- 	}
- 	if (work_to_do)
- 		__ieee80211_roc_work(local);
-+	else if (start_next_roc) {
-+		wiphy_work_cancel(local->hw.wiphy, &local->hw_roc_done);
-+		if (!list_empty(&local->roc_list))
-+			ieee80211_start_next_roc(local);
-+	}
- }
+ 	buf = nvmem_cell_read(cell, NULL);
++	nvmem_cell_put(cell);
+ 	if (IS_ERR(buf))
+ 		return PTR_ERR(buf);
+ 
 -- 
 2.53.0
 
