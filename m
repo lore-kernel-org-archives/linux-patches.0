@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870062;
-	b=O6vZjEc702slu3Cl4oCgnvY2sZ9JR81RmI8q9N+grOfymhixJ35xDIHl11KXORl51JaB
-	 UPxL3angSsQsBc8bgW5Wx8aJhdtpBWocsEIe+Z0mhh81cNOUQW7OvjAek1akCofR9vCdb
-	 G0KZkPvLim3V4ReYWRZvbr8UO7DPj6ThmgoUUevsyNyYedarXP78lmjnrsQTc53W+vo9t
-	 l0ons+rDI/DlGsAfXejYfHpGQ7Zv+TY4VbwnsSvx44VCssTtoe62k2tGWE5Us3Xde8Qhn
-	 XuT7/NtBqmI9ahkS0BSf5r1lM91tbBussieZFho//TM9PTX0kbJ3GhmMgCMJuqa7xMg==
+	t=1797870065;
+	b=xjfLactfi0ZSoMQ9nmU71mBEQWfdi+Tq21C1FGpssgfLkBtUovKMOjcoHSBHETmcqsdm
+	 CnWwc1adrAZd4AkdfppE3AZixUXZjaG+b7Hh/dBZeVl50V/cYG88nc0cCCei0k/d+ZJTk
+	 I/Y0vfwHGN7Jr6U9+a1bZ5BdYEjdY6oNN9kwmcbS6+Pv6o46vVyFEy4doYNlHND7jqSVS
+	 EhEVej0du0VpQS6vrrbS6hoEjzFUsY1dj3+GOcY7sPgu2X99jwVsCLYX+UA6+WMr7weng
+	 c/XXPr9aTGophzVDy0sZ7wVRiwPGQLqLBz372xsPvWrFbpuBSb4NNNR/tNII10U3PDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870065;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x+3HKNNJ5MUsqctoG1OtBC37+T9qboR2mn2dum3ro0M=;
-	b=VutkPz+N7oN7dti+LmfBOGEURISMQHw0NxvmDxfQNTY7ZDOUSJ/J3qnsZXQ6QwKaWKvp
-	 DW8ngB/45NCAWcRtZhuUFEv6mUTqA/otkQ0r0VOSiPUIldaYXjh/DEqOyXyxBETV7JZAA
-	 x67re4CUZC/z/4r883khuzQWKGAWAC7j9CRm6/4vij5sAprRb0TkU3DgA3uPZqL50y1Lk
-	 +Ydn/3NU+RtfBEqLzumN7cnR/fMv35YYCvjEKVaIMlbCldTxZn29PjPgMAHRomP+KgU0/
-	 9S+1bYTcPE5Xxq29rFfe2F/19nrY9KlJrByWTav876iCwuLgiu/8Gf4+g6jxQbA2i8g==
+	bh=igjEemtCvYtsN8ySdYTkMLSv0JCZAT/BfEE96P05BNg=;
+	b=z3krj1c9zUo/3aThQZ3R9I+N3kDQ1Pg/clRb9+7RJl7VLj58ruo4W+TkriLZ/MoPIYs2
+	 DfNKFXhib/VJN9/y+5mnkohG5Y3/TBz8GL/yOXuRj3lljNDN1az0qO+DiRL4GCKgxNGud
+	 6zMUm6Y2pu9BKKEtWSGQN6BqITd/BDutZp4alfcN2a84HinPSpOY9TtcCrX62+Ixjuii1
+	 HzmDgfu/3dURzDZFpHoQA0hI0MDIYPPAR990Bu1OLfwuk2eo2CdDJI1FDJZW4hxezCqX5
+	 NZ0EmXqboj0umiZIfdr+xvv/FRJL87TyBant7/5hQkWGSZrEPc3qfqnLyiJ0aM2RLUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WpEOrr7t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E3B3H3CI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D485606A31A;
-	Mon, 21 Dec 2026 16:21:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 099F8606A31A;
+	Mon, 21 Dec 2026 16:21:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WpEOrr7t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D01C01F000D9;
-	Mon, 21 Dec 2026 16:21:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E3B3H3CI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661C21F000DE;
+	Mon, 21 Dec 2026 16:21:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870062;
-	bh=x+3HKNNJ5MUsqctoG1OtBC37+T9qboR2mn2dum3ro0M=;
+	s=korg; t=1797870064;
+	bh=igjEemtCvYtsN8ySdYTkMLSv0JCZAT/BfEE96P05BNg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WpEOrr7t2Zr3tvRDy4c5VSzhpbJ8VtMNCWpJWTzPcMJrBfDbDtXz00HHYYyPLjvw3
-	 Xav6kOx+V7IaVt2J/VXuXh1SIRaKN2/b3e5E/ca6eJoYJxhUmMfqrHQ5zG3TRgT+1J
-	 ArQTi9IDVSszTDAGr6VyyxhwiN2QaCceLtUKRgJE=
+	b=E3B3H3CId3W9oMcozYLs+0dmv4ANvLjI+zseDz7ZdToiNrGKKHZ36mc9vv/Von4gW
+	 qvIDkm6qN3tNVrdDx/tn6TVMhBXupkdsJlSRQleVP2O8Pp+KlluZjhfC16pOIJZpDq
+	 jIG0eMpttPh5ZUHmHGRF4QICsjnL3yb6PDzULnE0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	lkp@intel.com,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
-	Willem de Bruijn <willemb@google.com>,
+	Louis Chauvet <louis.chauvet@bootlin.com>,
+	Oarora Etimis <oaroraetimis@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 287/336] tipc: fix incorrect initialization of replicast node counter
-Date: Mon, 21 Dec 2026 16:53:48 +0100
-Message-ID: <20261221155110.048436817@linuxfoundation.org>
+Subject: [PATCH 6.18 288/336] drm/vkms: widen the packed pixel offset to size_t
+Date: Mon, 21 Dec 2026 16:53:49 +0100
+Message-ID: <20261221155110.071623280@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,69 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tung Nguyen <tung.quang.nguyen@est.tech>
+From: Oarora Etimis <oaroraetimis@gmail.com>
 
-[ Upstream commit 57f37cc793dcbf3dc40dd35493c128e2577eadd2 ]
+[ Upstream commit d5e920f93daaafb80aa52a2b915e7c722705de71 ]
 
-The TIPC name table uses rc_dests to track the number of nodes
-available for replicast transmission. This counter is used to decide
-whether to use broadcast or replicast links when sending bulk messages.
+block_y * block_pitch can exceed INT_MAX and make the offset negative,
+which reads in front of the buffer. Use size_t for the block pitch and
+the offset.
 
-However, code inspection revealed a race between tipc_net_finalize(),
-which initializes rc_dests, and tipc_named_node_up(), which
-increments it, as illustrated below:
-
-Thread 1 (tipc_net_finalize) | Thread 2 (tipc_named_node_up)
-                             | ...
-                             | nt->rc_dests++;
-...                          |
- tipc_named_reinit()         |
-   nt->rc_dests = 0;         |
-
-If tipc_named_reinit() (Thread 1) executes after nt->rc_dests++
-(Thread 2), the counter will be reset to zero. As a result, two
-unexpected behaviors can occur:
-
-1. User publications are sent via the broadcast link instead of the
-   replicast link:
-
-   tipc_sk_publish()
-    tipc_nametbl_publish()
-     tipc_node_broadcast()
-      if (!rc_dests && tipc_bcast_get_mode(net) != BCLINK_MODE_RCAST)
-       tipc_bcast_xmit()
-
-2. nt->rc_dests can underflow to -1 when the node goes down. As a
-   result, publications are sent via the replicast link even though no
-   replicast nodes are available:
-
-   tipc_publ_notify()
-    nt->rc_dests--;
-
-Fix this issue by removing initialization of nt->rc_dests in
-tipc_named_reinit().
-
-Fixes: cad2929dc432 ("tipc: update a binding service via broadcast")
-Cc: lkp@intel.com
-Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/20261214015608.87129-1-tung.quang.nguyen@est.tech
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: d6dc39e49567 ("drm/vkms: Update pixels accessor to support packed and multi-plane formats.")
+Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
+Link: https://patch.msgid.link/20261207090522.12675-1-oaroraetimis@gmail.com
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/name_distr.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/gpu/drm/vkms/vkms_formats.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/net/tipc/name_distr.c b/net/tipc/name_distr.c
-index ba4f4906e13b7..1dfe8475a75dc 100644
---- a/net/tipc/name_distr.c
-+++ b/net/tipc/name_distr.c
-@@ -415,6 +415,5 @@ void tipc_named_reinit(struct net *net)
- 		p->sk.node = self;
- 	list_for_each_entry_rcu(p, &nt->cluster_scope, binding_node)
- 		p->sk.node = self;
--	nt->rc_dests = 0;
- 	spin_unlock_bh(&tn->nametbl_lock);
- }
+diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
+index 4d5fcaeb82c58..26061db5319c8 100644
+--- a/drivers/gpu/drm/vkms/vkms_formats.c
++++ b/drivers/gpu/drm/vkms/vkms_formats.c
+@@ -32,7 +32,7 @@
+  * With this function, the caller just have to extract the correct pixel from the block.
+  */
+ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x, int y,
+-				 int plane_index, int *offset, int *rem_x, int *rem_y)
++				 int plane_index, size_t *offset, int *rem_x, int *rem_y)
+ {
+ 	struct drm_framebuffer *fb = frame_info->fb;
+ 	const struct drm_format_info *format = frame_info->fb->format;
+@@ -45,8 +45,8 @@ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x
+ 
+ 	int block_x = x / drm_format_info_block_width(format, plane_index);
+ 	int block_y = y / drm_format_info_block_height(format, plane_index);
+-	int block_pitch = fb->pitches[plane_index] * drm_format_info_block_height(format,
+-										  plane_index);
++	size_t block_pitch = (size_t)fb->pitches[plane_index] *
++			     drm_format_info_block_height(format, plane_index);
+ 	*rem_x = x % drm_format_info_block_width(format, plane_index);
+ 	*rem_y = y % drm_format_info_block_height(format, plane_index);
+ 	*offset = fb->offsets[plane_index] +
+@@ -75,7 +75,7 @@ static void packed_pixels_addr(const struct vkms_frame_info *frame_info,
+ 			       int x, int y, int plane_index, u8 **addr, int *rem_x,
+ 			       int *rem_y)
+ {
+-	int offset;
++	size_t offset;
+ 
+ 	packed_pixels_offset(frame_info, x, y, plane_index, &offset, rem_x, rem_y);
+ 	*addr = (u8 *)frame_info->map[0].vaddr + offset;
+@@ -128,7 +128,8 @@ static int get_block_step_bytes(struct drm_framebuffer *fb, enum pixel_read_dire
+ static void packed_pixels_addr_1x1(const struct vkms_frame_info *frame_info,
+ 				   int x, int y, int plane_index, u8 **addr)
+ {
+-	int offset, rem_x, rem_y;
++	size_t offset;
++	int rem_x, rem_y;
+ 
+ 	WARN_ONCE(drm_format_info_block_width(frame_info->fb->format,
+ 					      plane_index) != 1,
 -- 
 2.53.0
 
