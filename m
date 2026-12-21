@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874255;
-	b=B6eC66VttLNFIk931JhdZVZEttQ5OzIyRYUbFNu+DSWsbVw9ftOmnaX0hpP5+bCi3rIv
-	 VC7+97HOnL925CbV76Unz+pjDAdjQfykx9jKligiWpX7LGEpp/Kd8j1soeaAsRFROLH9s
-	 ibf8YdFCs1Dj8YabYHRpGI7C+Bibtk71V3CrBQ5BDVmB7OIqMFyDEWxEnCo+zm+9bYTF7
-	 6MuTDN6rVxuiYxB2i9+3foHoD+Dz02aThL3Mm5geE86fIeHV9FmSbc4uEJnoU+m9P4a9s
-	 XpZSXEaRuoEW4zzasTrMWLevONWSOEz8ZFWAqUWsl5zOQlERxLYDBIWlejIkA/NwzbQ==
+	t=1797874257;
+	b=KcnU/vtkIL/1ofh8Yx12H8I80URsGa81zbw89MxeUfMnAKMbBgNG3cX2CG1QvtvJk2GE
+	 qponMM8Kc0NnoGJt8opJNTKJhqZwUKPF2onoqiwFT4DKKPxOg+aBxH4aCl59zIbJyxYTa
+	 uLx5dFiPWFmyyvAFSNhWBf1HH5EWIZqzoEKUE7k5N4Na/Sk2TDUzup7+UGgcuegtkNJpO
+	 r25qccqYR7aVGnTyyCv6CDw9wwQHeUI+LZllCJj6iZ9IeTkKr/2tQlIomxFYB3cMCjSkp
+	 M9windUuVv+sgvHgI0dpjBxBJv9UX/VuV+p9ak6tTLgpVFPft14R36XbZDDWB2sNniQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874257;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GLtc0eEE2Y0SdIv8/4Xf7A3LqkQfjd2KQBKJh6QEZkw=;
-	b=E+qZmvyoacivoZPOIkpyOnJSwQqELhAgi64tGyLZ6PMGzjDFK0KUUXGfB26DgMvr9wZO
-	 K0sFHLVcnjteM68VxJ0v/cWQ84d3FssyAaRslfw8SOsk+PL+9cV6kez7kvsCI5OQ8CoRi
-	 gUPidQrYfwE2oI2sDkkEbF29PyxPiAbbVQdnOzSBk/PYtGXS2MmtM/+Oh5r+q3T6b5Qve
-	 urZEjCaps6jpYKoSVevCF74pLHchQE0GWvf1cjw56durNF89/cBlHtH5LnPL8aPRSqJgF
-	 uQeb0JdwTPXE9rHvPU7li6m4CwQBHI4Q3CDuFaCWhEg/aGuRVO4S4kDQnP2dlHmRYaw==
+	bh=NjgN76RULmCED9Wh13Ecd70f2vIZtt3zI9yd16607HY=;
+	b=Tm1y51nOktQ4sIGLiBtY4cDQ0Va+vGbOj25W+Y4H8aHJu8GQDOCGJQECuPqv9Wpcy0yY
+	 +cZX51svSndxaKf+tGvcVCKAvLiXTIODdlRlWZl2eOgz52edvYeurQtA/0GU3osutXImc
+	 6jjeWT/RwzP57VtV49/lgREiw7dcDU74HW6muN5OP1Ebab4t9XDVtyapgm04kRuAfjHCJ
+	 Mc2eDZsUJf6mdgwv/LWYH42urAf25zPCVl64IuusaR0BEJ/eBQ5uq0LHwB0SeZxaBxgQX
+	 52YtnTR0MFZGPCpOVYAJHhMSOZyhiYzz6Kk3U8SpRrlzlkMxj0KRD+LLnUA1OmnWcOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOy92k7E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m849p/Kf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BCF6097328;
-	Mon, 21 Dec 2026 17:30:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 485756098AED;
+	Mon, 21 Dec 2026 17:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOy92k7E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64EE51F000E7;
-	Mon, 21 Dec 2026 17:30:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m849p/Kf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02091F000E7;
+	Mon, 21 Dec 2026 17:30:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874255;
-	bh=GLtc0eEE2Y0SdIv8/4Xf7A3LqkQfjd2KQBKJh6QEZkw=;
+	s=k20260515; t=1797874256;
+	bh=NjgN76RULmCED9Wh13Ecd70f2vIZtt3zI9yd16607HY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mOy92k7EmsLVMDhcHlBhAjj20B91srZlUIho2pgkcYd6Y4MwrH5zLo2VFkHwntgtW
-	 5altnFOqBBnfgPr6suavOyuwOLUsWYtO/GeqLgsZa2RyOcx+k1dwsQJOnEsOcAA0qK
-	 CB80TU3x7UOzaalXilltCAHeEtYx8cLNx2zDjzWpkthuUaKAY5jIrKGWCB0bumOTab
-	 HRqT90cWh7SCtexmCsTYjWmobo+HFcxwsRh+3zfy+bKFsPehQnuW7J1cXGnReOanXR
-	 JgjfENmzCqLPtOS9Lj3KiDf1xtYcGRNJYl6eN6yaYj5O+LRLk0ZJRuqWoFFvYOE40A
-	 kddFEsJrMrbew==
+	b=m849p/Kf/9SdK65/W6qnGzADxy4Nj8vtKFdf66d3B5ZccGcm9tmYgh50+mJeSe+3J
+	 G+1gq0gAwvGIZDQkOXL3W00mrsRP0BzbtBrU+lwwiOcpXyN9IL/+1XDNfaYOjjJdjF
+	 WazIjEghwYkygOUe5UziDKLnd2+b5PTYOa9Y02SMH2jvtZXX7Cvrff5eFS9mAkcqWp
+	 e+jgl/mEU84Lowy1v4i5f9+FWgNu8YQ7e3ihNP88rpOjzfDAr2mbO/cfy5HOzvypn6
+	 SZp6YoJvc5zT3n5U+mCTKM/JiR/0jjT4oNhoSCGcbp3dfe4GMTeJUppFYAJb4tE1fM
+	 Eagw2zcsRBojA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Davy Felipe <davyfelipe34@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
+Cc: Cen Zhang <zzzccc427@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] hfs: handle extent B-tree write errors
-Date: Mon, 21 Dec 2026 11:58:00 -0500
-Message-ID: <20261221171316.1184659-565-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: mixer: oss: Serialize initial slot construction
+Date: Mon, 21 Dec 2026 11:58:01 -0500
+Message-ID: <20261221171316.1184659-566-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,320 +71,312 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Davy Felipe <davyfelipe34@gmail.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit f278d04be3acfd3a9eccf045b9eb180007cceccc ]
+[ Upstream commit 7f21312381fee99f58b383fa07374da3c614aec4 ]
 
-hfs_brec_insert() may fail while inserting a new extent record, but
-__hfs_ext_write_extent() currently ignores its return value and clears
-HFS_FLG_EXT_DIRTY and HFS_FLG_EXT_NEW as if the insertion had
-succeeded.
+OSS mixer slot callbacks require an initialized private_data payload.
+However, snd_mixer_oss_notify_handler() publishes card->mixer_oss before
+snd_mixer_oss_build() constructs the default bindings, and
+snd_mixer_oss_build_input() stores get_volume before private_data.
 
-Propagate errors returned by hfs_brec_insert() and only clear the
-extent flags after a successful insertion.
+With OSS mixer emulation enabled and a native control matching a default
+mapping, a volume read can arrive during initial binding construction.
+For example, the dummy card provides the Master Volume control before
+registration. The following ordering lets the read use the callback
+before its payload is attached:
 
-When updating an existing extent record, hfs_bnode_write() returns
-void. Validate the extent write parameters before calling it so an
-invalid update is reported as -ERANGE instead of being treated as
-successful.
+    Card registration                    OSS volume read
+    -----------------                    ---------------
+    register the OSS mixer device
+    publish card->mixer_oss
+    store slot->get_volume
+                                         open the mixer device
+                                         lock reg_mutex
+                                         invoke slot->get_volume
+                                         load NULL private_data
+                                         read slot->present
+    store slot->private_data
 
-Use a reusable B-tree node range helper that takes the find data and
-the expected record size. The helper validates the bnode and tree
-pointers, entry offset and entry length, and ensures that the write
-range fits within the node.
+The read holds reg_mutex, but the initial builder does not acquire it.
+The controls_rwsem read lock protects native controls and does not
+serialize the builder with another reader. As a result,
+snd_mixer_oss_get_volume1() can dereference a NULL payload and Oops.
 
-Negative-path testing in QEMU confirmed that an insertion error is
-propagated to the caller. Testing the existing-record path also
-confirmed that invalid write parameters are rejected before
-HFS_FLG_EXT_DIRTY is cleared.
+Hold the existing reg_mutex throughout snd_mixer_oss_build(), as proc
+remapping already does for snd_mixer_oss_build_input(). A request can no
+longer invoke a callback between its installation and the payload store.
+This keeps the existing reg_mutex-before-controls_rwsem lock order.
 
-Changes in v6:
-- Rename hfs_bnode_is_valid_range() to is_hfs_bnode_range_valid().
-- Use size_t for the expected record size.
-- Drop the redundant expected_len validity check.
-- Return -ERANGE for invalid find-data/range parameters.
-- Incorporate the final review feedback from Viacheslav Dubeyko.
+KASAN report as below:
 
-Signed-off-by: Davy Felipe <davyfelipe34@gmail.com>
-Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Link: https://lore.kernel.org/r/20260929020329.32911-1-davyfelipe34@gmail.com
-Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
+    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+    KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+    CPU: 1 UID: 0 PID: 431 Comm: alsa-oss-trigge Tainted: G           O        7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
+    Tainted: [O]=OOT_MODULE
+    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+    RIP: 0010:snd_mixer_oss_get_volume1+0xd1/0x610 [snd_mixer_oss]
+    Code: 00 c7 03 64 00 00 00 e9 b8 01 00 00 e8 e8 82 44 c1 49 8d 75 04 48 b8 00 00 00 00 00 fc ff df 48 89 f2 48 89 34 24 48 c1 ea 03 <0f> b6 14 02 48 89 f0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 3f
+    RSP: 0018:ffff888104c67cc8 EFLAGS: 00010257
+    RAX: dffffc0000000000 RBX: ffff888104c67d80 RCX: ffffffffc0406cb8
+    RDX: 0000000000000000 RSI: 0000000000000004 RDI: ffffffff862d93a4
+    RBP: ffff888104c67d90 R08: 0000000000000001 R09: 0000000000000001
+    R10: ffffffff89406e57 R11: ffff888104c9d700 R12: ffff888113c48038
+    R13: 0000000000000000 R14: ffff888113c48000 R15: ffff888104646820
+    FS:  00007f7904d29780(0000) GS:ffff8881fd81d000(0000) knlGS:0000000000000000
+    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+    CR2: 00007f7904e388e0 CR3: 000000010662c002 CR4: 0000000000770ef0
+    PKRU: 55555554
+    Call Trace:
+     <TASK>
+     snd_mixer_oss_ioctl1+0x25d/0x16f0 [snd_mixer_oss]
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_snd_mixer_oss_get_volume1+0x10/0x10 [snd_mixer_oss]
+     ? __pfx_snd_mixer_oss_ioctl1+0x10/0x10 [snd_mixer_oss]
+     ? lock_release+0xc8/0x280
+     ? pmbd_site_is_armed+0xa1/0xd0
+     ? lockdep_hardirqs_on_prepare+0xea/0x1a0
+     ? trace_hardirqs_on+0x18/0x160
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? _raw_spin_unlock_irqrestore+0x44/0x60
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? pmbd_gate_site_armed+0x31/0x1c0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? pmbd_probe_hit_cookie+0xee/0x1c0
+     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? selinux_file_ioctl+0xaa/0x280
+     snd_mixer_oss_ioctl+0x4a/0x80 [snd_mixer_oss]
+     ? __pfx_snd_mixer_oss_ioctl+0x10/0x10 [snd_mixer_oss]
+     __x64_sys_ioctl+0x163/0x1d0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+    RIP: 0033:0x7f7904e3891b
+    Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+    RSP: 002b:00007ffc72071e20 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+    RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007f7904e3891b
+    RDX: 00007ffc72071e84 RSI: 0000000080044d00 RDI: 0000000000000003
+    RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
+    R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc72072e12
+    R13: 00007ffc72072060 R14: 00007f7904f67000 R15: 000055cd1e601d50
+     </TASK>
+    Modules linked in: snd_dummy(O) snd_mixer_oss(O)
+    ---[ end trace 0000000000000000 ]---
+    RIP: 0010:snd_mixer_oss_get_volume1+0xd1/0x610 [snd_mixer_oss]
+    Code: 00 c7 03 64 00 00 00 e9 b8 01 00 00 e8 e8 82 44 c1 49 8d 75 04 48 b8 00 00 00 00 00 fc ff df 48 89 f2 48 89 34 24 48 c1 ea 03 <0f> b6 14 02 48 89 f0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 3f
+    RSP: 0018:ffff888104c67cc8 EFLAGS: 00010257
+    RAX: dffffc0000000000 RBX: ffff888104c67d80 RCX: ffffffffc0406cb8
+    RDX: 0000000000000000 RSI: 0000000000000004 RDI: ffffffff862d93a4
+    RBP: ffff888104c67d90 R08: 0000000000000001 R09: 0000000000000001
+    R10: ffffffff89406e57 R11: ffff888104c9d700 R12: ffff888113c48038
+    R13: 0000000000000000 R14: ffff888113c48000 R15: ffff888104646820
+    FS:  00007f7904d29780(0000) GS:ffff8881fd81d000(0000) knlGS:0000000000000000
+    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+    CR2: 00007f7904e388e0 CR3: 000000010662c002 CR4: 0000000000770ef0
+    PKRU: 55555554
+    Kernel panic - not syncing: Fatal exception
+    Kernel Offset: disabled
+    Rebooting in 1 seconds..
+
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Link: https://patch.msgid.link/pm-pmb-99c1214968ae9fa4d744-v2-df0befb9a699eb50dcec@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# hfs: handle extent B-tree write errors (upstream f278d04be3acf) on
-v7.3.6: backport
+I recommend YES for v7.3.6. The commit is a one-line lock addition that
+closes a NULL-pointer oops reachable from `/dev/mixer` while a card is
+being registered.
 
-## Phase 1: Commit message forensics
-- **1.1 Subject.** Subsystem `hfs:` (the classic HFS filesystem). The
-  verb is "handle", which signals a fix: errors from the extent B-tree
-  write are being ignored.
-- **1.2 Tags.**
-  - Signed-off-by: Davy Felipe (author).
-  - Reviewed-by and Signed-off-by: Viacheslav Dubeyko, the HFS/HFS+
-    maintainer, who applied it.
-  - Link: points to the v6 posting on lore.
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body.** Two problems are described:
-  - `hfs_brec_insert()` can fail, but `__hfs_ext_write_extent()` ignores
-    the error and clears `HFS_FLG_EXT_DIRTY|HFS_FLG_EXT_NEW`. The kernel
-    then believes the new extent record is on disk when it is not.
-  - The existing-record update path calls the void `hfs_bnode_write()`
-    with unchecked `fd->entryoffset`/`fd->entrylength`.
-  - The author reports QEMU negative-path testing of both paths.
-- **1.4 Hidden fix?** Yes. The second hunk is a length check that blocks
-  an out-of-bounds read, as explained in 2.3.
+## Phase 1: Commit message
 
-## Phase 2: Diff analysis
-- **2.1 Scope.** 2 files, +27/-2, one function:
-  `__hfs_ext_write_extent()`. It adds one static inline helper,
-  `is_hfs_bnode_range_valid()`, in `fs/hfs/btree.h`. This is a surgical
-  change.
-- **2.2 Hunks.**
-  - **NEW path.** Before: the result of `hfs_brec_insert()` was dropped
-    and the flags were cleared unconditionally. After: on error it
-    returns early and the flags stay set.
-  - **Existing path.** Before: `hfs_bnode_write(..., fd->entryoffset,
-    fd->entrylength)` ran with no check. After: it returns `-ERANGE`
-    unless `entrylength == sizeof(hfs_extent_rec)` (12 bytes),
-    `entryoffset >= 0` and offset + length fits within `node_size`.
-- **2.3 Mechanism.**
-  1. **Ignored error, lost metadata.** On a failed insert the extent
-     descriptor of allocated blocks never reaches the extents tree, but
-     it is marked clean. `hfs_extend_file()` then overwrites
-     `cached_extents` with the next extent. The file's blocks become
-     unreachable on disk and the error is never reported.
-  2. **Memory safety on crafted images.** `__hfs_brec_find()` sets
-     `fd->entrylength = len - keylen` from on-disk values. A negative or
-     oversized value becomes a huge u32 length.
-     `check_and_correct_requested_length()` only clamps that to
-     `node_size - off`. `memcpy_to_page()` then reads past the 12-byte
-     `HFS_I(inode)->cached_extents` and writes kernel memory into the
-     on-disk B-tree node: an OOB read plus an info leak.
+- **1.1 Subject:** `ALSA: mixer: oss:`, verb "Serialize". It describes a
+  race fix, though the subject never says "fix".
+- **1.2 Tags:**
+  - Author's SoB: Cen Zhang.
+  - Maintainer's SoB: Takashi Iwai.
+  - `Link:` to the patch.msgid.link URL.
+  - `Assisted-by: LLM`.
+  - No Reported-by, Tested-by, Fixes or Cc: stable.
+  - A KASAN null-ptr-deref oops trace is included.
+- **1.3 Body:**
+  - `snd_mixer_oss_notify_handler()` registers the OSS mixer device and
+    publishes `card->mixer_oss` before `snd_mixer_oss_build()` fills the
+    slots.
+  - `snd_mixer_oss_build_input()` stores `rslot->get_volume` before
+    `rslot->private_data`.
+  - A concurrent `SOUND_MIXER_READ_*` ioctl takes `reg_mutex`, but the
+    builder does not. So `snd_mixer_oss_get_volume1()` can dereference a
+    NULL `private_data`, which gives a GPF/Oops and, in the posted
+    trace, a panic.
+- **1.4 Hidden fix?** No. This is an explicit race fix with a crash
+  trace.
 
-  The read side, `__hfs_ext_read_extent()`, already has exactly this
-`entrylength != sizeof(hfs_extent_rec)` check. The write side lacked it.
-- **2.4 Quality.** Obviously correct. It only adds early error returns
-  in paths that previously continued blindly. On error the flags stay
-  dirty, which is the correct state.
-  - The only new behaviour is that callers now see errors.
-    `hfs_write_inode()`, `hfs_extend_file()` and
-    `__hfs_ext_cache_extent()` already propagate `res`.
-  - Regression risk is low.
+## Phase 2: Diff
+
+- **2.1 Scope:** one file, +1 line: `guard(mutex)(&mixer->reg_mutex);`
+  in `snd_mixer_oss_build()`.
+- **2.2 Before/after:**
+  - Before: the slot table is built with no `reg_mutex`.
+  - After: the whole initial build runs under `reg_mutex`. Every reader
+    that calls the slot callbacks already takes that mutex: get/set
+    volume, devmask, stereodevs, recmask, get/set recsrc, and proc read.
+- **2.3 Category:** race leading to a NULL dereference. `get_volume1`
+  reads `slot->present` from `pslot->private_data` (mixer_oss.c:588-591)
+  without a NULL check.
+- **2.4 Quality:** obviously correct and minimal.
+  - Lock order stays `reg_mutex` → `controls_rwsem`. Both
+    `snd_mixer_oss_proc_write()` (mixer_oss.c:1177) and the ioctl volume
+    paths already use that order.
+  - The new outer edge is `mixer_oss_notify_mutex` → `reg_mutex`.
+    `reg_mutex` is never held where `mixer_oss_notify_mutex` is taken:
+    that mutex is only taken in sound/core/init.c at register,
+    disconnect, free and set_notify.
+  - Deadlock risk is negligible.
 
 ## Phase 3: Git history
-- **3.1 Blame.** The insert call and the `hfs_bnode_write()` call date
-  to `^1da177e4c3f41` (2.6.12, 2005). The `hfs_bmap_reserve()` hunk is
-  from 2018. The bug has been there since the start of git history.
-- **3.2 Fixes: target.** None; not applicable.
-- **3.3 File history.** Recent HFS work is mostly hardening (CNID
-  validation, bitmap corruption check, offset/length signedness). A
-  close sibling exists: 627b7865c062f "hfsplus: validate extent record
-  length before writing it back" (v7.3-rc1). It is the same entrylength
-  bug on the HFS+ side, and is already in this tree.
-- **3.4 Author.** Occasional contributor; the only other commit is
-  21668258995bd (hfs setattr). It went through the subsystem maintainer.
-- **3.5 Dependencies.** None. The helper uses only existing struct
-  fields and types. It is standalone, not part of a series.
+
+- **3.1 Blame:** the publish-then-build ordering (mixer_oss.c:1353-1354)
+  and the build loop date to `1da177e4c3f41` (2.6.12). The `reg_mutex`
+  reader locking came from 411cef6adfb38 ("Fix racy access to slots",
+  v5.16 cycle), which left the initial build unlocked.
+- **3.2 Fixes: target:** none. The race is effectively present since
+  411cef6adfb38 and the original code. Both are in this tree.
+- **3.3 Upstream history:** origin/master has `7f21312381fee` (this
+  commit), directly followed by `f0780cfa6acf7` ("Keep emulation modules
+  loaded until object teardown", same author). That sibling is already
+  in 7.3.6 as `5980084343643`.
+- **3.4 Author:** Cen Zhang has several recent ALSA OSS race fixes.
+  Takashi Iwai, the subsystem maintainer, applied it.
+- **3.5 Dependencies:** none. `guard()` is already used throughout this
+  file (2dc49651fca1e).
 
 ## Phase 4: Mailing list
-- **4.1** `b4 dig -a` found v1 through v6 (2026-09-20 to 09-28), and the
-  committed version is v6.
-  - Slava's v1 review asked about the ignored `hfs_bnode_write()`
-    result, which led to the second hunk.
-  - Later rounds produced the reusable helper, `size_t` for the expected
-    length, and `-ERANGE`.
-  - Slava gave his Reviewed-by on v6. There were no NAKs.
-- **4.2 Reviewers.** The HFS maintainer reviewed every revision.
-- **4.3 Bug report.** None; found by code inspection.
-- **4.4 Related.** Slava proposed refactoring `hfs_bnode_write()` to
-  return errors as future work. That is not a prerequisite.
-- **4.5 Stable discussion.** A lei search of lore found no stable
-  discussion of this patch.
 
-## Phase 5: Semantic analysis
-- **5.1 Function.** `__hfs_ext_write_extent()`.
-- **5.2 Callers.**
-  - `hfs_ext_write_extent()`, called from `hfs_write_inode()` (inode
-    writeback) and from `hfs_extend_file()` at `insert_extent:` (every
-    file growth that needs a new extent record).
-  - `__hfs_ext_cache_extent()`, used by block mapping and truncate.
-- **5.3 Callees.** `hfs_brec_find()`, `hfs_bmap_reserve()`,
-  `hfs_brec_insert()` and `hfs_bnode_write()`. `hfs_brec_insert()`
-  returns errors from `hfs_bnode_find()` (I/O error or corrupt node) and
-  from `hfs_bnode_split()`.
-- **5.4 Reachability.** Plain `write()` or `truncate()` on a mounted HFS
-  volume reaches it. Mounting needs privilege or an automounter, but
-  desktop automount of removable HFS media makes a crafted image a
-  realistic attack vector.
-- **5.5 Similar patterns.** The HFS+ twin was fixed by 627b7865c062f.
-  HFS's own read path already has the length check.
+- **4.1** `b4 dig -a` found a single revision, v1 on 2026-10-16. Takashi
+  replied "Applied to for-next branch now. Thanks." There were no
+  objections and no NAK.
+- **4.2** The patch was sent to linux-sound with 11 recipients,
+  maintainer included.
+- **4.3** No external bug report. The reproducer is the author's own,
+  run on a kernel tainted with out-of-tree instrumentation modules (the
+  `pmbd_*` frames in the trace).
+- **4.4** Standalone patch.
+- **4.5** A direct lore web search returned 403. I relied on b4 dig's
+  mbox instead.
 
-## Phase 6: Local tree (v7.3.6)
-- **6.1 Buggy code present?** Yes. `fs/hfs/extent.c:124` drops the
-  insert result, and `fs/hfs/extent.c:129` does the unchecked
-  `hfs_bnode_write()`.
-- **6.2 Applies?** `git apply --check` of the upstream patch on v7.3.6
-  succeeds cleanly.
-- **6.3 Already fixed here?** No HFS equivalent is present. The HFS+
-  sibling is in this tree, and stable also took it for 6.12.y
-  (af09bbb010f0d) and 6.18.y (fe976b0e3c8a4).
+## Phase 5: Code semantics
+
+- **5.1** Modified function: `snd_mixer_oss_build()`.
+- **5.2** Caller: only `snd_mixer_oss_notify_handler(REGISTER)`. That is
+  reached from `snd_card_register()` (init.c:951) and from
+  `alsa_mixer_oss_init()` iterating existing cards.
+- **5.3** Callees: `snd_mixer_oss_build_input()` →
+  `snd_mixer_oss_build_test_all()`/`_test()`, both of which take
+  `controls_rwsem` read. That is the same chain proc_write already runs
+  under `reg_mutex`.
+- **5.4 Reachability:** `open("/dev/mixerN")` succeeds once
+  `card->mixer_oss` is set, then `ioctl(SOUND_MIXER_READ_VOLUME)` →
+  `snd_mixer_oss_get_volume()` → `pslot->get_volume()`. Any user with
+  access to the mixer device node can trigger it during card
+  registration, for example on USB audio hotplug or snd-mixer-oss module
+  load.
+- **5.5** Other paths that mutate slots (proc_write) already hold
+  `reg_mutex`. This was the last unlocked writer.
+
+## Phase 6: This tree
+
+- **6.1** The tree is v7.3.6. The buggy code is present unchanged:
+  mixer_oss.c:1231-1282 and 1353-1354.
+- **6.2** `git apply --check` succeeds with a −2 line offset only.
+- **6.3** No equivalent fix is present. The sibling f0780cfa6acf7 is
+  already applied and does not cover this race.
 
 ## Phase 7: Subsystem
-- **7.1** `fs/hfs`, a legacy filesystem: **important** for its users
-  (removable/legacy Mac media), **peripheral** overall.
-- **7.2** Actively maintained, with a steady flow of hardening fixes
-  that stable trees take routinely, such as 00c14a09a70e and
-  966cb76fb285.
+
+- **7.1** ALSA core OSS emulation. This is PERIPHERAL to IMPORTANT:
+  Debian builds it (`CONFIG_SND_MIXER_OSS=m` on this host), and legacy
+  apps and the module alias load it.
+- **7.2** The file is mature but has had active race hardening lately.
 
 ## Phase 8: Impact and risk
-- **8.1 Who is affected.** Users of HFS volumes.
-- **8.2 Trigger.**
-  - Insert failure: I/O error or corrupt node during extent insert or
-    split.
-  - Length check: a crafted or corrupted image that is then written to.
-- **8.3 Severity.**
-  - Silent loss of extent metadata, with no error returned: **medium-
-    high** (data loss).
-  - OOB read of kernel memory written to disk: **high** on crafted
-    images (info leak).
-- **8.4 Risk vs benefit.** About 25 lines, error paths only, maintainer
-  reviewed, no follow-up fixes upstream. Low risk, moderate benefit.
+
+- **8.1 Who is affected:** systems with `CONFIG_SND_MIXER_OSS` that have
+  any card with a default-mapped control such as "Master" or "PCM",
+  which is nearly all of them.
+- **8.2 Trigger:** a narrow window during card registration. The
+  reproducer needed instrumentation to widen it. A local user with mixer
+  device access can attempt it, for example by racing a USB audio
+  hotplug.
+- **8.3 Severity:** NULL-dereference Oops, panic with panic_on_oops.
+  HIGH.
+- **8.4 Risk/benefit:** very low risk (one line, existing lock, existing
+  lock order) against a kernel crash prevented.
 
 ## Phase 9: Synthesis
-- **For:**
-  - A real error-handling bug causing silent metadata or data loss.
-  - Closes an OOB read and info leak on crafted images that stable
-    already accepted fixing for HFS+.
-  - Small and maintainer reviewed.
-  - Applies cleanly.
-  - The bug dates back to 2.6.12.
-- **Against:** No reporter, and the trigger needs I/O errors or a
-  corrupted or crafted image. The existing-record OOB is probably hard
-  to reach, since the read path validated the same record earlier; it
-  needs a corrupt tree where the write-path lookup lands on a different
-  record.
+
+- **For:** a real NULL-dereference Oops with a KASAN trace; a one-line
+  fix using an existing lock and existing lock order; maintainer-
+  applied; applies cleanly; the companion fix is already in this tree.
+- **Against:** the race window is narrow and was hit only with
+  instrumentation. No field report.
 - **Stable rules:**
-  1. Obviously correct and tested: PASS (author's QEMU negative testing,
-     maintainer review).
-  2. Real bug: PASS.
-  3. Important: PASS (metadata loss, OOB read / info leak).
-  4. Small: PASS (+27/-2).
-  5. No new features or APIs: PASS (internal static inline helper only).
-  6. Applies to this tree: PASS.
-- **Exception category:** none applies.
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (reproduced oops).
+  3. Important: PASS (kernel crash).
+  4. Small: PASS (+1 line).
+  5. No new features: PASS.
+  6. Applies to the local tree: PASS.
+- **Exception category:** none needed.
 
 ## Verification
-- [Phase 1] Read the upstream commit f278d04be3acf in `origin/master`
-  (`git describe --contains` reports `pm-7.4-rc1-2~30^2`). Tags are as
-  listed, with no Fixes:, Cc: stable or Reported-by.
-- [Phase 2] Read `fs/hfs/extent.c:110-133`: insert result dropped,
-  unchecked `hfs_bnode_write()`.
-- [Phase 2] Read `fs/hfs/bfind.c`: `entrylength = len - keylen` comes
-  from disk values.
-- [Phase 2] Read `fs/hfs/bnode.c:95-118` and `btree.h:151-171`: the
-  length is only clamped to `node_size - off`, then `memcpy_to_page()`
-  copies from `buf`.
-- [Phase 2] `fs/hfs/hfs_fs.h:48`: `cached_extents` is a 12-byte
-  `hfs_extent_rec`.
-- [Phase 2] `__hfs_ext_read_extent()` already checks `entrylength !=
-  sizeof(hfs_extent_rec)`.
-- [Phase 2] `fs/hfs/brec.c:65-175`: `hfs_brec_insert()` returns errors
-  from `hfs_bnode_find()` and `hfs_bnode_split()`.
-- [Phase 3] `git blame`: lines from `^1da177e4c3f41` (2005),
-  `9509f17851da29` (2013) and `54640c7502e5ed` (2018).
-- [Phase 3] `git log f278d04be3acf..origin/master -- fs/hfs/extent.c
-  fs/hfs/btree.h` and a `--grep` for the SHA: no follow-ups or fixes-of-
-  fix.
-- [Phase 3] 627b7865c062f (HFS+ sibling) is in v7.3 and in
-  stable/linux-6.12.y and linux-6.18.y.
-- [Phase 4] `b4 dig -a`: v1–v6 found.
-- [Phase 4] `b4 dig -m`: read the maintainer's reviews of v1, v2, v4 and
-  v5, then Reviewed-by on v6. No NAKs and no stable nomination.
-- [Phase 4] `lei q` (f:davyfelipe34, s:hfs): 10 messages, none on
-  stable.
-- [Phase 5] grep for callers: `hfs_write_inode()` (`inode.c:475`),
-  `hfs_extend_file()` (`extent.c:461`), `__hfs_ext_cache_extent()`
-  (`extent.c:174`). All propagate errors.
-- [Phase 6] `git describe HEAD` = v7.3.6; the buggy code is present.
-- [Phase 6] `git apply --check` of the upstream patch: clean.
-- [Phase 7] Memory records show earlier HFS/HFS+ hardening fixes
-  (00c14a09a70e, 966cb76fb285) backported across stable.
-- UNVERIFIED: I did not compile the patch on this tree. It uses only
-  existing types and struct fields and applies cleanly.
-- UNVERIFIED: I did not reproduce a concrete trigger for the existing-
-  record OOB on HFS. It is inferred by analogy with the HFS+ sibling and
-  from the code paths.
 
-The fix stops silent loss of extent metadata when `hfs_brec_insert()`
-fails, and adds the same 12-byte length check that stable already took
-for HFS+, which blocks an OOB read and kernel memory leak into the image
-on crafted volumes. It is small, reviewed by the maintainer, has no
-dependencies and applies cleanly to 7.3.6.
+- [Phase 1] Read the full message and tags. No Fixes or Reported-by.
+  KASAN trace present. Maintainer SoB from Takashi Iwai.
+- [Phase 2] Read `snd_mixer_oss_get_volume1()` (mixer_oss.c:584-608): it
+  dereferences `private_data` with no NULL check. Read
+  `snd_mixer_oss_build_input()`: `get_volume` is assigned before
+  `private_data`.
+- [Phase 2] Confirmed every slot reader takes `reg_mutex`
+  (mixer_oss.c:131-286). Confirmed proc_write calls `build_input` under
+  `reg_mutex` (mixer_oss.c:1177).
+- [Phase 3] `git blame`: the build ordering is from 1da177e4c3f41.
+  411cef6adfb38 added reader locking in the v5.16 cycle.
+- [Phase 3] `git log origin/master`: upstream commit is 7f21312381fee.
+  Its sibling f0780cfa6acf7 is in 7.3.6 as 5980084343643.
+- [Phase 4] `b4 dig -a`: single v1. Thread mbox shows Takashi "Applied
+  to for-next", with no objections.
+- [Phase 5] `grep` in init.c: `mixer_oss_notify_mutex` is only taken in
+  notify and set_notify. `snd_card_register()` calls notify without
+  holding `controls_rwsem` or any `reg_mutex`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: clean, offset
+  −2.
+- [Phase 8] `/boot/config`: `CONFIG_SND_MIXER_OSS=m` on this Debian
+  host.
+- UNVERIFIED: whether the race can be hit on real hardware without
+  instrumentation. The lore web search returned 403, so I could not look
+  for other reports or stable discussion.
 
 **YES**
 
- fs/hfs/btree.h  | 19 +++++++++++++++++++
- fs/hfs/extent.c | 10 ++++++++--
- 2 files changed, 27 insertions(+), 2 deletions(-)
+ sound/core/oss/mixer_oss.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/hfs/btree.h b/fs/hfs/btree.h
-index b4c3f2a314710..1f703f2c53d8c 100644
---- a/fs/hfs/btree.h
-+++ b/fs/hfs/btree.h
-@@ -84,6 +84,25 @@ struct hfs_find_data {
- 	int entryoffset, entrylength;
- };
- 
-+static inline bool is_hfs_bnode_range_valid(struct hfs_find_data *fd,
-+					    size_t expected_len)
-+{
-+	struct hfs_bnode *node;
-+
-+	if (!fd)
-+		return false;
-+
-+	node = fd->bnode;
-+	if (!node || !node->tree)
-+		return false;
-+
-+	if (fd->entryoffset < 0 || fd->entrylength != expected_len)
-+		return false;
-+
-+	return (u64)fd->entryoffset + fd->entrylength <=
-+	       node->tree->node_size;
-+}
-+
- 
- /* btree.c */
- extern struct hfs_btree *hfs_btree_open(struct super_block *sb, u32 id,
-diff --git a/fs/hfs/extent.c b/fs/hfs/extent.c
-index f066a99a863bc..26357086517fc 100644
---- a/fs/hfs/extent.c
-+++ b/fs/hfs/extent.c
-@@ -121,12 +121,18 @@ static int __hfs_ext_write_extent(struct inode *inode, struct hfs_find_data *fd)
- 		res = hfs_bmap_reserve(fd->tree, fd->tree->depth + 1);
- 		if (res)
- 			return res;
--		hfs_brec_insert(fd, HFS_I(inode)->cached_extents, sizeof(hfs_extent_rec));
-+		res = hfs_brec_insert(fd, HFS_I(inode)->cached_extents,
-+				      sizeof(hfs_extent_rec));
-+		if (res)
-+			return res;
- 		HFS_I(inode)->flags &= ~(HFS_FLG_EXT_DIRTY|HFS_FLG_EXT_NEW);
- 	} else {
- 		if (res)
- 			return res;
--		hfs_bnode_write(fd->bnode, HFS_I(inode)->cached_extents, fd->entryoffset, fd->entrylength);
-+		if (!is_hfs_bnode_range_valid(fd, sizeof(hfs_extent_rec)))
-+			return -ERANGE;
-+		hfs_bnode_write(fd->bnode, HFS_I(inode)->cached_extents,
-+				fd->entryoffset, fd->entrylength);
- 		HFS_I(inode)->flags &= ~HFS_FLG_EXT_DIRTY;
- 	}
- 	return 0;
+diff --git a/sound/core/oss/mixer_oss.c b/sound/core/oss/mixer_oss.c
+index c3f53eb64f92d..a51bc68473e63 100644
+--- a/sound/core/oss/mixer_oss.c
++++ b/sound/core/oss/mixer_oss.c
+@@ -1272,6 +1272,7 @@ static void snd_mixer_oss_build(struct snd_mixer_oss *mixer)
+ 	};
+ 	unsigned int idx;
+ 	
++	guard(mutex)(&mixer->reg_mutex);
+ 	for (idx = 0; idx < ARRAY_SIZE(table); idx++)
+ 		snd_mixer_oss_build_input(mixer, &table[idx], 0, 0);
+ 	if (mixer->mask_recsrc) {
 -- 
 2.53.0
 
