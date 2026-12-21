@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869166;
-	b=NfsstDw+aiwzRg3aB2nCyFa7x/EQg2dgj4BKzZ/z1QAPs8CXmLRR0qRoCbrhAjzHWpal
-	 usHa98wx5rbj8+X6haIxzWY8jX/Rim7bZv/XpVOvmngyRVkCKHEHtRwwbjUOCVZ0dIkm/
-	 1HyAErKVqsR4uO8bPYGUMBTULfNw5OgWEK+xa3h2SX7o47FqceFtSbv13tfbZZxqxUCIN
-	 9Fh30VBAhpeNDM/NPcdFh3PJrF7tzPtwNt55f7qgSWdrp3ywfqRgSd3Y1baW9Um97C41w
-	 3fRovm3fE/IyfxhUBsy4GSy/G3GCE9jBLX5NighVkGRw+7mtBd5Kgf8UpKVMW0eFGaA==
+	t=1797869169;
+	b=YxvjhMk0nZgUSxaEETlOJgZpmLpiJ4MNsvE+xRrLpOcLQuCKsQsfh8ZK15Y/6ziK1ZrT
+	 ePPDnAS/TJ57xpTpZhX4u3fPO3bGRWRvATrwOVB1PGxzOvbajB9AEbJs/fkjjSCQE+M02
+	 DzAhXTMjqhnoknFp6IGfdQkWcxjDjxEuZmSyV+HBSkHspvtdOvCC1bBzJzGLaXS8LzK7y
+	 to/x7vS2NWIqN7pxFxI6tVCxBLaV7QjkMidxTiDxK28FVnHHEQzFFNhl8xA55jaeVpAW0
+	 gNz0uDS37lV2VegXWkyGliau3ExRjwNZGfOJq0aOoTIIIiHOP91qEKDMHjomdgxjGXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869169;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ddIOMQMT+ZtqImpuNE6oZ1AWx4mMZ0wC6pzblpIqLnI=;
-	b=L8EHx4SNgcuP2F+27CcRQthZ3Qfy4WsoKc1XaJtJbMcGyi/GAJGHgTtKVl2yvMJ/ZqP8
-	 o6xVoLxrkPhmkMgHUuLa5g7c46bCkWr+Nd0eq0EAyJ0skLOHRBmtv1PRoQDKKHKMci427
-	 EthZl2j7A8d+ajV8GXhvCGDd9T7E9fzIXEG8yoURRrvfBzS1QS5kxyxBnoaUpjX+lCSry
-	 q7fAFYTTvZ8Ph9mKwnKp+v7VQNN47J9MwM1bSzufdUd+MHnVbNjxWI2BBG+T8APjCfTf9
-	 x32/5mzgixC24iSxpZs4/P2ZuVdvBJffX35axipH7Gs6331805BqXVka59VTijGNS2g==
+	bh=EsDrk6El52RSAJGYrSnZW8xnOESqF41YOx6BbmGQKgY=;
+	b=rPtVntgTqAd6OKxby+FpRXtqUuC8ft2HujVEdmAxqTbyr8cCq1BlI8WUVwGYLp1aG/tV
+	 1bSAx+frx+3kkttNAkLgcpzCPFHrzOQIzIXLetVvL6ELdQCv3Q6L9S/1g/Iz9rOelhPjA
+	 iUnlEAMS4vfat8WNg/RkaZnyh0p0YZdPtQ6cjgX+VENRmBIuZh40cjsDxo/A6BC43GpRS
+	 Y1eb46NjqwQht1+C/A71oLop52+BMHHClrsgATy+9dZEnq3NCFAROfbNDaA1CqgTWboCb
+	 TZo5HEA67sIWKtpomj16/JIk7hxtmSA3NZUFbxwZbfCZQUEJ5eBRMLcXDPzL8uTmMTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EUl6pVkn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sk0ciKAJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CDEF606A31A;
-	Mon, 21 Dec 2026 16:06:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D1E606A31A;
+	Mon, 21 Dec 2026 16:06:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EUl6pVkn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAF041F000E8;
-	Mon, 21 Dec 2026 16:06:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sk0ciKAJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F4B31F000D9;
+	Mon, 21 Dec 2026 16:06:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869166;
-	bh=ddIOMQMT+ZtqImpuNE6oZ1AWx4mMZ0wC6pzblpIqLnI=;
+	s=korg; t=1797869168;
+	bh=EsDrk6El52RSAJGYrSnZW8xnOESqF41YOx6BbmGQKgY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EUl6pVknGU954hi8sPlBK8PtSd60FxVu9iCvNMjC72wE2BcLyrPYjGGdZ1zGiMvtR
-	 9JWlMLIEEa2Aw1SgmRtIhFqLyPCtbpuwMLj3Mv47PDEiRI6wdVsvIBt6OjPV8wRuyS
-	 rLD5fBNhaCR0Zw8+tZwru1KKjl2jrdYy9PYRudyg=
+	b=sk0ciKAJ44QHsuvKYktX1lb3tfdrstQISvkL4tr8oENrZQlW/uLJAJTD3q8kp6MP3
+	 gBwl92JzEDTgffYvhnz3mq+et93Vz+hDs0HS4qWYDSvxTaN4u1GJxGcJwypvSdiDWY
+	 JwmVwm1OLgEpOa0kX0rs9WzXvxEehD9D5Gx5epiE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Mina Almasry <almasrymina@google.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Thaumy Cheng <thaumy.love@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 288/359] tcp: Fix MTU probe with zerocopy or devmem skb.
-Date: Mon, 21 Dec 2026 16:53:08 +0100
-Message-ID: <20261221155112.735277132@linuxfoundation.org>
+Subject: [PATCH 7.3 289/359] perf/core: Preserve the hardware index field for missing branch stacks
+Date: Mon, 21 Dec 2026 16:53:09 +0100
+Message-ID: <20261221155112.758857946@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -69,123 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Thaumy Cheng <thaumy.love@gmail.com>
 
-[ Upstream commit 5ba85acbb5775fcb30fc9d4bb864355988ae241a ]
+[ Upstream commit 1220be88f8ec5a78ecc7367bbee4be82b76fa066 ]
 
-When tcp_mtu_probe() creates a new MTU probe, it allocates a
-new skb with tcp_stream_alloc_skb() and clones payload to it
-with tcp_clone_payload().
+PERF_SAMPLE_BRANCH_HW_INDEX selects a branch-stack layout containing a
+hardware index after nr, including when nr is zero. The generic fallback
+for a missing branch stack currently emits only nr, unlike the non-NULL
+stack path and the layout expected by perf's sample parser.
 
-However, it does not clone uarg nor propagate skb->unreadable.
-Also, tcp_clone_payload() compares skb_frag_page() when merging
-adjacent frags, which returns NULL for every net_iov frag.
+Emit an unknown hardware index (-1ULL) when the field is requested and
+account for it when preparing the sample. Events without HW_INDEX and
+samples with a supplied branch stack retain their existing layout.
 
-As a result, SO_EE_ORIGIN_ZEROCOPY notification could be sent
-too early while the new skb references the data, devmem frags
-from different net_iovs could be erroneously merged and corrupt
-the payload, or devmem skb could be read wrongly (e.g. tcpdump),
-triggering the splat below. [0]
+This makes the fallback consistent with the ABI; no reproducer for reaching
+this fallback with HW_INDEX enabled is claimed here.
 
-Let's propagate uarg and skb->unreadable to MTU probe skb and
-check skb_frag_netmem() in tcp_clone_payload().
-
-Note that tcp_can_coalesce_send_queue_head() now refuses to
-coalesce skbs with different skb_zcopy() pointers since the
-MTU probe skb can hold only a single uarg.
-
-[0]:
-Oops: general protection fault, maybe for address 0xff414336b9cc4098: 0000 [#1] SMP NOPTI
-CPU: 214 UID: 0 PID: 16013 Comm: repro_devmem_ud Tainted: G S      7.4.0-smp
-Tainted: [S]=CPU_OUT_OF_SPEC
-RIP: 0010:memcpy (arch/x86/lib/memcpy_64.S:37)
-Code: cc cc cc cc cc cc cc cc cc cc cc cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 66 90 48 89 f8 48 89 d1 <f3> a4 c3 cc cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
-RSP: 0018:ff65efe9e57b74f8 EFLAGS: 00010206
-RAX: ff414336b9cc4098 RBX: 0000000000000520 RCX: 00000000000004ca
-RDX: 00000000000004ca RSI: 17fbf35600000000 RDI: ff414336b9cc4098
-RBP: 000000000000003c R08: 00000000000004ca R09: ff414336b9cc4098
-R10: 0000000000000562 R11: ffffffffac579060 R12: 00000000000004ca
-R13: ff414336b9cc4098 R14: 0000000000000000 R15: 00000000000004ca
-FS:  000000001aca7400(0000) GS:ff414375c8af2000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000000001acab000 CR3: 0000004106058001 CR4: 0000000000f71ef0
-PKRU: 55555554
-Call Trace:
- <TASK>
- skb_copy_bits (net/core/skbuff.c:3084)
- tpacket_rcv (net/packet/af_packet.c:2442)
- dev_queue_xmit_nit (net/core/dev.c:2680)
- dev_hard_start_xmit (net/core/dev.c:4066)
- sch_direct_xmit (net/sched/sch_generic.c:411)
- __dev_queue_xmit (net/core/dev.c:4421)
- ip6_finish_output2 (include/linux/netdevice.h:3485 include/net/neighbour.h:538 include/net/neighbour.h:552 net/ipv6/ip6_output.c:138)
- ip6_finish_output (net/ipv6/ip6_output.c:?)
- ip6_output (include/linux/netfilter.h:314)
- ip6_xmit (include/net/dst.h:472)
- inet6_csk_xmit (net/ipv6/inet6_connection_sock.c:121)
- __tcp_transmit_skb (net/ipv4/tcp_output.c:1773)
- tcp_write_xmit (net/ipv4/tcp_output.c:1790 net/ipv4/tcp_output.c:2863 net/ipv4/tcp_output.c:3048)
- __tcp_push_pending_frames (net/ipv4/tcp_output.c:3309)
- tcp_sendmsg_locked (net/ipv4/tcp.c:1430)
- tcp_sendmsg (net/ipv4/tcp.c:1467)
- __sock_sendmsg (net/socket.c:800)
- ____sys_sendmsg (net/socket.c:2713)
- ___sys_sendmsg (net/socket.c:2770)
- __x64_sys_sendmsg (net/socket.c:2802)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-RIP: 0033:0x44ce22
-Code: 18 41 8b 93 08 03 00 00 59 5e 48 83 f8 fc 75 1a 83 e2 39 83 fa 08 75 12 e8 1b ff ff ff 0f 1f 00 49 89 ca 48 8b 44 24 20 0f 05 <48> 83 c4 18 c3 66 0f 1f 84 00 00 00 00 00 48 83 ec 10 ff 74 24 18
-RSP: 002b:00007ffc4bc96850 EFLAGS: 00000202 ORIG_RAX: 000000000000002e
-RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 000000000044ce22
-RDX: 0000000004000000 RSI: 00007ffc4bc96990 RDI: 0000000000000008
-RBP: 00007ffc4bc96908 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000008
-R13: 0000000000000005 R14: 0000000000003908 R15: 0000000000000004
- </TASK>
-
-Fixes: bd61848900bf ("net: devmem: Implement TX path")
-Fixes: 736013292e3c ("tcp: let tcp_mtu_probe() build headless packets")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Mina Almasry <almasrymina@google.com>
-Link: https://patch.msgid.link/20261209033521.2368394-1-kuniyu@google.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: bbfd5e4fab63 ("perf/core: Add new branch sample type for HW index of raw branch records")
+Signed-off-by: Thaumy Cheng <thaumy.love@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261214030749.1724864-1-thaumy.love@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_output.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ kernel/events/core.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index e0847ae504de1..b4c98ffb8e03c 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -2596,7 +2596,8 @@ static bool tcp_can_coalesce_send_queue_head(struct sock *sk, int len)
- 		if (len <= skb->len)
- 			break;
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 74778b63dd465..ec3453d380f18 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -8536,11 +8536,16 @@ void perf_output_sample(struct perf_output_handle *handle,
+ 				perf_output_copy(handle, data->br_stack_cntr, size);
+ 			}
+ 		} else {
++			u64 nr = 0;
++			u64 hw_idx = -1ULL;
++
+ 			/*
+ 			 * we always store at least the value of nr
+ 			 */
+-			u64 nr = 0;
+ 			perf_output_put(handle, nr);
++
++			if (branch_sample_hw_index(event))
++				perf_output_put(handle, hw_idx);
+ 		}
+ 	}
  
--		if (tcp_has_tx_tstamp(skb) || !tcp_skb_can_collapse(skb, next))
-+		if (tcp_has_tx_tstamp(skb) || !tcp_skb_can_collapse(skb, next) ||
-+		    skb_zcopy(skb) != skb_zcopy(next))
- 			return false;
- 
- 		len -= skb->len;
-@@ -2629,7 +2630,7 @@ static int tcp_clone_payload(struct sock *sk, struct sk_buff *to,
- 			len += todo;
- 			skb_shinfo(to)->flags |= skb_shinfo(skb)->flags & SKBFL_SHARED_FRAG;
- 			if (lastfrag &&
--			    skb_frag_page(fragfrom) == skb_frag_page(lastfrag) &&
-+			    skb_frag_netmem(fragfrom) == skb_frag_netmem(lastfrag) &&
- 			    skb_frag_off(fragfrom) == skb_frag_off(lastfrag) +
- 						      skb_frag_size(lastfrag)) {
- 				skb_frag_size_add(lastfrag, todo);
-@@ -2764,6 +2765,8 @@ static int tcp_mtu_probe(struct sock *sk)
- 	sk_mem_charge(sk, nskb->truesize);
- 
- 	skb = tcp_send_head(sk);
-+	nskb->unreadable = skb->unreadable;
-+	skb_zcopy_set(nskb, skb_zcopy(skb), NULL);
- 	skb_copy_decrypted(nskb, skb);
- 	mptcp_skb_ext_copy(nskb, skb);
+@@ -8874,6 +8879,8 @@ void perf_prepare_sample(struct perf_sample_data *data,
+ 	if (filtered_sample_type & PERF_SAMPLE_BRANCH_STACK) {
+ 		data->br_stack = NULL;
+ 		data->dyn_size += sizeof(u64);
++		if (branch_sample_hw_index(event))
++			data->dyn_size += sizeof(u64);
+ 		data->sample_flags |= PERF_SAMPLE_BRANCH_STACK;
+ 	}
  
 -- 
 2.53.0
