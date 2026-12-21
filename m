@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869980;
-	b=D2YZRDU+WgkVP788INmF+yQA9akGoq6QmJjDDgF8IEu18CG5rTnlfmIKydWwqJVf/ERw
-	 cT5l25hpJAcqtLqrzQEI8CAIKUj9hhjzPk8im+AKUjBVhKBCzNufYmLhxWe3VxlS5aIG7
-	 FMrEsuDVe49MqbpvbHJOoYTgT/y1RqfxJ86AS54ZsqycvUDY3Ozb6ThivBmwzqAipuxqU
-	 5pUQELmi9wu+628DUSjhbLr2RgVMBlFVctTs57t89D/nEGYs4D17ubfuwvarNOfs6w3gx
-	 +dMaiu7sC7db0hWQrUiWGHyOu4LeYjU25DLCRHQTUGNUbFOXr3BBg9a13w4nBsWlDJA==
+	t=1797869982;
+	b=Ia2Oh1K/c7mt1UydVQbl3VwPcpm65m0+OdM2UnvJfmUY/zhDI9N6hli9nSO2rUnZFHuk
+	 ZBaea21V1qc+BR7SiCQz8roOfCsTgqn1qFESH+FOixuhugSISpQ7DloiwYwQ8/tZOoeyq
+	 +HWZh/oM5SBMY5Z8WCdRctLzD4+LUaFZsk2/m3JQ3cDPrNCeybG5lrZcOwulMDhMAFWwR
+	 hM+RpGnk4cV+A45JwKBiyWPCMwJZuBM7ihNcHb8rgxFjeybzHBDNMPpwqIrZ1jQfS6UYK
+	 sHrgtXZikxee/0foQIyx/PSG3Untu3AApcvuxrtS7kTJK25ABZx5reZbAfMOBu3xKcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869982;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vYubAj8cjE77/hp7WJa8CC1HveRalY05nE4GS9/opZc=;
-	b=MFumVgDaQ7JxhLnW1BMHML7oHEXpKPvpCE4Gj6cd5yl0au2n3VoznsBSXLCql19FFkTx
-	 pt1j4bF4k1KHGQTxJHWiTUyNwdT1vPL1rSoSJbqK71+fcCqyQGx36tsV2g37V8hMt3QsR
-	 8JgKt3Kc8ITF1CTCg0n1x5p0hJjBHvnrThlmImhU3tIFgs04TUd2c6kSRinm0od1vBmBg
-	 I6gHmhX2nfbz9ck6YifhWVAzH2TG3Dg4uZt5Xh8USphP0vB2+HltkQEPXZluN2RwftWOy
-	 j30d35wlqI0Q73zdPOvcM8J2K7TfCwOzYU2ntkXK/6bbszBIl+ZolKQkdYeZ1Td0cSg==
+	bh=oVl+tl0/dfomPZhRZSnlJHyctfRKQUiwlU5OBxs2ox4=;
+	b=R/5gHrAx+0XljBV7k5saHyb28jXwzkFW5e0rwFT4pufqtwXzOSBy1ZnSzLPl8hbA/DIr
+	 Pl6lwoyJV6WodyoASWtJLYBPvKI0FVCWyDiMjZ+H7mRdiNkkXdnR5tw5nTP3C7LdOfj8N
+	 KPBioj0nBKmt8CxpEdW0tMAikACBfI0JZZP299QU/uNXypj5cebqtJmggTumj82qCtVtC
+	 yTSq+JgyOZIlo/GOkSrZyQ+HWCMGF0GlQsUbHE9Qx86+OoeVYksht+FXIBAZmgx6TjqbP
+	 EHP8vbxH9TaRDY7AQz7mlsr6GNQ/S7fFm9fVjd6AyTBKxplYxgs8GygYAeZCT4zOJIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lCOruR1l;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rIPeaiqf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18BE3606A31A;
-	Mon, 21 Dec 2026 16:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5588606A31A;
+	Mon, 21 Dec 2026 16:19:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lCOruR1l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799A11F000D9;
-	Mon, 21 Dec 2026 16:19:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rIPeaiqf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EF641F000D9;
+	Mon, 21 Dec 2026 16:19:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869979;
-	bh=vYubAj8cjE77/hp7WJa8CC1HveRalY05nE4GS9/opZc=;
+	s=korg; t=1797869982;
+	bh=oVl+tl0/dfomPZhRZSnlJHyctfRKQUiwlU5OBxs2ox4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lCOruR1lhdvbTyMswulc7biM8vkZI3fA6TO5pC3c/m2qJLw+a2hBlHrHP+QL9Xbsh
-	 3BZEmvpG4EEJ+dldXa8HbHu3aqNW2+mABgMqs2g2aQ+EKIVcFCtHpmIzdTIyoo6Oi/
-	 jfWMOyBABNkRH2AR1NvLGlBGowwJplX0RirzFI9s=
+	b=rIPeaiqf1K5tdE/aJNmq+NW0XXqXz8Hi4EiA5fUMaAHe8mlroTxwHRbGXF7DiM/6y
+	 EpiiMAsdwXaHUapsrYfZim5SLIyWKlQ03DUYEmVaH1D/7JPOKRelxqwBjZ/QpAtv6Y
+	 K8JOF3ZdkqKESsPTki5tOpih6yePqbXJpz2Mih0Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Tariq Toukan <tariqt@nvidia.com>,
-	Carolina Jubran <cjubran@nvidia.com>,
-	Simon Horman <horms@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	William Tu <witu@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 252/336] net/mlx5e: Defer channels closure to reduce interface down time
-Date: Mon, 21 Dec 2026 16:53:13 +0100
-Message-ID: <20261221155109.228498072@linuxfoundation.org>
+Subject: [PATCH 6.18 253/336] net/mlx5e: Update XDP features in switch channels
+Date: Mon, 21 Dec 2026 16:53:14 +0100
+Message-ID: <20261221155109.253076734@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -72,61 +72,148 @@ Content-Transfer-Encoding: 8bit
 
 From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit 3b88a535a8e10d83335f04c60aafbdfd37146a01 ]
+[ Upstream commit 96a8395061358adcd4b6a4f0f4c8989ec69e8659 ]
 
-Cap bit tis_tir_td_order=1 indicates that an old firmware requirement /
-limitation no longer exists. When unset, the latency of several firmware
-commands significantly increases with the presence of high number of
-co-existing channels (both old and new sets). Hence, we used to close
-unneeded old channels before invoking those firmware commands.
+The XDP features state might depend of the state of other features, like
+HW-LRO / HW-GRO.
 
-Today, on capable devices, this is no longer the case. Minimize the
-interface down time by deferring the old channels closure, after the
-activation of the new ones.
+In general, move the re-evaluation announcement of the XDP features
+(xdp_set_features_flag_locked) into the flow where configuration gets
+changed. There's no point in updating them elsewhere.
 
-Perf numbers:
-Measured the number of dropped packets in a simple ping flood test,
-during a configuration change operation, that switches the number of
-channels from 247 to 248.
-
-Before: 71 packets lost
-After:  15 packets lost, ~80% saving.
+This is a more appropriate place, as this modifies the announced
+features while channels are inactive, which avoids the small interval
+between channel activation and the proper setting of the XDP features.
 
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/1761831159-1013140-8-git-send-email-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+Reviewed-by: William Tu <witu@nvidia.com>
+Link: https://patch.msgid.link/1764497617-1326331-2-git-send-email-tariqt@nvidia.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Stable-dep-of: eb71efcafb3c ("net/mlx5e: Hold netdev instance lock for XDP features on profile change")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en.h        |  2 +-
+ .../net/ethernet/mellanox/mlx5/core/en_ethtool.c    | 10 +---------
+ drivers/net/ethernet/mellanox/mlx5/core/en_main.c   | 13 ++++++-------
+ drivers/net/ethernet/mellanox/mlx5/core/en_rep.c    |  2 +-
+ 4 files changed, 9 insertions(+), 18 deletions(-)
 
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
+index 7ba67853dd7be..bf440586c043a 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en.h
+@@ -1281,7 +1281,7 @@ void mlx5e_netdev_attach_nic_profile(struct net_device *netdev,
+ void mlx5e_set_netdev_mtu_boundaries(struct mlx5e_priv *priv);
+ void mlx5e_build_nic_params(struct mlx5e_priv *priv, struct mlx5e_xsk *xsk, u16 mtu);
+ 
+-void mlx5e_set_xdp_feature(struct net_device *netdev);
++void mlx5e_set_xdp_feature(struct mlx5e_priv *priv);
+ netdev_features_t mlx5e_features_check(struct sk_buff *skb,
+ 				       struct net_device *netdev,
+ 				       netdev_features_t features);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c b/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c
+index 9f63746d5e458..3e7f69235b2b2 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c
+@@ -2295,7 +2295,6 @@ static int set_pflag_rx_striding_rq(struct net_device *netdev, bool enable)
+ 	struct mlx5e_priv *priv = netdev_priv(netdev);
+ 	struct mlx5_core_dev *mdev = priv->mdev;
+ 	struct mlx5e_params new_params;
+-	int err;
+ 
+ 	if (enable) {
+ 		/* Checking the regular RQ here; mlx5e_validate_xsk_param called
+@@ -2316,14 +2315,7 @@ static int set_pflag_rx_striding_rq(struct net_device *netdev, bool enable)
+ 	MLX5E_SET_PFLAG(&new_params, MLX5E_PFLAG_RX_STRIDING_RQ, enable);
+ 	mlx5e_set_rq_type(mdev, &new_params);
+ 
+-	err = mlx5e_safe_switch_params(priv, &new_params, NULL, NULL, true);
+-	if (err)
+-		return err;
+-
+-	/* update XDP supported features */
+-	mlx5e_set_xdp_feature(netdev);
+-
+-	return 0;
++	return mlx5e_safe_switch_params(priv, &new_params, NULL, NULL, true);
+ }
+ 
+ static int set_pflag_rx_no_csum_complete(struct net_device *netdev, bool enable)
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 48c3c9ab97491..589a8d00fc564 100644
+index 589a8d00fc564..ca65f9e8dc52b 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -3390,7 +3390,8 @@ static int mlx5e_switch_priv_channels(struct mlx5e_priv *priv,
+@@ -3359,6 +3359,7 @@ static int mlx5e_switch_priv_params(struct mlx5e_priv *priv,
  		}
  	}
  
--	mlx5e_close_channels(old_chs);
-+	if (!MLX5_CAP_GEN(priv->mdev, tis_tir_td_order))
-+		mlx5e_close_channels(old_chs);
- 	priv->profile->update_rx(priv);
- 
- 	mlx5e_selq_apply(&priv->selq);
-@@ -3438,6 +3439,9 @@ int mlx5e_safe_switch_params(struct mlx5e_priv *priv,
- 	if (err)
- 		goto err_close;
- 
-+	if (MLX5_CAP_GEN(priv->mdev, tis_tir_td_order))
-+		mlx5e_close_channels(old_chs);
-+
- 	kfree(new_chs);
- 	kfree(old_chs);
++	mlx5e_set_xdp_feature(priv);
  	return 0;
+ }
+ 
+@@ -3390,6 +3391,7 @@ static int mlx5e_switch_priv_channels(struct mlx5e_priv *priv,
+ 		}
+ 	}
+ 
++	mlx5e_set_xdp_feature(priv);
+ 	if (!MLX5_CAP_GEN(priv->mdev, tis_tir_td_order))
+ 		mlx5e_close_channels(old_chs);
+ 	priv->profile->update_rx(priv);
+@@ -4401,10 +4403,10 @@ static int mlx5e_handle_feature(struct net_device *netdev,
+ 	return 0;
+ }
+ 
+-void mlx5e_set_xdp_feature(struct net_device *netdev)
++void mlx5e_set_xdp_feature(struct mlx5e_priv *priv)
+ {
+-	struct mlx5e_priv *priv = netdev_priv(netdev);
+ 	struct mlx5e_params *params = &priv->channels.params;
++	struct net_device *netdev = priv->netdev;
+ 	xdp_features_t val;
+ 
+ 	if (!netdev->netdev_ops->ndo_bpf ||
+@@ -4453,9 +4455,6 @@ int mlx5e_set_features(struct net_device *netdev, netdev_features_t features)
+ 		return -EINVAL;
+ 	}
+ 
+-	/* update XDP supported features */
+-	mlx5e_set_xdp_feature(netdev);
+-
+ 	return 0;
+ }
+ 
+@@ -5836,7 +5835,7 @@ static void mlx5e_build_nic_netdev(struct net_device *netdev)
+ 	netdev->netmem_tx = true;
+ 
+ 	netif_set_tso_max_size(netdev, GSO_MAX_SIZE);
+-	mlx5e_set_xdp_feature(netdev);
++	mlx5e_set_xdp_feature(priv);
+ 	mlx5e_set_netdev_dev_addr(netdev);
+ 	mlx5e_macsec_build_netdev(priv);
+ 	mlx5e_ipsec_build_netdev(priv);
+@@ -5932,7 +5931,7 @@ static int mlx5e_nic_init(struct mlx5_core_dev *mdev,
+ 
+ 	mlx5e_psp_register(priv);
+ 	/* update XDP supported features */
+-	mlx5e_set_xdp_feature(netdev);
++	mlx5e_set_xdp_feature(priv);
+ 
+ 	if (take_rtnl)
+ 		rtnl_unlock();
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
+index e34bbfb3e7faf..6099a109b02e8 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
+@@ -875,7 +875,7 @@ static void mlx5e_build_rep_params(struct net_device *netdev)
+ 	if (take_rtnl)
+ 		rtnl_lock();
+ 	/* update XDP supported features */
+-	mlx5e_set_xdp_feature(netdev);
++	mlx5e_set_xdp_feature(priv);
+ 	if (take_rtnl)
+ 		rtnl_unlock();
+ 
 -- 
 2.53.0
 
