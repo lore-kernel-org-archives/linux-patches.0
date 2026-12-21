@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874635;
-	b=00+qqWdpGLnBVWlOHypemXYtNioO4wfqsSkgEXSiIG5JEcW4KzmtEB8hufD7TdgL26TU
-	 MOJeWAHtU5FvsftqGDwtwwx6Lt/G9gKnkSFPxxzExoyQfud0mLQf+CkbnsYE0h1WopYLf
-	 F0/s6a00gCSqTYRrNeY4gBMeFy/ppa4ssU/cUUvxIMfPj633sWecA17EnOf9FZ7NWVsq7
-	 cLRGBFBI+esMX2uyoZR0ToHRz+B5cV6LDv4nKmdD8zs1vKqSymFPkLiXqFSTlQ+eFCBxB
-	 u17OpZVmRgq9nTLND/WzG8V5A8nuUmFmXJ4QR6YTDyGhG7e1cKMlMjR67+bGPB4vcjQ==
+	t=1797874636;
+	b=rRs5wr6f9BF5d9XinLwDv+6OOPmhju9Duwg2HvyU0oaZONwmWibzSk/683d/Y6CiWxu5
+	 cZKF7HdWe8itWyh+EcNmzWIF/j5Stx7yDQXfkLVpgxVyO4GkKejeYWprSFJYxSv4vYgO5
+	 mET8KBodKUUuHpmQ03zHD/ay33kGLRGlvXa4q32nnaw+dizEN+BfVXpMJhMxaRz96PquA
+	 CPe/dYdSP+dLAwcDlDe8LmZ7GG/JskcYNm7rF45h4OtRggrEotj26BLNbJLyX5reQrAjv
+	 PBn780i/4sChG+kh87C8b0UarWYMUKSuyG4bYRfOT/U0rydIH/wHZvCpBHFAChct50A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874636;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=n+g69q3qWAT0Pch1c+fHth+OG6tsKOIz3oCcBiU5dXc=;
-	b=bYT43P9JxYFIMcVRMNA7m1fS7Xl5bfYIs4xJVYxHLpfUwJA3QPDUzKSw67B3yXTwKYys
-	 DF8OBZptadhrwq/5qZbWrQZ/2b0kpX1fCT53wDRbr1eHO+0WuDlyueMfVLQh+dPPZ2HUH
-	 Lo1lrEPV0KRi1fen61FOHub9NmgxJOLO25AJ6R6+8noPe9NShSaBxu4LunsQFTqrZsHNm
-	 jsRp/n1s2UKduqpaQwqeYZMbHbMyDaS/1qhJuebZK6n6Ex8qWosFa6haWMbApdbNahCeq
-	 k0Zl+mgkChW1Uy5iTr6HKrR/M1tA63gIdbJz/Q/OCX4suCQ7qwQ8q01o/qKwM4Ew/lw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=ek7AlKpUroxzfsYdSx6ep4h7yAB+DebYjYU7lGn9mHo=;
+	b=vU0N3pQMiBsu/Pm0uUtKzxIiOLN5/ZP+/y/Q2Hlluf4exu5Qzx9dd8PVShwnhaJoAsl6
+	 Pvrp0Kq1iAOMdLytETPon4WdEjgzpaz8OZS+/11KgYoHTG/s23G81DjYQu0NNHx5UZcVr
+	 go0FhOAX9KbzF8DVNOM9zLZv8SnBDIDrp7OdaiGS42JKkc9UP1MRbLmA/n/TFY/LAlj54
+	 urzEEHu+hMpVvhZJW5y8G657FJnTiG1r6s1gNMbYrnZNB0SxuzIkOCCphHqUPR5K7cpqD
+	 eJHR4hTrOJYHqKaZ8XS5XngrTYQA59oDtvFDZ4sdw9TBATIjYnsgfhz55JrfoApmxaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEfpWv0z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AB5TeVpp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111BE607146B;
-	Mon, 21 Dec 2026 17:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31F060B13B7;
+	Mon, 21 Dec 2026 17:37:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEfpWv0z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C47CA1F000D9;
-	Mon, 21 Dec 2026 17:37:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AB5TeVpp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937FD1F000D9;
+	Mon, 21 Dec 2026 17:37:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874634;
-	bh=n+g69q3qWAT0Pch1c+fHth+OG6tsKOIz3oCcBiU5dXc=;
+	s=k20260515; t=1797874636;
+	bh=ek7AlKpUroxzfsYdSx6ep4h7yAB+DebYjYU7lGn9mHo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IEfpWv0z/BnAbRgYakuga7qimZdDbgmHBFQkZPT66urEduDOiU0q5m9vslunYSuuq
-	 XFZIYtFx550kPnRg0hQSGIvHT9j4ubdjPgV8xRUGq2mFOzIv4gIDrwCz/WoKwPRvjR
-	 5JXYB46ac7megGERI+sIVXgXji0SyhjrfvK5yMWP5thDJCQ+kSMeCaMNYJFBw9NlUd
-	 dXbR4BC+gJCNRfbaw3YGNitjW5mTjv+9KMAafzOqmjkKn0xxwFbOAenLauvSGtqdn2
-	 WgxmTjMsGb7+L4L2RQW8fopdEkJnxgcLy2bqUuaLEZzEIA7EKwMNCWTONWTbhH1x1C
-	 WtzuKWP1zbQbA==
+	b=AB5TeVppmeDOVf3VsAzJnnMUzYtVs0P6XF9Q6q618Xia7QaC+oHWJ3bMR0O33tyNi
+	 gje+4yOG6C9E6HEkUhfsN+kScFMePhJN3k9w0TU6NwML8UynAQFwDiKImOZFh3BGva
+	 hkxcWqASXnJpnb0mnX+nZsTWjUqRVx5I8VYvvyZbbznZOv7xkV4qU7JeMj52Eukf3w
+	 +gM5lx5jO8eVLO4KSpSZEm55cD4w2DwkFu3ycXDxnEqd8zkVjM2UOaTnP6fY/rCj0y
+	 4jBrWt7jRDbzMyvUUWTJPuFBzYv+PE6ISIV7zeM0CVCx/9pnc53B6CrkKRE1UrSTiZ
+	 eubNls3sJcmaA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
-	Thomas Gleixner <tglx@kernel.org>,
-	John Stultz <jstultz@google.com>,
+Cc: Farhad Alemi <farhad.alemi@berkeley.edu>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] timekeeping: Use READ_ONCE/WRITE_ONCE() for ktime_sec to prevent tearing
-Date: Mon, 21 Dec 2026 12:01:31 -0500
-Message-ID: <20261221171316.1184659-776-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] affs: split hash-lock subclass and reject self-referencing dir entry
+Date: Mon, 21 Dec 2026 12:01:32 -0500
+Message-ID: <20261221171316.1184659-777-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,296 +63,396 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+From: Farhad Alemi <farhad.alemi@berkeley.edu>
 
-[ Upstream commit bc5b66c300b87544e6861b8dff8c45958603cba5 ]
+[ Upstream commit 194164a843397a4584c5fa682f9f3e5b2740132c ]
 
-The timekeeper update path uses a bulk memcpy() to synchronize the
-timekeeper structure, which is not guaranteed to be atomic. This allows for
-torn reads in ktime_get_seconds() which bypasses the sequence counter
-protection for performance.
+affs_remove_header() acquires i_hash_lock on the parent directory at the
+top of the function and again on the child inode inside the ST_USERDIR
+arm, both via affs_lock_dir() which uses SINGLE_DEPTH_NESTING. Lockdep
+sees two acquisitions of the same lock class in the same task at the
+same subclass and warns:
 
-To prevent reading a torn ktime_sec value, enforce atomic-like
-access by using WRITE_ONCE() for the critical field before the bulk
-memcpy() in timekeeping_update_from_shadow(). Correspondingly, use
-READ_ONCE() in ktime_get_seconds() to ensure a fresh, consistent load
-from memory.
+  WARNING: possible recursive locking detected
+  syz.2.17/3573 is trying to acquire lock:
+  ffff888123db0778 (&ei->i_ext_lock/1){+.+.}-{4:4}, at: affs_lock_dir
 
-The same was done for xtime_sec and ktime_get_real_seconds() in commit
-d7fc133bf91f ("timekeeping: Use READ_ONCE/WRITE_ONCE() for xtime_sec to
-prevent tearing").
+affs_remove_header+0x72f fs/affs/amigaffs.c:296
+  but task is already holding lock:
+  ffff888123db0100 (&ei->i_ext_lock/1){+.+.}-{4:4}, at: affs_lock_dir
 
-Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Acked-by: John Stultz <jstultz@google.com>
-Link: https://patch.msgid.link/20260903-timekeeping-ktime_sec-v1-1-b33017536aa9@linutronix.de
+affs_remove_header+0x261 fs/affs/amigaffs.c:289
+  Call Trace:
+   affs_lock_dir fs/affs/affs.h:311 [inline]
+   affs_remove_header+0x72f/0x1ab0 fs/affs/amigaffs.c:296
+   vfs_rmdir+0x20b/0x6a0 fs/namei.c:4446
+   do_rmdir+0x2ed/0x3c0 fs/namei.c:4524
+   __x64_sys_unlinkat+0xf4/0x140 fs/namei.c:4692
+
+With panic_on_warn this terminates the kernel. The two lock instances in
+the report are distinct inodes (db0778 vs db0100), so what lockdep is
+reporting is two acquisitions of the same lock class at the same
+subclass -- a missing subclass distinction in the annotation. Trigger
+requires the ability to mount a crafted image (CAP_SYS_ADMIN or
+equivalent) and is reproduced by rmdir() of a subdirectory under a
+crafted AFFS image.
+
+The same locking pattern is also vulnerable to a strict self-deadlock
+on a crafted image whose on-disk hash table contains an entry with i_ino
+equal to its containing directory's own block number: affs_iget() would
+return the same in-memory inode for both d_inode(dentry) and
+d_inode(dentry->d_parent), and the two affs_lock_dir() calls would take
+the same mutex twice. No lockdep distinction would prevent this since
+the same lock instance is acquired twice.
+
+Address both by:
+
+  1. Adding affs_lock_subdir() that uses SINGLE_DEPTH_NESTING + 1, so
+     lockdep can prove the nested parent->child acquisition is safe.
+
+  2. Rejecting the case where the parsed child inode coincides with the
+     parent before taking the second lock, returning -EIO under the
+     existing done_unlock path so all previously-acquired locks are
+     released cleanly.
+
+Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
+Closes: https://lore.kernel.org/lkml/CA+0ovCiA7huMwMxvWgC8km2P+gJwd-jax+ACo=EbGrJ6FVp55A@mail.gmail.com/
+Signed-off-by: Farhad Alemi <farhad.alemi@berkeley.edu>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: "timekeeping: Use READ_ONCE/WRITE_ONCE() for
-ktime_sec to prevent tearing" (upstream bc5b66c300b87) for v7.3.6
+Backport `194164a843397` to the checked-out **Linux v7.3.6** tree.
+Ordinary AFFS directory removal can produce a false recursive-locking
+report that **disables further lockdep checking system-wide**. The patch
+corrects the annotation at the affected call site, applies without
+adjustment, and passed focused build and behavior checks. The reported
+panic and proposed self-deadlock are unnecessary to justify the
+backport. [AFFS removal path](/home/sasha/linux-
+cve/fs/affs/amigaffs.c:288) · [Lockdep reporting
+path](/home/sasha/linux-cve/kernel/locking/lockdep.c:3054)
 
-My verdict is YES, but the benefit is small. This is a two-line, zero-
-risk fix for a lockless data race. No real-world tearing has been
-reported. The same fix for `xtime_sec` (d7fc133bf91f) came from a syzbot
-KCSAN report. It is already in v7.3, so this commit makes the two fields
-consistent.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 Record:** `affs` is the subsystem. The verbs are “split” and
+  “reject.” The patch distinguishes parent and child hash-lock
+  acquisitions and rejects an identical parent and child inode before
+  the second acquisition.
+- **1.2 Record:** The complete trailers are `Reported-by: Farhad Alemi
+  <farhad.alemi@berkeley.edu>`, `Closes:` pointing to the linked report,
+  `Signed-off-by: Farhad Alemi <farhad.alemi@berkeley.edu>`, and
+  `Signed-off-by: David Sterba <dsterba@suse.com>`. Alemi is both
+  reporter and author. There are no `Fixes`, `Tested-by`, `Reviewed-by`,
+  `Acked-by`, `Link`, or stable `Cc` trailers. [Closes
+  report](https://lore.kernel.org/lkml/CA+0ovCiA7huMwMxvWgC8km2P+gJwd-
+  jax+ACo=EbGrJ6FVp55A@mail.gmail.com/)
+- **1.3 Record:** The trace shows two **different** mutex addresses
+  labeled `i_ext_lock/1` during directory removal. The author attributes
+  the warning to both acquisitions using the same subclass and
+  separately proposes a same-inode deadlock. The commit gives no
+  affected release range. The original report identifies `6.17.8-dirty`
+  as the observed kernel and explicitly says the same-inode case was not
+  separately reproduced. [Original bug
+  report](https://lists.openwall.net/linux-kernel/2026/05/26/1989)
+- **1.4 Record:** This is an explicit bug fix. Its important consequence
+  is easy to miss from the subject alone. Once lockdep prints this
+  diagnostic, it turns off lock debugging, so subsequent acquisitions
+  lose coverage. [Lockdep report](/home/sasha/linux-
+  cve/kernel/locking/lockdep.c:3054) · [Global debug
+  switch](/home/sasha/linux-cve/lib/debug_locks.c:39)
 
-- **Step 1.1 Record:** Subsystem is `timekeeping:` (kernel/time). The
-  verb is "Use … to prevent tearing", a race/data-integrity fix. Intent:
-  stop torn reads of `ktime_sec` in `ktime_get_seconds()`.
-- **Step 1.2 Record:** Tags:
-  - Signed-off-by: Thomas Weißschuh (author, linutronix)
-  - Signed-off-by: Thomas Gleixner (timers maintainer)
-  - Acked-by: John Stultz (timekeeping maintainer)
-  - Link: patch.msgid.link/20260903-timekeeping-ktime_sec-v1-1-…
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **Step 1.3 Record:** `timekeeping_update_from_shadow()` publishes the
-  shadow timekeeper with a bulk `memcpy()` inside the seqcount write
-  section. `ktime_get_seconds()` reads `ktime_sec` with no seqcount.
-  Because `memcpy()` is not guaranteed to store each word atomically, a
-  concurrent reader can see a torn value. The commit points to
-  d7fc133bf91f, which fixed the same thing for `xtime_sec`. No affected
-  versions are given; the reader dates from 2014.
-- **Step 1.4 Record:** This is a data-race fix written as an annotation.
-  It applies the same pattern as the earlier, syzbot-reported sibling to
-  the one remaining lockless seconds reader.
+### Phase 2 — Diff
 
-## Phase 2: Diff
+- **2.1 Record:** `fs/affs/affs.h` adds 5 lines for
+  `affs_lock_subdir()`. `fs/affs/amigaffs.c` adds 5 and removes 1 in
+  `affs_remove_header()`. Total **+10/−1**, confined to AFFS.
+- **2.2 Record:** The header hunk adds a helper that takes the existing
+  hash mutex with subclass 2. The removal hunk uses it only for a
+  distinct `ST_USERDIR` child, with the parent already held at subclass
+  1. An identical inode takes the existing `done_unlock` path with
+  `-EIO` before the child lock or hash removal. That path releases the
+  parent hash lock, the inode link lock, and the buffer reference.
+  [Original function and cleanup](/home/sasha/linux-
+  cve/fs/affs/amigaffs.c:267) · [Submitted
+  patch](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/04180.html)
+- **2.3 Record:** The verified bug is a lockdep annotation error.
+  `i_hash_lock` aliases `i_ext_lock`, which explains the name in the
+  trace. AFFS initializes that mutex at one common site for its inodes.
+  Taking two instances at subclass 1 therefore looks recursive to
+  lockdep. The equality check separately prevents an actual second
+  acquisition if the function receives the same inode twice. [Lock
+  alias](/home/sasha/linux-cve/fs/affs/affs.h:45) · [Mutex
+  initialization](/home/sasha/linux-cve/fs/affs/super.c:124)
+- **2.4 Record:** Regression risk is low. The distinct-inode path keeps
+  the same mutex, acquisition order, emptiness check, and unlock.
+  Without lock allocation debugging, `mutex_lock_nested()` maps to
+  `mutex_lock()`. The only new error return is confined to the
+  identical-inode case. [Mutex definitions](/home/sasha/linux-
+  cve/include/linux/mutex.h:183)
 
-- **Step 2.1 Record:** One file, `kernel/time/timekeeping.c`, +3/−1 (one
-  comment line, one `WRITE_ONCE`, one `READ_ONCE`). Functions touched:
-  `timekeeping_update_from_shadow()` and `ktime_get_seconds()`. A small,
-  surgical change.
-- **Step 2.2 Record:**
-  - **Hunk 1:** Before, `ktime_sec` reached `tk_core` only through
-    `memcpy`. Now `WRITE_ONCE(tkd->timekeeper.ktime_sec, tk->ktime_sec)`
-    runs first. The later `memcpy` then rewrites the same bytes, so even
-    a byte-wise copy can't expose a mixed value.
-  - **Hunk 2:** The plain `return tk->ktime_sec` becomes `READ_ONCE()`,
-    a single marked load.
-- **Step 2.3 Record:** Category (b), a data race fixed with
-  `READ_ONCE`/`WRITE_ONCE`. The broken part is the lockless reader
-  racing a non-atomic `memcpy` writer. The fix stores the new value
-  atomically before the bulk copy.
-- **Step 2.4 Record:** The fix is obviously correct and identical in
-  shape to the `xtime_sec` lines just above it. Regression risk is
-  essentially none: one extra aligned store per timekeeper update, and
-  the reader still returns the same value.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+- **3.1 Record:** Blame traces both acquisition sites to
+  `1da177e4c3f41`, the initial Linux 2.6.12-rc2 Git import. Their
+  earlier origin is unknown. `6060c07d476e` converted the semaphores to
+  mutexes and introduced `SINGLE_DEPTH_NESTING` here. Ancestry checks
+  place that annotation in the v5.5 merge window and in local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. Inspection of the blame-
+  identified conversion independently established the origin of the
+  annotation.
+- **3.3 Record:** The recent two-file history includes metadata-buffer
+  changes and VFS operation-signature changes. The candidate parent and
+  local `HEAD` have byte-identical versions of both affected files. No
+  intervening change needs to be carried over.
+- **3.4 Record:** Alemi also authored `168eb0ff8d8de`, which handles
+  hash-insertion failure in `fs/affs/inode.c`. That is a separate
+  change. The listed AFFS maintainer is David Sterba, who signed off
+  this patch. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:699)
+- **3.5 Record:** The patch references no prerequisite commit. The mutex
+  API, subclass constant, cleanup label, and buffer release already
+  exist locally. The other Alemi commit is outside local `HEAD`, and the
+  candidate applies and builds independently.
 
-- **Step 3.1 Record:** `git blame` puts the `ktime_get_seconds()` body
-  in 9e3680b1750b9a (Heena Sirwani, 2014). The `WRITE_ONCE(xtime_sec)`
-  line and comment come from d7fc133bf91f; the `memcpy` line from
-  147ba943024e56 (2024). The racy reader has been in place since about
-  v3.19.
-- **Step 3.2 Record:** There is no Fixes: tag. The referenced sibling
-  d7fc133bf91f is in this tree: `git merge-base --is-ancestor` confirms
-  it is in v7.3-rc1 and v7.3.
-- **Step 3.3 Record:** Since v7.3, the tree has two later timekeeping
-  changes (ab32bad9df6f6, 427810d79c66a). Neither touches these hunks.
-  This is a standalone single patch.
-- **Step 3.4 Record:** The author is a regular timekeeping and vDSO
-  contributor at linutronix. It was applied by tglx and acked by John
-  Stultz, both maintainers.
-- **Step 3.5 Record:** The only dependency is the context from
-  d7fc133bf91f, which is present. `git apply --check` of the upstream
-  diff succeeds on v7.3.6.
+### Phase 4 — Mailing-list evidence
 
-## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig` matched the submission by author and subject
+  after the patch-ID lookup returned a server error. `b4 dig -a` found
+  one v1 dated May 26, 2026. Comparison with the archived diff showed
+  the same logic, with the submitted mutex call wrapped over two lines.
+  The retrieved thread contained the report and patch. It contained no
+  reviewer objection, change request, or stable nomination. [Patch submi
+  ssion](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/04180.html)
+- **4.2 Record:** `b4 dig -w` listed Alemi, Sterba, Christian Brauner,
+  Jan Kara, `linux-fsdevel`, and `linux-kernel`. Sterba’s sign-off is
+  recorded in the commit. Recipient status alone establishes no further
+  review.
+- **4.3 Record:** One named reporter described a syzkaller finding on
+  x86-64 QEMU. The attached console report confirms the warning,
+  distinct mutexes, and removal call chain. It ends after the stack
+  trace without a panic record. The reporter’s claim about
+  `panic_on_warn` is therefore unconfirmed for this checkout.
+  [Reporter’s account](https://lists.openwall.net/linux-
+  kernel/2026/05/26/1989)
+- **4.4 Record:** The submission was a standalone `[PATCH]`. Sterba
+  later grouped it with two other AFFS fixes and characterized the group
+  as low priority with limited expected real-world impact. That
+  assessment weighs against urgency. Neither neighboring fix is a
+  technical prerequisite. [Maintainer’s pull
+  request](https://lists.openwall.net/linux-kernel/2026/10/15/2590)
+- **4.5 Record:** Direct stable-list searches returned HTTP 403,
+  including on retry. An indexed search surfaced no stable-specific
+  technical discussion. The available evidence cannot establish whether
+  a separate nomination or objection exists.
 
-- **Step 4.1 Record:** `b4 dig -a` finds only v1 (2026-09-03) plus the
-  tip-bot2 "timers/core" commit notice (2026-09-29). The full thread,
-  fetched with `lei`, has 3 messages: the patch, John Stultz's Acked-by,
-  and the tip-bot notice. There are no objections or NAKs and no stable
-  discussion. It went to timers/core, not timers/urgent, so the
-  maintainers didn't treat it as urgent.
-- **Step 4.2 Record:** Cc list: tglx, Stephen Boyd, John Stultz (the
-  timekeeping maintainers) and linux-kernel.
-- **Step 4.3 Record:** There is no bug report for `ktime_sec`. The
-  sibling's report (syzbot+72789cd1697965e714ca) is "KCSAN: data-race in
-  ktime_get_real_seconds / timekeeping_update_from_shadow". It was a
-  304-byte memcpy write reached from `clock_adjtime`, with "value
-  changed: 0x77359b00 -> 0x77359c00". `ktime_sec` sits in the same
-  memcpy and has the same exposure.
-- **Step 4.4 Record:** Not part of a series.
-- **Step 4.5 Record:** Neither this commit nor d7fc133bf91f appears in
-  ~/stable-queue, so the sibling has not gone to older stable trees.
-  That matters less for 7.3.y, which already has it from mainline.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+- **5.1 Record:** The changed functions are `affs_remove_header()` and
+  the new inline `affs_lock_subdir()`.
+- **5.2 Record:** `affs_rmdir()`, `affs_unlink()`, and overwrite
+  handling in `affs_rename()` call `affs_remove_header()`. Only its
+  `ST_USERDIR` arm calls the new helper. These are filesystem operations
+  in task context. [Unlink](/home/sasha/linux-cve/fs/affs/namei.c:236) ·
+  [Directory removal](/home/sasha/linux-cve/fs/affs/namei.c:307) ·
+  [Rename overwrite](/home/sasha/linux-cve/fs/affs/namei.c:421)
+- **5.3 Record:** The removal function reads the entry header, locks the
+  inode link mutex and parent hash mutex, and calls `affs_empty_dir()`
+  under the child hash mutex. `affs_empty_dir()` reads the directory
+  block and returns `-ENOTEMPTY` for a populated hash table. Hash
+  removal follows a successful check. [Emptiness
+  check](/home/sasha/linux-cve/fs/affs/amigaffs.c:234)
+- **5.4 Record:** Both `rmdir()` and `unlinkat(..., AT_REMOVEDIR)` reach
+  `filename_rmdir()`, `vfs_rmdir()`, the AFFS `.rmdir` operation, and
+  `affs_remove_header()`. AFFS itself creates ordinary subdirectories as
+  `ST_USERDIR`, so the annotation defect requires no malformed metadata.
+  For the separate self-reference claim, `affs_lookup()` passes the
+  inode to `d_splice_alias()`, whose ancestor check returns `-ELOOP` for
+  the described parent alias. I could not establish a userspace path
+  that delivers that alias to the new guard. [VFS
+  removal](/home/sasha/linux-cve/fs/namei.c:5493) · [AFFS directory
+  creation](/home/sasha/linux-cve/fs/affs/namei.c:296) · [AFFS
+  lookup](/home/sasha/linux-cve/fs/affs/namei.c:226) · [VFS loop
+  check](/home/sasha/linux-cve/fs/dcache.c:3271)
+- **5.5 Record:** I checked the other AFFS directory-lock sites. Rename
+  and exchange release one directory hash lock before acquiring the
+  next. I found no sibling parent–child acquisition requiring the new
+  helper. [Rename locking](/home/sasha/linux-cve/fs/affs/namei.c:430)
 
-- **Step 5.1 Record:** Functions: `timekeeping_update_from_shadow()` and
-  `ktime_get_seconds()`.
-- **Step 5.2 Record:** `ktime_get_seconds()` is called from 34 files,
-  including btrfs transaction aging, nfsd (`nfs4state` bloom-filter swap
-  timing, export stats), ocfs2 orphan scan, ubifs, cgroup cpuset-v1 and
-  networking.
-- **Step 5.3 Record:** The writer runs on every timekeeper update: tick,
-  settimeofday, adjtimex, and clock_adjtime (as in the syzbot trace).
-- **Step 5.4 Record:** The race is reachable all the time (tick vs. any
-  reader), and an unprivileged user can trigger readers. Whether a torn
-  value actually shows up depends on how the arch's memcpy stores an
-  aligned word.
-- **Step 5.5 Record:** The only other lockless seconds reader,
-  `xtime_sec`, was already fixed the same way. Only `um` uses the
-  generic byte-wise `lib/string.c` memcpy; other arches use their own
-  word or wide copies.
+### Phase 6 — Local applicability
 
-## Phase 6: This tree (v7.3.6)
+- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, at
+  `1a0388846138`. The affected acquisitions are at lines 289 and 296,
+  both using the subclass-1 helper. [Local removal
+  code](/home/sasha/linux-cve/fs/affs/amigaffs.c:289) · [Local
+  helper](/home/sasha/linux-cve/fs/affs/affs.h:304)
+- **6.2 Record:** `git apply --check --index` passed. Applying the patch
+  to an isolated copy of the local files produced both candidate blobs
+  byte for byte. **Clean application, no adjustments.**
+- **6.3 Record:** Path-limited history and direct source inspection
+  found no equivalent annotation or same-inode guard in the checkout.
+  The VFS alias check addresses lookup loops and leaves the distinct-
+  inode lockdep warning exposed.
 
-- **Step 6.1 Record:** `git describe` reports v7.3.6. The buggy code is
-  here: line 1173 is `return tk->ktime_sec;` and lines 866–867 are
-  `WRITE_ONCE(xtime_sec)` then `memcpy`.
-- **Step 6.2 Record:** The patch applies cleanly (checked).
-- **Step 6.3 Record:** No equivalent `ktime_sec` fix is present.
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+- **7.1 Record:** **IMPORTANT within AFFS.** The operation is ordinary
+  directory removal for users of the Amiga Fast File System. Exposure is
+  specific to that filesystem. AFFS is optional and depends on block-
+  device support. [AFFS configuration](/home/sasha/linux-
+  cve/fs/affs/Kconfig:2)
+- **7.2 Record:** The maintainer entry says “Odd Fixes.” The last 20
+  local AFFS history entries show ongoing maintenance, including block
+  validation, readdir bounds checking, and VFS updates. Blame
+  independently establishes the age of this locking code. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:699)
 
-- **Step 7.1 Record:** kernel/time timekeeping is CORE and affects all
-  users.
-- **Step 7.2 Record:** It is actively developed (aux clocks, NTP rework
-  in the 7.x cycle). This particular reader is mature and unchanged
-  since 2014.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+- **8.1 Record:** The direct diagnostic affects systems using AFFS with
+  lock proving enabled. Once emitted, its effect on lock debugging
+  extends beyond AFFS. The checkout’s existing `.config` disables AFFS
+  and lock proving. I enabled both in an isolated build to verify the
+  affected configuration.
+- **8.2 Record:** On a writable AFFS mount, an ordinary permitted
+  subdirectory removal can reach the nested locks. No timing race is
+  required. Mounting AFFS requires `CAP_SYS_ADMIN` in the initial user
+  namespace. A user who already has the necessary directory permissions
+  can reach removal on an existing mount. [Mount capability
+  check](/home/sasha/linux-cve/fs/super.c:771) · [AFFS mount
+  flags](/home/sasha/linux-cve/fs/affs/super.c:649) · [Deletion
+  permissions](/home/sasha/linux-cve/fs/namei.c:3684)
+- **8.3 Record:** **MEDIUM verified severity.** The false report
+  disables further lockdep checking. This report path uses `pr_warn()`
+  and `dump_stack()`. The local `panic_on_warn` check is in the kernel
+  warning-handler path, and the attached trace shows no panic. A system
+  crash and a userspace-reachable same-inode deadlock remain unverified.
+  [Lockdep diagnostic](/home/sasha/linux-
+  cve/kernel/locking/lockdep.c:3054) · [Warning
+  handler](/home/sasha/linux-cve/kernel/panic.c:1082)
+- **8.4 Record:** **Moderate benefit, low risk.** The fix preserves
+  system-wide diagnostic coverage on affected systems. Its narrow scope,
+  exact preimage match, and successful checks favor backporting even
+  with limited AFFS exposure.
 
-- **Step 8.1 Record:** Universal; every arch and config.
-- **Step 8.2 Record:**
-  - The concurrent race happens constantly and needs no privilege.
-  - A visible tear needs memcpy to split the aligned `unsigned long`
-    store while the value carries across a byte or word boundary.
-  - That is architecturally allowed (e.g. x86 `rep movsb` with FSRM) but
-    very unlikely in practice.
-  - KCSAN will flag it, as it did for `xtime_sec`.
-- **Step 8.3 Record:**
-  - If a tear happens, `ktime_get_seconds()` briefly returns a wrong
-    monotonic second count. It could jump back or forward by 256 seconds
-    or more.
-  - That could misfire timeouts in btrfs, nfsd or ocfs2.
-  - Severity: MEDIUM if hit, but the probability is low. Without the
-    fix, KCSAN reports it as a data race.
-- **Step 8.4 Record:** Benefit is low to medium (closes a real data race
-  in a core API and matches the sibling already in 7.3). Risk is very
-  low (3 lines, annotation only, no behaviour change on the normal
-  path). The ratio favours backporting.
+### Phase 9 — Decision
 
-## Phase 9: Synthesis
+- **9.1 Record:** Evidence for backporting includes the recorded
+  warning, reachable local path, loss of lockdep coverage, maintainer
+  sign-off, exact application, and successful tests. Factors limiting
+  urgency are the optional filesystem and configuration, the
+  maintainer’s priority assessment, and the lack of a demonstrated crash
+  or reachable self-deadlock. A full patched-kernel boot test and
+  exhaustive stable-list history remain unverified.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the local stable rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-**Step 9.1 Record:**
-- **For:**
-  - It fixes a real lockless data race of the same class syzbot/KCSAN
-    reported for `xtime_sec`.
-  - Core timekeeping API with many callers.
-  - Trivial and obviously correct; acked by the maintainers.
-  - Applies cleanly, and its context fix is already in 7.3.
-- **Against:**
-  - No report for `ktime_sec` itself.
-  - Practical tearing on mainstream arches is unlikely.
-  - Maintainers queued it as non-urgent (timers/core) without Cc:
-    stable.
-  - The sibling wasn't backported to older trees.
-- **Unresolved:** Whether syzbot has a separate `ktime_get_seconds`
-  KCSAN report; I found none.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Two build configurations and
+four isolated behavior checks passed. The debug object passes subclasses
+1 and 2 at the intended sites. |
+| Fixes a real bug affecting users | PASS | The console trace records
+the false recursive-lock report during directory removal. |
+| Important issue | PASS | The false report turns off system-wide lock
+debugging. |
+| Small and contained | PASS | +10/−1 across two AFFS files and one
+changed acquisition site. |
+| No new feature or public API | PASS | One private inline helper and
+one error branch. |
+| Applies to this tree | PASS | Exact source preimages and successful
+indexed apply check. |
 
-**Step 9.2 Record:**
-1. Obviously correct: PASS. It mirrors the existing `xtime_sec` lines.
-2. Real bug: PASS. A KCSAN-class data race in which a torn read is
-   architecturally possible.
-3. Important issue: PASS, marginally. A torn monotonic time could
-   misfire timeouts.
-4. Small: PASS. +3/−1 in one file.
-5. No new features: PASS.
-6. Applies to this tree: PASS. `git apply --check` succeeds.
+- **9.3 Record:** No exception category applies. This qualifies as a
+  correctness fix.
+- **9.4 Record:** The verified loss of lockdep coverage and low
+  regression risk justify backporting to v7.3.6.
 
-**Step 9.3 Record:** No exception category applies.
+### Verification
 
-**Step 9.4 Record:** Borderline but positive. The risk is essentially
-nil, it closes a real data race in a core time API, and it completes the
-pairing with the sibling fix already shipped in 7.3.
-
-## Verification
-
-- [Phase 1] Read the commit message and tags: Acked-by John Stultz, SoB
-  tglx; no Reported-by, Fixes: or Cc: stable.
-- [Phase 2] Diff: one `WRITE_ONCE` before the `memcpy` in
-  `timekeeping_update_from_shadow()`, one `READ_ONCE` in
-  `ktime_get_seconds()`, one comment line.
-- [Phase 3] `git describe` / Makefile: tree is v7.3.6.
-- [Phase 3] `git blame`: reader from 9e3680b1750b9a (2014);
-  `WRITE_ONCE(xtime_sec)` from d7fc133bf91f; `memcpy` from
-  147ba943024e56.
-- [Phase 3] `git merge-base --is-ancestor d7fc133bf91f7 v7.3-rc1`: true,
-  so the sibling is in this tree.
-- [Phase 3] `git log v7.3..HEAD -- kernel/time/timekeeping.c`: only
-  ab32bad9df6f6 and 427810d79c66a, neither touching these hunks.
-- [Phase 3] Located the upstream commit as bc5b66c300b87 on
-  origin/master; `git describe --contains` gives pm-7.4-rc1-2~8^2~5, so
-  it was merged for 7.4-rc1.
-- [Phase 3/6] `git apply --check` of the upstream diff on v7.3.6:
-  applies cleanly.
-- [Phase 4] `b4 dig -c bc5b66c300b87 -a`: v1 only, plus the tip-bot2
-  timers/core notice.
-- [Phase 4] `lei` fetch of the thread: 3 messages; John Stultz's Ack; no
-  objections; no stable discussion.
-- [Phase 4] `lei` fetch of the syzbot+72789cd1697965e714ca report: KCSAN
-  data-race between `ktime_get_real_seconds` and
-  `timekeeping_update_from_shadow`, 304-byte memcpy write from
-  `clock_adjtime`, value changed.
-- [Phase 4] Grepped ~/stable-queue and ~/stable-ai for d7fc133bf91f: no
-  hits, so the sibling was not queued for older stable trees.
-- [Phase 5] `git grep "ktime_get_seconds()"`: 34 files, including btrfs,
-  nfsd, ocfs2, ubifs and cpuset-v1.
-- [Phase 5] `include/linux/timekeeper_internal.h`: `ktime_sec` is
-  `unsigned long`, `xtime_sec` is `u64`.
-- [Phase 5] Generic byte-wise memcpy in lib/string.c is used only by
-  `um`; other arches define `__HAVE_ARCH_MEMCPY`.
-- UNVERIFIED: whether any production system has actually seen a torn
-  `ktime_sec`. No report found; the commit came from code inspection by
-  analogy. This did not drive the decision.
-- UNVERIFIED: whether syzbot has an open KCSAN report specifically for
-  `ktime_get_seconds`. None found.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject to upstream `194164a843397`. Read the
+commit and parsed its four trailers with `git interpret-trailers`. |
+| 2 | Checked both blob diffs, `--numstat`, `--check`, mutex
+definitions, lock initialization, and cleanup labels. Confirmed the line
+counts, subclass values, and balanced error path. |
+| 3 | Ran line-limited blame, inspected the initial import and mutex
+conversion, checked ancestry against v5.4, v5.5-rc1, v5.5, and `HEAD`,
+and searched file and author history by path. Confirmed the historical
+boundary and standalone applicability. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. The `-m` lookup failed with an
+archive error. Direct thread-mbox downloads succeeded. Compared the
+posted and committed hunks, inspected the console attachment, read the
+maintainer’s pull request, and checked indexed results after direct
+stable-list searches were denied. |
+| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
+all AFFS callers, relevant callees, VFS operations, alias handling, and
+neighboring lock sites. |
+| 6 | Checked the release tag, Makefile, commit ancestry, both preimage
+blobs, file history, and indexed application. Compared the isolated
+patched files with the candidate and verified the checkout’s AFFS files
+remained clean. |
+| 7 | Read `MAINTAINERS`, AFFS Kconfig, and the latest 20 path-limited
+subsystem history entries. |
+| 8 | Inspected mount capabilities, deletion permissions, lockdep
+shutdown, and panic handling. Built the patched AFFS object with lock
+debugging off and the AFFS directory with `CONFIG_PROVE_LOCKING=y`.
+Disassembly confirmed the equality branch precedes the subclass-2
+acquisition. |
+| 9 | Ran the actual patched removal and locking functions in an
+isolated harness with mocked mutex and block-I/O operations. Empty-
+directory success, nonempty-directory rejection, identical-inode `-EIO`,
+and regular-file removal all passed, including lock balance, buffer
+references, and metadata-mutation checks. These were function-level
+tests. No patched kernel was booted. |
 
 **YES**
 
- kernel/time/timekeeping.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/affs/affs.h     | 5 +++++
+ fs/affs/amigaffs.c | 6 +++++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index bd0602103241d..be72cfd2b1ca0 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -862,8 +862,10 @@ static void timekeeping_update_from_shadow(struct tk_data *tkd, unsigned int act
- 	 *
- 	 * Write xtime_sec first so that even if the memcpy() tears the store
- 	 * data integrity is provided for ktime_get_real_seconds().
-+	 * The same goes for ktime_sec and ktime_get_seconds().
- 	 */
- 	WRITE_ONCE(tkd->timekeeper.xtime_sec, tk->xtime_sec);
-+	WRITE_ONCE(tkd->timekeeper.ktime_sec, tk->ktime_sec);
- 	memcpy(&tkd->timekeeper, tk, sizeof(*tk));
- 	write_seqcount_end(&tkd->seq);
+diff --git a/fs/affs/affs.h b/fs/affs/affs.h
+index d1c506c1f3105..952c5b2059b14 100644
+--- a/fs/affs/affs.h
++++ b/fs/affs/affs.h
+@@ -306,6 +306,11 @@ affs_lock_dir(struct inode *inode)
+ 	mutex_lock_nested(&AFFS_I(inode)->i_hash_lock, SINGLE_DEPTH_NESTING);
  }
-@@ -1170,7 +1172,7 @@ time64_t ktime_get_seconds(void)
- 	struct timekeeper *tk = &tk_core.timekeeper;
- 
- 	WARN_ON(timekeeping_suspended);
--	return tk->ktime_sec;
-+	return READ_ONCE(tk->ktime_sec);
- }
- EXPORT_SYMBOL_GPL(ktime_get_seconds);
- 
+ static inline void
++affs_lock_subdir(struct inode *inode)
++{
++	mutex_lock_nested(&AFFS_I(inode)->i_hash_lock, SINGLE_DEPTH_NESTING + 1);
++}
++static inline void
+ affs_unlock_dir(struct inode *inode)
+ {
+ 	mutex_unlock(&AFFS_I(inode)->i_hash_lock);
+diff --git a/fs/affs/amigaffs.c b/fs/affs/amigaffs.c
+index 6cc0fc9a4cbf9..affa20d2b73d0 100644
+--- a/fs/affs/amigaffs.c
++++ b/fs/affs/amigaffs.c
+@@ -293,7 +293,11 @@ affs_remove_header(struct dentry *dentry)
+ 		 * i_hash_lock of the inode must only be
+ 		 * taken after some checks
+ 		 */
+-		affs_lock_dir(inode);
++		if (inode == dir) {
++			retval = -EIO;
++			goto done_unlock;
++		}
++		affs_lock_subdir(inode);
+ 		retval = affs_empty_dir(inode);
+ 		affs_unlock_dir(inode);
+ 		if (retval)
 -- 
 2.53.0
 
