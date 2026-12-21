@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874374;
-	b=pLzvPGWRAH5MBzQGRuxLzbSEUxxwrVNTn5TKdbrDVrsaIdsRhthS1dgo761YpCPL1n9U
-	 2uNKdPCpUktGo4nUJMbDeGdYiDNqG6FPptqbjYLd4NQRBdHyKOGyyBiVjdOuP7e7PUOVd
-	 kuN4BP4jI/banbsRfO+Gpt+PE+JSF3KzoPN1x7rbN1YaPBAFynTma2gv3XfXRnx71lb9g
-	 9pRL0S2vaHFplUYXDyO/fwyMDjBTm4/s+K2TuiwfqbU6aIvprKa/U4oSt4f/PKAdEGpVv
-	 gpKpX41INrkQfGV0sTF/mKEEFdiyTb9tuXKCqnFXLp070LKa1QZ9zYgnJdP7cztB4Iw==
+	t=1797874376;
+	b=MWvajQz/Nz7rOV0/pBcR4HVmW6Vl1bNi+byqphucCgC5lVp0BQ7WtIyGNTCKu4T00/oq
+	 sEWhUG/DGuYKNIdcRvPrCaj8fY5LZOm3iRTCjvAAoh0PrTY7R9ZQP0hB6Z/iyjS8mdRhl
+	 Cee784KXiwF8frrX1xQmhzmMxPMBjMXQ/Wz7Rar5Hxx0nr4Fn8XslN97DS+5LB36aZa+k
+	 c1xzXR5QKBkYKuYiDuUpeDn/UKYVO860AoLyQPOtu+vFl/mix06hFkdOAmAtzjhEA8ZuX
+	 ZPMAojH3EudLU6LklGwz3OjVzqVTVLq+pw7EdrL9Kme+F79PcJ07U8/+lJpst1iGBNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874376;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=31jFPIKjzP+AeoIETcoIXHZDsShiNn1/EuSdAWbaUis=;
-	b=AVs6PKJbo82S7KzYI2eSZK3htrCKKzDubquFYrVZZjtbXG3EqVT5kX+JhWQ4h4dAMFKg
-	 FubFahksrlWiih+rvhpTc7h9guqQFD/S5mwGVn+6u9REZzqTSCbkk+/LrJjyusxuaXVgf
-	 Y5ZNo2kpzWRasT9Y6ejebdxyaxxMInlr83Waf6M+4LXdOJXXFJGp8JRQPnh2DPDdtGWw4
-	 mMZ093sUIzpJMJAK93WPqqXR9JL/K5MUkR8V0CSmi0Lxo9EkxO5Uei+koUTXtrzP4BH+p
-	 6QM1XrUXe/4PhU5kc5BGcI403StkAkFL14iC0xHlpP0ascc1jlCA15V4KszR7E095gg==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=sjmAnSRHgZljL4LUTRObCQ3Mg33+SMym/rx4HhvFQuM=;
+	b=yd5s7PmCvewokOLml2KdCyJjQdWrC8Ekya2458dRmQNtTyzsC18IQgYTO4CqF5/Uijtk
+	 aaNintGQMLrrTPHdNaCxU81MfcQoecExPrYvzmQijb34YBg1jG0EMoHB1QTGx4lqMhShl
+	 PSvgrXVYGOVi8hTS0NySo2uio2J/6NQDTO5rrYkMitt0B+UOE4gq340WPKFL8xvzDuOKK
+	 BVTCihnaHBu2HKOrwM09kFgl+6fm3lTPKwfWCu6yyMltIwdANyL7AD4GecPlzra0a1lcR
+	 czPBYPBxx7ZirupwE11NdXvSLKuT3Wz/FGR9tcBB+QPlqoljWOEfhVe2kK3qbAdfehQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZlvuOvi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKS3hOvS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40288610EF7F;
-	Mon, 21 Dec 2026 17:32:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2051E607C08E;
+	Mon, 21 Dec 2026 17:32:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZlvuOvi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A95D31F000DA;
-	Mon, 21 Dec 2026 17:32:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKS3hOvS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5CD1F000DA;
+	Mon, 21 Dec 2026 17:32:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874373;
-	bh=31jFPIKjzP+AeoIETcoIXHZDsShiNn1/EuSdAWbaUis=;
+	s=k20260515; t=1797874375;
+	bh=sjmAnSRHgZljL4LUTRObCQ3Mg33+SMym/rx4HhvFQuM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oZlvuOvi6kvUA/dWoR+EwNmvoQKPa4OZOH1PPWuKUayYa3I/OL9PmPACnW+6s9fpd
-	 rO4PRof46bGGpvhGjt/h4TlzSUF2xR0owWMBTwytcNcMc0ceupSOdIgZhaY/v4FzIV
-	 GyZxH1SdN11UymjL5DdkkoQb5bWa9DqrHbGUdtt3qBeScAu/OZBFyyVt+PHuKCDK+J
-	 JRWUOLqm7VpTKnTPQsULP2432xeoJ1XNco3dC17NZcsTVRCUveMEbPsrJJrf6vHelk
-	 0VagwIkIxcMNFAGHcMHB0PJ1H2mkeGQ0cSmiQPcJTmGVFSMgvcsuypC2lTWQUhklBv
-	 Oe8s+Zs3Trvwg==
+	b=NKS3hOvSZLTqcR2AW4tdOQBs5xhxw4PJ9/k/udgnLS5AYDCkaqcYxyP1qkTnObCN7
+	 Siaw1tpqhZgFe1Mk+V+/TDt/HNlXVhUyDBHtJsW6YsIRbUNBOXyCXuhr0VXoHjh2vh
+	 LxhE7oyK4V33dA9j3kOYzBhTh4XkMVuU3xZCr0ocYiwvjDnnjv8Cy9GvAbdjG66w4H
+	 4eGWYX6C5pVKGDzArvcwX3UWJDJl7Dq0w1nTPLZdeaU5r86d5OWSi/YfSDEfG20cdO
+	 TnipLwEp2gCilQcxvRWTTbw3rcIaIXJcaNLUcI/+adK39sfbRKqERvKszp53P3VbXY
+	 0Z4g/NCJ44QxQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Svyatoslav Ryhel <clamor95@gmail.com>,
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Thierry Reding <treding@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	yoshfuji@linux-ipv6.org,
-	dsahern@kernel.org,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ip6_gre: Initialise ign->tunnels_wc[0] before register_netdev().
-Date: Mon, 21 Dec 2026 11:59:02 -0500
-Message-ID: <20261221171316.1184659-627-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ARM: tegra: tf701t: Add core-supply to PMC node
+Date: Mon, 21 Dec 2026 11:59:03 -0500
+Message-ID: <20261221171316.1184659-628-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,310 +72,185 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
 
-[ Upstream commit 3e6af2e485e4cb8bcef0690bdc9a60902b77f905 ]
+[ Upstream commit abe9ba7d3808d6d82bb1a823902d43f43d54de3a ]
 
-ip6gre_init_net() links the fallback device ip6gre0 to
-ign->tunnels_wc[0] after publishing it by register_netdev().
+Add required core supply to Tegra PMC node.
 
-While ip6_gre module is being loaded, there is a small race window.
-
-If ioctl(SIOCADDTUNNEL) is called before ip6gre0 is linked to
-the hash table, a new device could be linked to ign->tunnels_wc[0].
-
-Then, the fallback device overwrites ign->tunnels_wc[0], and the new
-device will be no longer found by ip6gre_tunnel_lookup(), resulting
-in no RX.
-
-Let's link the fallback device before register_netdev().
-
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260916230353.367014-2-kuniyu@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3e6af2e485e4c` to the checked-out Linux v7.3.6 tree.** The
-local driver can successfully register a GRE tunnel and then overwrite
-the hash-table entry that receive lookup needs to find it. The candidate
-closes that window by moving one existing pointer assignment. It applies
-cleanly, builds on v7.3.6, and passes a focused initialization-order
-test.
+# Should "ARM: tegra: tf701t: Add core-supply to PMC node"
+(abe9ba7d3808d) go into 7.3.y?
 
-### Phase 1 — Commit message
+Yes. Without this one line, PMC probe fails on the ASUS TF701T, and that
+breaks most devices on the board in 7.3.y.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ip6_gre`, verb “Initialise”. Set up the
-fallback tunnel’s wildcard bucket before registering `ip6gre0`. |
-| 1.2 Tags | `Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>` ·
-`Link:
-https://patch.msgid.link/20260916230353.367014-2-kuniyu@google.com` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are the
-complete trailers. |
-| 1.3 Body | The author describes a module-load race. A tunnel created
-after `ip6gre0` becomes visible can enter wildcard bucket zero before
-the initializer overwrites its head. The stated symptom is loss of RX on
-the newly created tunnel. The message gives no affected version, crash
-trace, or field report. |
-| 1.4 Hidden fix | The subject describes initialization order, and the
-body explicitly identifies the resulting receive failure. The change has
-standalone bug-fix value. |
+**The problem.** This tree (v7.3.6) has commit 4cc90d4c043e ("ARM:
+tegra: Configure Tegra114 power domains", in mainline since v7.2). It
+added a `core-domain` node to the Tegra114 PMC. The PMC driver then
+looks up a `core` regulator for that domain, and probe fails when the
+supply is missing. Mikko's follow-up fa9ac42208aa added `core-supply` to
+Dalmore, SHIELD and TN7, and is already in this tree as 5df65669c2b21.
+On the list, Mikko wrote: *"This skips TF701T since there is already a
+patch on the mailing list for it."* This candidate is that patch. In
+this tree, tf701t is the only Tegra114 board without `core-supply`.
 
-### Phase 2 — Diff
+## Phase 1: Commit message
+- **1.1 Subject.** Record: [ARM: tegra: tf701t] [Add] the required core-
+  supply to the PMC node. It reads like a feature, but it completes a
+  regression fix.
+- **1.2 Tags.** Record: SoB from Svyatoslav Ryhel (the board
+  maintainer), Reviewed-by from Mikko Perttunen (NVIDIA), SoB from
+  Thierry Reding (Tegra maintainer). No Fixes:, Reported-by:, Link: or
+  Cc: stable.
+- **1.3 Body.** Record: one line, "Add required core supply to Tegra PMC
+  node". It doesn't describe a symptom.
+- **1.4 Hidden fix?** Record: yes. It is the tf701t half of
+  fa9ac42208aa, which carries `Fixes: 4cc90d4c043e`.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `net/ipv6/ip6_gre.c`, confined to
-`ip6gre_init_net()`. Three insertions and two deletions move a two-line
-statement and add a blank line. |
-| 2.2 Before and after | The local initializer sets up the fallback
-device, calls `register_netdev()`, then assigns `ign->tunnels_wc[0]`.
-The patch moves that assignment immediately before registration. |
-| 2.3 Mechanism | `register_netdev()` releases the namespace RTNL lock
-before returning. A tunnel insertion under RTNL can therefore publish a
-new head before the initializer’s unconditional store. RCU makes the
-pointer publication safe for readers, but it does not preserve an
-intervening writer’s value. With the new order, an insertion links the
-new tunnel ahead of the fallback. |
-| 2.4 Quality and risk | The patch adds no lock or receive-path
-operation. I checked the main error-path concern from linking earlier.
-During module load, the GRE protocol handler is installed only after
-per-network initialization succeeds. During namespace creation,
-initialization precedes namespace publication. If initialization fails,
-`ops_init()` discards the failed per-network state. [Registration
-helper](/home/sasha/linux-cve/net/core/dev.c:11699) · [Module
-initialization](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:2331) · [Per-
-network error handling](/home/sasha/linux-
-cve/net/core/net_namespace.c:120) |
+## Phase 2: Diff
+- **2.1 Scope.** Record: one line added to one file, in the
+  `pmc@7000e400` node.
+- **2.2 Behavior change.** Record: before,
+  `devm_pm_opp_set_regulators(pmc->dev, {"core"})` fails because the OPP
+  core uses `regulator_get_optional()` (`drivers/opp/core.c:2262`) and
+  there is no supply. That fails `tegra_pmc_core_pd_add()`
+  (`drivers/soc/tegra/pmc.c:1476`), then `tegra_powergate_init()`, then
+  PMC probe (`pmc.c:3144-3146`). After, the supply resolves to
+  `vdd_core` (palmas smps45, defined at line 1457 of the same file).
+- **2.3 Bug type.** Record: a DT hardware-description fix for a missing
+  required property, which causes probe failure.
+- **2.4 Quality.** Record: obviously correct. It is identical in form to
+  fa9ac42208aa, and the label already exists. Regression risk is close
+  to zero and limited to one board.
 
-### Phase 3 — Git history
+## Phase 3: Git history
+- **3.1 Blame.** Record: the pmc node is old. The breakage comes from
+  4cc90d4c043e, which is in v7.2 and v7.3, so in this tree.
+- **3.2 Fixes target.** Record: the implied target 4cc90d4c043e is in
+  this tree. The sibling fix fa9ac42208aa is also here as 5df65669c2b21.
+- **3.3 Related changes.** Record: this is patch 2/10 of "ARM: tegra:
+  tf701t: Add new features" v3. Patch 1/10 (dbfca36538f00, DFLL) is not
+  in this tree, but the two patches are independent.
+- **3.4 Author.** Record: Svyatoslav Ryhel wrote both 4cc90d4c043e and
+  the tf701t DT.
+- **3.5 Dependencies.** Record: none. `git apply --check` of
+  abe9ba7d3808d on v7.3.6 passes cleanly.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both the registration and the subsequent bucket assignment
-trace to `c12b395a46646`, “gre: Support GRE over IPv6”. Its original
-source has that ordering. Release-tag ancestry places its first mainline
-release at v3.7 and confirms it is an ancestor of local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Blame, direct inspection of `c12b395a46646`, and ancestry checks
-independently establish the origin. |
-| 3.3 File history | The candidate starts a series. The subsequent
-`3b2813cc6b1f8` converts the buckets to hlists. The local tree still
-uses the singly linked representation on which patch 1 operates. |
-| 3.4 Author | Kuniyuki Iwashima is a recurring IPv6 contributor. Local
-history includes the tunnel teardown conversion `f76758f18fb86` and the
-ERSPAN correction `dd47bcf279f10`. `MAINTAINERS` lists David Ahern and
-Ido Schimmel for IPv4/IPv6. |
-| 3.5 Prerequisites | The candidate uses the bucket, RCU assignment,
-device-private storage, and registration helper already present here. It
-applies and compiles independently of the later series patches. |
+## Phase 4: Mailing list
+- **4.1 Thread.** Record: `b4 dig` found v1 (2026-06-04), v2
+  (2026-07-21) and v3 (2026-07-31). The applied patch is v3 02/10. No
+  NAKs; the author asked Thierry to pick the series.
+- **4.2 Reviewers.** Record: Mikko Perttunen reviewed it, and the DT
+  maintainers, the Tegra maintainers and the linux-tegra list were Cc'd.
+- **4.3 Bug report.** Record: the fa9ac42208aa thread confirms the
+  problem. Mikko says core-supply "is required" after 4cc90d4c043e and
+  that tf701t was skipped only because this patch was pending.
+  Svyatoslav tested it on TN7.
+- **4.4 Series.** Record: the other nine patches are new features (DFLL,
+  EMC, thermal and so on) and are not needed here.
+- **4.5 Stable list.** Record: my `lei` search for stable discussion
+  returned nothing relevant. The query was malformed, so this is
+  unverified.
 
-### Phase 4 — Mailing list
+## Phase 5: Code semantics
+- **5.1 Code involved.** Record: DT only. The consumer is
+  `tegra_pmc_core_pd_add()`.
+- **5.2 Callers.** Record: `tegra_powergate_init()` calls it from
+  `tegra_pmc_probe()`, so it runs on every boot.
+- **5.3 Callees.** Record: `devm_pm_opp_set_regulators()` calls
+  `regulator_get_optional()`.
+- **5.4 Reach.** Record: `tegra114.dtsi` has about 15 nodes with `power-
+  domains = <&pd_core>` (PWM, I2C, SPI and others), and the powergates
+  are registered after the core domain. If PMC probe fails, none of
+  those genpd providers exist.
+- **5.5 Similar cases.** Record: Dalmore, roth and tn7 were fixed the
+  same way. tf701t is the last one.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. Its
-revision search found v1, patch 1 of 6. The retrieved thread contained
-the cover letter, six patches, and a Patchwork bot reply. It contained
-no human review objection, change request, test report, or stable
-nomination. [Original submission](https://patch.msgid.link/2026091623035
-3.367014-2-kuniyu@google.com) |
-| 4.2 Recipients | `b4 dig -w` identified David Miller, Eric Dumazet,
-Jakub Kicinski, Paolo Abeni, David Ahern, Ido Schimmel, Simon Horman,
-the author, and `netdev@vger.kernel.org`. Kicinski signed the commit.
-The recipient list establishes who received it, while the trailers
-contain no `Reviewed-by:`. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-archive search for the bucket and RX symptom returned the series. An
-independent reporter, affected-user count, and field incidence remain
-unverified. |
-| 4.4 Series | The cover letter describes per-network-namespace device
-unregistration. Patches 2–6 change the list representation, teardown,
-and locking. Patch 1 fixes the existing list’s publication order on its
-own. [Series cover letter](https://patch.msgid.link/20260916230353.36701
-4-1-kuniyu@google.com) |
-| 4.5 Stable discussion | A stable-list-filtered archive query returned
-no match. Direct stable archive access failed, so this establishes only
-what the search found. The verdict rests on the local code. |
+## Phase 6: This tree
+- **6.1 Bug present?** Record: yes. Tree is v7.3.6, 4cc90d4c043e is
+  present, `tegra114_pmc_soc.supports_core_domain = true`, and tf701t
+  has no `core-supply`.
+- **6.2 Backport difficulty.** Record: applies cleanly with an offset.
+- **6.3 Already fixed?** Record: only the sibling boards
+  (5df65669c2b21). tf701t is still broken.
 
-### Phase 5 — Code semantics
+## Phase 7: Subsystem
+- **7.1** Record: ARM Tegra board DT. Peripheral, affects one device.
+- **7.2** Record: actively developed by the board maintainer.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `ip6gre_init_net()` is the only modified
-function. |
-| 5.2 Callers | `ip6gre_net_ops.init` points to it. `ip6gre_init()`
-registers those operations for existing namespaces. `setup_net()`
-invokes registered initializers for a new namespace. [Callback
-registration](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:1617) ·
-[Namespace setup](/home/sasha/linux-cve/net/core/net_namespace.c:433) |
-| 5.3 Callees | The initializer checks `net_has_fallback_tunnels()`,
-allocates `ip6gre0`, assigns its namespace, initializes its private
-tunnel, and registers the device. Registration failure reaches
-`free_netdev()`. [Local initializer](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:1579) |
-| 5.4 Reachability | The socket ioctl path dispatches `SIOCADDTUNNEL` to
-`ip6gre_tunnel_siocdevprivate()`. With `CAP_NET_ADMIN` in the user
-namespace governing the tunnel’s network namespace, the handler can call
-`ip6gre_tunnel_locate()`, register a device, link it, and return
-success. Inbound GRE goes through `gre_rcv()`, `ip6gre_rcv()`, and
-`ip6gre_tunnel_lookup()`. Once displaced from its bucket, the new tunnel
-cannot be selected by that lookup. A fallback can receive the packet
-instead, or lookup can fail. [Ioctl dispatch](/home/sasha/linux-
-cve/net/core/dev_ioctl.c:832) · [Driver handler](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:1279) · [Tunnel creation](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:315) · [Receive lookup](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:140) |
-| 5.5 Sibling pattern | The local IPv6 tunnel driver already assigns its
-wildcard fallback pointer in `ip6_fb_tnl_dev_init()` before calling
-`register_netdev()`. [Sibling initializer](/home/sasha/linux-
-cve/net/ipv6/ip6_tunnel.c:1999) · [Registration call](/home/sasha/linux-
-cve/net/ipv6/ip6_tunnel.c:2359) |
+## Phase 8: Impact and risk
+- **8.1 Who.** Record: ASUS TF701T owners.
+- **8.2 Trigger.** Record: every boot.
+- **8.3 Severity.** Record: PMC probe failure, which loses the core and
+  powergate power domains, so dependent devices never probe. HIGH for
+  that board; it's a boot-level regression that started in v7.2. The
+  exact list of devices lost on real hardware is unverified.
+- **8.4 Risk vs benefit.** Record: one DT line that only affects tf701t,
+  so risk is minimal. Benefit is high for that board.
 
-### Phase 6 — Local applicability
+## Phase 9: Synthesis
+- **For:** it completes a fix whose sibling is already in this tree, it
+  fixes a regression present in this tree, it is one line, the
+  maintainer reviewed it, it applies cleanly, and the DT-fix exception
+  covers it.
+- **Against:** the commit message doesn't describe the failure, and it
+  came in through a feature series.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Fixes a real bug: PASS.
+  3. Important: PASS (probe or boot failure on the board).
+  4. Small: PASS (1 line).
+  5. No new feature: PASS.
+  6. Applies: PASS.
+- **Exception category:** DT fix for existing hardware.
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The Makefile agrees. Local line 1603 registers the
-fallback and line 1607 assigns the bucket. [Affected
-code](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:1603) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a seven-line offset. I applied the unmodified patch to a temporary copy
-and built `net/ipv6/ip6_gre.o` for x86-64 with `CONFIG_IPV6_GRE=m`. |
-| 6.3 Other fixes | Direct source inspection confirms the overwrite
-remains possible. The related local `dd47bcf279f10` corrects an ERSPAN
-metadata unlink in `ip6erspan_changelink()`. It does not touch fallback
-registration. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** for users of GRE over IPv6.
-`CONFIG_IPV6_GRE` selects this driver, and the affected initializer
-additionally requires fallback tunnels to be enabled for the namespace.
-[Kconfig](/home/sasha/linux-cve/net/ipv6/Kconfig:210) · [Fallback
-policy](/home/sasha/linux-cve/include/linux/netdevice.h:743) |
-| 7.2 Activity | The last 20 local `net/ipv6` commits show active
-maintenance across routing, tunnels, and sockets. File-specific history
-also shows recent GRE and ERSPAN fixes. Blame distinguishes this
-longstanding ordering bug from that recent activity. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users configuring a GRE-over-IPv6 tunnel that shares
-wildcard bucket zero with `ip6gre0`. Other hash buckets are unaffected
-by this store. |
-| 8.2 Trigger | A privileged tunnel creation must overlap fallback-
-device publication during module initialization in an existing
-namespace. The window is narrow. Its frequency in deployed systems is
-unverified. |
-| 8.3 Severity | **HIGH for the affected tunnel.** Configuration can
-report success, yet inbound traffic cannot reach that interface through
-GRE lookup. The damage persists beyond the initialization window because
-the entry has been disconnected from the list. |
-| 8.4 Trade-off | The benefit is preventing complete receive loss on an
-affected interface. Regression risk is low given the single
-initialization-order change, the checked failure paths, and successful
-local validation. |
-
-### Phase 9 — Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified lost update, user-visible receive
-failure, longstanding local code, clean application, successful build,
-and focused testing. **Against:** narrow timing and limited affected
-population. **Unresolved:** field frequency and live-kernel traffic
-validation. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** The patched
-driver object built, and a harness executing the patched initializer
-verified the bucket at registration entry. **2. Real user-visible bug —
-PASS.** Successful creation can leave RX lookup unable to find the
-device. **3. Important issue — PASS.** The affected tunnel loses receive
-service. **4. Small and contained — PASS.** One function, `+3/−2`. **5.
-No new feature or API — PASS.** One existing assignment moves. **6.
-Applies to this tree — PASS.** The upstream diff applied directly.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8) |
-| 9.3 Exception | No exception is needed. This qualifies as a networking
-correctness fix. |
-| 9.4 Decision | Backport this commit alone to the checked-out v7.3.6
-tree. |
-
-### Verification
-
-- **Phase 1.** Located the commit by a path-limited subject search and
-  read `git show`. The local commit object matches the supplied subject,
-  body, and three trailers.
-- **Phase 2.** Compared the preimage and postimage blobs, checked the
-  commit diff and numstat, and inspected `register_netdev()`, driver
-  teardown, and per-network failure handling.
-- **Phase 3.** Ran line-limited blame, inspected the introducing commit,
-  and checked ancestry against release tags and `HEAD`. Examined file-
-  and author-limited histories, related commit diffs, function-name
-  searches, and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`, then
-  read all eight saved messages. Direct web fetches failed, and some
-  archive endpoints returned HTTP 403 or 503. The recovered mbox
-  verified the original discussion. The alternate archive search
-  returned the series for the RX symptom and no match for the stable-
-  list-filtered query.
-- **Phase 5.** Used source searches and direct reads to trace per-
-  network registration, socket ioctl dispatch, capability checking, hash
-  insertion, RCU traversal, receive fallback, and the sibling IPv6
-  tunnel initializer.
-- **Phase 6.** Verified `HEAD`, version fields, clean tracked source,
-  and exact patch application. Confirmed the resulting object is an
-  x86-64 ELF containing `ip6gre_init_net`.
-- **Phase 7.** Checked the driver’s Kconfig and Makefile entries,
-  namespace fallback policy, and the last 20 local subsystem commits.
-- **Phase 8.** Checked lock release against ioctl lock acquisition and
-  traced a successful creation through insertion to the receive lookup.
-  **Unverified:** production frequency and independent affected-user
-  reports.
-- **Phase 9.** Read the checkout’s stable rules. A userspace harness ran
-  the patched initializer with mocked kernel helpers and passed four
-  cases: fallback disabled, allocation failure, registration failure,
-  and registration success. It checked bucket initialization at
-  registration entry. Live-kernel concurrency and packet delivery were
-  not tested.
+## Verification
+- [Phase 1] Read the upstream commit abe9ba7d3808d (on origin/master):
+  tags as listed above.
+- [Phase 2] `pmc.c:1461-1497`: a missing supply makes
+  `tegra_pmc_core_pd_add` fail through `dev_err_probe`. `pmc.c:3144`
+  propagates that to probe failure. `opp/core.c:2262` uses
+  `regulator_get_optional`.
+- [Phase 3] `git describe` shows v7.3.6. `merge-base` shows 4cc90d4c043e
+  is in v7.2 and v7.3. 5df65669c2b21 is the backport of fa9ac42208aa and
+  covers only dalmore, roth and tn7. dbfca36538f00 is not in this tree.
+- [Phase 4] `b4 dig -a`: v1, v2 and v3, applied version is v3 02/10. In
+  the fa9ac42208aa thread, Mikko says he skipped TF701T because of this
+  patch.
+- [Phase 5] `grep` in `tegra114.dtsi`: the `pd_core` consumers and the
+  `core-domain` node are present.
+- [Phase 6] `grep core-supply` on the tegra114 boards: only tf701t has
+  0. `vdd_core` is defined at line 1457. `git apply --check` passes.
+- UNVERIFIED: I didn't do a dtb build, the stable-list `lei` search was
+  malformed, and I couldn't confirm on hardware which devices fail.
 
 **YES**
 
- net/ipv6/ip6_gre.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index d0adc4acf686f..6747b43a2e697 100644
---- a/net/ipv6/ip6_gre.c
-+++ b/net/ipv6/ip6_gre.c
-@@ -1602,12 +1602,13 @@ static int __net_init ip6gre_init_net(struct net *net)
- 	ip6gre_fb_tunnel_init(ign->fb_tunnel_dev);
- 	ign->fb_tunnel_dev->rtnl_link_ops = &ip6gre_link_ops;
+diff --git a/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts b/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
+index e563beaa2bb1d..89f81642a0a79 100644
+--- a/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
++++ b/arch/arm/boot/dts/nvidia/tegra114-asus-tf701t.dts
+@@ -1599,6 +1599,7 @@ pmc@7000e400 {
+ 		nvidia,core-pwr-off-time = <2000>;
+ 		nvidia,core-power-req-active-high;
+ 		nvidia,sys-clock-req-active-high;
++		core-supply = <&vdd_core>;
  
-+	rcu_assign_pointer(ign->tunnels_wc[0],
-+			   netdev_priv(ign->fb_tunnel_dev));
-+
- 	err = register_netdev(ign->fb_tunnel_dev);
- 	if (err)
- 		goto err_reg_dev;
- 
--	rcu_assign_pointer(ign->tunnels_wc[0],
--			   netdev_priv(ign->fb_tunnel_dev));
- 	return 0;
- 
- err_reg_dev:
+ 		/* Clear DEV_ON bit in DEV_CTRL register of TPS65913 PMIC  */
+ 		i2c-thermtrip {
 -- 
 2.53.0
 
