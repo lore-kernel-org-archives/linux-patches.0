@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874057;
-	b=QnF4oS8OvUyHBoLH9o4Ft0gi/tChYLeWgKwTInGGiU/Kc3hWa4kKkNwKtrwV2qTSEnJp
-	 pE1xcC53gtdKjy31ZC6gz7jjm3Kzchb2epDbADNs4YM1qL0wud6QG1d6Ai31L7KOJcfNL
-	 y563BG1sTs57LhKsx05NRK9w4kf+N+91BUbxNiBWjw/RuZT50RvUjGq6kGpLAUYTiDQPz
-	 OnphBcs7ulik4xfx4T6TUn0XITZMmQCC4MOXz1edUE4siNTUlToVK5bbEz/uNowt6FcZR
-	 v5XyjKQNelWXHjXe5oDJe1YSbMG6ZFIu39MbbS6VSR6rSDYzlZXOHLgrorImzawISog==
+	t=1797874059;
+	b=fAvfIGQq3QkH4As8zkMe/dXWeyxUBz1nCy9Eo7/PyGpXE1WSv2uQ+9FqeyHgPS2l0bbu
+	 sOMPdgCMYha2D31Tur5rFwfEXkQdqdlEArA56+UlQozRgW0rG5NDv4zrPMKTNFuTaOUoG
+	 s0abekz7/6Nlxq6hPemlU70FckfEDhhrF5UsyleKQXodHJa9nrP0r1UxtR1RMFSRt0j3y
+	 619Uxg4IlBOJagTsPbvNJ6sVoEctRS7kmP6nVa484C1ejrnRaDYtjg/Bxmer0xVDKgkXi
+	 fUGGSig6x87vDIMpPXu7iQjRT1XkDB2YRZkW10XUTooagfxp39m1+rzmvpy+qMoTsQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874059;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=WV3KdxKoCO08BqUGi+xR7yY/a1zcXlE64GDXY3UDbDQ=;
-	b=iv0cy/r6L5zlZVgd6+LbfNyJEjl1U/jwcCxZDihF0eOrW/yq6x8f7Apn+81/bvzDmLv3
-	 cHM8YIJJZ6vwENoSiPR4qy1j6XSscP9Pnn5k70pn9MOs/NP+Oj0D0LQxa/PomlbfPVceB
-	 xdoyYHVXzuwIA2LHGucm+pKf2Ln/K4TKUC6WpqJQaDbisGBG+aymD4IdJwiaCzCGEb1hL
-	 D1vwqRQ1Q3JSXiETjuDB+gv3yEnVhLTj6/5DQDl4h6Apvj+1tV//J6x1Tej3ml/4wSuwI
-	 ekVrXR03Hju3nYPY6FK+hru0IiFNaV9+JHdSe1XA2ZbAPz81U8xHNEl8TL9pCODhKUw==
+	bh=SOJkJkM0w0H3T7AjfnzH5jn5rTHHGM10BPkOqggLGNc=;
+	b=PDLJn+dx+Lx/ewhzIt0jvnd29vRfoyktxFqr0Z3jiNvlAlH3hURpfES70xBYqBcqHRkk
+	 dhj7y3M3P2QPfULEe+yzGyIdjib3cVsqEFMtjFZLJ1WwmW+zdSo5mMACOzobBUNiZz274
+	 HQ9cqp2bhIfUoHiP9rj8Z7DgOUo9ynf1j/mrNpASNw7x6xCk5WmcSyU4mFCo0KtV9TCNS
+	 Io6OWU6IJNMY/VWHcYqbDtR6NFjsbiV81CTQtcnk8w5bnP6B+pSGFSgB1AYbkhsmxNc5P
+	 nsO2IMwS9706me/i+p+jPHwMUNs429MH70TPvcPfUNSJjE5XUqY8p6de6ildCD/0LVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmQl08Dc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxJ2rYqt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C658F607688E;
-	Mon, 21 Dec 2026 17:27:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435B4608FD1B;
+	Mon, 21 Dec 2026 17:27:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmQl08Dc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF2F1F000D9;
-	Mon, 21 Dec 2026 17:27:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxJ2rYqt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15E001F000D9;
+	Mon, 21 Dec 2026 17:27:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874057;
-	bh=WV3KdxKoCO08BqUGi+xR7yY/a1zcXlE64GDXY3UDbDQ=;
+	s=k20260515; t=1797874059;
+	bh=SOJkJkM0w0H3T7AjfnzH5jn5rTHHGM10BPkOqggLGNc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LmQl08DcP6dkucFx55UwA/+OkNjavzkFhQM6u1U4Ytx3jioFG6QrvxViGB+K9g83w
-	 qwjLGI8eTawtfSZ1Cr86eNZjuXQtHhN80lRIfms7vE2Ll8cosTDSPmqfFyPEhkkf73
-	 Gh6Sc1A3iXR+dJ8Q6lOFDqREQIuB91vWLhpKS6bhOqtv4jIPuIFNU25wJSjyEjFt1U
-	 a7f+gs76E5b1l5pn8UB7hm1YiJFHwlDXpF2ZFp0HDtM7JliteZ5iGUJhPepP87uPSj
-	 B/AOZSaxuDqqCho7Mrbq4noi6SluIQ812KeiHalxzliYJlSlvt9p9bBwaKBUiQS0YX
-	 fEAEnMWvM8dYA==
+	b=VxJ2rYqtP9HeeWfluanRzDNTt5sr4+4gkcb2r7XmnievxY9QByfU4zr418L/G60N0
+	 nyp9UdM7vvj8Gwt9rpV/cky2WBIMnw4bEcF2M1JH394H8OcuVIFACwHp8JFlBErT0p
+	 xl573O+xWxRvxbjP7mNsg8pjA9FXe3uOOJq/PJgKFrajmVRiynxnIjFlF2f1WzVc97
+	 EdNDosOzIdptDCjx6b7epe3bQxlz0veEgmeTQIHz7k9buMJwKg0idRBHa0U91iNdc3
+	 lstfSNUXr9xvqWRtB3YiK59af8Fip0YprVhE40ROM3l+gEamWIGw8fXBVOpIpb/Q+f
+	 Go31PRD+aPGIQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Matthias Goergens <matthias.goergens@gmail.com>,
-	Jan Kara <jack@suse.cz>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Michael Schmitz <schmitzmic@gmail.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] isofs: bound empty directory blocks in isofs_read_level3_size()
-Date: Mon, 21 Dec 2026 11:56:11 -0500
-Message-ID: <20261221171316.1184659-456-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: kernel-parameters: Drop the atarimouse= entry
+Date: Mon, 21 Dec 2026 11:56:12 -0500
+Message-ID: <20261221171316.1184659-457-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,310 +72,303 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Matthias Goergens <matthias.goergens@gmail.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit a7378b68f816103c68406e6fde71a1afab7224bd ]
+[ Upstream commit 11d447e9f26cd84f9a2478f4eb5bdfedb6b9722d ]
 
-isofs_read_level3_size() walks the sections of a level-3 (multi-extent)
-directory record and, on a zero length byte, moves on to the next
-block with no limit.  A crafted image can put a long run of empty
-blocks between two sections of a multi-extent file, and the walk reads
-every one of them before it gives up, all the way to the end of the
-device if it has to.
+Nothing in the tree parses atarimouse=. drivers/input/mouse/atarimouse.c
+only takes a module parameter, and git log -S finds no __setup() for the
+boot parameter anywhere in the git history, so the entry has been stale
+since before it.
 
-Real discs do have trailing empty directory blocks, written by tools
-such as Easy CD Creator and Nero, but always at the end of the
-directory, never between two sections of a multi-extent record, so
-they do not exercise this path [1].
+Drop the entry.
 
-Jan Kara suggested treating an empty block like a section: count it
-towards the existing 100-section limit rather than adding a separate
-one [2].  Do that: both the section count and the empty-block count
-are checked against their combined total, so neither one alone can
-reach 100 while the other keeps growing.  Only a zero length byte at
-the start of a block counts as an empty block; the same byte later in
-a block still just ends that block's records, as it does today, and
-is not counted.
-
-Hui Peng's earlier patch for this function added its own, separate
-limit on the number of empty blocks [3]; this uses the combined limit
-Jan suggested instead.
-
-Suggested-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
-
-[1] https://lore.kernel.org/all/20260925043804.2091174-1-matthias.goergens@gmail.com/
-[2] https://lore.kernel.org/all/cmlro2xzle2aa7ebflvxhbcv74mea7p6qvxhin6egpdvyzyuxh@s45tpgxdal3n/
-[3] https://lore.kernel.org/all/20260919222553.3792320-1-benquike@gmail.com/
-
-Link: https://patch.msgid.link/20260926083517.556576-1-matthias.goergens@gmail.com
-Signed-off-by: Jan Kara <jack@suse.cz>
+Assisted-by: LLM
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Michael Schmitz <schmitzmic@gmail.com>
+Acked-by: Arnd Bergmann <arnd@arndb.de>
+Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260910013245.8619-2-kmehltretter@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# isofs: bound empty directory blocks in isofs_read_level3_size():
-backport review for v7.3.6
+**Backport `11d447e9f26c` to the checked-out v7.3.6 tree.** Its
+administrator guide lists `atarimouse=`, but the kernel has no handler
+for that spelling. The Atari mouse driver exposes `mouse_threshold`
+instead. Removing the obsolete entry corrects advice a reader could act
+on, and the two-line deletion applies with standard Git context. [Local
+guide](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
+parameters.txt:590) · [Driver parameter](/home/sasha/linux-
+cve/drivers/input/mouse/atarimouse.c:54)
 
-**Short answer:** yes, take it, but only together with 6e69419ca6a4b
-("isofs: validate directory records in isofs_read_level3_size()"). That
-earlier commit is not in this tree, and on its own the fix does not
-apply.
+### Phase 1 — Commit message
 
-- **The bug:** this tree has the same unbounded walk over empty blocks
-  as mainline, and the code dates back to Linux-2.6.12-rc2.
-- **The fix:** 9 lines added, 3 removed, in one function. The isofs
-  maintainer applied it and it was tested against real discs.
-- **Applying it:** 6e69419ca6a4b applies cleanly here, and the fix then
-  applies cleanly on top. I checked that the resulting function is byte-
-  for-byte the upstream version.
-- **The prerequisite:** 6e69419ca6a4b is a fix in its own right, for
-  out-of-bounds reads found by a fuzzer with ASan in this same function.
-  It is not queued for 7.3 today.
+| Step | Finding |
+|---|---|
+| 1.1 | Record: Subsystem `docs: kernel-parameters`. Action `Drop`. The
+subject proposes removing the `atarimouse=` entry. |
+| 1.2 | Record: `Assisted-by: LLM`; `Signed-off-by: Karl Mehltretter
+<kmehltretter@gmail.com>`; `Reviewed-by: Michael Schmitz
+<schmitzmic@gmail.com>`; `Acked-by: Arnd Bergmann <arnd@arndb.de>`;
+`Reviewed-by: Randy Dunlap <rdunlap@infradead.org>`; `Signed-off-by:
+Jonathan Corbet <corbet@lwn.net>`; `Message-ID:
+<20260910013245.8619-2-kmehltretter@gmail.com>`. No `Fixes`, `Reported-
+by`, `Tested-by`, `Link`, or stable `Cc` trailer. |
+| 1.3 | Record: The author says the guide retained a boot option after
+its parser disappeared. The practical symptom is that supplying the
+documented option cannot configure the mouse. The message gives no
+affected release, crash trace, or user incident. |
+| 1.4 | Record: This is a documentation correctness fix. The subject
+describes a deletion, and the body identifies the false claim that
+deletion corrects. |
 
-The dependency is textual only: the counting logic would also work on
-the old loop. Without 6e69419ca6a4b the verdict should be NO.
+### Phase 2 — Diff
 
-## Phase 1: Commit message
-- **1.1 Subject.** Subsystem `isofs:`, verb "bound". It adds a limit to
-  a walk that had none, so it is a hardening fix.
-- **1.2 Tags.** Suggested-by: Jan Kara, the isofs/fs maintainer. Author
-  Matthias Goergens signed off, and Jan signed off on applying it. One
-  patch.msgid Link and three lore references. There is no Reported-by,
-  Fixes: or Cc: stable.
-- **1.3 Body.** A crafted multi-extent file can place a long run of
-  empty directory blocks between two of its sections. On a zero length
-  byte the loop moves to the next block with no limit, so it can read
-  every block up to the end of the device. Real discs (Easy CD Creator,
-  Nero) only have empty blocks at the end of a directory, never between
-  sections. The fix counts empty blocks toward the existing limit of 100
-  sections.
-- **1.4 Hidden fix?** No. It says plainly that it bounds a walk a
-  crafted image can drive.
+| Step | Finding |
+|---|---|
+| 2.1 | Record: One file, `Documentation/admin-guide/kernel-
+parameters.txt`, +0/−2. One hunk, no functions. |
+| 2.2 | Record: Before the change, the guide lists `atarimouse=` between
+`ataflop=` and `atkbd.extra=`. The patch deletes the Atari mouse entry
+and its following blank line. |
+| 2.3 | Record: The defect is a documented parameter name with no
+registration. The patch corrects the list readers consult. |
+| 2.4 | Record: The candidate’s complete file postimage equals its
+parent with exactly those two lines removed. The same deletion preserves
+both neighboring entries locally. Runtime regression risk is negligible
+because the patch changes only guide text. |
 
-## Phase 2: The diff
-- **2.1 Scope.** One file, `fs/isofs/inode.c`, +9/−3, all in
-  `isofs_read_level3_size()`.
-- **2.2 What changes, hunk by hunk:**
-  - A new `int empty_blocks = 0`.
-  - In the "move on to the next block" branch, a zero byte at `offset ==
-    0` (a wholly empty block) increments `empty_blocks`. If
-    `empty_blocks + i > 100` the walk stops at `out_toomany`.
-  - The section check becomes `i + empty_blocks > 100`.
-  - The printk text changes.
-- **2.3 Bug type.** A missing bound in a loop driven by data on disk.
-  The result is wasted I/O and CPU (a denial of service by crafted
-  image), not memory corruption. The walk does end at the device's end,
-  because `sb_bread()` then returns NULL and the function exits with
-  -EIO.
-- **2.4 Fix quality.**
-  - Small and easy to check by reading.
-  - `i` still counts only sections, so the `i == 1` code that records
-    where the next section starts behaves as before. The author spelled
-    this out on the list.
-  - A zero byte in the middle of a block (padding at the end of that
-    block's records) is not counted.
-  - Regression risk is very low. Only images with more than 100 sections
-    plus empty blocks are affected, and those are already treated as
-    bogus.
+### Phase 3 — Git history
 
-## Phase 3: Git history
-- **3.1 Blame.** The `de_len == 0` move to the next block, and the loop,
-  come from `1da177e4c3f41` (Linux-2.6.12-rc2). The `i > 100` check
-  comes from `9eb7f2c67c41d2` (2005). So the bug is present here and is
-  ancient.
-- **3.2 Fixes: tag.** There is none. A competing v2 by Hui Peng used
-  `Fixes: 1da177e4c3f4` with Cc: stable, which matches what blame shows.
-- **3.3 Related commits.** Upstream order in v7.4-rc1:
-  1. `6e69419ca6a4b` validate records (the prerequisite).
-  2. `a7378b68f8161` this fix.
-  3. `595373206d0c0` Jan's follow-up, "Simplify
-     isofs_read_level3_size()".
+| Step | Finding |
+|---|---|
+| 3.1 | Record: Blame traces the entry to the initial Git import,
+`1da177e4c3f41` (`Linux-2.6.12-rc2`). At that revision, the guide is the
+only tracked file containing `atarimouse=`. This is the earliest
+verified occurrence. The exact pre-Git introduction and removal dates
+are unverified. |
+| 3.2 | Record: There is no `Fixes` target. I checked the initial import
+directly and verified that it is an ancestor of local `HEAD`. |
+| 3.3 | Record: Local file history includes comparable corrections, such
+as `a19d4f9b8befd`, which removed documentation for obsolete
+`pata_legacy` parameters. The candidate belongs to a series of
+independent entry removals. |
+| 3.4 | Record: Karl Mehltretter has other documentation corrections in
+local history, including `00ceb9d0a16a3`, which removed obsolete AMD
+P-state documentation. Local `MAINTAINERS` lists Jonathan Corbet as
+documentation maintainer and Randy Dunlap as a reviewer. |
+| 3.5 | Record: No prerequisite surfaced. The Atari input driver was
+added by `c04cb856e20a8` with a `mouse_threshold` parameter. Blame
+attributes its current `module_param_array` declaration to
+`82547e9074a23`, an ancestor of local `HEAD`. The documentation deletion
+needs no driver change. |
 
-  The follow-up is cleanup only and fixes nothing. In this tree,
-`e2ee4078ec58d`, `b2eb2e2886042`, `883b776abe48f` and `f4ec089b0508c`
-(backported from b8253bcf92d63) are already present. `pending-7.3` also
-carries "isofs: handle Rock Ridge long-form dates before 1900". So 7.3.y
-is already taking the same isofs hardening work.
-- **3.4 Author.** Matthias Goergens wrote this series of isofs hardening
-  fixes in v7.4, including `b8253bcf92d63`, which is already backported
-  here. The maintainer, Jan Kara, reviewed it and applied it.
-- **3.5 Dependencies.** The patch does **not** apply to v7.3.6 by
-  itself: `git apply --check` fails at `inode.c:1175`. Its context (the
-  `offset >= bufsize || de->length[0] == 0` test, the
-  `isofs_dir_record_valid()` call, and the removed `tmpde` code) comes
-  from `6e69419ca6a4b`. That commit applies cleanly here, and the fix
-  then applies cleanly on top. The helper `isofs_dir_record_valid()` is
-  already in this tree, in `namei.c` and declared in `isofs.h`.
+### Phase 4 — Mailing-list evidence
 
-## Phase 4: Mailing list
-- **4.1 Original submission.** b4 dig found it at
-  `20260926083517.556576-1-matthias.goergens@gmail.com`. There was one
-  version from this author. Jan asked why it doesn't just use `++i`. The
-  author answered that the `i == 1` next-section logic needs a separate
-  count and showed that the alternative read the wrong bytes. Jan then
-  wrote the separate Simplify patch, which the author reviewed and
-  tested against 67 images. No NAKs.
-- **4.2 Reviewers.** Jan Kara, Christian Brauner, Al Viro, linux-fsdevel
-  and LKML were on Cc.
-- **4.3 Bug report.** There is no external report. Jan's position in the
-  earlier "reject short directory records" thread was to keep skipping
-  empty blocks but cap sections plus empty blocks at 100, because "no
-  sane disk image should exceed that".
-- **4.4 Competing patch.** Hui Peng's v2 did the same thing and carried
-  `Cc: stable` plus `Fixes: 1da177e4c3f4`. Jan declined it only because
-  Matthias's patch was already in his tree.
-- **4.5 Stable history.** None found. There is no record of either
-  commit in the stable-ai pipeline files or the deps lists.
+| Step | Finding |
+|---|---|
+| 4.1 | Record: `b4 dig` matched the patch by patch ID to v3 1/8. The
+retrieved threads establish v1, v2, and v3. The v3 cover letter confirms
+the Atari diff was unchanged from v2. On v1, driver author Michael
+Schmitz recalled that the parser disappeared during conversion to input
+drivers and gave his review. I found no objection or stable nomination
+for this entry in the retrieved threads. [Patch](https://lore.kernel.org
+/r/20260910013245.8619-2-kmehltretter@gmail.com/) · [Schmitz’s review](h
+ttps://lore.kernel.org/r/762382f0-87cd-2148-9846-
+40448c7b1702@gmail.com/) |
+| 4.2 | Record: `b4 dig -w` identified documentation maintainer Jonathan
+Corbet, m68k maintainer Geert Uytterhoeven, input maintainer Dmitry
+Torokhov, and their lists as recipients. Schmitz and Dunlap reviewed the
+change. Bergmann acknowledged the series. [Dunlap’s review](https://lore
+.kernel.org/r/f241beab-4c83-4f18-bb02-9d6e3fd5ecc3@infradead.org/) ·
+[Bergmann’s acknowledgement](https://lore.kernel.org/r/693303da-350b-
+4295-b008-6fee8bb4c591@app.fastmail.com/) |
+| 4.3 | Record: The author found the discrepancy by auditing parameter
+registrations. No separate bug report or affected-user count was
+identified. |
+| 4.4 | Record: V3 contains eight patches, one per obsolete entry. This
+is the first. Its hunk does not depend on any of the other seven.
+[Series cover letter](https://lore.kernel.org/r/20260910013245.8619-1-
+kmehltretter@gmail.com/) |
+| 4.5 | Record: A separate stable-list discussion remains
+**unverified**. Direct archive queries failed and the indexed search
+returned no result. The verdict does not rely on a prior nomination. |
 
-## Phase 5: Code reach
-- The only caller is `isofs_read_inode()` (`inode.c:1359`), when a
-  directory record has the multi-extent flag (0x80) set.
-- That function runs on every inode load: lookups, iget, and NFS export
-  paths. Anyone who can mount an ISO image (loop mount, or desktop auto-
-  mount of removable media) can reach it.
-- Jan's follow-up commit keeps the same bound, so the pattern carries
-  forward upstream.
+### Phase 5 — Code semantics
 
-## Phase 6: This tree
-- **6.1** v7.3.6. The buggy loop is present and unchanged since 2.6.12.
-- **6.2** The fix needs `6e69419ca6a4b` first, and then applies cleanly.
-  After both, `isofs_read_level3_size()` is identical to upstream at
-  `a7378b68f8161`.
-- **6.3** No equivalent fix is in this tree, and `6e69419ca6a4b` is not
-  queued for 7.3.
+| Step | Finding |
+|---|---|
+| 5.1 | Record: No function is added or modified. The guide includes the
+edited text through an RST `include` directive. [Guide
+source](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
+parameters.rst:134) |
+| 5.2 | Record: There are no callers of changed code. For the underlying
+configuration, `atamouse_init()` registers `atamouse_open()` as the
+input device’s open callback. [Driver registration](/home/sasha/linux-
+cve/drivers/input/mouse/atarimouse.c:135) |
+| 5.3 | Record: `atamouse_open()` passes `mouse_threshold[0]` and `[1]`
+to `ikbd_mouse_thresh()`. The module name and parameter registration
+give the built-in command-line spelling `atarimouse.mouse_threshold=`.
+[Open callback](/home/sasha/linux-
+cve/drivers/input/mouse/atarimouse.c:89) · [Module
+name](/home/sasha/linux-cve/drivers/input/mouse/Makefile:10) ·
+[Parameter prefix](/home/sasha/linux-cve/include/linux/moduleparam.h:27)
+|
+| 5.4 | Record: At boot, `start_kernel()` calls `parse_args()`. For an
+unrecognized, undotted `atarimouse=value`, the normal
+`unknown_bootoption()` path places the assignment in init’s environment.
+It does not set the driver threshold. This explains the consequence for
+someone following the guide. [Boot parser](/home/sasha/linux-
+cve/init/main.c:1026) · [Unknown-option handling](/home/sasha/linux-
+cve/init/main.c:513) |
+| 5.5 | Record: The obsolete spelling occurs once in local `HEAD`. The
+neighboring `atkbd.extra=` and `atkbd.reset=` entries have matching
+driver registrations. [Keyboard parameters](/home/sasha/linux-
+cve/drivers/input/keyboard/atkbd.c:38) |
 
-## Phase 7: Subsystem
-- isofs is an important filesystem for parsing untrusted images, though
-  peripheral in day-to-day use.
-- It is very active right now with fuzzing-driven hardening, and the
-  maintainer is engaged.
+### Phase 6 — Local applicability
 
-## Phase 8: Impact and risk
-- **8.1 Who is affected:** users who mount ISO9660 images, including
-  automatically mounted untrusted media.
-- **8.2 Trigger:** a crafted image with a multi-extent file and many
-  empty blocks between its sections. Mounting normally needs privilege,
-  except where auto-mount applies.
-- **8.3 Severity:** medium. Each inode load can read up to the whole
-  device, which ties up a task in uninterruptible I/O waits. No memory
-  corruption.
-- **8.4 Benefit vs risk:** moderate benefit, very low risk. The
-  prerequisite brings extra benefit of its own (the out-of-bounds read
-  fix).
+| Step | Finding |
+|---|---|
+| 6.1 | Record: `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The stale entry is present at line 590. |
+| 6.2 | Record: The standard three-context-line patch passes `git apply
+--check` with a four-line offset. The supplied 20-context-line form
+fails a strict check because v7.3.6 has an extra `arm64.nowfxt` entry
+nearby. That same hunk passes `git apply --check -C3`. No edit to the
+substance of the patch is needed. |
+| 6.3 | Record: The local guide still contains the entry, the literal
+search found no parser, and path-limited documentation history found no
+equivalent correction. |
 
-## Phase 9: Synthesis
-**For backporting:**
-- Real, very old bug, reachable from a crafted image.
-- Maintainer-suggested and maintainer-applied.
-- Tested with ASan, UBSan and KASAN, and against real discs.
-- Tiny, and leaves the `i == 1` next-section logic unchanged.
-- An equivalent patch was nominated for stable.
-- 7.3.y is already taking this isofs hardening series.
+### Phase 7 — Subsystem
 
-**Against:**
-- It needs `6e69419ca6a4b` to apply.
-- The impact is denial of service, not memory corruption.
-- Jan did not add Cc: stable.
+| Step | Finding |
+|---|---|
+| 7.1 | Record: Administrator-guide documentation for the Atari mouse
+driver. **PERIPHERAL** impact for this entry. `CONFIG_MOUSE_ATARI`
+depends on `ATARI`. [Driver configuration](/home/sasha/linux-
+cve/drivers/input/mouse/Kconfig:303) |
+| 7.2 | Record: The latest 20 local admin-guide commits include
+parameter corrections for AMD P-state, libata, and `pata_legacy`. The
+guide is actively maintained, while blame establishes the age of this
+particular line. |
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS.
-2. Fixes a real bug: PASS.
-3. Important issue: PASS, at medium severity (I/O amplification from an
-   untrusted image).
-4. Small and contained: PASS.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS only with `6e69419ca6a4b` as a
-   prerequisite; FAIL standalone.
+### Phase 8 — Impact and risk
 
-No exception category applies.
+| Step | Finding |
+|---|---|
+| 8.1 | Record: The affected readers are administrators consulting the
+guide to configure an Atari mouse. |
+| 8.2 | Record: The discrepancy matters when someone supplies the listed
+spelling on the boot command line. Reading the entry requires no driver
+operation. No unprivileged runtime trigger or frequency of occurrence
+was established. |
+| 8.3 | Record: **LOW severity.** The documented assignment cannot
+configure the driver. No crash, corruption, security issue, or hardware
+failure was reported for this discrepancy. |
+| 8.4 | Record: The benefit is modest and concrete: readers lose an
+ineffective configuration instruction. Risk is negligible because only
+the inaccurate entry and a blank line are deleted. |
 
-## Verification
-- [Phase 1] Read the full upstream commit `a7378b68f8161`: no Fixes:, no
-  Cc: stable, Suggested-by Jan Kara.
-- [Phase 2] Read the diff: +9/−3 in `isofs_read_level3_size()`; empty
-  blocks counted only at `offset == 0`.
-- [Phase 3] `git describe HEAD` gives v7.3.6. Blame on the `de_len == 0`
-  branch gives `1da177e4c3f41`; the `i > 100` check gives
-  `9eb7f2c67c41d2`.
-- [Phase 3] `git merge-base --is-ancestor`:
-  - `6e69419ca6a4b`, `a7378b68f8161` and `595373206d0c0` are NOT in this
-    tree.
-  - `e2ee4078ec58d`, `b2eb2e2886042` and `883b776abe48f` ARE in it.
-  - `a7378b68f8161` is in v7.4-rc1.
-- [Phase 3] `git apply --check` of the fix alone fails at inode.c:1175.
-  `6e69419ca6a4b` applies cleanly. Applied in sequence to a copy of the
-  file, both apply cleanly, and the resulting function is identical to
-  upstream at `a7378b68f8161`.
-- [Phase 3] No later commits in fs/isofs carry a Fixes: tag pointing at
-  `a7378b68f8161` or `6e69419ca6a4b`.
-- [Phase 4] Read the full thread (b4 dig -m) and a lei search on the
-  function name (23 messages): Jan's review, the author's `i == 1`
-  explanation, Hui Peng's v2 with Cc: stable that Jan declined only as a
-  duplicate, Jan's "limit sections + empty blocks to 100" position. No
-  NAKs.
-- [Phase 5] `git grep`: the only caller is `isofs_read_inode()` at
-  `inode.c:1359`, behind the multi-extent flag.
-- [Phase 6] `~/stable-queue/queue-7.3` and `pending-7.3` hold only the
-  Rock Ridge dates isofs patch; the prerequisite is not queued. No
-  records of either commit in the stable-ai pipeline files or the deps
-  lists.
-- UNVERIFIED: I did not compile the result here. Since the resulting
-  function matches upstream byte for byte, and its helper and types
-  exist in this tree, a build failure is unlikely.
+### Phase 9 — Synthesis
+
+**9.1 Record:** The local guide and parameter registration establish the
+error. The driver author confirmed the history, two reviewers endorsed
+the patch, and the deletion applies independently. The case for
+backporting is limited by low severity and the absence of a documented
+user incident. Historical user counts, exact pre-Git dates, and separate
+stable-list discussion remain unverified.
+
+**9.2 Record:** Against the six requested criteria and the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:6):
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Registration, exact resulting
+text, and patch applicability were checked. Verification was textual; no
+kernel build or hardware test was performed. |
+| Fixes a real user-facing bug | PASS | The shipped administrator guide
+advertises a spelling that cannot configure the driver. |
+| Important runtime issue | FAIL | Severity is low. The verified
+consequence is incorrect configuration guidance. |
+| Small and contained | PASS | Two lines deleted from one guide. |
+| No new feature or API | PASS | The entire diff is a text deletion. |
+| Applies to this checkout | PASS | Standard-context dry run succeeded
+on v7.3.6. |
+
+**9.3 Record:** The requested documentation-fix exception applies.
+Removing a nonexistent option gives readers a concrete benefit beyond
+spelling or formatting.
+
+**9.4 Record:** The verified documentation error, independent patch, and
+negligible regression risk justify the backport to v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, `git describe HEAD`, and Makefile
+version fields. Located the candidate with a date- and path-limited
+subject search, then checked its Git message, author, and trailers.
+Initial sandbox commands failed because `/tmp` had exhausted its inodes.
+The read-only checks succeeded outside that sandbox. The matching
+project directory had no memory directory. |
+| 2 | Compared the supplied blob IDs, inspected the commit diff and
+`--numstat`, and checked the neighboring lines. An in-memory comparison
+reproduced the candidate postimage exactly and confirmed the intended
+two-line local result. |
+| 3 | Ran line-limited blame, inspected the initial import and driver
+history, checked ancestry, and ran path-limited file, author, and
+parameter-history searches. The current driver path did not exist in the
+initial import; searching that snapshot directly found the literal only
+in its guide. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`, then retrieved the three revision
+threads and Schmitz’s reply with `b4 mbox`. Some archive requests
+returned HTTP errors, but b4 recovered the review mail. The separate
+stable-list query remained unresolved after direct, indexed, and b4
+searches. |
+| 5 | Semcode was unavailable. Used Git and source searches to inspect
+the RST include, input callback, threshold setter, module prefix, boot
+parser, and neighboring keyboard registrations. An initial search
+included nonexistent paths; a corrected search located the Atari setter
+and declaration. |
+| 6 | Checked exact-string results at `HEAD`, local file history,
+working-file differences, and patch whitespace. Tested normal context,
+strict 20-line context, and reduced context. Only the strict long-
+context check failed. |
+| 7 | Read `MAINTAINERS`, Atari mouse Kconfig and Makefile entries, and
+the latest 20 local admin-guide commits. |
+| 8 | Traced the documented spelling through unknown-option handling and
+the actual threshold through the driver. These establish the
+configuration consequence. The retrieved reports establish no incident
+count. |
+| 9 | Compared the measured scope, local applicability, review evidence,
+and user benefit with the checkout’s stable rules and the requested
+documentation exception. |
 
 **YES**
 
- fs/isofs/inode.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ Documentation/admin-guide/kernel-parameters.txt | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/fs/isofs/inode.c b/fs/isofs/inode.c
-index 184350d2e6ad5..e884618c0c535 100644
---- a/fs/isofs/inode.c
-+++ b/fs/isofs/inode.c
-@@ -1175,6 +1175,7 @@ static int isofs_read_level3_size(struct inode *inode)
- 	struct buffer_head *bh = NULL;
- 	unsigned long block, offset, block_saved, offset_saved;
- 	int i = 0;
-+	int empty_blocks = 0;
- 	int more_entries = 0;
- 	struct iso_inode_info *ei = ISOFS_I(inode);
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 6a72d63f37819..1205d617acd74 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -587,8 +587,6 @@ Kernel parameters
  
-@@ -1202,9 +1203,14 @@ static int isofs_read_level3_size(struct inode *inode)
+ 	ataflop=	[HW,M68k]
  
- 		/*
- 		 * If we are at the end of a block (or at its zero-padded
--		 * tail), move on to the next block.
-+		 * tail), move on to the next block.  A zero length byte at
-+		 * the start of a block means the whole block is empty;
-+		 * count that towards the same limit as sections below, or a
-+		 * chain of empty blocks could be walked without bound.
- 		 */
- 		if (offset >= bufsize || de->length[0] == 0) {
-+			if (offset == 0 && ++empty_blocks + i > 100)
-+				goto out_toomany;
- 			brelse(bh);
- 			bh = NULL;
- 			++block;
-@@ -1233,7 +1239,7 @@ static int isofs_read_level3_size(struct inode *inode)
- 		more_entries = de->flags[-high_sierra] & 0x80;
+-	atarimouse=	[HW,MOUSE] Atari Mouse
+-
+ 	atkbd.extra=	[HW] Enable extra LEDs and keys on IBM RapidAccess,
+ 			EzKey and similar keyboards
  
- 		i++;
--		if (i > 100)
-+		if (i + empty_blocks > 100)
- 			goto out_toomany;
- 	} while (more_entries);
- out:
-@@ -1245,7 +1251,7 @@ static int isofs_read_level3_size(struct inode *inode)
- 	return -EIO;
- 
- out_toomany:
--	printk(KERN_INFO "%s: More than 100 file sections ?!?, aborting...\n"
-+	printk(KERN_INFO "%s: More than 100 file sections/empty blocks ?!?, aborting...\n"
- 		"isofs_read_level3_size: inode=%llu\n",
- 		__func__, inode->i_ino);
- 	goto out;
 -- 
 2.53.0
 
