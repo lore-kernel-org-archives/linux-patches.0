@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875267;
-	b=0AqVqVbN0pa0bDaV224j6dt2PewZzB3TCeMktSsyEhvWC6h3XFyPvDDJUkVqAN2k5IRX
-	 s/T6TQluf5gSV0ceYou6m9gsL+aAXKQVEKpCIkJ3KcOf+ZX9Ta4ZIFjPRxHzXaYtWVTpN
-	 Smowv2HlszTOs44TLCaiLO55KnQIcdH6GfcfLLaC73WhCxYW6gNmg3QgsM7Bi6Uhkv3pw
-	 IO2DTG+SbPzxPfXHha65WrYd/L7r4nAu8JoDOagQadPTgKRirHAkE5dB06TRMJu09JEnA
-	 hf4hY9O+Tjq4L0THZLLMgw44G6oYljDXlXcYC8Vti4bw7f6+twlQJPJuRNy8LdDFaVQ==
+	t=1797875269;
+	b=VEKL8K9/xvxo69v4g4YV8czs6RvY4+3QxT5ZJSkKNIRBrsov05/9Vf4qyzC8hbMQ2uRk
+	 kmxQULjunyofyQAaILMCVPaeGKh9B8GsxwI9CzX6EIS07deqcRK41Yl+wtwuAaioejBDg
+	 LsLeTOHEvrk//wwnWy/HGw8qnIRla4AEwOD9FKRMQh30pmyKiDvhZT1s3DmwkfKsJWnEr
+	 tbDRJ6x0MwX7iVQhFv1MiJI1msksFJjAHxtnXzRaH6jhkqLN9YDeinlAdnDSHMMA1JmLN
+	 2LhyuGtVsr9RHudDRHfFhUr+ky2F3wOLoxrWorxae3vejG/yrjuPN+TkxpYqrZfZohQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875269;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=OPBYOS4EnE3LcfF2mTJ6LsqvUcDHvGgkoURycFnSblE=;
-	b=CZEM/QWI4a4Gpi2U9AKbkcY0h5c9lLg7yIQHpDOhaPfa1rIigJ7ivnAMRi6s0em9l64p
-	 UGzZPEqRAo4ZqJ3J7S3ZKWcTe6H/ySH8q5H2uq4r+hzdhhESihQE4CtB9TOkqcFzNz52F
-	 Apuq8ScR3KbC4nfpjPM7SH5u/xXI5n9fkVoIETKjDKZ/NSSMEBvBcltrzcpa+Hebj6dS6
-	 ebC7J0W7mnWIM6SBMBU2CzJlfHoraSGpmUSgvokhQDr5fTJABespCIUJzqX5rHjmz5Kwe
-	 gdacWyLKqrg6HSMIg1Z4mF0wucxZYK63/74cIJeuIyN8bPmD/VdzWAtURrQeYGEU5iA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=KBEUcop30jTR0mEQ7XdFX9YDf8fxWP4fwQrC4O/EQwQ=;
+	b=hzszsjhM1UaAuY1OrvDD0rWv2rlmqfBZsGlwdyTBWis7qA4Ku+COBwDQ9UEebZhWvuOg
+	 qok1kMsFgbAc5b3iqAo4KdqoJFuF3TuMo714OARN89Z/1xB2/AFeJ+WTE1bn8/0yLjQ9M
+	 9V/D3ud6BvqJOwJ0TM1QWImGid2apU67xBP2Y0A2dNIBvhgCX7nTTeXGWxEzZSSodBm/X
+	 Q/lCW4jqkd7sPTbBKnvP1vbZSd8WtsIC7s9w28w+iDVhtHhmV0Ss7hP2Sgsz7smzVQkwc
+	 LIuEXeA4tV1NN0QozekPoK6HuUwHuLqlp4pxzooc8Wka2SPsUVHRJPUu7F/qRIZOEgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1kxMN6w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oa5ieVyc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82D86196BAD;
-	Mon, 21 Dec 2026 17:47:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC9D608CACF;
+	Mon, 21 Dec 2026 17:47:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1kxMN6w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B6C1F000D9;
-	Mon, 21 Dec 2026 17:47:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oa5ieVyc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CD501F008B5;
+	Mon, 21 Dec 2026 17:47:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875267;
-	bh=OPBYOS4EnE3LcfF2mTJ6LsqvUcDHvGgkoURycFnSblE=;
+	s=k20260515; t=1797875269;
+	bh=KBEUcop30jTR0mEQ7XdFX9YDf8fxWP4fwQrC4O/EQwQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F1kxMN6wpSrMExevqxRL+/IMCIaLItjocVAeEc39QZeinyrgTEpSrvC4C4+UZfsEL
-	 NVccs//HaqlKHZJbfpFVcIbWeKA53dcU88blSAqZ6zaPvMkCFSF4c5VUVY41eGfZsI
-	 SuAZmSf7csLBJYOLgXiqTKipLZDHBOLIhxZpUV3BXiTAYyHm2g/IgwGLkfYkG40jB1
-	 8LDk0SqTkf3J+aqLgbxLJ1Jsqaay72BzTzi72kFzAQj7CI1JGgUMdYAQr9IhwqV6eU
-	 o3ZfWDlZJe60hCzRP6cn51m+2P1fSs6nuT/2jceD5PAQ+6um6q9zc8W3Q3WsugY8g8
-	 OEYg7R4pXgSog==
+	b=Oa5ieVycBIOG/BVNli74140zLV55oxiwDQNjhn54wtwQiqzo6r33Qc69+/m2W0j1a
+	 bRWL5h/iJuz6R2iUNPbKqqZIE81YU5n3Fgdj+csgJnw9Oi+SfLIIIduRNmP49+mYBr
+	 JL3wmQEM/FAYopk8rRZmsZZ1LLqEOTJ7R5iL9GUTWJAdwab+lOXZ8KbHYVCpEiie8A
+	 usLpbtv9lKzGnXQo0HKMWm14PCnMHT0D+hN1pG2fhHe8EPS8xWlegKFBJKe27zbgrs
+	 Iddxd17+4F95bLX8ln8rPr/3FCTXESU3lPQ/RPxZuE1S4LpamMQomzXbrbWCCe3Uqp
+	 KP2u8FWPjeB0Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Marco Scardovi <scardracs@disroot.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add fixup for Huawei MateBook X Pro 2019 (MACHR-WX9)
-Date: Mon, 21 Dec 2026 12:07:23 -0500
-Message-ID: <20261221171316.1184659-1128-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for G713QR
+Date: Mon, 21 Dec 2026 12:07:24 -0500
+Message-ID: <20261221171316.1184659-1129-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,318 +65,226 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Marco Scardovi <scardracs@disroot.org>
 
-[ Upstream commit 11bdeb33df051f4c3a8504d78e113e1127f97b63 ]
+[ Upstream commit 1d1efe639126366408c36adb72e063559bda9daa ]
 
-On the MACHR-WX9 (ALC256, PCI SSID 19e5:3e13) the BIOS pin table
-disables the main speaker pair (pin 0x14), so only the tweeters on
-0x1b play.  Reusing the MACH_WX9 (19e5:3204) pin table restores all
-four speakers.
+Add a power limits quirk entry for the ASUS G713QR laptop. The limits
+are extracted from the device's ThrottleGear XML configuration.
 
-Pin 0x19 (headset mic) has broken presence detect on this board: it
-reports "plugged" even with the jack empty, so auto-mic routes capture
-to the empty jack and the internal mic goes silent.  Setting NO_PRESENCE
-on 0x19 (0x04a11140) suppresses the false reading.  Chaining to
-ALC269_FIXUP_HEADSET_MODE then infers headset-mic presence from the
-headphone jack (pin 0x21), whose detection works correctly.
-
-Add ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS with the MACH_WX9 pin table,
-chained to ALC269_FIXUP_HEADSET_MODE, registered for PCI SSID 19e5:3e13.
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Marco Scardovi <scardracs@disroot.org>
+Link: https://patch.msgid.link/20261021070948.19916-2-scardracs@disroot.org
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is v7.3.6. Upstream commit 11bdeb33df051 (in
-next-20261019, not yet in this tree) is a codec quirk for one laptop
-model. It applies cleanly here and was tested on the real machine.
+## Analysis: platform/x86: asus-armoury: add power limits quirk for
+G713QR (upstream 1d1efe6391263), checked against the local v7.3.6 tree
 
-## Phase 1: Commit message
+**Phase 1: Commit message**
+- Record 1.1: subsystem `platform/x86: asus-armoury`. Verb "add". It
+  adds a power-limits DMI quirk entry for the ASUS G713QR (ROG Strix
+  G17).
+- Record 1.2: tags are author SoB (Marco Scardovi), `Link:` to the v4
+  7-patch series, and Reviewed-by plus SoB from Ilpo Järvinen (pdx86
+  maintainer). No Reported-by, Tested-by, Fixes: or Cc: stable.
+- Record 1.3: the limits come from the vendor's ThrottleGear XML. No
+  crash or trace is described. The cover letter says the models were
+  requested by users in asusctl issue #124.
+- Record 1.4: this is not a hidden fix. It is per-model hardware data,
+  the same kind of thing as a device-ID or quirk-table addition.
 
-**Step 1.1** Record: [ALSA: hda/realtek] [verb "Add fixup"] Adds a pin-
-config quirk so the Huawei MateBook X Pro 2019 (MACHR-WX9) plays on all
-four speakers and its internal mic works.
+**Phase 2: Diff**
+- Record 2.1: `asus-armoury.h`, +13/-0, a single new entry in the
+  `power_limits[]` `dmi_system_id` table. No code changes.
+- Record 2.2: without the entry, `init_rog_tunables()` finds no match,
+  prints "No matching power limits found for this system" and leaves
+  `rog_tunables[]` NULL. `asus_fw_attr_add()` still creates the PPT
+  groups when the WMI devstate exists, because `should_create` defaults
+  to true. Every `current_value` show/store and every
+  `min_value`/`max_value`/`default_value` read then returns -ENODEV.
+  With the entry, `ppt_pl1_spl` and `ppt_pl2_sppt` work on AC power,
+  clamped to 15–80 W. On battery the attributes still return -ENODEV
+  because there is no `dc_data`. The other power tunables are hidden,
+  which matters little because they returned -ENODEV anyway.
+- Record 2.3: category is hardware quirk/data (DMI match table, class
+  h).
+- Record 2.4: pure static data. `init_rog_tunables()` only caches values
+  and does not write to firmware (no `set_devstate` in the init path).
+  The entry can only affect boards whose DMI board name contains
+  "G713QR". Regression risk is close to zero.
 
-**Step 1.2** Record:
-- Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126 (a bug
-  filed by a user)
-- Signed-off-by: Zhang Heng (Kylin, author); Signed-off-by: Takashi Iwai
-  (ALSA maintainer)
-- Link: patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable tags.
-  That is expected for this review, and the bugzilla shows the reporter
-  tested it.
+**Phase 3: Git history**
+- Record 3.1: the table and driver come from f99eb098090e4 ("move
+  existing tunings to asus-armoury module"), first in v6.19 (`platform-
+  drivers-x86-v6.19-1`), so they exist in this tree.
+- Record 3.2: there is no Fixes: tag to follow.
+- Record 3.3: the commit is patch 1/7 of a series. Each patch adds one
+  independent model entry (FA608PM, FA608UH, FA608UP, GA402NV, G533QS,
+  GU605CM). None depends on another, and there are no later fixups to
+  the G713QR entry on origin/master (v7.4-rc5) or linux-next.
+- Record 3.4: the author is a community contributor working through
+  batches of user requests. The patch went through the subsystem
+  maintainer.
+- Record 3.5: no code prerequisites. The only conflict is context: the
+  trailing GA401IHR entry (f03ec815842c4) is not in 7.3.y.
 
-**Step 1.3** Record:
-- **Bug 1:** the BIOS pin table disables the main speaker pair on pin
-  0x14, so only the tweeters on 0x1b play.
-- **Bug 2:** presence detect on the headset-mic pin 0x19 is broken. It
-  reports "plugged" with the jack empty, so auto-mic moves capture to
-  the empty jack and the internal mic goes silent.
-- **Fix:** reuse the MACH_WX9 pin table, set 0x19 to 0x04a11140 (no
-  presence detect), and chain to ALC269_FIXUP_HEADSET_MODE.
-- **Symptoms:** half the speakers missing and a silent internal mic.
+**Phase 4: Mailing list**
+- Record 4.1: `b4 dig` lists v1 (2026-09-19), v3 and v4 (2026-10-21).
+  The applied version is the latest. The v3→v4 change was only an
+  indentation fix in other patches plus adding GU605CM.
+- Record 4.2: Ilpo reviewed and applied it to review-ilpo-next (v7.4
+  merge window, `platform-drivers-x86-v7.4-1`). His reply contains only
+  the standard routing note. There are no objections or NAKs.
+- Record 4.3: the user request is asusctl issue #124, per the cover
+  letter. I did not fetch the issue.
+- Record 4.4: the other six patches are independent per-model entries.
+- Record 4.5: there is no stable discussion in the thread. Also, no
+  asus-armoury power-limit entry has gone into 6.19.y, 7.0.y, 7.1.y,
+  7.2.y or 7.3.y so far; `git log v<X>..stable-push/linux-<X>.y -- asus-
+  armoury.h` is empty for all of them.
 
-**Step 1.4** Record: this is a plain hardware quirk, not a fix in
-disguise. It fixes broken audio on one laptop model.
+**Phase 5: Code semantics**
+- Records 5.1–5.4: data only. It is used by `init_rog_tunables()` via
+  `dmi_first_match()` at module init, and by the sysfs tunable handlers
+  through `get_current_tunables()`. Users reach it through
+  `/sys/class/firmware-attributes/asus-armoury/attributes/ppt_*`, which
+  tools such as asusctl use.
+- Record 5.5: no existing board-name string in the 7.3.6 table is a
+  substring of "G713QR", so G713QR has no entry today and the new entry
+  cannot shadow or be shadowed by another one.
 
-## Phase 2: Diff analysis
+**Phase 6: Local tree**
+- Record 6.1: v7.3.6. The driver, the table, `struct power_data` and
+  `struct power_limits` all exist with the same fields.
+- Record 6.2: `git apply --check` fails. `patch --dry-run` applies with
+  fuzz 1 but puts the entry between GA402R and GA402X. That works but is
+  out of order. The correct spot is after FX608JPR and before GA401Q.
+  This is a trivial context backport.
+- Record 6.3: no G713QR entry is present.
 
-**Step 2.1** Record: one file, sound/hda/codecs/realtek/alc269.c,
-+20/-0. It adds one enum value, one entry in `alc269_fixups[]` and one
-line in `alc269_fixup_tbl[]`. Scope: a quirk addition in a single file.
+**Phase 7: Subsystem**
+- Record 7.1: x86 platform driver for ASUS ROG laptops. PERIPHERAL,
+  limited to specific hardware.
+- Record 7.2: the subsystem is very active; most changes are model-table
+  additions.
 
-**Step 2.2** Record:
-- **Enum:** new ID `ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS`.
-- **Fixup table:** an HDA_FIXUP_PINS entry. It is identical to MACH_WX9
-  except 0x19 = 0x04a11140, and it chains to ALC269_FIXUP_HEADSET_MODE.
-- **Quirk table:** SSID 19e5:3e13 now maps to the new fixup. Before,
-  this SSID only matched the vendor-wide entry
-  `SND_PCI_QUIRK_VENDOR(0x19e5, "Huawei Matebook",
-  ALC255_FIXUP_MIC_MUTE_LED)`.
+**Phase 8: Impact and risk**
+- Record 8.1: affects only G713QR owners.
+- Record 8.2: hit on every boot of that laptop, whenever userspace uses
+  the armoury firmware-attributes interface.
+- Record 8.3: without the entry, PPT tuning through asus-armoury fails
+  with -ENODEV. The deprecated asus-wmi sysfs attributes
+  (`ASUS_WMI_DEPRECATED_ATTRS`, default y) still work, without limits.
+  Severity is LOW-MEDIUM functional: no crash and no corruption.
+- Record 8.4: benefit is low-moderate (hardware enablement on one model,
+  requested by users). Risk is very low (13 lines of data, single-board
+  DMI match).
 
-**Step 2.3** Record: category (h), hardware workaround. It corrects the
-BIOS pin table and disables the false jack detect for one PCI SSID.
+**Phase 9: Synthesis**
+- For backporting:
+  - It is a per-model DMI quirk entry in an existing driver, the same
+    category as device-ID and quirk-table additions.
+  - It is 13 lines of static data, reviewed by the maintainer and
+    requested by users.
+  - It cannot affect other machines.
+  - It makes a stable-tree interface that currently fails with -ENODEV
+    work on this laptop.
+- Against backporting:
+  - It doesn't fix a crash or corruption, and a legacy interface still
+    works.
+  - Similar armoury table entries have not historically gone into
+    stable.
+  - It needs a trivial context adjustment.
+- Unresolved: I did not read asusctl issue #124 itself.
 
-**Step 2.4** Record:
-- The data is obviously correct. The pin values copy the existing
-  MACH_WX9 table, and the 0x100 NO_PRESENCE bit follows the pattern used
-  elsewhere in the file.
-- The chain keeps the mic-mute LED: in this tree
-  ALC269_FIXUP_HEADSET_MODE chains to ALC255_FIXUP_MIC_MUTE_LED (lines
-  4897-4902), so the behaviour the vendor quirk gave before is not lost.
-- Only a machine with PCI SSID 19e5:3e13 can be affected, so regression
-  risk is essentially nil.
+Stable rules checklist:
 
-## Phase 3: Git history
+| Rule | Result |
+|---|---|
+| Obviously correct | PASS: data only; values from vendor XML;
+maintainer-reviewed |
+| Fixes a real issue | PASS (weak): PPT tunables return -ENODEV on this
+model |
+| Important | FAIL-ish: functional enablement, not a crash; covered by
+the device-ID/quirk exception |
+| Small and contained | PASS: +13 lines, one table |
+| No new API | PASS: the interface already exists; only per-model data
+is added |
+| Applies to this tree | PASS with trivial context adjustment |
 
-**Step 3.1** Record: the Huawei entries around the insertion point blame
-to aeeb85f26c3bbe (Takashi Iwai, 2025-07, the codec file split).
-MACH_WX9_PINS goes back to sound/pci/hda/patch_realtek.c (0fbf21c3b36a9
-era). The surrounding code has been stable for a long time.
+Exception category: hardware quirk / device-data table entry for an
+existing driver.
 
-**Step 3.2** Record: there is no Fixes: tag. It is a quirk for a machine
-that never had one.
+**Recommendation:** backport, placing the entry after FX608JPR and
+before GA401Q.
 
-**Step 3.3** Record:
-- The local file's recent history is all independent quirk additions.
-- The patch is standalone, not part of a series.
-- The later upstream commit f82a447ceebd1 (MateBook X Pro 2020) cites
-  this fixup as the model for its own. It is a separate quirk, not a fix
-  of this one, and is not needed here.
-
-**Step 3.4** Record: Zhang Heng regularly sends HDA quirks (e.g.
-e23a825dcd530, 763183f76d6bc). Takashi Iwai, the maintainer, applied
-this one.
-
-**Step 3.5** Record: no dependencies. Every symbol it uses already
-exists in this tree: ALC269_FIXUP_HEADSET_MODE (line 4120 enum, 4897
-table) and ALC256_FIXUP_HUAWEI_MACH_WX9_PINS (4234 and 4925).
-
-## Phase 4: Mailing list and bug report
-
-**Step 4.1** Record: `b4 dig -a` found a single revision, v1 on
-2026-10-17, and the committed version is that v1. Takashi replied on
-2026-10-18: "Applied to for-next branch. Thanks." There were no
-objections or NAKs.
-
-**Step 4.2** Record: the ALSA maintainer applied it directly.
-
-**Step 4.3** Record: bugzilla 222126 has 11 comments.
-- The reporter's machine: MACHR-WX9, ALC256, codec SSID 19e5:3223, PCI
-  SSID 19e5:3e13.
-- The reporter tested several variants with a 1 kHz tone recorded
-  through the internal mic and a headset. With only the MACH_WX9 pins,
-  the false "Mic Jack" reading silenced the internal mic.
-- The final patch (attachment 311150) was tested on a 7.0.14 module.
-  Headset mic and internal mic both work, output switches to headphones
-  correctly, and dmesg shows the fixup being picked for SSID 19e5:3e13.
-
-**Step 4.4** Record: standalone patch, no series.
-
-**Step 4.5** Record: I did not search lore/stable for earlier stable
-discussion. A follow-up search upstream for a commit that cites
-11bdeb33df05 as fixed found nothing.
-
-## Phase 5: Code semantics
-
-**Steps 5.1-5.4** Record: no functions change; only data tables do. The
-fixup runs at codec probe through the normal `snd_hda_pick_fixup()` path
-and only when the PCI SSID is 19e5:3e13. It is reached on every boot of
-that laptop.
-
-**Step 5.5** Record: the same pattern (a Huawei pin table plus 0x19
-NO_PRESENCE chained to headset mode) appears in sibling fixups, and
-later upstream in f82a447ceebd1.
-
-## Phase 6: Local tree
-
-**Step 6.1** Record: the driver and every referenced fixup exist in
-v7.3.6. Nothing in the tree matches 0x3e13 or 0x3223 yet, so this
-machine currently gets only the vendor-wide mic-mute-LED quirk and has
-the bug.
-
-**Step 6.2** Record: `git apply --check` against v7.3.6 succeeds. All
-three hunks apply with offsets (-89, -94, -140) and no fuzz or
-conflicts.
-
-**Step 6.3** Record: no earlier or alternative fix for this machine is
-in the tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1** Record: sound/hda Realtek codec driver. PERIPHERAL in
-general, but the most common laptop audio codec family.
-
-**Step 7.2** Record: very active. Quirk additions land constantly and
-routinely go to stable.
-
-## Phase 8: Impact and risk
-
-**Step 8.1** Record: only owners of the Huawei MateBook X Pro 2019 (PCI
-SSID 19e5:3e13) are affected.
-
-**Step 8.2** Record: the bug hits on every boot and needs no special
-trigger.
-
-**Step 8.3** Record: the failure is that two of four speakers are silent
-and the internal mic does not work while the jack is empty. It is a
-functional hardware failure. On the stable-severity scale it is a quirk-
-class hardware enablement fix.
-
-**Step 8.4** Record: benefit is high for the affected users. Risk is
-very low: 20 lines of table data limited to one SSID.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-
-For backporting:
-- It is a classic codec pin quirk, an explicit exception category for
-  stable.
-- It fixes broken speakers and a silent internal mic on a real laptop.
-- The user who filed the bug tested it on the hardware.
-- The ALSA maintainer applied it.
-- It applies cleanly to v7.3.6 with no prerequisites.
-
-Against: nothing found.
-
-Unresolved: I did not search the stable lore archive for earlier
-discussion.
-
-**Step 9.2**
-1. Obviously correct and tested: PASS. The pin table is copied from an
-   existing fixup, and the bugzilla records hardware testing.
-2. Real bug: PASS. Bugzilla 222126.
-3. Important issue: PASS under the quirk exception. Audio hardware does
-   not work properly.
-4. Small and contained: PASS. +20 lines, one file, one SSID.
-5. No new features or APIs: PASS. A quirk entry only.
-6. Applies to the local tree: PASS. Clean apply verified.
-
-**Step 9.3** Record: hardware quirk/workaround (an audio codec quirk in
-the Realtek driver).
-
-**Step 9.4** Decision: YES.
-
-**Why it matters for stable users:** without this fix, owners of this
-laptop get only the tweeters and lose the internal mic unless they
-override the model by hand. The fix is data-only and limited to one PCI
-SSID, so it cannot affect any other machine. It also keeps the mic-mute
-LED that the vendor-wide quirk provided, because HEADSET_MODE chains to
-MIC_MUTE_LED.
-
-## Verification
-- [Phase 1] Read the commit message of upstream 11bdeb33df051: Closes:
-  bugzilla 222126; SoBs from Zhang Heng and Takashi Iwai.
-- [Phase 2] Diff is +20/-0 in alc269.c: an enum, a fixup entry and a
-  quirk line, with no code logic.
-- [Phase 2] Read lines 4890-4945 locally: ALC269_FIXUP_HEADSET_MODE
-  chains to ALC255_FIXUP_MIC_MUTE_LED, so the LED is kept.
-- [Phase 3] `git blame` on the Huawei quirk lines: aeeb85f26c3bbe
-  (2025-07). The MACH_WX9 lineage goes back to patch_realtek.c.
-- [Phase 3] `git log --grep=11bdeb33df05 origin/master`: no upstream
-  follow-up fixes.
-- [Phase 3] f82a447ceebd1 is a later, separate quirk for a different
-  model and not a prerequisite.
-- [Phase 4] `b4 dig -a`: a single v1 revision, matching what was
-  committed.
-- [Phase 4] Thread mbox: Takashi Iwai, "Applied to for-next branch.
-  Thanks."; no objections.
-- [Phase 4] Bugzilla REST API: the reporter tested attachment 311150 on
-  7.0.14 and both internal and headset mic work; the PCI SSID is
-  19e5:3e13.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- [Phase 6] grep: all referenced fixups exist, and no existing entry
-  matches 0x3e13 or 0x3223.
-- [Phase 6] `git apply --check`: all three hunks apply cleanly with
-  offsets.
-- [Phase 6] `git merge-base --is-ancestor`: 11bdeb33df051 is not in
-  HEAD.
-- UNVERIFIED: earlier stable-list discussion of this bug (not searched).
-  It does not affect the decision.
+### Verification
+- [Phase 1] `git show 1d1efe6391263`: tags and +13 lines in a single
+  file match the candidate. `git describe --contains` gives `platform-
+  drivers-x86-v7.4-1~9`.
+- [Phase 2] Read `init_rog_tunables()`, `asus_fw_attr_add()`,
+  `has_valid_limit()`, the `__ROG_TUNABLE_*` macros and
+  `get_current_tunables()`. The no-match path leaves the tunables NULL,
+  giving -ENODEV. No `set_devstate` call appears in the init path.
+- [Phase 3] The driver was added by f99eb098090e4 (v6.19 merge). There
+  are no G713QR follow-ups in origin/master (v7.4-rc5) or linux-
+  next/master.
+- [Phase 3] `v7.3..HEAD` has only 100c0e14fdbb2 touching the armoury
+  files. GA401IHR, G614FM and GX651AR are not in 7.3.y.
+- [Phase 4] `b4 dig -a`: v1, v3 and v4 found; v4 was applied. The mbox
+  shows the cover letter citing asusctl #124 and Ilpo's apply note, with
+  no objections.
+- [Phase 4] The stable-push 6.19.y–7.2.y branches carry no asus-
+  armoury.h changes; ~/stable-queue has only two armoury patches
+  (7.0.11, 7.3.6), both fixes.
+- [Phase 5] Scripted check: no 7.3.6 DMI board-name string is a
+  substring of "G713QR".
+- [Phase 6] HEAD is v7.3.6. `git apply --check` fails. `patch --dry-run`
+  succeeds with fuzz 1 at the wrong (but harmless) table position.
+- [Phase 8] `ASUS_WMI_DEPRECATED_ATTRS` is default y and the legacy
+  `ppt_pl1_spl_store` exists in asus-wmi.c.
+- UNVERIFIED: the contents of asusctl issue #124 and how many users are
+  affected.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ drivers/platform/x86/asus-armoury.h | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index a9de50430f1c8..d33fd33244981 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4304,6 +4304,7 @@ enum {
- 	ALC255_FIXUP_DUMMY_LINEOUT_VERB,
- 	ALC255_FIXUP_DELL_HEADSET_MIC,
- 	ALC256_FIXUP_HUAWEI_MACH_WX9_PINS,
-+	ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS,
- 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
- 	ALC295_FIXUP_HP_X360,
- 	ALC295_FIXUP_HP_PAVILION_X360,
-@@ -5015,6 +5016,24 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC255_FIXUP_MIC_MUTE_LED
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index 9e96c651420a5..16718eb5af6d4 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -1120,6 +1120,19 @@ static const struct dmi_system_id power_limits[] = {
+ 			.requires_fan_curve = true,
+ 		},
  	},
-+	[ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS] = {
-+		.type = HDA_FIXUP_PINS,
-+		.v.pins = (const struct hda_pintbl[]) {
-+			{0x12, 0x90a60130},
-+			{0x13, 0x40000000},
-+			{0x14, 0x90170110},
-+			{0x18, 0x411111f0},
-+			{0x19, 0x04a11140}, /* use as headset mic, without its own jack detect */
-+			{0x1a, 0x411111f0},
-+			{0x1b, 0x90170112},
-+			{0x1d, 0x40759a05},
-+			{0x1e, 0x411111f0},
-+			{0x21, 0x04211020},
-+			{ }
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_NAME, "G713QR"),
 +		},
-+		.chained = true,
-+		.chain_id = ALC269_FIXUP_HEADSET_MODE
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.ppt_pl1_spl_max = 80,
++				.ppt_pl1_spl_min = 15,
++				.ppt_pl2_sppt_max = 80,
++				.ppt_pl2_sppt_min = 15,
++			},
++		},
 +	},
- 	[ALC298_FIXUP_HUAWEI_MBX_STEREO] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc298_fixup_huawei_mbx_stereo,
-@@ -8618,6 +8637,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x19e5, 0x3204, "Huawei MACH-WX9", ALC256_FIXUP_HUAWEI_MACH_WX9_PINS),
- 	SND_PCI_QUIRK(0x19e5, 0x320f, "Huawei WRT-WX9 ", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x19e5, 0x3212, "Huawei KLV-WX9 ", ALC256_FIXUP_ACER_HEADSET_MIC),
-+	SND_PCI_QUIRK(0x19e5, 0x3e13, "Huawei MACHR-WX9", ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS),
- 	SND_PCI_QUIRK(0x1a58, 0x2023, "Razer Blade 16 (2025)",
- 		      ALC298_FIXUP_RAZER_BLADE16_2025_PINS),
- 	SND_PCI_QUIRK(0x1a58, 0x300e, "Razer Blade 16 (2025)",
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "GA401IHR"),
 -- 
 2.53.0
 
