@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873288;
-	b=VeLyN6CjQn04aCulb3QCvOXxBEeCpaS4r99++ZL5vf1W6Pp0HWEU6IrA3VZGo91SyehM
-	 USwSsKbSeUecWkjtAc21Is1LCG78h2ZJFU6g48tIIhXD0WaW2qM4N/7D2cpj5JZq2/H/O
-	 7LXblzAB+oiL5Mq3NJOeIbmGtO7l8+gWjsA5OOVI2e9xfO/GNBht4mt0QF7ZaUGg3GSNp
-	 okq4Y5i15/MhiNH50CWPkBM0LayWF2T6W33hXp5do+RbQ3uKzxj6xmXpUCb1Wb8HOOF9R
-	 jzl+lvknTjnieC8BOg0Ko+ODBg7Ny7/+3LClMEGTP/F6o2xtS486W+IO6XZxtP9zKvg==
+	t=1797873290;
+	b=aqpMOrDJeqK3SvBVAq255fAvzX/4W0g+M4bk8g8VrvxXp8xIroi4iGBS6yrDAWLxq7iL
+	 xebgbzveCCuV5JZZwTR9vGg3ZZFl9bcdm9dmkd9UaQjLrB1RcRLMr7CV8ejzZXfVEs5tb
+	 PWTX2Z8UrtxLHaJzi7e+ONn5WOtqHNaJWB7Pjy5hv10TeHBjN65zdiWCZuV6gaaajWt9m
+	 yzIotErh614vTVMy6uZvDKy2cRwRZSI3ZTtbmJRaTKe2qq3jBKiSP+dr7jU8CtE92Bs5e
+	 xfhLyPZ2JOAI9/vOCRqL45DrlBYJ71uKEKsQtZeZYFsMKOwcN9SiuStCC9gxxkIkH0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873290;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
-	b=by178ttUNDN1tx9d0YdiVmgpDEf28+0N8z7x94v0fgud7xkFP1ID/XuTobgCi9S+axtF
-	 wG1LKd0HMmK7oV/5o3YCFJDh3rY2EhxaYqarTFcXY+KpQZdXLT6j6JMQvZDI81+JSwuJ7
-	 AbfJG3khG2lT278Y2VsMFA4yTbAzq/czEMFjxGn1MES7V1ceHYcXSF8ebHeheXmnWivsN
-	 cHuMPIfvGMbuiE1YyKYv0eJtNQnvSHVzkdXMJ5tQBEUnf/Sui+LKMNgAl10Jju8hJf+wx
-	 lH2NjpJdf4gu8jBsb+TJV0ukU4TLrdaICanSg4755SHQr5zo+ZQbOlODEMBzQS195Lw==
+	bh=qP15DTsqZDWdh7ciMjXuWoD7eSfZSejT9Tu4IuEMBWQ=;
+	b=d9ZHobSPBaLcSSgWxyVeRZ8vMbLfBSb4OOnSWZ9jxNmFAR2VSP237Og6BdKhk62gUt3m
+	 j1k/LIcpppIMzAqt/wu1pmxaiEKQxT2AZJYxbxsm3RXMTqWYd13wu9T/c6SgC4ztBi3H4
+	 PmE978Ge/pS0w5qt2iVKCh/GkKRz1BTO89s5WIHq2BNzIOMpi/LgRztSsfDZ0G0ZHK+eq
+	 JMnAfPDEBuEfqAmSaT08bR7quoiN+kgAsurORo7BGQisJCDNBxFAg32t7xJ1tRbtrKIvW
+	 kDIB0UHg9wYWdpp8/afd/xG5FKyc4t3aLgrGRzAhAvNm+KL5LchrTSSThorEo4DMtQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKmnu0Gf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5BB606A6AD;
-	Mon, 21 Dec 2026 17:14:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7660460A2628;
+	Mon, 21 Dec 2026 17:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12A761F00AEA;
-	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKmnu0Gf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BFD1F000DA;
+	Mon, 21 Dec 2026 17:14:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873288;
-	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
+	s=k20260515; t=1797873290;
+	bh=qP15DTsqZDWdh7ciMjXuWoD7eSfZSejT9Tu4IuEMBWQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bDTFrVwTR5il6lmTWkGhO7rFUV1GEZ1NDwRMpxmEsERdlKzaOgbSzK2VBx+z+36Wn
-	 JMU++VoMoMZz+cDhiDvQ94kAEIry2uhonVIhhc3bJcKnV+Yx8wMv2CM/nBK34TB+gd
-	 GzAMmd6nn9V8YC8E+X9l27+MfU8Dwi2DbaJLOgPJogzCTo5pxeGe8pXMopedUUsVnY
-	 yXBkYFrD2wcD7hvekf7NDSvR4l5Cj2rS/hjNuYjfO/AxD65UqSX3k2T6yEVualfku4
-	 pssdMs7rbwuHBloGqrY1i8DgI2Bk/ZksTCp7sUQyTOsNmlHFI8r9W+CIUHq8vdd4zK
-	 32uYnMflrrniA==
+	b=WKmnu0GfnokHsQmKoYQsNIM84PfBdd9kKZFpPAw8jbdH+0ouFYMMjDB6BibnIBQJa
+	 2QL/hgpAd8DDyQQhgD9VktN62zFYbsMeDY4Dmhd/Hw+MFZUGIY8gNuXsSbPw1w59PW
+	 SvETSl2k/VVHac1uxPeNe5m6XmG9ZaoOrsKxyk79Q/ZSA1kIV8KYJIIqviPJd0/n92
+	 O3PhrzzadzYRMIUqGq4JcBsDnGYBsMFiNn6GBiEf3yO2DDxUToBOsyVINcX0JYp6mL
+	 JcG/Ud/3VapXtJ65neMWQDIZIXICQiHioSJNDtIGAN5nL+DQkVmF8jo9oBnpAkpzqe
+	 V4SWnr/YPj0XQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Thierry Reding <treding@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nl80211: defer AP beacon regulatory check to start_ap
-Date: Mon, 21 Dec 2026 11:49:24 -0500
-Message-ID: <20261221171316.1184659-49-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] arm64: tegra: Fix up cooling map names on Tegra186
+Date: Mon, 21 Dec 2026 11:49:25 -0500
+Message-ID: <20261221171316.1184659-50-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,418 +73,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+From: Thierry Reding <treding@nvidia.com>
 
-[ Upstream commit 4b7ad021a981c2e1c6b7b65ab8f03d24a7173042 ]
+[ Upstream commit f8f8ded3b8dc1328c41cca139fe8d0ddf965178d ]
 
-Defer the cfg80211_reg_can_beacon_relax() check
-from __nl80211_set_channel() for AP and P2P-GO.
+Cooling map nodes should be prefixed with map-, so make the necessary
+adjustments on Tegra186.
 
-At __nl80211_set_channel() stage AP type is not fully known
-before start_ap, so this early check incorrectly rejects valid
-VLP AP bring-up. start_ap has the required AP context and already
-performs the regulatory validation, so start checking after start_ap.
-
-This way, VLP APs can be brought up. Also handle the CSA scenario by
-running regulatory beaconing validation during channel switch and
-preserving/updating AP reg_power across CSA completion.
-
-Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20260921224731.67fbc8a28a2c.I5633284cb4c82ffb4e4e32e6f2dcc9a71fd5b06a@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: wifi: nl80211: defer AP beacon regulatory check to start_ap
-(upstream 4b7ad021a981c, v7.4-rc1)
+I recommend backporting `f8f8ded3b8dc` to the checked-out **v7.3.6**
+tree. I compiled the Jetson TX2 NX board DTB before and after the
+change. The local thermal schema reported all four original cooling-map
+names in one diagnostic. The patched DTB passed the same check.
+Comparing the decompiled DTBs showed exactly four node renames, with
+identical trip phandles and fan states. The stable benefit is a
+verifiable device-tree correction. I found no evidence of a fan-control
+failure.
 
-**Local tree:** v7.3.6 (`git describe HEAD`, Makefile 7.3.6). The commit
-is not in HEAD.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message forensics
-- **1.1 Subject:** the subsystem is `wifi: nl80211`. The verb is
-  "defer". The stated intent is to move the AP/P2P-GO regulatory
-  beaconing check out of SET_CHANNEL so that valid VLP APs can start.
-- **1.2 Tags:**
-  - Author: Pagadala Yesu Anjaneyulu (Intel).
-  - Reviewed-by: Johannes Berg, the wireless maintainer.
-  - SoB: Miri Korenblit (iwlwifi maintainer) and Johannes Berg.
-  - Link: a patch.msgid.link URL.
-  - No Fixes:, no Reported-by:, no Cc: stable. The missing tags are
-    expected for this review and carry no weight.
-- **1.3 Body:** `__nl80211_set_channel()` checks regulatory without
-  knowing the AP's 6 GHz power type, so it "incorrectly rejects valid
-  VLP AP bring-up". The commit also fixes the CSA path and keeps the
-  AP's `reg_power` across CSA completion.
-- **1.4 Hidden fix?** This is an explicit functional bug fix. A feature
-  that exists in the tree (VLP AP permission) is rejected or broken on
-  three paths.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `arm64: tegra:` · “Fix up” · Correct the names of
+Tegra186 cooling-map nodes. |
+| 1.2 Tags | The sole trailer is `Signed-off-by: Thierry Reding
+<treding@nvidia.com>`. There are no reporter, tester, reviewer,
+acknowledgment, `Fixes`, `Link`, or stable trailers. |
+| 1.3 Body | The author says cooling-map nodes should use the `map-`
+prefix. The message gives no kernel version, runtime symptom, error log,
+or user report. |
+| 1.4 Hidden fix | The message understates one concrete effect. The
+local binding rejects the old names, and the validator reproduces the
+problem on the compiled board DTB. |
 
-### Phase 2: Diff analysis
-- **2.1 Scope:** 4 files, +39/−12.
-  - `cfg80211.h`: two enum fields added to `wdev->links[].ap`.
-  - `ap.c`: the whole `ap` struct is memset on stop.
-  - `nl80211.c`: changes in `__nl80211_set_channel`, `nl80211_start_ap`,
-    `nl80211_set_beacon`, `nl80211_channel_switch` and
-    `cfg80211_ch_switch_notify`.
-  - `reg.c`: `reg_wdev_chan_valid` changed.
-  - The change is contained within cfg80211.
-- **2.2 Hunk by hunk:**
-  - **set_channel:**
-    - Before: an AP that has not started was checked with `reg_power`
-      UNSET. On a channel marked NO_IR but with ALLOW_6GHZ_VLP_AP, the
-      check fails and returns -EINVAL.
-    - After: an AP that has not started only records `preset_chandef`. A
-      running AP doing a width change is checked with its stored
-      `reg_power`.
-  - **start_ap and set_beacon:** after a successful driver call, the
-    computed `reg_power` is stored.
-  - **channel_switch:** checks with the power type taken from
-    `beacon_after` instead of UNSET, then stores it in `csa_reg_power`.
-  - **ch_switch_notify:** commits `csa_reg_power` into `reg_power`.
-  - **reg_wdev_chan_valid:**
-    - Before: a running VLP AP was rechecked without its power type, so
-      it failed, and `reg_leave_invalid_chans_wk()` →
-      `cfg80211_leave_locked()` tore it down.
-    - After: the stored `reg_power` is used.
-- **2.3 Bug category:** a logic/correctness bug in regulatory
-  validation. The power type that the VLP permission depends on was not
-  passed on three paths (set_channel, CSA, and the recheck after a
-  regulatory change).
-- **2.4 Fix quality:** `cfg80211_reg_check_beaconing()` (`chan.c`) uses
-  `reg_power` only to add `IEEE80211_CHAN_ALLOW_6GHZ_VLP_AP` as a
-  permitting flag. So when the power type is UNSET, the behaviour is the
-  same as the old `cfg80211_reg_can_beacon_relax()`.
-  - Mesh and IBSS CSA: `beacon_after` is zeroed (`memset(&params…)`),
-    and `cfg80211_get_6ghz_power_type(NULL, 0)` returns UNSET.
-  - The check removed for an AP that has not started still runs:
-    `nl80211_start_ap` already validates `params->chandef` (local line
-    7373) on every route, including the preset and
-    `nl80211_get_ap_channel`.
-  - No driver or mac80211 code reads `preset_chandef` (`git grep` was
-    empty).
-  - Regression risk is low.
+### Phase 2 — Diff analysis
 
-### Phase 3: Git history
-- **3.1 Blame:** the set_channel and CSA checks come from 923b352f19d9
-  (2015) and 7b0a0e3c3a88 (2022). The bug itself appeared with
-  c1d8bd8d777d5 "add regulatory flag to allow VLP AP operation" (v6.11).
-  That commit added `reg_power` to the start_ap and set_beacon checks
-  but missed set_channel, CSA and `reg_wdev_chan_valid`. iwlwifi has set
-  the flag since a9056a3716c5f (v6.11). Both are in 7.3.
-- **3.2 Fixes:** none to follow.
-- **3.3 Series:** this is patch 1/2. Patch 2/2 (e01f1c70e47ec, which
-  rejects color changes that alter the power type) is hardening that
-  depends on this one, not the other way round, so this patch stands
-  alone.
-- **3.4 Author:** an Intel developer with several cfg80211 6 GHz power-
-  type commits.
-- **3.5 Dependencies:** none. Every helper it uses exists in 7.3:
-  `cfg80211_beaconing_check_config`, `cfg80211_get_6ghz_power_type` in
-  `core.h`, and the `permit_npca` context.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `tegra186-p3509-0000+p3636-0001.dts`, with 4
+additions and 4 deletions in one hunk. No function changes. |
+| 2.2 Before and after | Under `cpu-thermal/cooling-maps`, `cpu-
+critical` becomes `map-critical` with fan state `3..3`, `cpu-hot`
+becomes `map-hot` with `2..2`, `cpu-active` becomes `map-active` with
+`1..1`, and `cpu-passive` becomes `map-passive` with `0..0`. Each
+retains its original trip reference. |
+| 2.3 Mechanism | DT binding violation. The `cooling-maps` schema
+defines the child-name pattern `^map[-a-zA-Z0-9]*$` and sets
+`additionalProperties: false`. All four replacements match. |
+| 2.4 Quality and risk | The compiled comparison confirms that the edit
+is confined to those four names. An external overlay using an old
+absolute node path would need the new path. I found no such reference in
+the searched kernel sources and did not verify downstream overlays. |
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig`: single version, "[PATCH wireless-next 1/2]",
-  2026-09-21. The thread mbox holds only the two patches, with no
-  replies, NAKs or stable discussion.
-- **4.2** Johannes Berg reviewed and applied it.
-- **4.3** There is no bug-report link.
-- **4.4** The series context is covered in 3.3.
-- **4.5** A lore search shows only a pull-request shortlog, with no
-  stable discussion.
-- It was sent to wireless-next rather than wireless, so the maintainer
-  did not treat it as urgent.
+[Board cooling maps](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts:1178)
+· [Thermal binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/thermal/thermal-zones.yaml:187) ·
+[Overlay path lookup](/home/sasha/linux-
+cve/Documentation/devicetree/overlay-notes.rst:87)
 
-### Phase 5: Semantic analysis
-- `__nl80211_set_channel` is reached from NL80211_CMD_SET_CHANNEL and
-  from SET_WIPHY with a frequency (local lines 4215 and 4375/4380). Both
-  are userspace netlink calls that hostapd uses.
-- `reg_wdev_chan_valid` is reached via `reg_check_channels()`. That runs
-  from `reg_process_hint`, `reg_process_self_managed_hints` (iwlwifi
-  LAR/MCC updates), `update_all_wiphy_regulatory`, indoor hints and
-  `regulatory_set_wiphy_regd_sync`. So any regulatory update would tear
-  down a running VLP AP.
-- Fullmac drivers calling `ch_switch_notify` without nl80211 CSA end up
-  with `reg_power` = UNSET, which is identical to the old behaviour.
+### Phase 3 — Git history
 
-### Phase 6: Local tree
-- **6.1** All the buggy code is present in v7.3.6.
-- **6.2** `git apply --check` applies cleanly (offsets only). A targeted
-  `make W=1 net/wireless/` with CFG80211, MAC80211 and REG_RELAX_NO_IR
-  enabled built `nl80211.o`, `reg.o` and `ap.o` with no warnings or
-  errors. The scratch worktree was removed afterwards.
-- **6.3** No equivalent fix is in the tree: there is no `reg_power` in
-  `wireless_dev`.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame points to `79ed18d9ece47`, which sorted
+the file in 2022. Reading the original board-support commit,
+`8a9dee7e7beb5`, shows all four `cpu-*` names already present. Ancestry
+checks place their first released appearance in **v5.15**. The binding
+already had the `^map` pattern then. `e62fc1821363` subsequently added
+the explicit rejection of unmatched properties. |
+| 3.2 `Fixes` target | No `Fixes` trailer to follow. The board
+introduction and binding history independently establish the origin.
+Both commits are ancestors of local `HEAD`. |
+| 3.3 Related history | `fe57ff5365c9a` renamed the enclosing thermal
+zones. `79ed18d9ece47` moved the declarations. Neither corrected the map
+names. The neighboring upstream commit `7a58d9c9d7c15` changes separate
+Tegra194 files. |
+| 3.4 Author | The local `MAINTAINERS` file lists Thierry Reding and
+Jonathan Hunter for Tegra architecture support. The author-filtered
+history also shows Reding contributing NVIDIA board DTS changes,
+including the companion Tegra194 rename. |
+| 3.5 Prerequisites | None identified. The local board file is byte-for-
+byte identical to the candidate’s parent blob, `d9aafe0531121`, and `git
+apply --check` succeeds. |
 
-### Phase 7: Subsystem
-cfg80211 / nl80211, an IMPORTANT subsystem under active development. The
-affected users are 6 GHz VLP AP or P2P-GO setups. In-tree, only iwlwifi
-sets `ALLOW_6GHZ_VLP_AP`, along with any regdomain carrying
-`NL80211_RRF_ALLOW_6GHZ_VLP_AP`.
+[Tegra maintainers](/home/sasha/linux-cve/MAINTAINERS:26866)
 
-### Phase 8: Impact and risk
-- **8.1 Who is affected:** driver/config-specific (6 GHz VLP AP on
-  iwlwifi-class hardware).
-- **8.2 Trigger:** normal operation, with no race involved.
-  - hostapd sets the channel before START_AP, so the AP cannot start.
-    That hostapd does this is the author's claim; I did not check it
-    against hostapd source.
-  - Any regulatory update kicks off the running VLP AP and all its
-    clients.
-  - CSA to a VLP channel is rejected.
-- **8.3 Severity:** MEDIUM. A supported mode does not work, or is torn
-  down. There is no crash, corruption or security impact.
-- **8.4 Benefit vs risk:**
-  - Benefit is moderate: it makes an existing, advertised feature
-    usable.
-  - Risk is low: the patch either adds the VLP permission when the AP
-    advertises VLP, or defers an existing check to START_AP. For
-    everyone else the behaviour is unchanged.
-  - The struct layout change is internal to the kernel.
+### Phase 4 — Mailing-list investigation
 
-### Phase 9: Synthesis
-- **For:**
-  - A real functional bug present since v6.11, with three concrete
-    failure paths.
-  - Small and maintainer-reviewed.
-  - Applies cleanly and builds.
-  - About two months in mainline with no follow-up fixes found (`git log
-    4b7ad021a981c..origin/master` over the touched files).
-  - Behaviour is unchanged when no VLP power type is set.
-- **Against:**
-  - Not a crash or security fix; the affected user base is niche.
-  - Routed through -next.
-  - Adds two struct fields.
-  - SET_CHANNEL on an AP that has not started now reports regulatory
-    errors at START_AP instead.
-- **Stable rules:**
-  1. Correct and tested: PASS (traced the logic against chan.c; build
-     OK).
-  2. Fixes a real bug: PASS.
-  3. Important issue: PASS at medium severity (a supported AP mode is
-     unusable or torn down; comparable to hardware-enablement fixes).
-  4. Small: PASS (+39/−12).
-  5. No new feature or API: PASS (the fields are internal; there is no
-     uAPI change).
-  6. Applies to the local tree: PASS.
-- **Exception category:** none strictly. It is close to a hardware-
-  enablement fix.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
+It was submitted on September 2, 2026 as patch 2/3. The revision search
+found v1 only. The four-message thread contains the three submissions
+and Reding’s acknowledgment that he applied the series. It contains no
+objection, requested change, or stable nomination. |
+| 4.2 Recipients and review | The original recipients were Thierry
+Reding, Jon Hunter, and `linux-tegra@vger.kernel.org`. Both listed
+maintainers were included. The thread records no independent review or
+test from Hunter. |
+| 4.3 Bug report | There is no linked bug report or reporter trailer.
+The retrieved thread gives no affected-user count or hardware failure
+report. |
+| 4.4 Series context | Patch 1 changes Tegra194, patch 2 this Tegra186
+board, and patch 3 Tegra210. Their file sets are separate. Patch 2
+passed the local application and validation checks on its own. |
+| 4.5 Stable discussion | Exact-subject searches of the stable archive
+found no match. A broader search by board and node name recovered the
+earlier node-sorting patch. I found no stable-specific objection or
+nomination concerning these four renames. |
+
+[Original submission and thread](https://lore.kernel.org/linux-
+tegra/20260902144240.766879-2-thierry.reding@kernel.org/) · [Maintainer
+reply](https://lore.kernel.org/linux-
+tegra/178904710146.3571688.13279984161484177172.b4-ty@b4/)
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The diff changes DT data only. The relevant runtime
+consumers are `thermal_of_should_bind()`, `thermal_of_cm_lookup()`, and
+`thermal_of_get_cooling_spec()`. |
+| 5.2 Callers | Thermal-zone registration installs
+`thermal_of_should_bind` as the `should_bind` callback. The core calls
+it from `__thermal_zone_cdev_bind()` when matching a zone and cooling
+device during registration. |
+| 5.3 Callees | `thermal_of_should_bind()` looks up the parent named
+`cooling-maps`. `thermal_of_cm_lookup()` iterates its children and
+matches the `trip` phandle. `thermal_of_get_cooling_spec()` reads the
+`cooling-device` phandle and state cells. None of those decisions
+examines the child node’s name. |
+| 5.4 Reachability | The board’s CPU zone references the BPMP thermal
+sensor. `tegra_bpmp_thermal_probe()` registers the zone, and the PWM fan
+driver registers the cooling device. This traces the runtime consumer to
+device registration. The reproduced naming diagnostic is triggered by
+running DT validation from userspace. |
+| 5.5 Similar patterns | Source searches found the same old names in
+Tegra194 and Tegra210 board descriptions, consistent with the other two
+series patches. |
+
+[OF map lookup](/home/sasha/linux-cve/drivers/thermal/thermal_of.c:295)
+· [Thermal core callback](/home/sasha/linux-
+cve/drivers/thermal/thermal_core.c:906) · [BPMP zone
+registration](/home/sasha/linux-cve/drivers/thermal/tegra/tegra-bpmp-
+thermal.c:274) · [Fan registration](/home/sasha/linux-
+cve/drivers/hwmon/pwm-fan.c:693)
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The local board file contains all four original names,
+and its compiled DTB produces the diagnostic. |
+| 6.2 Backport difficulty | Clean application. The preimage matches
+exactly, and the patched board compiled against this checkout’s
+includes. No adaptation is needed. |
+| 6.3 Equivalent fix | The current source, path-limited history, and
+before-patch validation agree that the naming defect remains in this
+tree. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Subsystem | ARM64 NVIDIA Tegra board device trees. **PERIPHERAL**
+scope for this change: one Jetson TX2 NX Developer Kit DTB. |
+| 7.2 Activity | The latest 20 local NVIDIA DTS history entries include
+board additions, interrupt corrections, and controller changes. The
+affected board file’s history separately traces these four names back to
+its introduction. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Developers and integrators validating the
+Jetson TX2 NX Developer Kit DTB. The board build entry is selected by
+`CONFIG_ARCH_TEGRA_186_SOC`. |
+| 8.2 Trigger | Checking that DTB against the local thermal-zone schema
+reproduces the diagnostic without hardware or elevated privileges.
+Ordinary DT compilation succeeded for both versions. |
+| 8.3 Severity | **LOW.** One reproducible schema diagnostic identifies
+four invalid names. The runtime lookup uses the preserved phandles and
+state cells. No crash, loss of cooling, or other runtime failure was
+established. |
+| 8.4 Risk and benefit | The benefit is narrow and directly tested.
+Regression risk is low. The concrete compatibility consideration is an
+external consumer that identifies a renamed node by its full path. |
+
+[Board build selection](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/Makefile:28)
+
+### Phase 9 — Synthesis and stable rules
+
+**9.1 Record:** The case for backporting is the reproduced defect in
+this checkout, the clean validation result after the edit, and the exact
+preimage match. The limiting factors are low severity and the change to
+four DT paths. Hardware operation and downstream overlay use were
+unverified and did not drive the decision.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both DTBs compiled. Targeted
+validation reported the original names and produced no diagnostic after
+the rename. |
+| Fixes a real bug affecting users | PASS | Integrators checking this
+board encounter a reproducible violation of the tree’s own binding. |
+| Important runtime issue | FAIL | Severity is low. The evidence
+establishes a validation defect. |
+| Small and contained | PASS | Four substitutions in one board file. |
+| No new feature or API | PASS | The compiled DTB comparison showed only
+the four node-name changes. |
+| Applies to the local tree | PASS | Identical preimage and successful
+`git apply --check`. |
+
+**9.3 Record:** The applicable exception is a **device-tree correction
+for existing hardware**. Ordinary DT compilation already succeeds, so a
+compilation failure is not part of the justification. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
+
+**9.4 Record:** The existing-hardware DT exception supports taking this
+independently applicable and directly tested correction in v7.3.6.
 
 ### Verification
-- [Phase 1] Read the full upstream commit 4b7ad021a981c with `git show`.
-  Tags confirmed as listed; it first appears in v7.4-rc1.
-- [Phase 2] Read `cfg80211_reg_check_beaconing()` and
-  `_cfg80211_reg_can_beacon()` in `chan.c`: `reg_power` only adds a
-  permitting flag.
-- [Phase 2] Confirmed that `cfg80211_reg_can_beacon_relax()` equals the
-  new config with `reg_power` = 0.
-- [Phase 2] Confirmed that `cfg80211_get_6ghz_power_type()` handles
-  NULL/0 safely and that CSA `params` is memset.
-- [Phase 2] Confirmed that `start_ap` checks regulatory on all chandef
-  sources (local line 7373).
-- [Phase 3] `git blame`: the checks date from 2015/2022. `git describe
-  --contains`: c1d8bd8d777d5 and a9056a3716c5f are v6.11-era and in the
-  tree.
-- [Phase 3] `git log v7.3..4b7ad021a981c` and
-  `4b7ad021a981c..origin/master`: no prerequisites and no follow-up
-  "Fixes:" commits.
-- [Phase 4] `b4 dig -a`: single revision, 1/2 of wireless-next. `b4 dig
-  -m`: no replies. `lei` lore search: no stable discussion.
-- [Phase 5] Traced the callers of `__nl80211_set_channel`,
-  `reg_wdev_chan_valid` and `cfg80211_ch_switch_notify`. Confirmed
-  `reg_leave_invalid_chans_wk` → `cfg80211_leave_locked`.
-- [Phase 6] `git apply --check`: clean. Targeted W=1 build of
-  `net/wireless`: OK. `git grep preset_chandef` in drivers and mac80211:
-  no users.
-- UNVERIFIED: hostapd's exact sequence of issuing SET_WIPHY/SET_CHANNEL
-  before START_AP (no hostapd source here; this relies on the author's
-  statement).
-- UNVERIFIED: how many real users run 6 GHz VLP AP on 7.3.
 
-The fix makes an existing VLP AP feature work as designed. It is small,
-reviewed by the maintainer, applies and builds cleanly on 7.3.6, and
-only relaxes or defers checks in ways that leave non-VLP behaviour
-unchanged.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject and diff to `f8f8ded3b8dc` in path-
+limited upstream history. `git show -s --format=fuller` verified the
+author, body, and sole trailer. |
+| 2 | Inspected the full hunk, `--numstat`, and the local schema.
+Preprocessed both board sources against local includes and compiled them
+with the tree’s `dtc` and the board’s `-@` flag. Both compiled without
+diagnostics. Decompiled both DTBs and diffed them. Only the four node
+names differed. |
+| 3 | Ran line-limited blame, inspected the introductory, sorting, zone-
+renaming, and schema commits, checked release ancestry, and searched
+board- and author-scoped history. Compared the candidate-parent and
+local board blob IDs. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes and
+read all four messages. Direct web access to lore failed, with HTTP 403
+from `curl`. The `b4` and `liblore` archive queries recovered the thread
+and allowed the stable-list searches. |
+| 5 | Semcode was unavailable. Used source searches and function bodies
+to trace BPMP and fan registration through the thermal core to phandle
+matching. Searched NVIDIA DTS files and thermal code for sibling names,
+and `arch`, `drivers`, and `Documentation` for old literal map paths. |
+| 6 | Verified the tag, Makefile version, `HEAD`, board contents, clean
+patch application, and path-limited history. Ran `dt-validate` against
+the checkout’s `thermal-zones.yaml` on each compiled DTB. The original
+produced one diagnostic naming all four children. The patched DTB
+produced none. |
+| 7 | Read the board model, its Makefile entry, the Tegra maintainer
+entry, and the most recent 20 commits under
+`arch/arm64/boot/dts/nvidia`. |
+| 8 | Compared validator output, ordinary compiler output, decompiled
+properties, and the runtime consumer. Checked the overlay documentation
+for explicit target-path support. No hardware test or downstream overlay
+audit was performed. |
+| 9 | Compared the observed results with the checked-out stable rules
+and the requested existing-hardware DT exception. Validation was scoped
+to the thermal-zone binding. |
 
 **YES**
 
- include/net/cfg80211.h |  2 ++
- net/wireless/ap.c      |  7 +++----
- net/wireless/nl80211.c | 33 +++++++++++++++++++++++++++------
- net/wireless/reg.c     |  9 +++++++--
- 4 files changed, 39 insertions(+), 12 deletions(-)
+ .../boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts    | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
-index 0be755acb79d0..9aa818492c557 100644
---- a/include/net/cfg80211.h
-+++ b/include/net/cfg80211.h
-@@ -7356,6 +7356,8 @@ struct wireless_dev {
- 		union {
- 			struct {
- 				unsigned int beacon_interval;
-+				enum ieee80211_ap_reg_power reg_power;
-+				enum ieee80211_ap_reg_power csa_reg_power;
- 				struct cfg80211_chan_def chandef;
- 			} ap;
- 			struct {
-diff --git a/net/wireless/ap.c b/net/wireless/ap.c
-index 9a9a870806f50..fa5441987a903 100644
---- a/net/wireless/ap.c
-+++ b/net/wireless/ap.c
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-  * Parts of this file are
-- * Copyright (C) 2022-2023 Intel Corporation
-+ * Copyright (C) 2022-2023, 2026 Intel Corporation
-  */
- #include <linux/ieee80211.h>
- #include <linux/export.h>
-@@ -33,9 +33,8 @@ static int ___cfg80211_stop_ap(struct cfg80211_registered_device *rdev,
- 	err = rdev_stop_ap(rdev, dev, link_id);
- 	if (!err) {
- 		wdev->conn_owner_nlportid = 0;
--		wdev->links[link_id].ap.beacon_interval = 0;
--		memset(&wdev->links[link_id].ap.chandef, 0,
--		       sizeof(wdev->links[link_id].ap.chandef));
-+		memset(&wdev->links[link_id].ap, 0,
-+		       sizeof(wdev->links[link_id].ap));
- 		wdev->u.ap.ssid_len = 0;
- 		rdev_set_qos_map(rdev, dev, NULL);
- 		if (notify)
-diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index d0c3a5eac9d15..258580298a283 100644
---- a/net/wireless/nl80211.c
-+++ b/net/wireless/nl80211.c
-@@ -4140,12 +4140,17 @@ static int __nl80211_set_channel(struct cfg80211_registered_device *rdev,
- 	switch (iftype) {
- 	case NL80211_IFTYPE_AP:
- 	case NL80211_IFTYPE_P2P_GO:
--		if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &chandef,
--						   iftype))
--			return -EINVAL;
- 		if (wdev->links[link_id].ap.beacon_interval) {
- 			struct ieee80211_channel *cur_chan;
--
-+			struct cfg80211_beaconing_check_config config = {
-+				.iftype = iftype,
-+				.reg_power = wdev->links[link_id].ap.reg_power,
-+				.relax = true,
-+			};
-+
-+			if (!cfg80211_reg_check_beaconing(&rdev->wiphy,
-+							  &chandef, &config))
-+				return -EINVAL;
- 			if (!dev || !rdev->ops->set_ap_chanwidth ||
- 			    !(rdev->wiphy.features &
- 			      NL80211_FEATURE_AP_MODE_CHAN_WIDTH_CHANGE))
-@@ -7372,6 +7377,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
- 					     params->beacon.tail_len, 0);
- 	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params->chandef,
- 					  &beacon_check)) {
-+		GENL_SET_ERR_MSG(info, "Channel rejected by regulatory");
- 		err = -EINVAL;
- 		goto out;
- 	}
-@@ -7486,6 +7492,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
- 	err = rdev_start_ap(rdev, dev, params);
- 	if (!err) {
- 		wdev->links[link_id].ap.beacon_interval = params->beacon_interval;
-+		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
- 		wdev->links[link_id].ap.chandef = params->chandef;
- 		wdev->u.ap.ssid_len = params->ssid_len;
- 		memcpy(wdev->u.ap.ssid, params->ssid,
-@@ -7578,6 +7585,8 @@ static int nl80211_set_beacon(struct sk_buff *skb, struct genl_info *info)
- 	}
+diff --git a/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts b/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
+index d9aafe0531121..4b2fa1a49f051 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
++++ b/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
+@@ -1176,22 +1176,22 @@ cpu_trip_passive: passive {
+ 			};
  
- 	err = rdev_change_beacon(rdev, dev, params);
-+	if (!err)
-+		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
+ 			cooling-maps {
+-				cpu-critical {
++				map-critical {
+ 					cooling-device = <&fan 3 3>;
+ 					trip = <&cpu_trip_critical>;
+ 				};
  
- out:
- 	kfree(params->beacon.mbssid_ies);
-@@ -12252,6 +12261,7 @@ static int nl80211_parse_counter_offsets(struct cfg80211_registered_device *rdev
- static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
- {
- 	struct cfg80211_registered_device *rdev = info->user_ptr[0];
-+	struct cfg80211_beaconing_check_config beacon_check = {};
- 	unsigned int link_id = nl80211_link_id(info->attrs);
- 	struct net_device *dev = info->user_ptr[1];
- 	struct wireless_dev *wdev = dev->ieee80211_ptr;
-@@ -12376,8 +12386,13 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
- 		goto free;
+-				cpu-hot {
++				map-hot {
+ 					cooling-device = <&fan 2 2>;
+ 					trip = <&cpu_trip_hot>;
+ 				};
  
- skip_beacons:
--	if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &params.chandef,
--					   wdev->iftype)) {
-+	beacon_check.iftype = wdev->iftype;
-+	beacon_check.relax = true;
-+	beacon_check.reg_power =
-+		cfg80211_get_6ghz_power_type(params.beacon_after.tail,
-+					     params.beacon_after.tail_len, 0);
-+	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params.chandef,
-+					  &beacon_check)) {
- 		err = -EINVAL;
- 		goto free;
- 	}
-@@ -12413,6 +12428,10 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
- 	params.link_id = link_id;
- 	err = rdev_channel_switch(rdev, dev, &params);
+-				cpu-active {
++				map-active {
+ 					cooling-device = <&fan 1 1>;
+ 					trip = <&cpu_trip_active>;
+ 				};
  
-+	if (!err && (wdev->iftype == NL80211_IFTYPE_AP ||
-+		     wdev->iftype == NL80211_IFTYPE_P2P_GO))
-+		wdev->links[link_id].ap.csa_reg_power = beacon_check.reg_power;
-+
- free:
- 	kfree(params.beacon_after.mbssid_ies);
- 	kfree(params.beacon_csa.mbssid_ies);
-@@ -22654,6 +22673,8 @@ void cfg80211_ch_switch_notify(struct net_device *dev,
- 	case NL80211_IFTYPE_AP:
- 	case NL80211_IFTYPE_P2P_GO:
- 		wdev->links[link_id].ap.chandef = *chandef;
-+		wdev->links[link_id].ap.reg_power =
-+			wdev->links[link_id].ap.csa_reg_power;
- 		break;
- 	case NL80211_IFTYPE_ADHOC:
- 		wdev->u.ibss.chandef = *chandef;
-diff --git a/net/wireless/reg.c b/net/wireless/reg.c
-index 903e88297ce25..96d63898af798 100644
---- a/net/wireless/reg.c
-+++ b/net/wireless/reg.c
-@@ -2370,6 +2370,10 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
- 	}
- 
- 	for (link = 0; link < ARRAY_SIZE(wdev->links); link++) {
-+		struct cfg80211_beaconing_check_config config = {
-+			.iftype = iftype,
-+			.relax = true,
-+		};
- 		struct ieee80211_channel *chan;
- 
- 		if (!wdev->valid_links && link > 0)
-@@ -2382,6 +2386,7 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
- 			if (!wdev->links[link].ap.beacon_interval)
- 				continue;
- 			chandef = wdev->links[link].ap.chandef;
-+			config.reg_power = wdev->links[link].ap.reg_power;
- 			break;
- 		case NL80211_IFTYPE_MESH_POINT:
- 			if (!wdev->u.mesh.beacon_interval)
-@@ -2435,8 +2440,8 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
- 		case NL80211_IFTYPE_P2P_GO:
- 		case NL80211_IFTYPE_ADHOC:
- 		case NL80211_IFTYPE_MESH_POINT:
--			ret = cfg80211_reg_can_beacon_relax(wiphy, &chandef,
--							    iftype);
-+			ret = cfg80211_reg_check_beaconing(wiphy, &chandef,
-+							   &config);
- 			if (!ret)
- 				return ret;
- 			break;
+-				cpu-passive {
++				map-passive {
+ 					cooling-device = <&fan 0 0>;
+ 					trip = <&cpu_trip_passive>;
+ 				};
 -- 
 2.53.0
 
