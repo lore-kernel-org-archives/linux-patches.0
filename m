@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873708;
-	b=qOpiRe65y5sgPpe2jaOMKy4jxxh7j0vwrsC/2nVhijvuFmuz3sDXZgLvG2MfnPutExBN
-	 UaITSOOtBu6WSgD5nWfg0digTNeNSpw99A6WU3rXFcsJ/4gKH46ppJbNsSA6AVQEsQ2ZV
-	 XYNfd7CITH5FgsddLIn0LvDeQ5rx7QbfsgUlYCUUGbnxdaUhQ0McW/1x6hsZcdEsdBV7x
-	 Tn64I0afCyMMZs3toBzCm3B9CLAAnMci64yNeuBT0nw+0UHSpQj1WbEn2OOk5wu3lCQx0
-	 azlI3q3u/MDFHA5hchimFQE1Iu8IvP74uEHMZD6xHOeLz6W6bZ+0eBRjhEuynD2m4CQ==
+	t=1797873710;
+	b=IuFpNzRO2c+/35X6SCRrJ59rMQ/k2rR3g/Gj9WfvwzAf3XTVJe+c3W+0H8PyQs3PdfSD
+	 rE7diE5ltvtfEHRlPDaWkq6bO0LKcwDDQO5hV3dtGJ0Fdeiv8RLYNkbkiWabYeVqIJpLX
+	 1l2D6er3GAfw8rAyEIoNDm3fzkztYt92aD0G+GnbDOrTHMWrXYxYyVo/FlW98ooY0GnwT
+	 oI5uWXy671fhb4f6Yuz/HUv1IIBvVuYVi0TrAPefDKhc1LDKZZsELR4JR/43IFrsqOtzd
+	 gpz2jrl2ru8z1c0m1BJurPp6T/6XLW4Po7eI4UNCOy6E8hN5xVG5h812xP/wQhYmAYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873710;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=noxK7hxhpd/9+hnencMuxD49KMfOwZjoir3PmbkJKQg=;
-	b=JiilY9X4jDaTg/Q9a4xIGJ4vtUgw/z81XIjQVK/sRas6dcG8n5XXe/PN26okvmcQyZ6t
-	 udq3FIxLWUpmeLD5uNtgllQtxaqgaKw+iE1a/q4IQ0Du5w2QosjK9VuDHvS9wo/Cms59m
-	 uPZC7MkSXOQsz1Dz7F6gKy80mhrGpbAF+GVHgMrTKkGSY/h6Vzng9QuRt9Saip2CWLPTF
-	 ObLXr00GcxMSyxZ0CY26g0xt9aD/Itwx0gwQgFrG+dgOY2onBVetDlaW0Zvc1C69QH08N
-	 Zjb5PLgdfVK/iUC+5Nzc8GGYIn1IYiXJCqmvIf6rVeMO8Wp9UI/OlXWnnzFnZY7KwPQ==
+	bh=TaALGYjsr9B7L1WudRo7QMV5mbXQd0kBwQsygSgh+ek=;
+	b=lPhf/QBSKDIVtsPA6+NdDsb/2T5omxT54qsa7NPj/yPVWK6vG2zr9GZIR5DV2nQrf7JQ
+	 EoFx3m6jPPu9aJ5ZnxSGJ+Ewprj3pyPtIdM4YjHiuMLD34X6v0VijTOJwCn9RRnIU4lLr
+	 SiixyrmALHjqVCKl1EkinaMGwSYq2OwVmLlioAIYBnODSFQnkp11fmshzBiQ0ptIkdyKN
+	 75DU2CjisONDg1uuDkbS8ErJ59bttm4ddp92/Dz0m+6fRd+JACBqA8MKqSCeP6HEby2uN
+	 KExWR9LrvHdO5TM1LpueE5Yg63ykdGaEOgcXhdM1Mcd6GwJwcaomdF1XiLr1uBWWn9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sp6fbSDC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OylU4Xir;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBC0607EA9F;
-	Mon, 21 Dec 2026 17:21:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2977C607EABC;
+	Mon, 21 Dec 2026 17:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sp6fbSDC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE71B1F00ACA;
-	Mon, 21 Dec 2026 17:21:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OylU4Xir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5491F000DA;
+	Mon, 21 Dec 2026 17:21:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873707;
-	bh=noxK7hxhpd/9+hnencMuxD49KMfOwZjoir3PmbkJKQg=;
+	s=k20260515; t=1797873709;
+	bh=TaALGYjsr9B7L1WudRo7QMV5mbXQd0kBwQsygSgh+ek=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sp6fbSDC5MOybhGlcIHZkNj6cFobKt9PKylaeSxutGDC7bEoSXS4VnEhxQC5GcGu0
-	 YoMwOFs9270PW1QFRhYyuEOgi4kq9w8Gx8oLgwk4RIy3cRyMmpmR8pbu802jvCJ6ut
-	 zJQUcwfsp+haEitAz//26kHIinPFUI5EsrV3nm+lg27dQiSXk/EN/06+LquopG3kTg
-	 cu5dKWs4IeEuAc66T2qngFy4TbP2MOgTpta0dnLQ2rGLDtu2EPqbnfgDYRpko1UFJ2
-	 GZxBm66AQ1N5VHAtAmrAgJBy8RpAA7u1bjPg0NC4il2GMQP7Nna7+65zvvwKV0HeQt
-	 zbVHHfVuc/N0w==
+	b=OylU4XirJmkiz7FyFhDfyUsVSbHCb2UClIFstPjMZic+YZPqJ5VCAlxZTmG1WDOzh
+	 /wIVAgLxGCtlkmHRkP3L7n+ep4uVcwyveNdKAL1U50udVQN/JlH/uoy16pj8JiH5Sk
+	 bmULwPw84VxA7wCCLPIWif1gVvYCaP7NkFNWGP9HsAtjjRCQL2NpyOALK0t8cVgEsl
+	 9yXS7OgKxeC/YXOhBFUHOwmNT21TD7O7ecf0ETfI/SvUzWioqE4HuFiUKAaGiMx+0u
+	 YUZwTZK85ZjVFtxcYwC635FUuRCXyMFIV/mjXipt5Md4una0mg5xLLM6n3d9DUOCGj
+	 t9RKDmvT6drNw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sean Rhodes <sean@starlabs.systems>,
-	Ulf Hansson <ulfh@kernel.org>,
+Cc: Julian Braha <julianbraha@gmail.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ulf.hansson@linaro.org,
-	linux-mmc@vger.kernel.org,
+	agross@kernel.org,
+	andersson@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] mmc: rtsx_usb_sdmmc: start card power-up at 3.3V
-Date: Mon, 21 Dec 2026 11:53:12 -0500
-Message-ID: <20261221171316.1184659-277-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] tee: remove TZMEM_MODE_GENERIC
+Date: Mon, 21 Dec 2026 11:53:13 -0500
+Message-ID: <20261221171316.1184659-278-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,362 +73,381 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sean Rhodes <sean@starlabs.systems>
+From: Julian Braha <julianbraha@gmail.com>
 
-[ Upstream commit ddbf084a77740dcb8f46fcd3625d9310d47e197a ]
+[ Upstream commit 35abc3cd8ab65dd7d07d4fc48a0d7048ce47d055 ]
 
-A UHS session can leave the SD pads and SD18 regulator configured for
-1.8V. The power-off path disables card power and suspends the regulator,
-but does not restore their voltage selection.
+'select' does not work on config options in a 'choice', so currently it is
+possible to enable QCOMTEE without QCOM_TZMEM_MODE_SHMBRIDGE, even though
+this is needed at runtime.
 
-On the next power-up, this stale state remains until after the MMC core
-requests its initial signal voltage. Restore the SD pads and SD18 regulator
-to 3.3V before enabling card power, as the old rts5139 driver did.
+There are no users of the generic allocator option,
+QCOM_TZMEM_MODE_GENERIC, so let's remove it. Then, we can remove the
+containing choice..endchoice, which allows the 'select' to work as
+intended.
 
-Tested: StarLite ADL with an RTS5129 tray reader; repeated 1.8V UHS
-        sessions, power cycles, and tray removal/reinsertion.
-Tested: StarFighter MTL with an RTS5129 trayless reader; repeated 1.8V
-        UHS sessions, power cycles, and card removal/reinsertion.
-Tested: Both systems re-enumerated the card after every cycle.
-
-Signed-off-by: Sean Rhodes <sean@starlabs.systems>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Suggested-by: Arnd Bergmann <arnd@arndb.de>
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260807175041.3299349-1-julianbraha@gmail.com
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ddbf084a7774` to the checked-out Linux v7.3.6 tree.** After
-a 1.8 V UHS session, this driver can power the card up again while the
-SD pads and SD18 regulator still select 1.8 V. The MMC core requests 3.3
-V only after the driver has enabled card power. The author reported
-probe timeouts from this sequence and successful re-enumeration after
-every tested cycle on two RTS5129 systems. The five-line patch applies
-cleanly, and the patched driver object compiled against this checkout.
-[Local power sequence](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:972) · [MMC core
-ordering](/home/sasha/linux-cve/drivers/mmc/core/core.c:1338) · [Timeout
-report](https://lore.kernel.org/linux-
-mmc/20260305194052.5120-3-sean@starlabs.systems/) · [Final hardware test
-report](https://lore.kernel.org/linux-mmc/50fc5e8a29e3a5e9a64c64c5f775d7
-58dce39b71.1787603965.git.sean@starlabs.systems/)
+Backport `35abc3cd8ab6` to the checked-out **v7.3.6** tree. I reproduced
+a configuration in which QCOMTEE builds successfully but its shared-
+memory registration callback compiles to an immediate return of zero.
+With the patch, the same configuration builds a callback that calls
+`qcom_tzmem_shm_bridge_create()`. That distinction matters on firmware
+that requires buffers to be registered before QTEE will use them.
+[QCOMTEE maintainer’s explanation](https://lore.kernel.org/all/4da5a8eb-
+3d22-4aa6-9fc2-31143aad384a@oss.qualcomm.com/)
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `mmc: rtsx_usb_sdmmc`. Action verb `start`.
-The intent is to establish 3.3 V before applying card power. |
-| 1.2 Tags | `Signed-off-by: Sean Rhodes <sean@starlabs.systems>` and
-`Signed-off-by: Ulf Hansson <ulfh@kernel.org>`. Three `Tested:` entries
-in the body describe the StarLite ADL RTS5129 tray reader, the
-StarFighter MTL RTS5129 trayless reader, and successful re-enumeration
-after every tested cycle. The commit has no `Fixes:`, `Reported-by:`,
-`Tested-by:`, `Reviewed-by:`, `Acked-by:`, `Link:`, or `Cc:` trailer. |
-| 1.3 Body | The author identifies retained voltage selection across
-power-off as the cause. The final message records repeated UHS sessions,
-power cycles, and removal/reinsertion on both systems. It gives no
-affected kernel version, numerical cycle count, or pre-fix failure rate.
-|
-| 1.4 Hidden fix | The subject describes the desired startup sequence.
-The body and earlier submission establish its corrective purpose: an
-actual probe can time out when the reader inherits 1.8 V. [Earlier
-submission](https://lore.kernel.org/linux-
-mmc/20260305194052.5120-3-sean@starlabs.systems/) |
+- **1.1 Record:** Subsystem `tee`, action `remove`. The subject names
+  the deleted configuration symbol. The intent is to make QCOMTEE’s
+  existing SHM Bridge dependency effective.
+- **1.2 Record:** `Suggested-by` Arnd Bergmann `<arnd@arndb.de>`.
+  `Signed-off-by` Julian Braha `<julianbraha@gmail.com>`. `Reviewed-by`
+  Arnd Bergmann `<arnd@arndb.de>`, Nathan Chancellor
+  `<nathan@kernel.org>`, and Bartosz Golaszewski
+  `<bartosz.golaszewski@oss.qualcomm.com>`. Final `Signed-off-by` Nathan
+  Chancellor `<nathan@kernel.org>`. The commit has one `Link` trailer
+  and no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. [Link trailer](https://patch.msgid.link/20260807175041.329934
+  9-1-julianbraha@gmail.com)
+- **1.3 Record:** The author identifies a Kconfig `select` targeting a
+  member of a `choice`. Kconfig can retain the generic default while
+  enabling QCOMTEE. The message describes a runtime dependency and gives
+  no affected release, crash trace, or hardware test result.
+- **1.4 Record:** This is a functional fix behind a removal subject. It
+  changes which implementation a valid QCOMTEE configuration compiles.
+  Generic allocation remains available when SHM Bridge is disabled.
 
-### Phase 2 — Diff analysis
+### Phase 2 · Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/mmc/host/rtsx_usb_sdmmc.c`,
-**+5/−0**. One hunk in `sd_power_on()` adds a comment and two masked
-register writes. |
-| 2.2 Before and after | The first command batch previously selected the
-SD interface, set sharing mode, and enabled its clock. The patch
-prepends writes to `SD_PAD_CTL` and `LDO_POWER_CFG`. The driver sends
-that batch and checks the result before enabling pulls and issuing
-`PARTIAL_POWER_ON`. [Power-up sequence](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:982) |
-| 2.3 Mechanism | Hardware initialization ordering.
-`sdmmc_switch_voltage()` sets both selectors to 1.8 V during UHS
-operation. `sd_power_off()` disables the clock and outputs, cuts card
-power, and suspends the regulator. Its writes leave the two voltage-
-selection fields untouched. [Voltage switch](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1220) · [Power-off
-sequence](/home/sasha/linux-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1031)
-|
-| 2.4 Quality | The patch uses the exact register masks and values
-already used by this driver for 3.3 V. The batch grows from three
-commands to five, within its 254-command capacity. The overcurrent check
-still precedes the writes, and a batch-transfer error still returns from
-`sd_power_on()` before partial power is enabled. Regression risk is low.
-[Command encoding and transfer](/home/sasha/linux-
-cve/drivers/misc/cardreader/rtsx_usb.c:212) |
+- **2.1 Record:** `drivers/firmware/qcom/Kconfig` changes by +5/−21 and
+  `drivers/firmware/qcom/qcom_tzmem.c` by +2/−2. Total +7/−23 across two
+  files. No function body changes.
+- **2.2 Record:** The Kconfig hunk replaces the generic-default choice
+  with a standalone SHM Bridge boolean depending on `QCOM_TZMEM`. The
+  first C hunk compiles the generic stubs whenever that boolean is off.
+  The second makes the existing bridge implementation the other branch.
+- **2.3 Record:** This is a configuration correctness bug. The old
+  choice can override the driver’s intended selection. The standalone
+  boolean honors it for both built-in and modular QCOMTEE.
+- **2.4 Record:** The patch is narrow and preserves the allocator’s
+  existing runtime checks for unsupported firmware and listed platforms.
+  Its material regression risk is on configurations that previously
+  compiled generic mode and will now attempt bridge initialization at
+  SCM probe. The SM7125 case is detailed in phase 8.
 
-### Phase 3 — Git history
+### Phase 3 · History
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The power-on sequence, power-off writes, and voltage-
-switch writes trace to `c7f6558d84afe`, Roger Tseng’s original Realtek
-USB SD/MMC host driver. It entered mainline in the v3.16 merge window.
-The MMC core in that release also invoked the power-up callback before
-selecting the initial signal voltage. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. Independently
-verified that `c7f6558d84afe` is an ancestor of local `HEAD`. |
-| 3.3 Related history | `9939ac6ca0f5d` added initial clocks,
-`d2e6fb2c31a07` added overcurrent handling, and `7185b6d33b170`
-addressed false card detection following an initialization timeout. The
-last change suppresses a misleading card-present signal. It does not
-program the voltage selectors. |
-| 3.4 Author | Sean Rhodes also authored `7185b6d33b170` for this
-driver. The checkout names Ulf Hansson, the candidate’s committer and
-second signatory, as the MMC maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:18673) |
-| 3.5 Prerequisites | No prerequisite identified. Every helper,
-register, mask, and value is already in v7.3.6. The entire local driver
-file is byte-identical to the candidate’s parent version. |
+- **3.1 Record:** Blame dates the allocator choice to `84f5a7b67b61` and
+  its bridge member to `f86c61498a57`, both first present in v6.11. The
+  invalid selection began with `d6e290837e50` (“tee: add Qualcomm TEE
+  driver”), first present in v6.18. All three are ancestors of this
+  checkout.
+- **3.2 Record:** There is no `Fixes` trailer. I independently traced
+  the selecting line to `d6e290837e50` and verified the original driver
+  commit.
+- **3.3 Record:** Relevant local history includes `8aa1e3a6f0ff`, which
+  exported bridge create/delete, `9941fe8a04f3`, which fixed probe
+  retry, and `efa67bcf1a14`, which changed one-time initialization. The
+  current source still contains the original choice and selector.
+- **3.4 Record:** `MAINTAINERS` lists Julian Braha as a Kconfig
+  reviewer, Nathan Chancellor as a Kconfig maintainer, and Bartosz
+  Golaszewski as the Qualcomm TrustZone allocator maintainer. The path-
+  limited author search found this candidate as Braha’s only matching
+  commit in the searched Qualcomm firmware and TEE directories.
+- **3.5 Record:** The candidate uses the driver, allocator, and bridge
+  helpers already present locally. It applies and builds independently.
+  The later Kconfig diagnostic discussed during review is a consumer of
+  this cleanup, not a prerequisite. [Review discussion](https://lore.ker
+  nel.org/all/20260831235305.GA2963642@ax162/)
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 · Mailing lists
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` found the August 24 standalone
-submission by exact patch ID. Earlier postings were March 5 v2 2/6,
-March 12 v2 RESEND 2/6, and May 13 RFC 2/2. All four voltage patches
-have the same patch ID. In March, Ulf asked about using the voltage-
-switch callback and identified the core ordering constraint. In
-September, he explicitly asked whether to tag the patch for stable. Sean
-confirmed it was a fix. The final thread contains no NAK, and August was
-the latest matching submission found. [March
-review](https://lore.kernel.org/linux-
-mmc/CAPDyKFq35KvzVSNJwY=JsjWKXFTt6dX4hSdMMF6QkWAW1TkSdA@mail.gmail.com/)
-· [September maintainer reply](https://lore.kernel.org/linux-
-mmc/CAPx+jO-TodBfjkJ6SV39LHWyTKDRj=P-Fq-VnfT=kin4VBKkvw@mail.gmail.com/)
-· [Author’s reply](https://lore.kernel.org/linux-
-mmc/CABtds-2y94frC+4T9nsDzO8oSBE7CjrW20=MrgiTGUoFqZFwaQ@mail.gmail.com/)
-|
-| 4.2 Recipients | `b4 dig -w` and the message headers identify Ulf
-Hansson as the addressee, with Sean Rhodes, Greg Kroah-Hartman, `linux-
-mmc`, and `linux-kernel` copied. Ulf replied. The commit records no
-formal `Reviewed-by:`. |
-| 4.3 Bug evidence | The March submission identifies spurious probe
-timeouts after a prior 1.8 V session and names an RTS5129 with a Lexar 2
-TB SDXC card. The final submission reports successful repeated re-
-enumeration on the tray and trayless systems. Two tested systems are
-documented. The number of affected users and the pre-fix failure
-frequency are unknown. [March report](https://lore.kernel.org/linux-
-mmc/20260305194052.5120-3-sean@starlabs.systems/) · [August
-tests](https://lore.kernel.org/linux-mmc/50fc5e8a29e3a5e9a64c64c5f775d75
-8dce39b71.1787603965.git.sean@starlabs.systems/) |
-| 4.4 Series context | The March series also covered tray detection, UHS
-capabilities and timing, and runtime PM. The May RFC paired voltage
-setup with tray detection. The August submission isolated the same
-voltage change and documented testing with a trayless reader as well.
-The local code and clean-apply check establish that it stands alone.
-[March series](https://lore.kernel.org/linux-
-mmc/20260305194052.5120-1-sean@starlabs.systems/) · [May
-RFC](https://lore.kernel.org/linux-
-mmc/cover.1778672403.git.sean@starlabs.systems/) |
-| 4.5 Stable discussion | Ulf’s question about stable tagging is
-verified in the MMC thread. Separate stable-list searches returned HTTP
-errors, so any additional nomination, objection, or rationale on that
-list remains unverified. |
+- **4.1 Record:** `b4 dig` matched v3 by patch ID. `b4 dig -a` returned
+  v2 and v3, and v3 linked the differently titled v1. V1 removed the
+  ineffective `select`. V2 removed the choice but lost the intended
+  compile-time fallback. At Arnd’s request, v3 restored that fallback.
+  Nathan’s remaining comment concerned readability of the negative
+  preprocessor condition. I found no v4 or unresolved objection in the
+  retrieved threads. [V1](https://lore.kernel.org/all/20260715092539.183
+  84-1-julianbraha@gmail.com/) · [V2 review](https://lore.kernel.org/all
+  /a2c4c420-d7df-4fad-a952-e77192e1822b@app.fastmail.com/) · [V3
+  review](https://lists.trustedfirmware.org/archives/list/op-tee%40lists
+  .trustedfirmware.org/thread/K2WCS752MNDS4PU3JA5EXH2J25H5TI27/)
+- **4.2 Record:** `b4 dig -w` showed QCOMTEE maintainer Amirreza
+  Zarrabi, TEE maintainer Jens Wiklander, Bartosz, Arnd, Nathan, and the
+  OP-TEE and Linux kernel lists among the recipients. Arnd, Nathan, and
+  Bartosz supplied the final reviews. [V3 thread](https://lore.kernel.or
+  g/all/20260807175041.3299349-1-julianbraha@gmail.com/)
+- **4.3 Record:** The author found the issue with the Kconfig analyzer
+  `kconfirm`. Harshal Dev confirmed that TrustZone can refuse the
+  unregistered memory. Amirreza identified the precise failing
+  combination: firmware has SHM Bridge enabled while Linux has compiled
+  it out. The thread establishes the failure mechanism but gives no
+  affected-user count. [Harshal’s confirmation](https://lore.kernel.org/
+  all/6600d003-709e-4186-98c4-a9ac263d7d6b@oss.qualcomm.com/) ·
+  [Amirreza’s clarification](https://lore.kernel.org/all/4da5a8eb-3d22-
+  4aa6-9fc2-31143aad384a@oss.qualcomm.com/)
+- **4.4 Record:** V3 was a single patch. The Kbuild discussion concerned
+  a subsequent diagnostic for selecting choice members. [Kbuild follow-
+  up](https://lore.kernel.org/all/20260917234456.GA1570097@ax162/)
+- **4.5 Record:** The retrieved threads contain no explicit stable-
+  backport request or objection. Direct stable-archive searches returned
+  HTTP 403/503, so separate stable-list discussion remains unverified.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 · Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `sd_power_on()` is the sole modified function.
-|
-| 5.2 Callers | Its sole direct caller in this driver is
-`sd_set_power_mode()` in the `MMC_POWER_UP` case. `sdmmc_set_ios()`
-invokes it with `ucr->dev_mutex` held. The host registers
-`sdmmc_set_ios` as its `.set_ios` callback. [Direct
-caller](/home/sasha/linux-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1066) ·
-[Locking](/home/sasha/linux-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1151)
-· [Host callbacks](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1300) |
-| 5.3 Callees | `sd_power_on()` builds and sends the register batch,
-enables the package-specific pulls, applies partial power, then proceeds
-to full power and output enable. Both new writes use the existing batch
-and its existing USB transfer. [Driver
-implementation](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:972) |
-| 5.4 Reachability | Card-detection work runs `mmc_rescan()` →
-`mmc_rescan_try_freq()` → `mmc_power_up()` → `mmc_set_initial_state()` →
-`.set_ios` → `sd_set_power_mode()` → `sd_power_on()`. Only after this
-does `mmc_power_up()` call `mmc_set_initial_signal_voltage()`, which
-tries 3.3 V first. Physical card reinsertion reaches this path through
-normal detection without a privileged command.
-[Rescan](/home/sasha/linux-cve/drivers/mmc/core/core.c:2099) · [Power-up
-ordering](/home/sasha/linux-cve/drivers/mmc/core/core.c:1346) · [Initial
-voltage selection](/home/sasha/linux-cve/drivers/mmc/core/core.c:1177) |
-| 5.5 Similar patterns | The local driver’s 3.3 V callback provides an
-exact match for both masked writes. Historical `rts5139` also selected
-3.3 V during `sd_init_power()` before card power-on. Its SD18 regulator
-write was conditional on `asic_code`, a detail that limits the
-historical analogy. The current driver’s own callback uses both writes.
-[Local 3.3 V implementation](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1220) |
+- **5.1 Record:** The changed guards select implementations of
+  `qcom_tzmem_init()`, `qcom_tzmem_init_area()`, and
+  `qcom_tzmem_cleanup_area()`. They also enclose the exported bridge
+  create/delete implementations. [Allocator source](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_tzmem.c:53)
+- **5.2 Record:** SCM probe reaches allocator initialization through
+  `qcom_tzmem_enable()` and `qcom_tzmem_do_init()`. Pool allocation or
+  growth calls the area initializer. Pool destruction calls area
+  cleanup. QCOMTEE’s shared-memory registration and unregistration
+  callbacks use the exported bridge helpers. [SCM
+  probe](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2862) ·
+  [QCOMTEE callbacks](/home/sasha/linux-
+  cve/drivers/tee/qcomtee/shm.c:102)
+- **5.3 Record:** Bridge initialization checks the platform list and
+  calls `qcom_scm_shm_bridge_enable()`. When the bridge is active,
+  create/delete issue SCM operations. With bridge support compiled out,
+  the public header supplies a create stub returning zero and an empty
+  delete stub. [Allocator implementation](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_tzmem.c:90) · [Header
+  stubs](/home/sasha/linux-
+  cve/include/linux/firmware/qcom/qcom_tzmem.h:65)
+- **5.4 Record:** A userspace QTEE object invocation reaches
+  `qcomtee_object_do_invoke_internal()`, which allocates message buffers
+  from the TEE pool. The pool calls `qcomtee_shm_register()` before the
+  invocation passes buffer addresses to SCM. The defect therefore
+  affects ordinary service calls from a process with access to the
+  device. [Invocation](/home/sasha/linux-
+  cve/drivers/tee/qcomtee/core.c:743) · [Buffer
+  registration](/home/sasha/linux-cve/drivers/tee/qcomtee/shm.c:102)
+- **5.5 Record:** A repository-wide symbol search found QCOMTEE as the
+  only selector of this bridge symbol. The generic symbol occurs only in
+  the choice and allocator guard. The arm64 defconfig explicitly sets
+  `QCOMTEE=m` and SHM Bridge `y`, so it already avoids the mismatch.
+  [arm64 defconfig](/home/sasha/linux-
+  cve/arch/arm64/configs/defconfig:275)
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 · Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The Makefile confirms `7.3.6`. Local `sd_power_on()`
-goes directly from command initialization to `CARD_SELECT`, leaving the
-inherited voltage in place. [Version](/home/sasha/linux-cve/Makefile:2)
-· [Affected code](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:982) |
-| 6.2 Backport difficulty | **Clean apply.** Local `HEAD` and the
-candidate parent both contain driver blob `bf37fab233cf0`. `git apply
---check --index --verbose` passed, and a temporary copy of the patched
-driver compiled to an x86-64 object against the checkout’s v7.3.6 build
-headers. No adjustments are needed. |
-| 6.3 Equivalent fixes | Inspection of the local power sequence and
-path-limited history found no equivalent early voltage reset. The
-existing 3.3 V callback runs too late to set the voltage at initial
-power application. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. Both the ineffective selector and the generic-default
+  choice are present. [Selector](/home/sasha/linux-
+  cve/drivers/tee/qcomtee/Kconfig:8) · [Choice](/home/sasha/linux-
+  cve/drivers/firmware/qcom/Kconfig:37)
+- **6.2 Record:** `git apply --check` passed against this checkout. The
+  exact diff also applied to an isolated copy of the target files
+  without adjustment. Local allocator changes do not conflict with
+  either C hunk.
+- **6.3 Record:** There is no equivalent local fix. Six paired arm64
+  `olddefconfig` runs produced the following results.
 
-### Phase 7 — Subsystem context
+| Configuration input | SHM Bridge on v7.3.6 | SHM Bridge after patch |
+|---|---:|---:|
+| QCOMTEE built in, allocator mode unspecified | `n` | `y` |
+| QCOMTEE built in, existing generic selection | `n` | `y` |
+| QCOMTEE modular, existing generic selection | `n` | `y` |
+| QCOMTEE, SCM, and TZMEM all modular | `n` | `y` |
+| QCOMTEE disabled, generic selected | `n` | `n` |
+| QCOMTEE disabled, bridge explicitly selected | `y` | `y` |
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects the
-Realtek USB SD/MMC host driver. The shared MMC core establishes the call
-order but requires no modification. |
-| 7.2 Activity | The latest 20 local `drivers/mmc/` history entries
-include active host-driver and core fixes. The Realtek driver has
-received power-sequencing and detection work, while the affected
-initialization lines still blame to the original driver. |
+### Phase 7 · Subsystem context
 
-### Phase 8 — Impact and risk
+- **7.1 Record:** **IMPORTANT**, platform-specific. The affected paths
+  implement Qualcomm trusted-firmware communication and shared memory
+  for QTEE clients.
+- **7.2 Record:** The last 20 local subsystem commits show active
+  maintenance, including SCM probe handling, TZMEM initialization, PAS
+  services, and QCOMTEE fixes. File history distinguishes those changes
+  from this configuration defect.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of supported Realtek USB readers with
-`CONFIG_MMC_REALTEK_USB` and its `MISC_RTSX_USB` dependency. RTS5129 is
-the hardware directly covered by the final tests. The workspace’s
-current `.config` disables MMC, so runtime evidence comes from the
-author’s machines. [Driver configuration](/home/sasha/linux-
-cve/drivers/mmc/host/Kconfig:990) |
-| 8.2 Trigger | A card runs a 1.8 V UHS session and subsequently
-undergoes another power-up while the reader retains the selectors. The
-author exercised ordinary power cycles and physical removal/reinsertion.
-No timing race or privileged software operation is required for that
-sequence. Its frequency in the field is unknown. |
-| 8.3 Severity | **MEDIUM.** An affected card can time out during
-initialization and fail to enumerate on that attempt, preventing access
-to the card. The evidence establishes a device-availability issue.
-[Probe timeout report](https://lore.kernel.org/linux-
-mmc/20260312121559.19197-3-sean@starlabs.systems/) |
-| 8.4 Risk versus benefit | **High benefit for affected users, low
-regression risk.** The patch restores the known starting voltage before
-card power and preserves later UHS negotiation. The principal
-uncertainty is hardware coverage: the driver-wide change applies beyond
-the two RTS5129 systems in the final report. |
+### Phase 8 · Impact and risk
 
-### Phase 9 — Synthesis
+- **8.1 Record:** The affected population is users of a kernel
+  configured with QCOMTEE and generic TZMEM on a platform whose secure
+  firmware requires bridge registration.
+- **8.2 Record:** The configuration mismatch is deterministic. An
+  ordinary QTEE request can encounter it once such a kernel is deployed.
+  Access depends on device permissions. Field prevalence and
+  unrestricted unprivileged access are unverified.
+- **8.3 Record:** **High functional severity for affected users.** QTEE
+  services that need registered message buffers can fail even though
+  Linux reports registration success. The evidence establishes loss of
+  driver functionality. It supplies no observed security breach,
+  corruption, or kernel panic from this defect.
+- **8.4 Record:** The benefit is restoring a required driver operation.
+  The implementation risk is generally low, with one concrete platform
+  caveat. Upstream `e2467151dcab0` documents boot-time RCU stalls with
+  SHM Bridge on SM7125. This checkout supports SM7125 and lacks that
+  platform exclusion. A custom kernel switching from generic mode could
+  newly encounter that issue. The one-line SM7125 workaround also
+  applies cleanly alongside the candidate and merits consideration for
+  those deployments. [SM7125 fix](https://git.kernel.org/linus/e2467151d
+  cab02a7b134eac32b74fb8267bc2a24)
 
-**9.1 Record:** The case for backporting rests on the local register
-ordering, the reported probe symptom, repeat testing on two reader
-configurations, and an exact source match. The limits are the breadth of
-hardware testing and the absence of a quantified pre-fix failure rate.
-Neither is needed to establish the ordering error in v7.3.6.
+### Phase 9 · Synthesis
 
-**9.2 Record:** The six requested stable criteria all pass. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10)
+- **9.1 Record:** The case for backporting rests on a reproduced invalid
+  configuration, compiled-object proof of skipped registration,
+  maintainer confirmation of the firmware consequence, and a clean two-
+  file fix. The main counterweight is SM7125 exposure when changing
+  allocator mode. The stock arm64 defconfig already enables the bridge.
+  Hardware execution, affected-user count, and separate stable-list
+  discussion remain unverified.
+- **9.2 Record:** The stable criteria apply as follows.
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Existing 3.3 V writes placed
-before card power. The author tested two systems, and the patched object
-compiled locally. |
-| Fixes a real user-visible bug | PASS | Earlier posting identifies
-probe timeouts, and the final posting records successful re-enumeration.
-|
-| Important issue | PASS | A failed probe prevents use of inserted
-media. This qualifies as a hardware correctness fix under the local
-rules. |
-| Small and contained | PASS | Five added lines in one driver function.
-|
-| No new feature or API | PASS | The change only initializes two
-existing hardware fields earlier. |
-| Applies to the local tree | PASS | Identical preimage and successful
-indexed apply check. |
+| Obviously correct and tested | PASS | Six before/after Kconfig pairs,
+targeted arm64 builds, and object-code inspection |
+| Fixes a real user-affecting bug | PASS | The old callback returns
+success without registering memory that firmware requires |
+| Important issue | PASS | Affected configurations lose QTEE service
+functionality |
+| Small and contained | PASS | +7/−23 across two files, with two C guard
+edits |
+| No new feature or API | PASS | Uses existing allocator implementations
+and driver interfaces |
+| Applies to this tree | PASS | Exact patch passes the apply check and
+builds against v7.3.6 |
 
-**9.3 Record:** The applicable exception is a hardware-specific power-
-sequencing fix for an existing driver.
-
-**9.4 Record:** Take the standalone patch as written for v7.3.6.
+- **9.3 Record:** No exception is needed. This is a runtime dependency
+  fix. The affected configuration can compile successfully before the
+  change.
+- **9.4 Record:** The verified loss of QTEE functionality warrants
+  backporting the candidate to this checkout.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject with path-limited Git history and read
-the complete upstream commit. Its subject, body, test entries, and sign-
-offs match the supplied candidate. |
-| 2 | Inspected the Git diff, full power-on/off functions, voltage
-callback, register definitions, and command encoder. Verified +5/−0,
-both masks, batch capacity, the existing error check, and ordering
-relative to `PARTIAL_POWER_ON`. |
-| 3 | Ran line-limited `git blame`, inspected the original driver and
-historical core, and checked ancestry against `HEAD` and release
-boundaries. The introducing commit is absent from v3.15 and present by
-v3.16-rc1. Reviewed the last 20 file commits, path-limited author and
-function searches, related commit messages and diffs, and `MAINTAINERS`.
-|
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the original messages
-and replies from the downloaded mailboxes. Recomputed patch IDs for all
-four voltage submissions, each matching `18b42a80e488`. Direct web
-access failed, but `b4` retrieved the MMC threads. Stable-specific HTTP
-and archive queries returned 403/404, leaving separate stable-list
-correspondence unverified. |
-| 5 | Used `git grep` and source inspection because semcode was
-unavailable. Verified callback registration, mutex scope, delayed rescan
-work, the UHS switch to 1.8 V, and the later initial-voltage callback.
-Compared the current driver with historical `rts5139` source. |
-| 6 | Checked `git describe HEAD`, the Makefile, driver blob IDs, and
-the indexed dry-run apply. Built the patched translation unit in `/tmp`
-and verified the resulting ELF object. This was a compile check. No
-local hardware run or full kernel build was performed. |
-| 7 | Read the MMC maintainer entry and the latest 20 path-limited MMC
-history entries to assess ownership and activity. |
-| 8 | Checked Kconfig, the host’s advertised UHS capabilities, USB
-device matching, the local `.config`, and both hardware test reports.
-Severity and risk are assessments of that evidence. Independent runtime
-testing, pre-fix failure frequency, and behavior across every supported
-reader remain unverified. |
-| 9 | Compared the findings with the checked-out stable rules and
-confirmed the candidate is in the inspected mainline history. The
-recommendation rests on the technical fix and its applicability to
-v7.3.6. |
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history and read the full Git message and trailers for
+  `35abc3cd8ab65dd7d07d4fc48a0d7048ce47d055`.
+- **Phase 2.** Checked `git show --numstat --patch`, `git diff --check`,
+  the local Kconfig choice evaluator, both allocator branches, and the
+  public header. The counts, selection logic, and stub behavior match
+  the analysis.
+- **Phase 3.** Ran line-limited blame on both changed files and the
+  QCOMTEE selector. Checked the introduction commits against release
+  tags and `HEAD` with `git merge-base --is-ancestor`. Reviewed path-
+  limited file, author, and related-commit histories and the relevant
+  `MAINTAINERS` entries.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four
+  messages in each of the v1 and v2 threads and all six in v3. The
+  revision search had intermittent HTTP 503 responses. Direct web access
+  to lore also failed, but the retrieved mailboxes and OP-TEE archive
+  supplied the original discussion. The separate stable-list search
+  remained inconclusive.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  source inspection to trace SCM probe, pool allocation and cleanup, TEE
+  ioctl dispatch, QTEE message allocation, bridge registration, and the
+  firmware call. Searched tracked sources and defconfigs for both mode
+  symbols.
+- **Phase 6.** Verified the release using `git describe HEAD` and the
+  Makefile. Compared the target blobs, checked and applied the exact
+  patch in isolation, and ran all twelve `olddefconfig` evaluations.
+  Built the arm64 allocator and QCOMTEE objects before and after the
+  fix, plus the patched generic allocator.
+- **Phase 7.** Read the subsystem documentation, maintainer entries, and
+  20 most recent local commits under Qualcomm firmware and QCOMTEE.
+- **Phase 8.** `llvm-objdump` showed the original
+  `qcomtee_shm_register()` returning zero immediately and the patched
+  callback calling `qcom_tzmem_shm_bridge_create()`. `llvm-nm` confirmed
+  the patched allocator exports the corresponding helpers. Checked the
+  SM7125 commit, local device trees and exclusion list, and verified
+  that its quirk applies alongside the candidate.
+- **Phase 9.** Compared the findings with the checkout’s stable rules
+  and verified upstream ancestry. Testing covered configuration and
+  targeted compilation. No physical Qualcomm hardware test or full-
+  kernel boot was performed. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
 **YES**
 
- drivers/mmc/host/rtsx_usb_sdmmc.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/firmware/qcom/Kconfig      | 26 +++++---------------------
+ drivers/firmware/qcom/qcom_tzmem.c |  4 ++--
+ 2 files changed, 7 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/mmc/host/rtsx_usb_sdmmc.c b/drivers/mmc/host/rtsx_usb_sdmmc.c
-index 55fb83f29328f..b77c1ee8618ad 100644
---- a/drivers/mmc/host/rtsx_usb_sdmmc.c
-+++ b/drivers/mmc/host/rtsx_usb_sdmmc.c
-@@ -982,6 +982,11 @@ static int sd_power_on(struct rtsx_usb_sdmmc *host)
- 	}
- 	dev_dbg(sdmmc_dev(host), "%s\n", __func__);
- 	rtsx_usb_init_cmd(ucr);
-+	/* Start SD init at 3.3V, like the old rts5139 driver. */
-+	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, SD_PAD_CTL,
-+			 SD_IO_USING_1V8, SD_IO_USING_3V3);
-+	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, LDO_POWER_CFG,
-+			 TUNE_SD18_MASK, TUNE_SD18_3V3);
- 	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, CARD_SELECT, 0x07, SD_MOD_SEL);
- 	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, CARD_SHARE_MODE,
- 			CARD_SHARE_MASK, CARD_SHARE_SD);
+diff --git a/drivers/firmware/qcom/Kconfig b/drivers/firmware/qcom/Kconfig
+index c7f8413ab996c..95b968d88dc39 100644
+--- a/drivers/firmware/qcom/Kconfig
++++ b/drivers/firmware/qcom/Kconfig
+@@ -34,33 +34,17 @@ config QCOM_TZMEM
+ 	tristate
+ 	select GENERIC_ALLOCATOR
+ 
+-choice
+-	prompt "TrustZone interface memory allocator mode"
+-	depends on QCOM_TZMEM
+-	default QCOM_TZMEM_MODE_GENERIC
+-	help
+-	  Selects the mode of the memory allocator providing memory buffers of
+-	  suitable format for sharing with the TrustZone. If in doubt, select
+-	  'Generic'.
+-
+-config QCOM_TZMEM_MODE_GENERIC
+-	bool "Generic"
+-	help
+-	  Use the generic allocator mode. The memory is page-aligned, non-cachable
+-	  and physically contiguous.
+-
+ config QCOM_TZMEM_MODE_SHMBRIDGE
+-	bool "SHM Bridge"
++	bool "TrustZone interface memory allocator: SHM Bridge"
++	depends on QCOM_TZMEM
+ 	help
+-	  Use Qualcomm Shared Memory Bridge. The memory has the same alignment as
+-	  in the 'Generic' allocator but is also explicitly marked as an SHM Bridge
+-	  buffer.
++	  Use Qualcomm Shared Memory Bridge as memory allocator. The memory has the
++	  same alignment as in the 'Generic' allocator, which is used when this option
++	  is disabled, but is also explicitly marked as an SHM Bridge buffer.
+ 
+ 	  With this selected, all buffers passed to the TrustZone must be allocated
+ 	  using the TZMem allocator or else the TrustZone will refuse to use them.
+ 
+-endchoice
+-
+ config QCOM_QSEECOM
+ 	bool "Qualcomm QSEECOM interface driver"
+ 	depends on QCOM_SCM=y
+diff --git a/drivers/firmware/qcom/qcom_tzmem.c b/drivers/firmware/qcom/qcom_tzmem.c
+index 9fca7d3029433..4ba798fe01af1 100644
+--- a/drivers/firmware/qcom/qcom_tzmem.c
++++ b/drivers/firmware/qcom/qcom_tzmem.c
+@@ -50,7 +50,7 @@ static struct device *qcom_tzmem_dev;
+ static RADIX_TREE(qcom_tzmem_chunks, GFP_ATOMIC);
+ static DEFINE_SPINLOCK(qcom_tzmem_chunks_lock);
+ 
+-#if IS_ENABLED(CONFIG_QCOM_TZMEM_MODE_GENERIC)
++#ifndef CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE
+ 
+ static int qcom_tzmem_init(void)
+ {
+@@ -67,7 +67,7 @@ static void qcom_tzmem_cleanup_area(struct qcom_tzmem_area *area)
+ 
+ }
+ 
+-#elif IS_ENABLED(CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE)
++#else
+ 
+ #include <linux/firmware/qcom/qcom_scm.h>
+ #include <linux/of.h>
 -- 
 2.53.0
 
