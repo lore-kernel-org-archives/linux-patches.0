@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874862;
-	b=YigV8lQuQZuFrSRiQW74D0sqvyjkEn+GjRAaO05VPvZMLVAACTU7qohLZFb/ZUXf9MOD
-	 +PeqHv/MQz/mMYqHuC+pT5U2JY+tGQ7xrSnwaASIcJ+2QL/rQoiRBO1LBL//DooB7G7Lb
-	 YmMJyu9PKOA5wURE7SpPjDQRN+Dh7l90b02iRmqXIdm6ienKVn5t4AwJv5163wbQFtXEE
-	 UCLifxO7QqwxUGRRKNfBPYWgfxINO+fCaf4n3XbvHJQsGIwQLVadU44tphwvjL71a6Z/A
-	 JMNTwB/wtqpMmG6vRBrDkPuPbCF0JP27epb5JDO9W//pLUClEuO0X9cshFCKIstxsOA==
+	t=1797874864;
+	b=CZsaY05v/ctLWZbFOCeFwdegNoD6lt5jotzQpvSNyN3SHy/wNNP95z8pJ7Ii9Hxni/+/
+	 Fd4zkcnyTB9BC9KttCGb7BDv+fsMabaVYmuYNPKHVZOfRl/Qc2hb7CIf3KiiAc9JKBMDF
+	 CKlr9bd34lCVrBpN4jDt9oZlTboQM8cNFNa4FbTxgGS+EYL04w0QVY0pOCR043pbOpx3X
+	 iYWafmtaA/Q9rcxgoqzsvjIoWcsk66pO0xO59AJqDaVc2BG4Cu4ydVAIbzRnmpY1j//xg
+	 5i3v7pX7VWDJKDzUD9UElF8sDqP4ot3aAgMe5GzY5T0uCtYUpveJoVh0/iABAjYa8sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874864;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=dzvtLfx6vpDL3zmoGkjaP1sEes0V+8pVDwcA5qAwHEQ=;
-	b=e63eZtIVx0w2eko/5SQNCEmoqjHwHnBXGauRHR9MPWsI69T12tOROWqnHpV5oY9g9nSo
-	 VoaBc2MmYGuKQv2LkB0FLyiEpYczphMjM8d1Vp8D7/SOGnjsLBCu8Nu9C8e8DL2SmgwxC
-	 4U1UGruKKnGCuRcuXx4vmpLtrIu0cgWUvIB6Ia8I8Cm/nDZckJiqZhfpadxwJUlphV/U7
-	 ewaX/i3QfUZAuEq7UEodJuxwxxcGS0QxLpvWUp/gbY8fy+k3y9gewtA6in0KxCrhJGnF9
-	 TjICYU8dluoVKa4dODN/QM76pPhm3+0t/FtdfEWP/yyHp/iV8SoLGP63LFwZj/8egYA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=PR8VZzLhmdJKypRqAdbr9ieizeSU5t3i24bW7WIZUiM=;
+	b=16+9boaciA2uRWv33WK2GLSh2AmQMvtsSci3oF6m2ubBxTV9kQ6d3Z6zCfQW9s1lIrrh
+	 xySuOj7GYr5EYzpoYmKpo5cUaQFRRJ/3LSFhFd3Wt3U3aPlnkOpf2H2yLJRV7k8GSOqdh
+	 RXqonQkotwVnPKUyLyC/WINFtsPQNXwn7rjN90GH7hoqKuIWoElqKJIzAf7wRWS1JtiNN
+	 3Sw6smTgr/v4YEDEPuJCPX8L+vPYcLNyttm0a3H0PEfnBwRHzXefyogSRr+G76DW2aHvh
+	 qNsUVZnFAu7h0iUC4bmu3DbVMoyESueYQNV6Fplny44XeH50cWg23JSN++2+p/NQ7JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hzi9VGQa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+P20dV1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E176157C09;
-	Mon, 21 Dec 2026 17:41:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729876157C25;
+	Mon, 21 Dec 2026 17:41:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hzi9VGQa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821101F000D9;
-	Mon, 21 Dec 2026 17:41:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+P20dV1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427151F000D9;
+	Mon, 21 Dec 2026 17:41:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874862;
-	bh=dzvtLfx6vpDL3zmoGkjaP1sEes0V+8pVDwcA5qAwHEQ=;
+	s=k20260515; t=1797874864;
+	bh=PR8VZzLhmdJKypRqAdbr9ieizeSU5t3i24bW7WIZUiM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hzi9VGQaN+vazplRCqB+/2K1XIn/PQ1dMkCj5fcYojikiaMtCy7jhFJsIRjQMBdCV
-	 8apJ5szNnm6ThPEhUCtXVEb6S7ADUeZ1Io908p6zfRxxBwK9mQHhpOg3mZRV+y2/BT
-	 WWtzCR1aGdo1QFiY7O3tsybllIJIHCgKV09sd0HEusSTtvU5gg7U4yYR5YywZ4CAc8
-	 wOrciOHF7KAGc45Adwen7x9cMM7YJj1i3x7P5Se8QI/SCk9TZ55uIV3tPXm3mJnPMv
-	 EElR1pBtow1BXA7PIOsRnsnJfnp8FWaxbFFY9ycFsaeGPVIpfIKmvKkUJ8N9JqjqeF
-	 5HJFfO6OhcDzQ==
+	b=D+P20dV173HTuFGM+Vn1V4OCPXAxVcfRkjeOI94QxEbaAL1CV5PO7fGhbENvIRaUj
+	 cTw1xJoDmjq5Cb+6jqo/+THgrX4Q1NCegXYZuC0LhvB1wW0r1op0YmqLOkjy4u+j4e
+	 dCLTpamq4EUOy+RHAkzjYNMntfteHZzLjs0BxUZE5NtCynLuCKolhzvt3/11ykiXrx
+	 6Ve6U9DH+VMwfK7B+Hv786lM3cErfrE/j15Y344fS9EUThntHtuaCpHzJUbkRiBYpR
+	 n6gjReac0HwBUAPUQEIw7DfqI72BwpJj78dFGCRaVG9pRy4241jknncBLhxniqO+Tc
+	 GUygaDQFVF4xw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ben Hoff <hoff.benjamin.k@gmail.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+Cc: David Cemin <dcemin@nvidia.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] media: hws: fix device info register field masks
-Date: Mon, 21 Dec 2026 12:03:39 -0500
-Message-ID: <20261221171316.1184659-904-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/acpi: add runtime PM suspend/resume to the ACPI controller
+Date: Mon, 21 Dec 2026 12:03:40 -0500
+Message-ID: <20261221171316.1184659-905-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,389 +68,386 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ben Hoff <hoff.benjamin.k@gmail.com>
+From: David Cemin <dcemin@nvidia.com>
 
-[ Upstream commit b157413c569b86de5da16479c3917c97c3d14b5d ]
+[ Upstream commit a41da0bb086e7c170755c4d2bbb0520e82a2a738 ]
 
-The baseline driver decodes the device version from bits 15:8 and the
-sub-version from bits 23:16 of HWS_REG_DEVICE_INFO. The current masks
-decode both fields one byte too low, reading the device version from a
-byte the baseline driver ignores and the sub-version from the device
-version field.
+The hda-acpi platform driver never enables runtime PM, so
+pm_runtime_force_suspend() in hda_acpi_suspend() skips the runtime
+callbacks. On resume the controller is therefore never re-initialised:
+azx_init_chip() is called only at probe time, so after S3 the codec
+verbs time out and audio is dead until the driver is rebound.
 
-hws_configure_hardware_capabilities() uses the device version to
-classify the hardware generation. An incorrect version can classify
-newer hardware as legacy, select the legacy capture path, and skip
-HWS_REG_DMA_MAX_SIZE programming.
+Add explicit runtime_suspend/runtime_resume callbacks and invoke them
+from the system-sleep paths, mirroring the pattern used by snd-hda-intel.
+Tested on an arm64 platform with the NVDA2014 controller: resume latency
+drops from 81.5 s to 3.6 s and audio is live immediately after wake.
 
-Correct both field masks and update the register layout documentation.
-
-Signed-off-by: Ben Hoff <hoff.benjamin.k@gmail.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Signed-off-by: David Cemin <dcemin@nvidia.com>
+Link: https://patch.msgid.link/20260912182120.1156356-1-dcemin@nvidia.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The wrong `HWS_REG_DEVICE_INFO` masks are in this 7.3.6 tree, and the
-two-line correction should be backported. Every probe and resume of an
-AVMatrix HWS card reads the hardware generation from the wrong byte, so
-newer cards stay on the legacy path and never get `HWS_REG_DMA_MAX_SIZE`
-programmed.
+Backport `a41da0bb086e` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138e`). Its ACPI HDA driver can mark the sound card awake
+without restarting the controller that carries codec commands. The
+author tested the fix on arm64 `NVDA2014` hardware and reported working
+audio immediately after S3, with resume time falling from **81.5 seconds
+to 3.6 seconds**. The patch applies cleanly to this checkout. [Local
+resume path](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:282) ·
+[Hardware test report](https://lore.kernel.org/linux-
+sound/20260912182120.1156356-1-dcemin@nvidia.com/)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [media: hws] [fix] [device-info register field masks are one
-byte too low]
+- **1.1 Record:** The subsystem is `ALSA: hda/acpi`; the verb is `add`.
+  The stated intent is to stop the controller on system suspend and
+  reinitialize it on resume.
+- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
+  David Cemin <dcemin@nvidia.com>`, `Link:
+  https://patch.msgid.link/20260912182120.1156356-1-dcemin@nvidia.com`,
+  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. The hardware test
+  is in the body. There is no separate reporter, tester, reviewer,
+  acknowledgment, `Fixes:`, or stable trailer.
+- **1.3 Record:** The author reports codec-command timeouts after S3 and
+  loss of audio until driver rebind. The diagnosis is that the system-
+  sleep path relies on runtime-PM callbacks while the driver never
+  enables runtime PM. The message identifies the tested controller and
+  architecture, gives before-and-after measurements, and specifies no
+  affected kernel version.
+- **1.4 Record:** Despite the verb `add`, this repairs an existing
+  operation. The driver already implements system suspend and resume,
+  and the author demonstrated a failure of that operation on supported
+  hardware. [Original submission](https://lore.kernel.org/linux-
+  sound/20260912182120.1156356-1-dcemin@nvidia.com/)
 
-**Step 1.2**
-Record: Tags present are only `Signed-off-by: Ben Hoff
-<hoff.benjamin.k@gmail.com>` and `Signed-off-by: Hans Verkuil
-<hverkuil+cisco@kernel.org>`. No `Fixes:`, `Reported-by:`, `Tested-by:`,
-`Reviewed-by:`, `Acked-by:`, `Link:`, or `Cc: stable`. Absence of those
-tags is expected for this review and is not a reason to reject.
+### Phase 2 — Diff
 
-**Step 1.3**
-Record: The in-tree driver reads the device version from bits 7:0 and
-the sub-version from bits 15:8. The baseline driver uses bits 15:8 and
-23:16. `hws_configure_hardware_capabilities()` classifies the generation
-from the version. A low version forces the legacy capture path and skips
-`HWS_REG_DMA_MAX_SIZE`. No stack trace, reproducer, or affected-version
-range is in the message. Root cause, as stated by the author: both
-fields are shifted down by one byte, so the version is taken from a byte
-the baseline driver ignores and the sub-version is taken from the real
-version field.
+- **2.1 Record:** One file changes, `sound/hda/controllers/acpi.c`, with
+  **41 additions and zero deletions**. The patch adds
+  `hda_acpi_runtime_suspend()` and `hda_acpi_runtime_resume()`, modifies
+  `hda_acpi_suspend()` and `hda_acpi_resume()`, and registers the
+  callbacks in `hda_acpi_pm`.
+- **2.2 Record:** The first hunk adds two helpers guarded by `chip &&
+  chip->running`. Suspend sets the codec wake bits in `WAKEEN`, stops
+  the chip, and enters link reset. Resume requests full chip
+  initialization and clears those wake bits. The second and third hunks
+  call the respective helper after the existing force-PM call succeeds
+  and before publishing ALSA state D3hot or D0. The fourth hunk installs
+  the runtime callbacks. The existing force-PM error returns still take
+  effect.
+- **2.3 Record:** This is a hardware-state restoration bug. The PM core
+  initializes runtime status to `RPM_SUSPENDED`, and force-suspend
+  checks that **status** to decide whether it can skip the callback. The
+  driver never marks the controller runtime-active. Stopping the chip
+  also clears `bus->chip_init`, which matters because the shared init
+  routine otherwise returns early. On wake, full initialization resets
+  the link, restores codec command and response I/O, and enables
+  interrupts. [PM core](/home/sasha/linux-
+  cve/drivers/base/power/runtime.c:2014) · [HDA chip initialization and
+  stop](/home/sasha/linux-cve/sound/hda/core/controller.c:615)
+- **2.4 Record:** The fix is contained and the ordering is correct for
+  this driver. The explicit calls deliver both hardware transitions even
+  when the PM core skips dispatch. The main regression consideration is
+  that the same system-sleep callbacks also serve hibernation. The
+  reported hardware test covers S3. [PM callback
+  mappings](/home/sasha/linux-cve/include/linux/pm.h:314)
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a cleanup disguised as one. The
-comment edit only documents the corrected layout.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame traces both force-PM calls and the probe-time
+  `azx_init_chip()` to `4b214c9bbe26b`, Daniel Dadap’s original ACPI HDA
+  driver. Ancestry checks place it in v6.16-rc1 and v6.16, outside
+  v6.15, and in the checked-out HEAD. Its first mainline release was
+  v6.16.
+- **3.2 Record:** There is no `Fixes:` target. Inspection of the blame-
+  identified introduction independently confirmed the original sleep
+  handlers and probe-only initialization.
+- **3.3 Record:** The intervening file history changes the sleep-PM
+  macro (`ebaa3bf415e7f`), makes match data static and const
+  (`aca89f1be6bd3`), and moves the driver (`2d9223d2d64cb`). None
+  supplies controller restoration on resume. The candidate is
+  standalone.
+- **3.4 Record:** The bounded HDA author history identified this patch
+  as David Cemin’s contribution in the searched range. `MAINTAINERS`
+  lists Jaroslav Kysela and Takashi Iwai for sound. Iwai signed off and
+  committed the change. [Sound maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25610)
+- **3.5 Record:** No prerequisite surfaced. The register mask, register-
+  access macros, and stop, reset, and init helpers all exist locally.
+  The subsequent upstream change to this file through the inspected
+  `origin/master` only converts allocations in probe.
 
-**Step 2.1**
-Record: `drivers/media/pci/hws/hws_pci.c` changes two macros.
-`drivers/media/pci/hws/hws_reg.h` updates the layout comment (about 6
-insertions, 5 deletions). No functions are edited. Scope: single-driver,
-surgical.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2**
-Record: Before, `DEVINFO_VER` is `GENMASK(7, 0)` and `DEVINFO_SUBVER` is
-`GENMASK(15, 8)`. After, they are `GENMASK(15, 8)` and `GENMASK(23,
-16)`. `DEVINFO_YV12`, `DEVINFO_HWKEY`, and `DEVINFO_PORTID` are
-unchanged. The new sub-version mask (bits 23:16) sits next to the
-existing HW-key mask (bits 27:24) and does not overlap it. This runs on
-the probe and resume path inside `read_chip_id()`, which feeds
-`hws_configure_hardware_capabilities()`.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
+  search returned a single standalone v1. The retrieved two-message
+  thread contains the submission and Iwai’s reply accepting it for his
+  `for-next` branch. The reply raises no objection, requests no
+  revision, and makes no stable nomination. [Maintainer
+  reply](https://lore.kernel.org/linux-sound/87jyopwrsw.wl-
+  tiwai@suse.de/)
+- **4.2 Record:** The submission went to Iwai, with Kysela, `linux-
+  sound`, and `linux-tegra` copied. Iwai’s reply establishes maintainer
+  involvement. Recipient status alone supplies no independent testing
+  evidence. [Submission and recipients](https://lore.kernel.org/linux-
+  sound/20260912182120.1156356-1-dcemin@nvidia.com/)
+- **4.3 Record:** The linked submission is the firsthand bug report and
+  test result. It documents one `NVDA2014` platform. The thread provides
+  no affected-user count or independent hardware reproduction.
+- **4.4 Record:** The revision and author/subject searches found the
+  patch and its reply. There is no numbered series or companion patch
+  identified by either source.
+- **4.5 Record:** Stable-list-filtered searches found no matching
+  discussion by exact subject or by `NVDA2014` plus `resume`. Some
+  direct archive requests failed, so archive-wide absence is unverified.
+  The verdict does not depend on nomination history.
 
-**Step 2.3**
-Record: Logic/correctness bug. `read_chip_id()` does
-`FIELD_GET(DEVINFO_VER, reg)` into `device_ver`. The capability function
-then does:
+### Phase 5 — Code semantics
 
-```124:137:drivers/media/pci/hws/hws_pci.c
-        if (hdev->device_ver > 121) {
-                if (id == 0x8501 && hdev->device_ver == 122) {
-                        hdev->hw_ver = 0;
-                } else {
-                        hdev->hw_ver = 1;
-                        u32 dma_max = (u32)(MAX_VIDEO_SCALER_SIZE / 16);
+- **5.1 Record:** The four affected functions are the two existing
+  system-sleep handlers and the two new runtime handlers listed in 2.1.
+- **5.2 Record:** The platform driver exposes the system handlers
+  through `hda_acpi_pm`. Each system handler directly calls its
+  corresponding new helper. `RUNTIME_PM_OPS` also exposes the helpers to
+  runtime-PM dispatch. Probe work sets `chip->running` after successful
+  card registration. [Driver registration and PM
+  table](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:295) ·
+  [Probe work](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:151)
+- **5.3 Record:** The relevant callees are `azx_stop_chip()`,
+  `azx_enter_link_reset()`, and `azx_init_chip(chip, 1)`. These reach
+  shared HDA controller operations. By comparison,
+  `snd_power_change_state()` updates the ALSA software state and wakes
+  waiters. Calling it alone cannot restore codec I/O. [HDA controller
+  wrappers](/home/sasha/linux-cve/sound/hda/common/controller.c:1020) ·
+  [ALSA power-state helper](/home/sasha/linux-
+  cve/include/sound/core.h:184)
+- **5.4 Record:** A system suspend request reaches `pm_suspend()`,
+  `suspend_devices_and_enter()`, and device-PM dispatch. The ACPI PM
+  domain can forward suspend and resume through the generic driver
+  callbacks. This places the failure on an ordinary system-sleep path.
+  The direct `/sys/power/state` interface has mode `0644`, with root
+  ownership by default. [Suspend entry](/home/sasha/linux-
+  cve/kernel/power/main.c:799) · [Device suspend and
+  resume](/home/sasha/linux-cve/kernel/power/suspend.c:508) · [ACPI
+  forwarding](/home/sasha/linux-cve/drivers/acpi/device_pm.c:1192)
+- **5.5 Record:** The local Tegra HDA driver uses the same wake-bit,
+  stop, link-reset, and reinit sequence. Intel HDA also explicitly shuts
+  down and restores the controller across system sleep. Tegra enables
+  runtime PM in its probe path, a relevant difference when comparing its
+  system-sleep wrappers. [Tegra callbacks](/home/sasha/linux-
+  cve/sound/hda/controllers/tegra.c:157) · [Intel
+  callbacks](/home/sasha/linux-cve/sound/hda/controllers/intel.c:1056)
 
-                        writel(dma_max, hdev->bar0_base +
-HWS_REG_DMA_MAX_SIZE);
-                        /* readback to flush posted MMIO write */
-                        (void)readl(hdev->bar0_base +
-HWS_REG_DMA_MAX_SIZE);
-                }
-        } else {
-                hdev->hw_ver = 0;
-        }
-```
+### Phase 6 — Applicability to this checkout
 
-`check_video_format()` uses `hw_ver > 0` to call `handle_hwv2_path()`;
-otherwise it calls `handle_legacy_path()`, which is an empty stub.
-`sub_ver` is only printed. The version mask is what changes device
-behavior.
+- **6.1 Record:** The bug is present in v7.3.6. Its driver calls
+  `azx_init_chip()` during probe work. Its resume handler calls
+  `pm_runtime_force_resume()` and then announces D0, with no controller-
+  init call and no driver runtime-resume callback. [Local
+  driver](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:282)
+- **6.2 Record:** The local file and the candidate’s parent have the
+  identical Git blob `505cc97e0ee9a7dbf0452488dae3ceed2d5443d5`. `git
+  apply --check --index` succeeded. The patched driver object also
+  compiled against this checkout’s configured x86-64 headers. No
+  backport adaptation is needed.
+- **6.3 Record:** Inspection of the actual PM table and both sleep
+  handlers, together with history searches across the current and
+  previous filenames, found no equivalent local fix.
 
-**Step 2.4**
-Record: The change is obviously the one-byte shift the message
-describes, and it matches the masks already used for the adjacent HW-key
-and YV12 fields. Regression risk is low: only those two extractions
-change. If the baseline layout were wrong, generation detection would
-flip the other way; the driver author and the media maintainer both
-treated the baseline layout as the source of truth.
+### Phase 7 — Subsystem context
 
-## Phase 3: Git history
+- **7.1 Record:** **PERIPHERAL** by affected scope. This is the ALSA HDA
+  ACPI platform-controller driver. The patch changes neither shared HDA
+  core code nor generic PM code.
+- **7.2 Record:** The 20-entry controller-directory history shows active
+  Intel, Tegra, and other controller work. The ACPI driver’s own history
+  is sparse, and its original sleep behavior survived the directory
+  move.
 
-**Step 3.1**
-Record: `git blame` attributes both masks and the old comment to
-`ba07fd2f5742e` ("media: pci: add AVMatrix HWS capture driver", Ben
-Hoff, committed 2026-05-12). That commit is an ancestor of `v7.3` and of
-`HEAD`. `git log -S DEVINFO_VER -- drivers/media/pci/hws/hws_pci.c`
-shows no later edit of the macros.
+### Phase 8 — Impact and risk
 
-**Step 3.2**
-Record: No `Fixes:` tag. The introducing commit is `ba07fd2f5742e`, and
-it is in this tree. The driver message says it was derived from a GPL
-out-of-tree driver. The old comment's "bits 23:24" range is already an
-invalid bit range, which matches a bad layout transcription.
+- **8.1 Record:** Exposure is hardware- and configuration-specific. The
+  driver requires ACPI and `CONFIG_SND_HDA_ACPI`; its match table
+  contains `NVDA2014` and `NVDA2015`. Hardware confirmation is for
+  `NVDA2014`. The workspace’s x86-64 `.config` leaves this driver
+  disabled, so the local build check explicitly compiled its object.
+  [Kconfig](/home/sasha/linux-cve/sound/hda/controllers/Kconfig:48) ·
+  [ACPI match table](/home/sasha/linux-
+  cve/sound/hda/controllers/acpi.c:305)
+- **8.2 Record:** The demonstrated trigger is S3 followed by wake with
+  the controller running. It needs no reported race or exceptional error
+  condition. Ordinary audio clients experience the outcome after the
+  system wakes. The default sysfs permissions restrict who can directly
+  request system sleep.
+- **8.3 Record:** **HIGH functional severity on the tested platform.**
+  Wake took 81.5 seconds and audio remained unusable until rebind. The
+  author measured 3.6 seconds and immediate audio after the fix.
+  [Hardware results](https://lore.kernel.org/linux-
+  sound/20260912182120.1156356-1-dcemin@nvidia.com/)
+- **8.4 Record:** **High benefit for affected users, low backport
+  risk.** The fix restores a lost device function using existing HDA
+  operations, and the local source is an exact match. The limits of the
+  hardware evidence are `NVDA2015` and hibernation.
 
-**Step 3.3**
-Record: History of `drivers/media/pci/hws/` from `HEAD`:
-`079615bb524a3`, `9be75b4b0b37f`, `ce6b17de65f81` (all 2026-11-10, in
-`HEAD` but not in `v7.3`), `23b8b4cbd8861`, `ba07fd2f5742e`. None of
-them change these masks. Standalone patch, not "patch X/Y".
+### Phase 9 — Synthesis
 
-**Step 3.4**
-Record: Ben Hoff is listed in `MAINTAINERS` as the maintainer of
-`drivers/media/pci/hws/`. His other commits here are the driver import,
-a prototype cleanup, and colorimetry reporting. Hans Verkuil, who
-applied the patch, is the media maintainer.
+- **9.1 Record:** Evidence for inclusion is the measured device failure
+  and recovery, the missing local resume operation, the matching HDA
+  helper semantics, maintainer acceptance, clean application, and
+  successful object build. Evidence tempering confidence is the single
+  tested hardware ID and sleep mode. I did not independently run a
+  hardware suspend cycle.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-**Step 3.5**
-Record: No prerequisite commit. The macros and the comment block in this
-tree match the patch context. It can be applied on its own.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Stop clears `chip_init`,
+  resume restores command I/O, and the author verified the result on
+  hardware. |
+  | Fixes a real user-visible bug | PASS | Audio remained dead after
+  wake until driver rebind. |
+  | Important issue | PASS | Loss of the sound device’s function and a
+  measured 81.5-second resume. |
+  | Small and contained | PASS | 41 additions in one driver, 73 lines
+  for the standard diff including headers and context. |
+  | No new feature or public API | PASS | Restores the existing system-
+  sleep behavior using internal callbacks. |
+  | Applies to this tree | PASS | Identical preimage, successful indexed
+  apply check, successful object compilation. |
 
-## Phase 4: Mailing list
+- **9.3 Record:** No exception is needed. This is an ordinary
+  correctness fix for an existing driver.
+- **9.4 Record:** The demonstrated recovery of audio after S3 justifies
+  backporting the commit as written to v7.3.6.
 
-**Step 4.1**
-Record: lore.kernel.org is behind Anubis and could not be fetched. The
-submission is Message-ID
-`20260801053741.805829-1-hoff.benjamin.k@gmail.com` (1 Aug 2026), one
-revision, not a series. media-ci on 10 Sep 2026 records Hans Verkuil
-committing that same diff to `media.git/next` with "Patch committed.
-Thanks, Hans Verkuil." No NAK and no stable nomination appear in the
-copies that were retrieved.
+### Verification
 
-**Step 4.2**
-Record: To `linux-media@vger.kernel.org`. Cc `linux-
-kernel@vger.kernel.org`, Mauro Carvalho Chehab, and Hans Verkuil.
-
-**Step 4.3**
-Record: No `Reported-by:` and no bug-tracker link. Severity is the
-author's description of wrong generation selection, not a published
-oops.
-
-**Step 4.4**
-Record: Single patch. The committed diff matches the submitted diff.
-
-**Step 4.5**
-Record: No stable-list discussion was found in the retrieved copies. `b4
-dig -c` could not be run because this commit is not an object in the
-local repository.
-
-## Phase 5: Code semantics
-
-**Step 5.1**
-Record: No function bodies change. The consumers are `read_chip_id()`
-and `hws_configure_hardware_capabilities()`.
-
-**Step 5.2**
-Record: `read_chip_id()` is called from probe (`hws_pci.c:438`) and from
-`hws_pm_resume()` (`hws_pci.c:779`). Probe then starts
-`kthread_run(main_ks_thread_handle, ...)`, and that thread calls
-`check_video_format()` about once a second. That function branches on
-`hw_ver`.
-
-**Step 5.3**
-Record: The version value is compared with 121 and, for PCI ID `0x8501`,
-with 122. The modern branch writes `MAX_VIDEO_SCALER_SIZE / 16` to
-`HWS_REG_DMA_MAX_SIZE` and sets `hw_ver = 1`. `handle_hwv2_path()`
-reprograms output resolution and brightness/contrast/hue/saturation.
-`handle_legacy_path()` returns immediately. Ioctl and mode-change paths
-also write BCHS and `HWS_REG_OUT_RES`, so those are not exclusively
-owned by the modern path. The DMA max-size write exists only in the
-version branch.
-
-**Step 5.4**
-Record: Reachable whenever the module is bound to an HWS PCI device:
-probe, resume, and the monitor thread. Not a syscall-wide path.
-Userspace opens the V4L2 nodes the probe registers. An unprivileged user
-cannot hit this without the device and the module loaded.
-
-**Step 5.5**
-Record: No second copy of these masks. `support_yv12` is stored and
-logged; `set_video_format_size()` is mentioned in a comment and does not
-exist in this tree. That field is not part of this patch.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy macros are at
-`hws_pci.c:36-37` and the old comment is at `hws_reg.h:124-128`. The bug
-arrived with the driver in `v7.3` (released 2026-10-18), not after this
-branch point.
-
-**Step 6.2**
-Record: Clean apply. The two `#define` lines and the comment block are
-still the pre-fix text. Later November commits in this tree do not touch
-them.
-
-**Step 6.3**
-Record: `git log --grep` style history on these files shows no other fix
-for this register layout. The fix is not in `HEAD`.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: Media PCI capture driver (`CONFIG_VIDEO_HWS`,
-`drivers/media/pci/hws/`). Criticality: peripheral. It matters to users
-of these cards, not to every system.
-
-**Step 7.2**
-Record: The driver was added in May 2026 and still received fixes in
-this tree on 10 Nov 2026. Young, but already released in 7.3.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific. PCI IDs in `hws_pci_table[]` are AVMatrix HWS
-family devices (`0x8888` / `0x1f33`). Only `CONFIG_VIDEO_HWS` builds.
-
-**Step 8.2**
-Record: Every successful probe and every resume reads the wrong byte. If
-that byte is the unused byte the baseline driver ignores, `device_ver`
-is not the real version, the `> 121` test fails for newer cards,
-`hw_ver` stays 0, and the DMA max-size register is never written. Legacy
-cards (`version <= 121`) still end on `hw_ver = 0`, so they are not
-moved off their path by a zero low byte. Not triggerable by an
-unprivileged user without the device.
-
-**Step 8.3**
-Record: Failure mode is wrong hardware generation and a skipped MMIO
-init, plus the monitor thread staying in the no-op legacy path.
-Severity: HIGH for newer HWS cards (device programmed incorrectly for
-its whole lifetime in this stable series). Not a verified oops, hang, or
-memory-safety bug. What the unprogrammed DMA max-size register does on
-silicon is not specified in the tree.
-
-**Step 8.4**
-Record: Benefit is high for the cards this branch was written for:
-generation detection and the only DMA max-size write start using the
-byte the baseline driver uses. Risk is very low: two masks and a
-comment, no API, no locking, no structure-layout change.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: wrong bitfield on a real init path; verified effect on `hw_ver` and
-`HWS_REG_DMA_MAX_SIZE`; code has been in 7.3 since the driver landed;
-patch is tiny and matches this tree; author maintains the driver; Hans
-Verkuil applied it.
-
-Against: no user report or sanitizer trace; `sub_ver` is log-only; BCHS
-and output resolution also have other writers; DMA-register symptom on
-real boards was not re-measured here; niche driver.
-
-Unresolved: no register dump in-tree proving bits 15:8 on shipping
-cards; lore thread itself was not readable; upstream commit SHA was not
-in the local object store.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The shift is the layout the
-   maintainer committed; the in-tree control flow matches the claimed
-   failure. Independent hardware retest was not found.
-2. Fixes a real bug that affects users? PASS. Probe and resume decode
-   the generation from the wrong byte on every bind of this driver.
-3. Important? PASS. Wrong generation skips the only
-   `HWS_REG_DMA_MAX_SIZE` programming and keeps newer cards on the stub
-   capture path. That is an "oh, that's not good" hardware-init failure,
-   not a cosmetic comment fix.
-4. Small and contained? PASS. Two masks and a comment, well under 100
-   lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The pre-fix lines are present and
-   unchanged since `ba07fd2f5742e`.
-
-**Step 9.3**
-Record: Not a device-ID, quirk-table, DT, build, or docs-only exception.
-It is a register-decode fix. The comment update is incidental.
-
-**Step 9.4**
-This tree is 7.3.6, the buggy driver is in it, and the fix does not
-depend on commits that are missing here. Newer HWS cards in this series
-never take the generation path the driver already contains.
-
-Verification:
-- [Phase 1] Parsed the supplied message: subject `media: hws: fix device
-  info register field masks`; only the two Signed-off-by tags; no Fixes,
-  Reported-by, or Cc stable.
-- [Phase 2] Local `hws_pci.c:36-37` is `GENMASK(7, 0)` and `GENMASK(15,
-  8)`. `hws_pci.c:124-137` uses `device_ver > 121` to set `hw_ver` and
-  write `HWS_REG_DMA_MAX_SIZE`. `hws_video.c:687-691` selects
-  `handle_hwv2_path()` vs the empty `handle_legacy_path()`. `sub_ver` is
-  only logged (`hws_pci.c:200-203`).
-- [Phase 3] `git blame` and `git log -S DEVINFO_VER --
-  drivers/media/pci/hws/hws_pci.c` both point at `ba07fd2f5742e`. `git
-  merge-base --is-ancestor ba07fd2f5742e v7.3` and `HEAD` both succeed.
-- [Phase 3] No Fixes SHA to show. Later hws commits `079615bb524a3`,
-  `9be75b4b0b37f`, and `ce6b17de65f81` are in `HEAD` and not in `v7.3`,
-  and they do not touch these masks.
-- [Phase 4] Web search found the 1 Aug 2026 submission and the 10 Sep
-  2026 media.git/next commit notice. Fetched
-  `https://lists.openwall.net/linux-kernel/2026/08/01/179` and
-  `https://www.mail-archive.com/linuxtv-
-  commits@linuxtv.org/msg49570.html`. Diff there matches this tree.
-  lore.kernel.org returned an Anubis challenge. `b4 dig -c` was not run:
-  the fix commit is not in this repo.
-- [Phase 5] `git grep` callers: `read_chip_id()` at probe line 438 and
-  resume line 779; `kthread_run(main_ks_thread_handle)` at line 505;
-  that thread calls `check_video_format()`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile `7.3.6`. Buggy
-  macros still present. `v7.3.0` is not a tag; `v7.3` is 2026-10-18 and
-  already contains the driver.
-- [Phase 7] `MAINTAINERS` entry "AVMATRIX HWS CAPTURE DRIVER", Ben Hoff,
-  `drivers/media/pci/hws/`. Kconfig `VIDEO_HWS` depends on `PCI &&
-  VIDEO_DEV`.
-- [Phase 8] Failure mode verified in code: wrong `device_ver` keeps
-  `hw_ver` at 0 and skips the DMA max-size write. Kernel oops or memory
-  corruption from that register was not established.
-- UNVERIFIED: silicon value of bits 7:0; exact userspace symptom of an
-  unprogrammed `HWS_REG_DMA_MAX_SIZE`; upstream git SHA; any review mail
-  that was not copied to openwall or linuxtv-commits.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked `git describe HEAD`, the Makefile version, and the HEAD
+SHA. Located the candidate by path-scoped subject search and read its
+full message, authorship, and trailers. |
+| 2 | Read the patch, `--numstat`, both sleep handlers, PM force-helper
+predicates, and HDA stop/init implementations. Confirmed four hunks, 41
+insertions, the `chip_init` guard, and restoration of command I/O and
+interrupts. |
+| 3 | Ran line-range blame, followed the rename, read the introducing
+commit, and used `merge-base --is-ancestor` for the release boundary and
+local HEAD. Checked path-limited file, function, and author history,
+maintainer entries, and the later upstream file diff. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both messages from the
+retrieved mbox. Direct web fetches were inaccessible, direct archive
+GETs returned HTTP 403, and some broader queries returned 503. List-
+filtered `liblore` searches returned no match; the exact-subject search
+returned the submission and reply. |
+| 5 | Used source searches and function-body inspection for driver
+callers, PM registration and dispatch, ACPI forwarding, `WAKEEN`,
+`chip->running`, ALSA state updates, sysfs permissions, and sibling HDA
+drivers. Initial controller-header and PM-source path guesses missed;
+the definitions were located in `sound/hda/common/` and
+`drivers/base/power/common.c`. |
+| 6 | Compared both blob IDs, inspected the local driver, searched both
+filenames for related fixes, ran `git apply --check --index` and `git
+diff --check`, and compiled the patched source as a temporary Kbuild
+object. `file` confirmed x86-64, and `nm` confirmed all four PM
+functions. The tracked driver remained clean. |
+| 7 | Read the `SOUND` maintainer entry, controller Kconfig and
+Makefile, and the last 20 path-limited controller commits. |
+| 8 | Cross-checked the supported IDs, configuration, system-sleep entry
+and permissions against the author’s test report. **Unverified:**
+independent hardware reproduction, `NVDA2015` behavior, hibernation
+behavior, and total affected users. |
+| 9 | Read the checkout’s stable rules, verified the candidate is in the
+inspected upstream history, measured the standard diff, and checked each
+criterion against the findings above. |
 
 **YES**
 
- drivers/media/pci/hws/hws_pci.c | 4 ++--
- drivers/media/pci/hws/hws_reg.h | 7 ++++---
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ sound/hda/controllers/acpi.c | 41 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
-diff --git a/drivers/media/pci/hws/hws_pci.c b/drivers/media/pci/hws/hws_pci.c
-index 87ba27877f29a..f06e60dc2ee61 100644
---- a/drivers/media/pci/hws/hws_pci.c
-+++ b/drivers/media/pci/hws/hws_pci.c
-@@ -33,8 +33,8 @@ static unsigned long long hws_elapsed_us(u64 start_ns)
+diff --git a/sound/hda/controllers/acpi.c b/sound/hda/controllers/acpi.c
+index 505cc97e0ee9a..04b261dde22ea 100644
+--- a/sound/hda/controllers/acpi.c
++++ b/sound/hda/controllers/acpi.c
+@@ -266,6 +266,38 @@ static void hda_acpi_shutdown(struct platform_device *pdev)
+ 		azx_stop_chip(chip);
  }
  
- /* register layout inside HWS_REG_DEVICE_INFO */
--#define DEVINFO_VER GENMASK(7, 0)
--#define DEVINFO_SUBVER GENMASK(15, 8)
-+#define DEVINFO_VER GENMASK(15, 8)
-+#define DEVINFO_SUBVER GENMASK(23, 16)
- #define DEVINFO_YV12 GENMASK(31, 28)
- #define DEVINFO_HWKEY GENMASK(27, 24)
- #define DEVINFO_PORTID GENMASK(25, 24) /* low 2 bits of HW-key */
-diff --git a/drivers/media/pci/hws/hws_reg.h b/drivers/media/pci/hws/hws_reg.h
-index f6027a16a1938..ba1d22f4376c1 100644
---- a/drivers/media/pci/hws/hws_reg.h
-+++ b/drivers/media/pci/hws/hws_reg.h
-@@ -122,9 +122,10 @@
- #define HWS_REG_DEVICE_INFO   (CVBS_IN_BASE +  88 * PCIE_BARADDROFSIZE)
- /*
-  * Reading this 32-bit word returns:
-- *   bits 7:0   = "device version"
-- *   bits 15:8  = "device sub-version"
-- *   bits 23:24 = "HW key / port ID" etc.
-+ *   bits 7:0   = unused by the baseline driver
-+ *   bits 15:8  = device version
-+ *   bits 23:16 = device sub-version
-+ *   bits 27:24 = HW key (port ID in bits 25:24)
-  *   bits 31:28 = "support YV12" flags
-  */
++static int hda_acpi_runtime_suspend(struct device *dev)
++{
++	struct snd_card *card = dev_get_drvdata(dev);
++	struct azx *chip = card->private_data;
++
++	if (chip && chip->running) {
++		/* enable controller wake up event */
++		azx_writew(chip, WAKEEN, azx_readw(chip, WAKEEN) |
++			   STATESTS_INT_MASK);
++
++		azx_stop_chip(chip);
++		azx_enter_link_reset(chip);
++	}
++
++	return 0;
++}
++
++static int hda_acpi_runtime_resume(struct device *dev)
++{
++	struct snd_card *card = dev_get_drvdata(dev);
++	struct azx *chip = card->private_data;
++
++	if (chip && chip->running) {
++		azx_init_chip(chip, 1);
++		/* disable controller wake up event */
++		azx_writew(chip, WAKEEN, azx_readw(chip, WAKEEN) &
++			   ~STATESTS_INT_MASK);
++	}
++
++	return 0;
++}
++
+ static int hda_acpi_suspend(struct device *dev)
+ {
+ 	struct snd_card *card = dev_get_drvdata(dev);
+@@ -274,6 +306,12 @@ static int hda_acpi_suspend(struct device *dev)
+ 	rc = pm_runtime_force_suspend(dev);
+ 	if (rc < 0)
+ 		return rc;
++	/*
++	 * Runtime PM is never enabled for this device, so the force_suspend
++	 * above does not reach the runtime callback; stop the controller
++	 * explicitly.
++	 */
++	hda_acpi_runtime_suspend(dev);
+ 	snd_power_change_state(card, SNDRV_CTL_POWER_D3hot);
  
+ 	return 0;
+@@ -287,6 +325,8 @@ static int hda_acpi_resume(struct device *dev)
+ 	rc = pm_runtime_force_resume(dev);
+ 	if (rc < 0)
+ 		return rc;
++	/* See hda_acpi_suspend(): re-init the controller explicitly. */
++	hda_acpi_runtime_resume(dev);
+ 	snd_power_change_state(card, SNDRV_CTL_POWER_D0);
+ 
+ 	return 0;
+@@ -294,6 +334,7 @@ static int hda_acpi_resume(struct device *dev)
+ 
+ static const struct dev_pm_ops hda_acpi_pm = {
+ 	SYSTEM_SLEEP_PM_OPS(hda_acpi_suspend, hda_acpi_resume)
++	RUNTIME_PM_OPS(hda_acpi_runtime_suspend, hda_acpi_runtime_resume, NULL)
+ };
+ 
+ static const struct hda_data nvidia_hda_data = {
 -- 
 2.53.0
 
