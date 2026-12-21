@@ -1,67 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874297;
-	b=xQa4b+DU7RmwCT+L3C69OQr0Pi/JWN00Ce3dDqf7a4OXFMLMWTxm8Y8jNMHqukaC/l+x
-	 9Di1vb8CXbQa0YUngPYXa3/eAdAQ+eHKInSxaion8jD9tMRq4qa+FUANfOi+R0RKZ1My1
-	 54EbTGcIlFMjPrX6PyBlxB37R3+bnVcKy7CqNii4KEBCJ3kiDUpR+7TDg/DNHjLeHj+Lg
-	 ojsBza6dzbKMd+wDCBStbL5nQVXBGIW59Ca+zE9yrMOZBewp1gN9caEijiViWDE7OG+a2
-	 UoyX4grVA/EAx5TkeYTJeg3LW3qTI1kZ1sQ9a6KaSuaw/DmUvCeEG4GUszPm8i9rw9w==
+	t=1797874298;
+	b=EUzIQHZX6iRBlMnMlrYOPLrbtuhpJnsGHcKVN+uVu42AmCPi5ULsLORUcBQ+lAppVEZJ
+	 andVL2tuvRw1+IW0sz8WnlPMt6JgX/56KfFPyzURrDdSBttO506FexdaiTvE7isZ6sWcD
+	 3MTC/0oHv+9aoODdI6kIAUqnCzjUclqYwsXN+M964nHthz6+lUuOljzxFv+9GJGKppLXJ
+	 12Oy9X0+ZApCfzyJObyIL03VU8xdqQJ4FmMXanZFCz+tb0HOjMrSlXj6zacz+Rao/0q+M
+	 Z0wHRJIGJKRKoQa3a1CP0bgMd6gpdmpABlAO4Nu8tmR25rLmHwCkvHNqFVQxH003J4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874298;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pihZGv4br+tQIMxCKj0vuAYfzzdhtwDqpuezRTap73U=;
-	b=F6+0YkqpxdHZ+QPVBgP80oU5DXUkv4m1k1jv6JRZPf0PAsygdIci0kGAJ7KwRvO40HK1
-	 58v915a0+x9hFuD6mHx30AsYmDxtBwL/4gHSUpiep4HzBYIoKasK+CVT1ZBywCiuZEH54
-	 7zDiPftsAHicJtEmiJCa/t+kGKfLJAyTcTCFyWTpvAdhh/ZnHF12pfr3jDRLdkMvrTMXA
-	 rFyIqGpYB2+YEO6fEN1Gx75O5ytBdfGWS0J9nzbbnhldyd2GyeJ4/j/oapqkqQgUk9NEB
-	 9vU3+rXXMwU1l06pXLcYrox0Mv1QZl1awts6dae9DwG/qG389+3rM6zhXVVQ/wnl2HQ==
+	bh=eoevtOe4A9qnQ+Z0eU7PcPaE4yP2AJTrzi4Xvw7Efko=;
+	b=PqLxn2fiPjdQoDLfkM6xk01/nKDEzk0RYDUs0HXAYM6oCi24rFUtC5juxYkn3uPDPk6h
+	 wTj01Q9C08tsPSe968xkmz/fGArMklb2Vr5rD1nc8Xxjkjgp/G+F92aL9YyLKtCjMhvzv
+	 35fmOMDpbI9dgaVP1AfoacG+6+v7ZKLdjLKgQe8XPbFG+bT4vSIWxu5KvZWVnJvk1bvx9
+	 z95Sv5ivJGgJqYKQO/eTdObus3KmhvBmkZ11iGDjrs1RAwxML0qlPmd1uwp618FBVDa55
+	 UfYdcmi9HmTU8YmH0PhXMaiOPAGtkhu/uOZfHWhUs24Rj3WDu+BxnFldXkGBsjSTZPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNgmTrlJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ig9imo2v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390E0606A665;
-	Mon, 21 Dec 2026 17:31:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A316104171;
+	Mon, 21 Dec 2026 17:31:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNgmTrlJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 034DE1F000E7;
-	Mon, 21 Dec 2026 17:31:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ig9imo2v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 464B21F008B3;
+	Mon, 21 Dec 2026 17:31:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874296;
-	bh=pihZGv4br+tQIMxCKj0vuAYfzzdhtwDqpuezRTap73U=;
+	s=k20260515; t=1797874298;
+	bh=eoevtOe4A9qnQ+Z0eU7PcPaE4yP2AJTrzi4Xvw7Efko=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LNgmTrlJPiv0Y8nVPgwzk7bfm0K0wTRZTe8S27U+ZT9bgFSKF/F3WRYrRnpyaaGZ/
-	 Y5iUCqz1hbCuTdcdOPN3HnSln/G7xUynL6UqpVPcH6OB5L+8sCViZQkNFpu8YGFsYR
-	 pDHtf3Lf6sXopp2vyE037waMT44EiCZe/1u8lgg4CUYOphVvTWMzvnGZSy/1dWojih
-	 NUf8ZiCMsR/8ZrzkSNq6LiJEDW4mLPkURcJtH04PDvX2qXBBgixBfEMJ5jIE0DzTXd
-	 Ysos8q823lKwpPA8KXDUIS24YewPsZdDmwVNptjR5IVtiBKPMcDn2Np2JcoyA0Uudr
-	 92BHHmjWwUrWw==
+	b=Ig9imo2vMZC7o93Bk6ClLkKPiZhpWMDz+3BHlOlYx06rA2VxZtubNSDjpkxUsu6ml
+	 d1DEI/OXVqVrh7jeoOjDgG/9vdE0kM5dzQSjARV2wrR4OiIsiKLWh/G7J9EZtnKBZV
+	 nHmfTxVjp51eawR3oeoGSTyhBxF5SFDZUjWag2iPJBD/+NuQ24WjdFC1PzrPT/VZo6
+	 RpWbvG6LZ8UXKtHbyZssT8lmTIuDoj2T/30pyD0raTKB3fnB0ecF00kbO0dObDAXb3
+	 hDaGZKkdASLxvrFZdm3SxHVsFHXORTo7kT2WtUtufaoXH1bEZQhIT6NDK4MDI/Difd
+	 jhvhW4OBeLN1g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fangzhi Zuo <jerry.zuo@amd.com>,
-	Roman Li <roman.li@amd.com>,
-	Chenyu Chen <chen-yu.chen@amd.com>,
-	Daniel Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Guo Zihao <guozh23@xiaopeng.com>,
+	Liu Chao <liuc63@xiaopeng.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	awalls@md.metrocast.net,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Force DSC to 8bpp for SST DP tunneling over USB4
-Date: Mon, 21 Dec 2026 11:58:21 -0500
-Message-ID: <20261221171316.1184659-586-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] media: cx18: clamp bytesused in the single buffer MDL path
+Date: Mon, 21 Dec 2026 11:58:22 -0500
+Message-ID: <20261221171316.1184659-587-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,319 +72,376 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Fangzhi Zuo <jerry.zuo@amd.com>
+From: Guo Zihao <guozh23@xiaopeng.com>
 
-[ Upstream commit c30b9813bce1d9e2361dc80ef40208b045bde8ca ]
+[ Upstream commit a9765e3e1dfab45718f5014e2d9ce96d4070f0ca ]
 
-A 4K144 display attached through a USB4 (Thunderbolt) dock does not light
-up on DCN4.2.  The native DP link bandwidth reported for the sink is far
-larger than the USB4 tunnel can carry, so DSC is sized to the link and the
-resulting stream overflows the tunnel's granted bandwidth.  The bandwidth
-allocation request fails and the display stays dark.
+cx18_mdl_update_bufs_for_cpu() copies mdl->bytesused straight into the
+buffer when the MDL holds a single buffer:
 
-When the endpoint is a USB4 DPIA with BW allocation enabled, force DSC and
-cap the target to 8 bpp in SST mode. This keeps the compressed stream within
-the tunnel budget and reserves headroom for other DP tunnels
-sharing the same host router.
+        if (list_is_singular(&mdl->buf_list)) {
+                buf = list_first_entry(&mdl->buf_list, struct cx18_buffer,
+                                       list);
+                buf->bytesused = mdl->bytesused;
 
-Reviewed-by: Roman Li <roman.li@amd.com>
-Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+The value originates from the firmware. cx18_queue_get_mdl() receives it
+as its bytesused argument and stores it in ret->bytesused; the mailbox
+handler calls it as cx18_queue_get_mdl(s, id, mdl_ack->data_used), so
+data_used from the firmware ACK is what ends up in the buffer. Firmware
+that reports more than the buffer holds leaves bytesused above
+s->buf_size, and two paths then use it as a bound over a buffer of that
+size.
+
+cx18_buf_swap() walks the buffer in 32 bit words up to bytesused and
+byteswaps them in place:
+
+        for (i = 0; i < buf->bytesused; i += 4)
+                swab32s((u32 *)(buf->buf + i));
+
+That writes past the end of buf->buf. The call comes from
+cx18_mdl_swap() for MPG streams when CX18_F_M_NEED_SWAP is set, which
+cx18_queue_get_mdl() does for every type except TS.
+
+cx18_copy_buf_to_user() computes the remaining length the same way:
+
+        size_t len = buf->bytesused - buf->readpos;
+
+and copies it to userspace. Here len is capped at the count the reader
+asked for, so the read is bounded by the read() size, but it still
+starts from a bytesused that reaches past the buffer.
+
+The multi buffer path already guards this: _cx18_mdl_update_bufs_for_cpu()
+clamps each buffer to s->buf_size before assigning. Apply the same clamp
+in the single buffer case.
+
+The single buffer path is the common one here, not a corner case:
+cx18_stream_init() sets bufs_per_mdl to 1, so list_is_singular() is
+normally true.
+
+No Fixes tag. Both paths were introduced together with the driver
+(1c1e45d17b66, "V4L/DVB (7786): cx18: new driver for the Conexant
+CX23418 MPEG"), and the clamp in the multi buffer path was added later,
+leaving this one behind.
+
+Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
+Assisted-by: LLM
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `c30b9813bce1` to the checked-out **v7.3.6** tree. Its AMD
-display driver enables USB4 bandwidth allocation on DCN4.2, yet its
-single-stream DisplayPort path still chooses compression using the
-native DP link bandwidth. AMD reported that this leaves a dock-connected
-4K 144 Hz display dark. The six-line fix applies cleanly and works
-independently of the adjacent MST patch. [Original
-patch](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150989.html)
+**Backport `a9765e3e1dfa` to the checked-out v7.3.6 tree.** Its cx18
+driver trusts a firmware-reported length that can exceed the allocated
+capture buffer. The MPEG byte-swap then writes beyond that buffer, and
+the capture read path can use an out-of-bounds source range. The patch
+applies cleanly, the patched queue object compiles, and ten isolated
+tests of the patched length handling passed. A failure on physical
+hardware remains unverified.
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `drm/amd/display` · **Force** · Enable Display Stream
-Compression (DSC) and cap its target at 8 bits per pixel for single-
-stream transport (SST) over a bandwidth-managed USB4 tunnel. |
-| 1.2 Tags | `Reviewed-by: Roman Li <roman.li@amd.com>` · `Signed-off-
-by: Fangzhi Zuo <jerry.zuo@amd.com>` · `Signed-off-by: Chenyu Chen
-<chen-yu.chen@amd.com>` · `Tested-by: Daniel Wheeler
-<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. These are all the trailers. |
-| 1.3 Body | The author reports a dark 4K 144 Hz display on DCN4.2
-through a USB4/Thunderbolt dock. The stream sized for the native DP link
-exceeds the tunnel grant, and the allocation request fails. The report
-identifies the hardware generation but gives no kernel release,
-bandwidth measurements, or stack trace. |
-| 1.4 Hidden fix | The subject describes a policy change. The body
-identifies the concrete failure it corrects during ordinary display use.
-|
+- **1.1 Record:** Subsystem `media: cx18`. Action `clamp`. The patch
+  limits the used length of a single-buffer memory descriptor list (MDL)
+  to the capacity of its buffer.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Liu Chao
+  <liuc63@xiaopeng.com>`, `Assisted-by: LLM`, `Signed-off-by: Guo Zihao
+  <guozh23@xiaopeng.com>`, and `Signed-off-by: Hans Verkuil
+  <hverkuil+cisco@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The author describes two consequences of an oversized
+  firmware DMA-completion count: an in-place write beyond the buffer and
+  a possible over-read during a copy to userspace. The message supplies
+  code analysis and identifies the original driver commit. It gives no
+  hardware incident, crash trace, reproducer, or affected release
+  number. Its account of when the two MDL paths appeared is corrected in
+  Phase 3.
+- **1.4 Record:** This is an explicit memory-safety fix. The subject
+  names the bounds check, and the body identifies the operations that
+  need it. [Original v2 submission](https://lore.kernel.org/linux-
+  media/20260922075327.1325788-1-guozh23@xiaopeng.com/)
 
-### Phase 2 — Diff
+### Phase 2 · Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk, **6 additions, 0 deletions**, in
-`apply_dsc_policy_for_stream()` in
-[amdgpu_dm_connector.c](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:1266). |
-| 2.2 Before and after | Previously, the helper took its target-bpp
-override from the connector and passed the DP link bandwidth to the DSC
-calculator. The patch keeps that calculation and, for a USB4 DPIA whose
-`bw_alloc_enabled` flag is set, sets the per-stream maximum to `8 * 16`
-and `force_dsc_when_not_needed` to `true`. This affects normal stream
-setup. |
-| 2.3 Mechanism | This is a bandwidth-accounting mismatch. When the
-native link can carry the uncompressed timing, the calculator can leave
-DSC off. When compression is needed, it can choose a higher bitrate than
-the tunnel can carry. The two assignments address those two cases. [DSC
-target selection](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c:1530) |
-| 2.4 Quality and risk | The caller requires a DSC-capable sink and
-honors an explicit DSC disable. The calculator still checks encoder and
-decoder capabilities. The trade-off is that a qualifying tunnel with
-ample bandwidth can also get compression at the lower target. The code
-uses a fixed ceiling, so it cannot guarantee that every possible tunnel
-grant will suffice. |
+- **2.1 Record:** One hunk changes `cx18_mdl_update_bufs_for_cpu()` in
+  `drivers/media/pci/cx18/cx18-queue.c`, with four insertions and one
+  deletion.
+- **2.2 Record:** On normal DMA completion, the single-buffer branch
+  previously copied `mdl->bytesused` directly to `buf->bytesused`. The
+  new branch assigns `s->buf_size` when the report exceeds capacity and
+  preserves the reported value otherwise. It then resets the read
+  position and synchronizes the DMA buffer for CPU access as before.
+- **2.3 Record:** The bug is a missing source-buffer bounds check. The
+  driver allocates and DMA-maps `s->buf_size` bytes. The MPEG byte-swap
+  uses `buf->bytesused` as its loop bound. The copy to userspace limits
+  the transfer to the reader’s requested count, but that limit alone
+  does not establish how many bytes are available in the source buffer.
+  [Allocation and DMA mapping](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-queue.c:374) · [Byte-
+  swap](/home/sasha/linux-cve/drivers/media/pci/cx18/cx18-queue.c:17) ·
+  [Read length](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-fileops.c:259)
+- **2.4 Record:** The comparison uses the actual allocation size and
+  matches the per-buffer bound already enforced by the multi-buffer
+  helper. Zero, partial, and exactly full completions retain their
+  values. Regression risk is low. One scope limitation matters:
+  `mdl->bytesused` still carries the reported total for queue
+  accounting. The verified protection is the bound on `buf->bytesused`.
+  [Queue accounting](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-queue.c:66)
 
-### Phase 3 — Git history
+### Phase 3 · Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `0e967e086e75` moved the helper into the connector file.
-Blame in its former location traces the native-link calculation to
-`998b7ad2efd4`, present by v5.14. The relevant hardware enablement came
-later. `a6713b890c79` enabled DCN4.2 USB4 bandwidth allocation and
-`bd096a56da7c` added its display resources. Both first appear in the
-v7.1 release lineage. The first observed failing kernel is unverified. |
-| 3.2 Fixes target | No `Fixes:` trailer. The attribution above comes
-from blame, the original changes, and release ancestry. |
-| 3.3 Related history | `c96d79332efa` added the local null-link guard.
-The candidate’s parent, `cd53dcd2a7d7`, fixes the separate MST bandwidth
-calculation. A later change, `0d7ee3341609`, extends the cap to tunnels
-with allocation disabled and explicitly preserves this candidate’s
-behavior when allocation is enabled. [Follow-up commit](https://linux.go
-oglesource.com/linux/kernel/git/torvalds/linux.git/+/0d7ee3341609151ceb6
-071e85e102e9b1806b6dc) |
-| 3.4 Author | Fangzhi Zuo authored the earlier SST policy refactor,
-this fix, and its MST companion. Local history also shows other DSC
-fixes from Zuo. `MAINTAINERS` lists Harry Wentland and Leo Li for AMD
-Display Core and Alex Deucher for AMDGPU. |
-| 3.5 Prerequisites | The endpoint type, allocation flag, both DSC
-options, and their consumers exist in v7.3.6. The MST companion changes
-a different function in a different file. The SST fix stands alone. |
+- **3.1 Record:** Blame attributes both the unchecked single-buffer
+  assignment and the bounded multi-buffer loop to `52fcb3ecc670`, which
+  introduced the MDL layer. Ancestry places it after v2.6.32 and in
+  v2.6.33-rc1, making **v2.6.33** the first final release with these
+  paths. `ad689d54f979` subsequently combined length handling with DMA
+  synchronization.
+- **3.2 Record:** There is no `Fixes` tag. I checked the body’s
+  reference separately. `1c1e45d17b66` introduced cx18 and already had a
+  direct length assignment in `cx18_queue_find_buf()`. The specific MDL
+  branches under review arrived together in `52fcb3ecc670`, including
+  the multi-buffer clamp. All three historical commits are ancestors of
+  the local `HEAD`.
+- **3.3 Record:** Local queue-file history includes `23b53639a793` for
+  DMA-map error handling and `69050f8d6d07` for an allocation-helper
+  conversion. Neither supplies a prerequisite for this comparison. The
+  submission is a standalone patch.
+- **3.4 Record:** Guo Zihao authored the candidate and a contemporary
+  bounds fix for the separate saa7146 driver, `07a721fe202f`. The path-
+  limited author history returned only this candidate for cx18.
+  `MAINTAINERS` lists Andy Walls for cx18. [cx18 maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:7025)
+- **3.5 Record:** No prerequisite was identified. Both fields, the
+  single-buffer branch, and its bounded sibling exist locally. The
+  entire target file matches the upstream parent byte for byte.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 · Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig`, `-a`, and `-w` returned
-archive errors. I recovered the original message from a lore mirror and
-verified that its patch ID matches the commit. The AMD-GFX subject
-search returned one posting, dated September 8, 2026. The archived
-thread shows no direct reply to patch 36, NAK, or requested revision.
-[Original message and thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-37-chen-yu.chen@amd.com/) |
-| 4.2 Review and testing | The original went to `amd-gfx`, with both
-Display Core maintainers, reviewer Roman Li, and tester Daniel Wheeler
-copied. Wheeler reported series testing on four systems, including 4K
-144 Hz SST DSC and USB4 dock configurations. The report lists those
-cases separately, so it does not establish a retest of the precise
-failing combination. [Series test report](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151294.html) |
-| 4.3 Bug report | The author’s submission documents the failure. There
-is no separate `Reported-by:` or `Link:` trailer. I could not establish
-an independent report or affected-user count. |
-| 4.4 Series | This was patch **36/66**. Patch **35/66** handles docks
-that fan out through an internal MST hub, whose DSC policy is computed
-separately. [MST companion](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150910.html) |
-| 4.5 Stable discussion | The stable archive mirror returned no matches
-for the subject fragment or commit ID. A broader symptom search hit an
-anti-bot page. I found no verified stable nomination or objection in the
-material reviewed. |
+- **4.1 Record:** `b4 dig` matched the September 22 v2 by patch ID. I
+  also retrieved the September 18 v1. Both submissions and the commit
+  have patch ID `af6bd370764983683c5343f33676f2e86ee9893f`. V2 added the
+  cx18 maintainer to the recipients, documented the byte-swap write and
+  the read-count limit, and added the assistance trailer. Each retrieved
+  thread contained only its submission. I found no public objection,
+  reviewer-requested change, or stable nomination in either thread.
+  [v1](https://lore.kernel.org/linux-
+  media/20260918065149.2232468-1-guozh23@xiaopeng.com/) ·
+  [v2](https://lore.kernel.org/linux-
+  media/20260922075327.1325788-1-guozh23@xiaopeng.com/)
+- **4.2 Record:** V2 was addressed to Andy Walls and copied Mauro
+  Carvalho Chehab, Hans Verkuil, Liu Chao, `linux-media`, and `linux-
+  kernel`. Liu Chao is the credited reviewer. Hans Verkuil committed and
+  signed off the change. The recipient list establishes that Andy Walls
+  was included, without establishing a review from him. [V2 message
+  headers](https://lists.openwall.net/linux-kernel/2026/09/22/934)
+- **4.3 Record:** Neither the commit nor the retrieved submissions
+  identifies a separate bug report, sanitizer finding, affected user
+  count, or hardware observation. The available evidence for impact is
+  the driver code.
+- **4.4 Record:** The media-archive query returned v1 and v2 of the same
+  single patch. I found no companion patch or later revision required by
+  the fix.
+- **4.5 Record:** The stable-archive searches yielded no relevant
+  discussion, nomination, or technical objection. Exact-subject requests
+  returned HTTP 404. A broader archive query succeeded, and filtering
+  its 797 results found no matching subject or reference to the affected
+  helper. This establishes what the search found, without ruling out
+  differently worded discussion.
 
-### Phase 5 — Code semantics
+### Phase 5 · Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `apply_dsc_policy_for_stream()` is the only
-modified function. |
-| 5.2 Callers | Its sole direct caller is `create_stream_for_sink()`,
-under `CONFIG_DRM_AMD_DC_FP`. Connector mode validation and AMD’s atomic
-modeset check both reach stream creation. [Caller and capability
-guard](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:1585) |
-| 5.3 Callees | `dc_link_get_link_cap()` supplies the preferred or
-verified DP link settings. On direct SST DP, `dc_dsc_compute_config()`
-uses the options and sets a valid target before the caller marks the
-stream compressed. The later USB4 allocation path computes its request
-from the resulting stream timing, including DSC bits per pixel. [DSC
-calculation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c:1992) · [USB4
-allocation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2360) |
-| 5.4 Reachability | A DRM atomic modeset reaches
-`amdgpu_dm_atomic_check()` → `dm_update_crtc_state()` →
-`amdgpu_dm_create_validate_stream_for_sink()` →
-`create_stream_for_sink()` → the changed helper. `DRM_IOCTL_MODE_ATOMIC`
-requires DRM master access. Ordinary display configuration by a
-compositor is sufficient. |
-| 5.5 Similar code | The eDP helper already uses `8 * 16` for its own
-target policy. MST computes its range separately in
-`compute_mst_dsc_configs_for_link()`. Neither supplies the missing USB4
-SST policy. |
+- **5.1 Record:** `cx18_mdl_update_bufs_for_cpu()` is the only modified
+  function.
+- **5.2 Record:** Its sole direct caller is `cx18_queue_get_mdl()`,
+  after it finds the completed MDL. The caller of `cx18_queue_get_mdl()`
+  is `epu_dma_done()`, which passes `mdl_ack->data_used`. The IRQ-side
+  code reads the acknowledgement from encoder memory, and the completion
+  processing runs in workqueue context. [Acknowledgement
+  read](/home/sasha/linux-cve/drivers/media/pci/cx18/cx18-mailbox.c:435)
+  · [Completion handler](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-mailbox.c:284) · [Length
+  assignment](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-queue.c:177)
+- **5.3 Record:** The single-buffer branch uses `list_is_singular()`,
+  `list_first_entry()`, and `cx18_buf_sync_for_cpu()`. The latter passes
+  `s->buf_size` to `dma_sync_single_for_cpu()`. The other branch calls
+  `_cx18_mdl_update_bufs_for_cpu()`, which distributes the total across
+  buffers and caps each one. [DMA sync](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-queue.h:15) · [Multi-buffer
+  distribution](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-queue.c:89)
+- **5.4 Record:** I traced the V4L2 read operation through
+  `cx18_v4l2_read()`, `cx18_read_pos()`, and `cx18_read()`. For a
+  flagged MPEG completion, `cx18_get_mdl()` calls `cx18_mdl_swap()`,
+  which reaches `cx18_buf_swap()`. The copy proceeds through
+  `cx18_copy_mdl_to_user()` and `cx18_copy_buf_to_user()`. A reader with
+  device access can reach these consumers. The length comes from
+  firmware. [Read entry](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-fileops.c:571) · [MPEG
+  dispatch](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-fileops.c:200) · [Copy to
+  userspace](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-fileops.c:351)
+- **5.5 Record:** The multi-buffer helper provides the direct comparison
+  for the fix. The DVB and ALSA delivery paths also pass
+  `buf->bytesused` to their consumers, so bounding the value at
+  assignment benefits more than the MPEG read path. [DVB
+  delivery](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-mailbox.c:132) · [ALSA
+  delivery](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-mailbox.c:215)
 
-### Phase 6 — Local applicability
+### Phase 6 · Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. Local DCN4.2 initialization enables USB4 allocation
-support. Link detection can set `bw_alloc_enabled`, and the SST helper
-still passes native-link bandwidth without the tunnel override.
-[Platform enablement](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:605) · [Allocation
-flag](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_dpia_bw.c:228)
-|
-| 6.2 Clean application | `git apply --check --index --verbose`
-succeeded at line 1289 with a 22-line offset. The whitespace check also
-passed. No backport edits are needed. |
-| 6.3 Equivalent fix | Local source inspection and path-limited history
-found no equivalent SST override. The local tunnel validator can reject
-an oversized request, but that happens after stream sizing. [Tunnel
-validation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_validation.c:720) |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. The unchecked assignment is
+  present at line 117, and the cx18 working files match `HEAD`. [Local
+  assignment](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-queue.c:117)
+- **6.2 Record:** `git apply --check --index` passed for the upstream
+  diff. The local file and upstream preimage share blob `04d6828f0259`.
+  The patched queue object compiled against this checkout. No backport
+  adjustment is needed.
+- **6.3 Record:** The local source still has the direct assignment.
+  Path-limited history found no equivalent fix. The local VBI tail-scan
+  fix `bf533acaaa7d` changes a different file and does not bound this
+  assignment.
 
-### Phase 7 — Subsystem
+### Phase 7 · Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific. The affected path
-controls whether an AMD-connected external display can operate at the
-requested mode. |
-| 7.2 Activity | The latest 20 local AMD display changes include DCN4.2,
-connector, and stream-validation fixes. The relevant policy and platform
-support are present in the checkout. |
+- **7.1 Record:** **PERIPHERAL** in reach. This is the cx18 PCI media
+  driver for Conexant CX23418 capture hardware, including the Hauppauge
+  HVR-1600. The relevant configuration is `CONFIG_VIDEO_CX18`. [Driver
+  Kconfig](/home/sasha/linux-cve/drivers/media/pci/cx18/Kconfig:2)
+- **7.2 Record:** The driver receives ongoing maintenance. The local
+  20-entry directory history includes PCI probe-failure handling, a VBI
+  tail-scan correction, and DMA-map error handling. Blame shows the
+  assignment under review survived those changes.
 
-### Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | AMD Display Core users with a DSC-capable SST display
-behind a USB4 DPIA operating in bandwidth-allocation mode. DCN4.2 is the
-reported platform. |
-| 8.2 Trigger | Requesting a mode whose selected stream bandwidth
-exceeds the tunnel budget. The documented example is 4K at 144 Hz
-through a dock. It occurs in mode selection and allocation. Frequency
-across devices is unverified. |
-| 8.3 Severity | **HIGH for the affected configuration.** The requested
-mode produces no usable display output. The evidence establishes a
-display failure, with no reported system crash or data loss. |
-| 8.4 Balance | **High benefit for affected users, low regression
-risk.** Six guarded lines restore a usable output in the reported case.
-The main cost is potentially unnecessary compression on other qualifying
-tunnels. |
+- **8.1 Record:** Exposure is driver- and hardware-specific. This
+  checkout’s current `.config` disables media support. The v7.3.6 source
+  still ships the affected driver for configurations that enable it.
+- **8.2 Record:** The required condition is a matched single-buffer
+  completion whose firmware-reported length exceeds the allocation. One
+  buffer per MDL is the default, and MPEG uses that configuration. The
+  frequency of oversized firmware reports is unknown. I found no
+  evidence that an ordinary reader can choose the firmware count.
+  [Stream initialization](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-streams.c:251) · [Stream
+  configuration](/home/sasha/linux-
+  cve/drivers/media/pci/cx18/cx18-streams.c:736)
+- **8.3 Record:** **CRITICAL consequence if triggered:** the MPEG swap
+  can modify kernel memory past the capture buffer. The read path can
+  also attempt to copy beyond the allocation, with possible disclosure.
+  A crash, disclosure, or corruption incident on a deployed device was
+  not verified.
+- **8.4 Record:** **High benefit for affected devices, low regression
+  risk.** The change prevents an out-of-bounds operation at the shared
+  per-buffer assignment. It preserves valid lengths, adds no locking or
+  allocation, and passed both a clean-application check and focused
+  boundary tests.
 
-### Phase 9 — Decision
+### Phase 9 · Stable decision
 
-**9.1 Record:** The strongest evidence for backporting is the reported
-loss of display output, the reachable local code path, the matching
-reviewed patch, the series test report, and the clean application. The
-main reservation is the fixed 8 bpp policy. The exact failing hardware
-combination was not independently tested in this checkout.
+- **9.1 Record:** The local unsafe assignment, verified write and read
+  consumers, matching sibling bound, review, clean application, and
+  focused tests favor backporting. The limits are narrow hardware
+  exposure, unknown trigger frequency, and absence of hardware testing.
+  The patch addresses per-buffer access while leaving aggregate MDL
+  accounting outside its scope.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6).
 
-**9.2 Record:**
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Matches allocation capacity and
+sibling behavior. Patched object compiled. Ten isolated cases passed
+with DMA sync stubbed. |
+| Fixes a real user-affecting bug | PASS | Firmware length reaches a
+kernel buffer operation on the capture read path. |
+| Important issue | PASS | An oversized report can cause an out-of-
+bounds kernel write and a possible over-read. |
+| Small and contained | PASS | One function, one file, four insertions
+and one deletion. |
+| No new feature or API | PASS | Only the internal per-buffer length
+assignment changes. |
+| Applies to this tree | PASS | Identical preimage and successful `git
+apply --check --index`. |
 
-| Stable criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — both options have the
-required effect in the local calculator. The commit carries a tester’s
-sign-off backed by a public series test report. |
-| 2. Fixes a real user-visible bug | **PASS** — AMD documented a dark
-dock-connected display. |
-| 3. Important issue | **PASS** — loss of the requested display output
-is a significant hardware compatibility failure. |
-| 4. Small and contained | **PASS** — six additions in one existing
-helper. |
-| 5. No new feature or API | **PASS** — the patch sets two existing,
-internal per-stream options. |
-| 6. Applies to this tree | **PASS** — indexed dry-run application
-succeeded against v7.3.6. |
-
-**9.3 Record:** Hardware-specific workaround for an existing supported
-display path, consistent with the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
-
-**9.4 Record:** Take the SST fix as written for this checkout.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  memory-safety fix.
+- **9.4 Record:** The technical evidence supports taking the upstream
+  change verbatim for the checked-out tree.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the supplied subject against the upstream Git ref and read
-the commit body, author, parent, and complete trailers with `git show`.
-Confirmed upstream ancestry. |
-| 2 | Inspected the diff, `--numstat`, surrounding connector branches,
-DSC defaults, target selection, and capability checks. Confirmed one
-guarded hunk and both policy effects. |
-| 3 | Blamed the helper before and after its file move, inspected the
-platform enablement commits, tested release ancestry, and searched path-
-limited file and author history. Read both the MST companion and later
-USB4 follow-up. |
-| 4 | Tried all three `b4 dig` modes and retried through a mirror. After
-the lookup errors, fetched the raw message, checked its recipients, and
-matched its `git patch-id --stable` value,
-`6a4afbc48a88a88f37d9b27a955e635b3cd433b8`. Checked the thread, series
-test reply, AMD-GFX search, and stable archive searches. |
-| 5 | Traced the connector and atomic callers, DRM access check, DSC
-calculator, USB4 bandwidth request, and sibling eDP/MST policies in the
-local sources. |
-| 6 | Checked `HEAD`, the Makefile version, DCN4.2 initialization,
-allocation-flag assignment, local source and history, ancestry, and dry-
-run patch application. Confirmed the original hunk fits without
-modification. |
-| 7 | Read the Display Core and AMDGPU `MAINTAINERS` entries and the
-latest 20 path-limited display commits. |
-| 8 | Cross-checked the reported symptom against local router-budget
-validation and stream bandwidth calculation. The local `.config`
-disables AMDGPU. I did not build or run the fix on the affected
-hardware. |
-| 9 | Compared the findings with `Documentation/process/stable-kernel-
-rules.rst`. The exact first failing release, number of affected users,
-and a before/after test on the specific dock remain unverified. |
+| 1 | Located the commit by exact subject in path-limited upstream
+history. Read `git show` and parsed all four trailers with `git
+interpret-trailers --parse`. |
+| 2 | Compared the old and new blobs, checked the commit’s numstat, and
+read the allocation, DMA mapping, queue accounting, swap, and user-copy
+code. Confirmed one hunk and the two distinct bounds involved. |
+| 3 | Blamed the changed lines, inspected the original driver and both
+MDL-history commits, checked release and local ancestry with `git merge-
+base --is-ancestor`, and examined path-limited file, author, and helper
+history. Confirmed the introduction in `52fcb3ecc670` and corrected the
+message’s chronology. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. The first lookup returned 503
+and direct archive web queries were blocked. A retry by patch ID
+recovered v2. Retrieved v1 separately, inspected both threads, and
+compared all three patch IDs. Queried the media and stable archives
+through `liblore`. No hardware report or stable-specific technical
+discussion was verified. |
+| 5 | Semcode was unavailable. Used `git grep` and direct source
+inspection to trace the IRQ acknowledgement read, workqueue completion,
+sole helper caller, DMA-sync callee, MPEG swap, V4L2 read, user copy,
+and sibling delivery paths. |
+| 6 | Checked `git describe`, the Makefile, working files, blob IDs,
+path-limited history, and `git apply --check --index`. Built the patched
+`cx18-queue.o` against this checkout in a temporary directory and
+verified its object symbols. |
+| 7 | Read the cx18 and media `MAINTAINERS` entries, driver Kconfig,
+local `.config`, and 20 local directory-history entries. Confirmed the
+hardware scope and maintenance activity. |
+| 8 | Inspected stream initialization, MPEG buffer sizing, and MDL
+configuration. Compiled the patched helpers into an isolated test using
+kernel-tools list operations and a DMA-sync stub. Six single-buffer and
+four two-buffer cases passed, covering zero, partial, full, and
+oversized counts. Hardware behavior, incident frequency, and reader
+control over the firmware count remain unverified. |
+| 9 | Checked the local stable rules and upstream ancestry. The verdict
+rests on the verified local memory-access bounds, clean applicability,
+and focused tests. |
 
 **YES**
 
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/media/pci/cx18/cx18-queue.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index a2dd197eee53a..646be46bae724 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -1294,6 +1294,12 @@ static void apply_dsc_policy_for_stream(struct amdgpu_dm_connector *aconnector,
- 	link_bandwidth_kbps = dc_link_bandwidth_kbps(aconnector->dc_link,
- 							dc_link_get_link_cap(aconnector->dc_link));
- 
-+	if (aconnector->dc_link->ep_type == DISPLAY_ENDPOINT_USB4_DPIA &&
-+	    aconnector->dc_link->dpia_bw_alloc_config.bw_alloc_enabled) {
-+		dsc_options.max_target_bpp_limit_override_x16 = 8 * 16;
-+		dsc_options.force_dsc_when_not_needed = true;
-+	}
-+
- 	/* Set DSC policy according to dsc_clock_en */
- 	dc_dsc_policy_set_enable_dsc_when_not_needed(
- 		aconnector->dsc_settings.dsc_force_enable == DSC_CLK_FORCE_ENABLE);
+diff --git a/drivers/media/pci/cx18/cx18-queue.c b/drivers/media/pci/cx18/cx18-queue.c
+index 04d6828f02594..a973367d4cdec 100644
+--- a/drivers/media/pci/cx18/cx18-queue.c
++++ b/drivers/media/pci/cx18/cx18-queue.c
+@@ -114,7 +114,10 @@ static inline void cx18_mdl_update_bufs_for_cpu(struct cx18_stream *s,
+ 	if (list_is_singular(&mdl->buf_list)) {
+ 		buf = list_first_entry(&mdl->buf_list, struct cx18_buffer,
+ 				       list);
+-		buf->bytesused = mdl->bytesused;
++		if (mdl->bytesused > s->buf_size)
++			buf->bytesused = s->buf_size;
++		else
++			buf->bytesused = mdl->bytesused;
+ 		buf->readpos = 0;
+ 		cx18_buf_sync_for_cpu(s, buf);
+ 	} else {
 -- 
 2.53.0
 
