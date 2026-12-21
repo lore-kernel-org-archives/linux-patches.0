@@ -1,62 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873674;
-	b=OUYBjhGHV53bjQzdzZLa+QL/vqmS9yacBmyHyzMwtY0byQTdhZoNG9H+R0O+/lRHtJTV
-	 +yzglZ3Bmn6KIwuzMJT8lLQ7XTbVNo3F9+tFzvUg0x6QHFBpkRUynyl3dvH2ljQzWxWYQ
-	 vIcTzB7vBmKDe1wE8v9VSU4XgUVcIdPbBnoLIwTLYL93NrKgIoZw471m6E/CjhIgd8IMm
-	 aYyhXKB1mfLgnOB/KUKjR7QiMtB02jj3gs/xanq6oQFm9p6kyPBztQNQrkvz3uQCZs8cP
-	 jCApCe2D4IW1wjPsOk1B0GH78UrnmiTLdGrjcM9+wcZatUoUkqkX1/ETAtRwMK33Wsg==
+	t=1797873677;
+	b=c7zWSA73Zb1LMvsXdc+9MvjVrwWmUb6zLef+2V/MngT/0p9IQ1YPPYz6v0LZBdUQEUMZ
+	 yZXwBUpw/+jevahA63qToy5rxwSR40kfG57hdE5qWjAKuVogY4J1tqTCEfIZ0o9seOrKA
+	 XsycPF30Kxy0/Pdp0cegyfuv7YGC1YKe/n/FpIQvUdPgeMTkk8kRWr9Dvw9GpAjJziliV
+	 L2ApGs+qEbm9oDXkvs+1k7ivzKV6oaqzZB8hDd/Rp38ncCD9HLYnBONmd4H+6iaM6r0mh
+	 qFY5cwogtI1jy1jui9SorIhEpE0qXZr/+6sTPCoqgEAL4vsywFPMFc6Gst6o7snYBxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873677;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
-	b=YBD1mcuNa/EHlG7e6DkERai7l+Gl+JUwFdzjsovjaOGLuTvUAZMfM7Ob2fC6vk2V3Dr0
-	 Y/WHcmD5jDLna59IajK1rTqbukKekuMeRaKTBmLL8p2nxmFXFrk+gQeY+4tgmFnyeH6c0
-	 OnMOiuDbzA0wGIbtaFc7/s5u+C2w2XL+wUBSQDAr5gsMXCGRebehouxbnt70wRlQwiIMf
-	 bx+BStIILj+DTf1FG1P2S/hQsEYxKkMz8oIaQcUiPnAI+8h4Z82QmtImMTNIA/iEOStt3
-	 qqsJ4XhT3UturyTZk9qPKFATkUAYglIDoT2QMf+y21/1v3rGo6StK4Q/owHetIVJDaw==
+	bh=GI75t0A+4CUgjNw8dAlh6w0I28xAbpqm8Pv+hjyhQ5k=;
+	b=O4Jq1L+CC25vt8ND/TgWqc8HJhGVXEOOFAcoCj3sJi8FKiux+W1RMMwIAhzDeRjaniWE
+	 OIvoi+qGqd3hstvfycg3eUgNXiVQmjSSG+PUBL1QFrcfX8eYn+2XZiGB62nFTNUQjztXT
+	 Obyhmoaof+CKq0VSVN8zfIHyKRL+AGnqjx4ceyt65XsZw1VNCnUzozgyqXXMq34GEV20P
+	 2b/Em/ogMWdAYhH08saxMaHJ/Bg9aB8LdkdzF2cspG0gsBT2u29+XZWc75Yz6B6jnnvHv
+	 cngxNrE8lYpSdG5QsTbeujheM0DNjwQdTNTPow92c3YGD7B/15rzihPnVr+SWI7dXnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEGq7XWw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8C3607D6F7;
-	Mon, 21 Dec 2026 17:21:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A1B606EB02;
+	Mon, 21 Dec 2026 17:21:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9835A1F000E7;
-	Mon, 21 Dec 2026 17:21:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEGq7XWw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C161F00AE8;
+	Mon, 21 Dec 2026 17:21:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873674;
-	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
+	s=k20260515; t=1797873676;
+	bh=GI75t0A+4CUgjNw8dAlh6w0I28xAbpqm8Pv+hjyhQ5k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QTxQLV3QR9NCBjYdR2FP54bZD+b5iNu/Y/Z/SyDB+uZRIMMJNcgO8oxAh+z7PkYoe
-	 X/9FEFVSNE7pnpzODZNwr9v/TBn152HclgpniKE+J7bCDfFP7ltwJxX56iHpJiCGH2
-	 xIHG2lKyvukL/hN93StFj8dWc9haYI/YNvQ31iH4yLzbVIvqasp1KxQmLNM2aXhJXe
-	 jiV23IJJB1NYhegPwbfJ8z5XGAsPi4s1h2N7cWFcPpTE7SSIDOFajG1qRaXZ4T6dQh
-	 RYLCyfRGI+hXGpgG6vdJQTrjqhaF0er6Ubc5xh2e0vcZujX9OIKEDLhfNGqtYeDmdH
-	 e9Q/No1mnnwIQ==
+	b=lEGq7XWwYrM25P8tkfnee4rEjuFmfQDX2lttDQC0QYdaoxrolQw0/LMWvJZx/bKV1
+	 iLTL72XYuK5nuIFjEwBEuq2Ro0ekSzgWptuW82F0PKK6ZM6M4YiP4pMLR6ZQ1GSIPx
+	 y2VkZ6TG8HrhnCtXZU/R6XuHIcf3N/KQqiEBQVLkiPFVbtE8Lm8CWnpPmoGYgegZVj
+	 VWlF7L7CA05Ov+bctAK2ia//eRYMqb575/Wbyh4tIigUFCBX5ZztW+J6vwosAammPG
+	 RpCP+d20R7SZbck8INpiP6hx3dMKxL6biVx9Fa5ATgot9WK/UxvfkuGGxK2+VOFQ5s
+	 voyJQ3d71fD0g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Ivan Lipski <ivan.lipski@amd.com>,
+	Jerry Zuo <jerry.zuo@amd.com>,
+	Leo Li <sunpeng.li@amd.com>,
+	Chenyu Chen <chen-yu.chen@amd.com>,
+	Daniel Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	harry.wentland@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: detect BT HID activity from scoreboard
-Date: Mon, 21 Dec 2026 11:52:54 -0500
-Message-ID: <20261221171316.1184659-259-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Honor forced RGB pixel encoding
+Date: Mon, 21 Dec 2026 11:52:55 -0500
+Message-ID: <20261221171316.1184659-260-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,310 +80,341 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Ivan Lipski <ivan.lipski@amd.com>
 
-[ Upstream commit 98ded88f18c0012d213351e01c4fc83aebb59be6 ]
+[ Upstream commit 5bfc935af5352b8db7a512c3cb97c9fe76ca0618 ]
 
-The BT scoreboard reports HID activity on a dedicated bit, but the
-driver only mirrored the A2DP, PAN and HFP activity bits into the BT
-link info. HID was therefore never marked present, so coexistence
-decisions that depend on an active HID device treated it as absent.
+[Why&How]
+Forcing RGB format via debugfs on a monitor supporting YUV444 is ignored.
 
-Read the HID activity bit alongside the other profile bits so that an
-active HID link is reflected in the BT link state.
+Similarly to YUV format forcing, only use RGB pixel encoding if it is
+specified in the force_yuv_pixel_formats debugfs.
 
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260916072238.62574-13-pkshih@realtek.com
+Reviewed-by: Jerry Zuo <jerry.zuo@amd.com>
+Reviewed-by: Leo Li <sunpeng.li@amd.com>
+Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
+Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `98ded88f18c0` to the checked-out **Linux
-v7.3.6** tree (`1a0388846138e`). When a Bluetooth scoreboard update is
-the only indication that HID became active, this driver can select the
-idle coexistence policy for an active HID link. The two-line patch
-applies cleanly and corrects that decision. A local test also confirmed
-the reverse transition: clearing the HID bit restores the idle policy.
+I recommend backporting `5bfc935af535` to the checked-out **v7.3.6**
+tree. This tree already tries RGB first, which fixes the reported
+symptom whenever RGB validates. The remaining bug is that an explicit
+RGB request still permits a successful YCbCr fallback. Someone testing
+whether a display mode works in RGB can therefore get a successful
+modeset in a different encoding. The candidate closes that path with one
+condition and applies cleanly. [Local encoding
+selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2353)
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: rtw89: coex`. The verb is “detect.” The
-intent is to recognize Bluetooth HID activity reported by the
-scoreboard. |
-| 1.2 Tags | `Signed-off-by: Ching-Te Ku <ku920601@realtek.com>` and
-`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The only other
-trailer is the `Link:` to the [original submission](https://patch.msgid.
-link/20260916072238.62574-13-pkshih@realtek.com). |
-| 1.3 Body | The author identifies a missing profile bit in scoreboard
-decoding. The claim that HID was “never marked present” applies
-specifically to that path. The local Bluetooth-info message handler
-independently sets `hid->exist` from `btinfo.lb2.hid`. The message gives
-no affected release, trace, or observed peripheral symptom. [Bluetooth-
-info parser](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:9068) |
-| 1.4 Hidden fix | This corrects an existing policy input. The tree
-already implements HID-specific coexistence actions and already consumes
-the field this patch updates. [Policy selection](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:6744) |
-
-### Phase 2 — Diff
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/coex.c`,
-with **2 additions and 0 deletions**. The two hunks touch `enum
-btc_b2w_scoreboard` and `_update_bt_scbd()`. |
-| 2.2 Before and after | The first hunk names bit 23 `BTC_BSCB_HID_ACT`.
-The second assigns its Boolean value to `bt_2g->hid_desc.exist`
-alongside A2DP, PAN, and HFP. Previously, a scoreboard refresh preserved
-whatever HID value was there before. [Local decode
-site](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7884) |
-| 2.3 Mechanism | This is a stale-state bug in the normal update path.
-It works in both directions: the driver can miss HID activation or
-retain HID after the scoreboard reports inactivity. |
-| 2.4 Quality | The assignment follows the three neighboring decoders.
-It adds no allocation, lock, I/O, or interface change. The material risk
-is that a stale scoreboard with bit 23 clear can overwrite HID state
-previously learned from Bluetooth-info. |
+| 1.1 Subject | Subsystem `drm/amd/display`. Verb **Honor**. The stated
+intent is to make stream validation respect an explicit RGB request. |
+| 1.2 Tags | `Reviewed-by` Jerry Zuo `<jerry.zuo@amd.com>` and Leo Li
+`<sunpeng.li@amd.com>`. `Signed-off-by` Ivan Lipski
+`<ivan.lipski@amd.com>` and Chenyu Chen `<chen-yu.chen@amd.com>`.
+`Tested-by` Daniel Wheeler `<daniel.wheeler@amd.com>`. Final `Signed-
+off-by` Alex Deucher `<alexander.deucher@amd.com>`. These are all six
+trailers. |
+| 1.3 Body | The author reports that a monitor advertising YCbCr 4:4:4
+can ignore an RGB request made through debugfs. The body gives no
+affected version, monitor model, or crash trace. The actual debugfs
+filename is singular, `force_yuv_pixel_format`. [Local setter and
+getter](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c:3198) |
+| 1.4 Hidden fix | This is an explicit correctness fix. The existing
+setter accepts `1` for RGB, and the getter returns that stored value.
+The discrepancy arises when the driver chooses the stream encoding. |
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `04e91bb237a43` added PAN and HFP alongside A2DP.
-`36f90091ee57d` established the current per-radio assignments. Both
-first appeared in the v7.3 development cycle and are ancestors of this
-checkout. That dates the current code layout. The first firmware release
-to report HID in bit 23 is unverified. |
-| 3.2 Fixes target | There is no `Fixes:` trailer. Blame and the
-introducing diffs establish the history of the neighboring assignments.
-|
-| 3.3 Related changes | Local history includes `cf7f33eb04618` for
-Bluetooth-info parsing and `dd7e70e76bf63` for profile-based low-power
-control. Neither decodes scoreboard HID. The candidate was submitted as
-patch 12/15. |
-| 3.4 Author | Ching-Te Ku regularly contributed to this code, including
-both changes above. `MAINTAINERS` names the second signatory, Ping-Ke
-Shih, as the rtw89 maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:23045) |
-| 3.5 Dependencies | The local tree supplies every field and function
-the patch needs. A later upstream change, `d6c34b67ad5c1`, repairs
-scoreboard acquisition on non-firmware-event paths. That change is
-absent locally. It matters for the stale-cache risk, but the HID decode
-works independently on an incoming scoreboard event. |
-
-### Phase 4 — Mailing list
+## Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
-found one revision, v1. The retrieved thread contains the maintainer’s
-series-application reply. It contains no patch-specific objection, test
-report, or stable nomination. [Original
-patch](https://lore.kernel.org/linux-
-wireless/20260916072238.62574-13-pkshih@realtek.com/) |
-| 4.2 Participants | Ping-Ke Shih submitted the patch to `linux-
-wireless@vger.kernel.org`, copying Ching-Te Ku. The maintainer’s sign-
-off and reply establish involvement. The patch carries no separate
-`Reviewed-by:` or `Tested-by:` trailer. |
-| 4.3 Bug report | The linked message is the patch itself. Archive
-searches located the patch and series discussion. A separate user
-report, affected-user count, or measurement of HID disruption remains
-unverified. |
-| 4.4 Series | The cover letter identifies RTL8922DE coexistence as the
-series focus. Patch 11 changes per-band Hi-LNA handling and patch 13
-checks firmware statistics. The HID patch applies and builds
-independently of both. [Series cover
-letter](https://lore.kernel.org/linux-
-wireless/20260916072238.62574-1-pkshih@realtek.com/) |
-| 4.5 Stable discussion | Stable-archive searches for the exact subject,
-`BTC_BSCB_HID_ACT`, and the HID-scoreboard description returned no
-matches. |
+| 2.1 Inventory | One file, `amdgpu_dm_connector.c`, **+5/−2**. Both
+hunks are in `amdgpu_dm_create_validate_stream_for_sink()`. |
+| 2.2 Hunk behavior | The first hunk documents the RGB override. The
+second extends the RGB-only branch: either a debugfs RGB request or the
+existing DRM `RGB444` request selects `BIT(PIXEL_ENCODING_RGB)`.
+Previously only the DRM property selected that branch. |
+| 2.3 Mechanism | A missing condition let the debugfs request reach the
+automatic fallback mask. The validator tries the encodings in that mask
+and returns the first stream that passes. [Validation
+loop](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2426) |
+| 2.4 Quality and risk | The code change is narrow. If the RGB-only
+branch is reached and every RGB depth fails, validation now fails as the
+override requires. The new comment overstates “always honoured”: an
+`AUTO` request on a 4:2:0-only mode, or a matching explicit DRM YCbCr
+request, can still take an earlier branch. I verified both precedence
+cases. |
 
-### Phase 5 — Code semantics
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function | `_update_bt_scbd()` is the sole modified
-function. It updates the selected Bluetooth radio’s 2.4 GHz link
-information. [Function body](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7808) |
-| 5.2 Callers | There are three direct callers. `rtw89_btc_c2h_handle()`
-handles a Bluetooth scoreboard event, `btc_fw_event()` reconciles
-firmware report readback, and `_run_coex()` refreshes cached state
-during initialization or radio-state changes. [Event
-handler](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:9809) · [Report
-readback](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:3599) · [Initialization
-and radio state](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8476) |
-| 5.3 Callees | The function can call `_reset_btc_var()` when Bluetooth
-re-enables and calls `_update_bt_ctrl_lps()` after decoding. The latter
-checks A2DP, HFP, and PAN. The verified HID effect is in coexistence
-policy selection. [Low-power control](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7779) |
-| 5.4 Reachability | Firmware work dispatches the scoreboard event to
-`rtw89_btc_c2h_handle()`, which decodes it and calls `_run_coex()`. In
-the 2.4 GHz station path, `_action_by_bt()` can dispatch an HID-only
-profile to `_action_bt_hid()` and an empty profile to
-`_action_bt_idle()`. Those actions program coexistence policy. This is
-an ordinary device-event path. [Firmware dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:9144) · [Station
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8604) · [HID
-action](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:5846) |
-| 5.5 Sibling patterns | The scoreboard uses the same Boolean assignment
-for the three neighboring profiles. The separate Bluetooth-info parser
-updates all four, including HID. This explains why the fault depends on
-which report supplies the latest state. |
+| 3.1 Blame and introduction | `0b0ff65d3ca1` introduced the encoding
+mask and DRM-property RGB branch. `664431d20317` then exposed RGB
+through the unified debugfs control and wired in the YCbCr choices while
+omitting RGB. The latter commit is present by `v7.3-rc1` and is an
+ancestor of local `HEAD`. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. I inspected
+the introducing commit identified from blame and its diff. Its setter
+explicitly documents `1=RGB`. |
+| 3.3 Related history | Local commit `106b4a2a78b2` moved RGB ahead of
+YCbCr 4:4:4. Its diff changes only the iteration order. Its commit
+message explicitly says the other encodings remain available when RGB
+fails. |
+| 3.4 Author | Ivan Lipski also authored both the mask refactor and the
+unified debugfs control. Leo Li, one of the candidate’s reviewers, is a
+listed AMD Display Core maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:1112) |
+| 3.5 Prerequisites | The connector field, RGB enum, DRM property, and
+mask branch all exist locally. The committed patch applies independently
+of its mailing-list batch. |
 
-### Phase 6 — Applicability to this checkout
+## Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, and the
-Makefile reports `7.3.6`. The local scoreboard block updates A2DP, PAN,
-and HFP and omits HID. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted both hunks. The second moved by 71 lines with intact
-context. Both the original and patched `coex.c` compiled as kernel
-objects against the local v7.3.6 build headers. |
-| 6.3 Equivalent fix | Inspection of the decoder and path-limited
-history found no equivalent scoreboard assignment. Bluetooth-info can
-supply HID state separately, but it cannot correct the decision made on
-a scoreboard-only transition. |
+| 4.1 Submission and revisions | `b4 dig` returned archive errors. The
+archived original is Chenyu Chen’s September 8 posting, patch **33/66**.
+It added a separate RGB branch; the committed version folds the check
+into the existing DRM RGB branch. The archived patch has zero direct
+replies. I found one posted revision and could not establish a complete
+revision history. [Original patch](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150969.html) · [Thread and
+headers](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) |
+| 4.2 Recipients and testing | The patch went to `amd-gfx`, with display
+maintainers Harry Wentland and Leo Li copied. Wheeler reported testing
+the series on two APU and two discrete-GPU systems. He described manual
+and automated testing without identifying a forced-RGB-specific test
+result. [Thread headers](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) · [Test
+report](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151294.html) |
+| 4.3 Bug report | The author’s posting is the direct symptom report.
+The number of affected users is unknown. A separate distribution report
+requested the unified control to compare RGB and YCbCr during HDMI
+diagnosis. That establishes a practical use for the control; the report
+does not identify this candidate as fixing its color problem. [Author’s
+report](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150969.html) · [Distribution
+report](https://github.com/ublue-os/bazzite/issues/5756) |
+| 4.4 Series | Patches 32 and 34 concern an optional UCLK control and
+Replay residency. Neither supplies code this fix needs. [Series
+thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) |
+| 4.5 Stable discussion | I found no candidate-specific stable
+nomination, objection, or exclusion rationale in the accessible results.
+Direct stable-archive searches failed, so this finding is incomplete and
+carries no weight in the verdict. |
 
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** This is Realtek Wi-
-Fi/Bluetooth radio coexistence. The local tree includes RTL8922DE
-support, the hardware named in the series. [Driver
-Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/Kconfig:175) |
-| 7.2 Activity | The latest 20 local rtw89 commits show active
-maintenance, including coexistence, firmware parsing, USB, and Kconfig
-fixes. The recent local `coex.c` GPIO-MUX fix touches a different part
-of the file. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of scoreboard-capable rtw89 hardware whose
-Bluetooth firmware reports HID activity in bit 23. The RTL8922D chip
-data enables scoreboard support. [Chip data](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3777) |
-| 8.2 Trigger | A scoreboard reports a different HID state from the
-cached one, and coexistence policy consults the profile before a
-separate Bluetooth-info update corrects it. The event comes from
-firmware. Field frequency and direct unprivileged control were not
-established. |
-| 8.3 Severity | **MEDIUM, functional.** A focused test reproduced idle
-policy for an HID-only report, plain A2DP policy for an A2DP-plus-HID
-report, and retained HID policy after HID cleared. The patch corrected
-all three. Physical input loss or latency was not measured. |
-| 8.4 Balance | **Moderate benefit, low risk.** The change corrects a
-reproducible policy error in two lines. The main caveat is the local use
-of cached scoreboard data on radio-state changes. Firmware coverage and
-hardware behavior on that path remain unverified. |
-
-### Phase 9 — Synthesis
+## Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 9.1 Evidence | **For:** the local omission, reachable policy consumer,
-reproduced wrong actions, clean application, and successful compilation.
-**Against:** a clear bit can replace an earlier Bluetooth-info value
-even when the cached scoreboard is stale. **Unresolved:** firmware
-coverage, event frequency, and end-user symptom severity. |
-| 9.2 Stable rules | **1. Correct and tested — PASS** for the decode and
-policy dispatch in a focused software test. **2. Real bug — PASS**
-because valid scoreboard data produces the wrong driver action. **3.
-Important issue — PASS** as a functional hardware-policy error of medium
-severity. **4. Small and contained — PASS**, two additions in one file.
-**5. No new feature or API — PASS**, existing HID state and policy. **6.
-Applies locally — PASS**, clean application and object build. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.3 Exception | No exception is needed. This is a correction to an
-existing driver’s interpretation of hardware state. |
-| 9.4 Decision basis | The demonstrated benefit is correct coexistence
-policy selection on a valid scoreboard event. That is sufficient to
-backport the patch to this tree without assuming a crash, a security
-impact, or a particular peripheral symptom. |
+| 5.1 Function | The sole modified function is
+`amdgpu_dm_create_validate_stream_for_sink()`. |
+| 5.2 Callers | Its three production callers are connector mode
+validation, `dm_update_crtc_state()` during atomic modesetting, and
+`pre_validate_dsc()` during MST display-stream-compression checks. The
+local KUnit caller exercises the null-state exit. [Mode
+validation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2526) ·
+[Atomic modeset](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5444) · [MST
+check](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1841) |
+| 5.3 Callees | `create_stream_for_sink()` passes the selected encoding
+into the stream timing. The loop calls `dc_validate_stream()`, checks
+the MST port when applicable, then checks the context and requested DRM
+color format. It releases rejected streams before trying the next
+candidate. [Timing assignment](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:908) ·
+[Validation and release](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2443) |
+| 5.4 Reachability | A debugfs write stores the request. A subsequent
+DRM atomic modeset reaches the helper through `amdgpu_dm_atomic_check()`
+and `dm_update_crtc_state()`. With the DRM property at `AUTO`, the final
+color-format check accepts a validated YCbCr stream. [Atomic
+ioctl](/home/sasha/linux-cve/drivers/gpu/drm/drm_atomic_uapi.c:1766) ·
+[Color-format check](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2239) |
+| 5.5 Similar patterns | The adjacent 4:2:0, 4:2:2, and 4:4:4 branches
+already read `force_yuv_pixel_format` and can select a single encoding.
+RGB was the omitted case. |
 
-### Verification
+## Phase 6 — Local applicability
 
-- **Phase 1.** Located the commit by its message ID in path-limited
-  upstream history. `git show` confirmed the author, subject, body, and
-  three trailers.
-- **Phase 2.** `git diff-tree`, blob comparison, and `--numstat`
-  confirmed the supplied preimage and postimage, both hunks, and the
-  `+2/−0` scope.
-- **Phase 3.** Blamed the enum, profile assignments, Bluetooth-info
-  writer, and HID policy reader. Inspected the introducing commits, file
-  history, author history, and `MAINTAINERS`. Release-tag ancestry
-  checks dated the current layout to v7.3. `git show` and ancestry
-  checks confirmed the later non-event scoreboard fix is absent from
-  `HEAD`.
-- **Phase 4.** Ran `b4 dig` in its default, revision, recipient, and
-  mbox modes. Read the cover letter, patch, and series reply. Direct web
-  and HTML archive fetches failed, including with HTTP 403. The mbox was
-  retrieved successfully, and public-inbox searches returned the
-  wireless series and no matching stable discussion.
-- **Phase 5.** Used `git grep` and source inspection to trace all three
-  direct callers, firmware dispatch, the separate HID writer, and the
-  policy branches. Semcode was unavailable.
-- **Phase 6.** Verified the tag, Makefile version, and local decoder.
-  Ran `git apply --check --verbose`, applied the patch to a temporary
-  copy, and built the original and patched `coex.o`. The checkout’s
-  `.config` disables rtw89, so these were explicit object builds.
-- **Phase 7.** Checked the driver Kconfig, RTL8922D scoreboard
-  capability, and the latest 20 path-limited subsystem commits.
-- **Phase 8.** Compiled and ran the actual profile assignments and
-  `_action_by_bt()` dispatch in a host test with stubbed hardware
-  actions. It exercised all 16 combinations of HID, A2DP, PAN, and HFP
-  with both prior HID values. **Stale HID results fell from 16/32 to
-  0/32.** The three sibling profiles decoded correctly in both versions.
-  These counts describe test cases, not field incidence.
-- **Phase 9.** Compared the results with the checked-out stable rules.
-  On-device behavior, firmware-by-firmware bit support, and peripheral
-  latency remain unverified.
+| Step | Record: |
+|---|---|
+| 6.1 Tree and bug | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The local RGB-only condition still checks just the DRM
+property. [Local condition](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2371) |
+| 6.2 Apply check | `git apply --check --verbose` passed. Both hunks
+matched at a 22-line offset. No backport edits are needed. |
+| 6.3 Equivalent fixes | The local RGB-first change handles the case
+where RGB succeeds. If RGB fails, the local mask still permits YCbCr. No
+equivalent fix was found in the connector history or current code. |
+
+## Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, driver-specific. The code is in AMD
+Display Core’s DRM connector and modeset validation path. |
+| 7.2 Activity | The last 20 local display commits include connector,
+HDMI/DP, clock, and writeback fixes. Blame dates this particular
+omission to the introduction of the unified control. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | AMD Display Core users who explicitly use the per-
+connector debugfs override. The driver builds the debugfs object under
+`CONFIG_DEBUG_FS`. [Build rules](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/Makefile:58) |
+| 8.2 Trigger | A writer sets RGB, then a mode is validated for which
+RGB fails and an eligible YCbCr encoding passes. A constrained link can
+distinguish the encodings: the driver’s TMDS clock calculation halves
+the pixel clock for 4:2:0. The debugfs file is `0644` and the default
+debugfs root is `0700`, so an ordinary unprivileged user cannot set the
+override under default permissions. Trigger frequency is unknown. [Link
+calculation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/link/link_validation.c:39) · [File
+permissions](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c:3878) ·
+[Mount default](/home/sasha/linux-cve/fs/debugfs/inode.c:33) |
+| 8.3 Severity | **MEDIUM for display diagnosis.** A successful modeset
+can give a false answer to “does this mode work in RGB?” The evidence
+establishes an encoding-selection error. It establishes no crash,
+security exposure, or data corruption. |
+| 8.4 Benefit and risk | Benefit is concrete for people diagnosing
+display links. Regression risk is low and confined to explicit RGB
+requests. In a compiled comparison of the local mask code before and
+after the patch, 224 of 3,600 synthetic input combinations changed.
+Every difference removed YCbCr alternatives from a forced-RGB request. |
+
+## Phase 9 — Decision
+
+**9.1 Record:** The existing interface promises RGB forcing, the local
+tree still permits silent fallback, and the reviewed fix applies
+cleanly. The principal limitation is reach: RGB-first ordering already
+handles ordinary RGB-capable modes. The comment also overstates
+precedence. A targeted physical-display result for this checkout remains
+unverified.
+
+**9.2 Record:** I applied the six criteria against the checked-out
+tree’s rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | One additional predicate,
+two reviewers, series hardware testing, and a local before/after mask
+test. |
+| Real user-facing bug | **PASS** | The control accepts and reports RGB
+while the validator can accept another encoding. |
+| Important issue | **PASS** | A false success defeats the purpose of an
+explicit display diagnostic. This meets the documented functional-bug
+criterion at moderate severity. |
+| Small and contained | **PASS** | One function, +5/−2, including the
+comment. |
+| No new feature or API | **PASS** | The file, accepted RGB value, and
+RGB-only validation path already exist. |
+| Applies locally | **PASS** | Both upstream hunks passed the local
+apply check. |
+
+**9.3 Record:** No exception category is needed. This is a functional
+correction to an existing driver control.
+
+**9.4 Record:** Backport the committed patch as written to v7.3.6. Its
+benefit is that a successful validation can no longer silently fall back
+from RGB on the affected branch.
+
+## Verification
+
+- **Phase 1:** Matched the supplied subject and blob IDs to
+  `5bfc935af535`. `git show` confirmed the author, body, six trailers,
+  and committed diff. The local debugfs table confirmed the filename.
+- **Phase 2:** Compared the preimage and postimage blobs, counted the
+  changes, and read the full local function, including earlier branches
+  and the fallback loop.
+- **Phase 3:** Ran line-limited `git blame` on local `HEAD` and the
+  candidate parent. Inspected `0b0ff65d3ca1`, `664431d20317`, and
+  `106b4a2a78b2`, path-limited file and author histories, `MAINTAINERS`,
+  and release-tag ancestry. Confirmed the candidate is in mainline
+  history.
+- **Phase 4:** Ran `b4 dig -c`, retried it, and ran the `-a` and `-w`
+  variants. All returned archive errors. Direct Lore fetches also
+  failed. Read the mirrored submission, thread headers, cover letter,
+  and test reply. Searched for later revisions, stable discussion, and
+  independent reports. [Submission](https://mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150969.html) · [Test reply](https://mail-
+  archive.com/amd-gfx@lists.freedesktop.org/msg151294.html)
+- **Phase 5:** Used `git grep` and source inspection to trace the
+  debugfs setter, getter, enum values, DRM ioctl dispatch, production
+  callers, KUnit caller, stream timing assignment, validation loop, and
+  link-bandwidth checks.
+- **Phase 6:** Checked `git describe HEAD`, `git rev-parse HEAD`, the
+  Makefile version, local ancestry and connector history. Dry-ran the
+  exact patch against the checkout and applied it to a temporary copy
+  for testing. The working-tree file remained clean.
+- **Phase 7:** Checked the AMD Display Core maintainer entry, driver
+  build rules, and the last 20 commits under
+  `drivers/gpu/drm/amd/display/`.
+- **Phase 8:** Checked debugfs registration and permissions. Compiled
+  the extracted before/after C mask logic using the tree’s enum
+  definitions and synthetic sink and mode inputs. In the HDMI `AUTO`,
+  forced-RGB, 4:2:0-also case, the mask changed from `0x1a` (RGB, 4:4:4,
+  4:2:0) to `0x02` (RGB alone). Also verified the earlier 4:2:0-only and
+  explicit 4:4:4 branches retain precedence.
+- **Phase 9:** Compared those findings with the local stable rules.
+  **Unverified:** physical RGB output on this checkout, field incidence,
+  and exhaustive mailing-list history. No local kernel or hardware test
+  was run; `/dev/dri` was unavailable. The local executable test covered
+  encoding-mask selection.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 2 ++
- 1 file changed, 2 insertions(+)
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c    | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index 5ef548339d2ad..8962b46dfe91b 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -517,6 +517,7 @@ enum btc_b2w_scoreboard {
- 	BTC_BSCB_BT_CONNECT_56G = BIT(17),
- 	BTC_BSCB_BT_LNAB0_56G = BIT(18),
- 	BTC_BSCB_BT_LNAB1_56G = BIT(19),
-+	BTC_BSCB_HID_ACT = BIT(23),
- 	BTC_BSCB_BT_15DOT4 = BIT(24),
- 	BTC_BSCB_BT_PROTECT = BIT(27),
- 	BTC_BSCB_PAN_ACT = BIT(28),
-@@ -7897,6 +7898,7 @@ static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
- 		bt_2g->a2dp_desc.exist = !!(val & BTC_BSCB_A2DP_ACT);
- 		bt_2g->pan_desc.exist = !!(val & BTC_BSCB_PAN_ACT);
- 		bt_2g->hfp_desc.exist = !!(val & BTC_BSCB_HFP_ACT);
-+		bt_2g->hid_desc.exist = !!(val & BTC_BSCB_HID_ACT);
- 
- 		bt->lna_constrain = 4 + !!(val & BTC_BSCB_BT_LNAB0) +
- 				    !!(val & BTC_BSCB_BT_LNAB1) * 2;
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index e50c1bc0cad1c..a2dd197eee53a 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -2353,7 +2353,9 @@ amdgpu_dm_create_validate_stream_for_sink(struct drm_connector *connector,
+ 	 *    (drm_mode_is_420_also() clear), as required for HDMI compliance
+ 	 *    testing; dc_validate_stream() still rejects anything the link
+ 	 *    genuinely cannot carry. The YCbCr422/YCbCr444 forces stay gated on
+-	 *    the sink's advertised caps.
++	 *    the sink's advertised caps. An RGB force pins to RGB alone and is
++	 *    always honoured, since RGB is the mandatory baseline every sink
++	 *    (DP or HDMI) supports.
+ 	 */
+ 	want_420 = (aconnector->force_yuv_pixel_format == PIXEL_ENCODING_YCBCR420) ||
+ 		(drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_YCBCR420);
+@@ -2373,7 +2375,8 @@ amdgpu_dm_create_validate_stream_for_sink(struct drm_connector *connector,
+ 		   (info->color_formats & BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444)) &&
+ 		   is_dp_or_hdmi) {
+ 		encoding_mask = BIT(PIXEL_ENCODING_YCBCR444);
+-	} else if (drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_RGB444) {
++	} else if ((aconnector->force_yuv_pixel_format == PIXEL_ENCODING_RGB) ||
++		   (drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_RGB444)) {
+ 		encoding_mask = BIT(PIXEL_ENCODING_RGB);
+ 	} else {
+ 		encoding_mask = BIT(PIXEL_ENCODING_RGB);
 -- 
 2.53.0
 
