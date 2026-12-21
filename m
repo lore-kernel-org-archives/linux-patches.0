@@ -1,63 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874650;
-	b=Vkt7Uo27zX4zqyEh7Mo5438b/d/PTZpg3FgWfGot20MQ7lS7Qqfbu3xhTtUaDXhFDGNh
-	 zYr2F4WgfF0aKKUlgoghTZ42NJCc/0nH2CvEKSvLGKmfWF3XW75gZkQYovH56vIVX1NRX
-	 yptqmsaMVoW4LuW8c5IEWAT9xW63DKWdg4UyQ4mJGy4Sw3AgXMpkcuNa4LuC9+YUC2N7F
-	 nbqkmaSm8lUVwdumDd01h2ePofZeLsSqzV0ndttGIRNPEYrBJFJP7aTbtuC1ik8xprMWS
-	 DazNzw3qexXnYxpn0sX8/+B8U4T16nrlf4dkjqJGsPBiuBMHoCqa92eHmXou986UOig==
+	t=1797874652;
+	b=4IQS9wdbzceYejmQuvdwwxdIsitV8xR7TNZxqWGseT028ss3OQTDw6nXDIt/gsFyjIrv
+	 JQTzH09R6kccAD3fV0Bo1CKUY8xaoVZN8oyIF1AAFu+x33Rk13Bap07V9sxPSxu90huek
+	 hQWUVmdO9LOgNAjzBJ6GDJgBYwDCQAqpIH1Y7JK/ycox7bzvDh19kPtEVoyusEWVhrhrB
+	 nVMBkVyxcdkUpGWGiZ8Js1TE8Ubr/4iX2s2U9wMnerhBb4gKp1m4OzYGzPTqkWLkBEG3L
+	 tHJQybT1+mga+HnNFZCGz8ULNp79YOgyqYw2nONtPYpmbwaR9MAMWMnYn/Qp8SJPHgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874652;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HpYRCpmdPt9Y3X13+5WowJRrCjaJjHQ4KxzL6/O4nPI=;
-	b=obunWs0NeG2fyl/3ZT1y4aD4qc++AdV3e1NkUAdHczvIit7bHTlxclkQxshSMX2+8SVP
-	 ZrK71AleFbb328hBJxSW8tmYH+zdcXGg2FP0kiwBP26rcKqAwXEvLM6GLiHqgrd8DA0nb
-	 cC8Ysbo/F1t1qMzyqR9nn4Yx4u4rkNl6dv3IXnV1IOe5yVaJzg8dsAiztXh0wdFY86mKv
-	 /Dk0rM7pOks3yQ85HlwDCBP0Qm8VXUdz0Nxibg/bz44nAzi0M79uU7tUtiF5ft9l7xEiP
-	 /+JGRcebV0ZrKnyXOEWxU+lZrmXsWlKROr6FVx4gmFRkQrCeSHbhFnmvA2R8lRbe7Sg==
+	bh=JM+R7nRVD5PzkbKpOLKOqkabB3RrOkvs9B8tcZ/6DZM=;
+	b=tCAtJgSogoSsFtlDmOq72Xg3iuBIhfFklAUSrlFMoYzBi2DskLdV7fupfZlQM0MiqDBm
+	 50rz0a5Y8lNrxQeqWFySrZnkNF8JxiCqFVfe0nvrk+gRTRk173WQAlaQNvnU8OCCs2iDX
+	 SfuT8QssLQtsd9TRpjVq4XIiE/bzALeUbe1uGFtS8xg+CZCbP22wv0DnnKA+4s43TTjzG
+	 TC9oLirjHJHrcugNZ7cnIyim1LGaoKxRI5gtnBy1k83BZAc3iofMpQn6++UPk2oEbyWoD
+	 1FoiHxJFI6KeFumNu7e9cLGiFDQ5HyPk2XMbAaS32swShx9aTbrp1J1xyfy6GFO31RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezHj4FF0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4ae4c0S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8EAA6137BAC;
-	Mon, 21 Dec 2026 17:37:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D1960B3749;
+	Mon, 21 Dec 2026 17:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezHj4FF0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 529021F000D9;
-	Mon, 21 Dec 2026 17:37:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4ae4c0S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41EDA1F000D9;
+	Mon, 21 Dec 2026 17:37:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874650;
-	bh=HpYRCpmdPt9Y3X13+5WowJRrCjaJjHQ4KxzL6/O4nPI=;
+	s=k20260515; t=1797874652;
+	bh=JM+R7nRVD5PzkbKpOLKOqkabB3RrOkvs9B8tcZ/6DZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ezHj4FF0US3Wu9yweJmHIPIozxRl57IJ6sbMQI2BsYaEyf0O7JLPkVj3x4zO+/T3o
-	 nlWs79ga/XWzUdLD0jkNwIi4aBDq1PNwOUMK65+EZy5Kj9ULiVgFHU3+V5ip2Yxz5u
-	 O7EHhjzZjBhcCX4jOKKASc3ch6sPyQvkoEj+8DrFvb/c+ZexxDLBueVPWPaHSdNpJu
-	 lhlprBF83O/ZyBh3LbExLiU+2RjBiX3AHUTsHMs0yvwk4vyN+y0NabJ8I5+bHUwcDg
-	 cAfPm4wJpwk2/GmS7K7P1ix4cJz1q+ngObvE/jHYjaGz13nT4P113/kzQBIS8ujcS7
-	 o0D4F1CwGZaRQ==
+	b=n4ae4c0S3h9OZfFOEtuXs5/quBJdFzGHKFqL0nEHnchgW6key7q5B8Ry/VoCWuI8/
+	 RGgiFHzZDQCzRvPOFYBmsvydPux87k+HdDUNvomD2qQeKmz3RU1XLGQnHbUjilRirH
+	 pWWfWNNTSF16mqgGPM6GOXyoDPbe2lv6p9ZNfodcUojlZWyahCN3sunhMfNdM2oL+9
+	 8dyV09FC/YY1a1cNn75CNYTqRrqEnwn2cIazwxzyoHvigjuSXYrnkNmACoaGWXZXB5
+	 Kdt6t2xs/FKn3IH7X/giHbIhTG4AKHZPhzR8DJJXuIeg4KMtDx0RwGiFBSPUVpLkiL
+	 XaXuQFW3gGEJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Jan Kara <jack@suse.cz>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	jack@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: mld: don't use bss_conf in NAN
-Date: Mon, 21 Dec 2026 12:01:40 -0500
-Message-ID: <20261221171316.1184659-785-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] udf: Fix incorrect error code in udf_current_aext()
+Date: Mon, 21 Dec 2026 12:01:41 -0500
+Message-ID: <20261221171316.1184659-786-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,209 +68,287 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: Jan Kara <jack@suse.cz>
 
-[ Upstream commit c4286559de5af81ada13d948e3cdc567f764b255 ]
+[ Upstream commit e5801273f93eb7513850b1c38ea14d69f2de1592 ]
 
-When we receive the TLC notif, we try to fetch the band from the vif
-link. However, in NAN we don't have the bss_conf (link_conf[0] is
-technically pointing to vif::bss_conf, but it doesn't point to a
-channel).
+There are two places in udf_current_aext() that return -1 instead of
+proper error code. Fix them.
 
-For now we don't have a way to fetch the channel used by this TLC
-instance (a NAN station can have multiple), but in the future we will
-have a TLC object in the driver and then we will have a phy id in it.
-
-For now, just take either the minimum between both lmacs or the only
-existing one.
-
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Link: https://patch.msgid.link/20260921233730.18fefde9f26d.I8bc0c16de230f3bd45b80101db0936f1e4aea516@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: wifi: iwlwifi: mld: don't use bss_conf in NAN (upstream
-c4286559de5af)
+**Backport `e5801273f93eb` to the checked-out v7.3.6 tree.** Both
+affected checks are present. A UDF file shrink can return `EPERM` to an
+authorized caller when the kernel encounters corrupt extent metadata.
+The two-line fix reports `EUCLEAN`, applies cleanly, and passed a
+focused before-and-after test. [Local extent reader](/home/sasha/linux-
+cve/fs/udf/inode.c:2292) · [Upstream commit](https://linux.googlesource.
+com/linux/kernel/git/torvalds/linux/%2B/e5801273f93eb7513850b1c38ea14d69
+f2de1592)
 
-### Phase 1: Commit message
-- **1.1** Subsystem is `wifi: iwlwifi: mld`. The verb is "don't use",
-  which is an avoid-pattern. The stated intent is to stop deriving the
-  band from `bss_conf` for NAN stations in the TLC notification path.
-- **1.2** Tags: Reviewed-by Johannes Berg (wireless maintainer), a Link
-  to patch.msgid, and SoB from Miri Korenblit (iwlwifi maintainer, also
-  the author). There is no Reported-by, Fixes, Cc: stable or Tested-by.
-- **1.3** When a TLC notification arrives, the driver reads the band
-  from the vif link. A NAN vif has no usable `bss_conf`: `link_conf[0]`
-  points at `vif->bss_conf`, but that has no channel. The fix takes the
-  minimum over both LMACs, or uses the only LMAC.
-- **1.4** This is a hidden bug fix. The old path always hits a `WARN_ON`
-  for NAN data stations (shown in Phase 2).
+### Phase 1 — Commit message
 
-### Phase 2: Diff
-- **2.1** One file, `mld/tlc.c`, +7/−2 lines, in
-  `iwl_mld_get_amsdu_size_of_tid()`. It is a surgical single-file
-  change.
-- **2.2** Before: any station with `valid_links <= 1` takes the "one
-  link" branch and reads `vif->link_conf[link_id]->chanreq.oper.chan`.
-  After: `NL80211_IFTYPE_NAN_DATA` vifs skip that branch. They fall
-  through to the CDB branch (minimum of the 5G and 2.4G LMAC TXF sizes)
-  or, without CDB, to the single-LMAC branch.
-- **2.3** Category: logic error that triggers a `WARN_ON` plus a
-  possibly wrong FIFO limit.
-  - NAN data peers are non-MLD, so `valid_links` is 0 and the single-
-    link branch is taken.
-  - `link_conf[0]` is `&vif->bss_conf`, which is non-NULL.
-  - mac80211 never sets `bss_conf.chanreq` for NAN_DATA. NAN channels
-    live in `nan_channel->chanreq` in `net/mac80211/nan.c`, and `chan.c`
-    treats NAN_DATA as an invalid case for link channel use.
-  - Result: `WARN_ON(!link->chanreq.oper.chan)` fires on every A-MSDU
-    TLC notification for a NAN data peer. The band then defaults to 2
-    GHz, which picks the 2.4G LMAC FIFO size even if the NAN data link
-    runs on 5 GHz.
-- **2.4** The fix is obviously correct. Taking the minimum across LMACs
-  is the conservative choice and already exists in the driver for MLO.
-  It is gated on the vif type, so non-NAN paths are unchanged.
-  Regression risk is very low.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `udf`, action `Fix`. The stated intent is to
+correct two error returns in `udf_current_aext()`. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Jan Kara
+<jack@suse.cz>`. Jan Kara is also the author and committer. |
+| 1.3 Body | The author identifies two bare `-1` returns. The message
+gives no affected version, user report, trace, or test result. The
+specific failure conditions come from the diff. |
+| 1.4 Hidden fix | The subject explicitly identifies an errno bug. The
+caller analysis establishes its user-visible consequence. |
 
-### Phase 3: Git history
-- **3.1** The blamed lines come from d1e879ec600f9 (the original iwlmld
-  driver). The bug became reachable with bc2f28ead224b "add TLC support
-  for NAN stations". That commit is in v7.2 and v7.3 but not v7.1.
-  NAN_DATA itself was added in 0e8ec738a71ee.
-- **3.2** There is no Fixes: tag. The effective trigger is the NAN-
-  station TLC support, which is present in this tree.
-- **3.3** Patch 03/15 of the same pull (0a0e3d4923e03 "config TLC only
-  after attaching station to a link") is not in this tree. This fix does
-  not depend on it: `git apply --check` succeeds on v7.3.6.
-- **3.4** The author is the iwlwifi maintainer.
-- **3.5** No prerequisites. `NL80211_IFTYPE_NAN_DATA` and
-  `IWL_UCODE_TLV_CAPA_CDB_SUPPORT` both exist here.
+### Phase 2 — Diff analysis
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found it as `[PATCH iwlwifi-next 05/15]` in the
-  "iwlwifi updates - 2026-09-21" pull. It is v1 only, and the thread has
-  16 messages: cover letter plus 15 patches, with no replies, objections
-  or NAKs.
-- **4.2** Reviewed by Johannes Berg.
-- **4.3** No external bug report. The defect is evident from the code.
-- **4.4** The rest of the series is unrelated (fw TLV validation,
-  debugfs, DMI match, and so on), so this patch stands alone.
-- **4.5** A lore search for stable discussion found nothing relevant.
-  The search was noisy, so this is partly unverified.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `fs/udf/inode.c`, two lines added and two
+removed, all in `udf_current_aext()`. |
+| 2.2 Code flow | The first replacement handles a descriptor header size
+plus on-disk length that cannot fit in `int alen`. The second handles a
+representable total larger than the containing buffer. Each branch
+changes `return -1` to `return -EFSCORRUPTED`. |
+| 2.3 Mechanism | Both checks already stop parsing. The defect is the
+failure classification. `EPERM` is errno 1, and `EFSCORRUPTED` aliases
+`EUCLEAN`. [Errno definitions](/home/sasha/linux-cve/include/uapi/asm-
+generic/errno.h:101) |
+| 2.4 Quality | The replacement matches the invalid-partition-reference
+error in the same function. The diff changes only the two return
+expressions. A compiled test exercised both branches, EOF, and a valid
+descriptor. |
 
-### Phase 5: Semantics
-- `iwl_mld_get_amsdu_size_of_tid()` has one caller,
-  `iwl_mld_handle_tlc_notif()`. It runs for each enabled TID whenever
-  firmware sets `IWL_TLC_NOTIF_FLAG_AMSDU`.
-- NAN data peers get TLC configured through `iwl_mld_config_tlc_nan()`,
-  which passes `max_amsdu_len`. So once a NAN data link carries traffic,
-  firmware A-MSDU notifications for those peers are expected.
-- Reachability: firmware with NAN capability, NAN support advertised by
-  `iwl_mld_nan_supported()`, and userspace setting up a NAN data
-  interface.
+### Phase 3 — Git history
 
-### Phase 6: Local tree (v7.3.6)
-- The buggy code is present unchanged, and `iwl_mld_hw_set_nan()`
-  advertises `NAN_DATA` when firmware supports it.
-- The patch applies cleanly.
-- No other fix for this is in the tree.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `264db9d666ad9` introduced the overflow guard and its `-1`
+return, first released in v6.12. `3bd5e45c2ce30` introduced the buffer-
+size guard and its `-1` return, first released in v6.18. Both are
+ancestors of local `HEAD`. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Blame
+identified both originating commits. Their sanitizer reports concern the
+earlier bounds defects. The candidate corrects the errno returned by the
+guards those commits added. |
+| 3.3 File history | `ee703a7068f95` established the
+success/EOF/negative-errno contract. `b405c1e58b739` updated
+`udf_next_aext()` to handle errors. `120ec50984b86` added a corruption
+return for an invalid partition reference. All three behaviors are
+present locally. |
+| 3.4 Author | `MAINTAINERS` lists Jan Kara as UDF maintainer. His local
+subsystem history includes inode writeout and inline-file data-loss
+fixes. His immediately preceding upstream commit, `a3b98efdb320e`,
+changed free-space preallocation in `balloc.c`. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:27987) |
+| 3.5 Prerequisites | The local reader, return contract, and errno
+definition are sufficient. The candidate applies independently of the
+neighboring allocator changes. |
 
-### Phase 7: Subsystem
-iwlwifi mld is an IMPORTANT, widely used Intel Wi-Fi driver. The NAN
-part is a newer, actively developed feature area.
+### Phase 4 — Mailing-list research
 
-### Phase 8: Impact and risk
-- **Who:** iwlmld users with NAN-capable firmware who use NAN data
-  paths.
-- **Trigger:** every A-MSDU rate-scale update for a NAN data peer. The
-  `WARN_ON` repeats, and with `panic_on_warn` it crashes the system. It
-  can also apply the wrong LMAC TXF limit.
-- **Severity:** MEDIUM. Repeated WARN splats, plus a possibly oversized
-  A-MSDU limit on 5 GHz (that effect is unverified).
-- **Risk:** very low. Seven lines, limited to the NAN_DATA vif type,
-  conservative fallback.
+| Step | Record: |
+|---|---|
+| 4.1 Original submission | `b4 dig -c e5801273f93eb` returned Lore
+server errors, including on retry. `b4 dig -a` also failed. Direct Lore
+and fallback web searches did not establish a candidate-specific
+submission, revision history, objection, or review outcome. |
+| 4.2 Reviewers | `b4 dig -w` encountered the same error. Original
+recipients and independent reviewers are unverified. |
+| 4.3 Bug report | The candidate has no `Link:` or `Reported-by:`
+trailer. I found no report establishing how many users encountered this
+errno. |
+| 4.4 Series | I verified the neighboring four-patch UDF free-space-
+table series. Its cover letter enumerates four different patches. Its
+tests and review apply to those patches. The errno correction stands on
+its own in the local code. [Mailing-list thread](https://lore.landau.one
+/lkml/81233decd91f4a48bf4d74e3d15b547c7711e39f.1793349907.git.matthias.g
+oergens%40gmail.com/T/) |
+| 4.5 Stable discussion | The direct stable archive query was
+inaccessible. Fallback searches did not establish a nomination,
+objection, or exclusion rationale specific to this fix. |
 
-### Phase 9: Synthesis
-- **For:**
-  - It fixes a guaranteed `WARN_ON` in a feature that ships in this
-    tree.
-  - It is tiny and self-contained.
-  - It comes from the maintainer and was reviewed by Johannes Berg.
-  - It applies cleanly.
-  - It has no effect on non-NAN users.
-- **Against:**
-  - NAN data is a niche, new feature, and it is firmware-gated.
-  - There is no user report.
-  - The failure is a WARN rather than a hard crash.
-- **Stable rules:**
-  1. Correct: PASS.
-  2. Real bug: PASS (verified that the WARN path is hit).
-  3. Importance: PASS, borderline (WARN_ON trigger / wrong FIFO limit).
-  4. Small: PASS.
-  5. No new feature: PASS.
-  6. Applies: PASS.
-- No exception category applies.
+### Phase 5 — Code semantics
 
-On balance this is a low-risk fix for a WARN_ON that will reliably fire
-in code shipped in this tree, so it is worth taking.
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | `udf_current_aext()` is the sole modified
+function. |
+| 5.2 Direct callers | `udf_next_aext()` walks extent chains,
+`udf_setup_indirect_aext()` reads the last extent when making room for
+an indirect descriptor, and `udf_truncate_extents()` walks extents
+during truncation. All three recognize a negative return. |
+| 5.3 Callees | The changed checks use `le32_to_cpu()` and
+`check_add_overflow()`. They run before `udf_get_fileshortad()` or
+`udf_get_filelongad()` interprets the descriptor. |
+| 5.4 Userspace reachability | On a file shrink, `ftruncate()` reaches
+`notify_change()`, `udf_setattr()`, `udf_setsize()`, and
+`udf_truncate_extents()`. A negative extent-reader result propagates
+back. On this path, `udf_setsize()` can already have updated the in-
+memory file size before the extent walk reports failure. That makes a
+permission-denied diagnosis particularly misleading. [Size
+update](/home/sasha/linux-cve/fs/udf/inode.c:1325) · [Error
+propagation](/home/sasha/linux-cve/fs/udf/truncate.c:277) |
+| 5.5 Similar cases | `udf_current_aext()` already returns
+`-EFSCORRUPTED` for an invalid partition reference, as does
+`udf_next_aext()` for excessive indirection. Some higher-level callers
+translate errors. For example, the read-write mount check translates a
+damaged free-space table to `-EACCES`. [Mount
+handling](/home/sasha/linux-cve/fs/udf/super.c:1236) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138e`. The Makefile agrees. Both bare returns are present at
+lines 2319 and 2322. [Local guards](/home/sasha/linux-
+cve/fs/udf/inode.c:2317) |
+| 6.2 Application | `git apply --check --verbose` succeeded with a
+14-line offset. Applying the actual diff to a temporary copy of the
+local file also succeeded without edits. |
+| 6.3 Equivalent fixes | The path-limited history and current source
+show related validation fixes. Both affected branches still return `-1`
+at `HEAD`. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, filesystem-specific. The helper
+interprets allocation descriptors for the UDF filesystem. |
+| 7.2 Activity | The last 20 local `fs/udf/` commits include recent
+free-space validation, preallocation, block-mapping, and inode fixes.
+Blame dates the two affected returns independently of that recent
+activity. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of kernels built with `CONFIG_UDF_FS` that
+encounter the affected metadata. The workspace’s current `.config`
+disables UDF. |
+| 8.2 Trigger | UDF must traverse a buffer-backed allocation extent
+descriptor whose length fails either check. An ordinary caller with a
+writable regular-file descriptor can reach the shrink path on an already
+mounted filesystem. Trigger frequency in deployed systems is unverified.
+|
+| 8.3 Severity | **MEDIUM** for error reporting. A local caller can
+receive a permission error for filesystem damage. There is also a
+concrete protocol consequence on a UDF export. For an NFSv3 `SETATTR`
+size change, NFSD maps `-EPERM` to `NFSERR_PERM` and `-EUCLEAN` to
+`NFSERR_IO`. [NFSD mappings](/home/sasha/linux-cve/fs/nfsd/vfs.c:73) ·
+[NFSv3 SETATTR](/home/sasha/linux-cve/fs/nfsd/nfs3proc.c:162) |
+| 8.4 Trade-off | The benefit is accurate reporting of damaged media to
+local and remote callers. Regression risk is very low. Both malformed
+cases already fail at the same point, and the only intended observable
+change is which error reaches callers that preserve or translate it. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The evidence for backporting is a verified user-visible
+errno defect, a distinct NFS status, a matching corruption convention in
+the same helper, clean application, and passing branch tests. The
+limiting factor is severity. The existing guards already protect the
+parser, so the candidate earns no credit for preventing the earlier
+sanitizer failures. Field incidence, independent review, and end-to-end
+runtime behavior remain unverified.
+
+**9.2 Record:** I applied the six requested criteria against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both malformed cases returned
+the expected corruption errno in the patched helper. EOF and success
+controls passed. |
+| Real user-affecting bug | PASS | The incorrect errno propagates
+through a regular-file size change. |
+| Important issue | PASS | Moderate-severity correctness issue. The
+error misidentifies damaged metadata as an authorization failure,
+including in an NFS response. |
+| Small and contained | PASS | Two return expressions in one function. |
+| No new feature or API | PASS | Uses the existing UDF error contract
+and errno. |
+| Applies to this tree | PASS | The upstream hunk applied to v7.3.6
+without adjustment. |
+
+**9.3 Record:** No exception category applies. This is a filesystem
+correctness fix.
+
+**9.4 Record:** The verified difference in what local and remote callers
+learn about a failed operation justifies the two-line backport to
+v7.3.6.
 
 ### Verification
-- [Phase 1] Parsed tags: Reviewed-by Johannes Berg, Link, maintainer
-  SoB. No Reported-by or Fixes.
-- [Phase 2] Read `iwl_mld_get_amsdu_size_of_tid()` and
-  `iwl_mld_handle_tlc_notif()` in the local tree. The only caller loops
-  over TIDs on the AMSDU flag.
-- [Phase 2] `net/mac80211/nan.c` never touches `bss_conf`/`link_conf`.
-  NAN channels use `nan_channel->chanreq`, and `chan.c` lists NAN_DATA
-  under `WARN_ON` cases for link channel handling. So
-  `bss_conf.chanreq.oper.chan` is NULL for NAN_DATA.
-- [Phase 2] `iwl_mld_get_lmac_id()` without CDB returns
-  `IWL_LMAC_24G_INDEX`, so the non-CDB result is the same as before,
-  minus the WARN.
-- [Phase 3] `git blame`: the lines come from d1e879ec600f9.
-  bc2f28ead224b (NAN TLC) is in v7.2 and v7.3 but not v7.1.
-- [Phase 3] 0a0e3d4923e03 is not in HEAD and is not needed. `git apply
-  --check` of c4286559de5af succeeds on v7.3.6.
-- [Phase 4] `b4 dig`: patch 05/15 of the iwlwifi-next 2026-09-21 series,
-  v1 only. The saved thread has 16 messages and no replies.
-- [Phase 5] `iwl_mld_config_tlc_nan()` sets up TLC for NAN_DATA peers.
-  NAN_DATA is advertised in `mac80211.c` via `iwl_mld_hw_set_nan()`
-  behind `iwl_mld_nan_supported()`.
-- [Phase 6] `git describe HEAD` = v7.3.6. The code is present and
-  identical to the patch context.
-- UNVERIFIED: whether a wrong-LMAC A-MSDU limit causes a real TX failure
-  on 5 GHz NAN links; how widely NAN-capable firmware is deployed;
-  whether any stable-list discussion exists (lore search was
-  inconclusive).
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject in `origin/master`, inspected `git show`, and
+cross-checked the upstream record. The SHA, author, message, and sole
+trailer match. [Mainline record](https://linux.googlesource.com/linux/ke
+rnel/git/torvalds/linux/%2B/e5801273f93eb7513850b1c38ea14d69f2de1592) |
+| 2 | Compared the supplied blob IDs, upstream patch, and `--numstat`.
+Confirmed one file and two substitutions. Compiled the local helper and
+descriptor parsers against checkout headers with logging disabled. In
+order—overflow, oversized descriptor, EOF, valid descriptor—the local
+results were `-1, -1, 0, 1` and the patched results were `-117, -117, 0,
+1`. The first harness compile omitted the kernel’s anonymous-struct
+compiler option. Rebuilding with the configured option passed. |
+| 3 | Ran line-limited blame, inspected the originating commits, checked
+release-tag and `HEAD` ancestry with `merge-base --is-ancestor`, and
+reviewed path-limited file, author, and function histories. These
+established the introduction releases, existing contract, and maintainer
+role. |
+| 4 | Ran the exact, revision, and recipient `b4 dig` lookups. Tried
+direct Lore queries and fallback searches, then read the adjacent series
+thread. Candidate-specific recipients, revisions, reviews, field
+reports, and stable discussion remain unverified. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+enumerate direct callers and trace return values through UDF, VFS, and
+NFSD. Checked the size update, the errno aliases, and the mount path’s
+error translation. |
+| 6 | Checked `git describe HEAD`, the Makefile, the local source, and
+path-limited history. Ran the apply check and applied the patch to a
+temporary copy. The tracked UDF source remained clean. |
+| 7 | Read the UDF maintainer entry and Kconfig, and reviewed the last
+20 local UDF commits. |
+| 8 | Checked the writable-file and security checks in `do_ftruncate()`,
+UDF’s export operations, and NFSD’s `SETATTR` and errno mappings.
+Syscall and NFS consequences are source-verified. The runtime test
+covered the helper only. |
+| 9 | Compared the evidence with the local stable rules. No mounted-
+filesystem test or NFS request was run, and the decision does not rely
+on an inferred crash, security impact, or field report. |
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/mld/tlc.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ fs/udf/inode.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/tlc.c b/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
-index b6c2fa3664cbc..1f5994f8be262 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
-@@ -824,8 +824,13 @@ iwl_mld_get_amsdu_size_of_tid(struct iwl_mld *mld,
+diff --git a/fs/udf/inode.c b/fs/udf/inode.c
+index f852e99946131..33abca9d2dbf8 100644
+--- a/fs/udf/inode.c
++++ b/fs/udf/inode.c
+@@ -2315,10 +2315,10 @@ int udf_current_aext(struct inode *inode, struct extent_position *epos,
+ 		ptr = epos->bh->b_data + epos->offset;
+ 		if (check_add_overflow(sizeof(struct allocExtDesc),
+ 				le32_to_cpu(header->lengthAllocDescs), &alen))
+-			return -1;
++			return -EFSCORRUPTED;
  
- 	txf = iwl_mld_mac80211_ac_to_fw_tx_fifo(ac);
+ 		if (alen > epos->bh->b_size)
+-			return -1;
++			return -EFSCORRUPTED;
+ 	}
  
--	/* Only one link: take the lmac according to the band */
--	if (hweight16(sta->valid_links) <= 1) {
-+	/*
-+	 * Only one link: take the lmac according to the band
-+	 * In NAN, we don't have a link_conf.
-+	 * TODO: once we have a TLC object, we can know better the band.
-+	 */
-+	if (hweight16(sta->valid_links) <= 1 &&
-+	    vif->type != NL80211_IFTYPE_NAN_DATA) {
- 		enum nl80211_band band;
- 		struct ieee80211_bss_conf *link =
- 			wiphy_dereference(mld->wiphy,
+ 	switch (iinfo->i_alloc_type) {
 -- 
 2.53.0
 
