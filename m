@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874666;
-	b=wxDvfqP6l46d3czA2I53pHkXqI4E2rO0UbEDw4D9ezSJRjLMIY2tQ0i/3kjApMnNd6Ms
-	 /jaTizSB/PbNLd4Ud7RBQ6VtH3Gbw2G0CmyV2fBvDeIbMwbgWii2iXTcJjNI877yJ61C/
-	 0fZsQ7Ft1gUgSTTfsHqel5xduE8wJt/GZSTtk0y+WFMtgg8ZpCJhvR9A/a+VEtCI5tz7z
-	 1RgAHsLTRcjAiZIJymAsbBESZHxt/spTFeBgRgqtcLWUPHpHbhiEYLcdv0srL1sx3EeyZ
-	 NHHg56IM7XV7okLEGlI3l66z+8NhSBT7uqguQCpXJ8Zl3XOKi+7h4HxVf4QaCEEJaNA==
+	t=1797874668;
+	b=B9vtLo+HnNwQ9KIG2GnLqasVHLP5wn/aWlMXGx5Otf4383RDB1bA1uFFdMQk8miTq4v8
+	 8PcqaESFAZXg2TH68OOHhO6jNSOEdcLsGAZ8lXKDlQobVwpuEi6z3D1nu4TDiZjKmH0IL
+	 ktzstB7ib1LdhLYVGbQU9ByQTyjfO9Gs+XwneAZJlqA7Rtd5iEvWDu3fTLpzU1XnnNl/w
+	 bg4AECva8kTbZC9hfQJhvhxKmMzdLZ3CJCgFHWl1S4+NnBoagh23pijZb0/96IRX7ZHmO
+	 nmcBC5o29/XdouKKRgiUj1JIvAOHp+39iZjjZDEixoef7bdgyNhsygEf92bKCTpqo9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874668;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dR3s842eP4EbbvftOquv1aP1cTQbDarhIwMZ0pivXvI=;
-	b=T4KxuYUljHDr7T4onHqAHsKoErrgdS0n1xlNI8R+lfMu8utknBvLv3rUR6Jxn9Frl1pn
-	 qCaO+pWZk76Z/ME81Ohf3DPb4CijREZv1oQSUaw3nSc1P3l9T3G6v1znyAjHj3F+RdP/Q
-	 5cDHV9qiEqEyvNd4O9uZySQh46Q1uns1dXzInmBN1FBK6jHniCNGyE0M2fCJeFzCNGA6D
-	 pr4eNfyNWjnQ1zhOoS8W/97G7OyjcXcyTsmBsBs6hhWMMIM2uY5TSP/8OUjWTtT1HKeZC
-	 xpGiiZ+nOmx7+YwWMqCcUpX7DHqLvu2/H2pxzQy7eJfReeZuztWmKXu0E1zjsQMa0uw==
+	bh=JHHBOUdL0nS/Y353I7LxpPo+QQPfgbDdu3OSOJXdo8g=;
+	b=amhxVgGhvn0TqWBdmoIPZbRs9iB4SlyM4yGFlaeurYKG+r/hUz/GPDRHsBDNdLYGhKSl
+	 vd2ZePa9QSOhQ5pZOkSB8wtILkyBbNODLRfm48NkzLVQ1xtujXNZ8MERx3uBNZdJF4skl
+	 ZLBuDaqW1PAV4bB6gcBAeTezLOTA4pqcxTLk2cJCXY662/YBq5vO48v+m71FX1dXLDstZ
+	 d4syKlT9peYTgbJqvUx6nNpW5Agr0oAyoUnz+x63d09+HQ+yB5P5pblkEelzIXay3+jwe
+	 ao+6MhUrOBZ00K8GJ1hfuDgnaZPWA33vEJ9TvqRPcEQKIn/U7mP06oVgRtJYpaAYuFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkbbSFQk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKpVhrzo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC63560B4658;
-	Mon, 21 Dec 2026 17:37:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BF26081470;
+	Mon, 21 Dec 2026 17:37:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkbbSFQk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F2FC1F000D9;
-	Mon, 21 Dec 2026 17:37:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKpVhrzo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 195B51F000DB;
+	Mon, 21 Dec 2026 17:37:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874666;
-	bh=dR3s842eP4EbbvftOquv1aP1cTQbDarhIwMZ0pivXvI=;
+	s=k20260515; t=1797874668;
+	bh=JHHBOUdL0nS/Y353I7LxpPo+QQPfgbDdu3OSOJXdo8g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nkbbSFQkBUBeXEOBgebPAF8C+fzOjxp+NuolCVugaYi/PMOHUTQ/JIqV3X/Sdvmkr
-	 C/huPLpkNAnuh1jPz45BISCIdG4x4zoDYK+KgCShyDrMsnCr16YHrmtmekSenkP4am
-	 eKv7mHjb8XKdsNM75A/MePcOS38wogJ4/7v5OcjZ9tzlLQVseaGSh05oGzMtjJfRp1
-	 ueAfI6wXVKEC0S23vojmCajqKAeArj9YC9lqUNZk0JaBDQGi9rOB84KBibZ/8SYqdZ
-	 vciWkEzU9x9twmgh4lk7ZzOffeuy8JDQTdKNrdGGWSV0gxPIqBDDNWREAkn/8mCAwF
-	 raBuKKLspPnsg==
+	b=IKpVhrzojA6LjHGjC9anNSAo9IcMtTUvauOIBniIpk0EHFn3E8bnIvZyGJZRKdAfq
+	 TpeWVQLrImYBBqAITcSCBepi1P1ICP+nXFpuKGEFBOTt4PTpxWVOKylr63WH9Ta9xO
+	 jS40MiMKaku73CQqNSTAePkdActDc5tL+4A+gt4zyfbAhdsIqPibg5aEoLwQrNOAdR
+	 jdNVAVJDsicF/El3C5L6OYKtr0bMu4ZuyITwoOMQX8loo1MFnMxLNqaqAgDDlk27N+
+	 IpPd/Bq3cksp3jUJKldDZ/E4WPxg4kwzqrjP9aMNxzr7OVzOWgyyQY165dSXyNKsIl
+	 0N13EncNwc3FA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Gary Guo <gary@garyguo.net>,
-	Eliot Courtney <ecourtney@nvidia.com>,
-	Danilo Krummrich <dakr@kernel.org>,
+Cc: Alastair D'Silva <alastair@d-silva.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	mturquette@baylibre.com,
+	sboyd@kernel.org,
+	wens@csie.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] gpu: nova-core: fix barrier usage in GSP->CPU messaging path
-Date: Mon, 21 Dec 2026 12:01:50 -0500
-Message-ID: <20261221171316.1184659-795-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] clk: sunxi-ng: ccu_common: Use readl_relaxed_poll_timeout_atomic for PLL lock
+Date: Mon, 21 Dec 2026 12:01:51 -0500
+Message-ID: <20261221171316.1184659-796-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,412 +76,330 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Gary Guo <gary@garyguo.net>
+From: Alastair D'Silva <alastair@d-silva.org>
 
-[ Upstream commit 6cb331644c441ff4101a4f8726283a6ed0d5947e ]
+[ Upstream commit 9ef62592b80c7ffb8cd987d889f659c1dc4f9f16 ]
 
-In the GSP->CPU messaging path, the code reads the write pointer from GSP,
-reads the response and advances the read pointer.
+The Allwinner sunxi-ng CCU driver currently uses
+readl_relaxed_poll_timeout() in ccu_helper_wait_for_lock() to wait for
+PLLs to lock.
 
-A LOAD->LOAD ordering is required after the write pointer read and the data
-read. Add it as this is currently missing.
+This non-atomic poll macro relies on ktime_get() and the kernel
+timekeeping infrastructure. During early boot or sensitive clock
+transitions (such as CPUfreq DVFS scaling) where timer interrupts or
+timekeeping may be suspended or unstable, ktime_get() fails to advance.
+This turns the timeout calculation into an infinite busy-wait loop,
+causing RCU stalls and system freezes if the PLL lock bit does not
+assert immediately.
 
-A LOAD->STORE ordering is required after the data read and the advance of
-read pointer. Currently a Rust `SeqCst` barrier is used, which roughly maps
-to `smp_mb(Full)`; this however does not order DMA operations (notably on
-ARM, the generate barrier orders inner shareable and not outer shareable,
-which is ordered by `dma_mb`). This ordering does not need to be in between
-read pointer read and write, because it's for ordering between the ring
-buffer data and the pointer; the RMW operation does not internally need a
-barrier (nor it has to be atomic, as CPU pointers are updated by CPU only),
-so move it to before the RMW sequence for clarity.
+Switch to readl_relaxed_poll_timeout_atomic(). This atomic variant relies
+on udelay() rather than timekeeping, making it safe to execute even when
+timekeeping is suspended or uninitialized.
 
-Signed-off-by: Gary Guo <gary@garyguo.net>
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
-Link: https://patch.msgid.link/20260901-rust-barrier-v4-2-94427f445310@garyguo.net
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+Link: https://patch.msgid.link/20260916042910.382744-1-alastair@d-silva.org
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The GSP-to-CPU receive path in this 7.3.6 tree still publishes the read
-pointer with an SMP `SeqCst` fence and never orders the write-pointer
-load against the payload load. That is a real DMA ordering bug on the
-live command queue, and this commit is the fix for it.
+**Backport `9ef62592b80c7` to the checked-out v7.3.6 tree.** The local
+driver still uses a sleepable, timekeeping-dependent timeout for PLL
+lock. The author reports that the replacement resolved intermittent boot
+freezes and CPU-frequency lockups on Allwinner H616 and H618 hardware.
+The patch applies cleanly, and the local atomic polling implementation
+has the required timeout semantics. [Hardware test
+report](https://lkml.iu.edu/2609.2/00023.html) · [Local PLL
+wait](/home/sasha/linux-cve/drivers/clk/sunxi-ng/ccu_common.c:25) ·
+[Local atomic polling implementation](/home/sasha/linux-
+cve/include/linux/iopoll.h:85)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message forensics
 
-**Step 1.1**
-Record: [gpu: nova-core] [fix] [barrier usage on the GSP→CPU message
-ring]
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `clk: sunxi-ng: ccu_common`. Action verb
+`Use`. The intent is to make the PLL lock wait expire even when kernel
+timekeeping cannot provide a deadline. |
+| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Alastair D'Silva
+<alastair@d-silva.org>` · `Link:
+https://patch.msgid.link/20260916042910.382744-1-alastair@d-silva.org` ·
+`Signed-off-by: Chen-Yu Tsai <wens@kernel.org>`. These are all four
+trailers. Testing is documented in the submission notes. |
+| 1.3 Body | The author describes RCU stalls and freezes during boot or
+CPU-frequency changes. The proposed cause is a deadline based on
+`ktime_get()` that cannot expire if observed time stops advancing. The
+message gives no affected kernel version, stack trace, or reproducer. |
+| 1.4 Hidden fix | The neutral subject describes a real hang fix. The
+hardware observations appear below the `---` in the original submission,
+which explains why they are absent from the Git commit body. [Original
+v2 submission](https://lkml.iu.edu/2609.2/00023.html) |
 
-**Step 1.2**
-Record:
-- Reviewed-by: Eliot Courtney \<ecourtney@nvidia.com\> (NVIDIA; replied
-  on the v4 thread)
-- Link: https://patch.msgid.link/20260901-rust-
-  barrier-v4-2-94427f445310@garyguo.net (`v4 2/2`)
-- Signed-off-by: Gary Guo \<gary@garyguo.net\> (author)
-- Signed-off-by: Danilo Krummrich \<dakr@kernel.org\> (nova-core
-  maintainer, applied the series)
-- No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. Absence
-  of Fixes/Cc stable is expected for this review.
+### Phase 2 — Diff analysis
 
-**Step 1.3**
-Record: After the CPU reads the GSP write pointer it reads the message
-and then advances the CPU read pointer. A LOAD→LOAD order between the
-pointer and the payload is missing. The existing Rust `SeqCst` fence is
-only an SMP full barrier (`smp_mb`), which on AArch64 is `dmb(ish)` and
-does not order the CPU with the device; that requires `dma_mb`
-(`dmb(osh)`). The LOAD→STORE barrier belongs before the read-pointer
-update, not inside the CPU-only RMW. Symptom is a stale or torn GSP RPC,
-or the GSP reclaiming a page the CPU is still reading. No version range
-is stated.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/clk/sunxi-ng/ccu_common.c`. One
+insertion and one deletion in `ccu_helper_wait_for_lock()`. |
+| 2.2 Hunk | Previously, the helper read the register immediately and
+could sleep for 26–100 µs between unsuccessful reads, checking a
+`ktime_get()` deadline. The replacement also reads immediately, then
+uses `udelay(100)` and deducts each delay from a local budget. The
+register choice, lock mask, 70,000 µs parameter, zero-mask early return,
+and timeout warning are identical. [Polling macros](/home/sasha/linux-
+cve/include/linux/iopoll.h:34) |
+| 2.3 Mechanism | This is a timeout-progress bug. The old code can wait
+indefinitely if the bit stays clear and the deadline or timer-backed
+sleep cannot progress. The commit’s phrase “infinite busy-wait” is
+imprecise because the old loop calls `usleep_range()`. A late lock bit
+alone also does not establish a hang. [Sleep
+implementation](/home/sasha/linux-cve/kernel/time/sleep_timeout.c:362) |
+| 2.4 Quality and risk | The replacement directly removes both
+dependencies. Its cost is CPU time during unsuccessful polling. In a
+local test of the patched helper, an immediately locked PLL incurred
+zero delays, and a permanently clear bit produced 700 delays before the
+warning condition. The 70 ms is a nominal delay budget, not a measured
+wall-clock bound. |
 
-**Step 1.4**
-Record: This is an explicit barrier fix, not a cleanup disguised as a
-fix.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Blame attributes today’s line to `3de64bf187ce8`, which
+added a separate lock-status register. Its parent already used the
+sleepable poll. `1d80c14248d60` introduced that choice, and
+`156ad0d7eae48` corrected the lock-bit polarity. Both changes were
+present in the first released v4.8 and are ancestors of local `HEAD`. |
+| 3.2 Fixes tag | The candidate has no `Fixes:` trailer. The introducing
+commit and polarity correction were verified directly from their diffs.
+|
+| 3.3 File history | The polarity correction, separate-register support,
+and `02ae2bc6febd9` PLL notifier addition explain the present code.
+Recent changes include probe-error cleanup and allocation updates. The
+candidate changes none of those paths. |
+| 3.4 Author | The path-limited author search through the upstream
+release candidate returned this single sunxi-ng commit for Alastair
+D’Silva. Chen-Yu Tsai, the committer and final signatory, is a listed
+maintainer for `drivers/clk/sunxi-ng/`. [Local MAINTAINERS
+entry](/home/sasha/linux-cve/MAINTAINERS:2517) |
+| 3.5 Prerequisite | The important prerequisite is `7349a69cf3125`,
+which removed timekeeping from `read_poll_timeout_atomic()`. It is an
+ancestor of local `HEAD`, and the local header implements the countdown.
+The driver change can be taken alone. |
 
-**Step 2.1**
-Record: One file, `drivers/gpu/nova-core/gsp/cmdq.rs`, about +11/−12.
-Functions: `gsp_write_ptr`, `advance_cpu_read_ptr`, plus imports. Scope:
-single-file surgical fix. It is patch 2/2 of “gpu: nova: fix incorrect
-GSP barrier usage”.
+### Phase 4 — Mailing list and external research
 
-**Step 2.2**
-Record:
-- Imports: drop `core::sync::atomic::{fence, Ordering}`; add `Read` next
-  to the existing `dma_mb` / `Full` / `Write` import.
-- `gsp_write_ptr`: pointer load returned immediately → load, then
-  `dma_mb(Read)`, then return.
-- `advance_cpu_read_ptr`: `fence(Ordering::SeqCst)` between the local
-  RMW and `set_read_ptr` → `dma_mb(Full)` before that RMW, then the same
-  pointer update.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched v2 by patch ID. `-a`
+found v1 and v2. V1 proposed a handwritten loop with a 100 ms limit.
+Sashiko’s review suggested the existing atomic helper. V2 adopted it and
+retained the driver’s 70 ms parameter. The retrieved thread contains no
+outstanding objection or reviewer stable nomination. [V1 and review](htt
+ps://patchwork.armbian.eu/project/patchwork/patch/20260916041104.239999-
+1-alastair%40d-silva.org/) · [V2 thread](https://patch.msgid.link/202609
+16042910.382744-1-alastair@d-silva.org) |
+| 4.2 Recipients | `b4 dig -w` identified sunxi maintainers Chen-Yu
+Tsai, Jernej Skrabec, and Samuel Holland, clock maintainers Stephen
+Boyd, Brian Masney, and Jerome Brunet, and the clock, sunxi, ARM, and
+kernel lists. Chen-Yu replied confirming upstream application. Recipient
+status alone establishes no individual review. [V2 and maintainer reply]
+(https://patchwork.armbian.eu/project/patchwork/patch/20260916042910.382
+744-1-alastair%40d-silva.org/) |
+| 4.3 Hardware report | The author reports testing on Armbian with an
+H618 Mellow Fly-C5 and H616 boards. The reported outcomes were
+resolution of intermittent boot freezes and DVFS lockups. The thread
+gives no exact kernel build, occurrence rate, independent tester count,
+or trace of the stopped time source. [Author’s test
+notes](https://lkml.iu.edu/2609.2/00023.html) |
+| 4.4 Series | A standalone patch with two revisions. The maintainer’s
+reply identifies it as `[1/1]`. [Maintainer reply](https://patchwork.arm
+bian.eu/project/patchwork/patch/20260916042910.382744-1-alastair%40d-
+silva.org/) |
+| 4.5 Stable discussion | The retrieved thread and stable-specific
+searches yielded no separate nomination, objection, or reason to
+withhold it. Direct Lore web access was unavailable, so this is limited
+to the retrieved messages and indexed searches. |
 
-**Step 2.3**
-Record: Synchronization / DMA ordering. The receive side of a device
-ring is missing `dma_rmb` after the device write pointer, and it uses an
-inner-shareable SMP fence instead of `dma_mb` before publishing the CPU
-read pointer.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4**
-Record: The change matches the documented DMA ring ordering (index, then
-`dma_rmb`, then payload; payload reads, then `dma_mb`, then the consumer
-index). It does not change the ring protocol, add a lock, or change a
-userspace API. v4 notes an extra barrier on failed polls because the
-barrier sits in the accessor; that path is not hot. Regression risk is
-low. The committed diff assumes patch 1/2 has already imported `dma_mb`
-and removed the other `fence()` use, so this diff does not compile on
-the current file by itself.
+| Step | Record: |
+|---|---|
+| 5.1 Function | `ccu_helper_wait_for_lock()` is the sole modified
+function. |
+| 5.2 Callers | Seven direct callers in the local source:
+`ccu_mult_set_rate`, `ccu_nk_set_rate`, `ccu_nkm_set_rate`,
+`ccu_nkmp_set_rate`, `ccu_nm_set_rate`, `ccu_frac_helper_set_rate`, and
+`ccu_pll_notifier_cb`. The rate setters release their local register
+spinlock before polling. The notifier waits after re-enabling the PLL on
+`POST_RATE_CHANGE`. [Multiplier rate setter](/home/sasha/linux-
+cve/drivers/clk/sunxi-ng/ccu_mult.c:140) · [PLL
+notifier](/home/sasha/linux-cve/drivers/clk/sunxi-ng/ccu_common.c:82) |
+| 5.3 Callees | Both versions perform `readl_relaxed()` and feed the
+timeout result to `WARN_ON()`. The old path uses `ktime_get()` and
+`usleep_range()`. The new path uses `udelay()` and local accounting. On
+arm64, `udelay()` itself uses the architectural counter, so the fix
+still requires that counter to run. [I/O polling](/home/sasha/linux-
+cve/include/linux/iopoll.h:85) · [arm64 delay
+implementation](/home/sasha/linux-cve/arch/arm64/lib/delay.c:35) |
+| 5.4 Reachability | The local CPUFreq DT target calls
+`dev_pm_opp_set_rate()`. The OPP clock setter reaches `clk_set_rate()`,
+and the clock core invokes the PLL rate operation. On H616, `CLK_CPUX`
+propagates rate changes to its parent, `pll-cpux` uses `ccu_mult_ops`
+with lock bit 28, and probe registers a post-change PLL notifier. H618
+board DTs use the H616 clock and OPP definitions. This establishes a
+concrete DVFS path. [CPUFreq target](/home/sasha/linux-
+cve/drivers/cpufreq/cpufreq-dt.c:51) · [H616 CPU PLL](/home/sasha/linux-
+cve/drivers/clk/sunxi-ng/ccu-sun50i-h616.c:38) · [H616 notifier
+registration](/home/sasha/linux-cve/drivers/clk/sunxi-ng/ccu-
+sun50i-h616.c:1239) |
+| 5.5 Similar code | The sunxi-ng rate setters converge on this helper.
+Samsung’s PLL driver also uses `readl_relaxed_poll_timeout_atomic()` and
+documents why its own hardware requires a zero-delay variant. [Samsung
+PLL wait](/home/sasha/linux-cve/drivers/clk/samsung/clk-pll.c:79) |
 
-## Phase 3: Git history
+### Phase 6 — Applicability to the checkout
 
-**Step 3.1**
-Record: `gsp_write_ptr` / `advance_cpu_read_ptr` come from
-`75f6b1de8133e` (“gpu: nova-core: gsp: Add GSP command queue bindings
-and handling”, 2025-11-14). The current `fence(Ordering::SeqCst)`
-placement was last touched by `0722567f5085b` (Gary Guo, 2026-07-06, I/O
-projection). Both are ancestors of HEAD. The bug has been in this tree
-since the queue existed.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile agrees. The sleepable poll is present at
+line 38. [Local source](/home/sasha/linux-cve/drivers/clk/sunxi-
+ng/ccu_common.c:38) |
+| 6.2 Application | The local file’s Git blob, `43d8eca6abeed`, exactly
+matches the patch preimage. `git apply --check --index` succeeded. No
+adaptation is needed. |
+| 6.3 Equivalent fixes | The local file history and current source show
+the lock-polarity and register-selection fixes. The sleepable wait
+remains, so neither addresses this timeout failure. |
 
-**Step 3.2**
-Record: No Fixes: tag. Not applicable.
+### Phase 7 — Subsystem context
 
-**Step 3.3**
-Record: Recent `cmdq.rs` history is API migration (`io_project`,
-`dma::Coherent`, mutex, UB fixes such as `8e6c34785a300` and
-`0073a17b46668`). None of those adds `dma_mb`. `git log -S dma_mb --
-drivers/gpu/nova-core/` is empty. Standalone relative to older nova
-history; it is patch 2/2 of the September 2026 series. Series base blob
-of this file is `6da728201281`, which is exactly `HEAD:drivers/gpu/nova-
-core/gsp/cmdq.rs`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, platform-specific.** This helper serves
+multiple Allwinner PLL types, including the CPU PLL on the tested SoC
+family. [sunxi-ng configuration](/home/sasha/linux-
+cve/drivers/clk/sunxi-ng/Kconfig:2) |
+| 7.2 Activity | The latest 20 local sunxi-ng commits include timer-
+clock fixes, mux rate propagation, RTC work, and probe cleanup. The
+polling choice itself dates to the original CCU infrastructure. |
 
-**Step 3.4**
-Record: Gary Guo wrote `72856afd33f2f` (“rust: sync: Add generic memory
-barriers”, 2026-08-04), which added typed `dma_mb`, and several nova-
-core cleanups already in this tree. Eliot Courtney, who reviewed this
-patch, also edited these invariants (`bbe6831c02d8a`).
+### Phase 8 — Impact and risk
 
-**Step 3.5**
-Record: `dma_mb` / `Read` / `Full` exist in
-`rust/kernel/sync/barrier.rs` and `rust/helpers/barrier.c`. Patch 1/2
-(`gpu: nova-core: fix barrier usage in CPU->GSP messaging path`, applied
-as `9e270c4fd863`) is not in this tree. It only adds the `barrier`
-import and fixes the opposite direction (`gsp_read_ptr`,
-`advance_cpu_write_ptr`). This commit’s GSP→CPU logic does not depend on
-those two functions, but the diff context does: it deletes the `fence`
-import that `advance_cpu_write_ptr` still uses here.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of Allwinner platforms whose configured CCU
+polls a nonzero PLL lock mask. The hardware evidence specifically covers
+H616 and H618. |
+| 8.2 Trigger | A PLL rate transition reaches the wait while the lock
+bit is clear and timekeeping or timer-backed wakeups cannot make
+progress. The author calls the freezes intermittent. A CPUFreq policy
+write can request a transition with the userspace governor. The relevant
+sysfs attribute is mode `0644`; a direct unprivileged trigger was not
+established. [CPUFreq attribute permissions](/home/sasha/linux-
+cve/include/linux/cpufreq.h:335) |
+| 8.3 Severity | **CRITICAL when triggered.** The reported user-visible
+failure is a frozen system during boot or frequency scaling. The exact
+interrupt state and RCU sequence on the boards remain unverified.
+[Hardware report](https://lkml.iu.edu/2609.2/00023.html) |
+| 8.4 Trade-off | **High benefit, low regression risk.** A tested one-
+line change addresses system freezes. A slow or failed PLL now consumes
+CPU in 100 µs delay intervals, and actual elapsed time can exceed the
+nominal budget. A PLL already indicating lock returns on the first read.
+|
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis and stable rules
 
-**Step 4.1**
-Record: https://lore.kernel.org/nova-gpu/20260901-rust-
-barrier-v4-2-94427f445310@garyguo.net/
-Series: https://lore.kernel.org/nova-gpu/20260901-rust-
-barrier-v4-0-94427f445310@garyguo.net/
-Revisions: v1 (2026-04-02), v2 (2026-06-09), v3 (2026-08-19), v4
-(2026-09-01). v4 is what was applied. v3 explicitly waited for a
-v7.3-rc1 backmerge. v4 moved the barriers into the pointer helpers
-(extra barrier on a failed poll, accepted as non-critical). No NAKs.
-Eliot Courtney replied 2026-09-02 with Reviewed-by and no other
-comments. Danilo Krummrich applied both patches to `drm-rust-next` the
-same day (`9e270c4fd863`, `6cb331644c44`) for the next merge window,
-which is after 7.3.
+**9.1 Record:** The strongest evidence for backporting is the reported
+hardware result, the verified local DVFS path, and the exact match
+between the local file and the patch preimage. The evidence against is
+the CPU cost while waiting for slow hardware. Open questions are the
+exact time-source failure on the tested systems and worst-case wall-
+clock latency. Neither is needed to establish the reported fix or its
+applicability.
 
-**Step 4.2**
-Record: To: Danilo Krummrich, Alice Ryhl, Alexandre Courbot, David
-Airlie, Simona Vetter. Cc: nova-gpu, dri-devel, linux-kernel. Maintainer
-applied it; NVIDIA reviewer signed off.
+**9.2 Record:** The six requested criteria pass. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-**Step 4.3**
-Record: No Reported-by, bugzilla, or syzbot link. The report is the
-author’s ordering analysis, confirmed by the current code.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Local macro implements the
+required countdown. Author reports H616/H618 tests. Five local mocked
+cases passed. |
+| Real user-affecting bug | PASS | Intermittent boot freezes and DVFS
+lockups reported on hardware. |
+| Important issue | PASS | System hang. |
+| Small and contained | PASS | One replaced line in one driver helper. |
+| No new feature or API | PASS | Uses an existing polling macro. |
+| Applies to this tree | PASS | Exact preimage, clean indexed
+applicability check, prerequisite present. |
 
-**Step 4.4**
-Record: Sibling patch 1/2 fixes CPU→GSP the same way: `dma_mb(Full)`
-after `gsp_read_ptr`, and `dma_mb(Write)` moved to before the write-
-pointer store (today the `SeqCst` fence in `advance_cpu_write_ptr` runs
-after `set_write_ptr`). Same file, same base blob as this tree.
+**9.3 Record:** Ordinary runtime hang fix. No exception category is
+needed.
 
-**Step 4.5**
-Record: `lore.kernel.org/stable` search for “nova-core barrier GSP”
-found no stable discussion and no reason the patch was rejected for
-stable.
+**9.4 Record:** The hardware evidence and clean local applicability
+outweigh the bounded busy-wait cost on a slow PLL.
 
-## Phase 5: Code semantics
+### Verification
 
-**Step 5.1**
-Record: `gsp_write_ptr`, `advance_cpu_read_ptr`.
-
-**Step 5.2**
-Record: `gsp_write_ptr` is called only from `driver_read_area`. That is
-polled by `wait_for_msg`, which `receive_msg` uses. Callers of
-receive/send: `Gsp::get_static_info` (`gsp.rs`), GSP init-done
-(`gsp/commands.rs`), the sequencer (`gsp/sequencer.rs`), and boot/unload
-(`gsp/boot.rs`). `advance_cpu_read_ptr` is called only at the end of
-`CmdqInner::receive_msg`, including when the message does not match.
-This is the normal GSP RPC path, not an error-only path.
-
-**Step 5.3**
-Record: Pointer loads go through `io_read!` →
-`CoherentIoBackend::io_read` → `SysMemBackend` `read_volatile`. Payload
-bytes are ordinary reads of the slice from `driver_read_area`
-(`from_raw_parts` on the coherent buffer). `read_volatile` does not emit
-`dma_rmb` or `dma_mb`. `set_read_ptr` is `io_write!` of the same
-coherent header.
-
-**Step 5.4**
-Record: Reachable when nova-core runs a GSP command (probe/boot and
-later RPCs). `CONFIG_NOVA_CORE` and `CONFIG_DRM_NOVA` are `default n`
-and the Kconfig text says the drivers are work in progress. MAINTAINERS
-lists nova-core as Supported. An unprivileged user does not call this
-directly; any userspace GPU use that reaches GSP RPCs does.
-
-**Step 5.5**
-Record: The CPU→GSP side in this tree has the matching bug (fence after
-the write-pointer store, no `dma_mb` after `gsp_read_ptr`). That is
-patch 1/2, not this commit.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). The buggy functions are present and match the pre-series
-code. `gsp_write_ptr` returns the volatile load with no barrier.
-`advance_cpu_read_ptr` still does `fence(Ordering::SeqCst)` and does not
-call `dma_mb`. Introduced with the queue in November 2025, so it is in
-7.3 from the start.
-
-**Step 6.2**
-Record: Local blob `6da728201281baab2e912a24abcbfbfdfced27f1` is the
-index of patch 1/2. Patch 1 applies cleanly. This commit applies cleanly
-on top of patch 1. Alone, the import hunk does not match (no `barrier`
-import yet; `fence` is still used by `advance_cpu_write_ptr`).
-Difficulty: clean as the two-patch series; small import backport if
-taken alone. `dma_mb` is already in this tree via `72856afd33f2f`.
-`6cb331644c44` and `9e270c4fd863` are not ancestors of HEAD. Series base
-`89c07d98716a` is a linux-next tip and is not an ancestor either; the
-nova file itself matches anyway.
-
-**Step 6.3**
-Record: No earlier `dma_mb` fix in `drivers/gpu/nova-core/`.
-
-AArch64 checks out in this tree: `__smp_mb()` is `dmb(ish)`,
-`__dma_mb()` is `dmb(osh)`, `__dma_rmb()` is `dmb(oshld)`. On x86,
-`__dma_rmb()` is a compiler barrier and `__smp_mb()` is a locked add, so
-the CPU reorder window is the weakly ordered case; the missing acquire
-barrier is still absent on every architecture.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: `drivers/gpu/nova-core` (Rust NVIDIA GSP core). Criticality:
-IMPORTANT for machines that bind nova, not core kernel.
-`CONFIG_NOVA_CORE` defaults off.
-
-**Step 7.2**
-Record: Active through 7.3 (GSP boot, sequencer, large RPCs, coherent-
-DMA conversion). The queue code is longstanding relative to this
-release, not a brand-new 7.4 feature.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific and config-specific. Users who enable Nova on a
-Turing-or-later NVIDIA GPU, especially AArch64 (Grace/Hopper-class
-systems, where inner- vs outer-shareable matters).
-
-**Step 8.2**
-Record: Every GSP→CPU message: boot, `GetGspStaticInfo`, sequencer,
-command replies. Not a rare error path. Not an unprivileged syscall by
-itself.
-
-**Step 8.3**
-Record: Missing LOAD→LOAD can expose a new write pointer with a stale
-payload (bad checksum → `EIO`, or a parsed message that does not match
-what the GSP wrote). The SMP fence before the read-pointer store does
-not keep the device from observing that store before the CPU’s payload
-reads finish, so the GSP can reuse the page early. Severity: HIGH for
-that driver (command-stream corruption / failed or wild GSP RPCs), not a
-universal panic.
-
-**Step 8.4**
-Record: Benefit is high for Nova on weak memory models: this is the only
-receive path. Risk is low: two barriers, no API or locking change,
-maintainer-applied and NVIDIA-reviewed. The series base file matches
-this tree.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real DMA ordering hole on the live receive path; code and `dma_mb`
-API both in 7.3.6; file blob is the series base; small and reviewed;
-failure mode is corrupted or prematurely recycled GSP messages.
-Against: opt-in WIP driver; no user report or syzbot; patch 2/2 does not
-`git apply` until patch 1/2 adds the import and drops the other
-`fence()` (or the import hunk is adjusted and the `fence` import is
-kept).
-Unresolved: no runtime repro was run here. The ordering claim is backed
-by the current accessors and the arch barrier definitions.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS — standard ring barriers; reviewed
-   by Eliot Courtney; applied by the maintainer. No separate Tested-by.
-2. Fixes a real bug that affects users? PASS — receive path used by GSP
-   boot and RPCs; barriers are absent in this tree.
-3. Important? PASS — device/CPU memory-order bug can corrupt the command
-   stream or let the GSP reuse a buffer still being read. HIGH for Nova,
-   not universal.
-4. Small and contained? PASS — one file, ~20 lines, two helpers.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS as the two-patch series (exact blob
-   match). This diff alone needs the sibling import change or a trivial
-   backport.
-
-**Step 9.3**
-Record: Not a device-ID, quirk, DT, build, or documentation exception.
-It qualifies as a normal bugfix.
-
-**Step 9.4**
-Backport this to 7.3.6 together with patch 1/2, or with the import hunk
-adjusted so `advance_cpu_write_ptr` still compiles. The GSP→CPU bug is
-in this tree, `dma_mb` is already available, and the fix is the correct
-ordering for that ring.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message; Link
-  msgid is `v4 2/2`.
-- [Phase 2] Diff hunks match `gsp_write_ptr` and `advance_cpu_read_ptr`
-  in `drivers/gpu/nova-core/gsp/cmdq.rs`.
-- [Phase 3] `git blame -L 401,456`: lines from `75f6b1de8133e` and
-  `0722567f5085b`; `git log -S dma_mb -- drivers/gpu/nova-core/` empty;
-  `git log --oneline -30 -- drivers/gpu/nova-core/gsp/cmdq.rs` shows no
-  prior barrier fix.
-- [Phase 3] `HEAD:drivers/gpu/nova-core/gsp/cmdq.rs` = `6da728201281`,
-  patch 1’s base blob.
-- [Phase 4] Fetched v4 2/2 raw mail, cover letter, patch 1/2, Eliot
-  Courtney Reviewed-by replies, and Danilo’s “Applied” mail
-  (`9e270c4fd863`, `6cb331644c44` on `drm-rust-next`).
-- [Phase 4] Stable-list search returned no discussion of this fix.
-- [Phase 5] Call chain: `driver_read_area` → `wait_for_msg` →
-  `receive_msg` → `advance_cpu_read_ptr`; callers in `gsp.rs`,
-  `commands.rs`, `sequencer.rs`, `boot.rs`. `CoherentIoBackend::io_read`
-  is `read_volatile` with no barrier.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. `git merge-base --is-
-  ancestor` : `6cb331644c44` and `9e270c4fd863` are not in HEAD.
-  `dma_mb` is in `rust/kernel/sync/barrier.rs`.
-- [Phase 6] arm64: `__smp_mb` = `dmb(ish)`, `__dma_mb` = `dmb(osh)`.
-  x86: `__dma_rmb` = compiler barrier, `__smp_mb` = locked add.
-- [Phase 7] MAINTAINERS “CORE DRIVER FOR NVIDIA GPUS [RUST]” status
-  Supported; Kconfig `default n` and “work in progress”.
-- [Phase 8] Failure mode is stale payload or early buffer reuse on the
-  GSP receive ring.
-- UNVERIFIED: no runtime test of the race on hardware.
+- **Phase 1.** Located the upstream commit by a path-limited subject
+  search. Read the full Git message, all trailers, and the original v2
+  submission.
+- **Phase 2.** Checked `git show --numstat`, the complete hunk, both
+  macro expansions, `ktime_get()`, and `usleep_range_state()`. Compiled
+  the patched driver object with the checkout’s configured x86-64
+  headers. Exercised the patched helper and local `iopoll.h` with mocked
+  MMIO and delay calls. Zero mask, immediate lock, delayed lock, final-
+  read success, and permanent unlock all passed. The last case returned
+  `-ETIMEDOUT` after 701 reads and 700 delays.
+- **Phase 3.** Ran line-scoped blame, inspected the introducing and
+  intermediate diffs, checked release and `HEAD` ancestry with `git
+  merge-base --is-ancestor`, and searched path-limited file, author, and
+  polling-header history. Confirmed the timekeeping-independent atomic
+  implementation is present.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four
+  retrieved messages and cross-checked the original submission in the
+  LKML mirror. Direct Lore web fetches failed, and stable-filtered
+  archive searches returned no matches. [V2 archive
+  copy](https://lkml.iu.edu/2609.2/00023.html)
+- **Phase 5.** Used Git grep and source inspection to enumerate the
+  seven callers, follow the CPUFreq/OPP/clock path, check H616 PLL and
+  notifier definitions, and compare Samsung polling and arm64 delay
+  behavior.
+- **Phase 6.** Checked `git describe HEAD`, the Makefile, local blob ID,
+  file history, and indexed patch applicability. The driver and polling
+  header have no local changes.
+- **Phase 7.** Read the sunxi and clock framework `MAINTAINERS` entries,
+  CCU Kconfig and Makefile, and 20 path-limited subsystem commits.
+- **Phase 8.** Checked the CPUFreq attribute mode, userspace governor,
+  board DT and OPP wiring, polling bounds, and author’s hardware
+  observations. Exact freeze timing, incidence, and any independent
+  board reproduction remain **unverified**.
+- **Phase 9.** Compared those results with the checked-out stable rules.
+  Local testing covered compilation and polling logic. The board-level
+  result comes from the author’s report.
 
 **YES**
 
- drivers/gpu/nova-core/gsp/cmdq.rs | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ drivers/clk/sunxi-ng/ccu_common.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
-index bfd61e678802f..14a7113076547 100644
---- a/drivers/gpu/nova-core/gsp/cmdq.rs
-+++ b/drivers/gpu/nova-core/gsp/cmdq.rs
-@@ -2,13 +2,7 @@
+diff --git a/drivers/clk/sunxi-ng/ccu_common.c b/drivers/clk/sunxi-ng/ccu_common.c
+index 43d8eca6abeed..248e58c9562d8 100644
+--- a/drivers/clk/sunxi-ng/ccu_common.c
++++ b/drivers/clk/sunxi-ng/ccu_common.c
+@@ -35,7 +35,7 @@ void ccu_helper_wait_for_lock(struct ccu_common *common, u32 lock)
+ 	else
+ 		addr = common->base + common->reg;
  
- mod continuation;
- 
--use core::{
--    mem,
--    sync::atomic::{
--        fence,
--        Ordering, //
--    },
--};
-+use core::mem;
- 
- use kernel::{
-     device,
-@@ -30,6 +24,7 @@ use kernel::{
-         barrier::{
-             dma_mb,
-             Full,
-+            Read,
-             Write, //
-         },
-         Mutex, //
-@@ -409,7 +404,12 @@ impl DmaGspMem {
-     //
-     // - The returned value is within `0..MSGQ_NUM_PAGES`.
-     fn gsp_write_ptr(&self) -> u32 {
--        MsgqTxHeader::write_ptr(io_project!(self.0, .gspq.tx)) % MSGQ_NUM_PAGES
-+        let ptr = MsgqTxHeader::write_ptr(io_project!(self.0, .gspq.tx)) % MSGQ_NUM_PAGES;
-+
-+        // ORDERING: LOAD->LOAD ordering needed to order `gsp_write_ptr` read before data read.
-+        dma_mb(Read);
-+
-+        ptr
-     }
- 
-     // Returns the index of the memory page the GSP will read the next command from.
-@@ -437,12 +437,11 @@ impl DmaGspMem {
- 
-     // Informs the GSP that it can send `elem_count` new pages into the message queue.
-     fn advance_cpu_read_ptr(&mut self, elem_count: u32) {
-+        // ORDERING: LOAD->STORE ordering needed to order `cpu_read_ptr` write after data read.
-+        dma_mb(Full);
-+
-         let rx = io_project!(self.0, .cpuq.rx);
-         let rptr = MsgqRxHeader::read_ptr(rx).wrapping_add(elem_count) % MSGQ_NUM_PAGES;
--
--        // Ensure read pointer is properly ordered.
--        fence(Ordering::SeqCst);
--
-         MsgqRxHeader::set_read_ptr(rx, rptr)
-     }
+-	WARN_ON(readl_relaxed_poll_timeout(addr, reg, reg & lock, 100, 70000));
++	WARN_ON(readl_relaxed_poll_timeout_atomic(addr, reg, reg & lock, 100, 70000));
+ }
+ EXPORT_SYMBOL_NS_GPL(ccu_helper_wait_for_lock, "SUNXI_CCU");
  
 -- 
 2.53.0
