@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868651;
-	b=1XgUx9MkqmZhttDvIAwyil8FmEpDKLpYXT/atT5iW/fpKS+J3nOGtrKhqFNFr1r3uJmJ
-	 KwHhU2sxgvm4c0X+vsOSfYi94B2qSXWIZVEdGt3n+/ZqkzSyVGBsbQbagy1e/k5xNJwUj
-	 gL01KLpc+U7RwZZO+T1RJpOEXgVH2oUOU9biJRk2AHfqcQk76g6gb5nQXd5SS1M9NOC5c
-	 rg4rQj4XPVkFTvEwp+veoTTYdmOikyp46yO89kAbPYGQxbQelui72N3M8fToQPKfB7wX7
-	 ckjYYcBBk+Dkht+WnMWkR08dsG4M/MtPypiS0bZnnDCZL+BzRxNtYWQZ5ehgNg+MKAw==
+	t=1797868653;
+	b=WdAH9CeDTS16aR12uA2BhRN2LwKdXGyKhOz3RYqxFalE7K5gg6W8V47duin29A2+g5zZ
+	 WnNEHEvjYvW0h6IlXA4rQBEThvdxLsP8LNBCEMZCR6AkgE5kxYfPrniS1LHSLQZ0CPGuj
+	 Wthum3PopqN7mR8AqpENl7ScKHoRFGEhcNdkOZP0PdpcnKIg8Q0eUOQRfZv21qy/4i8qP
+	 4adpCxz7m3SJsZomncMJwZl8GywDsr/cwi4zRKuMpI1rLICvytzhydZ90Cp0zP9mAY8hy
+	 qyK6ZSu035pO9MnQyWeyrYasstSIWOtXwsQlsKN4M3CgIIsQkXRQyU5F447iO+CFsBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868653;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mwszC4yRCqvXXTG6f83GhO4E86H0Gf7UtZGol2JCeKo=;
-	b=4ciXjHoAq9/FyaOv5qrB87ZF9LIMKHqRZxztv5urs7mt7cNbp4ruC3w71Jqx4a13zYUS
-	 GsOPWudtLcM0z1ENgfjYYFkKczc6XGvEYmc2j0+/1e7/WRW9RHMmRfkyamPm0DAJg3abp
-	 xpJ7MqmytJohK1fTruPEQRUZo5UoqjMST52KefO4Tk3jkAyVZuvs/DXwq+4YHvcn9Hfi+
-	 83yKTHvRVptWdw5J5eIdwxc0vjXir2m62YAZB486LrjlO+BSvsYYKzhXlAcb7iuZsroo8
-	 ME7m/Z/DB/hLGRAJpRAJd0IRXN8aneUhCdfcYe08wHKWLjQNPcCtTy1JhxisxI+3A/Q==
+	bh=wRErJIQz6RW3cIs4OVi5bSD8oXgxZ9RxWWU+7MkqB9s=;
+	b=giz5inDnvrGMJxdsDrWG5wGvrCF8FlOi4pKZku6tw6WTHQvsqM7G4r24HckqVxvzN/6Y
+	 RIgpj4VKVbPLXxVT91iBNcRhkaDgSziOGFxtd8lwGmKCeIyAT/U0WFdh1horCkdYhfBJJ
+	 2KzDCbyJ6iCjQc+U3eEbW7fcOFIQpfmAq3ygsyoFEA28jEgIGy4w92eFQd44JfQj4CNnu
+	 PAZ1mhO3YtB6LFwYUIcOz01iulAChhIe4d0bYsW+g1n3RYtHc6IIVM9uu2reNgYdDiUsH
+	 jvrogbTELKaXBQ1EUVUrcLY0H/s4e6GO9YmJLDQsdROI4BvROYfuO4JnFwv7hivIK/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tao997os;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PigCHQMQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4792F606A31A;
-	Mon, 21 Dec 2026 15:57:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB486606A31A;
+	Mon, 21 Dec 2026 15:57:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tao997os
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAF5C1F000D9;
-	Mon, 21 Dec 2026 15:57:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PigCHQMQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29E911F000D9;
+	Mon, 21 Dec 2026 15:57:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868651;
-	bh=mwszC4yRCqvXXTG6f83GhO4E86H0Gf7UtZGol2JCeKo=;
+	s=korg; t=1797868653;
+	bh=wRErJIQz6RW3cIs4OVi5bSD8oXgxZ9RxWWU+7MkqB9s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tao997os3uJWDstW3+5KgPy0vamNfW1QywSiX6Mqiv51CoUt8Q8/TI1amw2YjMZvV
-	 Ve661vDDLGpFE7AmecjtThEhXOB2cG2WOkatxME7qb/52OUjf4sqaT8EfQ5aDCIP/C
-	 Ogl/6gT1VT4mf0yAPAM48dExdwhJ6XQKbKWqo9tc=
+	b=PigCHQMQ1SwNpO5n9r42FDid6quYx8nhKm84p2it45sNxiFW5aMdIlvYCto10senf
+	 cj4citofbfBw4epWDdHr8CnkvfYJNYhInwZapeB0lttDjiZYh9VKE3VmPiv1p/PDp7
+	 J4bjCuIhyPDn1vA+7Lu8eyoZFR9CyE1t9rj0EbXg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwon.cho@skku.edu>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 7.3 075/359] splice: clamp an over-reported sendmsg result in splice_to_socket()
-Date: Mon, 21 Dec 2026 16:49:35 +0100
-Message-ID: <20261221155107.750983605@linuxfoundation.org>
+	Hui Peng <benquike@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 084/359] io_uring: check for room before posting the dummy skip CQE
+Date: Mon, 21 Dec 2026 16:49:44 +0100
+Message-ID: <20261221155107.996703389@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,47 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
+From: Hui Peng <benquike@gmail.com>
 
-commit 3b6bee7159cf66ac984c6e357780f2e3d2ff008b upstream.
+Commit 4f3c7512553344c8bc35f9e4f4d307c28ab82645 upstream.
 
-splice_to_socket() hands sock_sendmsg() a bvec iterator of len - remain
-bytes from the pipe and then releases pipe buffers for as many bytes as
-sock_sendmsg() reports. A packet socket with a TX ring sends the frames
-of its ring instead of the iterator and returns their size, which can
-be more than it was given. The loop then walks past the buffers it
-handed over and releases an empty pipe buffer:
+Posting the dummy skip CQE at the end of a CQE_MIXED ring needs 3 free
+slots, one for the dummy and two for the 32b CQE it makes room for. With
+fewer than that, the dummy gets posted and the 32b allocation then fails
+right after and goes to overflow, having wasted a slot for nothing.
 
-  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-  RIP: 0010:splice_to_socket (fs/splice.c:827)
-  Call Trace:
-   do_splice (fs/splice.c:863 fs/splice.c:1304)
-   __do_splice (fs/splice.c:1386)
-   __x64_sys_splice (fs/splice.c:1583 fs/splice.c:1565)
+Check up front that there's room for both.
 
-Commit 2d956723e82c ("fs/splice: clamp an over-reported write_iter
-result") does the same for iter_file_splice_write(). Clamp the result
-to the bytes that were passed to sock_sendmsg().
-
-Fixes: 2dc334f1a63a ("splice, net: Use sendmsg(MSG_SPLICE_PAGES) rather than ->sendpage()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-Link: https://patch.msgid.link/179607207060.562302.2730435649142138817@skku.edu
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: e26dca67fde1 ("io_uring: add support for IORING_SETUP_CQE_MIXED")
+Assisted-by: LLM
+Signed-off-by: Hui Peng <benquike@gmail.com>
+Link: https://patch.msgid.link/20260919203516.2581409-1-benquike@gmail.com
+[axboe: split from Hui's original patch, edited commit message]
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/splice.c |    1 +
- 1 file changed, 1 insertion(+)
+ io_uring/io_uring.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -887,6 +887,7 @@ ssize_t splice_to_socket(struct pipe_ino
- 		ret = sock_sendmsg(sock, &msg);
- 		if (ret <= 0)
- 			break;
-+		ret = min_t(ssize_t, ret, len - remain);
- 
- 		spliced += ret;
- 		len -= ret;
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index 67afa59a1d40a..5c9bcacb2f2c0 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -804,6 +804,9 @@ bool io_cqe_cache_refill(struct io_ring_ctx *ctx, bool overflow, bool cqe32)
+ 	 */
+ 	if (cqe32 && (ctx->flags & IORING_SETUP_CQE_MIXED) &&
+ 	    off + 1 == ctx->cq_entries) {
++		/* one for the dummy CQE, two for the 32b CQE itself */
++		if (ctx->cq_entries - io_cqring_queued(ctx) < 3)
++			return false;
+ 		if (!io_fill_nop_cqe(ctx, off))
+ 			return false;
+ 		off = 0;
+-- 
+2.53.0
+
 
 
