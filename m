@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873451;
-	b=my6VABtzrQpbXxpFGx89An6+Nn144UaEjMf7zj0hJN7DTo6bxzIbMy98J84TzZc6qpMJ
-	 ZjoeLGt66vsj+2w0UZ8NsE0WTFe0qqtO714m97dn9WlBVHvxNsxlbqLHR+AcA4ojCxkvT
-	 lvgWwdkVqMTGLm0a4TTqgvuDKoxd8IOg6DAIlVa95pigJTxma+mB/6b7MjXbLNP9y9zDv
-	 srGckibFOF8ZLtKv4+nKfWhlm5n6Bu4zDaH7GrzMlw4knI0Ek0xICtfus6m9gr0wXl8C7
-	 PxjodL/Bk5LrUVJ9HjgfFz3WaEw02AZDFAlfttmSZQDTr7Nn4VX5uqpBcSepIQtBYCA==
+	t=1797873452;
+	b=3RNPyDxB5HIhgfbguZiPUlOICg6IUI/J27Ms4IU5jnQYzW22dv2P3CQHdTByYNVV/9gB
+	 1iWFRC5rRxHDg0gJIluzXc5Uwp7wDE8FwAb0mXxQnecu9zZf9FR4s9TYcezc3tgfHZV+C
+	 /AL5B37KHKplnkWrF1mEs8j9PbUuYoR8IQNx4xqlic5OxMyezoJlz3nyoY1K6sLDTk82K
+	 q7/7YRn0kZw+CWd46iwYDswUGYn9OSckmMTv8FWdaQ+AAu1m/pO0IBALA+j0Gb2I/fJLA
+	 AjHI4W5Mbp956ySzf8Q889QBRWYZ4e3Sbz7Po4Ble4xUMMsKRZS7KK5kVdULDBxkauA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873452;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NnNhTBiGxGLMouFjQmyn7/uSta6JMjq+xA1x2uMWFsY=;
-	b=qwKIuB001VOpZjDo8dbAlyhnsYN4oMcsjiuxKThlIsppM+gceVltM2Z8pKVoTFr3xUG2
-	 2SJ/oPTkf1jmEpli5GhhYRtq+IwhNhA0rf2V21bPotj1kURMA0MAS7l4ainvOByluYBn/
-	 /4OD/SJtSqMnBAOmUArHIaEY2/mYYiOyz37CqoceT3Z7/sNH2kOm4ZzUtHAm0HNVuHFcQ
-	 xhjXgfssY95wwQz32xhtcSw9muUoi81WFagSBmalinqRanbuD9o8MBgnvXoq1f9ZHTQYm
-	 SehZbvRWUUYOWtSxKqnDB3Tjte7eitKU0xBz3aSmKp31XWKzhW4eDwitfoj76cwwOqw==
+	bh=HhRqV0XmVcvdx9lgUD7T0HjBKQS87Bh6IOjKUusFrbQ=;
+	b=xW2q7+MUxqVlVhKU2geU3m12PHMIpNGwc3tR0r9BYbO8Ri2i1gvmrM7Gqogsirq2RTCF
+	 Ly6+Zs4G+pP/JH6meksVoMHYaIHWEy876jjJzBSvJi0VxXMw9t9/VDWKy1FjIloOuD1EP
+	 AssoZiGwLaV/DY8swk5oJCult8PeI+2nm5hDAGmLoe9mDDHX6YN1QPLldYiSBaSPNiAjW
+	 d3D0uHNBbKifuvMiyUEM1SDyZleWVvW2nBrzk+NDw/U5uBIk83C1cgZtNr2oj0oUe5xUv
+	 45tdcgvcgYR2gm+eIpQNFys6xSmM1g2V/kjZtfevu6aGDfEFRG2H5MXdFpUzoKTuPFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZq5n5XD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7hmLEG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0158606B85B;
-	Mon, 21 Dec 2026 17:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CA0606B873;
+	Mon, 21 Dec 2026 17:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZq5n5XD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F221F00AEA;
-	Mon, 21 Dec 2026 17:17:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7hmLEG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61A4B1F00AE9;
+	Mon, 21 Dec 2026 17:17:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873450;
-	bh=NnNhTBiGxGLMouFjQmyn7/uSta6JMjq+xA1x2uMWFsY=;
+	s=k20260515; t=1797873452;
+	bh=HhRqV0XmVcvdx9lgUD7T0HjBKQS87Bh6IOjKUusFrbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UZq5n5XDN3jFyvL5ObZjaFEsAe9wClVbKD74j31QZuNgmh844NAzUZBhDNmpxucZz
-	 GO4vwFOtpXC4Bwhf1E6Xl5jPJ7OjoaPRGEIrS0S3B8ijRt39nk7pbZo1Yd+Hh5Ly9+
-	 4AcdaHkVKMDOpUUqBsAD0o2NjjO8WL5rZ22GVFgGb1tkykUJQXd320z50HpRuQo8Sg
-	 dFBekG/v+aY/iouAOkrcCg1FEqRkYCEknbW/BRWawAMQPJ3n1qUlS38t0XTMk7fW3y
-	 pUeL41ClJUpF9NGrupWZ9bKGt2RHng5nWvZU0EuhFO+xtBThDWdLYy6mqkBHRctgnp
-	 UH5azN8nuPG8A==
+	b=QM7hmLEGovBs3vReYg8hGHNzMelXBY1WtKjMpWfMtqe+KBbw2ppdMiPaGKadhmbe1
+	 VFCIrdXjg+yquOOfURda9SZMXGddXFIb0+3rTSopsjvIUE2843lfixKJZuU4vtfDMZ
+	 9FPIW5WPwSK+DXetv+puv+kmTaF9JhQX3yA8YsCiL1A+/KclRi16u1BHjCq9XAUmmo
+	 uj1ypBoqTTsmM8q7LrXCSKa/MLkU2BKHyrV15OZLt4SIfXrzGTJszegvo2MYJM3MFp
+	 aA0gWpPokq5ftTMlDYVurgD8WE/B+DeVFyh1O5GzuEnvRWJI59Gpsz2p6H0HB0vQyn
+	 k41rHUDYpCQKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Antonio Quartulli <antonio@openvpn.net>,
+Cc: Yunke Cao <yunkec@google.com>,
+	Ricardo Ribalda <ribalda@chromium.org>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ovpn: Fix the return value in ovpn_bind_from_sockaddr() kernel-doc
-Date: Mon, 21 Dec 2026 11:50:50 -0500
-Message-ID: <20261221171316.1184659-135-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] media: uvcvideo: Add quirk for invalid dev_sof in Logitech C925e
+Date: Mon, 21 Dec 2026 11:50:51 -0500
+Message-ID: <20261221171316.1184659-136-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,282 +73,298 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Yunke Cao <yunkec@google.com>
 
-[ Upstream commit c73695b5c2973839ffa5a8f0ad994b6131700fbd ]
+[ Upstream commit 40446ee73a65cca1caca012f23518a8078f6ec23 ]
 
-ovpn_bind_from_sockaddr() returns an ERR_PTR() on failure, never NULL,
-but its kernel-doc says "NULL otherwise". Say ERR_PTR().
+Logitech C925e SOF does not increases at a stable rate of 1kHz.
+Add a quirk for this camera to make hwtimestamp usable.
 
-The wrong text came in with commit 80747caef33d ("ovpn: introduce the
-ovpn_peer object").
+Before applying the quirk:
+```
+seq:     31 ts: 1075.543294 delta: 29.423 ms fps: 34.94
+seq:     32 ts: 1075.573022 delta: 29.728 ms fps: 34.90
+seq:     33 ts: 1075.602353 delta: 29.331 ms fps: 34.87
+seq:     34 ts: 1075.632031 delta: 29.678 ms fps: 34.84
+seq:     35 ts: 1076.177759 delta: 545.728 ms fps: 23.00
+seq:     36 ts: 1076.213255 delta: 35.496 ms fps: 23.12
+seq:     37 ts: 1076.209371 delta: -3.884 ms fps: 23.82
+seq:     38 ts: 1076.232233 delta: 22.862 ms fps: 24.11
+seq:     39 ts: 1076.264682 delta: 32.449 ms fps: 24.24
+seq:     40 ts: 1076.287318 delta: 22.636 ms fps: 24.52
+seq:     41 ts: 1076.285949 delta: -1.369 ms fps: 25.16
+seq:     42 ts: 1076.317714 delta: 31.765 ms fps: 25.28
+seq:     43 ts: 1076.317085 delta: -0.629 ms fps: 25.89
+seq:     44 ts: 1076.339919 delta: 22.834 ms fps: 26.13
+seq:     45 ts: 1076.212836 delta: -127.083 ms fps: 28.91
+seq:     46 ts: 1076.242494 delta: 29.658 ms fps: 29.00
+seq:     47 ts: 1076.271852 delta: 29.358 ms fps: 29.09
+seq:     48 ts: 1076.301739 delta: 29.887 ms fps: 29.17
+seq:     49 ts: 1076.330887 delta: 29.148 ms fps: 29.26
+seq:     50 ts: 1076.360639 delta: 29.752 ms fps: 29.33
+seq:     51 ts: 1076.390095 delta: 29.456 ms fps: 29.41
+```
 
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Antonio Quartulli <antonio@openvpn.net>
+After applying the quirk:
+```
+seq:     31 ts: 203.782342 delta: 33.460 ms fps: 30.94
+seq:     32 ts: 203.815492 delta: 33.150 ms fps: 30.91
+seq:     33 ts: 203.849017 delta: 33.525 ms fps: 30.88
+seq:     34 ts: 203.882190 delta: 33.173 ms fps: 30.86
+seq:     35 ts: 203.915672 delta: 33.482 ms fps: 30.83
+seq:     36 ts: 203.948902 delta: 33.230 ms fps: 30.81
+seq:     37 ts: 203.982335 delta: 33.433 ms fps: 30.78
+seq:     38 ts: 204.015475 delta: 33.140 ms fps: 30.76
+seq:     39 ts: 204.048992 delta: 33.517 ms fps: 30.74
+seq:     40 ts: 204.082208 delta: 33.216 ms fps: 30.72
+seq:     41 ts: 204.115675 delta: 33.467 ms fps: 30.70
+seq:     42 ts: 204.148995 delta: 33.320 ms fps: 30.69
+seq:     43 ts: 204.182354 delta: 33.359 ms fps: 30.67
+seq:     44 ts: 204.215605 delta: 33.251 ms fps: 30.66
+seq:     45 ts: 204.249004 delta: 33.399 ms fps: 30.64
+seq:     46 ts: 204.282259 delta: 33.255 ms fps: 30.63
+seq:     47 ts: 204.315686 delta: 33.427 ms fps: 30.61
+seq:     48 ts: 204.348945 delta: 33.259 ms fps: 30.60
+seq:     49 ts: 204.382337 delta: 33.392 ms fps: 30.59
+seq:     50 ts: 204.415570 delta: 33.233 ms fps: 30.58
+seq:     51 ts: 204.449069 delta: 33.499 ms fps: 30.56
+seq:     52 ts: 204.482218 delta: 33.149 ms fps: 30.55
+seq:     53 ts: 204.515706 delta: 33.488 ms fps: 30.54
+seq:     54 ts: 204.548940 delta: 33.234 ms fps: 30.53
+seq:     55 ts: 204.582403 delta: 33.463 ms fps: 30.52
+seq:     56 ts: 204.615563 delta: 33.160 ms fps: 30.51
+seq:     57 ts: 204.649057 delta: 33.494 ms fps: 30.50
+seq:     58 ts: 204.682301 delta: 33.244 ms fps: 30.49
+seq:     59 ts: 204.715735 delta: 33.434 ms fps: 30.48
+seq:     60 ts: 204.748890 delta: 33.155 ms fps: 30.48
+```
+
+lsusb -v
+
+Bus 003 Device 005: ID 046d:085b
+Device Descriptor:
+  bLength                18
+  bDescriptorType          1
+  bcdUSB               2.00
+  bDeviceClass            239
+  bDeviceSubClass         2
+  bDeviceProtocol         1
+  bMaxPacketSize0        64
+  idVendor           0x046d
+  idProduct          0x085b
+  bcdDevice            0.16
+  iManufacturer           0
+  iProduct                2 Logitech Webcam C925e
+  iSerial                 1 2F2036AF
+  bNumConfigurations      1
+
+Signed-off-by: Yunke Cao <yunkec@google.com>
+Reviewed-by: Ricardo Ribalda <ribalda@chromium.org>
+Link: https://patch.msgid.link/20260803065811.3490286-1-yunkec@google.com
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c73695b5c297` to the checked-out v7.3.6 tree.** Its kernel-
-doc tells developers to expect `NULL` from `ovpn_bind_from_sockaddr()`.
-The function actually returns a newly allocated binding on success and
-an error pointer on every failure. The sole caller already handles that
-contract correctly. The patch corrects one line of documentation,
-applies cleanly, and passes a kernel-doc rendering check. It qualifies
-under the requested documentation-fix exception. [Local
-implementation](/home/sasha/linux-cve/drivers/net/ovpn/bind.c:21) ·
-[Caller](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:154)
+I checked this against the local v7.3.6 tree. It is a one-entry hardware
+quirk for a device whose quirk support is already here, it applies
+cleanly, and the identical quirks for the sibling C920 and C922 cameras
+were already backported to stable. Verdict: YES.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
+- **1.1 Subject:** `media: uvcvideo:`, verb "Add quirk". It turns on the
+  existing `UVC_QUIRK_INVALID_DEVICE_SOF` for the Logitech C925e
+  (046d:085b).
+- **1.2 Tags:**
+  - Signed-off-by: Yunke Cao (Google).
+  - Reviewed-by: Ricardo Ribalda, Hans de Goede and Laurent Pinchart
+    (uvcvideo maintainers).
+  - Link: the patch.msgid.link URL for the submission.
+  - Signed-off-by from Hans de Goede, Laurent Pinchart and Hans Verkuil
+    (the maintainer chain).
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body:** The C925e's device SOF (USB start-of-frame counter) does
+  not run at a steady 1 kHz. With hardware timestamps enabled, frame
+  timestamps come out wrong:
+  - frame deltas of 545 ms, -3.9 ms, -1.4 ms and -127 ms (timestamps
+    going backwards)
+  - a reported frame rate that falls to about 23 fps on a 30 fps stream
+
+  With the quirk, the deltas stay at a steady ~33.3 ms. The commit
+includes before/after logs and lsusb output for the device.
+- **1.4 Hidden fix:** No. It is openly a hardware quirk that fixes
+  broken timestamps.
+
+## Phase 2: Diff
+
+- **2.1:** One file, +9 lines, all data. It adds one `uvc_ids[]` entry
+  between the C920 (0x082d) and C922 (0x085c) entries. No code is
+  changed.
+- **2.2:** Before, the C925e matched the generic UVC class entry with no
+  quirks, and its own SOF values were fed into clock recovery. After,
+  the quirk makes `uvc_video_clock_decode()` (uvc_video.c:645) replace
+  `dev_sof` with `host_sof`.
+- **2.3:** Category (h), a hardware quirk table entry.
+- **2.4:** Obviously correct. It copies the C922 entry exactly, with
+  only the PID and comment changed. Risk is close to zero and limited to
+  this one device.
+
+## Phase 3: Git history
+
+- **3.1 Blame:** The neighbouring entries come from 85fbe91a7c921 (C920
+  quirk, 2024) and 9183c6f1a21e0 (C922 quirk, which introduced the flag,
+  2024). Both are in v6.11-rc1.
+- **3.2 Fixes: tag:** None. The C920 precedent carried `Fixes:
+  5d0fd3c806b9`, which is in this tree.
+- **3.3 File history:** Recent `uvc_driver.c` changes are unrelated
+  (privacy override, RealSense metadata). This is a standalone patch,
+  not part of a series.
+- **3.4 Author:** Yunke Cao has several earlier uvcvideo commits in this
+  tree (ROI, compound controls). Not a maintainer, but a regular
+  contributor.
+- **3.5 Dependencies:** Only `UVC_QUIRK_INVALID_DEVICE_SOF`, which is
+  present here (uvcvideo.h:81).
+
+## Phase 4: Mailing list
+
+- **4.1:** Fetched the 6-message thread with `lei` (message-id
+  20260803065811.3490286-1-yunkec@google.com). There is only a v1, and
+  no objections or NAKs:
+  - Ricardo asked for the full lsusb output and gave his R-b; the author
+    supplied it.
+  - Hans merged it into uvc for-next.
+  - Laurent said the entry was not sorted by VID:PID and he would fix
+    it, then gave his R-b. The committed version is correctly sorted, so
+    his fix is in.
+- **4.2 Reviewers:** All three uvcvideo maintainers reviewed it.
+- **4.3 Bug report:** None beyond the commit's own before/after logs.
+- **4.4 Related patches:** None; standalone.
+- **4.5 Stable discussion:** A lore search for "C925e" on the stable
+  list only returned old, unrelated release mails. No explicit stable
+  request or rejection for this patch.
+
+## Phase 5: Code semantics
+
+- **5.1:** No function is changed; only table data.
+- **5.2–5.4:** The quirk is read in `uvc_video_clock_decode()` on every
+  streaming payload header. The resulting timestamps are used when the
+  `hwtimestamps` module parameter is set (uvc_video.c:829). Any user
+  with this camera and hardware timestamps enabled hits the bug, with
+  ChromeOS-style setups the likely case.
+- **5.5 Similar fixes:** The same quirk was already added for the C920
+  and C922, so this is a known firmware problem in this Logitech family.
+
+## Phase 6: This tree
+
+- **6.1:** The tree is v7.3.6. The quirk flag, the code that uses it,
+  and the C920/C922 entries are all present. The C925e entry is absent
+  (`grep 085b` finds nothing).
+- **6.2:** `git apply --check` succeeds with a -2 line offset, so it is
+  a clean apply.
+- **6.3:** No earlier C925e fix in this tree.
+
+## Phase 7: Subsystem
+
+- **7.1:** USB video class (uvcvideo) driver: important and widely used
+  (webcams). This change only affects one camera model.
+- **7.2:** The driver is actively maintained.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected:** C925e owners using hardware timestamps.
+- **8.2 Trigger:** Every streaming session on that device. Not security
+  relevant.
+- **8.3 Severity:** Medium. Timestamps that jump and go backwards are
+  wrong data delivered to userspace (it matters for A/V sync and video
+  conferencing). There is no crash.
+- **8.4 Risk vs benefit:** Minimal risk (a data entry for one VID:PID, a
+  quirk proven on two sibling devices) against a real benefit for that
+  hardware's users. Favourable.
+
+## Phase 9: Synthesis
+
+**For:**
+- It is a hardware quirk, an explicitly allowed stable category.
+- It has before/after evidence and review from all three uvcvideo
+  maintainers.
+- It applies cleanly here.
+- The C920 and C922 versions of this exact quirk shipped in 6.6.44 and
+  6.10.3.
+
+**Against:** The bug only shows with hardware timestamps enabled, and
+the failure is wrong timestamps, not a crash.
+
+**Stable rules checklist:**
+
+| Rule | Result |
 |---|---|
-| 1.1 Subject | Subsystem `ovpn`. Action `Fix`. The subject identifies
-the return-value documentation for `ovpn_bind_from_sockaddr()` as the
-target. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Karl Mehltretter
-<kmehltretter@gmail.com>` · `Signed-off-by: Antonio Quartulli
-<antonio@openvpn.net>`. These are the complete trailers. |
-| 1.3 Body | The author identifies the incorrect `NULL` promise and
-attributes it to `80747caef33d` (“ovpn: introduce the ovpn_peer
-object”). The message gives no affected version, crash, reproducer, or
-runtime symptom. |
-| 1.4 Hidden fix | The documentation defect is explicit. The diff
-contains no executable change, and the existing caller already checks
-for error pointers. |
+| 1. Obviously correct and tested | PASS (before/after logs in the
+commit; copies an existing entry) |
+| 2. Fixes a real bug | PASS (firmware SOF bug on real hardware) |
+| 3. Important issue | PASS (medium; the hardware-quirk exception
+applies) |
+| 4. Small and contained | PASS (+9 lines of table data) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS (clean, offset -2) |
 
-### Phase 2 — Diff
+**Exception category:** hardware quirk for an existing driver.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/ovpn/bind.c`, with one line
-added and one removed. Only the `Return:` field above
-`ovpn_bind_from_sockaddr()` changes. |
-| 2.2 Before and after | The old text describes finding a matching bind
-and returning `NULL` on a miss. The replacement describes allocating a
-new bind and returning `ERR_PTR()` on failure. It corrects both halves
-of the contract. |
-| 2.3 Mechanism | The function returns `ERR_PTR(-EAFNOSUPPORT)` for an
-unsupported address family and `ERR_PTR(-ENOMEM)` if allocation fails.
-Otherwise it copies the remote address into the allocation and returns
-it. |
-| 2.4 Quality | The replacement agrees with every return path. Both
-versions rendered successfully with warnings treated as errors. One
-wording issue remains outside the changed line: the opening summary
-still says “retrieve binding matching sockaddr.” |
+## Verification
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the incorrect line to
-`80747caef33d`. Ancestry checks place its first mainline release at
-v6.16 and confirm it is in local `HEAD`. |
-| 3.2 Origin | The body names the introducing commit directly. Its
-original diff created the comment and both `ERR_PTR()` exits together.
-The documentation was inaccurate from introduction. |
-| 3.3 File history | Local history shows `8534731dbf2d5` for packet
-processing and `69050f8d6d075` for the allocation-helper conversion
-after introduction. Neither corrected the return text. |
-| 3.4 Author | The path-limited author search found only this candidate
-in Karl Mehltretter’s OVPN history through the candidate commit. The
-listed OVPN maintainer is Antonio Quartulli, who signed off.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:20522) |
-| 3.5 Dependencies | The patch introduces no symbol and needs no
-companion change. The local `bind.c` is byte-for-byte identical to the
-candidate’s parent version. |
-
-### Phase 4 — Mailing list
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID. It
-found one revision, v1. The retrieved thread contained the submission
-and Quartulli’s acceptance reply, with no objection, requested change,
-or stable nomination. [Original thread](https://lore.kernel.org/netdev/2
-0260911231352.12706-1-kmehltretter@gmail.com/) |
-| 4.2 Review | Original recipients included Quartulli, listed OVPN
-reviewer Sabrina Dubroca, networking maintainers, `netdev`, and `linux-
-kernel`. The thread establishes Quartulli’s acceptance. It contains no
-independent review or test attestation. [Maintainer reply](https://lore.
-kernel.org/netdev/178937657696.1981013.15922073260198899920.b4-ty@b4/) |
-| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
-The retrieved discussion describes the documentation mismatch without
-reporting a runtime incident or affected-user count. |
-| 4.4 Series | The submission was a standalone `[PATCH net-next]`,
-identified as `[1/1]` in the reply. |
-| 4.5 Stable discussion | Two direct stable-archive searches, by subject
-and by function plus `kernel-doc`, returned “No results found.” This
-establishes the result of those searches only. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Function | `ovpn_bind_from_sockaddr()` is the only function
-documented by the hunk. Its implementation and declaration are
-untouched. |
-| 5.2 Caller | A checkout-wide C-source search found one direct call, in
-`ovpn_peer_reset_sockaddr()`. It immediately tests `IS_ERR(bind)` and
-returns `PTR_ERR(bind)` before using the binding.
-[Caller](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:154) |
-| 5.3 Callees | `kzalloc_obj(*bind, GFP_ATOMIC)` allocates the object.
-`memcpy()` fills its remote address. There is no lookup that could
-produce a “no match” result. [Implementation](/home/sasha/linux-
-cve/drivers/net/ovpn/bind.c:23) |
-| 5.4 Reachability | Generic Netlink peer creation and modification
-reach the helper through `ovpn_nl_peer_modify()` and
-`ovpn_peer_reset_sockaddr()`. Endpoint updates and IPv4/IPv6 UDP output
-also reach the reset helper. All use the same direct caller and its
-error-pointer check. [Netlink path](/home/sasha/linux-
-cve/drivers/net/ovpn/netlink.c:337) · [Endpoint
-update](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:297) · [IPv4
-output](/home/sasha/linux-cve/drivers/net/ovpn/udp.c:286) · [IPv6
-output](/home/sasha/linux-cve/drivers/net/ovpn/udp.c:376) |
-| 5.5 Similar patterns | The driver’s `ovpn_peer_new()` also returns an
-error pointer on allocation failure. A genuine lookup,
-`ovpn_peer_get_by_id()`, can return `NULL` on a miss. The original bind
-comment described the lookup convention. [Peer
-allocation](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:93) · [Peer
-lookup](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:720) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned `v7.3.6` at `1a0388846138`;
-the Makefile independently reports 7.3.6. The inaccurate text is present
-at line 21. [Makefile](/home/sasha/linux-cve/Makefile:2) · [Local
-comment](/home/sasha/linux-cve/drivers/net/ovpn/bind.c:21) |
-| 6.2 Application | `git apply --check --verbose` accepted the exact
-candidate diff against the checkout. No backport adjustment is needed. |
-| 6.3 Equivalent fix | The local file retains the old text and matches
-the upstream preimage, blob `e42b60cd04a9`. A path-limited history
-search found no intervening return-documentation fix. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** This is the OpenVPN
-data-channel offload driver, built under `CONFIG_OVPN`. The change
-concerns its internal developer documentation.
-[Kconfig](/home/sasha/linux-cve/drivers/net/Kconfig:103) |
-| 7.2 Activity | The last 20 local OVPN commits include peer-address
-validation, UDP route-cache changes, and endpoint handling. The narrower
-history of `bind.c` has only three commits, and blame shows the disputed
-line survived all three. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | The direct beneficiaries are developers and
-maintainers consulting the stable tree’s source or rendered kernel-doc.
-|
-| 8.2 Trigger | Reading the return documentation exposes the error.
-Userspace can reach the helper through peer configuration, but executing
-it does not trigger a failure attributable to the comment. |
-| 8.3 Severity | **LOW.** The verified impact is misleading guidance
-about allocation and error handling. The sole in-tree caller handles
-both error exits correctly. |
-| 8.4 Trade-off | **Modest benefit, negligible regression risk.**
-Stable-tree readers get the correct error-checking contract from a one-
-line edit. The patch changes no compiled statement, and the corrected
-documentation renders successfully. |
-
-### Phase 9 — Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified mismatch, accurate replacement,
-maintainer acceptance, clean application, successful rendering.
-**Against:** low urgency and no demonstrated runtime consequence.
-**Unverified:** independent testing and downstream incidents. Neither is
-assumed in the decision. |
-| 9.2 Stable criteria | See the six checks below. The local rules
-require a real benefit and exclude trivial edits without user benefit.
-Correcting the documented failure sentinel gives readers a concrete
-benefit. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.3 Exception | **Documentation correction.** The proposed wording
-changes how a reader should interpret a returned pointer. This qualifies
-under the review’s explicit documentation exception. |
-| 9.4 Decision basis | Backport the one-line correction to v7.3.6 on its
-documentation merits. |
-
-| Stable criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — checked every return path
-and rendered the changed documentation with `-Werror`. |
-| 2. Fixes a real bug affecting users | **PASS** — readers of the local
-kernel-doc are given the wrong failure sentinel. |
-| 3. Fixes an important runtime issue | **FAIL** — low severity, with no
-demonstrated crash, corruption, hang, or security impact. |
-| 4. Small and contained | **PASS** — one comment line replaced in one
-file. |
-| 5. No new features or APIs | **PASS** — declarations and executable
-code are unchanged. |
-| 6. Applies to this tree | **PASS** — exact preimage match and
-successful `git apply --check`. |
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located `c73695b5c297` by a path-limited subject search. Read the
-full Git message and checked the subject, body, and three trailers
-against the supplied candidate. |
-| 2 | Inspected `git show --numstat -p`, the complete local helper, and
-every return. Rendered the original and corrected blobs with
-`scripts/kernel-doc -Werror -rst -function ovpn_bind_from_sockaddr`.
-Both exited 0 and emitted their respective return text. |
-| 3 | Ran line-limited blame, inspected `80747caef33d`, and checked
-ancestry against v6.15, v6.16-rc1, v6.16, and `HEAD`. Read path-limited
-file, author, and function history and the OVPN `MAINTAINERS` entry. |
-| 4 | Ran `b4 dig -c` with the default, `-a`, `-w`, and `-m` forms. Read
-both messages in the matched mailbox. Browser and direct HTTP GET
-attempts could not retrieve the thread; `b4` succeeded. The stable-index
-GET and initial library attempts also failed; direct public-inbox POST
-searches returned explicit empty results for both queries. A separate
-web search returned no matches. |
-| 5 | Searched checkout-wide C sources for the helper and inspected the
-caller, its Netlink and packet paths, and sibling allocation and lookup
-functions. The only direct call tests `IS_ERR()`. |
-| 6 | Checked `HEAD`, `git describe`, Makefile version fields, file
-status, preimage blob IDs, path history, and `git apply --check`. They
-establish the target and clean applicability. Initial sandbox mount
-failures were recovered by retrying the read-only checks. |
-| 7 | Checked the driver Makefile, `drivers/net/Kconfig`, `MAINTAINERS`,
-and the last 20 OVPN commits. The attempted driver-local `Kconfig` path
-does not exist; its definition is in the parent file. |
-| 8 | Compared the old and corrected rendered documentation with the
-implementation and caller. This verifies the documentation impact and
-supports the low severity assessment. No runtime test was performed. |
-| 9 | Read the checkout’s stable rules and applied all six requested
-criteria and the documentation exception. The recommendation depends on
-the verified return contract and local applicability. |
+- [Phase 1] Parsed tags: 3 Reviewed-by (all uvc maintainers), Link: to
+  the submission; no Reported-by or Fixes:.
+- [Phase 2] Diff: +9 lines in `uvc_ids[]`, identical in shape to the
+  C922 entry.
+- [Phase 3] `git log -S UVC_QUIRK_INVALID_DEVICE_SOF`: flag introduced
+  by 9183c6f1a21e0, C920 added by 85fbe91a7c921, both in v6.11-rc1 and
+  in this tree.
+- [Phase 3] `git log --author`: Yunke Cao has earlier uvcvideo commits
+  here.
+- [Phase 4] `lei q -t` on the message-id: 6 messages, v1 only, R-b from
+  Ricardo, Hans and Laurent; no NAK. Laurent's sorting fix is reflected
+  in the committed hunk.
+- [Phase 4] Stable-list search: only unrelated old release mails.
+- [Phase 4] ~/stable-queue `releases/`: both the C920 and C922 dev_sof
+  quirks shipped in 6.6.44 and 6.10.3.
+- [Phase 5] uvc_video.c:645 uses the quirk to replace `dev_sof` with
+  `host_sof`; uvc_video.c:829 gates the timestamps on
+  `uvc_hw_timestamps_param`.
+- [Phase 6] `git describe`: v7.3.6. `grep 085b`: no existing entry. `git
+  apply --check`: succeeds at offset -2.
+- UNVERIFIED: the upstream commit SHA, because the commit is not in the
+  local master. This does not affect the verdict.
 
 **YES**
 
- drivers/net/ovpn/bind.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/media/usb/uvc/uvc_driver.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/net/ovpn/bind.c b/drivers/net/ovpn/bind.c
-index e42b60cd04a98..62a5ccfd3502a 100644
---- a/drivers/net/ovpn/bind.c
-+++ b/drivers/net/ovpn/bind.c
-@@ -18,7 +18,7 @@
-  * ovpn_bind_from_sockaddr - retrieve binding matching sockaddr
-  * @ss: the sockaddr to match
-  *
-- * Return: the bind matching the passed sockaddr if found, NULL otherwise
-+ * Return: the new bind for the passed sockaddr, an ERR_PTR() on failure
-  */
- struct ovpn_bind *ovpn_bind_from_sockaddr(const struct sockaddr_storage *ss)
- {
+diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+index 73b97ec578ec3..15821337ba641 100644
+--- a/drivers/media/usb/uvc/uvc_driver.c
++++ b/drivers/media/usb/uvc/uvc_driver.c
+@@ -2697,6 +2697,15 @@ static const struct usb_device_id uvc_ids[] = {
+ 	  .bInterfaceProtocol	= 0,
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
+ 					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
++	/* Logitech HD Pro Webcam C925e */
++	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
++				| USB_DEVICE_ID_MATCH_INT_INFO,
++	  .idVendor		= 0x046d,
++	  .idProduct		= 0x085b,
++	  .bInterfaceClass	= USB_CLASS_VIDEO,
++	  .bInterfaceSubClass	= 1,
++	  .bInterfaceProtocol	= 0,
++	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
+ 	/* Logitech HD Pro Webcam C922 */
+ 	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+ 				| USB_DEVICE_ID_MATCH_INT_INFO,
 -- 
 2.53.0
 
