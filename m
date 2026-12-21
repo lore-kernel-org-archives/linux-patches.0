@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873687;
-	b=aHr0cAOv1JVJh7rR1hx/oi8/CIkpQYQ7/rkz7KtujBDXarEQuw/XJaY19gdfosOPFIt1
-	 b8YZiqzowiN5ysuyqKZrNNmz2jog4v77pVaty+hC8xvzm0FrpSGnCvFWrkV++Tm3JSMDJ
-	 YE69Ozogspb4htXmseNGeb8t6EjwWnlozVaBJUQcTMRB1xfieBrPxRpEGZnF323mxPl/A
-	 O8xwGfccbp4JNXnau4J9iDHsnelETs5xn4ydMxbB4gGRTPwLhskMdJXu5uiUnxpykMSBe
-	 6i9X0rizzRK/XkEoWKMlYptlXIqFFlLKTjxRrWXS5BkFBMEpkbwNDhHsZx2nwHgfmpQ==
+	t=1797873689;
+	b=s6M3RfPx5g6oscxqWNq2wMjVNukokDTCMw2mOm7T3H/mGFG81hrroJ59gbrPnwrcYvav
+	 eiLGAD77znODlsP7KHItsVWkaYoAvDQySLO35+Yd3nPYUi1PHns5bw7yc3enTypyhvNY6
+	 cyszusmsKp7hX8tGqXMpJn89FqSk+iRTeKggY18xcscJCSaTaMxB5/AyrMQ4ESf18jiro
+	 PBk8RM+hdgBuq/JeUwN/xzj4w+ThqrWaC8qlCVANMM7n4v1i4E36tSECLKD1VgZmS2Hiz
+	 MXW4/fRR+Y9ll7o3g8hquEjJpuFfuUIZMY23tI3dBQScE2yKnzYokn625ztv2BTlfrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873689;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=Wgc1TbO011aXZlAoxrlhk9/9JhngmKuvNrsUWo/ky00=;
-	b=U+SfpddIzzkzMWWFAO8saT7hzmX8IhtXLApYtTmSwFhr3e7tC7TyX7HUmDN5pE4WfIqW
-	 44dmlYXwsfvUK8WJ8e0rIBs5OQajeVa3iG7PaVtzFM/5VGWLI+YBAJXQYBp4gRSL3sP25
-	 Yb2UuFkt1vf+7+CSl9DQnhxlBQPos+AEDBO7qc+33b9Qo8N4sgg/ftUv/RR4QMLfDWtU4
-	 sq0fbSmc9UnUpWHZWbbkeGh+3BpTwjs5u8jAMVcfY7anTje2t/UxawIbAmPH9W9fLmYd4
-	 3yFBSfps6FtccDdBjdeK4oWf9Tk3XFZ1GADkImD/tb22KKN7K7UTANBlefeikdgROBQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=8SxYQWKtH6O3lfFAfoMYgFOnjehWhaGwp+a5GXqpaiE=;
+	b=gVYPHw2IYX8e/iqjqzbFAptYEJ/zi+AnHso8hDfEMOMJZJf5UlTqK4QeIs+nhvknYWZS
+	 hPfHdUicWPEeW+PymJFwD+5sfmP0u+QPYQY0v+luq1c09G61SQEMtS5aLf1V37j4Y3Elg
+	 S//YE5oLPV2QRMtOPNmcIUOvUFypluLZG6k8cig41+thWQ4fwpMB3XOU0z91lKjJrXJAV
+	 pJi4piwGFxqLnjzlSzwBqZy320aCT+HyZlQRVzjEX1hVchuxm4Hzb0OJYKa4emNEjeJOx
+	 704KR9FBfSS8/w0NY+B2Fc8s4NEZ5jlpnYEmhb36mrm6bhuAI43W1ddTcShLi8IJvdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acOqva9J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kk5KpF11;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2DC2606F165;
-	Mon, 21 Dec 2026 17:21:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAB8606F176;
+	Mon, 21 Dec 2026 17:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acOqva9J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F4F51F000D9;
-	Mon, 21 Dec 2026 17:21:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kk5KpF11
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D3C1F000E7;
+	Mon, 21 Dec 2026 17:21:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873687;
-	bh=Wgc1TbO011aXZlAoxrlhk9/9JhngmKuvNrsUWo/ky00=;
+	s=k20260515; t=1797873689;
+	bh=8SxYQWKtH6O3lfFAfoMYgFOnjehWhaGwp+a5GXqpaiE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=acOqva9J9cqEF1bMkroqLWFEUDyuvr5d/52iR3wbcrvcuqco/ybhBuLAA67hBFmsG
-	 MttitZUVlzyqKyAa+6DH/grO5kDY9g9BGBcL3gnnMj9BAaF0l0Z1ZAKn5zQfcwwmSs
-	 o5ekV7n9rYyRQEuyNaZqp/+aiAW6VT3PU9Akdv507U6EnToA/uoCMRz3nvCRxREaYF
-	 i9crHapzpVzqc0GbNKnq2h4017pSc2N+Y/PWsQP/seoM3H7W6IMoew4A0ryvPz/RGL
-	 XabzQzMYynnih9rSb1i1NCMA2ICH1dcT3L3aXJahFNT+EgEYMezieLmpTNIw4zVG9m
-	 JDSL5zRIgjQpA==
+	b=kk5KpF111G9z4oYdF1S7c3QsUhgPVFrU/GguTWuSZl60l/8wYf8Xe10epnsVQl9oe
+	 Bv6jdMjBANCPMGB9guN0Miyb38FNkusmvTiEb3PEZwgcxj3Qwi45jSAg1iviu5Wyio
+	 Jgnhe3EBlWpDEB42i5ETTX1u+OqLBu2V4s7+uSlbE6qHw93yFfd1lreXQ1BLKo0PQm
+	 8ul1ViCiQPY66kw+cfCAcDlZ49O1wyPlgoT0ofgozalB9Pdeq8IQUrhr9i9asQEi00
+	 HfitrGhAeFWPDJ7xgQWMfUYOrHbv8a09E9zw/gjfYSMrTJyWi6CCUPTABYHFcLwjQX
+	 PYb7NXTbFiiYA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Daasaradhi Mannava <daasaradhimannava@gmail.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Thomas Huth <thuth@redhat.com>,
+	Antoine Tenart <atenart@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] platform/x86: msi-ec: Add MSI GL65 Leopard 9SCXK EC firmware
-Date: Mon, 21 Dec 2026 11:53:01 -0500
-Message-ID: <20261221171316.1184659-266-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] crypto: safexcel - Simplify the check for a valid AES key
+Date: Mon, 21 Dec 2026 11:53:02 -0500
+Message-ID: <20261221171316.1184659-267-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,248 +65,392 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Daasaradhi Mannava <daasaradhimannava@gmail.com>
+From: Thomas Huth <thuth@redhat.com>
 
-[ Upstream commit 81eb2b361ebf86463a0829d569b046219db5985f ]
+[ Upstream commit 41d39d6f2b1b95c0887345a928b2a53f4f660db6 ]
 
-Add the firmware string '16U8EMS2.100' to the ALLOWED_FW_1 array.
-This enables Embedded Controller support, including battery charge
-thresholds, for the MSI GL65 Leopard 9SCXK (MS-16U8) laptop.
+safexcel_aead_setkey() currently uses aes_expandkey() to check for a valid
+AES key, but then does not use the crypto_aes_ctx afterwards anymore,
+i.e. this is just a wasteful way of checking the key length, and thus
+aes_check_keylen() should be used instead.
+This also fixes a potential leak of sensitive data via the stack, since
+this function forgot to zeroize crypto_aes_ctx before returning to the
+caller.
 
-The EC memory layout of this firmware matches the existing config:
-the CPU and GPU temperatures at 0x68 and 0x80 agree with coretemp and
-the NVIDIA driver, the fan mode at 0xf4 reads 0x0d (auto), and the
-charge control register is at 0xef.
-
-Tested on MSI GL65 Leopard 9SCXK with EC firmware 16U8EMS2.100 and
-BIOS E16U8IMS.504: with AC connected and the battery at 18%, writing 10
-to charge_control_end_threshold stops charging ("Not charging", 0 A),
-and writing 100 resumes it.
-
-Assisted-by: LLM
-Signed-off-by: Daasaradhi Mannava <daasaradhimannava@gmail.com>
-Link: https://patch.msgid.link/20260916174830.11620-1-daasaradhimannava@gmail.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Suggested-by: Antoine Tenart <atenart@kernel.org>
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+Acked-by: Antoine Tenart <atenart@kernel.org>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a one-line firmware ID added to the allow-list of a driver that
-7.3.6 already has. It applies cleanly, and two earlier msi-ec firmware-
-ID additions have gone to 6.12.y and 6.18.y, so I recommend YES.
+The AEAD setkey path in this tree still expands a full AES key schedule
+onto the stack and never clears it. That is a real key leak on hardware
+that offloads IPsec, and the replacement check is already present and
+equivalent.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-**1.1 Subject.** Subsystem `platform/x86: msi-ec`, verb "Add". It adds
-the EC firmware string for the MSI GL65 Leopard 9SCXK to the supported
-list.
-Record: [platform/x86 msi-ec] [add] [hardware enablement by adding a
-firmware ID to an allow-list]
+**Step 1.1**
+Record: [crypto: safexcel] [Simplify] [stop using `aes_expandkey()` in
+`safexcel_aead_setkey()` and validate the AES key length with
+`aes_check_keylen()`].
 
-**1.2 Tags.**
-- Assisted-by: LLM
-- SoB: Daasaradhi Mannava (author)
-- Link:
-  patch.msgid.link/20260916174830.11620-1-daasaradhimannava@gmail.com
-- Reviewed-by and SoB: Ilpo Järvinen, the pdx86 maintainer
+**Step 1.2**
+Record: Tags present:
+- Suggested-by: Antoine Tenart \<atenart@kernel.org\> (safexcel author)
+- Signed-off-by: Thomas Huth \<thuth@redhat.com\>
+- Acked-by: Antoine Tenart \<atenart@kernel.org\>
+- Signed-off-by: Herbert Xu \<herbert@gondor.apana.org.au\> (crypto
+  maintainer)
 
-There is no Fixes:, Reported-by:, Tested-by: or Cc: stable.
-Record: reviewed and applied by the subsystem maintainer.
+No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link: tag. That
+absence is expected for this review and is not treated as a negative
+signal. No syzbot report.
 
-**1.3 Body.** The driver accepts an EC only if its firmware string is in
-one of its `ALLOWED_FW_*` lists. Firmware `16U8EMS2.100` is not in any
-list, so on this laptop msi-ec does not load and battery charge
-thresholds are unavailable. The author checked by hand that the EC
-layout matches CONF1:
-- CPU and GPU temperatures at 0x68 and 0x80 agree with coretemp and the
-  NVIDIA driver.
-- The fan mode register at 0xf4 reads 0x0d (auto).
-- The charge control register is at 0xef.
+**Step 1.3**
+Record: `safexcel_aead_setkey()` calls `aes_expandkey()` only to reject
+a bad AES key length, then never reads `struct crypto_aes_ctx`. The
+schedule stays on the stack because the function never zeroizes it.
+Symptom is leftover AES key material after every successful AES AEAD
+`setkey`. No version range and no crash trace are given. Root cause, as
+stated by the author: the expand result is unused, and the missing
+`memzero_explicit()` leaves the key schedule live on return.
 
-They also tested the charge threshold on the real hardware: writing 10
-stops charging and writing 100 resumes it.
-Record: [the driver is unusable on this laptop] [no charge-threshold
-control] [no version info given]
+**Step 1.4**
+Record: Hidden bug fix: yes. The subject says "simplify", and the body
+also describes a stack leak of sensitive key material. The code change
+removes the only copy of that material.
 
-**1.4 Hidden bug fix?** No. This is hardware enablement of the device-
-ID/quirk type, not a disguised fix.
+## Phase 2: Diff analysis
 
-## Phase 2: Diff
+**Step 2.1**
+Record: `drivers/crypto/inside-secure/safexcel_cipher.c`, one function,
+`safexcel_aead_setkey()`. About +1/−2 lines. Single-file surgical
+change.
 
-**2.1** One file, +1/-0, in the `ALLOWED_FW_1[]` `__initconst` array.
-Single-line surgical change.
+**Step 2.2**
+Record:
+- Drop the stack `struct crypto_aes_ctx aes`.
+- `SAFEXCEL_AES` arm: `aes_expandkey(&aes, keys.enckey, keys.enckeylen)`
+  becomes `aes_check_keylen(keys.enckeylen)`. The error path (`goto
+  badkey` on nonzero) is unchanged.
+- Success and `badkey` paths still `memzero_explicit(&keys)`. They never
+  cleared `aes`.
+- Affected path: AES AEAD `setkey` after `crypto_authenc_extractkeys()`,
+  including the RFC3686 CTR case that strips the nonce before the length
+  check. Normal path, not only the error path.
 
-**2.2** Before: `load_configuration()` falls through to
-`pr_warn("Firmware version is not supported")` and returns
-`-EOPNOTSUPP`, so the module fails to init. After: `match_string()`
-finds the string, CONF1 is copied into `conf`, and the driver binds.
+**Step 2.3**
+Record: Memory-safety / key-erasure bug. `aes_expandkey()`
+(`lib/crypto/aes.c`) rejects a bad length via `aes_check_keylen()` and
+otherwise writes `key_length` plus both round-key arrays.
+`AES_MAX_KEYLENGTH` is `15 * 16`, so `struct crypto_aes_ctx` is 60+60
+`u32`s plus `key_length` (484 bytes). The round keys include the raw
+key. After the call, this function copies `keys.enckey` into `ctx->key`
+and never reads `aes`. Sibling helpers in the same file
+(`safexcel_skcipher_aes_setkey`, CTR, XTS, CCM) call
+`memzero_explicit(&aes, sizeof(aes))`. This one does not.
 
-**2.3** Category (h), a hardware ID / allow-list entry. Its only effect
-is to make the driver match this one EC firmware string.
-
-**2.4** It is obviously correct as a string-table edit, and it only
-affects machines that report exactly this firmware string. The real risk
-is a wrong register map that pokes the wrong EC registers. That is
-mitigated by the author's hardware test of the temperatures, fan mode
-and charge control registers, plus the maintainer's review.
+**Step 2.4**
+Record: Obviously correct and minimal. `aes_check_keylen()` returns
+`-EINVAL` or `0` for the same lengths `aes_expandkey()` accepts, so
+accept/reject behavior matches. No new API, no locking, no change to the
+key stored in the driver context. Regression risk is low: a NULL
+`enckey` with a valid length would already fault on the later
+`keys.enckey` copy.
 
 ## Phase 3: Git history
 
-**3.1** `git blame` shows the `ALLOWED_FW_1` array unchanged since
-392cacf2aa10d ("platform/x86: Add new msi-ec driver", 2023, v6.4 era).
+**Step 3.1**
+Record: `git blame -L 403,507` shows the `struct crypto_aes_ctx aes` and
+the `aes_expandkey()` call coming from `0e17e3621a28a` (Pascal van
+Leeuwen, 2019-07-26, "crypto: inside-secure - add support for
+authenc(hmac(sha*),rfc3686(ctr(aes))) suites"). `git merge-base --is-
+ancestor 0e17e3621a28a6 HEAD` succeeds. The `memzero_explicit(&keys)`
+lines date from the 2018 introduction of the function. The AES context
+was never scrubbed.
 
-**3.2** There is no Fixes: tag, which is expected for an ID addition.
+**Step 3.2**
+Record: No Fixes: tag. Not applicable. The introducing commit is in this
+tree.
 
-**3.3** File history shows a steady run of standalone firmware-ID
-additions:
-- 0b30e6e583b29 Katana GF76 11UEK
-- 27ef0cdcdc208 Raider A18 HX A9WJG
-- ab7be7ed91308 Pulse GL66 12th Gen
-- Upstream also has the later c61adb22fef8a (Katana 15 B13VFK) and
-  68f1b80d34d3a (Creator Z16 A11UE).
+**Step 3.3**
+Record: Recent history of this file is feature work (MD5 authenc, AES
+library API, error handling), not another fix for this leak. `git log
+--grep=aes_check_keylen -- drivers/crypto/inside-secure` is empty. The
+change is standalone. It was submitted as patch 8/10 and later 2/11 of a
+zeroize series; the next patch switches other functions to
+`__cleanup(aes_zeroize_ctx)` and is not required for this one.
 
-The candidate is standalone (v1, single patch).
+**Step 3.4**
+Record: Thomas Huth is not the safexcel maintainer. Antoine Tenart
+suggested and acked the change. The same author already has
+`542299e662947` in this tree ("crypto: inside-secure - Zeroize temporary
+arrays on stack with sensitive data"), which scrubs key bytes in
+`safexcel_hash.c` for the same reason.
 
-**3.4** The same author's sibling patch a102207eaf4a ("Report valid
-charge thresholds when unset") was submitted 18 seconds earlier and was
-tested on this same GL65 with firmware 16U8EMS2.100. It is already in
-7.3.6 as df9025ae12811.
-
-**3.5** No dependencies. The candidate only needs the array.
+**Step 3.5**
+Record: No prerequisite commit. `aes_check_keylen()` is a static inline
+in `include/crypto/aes.h`, and this file already includes that header.
+`aes_zeroize_ctx` does not exist in this tree and is not used by this
+diff. Applies on its own.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig -c 81eb2b361ebf8 -a`: a single v1, `[PATCH]
-  platform/x86: msi-ec: Add MSI GL65 Leopard 9SCXK EC firmware`
-  (2026-09-16). The applied version is the only version.
-- **4.2** Ilpo Järvinen (maintainer) gave Reviewed-by and sent the
-  "applied" thank-you on 2026-10-05.
-- **4.3** No bug report beyond the author's own hardware.
-- **4.4** No series. The related a102207eaf4a is a separate standalone
-  patch.
-- **4.5** The saved thread has no NAKs, objections or stable discussion.
-  `~/stable-queue/releases` shows the earlier msi-ec ID additions
-  shipped in stable: Pulse GL66 in 6.12.111 and 6.18.53, Katana GF76
-  11UEK in 6.12.117 and 6.18.61.
+**Step 4.1**
+Record: Original submission is `[PATCH v5 08/10] crypto: safexcel -
+Simplify the check for a valid AES key`, Message-ID
+`20260810093009.608090-9-thuth@redhat.com` (10 Aug 2026):
+https://lists.openwall.net/linux-kernel/2026/08/10/674. Antoine replied
+the same day with Acked-by and no changes requested:
+https://lists.openwall.net/linux-kernel/2026/08/10/1459. The committed
+diff matches that submission. It was carried again as patch 2 of `[PATCH
+00/11] libcrypto: Provide more __cleanup functions for zeroizing data`
+(`20260813134953.979481-1-thuth@redhat.com`). No NAK. No reviewer asked
+for Cc: stable.
+
+**Step 4.2**
+Record: To: Herbert Xu, David S. Miller, Antoine Tenart. Cc: linux-
+crypto, Eric Biggers, linux-kernel. The driver author and the crypto
+maintainer both signed off.
+
+**Step 4.3**
+Record: No bugzilla, syzbot, or user report. The failure mode is
+described only in the patch.
+
+**Step 4.4**
+Record: Patch 9/10 ("zeroize crypto_aes_ctx with
+`__cleanup(aes_zeroize_ctx)`") is a follow-up for the skcipher/CCM/XTS
+paths and depends on a new helper that this tree does not have. This
+patch does not depend on it. The cover letter's other patches add
+libcrypto helpers and are unrelated.
+
+**Step 4.5**
+Record: No stable-list discussion found for this subject.
+
+`b4 dig -c` was not run: the commit object is not in this checkout, so
+there is no local hash to pass. The openwall copies match the diff and
+the Acked-by in the commit message. lore.kernel.org search returned HTTP
+403.
 
 ## Phase 5: Code semantics
 
-- **5.1** No function is changed, only the data table read by
-  `load_configuration()`.
-- **5.2** `msi_ec_init()` (module init, `__init`) calls
-  `load_configuration()`, which matches the string. The driver only
-  loads on MSI machines through `msi_dmi_table`.
-- **5.3** `ec_get_firmware_version()` → `ec_read_seq()` →
-  `match_string()`.
-- **5.4** The change matters only at module load on an MSI laptop whose
-  EC reports `16U8EMS2.100`.
-- **5.5** `grep 16U8` finds no existing entry, so there is no duplicate
-  in another config.
+**Step 5.1**
+Record: Only `safexcel_aead_setkey()` is modified.
 
-## Phase 6: Local tree
+**Step 5.2**
+Record: It is the `.setkey` method of the safexcel authenc AEAD
+templates (HMAC-MD5/SHA1/SHA2/SM3 with CBC-AES and RFC3686 CTR-AES, and
+the same via `safexcel_aead_setkey` wrappers). Those register at
+`SAFEXCEL_CRA_PRIORITY` (300) with `CRYPTO_ALG_KERN_DRIVER_ONLY`. Call
+chain: `crypto_aead_setkey()` in `crypto/aead.c` calls
+`crypto_aead_alg(tfm)->setkey()`. Kernel callers include IPsec
+`esp_init_aead()` / `esp_init_authenc()` in `net/ipv4/esp4.c` and
+`net/ipv6/esp6.c`. AF_ALG can bind algorithms that set
+`CRYPTO_ALG_KERN_DRIVER_ONLY` (`crypto/af_alg.c` allows that flag). Not
+an interrupt handler; it runs in process context when a key is
+installed.
 
-- **6.1** `git describe` gives v7.3.6. `ALLOWED_FW_1`/CONF1 exist at
-  msi-ec.c:120-129, and upstream 81eb2b361ebf8 is NOT an ancestor of
-  HEAD.
-- **6.2** The blob is identical: `HEAD:drivers/platform/x86/msi-ec.c` =
-  1762551e072ad, the same as the patch's preimage index. `git apply
-  --check` succeeds.
-- **6.3** Nothing equivalent is present. The sibling threshold fix
-  df9025ae12811 is present, which completes this laptop's support once
-  the ID is added.
+**Step 5.3**
+Record: Callees on this path: `crypto_authenc_extractkeys()`,
+`aes_expandkey()` (today) / `aes_check_keylen()` (after the fix),
+`verify_aead_des_key` / `verify_aead_des3_key` for the other ciphers,
+`safexcel_hmac_setkey()`, `memzero_explicit()` on `keys`.
+
+**Step 5.4**
+Record: Reachable whenever a safexcel AES AEAD tfm is keyed. On a
+machine with this driver loaded, priority 300 prefers it over generic
+software authenc for IPsec. Unprivileged AF_ALG can hit it only if the
+caller is allowed to bind that algorithm; the important case is kernel
+IPsec SAs. The leaked material is the SA's AES key schedule, not an
+attacker-chosen key.
+
+**Step 5.5**
+Record: Every other `aes_expandkey()` in this file is followed by
+`memzero_explicit(&aes)`. The AEAD helper is the one that forgot. The
+XTS early return before `memzero_explicit` is a separate path and is
+what patch 9/10 addresses; `aes_expandkey()` cannot fail the second call
+when the first call used the same length, so that path is not why this
+patch matters.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). `safexcel_aead_setkey()` still has `struct crypto_aes_ctx
+aes` and `aes_expandkey(&aes, keys.enckey, keys.enckeylen)` at lines 410
+and 441, and both exits zeroize only `keys`. The bug is in this tree and
+has been since 2019.
+
+**Step 6.2**
+Record: The pre-change source matches the patch context, including the
+surrounding DES/3DES/SM4 arms and the `keys` zeroize.
+`aes_check_keylen()` is already in this tree. Expected to apply cleanly,
+with at most a line-number fuzz (`@@ -390` in the submission vs. the
+function starting at line 372 here).
+
+**Step 6.3**
+Record: No earlier version of this fix. `542299e662947` zeroizes
+different stack buffers in `safexcel_hash.c`. It does not touch
+`safexcel_aead_setkey()`.
 
 ## Phase 7: Subsystem
 
-- **7.1** platform/x86 laptop EC driver. PERIPHERAL, limited to MSI
-  laptops.
-- **7.2** Active, with regular ID additions merged through pdx86.
+**Step 7.1**
+Record: `drivers/crypto/inside-secure`, Inside Secure SafeXcel
+EIP-97/EIP-197 (`CRYPTO_DEV_SAFEXCEL`). Criticality: IMPORTANT for
+boards that offload IPsec to this engine, peripheral otherwise. The
+Kconfig text says it accelerates AES-CBC/HMAC-SHA AEAD.
+
+**Step 7.2**
+Record: The file is still actively changed (MD5 authenc landed in this
+tree in Feb 2026). The buggy lines themselves are from 2019 and have
+been stable since.
 
 ## Phase 8: Impact and risk
 
-- **8.1** Only owners of this laptop model with this exact EC firmware
-  are affected.
-- **8.2** Without the patch, msi-ec never binds on this laptop: battery
-  charge thresholds, the webcam toggle, fan mode, LEDs and the other EC
-  features are unavailable.
-- **8.3** Missing hardware support. Severity is MEDIUM for those users
-  (battery longevity control), with no crash.
-- **8.4** Benefit: real hardware enablement, tested on the device. Risk:
-  very low, a one-line `__initconst` string that affects no other
-  machine. The ratio is favourable.
+**Step 8.1**
+Record: Driver-specific. Users of SafeXcel AEAD (IPsec authenc on those
+SoCs, and anyone who allocates these tfms). Config-specific:
+`CONFIG_CRYPTO_DEV_SAFEXCEL`.
+
+**Step 8.2**
+Record: Every successful AES `setkey` on those AEADs. That is SA setup,
+not a rare error path. A local user can reach it through AF_ALG when
+binding is permitted; the sensitive case is the kernel installing an
+IPsec key. Not a timing race.
+
+**Step 8.3**
+Record: Failure mode is leftover AES key and round keys (484 bytes) on
+the kernel stack after `setkey` returns. Round keys are enough to
+decrypt. Exposure is through a later stack dump, crash dump, or another
+memory disclosure, which is why this code is supposed to use
+`memzero_explicit`. Severity: HIGH security bug, not a panic.
+
+**Step 8.4**
+Record: Benefit is high for systems that actually use this offload:
+IPsec keys stop being left on the stack at every rekey. Risk is very low
+(two-line behavioral equivalent, maintainer ack, no new API). Benefit
+outweighs risk.
 
 ## Phase 9: Synthesis
 
-**9.1 Evidence.**
-- For: device-ID-class addition to a driver already in this tree; one
-  line; clean apply; tested on hardware; reviewed by the maintainer;
-  established precedent of msi-ec firmware IDs in stable; the companion
-  threshold fix is already in 7.3.6.
-- Against: not a crash or corruption fix; small user population.
-- Unresolved: none material.
+**Step 9.1**
+For: real missing zeroization of an AES key schedule on the success
+path; same class of bug as `542299e662947`, which is already in this
+tree; fix is smaller than adding a `memzero_explicit` because the
+schedule is unused; `aes_check_keylen()` is exactly the check
+`aes_expandkey()` uses; driver author suggested and acked it; crypto
+maintainer applied it; code and helper both exist here; no dependency on
+the `__cleanup` follow-up.
 
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS (one string; the author tested on
-   the hardware)
-2. Real issue for users: PASS (the driver does not work on this laptop)
-3. Important: PASS under the device-ID/quirk exception
-4. Small: PASS (+1 line)
-5. No new feature or API: PASS (no new interface; the driver's existing
-   sysfs only appears on one more machine)
-6. Applies: PASS (identical preimage blob)
+Against: no user report or CVE; disclosure needs a second channel (dump
+or memory read); hardware-specific; submitted inside a cleanup series
+whose subject is "simplify".
 
-**9.3** Exception category: adding a device/firmware ID to an existing
-driver.
+Unresolved: upstream SHA was not retrieved locally (`b4 dig` needs a
+hash this checkout does not have). lore.kernel.org itself returned 403;
+the thread was read from the openwall mirror of the same Message-ID.
 
-**9.4** YES.
+**Step 9.2**
+1. Obviously correct and tested? PASS. Equivalent to the existing length
+   check; Acked-by the driver author and applied by Herbert Xu. No
+   separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Successful AES AEAD
+   `setkey` leaves the key schedule on the stack.
+3. Important issue? PASS. Key-material leak (HIGH), the case
+   `memzero_explicit` exists for. Not a crash or corruption bug.
+4. Small and contained? PASS. One function, a couple of lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Bug and `aes_check_keylen()` are both in
+   v7.3.6.
 
-## Verification
-- [Phase 1] `git show 81eb2b361ebf8`: the message and tags match the
-  candidate. Reviewed-by and SoB are from Ilpo Järvinen.
-- [Phase 2] The diff adds one line `"16U8EMS2.100"` to `ALLOWED_FW_1[]`.
-  I read `load_configuration()` at msi-ec.c:1399-1430: without a match
-  it returns `-EOPNOTSUPP`.
-- [Phase 3] `git blame -L 115,127`: the array dates from 392cacf2aa10d
-  (2023). `git log` on the file lists the earlier ID additions.
-- [Phase 3] `git show df9025ae12811`: the sibling fix ([Upstream
-  a102207eaf4a]) is in v7.3.6 and was tested on the same GL65 and
-  firmware.
-- [Phase 4] `b4 dig -a`: only a v1 exists. `b4 dig -m`: the thread has
-  the maintainer's "applied" reply and no NAKs.
-- [Phase 4] `grep` of `~/stable-queue/releases`: msi-ec Pulse GL66 and
-  Katana GF76 ID additions shipped in 6.12.y and 6.18.y.
-- [Phase 5] `grep 16U8` in msi-ec.c finds no existing entry.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
-  ancestor 81eb2b361ebf8 HEAD`: not in the tree. The blob hash matches
-  the patch preimage (1762551e072ad). `git apply --check` succeeds.
-- UNVERIFIED: whether the CONF1 register map is right for every EC field
-  on this laptop beyond the ones the author checked (temperatures, fan
-  mode, charge control).
+**Step 9.3**
+Record: Not a device ID, quirk, DT, build, or documentation exception.
+It qualifies as a security bug fix.
+
+**Step 9.4**
+This should be backported to v7.3.6. `safexcel_aead_setkey()` writes a
+full AES key schedule to the stack and returns without clearing it,
+while every neighboring helper in the same file does clear it. Replacing
+the unused expand with `aes_check_keylen()` removes that copy and keeps
+the same accept/reject result. The patch does not need the later
+`__cleanup` helper, which is absent here.
+
+Verification:
+- [Phase 1] Parsed the supplied message: Suggested-by/Acked-by Antoine
+  Tenart, SOB Thomas Huth and Herbert Xu; no Fixes/Reported-by/Cc:
+  stable
+- [Phase 2] Read `safexcel_aead_setkey()` (lines 403–507): `aes` is only
+  passed to `aes_expandkey()`; exits zeroize `keys` only
+- [Phase 2] Read `aes_expandkey()` (`lib/crypto/aes.c` 327–335): sole
+  failure is `aes_check_keylen()`; otherwise it fills
+  `key_enc`/`key_dec`
+- [Phase 2] Read `aes_check_keylen()` (`include/crypto/aes.h` 131–143):
+  `-EINVAL` unless length is 16, 24, or 32
+- [Phase 2] `AES_MAX_KEYLENGTH` is `15 * 16`; context is two 60-word
+  arrays plus `key_length`
+- [Phase 2] Other `aes_expandkey()` sites at lines 381, 1373, 2556,
+  2573, 2762 are paired with `memzero_explicit(&aes)`
+- [Phase 3] `git blame`: leak introduced by `0e17e3621a28a`
+  (2019-07-26); ancestor of HEAD
+- [Phase 3] `git log --oneline -30 -- drivers/crypto/inside-
+  secure/safexcel_cipher.c`: fix not present
+- [Phase 3] `542299e662947` is a different zeroize fix in
+  `safexcel_hash.c`, already in this tree
+- [Phase 3] `git grep aes_zeroize_ctx`: no matches; this patch does not
+  need it
+- [Phase 4] Openwall v5 08/10 matches the diff; Antoine Acked-by with no
+  changes
+- [Phase 4] Cover `20260813134953.979481-1` lists this patch beside an
+  independent `__cleanup` patch
+- [Phase 4] Stable-list search: no discussion found
+- [Phase 4] UNVERIFIED: `b4 dig` not run (no local commit object);
+  lore.kernel.org fetch returned 403
+- [Phase 5] `.setkey = safexcel_aead_setkey` on the authenc templates;
+  `crypto_aead_setkey()` calls `alg->setkey`
+- [Phase 5] IPsec `esp_init_aead()` in `net/ipv4/esp4.c` calls
+  `crypto_aead_setkey()`; priority is 300
+- [Phase 6] `git describe HEAD` = `v7.3.6`; buggy `aes_expandkey()`
+  still at line 441; `#include <crypto/aes.h>` at line 13
+- [Phase 8] Failure mode: AES key schedule left on the kernel stack
+  after successful `setkey`, severity HIGH
 
 **YES**
 
- drivers/platform/x86/msi-ec.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/crypto/inside-secure/safexcel_cipher.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
-index 1762551e072ad..268b24c781c9d 100644
---- a/drivers/platform/x86/msi-ec.c
-+++ b/drivers/platform/x86/msi-ec.c
-@@ -122,6 +122,7 @@ static const char * const ALLOWED_FW_1[] __initconst = {
- 	"17F2EMS1.104",
- 	"17F2EMS1.106",
- 	"17F2EMS1.107",
-+	"16U8EMS2.100", // MSI GL65 Leopard 9SCXK
- 	NULL
- };
+diff --git a/drivers/crypto/inside-secure/safexcel_cipher.c b/drivers/crypto/inside-secure/safexcel_cipher.c
+index a8349b684693e..f07d043c67d45 100644
+--- a/drivers/crypto/inside-secure/safexcel_cipher.c
++++ b/drivers/crypto/inside-secure/safexcel_cipher.c
+@@ -407,7 +407,6 @@ static int safexcel_aead_setkey(struct crypto_aead *ctfm, const u8 *key,
+ 	struct safexcel_cipher_ctx *ctx = crypto_tfm_ctx(tfm);
+ 	struct safexcel_crypto_priv *priv = ctx->base.priv;
+ 	struct crypto_authenc_keys keys;
+-	struct crypto_aes_ctx aes;
+ 	int err = -EINVAL, i;
+ 	const char *alg;
  
+@@ -438,7 +437,7 @@ static int safexcel_aead_setkey(struct crypto_aead *ctfm, const u8 *key,
+ 			goto badkey;
+ 		break;
+ 	case SAFEXCEL_AES:
+-		err = aes_expandkey(&aes, keys.enckey, keys.enckeylen);
++		err = aes_check_keylen(keys.enckeylen);
+ 		if (unlikely(err))
+ 			goto badkey;
+ 		break;
 -- 
 2.53.0
 
