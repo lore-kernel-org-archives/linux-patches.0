@@ -1,64 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874339;
-	b=fY1tTAX6C19Hda1pM7zh92fWn9VsuQm8OqmcPuFX5ituA1EjVarPL8QJRgOV92xlg+UE
-	 vmArh5KN5B/qdA7kqMoYElr+AyC2eDng61u6IEZlq+NfSR4z2rjUhUZvRDFOtjWECgvG0
-	 OlbI9qYHBW7kQVzlXQYYBpGzb9ajPNpQ8yEyqfSS2vVoVbh5u2z8+YbPgNriuSQ0F7OPj
-	 nd0CHcyc8vjFT+HsbdQhuM5rQJdkDCIy/yduusMkxu/smx5OHNwDChJTtkdTZQ6Q4hdDl
-	 c7OyYU1N0YURBTxb5ZDmjIcwhGeonTnpUuN+myrun28A1HamiyIDKkMEsq/BsDWL2jQ==
+	t=1797874340;
+	b=ElBf6Lw725Um9+OyxqnLBupoOkEPl2EE5dH6cOZGQDJ7A8HpX+TA6lWxyHK6ntPuxjRy
+	 c2wP4h4AI422mVz1U3ZpH+wWg0cGM0HAKdpJIrIbjw1X4zWUxEkENXRbPrrrl8ANIOtu4
+	 QEhLmMMkFYIdS/SLFHVBdSrxLanc0s1l1RRespPpVziPkgUYsge1+2F5XZXNit1Pr/CP3
+	 gBTobVuCZWFkXFjupfRl59Zjnvqio798qJPKoekGO7fzfZD/OM+mfdCSgg3RiYkYuGAVt
+	 to3brAyYiAHgFWkFVVmFNtmP10164WhLIFOxc3VrXVhEwt6fzIb+Lvjj6vn3JrCDIwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874340;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=Ws6XRo7gJKsbuBbm+JmsoaNNqQdWFy5UXDWjtPVVnHA=;
-	b=yJ4eRzyZTYzdNWoqYk+Fp7Z2eQ0LLoCwvXLirKu5UONyBbfFLgsaiRJKgvHhmiwWqwos
-	 B+Yj1zrVO9zXiQ2LUoIGfciHfKVw3HInOmREQG8W1/V8JeA3vpwM7pg8PEB3pRdIB5PKI
-	 6KbaS2QEyZWdobIk+qkhzMtiXmELgOad6RmrA5Axm7M7Ulx/2q+2yD7dkL0/SKBmwFDZr
-	 B11v/8wiNp3H3qwPKW4dQbtQW9oph5xxIWG4m25t3Uc8rEs1LpfPIPvQYkKrhkrocd6WT
-	 zK3vpBw2cxYZ6LC4PLg0ki8DZlYWRXnROzqRPGuqDJvrU1Ngiru9wbXb8l9mGqSkeMg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=yAJosSX1MJFOkQzfy/+NVqSdl17SkjjzvIhIpU+2fX0=;
+	b=ejjWGoRj7TvMpBV5I7Tw4AP1Ocm1uRRdsiXrzJU5Dj/K/iP+O7Mfini2exzHjXHLxM2K
+	 fGnZfkGHhl/dic9+uqM4E2CoiIU3i5qwo4hgl8k3ybbVPwxlTiN8QykqEwdWv60VByFgD
+	 g8SqiadqV9hdDJsCr0EbX/4WLrGlmpQoEuzD9AOxnXLqeJ7agb4VWGeBfwiVebGnzlBW6
+	 72YaaIwLEsGFvCYBQOtY68S6kb7uik1zVj55CuUYtHnZHZXTuIJc7ZiBKngGDWAqmDEx9
+	 LzJQNw4GKdivA0CThAAweI6ipR5qhsnPuyoAQHjsJmYsWRuVsDeN59YIOaaouqYSNcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClHi2uAs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCEBMs80;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F9B609BFE4;
-	Mon, 21 Dec 2026 17:32:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D180A609BFE7;
+	Mon, 21 Dec 2026 17:32:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClHi2uAs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79EF91F000DE;
-	Mon, 21 Dec 2026 17:32:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCEBMs80
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6EFF1F008B4;
+	Mon, 21 Dec 2026 17:32:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874339;
-	bh=Ws6XRo7gJKsbuBbm+JmsoaNNqQdWFy5UXDWjtPVVnHA=;
+	s=k20260515; t=1797874340;
+	bh=yAJosSX1MJFOkQzfy/+NVqSdl17SkjjzvIhIpU+2fX0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ClHi2uAsWpRPomXgLHZAVo6z9tfIQDZT0wVz0NmKpcmoJOrtItwbNJ+XCqbUrQqe8
-	 9w5BrOMHXLSvYQXznoDGL+XaOUIYMuaonxcyBVAVaG/OL42hddi+mTRkVcXB1Ejjd1
-	 6sA8xrC6H+ZCr/rC3zRv0qHTif65n4Iu/kNcK1aLlioTwux8JFcxFMIdItFx7lzqXE
-	 qJfk8Bv8AEIVTEviBLBl9q6/HEoLO6Ld27k2q1/wPs8NdGuCaluFLLHQLj2MPFqxup
-	 JmeXgWj8utXDmnNb5ewJSMy1XFRL3nvboGR/E2xqSC2oqR6SN+Uy8utNmsxFYhFBFL
-	 4Fn5JRLKYiM0Q==
+	b=aCEBMs801wN7uh3PZ5P1j00z6rgWR/2ToQF3rNxaMbmszqEt0kNL7VHZ0gNM9RhYy
+	 +Acu3MGI7q6+WQr9xIw++7VydT/wzP4UCS8wVBg1UtI+K6BzCacdsPs294RR7ER7jE
+	 fMo69RQZ+zseywbxNp/HzDM1mqkmwbMphW+eBKtjDGq3yLCLKYfw9u8TF/UkXJNtUy
+	 9aQ8wqDy7F6ovbXA1RV21uma0Df3d5ajdhp0yTfoxKJp1Tvtyy2ztCy98yVbmLY7D7
+	 JuDKS/Iw03Gwk/t+Qh9F/gr3Nbqfh2+pxeO4m8yrs3pXTyVr/JG6yldGTl9IbrURGA
+	 twdbQP/QKKn9g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hawking Zhang <Hawking.Zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Yuho Choi <oss.patchbox@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: use GNU make rwildcard instead of find
-Date: Mon, 21 Dec 2026 11:58:42 -0500
-Message-ID: <20261221171316.1184659-607-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] bus: mhi: ep: Use IRQF_NO_AUTOEN flag in request_irq()
+Date: Mon, 21 Dec 2026 11:58:43 -0500
+Message-ID: <20261221171316.1184659-608-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,343 +64,315 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hawking Zhang <Hawking.Zhang@amd.com>
+From: Yuho Choi <oss.patchbox@gmail.com>
 
-[ Upstream commit 7b2007715830ff42717bbfe9e45fb70a499a646a ]
+[ Upstream commit 3ae2c076ed38afe76b4c223fbc2e87738a5b44dd ]
 
-Replace external find calls with GNU Make’s $(rwildcard …)
-to collect files. Depending on ‘find’ can fail if it’s
-unavailable or returns no matches, which left CFLAGS_*
-unset. In that case, floating-point code was built
-with -mno-sse, leading to build failures.
+mhi_ep_register_controller() sets IRQ_NOAUTOEN on the doorbell IRQ
+descriptor before request_irq(), and the flag is never cleared on the
+error paths or in mhi_ep_unregister_controller(), so it stays on the
+descriptor after the IRQ is freed.
 
-Signed-off-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Pass IRQF_NO_AUTOEN to request_irq() instead. It keeps the IRQ disabled
+until mhi_ep_power_up() enables it, without leaving state behind on the
+descriptor.
+
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260923235430.703236-1-oss.patchbox@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is Linux 7.3.6. This patch should be backported: it is a
-two-line build fix for AMD display, the buggy `find` logic is still in
-this tree, and a missing `find` leaves DML2 floating-point objects
-without FPU flags so `amdgpu` fails to build.
+Backport `3ae2c076ed38` to the checked-out **v7.3.6** tree. MHI sets
+`IRQ_NOAUTOEN` on the doorbell IRQ descriptor before it knows whether
+`request_irq()` will succeed. That setting survives both failed
+registration and normal teardown. If a later owner requests the same
+still-allocated descriptor and relies on automatic startup, the IRQ core
+leaves its interrupt disabled. The patch fixes that specific failure
+while preserving MHI’s explicit enable at power-up. It applies unchanged
+and passed a local compile check. [MHI registration](/home/sasha/linux-
+cve/drivers/bus/mhi/ep/main.c:1537) · [IRQ startup
+decision](/home/sasha/linux-cve/kernel/irq/manage.c:1771) · [MHI power-
+up](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1182)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/amd/display] [use / replace] [collect DML2
-sources with GNU make `rwildcard` instead of an external `find`].
+- **1.1 Record:** Subsystem `bus: mhi: ep`. Verb `Use`. The stated
+  intent is to defer doorbell IRQ startup using a flag owned by the IRQ
+  request.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Yuho Choi
+  <oss.patchbox@gmail.com>`, `Signed-off-by: Manivannan Sadhasivam
+  <manivannan.sadhasivam@oss.qualcomm.com>`, `Reviewed-by: Manivannan
+  Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>`, and the `Link`
+  below. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
+  stable `Cc` trailer. [Commit’s Link trailer](https://patch.msgid.link/
+  20260923235430.703236-1-oss.patchbox@gmail.com)
+- **1.3 Record:** The author identifies the root cause as descriptor
+  state that MHI sets and never clears. The message gives no affected
+  version, field incident, crash trace, or reproducer.
+- **1.4 Record:** This is a correctness fix despite the neutral subject.
+  The choice of flag determines whether one IRQ owner changes startup
+  behavior for the next.
 
-**Step 1.2:** Record: Tags present are only `Signed-off-by: Hawking
-Zhang <Hawking.Zhang@amd.com>` and `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. There is no `Fixes:`, `Reported-by:`,
-`Tested-by:`, `Reviewed-by:`, `Link:`, or `Cc: stable` on the committed
-text. That absence is expected for a candidate and is not treated as a
-negative signal. Alex Deucher is the amdgpu maintainer.
+### Phase 2 — Diff and IRQ semantics
 
-**Step 1.3:** Record: If `find` is missing or returns no names,
-`DML2_C_FILES` is empty, the `CFLAGS_*` / `CFLAGS_REMOVE_*` loop never
-runs, and DML2 objects keep the kernel’s no-FPU flags (`-mno-sse` on
-x86, soft-float / general-regs-only elsewhere). Floating-point display
-code then fails to build. No stack trace and no version range are given
-in the message.
+- **2.1 Record:** One hunk in `mhi_ep_register_controller()` in
+  `drivers/bus/mhi/ep/main.c`, with two lines added and two removed.
+- **2.2 Record:** Previously, registration set the descriptor bit and
+  then requested a high-level IRQ. A request failure jumped directly to
+  `err_ida_free`. Later initialization failures and normal unregister
+  called `free_irq()`. None cleared the bit. The patch instead passes
+  `IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN` in the request. [Registration and
+  unwind](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1537) ·
+  [Unregister](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1595)
+- **2.3 Record:** This is an IRQ configuration lifetime bug.
+  `__setup_irq()` starts the first handler’s IRQ only if the action
+  permits startup **and** the descriptor permits it. Otherwise, for this
+  IRQ, it sets disable depth to one. `free_irq()` removes and frees the
+  action while leaving the descriptor’s `IRQ_NOAUTOEN` setting intact.
+  [Descriptor test](/home/sasha/linux-cve/kernel/irq/settings.h:146) ·
+  [Startup decision](/home/sasha/linux-cve/kernel/irq/manage.c:1771) ·
+  [Action teardown](/home/sasha/linux-cve/kernel/irq/manage.c:1873)
+- **2.4 Record:** The replacement selects the same deferred-start branch
+  for MHI. The doorbell request is non-shared, retains its trigger and
+  handler, and still reaches `enable_irq()` after successful endpoint
+  initialization. Regression risk is low. [Request
+  flags](/home/sasha/linux-cve/include/linux/interrupt.h:66) · [Explicit
+  enable](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1182)
 
-**Step 1.4:** Record: This is a build fix stated as such, not a cleanup
-disguise. The failure mode is a hard build error of `amdgpu` when
-`CONFIG_DRM_AMD_DC_FP` is on.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame and the introducing diff identify
+  `4799e71b08261`, *bus: mhi: ep: Add support for processing MHI
+  endpoint interrupts*. It introduced the descriptor write, request, and
+  free paths together. Ancestry checks place it in v5.19-rc1 and v5.19,
+  outside v5.18, and in local `HEAD`. The first mainline release
+  containing it was v5.19.
+- **3.2 Record:** There is no `Fixes` trailer to follow. The independent
+  blame result establishes that the introducing commit is in this
+  checkout.
+- **3.3 Record:** Recent file history includes `5993e10b82a4b` for async
+  disconnect handling and `6f12862600bb7` for a device reference leak.
+  The candidate changes neither path. Its original submission was a
+  single patch.
+- **3.4 Record:** Yuho Choi previously authored both `6f12862600bb7` in
+  the endpoint and `0d5b9e66591d4` in the host driver. The listed MHI
+  maintainer is Manivannan Sadhasivam, who reviewed this change. [MHI
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:17644)
+- **3.5 Record:** No prerequisite was identified. The local header
+  defines the flag, the IRQ core implements it, and the local file
+  matches the candidate’s entire preimage. The other registration fix
+  found by function-name search, `27711860c54cc`, corrects a slab-cache
+  pointer check.
 
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/amd/display/dc/dml2_0/Makefile`. Net change is one
-added helper and one replaced assignment (`+2/-1` in the submitted
-diff). No C sources, no API, no behavior change at runtime. Scope:
-single-file build-system fix.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2:** Record: Before, `DML2_C_FILES` comes from `$(shell find
-$(DML2_ABS_PATH) -name '*.c')`. After, a recursive `rwildcard` built
-from GNU make `wildcard`/`foreach`/`filter` lists the same `*.c` files,
-and the existing `foreach` still assigns `CFLAGS_$(AMDDALPATH)/…` and
-`CFLAGS_REMOVE_$(AMDDALPATH)/…`. The path anchor (`abspath` of this
-makefile) is unchanged. Affected path: makefile parse time for every
-DML2 object, not a runtime error path.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found only v1.
+  The three-message thread contains the submission, the maintainer’s
+  review, and his application acknowledgment. There was no objection,
+  revision request, or stable nomination in the thread. [Submission](htt
+  ps://lore.kernel.org/r/20260923235430.703236-1-oss.patchbox@gmail.com)
+  · [Maintainer review](https://lore.kernel.org/r/higpepbcvcvrninh44qnsz
+  4m25i6qbfi2ewf3r7diur6uj24wo@vwk66v6hqqoo)
+- **4.2 Record:** Original recipients included MHI maintainer Manivannan
+  Sadhasivam, designated reviewer Jeff Hugo, and the MHI, Linux ARM MSM,
+  and Linux kernel lists. Manivannan supplied the review.
+- **4.3 Record:** The commit link leads to the patch submission. Below
+  the commit-message separator, the author reported compile testing on
+  **x86-64 and arm64**, using defconfig plus `CONFIG_MHI_BUS_EP=m` and
+  `W=1`. No independent hardware test, bug report, or affected-user
+  count surfaced. [Original test statement](https://lore.kernel.org/r/20
+  260923235430.703236-1-oss.patchbox@gmail.com)
+- **4.4 Record:** The acknowledgment identifies the patch as `1/1`. An
+  author-and-subsystem archive search returned the same thread. The
+  maintainer’s later pull request independently describes the stale
+  descriptor flag. [Acknowledgment](https://lore.kernel.org/r/1790422730
+  52.239868.1261675349569927282.b4-ty@b4) · [MHI pull request](https://l
+  ore.kernel.org/r/ctnmebhstfosmpc2togw2xeiqrcj2f2ffdmfqgragsuizlftmk@kr
+  dvivv7lqjv)
+- **4.5 Record:** Stable-archive searches by subject and by function
+  plus flag found no matching discussion. A control query retrieved the
+  v7.3.6 announcement from that archive. This establishes the search
+  result, not the absence of every possible discussion.
 
-**Step 2.3:** Record: Build-correctness fix. Empty discovery skips FPU
-flags. On x86, `KBUILD_CFLAGS` includes `-mno-sse -mno-sse2`;
-`CC_FLAGS_FPU` is `-msse -msse2`. On arm64, `CC_FLAGS_NO_FPU` is
-`-mgeneral-regs-only`. Without the per-file override, DML2 float code is
-compiled as a non-FPU unit.
+### Phase 5 — Call paths
 
-**Step 2.4:** Record: The helper is the usual GNU make recursive
-wildcard. On this tree it returns the same 56 `.c` files as `find`, with
-an empty diff. No symlinks under `dml2_0/`, so there is no symlink-loop
-risk. `rwildcard` is not used anywhere else in the tree. Regression risk
-is low: when `find` works, the file list is unchanged; when `find` is
-absent, flags are applied instead of silently skipped.
+- **5.1 Record:** `mhi_ep_register_controller()` is the only modified
+  function.
+- **5.2 Record:** The sole in-tree direct caller found was
+  `pci_epf_mhi_link_up()`. It registers the controller on PCI endpoint
+  link-up. Link-down, controller deinitialization, unbind, and the bus-
+  master-enable error path can unregister it. [Endpoint
+  callbacks](/home/sasha/linux-cve/drivers/pci/endpoint/functions/pci-
+  epf-mhi.c:779)
+- **5.3 Record:** Registration initializes channels and work items,
+  programs MMIO, allocates a controller ID, requests the IRQ, then
+  creates the controller device. This ordering matters because device
+  creation can still fail after IRQ acquisition. [Registration
+  function](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1463)
+- **5.4 Record:** On the Qualcomm path, the threaded controller IRQ
+  reports link-up through `dw_pcie_ep_linkup()` and `pci_epc_linkup()`
+  to the MHI callback. Bus-master enable subsequently calls
+  `mhi_ep_power_up()`. This verifies hardware-event reachability. I
+  found no direct unprivileged userspace trigger. [Qualcomm event
+  handler](/home/sasha/linux-cve/drivers/pci/controller/dwc/pcie-qcom-
+  ep.c:686) · [Endpoint dispatch](/home/sasha/linux-
+  cve/drivers/pci/endpoint/pci-epc-core.c:881)
+- **5.5 Record:** The doorbell request is the sole descriptor
+  `IRQ_NOAUTOEN` write in MHI endpoint code. The MHI host code documents
+  its separate shared-IRQ handling. The neighboring Qualcomm controller
+  also sets `IRQ_NOAUTOEN` on its PERST IRQ, a different interrupt.
+  [Host handling](/home/sasha/linux-cve/drivers/bus/mhi/host/init.c:210)
+  · [PERST request](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pcie-qcom-ep.c:783)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: `git blame` shows the `find` line came from
-`18bcc49d879c8` (Prike Liang, 2026-07-23), “Fix DML file discovery for
-out-of-tree builds”, which is an ancestor of `HEAD`. The discovery loop
-itself was added by `4bb2f0721ed8a2` (Rafal Ostrowski, 2026-02-18),
-“Move FPU Guards From DML To DC - Part 2”, also an ancestor of `HEAD`.
-Both are in 7.3.6.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138e`. The buggy write is present at line 1537. [Local
+  source](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1537)
+- **6.2 Record:** `git apply --check --index` passed. Applying the patch
+  to a temporary copy produced `da498570113a3`, the exact upstream
+  postimage. The patched composite `mhi_ep.o` compiled locally for
+  x86-64 with `W=1`. No backport edits were necessary.
+- **6.3 Record:** The local file blob is `db7ee6547eefa`, the exact
+  upstream preimage. Inspection of MHI cleanup and generic IRQ teardown
+  found no equivalent fix elsewhere in those paths.
 
-**Step 3.2:** Record: No `Fixes:` tag. The bug was introduced by
-switching FPU flags from an explicit object list to a generated file
-list in `4bb2f0721ed8a2`. Not applicable as a tag lookup.
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Recent history of this makefile is frame-size
-limit tweaks (`fbc988f236a60`, `15814c01ac576`, `0fd5e9ddf362b`,
-`d03d1ac2b0089`) plus `18bcc49d879c8`. None of them replace `find`. The
-candidate is not “patch X/Y”. It sits on top of the absolute-path anchor
-that is already in this tree, and the surrounding lines match, so it
-applies as written.
+- **7.1 Record:** **PERIPHERAL** in exposure. The change affects the MHI
+  endpoint bus driver. The existing PCI endpoint function depends on
+  `PCI_ENDPOINT && MHI_BUS_EP`; its ID table includes SA8775P, SDX55,
+  and SM8450. [Kconfig](/home/sasha/linux-
+  cve/drivers/pci/endpoint/functions/Kconfig:42) · [Function
+  IDs](/home/sasha/linux-cve/drivers/pci/endpoint/functions/pci-epf-
+  mhi.c:952)
+- **7.2 Record:** The endpoint subsystem is actively maintained. Its
+  recent history includes transfer, reference-counting, and state-lock
+  fixes in 2026. Blame dates this particular IRQ setup to 2022.
 
-**Step 3.4:** Record: Hawking Zhang is a long-time AMD display author
-(`drm/amd/display` and `drm/amd/dc` commits in this tree). Alex Deucher
-both signed off and sent the rebased patch. Recent Hawking commits in
-`dml2_0/` specifically were not found; his display commits elsewhere in
-the subsystem are present.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: Depends on the `DML2_C_FILES` loop from
-`4bb2f0721ed8a2` and the `THIS_MAKEFILE_PATH` anchor from
-`18bcc49d879c8`. Both are in this checkout. No new helper, config
-symbol, or header is required. GNU make 4.0 is already the documented
-minimum.
+- **8.1 Record:** Exposure is device- and configuration-specific. A
+  subsequent IRQ consumer is affected only if it receives the same
+  surviving descriptor and expects default automatic startup.
+- **8.2 Record:** The stale bit is left by ordinary MHI teardown or by
+  registration failure after the descriptor write. No race is required.
+  MHI’s own next power-up explicitly enables its IRQ. How often a
+  different consumer inherits this descriptor on deployed hardware is
+  unverified.
+- **8.3 Record:** **MEDIUM overall.** For a later consumer that relies
+  on automatic startup, the IRQ request can succeed while interrupt
+  delivery remains disabled. That is a functional device failure. The
+  evidence does not establish a system crash, corruption, or security
+  impact.
+- **8.4 Record:** Benefit is meaningful within that narrow exposure.
+  Risk is low because the patch preserves MHI’s startup timing, uses an
+  existing IRQ facility, and changes one non-shared request. The balance
+  favors backporting.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1:** Record: `b4 dig` was not usable because the commit is not
-in this tree, so there is no local hash. Lore search found two
-submissions of the same subject:
+- **9.1 Record:** Evidence in favor includes the verified persistent
+  bit, the IRQ core’s startup decision, exact local applicability,
+  maintainer review, and compile coverage. The limiting evidence is the
+  lack of a documented hardware incident, a runtime test, or a measured
+  frequency of descriptor reuse.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-- v1, Hawking Zhang, 2026-04-16: https://lore.kernel.org/all/20260416125
-  412.29552-1-Hawking.Zhang@amd.com/ — replaces `find` while the path
-  was still `$(FULL_AMD_DISPLAY_PATH)`.
-- Rebase, Alex Deucher, 2026-08-21: https://lore.kernel.org/all/20260821
-  160207.751241-1-alexander.deucher@amd.com/ — same two-line change on
-  top of the absolute-path makefile. This matches the diff under review
-  (`index 5388bf094fbcd`).
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both flag forms defer MHI
+startup. Author-reported two-architecture compile tests and an
+independent local object build passed. |
+| Fixes a real bug | PASS | The driver writes descriptor state that
+survives its ownership. |
+| Important issue | PASS | A later default request can succeed with its
+interrupt disabled. |
+| Small and contained | PASS | One function, one hunk, `+2/−2`. |
+| No new feature or API | PASS | Uses the existing `IRQF_NO_AUTOEN`
+request flag. |
+| Applies to this tree | PASS | Index applicability check, exact
+postimage, and local compile succeeded. |
 
-No NAK and no newer revision. The subject is in Dave Airlie’s drm pull
-for 7.4-rc1 (2026-10-22), which is after Linux 7.3 (2026-10-18). No
-follow-up reverting or fixing `rwildcard` showed up on lore.
+- **9.3 Record:** No exception category is needed. This is a driver
+  correctness fix.
+- **9.4 Record:** Take the upstream change unchanged for the checked-out
+  v7.3.6 tree.
 
-**Step 4.2:** Record: v1 went to `amd-gfx`, Alex Deucher, and Harry
-Wentland. Carlos Llamas replied on 2026-05-19:
-https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/ with `Tested-
-by: Carlos Llamas <cmllamas@google.com>`. That tag is on the April
-patch, not copied onto the August rebase or the commit text you were
-given.
+### Verification
 
-**Step 4.3:** Record: Carlos wrote that after `4bb2f0721ed8` his build
-failed at modpost with unresolved soft-float helpers in `amdgpu.ko`
-(`__eqdf2`, `__adddf3`, `__mulsf3`, `__extendsfdf2`, and others; further
-warnings suppressed). He said this patch fixes that. His report is dated
-before `18bcc49d879c8`, so part of what he hit was the out-of-tree path
-bug that this tree already contains a fix for. The August rebase was
-still sent after that path fix, specifically to drop the `find`
-dependency.
-
-**Step 4.4:** Record: Standalone patch, not a series. The only related
-in-tree commit is the earlier path anchor, which this change keeps.
-
-**Step 4.5:** Record: No stable-list thread for this subject. The lore
-stable query returned nothing useful.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: No C function changes. The makefile symbols
-touched are `rwildcard`, `DML2_C_FILES`, and the existing `CFLAGS_*` /
-`CFLAGS_REMOVE_*` assignments driven by `DML2_RELATIVE_O_FILES`.
-
-**Step 5.2:** Record: `drivers/gpu/drm/amd/display/dc/Makefile` adds
-`dml2_0` to `DC_LIBS` only under `CONFIG_DRM_AMD_DC_FP`, then `include`s
-`dc/dml2_0/Makefile`. `drivers/gpu/drm/amd/display/Makefile` is included
-from `drivers/gpu/drm/amd/amdgpu/Makefile` when `CONFIG_DRM_AMD_DC` is
-set. The result is per-object `CFLAGS` on the `amdgpu` link.
-
-**Step 5.3:** Record: Callees are GNU make builtins (`wildcard`,
-`foreach`, `filter`, `patsubst`, `eval`). The external `find` process
-goes away.
-
-**Step 5.4:** Record: Reachable for any build with
-`CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
-`DRM_AMD_DC_FP` when `ARCH_HAS_KERNEL_FPU_SUPPORT` is set (x86 selects
-that unconditionally). This is a normal distro amdgpu build, not an
-obscure option.
-
-**Step 5.5:** Record: `dc/dml/Makefile` still sets FPU flags with an
-explicit object list and does not call `find`. The only `$(shell find
-…)` in the display driver is this one line. Other in-tree `find` uses
-(`usr/include`, DT bindings, firmware) are not on the amdgpu compile
-path.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. `Makefile` is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Line 65 is still
-`DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')`. The bug is
-present. It dates from February 2026 (`4bb2f0721ed8a2`), well before 7.3
-(2026-10-18).
-
-**Step 6.2:** Record: Clean apply. The August patch context
-(`THIS_MAKEFILE_PATH`, the `find` line, and the following `CFLAGS_`
-overrides) matches the current file. Later edits in this file only
-changed the frame-size limit block above that section (`fbc988f236a60`,
-2026-10-01).
-
-**Step 6.3:** Record: `18bcc49d879c8` is already here and fixes the out-
-of-tree case where `FULL_AMD_DISPLAY_PATH` made `find` look in the wrong
-directory. It does not remove the `find` dependency. Including this
-makefile from another directory with `find` on `PATH` still lists 56
-files. With `find` removed from `PATH`, make prints `find: No such file
-or directory` and `DML2_C_FILES` is empty (`FINDN=0`) even though
-`DML2_ABS_PATH` is correct. That empty list is the bug this patch still
-fixes in 7.3.6.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: DRM amdgpu display core
-(`drivers/gpu/drm/amd/display`). Criticality: IMPORTANT. `amdgpu` is the
-in-tree driver for current AMD GPUs, and DC is default-on. Not core
-mm/sched, and not a staging driver.
-
-**Step 7.2:** Record: The makefile is actively changing through 2026
-(DCN6 sources, FPU-flag rework, frame-limit fixes). The bug is in that
-new discovery logic, not in long-stable code from years ago, but the
-logic is already in this release.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Anyone building `CONFIG_DRM_AMD_DC_FP` (default
-when amdgpu DC is enabled and the arch has kernel FPU support). Runtime
-users are unaffected; the bug is compile-time.
-
-**Step 8.2:** Record: Trigger is “`find` is not on `PATH` during
-makefile parse”, or `find` returns no names. `findutils` is not listed
-in `Documentation/process/changes.rst`. A normal distro has `find`, so
-this is not every build. Hermetic or minimal `PATH` builds hit it every
-time. It is not a userspace-triggerable runtime bug.
-
-**Step 8.3:** Record: Build failure of `amdgpu.ko`. On soft-float arches
-the mailing list shows modpost undefined references (`__eqdf2` and the
-rest). On x86 the same missing flags leave objects under `-mno-sse`.
-Severity for affected builders: the driver does not build. Not a runtime
-oops.
-
-**Step 8.4:** Record: Benefit is high for those builds and zero at
-runtime. Risk is very low: two makefile lines, file list verified
-identical to `find` on this tree (56 files, empty `diff`), no lock or
-API change. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real build break of a default-on driver; mechanism
-reproduced on this makefile (`find` missing → 0 files → no `CFLAGS_*`);
-upstream maintainer sent it after the out-of-tree path fix and it landed
-in 7.4; Google `Tested-by` on the same approach with a concrete modpost
-failure; tiny and equivalent when `find` works; code and prerequisites
-are in 7.3.6; clean context match.
-
-Against: the May 2026 report predates `18bcc49d879c8`, so that
-particular out-of-tree miss is already fixed here; systems with `find`
-installed do not change behavior; no stable nomination and no second
-test of the August rebase. Those do not remove the remaining `find`-not-
-present failure.
-
-Unresolved: Carlos’s environment was not reproduced, so it is not proven
-that his May failure was “`find` missing” rather than the relative path.
-That does not weaken the failure mode reproduced here.
-
-**Step 9.2:**
-
-1. Obviously correct and tested? PASS. Same 56 files as `find` on this
-   tree. Carlos tested the April version; the August version is the same
-   discovery function on the path anchor this tree already has.
-2. Fixes a real bug that affects users? PASS. Empty discovery drops FPU
-   flags and the amdgpu build fails.
-3. Important issue? PASS as a build error (stable rules list build
-   errors explicitly). Not a runtime crash.
-4. Small and contained? PASS. One makefile, two lines of logic.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The pre-change lines are present.
-
-**Step 9.3:** Record: Build fix. Not a device ID, quirk, DT update, or
-documentation change.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The out-of-tree path fix
-already here does not cover a missing `find`, and that case still strips
-FPU flags from every DML2 file.
-
-Verification:
-
-- [Phase 1] Commit text parsed: only two `Signed-off-by` lines; bug
-  described as unset `CFLAGS_*` and `-mno-sse` build failure.
-- [Phase 2] Diff is the `find` line in
-  `drivers/gpu/drm/amd/display/dc/dml2_0/Makefile` replaced by
-  `rwildcard`.
-- [Phase 2] Local `make` comparison: `find` and `rwildcard` both list 56
-  `.c` files, `diff` empty. No symlinks under `dml2_0/`.
-- [Phase 3] `git blame`: discovery loop from `4bb2f0721ed8a2`; absolute
-  path and current `find` line from `18bcc49d879c8`.
-- [Phase 3] `git merge-base --is-ancestor` for both commits against
-  `HEAD`: both are ancestors.
-- [Phase 4] Lore v1: https://lore.kernel.org/all/20260416125412.29552-1-
-  Hawking.Zhang@amd.com/
-- [Phase 4] Lore rebase matching this diff: https://lore.kernel.org/all/
-  20260821160207.751241-1-alexander.deucher@amd.com/
-- [Phase 4] Carlos Llamas `Tested-by` and modpost symbols:
-  https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/
-- [Phase 4] Subject appears in the drm 7.4-rc1 pull (2026-10-22). No
-  later lore fix for `rwildcard`. No stable-list hit.
-- [Phase 5] `dc/Makefile` includes `dml2_0` only under
-  `CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
-  `DRM_AMD_DC_FP` when the arch has kernel FPU support
-  (`arch/x86/Kconfig` selects `ARCH_HAS_KERNEL_FPU_SUPPORT`).
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Current makefile line 65 is
-  still `$(shell find ...)`.
-- [Phase 6] Including that makefile from another directory with `find`
-  on `PATH` yields `NFILES=56`. With `find` not on `PATH`: `make: find:
-  No such file or directory` and `FINDN=0` while `DML2_ABS_PATH` is
-  still the real source directory.
-- [Phase 6] `Documentation/process/changes.rst` does not list `find` as
-  a required tool. x86 `KBUILD_CFLAGS` adds `-mno-sse`; `CC_FLAGS_FPU`
-  is `-msse -msse2`.
-- [Phase 8] Failure mode is a build break, confirmed by the makefile
-  experiment and by the mailing-list modpost errors. A full `amdgpu`
-  rebuild with `find` removed was not run.
-- UNVERIFIED: Whether Carlos’s May 2026 failure was specifically a
-  missing `find` or the relative-path bug fixed later by
-  `18bcc49d879c8`.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, Makefile version, and matching
+project-memory location. The project had no memory directory. A path-
+limited subject lookup found the candidate on `origin/master`; the older
+local `master` lookup returned no match. `git show` confirmed the body
+and all trailers. |
+| 2 | Read the full candidate diff and numstat, local registration and
+unwind paths, the IRQ flag definitions, `request_threaded_irq()`,
+`__setup_irq()`, `__free_irq()`, `free_irq()`, and `irq_shutdown()`.
+These establish where each flag lives and which one survives teardown. |
+| 3 | Ran line-range blame, inspected the introducing diff, and checked
+ancestry against `HEAD` and release tags. Path-limited file, function,
+and author histories identified the neighboring changes. Author-name
+lookup found earlier MHI contributions under a different email. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes, then read all
+three archived messages. An initial combined `-a -w` invocation was
+rejected because the options are exclusive. Direct web access failed,
+including HTTP 403 from `curl`. The configured Lore archive supplied the
+thread and searches; direct `liblore` queries also recovered after a
+standalone b4 cache-configuration error. Stable-specific queries
+returned no matches, and the control query succeeded. |
+| 5 | Semcode was unavailable. `git grep`, repository-wide C-source
+search, and direct function reads established the caller, event
+dispatch, power-up, teardown, and sibling IRQ patterns. |
+| 6 | Verified tag and Makefile version, compared Git blob IDs, ran the
+index apply check, applied the patch in a temporary directory, and built
+the patched endpoint object. `file` identified an x86-64 relocatable
+object. |
+| 7 | Read `MAINTAINERS`, both relevant Kconfig entries, the endpoint ID
+table, and the last 20 path-limited endpoint history entries. |
+| 8 | Cross-checked request failure, post-request unwind, normal
+unregister, explicit enable, and first-handler startup. **Unverified:**
+hardware runtime behavior, a deployed second consumer, trigger
+frequency, user count, and a direct unprivileged trigger. |
+| 9 | Compared the findings against the checkout’s stable rules and each
+requested criterion. The decision rests on the verified state leak and
+startup semantics. |
 
 **YES**
 
- drivers/gpu/drm/amd/display/dc/dml2_0/Makefile | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/bus/mhi/ep/main.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
-index 289bac08c82c1..edacc15dfc2ee 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
-@@ -62,7 +62,8 @@ subdir-ccflags-y += -I$(FULL_AMD_DISPLAY_PATH)/dc/dml2_0/dml21/src/dml2_cga/
- THIS_MAKEFILE_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
- DML2_ABS_PATH := $(patsubst %/,%,$(dir $(THIS_MAKEFILE_PATH)))
+diff --git a/drivers/bus/mhi/ep/main.c b/drivers/bus/mhi/ep/main.c
+index db7ee6547eefa..da498570113a3 100644
+--- a/drivers/bus/mhi/ep/main.c
++++ b/drivers/bus/mhi/ep/main.c
+@@ -1534,8 +1534,8 @@ int mhi_ep_register_controller(struct mhi_ep_cntrl *mhi_cntrl,
  
--DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')
-+rwildcard = $(foreach d,$(wildcard $1*),$(call rwildcard,$d/,$(2)) $(filter $(subst *,%,$(2)),$d))
-+DML2_C_FILES := $(call rwildcard,$(DML2_ABS_PATH)/,*.c)
+ 	mhi_cntrl->index = ret;
  
- # FPU flags step 2: Convert to .o and make paths relative to $(AMDDALPATH)/dc/dml2_0/
- DML2_RELATIVE_O_FILES := $(patsubst $(DML2_ABS_PATH)/%,dc/dml2_0/%,$(patsubst %.c,%.o,$(DML2_C_FILES)))
+-	irq_set_status_flags(mhi_cntrl->irq, IRQ_NOAUTOEN);
+-	ret = request_irq(mhi_cntrl->irq, mhi_ep_irq, IRQF_TRIGGER_HIGH,
++	ret = request_irq(mhi_cntrl->irq, mhi_ep_irq,
++			  IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN,
+ 			  "doorbell_irq", mhi_cntrl);
+ 	if (ret) {
+ 		dev_err(mhi_cntrl->cntrl_dev, "Failed to request Doorbell IRQ\n");
 -- 
 2.53.0
 
