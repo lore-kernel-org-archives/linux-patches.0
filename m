@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874720;
-	b=cN/9PRGstd6OPfDhDGAbMHJpmDhEBg1tfNDb7GwZKFH1RYYQ2N82vrG+vsJmQEQzoCRW
-	 IkeG4oVPJ8YHQE8J7LiYCxhW93uKGATO6YBmim7lQuPUcuBoSCs7rLnmm3XhEWKyyqw4V
-	 BAFyb8oR8CxJp3cdjDZg07eELJxM866YwGOZbyP35ICHQp2/KFZDooKL6YdH7Wn7swriF
-	 9zIXjdASIGBD9fMXDWXXulR/+D0JpCQEhs2pmlsL6kzGnaVt/LEBMHtSrLOLzBnbWYQCT
-	 Ts5LJ12KesaizdK0wJestd0PthcThNHir/aUtR+9YGbGQ+C3uPBrE3KqN+GbwVWhGGQ==
+	t=1797874722;
+	b=MMKtrSW5DRbffXHAPZ3vCPNK7izd2Yv3dIBEbJr8x/EKgVe/dPqvJ9jnmY9oeRHFnmAf
+	 rZmqzyI7vqPIAxnykogS1RoP5lodlLK2JY5ijKa92lfE3BRjoLIgDKwTGG7M3XWktA4oh
+	 SbPAwIgFmSQqaPJEH1wk60eViw4kEg5ZjppP1MLewXaNRUA5TFNvBgpi6w5LTwuSC4vGf
+	 yDyRei7e1oNk7eGVrgvrLZfh6g0nafLTYpJCfjEN1h2SynLJcdQE0xbeK2Oy6bgp4co89
+	 Rdgg6ludg0jWP1o9hIAiXrhk1Pb/F+65eEBtR5VBrrONmcdrirlJ5hN1m/WIuqqUobw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874722;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=E3a8c04f7XdCg77dZmHLRzlksxb0qQhT5WeMx7OCdvU=;
-	b=DySWYZ+IQ5C3/aariLU7EQKW9c/uloTUa596ZmNXBpvbvkDyoU+9PYuNoaE3tJT5yc8+
-	 /2I5W0xBkmE+Aid3pEvXKL4Xfr6dLgFS37ZX6Yd/BIeOFXg83LQ0xJVS5f4OeZW5asAbd
-	 qxt0DSjt/bKgw9CtnthZVRjlz5Yg+0AGGpcCf9L1C5gGrAm/LpouHVAdaa7cqCRW/h9mS
-	 HLOtaASLDBvO8uaJfCCSTSEkcvHpgk7VrIRFpPkbCe6+37oJBnRT1LTZSK+2eRUx0NBGZ
-	 lQq1Zok5aVqg3yijJmHLKSHmooGrq3a8SxQZHxmjlv7T9A/QdDGL4LjCEOvc30GQ00Q==
+	bh=lNVcEyFGXBHlEDdNC7DH9wb9ZG6cvWzHvP0NDjMZR6k=;
+	b=kYpaiqh9arbFTTE3PUBx1H+/D0VWjMoEc+3vUZh3SG5GHVPxaunx20jU1O8pF5EdZrWw
+	 X06hKob60FsEDzXVxDWZ9P5z2pgEjBa4swF7dHPXAR8iDIG2HqHAuW5v7mTHsQKX2aFfo
+	 zUpm2PRa042md9RokT7jyO/05/6XN14sqe4HB/pvct8zEwa1t9RUMJiqE5rGIE4YaX2CN
+	 z1xwsXa3v38VPLd1ODPx24S0PSy9Z/E46z8jg655urDavPy3HVOdQ2Ba/MBjMYiID4Wv7
+	 FBRDjSNb9M9dY2zkaPR+TqQHTrscMzo9PCUNfKnnGOtEyBAhd5wS38LZXcN6RzaQ6Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbWP6oRd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anOilQY+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 273B56081BB3;
-	Mon, 21 Dec 2026 17:38:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B1660B7020;
+	Mon, 21 Dec 2026 17:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbWP6oRd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F00E11F00AC4;
-	Mon, 21 Dec 2026 17:38:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anOilQY+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D15BB1F00ACA;
+	Mon, 21 Dec 2026 17:38:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874720;
-	bh=E3a8c04f7XdCg77dZmHLRzlksxb0qQhT5WeMx7OCdvU=;
+	s=k20260515; t=1797874722;
+	bh=lNVcEyFGXBHlEDdNC7DH9wb9ZG6cvWzHvP0NDjMZR6k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZbWP6oRdi2zTnoK2b6I8emcq/fMv/S3Al8CDGYuP+cTsNZtfznjshXuNyzrJG5LHN
-	 jv9NuwAYtaJHkwqemKPvxAnjYx7gKJyoXns3n/MvlhuaAnMMmArDAIDManp0KgkEYt
-	 tb76Vy/m5mS+NvJuh3r5tsWs5BgIxtRcR6MA4znZAy+cqd7iGX01DALD025x4pAnO/
-	 i0gKKcghXAlNPaHjXIUhJsdkT99sGQZPJ9OUE7/8YEhqrEzwM4pyWsGaNjCaBGBO07
-	 9H2bYNQx4l5JHGKRg+GGnEgOtHluYKbFqXWLh/pS6aZZ0fTg5JqLT2LN+HPsrBAesE
-	 YtTCLQS2OMYZQ==
+	b=anOilQY+7f8D0PsZsUNxZ6iLAGRrocyNVchmgbeEzh71Q9fDaTFQfmY35MEaNe/kq
+	 p7fZfihffJhC39/dqD8YO3PYwTAur74lPUgavVsNUur83MctijHW23k0at3MLyvBEg
+	 f8rvnEiqA2pHDYBiRmf+WSmjAE+OiZn3ffGTzqoKhm+A5bZNC7yZWpZPyVwXHfY7s2
+	 eMg8n4IoyP8RZ84ZFHqKsP29EHNq4/7L+lKGIg1ejOykxdJYFyftl77Q/ie+pUOEjx
+	 1X3joHUy9EPiibEQbRuRrzDaHhHwuj0rYJphf8XlOC8JlUd3wPmiTfnNC77OpX5rFG
+	 /T1vmWkktwGlA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alban Bedel <alban.bedel@lht.dlh.de>,
-	Mika Westerberg <westeri@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+Cc: Umang Pokhriyal <umangpokhriyall@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linus.walleij@linaro.org,
-	brgl@bgdev.pl,
-	linux-gpio@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] gpiolib: acpi: Fix GPIO lookup using relative path
-Date: Mon, 21 Dec 2026 12:02:18 -0500
-Message-ID: <20261221171316.1184659-823-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] tap: report IFF_DETACH_QUEUE in TUNGETIFF
+Date: Mon, 21 Dec 2026 12:02:19 -0500
+Message-ID: <20261221171316.1184659-824-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,234 +73,330 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alban Bedel <alban.bedel@lht.dlh.de>
+From: Umang Pokhriyal <umangpokhriyall@gmail.com>
 
-[ Upstream commit 3fd4bf93d586cb07304cdcb5e8b3c51ac1d8284f ]
+[ Upstream commit 60b5268444a1e684785ee4dec8226338a1b54919 ]
 
-ACPI allow to use relative path in resources, pass the device handle
-to acpi_get_gpiod() to allow resolving such path.
+tun sets IFF_DETACH_QUEUE in the flags returned by TUNGETIFF when the
+queue is detached, since commit 3d407a80b62f ("tun: Report whether the
+queue is attached or not"). tap does not, so userspace cannot tell a
+detached macvtap or ipvtap queue from an attached one.
 
-Signed-off-by: Alban Bedel <alban.bedel@lht.dlh.de>
-Acked-by: Mika Westerberg <westeri@kernel.org>
-Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cloud Hypervisor ran into this when checking queue state on macvtap.
+
+Report the flag from q->enabled, as tun does. Unlike tun, tap accepts
+TUNSETIFF on a bound fd, so ignore IFF_DETACH_QUEUE there to keep
+writing the TUNGETIFF flags back working.
+
+Signed-off-by: Umang Pokhriyal <umangpokhriyall@gmail.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261004174739.36179-1-umangpokhriyall@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The answer is **YES** for this tree (v7.3.6). The patch is a 6-line fix
-that lets firmware with relative GPIO controller paths work, and it
-leaves absolute-path lookups exactly as they were.
+**Backport `60b5268444a1` to the checked-out Linux v7.3.6 tree.** Its
+TAP driver returns identical `TUNGETIFF` flags for an attached queue and
+a detached queue. Cloud Hypervisor documented a macvtap test failure
+after guest reboot and removed its queue-state check to work around the
+result. The five-line patch corrects the query, preserves flag write-
+back, and applies cleanly. [Cloud Hypervisor failure
+report](https://github.com/cloud-hypervisor/cloud-
+hypervisor/pull/8772#issuecomment-5662689245) · [Local TAP
+ioctl](</home/sasha/linux-cve/drivers/net/tap.c:930>)
 
-## What the commit fixes
+### Phase 1 — Commit message
 
-For each GpioIo/GpioInt resource, `acpi_get_gpiod()` resolves the GPIO
-controller path from the resource with `acpi_get_handle(NULL, path,
-...)`. ACPICA rejects a relative path when the parent is NULL; its own
-comment says "Relative path with null prefix is disallowed" and it
-returns `AE_BAD_PARAMETER`. So a resource naming its controller as
-`"^GP01"` or `"GPO0"` always fails with `-ENODEV`. The fix passes the
-handle of the device whose `_CRS` is being walked as the parent. I2C
-(since 2015) and serdev already resolve ResourceSource this way.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `tap`. Action `report`. Return
+`IFF_DETACH_QUEUE` when userspace queries a detached queue with
+`TUNGETIFF`. |
+| 1.2 Tags | `Signed-off-by: Umang Pokhriyal
+<umangpokhriyall@gmail.com>` · `Reviewed-by: Willem de Bruijn
+<willemb@google.com>` · `Link: https://patch.msgid.link/20261004174739.3
+6179-1-umangpokhriyall@gmail.com` · `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`. These are all the committed trailers. |
+| 1.3 Body | The author identifies a macvtap failure in Cloud Hypervisor
+and the same omission in ipvtap. TAP stores attachment state separately
+from the flags it returns. The body cites `3d407a80b62f` as the TUN
+precedent and specifies no affected release. |
+| 1.4 Hidden fix | The verb “report” describes an observable correctness
+fix. An application checking the existing detach bit gets the wrong
+answer after a successful detach. |
 
-Consequences on this tree today:
-- **`_CRS` fallback lookups:** the `-ENODEV` reaches the driver.
-  `gpiod_not_found()` only treats `-ENOENT` as "not found", so even
-  `gpiod_get_optional()` fails and the driver's probe fails.
-- **GpioInt interrupts:** `acpi_dev_gpio_irq_wake_get_by()` returns the
-  same error, so the device gets no IRQ.
-- **`_DSD`-named GPIOs:** the GPIO is silently missing.
+### Phase 2 — Diff
 
-## Phase walkthrough
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/net/tap.c`, **+5/−0**, one function,
+`tap_ioctl()`. Three executable lines, one comment, one blank line. |
+| 2.2 Before and after | **`TUNSETIFF`** previously rejected an
+otherwise valid flag word containing `IFF_DETACH_QUEUE` with `EINVAL`.
+It now masks that bit before validating and storing flags.
+**`TUNGETIFF`** previously copied `q->flags` alone. It now adds the
+detach bit to the returned copy when `q->enabled` is false. Both changes
+are in the normal ioctl path. |
+| 2.3 Mechanism | This is a state-reporting error. `TUNSETQUEUE` updates
+`q->enabled` on successful detach and reattach. The getter omitted that
+field. |
+| 2.4 Quality and risk | The getter reads `q->enabled` under the same
+RTNL lock used for queue transitions. The setter mask preserves a read-
+modify-write on a bound fd without changing attachment state. The
+observable compatibility change is narrow: a setter input whose only
+invalid bit was `IFF_DETACH_QUEUE` now succeeds. [Queue
+transitions](</home/sasha/linux-cve/drivers/net/tap.c:81>) · [Candidate
+diff](https://git.kernel.org/netdev/net-next/c/60b5268444a1) |
 
-**Phase 1: commit message**
-- Record: subsystem `gpiolib: acpi`; verb "Fix"; intent is to let
-  relative ResourceSource paths resolve.
-- Record: tags are the author's SoB (Alban Bedel), `Acked-by: Mika
-  Westerberg` (the ACPI GPIO maintainer), and a SoB from Andy Shevchenko
-  (maintainer, applied it). There is no Reported-by, Tested-by, Link,
-  Fixes or Cc: stable.
-- Record: the body says ACPI allows relative paths and the fix passes
-  the device handle so they can be resolved. It names no symptom and no
-  affected kernel versions.
-- Record: it is labelled a fix outright; nothing is disguised.
+### Phase 3 — Git history
 
-**Phase 2: the diff**
-- Record: one file, +6/−4. `acpi_get_gpiod()` gains an `acpi_handle
-  parent` argument, and its only caller, `acpi_populate_gpio_lookup()`,
-  passes `acpi_device_handle(info->adev)`. The kernel-doc is updated
-  too.
-- Record: before, any relative path gave `AE_BAD_PARAMETER` and then
-  `-ENODEV`. After, the path resolves against the device's scope.
-- Absolute paths (`\...`) are unaffected: ACPICA starts from the root
-  and ignores the parent.
-- Record: this is a logic/firmware-compatibility bug.
-- Record: the fix is obviously correct and minimal. `info->adev` is
-  already dereferenced unconditionally a few lines later
-  (`&info->adev->dev`), so it can't be NULL here. If the handle were
-  NULL, behaviour would simply be the same as before.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `815f236d6227` added macvtap
+`TUNSETQUEUE`, including `q->enabled = false`, while leaving `TUNGETIFF`
+to return `q->flags`. This omission dates to **v3.11**, verified against
+release ancestry and the source at that commit. Blame attributes the
+later `u = q->flags` spelling to `39ec7de7092b`. |
+| 3.2 Referenced commit | There is no `Fixes:` trailer. I inspected the
+body’s `3d407a80b62f` reference and verified it is an ancestor of HEAD.
+It added the detach bit to `drivers/net/tun.c`; the macvtap getter at
+that revision still omitted it. |
+| 3.3 File history | Recent TAP fixes include VLAN transport-header
+handling, USO validation, and `SIOCGIFHWADDR` handling. The candidate’s
+parent and local HEAD have the identical `tap.c` blob, so none of that
+history creates a context conflict. |
+| 3.4 Author | The path-limited author search from January 2024 through
+the candidate found this one `drivers/net` commit by Umang Pokhriyal.
+The local `MAINTAINERS` lists Willem de Bruijn and Jason Wang for
+TUN/TAP. Willem reviewed the revised patch. [TUN/TAP
+maintainers](</home/sasha/linux-cve/MAINTAINERS:27862>) |
+| 3.5 Dependencies | The queue-state field, flag definition, ioctl
+handlers, and locking are present locally. The submitted patch stands
+alone. |
 
-**Phase 3: history**
-- Record: blame shows `acpi_get_handle(NULL, path, ...)` dates from
-  `e29482e848795` (Mathias Nyman, Nov 2012, about v3.8). The limitation
-  has existed in every tree since then, including this one.
-- Record: there is no Fixes: target to follow.
-- Record: upstream it is `3fd4bf93d586c`, first in v7.4-rc1. It is a
-  standalone v1 patch with no prerequisites.
-- Record: the author is not a regular contributor here. The same day he
-  sent the SPI counterpart, `4825287f6d234` ("spi: Fix ACPI SPI
-  resources using relative path"), which is upstream but not in 7.3.6.
-  It is independent and not needed by this commit.
+### Phase 4 — Mailing list and external evidence
 
-**Phase 4: mailing list**
-- Record: `b4 dig -a` finds a single revision, v1 (msgid
-  `20261001152343.1995157-1-alban.bedel@lht.dlh.de`).
-- Record: the thread has Mika's Ack, then Andy asking "do you have IRL
-  case, or is it for the to be productised platform?" There is no reply
-  from the author in the thread. Andy applied it on 2026-10-15.
-- Record: there were no NAKs and nobody nominated it for stable.
-  Searching lore for the subject found no stable discussion.
-- Record: the recipients were the right people: linux-gpio, linux-acpi,
-  Mika, Andy, Linus Walleij and Bartosz.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the committed diff by
+patch ID. V1, September 29, changed only the getter. Review identified
+the write-back regression. V2, October 4, added the setter mask and is
+the latest revision found. Willem asked whether applications already
+used this query, received confirmation, and renewed his review. No
+outstanding NAK appeared in either thread. [V1 discussion](https://lore.
+kernel.org/netdev/20260929142238.41742-1-umangpokhriyall@gmail.com/T/) ·
+[V2 discussion](https://lore.kernel.org/netdev/20261004174739.36179-1-
+umangpokhriyall@gmail.com/T/) |
+| 4.2 Recipients | `b4 dig -w` identified both TUN/TAP maintainers,
+networking maintainers including Jakub Kicinski, and the `netdev` and
+`linux-kernel` lists. Willem supplied the review and Jakub signed off. |
+| 4.3 Bug report and tests | Cloud Hypervisor PR 8772 records that
+`test_macvtap` failed after guest reboot. Its author removed
+`is_attached()` and handled an already-requested queue state through
+`TUNSETQUEUE` instead. That establishes one affected project. V2 also
+passed the published KASAN build, boot, and fuzz jobs. [Project
+report](https://github.com/cloud-hypervisor/cloud-
+hypervisor/pull/8772#issuecomment-5662689245) · [V2 CI
+results](https://ci.syzbot.org/series/401ed8e8-d69c-4bbe-
+ad08-f7a1ee5a17e2) |
+| 4.4 Series | V1 and v2 were revisions of a single patch. No companion
+patch is required. |
+| 4.5 Stable discussion | The automated v1 review raised stable
+conditionally. The author explicitly described the submission as parity
+with TUN for `net-next`. I found no explicit reviewer nomination or
+objection to a backport, and the stable-list searches returned no
+matching discussion. The documented application failure is the technical
+reason to backport it. [Author’s clarification](https://lore.kernel.org/
+netdev/20261004173224.33809-1-umangpokhriyall@gmail.com/) |
 
-**Phase 5: code reach**
-- Record: the only caller is `acpi_populate_gpio_lookup()`, reached from
-  `acpi_gpio_resource_lookup()`.
-- Record: that is reached from `acpi_find_gpio()` (every `gpiod_get*()`
-  on an ACPI device) and `acpi_dev_gpio_irq_wake_get_by()` (GpioInt
-  IRQs, including I2C client IRQs). Both run during device probe.
-- Record: ACPICA's `acpi_get_handle()` explicitly supports "Parent +
-  Relative pathname". I2C and serdev pass `lookup->device_handle`. SPI
-  and int3472 still pass NULL.
+### Phase 5 — Code semantics
 
-**Phase 6: this tree**
-- Record: `git describe` gives v7.3.6. The pre-image blob
-  `220f0ac4204ef` is identical to this tree's file, and `git apply
-  --check` succeeds, so it applies cleanly.
-- Record: no other fix for this is already in the tree.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `tap_ioctl()` is the sole modified function. |
+| 5.2 Callers | `tap_fops.unlocked_ioctl` points to `tap_ioctl`;
+`compat_ptr_ioctl` forwards compatible calls there. Both macvtap and
+ipvtap register character devices through `tap_create_cdev()` with those
+file operations. [File operations](</home/sasha/linux-
+cve/drivers/net/tap.c:1033>) · [Character-device
+registration](</home/sasha/linux-cve/drivers/net/tap.c:1241>) |
+| 5.3 Callees | The getter takes RTNL, calls `tap_get_tap_dev()`, copies
+the name and flags to userspace, drops the device reference, and
+unlocks. A missing device returns `ENOLINK`. The setter reads userspace
+flags, validates them, and updates `q->flags`. [Getter and
+setter](</home/sasha/linux-cve/drivers/net/tap.c:930>) |
+| 5.4 Reachability | A process holding an accessible TAP fd can call
+`ioctl()` through VFS. `TUNSETQUEUE` reaches `tap_ioctl_set_queue()` and
+then `tap_disable_queue()`. Detaching leaves the fd bound, so a
+subsequent `TUNGETIFF` reaches the affected getter. [VFS
+dispatch](</home/sasha/linux-cve/fs/ioctl.c:583>) · [Queue
+ioctl](</home/sasha/linux-cve/drivers/net/tap.c:839>) |
+| 5.5 Similar code | Local TUN already returns `IFF_DETACH_QUEUE` when
+`tfile->detached` is set. Local TUN also rejects `TUNSETIFF` on an
+already-bound fd, which explains why TAP needs its own setter handling.
+[TUN ioctl implementation](</home/sasha/linux-
+cve/drivers/net/tun.c:3249>) |
 
-**Phase 7: subsystem**
-- Record: GPIO ACPI glue is IMPORTANT tier, used by every x86/ARM64 ACPI
-  system with GPIO-described devices.
-- Record: the file is actively maintained; there were recent bounds-
-  checking fixes.
+### Phase 6 — Applicability to this checkout
 
-**Phase 8: impact and risk**
-- Record: only systems whose firmware (or user-loaded SSDT overlays)
-  uses relative controller paths are affected. How common that is in
-  shipped firmware is unknown.
-- Record: the trigger is deterministic at probe time, not a race, and
-  not triggerable by an unprivileged user.
-- Record: the failure is a device that doesn't work (probe failure,
-  missing IRQ or GPIO). Severity is MEDIUM: there is no crash or
-  corruption.
-- Record: risk is very low. Only lookups that previously always failed
-  change outcome.
-- The one behaviour change is that a GPIO which was silently missing may
-  now be requested and driven, which is what the firmware asked for.
-- Overall the benefit outweighs the risk.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, HEAD
+`1a0388846138`. Its getter copies `q->flags` without consulting
+`q->enabled`. [Local getter](</home/sasha/linux-
+cve/drivers/net/tap.c:943>) |
+| 6.2 Backport difficulty | **Clean apply.** Local HEAD and the upstream
+parent both identify `drivers/net/tap.c` as blob
+`ff67d99deb39ec528c30400efff19c38797a44d3`. `git apply --check
+--verbose` succeeded without adjustments. |
+| 6.3 Equivalent fix | The local getter still has the omission. The
+path-limited stable history search found no alternative correction, and
+the candidate is not an ancestor of HEAD. |
 
-**Phase 9: decision**
-1. Obviously correct and tested: PASS. It is trivially verifiable
-   against `acpi_get_handle()` semantics and was acked by the
-   maintainer.
-2. Fixes a real bug: PASS. Spec-legal firmware fails GPIO lookup with a
-   hard `-ENODEV`.
-3. Important issue: PASS, at a moderate level. It is the
-   hardware/firmware enablement kind of failure (device unusable).
-4. Small and contained: PASS (+6/−4, one function signature, one call
-   site).
-5. No new feature or API: PASS. The function is static and the only
-   behavioural change is in error cases.
-6. Applies to this tree: PASS (clean).
-- Exception category: closest to a firmware-compatibility workaround.
+### Phase 7 — Subsystem context
 
-**Evidence against:**
-- No affected shipping platform is named.
-- Andy's "IRL case?" question went unanswered.
-- The limitation is about 14 years old rather than a regression.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — shared virtual-network driver code
+used by macvtap and ipvtap. Both select `CONFIG_TAP`. [Driver
+configuration](</home/sasha/linux-cve/drivers/net/Kconfig:179>) |
+| 7.2 Activity | The recent 20-commit histories for networking drivers
+and the TUN/TAP files show active fixes, including queue handling and
+offloads. The specific getter omission is longstanding, as established
+by the historical source. |
 
-These are outweighed by how small the fix is, the near-zero risk, the
-maintainer ack, and the fact that I2C and serdev already behave this
-way.
+### Phase 8 — Impact and risk
 
-## Verification
-- [Phase 1] Read the commit text: Acked-by Mika Westerberg, applied by
-  Andy Shevchenko; no Fixes, Reported-by or stable tags.
-- [Phase 2] Diff read: +6/−4 in `drivers/gpio/gpiolib-acpi-core.c`.
-  Confirmed `info->adev` is dereferenced unconditionally in the same
-  block.
-- [Phase 2] Read `drivers/acpi/acpica/nsxfname.c`: a NULL parent plus a
-  relative path returns `AE_BAD_PARAMETER`; absolute paths ignore the
-  parent.
-- [Phase 3] git blame: `acpi_get_handle(NULL, ...)` dates from
-  `e29482e848795` (2012) and is present in this tree.
-- [Phase 3] Upstream commit `3fd4bf93d586c` is first contained in
-  v7.4-rc1.
-- [Phase 3] SPI counterpart `4825287f6d234` is upstream and not in
-  7.3.6. It is independent and not a prerequisite.
-- [Phase 3] I2C precedent `166c2ba398640` (2015) introduced
-  `acpi_get_handle(lookup->device_handle, ...)`.
-- [Phase 4] `b4 dig -a`: a single v1. Fetched the thread with `lei`:
-  Mika's Ack, Andy's unanswered IRL question, the b4 thank-you on
-  2026-10-15. No NAKs.
-- [Phase 4] lore subject search found no stable-list discussion.
-- [Phase 5] `__acpi_find_gpio()` returns the `-ENODEV` to callers;
-  `gpiod_get_index_optional()` only swallows not-found errors
-  (`gpiod_not_found()`), so the error is fatal to probe;
-  `acpi_dev_gpio_irq_wake_get_by()` also returns it.
-- [Phase 6] `git rev-parse HEAD:<file>` equals the upstream pre-image
-  blob `220f0ac4204ef`; `git apply --check` succeeds.
-- UNVERIFIED: the exact ACPI spec wording that ResourceSource may be
-  relative. I relied on the commit's claim and on ACPICA explicitly
-  supporting parent plus relative path.
-- UNVERIFIED: whether any shipping firmware uses relative GPIO
-  controller paths. The author's platform was not identified.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Applications querying a macvtap or ipvtap queue. The
+confirmed application report concerns macvtap; ipvtap exposure follows
+from its registration of the same handler. |
+| 8.2 Trigger | Query a detached queue while its fd remains bound to a
+live device. The wrong result is deterministic. The ioctl cases contain
+no capability check of their own, so an unprivileged process with an
+accessible fd can reach them, subject to ordinary access and security
+policy. Deployment frequency is unknown. |
+| 8.3 Severity | **MEDIUM** — incorrect queue state returned to
+userspace, with a documented application test failure and workaround.
+The evidence establishes an interoperability failure; it does not
+establish a kernel crash, corruption, or security impact. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
+makes a query reliable for existing callers. The attached result is
+preserved, detached flags can be written back, and queue transitions
+remain under `TUNSETQUEUE`. A focused test checked both states, all four
+TAP feature combinations, and every 16-bit setter input. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** Evidence for backporting includes the downstream
+failure, the observable error in this checkout, maintainer review,
+passing v2 CI, focused flag tests, and an exact source match. The
+considerations against are the author’s `net-next` parity framing, the
+available application workaround, and the small but visible change to
+setter input acceptance. Production incidence and a live-device test on
+patched v7.3.6 remain unverified.
+
+**9.2 Record:** The local stable rules include real bugs that bother
+users. The documented failure meets that standard. [Local stable
+rules](</home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9>)
+
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — the authoritative state is
+read under RTNL. V2 passed build, boot, and fuzz CI. The focused test
+verified getter and setter semantics. |
+| Fixes a real user bug | **PASS** — Cloud Hypervisor documented the
+failed macvtap test and workaround. |
+| Important issue | **PASS** — medium-severity interoperability failure.
+An existing ioctl gives applications the wrong answer about a queue they
+manage. |
+| Small and contained | **PASS** — five added lines in one driver
+function. |
+| No new feature or API | **PASS** — uses an existing ioctl and the
+existing UAPI bit for detached state. |
+| Applies to the local tree | **PASS** — identical source blob and
+successful dry run. |
+
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies.
+
+**9.4 Record:** The demonstrated application failure and exact fit to
+v7.3.6 justify the small compatibility change.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the upstream object with a path-limited subject search.
+Read its complete message, author, and trailers with `git log` and `git
+show`. Confirmed the checkout with `git describe HEAD`, `git rev-parse
+HEAD`, and the Makefile version fields. |
+| 2 | Inspected the diff and `--numstat`, then read the surrounding
+ioctl cases, flag validation, and queue transitions. Confirmed +5/−0 and
+the two behavior changes. |
+| 3 | Blamed the getter, setter, and detach lines. Read the historical
+macvtap source at `815f236d6227` and the TUN diff at `3d407a80b62f`.
+Release ancestry placed macvtap detach support after v3.10 and in
+v3.11-rc1. Checked path-limited file, author, and function histories and
+the local maintainer entries. |
+| 4 | Ran `b4 dig` in patch-ID, revision, recipient, and mbox modes.
+Read both review threads, the downstream PR discussion, and v2 CI
+results. Direct web retrieval failed for several archive URLs, and one
+`b4` lookup returned HTTP 503. The mbox, `lei`, and direct CI and GitHub
+responses supplied the evidence. An initial compound stable query
+failed; simpler subject and body searches completed with zero matches. |
+| 5 | Semcode was unavailable. Source searches traced VFS dispatch,
+native and compat file operations, both driver registrations, queue
+state changes, and TUN’s corresponding ioctl. |
+| 6 | Compared blob IDs, checked ancestry, searched local path history,
+ran `git apply --check --verbose`, and confirmed `drivers/net/tap.c`
+matched HEAD after the check. |
+| 7 | Read the common `drivers/net/Kconfig` and `MAINTAINERS` entries
+and inspected the last 20 relevant commits. An initial lookup also named
+a nonexistent per-driver Kconfig; the common Kconfig contains both
+selections. |
+| 8 | Compiled the actual before-and-after ioctl case bodies in a
+userspace harness with kernel service calls stubbed. All eight queue-
+state/feature combinations passed the getter and write-back checks.
+Across all 65,536 input words per combination, the revised setter
+matched the old setter with only the detach bit masked. This verifies
+flag logic. A live-device run on patched v7.3.6 and the number of
+affected deployments remain unverified. |
+| 9 | Compared the verified failure, diff, test results, and dry run
+against the checked-out stable rules and the six requested criteria. |
 
 **YES**
 
- drivers/gpio/gpiolib-acpi-core.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/net/tap.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/gpio/gpiolib-acpi-core.c b/drivers/gpio/gpiolib-acpi-core.c
-index 220f0ac4204ef..f94f456dbe5f3 100644
---- a/drivers/gpio/gpiolib-acpi-core.c
-+++ b/drivers/gpio/gpiolib-acpi-core.c
-@@ -116,7 +116,8 @@ static int acpi_gpiochip_find(struct gpio_chip *gc, const void *data)
+diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+index f22c45a76b80a..bd5c061082f61 100644
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -938,6 +938,9 @@ static long tap_ioctl(struct file *file, unsigned int cmd,
+ 		if (get_user(u, &ifr->ifr_flags))
+ 			return -EFAULT;
  
- /**
-  * acpi_get_gpiod() - Translate ACPI GPIO pin to GPIO descriptor usable with GPIO API
-- * @path:	ACPI GPIO controller full path name, (e.g. "\\_SB.GPO1")
-+ * @parent:	parent ACPI handle to resolve relative path
-+ * @path:	ACPI GPIO controller path name, (e.g. "\\_SB.GPO1" or "^GP01")
-  * @pin:	ACPI GPIO pin number (0-based, controller-relative)
-  *
-  * Returns:
-@@ -128,12 +129,12 @@ static int acpi_gpiochip_find(struct gpio_chip *gc, const void *data)
-  * controller does not have GPIO chip registered at the moment. This is to
-  * support probe deferral.
-  */
--static struct gpio_desc *acpi_get_gpiod(char *path, unsigned int pin)
-+static struct gpio_desc *acpi_get_gpiod(acpi_handle parent, char *path, unsigned int pin)
- {
- 	acpi_handle handle;
- 	acpi_status status;
++		/* TUNGETIFF may report IFF_DETACH_QUEUE, ignore it here */
++		u &= ~IFF_DETACH_QUEUE;
++
+ 		ret = 0;
+ 		if ((u & ~TAP_IFFEATURES) != (IFF_NO_PI | IFF_TAP))
+ 			ret = -EINVAL;
+@@ -956,6 +959,8 @@ static long tap_ioctl(struct file *file, unsigned int cmd,
  
--	status = acpi_get_handle(NULL, path, &handle);
-+	status = acpi_get_handle(parent, path, &handle);
- 	if (ACPI_FAILURE(status))
- 		return ERR_PTR(-ENODEV);
- 
-@@ -733,7 +734,8 @@ static int acpi_populate_gpio_lookup(struct acpi_resource *ares, void *data)
- 		if (info->quirks & ACPI_GPIO_QUIRK_ABSOLUTE_NUMBER)
- 			desc = gpio_to_desc(agpio->pin_table[pin_index]);
- 		else
--			desc = acpi_get_gpiod(agpio->resource_source.string_ptr,
-+			desc = acpi_get_gpiod(acpi_device_handle(info->adev),
-+					      agpio->resource_source.string_ptr,
- 					      agpio->pin_table[pin_index]);
- 		lookup->desc = desc;
- 		info->pin_config = agpio->pin_config;
+ 		ret = 0;
+ 		u = q->flags;
++		if (!q->enabled)
++			u |= IFF_DETACH_QUEUE;
+ 		if (copy_to_user(&ifr->ifr_name, tap->dev->name, IFNAMSIZ) ||
+ 		    put_user(u, &ifr->ifr_flags))
+ 			ret = -EFAULT;
 -- 
 2.53.0
 
