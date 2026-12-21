@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873419;
-	b=BkQGbv1C73S1dws2ZCThuX2fFd9qKA14PTevZobqwaOtKcWrtomDmpM6yMylaIS1WvdG
-	 5gJSsJ9cM8tgUwkC+XQn98WtlMH1gGVHbO5t9QtP+pdp0EeF75mwxjoAW5u9VlOzigqeF
-	 UV3pTHVBZzKDhMlRo47OnlX10/Wkxv6UieXYiQcEp5Hz6ojqkgvAE82CXUfSdLM+0HLdE
-	 0kIAcqwW9bwCvNw4BwmuI7K2qBaGePX7oJcBk/AFYrk6LkhovvL3OY+wUkJKBZ2YaJfzW
-	 ObBS/HglGJbWSq+ogamBW6Ehaz6cWSdlJcStv7ZAxLlV3ZG7ijK/UlXROEiv00enAHA==
+	t=1797873421;
+	b=H9tfUAy8vrHWULiEpU6vbtfS2Nmdofovu969I4kGrkDMmiPDjsiKIhMMYuUneixcLF86
+	 X15coDXPbNoZs549DOT1t+XkKVE7Ps3Qh69xu75M1WD9isC3nnUJKSGzAWe7L3j+OBjLH
+	 lItMR2D90l/XBBlOF/lUG2E+mmppQ3p6algpxQOXuM702a+1r9w8TSxOrr5bKDX5W2KKH
+	 VSIJz9oegt2UssDc1cybIuACINrGN9MjWBapKWrqwdCJPCF5yrxO9okEWKJbRXu6EPwI0
+	 f3h+0dZ1yV9hSowoQEf92mloD9OXeaJMUIedKJInoyJCA+98X1nsc1ylSmj4atBx31A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=K9zaZyLEK5VdDIpKH/iEQ3sAw3dDECVfjAFCmY584Bc=;
-	b=l2hvCpUZiIzMa4XxsQPxOFhj26axMCzRIh7+wHjli3oC6h4difxYK770u4XCSomeTy7B
-	 dN/ikCRYQMLjSMcnbEV2qaDmRpnnJ9y/xpelrHRCS/MbMRHq71l3xnYz7DEi1oVTN0GB/
-	 aMdbVjRMJJYvC7aCPRiHq41NaH9U/mmzBSneXNVPKXefk7Y11HtfKh8YKOq6D0Zv+4zXq
-	 9W/jgZHH4npRGrOYKq5/lUR/OGcDf1/XnyEv1qmr3X/moMpIsS8rDkzw/UNRSsBGS4bwX
-	 /qa79tEz1G3mQEX5lLLU+ju53EBtaoTjK3X9g4Pzf5BGcR48Ks190Sj1midDn3SZM8A==
+	bh=/BPMSg/UNSBPoP6+oYQlrC4UmQGaKI3u5/M9WylvCHw=;
+	b=JJEL7ilABAjlKkk8OhDoRx5guqONpU9u3hgjnZ/bAUblXy8SUDzhClBL/vTpERKXfA+8
+	 x41pEqT2qYL9gPnJL9V2Yf0W2v2CVR/TxsJud8T6C3ipmf2/PMqLV7zv3DUMG3BelEjx+
+	 O7/brAXIgd6F96/sL5/ABHbzRiIsFGMgX7GROlFw70zDIx7XiOMyyoG0gJDlR0VU9yw0G
+	 7+z0iWUvqyvCzogje/k/hPQDxVLcW1rtopJFAvTyPROIRCOgFP84S7JDtwfZXE45SYrAI
+	 amlSoWX9giMSM0k+YRDZwGcEpdXf/WJfm3z5OIZ+Z8POP5szn+jM72+81KW0Ho5NhYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rf7IEhDB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RghR9cAN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68ACA60A6F4F;
-	Mon, 21 Dec 2026 17:16:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D269606EB0A;
+	Mon, 21 Dec 2026 17:17:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rf7IEhDB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484B91F000D9;
-	Mon, 21 Dec 2026 17:16:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RghR9cAN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F71B1F000D9;
+	Mon, 21 Dec 2026 17:17:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873419;
-	bh=K9zaZyLEK5VdDIpKH/iEQ3sAw3dDECVfjAFCmY584Bc=;
+	s=k20260515; t=1797873421;
+	bh=/BPMSg/UNSBPoP6+oYQlrC4UmQGaKI3u5/M9WylvCHw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rf7IEhDBWnymDQ9Zw6K4yZNlYHGi4BNLpbWXmQ1+Gn3mgSs1t9VSiTpOO1Avfdagl
-	 PLK8RzPO5759RUURZ/DQ53PYI2OUxiX4agQVGGqkczVHzfLWN/UROGkENPkDmOkJvW
-	 uo18/44P/2rzi496DFtl2MiMNdiJ9u9hH6iNiFuYNjIM+EUWcdsbpbSxKPpsQW4V1B
-	 NtcV87ZKyiDnPQAkrJ2s4wiCSIvK/dviIKnAzAqzsoX5cDOI/7lzBXfgcwmLz0vHLj
-	 UWVqOph5rZ7J+wwx3tVlXNSAuuC6f7bKq0uIEzDVAlmOIZ32CMcpQGCQWsU8IBhyCd
-	 5aEUnW0wSqi7w==
+	b=RghR9cANkcUl0pQjHh8vw5hjC/5uocUp+Do3JSfE/S9ibW2hxwhBcZlVi9y01ToQD
+	 ZeOzX+0SnqxqEjrdJ0zHWiMWeeFin2ZjxHrOWrXKX3tLFImLYunminK0te4xRQZHLx
+	 J2ss8AZRWvVgS3oKFTVOkStyqxeKcbBa/VUmIpiVVV/6WleZ0ar9aQMtS0Px3tjR+z
+	 JQDdlBS9OyWwNLFXSa7jBFSOc4Q4qFgn1OKeB9XiXTS02V7tghhHq3SZ5TdZhsAUUB
+	 IhwJhpJsah6a4WSbOZjacfPA5VK6gFavjj4oWRh8ZDzH2sN2OMnzRxQ+FlZq5cf02K
+	 fwqfIfH+PnLug==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lukasz Leczkowski <lukileczo@gmail.com>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Serin Yeh <serin.yeh@intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] HID: quirks: add ALWAYS_POLL for ASUS ProArt MD301 mouse
-Date: Mon, 21 Dec 2026 11:50:33 -0500
-Message-ID: <20261221171316.1184659-118-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] media: ipu-bridge: Add support additional link frequency
+Date: Mon, 21 Dec 2026 11:50:34 -0500
+Message-ID: <20261221171316.1184659-119-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,325 +71,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lukasz Leczkowski <lukileczo@gmail.com>
+From: Serin Yeh <serin.yeh@intel.com>
 
-[ Upstream commit 21eeb98663bd36ace9c646771484be3f049c9f02 ]
+[ Upstream commit f9536a8065d9eed0d9114878c56ffc4e5a18bdfc ]
 
-In mouse firmware version 0.00.31 and receiver 0.00.20, the receiver
-of the ASUS ProArt MD301 mouse (0b05:1cd3) delays button events
-by up to ~500 ms.
+Support additional frequency 900 MHz for the OV05C10 sensor
 
-The receiver exposes five HID interfaces. Besides the keyboard and mouse
-interfaces, interface 4 (vendor usage page 0xffc1) carries a copy of
-every button and wheel event as a 64-byte vendor report. As this
-interface has no input handlers, usbhid does not poll its interrupt-IN
-endpoint unless userspace opens the hidraw node. The firmware appears to
-hold back the mouse report on interface 1 until the vendor report has
-been read or some timeout expires.
-
-Add HID_QUIRK_ALWAYS_POLL for the receiver so that all of its endpoints
-are polled continuously.
-
-The issue was analysed with the help of Claude Code (Claude Opus 5.5),
-which captured the raw HID reports, identified the unpolled vendor
-interface and drafted this patch.
-
-Tested on 7.3.0 with this patch applied;
-clicks are delivered immediately and double-clicks work again.
-
-Signed-off-by: Lukasz Leczkowski <lukileczo@gmail.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Signed-off-by: Serin Yeh <serin.yeh@intel.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `21eeb98663bd` to the checked-out v7.3.6 tree.** The author
-measured button delays of up to roughly 500 ms and confirmed that the
-patch restored immediate clicks and working double-clicks on the
-affected receiver. The two-line change enables polling support already
-present in v7.3.6. I verified that the upstream commit applies cleanly
-and that the patched HID quirks table compiles with the intended USB ID
-and flag. [Original hardware
-report](https://lore.kernel.org/all/20261113-hid-
-next-v1-1-864859cc8fb4@gmail.com/)
+The local tree is Linux 7.3.6. Upstream commit `f9536a8065d9` is not in
+this tree. It should be backported: OV05C10 modules that run at 900 MHz
+never bind, because the in-tree bridge advertises only 480 MHz.
 
-### Phase 1 — Commit message
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `HID: quirks:` is the subsystem prefix. The verb is
-`add`. The intent is to enable `HID_QUIRK_ALWAYS_POLL` for the ASUS
-ProArt MD301 receiver. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Lukasz
-Leczkowski <lukileczo@gmail.com>` and `Signed-off-by: Jiri Kosina
-<jkosina@suse.com>`. The hardware test appears in the body. There are no
-other trailers. |
-| 1.3 Bug and evidence | With mouse firmware `0.00.31` and receiver
-firmware `0.00.20`, the author reports five HID interfaces. Interface 4
-carries a 64-byte vendor copy of button and wheel events on usage page
-`0xffc1`. It has no input handler. The author observed delayed button
-events and inferred that the receiver holds the interface 1 mouse report
-until the vendor report is read or a timeout expires. The author credits
-Claude Code with capture analysis and drafting, and reports successful
-hardware testing on patched 7.3.0. |
-| 1.4 Hidden fix | The word `add` describes the table edit. The commit
-explicitly documents the functional defect and the before-and-after
-result for mouse clicks. |
+**Step 1.1:** Record: [media: ipu-bridge] [Add support] [second CSI-2
+link frequency, 900 MHz, for the OV05C10 / ACPI HID OVTI05C1 sensor].
 
-### Phase 2 — Diff analysis
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Serin Yeh <serin.yeh@intel.com> (author)
+- Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+- Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com> (media
+  maintainer, committer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+  Fixes/Cc stable is expected for this review and is not a negative
+  signal.
+- Upstream identity: `f9536a8065d9eed0d9114878c56ffc4e5a18bdfc`, author
+  date 2026-04-24, commit date 2026-09-03.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/hid/hid-ids.h` gains one line.
-`drivers/hid/hid-quirks.c` gains one line. Total **+2/−0**, with no
-function changes. |
-| 2.2 Hunk behavior | The header names product `0x1cd3`. The table adds
-an exact USB match for ASUS `0x0b05` and that product. On the normal
-device-start path, each matching HID interface can now start its
-interrupt-IN transfer before an input or hidraw client opens it. |
-| 2.3 Mechanism | This is a firmware workaround. Polling drains the
-vendor report even when nobody consumes it in userspace. The existing
-completion handler resubmits the transfer after a successful read even
-on an unopened interface. |
-| 2.4 Quality and risk | The ID matches the tested receiver, and the
-existing flag implements the required behavior. The match covers every
-firmware revision sharing that USB ID. The concrete trade-off is
-continued interrupt-IN polling on the receiver’s active interfaces. Its
-power cost was not measured. |
+**Step 1.3:** Record: The body only says the patch supports an
+additional 900 MHz frequency for OV05C10. It does not include a stack
+trace, a version range, or a root-cause writeup. The failure mode is
+documented outside the message: the sensor driver refuses to probe when
+900 MHz is missing from the bridge’s `link-frequencies` property (`no
+link frequency 900000000 supported`, probe returns `-EINVAL`).
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is a hardware-enablement fix written as “add
+support.” The table already lists OVTI05C1; the change completes the
+frequency set the sensor driver requires. Without 900 MHz the camera
+does not bind.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Blame traces the polling path to
-`0b750b3baa2d`, first released in v3.18. The neighboring Apple quirk and
-ASUS header definitions belong to other products. No kernel commit
-introducing the MD301 firmware behavior, or first affected kernel
-release, was established. The author tested the issue on 7.3.0. |
-| 3.2 Fixes target | No `Fixes:` trailer supplies an introducing commit
-to follow. |
-| 3.3 File history | Local history includes comparable additions for the
-Anne Pro 2 (`eea6b9207e9a`) and ADATA XPG wireless mouse and receiver
-(`fa9fdeea1b7d`). The candidate is self-contained. |
-| 3.4 Author | Author-filtered HID history found this patch at the
-candidate revision and no earlier HID commit by Lukasz Leczkowski in the
-histories checked. Local `MAINTAINERS` lists signatory Jiri Kosina as a
-HID maintainer. |
-| 3.5 Prerequisites | The USB match macro, ASUS vendor ID, static quirk
-lookup, polling flag, and USB transport implementation are present
-locally. The one new product constant is defined in the patch itself. |
+## PHASE 2: DIFF ANALYSIS
 
-### Phase 4 — Mailing list and report
+**Step 2.1:** Record: `drivers/media/pci/intel/ipu-bridge.c`, +1/−1. One
+entry in `ipu_supported_sensors[]`. Single-file, surgical.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the commit by patch ID.
-It found one revision, v1, submitted November 13. The recovered thread
-contains the patch and Kosina’s November 19 acceptance. Neither message
-raises an objection, requests a revision, or nominates it for stable.
-[Submission](https://lore.kernel.org/all/20261113-hid-
-next-v1-1-864859cc8fb4@gmail.com/) · [Maintainer reply](https://lore.ker
-nel.org/all/000rp3s0-5s4r-84o1-918s-6r4rns491q2p@xreary.bet/) |
-| 4.2 Recipients | `b4 dig -w` identified both HID maintainers, Jiri
-Kosina and Benjamin Tissoires, plus `linux-input` and `linux-kernel`.
-Kosina replied. The thread contains no independent `Reviewed-by` or
-`Tested-by`. |
-| 4.3 Bug report | The submission itself contains the hardware report
-and test. I found one first-hand account. The number of other affected
-users is unknown. |
-| 4.4 Series | `b4 dig -a`, the saved thread, and the author/subject
-search identify one standalone patch. No companion change surfaced. |
-| 4.5 Stable discussion | Searches for the product name and ID found no
-stable-specific discussion. The direct archive page was inaccessible, so
-this finding is limited to the searchable archive results and recovered
-thread. |
+```86:86:drivers/media/pci/intel/ipu-bridge.c
+        IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000),
+```
 
-### Phase 5 — Code semantics
+becomes `IPU_SENSOR_CONFIG("OVTI05C1", 2, 480000000, 900000000)`.
+`MAX_NUM_LINK_FREQS` is 3 (`include/media/ipu-bridge.h`), so two
+frequencies fit the existing array.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The behavioral change comes from the new
-`hid_quirks[]` entry. |
-| 5.2 Callers | `hid_gets_squirk()` matches the static table through
-`hid_match_id()`. `hid_lookup_quirk()` uses that result in the absence
-of a dynamic override. HID device registration, HID driver probe, and
-USB HID descriptor parsing call the lookup. |
-| 5.3 Callees | `usbhid_start()` sets `HID_IN_POLLING` and calls
-`hid_start_in()`, which submits the input URB. On successful completion,
-`hid_irq_in()` skips report delivery for an unopened interface and still
-resubmits the URB. `usbhid_close()` preserves polling for a quirked
-interface, and `usbhid_stop()` tears it down. |
-| 5.4 Reachability | `usbhid_probe()` creates a HID device per bound USB
-interface using the receiver’s vendor and product IDs. HID probe reaches
-`hid_hw_start()` and the USB transport’s `usbhid_start()`. Separately,
-the first `hidraw_open()` reaches `hid_hw_open()` and `usbhid_open()`,
-explaining why opening the vendor node affected the original symptom.
-Ordinary physical mouse use reaches the affected behavior without a
-privileged operation. |
-| 5.5 Similar patterns | The local table uses this flag for both the
-ADATA XPG wireless mouse and its receiver. Its introducing commit also
-documents incorrect input-event delivery. [Local quirk
-table](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:31) |
+**Step 2.2:** Record: Before, the bridge publishes one link frequency
+(480 MHz) on the OVTI05C1 software-node endpoint. After, it publishes
+480 MHz and 900 MHz. `ipu_bridge_create_fwnode_properties()` copies
+`cfg->link_freqs` for `cfg->nr_link_freqs` entries into the `link-
+frequencies` property. Normal probe path for that HID only. The 480 MHz
+value stays.
 
-### Phase 6 — Applicability to this checkout
+**Step 2.3:** Record: [Hardware enablement / quirk-class table update].
+The bridge is the source of the firmware link-frequency list. The
+OV05C10 driver menu is `{900000000, 480000000}` and it rejects probe
+unless every menu entry is present in that list. A bridge that lists
+only 480 MHz fails the 900 MHz check.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile agrees. The default polling path is
-present, and searches of HID, USB core, and mouse drivers found no MD301
-name or product ID. [Local polling path](/home/sasha/linux-
-cve/drivers/hid/usbhid/hid-core.c:1194) |
-| 6.2 Application | The upstream commit’s normal diff passed `git apply
---check --index` on both files. The supplied 20-line-context rendering
-fails a strict check because unrelated T302CHI and ATK definitions are
-absent from the header. The same rendering passes with `-C3`. **No code
-adjustment or prerequisite backport is needed.** I also compiled the
-patched `hid-quirks.o` against the configured v7.3.6 tree. |
-| 6.3 Related fixes | Local commit `5226d19421d2` changes open-time
-behavior for interfaces with an empty input-report list. It leaves the
-start-time quirk path intact and does not address the reported vendor
-interface, which carries input reports. The local source and path-
-limited history searches found no equivalent MD301 fix. |
+**Step 2.4:** Record: Obviously correct and minimal. Same shape as the
+OV08x40 entry already in this file (`3, 400000000, 749000000,
+800000000`). No API, locking, or allocation change. Extra firmware
+frequencies are ignored by `v4l2_link_freq_to_bitmap()` when at least
+one driver frequency matches, so a 480 MHz-only consumer still matches.
 
-### Phase 7 — Subsystem context
+## PHASE 3: GIT HISTORY
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. The table lives in
-HID core, but the new entry selects one USB vendor/product pair. |
-| 7.2 Activity | The latest 20 local `drivers/hid/` commits include
-November driver fixes, teardown changes, and device additions. The
-polling mechanism itself dates to 2014. |
+**Step 3.1:** Record: The OVTI05C1 line was introduced by
+`abe3f43438be8` (“media: ipu-bridge: Add OV05C10 to the list of
+supported sensors”, Hao Yao, committed 2025-11-13) as
+`IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000)`. That commit is in this
+tree. `git blame` attributes line 86 to that commit.
 
-### Phase 8 — Impact and risk
+**Step 3.2:** Record: No Fixes: tag. The incomplete table is the
+original OV05C10 addition, which is in this tree. Not applicable as a
+separate Fixes lookup.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of receiver `0b05:1cd3` with the USB HID
-transport. The hardware evidence covers the firmware pair in the
-submission. |
-| 8.2 Trigger | An ordinary button press while the vendor interface is
-unopened. The author observed delays up to about half a second. The
-proportion of clicks affected was not reported. |
-| 8.3 Severity | **MEDIUM.** Button latency interferes with an ordinary
-input operation and breaks double-clicking. The author verified recovery
-of both behaviors. |
-| 8.4 Risk versus benefit | **High benefit for affected users, low
-regression risk.** The patch restores a basic mouse function through an
-exact device match and an established polling path. Remaining
-uncertainty concerns power consumption and untested firmware sharing the
-ID. |
+**Step 3.3:** Record: Recent history of this file is a series of HID and
+frequency-table updates plus a few real bugfixes (IVSC use-after-free,
+DMI rotation). The closest precedent in-tree is `784e010ed1e1c` (“media:
+ipu-bridge: Add support for additional link frequencies”), which widened
+OV08x40 from one frequency to three. This patch is standalone, not
+“patch X/Y”.
 
-### Phase 9 — Synthesis
+**Step 3.4:** Record: Serin Yeh has no other commits under
+`drivers/media/pci/intel/` in this tree. Hans de Goede, who reviewed it,
+is the author of much of this table. Sakari Ailus committed it on the
+media tree.
 
-**9.1 Record:** The case for backporting rests on the hardware test, the
-matching local driver behavior, the exact device match, the clean
-application, and the successful object build. The cost is extra polling
-for the matching receiver. Firmware internals, power use, other firmware
-revisions, and runtime behavior on this exact checkout were not
-independently verified.
+**Step 3.5:** Record: No in-tree prerequisite. The macro,
+`nr_link_freqs`, and the OVTI05C1 row already exist. `git merge-base
+--is-ancestor f9536a8065d9 HEAD` is false; the parent `a15976e69b1c` is
+also not in HEAD, but the patched line matches this file exactly, so the
+patch does not depend on that parent’s other changes.
 
-**9.2 Record:**
+## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Exact ID and flag verified in
-the compiled table. The author tested the affected hardware. |
-| Fixes a real user-visible bug | PASS | Delayed clicks and broken
-double-clicks, with recovery reported after patching. |
-| Important issue | PASS | Ordinary mouse input is impaired. The local
-stable rules explicitly recognize hardware quirks. |
-| Small and contained | PASS | Two insertions across a private ID header
-and one table. |
-| No new feature or API | PASS | Reuses an existing USB HID quirk. |
-| Applies to the local tree | PASS | Upstream diff passed the index
-check, and the patched object compiled. |
+**Step 4.1:** Record: `b4 dig -c f9536a8065d9` found a single revision:
+[PATCH v1]
+https://patch.msgid.link/20260424021913.48020-1-serin.yeh@intel.com
+(2026-04-24). Hans de Goede replied on 2026-04-28: “Thanks, patch looks
+good to me” and gave Reviewed-by. No NAK, no requested changes, no Cc:
+stable in the thread. Applied version is v1.
 
-**9.3 Record:** This qualifies as a device-specific hardware workaround
-in an existing driver. [Local stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+**Step 4.2:** Record: Original recipients were linux-media, Sakari
+Ailus, Jimmy Su, and Sarang Sapre. The subsystem maintainer applied the
+patch.
 
-**9.4 Record:** The hardware test establishes the user benefit, and the
-local code and build checks establish that v7.3.6 can take the fix as
-written.
+**Step 4.3:** Record: User impact is outside the commit message and is
+verified:
+- Ubuntu kernel-team SRU (2026-04-23, bug 2147409) shows `ov05c10
+  i2c-OVTI05C1:00: no link frequency 900000000 supported` and `probe ...
+  failed with error -22`. After the bridge change the sensor binds.
+- intel/ipu6-drivers PR 427 (merged 2026-03-18) adds this frequency so
+  the 2888x1808@30 mode, which uses link-frequency index 0 (900 MHz),
+  can run. The driver still also has the 2800x1576 mode at 480 MHz.
+- intel/ipu7-drivers issue 71: on HP EliteBook X G2i the in-tree table
+  lists only 480 MHz and the module runs at 900 MHz, so no media graph
+  forms. Reporters identify upstream `f9536a8065d9` as the bridge fix,
+  landed in 7.4.
 
-### Verification
+**Step 4.4:** Record: The ipu6-drivers series also changes the out-of-
+tree `ov05c10.c` mode table and an INT3472 GPIO delay. Those are
+separate. This bridge hunk stands alone: the current out-of-tree driver
+already lists both frequencies and fails probe if either is absent.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited Git history. Read the
-commit object, author, committer, full message, and parsed trailers.
-Confirmed the two sign-offs, firmware versions, symptom, and author-
-reported test. |
-| 2 | Inspected `git show --numstat --patch`, both hunks, the USB ID
-macro, and the flag definition. Confirmed +1/+1 across the two files.
-`git diff --check` passed. |
-| 3 | Blamed the header, quirk table, and transport code. A pattern-
-based blame missed the line and was repeated successfully with numeric
-ranges. Inspected `0b750b3baa2d` and verified its ancestry against
-v3.17, v3.18, and `HEAD`. Checked path-limited file, subject, and author
-histories and the local HID maintainer entry. |
-| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Read
-both archived messages. Direct web access failed, but `b4` recovered the
-full original thread. After initializing the `b4` search configuration,
-product and author searches succeeded. Stable-specific archive queries
-returned no matches through the available index. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace ID matching, probe, startup, open, completion, close, and stop.
-Checked the sibling mouse entry and its commit message. [HID
-lookup](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:1349) · [USB
-completion handler](/home/sasha/linux-cve/drivers/hid/usbhid/hid-
-core.c:274) |
-| 6 | Verified `HEAD`, version, relevant file status, and local history.
-Compared the transport code with the author’s test baseline. Checked
-normal and extended-context diffs. Applied the patch to temporary copies
-of the exact `HEAD` files and built the object. `readelf` and a direct
-table decode confirmed one matching entry with bus `0x3`, vendor
-`0x0b05`, product `0x1cd3`, and quirk `0x400`. The direct decode
-succeeded after the optional Python ELF library proved unavailable. |
-| 7 | Read the HID `MAINTAINERS` entry, USB HID Kconfig and Makefile,
-and the latest 20 local HID commits. Confirmed the subsystem ownership,
-configuration, and recent activity. |
-| 8 | Cross-checked the reported trigger and outcome against the local
-open and polling paths. No matching receiver appeared in the available
-USB inventory, so I could not repeat the hardware test on v7.3.6. Power
-draw and the firmware’s internal timeout remain unverified. |
-| 9 | Read the checkout’s stable rules and confirmed the candidate is an
-ancestor of `origin/master`. Applied the six criteria to the checked-out
-v7.3.6 tree. |
+**Step 4.5:** Record: No stable-list discussion of `f9536a8065d9` was
+found. Ubuntu carried the same one-line change as a SAUCE backport
+before it was upstream.
 
-**YES**
+## PHASE 5: CODE SEMANTIC ANALYSIS
 
- drivers/hid/hid-ids.h    | 1 +
- drivers/hid/hid-quirks.c | 1 +
- 2 files changed, 2 insertions(+)
+**Step 5.1:** Record: No function body changes. Data change in
+`ipu_supported_sensors[]`, read by `ipu_bridge_connect_sensors()`,
+`ipu_bridge_connect_sensor()`, `ipu_bridge_ivsc_is_ready()`, and
+`ipu_bridge_create_fwnode_properties()`.
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 988a0e8e5dcad..97b972accac18 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -236,6 +236,7 @@
- #define USB_DEVICE_ID_ASUSTEK_FX503VD_KEYBOARD	0x1869
- #define USB_DEVICE_ID_ASUSTEK_XGM_2022	0x1970
- #define USB_DEVICE_ID_ASUSTEK_XGM_2023	0x1a9a
-+#define USB_DEVICE_ID_ASUSTEK_MD301_DONGLE	0x1cd3
- 
- #define USB_VENDOR_ID_ATEN		0x0557
- #define USB_DEVICE_ID_ATEN_UC100KM	0x2004
-diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
-index 793db001a62b7..952e1aec1ab69 100644
---- a/drivers/hid/hid-quirks.c
-+++ b/drivers/hid/hid-quirks.c
-@@ -37,6 +37,7 @@ static const struct hid_device_id hid_quirks[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ALPS, USB_DEVICE_ID_IBM_GAMEPAD), HID_QUIRK_BADPAD },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_AMI, USB_DEVICE_ID_AMI_VIRT_KEYBOARD_AND_MOUSE), HID_QUIRK_ALWAYS_POLL },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_APPLE, USB_DEVICE_ID_APPLE_ALU_REVB_ANSI), HID_QUIRK_ALWAYS_POLL },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK, USB_DEVICE_ID_ASUSTEK_MD301_DONGLE), HID_QUIRK_ALWAYS_POLL },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_2PORTKVM), HID_QUIRK_NOGET },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_4PORTKVMC), HID_QUIRK_NOGET },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_4PORTKVM), HID_QUIRK_NOGET },
+**Step 5.2:** Record: `ipu_bridge_init()` is called from
+`drivers/media/pci/intel/ipu6/ipu6.c`,
+`drivers/staging/media/ipu7/ipu7.c`,
+`drivers/media/pci/intel/ipu3/ipu3-cio2.c`,
+`drivers/media/pci/intel/ivsc/mei_csi.c`,
+`drivers/media/i2c/cvs/core.c`, and atomisp. It runs at device probe
+when the ACPI camera graph is missing. Only the OVTI05C1 iteration uses
+this row.
+
+**Step 5.3:** Record: The property writer stores a
+`PROPERTY_ENTRY_U64_ARRAY_LEN` of `cfg->link_freqs`. No allocation size
+depends on a hardcoded 1; the count is `nr_link_freqs`.
+
+**Step 5.4:** Record: Reachable on laptops whose ACPI HID is OVTI05C1
+and which use the IPU bridge. Not a syscall hot path. The out-of-tree
+`ov05c10` probe parses that endpoint and returns `-EINVAL` if 900 MHz is
+absent. There is no `drivers/media/i2c/ov05c10.c` in this tree; the in-
+tree half of the contract is the bridge table, which this tree already
+has.
+
+**Step 5.5:** Record: The same “every driver menu frequency must appear
+in firmware” loop exists in in-tree sensors (`ov13b10`, `ov08d10`,
+`ov5675`, and others) and in `drivers/media/i2c/ov05c10.c` from
+intel/ipu6-drivers. Multi-frequency `IPU_SENSOR_CONFIG` rows are already
+the pattern for OV08x40 and OV8856.
+
+## PHASE 6: THIS TREE
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy row is present at
+`drivers/media/pci/intel/ipu-bridge.c:86`. `git log -S 900000000 --
+drivers/media/pci/intel/ipu-bridge.c` is empty. The bug has been in-tree
+since the OV05C10 row landed in November 2025.
+
+**Step 6.2:** Record: Clean apply. The surrounding lines (`OVTI02E1`
+above, `OVTI08A1` below) match the submitted diff. No structural drift
+in this array slot.
+
+**Step 6.3:** Record: No other fix for the 900 MHz OVTI05C1 frequency is
+in this tree.
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1:** Record: [Intel IPU ACPI camera bridge,
+`drivers/media/pci/intel/`] [IMPORTANT for IPU laptops, peripheral for
+everyone else]. It is the in-tree piece that builds the camera firmware
+graph.
+
+**Step 7.2:** Record: The file is actively updated with sensor HIDs,
+link frequencies, and DMI quirks through 2025–2026. The OV05C10 row is
+part of that ongoing hardware-support list, not a new subsystem.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1:** Record: Platform-specific. Laptops with an OV05C10 (ACPI
+OVTI05C1) on Intel IPU6/IPU7, including HP EliteBook X G2i boards
+reported upstream. Other sensors are untouched.
+
+**Step 8.2:** Record: Trigger is probe of that sensor. It happens every
+boot on the affected machines. An unprivileged user does not need to do
+anything; the camera simply never appears. Confirmed by Ubuntu and the
+ipu7-drivers report.
+
+**Step 8.3:** Record: [Camera probe failure / no media graph, `-EINVAL`]
+[HIGH for those users]. Not a panic, data corruption, or privilege bug.
+The device does not work.
+
+**Step 8.4:** Record: Benefit is high for those laptops and zero
+elsewhere. Risk is very low: one constant in an existing slot, 480 MHz
+retained, array bound already allows two frequencies, reviewed by the
+ipu-bridge reviewer and applied by the media maintainer. A separate
+INT3472 power-on delay (`844982d3b993`, also reported as needed for a
+cold-boot first frame) is not required for this frequency check to be
+correct.
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1:** For: real probe failure on shipping hardware; one-line
+change; code and macro limits already in 7.3.6; same pattern as existing
+multi-frequency rows; maintainer review; user logs and a distribution
+backport. Against: worded as “add support”; the sensor driver itself is
+still out of tree, so the in-tree effect is the published property those
+drivers consume; no crash or CVE. Unresolved: no stable-list thread
+either nominating or rejecting it.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. One-line table update, reviewed
+   by Hans de Goede, same pattern already in this file. Ubuntu tested
+   streaming after the equivalent change.
+2. Fixes a real bug that affects users? PASS. OV05C10 probe fails when
+   900 MHz is omitted; reporters on 7.0/7.1/7.2-class kernels hit it.
+3. Important issue? PASS as hardware enablement (camera does not work).
+   It is not a crash, deadlock, or corruption bug.
+4. Small and contained? PASS. 1 line, 1 file.
+5. No new features or APIs? PASS. No new HID, ioctl, or driver. It fills
+   in a frequency on an existing sensor entry. That is the device-ID /
+   hardware-support exception, not a new feature.
+6. Applies to this tree? PASS. The OVTI05C1 row and `MAX_NUM_LINK_FREQS`
+   of 3 are present; the diff context matches.
+
+**Step 9.3:** Record: Hardware-support update to an existing driver
+table (additional link frequency for an already-listed sensor). Same
+class as device-ID and quirk additions that stable takes so specific
+hardware works.
+
+**Step 9.4:** Backport it to 7.3.6. The bridge already claims OV05C10
+support and then advertises a frequency list the sensor cannot probe
+with. The fix keeps 480 MHz, adds 900 MHz, and does not change any other
+sensor.
+
+Verification:
+- [Phase 1] `git show -s --format=fuller f9536a8065d9`: subject, body,
+  and sign-offs match the candidate. Author Serin Yeh, committer Sakari
+  Ailus, Reviewed-by Hans de Goede. No Fixes/Cc stable tags.
+- [Phase 2] Local `ipu-bridge.c:86` is `IPU_SENSOR_CONFIG("OVTI05C1", 1,
+  480000000)`. `MAX_NUM_LINK_FREQS` is 3. Property copy is
+  `PROPERTY_ENTRY_U64_ARRAY_LEN(..., cfg->nr_link_freqs)` in
+  `ipu_bridge_create_fwnode_properties()`.
+- [Phase 2] `v4l2_link_freq_to_bitmap()` enables every firmware
+  frequency that matches a driver frequency and fails only when the
+  bitmap stays empty.
+- [Phase 3] `git blame -L 80,90` and `git show abe3f43438be8`: OVTI05C1
+  added 2025-11-13 with only 480 MHz, and that commit is in HEAD. `git
+  log -S 900000000 -- drivers/media/pci/intel/ipu-bridge.c` is empty.
+  Precedent `784e010ed1e1c` widened OV08x40 the same way.
+- [Phase 3] `git merge-base --is-ancestor f9536a8065d9 HEAD` exit 1.
+  `git describe --contains f9536a8065d9` reports `next-20260904~81^2`,
+  not v7.3.6.
+- [Phase 4] `b4 dig -c f9536a8065d9` and the saved mbox: v1 only, lore
+  `20260424021913.48020-1-serin.yeh@intel.com`. Hans de Goede Reviewed-
+  by, no NAK. `b4 dig -w`: linux-media and Sakari Ailus were on the
+  patch.
+- [Phase 4] Ubuntu SRU 167328/167329: probe log `no link frequency
+  900000000 supported`, error `-22`, fixed by this one-line change.
+  ipu6-drivers `ov05c10.c` menu is 900 MHz then 480 MHz, and the parse
+  loop fails if either is missing. ipu7-drivers issue 71 reports the
+  same 480-only table on HP EliteBook X G2i.
+- [Phase 5] `ipu_bridge_init()` callers: ipu6, ipu7, ipu3-cio2, mei_csi,
+  cvs, atomisp. No in-tree `ov05c10.c`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`. The
+  patched line matches the submitted context, so the backport applies
+  cleanly.
+- [Phase 8] Failure mode verified from the driver check and the
+  Ubuntu/HP reports: sensor probe fails, camera does not appear.
+  Severity HIGH for those platforms, not a kernel oops.
+- UNVERIFIED: No stable@vger discussion of this SHA was found; that
+  search did not turn up a rejection either. The INT3472 delay commit
+  was not reviewed here and is not part of this verdict.
+
+ drivers/media/pci/intel/ipu-bridge.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
+index 4d292ee2be595..a88c05edbddcd 100644
+--- a/drivers/media/pci/intel/ipu-bridge.c
++++ b/drivers/media/pci/intel/ipu-bridge.c
+@@ -83,7 +83,7 @@ static const struct ipu_sensor_config ipu_supported_sensors[] = {
+ 	/* Omnivision OV02E10 */
+ 	IPU_SENSOR_CONFIG("OVTI02E1", 1, 360000000),
+ 	/* Omnivision ov05c10 */
+-	IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000),
++	IPU_SENSOR_CONFIG("OVTI05C1", 2, 480000000, 900000000),
+ 	/* Omnivision OV08A10 */
+ 	IPU_SENSOR_CONFIG("OVTI08A1", 1, 500000000),
+ 	/* Omnivision OV08x40 */
 -- 
 2.53.0
 
