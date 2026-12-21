@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874081;
-	b=nl7F4FO5xMR89l2B9cz+n5n9wgPguuEnsLTBWszRgC+KC+osEKKoujbOWeIW1BqNsfIo
-	 8AVXXzAWgl67c99Nl6HY48VioaAxF0o+MLF79Yysctp6mpXO9BOiEk6+vqVJSqaM4F6b1
-	 0xkv19MILcoXUnYGdExg7YHIDI/afvakNWDyBwWmaCq3NPGjzfhVVfVcEcxH043Fkgvnu
-	 t1CTFDrdbIEIhp75l1CAArGSWgq0l587TWW7eztGHFrTaVanPj3GQIo5hD7K2h1N6Vlkc
-	 gs84WCqC7NvfjFUOaxwh0e3Y7q6GJwwYHm+SP+/eVp6h5KbrIArmRdYszzSPAa9v0WA==
+	t=1797874083;
+	b=eVtYKIXQM8dJGcqxujsZfVG2leqMTicZLd2MRxPGT++cu7Oynxn3OL3J10yuV7+/OjPp
+	 d6aKM3wpnzMP/VB08Fnjor2G3nZj/5+xaCq9UXrcjpHg/UDsVhaJLJn4TwgrUzUMdfVAQ
+	 3xkuPJsF6UikZDJaZ190SNw/nc0vfkLTZw2hEqSYKCvNj+0szgJ73L2HITV0DlLZylYKi
+	 9k6MH2kwTHY+lkD1QTEELChkLDBmm7sNPX/mdld1sNBOWNDO8hosviPBe9GhiNz7zOlXb
+	 4xGtHA+zVsZpTdRg0Tx3ExP3bPC23FKZQukZmnAEbfcw0NoofANQzPS/Nox+PPy1pvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874083;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=T2poLZgTHBt1qXlSGyMel9dy3jHCH6Me1UJih8rEi2U=;
-	b=y24foy1+o0+Ku9Wh99BQnoL21QFKf4FOfODaZ5CVJMbG2p+KObgWG+a8ZuBM2uAQJNtF
-	 V35eBvd5XK+QQAhssDTmZ1e1YmJ97Uk3TcaNJ6K+NgiOlR7FHyLnFi41TJCGCkGxXKCv8
-	 xncOwM5aPfb7zLggAB79+xLPHJLTopDVr8SEQzHbpjYB+rIGLk99/NWXqG9wuIRTo6qjV
-	 4MZpqv2JDuLdriF3JGCe+79qfvYk22KpGBaGtBjllhShaCQCcgk/nRogJJKci8lIBHoTT
-	 ui9Me9GQZJ1Ot7zyi6D25XecMlc5RYS6Elhk8eGvOG5DW44XM6d8AufYIRSJeRY0pKg==
+	bh=hg75cfb5QWZ6TJLlxMSML5L2suWiEWBP9nxsIPmW0Zc=;
+	b=rXdVRb3oitM8arzFHkv7JGPDviteUlHDIFzhKgLV7I9VKcpQBwwPaDih0iGyVX72HP8p
+	 +yJEO7c3TGVR8uxEZdKXU84MXPJHYa+j+RaHRoI03cBVUrFwAnw5kx1N+rxknR7KtzVRT
+	 v5UmHPT5OQZHKbt5x4tQyxUA2t+Bzvrbc6+zAzn9+vcefit/zmSjYHZ/TniwP3M714/YU
+	 8p7eabiygaf9Cjb8mumXLw7O0sRr9CTulBv+58YE7UvHFTIleKyx8jfED//t+d+IeinUz
+	 rFZEcv7Bw+XdZ+d+0iMX5JUAoBktKLJ86ALsdWLkkWH46jSr8ip45AiyrE0U8fmJ/1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUmhUOLG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkhIOtMx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C637360E0E7E;
-	Mon, 21 Dec 2026 17:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BF66090858;
+	Mon, 21 Dec 2026 17:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUmhUOLG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956EE1F000DB;
-	Mon, 21 Dec 2026 17:28:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkhIOtMx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8111F000DB;
+	Mon, 21 Dec 2026 17:28:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874081;
-	bh=T2poLZgTHBt1qXlSGyMel9dy3jHCH6Me1UJih8rEi2U=;
+	s=k20260515; t=1797874083;
+	bh=hg75cfb5QWZ6TJLlxMSML5L2suWiEWBP9nxsIPmW0Zc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XUmhUOLGSrtM0kUiY2DC0QwXEqfyzhu1KHjEFuUHNQ1TvXgtIWAXJwoEFdnhEH89C
-	 6RZhrqNZULwUR2wqgsHjfQ/5QTQ0QkrxJsDKOBWgnFyVI7NYM3KRi4VuJR+Y83+sQr
-	 rHy519muEf9EYsyYmpCQnzk/iAoztUVMPGNf8x/2HD8hBw5jrr4mgNu2uixaF+Y9Hh
-	 98o7NSgy9se/8XT4dUCIGxQnSCpa6QD+xrb8fC8Ua536c2Aq+U5SHGNZMGn7JdZWPu
-	 CqsL14edSpAu9KaKok7SorN9I6+sRen7oilznAzGEhdIDKQOzHsA9xZtOA5WrV+QbO
-	 /5FkVij3JsAdA==
+	b=IkhIOtMx391OVyg9XcMpUiyNovsESc30lIFpuBnOa6NdAIHYcqYAyezqVfNWvVMWi
+	 81DyAptJvXjGwsRbnfagVN7GBEslRKWTgMhag3D1X6YYn4C9FSBDPROkB/kPdR9VsR
+	 P0BqKMCyns2oPNa9bo0Qqybxa44LnDNl3PEyoFnewkLlKmYXyssi7QakrWbrPBMCCT
+	 FOHX3nMvzUTvdchwYHrPfdgd/sfO8cF7qK1LWRcqf8C0Px8joFmWfhss8ViXzkY0dG
+	 fzOK1scjYOn6aZWGlNTdrt4yJy/J9+OarW/77YhDhgJlHKXO3EDcHK/N7MTK+upmfc
+	 3cQsI+B0RN/cw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Yi <zhangyi@everest-semi.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Anupama Kunkulagunta <akunkulagunt@nvidia.com>,
+	Sheetal <sheetal@nvidia.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
 	alsa-devel@alsa-project.org,
+	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: ES8389: Fix the issue of hpf_freq keep increasing
-Date: Mon, 21 Dec 2026 11:56:24 -0500
-Message-ID: <20261221171316.1184659-469-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/tegra: Add Tegra268 HDMI/DP codec ID
+Date: Mon, 21 Dec 2026 11:56:25 -0500
+Message-ID: <20261221171316.1184659-470-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,358 +75,287 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Yi <zhangyi@everest-semi.com>
+From: Anupama Kunkulagunta <akunkulagunt@nvidia.com>
 
-[ Upstream commit a34544701067e82f00ac643cbf584c6daece1e8a ]
+[ Upstream commit 42bbdb212cb37d3653ef7542114b8cd3e6263657 ]
 
-The problem is that on repeated stream runs the value of hpf_freq will keep on
-getting updated and drift away from the original setting.
-Until hpf_freq increases to a value higher than 1020, find_best_hpf_freq will return false.
+The Tegra268 HDMI/DP HDA codec reports codec ID 0x10de0037, which is
+not present in the Tegra HDMI codec driver's device table. Add this
+ID so the driver can bind to the Tegra268 codec.
 
-Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>
-Link: https://patch.msgid.link/20261030021312.2027-1-zhangyi@everest-semi.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Tegra268 uses the same HDMI/DP codec programming model as Tegra234.
+Reuse MODEL_TEGRA234 to enable DP MST, dynamic pin output assignment
+and HDMI interrupt trigger control for Tegra268.
+
+Signed-off-by: Anupama Kunkulagunta <akunkulagunt@nvidia.com>
+Signed-off-by: Sheetal <sheetal@nvidia.com>
+Link: https://patch.msgid.link/20261104102955.1089991-1-sheetal@nvidia.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `a34544701067` to the checked-out **Linux v7.3.6** tree. With
-the driver’s default 16 Hz high-pass filter setting and a supported 16
-kHz capture rate, the fourth capture setup returns `-EINVAL`. I
-reproduced that failure with the local driver’s HPF code. With the patch
-applied, ten consecutive setups succeeded, preserved the 16 Hz setting,
-and selected the same coefficients each time.
+**Backport `42bbdb212cb37` to the checked-out v7.3.6 tree.** Its Tegra
+HDMI driver already implements the required codec model, but its device
+table cannot match `0x10de0037`. The patch applies cleanly and the
+patched driver object compiles. A test using v7.3.6’s actual HDA
+matching function confirmed that the new ID selects `MODEL_TEGRA234` and
+all 13 existing entries retain their mappings. Physical playback on
+Tegra268 remains unverified.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** `ASoC: codecs: ES8389` is the subsystem prefix. The
-  verb is “Fix.” The stated intent is to stop repeated stream runs from
-  changing the saved HPF frequency.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Zhang Yi
-  <zhangyi@everest-semi.com>`, `Link:
-  https://patch.msgid.link/20261030021312.2027-1-zhangyi@everest-
-  semi.com`, and `Signed-off-by: Mark Brown <broonie@kernel.org>`. There
-  are no reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
-  trailers. [Original submission](https://patch.msgid.link/2026103002131
-  2.2027-1-zhangyi@everest-semi.com)
-- **1.3 Record:** The author describes frequency drift followed by a
-  failed lookup. The code clarifies which value exceeds 1020. The saved
-  table entry can reach at most 1020, but rescaling that entry for the
-  next capture can produce a larger lookup target. The message gives no
-  affected version or stack trace.
-- **1.4 Record:** This is an explicit functional fix. The diff also
-  validates mixer writes against the control’s published 0–1020 Hz
-  range.
+- **1.1 Record:** Subsystem `ALSA: hda/tegra`. Action `Add`. The stated
+  intent is to bind the existing Tegra HDMI/DP driver to the Tegra268
+  codec.
+- **1.2 Record:** The trailers, in order, are `Signed-off-by: Anupama
+  Kunkulagunta <akunkulagunt@nvidia.com>`, `Signed-off-by: Sheetal
+  <sheetal@nvidia.com>`, `Link:
+  https://patch.msgid.link/20261104102955.1089991-1-sheetal@nvidia.com`,
+  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  `Cc` trailers. [Original submission](https://patch.msgid.link/20261104
+  102955.1089991-1-sheetal@nvidia.com)
+- **1.3 Record:** The author identifies the hardware-reported ID and
+  states that Tegra268 uses Tegra234’s programming model. The described
+  failure is specific to driver binding. The message gives no affected
+  kernel version, crash trace, or playback test result.
+- **1.4 Record:** The subject describes the change directly. It corrects
+  a missing device match without changing executable code.
 
-## Phase 2 — Diff
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `sound/soc/codecs/es8389.c`, changes by **7
-  insertions and 10 deletions**. The three affected functions are
-  `find_best_hpf_freq()`, `es8389_hpf_set()`, and
-  `es8389_pcm_hw_params()`. [Commit
-  diff](https://gitorious.ti.com/cgit/ti-linux-kernel/ti-linux-
-  kernel/commit/sound?id=a34544701067e82f00ac643cbf584c6daece1e8a)
-- **2.2 Record:** The first two hunks remove the helper’s frequency
-  output parameter and its `*out = f` assignment. The mixer-setter hunk
-  rejects out-of-range input with `-EINVAL`, saves the requested value
-  after a successful active or idle write, and removes the debug message
-  about the rounded value. The final hunk updates capture setup to
-  obtain only the two hardware coefficients.
-- **2.3 Record:** This is a state-management bug. The driver used
-  `hpf_freq` for both the requested cutoff and a rounded table value
-  normalized to 48 kHz. The next setup multiplied that rounded value by
-  `48000 / capture_rate` again. The patch keeps the request in
-  `hpf_freq` and the coefficient choices in `hpfl` and `hpfr`. [Local
-  lookup and mixer code](/home/sasha/linux-
-  cve/sound/soc/codecs/es8389.c:102)
-- **2.4 Record:** The coefficient table, nearest-entry search, tie
-  handling, register masks, and scaled-target limit are preserved. The
-  intentional user-visible changes are stable mixer readback and
-  explicit rejection of values outside the advertised range. Regression
-  risk is low.
+- **2.1 Record:** One file, `sound/hda/codecs/hdmi/tegrahdmi.c`, changes
+  by **+1/−0**. The sole hunk edits `snd_hda_id_tegrahdmi[]`. No
+  function changes.
+- **2.2 Record:** Before the patch, an ordinary lookup of `0x10de0037`
+  reaches the table terminator. Afterward, it finds the new entry with
+  `driver_data = MODEL_TEGRA234`. This affects normal codec enumeration.
+  [Local table]( /home/sasha/linux-
+  cve/sound/hda/codecs/hdmi/tegrahdmi.c:292) · [HDA
+  matcher](/home/sasha/linux-cve/sound/hda/common/bind.c:21)
+- **2.3 Record:** This is a hardware-identification fix. The existing
+  probe sets `dp_mst`, `dyn_pin_out`, and `hdmi_intr_trig_ctrl` when the
+  matched model is `MODEL_TEGRA234`. [Tegra probe](/home/sasha/linux-
+  cve/sound/hda/codecs/hdmi/tegrahdmi.c:261)
+- **2.4 Record:** Regression risk is very low for existing devices. The
+  vendor/codec ID match is exact, and the test preserved every earlier
+  mapping. The remaining hardware-specific uncertainty is whether
+  Tegra268 behaves as the author describes during playback.
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Local blame attributes the writeback and both callers
-  to `87592da1a490` (“ASoC: codecs: ES8389: Add private members about
-  HPF”). Ancestry checks place its first mainline release in **v7.3**.
-  It was absent from v7.2, present in v7.3-rc1, and is an ancestor of
-  this checkout.
-- **3.2 Record:** There is no `Fixes:` trailer. Inspecting the blame-
-  identified commit directly confirmed that it added the mixer control,
-  the `*out = f` assignment, and both uses of `&es8389->hpf_freq`.
-- **3.3 Record:** The intervening local changes include `acc414eda8e9`,
-  which removed a redundant unsigned comparison, `c1e01ea35093`, which
-  addressed clock underflow, and `e588e2a1bab0`, which addressed resume
-  errors. The frequency writeback survived all three.
-- **3.4 Record:** Zhang Yi authored the original HPF implementation and
-  other ES8389 clock, initialization, and mixer changes. Mark Brown is a
-  listed ASoC maintainer. [Local maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 Record:** All required fields, register definitions, and callers
-  exist locally. The candidate references no companion commit, and the
-  unmodified diff passes the local application check.
+- **3.1 Record:** Blame attributes the split Tegra table to
+  `73cd0490819d2` and the present model-selection code to
+  `ad781b550f9a8`. This driver path and model check are present in
+  v6.17. A missing ID has no line to blame, and the history examined
+  identifies no commit that removed `0x10de0037`. There is no
+  established regression-introduction release.
+- **3.2 Record:** There is no `Fixes` target to follow. The
+  superficially similar `1148bb0c5827e` restored Tegra IDs `0x10de0033`
+  and `0x10de0035`.
+- **3.3 Record:** The closest local precedent is `5f4338e5633dc`, which
+  added Tegra238 to this same table with `MODEL_TEGRA234`. The candidate
+  is a standalone change.
+- **3.4 Record:** Anupama Kunkulagunta has prior sound contributions in
+  this checkout, including Tegra MVC change `116c535ea4770` and codec
+  IRQ change `b613e2b407503`. Takashi Iwai, the candidate’s committer
+  and final signatory, is a listed sound maintainer.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610)
+- **3.5 Record:** The upstream parent contains high-bit-rate audio
+  change `91efff289f410`, which is absent locally. It adds a separate
+  pin-setup callback. The ID entry uses none of its additions, as
+  confirmed by applying and compiling the candidate against v7.3.6
+  alone.
 
-## Phase 4 — Mailing-list review
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the commit by patch ID. It found v1
-  on October 23 and v2 on October 30, 2026. Mark Brown asked for
-  `-EINVAL` on out-of-range mixer input. Zhang Yi agreed and made that
-  change in v2. Brown then accepted v2 upstream. The retrieved threads
-  contain no outstanding objection or reviewer stable nomination. [v1
-  review](https://lore.kernel.org/linux-
-  sound/179330025628.62540.5715888103847414987.b4-review@b4/) · [v2
-  thread](https://lore.kernel.org/linux-
-  sound/20261030021312.2027-1-zhangyi@everest-semi.com/T/)
-- **4.2 Record:** `b4 dig -w` and the message headers identify `linux-
-  sound@vger.kernel.org` and Mark Brown as direct recipients, with
-  Takashi Iwai and Zhang Yi copied. Brown’s substantive review is
-  visible in the v1 thread.
-- **4.3 Record:** The commit link leads to the patch submission. A lore
-  search for the author’s drift description returned the two patch
-  threads. I found no separate user report, hardware test result, or
-  affected-user count.
-- **4.4 Record:** The fix was submitted as a single patch in both
-  revisions. The earlier six-patch driver series contained the original
-  HPF implementation, which is present locally. [Original HPF submission
-  ](https://patch.msgid.link/20260630072311.8427-6-zhangyi@everest-
-  semi.com)
-- **4.5 Record:** A stable-archive search for ES8389 returned nine
-  distinct ES8389 subjects. None mentioned HPF, capture, or drift.
-  Narrower archive queries returned HTTP 404. I found no stable-specific
-  technical objection or nomination in the material retrieved.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
+  revision, an unnumbered single patch submitted November 4, 2026.
+  Takashi Iwai replied that he had applied it. The two-message thread
+  contains no objections, requested changes, test results, or stable
+  nomination. [Submission](https://patch.msgid.link/20261104102955.10899
+  91-1-sheetal@nvidia.com) · [Maintainer
+  reply](https://lore.kernel.org/linux-sound/87y0b8u08g.wl-
+  tiwai@suse.de/)
+- **4.2 Record:** Original recipients included sound maintainers
+  Jaroslav Kysela and Takashi Iwai, Tegra maintainers Thierry Reding and
+  Jonathan Hunter, and the `linux-sound`, `linux-tegra`, and `linux-
+  kernel` lists. Iwai’s reply is the only review response in the
+  retrieved thread. [Original submission](https://patch.msgid.link/20261
+  104102955.1089991-1-sheetal@nvidia.com)
+- **4.3 Record:** The `Link` points to the patch submission. The archive
+  search found no separate user bug report or count of affected systems.
+- **4.4 Record:** The revision and sender searches identified one patch.
+  Neither the submission nor the reply names a companion patch.
+- **4.5 Record:** Stable-list searches for `Tegra268 HDMI codec` and
+  `0x10de0037` both returned “No results found.” [Stable archive
+  query](https://lore.kernel.org/stable/?q=0x10de0037)
 
-## Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** All three modified functions are private to the codec
-  driver. The existing mixer getter, capture teardown, and capture
-  unmute path establish how the saved state is read, retained, and
-  programmed.
-- **5.2 Record:** The lookup has exactly two local callers, the HPF
-  mixer setter and capture `hw_params`. The setter is the `put` callback
-  for `ADC HPF Freq Select`. The PCM callback is registered in
-  `es8389_ops.hw_params`. [Mixer registration](/home/sasha/linux-
-  cve/sound/soc/codecs/es8389.c:376) · [DAI
-  registration](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:913)
-- **5.3 Record:** The helper searches the upper triangle of `hpf_table`
-  and returns two register coefficients. An active mixer write programs
-  them through `regmap_update_bits()`. Capture setup caches them for
-  capture unmute. `es8389_pcm_hw_free()` clears `capture_rate` and
-  leaves `hpf_freq` in place for the next run. [Capture setup and
-  teardown](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:790) ·
-  [Capture unmute](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:898)
-- **5.4 Record:** The normal userspace capture path runs from
-  `SNDRV_PCM_IOCTL_HW_PARAMS` through `snd_pcm_hw_params()`, ASoC PCM
-  setup, and `snd_soc_dai_hw_params()` to the codec callback. A negative
-  codec return propagates to the PCM request. Mixer writes reach the
-  setter through `SNDRV_CTL_IOCTL_ELEM_WRITE`. [PCM
-  ioctl](/home/sasha/linux-cve/sound/core/pcm_native.c:3444) · [ASoC
-  codec dispatch](/home/sasha/linux-cve/sound/soc/soc-pcm.c:1243) ·
-  [Control ioctl](/home/sasha/linux-cve/sound/core/control.c:2057)
-- **5.5 Record:** Searching the local codec drivers found both uses of
-  this helper in ES8389. A search of neighboring Everest drivers found
-  no additional instance of this HPF calculation.
+- **5.1 Record:** No function is added or modified. The affected objects
+  are the ID table, its HDA module-device-table export, and the codec
+  driver that references it. [Driver registration](/home/sasha/linux-
+  cve/sound/hda/codecs/hdmi/tegrahdmi.c:308)
+- **5.2 Record:** `hda_bus_match()` dispatches to `hda_codec_match()`.
+  On a match, the latter saves the entry in `codec->preset`.
+  `hda_codec_driver_probe()` passes that entry to the registered
+  `tegrahdmi_probe()` callback. [Bus match](/home/sasha/linux-
+  cve/sound/hda/core/hda_bus_type.c:45) · [Probe
+  dispatch](/home/sasha/linux-cve/sound/hda/common/bind.c:124)
+- **5.3 Record:** `tegrahdmi_probe()` calls
+  `snd_hda_hdmi_generic_alloc()`, sets the three model flags, and calls
+  `tegra_hdmi_init()`. Initialization parses the codec and sets up its
+  converters and pins. [Tegra initialization and
+  probe](/home/sasha/linux-cve/sound/hda/codecs/hdmi/tegrahdmi.c:230)
+- **5.4 Record:** The Tegra controller’s probe worker calls
+  `azx_probe_codecs()` and `azx_codec_configure()`, which invokes
+  `snd_hda_codec_configure()` for each codec. Driver selection happens
+  during device setup, before an application opens an audio stream. The
+  core can try a generic fallback after a vendor match fails, so the
+  demonstrated impact is loss of the Tegra-specific path. Total audio
+  loss is unverified. [Controller worker](/home/sasha/linux-
+  cve/sound/hda/controllers/tegra.c:589) · [Per-codec
+  configuration](/home/sasha/linux-
+  cve/sound/hda/common/controller.c:1245) · [Generic
+  fallback](/home/sasha/linux-cve/sound/hda/common/bind.c:290)
+- **5.5 Record:** Five existing entries, `0x10de0031` through
+  `0x10de0035`, already use `MODEL_TEGRA234`. The candidate follows that
+  same pattern. [Local table](/home/sasha/linux-
+  cve/sound/hda/codecs/hdmi/tegrahdmi.c:301)
 
-## Phase 6 — Local applicability
+### Phase 6 — Local applicability
 
 - **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The local mixer setter and capture setup both pass
-  `&es8389->hpf_freq` to the lookup. [Local capture
-  call](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:793)
-- **6.2 Record:** The exact upstream diff passed `git apply --check
-  --verbose`. It also applied to a temporary copy of the local driver,
-  and Kbuild compiled the patched `es8389.o` against the checkout.
-  Backport difficulty is **clean apply**.
-- **6.3 Record:** A path-limited HPF history search and inspection of
-  the current function bodies found no equivalent fix. The temporary
-  build and test left the tracked driver untouched.
+  `1a0388846138`. Both the Tegra driver and the required probe branch
+  exist. The ID is absent. [Local Makefile](/home/sasha/linux-
+  cve/Makefile:2) · [Local driver](/home/sasha/linux-
+  cve/sound/hda/codecs/hdmi/tegrahdmi.c:271)
+- **6.2 Record:** `git apply --check --verbose` succeeded at line 303
+  with a −35-line offset. The same patch applied to a temporary copy of
+  the checked-out source and compiled without edits.
+- **6.3 Record:** Searches of local HDA code and path-limited history
+  found no equivalent match for `0x10de0037`. The before-patch matcher
+  test independently confirmed the miss.
 
-## Phase 7 — Subsystem context
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** under the requested classification.
-  This is the Everest ES8389 ASoC codec. `CONFIG_SND_SOC_ES8389` depends
-  on I²C and controls the driver’s inclusion.
-  [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1314) ·
-  [Build rule](/home/sasha/linux-cve/sound/soc/codecs/Makefile:586)
-- **7.2 Record:** The last 20 local `sound/soc/codecs` commits include
-  codec power, clock, mixer, and channel-count fixes. The subsystem is
-  active, and the file-specific history identifies the HPF defect’s
-  origin independently.
+- **7.1 Record:** ALSA HDA, NVIDIA Tegra HDMI/DisplayPort codec.
+  Criticality is **peripheral** because this change affects one hardware
+  ID.
+- **7.2 Record:** The HDA subsystem is actively maintained. Its 20 most
+  recent local commits include probe, unbind, and hardware-specific
+  fixes. The Tegra codec file itself has only four commits in the
+  checked-out history.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users recording through an
-  ES8389 on a system configured with this driver. The failing branch is
-  specific to capture.
-- **8.2 Record:** Ordinary capture setup is sufficient for a user with
-  access to the PCM device. The driver initializes the cutoff to 16 Hz
-  and advertises 16 kHz capture. At that rate, repeated setup and
-  teardown trigger the defect deterministically without a mixer write or
-  timing race. [Default cutoff](/home/sasha/linux-
-  cve/sound/soc/codecs/es8389.h:109) · [Probe
-  initialization](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:1099)
-  · [16 kHz clock coefficients](/home/sasha/linux-
-  cve/sound/soc/codecs/es8389.c:556)
-- **8.3 Record:** **MEDIUM severity**, a repeatable loss of recording
-  functionality. The compiled logic test produced the following results.
-  The fourth original lookup rejects **1104**, while the saved mixer
-  value is still **368**.
+- **8.1 Record:** The affected population is systems that expose codec
+  `0x10de0037` and enable `CONFIG_SND_HDA_CODEC_HDMI_TEGRA`. [Driver
+  Kconfig](/home/sasha/linux-cve/sound/hda/codecs/hdmi/Kconfig:80)
+- **8.2 Record:** The trigger is deterministic whenever the codec is
+  enumerated and normal vendor matching runs. HDA reads the ID from the
+  codec. The traced path requires no unprivileged application action or
+  timing window. [Hardware ID read](/home/sasha/linux-
+  cve/sound/hda/core/device.c:71)
+- **8.3 Record:** **Medium severity** for affected hardware. The missing
+  match prevents the Tegra driver from selecting its display-audio
+  configuration. Neither the code change nor the report establishes a
+  crash, corruption, security issue, or complete playback failure.
+- **8.4 Record:** Benefit is direct for the affected codec. Risk to
+  other devices is very low. The before-and-after test preserved all 13
+  old entries, selected the intended model for the new ID at two
+  revision values, and left the neighboring unlisted IDs unmatched.
 
-  | Capture setup at 16 kHz | Original lookup target | Original mixer
-  readback | Original result | Patched result |
-  |---|---:|---:|---|---|
-  | 1 | 48 | 45 Hz | Success | Success, 16 Hz |
-  | 2 | 135 | 136 Hz | Success | Success, 16 Hz |
-  | 3 | 408 | 368 Hz | Success | Success, 16 Hz |
-  | 4 | 1104 | 368 Hz | `-EINVAL` | Success, 16 Hz |
+### Phase 9 — Stable rules and decision
 
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The patch restores repeatable capture with the default cutoff.
-  A genuinely unrepresentable frequency at a given rate still takes the
-  existing error path, and the first valid setup selects the same
-  coefficients before and after the change.
-
-## Phase 9 — Synthesis
-
-- **9.1 Record:** The local failure, passing patched test, clean
-  application, successful object build, and resolved maintainer feedback
-  favor backporting. The user-visible trade-off is that mixer readback
-  now consistently reports the requested cutoff. Physical-device
-  behavior and field prevalence remain unverified.
-- **9.2 Record:** The six requested criteria give the following results.
-  [Local stable rules](/home/sasha/linux-
+- **9.1 Record:** Evidence for inclusion is the verified matching
+  failure, an existing compatible model identified by the submitter, a
+  one-line diff, a clean application, a successful compile, and a
+  passing matcher test. The material limitation is the absence of a
+  Tegra268 hardware test. End-to-end board enumeration and playback
+  remain unverified.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  local stable rules explicitly admit device-ID additions independently
+  of the serious-bug criterion. [Stable kernel rules](/home/sasha/linux-
   cve/Documentation/process/stable-kernel-rules.rst:9)
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Removing the writeback
-  preserves the request. Repeated-setup and mixer-boundary tests passed.
-  |
-  | Fixes a real user-visible bug | PASS | A supported capture
-  configuration reaches `-EINVAL` on the fourth setup. |
-  | Important issue | PASS | Normal recording setup fails with the
-  driver default. |
-  | Small and contained | PASS | One codec file, three private
-  functions, +7/−10. |
-  | No new feature or API | PASS | Uses the existing mixer control, DAI
-  callback, and register fields. |
-  | Applies to the local tree | PASS | Exact diff applies cleanly and
-  the patched object compiles. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The driver object compiled and
+the actual matching logic passed before-and-after tests. Physical
+playback was outside the test. |
+| Fixes a real functional issue | PASS | The unpatched table misses the
+hardware ID identified in the submission. |
+| Important crash, security, corruption, or deadlock issue | FAIL | The
+established impact is hardware recognition. The device-ID exception
+applies. |
+| Small and contained | PASS | One insertion in one existing table. |
+| No new feature implementation or API | PASS | The entry selects an
+existing probe branch. |
+| Applies to the local tree | PASS | Clean application and successful
+object build on v7.3.6. |
 
-- **9.3 Record:** No exception is needed. This qualifies as a driver
-  correctness fix.
-- **9.4 Record:** The verified capture failure and the small,
-  independently applicable correction justify backporting this commit to
-  v7.3.6.
+- **9.3 Record:** The qualifying exception is **a new device ID for an
+  existing driver**.
+- **9.4 Record:** Include the commit as written for this checkout. No
+  prerequisite or backport adjustment was identified.
 
-## Verification
+### Verification
 
-| Phase | Verification action and result |
+| Phase | Actions and results |
 |---|---|
-| 1 | Matched the supplied subject against path-limited history and read
-the full commit message and trailers with `git show`. |
-| 2 | Checked the complete changed-file list, `--numstat`, all four diff
-hunks, `git diff --check`, and the surrounding local code. Confirmed one
-file and +7/−10. |
-| 3 | Ran line-range `git blame`, inspected the introducing commit and
-the later comparison change, checked release ancestry with `git merge-
-base --is-ancestor`, and searched file, author, and helper history with
-path limits. |
-| 4 | Ran `b4 dig` by commit, then `-a`, `-w`, and `-m` separately after
-the installed version rejected combined modes. Read all three v1
-messages, both v2 messages, and the earlier HPF review. Direct web
-fetches were inaccessible. `b4` retrieved the threads, and a broader
-archive query supplied the stable subjects after narrow searches failed.
-|
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to verify both helper callers, callback registration, ioctl
-dispatch, error propagation, teardown, unmute, and neighboring codec
-patterns. |
-| 6 | Checked `git describe`, the Makefile version, local HPF history,
-exact patch application, and tracked-file status. Kbuild produced the
-patched x86-64 object, and `nm` confirmed the mixer setter and PCM
-callback were compiled. |
-| 7 | Read `MAINTAINERS`, Kconfig, the codec Makefile, and the last 20
-path-limited codec commits. |
-| 8 | Compiled and ran the original and patched table lookup, getter,
-setter, capture HPF block, and teardown in a userspace harness with
-hardware I/O stubbed. Confirmed the fourth-run failure, ten successful
-patched runs, stable coefficients, active and idle mixer writes, range
-endpoints, invalid inputs, and rate-dependent rejection. |
-| 9 | Compared those results with the local stable rules. Verification
-covers the driver object and HPF logic. A physical ES8389 capture test,
-the number of affected users, and independent hardware testing remain
-unverified. |
+| 1 | Located the exact subject in path-limited upstream history. Read
+the Git author, committer, full message, and trailers. Confirmed the
+commit is an ancestor of `origin/master`. |
+| 2 | Inspected `git show`, `--numstat`, the local ID macro, table, and
+probe. Confirmed one insertion and no function changes. `git diff
+--check` passed. |
+| 3 | Blamed the table and model branch. Read file and author histories,
+inspected the prior ID restoration and high-bit-rate change, and checked
+ancestry with `git merge-base --is-ancestor`. The historical path lookup
+at v6.16 found no such file. The v6.17 lookup found the model check. |
+| 4 | Ran `b4 dig -c 42bbdb212cb37` with its revision, recipient, and
+mbox options. Read both thread messages. Direct archive-page fetches
+failed, but public-inbox mbox queries succeeded for the submission,
+related mail, and stable-list searches. |
+| 5 | With no semcode tool available, traced registration, matching,
+probe dispatch, controller enumeration, generic fallback, and the model
+flags through local source. Compared the five sibling model entries. |
+| 6 | Checked HEAD and the Makefile, searched local code and file
+history for the ID, and compared the local file to the upstream parent.
+Ran the apply check and compiled the patched translation unit as an
+x86-64 object using the v7.3.6 build environment. The tracked driver
+file remained unchanged. |
+| 7 | Checked `MAINTAINERS`, the 20-entry `sound/hda` history, and the
+history of `tegrahdmi.c`. |
+| 8 | Ran a host-side harness with the checkout’s `hda_codec_match()`,
+ID macros, and before-and-after tables. All assertions passed. Checked
+the host’s enumerated HDA IDs. Neither was Tegra268, so physical
+playback and generic-fallback behavior on that codec remain
+**unverified**. |
+| 9 | Checked the six criteria against the local stable rules, including
+their explicit device-ID provision. |
 
 **YES**
 
- sound/soc/codecs/es8389.c | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ sound/hda/codecs/hdmi/tegrahdmi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/soc/codecs/es8389.c b/sound/soc/codecs/es8389.c
-index fcf5db7bfcdfd..9e275516e619f 100644
---- a/sound/soc/codecs/es8389.c
-+++ b/sound/soc/codecs/es8389.c
-@@ -99,7 +99,7 @@ static const u32 hpf_table[10][10] = {
- 	{496, 244, 121, 60, 31, 17, 11, 8, 0, 0}
+diff --git a/sound/hda/codecs/hdmi/tegrahdmi.c b/sound/hda/codecs/hdmi/tegrahdmi.c
+index ebb6410a48313..0b9bed98e8cdf 100644
+--- a/sound/hda/codecs/hdmi/tegrahdmi.c
++++ b/sound/hda/codecs/hdmi/tegrahdmi.c
+@@ -303,6 +303,7 @@ static const struct hda_device_id snd_hda_id_tegrahdmi[] = {
+ 	HDA_CODEC_ID_MODEL(0x10de0033, "SoC 33 HDMI/DP",	MODEL_TEGRA234),
+ 	HDA_CODEC_ID_MODEL(0x10de0034, "Tegra264 HDMI/DP",	MODEL_TEGRA234),
+ 	HDA_CODEC_ID_MODEL(0x10de0035, "SoC 35 HDMI/DP",	MODEL_TEGRA234),
++	HDA_CODEC_ID_MODEL(0x10de0037, "Tegra268 HDMI/DP",	MODEL_TEGRA234),
+ 	{} /* terminator */
  };
- 
--static bool find_best_hpf_freq(u32 target_hz, u8 *hpf1, u8 *hpf2, u32 *out)
-+static bool find_best_hpf_freq(u32 target_hz, u8 *hpf1, u8 *hpf2)
- {
- 	int best_row = -1, best_col = -1;
- 	u32 min_diff = U32_MAX;
-@@ -118,7 +118,6 @@ static bool find_best_hpf_freq(u32 target_hz, u8 *hpf1, u8 *hpf2, u32 *out)
- 				min_diff = diff;
- 				best_row = i;
- 				best_col = j;
--				*out = f;
- 			}
- 		}
- 	}
-@@ -147,27 +146,25 @@ static int es8389_hpf_set(struct snd_kcontrol *kcontrol,
- 	u32 freq;
- 	bool hpf;
- 
-+	if ((ucontrol->value.integer.value[0] > 1020) || (ucontrol->value.integer.value[0] < 0))
-+		return -EINVAL;
-+
- 	if (es8389->hpf_freq == ucontrol->value.integer.value[0])
- 		return 0;
- 
- 	if (es8389->capture_rate) {
- 		freq = (ucontrol->value.integer.value[0] * 48000) / es8389->capture_rate;
- 
--		hpf = find_best_hpf_freq(freq, &es8389->hpfl, &es8389->hpfr, &es8389->hpf_freq);
-+		hpf = find_best_hpf_freq(freq, &es8389->hpfl, &es8389->hpfr);
- 		if (!hpf)
- 			return -EBUSY;
- 
--		if (es8389->hpf_freq != ucontrol->value.integer.value[0])
--			dev_dbg(component->dev, "At the %u Hz sampling rate, %ld Hz could not be obtained."
--				"the frequency has been set to the closest value, %u Hz\n",
--				es8389->capture_rate, ucontrol->value.integer.value[0], es8389->hpf_freq);
--
- 		regmap_update_bits(es8389->regmap, ES8389_ADC_HPF1, 0x0f, es8389->hpfl);
- 		regmap_update_bits(es8389->regmap, ES8389_ADC_HPF2, 0x0f, es8389->hpfr);
- 	} else {
--		es8389->hpf_freq = ucontrol->value.integer.value[0];
- 		dev_dbg(component->dev, "PCM_STREAM_CAPTURE is not active.retain the input frequency\n");
- 	}
-+	es8389->hpf_freq = ucontrol->value.integer.value[0];
- 
- 	return 1;
- }
-@@ -790,7 +787,7 @@ static int es8389_pcm_hw_params(struct snd_pcm_substream *substream,
- 	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
- 		es8389->capture_rate = params_rate(params);
- 		freq = (es8389->hpf_freq * 48000) / params_rate(params);
--		hpf = find_best_hpf_freq(freq, &es8389->hpfl, &es8389->hpfr, &es8389->hpf_freq);
-+		hpf = find_best_hpf_freq(freq, &es8389->hpfl, &es8389->hpfr);
- 		if (!hpf) {
- 			dev_err(component->dev, "The HPF frequency is invalid\n");
- 			return -EINVAL;
+ MODULE_DEVICE_TABLE(hdaudio, snd_hda_id_tegrahdmi);
 -- 
 2.53.0
 
