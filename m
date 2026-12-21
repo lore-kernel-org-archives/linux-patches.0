@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873401;
-	b=LDBqPzrtAUitYIshRdYWUUeY2e6OL0HIGUfqiMoHYH/0x66NvXX47sbAog842HBmDNV8
-	 kck6PSuICvzYdjqtLGL7hH3TXn8g2o4PvB9+4WQH/L0q3qo8KN1kukxpXMMlG/u67Dno1
-	 s+lXr+cd4MVbY5lU8H1Mo5gfhUtGvRfSTlF8FD3fkKbUiV+HgfwvpAcpsOZNo47+DBjjZ
-	 8UuhLP+5rP3mwdJvZUCTOQKJ9uNA3feIDGxddFOlAyrTmjsnREn1lPiBqLaN63MH49ESD
-	 EiXAZ7sDHLMxaQwgG9bMG7HKRpP6cp8WmfmPpv5HB/8LyRnwYKZ7mRWKn9FJnabfmbg==
+	t=1797873404;
+	b=AVecoYTV4V0UMZ57TvztymmgoW08uuosz3cSzX5rTymMEwYZsHLPRNy37gzSJsCrUcwP
+	 vTejEgnrJ+9D+V1sTWGD3mltAtSdID8Jcc9u3rwa7qsWzyZp/zfuhpUjzFV9o2woPwOT4
+	 NCtxsgQFa/NqyX+UJaDnO+HJTF9vnBmtJ8Bs2NbyTgBFhpFWavORvWK6EctGT3du4k7pA
+	 9/DgvKZh2cxy0oKpRysDPAeNDCJ4UydrQILSfeqRWIMJg95P4/QXUFBIFL3M0W01uChDn
+	 Sp2XSr5Ov0+TuW9ywWL/82km0w4Zm3MLzgg6KY1c8wMOVsNazpoKVt1RNuNkJafJ9VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873404;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lIzskb97XTIM+RStIlA576CBX/RG1tUNbhgyqNvm8s8=;
-	b=oGo6zJf5nlxa7iLA0zPjdQK7lQcXrnIcIqbqRO8oSZWF7y9VJdmTLiqgBA4gIhGUwXHS
-	 pYVzAhhclw1ngeVU6yezp54K551dEP3BanV3taqKARuWxwAMDL4qXNPMCOE5gAAHDKMSi
-	 8dBrTD+i4P1T5HfFySimN7MSEqksG+FuKEjgwXO2Ld8WgDxZMLcjWSzWcla8kPon/T981
-	 2iPJQkZykaKXrsvpMBsajdHUtM/wybgur48+4xBuIEqA63hzXhLk22Z8t9Zp8ly7d/wXN
-	 3W3NX0wnbzfws5wTqKRDTQTxXW9mV+mAF7ieU6MIVtO4pfDpGkjM/HRebw5UNu7f0Qg==
+	bh=ClSHGNUvhKT47IL6Mzy10MAeVc3tD+p0Ag1+oz2646E=;
+	b=ty65bn3dguJYyiu0t8l8xpDgTzYz+pAUj+/K/8PRI/zz0l/hCE4sp57xABlV5U0973qP
+	 iwP1z/B5Oqfq+7DyixXYniDe4KD6+FLzhIW3bbQ6EIbaip3BkrVmbjxg0g/rEs4R3aaSG
+	 oA95jzoTCiJv9ldzj1UX3c/zemDiAVzo1mzZF47m2b7QRkZswgnQl4NO+4q3akF/ecr47
+	 f1EV3Gpf4wPs7uCiIRKvfNv8t4sSValEaCMI59Pq0SahnVf8ossf0hMFhxx0VTFMpoXBZ
+	 rFAanqfSUrT9Zmh+xNsJ2pQME3TZhxojhu++fBGlCyfzConT5/ZeOCZC6SS/6WJ080A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjo0ml9z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NzL/s+Kq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DD6606E11A;
-	Mon, 21 Dec 2026 17:16:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98DB606E13C;
+	Mon, 21 Dec 2026 17:16:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjo0ml9z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261A31F000E8;
-	Mon, 21 Dec 2026 17:16:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzL/s+Kq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411A91F008B5;
+	Mon, 21 Dec 2026 17:16:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873401;
-	bh=lIzskb97XTIM+RStIlA576CBX/RG1tUNbhgyqNvm8s8=;
+	s=k20260515; t=1797873403;
+	bh=ClSHGNUvhKT47IL6Mzy10MAeVc3tD+p0Ag1+oz2646E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bjo0ml9zrCpZkkGAo+KgGgMIyiC/IEDlO2chgyasiCLSCfMTAp+Y14X25z8d4hmPg
-	 XMdZSx4RwWNLVNIwr3PLESFCb68kBj+ePK2Oc8riCrjRMZV+gE8AsEzigIBf/DJCc/
-	 PAvB/89MgfEBKA9Mk+DzkoOj6dp9uUJoHdX/oMH1FszkAcGGZlWDnwRx5klswmPMbK
-	 U3ESOcDxkR3udEbR66q7/yxVm4+DwRyYlwh+S0x+b0Y7YdmdvPqplmbWMpDSlcUxAZ
-	 XMrvIpr8INRjd2Z3XHpP3N+arNPj1md3Egwe+TjmKaHq0eEdjS77S40QErGFqxn0aI
-	 v/Rm1QRdU/JDQ==
+	b=NzL/s+KqNaEE0e5t/KAlYQFq6u41kTg6YyadBAnFYvj3kAMF/ABTSSzXw9EPcs2rs
+	 p/MtyiSSLZbGQZbYv/wk0cqzQIXNQHaC3g3q5oFjemy7M+9aN8gxPxB2vc5A5Nc3M+
+	 v0SqDXmhdB3zJD/nxgFyWOUxcmLSqww0O6kzih679t2jdLG3FIPPW6wmeT5MxP+WV4
+	 8kMfeaOPRZ0mTpv6jPX52FVTJEQRkVC5uwHogSzCAkytEHrRM3bobdKizfH7CVmjUb
+	 SzPcQbuJcjRKdMmuSthXvSJ0sVYXtfWZ7sFs3nFaFVPxSoMwSjoiv2r+++ba+4nQbI
+	 KFbHaTczjPmFA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	matthias.bgg@gmail.com,
+	alsa-devel@alsa-project.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: mdio: realtek-rtl9300: suppress sysfs bind/unbind attributes
-Date: Mon, 21 Dec 2026 11:50:25 -0500
-Message-ID: <20261221171316.1184659-110-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8195: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 11:50:26 -0500
+Message-ID: <20261221171316.1184659-111-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,387 +76,315 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Markus Stockhausen <markus.stockhausen@gmx.de>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit fe7a07ff5194e3b0168ca65c5e0ebde689eb73a9 ]
+[ Upstream commit 4169b6a5cdd350a6ad47525ec117eb887234b5f5 ]
 
-The Realtek MDIO driver relies on devm managed resources for lifetime
-management and allocates its internal central controller structure
-otto_emdio_priv via devm_kzalloc(). This can lead to a use-after-free
-in the following sitauation:
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-- If the driver is removed or unbound via sysfs the controller devm
-  cleanup is triggered immediately. A corrupt devicetree might produce
-  a load failure and a cleanup too.
-- However the MDIO buses are allocated with devm_mdiobus_alloc_size()
-  and are reference counted. So if a MAC driver still holds a reference
-  to a PHY device on the bus, the mii_bus will remain alive.
-- Any action that is run for the buses afterwards still relies on the
-  availability of the central priv structure. This will access already
-  freed memory.
-
-There are multiple mitigations to choose from
-
-- Clone all controller->priv data into the bus->priv structure.
-- disable sysfs bind/unbind attributes
-- Check for "bus->state != MDIOBUS_REGISTERED" in all callbacks
-
-This SoC-integrated MDIO controller cannot be physically hot-plugged
-and manual unbinding gives no benefit. The driver is usually
-integrated into the kernel and not loaded as a module. Avoid a
-complex driver rewrite (data duplication) for now and set
-suppress_bind_attrs to true to prevent unbinding via sysfs. This
-mitigates issues for the known use cases.
-
-Signed-off-by: Markus Stockhausen <markus.stockhausen@gmx.de>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20260831143439.2404484-7-markus.stockhausen@gmx.de
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The one-line `suppress_bind_attrs` change should be applied to this
-7.3.6 tree. It closes a real use-after-free on sysfs unbind of the
-RTL9300 MDIO driver, and the buggy lifetime pattern is already in this
-checkout.
+**Backport commit `4169b6a5cdd3` to the checked-out Linux v7.3.6 tree.**
+On MT8195 Cherry boards, unbinding the audio front end, or failing probe
+after its DMA pool has been assigned, leaves `dev->dma_mem` set. The
+next probe of the same device returns `-EBUSY` before the driver can
+register the audio component. The one-line fix applies cleanly, and its
+managed helper is already present in v7.3.6. [MT8195
+probe](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
+pcm.c:3066) · [Cherry board configuration](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:282) · [DMA
+assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [net: mdio: realtek-rtl9300] [suppress] [turn off sysfs
-bind/unbind for the Otto MDIO platform driver]. The verb is not "fix",
-but the body describes a use-after-free.
+- **1.1 Record:** Subsystem `ASoC: mediatek: mt8195`. The action verb is
+  *Use*. The claimed intent is to release the device’s reserved-memory
+  assignment on removal by using managed initialization.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+  <liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark
+  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. The scope of the
+  review is addressed in phase 4. [Commit’s Link trailer](https://patch.
+  msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com)
+- **1.3 Record:** The author identifies a missing release on removal.
+  The message gives no affected version, user report, stack trace, or
+  observed symptom. The failed-reprobe consequence comes from the local
+  code.
+- **1.4 Record:** This is a resource-lifetime fix under a helper-
+  conversion subject. The original probe acquires an assignment that
+  neither its error exits nor its remove callback release.
 
-**Step 1.2**
-Record: Tags in the applied commit: `Reviewed-by: Andrew Lunn
-<andrew@lunn.ch>`, `Link: https://patch.msgid.link/20260831143439.240448
-4-7-markus.stockhausen@gmx.de`, `Signed-off-by: Markus Stockhausen`,
-`Signed-off-by: Jakub Kicinski`. No `Reported-by`, no syzbot, no
-`Tested-by`, no `Cc: stable`. The original mailing-list copy of this
-same text also carries `Fixes: 24e31e4747698 ("net: mdio: Add RTL9300
-MDIO driver")`. That tag is absent from the candidate text presented
-here.
+### Phase 2 — Diff and correctness
 
-**Step 1.3**
-Record: `otto_emdio_priv` is allocated with `devm_kzalloc()`. Sysfs
-unbind (and a failed probe) runs devm cleanup immediately. MDIO buses
-come from `devm_mdiobus_alloc_size()` and stay alive if a MAC still
-holds a PHY. Later bus operations dereference the freed controller
-private data. Symptom is a use-after-free, not a logged oops in the
-message. No affected-version range is stated. The author treats
-`suppress_bind_attrs` as a mitigation, and lists stronger alternatives
-(copy priv into each bus, or reject callbacks when `bus->state !=
-MDIOBUS_REGISTERED`).
+- **2.1 Record:** One file, `sound/soc/mediatek/mt8195/mt8195-afe-
+  pcm.c`, changes by `+1/−1`. The only modified function is
+  `mt8195_afe_pcm_dev_probe()`.
+- **2.2 Record:** The single hunk changes
+  `of_reserved_mem_device_init(dev)` to
+  `devm_of_reserved_mem_device_init(dev)`. Both use `memory-region`
+  index zero. The managed helper allocates a cleanup record, performs
+  the assignment, and registers the record on success. The probe keeps
+  its existing error check. [Managed helper](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:804)
+- **2.3 Record:** Successful attachment to an active region allocates an
+  `rmem_assigned_device` and puts it on the OF assignment list. Release
+  removes the entry, invokes the backend’s release callback, and frees
+  the entry. For the coherent pool used on Cherry, the callback clears
+  `dev->dma_mem`. The physical carveout remains reserved for reuse. [OF
+  assignment](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) ·
+  [OF release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:778) ·
+  [Coherent-pool release](/home/sasha/linux-
+  cve/kernel/dma/coherent.c:358)
+- **2.4 Record:** The cleanup covers both unbind and later probe
+  failure. Devres releases resources in reverse registration order, so
+  the pool stays attached while subsequently registered audio resources
+  unwind. The additional allocation can return `-ENOMEM` before
+  assignment. With `CONFIG_OF_RESERVED_MEM` disabled, the stub’s error
+  changes from `-ENOSYS` to `-EOPNOTSUPP`. Both errors terminate probe.
+  [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540) · [Configuration
+  stubs](/home/sasha/linux-cve/include/linux/of_reserved_mem.h:58)
 
-**Step 1.4**
-Record: This is a bug fix written as a mitigation. "suppress" plus the
-use-after-free description is the whole point of the change.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame identifies Trevor Wu’s `4d408ea0282c`, *ASoC:
+  mediatek: mt8195: support reserved memory assignment*. Its diff added
+  initialization without teardown. Ancestry checks place it after v5.16,
+  in v5.17-rc1 and v5.17, and in the checked-out HEAD.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
+  blame-identified commit and the subsequent history of this file.
+  `863da1c17616` changed probe error reporting. Later remove-path fixes
+  addressed clock or runtime-PM cleanup.
+- **3.3 Record:** Recent local changes include IRQ lookup error
+  propagation (`ab550348af9d`) and runtime-resume error handling
+  (`7f031d2077ff`). Neither supplies the missing release. The candidate
+  was posted in a series and works independently of the sibling driver
+  conversions.
+- **3.4 Record:** Mukesh Ojha authored the corresponding MT8186 and
+  MT8188 conversions, among others. The path-limited author search
+  establishes that contribution. `MAINTAINERS` identifies Liam Girdwood
+  and Mark Brown for ASoC. [ASoC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The prerequisite is `b71ace1a003e`, which introduced
+  the managed OF helper. It is an ancestor of HEAD. The local header
+  declares it, the core exports it, and the patched driver object
+  references that symbol.
 
-**Step 2.1**
-Record: One file, `drivers/net/mdio/mdio-realtek-rtl9300.c`, one line
-added in `otto_emdio_driver.driver`. Scope is a single-file surgical
-change.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2**
-Record: Before, the platform driver exposes sysfs `bind` and `unbind`.
-After, `suppress_bind_attrs = true` skips those attributes
-(`drivers/base/bus.c` only calls `add_bind_files()` when the flag is
-clear). Normal probe, MDIO read/write, and module unload are unchanged.
-`really_probe()` also skips `CONFIG_DEBUG_TEST_DRIVER_REMOVE` when the
-flag is set.
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. It found v1
+  patch **37/42** and v2 patch **9/12**. The v2 cover letter records a
+  rebase and carried review credit. Mark Brown’s v1 feedback concerned
+  splitting the cross-subsystem submission. The saved 16-message v2
+  thread contains no objection or stable nomination specific to patch 9.
+  V2 was the latest matching revision found. [V1 patch](https://patch.ms
+  gid.link/20260705194019.2565498-5-mukesh.ojha@oss.qualcomm.com) · [V2
+  patch](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-September/112572.html) · [V2 cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, MediaTek
+  maintainers Matthias Brugger and AngeloGioacchino Del Regno, and the
+  sound and MediaTek lists were included. Brown committed the patch. **I
+  did not count Dudau’s trailer as independent MT8195 review evidence.**
+  His archived review explicitly covers the HDLCD, Komeda, and Mali-DP
+  display drivers. [Dudau’s
+  review](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-July/109417.html)
+- **4.3 Record:** The commit links to the patch submission. I found no
+  MT8195 hardware failure report, affected-user count, or hardware test
+  result. Two targeted lore bug-report queries returned HTTP 404.
+- **4.4 Record:** V2 contains 12 conversions. The MT8195 AFE patch uses
+  the existing core helper and changes one driver. The separately posted
+  MT8195 SOF patch is for a different driver. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
+- **4.5 Record:** I found no stable-specific nomination, objection, or
+  rationale for this fix. Direct archive access was incomplete. A
+  broader stable-inbox query returned 379 messages, with no matching
+  MT8195 audio fix in the filtered results. This search result carries
+  no weight in the verdict.
 
-**Step 2.3**
-Record: [use-after-free / lifetime] [MDIO bus objects are refcounted and
-can outlive the devm-managed `otto_emdio_priv` they point at. The patch
-does not free that pointer safely. It removes the sysfs unbind trigger.]
+### Phase 5 — Call paths and reachability
 
-In this tree the lifetime bug is present:
+- **5.1 Record:** The sole modified function is
+  `mt8195_afe_pcm_dev_probe()`. The corresponding local remove callback
+  conditionally suspends the AFE and returns. [Remove
+  callback](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
+  pcm.c:3225)
+- **5.2 Record:** The driver registers the function as its platform
+  `.probe` callback for `mediatek,mt8195-audio`. The driver core reaches
+  it through `really_probe()` → `call_driver_probe()` →
+  `platform_probe()`. This is a binding operation, outside the PCM
+  streaming and IRQ paths. [Driver registration](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3242) · [Platform
+  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481)
+- **5.3 Record:** DMA-mask setup, allocations, clock acquisition, IRQ
+  setup, and component registration follow reserved-memory assignment.
+  Errors at these stages can unwind probe. Both failed probe and unbind
+  reach `device_unbind_cleanup()`, which runs `devres_release_all()`.
+  [Probe body](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3066) · [Core
+  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+- **5.4 Record:** On Cherry, the enabled AFE references `afe_mem`, a
+  non-reusable `shared-dma-pool` with `no-map`. Its coherent backend
+  rejects a second assignment to the same device while `dev->dma_mem` is
+  set. Administrative sysfs unbind and bind can reach that path. [Pool
+  description](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:182) · [DMA
+  backend](/home/sasha/linux-cve/kernel/dma/coherent.c:338) · [Sysfs
+  handlers](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **5.5 Record:** The local MT8192 driver pairs its unmanaged
+  initialization with `devm_add_action_or_reset()` and a reserved-memory
+  release callback. This provides an in-tree example of the same
+  lifetime requirement. [MT8192 probe](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
 
-- `otto_emdio_probe()` allocates `priv` with `devm_kzalloc()` and has no
-  `remove` callback.
-- `otto_emdio_probe_one()` stores `chan->priv = priv` in memory owned by
-  the `mii_bus`.
-- `otto_emdio_read_c22()` / `write_c22()` / `read_c45()` / `write_c45()`
-  call `otto_emdio_bus_to_priv()` and take `priv->lock` with no
-  `bus->state` check.
-- `__mdiobus_read()` calls `bus->read` with no state check.
-- `mdiobus_free()` only `put_device()`s the bus. A PHY that is still
-  referenced keeps the bus, because `device_add()` holds the parent and
-  that reference is dropped only in device release.
-- `phy_attach_direct()` does `get_device()` on the PHY and sets
-  `dev->phydev`. `phy_remove()` cancels the state machine and does not
-  call `phy_detach()`, so the netdev keeps the PHY.
-- Devres runs in reverse order, so bus unregister/free happens before
-  `priv` is freed. A later `phy_mii_ioctl()` `SIOCGMIIREG` path calls
-  `mdiobus_read()` on that bus and touches freed memory.
+### Phase 6 — Local applicability
 
-**Step 2.4**
-Record: The line is obviously correct and is the usual driver-core way
-to mark a non-removable SoC device. Regression risk is limited to losing
-manual bind/unbind. It does not fix module removal or a probe that fails
-after a bus has already been registered and an external PHY reference
-has been taken. The author says those are outside the known cases: the
-controller is not hot-pluggable, and the driver is usually built-in.
-`phy_attach_direct()` also `try_module_get()`s a different bus owner,
-which blocks `rmmod` while a PHY from another module is attached.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The unmanaged call is present at line 3066, and the
+  driver file matches HEAD.
+- **6.2 Record:** `git apply --check --verbose` succeeded with a 50-line
+  offset and no edits. In a temporary export of HEAD, I applied the
+  exact upstream diff and cross-built the ARM64 AFE composite object,
+  the OF reserved-memory object, and the coherent DMA object.
+- **6.3 Record:** Driver inspection, platform cleanup inspection, and
+  path-limited history found no equivalent release in this tree. The
+  prerequisite helper is present, but the local MT8195 driver still
+  calls the unmanaged initializer.
 
-## Phase 3: Git history
+### Phase 7 — Subsystem context
 
-**Step 3.1**
-Record: `priv = devm_kzalloc()` and the platform driver skeleton come
-from `24e31e4747698` ("net: mdio: Add RTL9300 MDIO driver", 2025-04-10,
-Chris Packham). That commit is an ancestor of HEAD. Later commits in
-this file refactor register access and add RTL931x; they do not add a
-remove path or `suppress_bind_attrs`.
+- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. This is the
+  MediaTek MT8195 ASoC audio front end, selected by
+  `CONFIG_SND_SOC_MT8195`. [Driver Kconfig](/home/sasha/linux-
+  cve/sound/soc/mediatek/Kconfig:316)
+- **7.2 Record:** The last 20 local commits under `sound/soc/mediatek`
+  show active maintenance, including MT8195 clock, IRQ, startup, and
+  probe-error fixes. Blame separately establishes the age of this
+  particular omission.
 
-**Step 3.2**
-Record: The mailing-list patch has `Fixes: 24e31e4747698`. `git merge-
-base --is-ancestor 24e31e4747698 HEAD` succeeds. That commit introduced
-this driver and the devm lifetime pattern. No intermediate fix for
-unbind is in this file's history.
+### Phase 8 — Impact and risk
 
-**Step 3.3**
-Record: Recent history on this file is Markus Stockhausen's RTL9300/931x
-refactor (May–June 2026) plus `89a8a1eef2d44` (RTL931x C22 page
-selection). None of those commits is a prerequisite for this one line.
-The change is standalone, even though it was sent as part of a larger
-series.
+- **8.1 Record:** Exposure is platform- and configuration-specific. The
+  in-tree Acer Tomato and HP Dojo descriptions include the affected
+  Cherry configuration.
+- **8.2 Record:** The trigger is a successful pool assignment followed
+  by unbind or a later probe failure, then another probe of the same
+  device. The sysfs bind controls are mode `0200`. I verified an
+  administrative path. Field frequency and an unprivileged trigger
+  remain unverified.
+- **8.3 Record:** **HIGH functional impact on an affected device:** the
+  second assignment returns `-EBUSY`, the AFE probe exits, and audio
+  component registration cannot complete. The OF assignment entry also
+  remains allocated. I found no evidence of a kernel crash, data
+  corruption, or security impact.
+- **8.4 Record:** The benefit is restoring audio-driver recovery after a
+  failed probe or rebind. Regression risk is low. The patch changes one
+  initialization call, uses an existing helper, and leaves the streaming
+  path untouched. The additional allocation and disabled-config errno
+  difference are the identified costs.
 
-**Step 3.4**
-Record: Markus Stockhausen is the main recent author of this driver (15
-commits on `drivers/net/mdio/` in this tree). Andrew Lunn, the MDIO
-maintainer, reviewed the applied commit. Jakub Kicinski applied it.
+### Phase 9 — Decision
 
-**Step 3.5**
-Record: No new helper or structure is required. `suppress_bind_attrs`
-exists in `include/linux/device/driver.h` in this tree. The patch can be
-applied on its own.
+- **9.1 Record:** The evidence for backporting is the verified stale
+  assignment, the resulting `-EBUSY` on a board configuration present in
+  this tree, the available prerequisite, clean application, and
+  successful targeted tests. The limits are lack of an on-board run,
+  unknown field incidence, and unverified driver-specific independent
+  review.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7).
 
-## Phase 4: Mailing list
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Release ordering checked,
+patched ARM64 objects built, isolated assignment and managed-release
+test passed. Hardware testing remains unverified. |
+| Fixes a real bug affecting users | PASS | A stale pool attachment
+prevents the AFE from rebinding on the identified board configuration. |
+| Important issue | PASS | The affected device loses audio-driver
+availability on reprobe. |
+| Small and contained | PASS | One function, one file, `+1/−1`. |
+| No new feature or API | PASS | Calls a helper already declared and
+exported by v7.3.6. |
+| Applies to this tree | PASS | Exact diff applied and compiled without
+adjustment. |
 
-`b4 dig` needs a commit that is in the local repository, and
-lore.kernel.org returned an Anubis challenge. The thread was read from
-MARC.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver resource-cleanup and recovery fix.
+- **9.4 Record:** Backport the upstream change as written to v7.3.6.
 
-**Step 4.1**
-Record: Cover letter and patch are on linux-netdev. Cover:
-https://marc.info/?l=linux-netdev&m=178820553233342 (2026-08-31, `[PATCH
-net-next v15 00/13]`). This change is "net: mdio: realtek-rtl9300:
-suppress sysfs bind/unbind attributes" in that series. The series went
-through v1–v15 while adding RTL838x/RTL839x support. The unbind problem
-showed up in review: v8 tried to keep `priv` alive until the last bus
-was released; v11 dropped that as too complex and switched to
-`suppress_bind_attrs`; v13 reworded the text to say the mitigation is
-enough for now; v14 added the `Fixes:` tag. The submitted v15 diff
-matches the candidate. No NAK is visible in the cover-letter changelog.
+### Verification
 
-**Step 4.2**
-Record: The series was sent to netdev and reviewed by Andrew Lunn across
-revisions (his comments are in the cover-letter changelog). The applied
-commit carries his `Reviewed-by`. The individual v15 mail body retrieved
-from MARC does not yet contain that trailer; it was recorded on the
-applied commit. Jakub Kicinski's `Signed-off-by` is the maintainer
-apply.
-
-**Step 4.3**
-Record: There is no bugzilla, syzbot, or user crash report. The use-
-after-free was found during review of the net-next series (changelog
-credits Sashiko). Severity in the writeup is a use-after-free if the
-driver is unbound while a MAC still holds a PHY.
-
-**Step 4.4**
-Record: The other 12 patches add RTL83xx support, polling, page
-tracking, and PHY attach/detach hooks. They are feature work and are not
-needed for this line. This patch's `Fixes:` target is the original
-driver, which is already in 7.3.6.
-
-**Step 4.5**
-Record: No stable-list discussion was retrieved. Lore search was
-blocked. Nothing in the netdev cover letter says the patch should be
-kept out of stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: The only modified function-level object is the
-`otto_emdio_driver` initializer. No function body changes.
-
-**Step 5.2**
-Record: `module_platform_driver()` registers it. Unbind is reached from
-sysfs `unbind` (`drivers/base/bus.c`) and from
-`CONFIG_DEBUG_TEST_DRIVER_REMOVE` in `really_probe()`
-(`drivers/base/dd.c`). Callers of the vulnerable bus ops are phylib:
-`mdiobus_read()` / `mdiobus_c45_read()`, including `phy_read()` and
-`phy_mii_ioctl()`.
-
-**Step 5.3**
-Record: After the flag is set, driver core simply omits the bind/unbind
-sysfs files. No new callees.
-
-**Step 5.4**
-Record: Reachable from userspace. Root can write the platform device
-name to `/sys/bus/platform/drivers/mdio-rtl9300/unbind` while a switch
-port netdev still has `phydev` set. A later `SIOCGMIIREG` ioctl reads
-the bus. Unprivileged users cannot unbind the driver.
-
-**Step 5.5**
-Record: No other MDIO driver under `drivers/net/mdio/` sets
-`suppress_bind_attrs` in this tree. The same devm-priv-versus-
-refcounted-bus pattern is specific to this driver's `chan->priv`
-pointer.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL =
-3`, `SUBLEVEL = 6`, tagged 2026-11-23). `drivers/net/mdio/mdio-realtek-
-rtl9300.c` exists. `suppress_bind_attrs` is not set. The use-after-free
-pattern has been here since the driver was added in 2025, well before
-v7.3 (2026-10-18).
-
-**Step 6.2**
-Record: Clean apply with a line offset. The upstream hunk is around line
-827; this file has the same `otto_emdio_9310_info` / `otto_emdio_ids` /
-`otto_emdio_driver` block at lines 727–765. No conflicting local change.
-
-**Step 6.3**
-Record: `git log --grep='suppress_bind' -- drivers/net/mdio/
-drivers/net/phy/` found nothing. This bug is not already fixed here.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: [networking / MDIO, `drivers/net/mdio`] [PERIPHERAL].
-`MDIO_REALTEK_RTL9300` depends on `MACH_REALTEK_RTL || COMPILE_TEST`.
-Users are RTL9300/9310 switch SoCs.
-
-**Step 7.2**
-Record: The file is actively reworked (about 30 commits since the driver
-was added, mostly 2026). The lifetime bug is original, not an accident
-of last month's refactor.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific. Only systems that bind `realtek,rtl9301-mdio`
-or `realtek,rtl9311-mdio`.
-
-**Step 8.2**
-Record: Trigger is root unbinding `mdio-rtl9300` through sysfs while a
-MAC holds a PHY, or a debug kernel with
-`CONFIG_DEBUG_TEST_DRIVER_REMOVE`. Ordinary traffic does not hit it.
-Unprivileged users cannot trigger it.
-
-**Step 8.3**
-Record: [use-after-free in MDIO read/write, mutex and regmap on freed
-`otto_emdio_priv`] [HIGH]. That is an oops if the path is taken. It is
-not a default-boot crash.
-
-**Step 8.4**
-Record: Benefit is closing a real oops on a supported unbind interface
-for hardware that cannot be hot-unplugged. Risk is one boolean in the
-driver initializer. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: use-after-free on a concrete sysfs operation; one line; `Fixes:`
-target is in this tree; context matches; MDIO maintainer reviewed it;
-netdev maintainer applied it; failure mode is an oops.
-
-Against: no user or syzbot report; the author calls it a mitigation and
-left probe-failure and a full lifetime rewrite unfixed; the patch rode
-along in a net-next feature series; only root can hit the path this
-change closes.
-
-Unresolved: lore itself could not be fetched (Anubis). Andrew Lunn's
-review mail was not retrieved separately; his `Reviewed-by` is taken
-from the applied commit message. No stable-list thread was found.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. One boolean, standard driver-core
-   flag, maintainer review. No runtime test report is in the message.
-2. Fixes a real bug that affects users? PASS. Sysfs unbind of a bound
-   MDIO controller frees `priv` while phylib can still call `bus->read`.
-3. Important issue? PASS. Use-after-free, severity high, root-triggered,
-   narrow hardware.
-4. Small and contained? PASS. One line, one driver.
-5. No new features or APIs? PASS. It removes a userspace unbind
-   interface that the driver cannot implement safely.
-6. Can apply to this tree? PASS. Same driver struct, bug present, no
-   missing dependency.
-
-**Step 9.3**
-Record: Not a device-ID, quirk-table, DT, build, or documentation
-exception. It qualifies as a normal bug fix.
-
-**Step 9.4**
-This tree still has the broken lifetime. The patch is the small,
-contained way to stop the unbind path that actually reaches it. The rest
-of the v15 series should not come with it.
-
-## Verification
-
-- [Phase 1] Parsed the candidate subject and body. Tags present:
-  Reviewed-by Andrew Lunn, Link to `20260831143439.2404484-7`, SOB
-  Markus Stockhausen and Jakub Kicinski. No Reported-by, syzbot, Tested-
-  by, or Cc: stable.
-- [Phase 1] MARC copy of that patch (`m=178821427442201`) matches the
-  body and the one-line diff, and includes `Fixes: 24e31e4747698`.
-- [Phase 2] Local driver: `devm_kzalloc` of `priv` at line 667,
-  `chan->priv = priv` at line 547, bus ops at lines 381–428, no
-  `.remove`, no `suppress_bind_attrs`.
-- [Phase 2] `mdiobus_free()` is `put_device()` (`mdio_bus_provider.c`);
-  `devm_mdiobus_*` release order is unregister then free
-  (`mdio_devres.c`).
-- [Phase 2] `phy_remove()` does not call `phy_detach()`;
-  `phy_attach_direct()` does `get_device()` and sets `dev->phydev`.
-  `phy_mii_ioctl()` `SIOCGMIIREG` calls `mdiobus_read()` with no bus-
-  state check.
-- [Phase 2] `bus.c` skips bind/unbind files when `suppress_bind_attrs`
-  is set. `really_probe()` skips test-remove when the flag is set.
-- [Phase 3] `git blame` on the probe allocation and driver struct:
-  introduced by `24e31e4747698` (2025-04-10). `git merge-base --is-
-  ancestor 24e31e4747698 HEAD` is true.
-- [Phase 3] `git log --oneline -30 -- drivers/net/mdio/mdio-realtek-
-  rtl9300.c` shows no prior unbind fix. Author log shows Markus
-  Stockhausen as the recent driver author.
-- [Phase 4] MARC cover letter `m=178820553233342`: net-next v15 of 13,
-  changelog v8 lifetime fix, v11 switch to `suppress_bind_attrs`, v14
-  `Fixes:` tag. Lore and patchwork fetches returned 403 (Anubis). `b4
-  dig` was not usable: the commit is not in this repository.
-- [Phase 5] Call path checked in `mdio_bus.c`, `phy.c`, and
-  `include/linux/phy.h` (`phy_read` -> `mdiobus_read`).
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is 7.3.6. Driver
-  struct at lines 759–765 matches the hunk context. `git log
-  --grep=suppress_bind` on the MDIO/PHY directories is empty.
-- [Phase 7] `MDIO_REALTEK_RTL9300` is `tristate`, depends on
-  `MACH_REALTEK_RTL || COMPILE_TEST`.
-- [Phase 8] Failure mode is a use-after-free on root sysfs unbind, not a
-  default boot path.
-- UNVERIFIED: The separate mail where Andrew Lunn added `Reviewed-by`
-  was not fetched. No stable@vger archive hit was retrieved.
+| Phase | Verification actions and results |
+|---|---|
+| 1 | Located the exact commit by a file-limited subject search. `git
+show` confirmed the author, committer, body, four trailers, and blob
+IDs. |
+| 2 | Read the full patch, local probe and remove functions, both header
+configurations, OF bookkeeping, and devres implementation. Confirmed the
+one-line scope, allocation failure behavior, and cleanup order. |
+| 3 | Ran line-limited blame, inspected the introducing and helper
+commits, checked release and HEAD ancestry, and searched path-limited
+file, author, and helper history. Confirmed introduction in v5.17 and
+helper availability in HEAD. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
+saved thread, cover letters, and review replies. Direct web and mailbox
+requests encountered 403/503 responses. `b4` recovered the submission
+and thread. The narrow stable query returned 404, and the broader
+archive search yielded no relevant discussion. |
+| 5 | Traced platform dispatch, driver-core unwind, sysfs permissions,
+OF attachment and release, coherent and CMA backend selection, Cherry
+board references, and sibling-driver cleanup. Confirmed the `-EBUSY`
+return and its propagation before audio registration. |
+| 6 | Checked the release tag, Makefile, worktree-to-HEAD match, patch
+application, ARM64 configuration, object architecture, and helper
+reference/definition with `nm`. The first scratch build lacked an
+internal scheduler include dependency. After exporting the missing HEAD
+headers, all targeted objects built successfully. The checkout’s driver
+file remained unchanged. |
+| 7 | Read the driver Kconfig and Makefile, ASoC and MediaTek
+`MAINTAINERS` entries, and the last 20 path-limited subsystem commits. |
+| 8 | Ran an isolated AArch64 userspace test under QEMU using the tree’s
+coherent assignment/release functions and managed-wrapper code, with
+mocked OF lookup and devres plumbing. It confirmed `-EBUSY` on duplicate
+assignment and successful reuse across two managed release cycles. An
+actual MT8195 bind/unbind run and real-world incidence remain
+**unverified**. |
+| 9 | Compared the verified failure, prerequisite, patch scope, build,
+and test results with the local stable rules. The decision rests on the
+local code and verified recovery behavior. |
 
 **YES**
 
- drivers/net/mdio/mdio-realtek-rtl9300.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/mediatek/mt8195/mt8195-afe-pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/mdio/mdio-realtek-rtl9300.c b/drivers/net/mdio/mdio-realtek-rtl9300.c
-index 9ce2b78075320..7ff82cfacfe09 100644
---- a/drivers/net/mdio/mdio-realtek-rtl9300.c
-+++ b/drivers/net/mdio/mdio-realtek-rtl9300.c
-@@ -761,6 +761,7 @@ static struct platform_driver otto_emdio_driver = {
- 	.driver = {
- 		.name = "mdio-rtl9300",
- 		.of_match_table = otto_emdio_ids,
-+		.suppress_bind_attrs = true,
- 	},
- };
+diff --git a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
+index 8e38c50a8bd44..5bbac0e6ccf87 100644
+--- a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
++++ b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
+@@ -3063,7 +3063,7 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	struct reset_control *rstc;
+ 	int i, irq_id, ret;
+ 
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to assign memory region\n");
  
 -- 
 2.53.0
