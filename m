@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873646;
-	b=3qguPsFssmQYl4PM1JYNN1CyxuhE4JJwXh3wryqzUmxmbFg7IqUYzngCWSz396DH6PUs
-	 XxIeqkXZTCWeUE8jiZY1vr0RvGC5S4z6RKzk7Jur8+00jZX+S8WWXnHqhtYO+bC5taGoY
-	 fBOuQt1KCTZqF/KZnxrb1WVhDpZ3/GVldjb/pUWyDMyRX9zxjI/qziD2K9riWWPdM+n5u
-	 HUc/owZz52xNRDC8uyy29kfYOhsCROKsPAm/523x+dDkdFcnB/Lypq1rHT2+sEyQG+Lqa
-	 9yx0rgoLs4Gdgs4nXIVl02iw6a8lKOPSwaG7cBejUA33PcyXg27o6w3VUOsknhTzu0Q==
+	t=1797873648;
+	b=SYY4G45gl798JLhj+s2ArqD6kOO3uKyr1fDLDVSPGF7wOWhcrOdH2+En7anqdbtW8Kah
+	 NZoxT1vIoKyNQFqfqim1YxsvDbZUju2Oin1RkXCvoVpMBqiNW03KAl3/7oKx+iptfjh7W
+	 CesGtXr6wxAVB7gWXqIRh/zm3OdIjyZQpiwukUY5kflFSjTvP1BnLux+4YSnhsyaVBMnb
+	 27W96GSB/y03u+vj+J1pwWyFNld9xiRHQj1NNLCmsaa8XwvSKV7VuTWI4CSnWCd99X6aE
+	 BuZ2GIOYY3ROfUOUuDBKPl0ad1ysCuqnNqAUGaP5CQQnl/0e+Rn0AMWCvJIFgM+W46Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873648;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=X/PPZ7B2i/GFj47ABYhNy9RP29xtQ4wznxw2dA+96DE=;
-	b=vA1c+wZWeG8vOwXzVVr8Dhr67Hi32bvmSQslH/4rtWrrumyo/yvu6gcLkQS4N3oZIQNe
-	 oleVtA3mJBpV584LlZXSRlrZRhP0l3IVaLRoZf+xAXcGntcObCblxkrv5d9qsiknw1DfC
-	 BDVTLPzbUBCe95nVEE8HL1Abif1boCxqLlhVVhpA7CWOfLlOZVyCVtdGAWksFfI+zGS5V
-	 mTGtBluQNd46AarQ6VUkC7nFDG6YLUgd3HwDg2xXtxDyl39+/hV3d1NLYZF+Ke7Dc1+/m
-	 ndvveS2yb2szq7DIvqRlGFlmXb+JakSZ+4MOOWJJF68ZKiTAm92zVdXIK7AmnnzW0jQ==
+	bh=mbmy82hhz0W4kyat0ihdrIfL8PWVynkc71W/IwPI49g=;
+	b=rmXoSmDkWTzd2+Y+H1o+o+m+rUV71Yv1USYZ3mWHLrGer2M/eEJOe8BGMCg7MB+HK9OL
+	 aPrY3rC2fZ5YEk3/nLm8FKusVRc7ZEqdwRNbWJhHPUXDEMJvZc+QeoUtlpSbxQ/98g2H6
+	 FrfqVi87V80KlCxSvFx+vtdpE18XTeTQfXNN77Mh9vjnAXaRQFRZu9qihCzq5DdkqsVx7
+	 AP28Q3/PS95Gv7EB9ucNYYqJGpw00f9TC6o81nTqq4OyoSDa4MVWECx8UGKChVb2Zpt7L
+	 x5ALB0a188zea4aQnE18MdapevLirRfsIGWgrQL3ngxt0M0Ngyl+GzPG52i5TA/PWMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1bl+0Xu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaTcBUwR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F8A606E131;
-	Mon, 21 Dec 2026 17:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D602607B8E1;
+	Mon, 21 Dec 2026 17:20:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1bl+0Xu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C39321F000E8;
-	Mon, 21 Dec 2026 17:20:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaTcBUwR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CCD01F000DB;
+	Mon, 21 Dec 2026 17:20:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873645;
-	bh=X/PPZ7B2i/GFj47ABYhNy9RP29xtQ4wznxw2dA+96DE=;
+	s=k20260515; t=1797873648;
+	bh=mbmy82hhz0W4kyat0ihdrIfL8PWVynkc71W/IwPI49g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z1bl+0XuJvGBi/D32LFULT3iLgR8fGL6RpQcfmMmhv7Q4pU9ENdY7Jgb2BNv1rNk2
-	 SoHizkUnHhwtZ2ZAmUmZJICondU2wjkpRCTcL3vr+wgDhyRcITygxPzqM4vDE+PDJB
-	 he4kyA+hbtDOCaCZk2609o1e2/NTyjfTsTym7ghQ4GrNBGP3lZHkYUECrDzkraVtKO
-	 orsUZKmqRyw6aff8PUyB/RwMa7YBi6mrQdUnwRAD7Y95EUwlYk3zOFXHmabLRYBcLW
-	 z6qabqJO/Lujwinn9vGi/2W9Om8ZmZEaW+Ojpzcb3MSYgWMXMK7DLnyOFA8zuJ4GYN
-	 quyxTfc4zXKEw==
+	b=FaTcBUwR/o3NxdURPIszVYUsYnMRQPWye38cn1htFN2HAtcYL8WN/k43WWBg9TP/U
+	 x/PCFAgaZfdpH35Id4xtflBDENOtXGC2/9G5CygRVY1MEPhIJyzs8VbVmYU66rCDXI
+	 ZSu3h7jiWoDqyiyv1UqWwwcWQzdxgsg6YLfY3h6NzkRRYrTS/FzXpFYvUjSDzdS5yj
+	 fvOECG+kBwPFZKa1FvmyEwvo282xe9ZUYeg5aoCVE7fAntJhdHYWFjj0a1g8b7DyQN
+	 xd1Sp5CvbMMA9Sx137XHtHTjiMRMTZQounDx5ItvX6nPjFtKTKEd3CoYjIZesP3hYf
+	 I5IEOU/snPvYg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cian Ruane <cian.ruane1@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Ilya Maximets <i.maximets@ovn.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add quirk for Huawei MateBook X Pro 2020
-Date: Mon, 21 Dec 2026 11:52:39 -0500
-Message-ID: <20261221171316.1184659-244-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests: forwarding: use KHDR_INCLUDES in CFLAGS
+Date: Mon, 21 Dec 2026 11:52:40 -0500
+Message-ID: <20261221171316.1184659-245-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,336 +75,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cian Ruane <cian.ruane1@gmail.com>
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 
-[ Upstream commit f82a447ceebd1012d4dcbc48a4404c7e85d55109 ]
+[ Upstream commit f1f4394a8bb466f05acd143057fbe2c5f6ed67a4 ]
 
-The Huawei MateBook X Pro 2020 (MACHC-WAX9) has a combined headphone and
-microphone jack, but the BIOS marks pin 0x19 as unconnected (0x411111f0).
-As a result the headset microphone is missing and only the internal
-microphone is available.
+KHDR_INCLUDES is typically used to include headers from the kernel
+source directory instead of only relying on the ones from the host: they
+can be missing or outdated.
 
-The mic mute LED on the F7 key does not follow the capture mute state
-either. The machine uses the PCI subsystem vendor ID 0x1e83 (Huaqin)
-rather than 0x19e5, so the Huawei vendor-wide quirk that sets up the LED
-does not match.
+The kselftest doc recommends assigning KHDR_INCLUDES to CFLAGS in a
+target Makefile. lib.mk will set KHDR_INCLUDES to "-isystem
+$(top_srcdir)/usr/include" if the user didn't set it, e.g. if the kernel
+was built in a different build directory.
 
-Add a fixup that configures pin 0x19 as a headset microphone without its
-own jack detection and chains to ALC269_FIXUP_HEADSET_MODE, which enables
-headset mode and the mic mute LED. This is the MACHR-WX9 fixup without
-its other pin overrides. The remaining BIOS pin defaults work, and pin
-0x14, which the MACHR-WX9 uses for a second speaker pair, produces no
-sound on this machine. Configuring pin 0x19 with presence detection
-(0x04a11040) does not work either: the jack state drops to unplugged
-while the headset is still connected.
+Other net targets have KHDR_INCLUDES added to their CFLAGS.
 
-Tested on: HUAWEI MACHC-WAX9 (MateBook X Pro 2020), BIOS 1.26,
-Ubuntu 26.04 (kernel 7.0.0-38-generic, with this patch backported).
-
-Signed-off-by: Cian Ruane <cian.ruane1@gmail.com>
-Link: https://patch.msgid.link/20261027234732.6893-1-cian.ruane1@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://docs.kernel.org/dev-tools/kselftest.html#contributing-new-tests-details
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Reviewed-by: Ilya Maximets <i.maximets@ovn.org>
+Link: https://patch.msgid.link/20260904-net-sft-nf-khdr_includes-v1-2-92455af428e9@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f82a447ceebd` to the checked-out Linux v7.3.6 tree.** The
-Huawei MateBook X Pro 2020 loses a physical headset input because its
-BIOS marks the microphone pin as disconnected. Its F7 microphone-mute
-indicator also misses the existing Huawei LED quirk. The fix selects one
-subsystem ID, overrides one pin, and uses headset and LED handling
-already present in v7.3.6. The upstream diff needs a context adjustment.
-I verified that the adjusted patch applies and compiled the affected
-driver object. [Verified v7.3.6 backport](/tmp/machc-
-review.FohiYmyg/machc-v7.3.6.patch)
+Backport `f1f4394a8bb4` to the checked-out **Linux v7.3.6** tree. I
+reproduced a build failure in its `ipmr` forwarding selftest. With older
+multicast-routing headers in the compiler’s system search path, the
+unpatched build failed on undefined `MRT_FLUSH` and `MRT6_FLUSH`. The
+exact candidate patch built the same source successfully. GCC’s header
+trace confirmed that it selected the kernel tree’s exported headers.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `ALSA: hda/realtek:` · `Add` · Apply a model-specific
-audio quirk for the Huawei MACHC-WAX9. |
-| 1.2 Tags | `Signed-off-by: Cian Ruane <cian.ruane1@gmail.com>` ·
-`Link:
-https://patch.msgid.link/20261027234732.6893-1-cian.ruane1@gmail.com` ·
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are all the
-trailers. The author’s hardware test is recorded in the body. |
-| 1.3 Failure and cause | The author reports that BIOS 1.26 sets pin
-`0x19` to `0x411111f0`, leaving only the internal microphone available.
-The machine’s PCI subsystem vendor is `0x1e83`, while the Huawei LED
-fallback matches `0x19e5`. The author tested the patch on the physical
-laptop with Ubuntu 26.04 kernel `7.0.0-38-generic`. |
-| 1.4 Hidden fix | The subject says “Add quirk,” but the body identifies
-two observable failures. It also records why the precise pin value
-matters. Enabling independent presence detection made a connected
-headset appear unplugged. [Original submission](https://patch.msgid.link
-/20261027234732.6893-1-cian.ruane1@gmail.com) |
+| 1.1 | Subsystem `selftests: forwarding`. Action `use`. The intent is
+to pass the configured kernel-header include path to the forwarding
+selftest compiler. |
+| 1.2 | The committed trailers, in order, are `Link` to the kselftest
+documentation, `Signed-off-by: Matthieu Baerts (NGI0)
+<matttbe@kernel.org>`, `Reviewed-by: Ilya Maximets
+<i.maximets@ovn.org>`, `Link` to the patch submission, and `Signed-off-
+by: Jakub Kicinski <kuba@kernel.org>`. There are no other committed
+trailers. [Documentation](https://docs.kernel.org/dev-
+tools/kselftest.html#contributing-new-tests-details) ·
+[Submission](https://patch.msgid.link/20260904-net-sft-nf-
+khdr_includes-v1-2-92455af428e9@kernel.org) |
+| 1.3 | The author identifies missing or outdated host headers as the
+problem. The target omits `KHDR_INCLUDES` from `CFLAGS`, so setting the
+header directory in the selftest build system does not pass it to GCC.
+The message gives no compiler diagnostic or affected version. |
+| 1.4 | The subject reads like Makefile consistency work. The before-
+and-after build establishes that it fixes a compilation failure. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c`, **11 additions, 0
-deletions**. Three data declarations change. No function is added or
-modified. |
-| 2.2 Hunk behavior | The first hunk adds the private fixup ID. The
-second gives it a one-pin override, `0x19 = 0x04a11140`, and chains it
-to `ALC269_FIXUP_HEADSET_MODE`. The third selects it for subsystem ID
-`1e83:3e21` during normal codec probe. |
-| 2.3 Mechanism | The local HDA parser skips pins marked
-`AC_JACK_PORT_NONE`. The replacement value describes an external
-microphone and sets `AC_DEFCFG_MISC_NO_PRESENCE`, so the driver can use
-the input without relying on that pin’s faulty jack detection. [Pin
-parser](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:209) ·
-[Jack detection](/home/sasha/linux-cve/sound/hda/common/jack.c:29) |
-| 2.4 Quality and risk | The exact subsystem match and single-pin
-override keep regression risk low. The author tested the alternative
-with presence detection and found it unreliable. The patch also avoids
-overriding speaker pin `0x14`, which the author found produced no sound
-on this model. |
+| 2.1 | One file, one hunk, two insertions, zero deletions. The
+additions are `CFLAGS += $(KHDR_INCLUDES)` and a blank line. No function
+changes. [Forwarding Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/net/forwarding/Makefile:1) |
+| 2.2 | Before the patch, the normal `ipmr.c` compile command omitted
+the configured kernel-header directory. Afterward, it included
+`-isystem` with that directory. The change affects compilation of the
+generated test executable. |
+| 2.3 | Build-system correctness. `ipmr.c` uses IPv4 and IPv6 multicast-
+routing definitions that older host headers can lack. Both sets of
+definitions were missing in the controlled failing build. [IPv4
+use](/home/sasha/linux-
+cve/tools/testing/selftests/net/forwarding/ipmr.c:66) · [IPv6
+use](/home/sasha/linux-
+cve/tools/testing/selftests/net/forwarding/ipmr.c:96) |
+| 2.4 | The fix is surgical. `+=` preserves the target’s other flags and
+uses the existing selftest header-selection mechanism. Both the default
+path and an explicitly configured path worked in testing. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Local blame traces the neighboring Huawei entries and
-headset-to-LED chain to `aeeb85f26c3b`, the Realtek driver split.
-Upstream-parent blame traces the neighboring 2019 MACHR-WX9 entry to
-`11bdeb33df05`. Neither establishes when the 2020 laptop first exhibited
-the firmware problem. Its first affected kernel release is unverified. |
-| 3.2 Fixes target | There is no `Fixes:` trailer to follow. The
-reported cause is a firmware pin default and a missing machine match. |
-| 3.3 File history | Recent local changes include a headset-microphone
-fix for ASUS (`7c0b34f98b0a`) and mute-LED support for HP
-(`40ce3ee67f23`). The 2019 Huawei quirk and the neighboring HONOR entry
-are absent from local ancestry. They explain the diff context mismatch.
-|
-| 3.4 Author | The path-limited HDA history search from January 2025
-found this submission as Cian Ruane’s only match. The author supplied
-the hardware test. Takashi Iwai, listed as a SOUND maintainer, committed
-the patch. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610) |
-| 3.5 Prerequisites | The new entry refers directly to
-`ALC269_FIXUP_HEADSET_MODE`. That fixup already chains to
-`ALC255_FIXUP_MIC_MUTE_LED` locally. The 2019 Huawei quirk is an example
-cited by the author, with no reference to its ID in the added code.
-[Local fixup chain](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:4897) |
+| 3.1 | Blame attributes the `TEST_GEN_PROGS := ipmr` entry to
+`05068eaa67b2`, which introduced the C test without the include flag.
+Its first mainline release was v7.1, verified by ancestry across the
+release boundary. [Target declaration](/home/sasha/linux-
+cve/tools/testing/selftests/net/forwarding/Makefile:136) |
+| 3.2 | The committed message has no `Fixes` trailer. The **posted v1**
+did name `05068eaa67b2`. Inspecting that commit confirmed the Makefile
+omission, and `git merge-base --is-ancestor` confirmed it is in local
+`HEAD`. Subsequent commit `e02bf5e7aa4a` extended the test to IPv6.
+[Posted patch](https://lore.kernel.org/all/20260904-net-sft-nf-
+khdr_includes-v1-2-92455af428e9@kernel.org/) |
+| 3.3 | The latest local change to the forwarding Makefile is the
+addition of `ipmr`. The IPv6 extension changed `ipmr.c`. The candidate
+was patch 2/2, and patch 1/2 changed only the netfilter Makefile. |
+| 3.4 | Baerts is listed as an MPTCP maintainer. His local networking-
+selftest history includes MPTCP, OpenVPN, and Open vSwitch changes. He
+also authored the companion netfilter header fix.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:19210) |
+| 3.5 | The required `KHDR_INCLUDES` support exists locally in `lib.mk`.
+The forwarding patch applied and built independently of the netfilter
+patch. [Shared header selection](/home/sasha/linux-
+cve/tools/testing/selftests/lib.mk:77) |
 
-### Phase 4 — Mailing-list research
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
-`-a` found one revision, v1. The retrieved thread contains the
-submission and Iwai’s reply accepting it. The reply contains no change
-request, objection, or stable nomination. [Submission](https://patch.msg
-id.link/20261027234732.6893-1-cian.ruane1@gmail.com) · [Maintainer
-reply](https://lore.kernel.org/linux-sound/87cxspswtr.wl-tiwai@suse.de/)
-|
-| 4.2 Recipients | `b4 dig -w` and the mail headers identify Takashi
-Iwai as the addressee, with Jaroslav Kysela, `linux-sound`, and `linux-
-kernel` copied. Iwai replied. There is no independent `Reviewed-by:` or
-`Tested-by:` trailer. |
-| 4.3 Bug report | The original submission is the firsthand report and
-hardware test. The model-and-symptom archive search returned that
-thread. One tested machine is documented. |
-| 4.4 Series | The submission is a standalone `[PATCH]`. The revision
-and author/subject searches found no companion patch. |
-| 4.5 Stable discussion | Searches of the stable archive by `MACHC-WAX9`
-and by exact subject both returned “No results found.” The decision
-rests on the hardware failure and local code. |
-
-### Phase 5 — Code semantics
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 Changed functions | None. The affected objects are the fixup enum,
-`alc269_fixups[]`, and `alc269_fixup_tbl[]`. |
-| 5.2 Callers | The HDA driver core calls the codec’s probe callback.
-The registered ALC256 codec uses `alc269_probe()`, which passes both
-tables to `snd_hda_pick_fixup()`. [Driver binding](/home/sasha/linux-
-cve/sound/hda/common/bind.c:124) · [Quirk selection](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:9458) |
-| 5.3 Callees | `snd_hda_apply_fixup()` applies the pin override at
-`PRE_PROBE`, before `alc269_parse_auto_config()`. The headset callback
-sets the parser flags and later installs the headset hooks. The chained
-LED callback enables generic capture-mute LED handling. [Fixup
-dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:784) ·
-[Headset callback](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:2130) · [LED
-callback](/home/sasha/linux-cve/sound/hda/codecs/realtek/realtek.c:165)
-|
-| 5.4 Reachability | The omission takes effect automatically at device
-probe. A user encounters it through ordinary headset capture and
-capture-mute controls. The ALSA control-write path is available to a
-process with permission to use the sound device. [ALSA control
-write](/home/sasha/linux-cve/sound/core/control.c:1394) |
-| 5.5 Similar patterns | The local Acer Aspire headset quirk already
-uses a one-pin `0x19` override with independent detection disabled and
-the same headset-mode chain. The Dell four-pole headset fixup also uses
-that chain. [Local examples](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:4887) |
+| 4.1 | `b4 dig` matched the submission by patch ID. Its revision search
+found v1 only. Maximets supplied his review on patch 2/2. The thread
+contained no forwarding objection or reviewer request for stable.
+Kicinski attributed a CI interruption to a separate Rust build picking
+up the wrong worktree. [Review](https://lore.kernel.org/all/4c350065-
+7efa-4301-b287-95c1c554d427@ovn.org/) · [CI explanation](https://lore.ke
+rnel.org/all/20260904115127.1c316a33@kernel.org/) |
+| 4.2 | `b4 dig -w` confirmed recipients included networking maintainer
+Jakub Kicinski, kselftest maintainer Shuah Khan, reviewer Ilya Maximets,
+`netdev`, and `linux-kselftest`. Maximets is listed as an Open vSwitch
+maintainer. [Submission](https://lore.kernel.org/all/20260904-net-sft-
+nf-khdr_includes-v1-2-92455af428e9@kernel.org/) |
+| 4.3 | Maximets’s original report specifically concerned **netfilter**.
+He needed `USERCFLAGS` to pick up a UAPI change. Baerts identified the
+same omission in forwarding. The report establishes one netfilter
+reporter. The forwarding failure is independently verified by the local
+build below. [Original report](https://lore.kernel.org/all/275ba183-
+49fd-45b1-881d-0f362b4c74c0@ovn.org/) · [Author’s follow-up](https://lor
+e.kernel.org/all/d456834a-3b3b-4c6b-9c36-d71f7faf5d2d@kernel.org/) |
+| 4.4 | The two patches update separate Makefiles. The cover letter
+identifies CI and developers validating stable kernels as intended
+beneficiaries. [Series cover
+letter](https://lore.kernel.org/all/20260904-net-sft-nf-
+khdr_includes-v1-0-92455af428e9@kernel.org/) |
+| 4.5 | Stable-archive searches for the exact subject and for `ipmr`
+with `KHDR_INCLUDES` returned no matches. A control query for the local
+kernel release returned results. No stable-specific objection or
+nomination surfaced in those searches. |
 
-### Phase 6 — Applicability to this checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local exposure | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138`. The ALC256 driver, disconnected-pin parser behavior, and
-`0x19e5` Huawei fallback are present. The sound tree contains no MACHC-
-WAX9 or `1e83:3e21` entry. The author’s firmware report therefore
-matches a concrete omission in this checkout. [Huawei vendor
-fallback](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8637)
-|
-| 6.2 Backport difficulty | **Minor context adjustment, verified.**
-Plain `git apply --check` rejected the upstream diff at the absent
-MACHR-WX9 context. I relocated the three insertions using local
-neighbors, preserving all 11 upstream additions verbatim. The result
-passed `git apply --check`, applied to a fresh copy of the `HEAD` file,
-and compiled as `alc269.o` with the driver enabled. [Adjusted
-patch](/tmp/machc-review.FohiYmyg/machc-v7.3.6.patch) |
-| 6.3 Alternative fix | Searches by model, subsystem ID, and subject
-found no equivalent local change. The existing `MACH-WX9` entry matches
-`19e5:3204` and uses a different pin configuration. [Existing model
-entry](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496) |
-
-### Phase 7 — Subsystem context
+### Phase 5 — Build path and reachability
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects one
-subsystem ID in the ALSA Realtek HDA codec driver. Losing the headset
-microphone is a functional failure for users of that machine. |
-| 7.2 Activity | The latest 20 local Realtek commits include microphone,
-speaker, and LED corrections for individual machines. The candidate
-follows an established local driver pattern. |
+| 5.1 | No C function is modified. The affected build target is `ipmr`,
+the sole entry in forwarding’s `TEST_GEN_PROGS`. |
+| 5.2 | The selftests Makefile lists `net/forwarding` and invokes its
+submake. A developer can also invoke the directory Makefile directly.
+[Parent target](/home/sasha/linux-
+cve/tools/testing/selftests/Makefile:89) · [Submake](/home/sasha/linux-
+cve/tools/testing/selftests/Makefile:232) |
+| 5.3 | Forwarding includes `../../lib.mk`. Its `all` target depends on
+the generated programs, and its C pattern rule invokes `$(LINK.c)`. The
+compiler traces confirm the resulting flags. [Build
+dependency](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:100) ·
+[Compile rule](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:223)
+|
+| 5.4 | The path is selftest build → forwarding submake → `ipmr.c` →
+compiler header lookup. It is reachable by an ordinary build user. The
+failure occurs before the test runs. |
+| 5.5 | The local `net`, `net/mptcp`, and `net/openvswitch` Makefiles
+already include `$(KHDR_INCLUDES)` in `CFLAGS`. [Networking
+example](/home/sasha/linux-cve/tools/testing/selftests/net/Makefile:5) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe --exact-match HEAD` and `make -s kernelversion`
+identified **v7.3.6**, commit `1a0388846138`. This checkout contains
+both `ipmr.c` and the Makefile omission. |
+| 6.2 | The local Makefile and the candidate’s parent have the identical
+blob `bbaf4d937dd8b`. `git apply --check` passed. No backport adjustment
+is required. |
+| 6.3 | File history and the current compiler command show that no
+equivalent fix is effective here. The unpatched native build read both
+multicast-routing headers from `/usr/include/linux`. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** for production impact. The changed file builds
+userspace networking selftests. Its direct consumers are people and CI
+systems building forwarding tests. |
+| 7.2 | The last 20 directory commits show active work, including
+multicast and bridge tests, an IPv6 selftest fix, and the IPv6 extension
+to `ipmr`. The individual Makefile has had no change since `ipmr` was
+added. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected population | Users of the MACHC-WAX9 with subsystem ID
-`1e83:3e21` and the ALC269-family codec driver enabled. The hardware
-evidence covers BIOS 1.26. |
-| 8.2 Trigger | Normal codec initialization reads the BIOS pin default.
-Plugging in a headset exposes the missing input, and changing capture
-mute exposes the indicator problem. No special timing or privileged
-operation is required to encounter either symptom during ordinary
-permitted audio use. |
-| 8.3 Severity | **MEDIUM.** The external microphone is unavailable, and
-the F7 indicator fails to track capture mute. The documented impact is
-loss of audio functionality on the affected machine. |
-| 8.4 Benefit and risk | **High benefit for affected users, low
-regression risk.** The patch restores a physical input and its mute
-indication through an exact-ID match, one pin override, and existing
-callbacks. The remaining uncertainty is runtime behavior on v7.3.6
-hardware. The local test covered compilation. |
+| 8.1 | The affected population is builders of `net/forwarding` whose
+default headers lack definitions needed by `ipmr`, or who need to select
+headers from a separate kernel build directory. |
+| 8.2 | A normal unprivileged build triggered the failure when given
+older multicast-routing headers. This host’s native headers were
+sufficiently recent for the unpatched build to succeed. The frequency
+across build environments is unverified. |
+| 8.3 | **MEDIUM** severity. Compilation fails and the builder loses the
+`ipmr` test executable. The observed failure is confined to the selftest
+build. |
+| 8.4 | The benefit is concrete for affected builders. Regression risk
+is low because the patch adds one existing include-path variable to one
+test Makefile. The successful builds with both supported path selections
+favor backporting. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** firsthand hardware report and test, a
-failure explained by local code, exact subsystem match, and a verified
-backport. **Against:** the original diff needs context adjustment, which
-the supplied patch resolves. **Unresolved:** physical testing of v7.3.6,
-behavior on other BIOS revisions, and the first affected release. |
-| 9.2 Stable criteria | **1 PASS** — the pin encoding and chain agree
-with local code, and the author tested the machine. **2 PASS** — a
-physical input and mute indication fail. **3 PASS** — losing headset
-capture is a user-visible hardware failure covered by the stable rules.
-**4 PASS** — 11 additions in one driver file. **5 PASS** — the diff adds
-only private quirk data. **6 PASS** — the adjusted patch applies and the
-object compiles. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10) |
-| 9.3 Exception | Model-specific hardware quirk in an existing driver. |
-| 9.4 Decision basis | The exact hardware match and verified local fixup
-chain make this suitable for v7.3.6. The adjusted patch carries only the
-changes needed for this laptop. |
+**9.1 Record:** The evidence for backporting is the reproduced failure,
+successful patched builds, exact preimage match, and lack of a
+prerequisite patch. The limiting factors are the narrow build-only
+impact and the successful baseline on a host with suitable headers. The
+number of affected forwarding users is unknown, and runtime packet
+forwarding was not tested.
+
+**9.2 Record:** Applying the requested criteria to v7.3.6 gives the
+following results. The local stable rules explicitly include build
+errors. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | GCC traced the intended
+headers and linked `ipmr` with both path selections. |
+| 2. Real bug affecting users | PASS | An unprivileged build of the
+local test failed with genuine older UAPI headers. |
+| 3. Important issue | PASS | The error prevents compilation of the
+forwarding test executable in the affected environment. |
+| 4. Small and contained | PASS | One Makefile, one functional line and
+one blank line. |
+| 5. No new features or APIs | PASS | Only compiler include-path
+selection changes. |
+| 6. Applies to the local tree | PASS | Identical preimage and clean
+application check. |
+
+**9.3 Record:** The applicable exception is a **build fix**.
+
+**9.4 Record:** The verified build failure and low-risk, standalone
+correction justify backporting to this checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Used `git show` and `git interpret-trailers --parse` on
-`f82a447ceebd`. Verified the subject, author, committer, three trailers,
-firmware values, and reported hardware test. |
-| 2 | Checked the upstream parent and result blob IDs against the
-supplied diff. `git show --numstat` and hunk inspection confirmed
-`+11/−0`, three declarations, one pin, one ID, and one chain. Decoded
-both pin values against the local HDA definitions. |
-| 3 | Ran range-limited `git blame` on `HEAD` and the upstream parent,
-path-limited file and author logs, and `git merge-base --is-ancestor`
-for the neighboring commits. Checked `MAINTAINERS` and the older Huawei
-LED history. The driver split is in local ancestry. The MACHR-WX9 and
-neighboring HONOR commits are absent. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both archived
-messages. Direct web opens failed and ordinary archive GETs returned
-HTTP 403. The b4 mailbox and public-inbox POST searches supplied the
-thread and search results. Both stable-specific POST queries explicitly
-returned “No results found.” |
-| 5 | Semcode was unavailable. Traced the codec binding, exact-ID
-lookup, pin parser, fixup dispatcher, headset hooks, capture controls,
-and LED trigger in local source. Compared the Acer and Dell entries. |
-| 6 | Checked `git describe HEAD`, the Makefile version, local source,
-and path-limited history. Tested both the rejected upstream diff and the
-successful adjustment. Applied the adjustment to a fresh `HEAD` snapshot
-and verified it matched the compiled source byte-for-byte. Kbuild
-produced an x86-64 `alc269.o` in an isolated build with
-`CONFIG_SND_HDA_CODEC_ALC269=y`. |
-| 7 | Checked the driver’s Kconfig and Makefile and the latest 20 local
-commits under `sound/hda/codecs/realtek/`. |
-| 8 | Cross-checked the reported symptoms against pin parsing, PCI
-matching, ALSA control access, and mic-mute LED handling. Severity and
-risk are assessments based on the documented failure and the scope of
-the diff. |
-| 9 | Checked the six criteria against the local stable rules, the
-author’s test, and the local apply and compile results. **Unverified:**
-runtime behavior on a physical MACHC-WAX9 running this exact build,
-other BIOS revisions, and the first affected kernel release. |
+| 1 | Exact-subject, path-limited history lookup located `f1f4394a8bb4`.
+`git show` verified the subject, body, author, and complete committed
+trailers. |
+| 2 | `git show --patch --stat` and `git diff-tree --numstat` verified
+the sole hunk and `+2/−0` count. Read the referenced definitions in
+`ipmr.c` and the local UAPI headers. |
+| 3 | Blamed the Makefile insertion area, the generated-target
+declaration, and the C include lines. Inspected the introducing commit,
+checked ancestry against release tags and `HEAD`, and examined path-
+limited file and author histories, the companion patch, and
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 10-message patch
+thread and used `b4 mbox` to retrieve the linked report’s 13-message
+thread. Direct lore page fetches failed, but the mailbox retrievals and
+public-inbox searches succeeded. Checked the linked documentation and
+used a positive control for the stable-archive search. |
+| 5 | Semcode was unavailable. Used `git grep` and read the parent,
+target, shared, and sibling Makefiles. GCC’s `-H` output verified which
+headers the build actually opened. |
+| 6 | Checked the release with Git and Make, compared the two blob IDs,
+searched local file history for an equivalent fix, and ran `git apply
+--check`. The tracked forwarding files remained clean. |
+| 7 | Read the last 20 forwarding-directory commits and the Makefile-
+specific history to distinguish subsystem activity from changes to this
+build rule. |
+| 8 | Built as UID 1000. **Native, unpatched:** succeeded using host
+headers. **Older headers, unpatched:** exported the two multicast-
+routing headers from the v4.19 tag and supplied them through
+`C_INCLUDE_PATH`; compilation failed on both flush definitions. **Same
+setup, patched:** the exact candidate Makefile selected the checkout’s
+exported headers and linked successfully. **Explicit `KHDR_INCLUDES`:**
+the patched build selected a separate header directory and also linked
+successfully. The v4.19 headers served only as build input. |
+| 9 | Checked the six criteria against the local stable rules, patch
+scope, application check, and build results. Fleet prevalence and
+runtime behavior remain unverified and do not drive the decision. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ tools/testing/selftests/net/forwarding/Makefile | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 1f028f628b369..d78d166aeeab8 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4324,6 +4324,7 @@ enum {
- 	ALC255_FIXUP_DELL_HEADSET_MIC,
- 	ALC256_FIXUP_HUAWEI_MACH_WX9_PINS,
- 	ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS,
-+	ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS,
- 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
- 	ALC295_FIXUP_HP_X360,
- 	ALC295_FIXUP_HP_PAVILION_X360,
-@@ -5055,6 +5056,15 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC269_FIXUP_HEADSET_MODE
- 	},
-+	[ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS] = {
-+		.type = HDA_FIXUP_PINS,
-+		.v.pins = (const struct hda_pintbl[]) {
-+			{ 0x19, 0x04a11140 }, /* use as headset mic, without its own jack detect */
-+			{ }
-+		},
-+		.chained = true,
-+		.chain_id = ALC269_FIXUP_HEADSET_MODE
-+	},
- 	[ALC298_FIXUP_HUAWEI_MBX_STEREO] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc298_fixup_huawei_mbx_stereo,
-@@ -8718,6 +8728,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1e50, 0x7007, "Positivo DN50E", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
- 	SND_PCI_QUIRK(0x1e50, 0x7036, "Acer Gadget E10 ETBook", ALC233_FIXUP_WUJIE_SPEAKERS),
- 	SND_PCI_QUIRK(0x1e50, 0x7038, "Positivo DN140", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
-+	SND_PCI_QUIRK(0x1e83, 0x3e21, "Huawei MACHC-WAX9", ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS),
- 	SND_PCI_QUIRK(0x1ee7, 0x204e, "HONOR DRA-XX M1020", ALC256_FIXUP_HONOR_DRA_XX_SPEAKERS),
- 	SND_PCI_QUIRK(0x1ee7, 0x2078, "HONOR BRB-X M1010", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1ee7, 0x2081, "HONOR MRB-XXX M1020", ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO),
+diff --git a/tools/testing/selftests/net/forwarding/Makefile b/tools/testing/selftests/net/forwarding/Makefile
+index bbaf4d937dd8b..1bdfd141c0fb3 100644
+--- a/tools/testing/selftests/net/forwarding/Makefile
++++ b/tools/testing/selftests/net/forwarding/Makefile
+@@ -1,5 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0+ OR MIT
+ 
++CFLAGS += $(KHDR_INCLUDES)
++
+ TEST_PROGS := \
+ 	bridge_activity_notify.sh \
+ 	bridge_fdb_learning_limit.sh \
 -- 
 2.53.0
 
