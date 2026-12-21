@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875264;
-	b=EBm86XmOOHCztI5MK7iL6of4zxE9Plkpu/fuJXjzBZLS+YqH9JIS2bGtEnEKv0pv6Clv
-	 RoUAluZNOdwmyeaFgJaugzle+4aHBpBQgiY4hs9SR0NDHmPGs+47V75UVAHcf1bd8QMVw
-	 TDj7/jFKBGjYtg6gWgBHIeVQFNv3wdOQODWcNhdiFm+tDdWXQYZOM2sbr7y3cfCxETikB
-	 Njb5H/df6RZGiRghiVuO9q3pHWobhRNjMIVhH4gNsKLy0TONjDT9SeIdwlMEDJapdF7Wh
-	 iLFU+kj25K5A9cRRTdCyqsaokThjE0K/dCYDSNRZ5uTRidFW2kg3iKoiINO8ElDk5lg==
+	t=1797875266;
+	b=y37niPsEoI96y5FEo6t1M6oEuZ207RtiXAX+/2NgdigHfNl0f8nLmS2/ZVwfuEWLYami
+	 EyMSr2fnpenwS2c0Tyb2De9OvGdcOwfeJsDoptfkkAjsQgUp8JhQzKRdXZASLfGK+bzz/
+	 FOOJG3NQ3p7aZnC0A+Aa2cJGtC2NMgKLytgk1BB+0t2v4teFPV/a+GjbiYUZ82NRSg65x
+	 kJzDRiVzQtcrRFKdf27qzhLcBvUKY3iWiXavR5mwbkhNNVGIFfsNTSfXUvmi9x5LAxpCv
+	 3S1C06mC32zwIYQG79vQdaGlBvObJA9zIkrTtECFC/9GuyxfGzG4BLOGHRa+byx3lAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875266;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=kgcPPGvti0echbwkxpiA62vFneEUI3N7/JXHHWzeBdU=;
-	b=pQALsGC+5FZQ85G2VqkjscE7Zv2qzrJE61hgk3JkhFJp0o/YlUj1v2Jt6AlgmZBfkmtD
-	 zaGlqRs6uA4h0T8laGJ8F5TncMJT+SsHdzVnl82vqKZf72KS5ph71ecD0oHWirJ/77u0X
-	 9SK25f0ruABQJETbUHhonX+RWHfWGcsxW+vDJG1cNhFLu/wwc5xzNKlUa74UJNgv6kT3K
-	 1IrEeeJnFMThLCiOKb4tisTFicviBgnNTYR/x2TMJc4VVMX3T/Na38BJ/61QLpWTg+7C4
-	 DbrMHbWB6zgoYkTYLe5WArh/Qo0i7RmoPqXrO42Gj1RVkVyxgj4FCwgDs2mGD3f8iFQ==
+	bh=0spWi6LJJmaF3iqtaxmG48clr+lgMEaQ34rgFXMO2Ec=;
+	b=KHH0JoGHLHyS8SYxthvrqp+P0btG2larelpWBI29OmssIh0ZLxoRFIkYZ39PoQLZBgT+
+	 nrPpoIH728iTuP99/mtVzPZIOtJ0Vl2qhaPoi/ug2B+GjORm2FZ078TqIDoK48wFJjVD/
+	 y6FU6SS0JcAzlix9RCWvls3AmnrYYo91jlHW8SkTjgZPNzoUSfbtOp+WkuAq0hFRvPq3b
+	 u097EVLPBL/+mHaMBpOrmNT26uI7goVQTkOPSHdE22WiM16mzqenLF6ad76FuUwlcGrAE
+	 MtqTLUhmpfRiFFdzvOX9adCAtRW1xXTvXlQsbvRVpx92nPmBO/tCDVziEPB+Kl0e9qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1W62Y1d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GsUKTNS/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8F06195CFA;
-	Mon, 21 Dec 2026 17:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA30606BA4C;
+	Mon, 21 Dec 2026 17:47:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1W62Y1d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8ED31F000DD;
-	Mon, 21 Dec 2026 17:47:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsUKTNS/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D22C1F000E4;
+	Mon, 21 Dec 2026 17:47:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875263;
-	bh=kgcPPGvti0echbwkxpiA62vFneEUI3N7/JXHHWzeBdU=;
+	s=k20260515; t=1797875265;
+	bh=0spWi6LJJmaF3iqtaxmG48clr+lgMEaQ34rgFXMO2Ec=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J1W62Y1diNQ1jhYJqkhoRfCGFCLjIzo7ZTyjaC9Dr2fuSR/VmBCnLoUcja0S32APH
-	 PQBl7Xk74HxUJ9SK/IamM8ScS2WDVbl143DRFKZj0lMC7bJnpXxd8hXOhANIk/gUvM
-	 ctQQ8S6U8kB8M3YxSbwuH7aBve3+iYIiLmlsxjqU4YbwcAVRBeb4+Fhyf+7WRWdlJA
-	 qyEerzEVaWC95IFcpvpfBTxdIsxU3Byti+soTN22xzsuU6altLSQVMl7SurNgTRPSM
-	 txLtVvlJUO7n68Na31cSfeL7mnYM4zQ4kq9XJ6RGDvkqg6JAsgXL4H2IYVXAZTOhl9
-	 C5gZzLlbzmP5g==
+	b=GsUKTNS/C+0qA/+iIhusilkUTmTpptPoFkOWnWWCexP8zuir96rtu3QAaMlHagEN1
+	 Z9n6ivR0O1MIwCVjBEqRSBuM2RWagwCqLaf0Xccu7pquomKO6x1CpFmfminudRODHJ
+	 xQFutOZ3IZ/fG+INbKRSX7SrgiBEnBecefj0oFUEONaNtDJNjX3ZSDHk72OOZ4zvSP
+	 ElMRwSttAZiMbKI0OWwhF4wIxBGjUCX0wN+hmegJ/dK/mxFdhf1FMW8+3CdEVw9h3b
+	 q/Rg+qKP+ZTE3LIOukySekWW/+flTurqG3U9hRnF5H7LdAQzfFF6yVPLOYWflZA1/m
+	 Ff4bv+utaD0+g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Nathan Whitehorn <nwhitehorn@pa.msu.edu>,
+	=?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	linux-acpi@vger.kernel.org,
+	nicolas.ferre@microchip.com,
+	claudiu.beznea@microchip.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] =?UTF-8?q?ACPI:=20thermal:=20Fix=20acpi?= =?UTF-8?q?=5Fthermal=5Fguess=5Foffset()=20for=20device=20with=20a=20273.0?= =?UTF-8?q?=C2=B0K=20offset?=
-Date: Mon, 21 Dec 2026 12:07:21 -0500
-Message-ID: <20261221171316.1184659-1126-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: macb: Poll for link state changes when using the internal PCS.
+Date: Mon, 21 Dec 2026 12:07:22 -0500
+Message-ID: <20261221171316.1184659-1127-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,294 +75,307 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Hans de Goede <johannes.goede@oss.qualcomm.com>
+From: Nathan Whitehorn <nwhitehorn@pa.msu.edu>
 
-[ Upstream commit ca38d128b66275286da4230cb07b401c8f973fbd ]
+[ Upstream commit 456a389f594a1a46a2913cf082579a9ceec481eb ]
 
-Some devices round the 273.15° offset between Kelvin and Celsius to
-273.0 instead of 273.1 or 273.2.
+When used with an offboard transceiver (e.g. an SFP), link state needs
+to be measured at the PCS rather than an onboard PHY. Poll the link
+state when the PCS is active to allow the kernel to detect link state
+changes in this case.
 
-Make acpi_thermal_guess_offset() check for this value too, fixing e.g.
-all zones reporting x.8°C to them reporting y.0°C instead.
-
-Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260919123131.11443-1-johannes.goede@oss.qualcomm.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Nathan Whitehorn <nwhitehorn@pa.msu.edu>
+Reviewed-by: Théo Lebrun <theo.lebrun@bootlin.com>
+Link: https://patch.msgid.link/20260922151429.23272-2-nwhitehorn@pa.msu.edu
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ca38d128b662` to the checked-out v7.3.6 tree.** On firmware
-using a 273.0 K offset, the local ACPI thermal driver reports
-temperatures 0.2 °C too low. With the patch, a raw reading of 3130
-decikelvin correctly reports 40.0 °C instead of 39.8 °C. The patch
-applies cleanly, the patched driver compiles, and a test of the
-conversion covered every critical-trip value the driver accepts from
-firmware. The benefit is accurate thermal reporting. The evidence does
-not establish a cooling or shutdown failure.
+Linux **v7.3.6** at `1a0388846138` already supports reading in-band
+SGMII link state from the Cadence GEM’s internal PCS. The driver neither
+requests periodic reads nor forwards PCS link-change interrupts to
+phylink. If the physical link comes up after the initial check and no
+PHY event follows, the kernel can leave a working port marked down.
+Commit `456a389f594a` fixes that existing path with one line. It applies
+cleanly, and the patched driver object compiled against this checkout.
+[Driver initialization](/home/sasha/linux-
+cve/drivers/net/ethernet/cadence/macb_main.c:1023) · [Phylink polling
+condition](/home/sasha/linux-cve/drivers/net/phy/phylink.c:979)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ACPI: thermal`. Action `Fix`. Recognize
-firmware that uses 273.0 K when converting between Celsius and Kelvin. |
-| 1.2 Tags | `Signed-off-by: Hans de Goede
-<johannes.goede@oss.qualcomm.com>`, `Link:` to the original submission,
-and `Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>`.
-These are all the trailers. [Original submission](https://patch.msgid.li
-nk/20260919123131.11443-1-johannes.goede@oss.qualcomm.com) |
-| 1.3 Body | The author reports that whole-degree readings appear with a
-`.8` fraction because the driver subtracts 273.2 from values encoded
-using 273.0. The message gives no hardware model, affected kernel
-version, crash trace, or separate bug report. |
-| 1.4 Hidden fix | The subject explicitly identifies a conversion bug.
-The diff implements that correction directly. |
+| 1.1 | **Subsystem** `net: macb:`. **Action** “Poll.” The stated intent
+is to detect link transitions at the internal PCS when an offboard
+transceiver supplies link state. |
+| 1.2 | `Signed-off-by: Nathan Whitehorn <nwhitehorn@pa.msu.edu>` ·
+`Reviewed-by: Théo Lebrun <theo.lebrun@bootlin.com>` · `Link:
+https://patch.msgid.link/20260922151429.23272-2-nwhitehorn@pa.msu.edu` ·
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are all four
+trailers. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
+or stable Cc. |
+| 1.3 | The body describes missed link-state changes with an offboard
+transceiver such as an SFP. It identifies the PCS as the status source
+and polling as the remedy. It gives no affected version, crash trace, or
+reproducer. |
+| 1.4 | This is a functional fix despite the neutral verb. The driver
+already knows how to read link status. The missing operation is
+arranging another read after initialization. [Original submission](https
+://patch.msgid.link/20260922151429.23272-2-nwhitehorn@pa.msu.edu) |
 
-### Phase 2 — Diff and arithmetic
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One hunk in `drivers/acpi/thermal.c`, **+3/−1**,
-confined to `acpi_thermal_guess_offset()`. |
-| 2.2 Before and after | At zone initialization, a valid critical
-temperature divisible by five previously selected `273200` and now
-selects `273000` millidegrees. Remainder one still selects `273100`.
-Other remainders and `THERMAL_TEMP_INVALID` still select `273200`. |
-| 2.3 Mechanism | The driver assumes the intended critical trip is a
-multiple of 0.5 °C, or five decikelvin. Under that assumption, offsets
-of 273.0, 273.1, and 273.2 produce remainders zero, one, and two
-respectively. The old code missed the first case. |
-| 2.4 Quality and risk | The arithmetic is correct under the documented
-assumption. The offset remains a guess. For example, raw `_CRT = 3730`
-can encode either 100.0 °C with a 273.0 offset or 99.8 °C with a 273.2
-offset. The patch chooses the former. The adjacent comment still
-describes only two offsets. [Local heuristic](/home/sasha/linux-
-cve/drivers/acpi/thermal.c:729) |
+| 2.1 | `drivers/net/ethernet/cadence/macb_main.c`, **+1/−0**, one hunk
+in `macb_mii_probe()`. |
+| 2.2 | Before the change, probe installs the SGMII PCS operations and
+leaves `poll` false. Afterward it sets `bp->phylink_sgmii_pcs.poll =
+true`. Phylink arms its existing timer when this PCS is selected and the
+configured link mode is `MLO_AN_INBAND`. |
+| 2.3 | **Link-state notification bug.** MACB has a status reader but no
+call to `phylink_pcs_change()` or `phylink_mac_change()`. Its existing
+`poll_fixed_state` setting is consumed in fixed-link mode. It does not
+schedule checks for an in-band link. [PCS reader](/home/sasha/linux-
+cve/drivers/net/ethernet/cadence/macb_main.c:573) · [Fixed-link timer
+condition](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2490) |
+| 2.4 | The fix uses the documented PCS flag and existing timer,
+workqueue, and status decoder. The direct cost is a periodic wakeup,
+nominally once per second while polling. Wake-on-LAN is the material
+regression concern, assessed below. [PCS flag](/home/sasha/linux-
+cve/include/linux/phylink.h:482) · [Timer callback](/home/sasha/linux-
+cve/drivers/net/phy/phylink.c:1759) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and origin | `5e012760dfd5` introduced the fixed `273200`
-subtraction for millidegree sysfs reporting in v2.6.25. `13614e37e94d`
-introduced the two-offset heuristic in v2.6.30. The latter is an
-ancestor of this checkout. The present limitation predates the local
-branch. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer. The origin above was
-verified independently through blame, commit diffs, and release-tagged
-source. |
-| 3.3 File history | `7f49a5cb94e6` converted the driver to unit
-helpers. `c8f46f43a1db` introduced the current invalid-temperature
-check. The intervening upstream change `cdb9bf0faa50` concerns cooling-
-device binding in another function. |
-| 3.4 Author | Hans de Goede is a recurring ACPI contributor, including
-firmware quirks in `2fa87c71d2ad` and `7ed4e4a659d9`. The listed ACPI
-thermal maintainer is Rafael J. Wysocki, who signed and committed this
-patch. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:380) |
-| 3.5 Prerequisites | The patch uses an existing argument, field, and
-sentinel. Comparing its parent with local `HEAD` found no difference in
-the affected function. It stands alone. |
+| 3.1 | Blame distinguishes two dates. `8876769bf936` introduced the
+separate SGMII PCS object in v5.17. `7f44b2acc5a1` introduced functional
+SGMII in-band status reporting in v7.1, replacing a callback that always
+reported link down. The latter is where the missing notification matters
+for the current implementation. |
+| 3.2 | There is no `Fixes:` target. I checked the status-reader commit
+directly and verified that it is an ancestor of local `HEAD`. |
+| 3.3 | `8fab174b78f7` added fixed-link polling. `d3549e2b4818` added
+SGMII in-band capability reporting, and `348baefbb635` made in-band
+negotiation the SGMII default where applicable. All appear in local
+history. The recent file history also contains TX, PTP, and probe-
+cleanup fixes. |
+| 3.4 | The author-limited Cadence history returned Nathan Whitehorn’s
+polling patch and its 1000BASE-X companion. Local `MAINTAINERS` lists
+reviewer Théo Lebrun as the MACB maintainer and Conor Dooley as
+reviewer. [MACB maintainership](/home/sasha/linux-cve/MAINTAINERS:4304)
+|
+| 3.5 | The candidate is patch **1/2**. Its immediate upstream child,
+`f342b1208f8d`, adds 1000BASE-X selection and autonegotiation support.
+That feature is absent locally. The polling change works independently
+for the SGMII mode this checkout already selects. [Local PCS
+selector](/home/sasha/linux-
+cve/drivers/net/ethernet/cadence/macb_main.c:952) |
 
 ### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Discussion | `b4 dig` matched the original by patch ID. Its
-revision search found one unnumbered v1. The retrieved thread contains
-the patch and Rafael’s reply accepting it for mainline. The reply
-contains no requested changes, objection, or stable nomination.
-[Maintainer reply](https://lore.kernel.org/linux-acpi/CAJZ5v0i2Mk4nPQ5Gv
-yzUpa0MQRXtxPbHggce7hFOPTwRDKeqAQ@mail.gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` identified Hans de Goede, Rafael J.
-Wysocki, Zhang Rui, Len Brown, and `linux-acpi`. Rafael is the listed
-maintainer and Zhang the listed reviewer. Only Rafael replied in the
-retrieved thread. |
-| 4.3 Bug report | The author describes the `.8` readings in the
-submission. An archive search for the symptom returned that message and
-its reply. The affected model, number of users, and independent hardware
-testing remain unverified. |
-| 4.4 Series | The offset fix was submitted separately. A two-patch ACPI
-`_DEP` series from the same author that day addressed thermal-device
-probe ordering. It supplies no prerequisite for this arithmetic change.
-[Separate series](https://lore.kernel.org/linux-
-acpi/20260919124605.12429-1-johannes.goede@oss.qualcomm.com/) |
-| 4.5 Stable discussion | Two targeted stable-list searches returned no
-matches. No stable-specific nomination or technical objection was found
-in those searches. |
+| 4.1 | `b4 dig` matched v6 by patch ID. The retrieved threads cover v1
+through v6. Andrew Lunn requested a separate polling patch and later
+requested clearer wording. Lebrun verified a link interrupt on onboard
+SGMII hardware when unmasked and reviewed the polling approach.
+Whitehorn deferred interrupt handling. V6 was a rebase without
+functional changes. I found no human NAK or stable nomination for the
+final polling patch in those threads. [Lunn’s review](https://lore.kerne
+l.org/netdev/a060301e-24c4-4f83-8720-ddc3936a9352@lunn.ch/) · [Lebrun’s
+review](https://lore.kernel.org/netdev/DKH9MEANKO19.1B5B9Y1V1YEXY@bootli
+n.com/) |
+| 4.2 | `b4 dig -w` identified `netdev`, Lebrun, Dooley, Charles Perry,
+Andrew Lunn, Jakub Kicinski, Paolo Abeni, and Whitehorn. Lebrun supplied
+the candidate’s review trailer. |
+| 4.3 | Whitehorn reported that link transitions went undetected after
+initialization without polling. He reported testing the **series** on
+Microchip PolarFire SoC with copper, fiber, and GPON SFPs. I found no
+independent count of affected users or separate hardware test of patch 1
+on v7.3.6. [Author’s observation](https://lore.kernel.org/netdev/ab0883e
+3-fc15-41f7-a851-07bc4697aa42@pa.msu.edu/) · [Test report](https://lore.
+kernel.org/netdev/20260922151429.23272-1-nwhitehorn@pa.msu.edu/) |
+| 4.4 | Earlier review raised two pertinent questions about patch 1.
+Whitehorn explained that he lacked 10G hardware and had scoped the
+change to the gigabit PCS. He also acknowledged uncertainty about
+polling while Wake-on-LAN is armed. The 1000BASE-X advertisement and
+restart revisions concern patch 2. [Polling review](https://lore.kernel.
+org/netdev/20260818131419.191979-1-pabeni@redhat.com/) · [Author’s respo
+nse](https://lore.kernel.org/netdev/621e5f0f-8fba-4912-8e94-
+825bb70ddcdf@pa.msu.edu/) |
+| 4.5 | Targeted stable-list searches produced no matching discussion.
+Archive requests also returned HTTP errors, so a comprehensive absence
+of prior discussion is **unverified**. This does not affect the
+technical assessment. |
 
-### Phase 5 — Code paths
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function | `acpi_thermal_guess_offset()` is the only
-modified function. |
-| 5.2 Callers | Its sole local caller is `acpi_thermal_probe()`. Probe
-obtains the critical trip, chooses the offset, converts the trip table,
-and registers the zone. [Probe call site](/home/sasha/linux-
-cve/drivers/acpi/thermal.c:824) |
-| 5.3 Callees | The changed function calls nothing. It tests the
-critical temperature and assigns one integer field. The shared
-conversion helper computes `raw × 100 − offset` in millidegrees Celsius.
-[Unit helper](/home/sasha/linux-cve/include/linux/units.h:115) |
-| 5.4 Reachability | An ordinary sysfs `temp` read reaches
-`thermal_zone_get_temp()`, the ACPI `thermal_get_temp()` callback, and
-firmware `_TMP`. The callback converts the reading with the selected
-offset. The trip-point sysfs attribute exposes the stored converted
-threshold. [Sysfs read](/home/sasha/linux-
-cve/drivers/thermal/thermal_sysfs.c:37) · [ACPI
-callback](/home/sasha/linux-cve/drivers/acpi/thermal.c:478) · [Trip
-read](/home/sasha/linux-cve/drivers/thermal/thermal_sysfs.c:139) |
-| 5.5 Similar patterns | A scoped search of ACPI and thermal code found
-this remainder-based offset choice only in the ACPI thermal driver. The
-separate ACPI thermal library also has conversion routines, but they do
-not implement this heuristic. [Thermal library](/home/sasha/linux-
-cve/drivers/acpi/thermal_lib.c:76) |
+| 5.1 | `macb_mii_probe()` is the only modified function. |
+| 5.2 | `macb_mii_init()` calls it on both its MDIO-bypass and
+registered-bus paths. `macb_probe()` calls `macb_mii_init()` during
+platform-device probe. The assignment runs during initialization.
+[Direct callers](/home/sasha/linux-
+cve/drivers/net/ethernet/cadence/macb_main.c:1125) |
+| 5.3 | `macb_mii_probe()` initializes the PCS objects and calls
+`phylink_create()`. At runtime, the selected callback
+`macb_pcs_get_state()` reads `PCSSTS` and `PCSANLPBASE` and passes both
+to `phylink_mii_c22_pcs_decode_state()`. |
+| 5.4 | Opening the interface reaches `macb_open()` →
+`macb_phylink_connect()` → `phylink_start()`. Initial configuration
+selects the PCS. With the patch, the timer queues `phylink_resolve()`,
+which samples the PCS in active in-band mode and updates carrier on a
+transition. A firmware-configured in-band link can start without a PHY
+handle. Users can observe carrier through sysfs. [Open
+path](/home/sasha/linux-
+cve/drivers/net/ethernet/cadence/macb_main.c:3206) · [PHY connection
+rules](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2303) ·
+[Resolver](/home/sasha/linux-cve/drivers/net/phy/phylink.c:1646) ·
+[Carrier reporting](/home/sasha/linux-cve/net/core/net-sysfs.c:307) |
+| 5.5 | The MediaTek Lynxi PCS uses the same `.poll = true` mechanism.
+Within MACB, the 10GBASE-R interface selects the separate USX PCS and
+reads a different status register. Its behavior is outside this hunk.
+[Lynxi example](/home/sasha/linux-cve/drivers/net/pcs/pcs-mtk-
+lynxi.c:350) · [USX reader](/home/sasha/linux-
+cve/drivers/net/ethernet/cadence/macb_main.c:535) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Tree and bug | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The local function still assigns `273200` for remainder
-zero. [Local source](/home/sasha/linux-cve/drivers/acpi/thermal.c:739) |
-| 6.2 Apply and build | `git apply --check --verbose` succeeded with a
-three-line positional offset. No edit was needed. Kbuild compiled a
-patched temporary copy into an x86-64 `thermal.o` against this
-checkout’s configured headers. |
-| 6.3 Equivalent fix | The local source, path-limited history search,
-and ancestry check found no equivalent correction in `HEAD`. The working
-copy of the driver matched `HEAD` before and after verification. |
+| 6.1 | Exact local tag **v7.3.6**. The SGMII selector, functional
+status reader, in-band configuration, and phylink polling API are
+present. The driver’s polling assignment is missing. |
+| 6.2 | **Clean apply.** `git apply --check --verbose` accepted the
+upstream diff. I applied it to a temporary copy of this checkout’s
+driver and built `macb_main.o` successfully with the checkout’s x86-64
+build configuration. No backport adjustment was needed. |
+| 6.3 | Targeted local history and source searches found fixed-link
+polling and the in-band status reader. Neither supplies a periodic in-
+band check or a forwarded PCS link interrupt. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific.
-`CONFIG_ACPI_THERMAL` controls the supported ACPI thermal-zone driver
-and is enabled in the local build configuration. Exposure depends on the
-zone’s firmware encoding. [Kconfig](/home/sasha/linux-
-cve/drivers/acpi/Kconfig:339) |
-| 7.2 Activity | The latest 20 local `drivers/acpi/` commits show active
-maintenance through November 2026. The latest change to this particular
-file in `HEAD` was the May 2026 resource-management conversion. |
+| 7.1 | **IMPORTANT**, hardware-specific Ethernet connectivity.
+`CONFIG_MACB` builds the Cadence driver and selects PHYLINK.
+[Kconfig](/home/sasha/linux-cve/drivers/net/ethernet/cadence/Kconfig:22)
+|
+| 7.2 | The latest 20 local Cadence changes show active maintenance
+across TX handling, PTP, queue configuration, and probe error paths. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users monitoring ACPI thermal zones whose firmware
-uses 273.0 K and whose critical trip identifies that convention. The
-retrieved evidence does not quantify that population. |
-| 8.2 Trigger | Probe selects the offset from the critical trip.
-Subsequent reads expose the error consistently, without a timing
-dependency. An unprivileged user with ordinary sysfs access can observe
-it through the mode-`0444` temperature attribute. |
-| 8.3 Severity | **LOW.** The demonstrated failure is a 200 m°C
-reporting error. In the tested example, the reading moves from 39.8 to
-40.0 °C and the critical trip from 99.8 to 100.0 °C. Their separation is
-preserved. No crash, missed shutdown, or cooling failure was
-established. |
-| 8.4 Risk and benefit | **Modest benefit, low regression risk.** The
-patch corrects every reading from an affected zone. Besides the
-ambiguity in step 2.4, one boundary matters: on a matching zone,
-noncritical raw trips of 2731 or 2732 change from invalid to positive
-thresholds of 0.1 or 0.2 °C. The local test confirmed that behavior.
-Hardware use of those thresholds is unverified. [Trip validity
-check](/home/sasha/linux-cve/drivers/acpi/thermal.c:169) |
+| 8.1 | The beneficiaries are users of PCS-capable Cadence GEM hardware
+using SGMII in-band status, particularly when no independent PHY event
+prompts another sample. |
+| 8.2 | A link changes after phylink’s initial sample. In the absence of
+another notification, carrier can remain stale until some other event
+schedules resolution. Physical disconnect or reconnect suffices on an
+affected link. I found no evidence of an unprivileged software-only
+trigger or a measured occurrence rate. |
+| 8.3 | **HIGH for availability of the affected port.** In particular, a
+missed recovery can leave carrier down on a usable link. MACB’s link-up
+callback enables RX/TX and wakes the transmit queues. [MAC link-up
+path](/home/sasha/linux-
+cve/drivers/net/ethernet/cadence/macb_main.c:947) |
+| 8.4 | **Benefit outweighs risk.** Normal interface shutdown
+synchronously deletes the timer. The qualification is that
+`macb_suspend()` skips `phylink_stop()` when Wake-on-LAN is enabled.
+Polling adds an opportunity for a link transition to run MAC callbacks
+during that interval. The control flow is verified. An actual wake
+failure is unverified. [Phylink stop](/home/sasha/linux-
+cve/drivers/net/phy/phylink.c:2510) · [MACB suspend](/home/sasha/linux-
+cve/drivers/net/ethernet/cadence/macb_main.c:6149) |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The case for backporting is a reported, measurable error
-on existing hardware, an isolated fix, maintainer acceptance, a clean
-apply and build, and direct arithmetic tests. The counterweights are the
-small magnitude of the error and the heuristic’s inability to
-distinguish every possible firmware encoding. Device prevalence and
-physical-hardware validation remain open.
-
-**9.2 Record:** The six requested checks give the following results.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7)
-
-| Criterion | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | **PASS** for the documented half-
-degree-trip assumption. The patched object compiled and the extracted
-old and new routines passed comparison tests. |
-| 2. Real user-visible bug | **PASS**. The author reported incorrect
-readings, and the local conversion reproduces the precise discrepancy. |
-| 3. Important failure by severity | **FAIL** on severity alone. The
-verified impact is a 0.2 °C telemetry error. |
-| 4. Small and contained | **PASS**. One function, one file, +3/−1. |
-| 5. No new feature or API | **PASS**. It corrects values returned
-through existing interfaces. |
-| 6. Applies to this tree | **PASS**. Clean apply and successful driver-
-object compilation on v7.3.6. |
-
-**9.3 Record:** The applicable stable category is a **hardware/firmware
-workaround**. The local rules expressly include hardware quirks that fix
-real user-visible problems.
-
-**9.4 Record:** The correction is worthwhile for this checkout. Its
-limited severity is outweighed by the verified reporting benefit and the
-narrow, tested change.
+| 9.1 | **For backporting:** an existing supported mode can miss carrier
+transitions, the maintainer reviewed the fix, the author reported
+hardware testing of the series, and the exact one-line change applies
+and compiles. **Against:** periodic work on affected ports and the Wake-
+on-LAN interaction. **Unresolved:** standalone v7.3.6 hardware testing,
+Wake-on-LAN results, and field prevalence. |
+| 9.2 | **1. Correct and tested — PASS.** The code uses the existing
+phylink mechanism, with series-level hardware testing and a local object
+build. **2. Real user-visible bug — PASS.** Carrier can remain stale.
+**3. Important issue — PASS.** A usable network port can remain down.
+**4. Small and contained — PASS.** One driver initialization line. **5.
+No new feature or API — PASS.** SGMII status reporting already exists
+locally. **6. Applies locally — PASS.** Exact diff checked and compiled.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:8) |
+| 9.3 | No exception category is needed. This qualifies as a driver
+correctness fix. |
+| 9.4 | Backport `456a389f594a` on its own to the checked-out tree. Its
+benefit here is reliable carrier detection for existing SGMII links. |
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the commit by a path-limited subject search. `git show -s
---format=fuller` verified the author, committer, message, and complete
-trailers. |
-| 2 | `git diff-tree --numstat`, `git show`, and inspection of the unit
-helper and invalid sentinel verified the hunk, counts, units, and branch
-behavior. |
-| 3 | Targeted `git blame`, `git show`, release-tag source comparisons,
-`git merge-base --is-ancestor`, and path-limited file, author, and
-function history established the origin and intervening changes. |
-| 4 | Ran `b4 dig -c` plain and with `-a`, `-w`, and `-m`. Direct web
-retrieval failed, so I read the two-message mbox and queried the
-archive’s mbox endpoint for the symptom, author’s series, and stable
-discussions. Both stable queries returned “No results found.” |
-| 5 | No semcode tool was available. `git grep`, `rg`, and direct source
-reads traced probe, `_CRT`, `_TMP`, sysfs, trip conversion, and thermal-
-core threshold comparisons. |
-| 6 | Checked `git describe`, the Makefile version, `HEAD`, source
-equality, ancestry, and patch applicability. Built the patched object in
-`/tmp` and verified its architecture and driver symbols with `file` and
-`nm`. |
-| 7 | Checked `MAINTAINERS`, Kconfig, the local `.config`, and the
-latest 20 path-limited subsystem and file commits. |
-| 8 | Compiled the actual old and patched helper bodies into a test. Of
-**1,748** accepted firmware critical values, **350** changed offset,
-exactly the multiples of five. The invalid sentinel retained its
-fallback. Ordinary critical-trip comparisons, the 40 °C example, and the
-two near-zero trip cases passed their assertions. No hardware run was
-performed. |
-| 9 | Compared those findings with the checkout’s `stable-kernel-
-rules.rst`, including its explicit hardware-quirk provision. |
+| 1 | Checked the Makefile, HEAD, and exact tag. A path-limited subject
+search located `456a389f594a`. Read the full Git message and compared
+all four trailers with the supplied candidate. |
+| 2 | `git show --numstat` and the full diff confirmed one insertion.
+Inspected the probe, PCS selector, `.poll` definition, timer gates, and
+fixed-link branch. |
+| 3 | Line-limited `git blame`, `git show`, tag snapshots, and `git
+merge-base --is-ancestor` established the PCS-object and status-reader
+history. Path-limited file, author, and subject logs identified related
+commits. Inspected the parent relationship and diff of `f342b1208f8d`. |
+| 4 | The first `b4 dig` received HTTP 503. A retry matched the exact
+patch ID. Ran `b4 dig -a`, `-w`, and `-m`, then read the original, v2,
+and v3–v6 discussions. Direct web and stable-archive requests returned
+access errors or no matches. An initial standalone b4-library query also
+failed without initialized configuration. The configured query recovered
+the series results. Stable-list coverage remains incomplete. |
+| 5 | Semcode was unavailable. Scoped `git grep`, `rg`, and source reads
+traced probe, interface open, PHY attachment, PCS selection, polling,
+resolver work, carrier updates, and PHY notifications. Compared fixed-
+link, USX, and Lynxi behavior. |
+| 6 | Checked local source and history for equivalent fixes. Ran `git
+apply --check`, applied the diff under `/tmp`, and compiled the patched
+`macb_main.o`. Confirmed the tracked driver and phylink sources match
+HEAD. |
+| 7 | Read Cadence Kconfig, Makefile, `MAINTAINERS`, and the latest 20
+path-limited subsystem commits. |
+| 8 | Traced carrier changes to MAC queue and RX/TX control. Inspected
+timer teardown, both suspend branches, and the Wake-on-LAN review. The
+host had no MACB-driven interface for a local cable or wake test. |
+| 9 | Compared those findings with the local stable rules. The
+assessment credits the reported hardware test at series scope and the
+local test at compile scope. |
 
 **YES**
 
- drivers/acpi/thermal.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/cadence/macb_main.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/acpi/thermal.c b/drivers/acpi/thermal.c
-index dd7666c176a05..3fdc832c11a3f 100644
---- a/drivers/acpi/thermal.c
-+++ b/drivers/acpi/thermal.c
-@@ -738,7 +738,9 @@ static void acpi_thermal_aml_dependency_fix(struct acpi_thermal *tz)
-  */
- static void acpi_thermal_guess_offset(struct acpi_thermal *tz, long crit_temp)
- {
--	if (crit_temp != THERMAL_TEMP_INVALID && crit_temp % 5 == 1)
-+	if (crit_temp != THERMAL_TEMP_INVALID && crit_temp % 5 == 0)
-+		tz->kelvin_offset = 273000;
-+	else if (crit_temp != THERMAL_TEMP_INVALID && crit_temp % 5 == 1)
- 		tz->kelvin_offset = 273100;
- 	else
- 		tz->kelvin_offset = 273200;
+diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
+index ab9f6f25cd6a6..f8b16e342a5e2 100644
+--- a/drivers/net/ethernet/cadence/macb_main.c
++++ b/drivers/net/ethernet/cadence/macb_main.c
+@@ -1025,6 +1025,7 @@ static int macb_mii_probe(struct net_device *netdev)
+ 	struct macb *bp = netdev_priv(netdev);
+ 
+ 	bp->phylink_sgmii_pcs.ops = &macb_phylink_pcs_ops;
++	bp->phylink_sgmii_pcs.poll = true;
+ 	bp->phylink_usx_pcs.ops = &macb_phylink_usx_pcs_ops;
+ 
+ 	bp->phylink_config.dev = &netdev->dev;
 -- 
 2.53.0
 
