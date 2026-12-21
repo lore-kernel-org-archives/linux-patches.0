@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873766;
-	b=AAqftRJzX3h+an/u2NPLoc6XKMoW+eCn2mGi+OnOujZY7QXvgkUwOn6bDbC3CQ9Ajdqw
-	 H3IAjoy9W3JNvFkFLmnGHdftJca2JZxiL+uDNgLnFhUTVruCqA7caeB6E5BwE5vwJtykh
-	 0mZ7nIUGfuTqEbbrKaVFfFdbP/wLwui48xfbKCALl32/uiVnzwmcxPOP6wTyAEk8sAMXc
-	 4KIjqeR5oKizAp0V6eQkV9oc74lLSnBx3V1jPqI8NmCV6xme9Eubpm5p15z70gyMD/nYf
-	 kDVTmbPr1pr3tmk0vXIrBkvhw32bCzMttkCa0xceB6pFJmR+mSsh90V1w2JFATZkxog==
+	t=1797873769;
+	b=MX8Ry7lQ0kOVzKlL5mJV8XqwabkHei+Bpp3ENkYZ679rcEyaSJrngHF5P2O4lCVhFPWZ
+	 mfqLIBz5BuPt1Ybm5x1y3WFRlLksI0IcYrcASTYYX2luBWPJJW337H7Yaitnoqn2i9VV4
+	 IcQEoft8ygyZnVMlQt77OjcLCQ3gGqEVwTzeM8d4rV0zS8GBBEGPamZC3VRsbLnHwAV6V
+	 0cBdtEiId9pNhkFkvtcN9IGrhI3BH0bQHRzDAiuXIz6vgj23MolGYyq/DWX5R89hP4N7l
+	 TfSf0aObQ/OB6RIen9WG0H4L4nyYZ6lt9eO6D8rIcTcgQo0KWaQHUczuj7WAgQQEMKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873769;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/YP4GyYomsyUUU4F8ZDl5RUbk/BkpnkVaUgLJfd4FKY=;
-	b=E3u/LIrowuC5SI+wAA+juGD79Q07eJrLdpDeCel1B4eJRlOKkroljbGQ+kyTXUmCrHEW
-	 /YwGcO8YJjSFE8GbJ8Y4qKn0zAFKgKiMJgA7YQgTNAn09+FhZrGgpVlrtKnTxcbUEaU57
-	 8xTgALR2ujr47G+G7eP3nD8wzb+Emoo4qbug4f0n4E/nZl6nLkYaJ56IwdsoWOML6i8NN
-	 bBgyTt/SOctXLgWF0XwynbwKLpJuT41eEKyIkp0krPNIG2LhyP5l6up+GtGiK9wV08NYM
-	 VpDVLtOqI9wf4GeWR2Hw1w7QTuBY681rFE+ld9ZNCSXqi4BIHAu6vj1JbfGY/N4Q8sw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=hK1ePRvwmv2KmkplUYOKQd0qDvSwf2oVgeCOLt8NXww=;
+	b=uHgfrnxqAqQZQIS+h0ONyuzXo+FKE7TmeSb+a83TkYWCOv2TI1FAb4Ge5A/JTB1lOJ+A
+	 YWY2eW6CnCR55hfMLQIx7y0iBiqyMo7U0TUGqAv+MD0dr+G2ACtCS0+3db5aQunaPjrDS
+	 pUwDk0aSN6/EhE2WOsouoegM7c9IGoRQeAUCfzjasVsclrvwv/0cvlDuWxu+mScQt/OOO
+	 mjixx99nGAZQe8rlKRc/yhgKUpSJb26Y+4nymmvA6LPQLOM6/rtCmz+jyIAuceZCeuVaz
+	 ZR0sp5JPeK2gFm/c1DdJCdyw36hbDu7hRL+R1b+UqMG0u7QOvYexpJgKbEdskpSc00w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U3GhiSE/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iebfJJuI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2CD606F9FC;
-	Mon, 21 Dec 2026 17:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A22606F672;
+	Mon, 21 Dec 2026 17:22:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3GhiSE/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108DD1F000DD;
-	Mon, 21 Dec 2026 17:22:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iebfJJuI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F1371F00AC4;
+	Mon, 21 Dec 2026 17:22:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873766;
-	bh=/YP4GyYomsyUUU4F8ZDl5RUbk/BkpnkVaUgLJfd4FKY=;
+	s=k20260515; t=1797873768;
+	bh=hK1ePRvwmv2KmkplUYOKQd0qDvSwf2oVgeCOLt8NXww=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U3GhiSE/q/ylev1M8IReiAsYW/QEKKtkiYLefuqMzpPEfdvfr4ZPNes2NQggcSZjT
-	 ghL6J9pDBmiOudE/eiIA8ZShufZQGQMAVU4Ld+GEdptApAKBZfG4WqqE8s2QS44C25
-	 WQV+uDYonhKvgHeXo0mkVrLYcb17ksepFZU3cywcJ/Ku/g3499dLFrpHG/CS3O6bxI
-	 D3RdTZEF+uoZdA0nIIKggrduzEK4wqdhjbMM09Z8o7KlkG/DlMlVuiAlNMwzMlF+ak
-	 Fwxy9x0MxuBoP8vU36dy8Issbykq86tTg2f9Srqjfvic4qsXVi9otrTT0Uqw9tc6gG
-	 kgq7uWx58em4w==
+	b=iebfJJuI4XPiR67F9zfZXbFYn1z2pt/t9thgICW+jZ8QY7g15u8aHetPW5bgsn8+A
+	 ILB3OHkIgY+uQWEJwyZMgnCO1p72cDim+FzGLWebZgFdxHXoaOQ1d3/dqaW/kgbITc
+	 DncFirmzcjKWVe0zhnBNTOcCe5Ifv0nZR4bB69PAxiEMQ6iavbMPh57LXeI5bhgrkG
+	 yCwsIfq+cxnrZFfvpEmDXGIp3Ypoqk9qziymMclesqYH20GQD08tJ6UDWjHBDidlru
+	 pUv1fa7oS3fwau49syOKl0TL81aIOdwo8E2kOYqW6Pl7yuvmgw0+wpntNQaoWvHRU5
+	 HjMIJWruLqG1g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Yijie Yang <yijie.yang@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Tianchu Chen <flynnnchen@tencent.com>,
+	Brian Norris <briannorris@chromium.org>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	mathieu.poirier@linaro.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
+	amitkarwar@gmail.com,
+	ganapathi017@gmail.com,
+	sharvari.harisangam@nxp.com,
+	huxinming820@gmail.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] remoteproc: qcom_q6v5_pas: add per-PD proxy performance states for Hawi CDSP
-Date: Mon, 21 Dec 2026 11:53:46 -0500
-Message-ID: <20261221171316.1184659-311-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mwifiex: bound SDIO fw dump count by memory table size
+Date: Mon, 21 Dec 2026 11:53:47 -0500
+Message-ID: <20261221171316.1184659-312-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,419 +77,285 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Tianchu Chen <flynnnchen@tencent.com>
 
-[ Upstream commit 2eb7702db31d4b468bbb9380dddf1dd3443cac6b ]
+[ Upstream commit dbca9dfd3bfc6fd3592a0fee997bf418f805c321 ]
 
-The proxy power domain enable path requests INT_MAX performance
-state for every proxy PD. On Hawi, the NSP proxy power domain's
-RPMH power domain has no OPP at INT_MAX, while CX and MXC accept
-INT_MAX, mapping to their maximum supported level.
+mwifiex_sdio_fw_dump() reads the number of memory regions (dump_num)
+from a device register and uses it to index the static 15-entry
+mem_type_mapping_tbl[] without any bounds check.  A bogus device can
+report a dump_num larger than the table; each out-of-table loop
+iteration then reads entry->mem_name and entry->done_flag and stores
+a vmalloc pointer and a device-controlled size past the end of the
+table, into adjacent .data (up to ~5.6KiB when dump_num is 255).
 
-Introduce a proxy_pd_performance_states array in qcom_pas_data
-to allow per-PD RPMH levels to be declared explicitly. Platforms
-that omit this field retain the existing INT_MAX behaviour.
+The dump path runs after command timeouts or firmware crashes, so a
+bogus device can first force an error to trigger the dump and then
+report a bogus dump_num.
 
-Add Hawi CDSP remoteproc support with the following proxy PD
-performance states:
+Limit dump_num to the table size instead of aborting the dump. This
+is not expected to change the behavior on normal devices.
 
-  CX:  RPMH_REGULATOR_LEVEL_TURBO
-  MXC: RPMH_REGULATOR_LEVEL_TURBO
-  NSP: RPMH_REGULATOR_LEVEL_NOM
+Discovered by Atuin - Automated Vulnerability Discovery Engine.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Tested-by: Yijie Yang <yijie.yang@oss.qualcomm.com>
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/20260914084312.3812408-3-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Tianchu Chen <flynnnchen@tencent.com>
+Acked-by: Brian Norris <briannorris@chromium.org>
+Link: https://patch.msgid.link/33a45fd59b5569cbce79142d2e012e191989ec26@linux.dev
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `2eb7702db31d` to the checked-out **Linux v7.3.6** tree. This
-tree already advertises Hawi CDSP support through an SM8550 device-tree
-fallback. That fallback votes for the maximum performance state on the
-NSP power domain. During bring-up, the author found that updated Hawi
-firmware no longer supported the turbo NSP level. The patch corrects the
-vote for device trees that `v7.3.6` already accepts, and the driver
-patch applies cleanly. [Local binding](/home/sasha/linux-cve/Documentati
-on/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml:43) · [Author’s
-firmware
-report](https://lore.kernel.org/r/20260907110432.tgsesr4b5ylki7gq@hu-
-mojha-hyd.qualcomm.com)
+# wifi: mwifiex: bound SDIO fw dump count by memory table size (upstream
+dbca9dfd3bfc6), evaluated for v7.3.6
 
-### Phase 1 — Commit message
+**Recommendation: backport.** The fix is a 3-line clamp that stops a
+device-supplied count from writing past a 15-entry static table into the
+driver's `.data`. The buggy loop has been there since v3.17, and the
+patch applies to this tree without changes. The main point against:
+Johannes Berg removed the author's `Fixes:` and `Cc: stable` tags when
+he applied it, and the trigger needs a misbehaving SDIO device.
 
-- **1.1 Record:** Subsystem `remoteproc: qcom_q6v5_pas`, action `add`.
-  The stated intent is to give Hawi CDSP individual proxy power-domain
-  votes during firmware startup.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Abel Vesa
-  <abel.vesa@oss.qualcomm.com>`, `Tested-by: Yijie Yang
-  <yijie.yang@oss.qualcomm.com>`, `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Link:` to the submission below, and
-  `Signed-off-by: Bjorn Andersson <andersson@kernel.org>`. There are no
-  `Fixes`, `Reported-by`, `Acked-by`, or `Cc` trailers. [Original submis
-  sion](https://lore.kernel.org/r/20260914084312.3812408-3-
-  mukesh.ojha@oss.qualcomm.com)
-- **1.3 Record:** The message says CX and MXC accept the maximum vote,
-  while Hawi NSP requires a lower level. It specifies `TURBO`, `TURBO`,
-  and `NOM`, respectively. It supplies no kernel version, crash trace,
-  or exact error code.
-- **1.4 Record:** The `add` subject understates the fix. The existing
-  binding explicitly promises SM8550 compatibility, and the maintainer
-  identified that promise as broken during review. [Maintainer’s
-  review](https://lore.kernel.org/r/apWhseqV8vdufajf@baldur)
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** Subsystem: `wifi: mwifiex:` (SDIO). Verb: "bound".
+  Intent: limit the device-reported number of dump regions to the size
+  of the static table.
+- **1.2 Tags.**
+  - Committed version: `Assisted-by: LLM`, author SoB (Tianchu Chen,
+    Tencent), `Acked-by: Brian Norris` (mwifiex reviewer), `Link:` to
+    the v2 posting, SoB from Johannes Berg (wireless maintainer).
+  - No Reported-by, Tested-by or syzbot. The bug was found by the
+    "Atuin" automated vulnerability tool.
+  - The submitted v1 and v2 both carried `Fixes: 54881c6b37c8d
+    ("mwifiex: add firmware dump feature for SDIO")` and `Cc:
+    stable@vger.kernel.org`. Both were removed when the patch was
+    applied.
+- **1.3 Body.**
+  - `dump_num` is a `u8` read from a device register.
+  - It indexes the 15-entry static `mem_type_mapping_tbl[]` with no
+    bounds check.
+  - Each iteration past the table reads `mem_name` and `done_flag`, and
+    writes a vmalloc pointer and a device-controlled size into adjacent
+    `.data` (about 5.6 KiB at `dump_num` = 255).
+  - The dump runs after command timeouts or firmware crashes, so a bogus
+    device can cause a timeout first and then report a bad count.
+- **1.4 Hidden fix?** No. It openly fixes an out-of-bounds write.
 
-- **2.1 Record:** One file, `drivers/remoteproc/qcom_q6v5_pas.c`,
-  changes by **+48/−1**. The two modified functions are
-  `qcom_pas_pds_enable()` and `qcom_pas_probe()`.
-- **2.2 Record:** The eight hunks add the RPMh level header, add a state
-  pointer and count to the platform descriptor, add the pointer to
-  runtime data, select the vote in the enable loop, copy the pointer at
-  probe, reject a count mismatch through the existing detach path,
-  define the Hawi descriptor, and register its OF match.
-- **2.3 Record:** This is a hardware-specific power-vote correction. A
-  field-by-field comparison with the local SM8550 CDSP descriptor found
-  that the Hawi descriptor differs only in its state array and count.
-  Firmware names, PAS IDs, domain names and order, and boot settings all
-  match. [Local SM8550 descriptor](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:1586)
-- **2.4 Record:** The three entries match the three attached domains in
-  order. Probe checks the count before registering the remote processor.
-  Other descriptors take the existing `INT_MAX` path. The patch retains
-  the existing handling of the performance setter’s return value and the
-  runtime-PM unwind. Regression risk is low. [Upstream diff](https://git
-  .kernel.org/linus/2eb7702db31d4b468bbb9380dddf1dd3443cac6b)
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1 Scope.** One file,
+  `drivers/net/wireless/marvell/mwifiex/sdio.c`, +3 lines in
+  `mwifiex_sdio_fw_dump()`.
+- **2.2 Flow.**
+  - Before: the loop runs `dump_num` times (up to 255) over a 15-entry
+    table.
+  - After: `dump_num` is clamped to `ARRAY_SIZE(mem_type_mapping_tbl)`
+    and the dump continues.
+  - Only the firmware-dump error-recovery path is affected.
+- **2.3 Bug type.** Out-of-bounds read and write on a static array,
+  indexed by a value the device controls.
+- **2.4 Quality.**
+  - Obviously correct.
+  - Devices reporting 15 or fewer regions behave exactly as before.
+  - Devices reporting more used to corrupt memory and now dump only 15
+    regions.
+  - v1 aborted the dump instead; v2 switched to clamping, and Brian
+    Norris called that "probably a better one".
+  - Regression risk is effectively zero.
 
-- **3.1 Record:** Blame attributes the `INT_MAX` vote to `17ee2fb4e856`,
-  first present in v5.6. The Hawi-specific exposure began with
-  `a9697e35887e`, first present in v7.2, which documented the SM8550
-  fallback. Both are ancestors of local `HEAD`. The date of the firmware
-  change is unverified.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of
-  `a9697e35887e` independently confirmed the original compatibility
-  assumption. [Original Hawi binding
-  commit](https://git.kernel.org/linus/a9697e35887e)
-- **3.3 Record:** Recent local driver history includes Nord and Eliza
-  support, a handover IRQ correction, and `qcom_pas_stop()` error
-  handling. The candidate is patch 2 of a two-patch series. Its
-  companion, `bdcb3b5116c3`, corrects the binding.
-- **3.4 Record:** Mukesh Ojha is a recurring PAS contributor. Local
-  history includes his PAS context placement, memory mapping, and DTB
-  metadata fixes. `MAINTAINERS` lists Bjorn Andersson and Mathieu
-  Poirier for remoteproc. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:23081)
-- **3.5 Record:** The local tree provides both RPMh level constants, the
-  attachment helper, and the probe unwind label. The driver change works
-  independently for an existing Hawi-first, SM8550-second device tree.
-  The companion schema change also describes how Maili should select
-  Hawi data.
+## Phase 3: Git history
 
-### Phase 4 — Mailing-list evidence
+- **3.1 Blame.** The `dump_num` read and the loop come from
+  54881c6b37c8d (Amitkumar Karwar, 2014-06-19), first released in v3.17.
+- **3.2 Fixes target.** 54881c6b37c8d is in this tree (`git merge-base
+  --is-ancestor` succeeds). The table in this tree is the same 15
+  entries (lines 500-516).
+- **3.3 File history.** Recent changes to `sdio.c` in 7.3 are unrelated
+  (host MLME, constify). Upstream after v7.3 the file has only this fix
+  plus treewide kmalloc conversions. It is a standalone patch, not part
+  of a series.
+- **3.4 Author.** An outside contributor who sent several Atuin-found
+  fixes in the same period (also libertas 076e00b142a25 and cw1200
+  d4b21975f47b1).
+- **3.5 Dependencies.** None. `ARRAY_SIZE` and the static table are
+  already there.
 
-- **4.1 Record:** `b4 dig` matched v5 patch 2/2 by exact patch ID. `b4
-  dig -a` surfaced v2, v4, and v5. The cover letter links v1 and v3 as
-  well. Review added count validation, dropped a separate error-
-  propagation change, and replaced a warning with `dev_err`. Bjorn
-  acknowledged applying v5 upstream. I found no outstanding objection or
-  stable nomination in that thread. [Series
-  history](https://lists.openwall.net/linux-kernel/2026/09/14/935)
-- **4.2 Record:** `b4 dig -w` confirmed both remoteproc maintainers, DT
-  reviewers, and the remoteproc, ARM MSM, devicetree, and kernel lists
-  received the patch. Abel Vesa reviewed the driver change. Yijie Yang
-  supplied the test tag.
-- **4.3 Record:** Ojha reported the firmware change and warned that
-  running an older OS with newer firmware or DT could result in a crash.
-  Yang independently confirmed the same issue and fix on Maili. The
-  reports establish a hardware compatibility problem. The precise crash
-  outcome and affected-device count remain unverified. [Author’s crash d
-  iscussion](https://lore.kernel.org/r/20260831191621.ogqnsmvzv3o5mlbq@h
-  u-mojha-hyd.qualcomm.com) · [Tester’s report](https://lore.kernel.org/
-  r/ff7a5250-d026-45ba-866b-f92302e3c87d@oss.qualcomm.com)
-- **4.4 Record:** Patch 1/2 makes Hawi standalone in the schema and
-  changes Maili’s fallback to Hawi. An old **Hawi → SM8550** device tree
-  benefits from the driver patch alone because its first compatible now
-  matches. An old **Maili → SM8550** device tree still selects SM8550.
-  Maili needs a device tree that names Hawi as its fallback. [Companion
-  binding patch](https://lore.kernel.org/r/20260914084312.3812408-2-
-  mukesh.ojha@oss.qualcomm.com)
-- **4.5 Record:** Direct lore stable-list searches returned HTTP 403.
-  The stable-list mirror returned no matches for `"Hawi CDSP"`. No
-  stable-specific endorsement or objection was verified.
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1 Revisions.** `b4 dig -a` found two:
+  - v1 (2026-09-04) aborted the dump with an error message.
+  - v2 (2026-09-23) clamps instead; this is the committed version.
+  - Patchwork marked v1 "Changes Requested" without any comment on the
+    list.
+- **4.2 Review.**
+  - On v1, Brian Norris wrote: "I'm not sure if we're in the business of
+    distrusting SDIO registers, but sure? Acked-by". He also pointed out
+    that the per-region size register can drive very large allocations.
+  - On v2 he gave an `Acked-by` and preferred the clamp.
+  - Neither version received a NAK.
+- **4.3 Bug report.** None. The issue was found by a tool.
+- **4.4 Related patches.**
+  - The libertas and cw1200 siblings from the same author also had
+    `Fixes:` and `Cc: stable` removed by Johannes. I confirmed this on
+    the lore posting for libertas.
+  - Johannes kept `Cc: stable` on 8 of 113 wireless commits he applied
+    after v7.3, including 3 that went through wireless-next during the
+    merge window. So the removal was a choice about these patches, not
+    his routine for wireless-next.
+  - I found no message from him explaining why.
+- **4.5 Stable list.** No discussion of this patch found on lore.
 
-- **5.1 Record:** `qcom_pas_probe()` selects the descriptor and
-  validates the counts. `qcom_pas_pds_enable()` consumes the per-domain
-  values.
-- **5.2 Record:** The platform driver registers `qcom_pas_probe()` as
-  its probe callback. The sole caller of `qcom_pas_pds_enable()` is
-  `qcom_pas_start()`, registered as `.start` in both PAS operations
-  tables. [Driver registration](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:1915) · [Start
-  path](/home/sasha/linux-cve/drivers/remoteproc/qcom_q6v5_pas.c:280)
-- **5.3 Record:** Probe obtains OF match data, attaches domains by name
-  in descriptor order, and calls `rproc_add()`. The enable helper sets
-  each performance state before `pm_runtime_get_sync()`. The local RPMh
-  provider caps above-range requests at its highest corner. Static code
-  therefore does **not** establish a particular `-EINVAL` or other errno
-  for Hawi. [Domain attachment](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:657) · [RPMh
-  provider](/home/sasha/linux-cve/drivers/pmdomain/qcom/rpmhpd.c:1042)
-- **5.4 Record:** Automatic boot and the writable remoteproc `state`
-  attribute reach `rproc_boot()` → `rproc_fw_boot()` → `rproc_start()` →
-  `qcom_pas_start()` → domain voting. The fallback descriptor enables
-  automatic boot. The sysfs attribute defaults to `0644`; triggering the
-  boot-time path requires no userspace write. [Remoteproc
-  core](/home/sasha/linux-cve/drivers/remoteproc/remoteproc_core.c:1672)
-  · [Sysfs start path](/home/sasha/linux-
-  cve/drivers/remoteproc/remoteproc_sysfs.c:196)
-- **5.5 Record:** The Q6V5 ADSP, Q6V5 MSS, and WCNSS drivers also use
-  `INT_MAX` votes. The reports concern Hawi/Maili CDSP and provide no
-  basis for changing those sibling drivers.
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1 Function modified:** `mwifiex_sdio_fw_dump()`.
+- **5.2 Callers.**
+  - `mwifiex_sdio_device_dump_work()` (when `fw_dump_enh` is not set),
+    run from `mwifiex_sdio_work()`.
+  - That work is queued by `mwifiex_sdio_device_dump()`
+    (`if_ops.device_dump`).
+  - `device_dump` is called from the command-timeout path in
+    `cmdevt.c:1015`, just before the card reset. `sdio.c:950` also sets
+    the same dump bit.
+- **5.3 Callees.** `sdio_readb()`, `mwifiex_sdio_rdwr_firmware()` and
+  `vmalloc()`. The pointer and size are stored into the (out-of-bounds)
+  table entry.
+- **5.4 Reachability.** Not reachable from userspace. It needs the SDIO
+  device to time out or crash and then report a count over 15. Only
+  chips with `can_dump_fw = true` take this path; six of the ten chip
+  descriptors in `sdio.c` have it.
+- **5.5 Similar patterns.** `mwifiex_pcie_fw_dump()`
+  (`pcie.c:2712-2723`) has the same unbounded `fw_dump_num` loop, and it
+  is still unfixed upstream. That is a separate gap and does not affect
+  this decision.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The local binding names Hawi first and SM8550 second.
-  The driver matches SM8550 and votes `INT_MAX` for CX, MXC, and NSP.
-  The local RPMh provider defines all three Hawi domains. No checked-in
-  Qualcomm arm64 DTS names Hawi CDSP, so reachability depends on the
-  device tree supplied to the kernel. [Existing vote](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:170) · [Hawi power
-  domains](/home/sasha/linux-cve/drivers/pmdomain/qcom/rpmhpd.c:685)
-- **6.2 Record:** `git apply --check --verbose` passed for the exact
-  driver patch, with only two-line offsets. The companion YAML patch
-  failed its first context hunk because the local enum contains an
-  additional `qcom,sdx75-mpss-pas` entry. A companion backport needs a
-  context adjustment.
-- **6.3 Record:** Inspection of the local match table, enable loop, and
-  path-limited history found no equivalent correction. OF matching gives
-  an earlier compatible string a higher score, confirming that an
-  existing Hawi-first DT selects the new descriptor after backport. [OF
-  match scoring](/home/sasha/linux-cve/drivers/of/base.c:355)
+## Phase 6: This tree (v7.3.6)
 
-### Phase 7 — Subsystem
+- **6.1** The buggy code is present, identical to the upstream pre-
+  image. The blob hash `f039d6f19183a` matches the patch's `index` line.
+- **6.2** `git apply --check` succeeds; it applies cleanly.
+- **6.3** No related fix is in `stable/linux-7.3.y`. 7.3.y is the newest
+  stable branch (7.4 is not released), so no newer tree is waiting on
+  it.
 
-- **7.1 Record:** **PERIPHERAL**, Qualcomm CDSP startup in the
-  remoteproc PAS driver. `CONFIG_QCOM_Q6V5_PAS` depends on OF and
-  `ARCH_QCOM`; the local arm64 defconfig builds it as a module.
-  [Kconfig](/home/sasha/linux-cve/drivers/remoteproc/Kconfig:228) ·
-  [arm64 defconfig](/home/sasha/linux-
-  cve/arch/arm64/configs/defconfig:1629)
-- **7.2 Record:** The local subsystem is active. Its last 20 commits
-  include core recovery work and fixes across the Qualcomm, i.MX, and
-  Xilinx drivers.
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1** The mwifiex SDIO driver (Marvell/NXP 88W87xx/89xx), used on
+  embedded and ARM boards and Chromebooks. Criticality: important, but
+  limited to users of this driver.
+- **7.2** Moderately active: host MLME additions, plus a series of
+  input-validation fixes in this cycle.
 
-- **8.1 Record:** The direct beneficiaries are Hawi CDSP systems
-  supplying the Hawi compatible and running affected firmware. Maili
-  coverage depends on its DT fallback as described in step 4.4.
-- **8.2 Record:** The trigger is CDSP startup with the affected firmware
-  and the old maximum NSP vote. The path runs during normal automatic
-  boot. Device prevalence and failure frequency were not reported.
-- **8.3 Record:** **HIGH for the affected device.** An incompatible vote
-  is issued during firmware startup, and the author identified a
-  possible crash. A host kernel panic, data loss, and a security impact
-  are unverified and carry no weight in this verdict.
-- **8.4 Record:** Benefit is high for the affected systems and
-  regression risk is low. The strongest evidence is the descriptor
-  comparison: every pre-existing SM8550 field is reproduced, and only
-  the newly matched Hawi descriptor supplies different votes.
+## Phase 8: Impact and risk
 
-### Phase 9 — Stable rules and synthesis
+- **8.1 Who is affected:** users of mwifiex SDIO hardware on the
+  non-`fw_dump_enh` dump path.
+- **8.2 Trigger:** a firmware timeout or crash, followed by the device
+  reporting a dump count above 15. That needs malicious or seriously
+  broken hardware or firmware. Unprivileged users cannot trigger it.
+- **8.3 Severity when triggered:** up to about 5.6 KiB of the module's
+  `.data` overwritten with kernel pointers and device-chosen values.
+  That is memory corruption, which can lead to a crash or worse.
+  **HIGH** when hit, but rare.
+- **8.4 Risk vs benefit:** the benefit is moderate (closes an OOB write;
+  precedent: 7.3.y already carries 40bd161aa1544, "mm81x: validate YAPS
+  receive framing", which also validates device-controlled register
+  counts). The risk is close to nil: 3 lines with no behavior change for
+  real devices. The balance favours backporting.
 
-- **9.1 Record:** In favor are the existing compatibility promise, the
-  firmware bring-up finding, independent tester confirmation, and a
-  clean driver-patch application. The limitations are platform-specific
-  reach, absence of an in-tree board DTS, and the need for a corrected
-  fallback to cover Maili. No local hardware run or local build was
-  performed.
-- **9.2 Record:**
+## Phase 9: Synthesis
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Domain order and array length
-  agree. Independent `Tested-by` and Maili confirmation. |
-  | Fixes a real user-affecting bug | PASS | The advertised fallback
-  requests a level the affected firmware cannot use. |
-  | Important issue | PASS | The incompatibility affects CDSP startup,
-  with a possible crash reported by the author. |
-  | Small and contained | PASS | One driver, +48/−1, 97 hunk-body lines
-  including context. |
-  | No new feature or public API | PASS | Corrects an existing supported
-  hardware combination through private driver data. |
-  | Applies to this checkout | PASS | Exact driver diff passed `git
-  apply --check` on `v7.3.6`. |
+**For:**
+- Real out-of-bounds write into kernel `.data`.
+- Trivial, obviously correct clamp; acked by the mwifiex reviewer.
+- The author nominated it for stable.
+- Bug dates to v3.17 and exists here; clean apply with no dependencies.
 
-- **9.3 Record:** The applicable stable exception is a **hardware-
-  specific workaround**. The local stable rules explicitly include
-  hardware quirks. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
-- **9.4 Record:** The driver commit is independently worthwhile on this
-  checkout because it corrects existing Hawi DTs without requiring a DT
-  update.
+**Against:**
+- The maintainer removed the `Fixes:` and `Cc: stable` tags, and did the
+  same on two sibling patches.
+- Only reachable with a misbehaving SDIO device. The reviewer doubted
+  that SDIO registers need to be treated as untrusted.
+- No real-world report.
 
-### Verification
+**Unresolved:** why Johannes removed the stable tags. I found no stated
+reason.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Verified repository root, Makefile version, `git describe`, commit
-message, author, and trailers. The initial sandbox launch failed because
-`/tmp` had exhausted its inodes. The read-only checks succeeded on
-retry. |
-| 2 | Inspected `git show`, `--numstat`, all eight hunks, and a field-
-by-field comparison of the local SM8550 and proposed Hawi descriptors.
-Confirmed +48/−1 and the six added initializer lines as the only
-descriptor difference. |
-| 3 | Ran narrow `git blame`, path-limited file and author histories,
-commit inspection, and release/`HEAD` ancestry checks. These identified
-the original vote, the Hawi fallback, the author’s prior work, and the
-two-patch series. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the v5 thread and earlier
-revision threads through lore mboxes and archive mirrors. Direct web
-fetches and some lore query URLs failed; the mboxes supplied the review
-evidence. The stable mirror search returned no match. |
-| 5 | Traced platform registration, OF scoring, probe, domain
-attachment, both PAS operations tables, remoteproc core, sysfs
-permissions, and RPMh vote handling. Searched sibling drivers for the
-same vote. |
-| 6 | Checked the local binding, driver, power-domain provider, and
-Qualcomm DTS directory. Ran separate dry-run applications for the driver
-and companion schema. The driver passed; the schema needs the context
-adjustment recorded above. |
-| 7 | Read `MAINTAINERS`, Kconfig, Kbuild, arm64 defconfig, and the
-latest 20 path-limited remoteproc commits. |
-| 8 | Cross-checked the trigger against automatic boot, the firmware
-report, and the tester’s reply. Exact hardware failure rate, crash
-outcome, and installed population remain unverified. |
-| 9 | Compared the verified findings with the checkout’s stable rules.
-Local compilation and hardware testing remain unverified; the testing
-evidence comes from the upstream review. |
+**Stable rules:**
+1. Obviously correct: PASS (simple clamp, reviewed and acked).
+2. Real bug: PASS (out-of-bounds index on a device-controlled count,
+   confirmed in this tree's code).
+3. Important: PASS, marginally (memory corruption, but only with bad
+   hardware).
+4. Small: PASS (+3 lines).
+5. No new features: PASS.
+6. Applies here: PASS (clean `git apply --check`).
+
+**Exception category:** none applies.
+
+**Decision:** the change cannot regress real hardware and closes a
+memory-corruption path present since v3.17. The removed tags argue for
+caution, but they don't outweigh a risk-free fix for an out-of-bounds
+write.
+
+## Verification
+
+- [Phase 1] `git show dbca9dfd3bfc6`: tags as listed; no `Fixes:` or
+  `Cc: stable` in the committed version.
+- [Phase 2] Read `mwifiex_sdio_fw_dump()` in this tree
+  (`sdio.c:2760-2880`): `u8 dump_num` from `sdio_readb()`, loop indexes
+  `mem_type_mapping_tbl[idx]`, writes `entry->mem_ptr` and
+  `entry->mem_size`. The table has 15 entries (lines 500-516).
+- [Phase 3] `git blame -L 2790,2802`: lines from 54881c6b37c8d (2014).
+  `git describe --contains` places it in the v3.17 merge window. `merge-
+  base --is-ancestor` confirms it is in HEAD.
+- [Phase 3] `git log` on `sdio.c` (HEAD and v7.3..origin/master): no
+  prerequisites.
+- [Phase 4] `b4 dig -a`: v1 and v2 found. The thread mbox shows v2 with
+  `Fixes:` + `Cc: stable` and Brian Norris's Acked-by.
+- [Phase 4] `lei q` on the v1 msgid: v1 aborted the dump; Brian's
+  "distrusting SDIO registers" comment and Acked-by.
+- [Phase 4] `lei q` on the libertas sibling: its submission had `Cc:
+  stable`; the committed 076e00b142a25 does not.
+- [Phase 4] Counted Johannes-applied wireless commits after v7.3: 113
+  total, 8 with `Cc: stable`, 3 of those merged by v7.4-rc1.
+- [Phase 4] `lei q` for the subject or SHA after 2026-09-01: no stable-
+  list thread. `grep` in `~/vulns/cve/published`: no CVE.
+- [Phase 5] `grep` callers: `device_dump` is called from `cmdevt.c:1015`
+  (command timeout), leading to `mwifiex_sdio_device_dump` and then
+  `mwifiex_sdio_fw_dump`. Counted `can_dump_fw = true` entries.
+- [Phase 5] `pcie.c:2712-2723`: the same unbounded pattern exists on the
+  PCIe path.
+- [Phase 6] `git describe HEAD` = v7.3.6. Blob `f039d6f19183a` matches
+  the patch pre-image. `git apply --check` is clean. Not in
+  `stable/linux-7.3.y`. The fix is in v7.4-rc1.
+- UNVERIFIED: the exact layout of what follows `mem_type_mapping_tbl` in
+  `.data` (it depends on the compiler), and Johannes's reason for
+  removing the stable tags.
 
 **YES**
 
- drivers/remoteproc/qcom_q6v5_pas.c | 49 +++++++++++++++++++++++++++++-
- 1 file changed, 48 insertions(+), 1 deletion(-)
+ drivers/net/wireless/marvell/mwifiex/sdio.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-index a005546c265d0..879c465c4a7a5 100644
---- a/drivers/remoteproc/qcom_q6v5_pas.c
-+++ b/drivers/remoteproc/qcom_q6v5_pas.c
-@@ -28,6 +28,7 @@
- #include <linux/soc/qcom/mdt_loader.h>
- #include <linux/soc/qcom/smem.h>
- #include <linux/soc/qcom/smem_state.h>
-+#include <dt-bindings/power/qcom,rpmhpd.h>
+diff --git a/drivers/net/wireless/marvell/mwifiex/sdio.c b/drivers/net/wireless/marvell/mwifiex/sdio.c
+index f039d6f19183a..c15d6e1dd8f63 100644
+--- a/drivers/net/wireless/marvell/mwifiex/sdio.c
++++ b/drivers/net/wireless/marvell/mwifiex/sdio.c
+@@ -2795,6 +2795,9 @@ static void mwifiex_sdio_fw_dump(struct mwifiex_adapter *adapter)
+ 		mwifiex_dbg(adapter, ERROR, "SDIO read memory length err\n");
+ 		goto done;
+ 	}
++	/* Limit the dump count to the memory table size */
++	if (dump_num > ARRAY_SIZE(mem_type_mapping_tbl))
++		dump_num = ARRAY_SIZE(mem_type_mapping_tbl);
  
- #include "qcom_common.h"
- #include "qcom_pil_info.h"
-@@ -51,6 +52,8 @@ struct qcom_pas_data {
- 	bool decrypt_shutdown;
- 
- 	char **proxy_pd_names;
-+	const unsigned int *proxy_pd_performance_states;
-+	unsigned int num_proxy_pd_performance_states;
- 
- 	const char *load_state;
- 	const char *ssr_name;
-@@ -79,6 +82,7 @@ struct qcom_pas {
- 	struct regulator *px_supply;
- 
- 	struct device *proxy_pds[3];
-+	const unsigned int *proxy_pd_performance_states;
- 
- 	int proxy_pd_count;
- 
-@@ -167,7 +171,12 @@ static int qcom_pas_pds_enable(struct qcom_pas *pas, struct device **pds,
- 	int i;
- 
- 	for (i = 0; i < pd_count; i++) {
--		dev_pm_genpd_set_performance_state(pds[i], INT_MAX);
-+		unsigned int state = INT_MAX;
-+
-+		if (pas->proxy_pd_performance_states)
-+			state = pas->proxy_pd_performance_states[i];
-+
-+		dev_pm_genpd_set_performance_state(pds[i], state);
- 		ret = pm_runtime_get_sync(pds[i]);
- 		if (ret < 0) {
- 			pm_runtime_put_noidle(pds[i]);
-@@ -873,6 +882,7 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 	pas->info_name = desc->sysmon_name;
- 	pas->smem_host_id = desc->smem_host_id;
- 	pas->decrypt_shutdown = desc->decrypt_shutdown;
-+	pas->proxy_pd_performance_states = desc->proxy_pd_performance_states;
- 	pas->region_assign_idx = desc->region_assign_idx;
- 	pas->region_assign_count = min_t(int, MAX_ASSIGN_COUNT, desc->region_assign_count);
- 	pas->region_assign_vmid = desc->region_assign_vmid;
-@@ -908,6 +918,15 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 		goto unassign_mem;
- 	pas->proxy_pd_count = ret;
- 
-+	if (desc->proxy_pd_performance_states &&
-+	    desc->num_proxy_pd_performance_states != pas->proxy_pd_count) {
-+		dev_err(&pdev->dev,
-+			"proxy_pd_performance_states count %u != pd count %d\n",
-+			desc->num_proxy_pd_performance_states, pas->proxy_pd_count);
-+		ret = -EINVAL;
-+		goto detach_proxy_pds;
-+	}
-+
- 	ret = qcom_q6v5_init(&pas->q6v5, pdev, rproc, desc->crash_reason_smem,
- 			     desc->load_state, qcom_pas_handover);
- 	if (ret)
-@@ -1798,6 +1817,33 @@ static const struct qcom_pas_data glymur_soccp_resource = {
- 	.needs_tzmem = true,
- };
- 
-+static const struct qcom_pas_data hawi_cdsp_resource = {
-+	.crash_reason_smem = 601,
-+	.firmware_name = "cdsp.mdt",
-+	.dtb_firmware_name = "cdsp_dtb.mdt",
-+	.pas_id = 18,
-+	.dtb_pas_id = 0x25,
-+	.minidump_id = 7,
-+	.auto_boot = true,
-+	.proxy_pd_names = (char*[]){
-+		"cx",
-+		"mxc",
-+		"nsp",
-+		NULL
-+	},
-+	.proxy_pd_performance_states = (const unsigned int[]){
-+		RPMH_REGULATOR_LEVEL_TURBO,
-+		RPMH_REGULATOR_LEVEL_TURBO,
-+		RPMH_REGULATOR_LEVEL_NOM,
-+	},
-+	.num_proxy_pd_performance_states = 3,
-+	.load_state = "cdsp",
-+	.ssr_name = "cdsp",
-+	.sysmon_name = "cdsp",
-+	.ssctl_id = 0x17,
-+	.smem_host_id = 5,
-+};
-+
- static const struct qcom_pas_data eliza_cdsp_resource = {
- 	.crash_reason_smem = 601,
- 	.firmware_name = "cdsp.mbn",
-@@ -1827,6 +1873,7 @@ static const struct of_device_id qcom_pas_of_match[] = {
- 	{ .compatible = "qcom,eliza-adsp-pas", .data = &sm8550_adsp_resource },
- 	{ .compatible = "qcom,eliza-cdsp-pas", .data = &eliza_cdsp_resource },
- 	{ .compatible = "qcom,glymur-soccp-pas", .data = &glymur_soccp_resource },
-+	{ .compatible = "qcom,hawi-cdsp-pas", .data = &hawi_cdsp_resource },
- 	{ .compatible = "qcom,kaanapali-soccp-pas", .data = &kaanapali_soccp_resource },
- 	{ .compatible = "qcom,milos-adsp-pas", .data = &sm8550_adsp_resource },
- 	{ .compatible = "qcom,milos-cdsp-pas", .data = &milos_cdsp_resource },
+ 	/* Read the length of every memory which will dump */
+ 	for (idx = 0; idx < dump_num; idx++) {
 -- 
 2.53.0
 
