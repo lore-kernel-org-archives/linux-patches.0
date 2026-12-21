@@ -1,67 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873769;
-	b=MX8Ry7lQ0kOVzKlL5mJV8XqwabkHei+Bpp3ENkYZ679rcEyaSJrngHF5P2O4lCVhFPWZ
-	 mfqLIBz5BuPt1Ybm5x1y3WFRlLksI0IcYrcASTYYX2luBWPJJW337H7Yaitnoqn2i9VV4
-	 IcQEoft8ygyZnVMlQt77OjcLCQ3gGqEVwTzeM8d4rV0zS8GBBEGPamZC3VRsbLnHwAV6V
-	 0cBdtEiId9pNhkFkvtcN9IGrhI3BH0bQHRzDAiuXIz6vgj23MolGYyq/DWX5R89hP4N7l
-	 TfSf0aObQ/OB6RIen9WG0H4L4nyYZ6lt9eO6D8rIcTcgQo0KWaQHUczuj7WAgQQEMKQ==
+	t=1797873770;
+	b=VhMCAB0pu3wV+AzeAyGraMnSv+1B5qsKtKDgOvs5gZ9qoDoZeI1MwS+tg1Io+9m36yfw
+	 0dORBCtq8Nnpv3hkvWodHDq98QtS2wDqVooc6Waen33FCnKsXJhDjgw1QK9h0uGWM6d6c
+	 JPgq9fZUBzPv+5FWZamXFqF4I+JMvczPujM3skx4SBO/Jzycaf1xbUNIhxT1qnqve/HeD
+	 2HJsfNal27oggTSJCfP37iAquJAm+DAGAgxdxe75G7RgFI93uhbDfrlPfGYCGUrnnqbcQ
+	 2gSXLNztX4k/dE/DC48VYn8vQhrLd/iHh0EequVOjkY9OH6E1xn1Z3HTuPmY2LvkWHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873770;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=hK1ePRvwmv2KmkplUYOKQd0qDvSwf2oVgeCOLt8NXww=;
-	b=uHgfrnxqAqQZQIS+h0ONyuzXo+FKE7TmeSb+a83TkYWCOv2TI1FAb4Ge5A/JTB1lOJ+A
-	 YWY2eW6CnCR55hfMLQIx7y0iBiqyMo7U0TUGqAv+MD0dr+G2ACtCS0+3db5aQunaPjrDS
-	 pUwDk0aSN6/EhE2WOsouoegM7c9IGoRQeAUCfzjasVsclrvwv/0cvlDuWxu+mScQt/OOO
-	 mjixx99nGAZQe8rlKRc/yhgKUpSJb26Y+4nymmvA6LPQLOM6/rtCmz+jyIAuceZCeuVaz
-	 ZR0sp5JPeK2gFm/c1DdJCdyw36hbDu7hRL+R1b+UqMG0u7QOvYexpJgKbEdskpSc00w==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=k2rVCJqVF/jZPEIFacDE57WqZZjMqssbJrcpyHA3tlM=;
+	b=h6bmy2l0CfSTDI6WZo/awUg0lX5Pbgp2qljnriFh533tNYo4wyyjUiAqcViOFuXPnGx9
+	 XiPJDlkV1/hZsLifn1d1YWYpSlciV5kPQiNmuCuztpO/JlB4VD3Oy1Azk1PnRbSq3JDM8
+	 OVY8KEyo4+lqpR+QYawR6A2kqGq0qC+zmammFkjxYc4BmyX6tAo6fgcIa3ALGK73tTYzZ
+	 04ke6KeiwqYOyXtPX4hqM7e7pGjbLtB+JpYHTawZq7Wa9tCm2tJdJyt84X6TsW78pRUEd
+	 7XpDxk0ypb5l9x6sD+o2q3Jk7rcFKngbNhEn8lsQhD7pBiXH3iRFNjtEu8c+4UyafHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iebfJJuI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL3Mcd7A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A22606F672;
-	Mon, 21 Dec 2026 17:22:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D856081B80;
+	Mon, 21 Dec 2026 17:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iebfJJuI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F1371F00AC4;
-	Mon, 21 Dec 2026 17:22:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL3Mcd7A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F8891F008B5;
+	Mon, 21 Dec 2026 17:22:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873768;
-	bh=hK1ePRvwmv2KmkplUYOKQd0qDvSwf2oVgeCOLt8NXww=;
+	s=k20260515; t=1797873770;
+	bh=k2rVCJqVF/jZPEIFacDE57WqZZjMqssbJrcpyHA3tlM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iebfJJuI4XPiR67F9zfZXbFYn1z2pt/t9thgICW+jZ8QY7g15u8aHetPW5bgsn8+A
-	 ILB3OHkIgY+uQWEJwyZMgnCO1p72cDim+FzGLWebZgFdxHXoaOQ1d3/dqaW/kgbITc
-	 DncFirmzcjKWVe0zhnBNTOcCe5Ifv0nZR4bB69PAxiEMQ6iavbMPh57LXeI5bhgrkG
-	 yCwsIfq+cxnrZFfvpEmDXGIp3Ypoqk9qziymMclesqYH20GQD08tJ6UDWjHBDidlru
-	 pUv1fa7oS3fwau49syOKl0TL81aIOdwo8E2kOYqW6Pl7yuvmgw0+wpntNQaoWvHRU5
-	 HjMIJWruLqG1g==
+	b=AL3Mcd7A2g0+Jv1EBazxbb+XRhlZ3izu2fQHnUP5g6D7jp3q1bciZk1Uq5iH4vP/N
+	 lu1l2jaPrf3otJLIgJ8ygZhsUSCKEOfQpSEe64umDC8VDtfV0Ns85EFc7UpSIdcJyw
+	 4hXT7idtbyZTfRIPJZHOSJhR71lkXghdXOcplR9CJF8wSgb6FtqmePtHvTn5G+r74U
+	 zCJqPC4O7iMK4TyMFbgsqjrxMpevN4iTD+7X4gBCLryLtM0goL8LTR7k0ogiuJwcDn
+	 VIBc9qOTSQw5nJrtEsPq83O63HjZmtRp49sdbDr9DvdAUbaU0tg6MaRPq6/+9SabZv
+	 iqKEx5UtqbkxQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tianchu Chen <flynnnchen@tencent.com>,
-	Brian Norris <briannorris@chromium.org>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Shahab Ghodsi <shahab16774@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	amitkarwar@gmail.com,
-	ganapathi017@gmail.com,
-	sharvari.harisangam@nxp.com,
-	huxinming820@gmail.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mwifiex: bound SDIO fw dump count by memory table size
-Date: Mon, 21 Dec 2026 11:53:47 -0500
-Message-ID: <20261221171316.1184659-312-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add quirk for ASUS ExpertBook B3402FVA
+Date: Mon, 21 Dec 2026 11:53:48 -0500
+Message-ID: <20261221171316.1184659-313-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,285 +68,178 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tianchu Chen <flynnnchen@tencent.com>
+From: Shahab Ghodsi <shahab16774@gmail.com>
 
-[ Upstream commit dbca9dfd3bfc6fd3592a0fee997bf418f805c321 ]
+[ Upstream commit 9a8b6b459e3a0e677cec7c0cab18602b6f3bba45 ]
 
-mwifiex_sdio_fw_dump() reads the number of memory regions (dump_num)
-from a device register and uses it to index the static 15-entry
-mem_type_mapping_tbl[] without any bounds check.  A bogus device can
-report a dump_num larger than the table; each out-of-table loop
-iteration then reads entry->mem_name and entry->done_flag and stores
-a vmalloc pointer and a device-controlled size past the end of the
-table, into adjacent .data (up to ~5.6KiB when dump_num is 255).
+The ASUS ExpertBook B3402FVA (PCI SSID 1043:1e03) uses an ALC256
+codec. Headphone output is extremely quiet and distorted, with only
+the loudest parts audible. The BIOS does not enable the headphone
+depop circuit.
 
-The dump path runs after command timeouts or firmware crashes, so a
-bogus device can first force an error to trigger the dump and then
-report a bogus dump_num.
+Reuse ALC256_FIXUP_ASUS_HPE, which sets COEF 0x0f to 0x7778 to
+enable the headphone depop circuit. This fixup is already used for
+the ASUS TM420 and B1400CEPE.
 
-Limit dump_num to the table size instead of aborting the dump. This
-is not expected to change the behavior on normal devices.
+The COEF write was verified manually with hda-verb on this machine;
+headphones become loud and clear. The chained pin change on 0x19 was
+also applied manually; the headset microphone worked before and after,
+and audio playback was unaffected.
 
-Discovered by Atuin - Automated Vulnerability Discovery Engine.
-
-Assisted-by: LLM
-Signed-off-by: Tianchu Chen <flynnnchen@tencent.com>
-Acked-by: Brian Norris <briannorris@chromium.org>
-Link: https://patch.msgid.link/33a45fd59b5569cbce79142d2e012e191989ec26@linux.dev
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Closes: https://github.com/thesofproject/linux/issues/5996
+Signed-off-by: Shahab Ghodsi <shahab16774@gmail.com>
+Link: https://patch.msgid.link/20261022090149.304576-1-shahab16774@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# wifi: mwifiex: bound SDIO fw dump count by memory table size (upstream
-dbca9dfd3bfc6), evaluated for v7.3.6
+This is a one-line hardware quirk for an existing driver, and it applies
+cleanly to this tree (v7.3.6). It should be backported.
 
-**Recommendation: backport.** The fix is a 3-line clamp that stops a
-device-supplied count from writing past a 15-entry static table into the
-driver's `.data`. The buggy loop has been there since v3.17, and the
-patch applies to this tree without changes. The main point against:
-Johannes Berg removed the author's `Fixes:` and `Cc: stable` tags when
-he applied it, and the trigger needs a misbehaving SDIO device.
+**Phase 1: Commit message**
+- Step 1.1 Record: subsystem `ALSA: hda/realtek`. Verb "Add quirk".
+  Purpose: enable the headphone depop circuit on the ASUS ExpertBook
+  B3402FVA (PCI SSID 1043:1e03, ALC256).
+- Step 1.2 Record: `Closes:` points to
+  github.com/thesofproject/linux/issues/5996, a user bug report. `Link:`
+  is the patch.msgid.link submission. SoBs are from the author (Shahab
+  Ghodsi) and the subsystem maintainer (Takashi Iwai). There are no
+  Fixes:, Reported-by:, Tested-by: or Cc: stable tags.
+- Step 1.3 Record: headphone output is "extremely quiet and distorted,
+  with only the loudest parts audible" because the BIOS leaves the depop
+  circuit off. The author tested it on the machine with hda-verb: the
+  COEF write made the headphones loud and clear, and the chained pin
+  change to 0x19 left the headset mic working.
+- Step 1.4 Record: not a disguised fix. It is an explicit hardware quirk
+  for a broken device.
 
-## Phase 1: Commit message
-
-- **1.1 Subject.** Subsystem: `wifi: mwifiex:` (SDIO). Verb: "bound".
-  Intent: limit the device-reported number of dump regions to the size
-  of the static table.
-- **1.2 Tags.**
-  - Committed version: `Assisted-by: LLM`, author SoB (Tianchu Chen,
-    Tencent), `Acked-by: Brian Norris` (mwifiex reviewer), `Link:` to
-    the v2 posting, SoB from Johannes Berg (wireless maintainer).
-  - No Reported-by, Tested-by or syzbot. The bug was found by the
-    "Atuin" automated vulnerability tool.
-  - The submitted v1 and v2 both carried `Fixes: 54881c6b37c8d
-    ("mwifiex: add firmware dump feature for SDIO")` and `Cc:
-    stable@vger.kernel.org`. Both were removed when the patch was
-    applied.
-- **1.3 Body.**
-  - `dump_num` is a `u8` read from a device register.
-  - It indexes the 15-entry static `mem_type_mapping_tbl[]` with no
-    bounds check.
-  - Each iteration past the table reads `mem_name` and `done_flag`, and
-    writes a vmalloc pointer and a device-controlled size into adjacent
-    `.data` (about 5.6 KiB at `dump_num` = 255).
-  - The dump runs after command timeouts or firmware crashes, so a bogus
-    device can cause a timeout first and then report a bad count.
-- **1.4 Hidden fix?** No. It openly fixes an out-of-bounds write.
-
-## Phase 2: Diff
-
-- **2.1 Scope.** One file,
-  `drivers/net/wireless/marvell/mwifiex/sdio.c`, +3 lines in
-  `mwifiex_sdio_fw_dump()`.
-- **2.2 Flow.**
-  - Before: the loop runs `dump_num` times (up to 255) over a 15-entry
-    table.
-  - After: `dump_num` is clamped to `ARRAY_SIZE(mem_type_mapping_tbl)`
-    and the dump continues.
-  - Only the firmware-dump error-recovery path is affected.
-- **2.3 Bug type.** Out-of-bounds read and write on a static array,
-  indexed by a value the device controls.
-- **2.4 Quality.**
-  - Obviously correct.
-  - Devices reporting 15 or fewer regions behave exactly as before.
-  - Devices reporting more used to corrupt memory and now dump only 15
-    regions.
-  - v1 aborted the dump instead; v2 switched to clamping, and Brian
-    Norris called that "probably a better one".
-  - Regression risk is effectively zero.
-
-## Phase 3: Git history
-
-- **3.1 Blame.** The `dump_num` read and the loop come from
-  54881c6b37c8d (Amitkumar Karwar, 2014-06-19), first released in v3.17.
-- **3.2 Fixes target.** 54881c6b37c8d is in this tree (`git merge-base
-  --is-ancestor` succeeds). The table in this tree is the same 15
-  entries (lines 500-516).
-- **3.3 File history.** Recent changes to `sdio.c` in 7.3 are unrelated
-  (host MLME, constify). Upstream after v7.3 the file has only this fix
-  plus treewide kmalloc conversions. It is a standalone patch, not part
-  of a series.
-- **3.4 Author.** An outside contributor who sent several Atuin-found
-  fixes in the same period (also libertas 076e00b142a25 and cw1200
-  d4b21975f47b1).
-- **3.5 Dependencies.** None. `ARRAY_SIZE` and the static table are
-  already there.
-
-## Phase 4: Mailing list
-
-- **4.1 Revisions.** `b4 dig -a` found two:
-  - v1 (2026-09-04) aborted the dump with an error message.
-  - v2 (2026-09-23) clamps instead; this is the committed version.
-  - Patchwork marked v1 "Changes Requested" without any comment on the
-    list.
-- **4.2 Review.**
-  - On v1, Brian Norris wrote: "I'm not sure if we're in the business of
-    distrusting SDIO registers, but sure? Acked-by". He also pointed out
-    that the per-region size register can drive very large allocations.
-  - On v2 he gave an `Acked-by` and preferred the clamp.
-  - Neither version received a NAK.
-- **4.3 Bug report.** None. The issue was found by a tool.
-- **4.4 Related patches.**
-  - The libertas and cw1200 siblings from the same author also had
-    `Fixes:` and `Cc: stable` removed by Johannes. I confirmed this on
-    the lore posting for libertas.
-  - Johannes kept `Cc: stable` on 8 of 113 wireless commits he applied
-    after v7.3, including 3 that went through wireless-next during the
-    merge window. So the removal was a choice about these patches, not
-    his routine for wireless-next.
-  - I found no message from him explaining why.
-- **4.5 Stable list.** No discussion of this patch found on lore.
-
-## Phase 5: Code semantics
-
-- **5.1 Function modified:** `mwifiex_sdio_fw_dump()`.
-- **5.2 Callers.**
-  - `mwifiex_sdio_device_dump_work()` (when `fw_dump_enh` is not set),
-    run from `mwifiex_sdio_work()`.
-  - That work is queued by `mwifiex_sdio_device_dump()`
-    (`if_ops.device_dump`).
-  - `device_dump` is called from the command-timeout path in
-    `cmdevt.c:1015`, just before the card reset. `sdio.c:950` also sets
-    the same dump bit.
-- **5.3 Callees.** `sdio_readb()`, `mwifiex_sdio_rdwr_firmware()` and
-  `vmalloc()`. The pointer and size are stored into the (out-of-bounds)
+**Phase 2: Diff**
+- Step 2.1 Record: one line added to `alc269_fixup_tbl[]` in
+  `sound/hda/codecs/realtek/alc269.c`. No code logic changes.
+- Step 2.2 Record: before, SSID 1043:1e03 matched no entry, so
+  headphones stayed in the broken state. After, it picks
+  `ALC256_FIXUP_ASUS_HPE`.
+- Step 2.3 Record: category (h), hardware workaround through a quirk
   table entry.
-- **5.4 Reachability.** Not reachable from userspace. It needs the SDIO
-  device to time out or crash and then report a count over 15. Only
-  chips with `can_dump_fw = true` take this path; six of the ten chip
-  descriptors in `sdio.c` have it.
-- **5.5 Similar patterns.** `mwifiex_pcie_fw_dump()`
-  (`pcie.c:2712-2723`) has the same unbounded `fw_dump_num` loop, and it
-  is still unfixed upstream. That is a separate gap and does not affect
-  this decision.
+- Step 2.4 Record: the fix is obviously correct. Only machines with this
+  exact SSID are affected. The fixup it reuses is already in production
+  use for the TM420 and the B1400CEPE.
 
-## Phase 6: This tree (v7.3.6)
+**Phase 3: Git history**
+- Step 3.1 Record: the fixup has been in the tree since ef9ce66fab959
+  ("Enable headphone for ASUS TM420"). 5de3b9430221b (B1400CEPE) added
+  the second user. 6014e9021b28e moved the file to `sound/hda/codecs/`.
+- Step 3.2 Record: no Fixes: tag. It is an enablement quirk, not a
+  regression fix.
+- Step 3.3 Record: the patch is standalone. Recent file history is other
+  independent quirk additions.
+- Step 3.4 Record: the author is an outside contributor. Takashi Iwai,
+  the subsystem maintainer, applied it.
+- Step 3.5 Record: needs only `ALC256_FIXUP_ASUS_HPE` and its chain
+  target `ALC294_FIXUP_ASUS_HEADSET_MIC` → `ALC269_FIXUP_HEADSET_MIC`.
+  All of these exist in this tree.
 
-- **6.1** The buggy code is present, identical to the upstream pre-
-  image. The blob hash `f039d6f19183a` matches the patch's `index` line.
-- **6.2** `git apply --check` succeeds; it applies cleanly.
-- **6.3** No related fix is in `stable/linux-7.3.y`. 7.3.y is the newest
-  stable branch (7.4 is not released), so no newer tree is waiting on
-  it.
+**Phase 4: Mailing list**
+- Step 4.1 Record: `b4 dig` found the single v1 submission at
+  20261022090149.304576-1-shahab16774@gmail.com. The only reply is
+  Takashi Iwai's "Applied now. Thanks." There were no objections and no
+  later revisions.
+- Step 4.2 Record: the subsystem maintainer handled and applied it.
+- Step 4.3 Record: I did not fetch the SOF GitHub issue. The commit
+  message itself describes the symptom and the on-hardware test.
+- Step 4.4 Record: not part of a series.
+- Step 4.5 Record: I did not search the stable list. Nothing suggests it
+  was considered and rejected.
 
-## Phase 7: Subsystem
+**Phase 5: Code semantics**
+- Steps 5.1–5.5 Record: no functions change, only table data. The quirk
+  table is read once at codec probe by the HDA fixup-pick code, and only
+  a matching subsystem ID applies it. Same pattern as dozens of
+  neighbouring ASUS entries.
 
-- **7.1** The mwifiex SDIO driver (Marvell/NXP 88W87xx/89xx), used on
-  embedded and ARM boards and Chromebooks. Criticality: important, but
-  limited to users of this driver.
-- **7.2** Moderately active: host MLME additions, plus a series of
-  input-validation fixes in this cycle.
+**Phase 6: Local tree**
+- Step 6.1 Record: the tree is v7.3.6. The file, the fixup (line 6423)
+  and both existing users (0x1982 at line 8021, 0x1d4e at line 8050) are
+  present. 0x1043/0x1e03 has no entry, so no duplicate SSID conflict.
+- Step 6.2 Record: `git apply --check` of upstream 9a8b6b459e3a0
+  succeeds: "Hunk #1 succeeded at 8052 (offset -171 lines)".
+- Step 6.3 Record: no other fix for this machine is present.
 
-## Phase 8: Impact and risk
+**Phase 7: Subsystem**
+- Step 7.1 Record: ALSA HDA Realtek codec driver. Peripheral
+  criticality, but very widely used on laptops.
+- Step 7.2 Record: very active. Quirk additions are routinely taken into
+  stable.
 
-- **8.1 Who is affected:** users of mwifiex SDIO hardware on the
-  non-`fw_dump_enh` dump path.
-- **8.2 Trigger:** a firmware timeout or crash, followed by the device
-  reporting a dump count above 15. That needs malicious or seriously
-  broken hardware or firmware. Unprivileged users cannot trigger it.
-- **8.3 Severity when triggered:** up to about 5.6 KiB of the module's
-  `.data` overwritten with kernel pointers and device-chosen values.
-  That is memory corruption, which can lead to a crash or worse.
-  **HIGH** when hit, but rare.
-- **8.4 Risk vs benefit:** the benefit is moderate (closes an OOB write;
-  precedent: 7.3.y already carries 40bd161aa1544, "mm81x: validate YAPS
-  receive framing", which also validates device-controlled register
-  counts). The risk is close to nil: 3 lines with no behavior change for
-  real devices. The balance favours backporting.
+**Phase 8: Impact and risk**
+- Step 8.1 Record: affects only owners of the ASUS ExpertBook B3402FVA.
+- Step 8.2 Record: triggered every time headphones are used on that
+  laptop.
+- Step 8.3 Record: headphone audio is effectively unusable. Severity
+  MEDIUM, but a real broken-hardware problem.
+- Step 8.4 Record: high benefit for affected users. Risk is close to
+  zero: one table line, matched by exact SSID, reusing an existing
+  fixup.
 
-## Phase 9: Synthesis
+**Phase 9: Synthesis**
+- Step 9.1 Record:
+  - For: a hardware quirk class that stable explicitly accepts, tested
+    on real hardware, applied by the maintainer, one line, clean apply,
+    all dependencies present.
+  - Against: none.
+- Step 9.2 Record:
+  1. Obviously correct and tested: PASS (one line; hardware-verified
+     with hda-verb).
+  2. Fixes a real bug: PASS (user report, broken headphones).
+  3. Important issue: PASS under the quirk exception (device unusable
+     without it).
+  4. Small and contained: PASS (+1 line).
+  5. No new features or APIs: PASS.
+  6. Applies to the local tree: PASS.
+- Step 9.3 Record: hardware quirk/workaround exception (HDA codec
+  quirk).
+- Step 9.4 Record: YES.
 
-**For:**
-- Real out-of-bounds write into kernel `.data`.
-- Trivial, obviously correct clamp; acked by the mwifiex reviewer.
-- The author nominated it for stable.
-- Bug dates to v3.17 and exists here; clean apply with no dependencies.
-
-**Against:**
-- The maintainer removed the `Fixes:` and `Cc: stable` tags, and did the
-  same on two sibling patches.
-- Only reachable with a misbehaving SDIO device. The reviewer doubted
-  that SDIO registers need to be treated as untrusted.
-- No real-world report.
-
-**Unresolved:** why Johannes removed the stable tags. I found no stated
-reason.
-
-**Stable rules:**
-1. Obviously correct: PASS (simple clamp, reviewed and acked).
-2. Real bug: PASS (out-of-bounds index on a device-controlled count,
-   confirmed in this tree's code).
-3. Important: PASS, marginally (memory corruption, but only with bad
-   hardware).
-4. Small: PASS (+3 lines).
-5. No new features: PASS.
-6. Applies here: PASS (clean `git apply --check`).
-
-**Exception category:** none applies.
-
-**Decision:** the change cannot regress real hardware and closes a
-memory-corruption path present since v3.17. The removed tags argue for
-caution, but they don't outweigh a risk-free fix for an out-of-bounds
-write.
-
-## Verification
-
-- [Phase 1] `git show dbca9dfd3bfc6`: tags as listed; no `Fixes:` or
-  `Cc: stable` in the committed version.
-- [Phase 2] Read `mwifiex_sdio_fw_dump()` in this tree
-  (`sdio.c:2760-2880`): `u8 dump_num` from `sdio_readb()`, loop indexes
-  `mem_type_mapping_tbl[idx]`, writes `entry->mem_ptr` and
-  `entry->mem_size`. The table has 15 entries (lines 500-516).
-- [Phase 3] `git blame -L 2790,2802`: lines from 54881c6b37c8d (2014).
-  `git describe --contains` places it in the v3.17 merge window. `merge-
-  base --is-ancestor` confirms it is in HEAD.
-- [Phase 3] `git log` on `sdio.c` (HEAD and v7.3..origin/master): no
-  prerequisites.
-- [Phase 4] `b4 dig -a`: v1 and v2 found. The thread mbox shows v2 with
-  `Fixes:` + `Cc: stable` and Brian Norris's Acked-by.
-- [Phase 4] `lei q` on the v1 msgid: v1 aborted the dump; Brian's
-  "distrusting SDIO registers" comment and Acked-by.
-- [Phase 4] `lei q` on the libertas sibling: its submission had `Cc:
-  stable`; the committed 076e00b142a25 does not.
-- [Phase 4] Counted Johannes-applied wireless commits after v7.3: 113
-  total, 8 with `Cc: stable`, 3 of those merged by v7.4-rc1.
-- [Phase 4] `lei q` for the subject or SHA after 2026-09-01: no stable-
-  list thread. `grep` in `~/vulns/cve/published`: no CVE.
-- [Phase 5] `grep` callers: `device_dump` is called from `cmdevt.c:1015`
-  (command timeout), leading to `mwifiex_sdio_device_dump` and then
-  `mwifiex_sdio_fw_dump`. Counted `can_dump_fw = true` entries.
-- [Phase 5] `pcie.c:2712-2723`: the same unbounded pattern exists on the
-  PCIe path.
-- [Phase 6] `git describe HEAD` = v7.3.6. Blob `f039d6f19183a` matches
-  the patch pre-image. `git apply --check` is clean. Not in
-  `stable/linux-7.3.y`. The fix is in v7.4-rc1.
-- UNVERIFIED: the exact layout of what follows `mem_type_mapping_tbl` in
-  `.data` (it depends on the compiler), and Johannes's reason for
-  removing the stable tags.
+**Verification**
+- [Phase 1] `git show 9a8b6b459e3a0`: confirmed the tags and body.
+  Upstream it is in v7.4-rc1 (`git describe --contains` gives
+  v7.4-rc1~7^2~19).
+- [Phase 2] The diff is a single `SND_PCI_QUIRK(0x1043, 0x1e03, …,
+  ALC256_FIXUP_ASUS_HPE)` line.
+- [Phase 3] `git log -S ALC256_FIXUP_ASUS_HPE`: introduced by
+  ef9ce66fab959, extended by 5de3b9430221b, moved by 6014e9021b28e.
+- [Phase 3] Read the local fixup definition (COEF 0x0f = 0x7778, chained
+  to ALC294_FIXUP_ASUS_HEADSET_MIC, which sets pin 0x19 = 0x01a1103c).
+- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -m`: the thread holds
+  the patch plus Takashi Iwai's "Applied now. Thanks."
+- [Phase 6] `git describe HEAD` gives v7.3.6. grep shows no existing
+  1043:1e03 entry. `git apply --check` is clean.
+- UNVERIFIED: I did not read the SOF GitHub issue #5996. The decision
+  relies on the commit message's description and the maintainer's
+  acceptance.
 
 **YES**
 
- drivers/net/wireless/marvell/mwifiex/sdio.c | 3 +++
- 1 file changed, 3 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/sdio.c b/drivers/net/wireless/marvell/mwifiex/sdio.c
-index f039d6f19183a..c15d6e1dd8f63 100644
---- a/drivers/net/wireless/marvell/mwifiex/sdio.c
-+++ b/drivers/net/wireless/marvell/mwifiex/sdio.c
-@@ -2795,6 +2795,9 @@ static void mwifiex_sdio_fw_dump(struct mwifiex_adapter *adapter)
- 		mwifiex_dbg(adapter, ERROR, "SDIO read memory length err\n");
- 		goto done;
- 	}
-+	/* Limit the dump count to the memory table size */
-+	if (dump_num > ARRAY_SIZE(mem_type_mapping_tbl))
-+		dump_num = ARRAY_SIZE(mem_type_mapping_tbl);
- 
- 	/* Read the length of every memory which will dump */
- 	for (idx = 0; idx < dump_num; idx++) {
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 847919b62d328..0f72a19ed1c3e 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8210,6 +8210,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1043, 0x1df3, "ASUS UM5606WA", ALC294_FIXUP_BASS_SPEAKER_15),
+ 	SND_PCI_QUIRK(0x1043, 0x1264, "ASUS UM5606KA", ALC294_FIXUP_BASS_SPEAKER_15),
+ 	SND_PCI_QUIRK(0x1043, 0x1e02, "ASUS UX3402ZA", ALC245_FIXUP_CS35L41_SPI_2),
++	SND_PCI_QUIRK(0x1043, 0x1e03, "ASUS ExpertBook B3402FVA", ALC256_FIXUP_ASUS_HPE),
+ 	SND_PCI_QUIRK(0x1043, 0x1e10, "ASUS VivoBook X507UAR", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1043, 0x1e3e, "ASUS VivoBook M515DA/X515DAP", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1043, 0x1e11, "ASUS Zephyrus G15", ALC289_FIXUP_ASUS_GA502),
 -- 
 2.53.0
 
