@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873319;
-	b=birO9niLgZ+wP7zawiePKhzpP7QECOtOgi7P7FowZafDrJzsAdTTLQt5pHCiw3s3izw2
-	 baJoqe+wMnHCxF+Pq2AD7lJKb8x3/AdW0XhzG9rsCeP32Jz6G3tkCrLPg3vfkP1tCCLOL
-	 UVAmhCLo7v/8ULZg4OVRk/ZYgizRHLPrdxi26mYoYJWQw++qmtSdRpwrV5jvjf0OStjoT
-	 STtmXHpPad2cmq4mkYTJ0J9+n6CiLqCaWfF9cmOBhTY+O0+3isvg+BESPAsBjqVpDSDtL
-	 jTubtCjk0kEbgbYShPOSc8aHHggj8fZScDG4KBnGMPGjI4iqH9fCUdZG4TdiFB1A4jg==
+	t=1797873321;
+	b=46G79eKTj3Ja6FZXugOK1coOU9/zAScSqEtj8CEE+2ExcFHgS/Yoy2PUJYaiRyA6ipQy
+	 VrOnTIhsCHuJj6nc3OyC/lHFKiPeuIcZPPw4bkiUT7A4u6ONZG/Z7PgJR4n9YGB6YlU6C
+	 MPTv4txOBSn45seil//WOmoYenfmwLh7nP16sRtFImIKDUFyitRu2iP0MuItOeISxTDzZ
+	 TGzfA9zzAflx1b2taTCa/aR+sHRasD9Uk9Vj0/ypdLHstF+PXypH8ijUeBE2XeXYYV2yW
+	 Ddl9gVdepCZ9zMl1CdYzRpiYlCpSGG2+XEM8FnCZMpMjKsjj4AD0+goIQAWEACX6l9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873321;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IrxRTqgdmmzz7bZksoQyHVih4sG6z+SUfV7YDtlll0o=;
-	b=Mtq/0MWM3f5MVScY8Io4xCVH+b+OH/4g9nwQAZ8iNW+QnfinfgnF6IHJ1CnBpzxwpOKz
-	 usXY/vz8AihEEGv9qw2A3S0lpZJAHBWvjPILOyo4mQNZGGmaS1/d91RZesoyGnWL4wGSR
-	 YHOsoJHKBq3T58cbAnHp5EdMXoTLlQ4H+XncE61aUo+iH1Bm7tCEDQErwIhhKkoKfuuu4
-	 xOovzktCWPbT2auDfV5PgoKZQQvSauKYtAR/oe6cUHrY3uSyMkSwiQfWMpIMmnppV0jjl
-	 oP8iCT0xWS08pH2uwRVNpFof54qbZxT9oqzZnIN4PskiEf4dvaU4qJ0sEAfT3ueqwtQ==
+	bh=wnG/+pL85x3Axy6V0xcMLTkTSfG9PqwcWrhmyj23jWc=;
+	b=Hizgkg7slC0PmSt8G9CPrj1gVzb9o53K/QxPEdWXIOjXHcSXvW8JVHam8Ez+7LmOoFV8
+	 ahPq2k4tPkVyFyCMGMbTsR2/rffCKYkDYtkPhwRBgkQGCqYuFLhkANFKyc/imrdo2Aab2
+	 dFVZK/g0jZNq1O0T4Jn/zlSbEFY2L5iOqMT5M8mBkGGJxYZAsdn9VnAyKZZrrk8uRlae0
+	 KQ5Icvr0nogftYvdUbsYiYiKyHCqOrMaTaO8ZGDnSJmJuyZTsFPjOV93vtoXcw0pMiRZu
+	 EHDYbSteg5TnS9JGFpoBSeCnH+IP3MaNWmxAkKd1cmfzsgTRaD3Lhuead3YNvJ813IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLfP9KKa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMJ+awSZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197A460A6F50;
-	Mon, 21 Dec 2026 17:15:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D38606A68F;
+	Mon, 21 Dec 2026 17:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLfP9KKa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21A861F000D9;
-	Mon, 21 Dec 2026 17:15:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMJ+awSZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90201F000DC;
+	Mon, 21 Dec 2026 17:15:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873319;
-	bh=IrxRTqgdmmzz7bZksoQyHVih4sG6z+SUfV7YDtlll0o=;
+	s=k20260515; t=1797873321;
+	bh=wnG/+pL85x3Axy6V0xcMLTkTSfG9PqwcWrhmyj23jWc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gLfP9KKaJ5HECEf+a7sl4Kwi2UUk6zex5NIU1BCVj0uI08KupLSvtjLWZZveSyiwC
-	 Q4kDfXe0vE6973Fq5Hwe/kFkJ1oCqCUGHkr08Ic6Mc4SpfcptOsWxsWt9VQGbsyR17
-	 0cGgbu/loJNhKXAgvi8AWvpM6i3QrUigtW5KE4e2k10BoIU3aOXWGZUsvZs6rvlFR/
-	 XxeB4VFIq3asFX0y9IP79QbKXrtt64esu6UCxe+hb7bxMAOF7e7z8VAouS538622Ry
-	 QhwORxrv7k0Zy4Uz6b/QCHo/VDeKWjo1oFjz5g1zKaD2Fyp82UkUe7r/ecT8U5akcm
-	 oqJwezAYnXIMw==
+	b=CMJ+awSZKnmFzquK5gzgVQdbPvkEHjvLFPNg+VAEQed3LUpWNffTrU2/bbaiet13t
+	 rqnFdUznp70Glr83iEKY7uuwHhE+0XllGJUBNAPzpwpq7W7G8IHO82n90d0TLhtWA9
+	 tYNyxmK127VTuO/SWOgeaiBRlSP1jPISdDe60/DtT0Ab3tis35M69tw3pIf/jPjhzN
+	 hLg6NMiwpHQqgvopyRFLdxJCqJOFnZCD5STsgJo+jdCA19yyWZ8WT6j4LLt1lXFLuP
+	 niLKAkIWNCZFmw6QjNh6hM4hRUI1hTIjfTlj0WlClrw1qEaZG+vcG2GOd2zad4/d1t
+	 I1nk4yXsEWkCA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Orgad Shaneh <orgads@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Darren Chang <darrenchangjr01@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mips@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	corbet@lwn.net,
+	alsa-devel@alsa-project.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: OCTEON: require the Core-14449 workaround only on CN63XX pass 1
-Date: Mon, 21 Dec 2026 11:49:41 -0500
-Message-ID: <20261221171316.1184659-66-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add quirk for inverted sample rates on NUX NAI-24
+Date: Mon, 21 Dec 2026 11:49:42 -0500
+Message-ID: <20261221171316.1184659-67-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,331 +73,380 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Darren Chang <darrenchangjr01@gmail.com>
 
-[ Upstream commit 7b4b139612f8aa1bf85176740612baeea0b6c867 ]
+[ Upstream commit d842c03f89aef141874149f8dc8a28c104455f32 ]
 
-prom_free_prom_memory() probes the hint field of a compiler-emitted
-PREF and panics when it is not 28, which is what -Wa,-mfix-cn63xxp1
-(CONFIG_CAVIUM_CN63XXP1) rewrites every prefetch in the kernel to. The
-test is gated on OCTEON_IS_MODEL(OCTEON_CN6XXX), so it fires on every
-OCTEON II part, including the pass 2 chips that do not need the
-workaround:
+The NUX NAI-24 (USB 3703:2000) has a UAC2 clock source that reports
+bmAttributes = 0x01 (internal fixed clock) and bmControls = 0x07, so the
+driver treats its sample rate as programmable.  When the driver sends
+SET_CUR(SAMPLING_FREQ_CONTROL), the firmware acknowledges the request and
+then runs the clock on the opposite base-rate family: asking for 44100 Hz
+makes the device run at 48000 Hz, and asking for 48000 Hz makes it run at
+44100 Hz.
 
-  Kernel panic - not syncing: OCTEON II DCache prefetch workaround not
-  in place (cfa00004).
-  Please build kernel with proper options (CONFIG_CAVIUM_CN63XXP1).
+The result is playback that is about 8.8% fast, or 8.4% slow with heavy
+static on the 48000 Hz family.  macOS and Windows ignore bmControls, treat
+the clock as fixed and resample, so they are unaffected.
 
-on a CN6335-AAP pass 2.2.
+Work around it by sending the partner rate in SET_CUR for this device, so
+the device runs at the requested rate.  A new QUIRK_FLAG_SWAP_RATES flag
+controls this, applied through the quirk flags table.
 
-Core-14449 is a CN63XX pass 1.x erratum, and the vendor's own runtime
-check says so: it errors out only for OCTEON_CN63XX_PASS1_X without the
-fix, and otherwise merely warns about lost performance when fixed code
-runs on a part that is not a CN63XX. Narrow the check to CN63XX pass
-1.x to match.
+Only the 44.1/48 kHz pair has been verified on hardware; the 88.2/96 kHz
+and 176.4/192 kHz pairs are untested but follow the same pattern.
 
-The alternative - enabling CONFIG_CAVIUM_CN63XXP1 to satisfy the check -
-is not free: the assembler flag rewrites every prefetch in the kernel
-(77 of them in this build) to pref 0x1c, which is worth avoiding on an
-in-order core whose receive path is dominated by memcpy.
+Testing: the equivalent change ran on the device as a locally built
+module (44100 Hz PCM, device clock 44100 Hz, no xruns, correct tempo, no
+static).  This upstream form compiles for sound/usb without warnings and
+passes checkpatch, but has not been built in a full kernel tree or
+load-tested.
 
-uasm_i_pref() keeps its OCTEON_CN6XXX condition: it only touches the
-handful of runtime-generated TLB handlers, where the cost does not
-matter.
-
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Assisted-by: LLM
+Signed-off-by: Darren Chang <darrenchangjr01@gmail.com>
+Link: https://patch.msgid.link/20260920122653.41993-1-darrenchangjr01@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7b4b139612f8a` to the checked-out v7.3.6 tree.** This tree
-can panic during boot on a CN6335-AAP pass 2.2 because it requires a
-prefetch workaround documented for CN63XX pass 1.x. The reported
-instruction decodes to exactly the hint that the local kernel rejects.
-The one-line change applies cleanly, and a test using this tree’s model
-matcher confirmed that all three named pass-1 revisions still enter the
-protective check. [Local boot check](/home/sasha/linux-
-cve/arch/mips/cavium-octeon/setup.c:1110) · [Hardware report](https://lo
-re.kernel.org/all/20260915071306.15006-5-orgads@gmail.com/) · [OCTEON
-SDK release notes](https://github.com/HighW4y2H3ll/OCTEON-
-im8724-SDK/blob/master/release-notes.txt#L808-L811)
+I recommend backporting this to 7.3.y. It's a quirk that only affects
+one device (USB ID 3703:2000), it applies cleanly to v7.3.6, and
+mainline has carried it since v7.4-rc1 with no fixes or reverts. The
+weak spots are testing (only 44.1 kHz was checked on hardware) and one
+edge case I couldn't settle; both are covered below.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `MIPS: OCTEON`. Action verb `require`. The
-  commit limits mandatory Core-14449 workaround verification to CN63XX
-  pass 1.x.
-- **1.2 Record:** The complete trailers are `Assisted-by: Claude:claude-
-  opus-5`, `Signed-off-by: Orgad Shaneh <orgads@gmail.com>`, and
-  `Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>`.
-  There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`,
-  `Acked-by`, `Link`, or `Cc` trailers. The hardware report is in the
-  body.
-- **1.3 Record:** Shaneh reports a boot panic on a CN6335-AAP pass 2.2
-  with instruction `0xcfa00004`. Its opcode is `0x33` (`PREF`) and its
-  hint is `0`. It therefore passes the local opcode check and reaches
-  the panic requiring hint `28`. The report identifies the silicon
-  revision but gives no kernel release. The count of 77 rewritten
-  instructions applies to the author’s build. [Original submission](http
-  s://lkml.iu.edu/hypermail/linux/kernel/2609.1/18012.html)
-- **1.4 Record:** This is an explicit boot-failure fix. The performance
-  cost of enabling the workaround is secondary to the observed panic.
+**Step 1.1 – Subject.** Subsystem `ALSA: usb-audio:`. Verb "Add quirk".
+It works around a device that runs at the wrong sample rate.
+Record: [ALSA usb-audio] [add quirk] [the NUX NAI-24 applies a requested
+rate to the other rate family, so playback runs at the wrong speed]
 
-### Phase 2 — Diff
+**Step 1.2 – Tags.**
+- Assisted-by: LLM
+- Signed-off-by: Darren Chang (author), and Takashi Iwai (ALSA
+  maintainer)
+- Link:
+  patch.msgid.link/20260920122653.41993-1-darrenchangjr01@gmail.com
+- None of these: Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Cc:
+  stable
+Record: the maintainer applied it; there is no outside tester.
 
-- **2.1 Record:** One file, `arch/mips/cavium-octeon/setup.c`, one
-  insertion and one deletion. The sole modified function is
-  `prom_free_prom_memory()`.
-- **2.2 Record:** The single hunk replaces `OCTEON_CN6XXX` with
-  `OCTEON_CN63XX_PASS1_X` in the outer condition. Previously, CN63XX
-  pass 2.2 entered the instruction probe. With the patch it skips the
-  probe. Pass 1.x still executes both the opcode and hint checks.
-- **2.3 Record:** The bug is an overly broad hardware-revision match on
-  the normal boot path. The local header also distinguishes CNF71XX from
-  `OCTEON_CN6XXX`, so the precise old scope is CN6XXX, narrower than the
-  submission’s phrase “every OCTEON II part.” [Model definitions and
-  matcher](/home/sasha/linux-cve/arch/mips/include/asm/octeon/octeon-
-  model.h:275)
-- **2.4 Record:** Regression risk is low. The patch changes which CPUs
-  enter the probe. The probe instructions, assembler option, and runtime
-  instruction generator retain their existing behavior. The SDK release
-  notes identify CN63XX pass 1.x as the target of the prefetch
-  workaround. [SDK release
-  notes](https://github.com/HighW4y2H3ll/OCTEON-
-  im8724-SDK/blob/master/release-notes.txt#L808-L811)
+**Step 1.3 – Body.** The device's UAC2 clock source says its sample rate
+is programmable (bmControls = 0x07). When the driver sends SET_CUR for
+44100 Hz, the firmware runs at 48000 Hz, and the other way round.
+Playback comes out about 8.8% fast, or about 8.4% slow with heavy
+static. macOS and Windows treat the clock as fixed, so they don't hit
+this.
+- The author tested only the 44.1/48 kHz pair on hardware, and says so.
+- The upstream form "has not been built in a full kernel tree or load-
+  tested".
+Record: the device plays at the wrong speed and pitch, with static on
+the 48 kHz family. One real device, firmware bug, no version information
+given.
 
-### Phase 3 — Git history
+**Step 1.4 – Hidden fix?** It isn't hidden. This is an open hardware
+workaround.
 
-- **3.1 Record:** `c9941158fd8a` introduced the probe with the
-  **pass-1.x** guard in the v2.6.37 development cycle. `e3d0ead59f6c`
-  broadened it to CN6XXX, first present in v4.0. Blame attributes
-  today’s spelling to `8e7291d603a3`, which replaced the intermediate
-  macro with its equivalent model test in 2020. All three commits are
-  ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. Following blame identified
-  `e3d0ead59f6c` as the behavioral regression. Its diff explicitly
-  defined `CAVIUM_OCTEON_DCACHE_PREFETCH_WAR` as
-  `OCTEON_IS_MODEL(OCTEON_CN6XXX)` and used it in the boot check.
-  [Original broadening
-  patch](https://lore.kernel.org/all/1421327487-28679-10-git-send-email-
-  aleksey.makarov@auriga.com/)
-- **3.3 Record:** The last 20 local file changes include the 2020 macro
-  removal and unrelated work on memory setup, configuration, and
-  comments. The candidate was submitted as patch 5/5. The preceding
-  change to the same file, `7d22c1e6d1fe6`, concerns L2 fuse detection
-  in `prom_init()`.
-- **3.4 Record:** Shaneh has other OCTEON contributions, including
-  `126f16e0a1b35` on USB device-tree fixups and `8bd336b7495cc` on
-  SWIOTLB sizing. Thomas Bogendoerfer is the listed MIPS maintainer and
-  the candidate’s committer. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:18207)
-- **3.5 Record:** The fix stands alone. The replacement macro already
-  exists and is used in this same local file. None of patches 1–4
-  supplies a symbol or code path needed by this hunk. [Existing pass-1.x
-  use](/home/sasha/linux-cve/arch/mips/cavium-octeon/setup.c:603)
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing lists and external evidence
+**Step 2.1 – Changes.** 4 files, +42 lines, nothing removed:
+- `Documentation/sound/alsa-configuration.rst`: +6
+- `sound/usb/clock.c`: +27, a new `swap_base_rate()` and 3 lines in
+  `snd_usb_set_sample_rate_v2v3()`
+- `sound/usb/quirks.c`: +3, one table entry and one flag name
+- `sound/usb/usbaudio.h`: +6, `QUIRK_TYPE_SWAP_RATES = 33` and its flag
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search found v1, submitted September 15, 2026. Bogendoerfer replied
-  that he had applied it to `mips-next`. The retrieved thread contains
-  no objection, requested revision, or reviewer nomination for stable. [
-  Submission](https://lore.kernel.org/all/20260915071306.15006-5-
-  orgads@gmail.com/) · [Maintainer
-  reply](https://lore.kernel.org/all/areR7bJxN9YBgrn_@alpha.franken.de/)
-- **4.2 Record:** Shaneh addressed the patch to Bogendoerfer and copied
-  `linux-mips@vger.kernel.org` and `linux-kernel@vger.kernel.org`. The
-  maintainer reply establishes acceptance. It contains no hardware test
-  result.
-- **4.3 Record:** A lore search for the board and prefetch symptom
-  returned the submission and its reply. That establishes one reported
-  board failure. The number of additional affected users is unknown.
-- **4.4 Record:** Patches 1–4 address L2 register selection, CN66XX
-  cache geometry, L2 fuse detection, and packet-I/O arbitration. Each
-  addresses a different operation from the instruction probe. [Series th
-  read](https://lore.kernel.org/all/20260915071306.15006-1-
-  orgads@gmail.com/)
-- **4.5 Record:** Stable-list searches by erratum number, subject, board
-  name, and panic text returned no matches. No stable-specific technical
-  objection surfaced.
+Record: small change, one driver.
 
-### Phase 5 — Code semantics
+**Step 2.2 – Code flow.**
+- Before: SET_CUR always carries the requested rate.
+- After: if `QUIRK_FLAG_SWAP_RATES` is set, 44100↔48000, 88200↔96000 and
+  176400↔192000 are swapped before SET_CUR. Every other rate passes
+  through unchanged.
+- The flag is set only for 3703:2000. It can also be set by hand through
+  the `quirk_flags` module parameter.
 
-- **5.1 Record:** `prom_free_prom_memory()` is the only modified
-  function. Semcode was unavailable, so I traced the local source with
-  `git grep` and `rg`.
-- **5.2 Record:** MIPS `free_initmem()` calls `prom_free_prom_memory()`
-  directly. The OCTEON platform links `setup.o`, providing the platform
-  implementation of the weak MIPS hook. [MIPS caller](/home/sasha/linux-
-  cve/arch/mips/mm/init.c:483) · [OCTEON Makefile](/home/sasha/linux-
-  cve/arch/mips/cavium-octeon/Makefile:12)
-- **5.3 Record:** The hook reads the processor ID through
-  `OCTEON_IS_MODEL()`, emits `prefetch(foo)`, reads back the instruction
-  word, and calls `panic()` on an unexpected opcode or hint. The guard
-  is the only decision the patch changes. [Probe
-  implementation](/home/sasha/linux-cve/arch/mips/cavium-
-  octeon/setup.c:1110)
-- **5.4 Record:** The call chain is `kernel_init()` → `free_initmem()` →
-  OCTEON `prom_free_prom_memory()`. It runs before the kernel launches
-  the userspace init program. Booting the affected image reaches the
-  check without a syscall or timing race. [Kernel init
-  sequence](/home/sasha/linux-cve/init/main.c:1554)
-- **5.5 Record:** The separate `uasm_i_pref()` path still rewrites hints
-  0–4 and 6–24 to 28 on CN6XXX. One correction to the submission matters
-  here: local callers include the generated page-clear and page-copy
-  routines, so its “only TLB handlers” description is inaccurate. This
-  patch does not touch those callers. [Instruction
-  generator](/home/sasha/linux-cve/arch/mips/mm/uasm.c:395) · [Page-
-  operation callers](/home/sasha/linux-cve/arch/mips/mm/page.c:236)
+**Step 2.3 – Category.** (h) hardware workaround: a new quirk flag plus
+a device-table entry.
 
-### Phase 6 — Local applicability
+**Step 2.4 – Quality.**
+- For every other device the code path is unchanged; the flag test is
+  false.
+- Edge case I could not settle: `set_sample_rate_v2v3()` skips SET_CUR
+  when the rate read back with GET_CUR already equals the requested one.
+  If the firmware echoes back whatever it was last sent, then playing 48
+  kHz after a 44.1 kHz stream would skip SET_CUR and stay at the wrong
+  speed. Even then, this device is never worse off than without the
+  patch: before it, every SET_CUR left it at the wrong rate. If GET_CUR
+  reports the real running rate, the quirk is correct in every case.
+- The 88.2/96 and 176.4/192 kHz swaps are speculative.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The Makefile agrees. The overbroad CN6XXX guard is
-  present at [setup.c:1112](/home/sasha/linux-cve/arch/mips/cavium-
-  octeon/setup.c:1112).
-- **6.2 Record:** `git apply --check --verbose` accepted the upstream
-  diff with an 18-line offset. The index check also passed. No backport
-  adjustment is required.
-- **6.3 Record:** Source inspection and path-limited history found no
-  equivalent local correction. The reported instruction still reaches
-  the hint-mismatch panic on this tree.
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+- **3.1 Blame:** `snd_usb_set_sample_rate_v2v3()` dates back to
+  v5.11–v5.16 (93db51d06b3222, 9ec730052fa262) plus 6aa8700150f7dc from
+  2024. The driver has always sent this device the requested rate, so
+  the bug is old.
+- **3.2 Fixes: tag:** none. It's a firmware bug, not a code regression.
+- **3.3 File history:** none of the later mainline commits touching
+  `clock.c`, `quirks.c` or `usbaudio.h` changes the SWAP_RATES code.
+  They are other device quirks. In 7.3.y, no stable commits have touched
+  `usbaudio.h` or `clock.c` since v7.3.
+- **3.4 Author:** a one-time contributor; this is their only commit
+  under `sound/`.
+- **3.5 Prerequisites:** u64 quirk flags (e6fc0af9dd9db) and bit 32
+  `ALWAYS_SET_RATE` are already in this tree, so bit 33 is the next free
+  slot. `git apply --check` succeeds; the `quirks.c` hunks apply at an
+  offset of about 205 lines.
 
-- **7.1 Record:** **PERIPHERAL** by reach: MIPS Cavium OCTEON platform
-  initialization. Failure of this hook prevents the affected machine
-  from completing boot.
-- **7.2 Record:** The last 20 local OCTEON platform commits show ongoing
-  maintenance, including USB and SWIOTLB fixes in September 2026. The
-  specific family-wide probe behavior dates to v4.0.
+## Phase 4: Mailing list
 
-### Phase 8 — Impact and risk
+- **4.1** `b4 dig`: there was only v1. Takashi Iwai replied "Applied to
+  for-next branch now." He gave no review comments and no stable
+  request, and it went to for-next, not for-linus.
+- **4.2** Cc list: Jaroslav Kysela (perex), Takashi Iwai, linux-sound,
+  linux-doc and LKML. The right maintainers saw it.
+- **4.3** A lei search found a separate report on 2026-09-01 from Lucas
+  Fuentes: "[BUG] snd-usb-audio: distorted/"robotic" playback on NUX
+  NAI-24", on kernel 7.1.8. That reporter blamed packet sizing, but it
+  independently shows that real users have broken playback on this
+  device. Nobody replied in that thread.
+- **4.4** It's a standalone patch, not part of a series.
+- **4.5** Nothing was found on the stable list. Precedent from git:
+  other commits that added a new quirk flag did reach stable.
+  `ad2c7d2c42af9` ("Add QUIRK_FLAG_MIXER_GET_CUR_BROKEN", 77 lines, no
+  Cc: stable) is in 7.1.y as e3668bb2d152c. `38c322068a26a`
+  (SKIP_IFACE_SETUP) is in 6.18.y.
 
-- **8.1 Record:** Exposure is platform- and build-specific. The local
-  Kconfig defaults `CONFIG_CAVIUM_CN63XXP1` to `n` and recommends that
-  setting on hardware that does not need it. The shipped
-  `cavium_octeon_defconfig` explicitly selects `y`.
-  [Kconfig](/home/sasha/linux-cve/arch/mips/cavium-octeon/Kconfig:4) ·
-  [Defconfig](/home/sasha/linux-
-  cve/arch/mips/configs/cavium_octeon_defconfig:13)
-- **8.2 Record:** On the reported pass-2.2 board, a kernel whose probe
-  contains the reported hint `0` hits the panic each time it reaches
-  that check. The trigger depends on the CPU revision and kernel image.
-  There is no unprivileged runtime trigger in the traced path.
-- **8.3 Record:** **CRITICAL for the affected machine.** The explicit
-  `panic()` prevents startup of userspace init. The report supplies both
-  the board revision and the instruction word.
-- **8.4 Record:** **High benefit, low regression risk.** The change
-  removes a boot blocker and retains enforcement on all three locally
-  named CN63XX pass-1 revisions. Enabling the assembler workaround
-  globally is a possible operational workaround, but it also rewrites
-  eligible prefetch instructions elsewhere in the image. [MIPS build
-  flag](/home/sasha/linux-cve/arch/mips/Makefile:176) · [GNU assembler
-  specification](https://sourceware.org/binutils/docs/as/MIPS-
-  Options.html)
+## Phase 5: Code semantics
 
-### Phase 9 — Synthesis
+- **5.1** The functions involved are `snd_usb_set_sample_rate_v2v3()`
+  and the new `swap_base_rate()`.
+- **5.2** Callers: `set_sample_rate_v2v3()`, which is reached through
+  `snd_usb_init_sample_rate()` from PCM hw_params/prepare (opening a
+  playback stream). The other caller is `format.c:590`, which validates
+  rates only for devices with `QUIRK_FLAG_VALIDATE_RATES`; the NUX does
+  not have that flag.
+- **5.3** Callees: `snd_usb_ctl_msg()` SET_CUR, then
+  `get_sample_rate_v2v3()`.
+- **5.4** Any user who plays audio through this device reaches the path.
+- **5.5** No other device has the same swap behaviour in the tree.
 
-- **9.1 Record:** Evidence for backporting includes the hardware report,
-  exact instruction decode, original pass-specific implementation, SDK
-  documentation, tested model matching, and clean application. The main
-  caution is that the 2015 change deliberately broadened the guard, and
-  a later SDK kernel also used that broader guard. The 2015 submission
-  gives no silicon-specific reason for broadening it. I did not
-  independently verify the particular vendor runtime warning cited by
-  the author, a patched hardware boot, or the claimed performance cost.
-  The decision rests on the boot failure and verified model scope. [2015
-  submission](https://lore.kernel.org/all/1421327487-28679-10-git-send-
-  email-aleksey.makarov@auriga.com/) · [SDK kernel
-  guard](https://github.com/HighW4y2H3ll/OCTEON-
-  im8724-SDK/blob/master/linux/kernel/linux/arch/mips/include/asm/mach-
-  cavium-octeon/war.h#L25-L26)
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:7)
+## Phase 6: Local tree (v7.3.6)
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The changed predicate passed an
-11-chip-ID test using the local header, including pass 2.2 and all named
-CN63XX pass-1 revisions. Hardware boot testing remains unverified. |
-| Fixes a real user-visible bug | PASS | Reported board panic and
-instruction match the local failure path. |
-| Fixes an important issue | PASS | The kernel cannot complete boot with
-the affected image. |
-| Small and contained | PASS | One condition in one platform boot
-function, `+1/−1`. |
-| No new feature or API | PASS | Uses an existing model constant and
-boot hook. |
-| Applies to this tree | PASS | Working-tree and index apply checks
-succeeded. |
+- **6.1** The buggy behaviour is present: the driver sends this device
+  the requested rate as-is.
+- **6.2** The patch applies cleanly (verified).
+- **6.3** No other fix for this device is in the tree.
 
-- **9.3 Record:** Hardware erratum workaround scope correction. The
-  reported panic also satisfies the ordinary stable bug-fix criterion.
-- **9.4 Record:** Recommend backporting this commit independently to
-  v7.3.6.
+## Phase 7: Subsystem
 
-### Verification
+USB audio. It matters to many users, but this change reaches only owners
+of one device. The subsystem gets a steady flow of quirk additions.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit by path-limited subject search. `git show`
-confirmed the author, committer, message, trailers, and reported
-instruction. |
-| 2 | Inspected the upstream diff, full local function, model header,
-Kconfig, and assembler documentation. Confirmed one changed condition,
-both panic checks, and the documented hint-rewrite ranges. |
-| 3 | Ran line-limited blame, inspected the three historical diffs, and
-checked release and `HEAD` ancestry with `git merge-base --is-ancestor`.
-Path-limited file, function, and author histories identified the
-broadening, its later equivalent spelling, and the independent L2 work.
-|
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the matched series and
-replies, the 2015 submission, the SDK release notes, and SDK source.
-Direct lore web and Atom requests failed, but the lore mailbox endpoint
-returned the thread and search results. The stable queries returned “No
-results found.” |
-| 5 | Traced the platform build, weak hook, direct caller, init
-sequence, CPU-ID read, prefetch probe, and `uasm_i_pref()` callers.
-Confirmed the page-operation callers in local code. |
-| 6 | Checked `git describe`, the Makefile, local source against `HEAD`,
-related history, and both apply checks. Confirmed v7.3.6, the live buggy
-condition, and clean application. |
-| 7 | Read the MIPS `MAINTAINERS` entry and the last 20 commits under
-`arch/mips/cavium-octeon/`. Confirmed maintainer identity and platform
-activity. |
-| 8 | Compiled and ran the old and new guard expressions against the
-checkout’s header with supplied CPU IDs. CN63XX 1.0–1.2 entered both
-guards. CN63XX 2.0–2.2 and the sampled CN61XX, CN66XX, and CN68XX
-entered only the old guard. The CNF71XX and CN58XX controls entered
-neither. Independently decoded `0xcfa00004` as opcode `0x33`, hint `0`.
-|
-| 9 | Checked the conclusions against the local stable rules. No full
-kernel build, physical-board boot, or performance measurement was
-performed. |
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected:** owners of the NUX NAI-24 (3703:2000).
+- **8.2 Trigger:** any playback that causes a rate SET_CUR.
+- **8.3 Severity:** MEDIUM for the system, high for the user. Nothing
+  crashes, but the device plays at the wrong pitch and speed, with
+  static at 48 kHz, so it is effectively unusable on Linux.
+- **8.4 Risk vs. benefit:** risk is very low, because only one device ID
+  is touched and it can't end up worse than it is today at the verified
+  rates. One theoretical regression: if the device supports 96 kHz or
+  above and doesn't swap there, the untested higher pairs could break.
+  Benefit: the device works at 44.1 kHz.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- It's a hardware quirk for a broken device, restricted to one VID:PID.
+- It fixes clearly user-visible breakage, and a second, independent user
+  report exists.
+- It's small, applies cleanly, and the 64-bit flag infrastructure it
+  needs is present.
+- The maintainer applied it, and mainline has carried it since v7.4-rc1
+  with no follow-ups or reverts.
+- Earlier commits that added a new quirk flag reached stable.
+
+**Against:**
+- It adds a new flag name, `swap_rates`, to the `quirk_flags` module
+  parameter. That's a minor addition, in line with how these quirks are
+  always done.
+- It was LLM-assisted, and the author says the upstream form was not
+  load-tested.
+- Only the 44.1 kHz path was checked on hardware.
+
+**Open questions:**
+- What GET_CUR returns on this device. That decides whether a 48 kHz
+  stream after a 44.1 kHz one is right.
+- Whether the device supports rates above 48 kHz.
+
+**Stable rules (9.2):**
+1. Obviously correct and tested: PASS, weakly. The logic is easy to
+   check, and 44.1 kHz was tested on hardware.
+2. Real bug: PASS.
+3. Important: PASS as a hardware quirk. The device is unusable without
+   it.
+4. Small: PASS, 42 lines.
+5. No new feature: PASS. It's a quirk flag, the normal way these
+   workarounds are added.
+6. Applies: PASS, verified.
+
+**Exception category (9.3):** hardware quirk/workaround.
+
+**Decision (9.4):** a device-specific quirk with no effect on other
+hardware, a large benefit for owners of the device, and no outcome worse
+than today at the tested rates.
+
+## Verification
+- [Phase 1] `git show d842c03f89aef`: tags as listed above; no Fixes:,
+  Reported-by: or Tested-by:.
+- [Phase 2] Read `clock.c` lines 520–700 in the local tree: the swap
+  goes before SET_CUR, and the GET_CUR shortcut in
+  `set_sample_rate_v2v3()` is unchanged.
+- [Phase 3] `git blame`: the function comes from v5.11–v5.16-era
+  commits. The author has one commit under `sound/`. `git log
+  d842c03f89aef..origin/master -- sound/usb/clock.c` is empty: no
+  follow-ups.
+- [Phase 3] `git describe --contains`: first in v7.4-rc1.
+- [Phase 4] `b4 dig -a`: v1 only. The saved thread holds only Iwai's
+  "Applied to for-next".
+- [Phase 4] lei search found the separate NUX NAI-24 bug report from
+  2026-09-01 (kernel 7.1.8).
+- [Phase 4] Stable precedent: e3668bb2d152c in 7.1.y and ddbbdebeeea80
+  in 6.18.y.
+- [Phase 5] `grep snd_usb_set_sample_rate_v2v3`: only `clock.c:635` and
+  `format.c:590`, the latter gated on VALIDATE_RATES.
+- [Phase 6] `git describe HEAD`: v7.3.6. `QUIRK_TYPE_ALWAYS_SET_RATE =
+  32` is present. `git apply --check` succeeds.
+- UNVERIFIED: what GET_CUR returns on this device; whether it supports
+  rates above 48 kHz; I did not build or test the patch locally.
 
 **YES**
 
- arch/mips/cavium-octeon/setup.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/sound/alsa-configuration.rst |  6 +++++
+ sound/usb/clock.c                          | 27 ++++++++++++++++++++++
+ sound/usb/quirks.c                         |  3 +++
+ sound/usb/usbaudio.h                       |  6 +++++
+ 4 files changed, 42 insertions(+)
 
-diff --git a/arch/mips/cavium-octeon/setup.c b/arch/mips/cavium-octeon/setup.c
-index 1ad2602a0383e..9fde0d37932d6 100644
---- a/arch/mips/cavium-octeon/setup.c
-+++ b/arch/mips/cavium-octeon/setup.c
-@@ -1109,7 +1109,7 @@ EXPORT_SYMBOL(prom_putchar);
+diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
+index e500ec84e3ef7..689eccf6a5921 100644
+--- a/Documentation/sound/alsa-configuration.rst
++++ b/Documentation/sound/alsa-configuration.rst
+@@ -2407,6 +2407,12 @@ quirk_flags
+           the requested rate.  A device advertising a single rate is otherwise
+           never sent the request at all, and some require it before streaming
+           will start.
++        * bit 33: ``swap_rates``
++          The clock source applies a requested rate to the other base-rate
++          family, i.e. asking for 44100 makes the device run at 48000 and vice
++          versa (same for 88200 <-> 96000 and 176400 <-> 192000).  The driver
++          sends the partner rate in SET_CUR so the device ends up running at the
++          requested one.
  
- void __init prom_free_prom_memory(void)
- {
--	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN63XX_PASS1_X)) {
- 		/* Check for presence of Core-14449 fix.  */
- 		u32 insn;
- 		u32 *foo;
+ This module supports multiple devices, autoprobe and hotplugging.
+ 
+diff --git a/sound/usb/clock.c b/sound/usb/clock.c
+index 34832183a1f0b..cc77eace7b592 100644
+--- a/sound/usb/clock.c
++++ b/sound/usb/clock.c
+@@ -549,6 +549,30 @@ static int get_sample_rate_v2v3(struct snd_usb_audio *chip, int iface,
+ 	return le32_to_cpu(data);
+ }
+ 
++/*
++ * Return the partner rate in the other base-rate family.
++ * See QUIRK_FLAG_SWAP_RATES.
++ */
++static unsigned int swap_base_rate(unsigned int rate)
++{
++	switch (rate) {
++	case 44100:
++		return 48000;
++	case 48000:
++		return 44100;
++	case 88200:
++		return 96000;
++	case 96000:
++		return 88200;
++	case 176400:
++		return 192000;
++	case 192000:
++		return 176400;
++	default:
++		return rate;
++	}
++}
++
+ /*
+  * Try to set the given sample rate:
+  *
+@@ -585,6 +609,9 @@ int snd_usb_set_sample_rate_v2v3(struct snd_usb_audio *chip,
+ 	if (!writeable)
+ 		return 0;
+ 
++	if (chip->quirk_flags & QUIRK_FLAG_SWAP_RATES)
++		rate = swap_base_rate(rate);
++
+ 	data = cpu_to_le32(rate);
+ 	err = snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0), UAC2_CS_CUR,
+ 			      USB_TYPE_CLASS | USB_RECIP_INTERFACE | USB_DIR_OUT,
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 7efb642609b99..b9e441778c1ef 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2711,6 +2711,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
+ 	DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
++	DEVICE_FLG(0x3703, 0x2000, /* NUX NAI-24 */
++		   QUIRK_FLAG_SWAP_RATES),
+ 	DEVICE_FLG(0x3c20, 0x3d21, /* AB13X USB Audio */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x413c, 0xa506, /* Dell AE515 sound bar */
+@@ -2838,6 +2840,7 @@ static const char *const snd_usb_audio_quirk_flag_names[] = {
+ 	QUIRK_STRING_ENTRY(MIXER_GET_CUR_OK),
+ 	QUIRK_STRING_ENTRY(PLAYBACK_URB_FIXUP),
+ 	QUIRK_STRING_ENTRY(ALWAYS_SET_RATE),
++	QUIRK_STRING_ENTRY(SWAP_RATES),
+ 	NULL
+ };
+ 
+diff --git a/sound/usb/usbaudio.h b/sound/usb/usbaudio.h
+index 24436473931da..c6d59218d35f7 100644
+--- a/sound/usb/usbaudio.h
++++ b/sound/usb/usbaudio.h
+@@ -258,6 +258,10 @@ extern bool snd_usb_skip_validation;
+  *  Issue SET_CUR for the sample rate even when the clock already reports the
+  *  requested rate.  A device advertising a single rate is otherwise never sent
+  *  the request at all, and some require it before streaming will start.
++ * QUIRK_FLAG_SWAP_RATES
++ *  The device applies a requested sample rate to the other base-rate family
++ *  (44100 <-> 48000, 88200 <-> 96000, 176400 <-> 192000).  Send the partner
++ *  rate in SET_CUR so that the device runs at the requested rate.
+  */
+ 
+ enum {
+@@ -294,6 +298,7 @@ enum {
+ 	QUIRK_TYPE_MIXER_GET_CUR_OK		= 30,
+ 	QUIRK_TYPE_PLAYBACK_URB_FIXUP		= 31,
+ 	QUIRK_TYPE_ALWAYS_SET_RATE		= 32,
++	QUIRK_TYPE_SWAP_RATES			= 33,
+ /* Please also edit snd_usb_audio_quirk_flag_names and alsa-configuration.rst */
+ };
+ 
+@@ -332,5 +337,6 @@ enum {
+ #define QUIRK_FLAG_MIXER_GET_CUR_OK		QUIRK_FLAG(MIXER_GET_CUR_OK)
+ #define QUIRK_FLAG_PLAYBACK_URB_FIXUP		QUIRK_FLAG(PLAYBACK_URB_FIXUP)
+ #define QUIRK_FLAG_ALWAYS_SET_RATE		QUIRK_FLAG(ALWAYS_SET_RATE)
++#define QUIRK_FLAG_SWAP_RATES			QUIRK_FLAG(SWAP_RATES)
+ 
+ #endif /* __USBAUDIO_H */
 -- 
 2.53.0
 
