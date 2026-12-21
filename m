@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874980;
-	b=aqBdzVmk0Z9Ou6neQLqusRvlrlmo+wq7ERFsLrChjtHp1w/rZfS2o3+yAE/krnVXaXb4
-	 dTXP3/cpxHcIUNRndLOP3ctPF7bmlCouTMVkUqLjoJHlVtgiZa80XVWANYRkJuQDJk4Ym
-	 z+YlCpYDci+bmG+gHL8jObumsMFgKXqwKrxbvonS8TUjq6k8qIs/FnwD2FGBtqUCkiDuh
-	 JB6MHg92XilEH7eQv7b3umu1UrReSa46JMRXM3tY/vRO7O+pn1thtLnPQ5yUOOXj7+dJR
-	 178+raMxVnLSk3DB5QdDEKAkg1w72XsJEmp8W3igfOItNVm+CGfLF/usB2PcED3M51w==
+	t=1797874982;
+	b=UBX6lJ9poRH5tkHOIseCdkbqbzBzC/RuSCdxgkCUZvPDCpPAb4rys5s0ljMDoghDuuvQ
+	 WuWivtHFY3X/2GfLBLuNy9RNr7yIsrB5BoGliNLLc+Oe7uY404TjfNRnKjz0u8yn0Un/N
+	 a6FoLETaPCDP3i+Gs39RZd3QXskT58VoY99v99Xlzgd3C3C21VzKZaaBArok5Bc1fvIp/
+	 a1Y3/DHViLENxuhiMsRY+l1ZjEt2d2rYGq7Hd9+tQYQqXdpNa4bKT5s4GO5AytUsKmis8
+	 3nyhF/te7ZPL78qLaJUvmT5tDltc/wwqPrVih4KGN8jo/wT4GcvnB59cJR7d1wlyCGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874982;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=8qEZLZF4yK3Clpjc0TrIIwVYOQA0EBuBaqDm5yMZWqY=;
-	b=3eQRZB4P1i01U5E062nlkEy3Gm9C6dMzfIDgW+Do0yOQ4GPDw2X6BX6VnRFV2kU592of
-	 z/C12+43HCsuUDSU1a8Ph3XXvafKE2BtefR5u9/3op0CwLjJYBB+x8Cr1fktiGgH79XWJ
-	 7q7ztKiRA8dh32cJTear+tkCl40gfBOgAJk6y2DofuuutvN4KHYV+aj9Zsu8aLn3Eyc9u
-	 8kZhBcWB7udNgAk/JOZ0QUuZ69LKSabZKeUotew5Hol6TZhnaWev/84GhBYOKlXnDWgIV
-	 zbk9zjyw4znDxa5W+88qZNWe8INcMp9Usi6MTd5i5iZi3C6pjqaCbwBj8iwBMTYeZxA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=4K5LPxuA4tpsQjvaUMuxKj0zgjuRyuTA9O38SMNwmuc=;
+	b=ulP5ptDTY43h/HtGlr20Hv4r8qGcyY38sL1nPEUZyjFfqq9ZeMNxwlp+Itzj0KniLXif
+	 drQdNZpl4zATcvaYaskWH20i0LtTg+BYv5MgwXTUXYmR0I4/d2BZMxi8WTiUKJrwM1XzY
+	 57u21gObUhPSWLwz5cHRp/e9SSS5u0tx/lm5JVeKC2v4GadGZTi5TBhfZLCHjChQZoyhg
+	 SUp/QThs4ja2g4+3DBVHYIO0Ux61RH+ZrbCzZhgPGbkanxWlNw7HWUZBLYCxcsyJJgxzh
+	 F9pGDjq5NVdgWnfOhFAR95IZWCc86cyNHW4ggdSXkIwuHVWLv5N5kZZ1mFNORH6Eplg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipq5DUUZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mCjrlo/n";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D05C6086826;
-	Mon, 21 Dec 2026 17:43:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F90760C6280;
+	Mon, 21 Dec 2026 17:43:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipq5DUUZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8809D1F000D9;
-	Mon, 21 Dec 2026 17:42:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCjrlo/n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2436B1F000DB;
+	Mon, 21 Dec 2026 17:43:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874980;
-	bh=8qEZLZF4yK3Clpjc0TrIIwVYOQA0EBuBaqDm5yMZWqY=;
+	s=k20260515; t=1797874982;
+	bh=4K5LPxuA4tpsQjvaUMuxKj0zgjuRyuTA9O38SMNwmuc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ipq5DUUZ0SvCg0VQH6wa5nHuLB+K1uUqU6QPD0fULwXEGpAYPDIcDI2Wl2juOq4n4
-	 L7XWgWRSuomnzGHGFYGBsaqYd8q1d5vzdA1oAAWBd4bD2SZpKTmsd/O38obVdGhqxp
-	 3syMq3RKINepvmXXEOvB6DHQoScVd9rj+keeMn1f538HiDom05nulhKoQXMX0Chnky
-	 rP4ojl//auxHnGp61AhFh7iaBDTMRoVuNnqzqeu9Qin7nqjNx8AXzOZ12sROeVYInx
-	 zEHcQ/xaNcaimAnaACyqTrfWf88i31I64TLxkrBCKK5hcp3FPOPLX6o9YpbKTLJdrx
-	 C8Dt7gQDBZEQg==
+	b=mCjrlo/nMqGzkEAqTLs8ruPQj7q8rAL1xoQ79m1aCWMjkd4qagVGsiZJk0D/EC5/l
+	 Ks3tg8K3HcfPpPGSNZWS3HMZg1+4VEGIBvO4OdC8HRQno7XcbICjg9dD9+R7xz3CA9
+	 XM6WhCYa+Wlf3L2MNTohpRKggrfBMU38eFde5bhvi0oyj5jD64q3MbFrueuGY/IMcI
+	 XMdIxdBlXA4NKqbj2mUuHtjZV0w+jylR7Vz2zq4691xVK0fPqcsYTpkn3SGMf+EsIq
+	 BkJUFgnR/PfPgjIw66gtNquU7dkfXoV4TdjXRddNz1R+WmaXq70V3Wkm+RrUgzolmr
+	 vJAgAAldmAwTA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shawn Rainey <rainey.shawn+kaudio@gmail.com>,
+Cc: Mikael Magnusson <mikachu@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: add quirk for Novation UltraNova (1235:0011)
-Date: Mon, 21 Dec 2026 12:04:48 -0500
-Message-ID: <20261221171316.1184659-973-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: pcm: update state after xrun
+Date: Mon, 21 Dec 2026 12:04:49 -0500
+Message-ID: <20261221171316.1184659-974-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,286 +68,322 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shawn Rainey <rainey.shawn+kaudio@gmail.com>
+From: Mikael Magnusson <mikachu@gmail.com>
 
-[ Upstream commit 31ce8c24dfc8210e80ff610b35e5465cf2066323 ]
+[ Upstream commit 81d17d6911a79acdb69d6cfb213c847e84df18cb ]
 
-The device reports vendor-specific class on all interfaces, so the
-standard parser rejects it and no card is created.  Add a composite
-quirk with fixed audio and raw-MIDI layouts.  The id table entry
-matches interface 0 only so that the vendor control interfaces (2/3)
-are left unbound for userspace access.
+If the snd_pcm_update_hw_ptr call from snd_pcm_status is what triggers
+the xrun state (eg, as opposed to an IRQ), the returned status->state
+was stale and told userspace the device was still playing, so they could
+get confused about device state and hang indefinitely.
 
-The endpoints advertise no synchronization and the device provides no
-feedback; both streams are locked to the USB SOF.  The playback entry
-is marked USB_ENDPOINT_SYNC_SYNC so that generic sync-EP detection
-does not pair the capture data endpoint (0x82) as implicit feedback
-for the output stream; the capture entry needs no override, as its
-.ep_idx = 1 already keeps it out of sync-EP detection.
-
-Verified on hardware: audio duplex at both supported rates, raw MIDI
-in/out, and complete patch dumps as SysEx on the MIDI endpoints.
-
-Signed-off-by: Shawn Rainey <rainey.shawn+kaudio@gmail.com>
-Link: https://patch.msgid.link/20261023122513.1025684-1-rainey.shawn+kaudio@gmail.com
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222201
+Signed-off-by: Mikael Magnusson <mikachu@gmail.com>
+Link: https://patch.msgid.link/20261112094636.13671-1-mikachu@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should 31ce8c24dfc82 ("ALSA: usb-audio: add quirk for Novation
-UltraNova (1235:0011)") go to 7.3.y?
+The checked-out **Linux 7.3.6** tree should receive commit
+`81d17d6911a79`. A PCM status query can itself detect an underrun, stop
+playback, and still tell the application that playback is running. The
+reporter encountered this in mpv, which could then wait indefinitely.
+The patch applies cleanly, and a focused before-and-after test confirmed
+that it returns the updated state and trigger timestamp. [Bug
+222201](https://bugzilla.kernel.org/show_bug.cgi?id=222201) · [Local
+status code](/home/sasha/linux-cve/sound/core/pcm_native.c:1090)
 
-Yes. It is a self-contained quirk-table entry for an existing driver.
-Without it the UltraNova gets no sound card on this tree, and the patch
-applies cleanly here.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 Record:** Subsystem `ALSA: pcm`; action `update`. The claimed
+  intent is to report the state reached during the status query.
+- **1.2 Record:** The complete trailers, in order, are `Closes:
+  https://bugzilla.kernel.org/show_bug.cgi?id=222201`, `Signed-off-by:
+  Mikael Magnusson <mikachu@gmail.com>`, `Link:
+  https://patch.msgid.link/20261112094636.13671-1-mikachu@gmail.com`,
+  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  stable `Cc` trailers. The bug report identifies Magnusson as the
+  reporter. [Bug
+  report](https://bugzilla.kernel.org/show_bug.cgi?id=222201) · [Patch s
+  ubmission](https://patch.msgid.link/20261112094636.13671-1-
+  mikachu@gmail.com)
+- **1.3 Record:** The message describes a status query that detects an
+  XRUN before an interrupt does. The query has already copied the
+  running state, so the application receives stale information and can
+  hang. The message gives no affected version or stack trace.
+- **1.4 Record:** This is an explicit correctness fix. The subject says
+  “update,” but the body identifies both the incorrect result and its
+  consequence.
 
-- **1.1 Subject:** `ALSA: usb-audio:`, verb "add quirk". It enables a
-  device that the generic parser cannot handle.
-- **1.2 Tags:** Author SoB (Shawn Rainey), `Link:` to the v2 posting,
-  maintainer SoB (Takashi Iwai). There is no Fixes:, Reported-by:,
-  Tested-by: or Cc: stable. The author states the hardware testing in
-  the body.
-- **1.3 Body:**
-  - All interfaces report vendor-specific class, so the standard parser
-    rejects the device and no ALSA card is created.
-  - The fix is a composite quirk with fixed audio formats on interface 0
-    and raw-byte MIDI on interface 1.
-  - The table entry matches only interface 0, so vendor interfaces 2 and
-    3 stay free for userspace.
-  - Playback is marked `SYNC_SYNC` so the generic sync-EP code does not
-    pair capture EP 0x82 as implicit feedback.
-  - The author reports testing on real hardware: duplex audio at 44.1
-    and 48 kHz, raw MIDI in and out, and SysEx dumps.
-- **1.4 Hidden fix?** It is not hidden. It is an explicit hardware-
-  enablement quirk, which is a stable exception category.
+### Phase 2 — Diff
 
-## Phase 2: Diff
+- **2.1 Record:** One hunk in `sound/core/pcm_native.c`, seven lines
+  added and one removed. `snd_pcm_status64()` is the only function
+  changed.
+- **2.2 Record:** Previously, the running-stream path copied state and
+  trigger time, called `snd_pcm_update_hw_ptr()`, and ignored its
+  return. The patch calls the helper once and, on a negative return,
+  recopies `state`, `suspended_state`, and both components of
+  `trigger_tstamp`. The ioctl can then return a successful status
+  snapshot describing the stopped stream. [Local status
+  path](/home/sasha/linux-cve/sound/core/pcm_native.c:1067) · [Submitted
+  hunk](https://patch.msgid.link/20261112094636.13671-1-
+  mikachu@gmail.com)
+- **2.3 Record:** The bug is the order of operations within one locked
+  query. The pointer update can stop the stream and return `-EPIPE`. The
+  stop callback updates the trigger timestamp and state, after the query
+  has copied their earlier values. No concurrent writer is needed.
+  [Pointer update](/home/sasha/linux-cve/sound/core/pcm_lib.c:324) ·
+  [Stop callback](/home/sasha/linux-cve/sound/core/pcm_native.c:1579)
+- **2.4 Record:** The fix reads the actual post-update state under the
+  existing stream lock. That matters because `-EPIPE` can also mean
+  playback draining completed, in which case the correct state is
+  `SETUP`. The patch handles both transitions and adds no lock, driver
+  operation, allocation, or ABI change. [State
+  update](/home/sasha/linux-cve/sound/core/pcm_lib.c:209) · [Drain
+  completion](/home/sasha/linux-cve/sound/core/pcm_native.c:1622)
 
-- **2.1** One file, `sound/usb/quirks-table.h`, with 63 lines added and
-  none removed. It is a single new entry in the `usb_audio_ids` table.
-- **2.2** Before, 1235:0011 had no entry, so `snd-usb-audio` did not
-  bind and the device was unusable. After, interface 0 matches and the
-  composite quirk sets up:
-  - a playback format: S16_LE, 4 channels, EP 0x01;
-  - a capture format: S24_3LE, 2 channels, EP 0x82, `ep_idx=1`;
-  - raw MIDI on interface 1.
-- **2.3** Category (h), a hardware quirk / device ID addition.
-- **2.4** It only matches this VID/PID, so no other device is affected.
-  The structure copies the neighbouring Twitch (1235:0018) and Saffire 6
-  (1235:0010) entries. The `SYNC_SYNC` and `ep_idx` choices are
-  explained, and they match what `snd_usb_audioformat_set_sync_ep()`
-  does in this tree (see Phase 5).
+### Phase 3 — Git history
 
-## Phase 3: Git history
+- **3.1 Record:** Blame traces the unchecked pointer update to the
+  initial Git import, `1da177e4c3f4` (`v2.6.12-rc2`). Reading that
+  snapshot confirmed both the state-before-update ordering and a
+  pointer-update path that could stop on XRUN. This establishes the
+  earliest verifiable version in this history. The current
+  `runtime->state` spelling comes from `f0061c18c169`.
+- **3.2 Record:** There is no `Fixes` target to follow. An ancestry
+  check confirmed that the initial import is an ancestor of the local
+  tree.
+- **3.3 Record:** Recent local file history includes `ab0801e5c86d0`, a
+  correction to 32-bit driver-timestamp reporting, and `bac6a5a3c9623`,
+  a drain/unlink reference-count fix. Neither corrects this snapshot
+  ordering. The candidate is a standalone patch.
+- **3.4 Record:** The author-filtered `sound/core/` history through the
+  candidate returned this one commit for Mikael Magnusson. The local
+  `MAINTAINERS` file lists Jaroslav Kysela and Takashi Iwai for SOUND.
+  Iwai signed off the commit and reviewed the specific change in the
+  thread. [SOUND maintainers](/home/sasha/linux-cve/MAINTAINERS:25610) ·
+  [Iwai’s review](https://lore.kernel.org/linux-sound/87ld7j19l0.wl-
+  tiwai@suse.de/)
+- **3.5 Record:** The patch references no prerequisite commit. The
+  helper, its negative return, the stream lock, and all four destination
+  fields exist locally. Applying the upstream diff to the local source
+  required no edits.
 
-- **3.1 / 3.2** Not applicable. This is a new entry with no buggy commit
-  and no Fixes: tag.
-- **3.3** The recent history of the file is all quirk additions and
-  fixes. Mininova (1235:001e, b2e9d2cbbb71b) is a similar Novation
-  entry. No prerequisites.
-- **3.4** The author is an outside contributor. The patch was applied by
-  the ALSA maintainer, Takashi Iwai.
-- **3.5** No dependencies. Everything the entry uses already exists in
-  this tree:
-  - `USB_DEVICE_INTERFACE_NUMBER` (`include/linux/usb.h:1077`);
-  - the `QUIRK_DATA_COMPOSITE`, `QUIRK_DATA_AUDIOFORMAT` and
-    `QUIRK_DATA_RAW_BYTES` macros (quirks-table.h);
-  - the `ep_idx`, `ep_attr`, `maxpacksize` and `rate_table` fields of
-    `struct audioformat` (card.h).
+### Phase 4 — Mailing list and bug report
 
-## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig` matched v2 by patch ID. It found v1 on
+  October 27 and v2 on November 12, 2026. Sashiko identified the stale
+  trigger timestamp in v1. Iwai agreed and suggested recopying the
+  fields only on a negative return. V2 incorporated both points. Iwai
+  accepted it. The retrieved threads contained no NAK or stable
+  nomination. [V1 discussion](https://lore.kernel.org/linux-
+  sound/20261027131233.17692-1-mikachu@gmail.com/) · [V2
+  discussion](https://lore.kernel.org/linux-
+  sound/20261112094636.13671-1-mikachu@gmail.com/)
+- **4.2 Record:** `b4 dig -w` identified Magnusson, `linux-
+  sound@vger.kernel.org`, and Iwai. Iwai participated directly.
+  Magnusson’s v2 note says he had waited for an opportunity to reboot to
+  test it. The thread gives no independent test result. [V2 submission](
+  https://patch.msgid.link/20261112094636.13671-1-mikachu@gmail.com)
+- **4.3 Record:** Bugzilla documents one reporter and one named
+  application, mpv. Magnusson observed that the returned state indicated
+  playback while the buffer was empty. mpv could supply more data and go
+  back to sleep without another wakeup. Bugzilla lists normal/P3
+  severity and gives no affected kernel version. [Bug
+  222201](https://bugzilla.kernel.org/show_bug.cgi?id=222201)
+- **4.4 Record:** V1 and v2 are revisions of the same single patch. The
+  archive search and both threads identified no companion patch.
+- **4.5 Record:** Stable-list archive searches by subject, bug number
+  with function name, and full commit ID each returned “No results
+  found.” No stable-specific rationale was found in those searches.
 
-- **4.1** `b4 dig -a` found v1 (2026-10-22) and v2 (2026-10-23). The
-  committed version is v2, the latest.
-  - v2 changelog: `.ep_idx = 1` was set on capture, because leaving it
-    at 0 made the sync-EP code treat capture as playback. `SYNC_SYNC`
-    was dropped from capture. Both changes came from review feedback,
-    and the author re-tested on hardware.
-- **4.2** linux-sound and LKML were on Cc. Takashi Iwai replied "Applied
-  now. Thanks."
-- **4.3** No external bug report. The trigger is simply plugging the
-  device in.
-- **4.4** It is a standalone patch, not part of a series.
-- **4.5** No stable discussion found, and no NAKs.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+- **5.1 Record:** `snd_pcm_status64()` is the sole changed function.
+- **5.2 Record:** Four direct callers appear in the local source:
+  `snd_pcm_status_user64()`, `snd_pcm_status_user32()`,
+  `snd_pcm_status_user_compat64()`, and
+  `snd_pcm_substream_proc_status_read()`. They serve native and
+  compatibility status ioctls and the proc status reader. [Native
+  callers](/home/sasha/linux-cve/sound/core/pcm_native.c:1141) · [Compat
+  caller](/home/sasha/linux-cve/sound/core/pcm_compat.c:181) · [Proc
+  caller](/home/sasha/linux-cve/sound/core/pcm.c:431)
+- **5.3 Record:** `snd_pcm_update_hw_ptr()` calls
+  `snd_pcm_update_hw_ptr0()` in non-interrupt mode. A driver-reported
+  XRUN or a stop-threshold crossing can invoke `__snd_pcm_xrun()` and
+  return `-EPIPE`. The status function then reads availability and
+  computes delay using the current stream state. This explains how the
+  old result could mix pre-stop state with post-stop buffer information.
+  [Pointer update](/home/sasha/linux-cve/sound/core/pcm_lib.c:286) ·
+  [Threshold handling](/home/sasha/linux-cve/sound/core/pcm_lib.c:209) ·
+  [Status result](/home/sasha/linux-cve/sound/core/pcm_native.c:1128)
+- **5.4 Record:** The playback and capture file operations dispatch a
+  status ioctl through `snd_pcm_ioctl()`, `snd_pcm_common_ioctl()`, and
+  a status wrapper to `snd_pcm_status64()`. A process with access to the
+  PCM device can reach this path through an ordinary status query. The
+  status command has no additional capability check. [Ioctl
+  dispatch](/home/sasha/linux-cve/sound/core/pcm_native.c:3411) · [File
+  operations](/home/sasha/linux-cve/sound/core/pcm_native.c:4275)
+- **5.5 Record:** The other direct pointer-update site in
+  `pcm_native.c`, `do_pcm_hwsync()`, propagates the helper’s return. The
+  native and compatibility status wrappers share the affected
+  implementation, so one change covers all of them. [Hardware
+  sync](/home/sasha/linux-cve/sound/core/pcm_native.c:2988)
 
-- **5.1 / 5.2** No functions change; it is data only. The entry is used
-  by `usb_audio_probe()` through the USB core's id matching.
-  `create_composite_quirk()` (`sound/usb/quirks.c:36`) builds each sub-
-  quirk and claims interface 1 with `usb_driver_claim_interface`.
-- **5.3 / 5.4** In this tree, `snd_usb_audioformat_set_sync_ep()`
-  (`sound/usb/pcm.c:356-363`) returns early in both cases:
-  - when `fmt->ep_idx > 0`, which covers the capture entry;
-  - for playback with `attr == USB_ENDPOINT_SYNC_SYNC`, which covers the
-    playback entry.
+### Phase 6 — Local applicability
 
-  So the behaviour described in the commit message holds here. The path
-is reached by USB enumeration of this one device.
-- **5.5** The Twitch and Saffire 6 entries for the same vendor use the
-  same composite pattern.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`; `HEAD` was
+  `1a0388846138`. The checked-out file matched its committed blob. Lines
+  1090–1097 contain the premature state and timestamp copies followed by
+  the unchecked update. [Affected code](/home/sasha/linux-
+  cve/sound/core/pcm_native.c:1090)
+- **6.2 Record:** `git apply --check --verbose` succeeded at line 1094
+  with a −33-line offset. The upstream hunk applies verbatim.
+- **6.3 Record:** The local implementation still returns the early
+  snapshot. The related timestamp fix `ab0801e5c86d0` changes which
+  fields the 32-bit wrapper copies for `driver_tstamp`; it leaves the
+  state and trigger-time issue intact. [32-bit status
+  wrapper](/home/sasha/linux-cve/sound/core/pcm_native.c:1165)
 
-## Phase 6: This tree
+### Phase 7 — Subsystem context
 
-- **6.1** The tree is v7.3.6. There is no 1235:0011 entry today, and no
-  other driver in `drivers/` or `sound/` claims that ID. The usb-audio
-  fixed-endpoint quirk machinery is present.
-- **6.2** `git apply --check` on the upstream patch succeeds: "Hunk #1
-  succeeded at 2167 (offset -192 lines)". The context (end of the Twitch
-  entry, start of the Mininova entry) matches exactly.
-- **6.3** The upstream commit is not an ancestor of HEAD, and no other
-  UltraNova support exists in this tree.
+- **7.1 Record:** **IMPORTANT.** This is shared ALSA PCM core code.
+  `CONFIG_SND_PCM` builds `pcm_native.o` and `pcm_lib.o` into `snd-pcm`,
+  giving the fix scope across PCM drivers. [Build
+  rules](/home/sasha/linux-cve/sound/core/Makefile:17)
+- **7.2 Record:** `sound/core/` is actively maintained. Its 20 most
+  recent local history entries included fixes to PCM channel maps,
+  linked streams, DMA synchronization, and timestamp reporting. The
+  import-era source independently establishes the age of this particular
+  bug.
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-- **7.1** ALSA USB audio. The change is limited to one device
-  (peripheral), inside a widely used driver.
-- **7.2** `quirks-table.h` is very active, and quirk additions are
-  routinely backported.
+- **8.1 Record:** The affected population is applications querying ALSA
+  PCM streams. The code is shared by playback and capture. The
+  documented user impact is playback in mpv. [Local running-state
+  predicate](/home/sasha/linux-cve/include/sound/pcm.h:711) · [mpv
+  report](https://bugzilla.kernel.org/show_bug.cgi?id=222201)
+- **8.2 Record:** The query must reach the stream while it is running
+  and its own hardware-pointer update must detect the XRUN. If the
+  stream is already in XRUN when queried, the initial copy sees that
+  state. An unprivileged process with device access can issue the query.
+  Trigger frequency is unmeasured.
+- **8.3 Record:** **HIGH** for the affected application. Playback can
+  hang indefinitely because the application trusts a successful status
+  response. The report establishes an application hang; it supplies no
+  evidence of a kernel panic, system-wide deadlock, or data loss.
+  [Reporter’s
+  account](https://bugzilla.kernel.org/show_bug.cgi?id=222201)
+- **8.4 Record:** **High benefit for affected applications, low backport
+  risk.** The change corrects the information an application needs for
+  recovery. A focused C test of the local status function observed the
+  stale state and timestamp before the patch and the correct values
+  afterward, for both XRUN and drain completion. Successful running
+  queries and queries on prepared and open streams retained their
+  expected behavior.
 
-## Phase 8: Impact and risk
+### Phase 9 — Synthesis
 
-- **8.1** Only owners of a Novation UltraNova are affected.
-- **8.2** Plugging the device in. Today no card is created.
-- **8.3** The device is completely unusable as an audio or MIDI
-  interface on Linux. That is a hardware-enablement failure, not a
-  crash.
-- **8.4** The benefit is that a real device starts working. The risk is
-  very low: data only, matched to a single VID/PID, reviewed by the
-  maintainer through one revision, and tested on hardware.
+- **9.1 Record:** Evidence supporting backporting includes the mpv
+  report, the verified local stop path, maintainer review, a successful
+  before-and-after test, and a clean apply. The main limitations are one
+  documented reporter, unknown incidence, and no end-to-end hardware run
+  performed for this review. No conflicting local change or missing
+  dependency was found.
+- **9.2 Record:** The six requested checks against the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:10) are:
 
-## Phase 9: Synthesis
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Stop-path inspection and the
+  focused test confirm the post-update state and timestamp. |
+  | Fixes a real user bug | PASS | The reporter identified the
+  inconsistent result in mpv. |
+  | Important issue | PASS | Playback can hang indefinitely. |
+  | Small and contained | PASS | One function, one file, +7/−1. |
+  | No new feature or API | PASS | The patch fills existing status
+  fields from the current runtime values. |
+  | Applies to this tree | PASS | The unmodified upstream hunk passed
+  the local apply check. |
 
-- **For backporting:** it is a classic quirk for an existing driver,
-  small, data-only and device-scoped. It was tested on hardware, applied
-  by the maintainer, applies cleanly, and needs nothing else.
-- **Against:** it adds a 63-line table entry rather than a one-line ID.
-  That size is normal for fixed-format USB audio quirks.
-- **Stable rules:**
-  1. Obviously correct and tested: PASS (hardware-verified, and the
-     sync-EP logic was checked in this tree).
-  2. Real bug: PASS (the device has no driver binding).
-  3. Important: PASS under the hardware-quirk exception.
-  4. Small and contained: PASS (63 lines, one table entry).
-  5. No new features or APIs: PASS (quirk exception, no userspace API
-     change).
-  6. Applies to this tree: PASS.
-- **Exception category:** hardware quirk / device-ID addition to an
-  existing driver.
+- **9.3 Record:** No exception category is needed. The patch qualifies
+  as a user-visible hang fix.
+- **9.4 Record:** Backport `81d17d6911a79` to the checked-out tree.
 
-## Verification
+### Verification
 
-- [Phase 1] Read the full commit message of upstream 31ce8c24dfc82: two
-  SoBs and a Link:, no other tags.
-- [Phase 2] Diff: +63 lines in `sound/usb/quirks-table.h`, one new
-  composite entry.
-- [Phase 3] `git merge-base --is-ancestor 31ce8c24dfc82 HEAD`: not in
-  this tree. `git describe --contains` gives next-20261027.
-- [Phase 3] Grepped this tree: `USB_DEVICE_INTERFACE_NUMBER`, the quirk
-  macros and all `struct audioformat` fields used are present.
-- [Phase 4] `b4 dig -a`: v1 and v2 found, and v2 is the committed
-  version. The v2 changelog explains the `ep_idx` and `SYNC_SYNC`
-  changes made after review.
-- [Phase 4] `b4 dig -m`: the thread holds Takashi Iwai's "Applied now",
-  with no objections.
-- [Phase 5] `sound/usb/pcm.c:356-363`: confirmed the early returns for
-  `ep_idx > 0` and for playback with `SYNC_SYNC`.
-- [Phase 5] `sound/usb/quirks.c:36-70`: confirmed the composite quirk
-  creates each sub-quirk and claims the other listed interfaces.
-- [Phase 6] `git describe HEAD`: v7.3.6. `git apply --check`: applies
-  cleanly at offset -192.
-- [Phase 6] No existing 1235:0011 binding anywhere under `drivers/` or
-  `sound/`.
-- **UNVERIFIED:** I did not run a build on this tree. Every field and
-  macro the entry uses is already used by other entries in the same
-  file. I also did not test with the hardware myself; the testing claim
-  is the author's.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the Makefile and `git describe HEAD`. A date- and path-
+limited subject search found the commit on `origin/master`; the local
+`master` search had no match. Read the complete message and trailers
+with `git show`. |
+| 2 | Read `git show --numstat --patch`, the complete pre-change
+function, and local update and stop helpers. Confirmed one hunk, +7/−1,
+the lock scope, and the four copied fields. |
+| 3 | Blamed the local hunk at lines 1090–1098. Read both PCM files from
+the initial import and checked its ancestry. Inspected path-limited
+file, function, and author histories, the nearby timestamp fix, and
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both revision threads
+and the Bugzilla report. Direct web-tool fetches failed and the indexed
+web search returned no results. Direct HTTP retrieval of Bugzilla and
+the mail archives succeeded. The stable archive’s HTML query returned
+403; its public-inbox mailbox search returned explicit no-match
+responses for all three queries. |
+| 5 | No semcode tool was available. Used `git grep` and source reads to
+trace the four callers, native and compat ioctl dispatch, the non-
+interrupt pointer update, both XRUN paths, drain completion, and the
+neighboring hardware-sync call. |
+| 6 | Compared the working-file hash with the `HEAD` blob, ran `git
+apply --check --verbose`, searched the local file history for related
+fixes, and inspected `ab0801e5c86d0`. Rechecked `HEAD` and the clean
+target file at the end. |
+| 7 | Read the SOUND maintainer entry, PCM Kconfig and Makefile entries,
+and the 20 most recent path-limited `sound/core/` commits. |
+| 8 | Applied the exact diff to a temporary copy. Compiled the extracted
+local `snd_pcm_status64()` and `snd_pcm_running()` before and after,
+with a simulated hardware-pointer transition. Ran five cases with
+timestamp mode both on and off. All 10 observations per version matched
+expectations. **Unverified:** hardware timing, an end-to-end mpv run on
+this checkout, and incidence beyond the reporter. |
+| 9 | Read the checkout’s stable rules and checked each requested
+criterion against the source, report, review, test, and applicability
+results. |
 
 **YES**
 
- sound/usb/quirks-table.h | 63 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
+ sound/core/pcm_native.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
-index 6fa49f87ff39d..9f5b06ebdfc8e 100644
---- a/sound/usb/quirks-table.h
-+++ b/sound/usb/quirks-table.h
-@@ -2167,6 +2167,69 @@ YAMAHA_DEVICE(0x7010, "UB99"),
- 		}
- 	}
- },
-+{
-+	/*
-+	 * Novation UltraNova: vendor-specific class descriptors, fixed
-+	 * audio and MIDI layouts.  Only the audio and MIDI interfaces
-+	 * (0 and 1) are grabbed; the vendor control interfaces (2/3)
-+	 * are left unbound for userspace access.
-+	 */
-+	USB_DEVICE_INTERFACE_NUMBER(0x1235, 0x0011, 0),
-+	QUIRK_DRIVER_INFO {
-+		.vendor_name = "Novation",
-+		.product_name = "UltraNova",
-+		QUIRK_DATA_COMPOSITE {
-+			{
-+				QUIRK_DATA_AUDIOFORMAT(0) {
-+					/* playback */
-+					.formats = SNDRV_PCM_FMTBIT_S16_LE,
-+					.channels = 4,
-+					.iface = 0,
-+					.altsetting = 1,
-+					.altset_idx = 1,
-+					.attributes = UAC_EP_CS_ATTR_SAMPLE_RATE,
-+					.endpoint = 0x01,
-+					.ep_attr = USB_ENDPOINT_XFER_ISOC |
-+						   USB_ENDPOINT_SYNC_SYNC,
-+					.maxpacksize = 392,
-+					.rates = SNDRV_PCM_RATE_44100 |
-+						 SNDRV_PCM_RATE_48000,
-+					.rate_min = 44100,
-+					.rate_max = 48000,
-+					.nr_rates = 2,
-+					.rate_table = (unsigned int[]) {
-+						44100, 48000
-+					}
-+				}
-+			},
-+			{
-+				QUIRK_DATA_AUDIOFORMAT(0) {
-+					/* capture */
-+					.formats = SNDRV_PCM_FMTBIT_S24_3LE,
-+					.channels = 2,
-+					.iface = 0,
-+					.altsetting = 1,
-+					.altset_idx = 1,
-+					.attributes = UAC_EP_CS_ATTR_SAMPLE_RATE,
-+					.endpoint = 0x82,
-+					.ep_idx = 1,
-+					.ep_attr = USB_ENDPOINT_XFER_ISOC,
-+					.maxpacksize = 294,
-+					.rates = SNDRV_PCM_RATE_44100 |
-+						 SNDRV_PCM_RATE_48000,
-+					.rate_min = 44100,
-+					.rate_max = 48000,
-+					.nr_rates = 2,
-+					.rate_table = (unsigned int[]) {
-+						44100, 48000
-+					}
-+				}
-+			},
-+			{ QUIRK_DATA_RAW_BYTES(1) },
-+			QUIRK_COMPOSITE_END
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index 0428552aab527..dd01c0e5bc995 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -1112,7 +1112,13 @@ int snd_pcm_status64(struct snd_pcm_substream *substream,
+ 	status->trigger_tstamp_sec = runtime->trigger_tstamp.tv_sec;
+ 	status->trigger_tstamp_nsec = runtime->trigger_tstamp.tv_nsec;
+ 	if (snd_pcm_running(substream)) {
+-		snd_pcm_update_hw_ptr(substream);
++		if (snd_pcm_update_hw_ptr(substream) < 0) {
++			/* update_hw_ptr may have put us in xrun state, update state */
++			status->state = runtime->state;
++			status->suspended_state = runtime->suspended_state;
++			status->trigger_tstamp_sec = runtime->trigger_tstamp.tv_sec;
++			status->trigger_tstamp_nsec = runtime->trigger_tstamp.tv_nsec;
 +		}
-+	}
-+},
- {
- 	USB_DEVICE(0x1235, 0x001e),
- 	QUIRK_DRIVER_INFO {
+ 		if (runtime->tstamp_mode == SNDRV_PCM_TSTAMP_ENABLE) {
+ 			status->tstamp_sec = runtime->status->tstamp.tv_sec;
+ 			status->tstamp_nsec =
 -- 
 2.53.0
 
