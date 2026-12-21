@@ -1,58 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874006;
-	b=gj6cRGI8dmzqIEUCTbw3mizgKlPTKcogrJobpHmpD8aE9HeZpHi3GwchSRMXLp6374BB
-	 AI6PP9OP6CeQUqDwvuDtO6U3SbW9EXH4goz1qJ083KRHDcxpvTtqt9mUa4dO7HiTA9eVH
-	 1rd+45meOvwGySfHfPKqWOSGn4bhEfYbZ852qQfvHHI/NF6JR94EpITWh1fmJOv1dvt5e
-	 LjT6aEh5/IILgLv7MRJAzdJl6pSHxvEH4aXiXXd7oGVktGTXcT4XVpCuFz6e6OhQWZgIN
-	 VedOm/iuqNzVgUJa/4n8PHtr6gEbuqs1Q9T3GQaytKYGQcHdE32vZ3SDrHBC4U4yIhg==
+	t=1797874009;
+	b=dbmyTRAi5BH9qv9GDCAU1ScbE7H/H8305AzUfX/0E3sKL9aHHpdZUwAgZlYw+5I/58Fs
+	 MEhhxdUz6KiaWczngdyAMflao/UuLmNeFitxjYZtaktZWZXMexHSiM/eLNAqnFdwU5Sxq
+	 dl76sWw0wn5QMou/wnqF29uFG39ZgSrzTXAPiBYgxPYaBuqat6d/52Vdx0FeBvAjk4A44
+	 qLFuUJuXUzxCuFl0bwbvq/c6vEF56Jz8I+Xhq+7ANccUZ6AtXaHvTppg9v0pVr5bsuMWU
+	 WCu9/44HKuk+awRWg4qV0KcI8ehWe4e9tPmPDI9nFSM9JbP5YGXUvDszC8VrZhRjOcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874009;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=okXTwv7cBo4v1VMN0ZWDQ0q2ssEvVAv7n89TiuHpn9s=;
-	b=tfFlq0n0lPIxJ+k59ev3U3fBoUaeO472tetYVBiZ/2cO24jRmWORxANziUskZR5Hbc2R
-	 bxnndlQAAi5BjKRC29YS7ioRt7Ln5GhIxFpo0/lrpubbfuyYLx/OSsIccR/mLb+bmXbfx
-	 IrF4kKnhYsiyxbVYqsHeOSDq5NpdJs9qYgtIvQAaIjc0KOuvBDtDLZ7vngkG5YAd5LaBL
-	 i6wQb/n3nZWMRvY9KCw7wKpq4wC2dk++pJkFUxhkLvMA1x1vpziPIGgJ4BvgJ0sIcIaiV
-	 +mcI22mFeYQNCLIn7yTSs1i+IYt4P5TRMWKBiYus2UmL5NuIGyxPZbj/itWWyxr2Eew==
+	bh=aGb+8KatoC2+ix+6X36ToSsNbmYlX3vndJO2a0sH2zM=;
+	b=jsMcq5ic/D3l2hVnoVesfRn6PGqnww04QoAJZ4IGfuAUmbAzEz5nSedOuoVJ4jCcRdeX
+	 lCzaB4HxTltuUJUW7FWusmx2R0NITn0vn1twDZDvK9dQteNNOVAX2v9TQBocVtsML1m6H
+	 L+6uvZXKTekiwR7XE1Ow3pBKhwDxWLL0BcM2z2y255ektyCqNVDZejN1wUPPCfsW10f6S
+	 tJq0ghTsyr9hJVVGDRwF8RszpY7jph0ry2KZAsd1IbudCs4r1vmxvYojFV8FswRIjHgA8
+	 vaLUpxxy+mFLFYYy4um1sX4ruUdlhKmdnVt5bBNPB1ZdUPiCNcPOsMw3UyxIHOjelXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHhp13ub;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjz8jYU2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E7D608DA8B;
-	Mon, 21 Dec 2026 17:26:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74E46075406;
+	Mon, 21 Dec 2026 17:26:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHhp13ub
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64AD81F000DA;
-	Mon, 21 Dec 2026 17:26:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjz8jYU2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FA31F000DC;
+	Mon, 21 Dec 2026 17:26:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874006;
-	bh=okXTwv7cBo4v1VMN0ZWDQ0q2ssEvVAv7n89TiuHpn9s=;
+	s=k20260515; t=1797874009;
+	bh=aGb+8KatoC2+ix+6X36ToSsNbmYlX3vndJO2a0sH2zM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DHhp13ubpmrHItlV/YsoqJtrLBcRqGEo6Sj6z8e0ArzfSn5PPwUfzw3RJ7YXUIzMD
-	 IUy1ercjkvBkpMe8HNsNDLXVZb2IQxY1k6XTfCmL84CwY0qdmENL78UcYhSwpyCBdh
-	 WMTROdLIsA/GzeEADDTd2mo3lGF58r/L1pUiE1Wp4XTEeim4+/edAy2RhG79UxpqPj
-	 W7iQjHN+Ndvg0G0pppILJ3++DpfG22cg56rne58aRPbCmRNI6RNNKI6CRHp4n5mTmc
-	 NtedBavxB6a4O2X90QCj3LMpUgbXl9mDttxnpjpgFPp55TlNXaPE6DJ1hDo+utrkTZ
-	 +Ebqxz70FZCMg==
+	b=cjz8jYU2Uq3XL4Pynkl0yIT1OwolqJIqNXea+ldlsppeHW2VL9wW0hwoDtGv1ugqY
+	 5lN6fWSnEd4fgeDTSmjjaOSwmLPGFN2gOzFObPxRqbCMIjhbY0D2CyAsA153rxaiGV
+	 zmmpSHdTbRqAC14QVtbhcHGRg7uZfZXRtDGKVIkpF/8681gaO1HdStg4PCcH6EDl2u
+	 vtcdeoc151esm5p+toWuquDb1zteGoLP1mRAm5diLJ6Cu/J0vQP8QLV6XmnAjkbUsD
+	 4pnAX8B6BESzvcgHbAgjNOedkzM9L6MtCDnHFZuRC46IMqXeaB/UmBvaI0+iFGX3zr
+	 mnwV+MuQrk5UQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ilya Pavlukhin <i.pavluhin@ya.ru>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Charlene Liu <Charlene.Liu@amd.com>,
+	Leo Chen <leo.chen@amd.com>,
+	Ray Wu <ray.wu@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add support for CLSA0102
-Date: Mon, 21 Dec 2026 11:55:44 -0500
-Message-ID: <20261221171316.1184659-429-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Make sure streamclk gating is off when enabling streamclk
+Date: Mon, 21 Dec 2026 11:55:45 -0500
+Message-ID: <20261221171316.1184659-430-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,339 +80,359 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ilya Pavlukhin <i.pavluhin@ya.ru>
+From: Charlene Liu <Charlene.Liu@amd.com>
 
-[ Upstream commit 7cd9f9f4e1f5fdf22720e1dd13050c6de67cde9e ]
+[ Upstream commit e9b1ca731a438edc3a2a474859a8d0631cdc9e37 ]
 
-The Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0) drives its bass speakers
-with two CS35L41 amplifiers, described by ACPI HID CLSA0102 without a
-_DSD. The node has the same layout as CLSA0100/CLSA0101: both amps in
-one node, reset on GPIO index 0 and the interrupt on a GpioInt. Unlike
-the Legion 7 there is no speaker ID GPIO, index 2 is the interrupt line.
+[Why & How]
+streamclk gating sequence update: disable streamclk gating when using
+streamclk
 
-The Windows driver runs the amps from an external VSPK supply
-(ExternalVspkControl, boost converter disabled), so use
-CS35L41_EXT_BOOST with the VSPK switch on GPIO1. With the internal
-boost converter enabled the amps report "Amp short error" during
-playback.
-
-There is no _SUB in the ACPI node, so the firmware files are looked up
-by the codec SSID, 17aa3856.
-
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=215632
-Assisted-by: Claude Opus 5
-Signed-off-by: Ilya Pavlukhin <i.pavluhin@ya.ru>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20260920092808.17234-4-i.pavluhin@ya.ru
+Reviewed-by: Leo Chen <leo.chen@amd.com>
+Signed-off-by: Charlene Liu <Charlene.Liu@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I've finished checking. The series is self-contained and applies cleanly
-to 7.3.6. Here is the write-up.
+**Backport `e9b1ca731a43` to the checked-out v7.3.6 tree.** Its HDMI
+Fixed Rate Link (FRL) path enables the stream encoder without first
+ensuring that both HDMI stream-clock gates are disabled. DCN 4.2’s
+power-up callback handles only the root gate. The patch corrects both
+paths, applies unchanged, and both modified C files compile against this
+checkout. The evidence establishes a hardware programming error. A
+specific monitor failure or system hang remains unverified.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**1.1** Record: `ALSA: hda: cs35l41:`, verb "Add support for". It
-enables a new ACPI HID (CLSA0102) for the bass-speaker amplifiers of the
-Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0).
+| Step | Record |
+|---|---|
+| 1.1 | Record: The subsystem is `drm/amd/display`. The action is “Make
+sure,” meaning to enforce the clock-gating sequence when enabling the
+stream clock. |
+| 1.2 | Record: `Reviewed-by: Leo Chen <leo.chen@amd.com>`, `Signed-off-
+by: Charlene Liu <Charlene.Liu@amd.com>`, `Signed-off-by: Ray Wu
+<ray.wu@amd.com>`, `Tested-by: Dan Wheeler <daniel.wheeler@amd.com>`,
+`Signed-off-by: Alex Deucher <alexander.deucher@amd.com>`. These are all
+the trailers. |
+| 1.3 | Record: The author says gating must be disabled while using the
+stream clock. The message gives no affected version, observed symptom,
+trace, or reproducer. |
+| 1.4 | Record: This is a hardware sequencing fix despite the
+understated subject. The diff adds register writes on the active HDMI
+clock path. |
 
-**1.2** Record: tags:
-- `Link:` bugzilla 215632
-- `Assisted-by: Claude Opus 5`
-- SoB from Ilya Pavlukhin (author) and Takashi Iwai (maintainer)
-- `Link:` patch.msgid `20260920092808.17234-4`, which makes it patch 3/4
-- No Reported-by, Tested-by, Fixes or Cc: stable tags.
+### Phase 2 — Diff
 
-**1.3** Record: the symptom is that on Linux only the two tweeters work
-and the two bass speakers stay silent. The ACPI node has no `_DSD`, and
-its layout matches CLSA0100/0101 except that index 2 is the interrupt
-line, not a speaker ID GPIO. Windows runs the amps with an external VSPK
-supply. With the internal boost the amps report "Amp short error". There
-is no `_SUB`, so firmware lookup uses the codec SSID 17aa3856.
+| Step | Record |
+|---|---|
+| 2.1 | Record: `dcn35_dccg.c` +1/−0, `dcn42_dccg.c` +13/−1,
+`dcn42_dccg.h` +1/−1. Total +15/−2 across three files in the same driver
+component. |
+| 2.2 | Record: The shared `dccg35_set_hdmistreamclk()` previously
+selected the source immediately. It now calls
+`dccg35_set_hdmistreamclk_rcg(dccg, 0, false)` first. The DCN 4.2 hunk
+adds a callback and wires it into `dccg42_funcs`. The header declares
+it. `dccg42_init()` is only hunk context. |
+| 2.3 | Record: The polarity matters. Passing `false` to the shared
+helper writes **1** to both `HDMISTREAMCLK0_GATE_DISABLE` and
+`HDMISTREAMCLK0_ROOT_GATE_DISABLE`, forcing the clock on. In the new DCN
+4.2 callback, `clock_on=true` sets both bits. Power-down clears both
+when the existing optimization policy permits gating. The old callback
+wrote only the root bit. |
+| 2.4 | Record: The change uses existing register definitions and
+preserves the DCN 4.2 policy check. The main regression consideration is
+the unconditional call in the shared setter. It also forces both gates
+off when blanking selects `REFCLK`. The older DCN 3.5 callback still
+manages only the root bit, so the change warrants consideration for idle
+power on hardware sharing that setter. |
 
-**1.4** Record: this is hardware enablement (a new ID plus a board
-config), not a hidden bug fix. It belongs to the device-ID/quirk class.
+The helper, active setter, and old gating callback can be inspected
+together. [Gate-bit polarity](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:498) ·
+[Shared setter and old callback](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:1657)
 
-## Phase 2: Diff
+### Phase 3 — Git history
 
-**2.1** Record: 2 files, +31/-0.
-- `cs35l41_hda_i2c.c` +3: a new `strstr` branch in
-  `cs35l41_hda_i2c_probe()` and an ACPI match entry.
-- `cs35l41_hda_property.c` +28: a new static
-  `lenovo_yoga_slim7_carbon_no_acpi()` and one table entry.
+| Step | Record |
+|---|---|
+| 3.1 | Record: Blame traces the setter body and DCN 4.2’s root-only
+callback assignment to `d36771a03412`, which added FRL hardware
+programming and first appeared in v7.2. `5b7e4ad090f2` switched DCN 4.2
+to the shared DCN 3.5 setter in v7.3. |
+| 3.2 | Record: There is no `Fixes:` target. Ancestry checks
+independently place both commits in local `HEAD`. |
+| 3.3 | Record: `47c9c743ecc2` enabled HDMI stream root-clock
+optimization by default on DCN 4.2. `807d6345bc8e` ensured the upstream
+DTB clock was requested. Both are in this tree. Each addresses a
+different part of the sequence. |
+| 3.4 | Record: Charlene Liu authored the earlier source-selection and
+default-gating changes. Local `MAINTAINERS` lists Harry Wentland and Leo
+Li as AMD Display Core maintainers. |
+| 3.5 | Record: The helper, callback slot, register masks, and shared
+setter are present locally. File history and compilation identified no
+missing prerequisite or required companion patch. |
 
-It is a surgical, driver-local change.
+### Phase 4 — Mailing list
 
-**2.2** Record: before the patch, CLSA0102 does not match and the probe
-returns `-ENODEV`. After it, the probe binds, and
-`cs35l41_add_dsd_properties()` sends HID CLSA0102 (ssid NULL, so any
-SSID matches) to the new function. That function sets:
-- the index from the I2C address
-- the reset GPIO at index 0
-- `speaker_id = -ENOENT`
-- `CS35L41_EXT_BOOST`
-- GPIO1 as the VSPK switch and GPIO2 as the interrupt
+| Step | Record |
+|---|---|
+| 4.1 | Record: `b4 dig` encountered archive errors. I recovered the
+original message from a lore mirror and matched its Git patch ID to the
+commit. The AMD archive subject search returned one revision. The
+42-message thread contained no patch-specific objection or change
+request. [Original submission](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150498.html) |
+| 4.2 | Record: The original headers show Ray Wu sent the patch to `amd-
+gfx` and copied both listed maintainers, reviewer Leo Chen, and tester
+Dan Wheeler. Wheeler reported testing the series on two APU and two
+discrete-GPU systems. His report includes HDMI configurations and FRL
+through adapters, without identifying a native DCN 4.2 reproduction.
+[Series test report](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151054.html) |
+| 4.3 | Record: The commit and original submission contain no `Reported-
+by:` or bug-report link. I found no attributable user report, affected-
+user count, or reproduced symptom for this change. |
+| 4.4 | Record: This was patch 14 of 40 in an AMD Display Core batch.
+The adjacent submissions covered EDID tests and include cleanup. The
+local apply and compile checks establish that patch 14 stands alone
+here. [Series cover letter](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150486.html) |
+| 4.5 | Record: The retrieved thread contains no stable nomination or
+objection. Direct stable-list searches returned access errors, and
+indexed searches found no separate stable discussion. The wider stable-
+list history remains unverified. |
 
-**2.3** Record: category (h), hardware enablement. It copies
-`lenovo_legion_no_acpi()`'s CLSA0101 branch, minus the speaker-ID GPIO
-lookup.
+### Phase 5 — Code semantics and reachability
 
-**2.4** Record: obviously correct by comparison with the existing Legion
-handler. Code paths run only for HID CLSA0102, so the regression risk
-for other systems is nil.
+| Step | Record |
+|---|---|
+| 5.1 | Record: The modified function is `dccg35_set_hdmistreamclk()`.
+The added function is `dccg42_set_hdmistreamclk_root_clock_gating()`. |
+| 5.2 | Record: Four sites call the stream setter through the function
+table: `enable_link_hdmi_frl()`,
+`hdmi_frl_set_preferred_link_settings()`, `dcn401_program_pix_clk()`,
+and `dce110_blank_stream()`. DCN 4.2 reaches the gating callback through
+`dcn42_root_clock_control()` and `dcn35_hdmistream_root_clock_control()`
+during power transitions. |
+| 5.3 | Record: The setter programs the gate overrides, the `DTBCLK_P`
+source, then the HDMI stream enable/source register. The new callback
+writes the root and local overrides in `DCCG_GATE_DISABLE_CNTL6` and
+`DCCG_GATE_DISABLE_CNTL3`. |
+| 5.4 | Record: An authorized DRM atomic modeset can reach AMD’s commit
+tail, `dc_commit_streams()`, hardware context application, and
+`link_set_dpms_on()`. For an FRL stream, successful link training
+reaches the setter immediately before `hdmi_frl_enable()`. The APU
+pixel-clock path also explicitly requires this clock before VPG register
+access. [FRL enable sequence](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2019) · [VPG clock
+requirement](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dce/dce_clock_source.c:1117) |
+| 5.5 | Record: The alternate DCN 3.5 HDMI enable implementation already
+disables gating before selecting the source. Its DP stream-clock
+counterpart follows the same order. `dccg35_create()` selects the table
+containing the affected setter. [Sibling
+implementations](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:1188) ·
+[Active table selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:2802) |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**3.1** Record: the code it extends (`lenovo_legion_no_acpi`, the prop-
-model table, the i2c probe matching) is present in 7.3.6
-(`cs35l41_hda_property.c:416-439`, `:464-465`;
-`cs35l41_hda_i2c.c:22-47`).
+| Step | Record |
+|---|---|
+| 6.1 | Record: `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
+This checkout contains the affected setter, the root-only DCN 4.2
+callback, and the enabled DCN 4.2 gating default. [DCN 4.2 callback
+table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c:313) ·
+[Driver default](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:770)
+|
+| 6.2 | Record: `git apply --check --verbose` passed for all three
+files. The only difference between the upstream parent and local `HEAD`
+in those files is an unrelated allocation expression in
+`dccg42_create()`. Both patched translation units compiled as x86-64
+kernel objects in a temporary directory. |
+| 6.3 | Record: The local source still omits both corrections. The
+previous DTB-clock request, source-order fix, and default-gating change
+do not program the missing local gate at stream enable. |
 
-**3.2** Record: no Fixes: tag, which is expected for enablement.
+### Phase 7 — Subsystem
 
-**3.3** Record: this is patch 3/4 of a series. Mainline commits:
-- 1/4 `e4f960371ffdc` ACPI: scan: Add CLSA0102 to the serial bus ignore
-  list (Rafael ack)
-- 2/4 `5a0f971766c27` platform/x86: serial-multi-instantiate: Add
-  CLSA0102
-- 3/4 `7cd9f9f4e1f5f` (this patch)
-- 4/4 `2afb053cf1e92` ALSA: hda/realtek: Add quirk for Lenovo Yoga Slim
-  7 Carbon 14ACN6
+| Step | Record |
+|---|---|
+| 7.1 | Record: **IMPORTANT** — AMD Display Core clock generation. The
+shared setter serves the DCN 3.5, 3.5.1, 3.6, and 4.2 resource paths.
+The replacement gating callback is specific to DCN 4.2. |
+| 7.2 | Record: The subsystem is active. The 20 most recent local AMD
+display commits include DCN 4.2 bandwidth work, HDMI connector fixes,
+and display timing corrections. |
 
-All four are in v7.4-rc1 and none are in HEAD. This patch does nothing
-useful on its own:
-- Without 1/4 and 2/4 the I2C clients for both amps are never created.
-- Without 4/4 the codec never binds the amps and never clocks I2S, so
-  the amps fail with `Enable(1) failed: -110`.
+### Phase 8 — Impact and risk
 
-**3.4** Record: the author is a first-time contributor. Takashi Iwai
-(maintainer) applied the series after Stefan Binding (Cirrus) confirmed
-it.
+| Step | Record |
+|---|---|
+| 8.1 | Record: The affected population is users of AMD Display Core on
+the relevant hardware using HDMI FRL. The local build configuration
+disables `CONFIG_DRM_AMDGPU`, so object compilation was the extent of
+local testing. |
+| 8.2 | Record: The verified trigger is FRL stream setup or
+reconfiguration, including the successful-training path. Ordinary HDMI
+TMDS takes a separate branch. Userspace can reach the modeset path with
+DRM modesetting authority. The atomic ioctl enforces `DRM_MASTER`. Field
+frequency is unknown. [Signal dispatch](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2266) · [Ioctl
+permission](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714) |
+| 8.3 | Record: **MEDIUM** on verified evidence. The driver leaves
+gating permitted where the encoder and VPG programming sequence requires
+an available stream clock. Neither the submission nor the test report
+establishes a blank screen, hang, or crash. |
+| 8.4 | Record: The benefit outweighs the low, hardware-specific
+regression risk. The fix enforces the required clock state on a normal
+display path. The remaining uncertainty is idle-power behavior after
+`REFCLK` selection, particularly on generations retaining the root-only
+power-down callback. |
 
-**3.5** Record: prerequisites in this tree:
-- `CS35l41_VSPK_SWITCH` and `CS35L41_EXT_BOOST` handling exist
-  (`cs35l41_hda.c:697,1716`).
-- The codec-SSID fallback for a missing `_SUB` exists
-  (`cs35l41_hda.c:1489-1491`).
-- For 4/4, `comp_generic_fixup` exists (`alc269.c:3292`) and
-  HDA_CODEC_QUIRK is used in the local table.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+**9.1 Record:** Evidence for backporting includes the reachable
+register-sequencing error, DCN 4.2’s enabled gating default, an existing
+implementation with the same enable order, independent review, series
+testing, clean application, and successful object builds. The evidence
+against is limited to the shared setter’s wider power-management effect
+and the absence of an isolated hardware test. The exact field symptom,
+incidence, and power impact remain unknown.
 
-**4.1** Record: b4 dig finds only v1 (4 patches plus cover). In the
-thread:
-- Takashi asked for Cirrus confirmation.
-- Stefan Binding replied "Looks all OK to me" and said he will send
-  firmware to linux-firmware.
-- Takashi then applied the series to sound for-next.
-- Rafael acked 1/4 and objected only to the Assisted-by tag ("Come
-  on."), not to the code.
-- Nobody NAKed it or nominated it for stable.
+**9.2 Record:** The six requested criteria produce the following
+results. [Local stable-kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**4.2** Record: the maintainers who reviewed it are Takashi Iwai (ALSA),
-Rafael Wysocki (ACPI) and Stefan Binding (Cirrus).
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Register polarity and sibling
+implementation agree. AMD tested the series, and both patched objects
+compile locally. |
+| Fixes a real bug affecting users | PASS | Normal FRL enable reaches
+the incomplete sequence before the stream encoder starts. |
+| Important issue | PASS | Supplying the required clock for active
+display hardware is a functional correctness requirement. Severity is
+medium on the available evidence. |
+| Small and contained | PASS | +15/−2 in two implementation files and
+one driver-private header. |
+| No new feature or public API | PASS | Uses existing registers and an
+existing callback slot. |
+| Applies to this tree | PASS | All three hunks apply unchanged to
+v7.3.6. |
 
-**4.3** Record: the cover letter says it was tested on the 14ACN6 (BIOS
-H5CN42WW) with all four speakers working. Tuned firmware
-(`cs35l41-dsp1-spk-prot-17aa3856*`) is not in linux-firmware yet, so the
-driver falls back to the default spk-prot firmware. I did not fetch the
-bugzilla page.
+**9.3 Record:** This qualifies as a hardware-specific clock-sequencing
+correction for supported hardware.
 
-**4.4** Record: all four patches are needed together (see 3.3).
+**9.4 Record:** The local driver requires the HDMI stream clock at the
+point where its active implementation leaves gating permitted.
+Correcting that sequence justifies the backport independently of any
+unverified failure report.
 
-**4.5** Record: no stable-list discussion found. Precedent: the similar
-per-laptop CS35L41 enablement "ALSA: hda: Add Lenovo Legion 7i 16IAX7
-17AA3874 quirk" went into both 6.12.y (`2e2a77d9fe9d1`) and 6.18.y
-(`6b3d24620ed7a`).
+### Verification
 
-## Phase 5: Code semantics
-
-**5.1** Record: functions touched are `cs35l41_hda_i2c_probe()` and the
-new `lenovo_yoga_slim7_carbon_no_acpi()`. The latter is reached through
-`cs35l41_add_dsd_properties()` (`property.c:576-590`).
-
-**5.2–5.4** Record: called during I2C probe of the amp clients. That
-happens at boot on this laptop only.
-
-**5.5** Record: the pattern is the same as CLSA0100/0101 at every layer
-(scan.c, SMI, cs35l41, realtek).
-
-## Phase 6: Local tree
-
-**6.1** Record: the tree is v7.3.6. The driver and all surrounding
-infrastructure exist here. CLSA0102 is absent from every layer.
-
-**6.2** Record: all four series patches pass `git apply --check` on
-7.3.6. 1/4 to 3/4 apply exactly; 4/4 applies with line offsets only.
-
-**6.3** Record: no earlier CLSA0102 support exists, and no other table
-entry for SSID 0x3856 exists in `alc269.c`.
-
-## Phase 7: Subsystem
-
-**7.1** Record: ALSA HDA side-codec driver. Peripheral criticality: one
-laptop model.
-
-**7.2** Record: actively maintained. Per-model CS35L41 entries are
-routinely backported.
-
-## Phase 8: Impact and risk
-
-**8.1** Record: affects owners of the Yoga Slim 7 Carbon 14ACN6, a 2021
-Ryzen 5000 laptop. The bugzilla report dates from 2022.
-
-**8.2** Record: no trigger is involved. On every boot of that laptop,
-half the speakers don't work.
-
-**8.3** Record: failure mode is non-working hardware (bass speakers
-silent). Severity: medium for the affected users. No crash.
-
-**8.4** Record: benefit is moderate for a real user population. Risk is
-very low: the code only matches HID CLSA0102, and the realtek quirk only
-matches codec SSID 17aa:3856.
-
-## Phase 9: Synthesis
-
-**9.1** Evidence:
-- **For:**
-  - device-ID/quirk-class enablement for existing drivers
-  - tiny and isolated, cannot affect other machines
-  - tested on the hardware and confirmed by the Cirrus maintainer
-  - the whole series applies cleanly to 7.3.6
-  - same-type precedent shipped in 6.12.y and 6.18.y
-- **Against:**
-  - useless without its three siblings
-  - adds a new (small) board-config function, not just a table line
-  - tuned firmware not yet in linux-firmware (default firmware fallback
-    works)
-
-**9.2** Stable rules checklist:
-1. Obviously correct and tested: PASS (hardware-tested, Cirrus OK,
-   mirrors the CLSA0101 path)
-2. Fixes a real bug that affects users: PASS (silent bass speakers,
-   bugzilla 215632)
-3. Important issue: FAIL on its own (no crash or corruption), but
-   covered by the hardware-enablement exception
-4. Small and contained: PASS (+31 lines; series is +61)
-5. No new features or APIs: PASS (new HID for an existing driver, no
-   user API)
-6. Applies to the local tree: PASS (all four apply)
-
-**9.3** Exception category: new device ID plus hardware quirk for an
-existing driver.
-
-**9.4** Decision: backport as part of the full 4-patch series. 1/4
-(`e4f960371ffdc`), 2/4 (`5a0f971766c27`) and 4/4 (`2afb053cf1e92`) must
-go with it. Taking this patch alone would add a match that never
-produces working audio.
-
-## Verification
-
-- [Phase 1] Read the full commit message. It is patch -4 of msgid
-  `20260920092808.17234`, with no Reported-by or Tested-by.
-- [Phase 2] Read the diff: +3 lines in i2c.c, +28 in property.c, all
-  keyed on "CLSA0102".
-- [Phase 3] `git log --grep CLSA0102 origin/master`: found the 4-commit
-  series. `merge-base --is-ancestor`: all four are in v7.4-rc1 and none
-  are in HEAD.
-- [Phase 3] grep in 7.3.6: CLSA0100/0101 exist in scan.c:1765, serial-
-  multi-instantiate.c:427 and the cs35l41 files. CLSA0102 is absent
-  everywhere.
-- [Phase 3] `cs35l41_hda.c:1489-1491`: the codec-SSID fallback for a
-  missing `_SUB` is present. `CS35l41_VSPK_SWITCH` and EXT_BOOST
-  handling are present.
-- [Phase 4] `b4 dig -a`: only v1 exists. I saved the thread mbox and
-  read the cover letter, Rafael's ack, Takashi's request, Stefan
-  Binding's OK, and Takashi's "applied to for-next".
-- [Phase 4] Precedent: `git log stable/linux-6.12.y` and
-  `stable/linux-6.18.y` contain the Legion 7i 17AA3874 quirk backport.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeds for all
-  four series patches; 4/4 needs only offsets.
-- [Phase 6] grep `alc269.c` for 0x3856: no existing entry, so no
-  collision.
-- UNVERIFIED: I did not open the bugzilla 215632 page, so I can't say
-  how many users are affected.
-- UNVERIFIED: no build or boot test of the series on 7.3.6.
-
-This is per-laptop hardware enablement in the device-ID/quirk class,
-with no effect on other systems. It is worth taking for 7.3.y only
-together with the other three CLSA0102 patches.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact upstream commit by path-limited subject search.
+Read the full Git message and trailers. |
+| 2 | Inspected `git show --patch`, `--numstat`, both callback bodies,
+and the register-field definitions. Confirmed polarity, ordering, file
+counts, and unconditional `REFCLK` behavior. |
+| 3 | Ran line-range blame, path-limited file and author histories,
+related-subject searches, and `merge-base --is-ancestor` against release
+tags and `HEAD`. Read the introducing and intermediate commits. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. After archive errors, retrieved
+the original raw email and full thread from a mirror. `git patch-id
+--stable` matched `a2ac7508bac0` for the email and commit. Checked
+recipients, revision search, all thread replies, and Wheeler’s test
+report. Stable-specific archive searches remained inconclusive. |
+| 5 | Used Git and source searches because semcode was unavailable.
+Traced function tables, direct callers, modeset dispatch, FRL training,
+blanking, power control, and sibling enable implementations. |
+| 6 | Checked the version, Makefile, ancestry, file contents, and
+upstream-parent diff. Dry-applied the original Git diff, compiled
+temporary patched copies with Kbuild, and confirmed the new callback
+symbol with `nm`. The checkout’s driver files were unchanged. |
+| 7 | Checked `MAINTAINERS`, resource constructors, active function
+tables, and the 20-entry subsystem history. |
+| 8 | Checked FRL capability and signal dispatch, ioctl permissions,
+local configuration, and the `REFCLK` caller. User-visible failure,
+incidence, native DCN 4.2 test coverage, and measured idle power remain
+**unverified**. |
+| 9 | Compared the verified code, applicability, and testing evidence
+with the checkout’s stable-kernel rules. |
 
 **YES**
 
- .../hda/codecs/side-codecs/cs35l41_hda_i2c.c  |  3 ++
- .../codecs/side-codecs/cs35l41_hda_property.c | 28 +++++++++++++++++++
- 2 files changed, 31 insertions(+)
+ .../gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c |  1 +
+ .../gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c | 14 +++++++++++++-
+ .../gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h |  2 +-
+ 3 files changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c b/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
-index fdf406e92fca4..59b82238f2b8b 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
-@@ -23,6 +23,8 @@ static int cs35l41_hda_i2c_probe(struct i2c_client *clt)
- 		device_name = "CLSA0100";
- 	else if (strstr(dev_name(&clt->dev), "CLSA0101"))
- 		device_name = "CLSA0101";
-+	else if (strstr(dev_name(&clt->dev), "CLSA0102"))
-+		device_name = "CLSA0102";
- 	else if (strstr(dev_name(&clt->dev), "CSC3551"))
- 		device_name = "CSC3551";
- 	else
-@@ -45,6 +47,7 @@ static const struct i2c_device_id cs35l41_hda_i2c_id[] = {
- static const struct acpi_device_id cs35l41_acpi_hda_match[] = {
- 	{"CLSA0100", 0 },
- 	{"CLSA0101", 0 },
-+	{"CLSA0102", 0 },
- 	{"CSC3551", 0 },
- 	{}
- };
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-index 416d7bf3e289c..c4f2bbed07480 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-@@ -439,6 +439,33 @@ static int lenovo_legion_no_acpi(struct cs35l41_hda *cs35l41, struct device *phy
- 	return 0;
- }
- 
-+/*
-+ * Device CLSA0102 (Lenovo Yoga Slim 7 Carbon 14ACN6) has the same ACPI layout as CLSA010(0/1):
-+ * no _DSD, both amps in one node, reset on GPIO index 0. It has no speaker ID GPIO, the
-+ * interrupt GPIO sits at index 2. The speakers use an external VSPK supply switched by GPIO1
-+ * (the Windows driver sets ExternalVspkControl and keeps the boost converter off).
-+ */
-+static int lenovo_yoga_slim7_carbon_no_acpi(struct cs35l41_hda *cs35l41, struct device *physdev,
-+					    int id, const char *hid)
-+{
-+	struct cs35l41_hw_cfg *hw_cfg = &cs35l41->hw_cfg;
-+
-+	/* check I2C address to assign the index */
-+	cs35l41->index = id == 0x40 ? 0 : 1;
-+	cs35l41->channel_index = 0;
-+	cs35l41->reset_gpio = gpiod_get_index(physdev, NULL, 0, GPIOD_OUT_HIGH);
-+	cs35l41->speaker_id = -ENOENT;
-+	hw_cfg->spk_pos = cs35l41->index;
-+	hw_cfg->bst_type = CS35L41_EXT_BOOST;
-+	hw_cfg->gpio1.func = CS35l41_VSPK_SWITCH;
-+	hw_cfg->gpio1.valid = true;
-+	hw_cfg->gpio2.func = CS35L41_INTERRUPT;
-+	hw_cfg->gpio2.valid = true;
-+	hw_cfg->valid = true;
-+
-+	return 0;
-+}
-+
- static int missing_speaker_id_gpio2(struct cs35l41_hda *cs35l41, struct device *physdev, int id,
- 				    const char *hid)
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c b/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
+index 71903a6c63a0d..4fbd40b518cd6 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
+@@ -1661,6 +1661,7 @@ void dccg35_set_hdmistreamclk(
  {
-@@ -463,6 +490,7 @@ struct cs35l41_prop_model {
- static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
- 	{ "CLSA0100", NULL, lenovo_legion_no_acpi },
- 	{ "CLSA0101", NULL, lenovo_legion_no_acpi },
-+	{ "CLSA0102", NULL, lenovo_yoga_slim7_carbon_no_acpi },
- 	{ "CSC3551", "10251826", generic_dsd_config },
- 	{ "CSC3551", "1025182C", generic_dsd_config },
- 	{ "CSC3551", "10251844", generic_dsd_config },
+ 	struct dcn_dccg *dccg_dcn = TO_DCN_DCCG(dccg);
+ 
++	dccg35_set_hdmistreamclk_rcg(dccg, 0, false);
+ 	/* set the dtbclk_p source */
+ 	dccg35_set_dtbclk_p_src(dccg, src, otg_inst);
+ 
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
+index c2fa7fd56acf7..2f498daf8f2b6 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
+@@ -308,13 +308,25 @@ static void dccg42_init(struct dccg *dccg)
+ 		}
+ 	}
+ }
++void dccg42_set_hdmistreamclk_root_clock_gating(struct dccg *dccg, bool enable)
++{
++	struct dcn_dccg *dccg_dcn = TO_DCN_DCCG(dccg);
++
++	if (!dccg->ctx->dc->debug.root_clock_optimization.bits.hdmistream && !enable) {
++		DC_LOG_DEBUG("%s: HDMISTREAMCLK0_ROOT_GATE DISABLE = 0 bypassed", __func__);
++		return;
++	}
++	REG_UPDATE(DCCG_GATE_DISABLE_CNTL6, HDMISTREAMCLK0_ROOT_GATE_DISABLE, enable ? 1 : 0);
++	REG_UPDATE(DCCG_GATE_DISABLE_CNTL3, HDMISTREAMCLK0_GATE_DISABLE, enable ? 1 : 0);
+ 
++	DC_LOG_DEBUG("%s: HDMISTREAMCLK0_ROOT_GATE_DISABLE = %d\n", __func__, enable ? 1 : 0);
++}
+ 
+ static const struct dccg_funcs dccg42_funcs = {
+ 	.enable_hdmicharclk = dccg401_enable_hdmicharclk,
+ 	.disable_hdmicharclk = dccg42_disable_hdmicharclk,
+ 	.set_hdmistreamclk = dccg35_set_hdmistreamclk,
+-	.set_hdmistreamclk_root_clock_gating = dccg35_set_hdmistreamclk_root_clock_gating,
++	.set_hdmistreamclk_root_clock_gating = dccg42_set_hdmistreamclk_root_clock_gating,
+ 	.update_dpp_dto = dccg35_update_dpp_dto,
+ 	.dpp_root_clock_control = dccg35_dpp_root_clock_control,
+ 	.get_dccg_ref_freq = dccg401_get_dccg_ref_freq,
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
+index ebd3cec1a9779..198dc7a6c71eb 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
+@@ -262,7 +262,7 @@ void dccg42_set_pixel_rate_div(
+ 		enum pixel_rate_div unused);
+ 
+ void dccg42_trigger_dio_fifo_resync(struct dccg *dccg);
+-
++void dccg42_set_hdmistreamclk_root_clock_gating(struct dccg *dccg, bool enable);
+ struct dccg *dccg42_create(
+ 	struct dc_context *ctx,
+ 	const struct dccg_registers *regs,
 -- 
 2.53.0
 
