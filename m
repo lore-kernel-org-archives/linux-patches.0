@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874900;
-	b=5Tc54GQxIkO7WAGuaEFNN6OA68owSIZH9Pm0Ir0RtgTZX+8wlXg5/IqXEasWX55xww/l
-	 xe7SZteiQ/XmEJkCDzGoQZywpILlUSzGwDcDJ9/xkdOWnR16F7ac20zxMYQrOF22ANc7+
-	 fvDswU/HCRAgfI/wTe/YqS3S8CeHmUQYYyN7CL42OEtt+0H1ry5oJmDFC9XGeOzxAtICZ
-	 i7vBHpet4oOwi7fRCP+GxSF735HqoVnCv9sv2AGjM8n5EjntODxp4bWE/s96yySkVrpxt
-	 ZSRvZPkkmp7RxK4c1pEpGX8PAJRq6n6LTwSehs32QWwNDMp01pkRmdA1eLJFu2ZP/6g==
+	t=1797874901;
+	b=gaELzagNyVdeq2cfQkOXJPA16F7MwZDm393Wm6AtGBFrL41Dz9MEpD4+XSPZYjHl+TWM
+	 3v0Q/LIjp0lbITqtVeWCM3OXFSnajLG43sxJ9TCmX4StM6RpbiAnBlWOZozXFOLKc4kj/
+	 /fyGTgL7DIOgEOFYuoXzqOcpPoDdQMjJNGJE5HVepWKPSvXwz1L3eVywZZLwjkQW4HJAO
+	 v4PnHQpAlheknGdBLDQslRveLiPVxuzZeMbeS2f2pPFkHbqSiczHNoX0ViQ1SrizSypRV
+	 IIX6lUMPMfbU1gnRYezjqMq9p5UEVwjDkNvlqRjuFgQwK+xnLZX9vX39NmurF4Py7qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874901;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SKBlkJC5ifXTNgxK6tcucwTgOYQthV+9BpEE00sIhTk=;
-	b=Ev33pVfa/wQhxl2v1cVVnxEFggTwzOI5gP+ZI/pLAYPlZDfvlK4NKgyy4dz/4/W7M2N8
-	 agvCMwyk4VrZ/DFOIn3TC0BeRnI1a5dTR//MIa8y4oNpqSIpwngBLR1gM+b3xAALn9Ko2
-	 AS2JRauM82JLcsIUK5Qqtk/xCBZydcRLsFAl78MH257cuJHlMJrCj/y7WOvOGPCW0ZVU+
-	 tGKlZmUiiGk/wm9UqlbBHHcYTmHbNASDm2DYTwaPMQIf2N5bPwCFSPA6iYyQI8nQkdL3g
-	 jBgGiOnvzisliqLH2KcjOvJVpCKjCRowQ8xDxTOppF58wyAidazNBIFfdw5oM7oJFbQ==
+	bh=nT7iPsZUppC54Ia9TAsvG1TXdraBtY48SbAgUF1E3FI=;
+	b=grv8eN1KXvdBGz5Omlat76U2+w3Lk0AaPNfRUMwMrH1umjOBW+S2GLK1z/K2G4D+VArk
+	 lOprQeOjSC7byYD4CkO+C8g81O/GZ6wg+LJUTdvPWWuFPsTp4GK9YlIBWtc9eEjJ3RzXg
+	 VFCBxiBZCoiG8+KN2DVRb2SP1dDm2sybz1Km2G0XkR91mYqQnPFgk5LAL275JF+JyQyj+
+	 VzOcHbGlwZjh6Chry+Hv78d7978KANTk1SfEcx/zG+bKIKmlOrT3tFJgA/b4S72xhI1+Z
+	 YcYyeU8rMTSc25gnsSQtR4bWv/V1vnbvv0yZFkCk9Dkzidiq39YqQv4ROukjzrifr6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=as7FnnRj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPj+Xy+t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE97C60C047D;
-	Mon, 21 Dec 2026 17:41:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88659615D03E;
+	Mon, 21 Dec 2026 17:41:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=as7FnnRj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760F31F00AC4;
-	Mon, 21 Dec 2026 17:41:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPj+Xy+t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4895D1F000DA;
+	Mon, 21 Dec 2026 17:41:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874899;
-	bh=SKBlkJC5ifXTNgxK6tcucwTgOYQthV+9BpEE00sIhTk=;
+	s=k20260515; t=1797874901;
+	bh=nT7iPsZUppC54Ia9TAsvG1TXdraBtY48SbAgUF1E3FI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=as7FnnRjWhhNkMOPc72jb318xYgVaU7mpcGt9fa831ONm0KSIJOpVAY/+fvXE/YRe
-	 4zy14qVl1CAyt9dBNs4NTHZLH/jzgbBNZ+5sI6Eo2svMzD2FIV1ddgU5Gz5/YtcaBF
-	 AGXOMOR/8V2RdLfS1zSjDhCkUwFd4T3VSc6VJAJobUOIjwSXhJY+pd7UfqLGuoNDle
-	 gkvB39UvbWKDEfVNCjwzYTsn++s0Kqk2MuieK5KGuMoNzsDFJglAIiPVniCbZidNh0
-	 C6Sza6yVqXia9ugse3yxlmYquZ1Ocvi+UwsWzzVYA2yf1GGG5PIqcvfhC2gfAxrGVt
-	 nJowhofG5S02g==
+	b=gPj+Xy+t1dIN1imIL+bB3S/zorTYjINc0Klh1v//VgcN82EJpNzxq5BQ0Vctm/C9i
+	 dfWSh125WcQKCYPGUgSGFjqQ0x5gJLvf9qjJuBPCqrQWUdilrOu/g/jbCqwmaCgIZF
+	 UjkbWF4q5gpFZ1PYehhW39TcBZia0x7vo06hjBl4fdVvwpOMhbb8OtTdWugrYgREBX
+	 OvcRzx6+u4jNWzMaV3QliD1DKJYHnhZDjXGaVptPCP08xwHFS97AbKEVho3KUbuVFD
+	 +RwoolS36HrgtwbeJ97HtgoK4wNilmzCKFBSzx8YLclSythQi4nQgzganLP0nP+TbQ
+	 y8vqYyCSm9nBg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexandra Winter <wintera@linux.ibm.com>,
-	Simon Horman <horms@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	wenjia@linux.ibm.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org,
+	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net/iucv: Add lock nesting annotation in iucv_sock_close()
-Date: Mon, 21 Dec 2026 12:04:01 -0500
-Message-ID: <20261221171316.1184659-926-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: use %pB to print functions in stack traces
+Date: Mon, 21 Dec 2026 12:04:02 -0500
+Message-ID: <20261221171316.1184659-927-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,428 +71,291 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexandra Winter <wintera@linux.ibm.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit aa5ec571b93ff8a8d7c0716d6a70b45c02756263 ]
+[ Upstream commit ca6b181232d7d76d40075c80959c6a2cbed4b353 ]
 
-iucv_sock_close() acquires lock_sock(sk) and then, when the socket is in
-IUCV_LISTEN state, calls iucv_sock_cleanup_listen() which acquires
-lock_sock(child_sk) for each pending child socket. Moreover
-iucv_sock_close(child_sk) is called on the pending child sockets.
+In a stack trace we get the return address, so if the call is at
+the end of a function, it can get printed as the next function,
+e.g.
 
-Avoid lockdep warning by using lock_sock_nested() in iucv_sock_close().
-Split off __iucv_sock_close(), so iucv_sock_cleanup_listen() can call it
-without nesting.
+  vpanic+0x1d3/0x435
+  abort+0x0/0x4e
+  do_exit+0x29c/0xcb7
+  sys_exit_group+0x0/0x16
+  pid_child_should_wake+0x0/0x83
 
-This is a missing lockdep annotation - not a real deadlock.
+Use %pB like on x86, which resolves the name with address - 1,
+in the same example I get:
 
-Example warning:
-[ 6690.906930] ============================================
-[ 6690.906935] WARNING: possible recursive locking detected
-[ 6690.906942] 7.3.0-rc1net_KCSAN_KASAN-00240-g641d03105cc0 #23 Not tainted
-[ 6690.906948] --------------------------------------------
-[ 6690.906953] afiucv_test_loc/5183 is trying to acquire lock:
-[ 6690.906959] 000601ad13f20a78 (sk_lock-IUCV){+.+.}-{0:0}, at: iucv_accept_dequeue+0xdc/0x340 [af_iucv]
-[ 6690.906984]
-               but task is already holding lock:
-[ 6690.906989] 000601ad1c115278 (sk_lock-IUCV){+.+.}-{0:0}, at: iucv_sock_close+0x82/0x7d0 [af_iucv]
-[ 6690.907006]
-               other info that might help us debug this:
-[ 6690.907010]  Possible unsafe locking scenario:
+  vpanic+0x1d3/0x435
+  panic+0x55/0x55
+  do_exit+0x29c/0xcb7
+  do_group_exit+0xbe/0xbe
+  sys_exit_group+0x16/0x16
 
-[ 6690.907014]        CPU0
-[ 6690.907018]        ----
-[ 6690.907021]   lock(sk_lock-IUCV);
-[ 6690.907028]   lock(sk_lock-IUCV);
-[ 6690.907034]
-                *** DEADLOCK ***
-
-[ 6690.907038]  May be due to missing lock nesting notation
-
-[ 6690.907043] locks held by afiucv_test_loc/5183: 2, last CPU#0:
-[ 6690.907085]  #0: 000601ad137a5550 (&sb->s_type->i_mutex_key#12){+.+.}-{3:3}, at: __sock_release+0x7e/0x230
-[ 6690.907109]  #1: 000601ad1c115278 (sk_lock-IUCV){+.+.}-{0:0}, at: iucv_sock_close+0x82/0x7d0 [af_iucv]
-[ 6690.907127]
-               stack backtrace:
-[ 6690.907135] CPU: 0 UID: 0 PID: 5183 Comm: afiucv_test_loc Kdump: loaded Not tainted 7.3.0-rc1net_KCSAN_KASAN-00240-g641d03105cc0 #23 PREEMPT
-[ 6690.907140] Hardware name: IBM 8561 T01 703 (z/VM 7.4.0)
-[ 6690.907142] Call Trace:
-[ 6690.907144]  [<00061ab555fd6208>] dump_stack_lvl+0xe8/0x140
-[ 6690.907151]  [<00061ab55623a110>] print_deadlock_bug+0x340/0x350
-[ 6690.907156]  [<00061ab55623f768>] __lock_acquire+0x11b8/0x15d0
-[ 6690.907159]  [<00061ab55623fc9c>] lock_acquire.part.0+0x11c/0x290
-[ 6690.907162]  [<00061ab55623fec4>] lock_acquire+0xb4/0x1e0
-[ 6690.907164]  [<00061ab5580d6b96>] lock_sock_nested+0x46/0xf0
-[ 6690.907167]  [<00061ab4d66e38dc>] iucv_accept_dequeue+0xdc/0x340 [af_iucv]
-[ 6690.907171]  [<00061ab4d66e541c>] iucv_sock_close+0xdc/0x7d0 [af_iucv]
-[ 6690.907174]  [<00061ab4d66e5b62>] iucv_sock_release+0x52/0x130 [af_iucv]
-[ 6690.907177]  [<00061ab5580c5b24>] __sock_release+0xa4/0x230
-[ 6690.907180]  [<00061ab5580c5cdc>] sock_close+0x2c/0x40
-[ 6690.907183]  [<00061ab556ac7a00>] __fput+0x2f0/0x880
-[ 6690.907187]  [<00061ab556ac8cc0>] fput_close_sync+0xd0/0x1c0
-[ 6690.907189]  [<00061ab556abbc70>] __s390x_sys_close+0x90/0xf0
-[ 6690.907192]  [<00061ab55894df0e>] __do_syscall+0x1be/0x5a0
-[ 6690.907196]  [<00061ab558976a7a>] system_call+0x72/0x90
-[ 6690.907200] INFO: lockdep is turned off.
-
-Signed-off-by: Alexandra Winter <wintera@linux.ibm.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20260910162919.2100124-1-wintera@linux.ibm.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20260924085002.3ff9ca1de60a.I5ff299b6f3196ad3c51c3032a90c7158c1bbccda@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `aa5ec571b93f` to the checked-out v7.3.6 tree.** Closing an
-AF_IUCV listener with a pending child can produce a false recursive-
-locking report that turns off lockdep for the running kernel. The patch
-gives the listener and child distinct lock subclasses, following the
-convention already used by `accept()`. It applies unchanged. I cross-
-built the patched s390 object with lockdep enabled and verified the
-subclass arguments in the generated code. A post-fix run on z/VM remains
-unverified.
+I recommend backporting `ca6b181232d7` to the checked-out **Linux
+v7.3.6** tree. The author demonstrated a UML panic trace in which three
+of five frames named the wrong function. One frame identified `abort()`
+where the caller was `panic()`. The local tree has the same formatter,
+and a focused test against its kallsyms code confirmed the boundary
+error. The patch applies cleanly and changes one format specifier. [UML
+trace printer](/home/sasha/linux-cve/arch/um/kernel/sysrq.c:17) ·
+[Original patch and traces](https://lore.kernel.org/linux-um/20260924085
+002.3ff9ca1de60a.I5ff299b6f3196ad3c51c3032a90c7158c1bbccda@changeid/)
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record: |
+- **1.1 Record:** Subsystem `um`, action `use`. The stated intent is to
+  print saved return addresses using the kernel’s backtrace symbol
+  formatter.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Johannes
+  Berg <johannes.berg@intel.com>` and the `Link:` to the [original submi
+  ssion](https://patch.msgid.link/20260924085002.3ff9ca1de60a.I5ff299b6f
+  3196ad3c51c3032a90c7158c1bbccda@changeid). There are no reporter,
+  tester, reviewer, acknowledgment, `Fixes:`, or `Cc:` trailers.
+- **1.3 Record:** A call at the end of a function can leave a return
+  address equal to the start of the next symbol. The author showed three
+  corrected names, `abort` → `panic`, `sys_exit_group` →
+  `do_group_exit`, and `pid_child_should_wake` → `sys_exit_group`. The
+  message gives no affected release.
+- **1.4 Record:** This is an explicit diagnostic correctness fix despite
+  the neutral subject verb. The before-and-after output demonstrates
+  incorrect function identities.
+
+## Phase 2 — Diff
+
+- **2.1 Record:** One file, `arch/um/kernel/sysrq.c`, one insertion and
+  one deletion, one hunk in `_print_addr()`.
+- **2.2 Record:** `%pS` resolves the supplied address directly. `%pB`
+  looks up `address - 1`, then kallsyms restores the displayed offset to
+  the original return address. This explains why `panic+0x55/0x55` is
+  correct at the boundary. [Formatter dispatch](/home/sasha/linux-
+  cve/lib/vsprintf.c:985) · [Offset calculation](/home/sasha/linux-
+  cve/kernel/kallsyms.c:471)
+- **2.3 Record:** The bug is a symbol-lookup boundary error in the
+  stack-printing path. The stack walker supplies the address, and the
+  callback chooses how to label it.
+- **2.4 Record:** The fix uses the documented formatter for backtraces.
+  A limited risk applies to stack words marked `?`. If a guessed word is
+  a direct function pointer at a symbol start, `%pB` can label it with
+  the preceding symbol. The raw address and uncertainty marker remain
+  available to the reader. [Format documentation](/home/sasha/linux-
+  cve/Documentation/core-api/printk-formats.rst:108) · [UML stack
+  scan](/home/sasha/linux-cve/arch/um/kernel/stacktrace.c:16)
+
+## Phase 3 — Git history
+
+- **3.1 Record:** Blame attributes the current `printk` line to
+  `1ad87824f4cf1`, which added log-level handling. `d75f773c86a2b`
+  introduced the literal `%pS` for v5.2. The underlying direct lookup is
+  older. The initial Git snapshot, `1da177e4c3f41` at v2.6.12-rc2,
+  already passed the unadjusted UML stack address through
+  `print_symbol()` to `kallsyms_lookup()`. Its exact pre-Git origin is
+  unverified.
+- **3.2 Record:** There is no `Fixes:` target to follow. Ancestry checks
+  confirmed both the `%pS` conversion and the later log-level change are
+  in local `HEAD`.
+- **3.3 Record:** Related file history includes `2975e4a282964`, which
+  addressed KASAN reports during stack dumping, and `0f659ff362eac`,
+  which corrected which task was dumped. The candidate is a standalone
+  change to the output callback.
+- **3.4 Record:** The local `MAINTAINERS` file lists Johannes Berg as a
+  UML maintainer. His recent UML history includes linker-layout, stub-
+  compilation, and memory-protection work. [UML maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:28498)
+- **3.5 Record:** No prerequisite backport is needed. The callback,
+  `%pB` dispatch, and `sprint_backtrace()` implementation all exist
+  locally. [Backtrace helper](/home/sasha/linux-
+  cve/kernel/kallsyms.c:568)
+
+## Phase 4 — Mailing list
+
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  Its revision lookup found one v1 dated September 24, 2026. The
+  retrieved thread contained one message, with no reviewer reply,
+  objection, or stable nomination. [Archived
+  thread](https://lore.kernel.org/linux-um/20260924085002.3ff9ca1de60a.I
+  5ff299b6f3196ad3c51c3032a90c7158c1bbccda@changeid/t.mbox.gz)
+- **4.2 Record:** `b4 dig -w` and the message headers identify Berg as
+  sender, `linux-um@lists.infradead.org` as recipient, and Berg’s Intel
+  address on Cc. No independent review was recorded in that thread.
+- **4.3 Record:** The linked submission contains the author’s observed
+  traces. A separate reporter and the number of affected installations
+  are unverified.
+- **4.4 Record:** The submission was a single unnumbered `[PATCH]`. The
+  patch-ID match, revision lookup, and thread agree.
+- **4.5 Record:** Broader lore and stable-list searches returned HTTP
+  403. A web search found no indexed match. Discussion outside the
+  retrieved thread is **unverified** and carries no weight in the
+  decision.
+
+## Phase 5 — Code semantics
+
+- **5.1 Record:** `_print_addr()` is the sole modified function.
+- **5.2 Record:** It is registered as `stackops.address`. UML
+  `show_stack()` passes those operations to `dump_trace()`, which calls
+  `ops->address()` for candidate kernel-text addresses. The management-
+  console stack command can reach this path in UML interrupt context.
+  [Callback registration](/home/sasha/linux-
+  cve/arch/um/kernel/sysrq.c:25) · [Callback
+  invocation](/home/sasha/linux-cve/arch/um/kernel/stacktrace.c:38) ·
+  [Console dispatch](/home/sasha/linux-
+  cve/arch/um/drivers/mconsole_kern.c:78)
+- **5.3 Record:** `_print_addr()` calls `printk()`. With
+  `CONFIG_KALLSYMS`, the changed conversion selects `sprint_backtrace()`
+  in place of `sprint_symbol()`. Without kallsyms, both conversions use
+  the same hexadecimal-address fallback. [Formatter
+  dispatch](/home/sasha/linux-cve/lib/vsprintf.c:985)
+- **5.4 Record:** A verified panic path is `vpanic()` → `dump_stack()` →
+  `dump_stack_lvl()` → `__dump_stack()` → `show_stack()` →
+  `dump_trace()` → `_print_addr()`, when the panic stack-dump condition
+  is met. A host user with access to the UML management socket can also
+  request a task stack through `mconsole_stack()`. [Panic
+  path](/home/sasha/linux-cve/kernel/panic.c:659) · [Generic stack
+  dump](/home/sasha/linux-cve/lib/dump_stack.c:91) · [Management-console
+  command](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:662)
+- **5.5 Record:** Local x86 code uses `%pBb` for backtrace entries and
+  `%pS` for the register instruction pointer. UML’s separate
+  `save_addr()` callback stores reliable raw addresses and bypasses the
+  printer. [x86 stack printer](/home/sasha/linux-
+  cve/arch/x86/kernel/dumpstack.c:70) · [UML address
+  capture](/home/sasha/linux-cve/arch/um/kernel/stacktrace.c:44)
+
+## Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
+  Makefile confirmed 7.3.6. The affected `%pS` is present at [sysrq.c
+  line 21](/home/sasha/linux-cve/arch/um/kernel/sysrq.c:21).
+- **6.2 Record:** Local `HEAD` and the candidate’s parent have the
+  identical target-file blob,
+  `13ee5666668dd450ed377289a3c222b566467c16`. `git apply --check
+  --verbose` succeeded without adjustment.
+- **6.3 Record:** The file history and current implementation show no
+  equivalent local correction. The callback still passes the unadjusted
+  address to `%pS`.
+
+## Phase 7 — Subsystem
+
+- **7.1 Record:** **PERIPHERAL**, architecture-specific UML diagnostics.
+  The patch changes only UML’s caller of the shared formatter.
+- **7.2 Record:** UML is maintained and active. The last 20 local
+  `arch/um` history entries include November 2026 scheduler-yield and
+  host-compatibility fixes. The trace printer itself has a much longer
+  history.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is people reading symbolic
+  stack dumps from UML kernels with `CONFIG_KALLSYMS`.
+- **8.2 Record:** A printed saved return address must coincide with the
+  next symbol’s start. The result follows deterministically from the
+  address layout. The author observed three instances in one trace.
+  Population-wide frequency and an unprivileged guest trigger are
+  unverified.
+- **8.3 Record:** **MEDIUM diagnostic severity.** The demonstrated
+  failure supplies false caller identities during panic diagnosis. The
+  panic itself occurs independently of this output bug.
+- **8.4 Record:** The benefit is accurate attribution of boundary frames
+  in UML failure reports. Regression risk is **very low** given the
+  single formatter change, the existing x86 precedent, and the retained
+  raw addresses. The main qualification is the interpretation of `?`
+  entries described in Phase 2.
+
+## Phase 9 — Stable decision
+
+- **9.1 Record:** The case for inclusion is the demonstrated false call
+  chain, the matching local code, the established formatter, and the
+  clean application. The limiting factors are the UML-only scope, the
+  diagnostic-only impact, and the ambiguity of guessed stack entries. I
+  verified the formatter with a synthetic symbol table. I did not boot a
+  patched UML kernel or independently reproduce Berg’s exact panic.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Author’s before-and-after trace,
+documented formatter semantics, and four focused local test cases |
+| Fixes a real user-visible bug | PASS | Three incorrect caller names in
+the submitted trace |
+| Important issue | PASS | In my assessment, falsely identifying several
+callers in a panic report materially impairs its diagnostic purpose |
+| Small and contained | PASS | One format character in one UML callback
+|
+| No new feature or API | PASS | Uses existing `%pB` support |
+| Applies to this tree | PASS | Identical preimage and successful `git
+apply --check` |
+
+- **9.3 Record:** No device-ID, quirk, device-tree, build, or
+  documentation exception applies.
+- **9.4 Record:** Accurate caller attribution warrants this backport on
+  its own technical merits.
+
+## Verification
+
+| Phase | Actions and results |
 |---|---|
-| 1.1 | **Subsystem** `net/iucv`. **Action** “Add.” The stated intent is
-to annotate the lock nesting in `iucv_sock_close()`. |
-| 1.2 | `Signed-off-by: Alexandra Winter <wintera@linux.ibm.com>` ·
-`Reviewed-by: Simon Horman <horms@kernel.org>` · `Signed-off-by: Jakub
-Kicinski <kuba@kernel.org>`. The fourth trailer is the submission link.
-There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
-`Cc` trailers. [Link trailer](https://patch.msgid.link/20260910162919.21
-00124-1-wintera@linux.ibm.com) |
-| 1.3 | The author recorded `afiucv_test_loc` closing a socket on an IBM
-z/VM 7.4.0 system running a `7.3.0-rc1` development kernel. The trace
-shows **different socket addresses** with the same `sk_lock-IUCV` class.
-It ends with lockdep disabled. The report documents a lockdep diagnostic
-failure. It records no hang, corruption, or sanitizer finding. [Original
-report](https://lists.openwall.net/linux-kernel/2026/09/10/2350) |
-| 1.4 | The word “Add” describes a real diagnostic fix. The author
-explicitly identifies the missing annotation and later explains that the
-false report interfered with investigating other bugs. [Review
-thread](https://lore-kernel.gnuweeb.org/linux-
-s390/20260910162919.2100124-1-wintera@linux.ibm.com/T/) |
-
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 | The committed diff changes one file, `net/iucv/af_iucv.c`, with
-**14 insertions and 6 deletions**. It changes
-`iucv_sock_cleanup_listen()` and `iucv_sock_close()` and introduces the
-file-local `__iucv_sock_close()`. |
-| 2.2 | **Hunk 1** replaces the forward declaration with one for the new
-helper. **Hunk 2** makes listener cleanup explicitly lock each dequeued
-child, call the helper, release the child, then call `iucv_sock_kill()`.
-**Hunk 3** moves the close state machine into the helper and removes its
-entry-time lock acquisition. **Hunk 4** makes the outer wrapper acquire
-subclass 1, call the helper, and release the socket. These changes
-affect socket teardown. |
-| 2.3 | **Lockdep classification error.** The old close path presents
-the listener and child as subclass 0 of the same family lock class. The
-fix records the listener as subclass 1. Both child acquisitions use
-subclass 0, first during dequeue and then during child close. Dequeue
-releases the child before returning it. [Local dequeue
-code](/home/sasha/linux-cve/net/iucv/af_iucv.c:539) |
-| 2.4 | The socket-core implementation uses the subclass argument for
-`mutex_acquire()` bookkeeping. Socket ownership and waiting use the same
-implementation for either value. The helper preserves the close state
-machine and lock boundaries. The main review consideration is that the
-wrapper also annotates ordinary closes, so I checked its release and
-receive-error callers. [Socket lock implementation](/home/sasha/linux-
-cve/net/core/sock.c:3833) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the listener lock, child dequeue lock, and
-recursive close call to `eac3731bd04c` (`[S390]: Add AF_IUCV socket
-support`). That commit is in local `HEAD` and in `v2.6.21-rc1`, and is
-absent from `v2.6.20`. The pattern dates to the original AF_IUCV
-implementation. |
-| 3.2 | No `Fixes` trailer to follow. The introduction was verified
-independently by blame and ancestry. |
-| 3.3 | The closest precedent is `561e036006dc`, which annotated the
-listener in `iucv_sock_accept()`. Another close-related commit,
-`f558120cd709`, changed path-pointer ownership in `iucv_sever_path()`.
-Recent receive-window and ingress-device fixes affect other code. |
-| 3.4 | Alexandra Winter is a listed S390 IUCV maintainer. Her local
-subsystem history includes `f558120cd709` and `80230a18c164`. Simon
-Horman is a listed networking reviewer, and Jakub Kicinski is a
-networking maintainer. [IUCV maintainers](/home/sasha/linux-
-cve/MAINTAINERS:24134) · [Networking maintainers and
-reviewers](/home/sasha/linux-cve/MAINTAINERS:19014) |
-| 3.5 | The change is standalone. The local tree already provides
-`lock_sock_nested()` and `SINGLE_DEPTH_NESTING` and uses them in this
-file. The compiled backport required no prerequisite or adjustment. |
-
-### Phase 4 — Mailing lists and testing evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the September 10 submission by author and
-subject after its patch-ID query returned a server error. `b4 dig -a`
-found one revision, v1. Simon reviewed it and considered the automated
-review’s concerns about pre-existing code orthogonal. Jakub removed a
-redundant forward declaration when applying it, and Alexandra
-acknowledged the edit. The eight-message thread contains no NAK or
-direct stable nomination. [Full review thread](https://lore-kernel.gnuwe
-eb.org/linux-s390/20260910162919.2100124-1-wintera@linux.ibm.com/T/) |
-| 4.2 | `b4 dig -w` confirmed that IUCV co-maintainer Thorsten Winkler,
-networking maintainers including Jakub, and reviewer Simon were
-recipients, together with `netdev`, `linux-s390`, and `linux-kernel`.
-Simon supplied the review trailer. [Submission
-recipients](https://lists.openwall.net/netdev/2026/09/10/468) · [Simon’s
-review](https://lists.openwall.net/netdev/2026/09/13/56) |
-| 4.3 | The submission itself contains the bug report. It documents one
-test instance. The trace identifies UID 0. Neither an affected-user
-count nor an independent post-fix z/VM run was established. [Reported
-trace](https://lists.openwall.net/linux-kernel/2026/09/10/2350) |
-| 4.4 | The original submission was a single patch. Netdev Patchwork
-records successful build checks and CI runs for the submission. A later
-receive-locking RFC explicitly names this commit because its own change
-uses `__iucv_sock_close()`. That dependency runs from the later RFC to
-this patch. [Patchwork checks](https://patchwork.kernel.org/project/netd
-evbpf/patch/20260910162919.2100124-1-wintera@linux.ibm.com/) · [Later
-RFC](https://lore-kernel.gnuweeb.org/b4-sent/20261110-b4-disp-2a6b4364-
-v3-4-35677b68e697%40proton.me/T/) |
-| 4.5 | The later RFC provides a verified stable-related prerequisite
-discussion. The official stable archive returned HTTP 403 for the direct
-subject query, including on retry. A separate nomination or objection
-specific to this checkout remains unverified and carries no weight in
-the verdict. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 | The affected functions are `iucv_sock_close()`,
-`__iucv_sock_close()`, and `iucv_sock_cleanup_listen()`. The unchanged
-`iucv_accept_dequeue()` performs the acquisition identified in the
-warning. |
-| 5.2 | After the patch, `iucv_sock_release()` and the HiperSockets
-receive-over-limit error path in `iucv_sock_recvmsg()` call the outer
-wrapper. The wrapper and listener cleanup call the helper. Only the
-helper’s `IUCV_LISTEN` case calls listener cleanup. [Release
-caller](/home/sasha/linux-cve/net/iucv/af_iucv.c:1494) · [Receive-error
-caller](/home/sasha/linux-cve/net/iucv/af_iucv.c:1317) |
-| 5.3 | Listener cleanup calls dequeue, closes the returned child under
-its own socket lock, releases it, then calls `iucv_sock_kill()`. The
-connection-request paths allocate a separate `nsk` and enqueue it on the
-listener. This explains the two distinct lock addresses in the report.
-[Classic IUCV connection path](/home/sasha/linux-
-cve/net/iucv/af_iucv.c:1615) · [HiperSockets connection
-path](/home/sasha/linux-cve/net/iucv/af_iucv.c:1872) |
-| 5.4 | The reported userspace path is `close()` → final file release →
-`sock_close()` → `__sock_release()` → `iucv_sock_release()` →
-`iucv_sock_close()` → listener cleanup → child dequeue. The local socket
-operations table and the reported stack agree. [Socket release
-dispatch](/home/sasha/linux-cve/net/socket.c:726) · [AF_IUCV
-operations](/home/sasha/linux-cve/net/iucv/af_iucv.c:2249) |
-| 5.5 | The sibling `iucv_sock_accept()` path already takes the
-**listener** with `SINGLE_DEPTH_NESTING` before calling the same dequeue
-routine. The patch follows that established subclass order. [Local
-accept path](/home/sasha/linux-cve/net/iucv/af_iucv.c:826) |
-
-### Phase 6 — Applicability to this checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138`.
-The Makefile independently reports 7.3.6. The checkout still has the
-original listener lock and recursive child close. [Local close
-path](/home/sasha/linux-cve/net/iucv/af_iucv.c:398) |
-| 6.2 | **Clean apply.** The entire local `af_iucv.c` blob is
-`db261ecd19af`, exactly the candidate’s preimage. `git apply --check`
-passed. Applying it to an isolated copy produced `5ba875798aa4`, exactly
-the candidate’s postimage. |
-| 6.3 | The affected source and path-limited history show no equivalent
-close annotation. The earlier accept annotation covers a different entry
-point. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** by platform scope. AF_IUCV is an s390 socket
-family supporting z/VM IUCV and HiperSockets. `CONFIG_AFIUCV` controls
-compilation of `af_iucv.o`. [Kconfig](/home/sasha/linux-
-cve/net/iucv/Kconfig:11) · [Makefile](/home/sasha/linux-
-cve/net/iucv/Makefile:6) |
-| 7.2 | The local 20-commit subsystem history shows active maintenance,
-including receive-window handling, socket references, and locking fixes.
-Blame separately establishes the age of this particular defect. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is AF_IUCV users on s390 kernels running
-lock-dependency validation. Once the warning fires, the loss of lockdep
-coverage extends beyond AF_IUCV because the kernel disables the global
-`debug_locks` state. [Lockdep report path](/home/sasha/linux-
-cve/kernel/locking/lockdep.c:3054) · [Global debug
-state](/home/sasha/linux-cve/lib/debug_locks.c:25) |
-| 8.2 | The trigger is final close of a listening socket with a child
-still queued. It needs no particular scheduling interleaving. AF_IUCV
-create, bind, listen, and release have no explicit capability check on
-this path. An unprivileged run was not demonstrated, and trigger
-frequency is unknown. |
-| 8.3 | **MEDIUM severity.** The observed failure is loss of subsequent
-lock-dependency checking. That had a concrete consequence for the
-maintainer investigating other issues. The evidence establishes neither
-a production hang nor a security or data-integrity failure. [Maintainer
-discussion](https://lore-kernel.gnuweeb.org/linux-
-s390/20260910162919.2100124-1-wintera@linux.ibm.com/T/) |
-| 8.4 | **Moderate benefit for affected debug kernels, low regression
-risk.** The patch preserves useful diagnostics with a one-file change,
-an existing subclass convention, an exact source match, and a successful
-target-architecture build. The remaining uncertainty is post-fix runtime
-coverage. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** Evidence for backporting includes the captured failure,
-global loss of lockdep coverage, the maintainer’s account of its impact,
-the matching accept-path convention, independent review, exact
-applicability, and the s390 build. The limiting factors are the narrow
-configuration and diagnostic severity. Post-fix hardware behavior,
-unprivileged reproduction, and wider incidence remain unverified.
-
-**9.2 Record:** The local stable rules require a real problem that
-bothers users and allow consequential problems beyond crashes and
-corruption. This case meets that threshold because one false report
-disables further checking. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — the existing accept path
-establishes the intended order. Patchwork CI and the local lockdep-
-enabled s390 build passed. Disassembly confirms the relevant subclass
-arguments. Runtime retesting has not been verified. |
-| 2. Fixes a real bug | **PASS** — the trace records both the false
-report and lockdep turning off. |
-| 3. Important issue | **PASS** — medium-severity loss of kernel-wide
-diagnostic coverage, with documented impact on debugging. |
-| 4. Small and contained | **PASS** — one file, 14 insertions, 6
-deletions. |
-| 5. No new feature or API | **PASS** — the new helper is `static`. The
-change affects internal lock accounting. |
-| 6. Applies to the local tree | **PASS** — exact preimage and
-postimage, clean application, successful s390 object build. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-diagnostic correctness fix.
-
-**9.4 Record:** The verified loss of lockdep coverage justifies the
-small, directly applicable change in v7.3.6.
-
-### Verification
-
-- **Phase 1** — `git show` identified
-  `aa5ec571b93ff8a8d7c0716d6a70b45c02756263` and confirmed the subject,
-  four trailers, reported environment, distinct socket addresses, and
-  final lockdep message.
-- **Phase 2** — `git show --numstat --patch`, `git diff --check`, and
-  inspection of `lock_sock()` and `lock_sock_nested()` confirmed the
-  four hunks, scope, subclass semantics, and lock boundaries.
-- **Phase 3** — Targeted `git blame`, `git show`, release-tag ancestry
-  checks, path-limited file and author logs, and `MAINTAINERS`
-  established the introduction, accept precedent, unrelated prior close
-  fix, and reviewer roles.
-- **Phase 4** — `b4 dig -c`, `-a`, and `-w` found the submission,
-  revision, and recipients. Direct lore fetches and `b4 dig -m` failed.
-  I recovered and read the eight-message thread from an archive mirror.
-  Patchwork supplied CI results. The later RFC supplied the dependency
-  reference. The direct stable-list search remained inaccessible.
-- **Phase 5** — Semcode was unavailable. `git grep` on both revisions
-  and inspection of the socket operations, connection callbacks,
-  dequeue, accept, release, and receive paths established the callers
-  and lock order.
-- **Phase 6** — `git describe`, Makefile inspection, blob comparisons,
-  `git apply --check`, and application to an isolated copy verified the
-  target and patch fit. The checkout’s source file retained its original
-  hash.
-- **Phase 7** — I checked `net/iucv/Kconfig`, its Makefile, the IUCV
-  maintainer entry, and the 20 most recent path-limited subsystem
-  commits.
-- **Phase 8** — I checked the global lock-debug disable path, protocol
-  capability checks, and reported trace. Frequency, wider incidence, and
-  unprivileged execution remain unverified.
-- **Phase 9** — I checked the local stable rules and cross-built the
-  patched `net/iucv/af_iucv.o` with `CONFIG_AFIUCV=y`,
-  `CONFIG_PROVE_LOCKING=y`, and `CONFIG_LOCKDEP=y`. `readelf` confirmed
-  an IBM S/390 object. `objdump` showed subclass **1** in the outer
-  wrapper and **0** at both child lock sites. No post-fix z/VM runtime
-  result was verified.
+| 1 | Identified the workspace and Git root, checked project-memory
+indexes, and located the candidate with a single-file subject search.
+`git log --format=fuller` verified the author, message, example, and
+trailers. Initial sandbox commands failed because `/tmp` had exhausted
+its inodes. The read-only checks succeeded on retry outside the sandbox.
+|
+| 2 | `git show --numstat` and the function-context diff verified the
+one-line replacement. Read `symbol_string()`, `get_symbol_pos()`,
+`__sprint_symbol()`, both formatter helpers, and the local printk format
+documentation. |
+| 3 | Ran line-limited blame, inspected the historical diffs and initial
+Git snapshot, checked release ancestry, and searched file- and author-
+scoped history. Read the UML maintainer entry. |
+| 4 | Ran `b4 dig -c ca6b181232d7`, then `-a` and `-w`. Fetched and
+parsed the compressed thread to verify its count, headers, and body.
+Direct web retrieval and broader archive queries failed, as recorded
+above. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace callback registration, panic and management-console
+callers, the separate address-saving path, and x86’s stack and register
+formatters. |
+| 6 | Checked the tag and Makefile, compared `HEAD`, the working file,
+and the candidate parent, ran the clean-apply check, and searched the
+target file’s history for related fixes. |
+| 7 | Read the last 20 local `arch/um` history entries and the UML
+`MAINTAINERS` and Kconfig entries. |
+| 8 | Compiled the checkout’s symbol-position and formatting functions
+against a synthetic symbol table. After correcting a test-stub
+signature, all four cases passed. At the boundary, direct lookup
+selected `next` and backtrace lookup produced `caller+0x55/0x55`. Two
+interior addresses and an unmapped address gave matching results across
+both formatters. |
+| 9 | Compared the verified impact, scope, test evidence, and
+applicability with the checked-out stable rules. The recommendation does
+not depend on unverified mailing-list history or trigger frequency. |
 
 **YES**
 
- net/iucv/af_iucv.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ arch/um/kernel/sysrq.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index b02c865c71fa5..ce13fe3c85b52 100644
---- a/net/iucv/af_iucv.c
-+++ b/net/iucv/af_iucv.c
-@@ -90,7 +90,7 @@ do {									\
- static struct sock *iucv_accept_dequeue(struct sock *parent,
- 					struct socket *newsock);
- static void iucv_sock_kill(struct sock *sk);
--static void iucv_sock_close(struct sock *sk);
-+static void __iucv_sock_close(struct sock *sk);
- 
- static void afiucv_hs_callback_txnotify(struct sock *sk, enum iucv_tx_notify);
- 
-@@ -302,7 +302,9 @@ static void iucv_sock_cleanup_listen(struct sock *parent)
- 
- 	/* Close non-accepted connections */
- 	while ((sk = iucv_accept_dequeue(parent, NULL))) {
--		iucv_sock_close(sk);
-+		lock_sock(sk);
-+		__iucv_sock_close(sk);
-+		release_sock(sk);
- 		iucv_sock_kill(sk);
- 	}
- 
-@@ -394,15 +396,16 @@ static int iucv_send_ctrl(struct sock *sk, u8 flags)
- 	return err;
- }
- 
--/* Close an IUCV socket */
--static void iucv_sock_close(struct sock *sk)
-+/**
-+ * __iucv_sock_close() - close socket, caller holds lock_sock(sk)
-+ * @sk: network socket
-+ */
-+static void __iucv_sock_close(struct sock *sk)
+diff --git a/arch/um/kernel/sysrq.c b/arch/um/kernel/sysrq.c
+index 13ee5666668dd..5a2c28e092949 100644
+--- a/arch/um/kernel/sysrq.c
++++ b/arch/um/kernel/sysrq.c
+@@ -18,7 +18,7 @@ static void _print_addr(void *data, unsigned long address, int reliable)
  {
- 	struct iucv_sock *iucv = iucv_sk(sk);
- 	unsigned long timeo;
- 	int err = 0;
+ 	const char *loglvl = data;
  
--	lock_sock(sk);
--
- 	switch (sk->sk_state) {
- 	case IUCV_LISTEN:
- 		iucv_sock_cleanup_listen(sk);
-@@ -454,7 +457,12 @@ static void iucv_sock_close(struct sock *sk)
- 
- 	/* mark socket for deletion by iucv_sock_kill() */
- 	sock_set_flag(sk, SOCK_ZAPPED);
-+}
- 
-+static void iucv_sock_close(struct sock *sk)
-+{
-+	lock_sock_nested(sk, SINGLE_DEPTH_NESTING);
-+	__iucv_sock_close(sk);
- 	release_sock(sk);
+-	printk("%s [<%08lx>] %s%pS\n", loglvl, address, reliable ? "" : "? ",
++	printk("%s [<%08lx>] %s%pB\n", loglvl, address, reliable ? "" : "? ",
+ 		(void *)address);
  }
  
 -- 
