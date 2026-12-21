@@ -1,58 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873502;
-	b=mH+CsRrZeHVCEDVHuODCmVlRCm2dq4XLA9oo33hPpf5r7ailHm8AtF+X3lt9qm+EYO7A
-	 FGPUtozJeM8RZQwELt47fcvK7U5nXtDOE2OM+rlqGss4L+EM0b8NAwpPSfKinjLe2tGja
-	 +bXupeAWMi122N70rBXoRkK4oYf9q3DO3vXVlVHGSfFlWHwr42abfQwWQubSFW4x8bcjm
-	 Lymny11dzpuOSiEZLJZs/4nsnuACJaBnlKT/tECYz5RM2QcjtRlugUcmLCaJ2OoGRSi0y
-	 DMTDG/kgJ6FA3+OTCK7LuubbI7DBVH5nBp/ilDva2syJQxwv33s+6In5+llQCWs3V0A==
+	t=1797873504;
+	b=eUCqY6b5RdbUETHtrcjyNMBmJncr6DZF/D6tUOiQq1C+ti/S3lCQHvf07/AVnOezmFCr
+	 0SZXDdlFXhUBVA+tR2+R3++hxcuNsLQu09SVpudSwrNB5PzoEf1fRdOhMhxYlyS4GhpVJ
+	 dOzSZBmH3D6sciCVqCA9s2oULo3aV+y3vU5OAxjVvruaHJScbpveX/k9E0p21a1WbKtkm
+	 khVcC9eQwmZo6rsDAmollyzEMGFFTKKJuI3D0Mf2+bSMNVKGV7QQXdKU3XafNcH9sqr0Y
+	 RSFVpXSf19/RflsjAXIN6TCgNyWUaFbgxvZzMAFlYXXk+FPrd8H2wguMa7hnMkBMw3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873504;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gRp58gpJaxeYynJ+CYuT0SdJfFKE058U3ZLBzbKoiOg=;
-	b=Q4ZxndDrI5JYZixKM7NEDIpu5JIhOPwvlEXCnv9vlTJ4v4UAzJPEtlG6ivGfMmwI6Tji
-	 pHp2q9zMWtG+ExRiAKw/l+RHZBQg+VAhhaw1Kj4S5GaUAESDg7DTVMhACNCugDWW05Fj9
-	 vND0YiuDeRsKVxe/mU96ovOhedfeHnYQ2Yw3uUfMJyLNyyVZGwfFoTAk2nG51X8kKZcoi
-	 FYpsKYjWmTpleH8lKqx6khGQb0N+afpuldxmEzYJqFqS3xJ6O1DC3fSvRXy0HNBjFz6cI
-	 7k4Pi15AdG4JoHuvO5hHnvCxoYQ7Z4MEU4chDuwczYmIC1urVTYvPWw4OAwH6aURoGQ==
+	bh=DRSnaNokDr8lVHKupZzrnQtG/BZycR8K8Q0iV0KJq20=;
+	b=EDL8lB2aRB5rRcNfKGHBBhM4gjUjXG7v8sLY2X91BwzBAZQak2AYhONEAzt5i6IQINVp
+	 7LWgv3GIteUFLPsN37EBMA8p6nqiFcs10d5MQXAmhuoB6FhjgA13Tuaz9ovW3B5XYNJ8g
+	 NvLwysxnZt6GwzGX/GBOvoHo4FiK1EaVCAnJJs4dx7Lbv0d/umLJ+xGQQ0pXK8IZJ3Ykm
+	 fUW9foBESZGylHkHa3Uk5jfofyw/KEhKnFHcJluGGKOj2XVKyhS+QsC8ntDQSD1Ont5Ih
+	 qYM/kxc7zm2ic0Zkj1827TBOifmMGN2jYYDGh/0TuTFa6rCrZmNjw87YEeruxOGJPng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2djAsxj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNBl5arY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 155D76073B78;
-	Mon, 21 Dec 2026 17:18:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF03660894CB;
+	Mon, 21 Dec 2026 17:18:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2djAsxj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B150D1F000DA;
-	Mon, 21 Dec 2026 17:18:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNBl5arY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5312B1F000D9;
+	Mon, 21 Dec 2026 17:18:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873501;
-	bh=gRp58gpJaxeYynJ+CYuT0SdJfFKE058U3ZLBzbKoiOg=;
+	s=k20260515; t=1797873503;
+	bh=DRSnaNokDr8lVHKupZzrnQtG/BZycR8K8Q0iV0KJq20=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m2djAsxjxwzZtblQiGKkHJCqWazggQurzyEQx89kYNVlKBK4GC99yzr4oQk5Z42/L
-	 FLX9Es8kwUqEwoPeX/H0IC1ryJrW0HmKrzvLE04UYZSgp0XeSJ7sYClSRAEbKiMBk6
-	 js6w6tLfY8sQEQsmNoPyR4V7vF0GFWxsOXuavVa0g6JkH6YOnWlkj9lDj9Lwh5LvNB
-	 rPxP1+DiK8wEkXh+XPmhfm2waa01fki4pcm+BVp5u5d+7HoBVdK1IZwQFB2ST/oNJq
-	 dpwjg6aj71eoIkmJogyv6/goL26gTEpRtLzEXL04oJ9CouBIBMTScviDXlDzwMG1K6
-	 lTFV44c552Oag==
+	b=KNBl5arYz6j+wUdQ4tXKxoQLZojXcsqLash7SUrxeGVNWcWXVKc83NqUncEkpAjpT
+	 VqmGLIt3jbetmH+49pWM8OP1+WLMJcjBxK3IC09d9IKB/yjGKKDxZP/IiV80HMKPkh
+	 /sP5tVbJwIeMUgWfRWGVHpgHRqvQdY7XEzPPrstOl2/OEWCOKe3RC4PuaW0Eqa1WUL
+	 BjztAgG71q1nfQru9Szap58iMS9RWMr6N+N2WtI18fJdj3dX97lyh7fyDFWVuPPCwt
+	 J8gjuC969gE45P+W5coy56j3x3/60Cv3ugXVPAhF+QoqfolcN4i1RXa3P5yQOlXwtV
+	 UgYDWPm4/NqzQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jan Kara <jack@suse.cz>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mark@fasheh.com,
-	jlbec@evilplan.org,
-	ocfs2-devel@oss.oracle.com,
+	james.schulman@cirrus.com,
+	david.rhodes@cirrus.com,
+	tanureal@opensource.cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	patches@opensource.cirrus.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ocfs2: Refuse to enable ocfs2 format for another filesystem
-Date: Mon, 21 Dec 2026 11:51:19 -0500
-Message-ID: <20261221171316.1184659-164-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: cs42l52: Fix beep input device leak on card re-bind
+Date: Mon, 21 Dec 2026 11:51:20 -0500
+Message-ID: <20261221171316.1184659-165-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,356 +77,344 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jan Kara <jack@suse.cz>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 6a35b82f8ef70e0129344ece5bbe5bca76acd886 ]
+[ Upstream commit 115a5655bcbbcc79536c00fe07a5ffeffb3ac296 ]
 
-It is possible to issue Q_QUOTAON quotactl(2) e.g. for ext4 filesystem
-requesting to enable quota using ocfs2 quota format. With suitable
-passed arguments this can get upto ocfs2_local_check_quota_file() where
-the passed superblock is from the ext4 filesystem and that can cause all
-sorts of interesting things, most likely crashes. As ocfs2 quotas are
-specific to ocfs2 filesystem, verify we are indeed enabling quotas
-there.
+cs42l52 allocates its beep input device with devm_input_allocate_device()
+from the ASoC component probe, but the associated devres cleanup is tied
+to the underlying I2C device, while cs42l52_free_beep() on the component
+remove path only clears the cs42l52->beep pointer.
 
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Link: https://patch.msgid.link/20260903090508.1360863-3-jack@suse.cz
-Signed-off-by: Jan Kara <jack@suse.cz>
+The input device is only leaked when the sound card is unregistered and
+re-registered while the I2C device stays bound. On that path the
+component probe runs again and allocates and registers a new input
+device every time, leaking the previous one and its sysfs/input node.
+
+Allocate the beep device with input_allocate_device() and pair it with
+the component lifecycle: input_free_device() on registration failure and
+input_unregister_device() in cs42l52_free_beep().
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260913101531.2787654-6-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is Linux 7.3.6. `Q_QUOTAON` can run the ocfs2 quota
-checker against another filesystem’s superblock, and this 4-line guard
-is not in the tree.
+**Backport `115a5655bcbb` to the checked-out v7.3.6 tree, with one
+teardown-order adjustment.** Each successful card rebind leaves another
+CS42L52 beep input device registered while the I2C codec stays bound.
+The patch fixes that leak. For this tree, remove the `beep` attribute,
+unregister the input device, then call `cancel_work_sync()` before
+clearing the pointer. Unregistering can itself invoke the codec’s sound-
+event callback and queue beep work. [Local driver](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l52.c:1035) · [Input close
+path](/home/sasha/linux-cve/drivers/input/input.c:699)
 
-## Phase 1: Commit message forensics
+### Phase 1 · Commit message
 
-**Step 1.1**
-Record: [ocfs2] [Refuse] [reject the ocfs2 quota format unless the
-superblock is actually ocfs2]
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: cs42l52`. Action `Fix`. The stated
+purpose is to release the beep input device when its sound card is
+unbound. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Link:
+https://patch.msgid.link/20260913101531.2787654-6-
+chancel.liu@oss.nxp.com` · `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. These are the complete commit trailers. A
+separate review appears in the mail thread. |
+| 1.3 Body | The author identifies two different lifetimes. Component
+probe registers the input device on every card bind, while devres
+releases it on I2C device teardown. The reported symptom is an
+accumulating input device and sysfs node. The message gives no affected
+version or crash trace. |
+| 1.4 Additional fix | The leak is explicit. Reading the diff reveals a
+second correction. Failed input registration previously cleared
+`cs42l52->beep` and continued to create a writable attribute whose
+callback uses that pointer. The new early return prevents publication of
+that attribute. [Beep attribute and registration](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l52.c:980) |
 
-**Step 1.2**
-Record: Tags present:
-- Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com> (OCFS2
-  maintainer)
-- Link: https://patch.msgid.link/20260903090508.1360863-3-jack@suse.cz
-- Signed-off-by: Jan Kara <jack@suse.cz> (DISKQUOTA maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable on this
-  patch. That absence is expected for this review.
+### Phase 2 · Diff
 
-The lore thread shows this is `[PATCH v2 1/2]`. The sibling, `[PATCH v2
-2/2] shmem: Refuse to enable tmpfs format for another filesystem`,
-carries `Reported-by: Farhad Alemi` and a panic reproducer. This ocfs2
-patch does not.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/cs42l52.c`, with **7
+insertions and 2 deletions** across `cs42l52_init_beep()` and
+`cs42l52_free_beep()`. |
+| 2.2 Three hunks | **Probe:** switch from managed to ordinary input
+allocation. **Registration failure:** free the unregistered device,
+clear the pointer, log the failure, and return before creating the
+attribute. **Removal:** unregister a successfully registered device
+before clearing the pointer. |
+| 2.3 Mechanism | Clearing the driver’s pointer leaves the input core
+registration intact. `input_unregister_device()` disconnects the
+handlers and removes the registered device. `input_free_device()` is the
+documented counterpart when registration fails. [Input ownership
+contract](/home/sasha/linux-cve/drivers/input/input.c:2363) |
+| 2.4 Quality | The ownership fix is small and follows the input API.
+The submitted removal hunk still cancels work **before** unregistering.
+During disconnect, evdev can close the device, and the input core can
+call the codec to turn off active sound feedback. That callback
+schedules `beep_work`. Moving cancellation immediately after unregister,
+inside the non-NULL guard, drains that work and also avoids cancelling
+an uninitialized work item after allocation failure. [evdev
+cleanup](/home/sasha/linux-cve/drivers/input/evdev.c:1323) · [Sound
+feedback teardown](/home/sasha/linux-cve/drivers/input/input.c:599) ·
+[Codec callback](/home/sasha/linux-cve/sound/soc/codecs/cs42l52.c:974) |
 
-**Step 1.3**
-Record: `quotactl(Q_QUOTAON)` can ask for format `QFMT_OCFS2` on a non-
-ocfs2 filesystem such as ext4. Control reaches
-`ocfs2_local_check_quota_file()` with that foreign superblock. The
-author states that this causes “all sorts of interesting things, most
-likely crashes,” because ocfs2 quota ops then treat the foreign
-superblock and inode as ocfs2 objects. No kernel version range is named.
-Root cause given by the author: the format is registered globally and
-the checker never verifies `sb` is ocfs2.
+### Phase 3 · Git history
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a hidden one. The subject verb
-“Refuse” adds a missing safety check.
+| Step | Record: |
+|---|---|
+| 3.1 Origin | Blame attributes the current allocation line to the 2018
+component conversion, `9665a74944b3`. The actual lifetime change was
+**`e958f8b806c3`**, which adopted devm allocation and deleted explicit
+unregister. It first appeared in **v3.9**, verified by ancestry against
+v3.8 and v3.9-rc1. The earlier driver unregistered the device before
+cancelling work. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. The introducing
+diff was identified independently, and `git merge-base --is-ancestor`
+confirmed it is in local `HEAD`. |
+| 3.3 Related history | The latest local driver change, `8b08b98796d2`,
+corrects the noise-gate switch bit. Earlier DAPM, GPIO, and component
+conversions leave the beep ownership mismatch present. |
+| 3.4 Author | Chancel Liu has multiple prior ASoC changes in local
+history, including component setup in `fsl-asoc-card` and `cs42xx8`
+codec work. The listed Cirrus codec maintainers are David Rhodes and
+Richard Fitzgerald. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:6245) |
+| 3.5 Prerequisites | The candidate was submitted in a six-patch series.
+The other five patches change other codec drivers. The CS42L52 change
+uses input APIs already available here and builds independently. |
 
-## Phase 2: Diff analysis
+### Phase 4 · Mailing list
 
-**Step 2.1**
-Record: `fs/ocfs2/quota_local.c`, +4/0. Function modified:
-`ocfs2_local_check_quota_file()`. Single-file surgical fix.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the patch ID to **v1,
+patch 5/6**, submitted September 13, 2026. Charles Keepax gave this
+specific patch `Reviewed-by`. `b4` found one revision. The retrieved
+thread contains no objection or reviewer stable nomination.
+[Submission](https://lore.kernel.org/linux-
+sound/20260913101531.2787654-6-chancel.liu@oss.nxp.com/) · [Keepax’s
+review](https://lore.kernel.org/linux-
+sound/aqftzJeCiARDtRiS@opensource.cirrus.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that ASoC maintainers Mark
+Brown and Liam Girdwood, Cirrus maintainers David Rhodes and Richard
+Fitzgerald, Charles Keepax, `linux-sound`, and the Cirrus patches list
+received it. Brown signed off on the commit. |
+| 4.3 Bug report and testing | The commit links to the submission. The
+cover letter explicitly reports hardware verification on **WM8962**. I
+found no CS42L52 hardware test, separate user report, sanitizer report,
+or affected-user count in the retrieved thread. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
+| 4.4 Series | WM8962 and CS42L56 have analogous beep changes. The other
+patches address regulator notifier lifetimes. The notifier warning in
+the cover letter belongs to that separate issue. |
+| 4.5 Stable discussion | The targeted stable-list search returned no
+messages. Direct archive requests also encountered access errors, so a
+separate stable discussion remains unverified. |
 
-**Step 2.2**
-Record: Before, the function immediately calls
-`ocfs2_read_quota_block()` on `sb_dqopt(sb)->files[type]`, then
-`ocfs2_get_system_file_inode(OCFS2_SB(sb), ...)`. After, if `sb->s_magic
-!= OCFS2_SUPER_MAGIC` it `goto out_err` while `ret` is still 0, `bh` is
-NULL, and `ginode` is NULL. That is the failure path already used for a
-bad quota-file header. `dquot_load_quota_sb()` treats a 0 return from
-`check_quota_file()` as `-EINVAL`. `brelse(NULL)` and `iput(NULL)` are
-both no-ops. Legitimate ocfs2 mounts set `sb->s_magic =
-OCFS2_SUPER_MAGIC` in `ocfs2_fill_super()` and are unchanged.
+### Phase 5 · Code semantics
 
-**Step 2.3**
-Record: [memory safety / type confusion] The checker casts
-`sb->s_fs_info` through `OCFS2_SB()` and the quota inode through
-`OCFS2_I()` (`container_of` to `struct ocfs2_inode_info`). On a foreign
-filesystem those casts are wrong. A short quota file hits
-`ocfs2_error()` → `ocfs2_handle_error()`, which `spin_lock()`s
-`osb->osb_lock` inside the foreign `s_fs_info` and, on the default path,
-sets `SB_RDONLY` on that superblock. A large enough file instead
-`down_read_trylock()`s `OCFS2_I(inode)->ip_alloc_sem` and continues into
-`ocfs2_read_virt_blocks()` / `ocfs2_extent_map_get_blocks()`.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The two modified functions are the codec-local beep
+initialization and removal helpers. |
+| 5.2 Callers | `cs42l52_probe()` calls the initializer.
+`cs42l52_remove()` calls the removal helper. Both are registered ASoC
+component callbacks. [Callback registration](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l52.c:1047) |
+| 5.3 Callees | Initialization allocates and registers the input device,
+then creates the codec’s `beep` attribute. Removal deletes the
+attribute, handles pending work, and disables the hardware beep. The
+patch adds input-device cleanup to the failure and removal paths. |
+| 5.4 Reachability | Card registration reaches `snd_soc_bind_card()`,
+link-component probing, and the codec probe. Card unregistration reaches
+`snd_soc_unbind_card()`, link-component removal, and the codec remove
+callback. The codec’s component is registered separately against the I2C
+client device. These paths establish how a card rebind can repeat probe
+while the I2C parent remains bound. [ASoC card
+lifecycle](/home/sasha/linux-cve/sound/soc/soc-core.c:1995) · [I2C
+component registration](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l52.c:1217) |
+| 5.5 Siblings | Local `cs42l56.c` and `wm8962.c` both contain the
+managed beep allocation and pointer-only removal pattern described in
+the series. |
 
-**Step 2.4**
-Record: Obviously correct and minimal. `OCFS2_SUPER_MAGIC` is already
-visible: `quota_local.c` includes `ocfs2_fs.h`, which includes
-`linux/magic.h`. No API, locking, or data-structure change. Regression
-risk is limited to refusing a cross-filesystem format that cannot work.
+### Phase 6 · Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned **`v7.3.6`** at
+`1a0388846138`. The Makefile agrees. The managed allocation and missing
+unregister are present in the checkout. [Allocation](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l52.c:1003) · [Removal](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l52.c:1039) |
+| 6.2 Application | `git apply --check` passed. The only difference
+between the upstream parent’s driver and the local file is the unrelated
+noise-gate bit. Both the submitted patch and the adjusted teardown
+compiled as driver objects against the local tree. |
+| 6.3 Equivalent fixes | The candidate is outside local `HEAD` ancestry.
+Inspection of the live removal path and path-limited history confirmed
+that this tree has no equivalent unregister fix. |
 
-**Step 3.1**
-Record: The unguarded function body comes from `9e33d69f553aaf` (“ocfs2:
-Implementation of local and global quota file handling”, 2009-01-05).
-`git merge-base --is-ancestor` confirms that commit is in this tree.
-`git blame` shows no later magic check.
+### Phase 7 · Subsystem
 
-**Step 3.2**
-Record: No Fixes: tag. The missing check dates from the original quota
-implementation, not from a recent regression.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL, driver-specific.** The change affects
+the Cirrus CS42L52 ASoC codec. `CONFIG_SND_SOC_CS42L52` depends on I2C
+and input support. [Codec Kconfig](/home/sasha/linux-
+cve/sound/soc/codecs/Kconfig:1023) |
+| 7.2 Activity | The latest 20 local ASoC codec commits include recent
+control, power-management, clock, and unbind fixes. This particular
+ownership bug predates that activity by many releases. |
 
-**Step 3.3**
-Record: Recent history of `fs/ocfs2/quota_local.c` is unrelated quota-
-recovery and validation work (`285d5188187af`, `5778be09eab71`,
-`cd3119eb1ebf8`, and others). None adds a superblock-type check. `git
-log -S 's_magic != OCFS2_SUPER_MAGIC' -- fs/ocfs2/quota_local.c` is
-empty. Standalone patch; the shmem sibling touches `mm/shmem_quota.c`
-only.
+### Phase 8 · Impact and risk
 
-**Step 3.4**
-Record: Jan Kara is the DISKQUOTA maintainer (`MAINTAINERS` DISKQUOTA,
-`fs/quota/`) and the original author of this function. Joseph Qi is an
-OCFS2 maintainer and reviewed v2.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems with a bound CS42L52 codec and an ASoC card
+using it. An attached evdev handler exposes an `eventN` device for each
+registration. [evdev registration](/home/sasha/linux-
+cve/drivers/input/evdev.c:1341) |
+| 8.2 Trigger | Each successful card rebind while the I2C device stays
+bound adds another registration. The leak requires no timing race.
+Driver bind and unbind controls are owner-write-only (`0200`). I found
+no ordinary unprivileged PCM operation that initiates this lifecycle.
+Frequency in deployed systems is unverified. [Driver-core
+controls](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **MEDIUM for the demonstrated leak.** Old registrations
+and their nodes accumulate until I2C teardown. The broken sysfs
+registration-error path gives a second concrete reason to fix the
+driver. No CS42L52 crash or system-wide exhaustion was verified. |
+| 8.4 Trade-off | The benefit is concrete on every affected rebind.
+Regression risk is low with unregister-before-cancel ordering. The
+change is confined to this driver’s setup and teardown and introduces no
+ABI or dependency. |
 
-**Step 3.5**
-Record: No prerequisite commit. The hunk does not depend on the shmem
-patch. `QFMT_OCFS2` is already `3` in `include/uapi/linux/quota.h`, and
-`ocfs2_quota_format` is registered from `ocfs2_init()`.
+### Phase 9 · Synthesis
 
-## Phase 4: Mailing list
+**9.1 Record:** The case for inclusion is the long-standing, repeatable
+resource leak, the registration-error correction, independent review,
+clean application, and successful object builds. The concerns are the
+submitted teardown order and the lack of direct CS42L52 hardware
+testing. The order can be corrected locally without expanding the
+patch’s scope.
 
-**Step 4.1**
-Record: `b4 dig` cannot match a hash because this commit is not in the
-tree. The Link message is on lore as `[PATCH v2 1/2]` (Message-ID
-`20260903090508.1360863-3-jack@suse.cz`). Thread:
-https://lore.kernel.org/all/20260903090508.1360863-3-jack@suse.cz/
+**9.2 Record:**
 
-Cover letter (`20260903090053.13120-1-jack@suse.cz`): ocfs2 and tmpfs
-quota formats crash when enabled on the wrong filesystem; found by fuzz
-testing. v1 used `s_type`; v2 switched to `s_magic` after Hugh Dickins’s
-comment. Joseph Qi replied `Reviewed-by` on v2. No NAK. No Cc: stable in
-the thread. The committed text matches v2, which is the latest revision.
+| Stable criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **FAIL as submitted** on teardown
+ordering. The adjusted version compiled and passed focused ownership
+tests. CS42L52 hardware behavior remains unverified. |
+| 2. Fixes a real user-affecting bug | **PASS.** The old registered
+input device survives card removal. |
+| 3. Important issue | **PASS.** Repeated rebinds accumulate kernel
+resources and user-visible input nodes. |
+| 4. Small and contained | **PASS.** One driver, two helpers, `+7/−2`
+upstream. |
+| 5. No new features or APIs | **PASS.** It pairs existing allocation,
+registration, and release APIs. |
+| 6. Applies to the local tree | **PASS.** Exact diff applies cleanly.
+The ordering adjustment also builds. |
 
-**Step 4.2**
-Record: To: linux-fsdevel. Cc: linux-mm, ocfs2-devel, Joseph Qi, Hugh
-Dickins, Baolin Wang, Farhad Alemi. The OCFS2 maintainer reviewed this
-patch.
+**9.3 Record:** No exception category is needed. This qualifies as a
+resource-lifetime bug fix.
 
-**Step 4.3**
-Record: The attached reproducer and `Reported-by: Farhad Alemi` belong
-to the shmem patch (format id `QFMT_SHMEM`). It mounts ext4 with
-`usrquota` and calls `quotactl(Q_QUOTAON, ..., QFMT_SHMEM, ...)`, and
-the reporter confirmed that patch stops the panic. The cover letter
-applies the same crash class to ocfs2. There is no separate ocfs2 stack
-trace in the thread.
+**9.4 Record:** Include the ownership fix in v7.3.6 with the final work
+cancellation after input unregister.
 
-**Step 4.4**
-Record: Series is two independent checks. Patch 2/2 is not required to
-build or apply patch 1/2. In this tree `shmem_check_quota_file()` still
-returns 1 unconditionally, so the sibling bug is also unfixed, but that
-does not gate this patch.
+### Verification
 
-**Step 4.5**
-Record: UNVERIFIED whether stable@ discussed this patch. The fsdevel
-thread contains no stable nomination and no reason to exclude it.
-
-## Phase 5: Call chain
-
-**Step 5.1**
-Record: Only `ocfs2_local_check_quota_file()` is modified. It is the
-`.check_quota_file` method of `ocfs2_format_ops` (`qf_fmt_id =
-QFMT_OCFS2`).
-
-**Step 5.2**
-Record: Caller is `dquot_load_quota_sb()` →
-`fmt->qf_ops->check_quota_file(sb, type)`. That is reached from
-`dquot_load_quota_inode()` → `dquot_quota_on()` → `ext4_quota_on()` →
-`quota_quotaon()` → `do_quotactl()` → `SYSCALL_DEFINE4(quotactl)`.
-ext4’s `quotactl_ops` has `quota_on` and no `quota_enable`, so
-`Q_QUOTAON` passes the user format id through. The same `quota_on`
-pattern exists for ext2, jfs, and f2fs. `quotactl_fd(Q_QUOTAON)` passes
-`ERR_PTR(-EINVAL)` and returns before `quota_on` on ext4.
-
-**Step 5.3**
-Record: On the bad path the new code calls nothing. The path it skips
-calls `ocfs2_read_quota_block()` (which uses `OCFS2_I()` and
-`ocfs2_read_virt_blocks()`), `ocfs2_error()` / `ocfs2_handle_error()`
-(`spin_lock` on `osb->osb_lock`, may set `SB_RDONLY` or panic if the
-misread mount flags include `OCFS2_MOUNT_ERRORS_PANIC`), and
-`ocfs2_get_system_file_inode(OCFS2_SB(sb), ...)`.
-
-**Step 5.4**
-Record: Reachable from `quotactl(2)` by a caller with `CAP_SYS_ADMIN`
-(`check_quotactl_permission()`). Preconditions verified in this tree:
-the target filesystem must implement `quota_on` and be mounted with
-quotas (ext4’s `ext4_quota_on()` returns `-EINVAL` without `QUOTA`);
-`CONFIG_OCFS2_FS` must be built in or the ocfs2 module already loaded.
-`INIT_QUOTA_MODULE_NAMES` lists only `quota_v1` and `quota_v2`, so
-format id 3 does not autoload ocfs2. Once the module is loaded,
-`register_quota_format(&ocfs2_quota_format)` makes the ops global.
-
-**Step 5.5**
-Record: The same missing check is in `shmem_check_quota_file()` in this
-tree. v1 and v2 quota formats are generic and are not part of this fix.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`, released 2026-11-23). `ocfs2_local_check_quota_file()` is
-present and has no magic check. The bug has been in this lineage since
-the 2009 quota implementation.
-
-**Step 6.2**
-Record: Clean context apply. The lines around the insertion point match
-the v2 hunk. No rework needed.
-
-**Step 6.3**
-Record: No earlier fix for this check in `fs/ocfs2/quota_local.c`.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: [filesystems / ocfs2 quota, entered from the VFS quota syscall]
-[IMPORTANT]. The crash lands on whatever filesystem `quotactl` targeted
-(ext4 and the other `quota_on` filesystems), not only on ocfs2 mounts.
-It only exists when ocfs2 quota format is registered.
-
-**Step 7.2**
-Record: `fs/ocfs2/quota_local.c` still receives fixes in this tree
-(quota recovery, chunk validation). The subsystem is maintained.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Config-specific and capability-specific. Affected systems are
-those with ocfs2 built-in or loaded, plus a quota-capable filesystem
-mounted with quotas. The victim is that other filesystem.
-
-**Step 8.2**
-Record: Trigger is one `quotactl(Q_QUOTAON)` with format id `QFMT_OCFS2`
-and a regular file on the target filesystem. `CAP_SYS_ADMIN` is
-required. It is not a timing race. Unprivileged callers get `-EPERM`.
-
-**Step 8.3**
-Record: [type confusion in a syscall: `spin_lock` / `down_read_trylock`
-on another filesystem’s private data, possible `SB_RDONLY` on the
-victim, possible panic if the misinterpreted flags include
-`OCFS2_MOUNT_ERRORS_PANIC`] [CRITICAL]. The ocfs2-specific panic was not
-reproduced in the thread; the shmem sibling was. The ocfs2 failure mode
-follows from the code in this tree.
-
-**Step 8.4**
-Record: Benefit is high for any kernel that ships ocfs2 and quotas: it
-turns a crash/corruption path into `-EINVAL`. Risk is very low (4 lines,
-existing error return, reviewed by the OCFS2 maintainer, written by the
-quota maintainer).
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real type confusion on a syscall path; crash or forced read-only on
-the target filesystem; 4-line fix; correct return convention; applies
-as-is to 7.3.6; bug present since 2009; maintainer review; same class as
-a fuzzer-confirmed panic.
-
-Against: needs `CAP_SYS_ADMIN` and ocfs2 already registered; the
-published reproducer is for the shmem sibling, not this function. Those
-narrow the trigger. They do not remove the bug.
-
-Unresolved: no stable@ discussion was retrieved.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The check matches every other
-   failure return in this function. Joseph Qi reviewed it. The shmem
-   sibling was tested against its reproducer; this patch was not given
-   its own Tested-by.
-2. Fixes a real bug that affects users? PASS. `quotactl` on ext4 (and
-   ext2/jfs/f2fs) with format id 3 enters this function whenever ocfs2
-   is registered.
-3. Important issue? PASS. Type confusion can take a spinlock on foreign
-   superblock memory, mark that filesystem read-only, or panic.
-4. Small and contained? PASS. Four lines, one function.
-5. No new features or APIs? PASS.
-6. Can apply to the local tree? PASS. Context matches
-   `fs/ocfs2/quota_local.c` at `v7.3.6`.
-
-**Step 9.3**
-Record: No device-id, quirk, DT, build, or documentation exception. It
-qualifies as a normal crash fix.
-
-**Step 9.4**
-This should be backported to 7.3.6. The ocfs2 quota format is global,
-the checker assumes an ocfs2 superblock, and a privileged `Q_QUOTAON` on
-another filesystem violates that assumption. The fix rejects that case
-before any ocfs2 cast and leaves real ocfs2 quota on unchanged.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the provided commit message;
-  Reviewed-by Joseph Qi, Link to
-  `20260903090508.1360863-3-jack@suse.cz`, author Jan Kara
-- [Phase 2] Diff is +4 in `ocfs2_local_check_quota_file()`: `s_magic !=
-  OCFS2_SUPER_MAGIC` then `goto out_err` with `ret == 0`
-- [Phase 2] `dquot_load_quota_sb()` treats a 0 `check_quota_file()`
-  return as `-EINVAL` (`fs/quota/dquot.c`)
-- [Phase 2] `brelse(NULL)` returns immediately
-  (`include/linux/buffer_head.h`); `iput(NULL)` returns immediately
-  (`fs/inode.c`)
-- [Phase 2] `OCFS2_SB()` casts `s_fs_info`; `OCFS2_I()` is
-  `container_of` to `ocfs2_inode_info`; `ocfs2_handle_error()` takes
-  `osb->osb_lock` and can set `SB_RDONLY` or panic
-- [Phase 2] `OCFS2_SUPER_MAGIC` comes from `linux/magic.h` via
-  `fs/ocfs2/ocfs2_fs.h`, which `quota_local.c` includes; ocfs2 sets it
-  in `fs/ocfs2/super.c`
-- [Phase 3] `git blame`: function body from `9e33d69f553aaf`
-  (2009-01-05); `git merge-base --is-ancestor` exit 0
-- [Phase 3] `git log -S 's_magic != OCFS2_SUPER_MAGIC' --
-  fs/ocfs2/quota_local.c`: no match
-- [Phase 3] `MAINTAINERS`: Jan Kara is DISKQUOTA maintainer; Joseph Qi
-  is an OCFS2 maintainer
-- [Phase 4] Lore mbox for the Link id: v2 1/2, cover letter cites fuzz-
-  testing crashes, v1→v2 changed `s_type` to `s_magic`, Joseph Qi
-  Reviewed-by, no NAK
-- [Phase 4] Sibling 2/2 is `mm/shmem_quota.c` only; Farhad Alemi’s
-  reproducer uses `QFMT_SHMEM` and confirmed that patch stops the panic
-- [Phase 4] UNVERIFIED: stable@ discussion was not retrieved
-- [Phase 5] Call chain: `quotactl` → `quota_quotaon` → `ext4_quota_on` →
-  `dquot_quota_on` → `dquot_load_quota_sb` →
-  `ocfs2_local_check_quota_file`
-- [Phase 5] `Q_QUOTAON` requires `CAP_SYS_ADMIN`; ext4 requires the
-  `QUOTA` mount option; `INIT_QUOTA_MODULE_NAMES` does not autoload
-  ocfs2
-- [Phase 6] `git describe HEAD` = `v7.3.6`; magic check absent; hunk
-  context matches this file
-- [Phase 8] Failure mode: type confusion on `quotactl`, severity
-  CRITICAL for kernels with ocfs2 registered
+- **Phase 1:** Matched the supplied subject, body, and complete trailers
+  against `git show 115a5655bcbb`. Read `beep_store()` and the
+  registration failure branch to verify the additional error-path
+  finding.
+- **Phase 2:** Checked the full diff, its `--numstat`, the input API
+  contract, and `checkpatch.pl`. Traced unregister through evdev
+  disconnect, input close, sound feedback, and the codec’s
+  `schedule_work()` call. The workqueue documentation confirms that
+  `cancel_work_sync()` permits a later enqueue. [Workqueue
+  contract](/home/sasha/linux-cve/kernel/workqueue.c:4585)
+- **Phase 3:** Ran targeted blame, path-limited pickaxe, file and author
+  histories, and ancestry checks. Read the original driver, the managed-
+  allocation conversion, and the later component conversion. An initial
+  two-ref shorthand lookup failed; named-ref and path-limited lookups
+  resolved the upstream commit and release ancestry.
+- **Phase 4:** Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Read the 12-message thread, including the cover letter,
+  Keepax’s review, and Brown’s reply. Direct web access failed, but `b4`
+  retrieved the thread. The stable-only `lei` query returned no
+  messages; direct stable archive queries returned HTTP 403/404.
+- **Phase 5:** Used `git grep` and source inspection because semcode was
+  unavailable. Checked the codec callbacks, card bind/unbind paths, I2C
+  parent assignment, input registration and disconnect, and the two
+  sibling drivers.
+- **Phase 6:** Verified the tag, Makefile, local source, ancestry,
+  parent-to-local diff, and clean patch application. Built both variants
+  in temporary directories and confirmed the compiled upstream variant
+  references the expected input release functions. The driver in the
+  checkout was left untouched.
+- **Phases 7–8:** Read `MAINTAINERS`, Kconfig, the latest 20 codec
+  commits, driver-core bind permissions, and evdev node creation. The
+  running environment exposed no CS42L52 I2C driver for a hardware
+  rebind test.
+- **Phase 9:** Checked the local stable rules. A temporary userspace
+  harness ran the actual patched helpers with mocked input and sysfs
+  operations. Both variants passed repeated bind/remove, input
+  registration failure, and attribute creation failure. These tests
+  verified ownership accounting. The teardown-order finding comes from
+  the kernel call path. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:11)
 
 **YES**
 
- fs/ocfs2/quota_local.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ sound/soc/codecs/cs42l52.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ocfs2/quota_local.c b/fs/ocfs2/quota_local.c
-index 0c24e39cd2ece..5a241d465f463 100644
---- a/fs/ocfs2/quota_local.c
-+++ b/fs/ocfs2/quota_local.c
-@@ -171,6 +171,10 @@ static int ocfs2_local_check_quota_file(struct super_block *sb, int type)
- 	struct ocfs2_disk_dqheader *dqhead;
- 	int status, ret = 0;
+diff --git a/sound/soc/codecs/cs42l52.c b/sound/soc/codecs/cs42l52.c
+index c55ae3532682f..f99609b5f3b8a 100644
+--- a/sound/soc/codecs/cs42l52.c
++++ b/sound/soc/codecs/cs42l52.c
+@@ -1000,7 +1000,7 @@ static void cs42l52_init_beep(struct snd_soc_component *component)
+ 	struct cs42l52_private *cs42l52 = snd_soc_component_get_drvdata(component);
+ 	int ret;
  
-+	/* OCFS2 quota format is supported only for OCFS2 filesystems */
-+	if (sb->s_magic != OCFS2_SUPER_MAGIC)
-+		goto out_err;
-+
- 	/* First check whether we understand local quota file */
- 	status = ocfs2_read_quota_block(linode, 0, &bh);
- 	if (status) {
+-	cs42l52->beep = devm_input_allocate_device(component->dev);
++	cs42l52->beep = input_allocate_device();
+ 	if (!cs42l52->beep) {
+ 		dev_err(component->dev, "Failed to allocate beep device\n");
+ 		return;
+@@ -1021,8 +1021,10 @@ static void cs42l52_init_beep(struct snd_soc_component *component)
+ 
+ 	ret = input_register_device(cs42l52->beep);
+ 	if (ret != 0) {
++		input_free_device(cs42l52->beep);
+ 		cs42l52->beep = NULL;
+ 		dev_err(component->dev, "Failed to register beep device\n");
++		return;
+ 	}
+ 
+ 	ret = device_create_file(component->dev, &dev_attr_beep);
+@@ -1038,7 +1040,10 @@ static void cs42l52_free_beep(struct snd_soc_component *component)
+ 
+ 	device_remove_file(component->dev, &dev_attr_beep);
+ 	cancel_work_sync(&cs42l52->beep_work);
+-	cs42l52->beep = NULL;
++	if (cs42l52->beep) {
++		input_unregister_device(cs42l52->beep);
++		cs42l52->beep = NULL;
++	}
+ 
+ 	snd_soc_component_update_bits(component, CS42L52_BEEP_TONE_CTL,
+ 			    CS42L52_BEEP_EN_MASK, 0);
 -- 
 2.53.0
 
