@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875015;
-	b=gY2ifVIr800hhk9btEK6uWpbcWFWlYUlW4bqY7ilpDHqpSxuJB15qPPeI7JAMbDU9O4s
-	 aB8r4x3EtT8nxpqkuSmKl+Zn9ltHJfau/dkgD5w47lJdCpj81Esc4JLN8XmklMRH16FQG
-	 wNhPYZsPfJqF5o3VfiudCpzp2I1tENSkggJeIvoHhNsgWru8GNYDj8GGzD4N9Qu/Bqt4/
-	 k+ATlE8WyGGdZ6Kz5kGJYQVO8zKuj4q3psLf7OFINNfl5pQCIdNlEyBomGCiHvZ1+vgv1
-	 VlUOZqCqcb5v3CbqRk+IuxfdSG+Y0IXNI80AGjNVShhkwECmAnY9CcocuZhb72BsiWw==
+	t=1797875017;
+	b=PRVa4UnMDlWm9cULIxG4BEyGBGmIeEqHdObGj7lROJvuoy6OejRxAtokQJbYzlAHGsX+
+	 9tI7VS1WzoIgrGWFCTz+yE3y/hF1h37FJ+G11DkipvBZkJPWgGUOZvSsaBXPTIAUajMp2
+	 7idI34wacOdJmaF9SJsr3UuJDJuWbrFrN8lroXKkgcZZcZx21LuGAn9dGVH9AmhUpcaJS
+	 MM1TMLcZTRCS+kSVJodga8Wsvq289e2NO60VCxoX+lvHLC/Lo1LkgGPusTbGNFV2jHkt1
+	 Bi8JnAA5JL1SeJ3ULKeieYVTm4ryYYNeKzmtgkbI4nkrAJmBeGgA+VjCHJ6A9RvZwCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875017;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=InKAvGNnASAsPGTmW17j1wBSnPalPiRQB87fEoaBPZM=;
-	b=VGwKz8oY0oQDej+u9h91JRIz+2tdp6mNfb47Ma5vJ+LAml75uKCS4xB5aJuKIHs4H1DC
-	 GaelHmW0iHzIE3NkcoBmyupDObazxQOGuPpSOfDUbUd3imrRG5yKmG4Zt8RJAuYYq3+n3
-	 lMMbbY3d6rFtB6ioxiMPBoG1Fr1OeJbCWOzYcwjgFgQ/eJnuBWknTp1PSYLkp85C5Z1ws
-	 ErRA8D7IoGfC/oR5tzJpARjyMP7NMHpG2ckyeXvUAHFqLTHR8h/zh67rm1z4DcXh1XWYI
-	 AC5XKrnwxGGLroKTk4tXW9GmYfn6y5bq3jXRuvTbwq5EZb3kmfossSmc/6uisbsRrjw==
+	bh=0E/aWgJzJth7EP5idpUhFbFpfvumx6KVe9uNYxvbLVQ=;
+	b=Drw2pxDlysLsd/zzjpPFvVumy8rceZgXgFiE0Tk76/0oCun/3iGWQseiobyRRjDacqhU
+	 o0fViKuq03xY3m2FP1m3H7iuBcA6ROED6cEYtVQg3YlDFC6Y/Mw/BQkOUbEA1BIN+LqDF
+	 duVkdEeniMWhwH4F4TyNETykpgHkO1rAg8rOXo6ejWKsfoYm5QJaFtA5XGVasMpQW3dYh
+	 MQrM0L2VUSyrVdrN3jjGV9yZYbZlM8dRGGea8ftZDAWUO2H7W8eSrOxcqR9MfMa8xAKD2
+	 gBEEq2zV3wEJYtDRXa0T+70/Br+RZx3bl7VzQQpiDcS6c+AN9cBkeYLo+wNMVZIjLRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaE4hjx2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RbSS/upB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0F460C7B9C;
-	Mon, 21 Dec 2026 17:43:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B83F6086CF4;
+	Mon, 21 Dec 2026 17:43:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaE4hjx2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D20C1F000D9;
-	Mon, 21 Dec 2026 17:43:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbSS/upB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1683A1F000E7;
+	Mon, 21 Dec 2026 17:43:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875014;
-	bh=InKAvGNnASAsPGTmW17j1wBSnPalPiRQB87fEoaBPZM=;
+	s=k20260515; t=1797875016;
+	bh=0E/aWgJzJth7EP5idpUhFbFpfvumx6KVe9uNYxvbLVQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LaE4hjx2kINIdr7EbG1a2c7fAH9mwmyjDmm5Vn60oUo24FzbnnzhQ8asT3B66ma2z
-	 3ONFYsevGpIWkGjO2ItfzIqIQpVP0GIYEMGsIACFEgWOwKCeBsF+iE49zH0lQRCcdP
-	 PJ4/7UA8i5gN29wupR68aLcde4cBfvynfaQFm0NrxEV0X6T9m5rnf8k6C0r3FivfKU
-	 2gFBGA0nlqr2zwLtPWira7QQYyzjQIoo7cQcybrXPl7Qw38+UrbCZhLQN6u5hExw+5
-	 +EXUzNrqnwV8N6yIlrGi7HnXEbEdf4dOTj25O5iad+0D7WKnazehM3zrfFMQWgyA5M
-	 gXGAT2mXNiMrA==
+	b=RbSS/upBWHjfr7arDOtC8aBm2SxOZuzpl1TPkv4BDSCxW3sCJE4poPpvdP8M7gXo9
+	 ul+3I90FCow5GJuQaeD0ccJ3OGnVYu4P0FNWhwdA0F15ISvdR1u+NjTWrJjWU3r5qh
+	 DV44AGRnXGGKV7jvYleIMgOj4rlFNRAWeuIbg8VsSKFAm4acceKfe2DTSIMvIdelOK
+	 afOG5fX3r6AfI3MNMh5sNLJRXgxX1gUy2fRTLKHZuAYCvb8RXV3MAHpT5gXq/JtCvC
+	 AFhv4T708jJ6esuWk+yKihOHrFBXCRA53RLyB4L9C/nfVamnyIAalRXIN8dFdgkOeY
+	 LhPj3XZqvruCg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	matthias.bgg@gmail.com,
 	alsa-devel@alsa-project.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add support for HP OmniBook 7 Laptop 16-ay0xxx
-Date: Mon, 21 Dec 2026 12:05:08 -0500
-Message-ID: <20261221171316.1184659-993-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8173: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 12:05:09 -0500
+Message-ID: <20261221171316.1184659-994-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,333 +76,293 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit fd86c06ad6147c07fe6dff2d548a70bc9dce5c91 ]
+[ Upstream commit f33929d53089f03b1c879466b451bd0e21778de2 ]
 
-Add a configuration entry for the HP OmniBook 7 Laptop 16-ay0xxx,
-which uses the HDA subsystem ID 103C8E13.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-The laptop has a malformed _DSD which causes the cirrus,dev-index
-property to fail to parse, so it needs to be supported using the
-configuration table.
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222202
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261105014535.47907-1-zhangheng@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-7-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport the HP OmniBook 7 16-ay0xxx quirk to the checked-out Linux
-v7.3.6 tree, using the corrected upstream peak boost current of 4,000
-mA.** Two owners reported that both speaker amplifiers failed to probe.
-One verified that the quirk restored stereo playback through suspend and
-resume. The submitted commit uses 4,500 mA, which Cirrus subsequently
-changed for this exact board. I verified that the corrected two-line
-backport applies and compiles on v7.3.6 without any prerequisite commit.
-[Verified two-line
-backport](/tmp/cs35l41-review.23E8fuOC/corrected.patch) · [Hardware
-test](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c5) · [Cirrus c
-orrection](https://patch.msgid.link/20261105170341.219204-1-
-sbinding@opensource.cirrus.com)
+**Backport `f33929d53089` to the checked-out v7.3.6 tree.** MT8173 probe
+attaches the device to its reserved DMA pool, but removal and later
+probe failures leave that assignment in place. On a subsequent probe of
+the same device, the coherent DMA allocator returns `-EBUSY`, and the
+audio driver incorrectly selects its buffer-preallocation fallback. The
+one-line fix applies cleanly, uses a helper already present in v7.3.6,
+and passed a targeted ARM64 cross-build.
+
+## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ALSA: hda: cs35l41`, action `Add`. Commit
-  `fd86c06ad614` adds a board configuration for the HP OmniBook 7 Laptop
-  16-ay0xxx, subsystem ID `103C8E13`. [Upstream commit](https://linux.go
-  oglesource.com/linux/kernel/git/torvalds/linux/+/fd86c06ad6147c07fe6df
-  f2d548a70bc9dce5c91)
-- **1.2 Record:** The complete trailers are `Closes:
-  https://bugzilla.kernel.org/show_bug.cgi?id=222202`, `Signed-off-by:
-  Zhang Heng <zhangheng@kylinos.cn>`, `Link:
-  https://patch.msgid.link/20261105014535.47907-1-zhangheng@kylinos.cn`,
-  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  `Cc` trailers. The hardware test is recorded in Bugzilla.
-- **1.3 Record:** The author identifies a malformed ACPI `_DSD` that
-  prevents parsing `cirrus,dev-index`. The proposed remedy is to supply
-  the amplifier configuration from the driver table. The commit body
-  gives no kernel version, trace, or listening-test result.
-- **1.4 Record:** “Add support” describes a hardware bug fix. The
-  existing driver already recognizes the amplifiers, but the board
-  firmware prevents their initialization.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ASoC: mediatek: mt8173`. The verb is **Use**. The
+stated intent is to give device-managed resources responsibility for
+releasing the reserved-memory assignment. |
+| 1.2 Tags | `git show` found `Signed-off-by: Mukesh Ojha
+<mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+<liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailer. [Commit’s message link](https://patc
+h.msgid.link/20260902194712.2003414-7-mukesh.ojha@oss.qualcomm.com) |
+| 1.3 Body | The author identifies missing cleanup on removal. The
+message gives no affected version, user report, crash trace, or test
+result. Local code inspection also establishes the probe-failure case. |
+| 1.4 Hidden fix | The subject reads like an API conversion. The body
+and diff identify a concrete lifetime bug: successful acquisition has no
+matching release in the original driver. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-- **2.1 Record:** One file, `sound/hda/codecs/side-
-  codecs/cs35l41_hda_property.c`, **+2/−0**. Both hunks add static table
-  entries. No function changes.
-- **2.2 Record:** The first hunk supplies a two-amplifier, left/right,
-  internal-boost configuration for `103C8E13`. The second maps `CSC3551`
-  plus that subsystem ID to `generic_dsd_config()`. On successful
-  lookup, probe bypasses the malformed firmware properties. Both rows
-  are needed.
-- **2.3 Record:** This is a board-specific firmware workaround. The
-  reporter’s decoded ACPI shows two GPIO name/value pairs packed into
-  one four-element property. The local ACPI validator requires two
-  elements per property and skips the malformed property set. That
-  explains why even `cirrus,dev-index` becomes unavailable. [Decoded
-  firmware
-  report](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c2) ·
-  [Local ACPI validator](/home/sasha/linux-
-  cve/drivers/acpi/property.c:322)
-- **2.4 Record:** The exact device match and reuse of an existing helper
-  keep the change narrow. The material concern is the `4500` value. The
-  local driver writes it to the amplifier’s peak-current register, and
-  upstream commit `e0f6c0c60adc` changed this board to `4000`. [Register
-  programming](/home/sasha/linux-
-  cve/sound/soc/codecs/cs35l41-lib.c:1060) · [Upstream correction](https
-  ://patch.msgid.link/20261105170341.219204-1-
-  sbinding@opensource.cirrus.com)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat` and the blob diff confirmed one
+file, one hunk, **+1/−1**, entirely within `mt8173_afe_pcm_dev_probe()`.
+[MT8173 probe](​/home/sasha/linux-
+cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1075) |
+| 2.2 Before and after | Both helpers initialize reserved-memory index
+zero. The new helper also registers a devres callback on success. If
+initialization fails, probe still sets `afe->preallocate_buffers` and
+continues. [OF helper implementation](/home/sasha/linux-
+cve/drivers/of/of_reserved_mem.c:804) |
+| 2.3 Mechanism | Successful pool attachment allocates an
+`rmem_assigned_device` and links it into the OF assignment list. The
+missing release leaves that record and the coherent pool’s
+`dev->dma_mem` pointer in place. Release removes and frees the record
+and invokes the pool callback, which clears the pointer. The 1 MiB
+device-tree reservation itself persists by design. [OF assignment and
+release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) ·
+[Coherent pool release](/home/sasha/linux-cve/kernel/dma/coherent.c:358)
+|
+| 2.4 Quality and risk | Devres unwinds in reverse registration order.
+The driver registers the memory action before its managed audio
+component and IRQ, so those later resources unwind first. The additional
+devres allocation can fail with `-ENOMEM` before attachment, which takes
+the driver’s existing fallback. [Devres release
+order](/home/sasha/linux-cve/drivers/base/devres.c:540) |
 
-### Phase 3 — Git history
+### Phase 3 — Git history and prerequisites
 
-- **3.1 Record:** Blame traces the generic configuration table and
-  lookup to `8c4c216db8fb`, first present in v6.7. The neighboring HP
-  entries came from `33e5e648e631`. The Realtek-side entry for this
-  exact board came from `29951021367f`, first present in v6.15 and an
-  ancestor of this checkout. Blame cannot date the firmware defect
-  itself.
-- **3.2 Record:** No `Fixes` trailer identifies a kernel regression. The
-  documented defect is in the board firmware.
-- **3.3 Record:** Local file history includes other model quirks and a
-  board-specific boost correction. The upstream neighboring entries came
-  from `e72cc359a603` and `85ef6509bfc1` for different OmniBooks. Their
-  absence here affects patch context only.
-- **3.4 Record:** Zhang Heng is a recurring HDA quirk contributor. The
-  path-limited author history includes the related OmniBook 7 14-hg0xxx
-  change, `85ef6509bfc1`. `MAINTAINERS` lists Takashi Iwai under SOUND
-  and David Rhodes and Richard Fitzgerald under Cirrus codec drivers.
-- **3.5 Record:** The table types, lookup helper, I²C driver, and
-  matching Realtek fixup are present. The later Cirrus correction
-  changes one field for this board and can be folded into the new row.
-  The subsequent boost patch `2aa774d278af` changes four *other* IDs and
-  leaves `103C8E13` at 4,000 mA.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame` attributes the current spelling to
+`b2c090c9f6aa`, a local `dev` pointer conversion. Inspecting the
+preceding change identifies **`ec4a10ca4a68`** as the commit that added
+the unmanaged acquisition. Ancestry checks placed it after v6.16, in
+v6.17-rc1 and v6.17, and in local `HEAD`. |
+| 3.2 Introducing commit | The candidate has no `Fixes` trailer. `git
+show ec4a10ca4a68` independently confirmed that it added reserved-memory
+initialization and the fallback without adding teardown. Its report of
+playback failures concerned the earlier buffer-allocation problem and
+supplies no field report for this cleanup bug. |
+| 3.3 File history | The path-limited history from the introduction to
+local `HEAD` contains the pointer conversion and a debugfs-prefix
+change. Neither supplies cleanup. The upstream submission was part of a
+series of driver conversions. |
+| 3.4 Author | Author-filtered ASoC history shows Mukesh Ojha submitted
+corresponding MT8183, MT8186, MT8188, and MT8195 changes. `MAINTAINERS`
+lists Liam Girdwood and Mark Brown for ASoC. Brown is the candidate’s
+committer. [ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 Dependencies | Blame and `git merge-base --is-ancestor` confirmed
+that **`b71ace1a003e`**, which introduced and exported the managed
+helper, is in local `HEAD`. Its declaration and disabled-configuration
+stub are present. No sibling conversion is required. [Helper declaration
+and stub](/home/sasha/linux-cve/include/linux/of_reserved_mem.h:43) |
 
-### Phase 4 — Mailing list and bug report
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
-  one revision, v1. Takashi Iwai replied that he had applied it. The
-  retrieved thread contained no objection, requested revision, or stable
-  nomination. [Original submission](https://lore.kernel.org/all/20261105
-  014535.47907-1-zhangheng@kylinos.cn/) · [Maintainer
-  reply](https://lore.kernel.org/all/871p8zu37u.wl-tiwai@suse.de/)
-- **4.2 Record:** The submission went to Iwai, with `linux-sound`, the
-  Cirrus patches list, `linux-kernel`, and `robin.traftec@gmail.com`
-  copied. Iwai’s reply establishes maintainer acceptance. There was no
-  formal reviewer trailer.
-- **4.3 Record:** Two owners reported both amplifier instances failing
-  with `-EINVAL`. One described quiet, distorted speakers and errors on
-  every boot. The other reported a silent right speaker, then tested the
-  exact two added lines on Fedora kernel `7.2.15-200.fc44.x86_64`. Both
-  channels worked in `speaker-test`, audio survived suspend/resume, and
-  both amplifiers loaded speaker-protection firmware and applied
-  calibration. The tested attachment’s patch ID matches the candidate.
-  [Original
-  report](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c0) ·
-  [Second report](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c2)
-  · [Test result](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c5)
-- **4.4 Record:** The candidate was a standalone submission. The
-  separate Cirrus posting explicitly includes `103C8E13` and changes its
-  peak current from 4,500 to 4,000 mA. The later four-model correction
-  preserves that value. [Cirrus board settings](https://patch.msgid.link
-  /20261105170341.219204-1-sbinding@opensource.cirrus.com) · [Later
-  four-model correction](https://patch.msgid.link/20261118120932.61495-
-  1-sbinding@opensource.cirrus.com)
-- **4.5 Record:** A stable-list search for `103C8E13` or `16-ay0xxx`
-  returned no matches. I found no stable-specific objection or
-  nomination in the retrieved discussions.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig -c f33929d53089` matched **v2
+6/12**. `-a` found the July v1 and September v2. The v2 cover letter
+records a rebase and carried review credit. The posted hunk matches the
+commit. I found no later MT8173 revision or objection to this hunk in
+the retrieved discussion. [Posted
+patch](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/112569.html) · [v2 cover
+letter](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/112563.html) |
+| 4.2 Review | `b4 dig -w` and the saved message headers confirmed that
+both ASoC maintainers, both MediaTek SoC maintainers, and the sound and
+MediaTek lists received the patch. **Dudau’s public review explicitly
+covered the HDLCD, Komeda, and Mali-DP drivers.** I could not verify a
+separate MT8173 review from him, so his commit trailer carries no
+independent weight in this decision. [Reviewer’s original
+reply](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-July/109417.html) |
+| 4.3 Bug report | The commit link leads to the patch submission.
+Neither the submission nor the retrieved thread supplies an MT8173
+teardown incident, reporter count, or hardware test. |
+| 4.4 Series | The cover letter and `b4 dig -m` thread show independent
+conversions in separate drivers. Brown’s requests about an error message
+and subject wording concerned other patches. His series reply identifies
+patch 6 by its upstream hash. [Maintainer’s
+reply](https://lists.openwall.net/linux-kernel/2026/09/18/3129) |
+| 4.5 Stable discussion | The stable-list mirror returned no results for
+`mt8173 devm_of_reserved_mem_device_init`. Direct lore searches returned
+HTTP 403, some `b4` requests returned 503, and another mirror timed out.
+A separate stable nomination or objection remains unverified. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The changed objects are `cs35l41_config_table[]` and
-  `cs35l41_prop_model_table[]`. The consumers are `generic_dsd_config()`
-  and `cs35l41_add_dsd_properties()`. [Configuration
-  lookup](/home/sasha/linux-cve/sound/hda/codecs/side-
-  codecs/cs35l41_hda_property.c:243) · [Model
-  dispatch](/home/sasha/linux-cve/sound/hda/codecs/side-
-  codecs/cs35l41_hda_property.c:576)
-- **5.2 Record:** On this board, `cs35l41_hda_i2c_probe()` calls
-  `cs35l41_hda_probe()`, which calls `cs35l41_hda_read_acpi()`. That
-  function tries the model table before calling the firmware parser. The
-  common probe also has an SPI caller, but the local Realtek quirk
-  explicitly selects two I²C components for this board. [I²C
-  probe](/home/sasha/linux-cve/sound/hda/codecs/side-
-  codecs/cs35l41_hda_i2c.c:14) · [Realtek board
-  entry](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7884)
-- **5.3 Record:** `generic_dsd_config()` derives the amplifier index
-  from the I²C address, handles GPIO and speaker-ID lookup, assigns the
-  channel and boost settings, and marks the configuration valid. Later,
-  `cs35l41_hda_apply_properties()` calls `cs35l41_init_boost()`, which
-  programs the peak current. [Property application](/home/sasha/linux-
-  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:1698)
-- **5.4 Record:** The failure occurs during device probe. Without the
-  quirk, the reported `cirrus,dev-index` error propagates back through
-  probe before `component_add()`. Ordinary playback exposes the
-  resulting speaker problem. No userspace race or special privilege is
-  required. [Probe error path](/home/sasha/linux-
-  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:1985)
-- **5.5 Record:** Existing entries such as `10431433` use the same two-
-  table pattern. The differing boost currents across HP models explain
-  why copying a neighboring board’s current is insufficient evidence for
-  this board.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | The hunk changes only
+`mt8173_afe_pcm_dev_probe()`. Semcode was unavailable, so I used the
+diff, `git grep`, and the local function bodies. |
+| 5.2 Callers | `git grep` found one callback registration:
+`mt8173_afe_pcm_driver.probe`. The platform bus invokes it during driver
+binding. [Callback registration](/home/sasha/linux-
+cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1196) · [Platform probe
+dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481) |
+| 5.3 Callees | The managed helper allocates devres bookkeeping, calls
+`of_reserved_mem_device_init_by_idx()`, and registers the release
+callback after success. Later IRQ lookup, MMIO mapping, clock
+initialization, and component registration can each fail after
+attachment. [Managed helper](/home/sasha/linux-
+cve/drivers/of/of_reserved_mem.c:804) · [Probe error
+paths](/home/sasha/linux-cve/sound/soc/mediatek/mt8173/mt8173-afe-
+pcm.c:1081) |
+| 5.4 Call chain | `really_probe()` dispatches to platform probe. Both
+failed-probe unwind and driver detach reach `device_unbind_cleanup()`
+and `devres_release_all()`. Administrative sysfs unbind also reaches
+detach. The bind and unbind attributes have mode `0200`. I found no
+direct unprivileged PCM operation that invokes this path. [Driver-core
+cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) · [Sysfs bind and
+unbind](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 5.5 Sibling pattern | Local MT8183 code already pairs successful
+reserved-memory initialization with `devm_add_action_or_reset()` and a
+release callback. This independently confirms the intended lifetime in a
+sibling AFE driver. [MT8183 probe](/home/sasha/linux-
+cve/sound/soc/mediatek/mt8183/mt8183-afe-pcm.c:798) |
 
-### Phase 6 — Checked-out tree
+### Phase 6 — Applicability to the checkout
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The amplifier tables lack `103C8E13`. The separate
-  Realtek table already matches `103c:8e13` to
-  `ALC287_FIXUP_CS35L41_I2C_2`. The local tree therefore has both the
-  affected path and the codec-side prerequisite.
-- **6.2 Record:** The unchanged upstream diff fails `git apply --check`
-  because `103C8E60` and `103C8F07` are absent from the surrounding
-  context. I placed the two rows after `103C8CDE` in each table. Both
-  the original-value and corrected-value variants passed `git apply
-  --check` and compiled as x86-64 `cs35l41_hda_property.o` against this
-  checkout. The tracked source was unchanged. [Corrected
-  backport](/tmp/cs35l41-review.23E8fuOC/corrected.patch)
-- **6.3 Record:** A search of the local sound tree found this ID only in
-  the Realtek quirk. That entry arranges the two codec components but
-  does not supply the amplifier properties. I found no equivalent local
-  fix.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile agrees. The local probe still uses the
+unmanaged helper, and its remove callback only unregisters components
+and handles runtime PM. [Probe](/home/sasha/linux-
+cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1075) ·
+[Remove](/home/sasha/linux-cve/sound/soc/mediatek/mt8173/mt8173-afe-
+pcm.c:1174) |
+| 6.2 Application and build | `git apply --check --verbose` passed
+against the checkout. I applied the exact hunk to an isolated copy of
+`HEAD` and cross-compiled the MT8173, OF reserved-memory, and coherent
+DMA objects with the relevant ARM64 config options enabled. `nm`
+confirmed the driver references the symbol defined by the OF object.
+Initial scratch builds omitted build-support files. The completed build
+included them and passed. Hardware runtime behavior was not tested. |
+| 6.3 Equivalent fixes | Path-limited history searches and inspection of
+the MT8173 remove, probe-unwind, and platform DMA cleanup paths found no
+equivalent release. [Platform DMA cleanup](/home/sasha/linux-
+cve/drivers/base/platform.c:1564) |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, ALSA HDA Cirrus CS35L41 side codec.
-  The change affects a specific laptop board’s built-in audio.
-- **7.2 Record:** The side-codec directory is actively maintained. Its
-  local history includes an October CS35L41 ACPI probe-error fix and
-  November side-codec fixes. Changes to this particular property table
-  are comparatively infrequent and include targeted model additions and
-  corrections.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, specific to the MediaTek MT8173 ASoC
+audio front end. Kconfig gates the driver on `ARCH_MEDIATEK`, and its
+Makefile builds it under `CONFIG_SND_SOC_MT8173`.
+[Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:89) |
+| 7.2 Activity | The last 20 path-limited MediaTek ASoC commits include
+multiple clock, probe, and stream error-handling fixes. The MT8173
+file’s own history shows only two subsequent local changes after
+reserved-memory support arrived. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of `CSC3551`
-  amplifiers on board `103C8E13` with the CS35L41 HDA I²C driver
-  enabled. The board match limits the behavior change.
-- **8.2 Record:** Normal device enumeration is sufficient. The original
-  reporter saw the failure on every boot, and a second owner confirmed
-  it on another unit. The first reported Ubuntu kernels
-  `6.11.0-29-generic` and `7.0.0-38-generic`, and the second reported
-  Fedora `7.2.12-200.fc44.x86_64`. These are observations from the
-  reports. The backport decision is for v7.3.6 only.
-- **8.3 Record:** **MEDIUM severity.** Both amplifier probes fail and
-  built-in speaker output is materially impaired. The reports establish
-  an audio failure without a kernel crash or data loss.
-- **8.4 Record:** **High benefit for affected owners, low regression
-  risk for the corrected backport.** The hardware test establishes the
-  benefit of the quirk. The exact-ID match bounds its reach. The 500 mA
-  discrepancy matters because it reaches a hardware register, so the
-  recommended backport uses the later Cirrus value.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes two independent
-  reports, matching probe logs, a successful hardware test, existing
-  local driver support, and a two-line implementation. Evidence against
-  taking the submitted diff unchanged is the superseded boost value and
-  the failed context check. The remaining uncertainty is on-device
-  validation of the corrected 4,000 mA row on v7.3.6.
-- **9.2 Record:** Stable criteria for this candidate and its local
-  backport are assessed below.
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **FAIL for the unchanged candidate** |
-The exact patch passed a hardware test, but Cirrus superseded its
-current setting. The corrected row matches upstream and compiled
-locally. Its on-device test remains unverified. |
-| Fixes a real user-visible bug | **PASS** | Two owners reported probe
-failures and impaired speakers. One confirmed recovery. |
-| Important issue | **PASS** | Persistent loss or distortion of built-in
-speaker output qualifies as a hardware quirk under the local stable
-rules. |
-| Small and contained | **PASS** | Two added rows in one driver file. |
-| No new feature or API | **PASS** | Uses the existing board-match,
-configuration, and probe paths. |
-| Applies to this tree | **PASS with the supplied backport** | The
-corrected two-line diff passed `git apply --check` and object
-compilation. |
-
-- **9.3 Record:** The applicable exception is a hardware-specific
-  firmware workaround in an existing driver. The local stable rules
-  explicitly include hardware quirks. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
-- **9.4 Record:** Select the board quirk for v7.3.6 with
-  `boost_peak_milliamp = 4000` folded into the configuration row. The
-  two-line backport is self-contained.
-
-### Verification
-
-| Phase | Verification actions and results |
+| Step | Record: |
 |---|---|
-| 1 | Located the candidate by path-limited subject search on
-`origin/master`. `git show` confirmed the subject, author, body, and
-four trailers. |
-| 2 | `git show --numstat --patch` confirmed both hunks and +2/−0. Read
-the configuration structure, ACPI validator, and register-write path to
-verify field meanings and effects. |
-| 3 | Ran line-limited `git blame`, path-limited file and author logs,
-targeted `git show`, and `git merge-base --is-ancestor` checks against
-`HEAD` and release tags. Inspected both later boost commits to identify
-which one changed this ID. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read the saved thread.
-Direct web-tool retrieval failed, but `curl` retrieved the Bugzilla
-page, comments, and tested attachment. `git patch-id --stable` matched
-the attachment and commit at `411717bc09d53ca9939ba56dc8da8de5c139c3ad`.
-`lei` retrieved the follow-up discussions and searched the stable
-archive. |
-| 5 | Semcode was unavailable. `git grep` and direct source reads traced
-the I²C and SPI callers, board-specific Realtek dispatch, property
-parser, configuration helper, component registration, and boost register
-write. |
-| 6 | Checked `git describe HEAD`, the Makefile version, local ID
-matches, and file history. Dry-ran the original and adapted patches.
-Built both adapted objects and verified that the corrected object
-contains `103C8E13`. `git diff HEAD` showed no change to the tracked
-driver file. |
-| 7 | Read the SOUND and Cirrus `MAINTAINERS` entries, the side-codec
-Kconfig, and the last 20 path-limited subsystem commits. |
-| 8 | Cross-checked the two owners’ symptoms and test results against
-local probe behavior. Verified that `boost_peak_milliamp` feeds
-`CS35L41_BSTCVRT_PEAK_CUR`. |
-| 9 | Compared the corrected rows with `e0f6c0c60adc` and the upstream
-tree, rechecked the final diff’s +2/−0 count and applicability, and read
-the checked-out stable rules. **Unverified:** a physical v7.3.6 test at
-4,000 mA. The recorded listening and suspend/resume test used 4,500 mA.
-|
+| 8.1 Affected users | MT8173 systems whose AFE successfully attaches a
+reserved pool. The local SoC device tree explicitly defines a 1 MiB
+`shared-dma-pool` with `no-map` and points the audio controller’s
+`memory-region` at it. [Pool definition](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8173.dtsi:322) · [AFE pool
+reference](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8173.dtsi:898) |
+| 8.2 Trigger | Successful pool attachment followed by driver detach or
+a later probe error. Reprobing the same device exposes the stale
+pointer. This follows directly from the bind lifecycle and requires no
+timing race. Field frequency is unverified. |
+| 8.3 Severity | **MEDIUM.** The OF bookkeeping entry survives teardown.
+`dma_assign_coherent_memory()` then returns `-EBUSY` if the device still
+has `dma_mem` set. MT8173 treats that failure as an unavailable pool and
+requests buffer preallocation. A crash, loss of playback, or fresh 1 MiB
+leak per rebind was not established. [Busy check](/home/sasha/linux-
+cve/kernel/dma/coherent.c:88) · [PCM fallback
+consumer](/home/sasha/linux-cve/sound/soc/mediatek/common/mtk-afe-
+platform-driver.c:145) |
+| 8.4 Risk and benefit | **Moderate benefit for affected systems, low
+regression risk.** One call restores a valid assignment on reprobe and
+covers both removal and probe failure. The added allocation and its
+fallback are the identifiable behavior change under memory pressure. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for backporting is the reachable cleanup
+omission, the stale state’s concrete effect on reprobe, the existing
+local helper, the clean application, and the ARM64 build. The limits are
+the platform-specific trigger, the extra devres allocation, and the
+absence of a hardware test or field report.
+
+**9.2 Record:** I checked the six requested criteria against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9).
+
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — acquisition and release
+match in the inspected code. The patched objects passed an ARM64 compile
+test. Runtime testing remains unverified. |
+| Fixes a real bug | **PASS** — the old path retains both an OF record
+and a device pool pointer across teardown. |
+| Important issue | **PASS** — a repeatable driver-lifecycle error
+changes buffer policy on reprobe. Severity is medium. |
+| Small and contained | **PASS** — one replacement in one driver
+function. |
+| No new feature or API | **PASS** — the driver consumes an existing
+exported helper. |
+| Applies to this tree | **PASS** — the exact patch applies and compiles
+without adjustment. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+resource-lifetime fix.
+
+**9.4 Record:** The technical benefit justifies the one-line change on
+v7.3.6.
 
 **YES**
 
- sound/hda/codecs/side-codecs/cs35l41_hda_property.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/mediatek/mt8173/mt8173-afe-pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-index c50c7e6895336..9584320582854 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-@@ -85,6 +85,7 @@ static const struct cs35l41_config cs35l41_config_table[] = {
- 	{ "103C8C51", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
- 	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
- 	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
-+	{ "103C8E13", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
- 	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
- 	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
- 	{ "104312AF", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
-@@ -543,6 +544,7 @@ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
- 	{ "CSC3551", "103C8C6A", hp_i2c_int_2amp_dual_spkid },
- 	{ "CSC3551", "103C8CDD", generic_dsd_config },
- 	{ "CSC3551", "103C8CDE", generic_dsd_config },
-+	{ "CSC3551", "103C8E13", generic_dsd_config },
- 	{ "CSC3551", "103C8E60", generic_dsd_config },
- 	{ "CSC3551", "103C8F07", generic_dsd_config },
- 	{ "CSC3551", "104312AF", generic_dsd_config },
+diff --git a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
+index b4c6ef6f0845a..cd09e2909024a 100644
+--- a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
++++ b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
+@@ -1072,7 +1072,7 @@ static int mt8173_afe_pcm_dev_probe(struct platform_device *pdev)
+ 
+ 	afe->dev = dev;
+ 
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret) {
+ 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
+ 		afe->preallocate_buffers = true;
 -- 
 2.53.0
 
