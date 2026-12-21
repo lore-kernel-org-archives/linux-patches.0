@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869443;
-	b=h8DEwzV2gFI0UUZQJkuSv4yDwbULfwjwVxPLyvoDhl2kKmJBn1xxydK/G3UQK7qHGal1
-	 /A3pHIzi6vptJxzlx6WWI44U7md57tD1NCnt+8xTkprF/Jf+B17hQXRGktY4OtyE1zCiA
-	 /2lFli5eHeGPBNpTllKieTFIw9W3R0Uby5UdJa60VhnOgypqfQaUpn6qnbCPHHs5j36Rn
-	 lkZt/saw19vUa3wWB9C2HXxSZByKYrhOOfU4uDdKXX1ZlbVw8UPMK60A4ftDryRLNlYBC
-	 DomfeekwEjnzV5pcET+mWG9tNXkNrOHub1eE2/48DiY8bw5y6Zf8Tz9mH957kQwa3IA==
+	t=1797869445;
+	b=JHU3B8F9QW9+Fz2N9G8EuRg3B2QCUIjJPxI5ACLdPtvuWfCviQWKJoWJOD4XGwKRaQ48
+	 7xdPyiJZxNe9GEEEdYoiV/jllgNi3ByDC4bWpP7Iuf/UM375ahppFxVBrpdo0Is2NeoMo
+	 phqVNwuBRTQcQB2VNx1VGi5dg/jqGvYmJlv2pEvgG/NMP+5gTwPAHfhfWo50eBi5e5iCN
+	 EjqQR3EmbzU3+xfohe4O8IRnq+ki2+4j/VtEm9ThiMbTdVktdhxRzJkRYpc+xkNiLYZ/m
+	 0VqYL+Hhc/rKafHXAeay4lKI4Dti+FJmV7KHln3OxhXMks4ZZeKEQkwo0Py3XJh/LYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869445;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yAJSGuVi4bDafSwtd6JUa7eXxvX/HsKTH/ml8OUGD1w=;
-	b=l5U8uqAPdbOlpj0lLEcZBiYiKKczXYNtdDnN4t7ixZaWlYFKBtt18bjIH3qTngjScs7Y
-	 GpM0eLG/c41hiMZc0fZvkXhW0JUz61Pn2lh11iS2IqeTx7pj8lScX4FsGRkkegHGU8ndi
-	 0JhgSi57acXNtNS5c+KwVDU9v+hYOF6e1De+qTeiUwspAscF30H2RdrqV0xDD0R4PXuDa
-	 gV6EiDP//4BeiGkGUJI0A9iv5QiYn8a+qF3eU/EV0TZLzbHePeq9+WuqiszUesNhEmq7a
-	 qPjexFIyK6u9L7gUSn14HtmyIRkYvfL/3pnUZTZEpjvJchWOhnCt0N0oUsOYejOefIA==
+	bh=0lXqWRf6Y2PNzQ8AUYuG2/RyyLk0VlCVZ67YZdiCoiw=;
+	b=CNVbKQSV0MeTr3VT8bbZyzoIKUwL/qyqNrDbCBKmUQIfrwjxgyuxyzHMUnQ3ekZBfmFv
+	 IMtXFUfBJekGCLn9i6I6nuTaAaP1Ypye31Evc26tgUGiqFHkK5igy1/52AMGuV5hAfFF3
+	 8m5YHDEt3SyfQ6gfB18RVEOYH9tCZleMFpL54IhrsX8dWY0o9M5vVfjSzxt+2+TNJ5pp2
+	 hC8CYSTLxbdboKTGI6xhlh6WLl05IpIdt4QgzIFsrf/gCrjQ574FKhuRNC+4eVvJXs+9U
+	 wReH/hBb2HXW4VVlbMvLKSzFOdnvsQQnw3GsaOGpZoGjD/xU/vQFY+qtYDK1HcFomLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YFxCBAvx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ATwYBJVX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F103D606A334;
-	Mon, 21 Dec 2026 16:10:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896F2606A333;
+	Mon, 21 Dec 2026 16:10:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YFxCBAvx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7991F000DA;
-	Mon, 21 Dec 2026 16:10:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ATwYBJVX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6B431F000D9;
+	Mon, 21 Dec 2026 16:10:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869442;
-	bh=yAJSGuVi4bDafSwtd6JUa7eXxvX/HsKTH/ml8OUGD1w=;
+	s=korg; t=1797869445;
+	bh=0lXqWRf6Y2PNzQ8AUYuG2/RyyLk0VlCVZ67YZdiCoiw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YFxCBAvxSkPBiLhShiu1gdmdurQ4HDPOXNemkhcuUkE8XstLCVqLbPrXJd0aIwYcV
-	 5HUoX/ZmRq2H5GU3cxQrAbeJu7+bEuoJCYGx91tYkrCiBLKj3b65Nqc01z9kjSCnTQ
-	 tHdMyMLYxo5EOuRwCkYsiPlE03D//slMwmcVqGH4=
+	b=ATwYBJVX7pCPDV/BU1jwnhOFubFwtlM8Hfxv++mbC7l2gjdcYp9i3k5gu7Oh0SZ8g
+	 zJAvafLsrqS8256B2Y97GD9bfEyJ2hphCHNwZpAvQZs8OZtcNRwqjMD5KRMj1A4rvk
+	 oobtukVJww35IpX+VePp9O7R6V2WdPeYxYoZW280=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Minase Ray <nemu1.2500.o.o@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 039/336] hwmon: (max6639) Fix NULL pointer dereference in suspend/resume
-Date: Mon, 21 Dec 2026 16:49:40 +0100
-Message-ID: <20261221155104.234611862@linuxfoundation.org>
+	Thorsten Blum <blum@kernel.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 6.18 040/336] init: fix early boot crash with bare initrd/initrdmem params
+Date: Mon, 21 Dec 2026 16:49:41 +0100
+Message-ID: <20261221155104.258092736@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,42 +68,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+From: Thorsten Blum <blum@kernel.org>
 
-commit 4ed2256743af12f2f2912ab38e633c01078889ac upstream.
+commit 26289d1bbb08835f45651a192b7b8c6b9bf73e06 upstream.
 
-The suspend and resume callbacks get their data from the driver data of
-the I2C client, but the driver never sets it. Registering the hwmon
-device only sets the driver data of the hwmon class device. Both
-callbacks therefore dereference a NULL pointer.
+When a bare initrd or initrdmem parameter is specified on the kernel
+command line without the '=' separator, early parameter parsing passes
+NULL to the corresponding handler, which forwards it to memparse() and
+can crash the system during early boot.
 
-Set the client data in probe.
+Reject a NULL argument in early_initrdmem() by returning -EINVAL so
+early parameter parsing reports the malformed option instead.
 
-Found by code inspection with the help of Claude Code, which also
-drafted the fix and this message.
-The Sashiko AI review had reported the same problem before.
-
-Fixes: 4e2271ea2751 ("hwmon: (max6639) Add regulator support")
+Fixes: 229c55ccb487 ("arch: Move initrd= parsing into do_mounts_initrd.c")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20260905134840.424E51F00A3D@smtp.kernel.org
-Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
-Link: https://patch.msgid.link/20261215-hwmon-max6639-suspend-v1-1-a5c282e3a844@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+Link: https://patch.msgid.link/20261212122703.283531-2-blum@kernel.org
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/max6639.c |    2 ++
- 1 file changed, 2 insertions(+)
+ init/do_mounts_initrd.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/hwmon/max6639.c
-+++ b/drivers/hwmon/max6639.c
-@@ -726,6 +726,8 @@ static int max6639_probe(struct i2c_clie
- 	if (!data)
- 		return -ENOMEM;
+--- a/init/do_mounts_initrd.c
++++ b/init/do_mounts_initrd.c
+@@ -53,6 +53,9 @@ static int __init early_initrdmem(char *
+ 	unsigned long size;
+ 	char *endp;
  
-+	i2c_set_clientdata(client, data);
++	if (!p)
++		return -EINVAL;
 +
- 	data->regmap = devm_regmap_init_i2c(client, &max6639_regmap_config);
- 	if (IS_ERR(data->regmap))
- 		return dev_err_probe(dev,
+ 	start = memparse(p, &endp);
+ 	if (*endp == ',') {
+ 		size = memparse(endp + 1, NULL);
 
 
