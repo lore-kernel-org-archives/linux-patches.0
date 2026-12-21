@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874528;
-	b=RrySqE1ia8B2DdO7Kg7uSBiRMjTxcuFhZ6sp3i/cMNoutvmLSP04Q3CHjMHIZI7DDq8R
-	 2Z+qr8FpoUwHQOiof4IypwWLlRBSzM56OpKdkmqjNyH2XKXeYQNGbl+2Zy+z7rfI4Vfdy
-	 h9egeYStpXwiTPv75UI8N/2DKDFrEuXvhdsuM1ZAquNPsRWdIddTcgMRvrp2OwwmxFTy2
-	 q7hHVGm3Gz8HDasiWKIov8u//5G7m8e3D9+yj70NEDXy57TsM1zLMb5X8Ts6sDXiUHFZg
-	 lvfJO0Q3gyrBfgQ1ajJegT0j2arYbURD6qW6a2xTk0pQxMsefGgwwyw8r4bX/7bXprw==
+	t=1797874531;
+	b=GRsS9gRP8cYKDsgOEkPVDnpvCnTFAFR3QFBv4Ri4zQViL6W+VcTI/c9jJgYGZJb+8lX8
+	 G1yTKBgUKBuXPQg9OlA+PGfVig6WwYpYMlycWNnJ2o/ukC/IBHZVookABna8sHymiPthf
+	 CUMzulM+BzXIUuc9DlsX7ySIX+39TOFvsHmnVR5fYWfTn0Y11ACUthm1nkrCc4jQnArdY
+	 5RyWzL7bF9J6n/A+0skaM+wORCniOLefqiIvmx2iDzv8AWa3fRi1GmX3V36Ktcbb6kfHj
+	 AAS4rve25S9eToq0TeyWRP6H1OsmVP7s23dV0jdah+6auMC5y8dobs2AJ9LgOoh+K9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874531;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BuUIpmN/L/J7Q2bYtMC2mo9RAEKsBNbDoFk5h18/kME=;
-	b=FvwNrY69DBhTrdaAqstZdXzZy7WQZM1fq1654qgIBIXOaCdFtIoaRWGe7dLfF+eGL18O
-	 ueJsttuupaWEGRrozH3GlxniX7qtRqqx8Q9Z/+amrpFgRX4mxCkpRf5lhTuat9sr8cMWe
-	 gsOKPYopNnKTBVfHBShvrc9JR7GYpT85MpOBeIjU7PuvCj27j6BrrTcogPu45zdBjm9ee
-	 bvMTzuj2A7ivCJ80DpImQx55CxM0X207fOC3KExETxjNgHGIoiqvzl6tiRCKs36lGeVkW
-	 tVXl5Y5dGzc8I0kaYEfru9qtCqT/NKEJlAm22kC5X4GP9JP/WJuo1heeAFV3tUfYzZQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=GDfZvOdMaF9+b7lmHOL6kz8lmejVO09KiMAbMMOeFnM=;
+	b=jGAJFsw3Ud6Jl2EJBcCyizbLvAdw9OsJLDNAFmTIjz0ZSXL3WpWIWzWzVnYVnJCnbtZW
+	 13a79Y4dmLtQoFqDw397tWYc09CShXI13biMqsBt6xKYPNvPhn6PBaZq6Dd6nrzhqDpxs
+	 xI6+Yp8KlTPy9n+lOvijHfAmeuQvMwQFNNnnEuEUonwzo2TD5oIfJNdPXaXEbkMynczey
+	 Q78ulOGnapQIyPCjoZSd515a4nw9CQ9ayzMWowOMG3FzHeXia/FgFrWZqbn9LuQ7TRGMY
+	 JAUkknBLO6x/rdPWA0i6Ipao4f0+FaqRUNw5co8vtpJqhRD17g+Jr8sKRF79aJR/b+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnmxwMWP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NqhL/JQ3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E9C607F8EA;
-	Mon, 21 Dec 2026 17:35:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E395C607F8FF;
+	Mon, 21 Dec 2026 17:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnmxwMWP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 555D11F000DD;
-	Mon, 21 Dec 2026 17:35:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqhL/JQ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52C641F00AE9;
+	Mon, 21 Dec 2026 17:35:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874528;
-	bh=BuUIpmN/L/J7Q2bYtMC2mo9RAEKsBNbDoFk5h18/kME=;
+	s=k20260515; t=1797874530;
+	bh=GDfZvOdMaF9+b7lmHOL6kz8lmejVO09KiMAbMMOeFnM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OnmxwMWPwehAefnA9SQ8dIufBKcrIWanq8bZ3NXNH4C6bnONvi8gTieJkZaD3Ym2l
-	 7LWK2P7HPLCp6iV7xs7d5osHHP3orUymhQjDr4qVedY8ngU6a1+duJO4RX1VYSz25a
-	 hZ6OvetB5TRPJCYt5jJv6veucpwgP+mmqUodumUCkh6Lt5n943Jfu8fomqzeyn8ojy
-	 tBulfUXTF51mUAMqoWOUgoBCgqjKEQDbPySzRhlFsoLpGeaFYr+iIxhejXydFZDzlD
-	 1wwnI6S8L0EJwG2K2bs8FDa50NROZw9sP9ZOXkWolrX9ITlFAhNHurx+PUvPk3SzfS
-	 0rE0JUg81/j/Q==
+	b=NqhL/JQ375NhJ72VKARE7K/oznlvWLi4RQv/U4OEcOLHKxi679EMQ47aXZYDOdNLP
+	 pHeg9qEG6nxgG/9zUzPImvnRFMVrj6u5J92oR4NArx75sC+raeoQNX1Jo4kFlg9nSP
+	 43YeMNuabDx9OY04yXEoVNCyha9JQ0vj+uYGZuwR3+5rdTvthLZTpZUqSkyqbUaZbS
+	 erblFLA5aTuV9Bb8m4gY3bg44giEudBKVYAJu7Ec5R3eaUf/y2CYhUwIN2kD/jVb2y
+	 XoQE1XGbgO8kM0ki9O1ryjNCc6X5/xE8MlPuL6XKn9anjUVGrVmHo3jcu5DSFR7R5R
+	 fW+raKZ5D8Tmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chih-Kang Chang <gary.chang@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -54,9 +55,9 @@ Cc: Chih-Kang Chang <gary.chang@realtek.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: wow: check AOAC report key index
-Date: Mon, 21 Dec 2026 12:00:34 -0500
-Message-ID: <20261221171316.1184659-719-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: require zero terminator in valid_regdb country table
+Date: Mon, 21 Dec 2026 12:00:35 -0500
+Message-ID: <20261221171316.1184659-720-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,209 +73,236 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chih-Kang Chang <gary.chang@realtek.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit cab0aec92072f99cb6a529b6fb1ef71542620f3b ]
+[ Upstream commit 6c05e2aac50fc009e0c6fa16fcace0411411c640 ]
 
-Check the key index reported by firmware before updating the GTK RX IV
-information in the AOAC report.
+valid_regdb() walks the regulatory.db country table and returns
+true as soon as either:
+- a zero coll_ptr entry (the required terminator) is found, or
+- the next country entry would no longer fit in the buffer.
 
-The key index is obtained from the firmware C2H register and is used
-to select the GTK RX IV entry. Make sure the reported index is within
-the available GTK RX IV entries before processing the report.
+The second case silently accepts a database image whose country
+table reaches the end of the buffer without a zero-terminator.
+The callers of valid_regdb() assume that every country is zero
+terminated.
 
-Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260923072741.54118-4-pkshih@realtek.com
+Exit immediately upon zero terminator, don't accept a database
+without a zero terminator.
+
+Assisted-by: GitHubCopilot:GPT-5.3-Codex
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20260922133709.3d75b1440a1b.Ib92fa3a47e4cd5109c6139e9a4aac85c50f9be22@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: **YES** for 7.3.6. The patch adds a 3-line bounds check
-on a firmware-reported key index. Without it, an index of 4 or more
-writes past the end of an array inside `struct rtw89_dev`. No crash has
-ever been reported: an LLM tool found it, and only bad firmware can
-trigger it.
+I couldn't delete the scratch directory `/tmp/regdb-thread`, which holds
+one downloaded mbox of the patch thread. It was my current working
+directory, so the safety check blocked the removal. You can delete it by
+hand.
 
-## Phase 1: Commit message
-- **1.1** Subsystem `wifi: rtw89: wow:`. Verb "check", meaning a missing
-  bounds check is added on the key index reported by firmware.
-- **1.2** Tags: two Signed-off-by (Chih-Kang Chang as author, Ping-Ke
-  Shih as the rtw89 maintainer) and a Link: to
-  `20260923072741.54118-4-pkshih@realtek.com`. There is no Reported-by,
-  Tested-by, Fixes: or Cc: stable.
-- **1.3** The key index is read from the firmware's C2H register and
-  used to pick a GTK RX IV entry. The commit checks it is in range
-  before use. It does not describe a symptom.
-- **1.4** This is a hidden out-of-bounds write fix.
+## Analysis: wifi: cfg80211: require zero terminator in valid_regdb
+country table (upstream 6c05e2aac50fc)
 
-Record: the index from firmware is not validated before it indexes an
-array.
+**Tree:** `git describe HEAD` gives v7.3.6 and the Makefile says 7.3.6,
+so this verdict is for 7.3.y.
 
-## Phase 2: The diff
-- **2.1** One file, `wow.c`, 3 lines added in
-  `rtw89_wow_get_aoac_rpt_reg()`. Surgical.
-- **2.2** Before: `key_idx = u32_get_bits(c2hreg[0], GENMASK(23,16))`,
-  so 0 to 255, and then `gtk_rx_iv[key_idx][0..7]` is written. The array
-  is `u8 gtk_rx_iv[4][8]` (`core.h`). After: if `key_idx >= 4`, return
-  -EINVAL.
-- **2.3** Category is out-of-bounds write. An index of 255 writes 8
-  bytes about 2 KB past the array. That lands in `rtw89_wow_param`
-  (which holds the `wait` completion, `ptk_alg` and other fields) or
-  further into `rtw89_dev`.
-- **2.4** Obviously correct. The caller `rtw89_wow_get_aoac_rpt()`
-  already handles errors: it logs and skips
-  `rtw89_wow_update_key_info(false)`, and resume continues. Valid GTK
-  key IDs are 0 to 3, so a correct firmware value is never rejected. The
-  old code silently corrupted memory in exactly the cases the new check
-  rejects.
+### Phase 1: commit message
+- **1.1 Record:** subsystem `wifi: cfg80211:` (regulatory). The verb is
+  "require". The commit rejects a `regulatory.db` whose country table
+  has no terminator.
+- **1.2 Record:** Signed-off-by Emmanuel Grumbach (Intel wireless).
+  Reviewed-by Johannes Berg (the cfg80211 maintainer). Signed-off-by
+  Miri Korenblit and Johannes Berg. Link to the patch.msgid. Assisted-
+  by: GitHubCopilot:GPT-5.3-Codex. There are no Reported-by, Tested-by,
+  Fixes: or Cc: stable tags.
+- **1.3 Record:** `valid_regdb()` accepted a database whose country
+  table reaches the end of the buffer without the zero `coll_ptr`
+  terminator. The callers assume the terminator is there. The message
+  names no symptom, but the consequence follows directly (see Phase 2):
+  the walkers read past the end of the buffer.
+- **1.4 Record:** This is a hidden memory-safety fix. It is a validation
+  hardening that stops an out-of-bounds read.
 
-Record: OOB write fix with essentially no regression risk.
+### Phase 2: diff
+- **2.1 Record:** one file, `net/wireless/reg.c`, +2/-2, only in
+  `valid_regdb()`. A surgical change.
+- **2.2 Record:** In the loop, a zero `coll_ptr` used to `break` and
+  then `return true`. It now does `return true` directly, so behaviour
+  is the same. When the loop runs out of buffer without finding a
+  terminator, the function used to return true and now returns false.
+  Nothing else changes.
+- **2.3 Record:** the bug class is a missing bounds check (validator
+  gap), which leads to an out-of-bounds read. Validation runs on
+  `fw->data` and `fw->size`, and the image is then `kmemdup()`ed into
+  `global_regdb`. Two walkers trust the terminator:
+  - `query_regdb()` loops `while (country->coll_ptr)` with no size bound
+    (reg.c ~986).
+  - `reg_query_regdb_wmm()` uses the same loop (reg.c ~911).
 
-## Phase 3: Git history
-- **3.1** git blame: every line of this function comes from
-  ff53fce5c78ba2 (May 2024, merged for v6.10). It is an ancestor of
-  HEAD.
-- **3.2** No Fixes: tag. The effective origin is ff53fce5c78ba2, which
-  is in this tree.
-- **3.3** It is patch 3/3 of a series. Patch 1/3 (SER link map reset) is
-  unrelated. Patch 2/3, 39884f761fe68, adds a C2H skb length check in
-  `mac.c`; it is a separate code path and not a prerequisite.
-- **3.4** The author is a Realtek rtw89 developer. Ping-Ke Shih, who
-  applied it, is the rtw89 maintainer.
-- **3.5** No dependencies. `git apply --check` on 7.3.6 succeeds (hunk
-  at line 552, offset 6).
+  Without a terminator, both read past the end of the kmemdup'ed slab
+object. A garbage `coll_ptr` taken from beyond the buffer is then fed to
+`regdb_query_country()`, which dereferences `db + (coll_ptr << 2)`, up
+to about 256 KB past the base. `valid_country()` never checked that
+pointer.
+- **2.4 Record:** The fix is obviously correct and behaves identically
+  on every well-formed database. The only regression risk would be a
+  legitimate database without a terminator. That cannot happen in
+  practice: the existing walkers already depend on the terminator, and
+  the shipped database has one (checked below).
 
-Record: standalone; applies cleanly.
+### Phase 3: git history
+- **3.1 Record:** `git blame` puts the whole loop in 007f6c5e6eb45
+  ("cfg80211: support loading regulatory database as firmware file",
+  2015, v4.15 era). The bug has been there since then, so it exists in
+  this tree.
+- **3.2 Record:** there is no Fixes: tag. The effective origin is
+  007f6c5e6eb45, which is in this tree.
+- **3.3 Record:** the closest related commit is 73ec0cd32c6ad, "fix out-
+  of-bounds read in valid_rule()" (upstream 9d8ec0b5b529). It closes the
+  same class of bug, a malformed `regulatory.db` leading to an OOB read,
+  and **it is already in this 7.3.y tree**. Other reg.c commits (RCU
+  protection of the regdb pointer, NAN, RTNL reduction) are unrelated.
+  This patch is standalone.
+- **3.4 Record:** Emmanuel Grumbach is a long-time Intel wireless
+  developer, and the cfg80211 maintainer reviewed the patch.
+- **3.5 Record:** no prerequisites. `git apply --check` passes on v7.3.6
+  (hunk at offset +3).
 
-## Phase 4: Mailing list
-- **4.1** b4 dig found `[PATCH rtw-next 3/3]` (v1 only), cover letter
-  "add out-of-bound checking … reported by LLM tool". The only reply is
-  Ping-Ke's "3 patch(es) applied to rtw-next". No NAKs and no stable
-  discussion.
-- **4.2** Posted to linux-wireless by the maintainer.
-- **4.3** No bug report exists. It was found by an LLM tool.
-- **4.4** Siblings 39884f761fe68, 4b639de3bd853, 0a53612e780cd and
-  cfa33d16a4187 are similar rtw89 hardening patches, none in this tree.
-- **4.5** Nothing in `queue-7.3`. A different rtw89 WoW fix ("fix IE
-  length passed to cfg80211_find_ie()") went into 7.3.4.
+### Phase 4: mailing list
+- **4.1 Record:** `b4 dig -a` finds only v2 ("[PATCH v2 wireless-next]",
+  2026-09-22, posted twice). The committed patch is the latest version.
+  The thread I fetched has the patch and no replies, so there are no
+  objections and no stable discussion. It went to wireless-next rather
+  than the wireless fixes tree, which suggests the maintainers saw it as
+  hardening rather than an urgent fix.
+- **4.2 Record:** Johannes Berg (maintainer) gave the Reviewed-by.
+- **4.3 Record:** there is no bug report. The finding came from code
+  review assisted by an AI tool.
+- **4.4 Record:** single patch, not part of a series.
+- **4.5 Record:** I found no stable-specific discussion.
 
-## Phase 5: Code semantics
-- **5.1** Function changed: `rtw89_wow_get_aoac_rpt_reg()`.
-- **5.2** Its only caller is `rtw89_wow_get_aoac_rpt(rtwdev, false)`,
-  which runs during WoWLAN resume (`wow.c:1435`) before interrupts are
-  enabled.
-- **5.3** Callees: `rtw89_fw_msg_reg()` (H2C/C2H register exchange) and
-  `u32_get_bits()`.
-- **5.4** Reach: system resume with WoWLAN configured
-  (`hw->wiphy->wowlan` is set under CONFIG_PM for 8851B, 8852A, 8852B,
-  8852BT and 8852C). A user cannot control the value; only firmware can.
-- **5.5** The packet path in `mac.c` copies `gtk_rx_iv` whole and does
-  not index by `key_idx`. `rtw89_wow_update_key_info()` indexes
-  `gtk_rx_iv` with mac80211's `key->keyidx`, so this was the one
-  unchecked use.
+### Phase 5: semantics
+- **5.1 Record:** `valid_regdb()`.
+- **5.2 Record:** `valid_regdb()` is called from `regdb_fw_cb()` (the
+  async firmware load at init and on a regulatory hint) and from
+  `reg_reload_regdb()`. The second is reachable from
+  `NL80211_CMD_RELOAD_REGDB`, which has `GENL_ADMIN_PERM`.
+- **5.3/5.4 Record:** the consumers of the unchecked walk are
+  `query_regdb()`, which runs on every regulatory hint (country change,
+  driver hint), and `reg_query_regdb_wmm()`, which iwlwifi calls from
+  `iwl-nvm-parse.c:1868`. To trigger the bug, an attacker needs write
+  access to the firmware path. With
+  `CONFIG_CFG80211_REQUIRE_SIGNED_REGDB=y` they would also need a valid
+  signature, so the realistic case is `=n` or a distro-signed malformed
+  image. That means root/admin only.
+- **5.5 Record:** the sibling gap in `valid_rule()` was fixed the same
+  way and is already in this tree.
 
-## Phase 6: Local tree
-- **6.1** Tree is v7.3.6. The vulnerable code is present unchanged.
-- **6.2** Clean apply.
-- **6.3** No equivalent fix is present.
+### Phase 6: this tree
+- **6.1 Record:** the buggy loop is present byte for byte at
+  reg.c:823-832.
+- **6.2 Record:** the patch applies cleanly.
+- **6.3 Record:** no other fix for this gap is present. The valid_rule()
+  fix covers a different missing check.
 
-## Phase 7: Subsystem
-Realtek Wi-Fi 6/7 driver (8851B/8852x, common in laptops). IMPORTANT
-tier, actively developed.
+### Phase 7: subsystem
+- **7.1 Record:** wireless core regulatory code (cfg80211). IMPORTANT:
+  it affects every Wi-Fi system that loads `regulatory.db`.
+- **7.2 Record:** an actively developed area with mature parsing code.
 
-## Phase 8: Impact and risk
-- **8.1** Who is affected: rtw89 users who use WoWLAN.
-- **8.2** Trigger: firmware reports a key index of 4 or more during
-  resume. Normal firmware should not do this. The register field is 8
-  bits wide, so firmware bugs or corrupted register reads are the
-  realistic triggers. It is not user-triggerable.
-- **8.3** Failure mode: OOB write of 8 bytes into `rtw89_dev`, which can
-  corrupt a completion or state flags. Severity is HIGH if it happens,
-  but the probability is low.
-- **8.4** Benefit low to medium; risk very low (3 lines, error path
-  already handled). The trade favours inclusion.
+### Phase 8: impact and risk
+- **8.1 Record:** all cfg80211 users who load a firmware regdb.
+- **8.2 Record:** needs a malformed `regulatory.db`. Not reachable by
+  unprivileged users.
+- **8.3 Record:** when triggered, a slab OOB read past the kmemdup'ed
+  database while walking countries, and then wild reads up to about 256
+  KB away through an untrusted `coll_ptr`. The results are a KASAN
+  report, a possible oops, and garbage regulatory rules being applied.
+  Severity is MEDIUM-HIGH as memory safety, limited by the privilege
+  needed to trigger it.
+- **8.4 Record:** benefit is moderate: it closes the parser hole that
+  the already-backported valid_rule() fix left open. Risk is very low:
+  two lines, and only a database that would already be unsafe gets
+  rejected.
 
-## Phase 9: Synthesis
-**For:** it closes a real OOB write on device-supplied data; 3 lines;
-obviously correct; maintainer-applied; clean apply; code present since
-v6.10.
-**Against:** no observed failure; the trigger needs misbehaving
-firmware; it was found by a tool.
-**Unresolved:** whether any shipped firmware ever reports `key_idx` of 4
-or more.
+### Phase 9: synthesis
+- **For:** a real memory-safety gap in a parser of external input. The
+  fix is tiny and obviously correct, and reviewed by the maintainer. It
+  applies cleanly. The bug has existed since 2015 in this tree. A
+  sibling fix of the same class is already in 7.3.y, and this one
+  completes the hardening of the same validator. The shipped database is
+  unaffected.
+- **Against:** no reported crash. It needs root and an unsigned or
+  malformed database. The maintainers routed it via -next.
+- **Unresolved:** none that affect the decision.
+- **Stable rules checklist:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (OOB read is reachable).
+  3. Important: PASS, borderline (memory safety, privileged trigger).
+  4. Small: PASS (2 lines).
+  5. No new feature: PASS.
+  6. Applies: PASS.
+- **Exception category:** none applies.
 
-Stable rules checklist:
-1. Obviously correct: PASS (a trivial bounds check against
-   `ARRAY_SIZE`).
-2. Fixes a real bug: PASS (an unchecked index can write out of bounds).
-   The trigger is theoretical.
-3. Important: PASS, marginally. The failure is memory corruption, but
-   its probability is low.
-4. Small: PASS (+3 lines).
-5. No new features: PASS.
-6. Applies: PASS (`git apply --check` succeeded).
+### Verification
+- [Phase 1] Read the full commit message: Reviewed-by Johannes Berg,
+  Assisted-by tag, no Reported-by or Fixes:.
+- [Phase 2] Read `valid_regdb`, `valid_country`, `query_regdb`,
+  `reg_query_regdb_wmm`, `regdb_query_country` and `regdb_fw_cb`.
+  Confirmed the walkers loop on `coll_ptr` with no size bound, and that
+  `kmemdup(fw->data, fw->size)` is the stored copy.
+- [Phase 3] `git blame`: the loop comes from 007f6c5e6eb45 (2015),
+  present in this tree. 73ec0cd32c6ad (valid_rule OOB fix) is in v7.3.6.
+- [Phase 3] `git describe --contains 6c05e2aac50fc`: next-20260928.
+- [Phase 4] `b4 dig -a`: a single v2 posting to wireless-next. The
+  fetched thread has no replies.
+- [Phase 5] `git grep`: the iwlwifi caller of `reg_query_regdb_wmm`, and
+  `nl80211_reload_regdb` with `GENL_ADMIN_PERM`.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` succeeds
+  (offset 3).
+- [Phase 8] Parsed the local `/lib/firmware/regulatory.db` (6348 bytes,
+  version 20): terminator at offset 736 after 182 countries, so
+  legitimate databases are unaffected.
+- UNVERIFIED: no actual KASAN reproduction was run. The OOB read is
+  inferred from reading the code.
 
-Exception category: none. It is a plain hardening fix that bounds a
-device-supplied index.
-
-Risk is about as low as a change gets, and it removes a write past the
-end of a kernel array. That matches how small bounds checks on device or
-firmware supplied indices are usually handled in stable.
-
-## Verification
-- [Phase 1] Read the commit message of cab0aec92072f: two SoBs and a
-  Link:, no other tags.
-- [Phase 2] `core.h`: `u8 gtk_rx_iv[4][8]` in `struct
-  rtw89_wow_aoac_report`, which is embedded in `rtw89_wow_param` ahead
-  of `wait`. `fw.h:68`: `RTW89_C2HREG_AOAC_RPT_1_W0_KEY_IDX GENMASK(23,
-  16)`, so the field ranges 0 to 255.
-- [Phase 3] `git blame -L 550,560 wow.c` points at ff53fce5c78ba2, which
-  `git describe --contains` places in the v6.10 merge window. `merge-
-  base --is-ancestor` confirms it is in HEAD. The fix itself is not in
-  HEAD.
-- [Phase 3] `git show 39884f761fe68`: sibling patch, a separate `mac.c`
-  length check, not a prerequisite.
-- [Phase 4] `b4 dig -a`: a single v1 series. The mbox contains only the
-  cover letter ("reported by LLM tool") and the maintainer's "applied"
-  reply. No stable mention.
-- [Phase 4] `~/stable-queue`: no queued rtw89 WoW patch for 7.3.
-  `releases/7.3.4` contains the IE length WoW fix.
-- [Phase 5] grep: the only caller is `rtw89_wow_get_aoac_rpt(rtwdev,
-  false)` at `wow.c:631`, called from the resume path at `wow.c:1435`.
-  The error is logged and resume continues.
-- [Phase 5] `wowlan_stub` is set for 8851B, 8852A, 8852B, 8852BT and
-  8852C, and `wiphy->wowlan` is set under CONFIG_PM.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeds with offset 6.
-- UNVERIFIED: whether any real firmware reports `key_idx` of 4 or more.
-  No such report was found.
-- UNVERIFIED: whether USB-attached rtw89 devices reach this WoW path. It
-  does not affect the verdict.
+The fix closes a real out-of-bounds read in the regulatory-database
+parser, the same class of hole as the valid_rule() fix this tree already
+carries. It is two lines, obviously correct, and applies cleanly.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/wow.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/wireless/reg.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/wow.c b/drivers/net/wireless/realtek/rtw89/wow.c
-index 178c59692b13f..c3ac4c313fd05 100644
---- a/drivers/net/wireless/realtek/rtw89/wow.c
-+++ b/drivers/net/wireless/realtek/rtw89/wow.c
-@@ -552,6 +552,9 @@ static int rtw89_wow_get_aoac_rpt_reg(struct rtw89_dev *rtwdev)
- 	aoac_rpt->key_idx =
- 		u32_get_bits(c2h_info.u.c2hreg[0], RTW89_C2HREG_AOAC_RPT_1_W0_KEY_IDX);
- 	key_idx = aoac_rpt->key_idx;
-+	if (key_idx >= ARRAY_SIZE(aoac_rpt->gtk_rx_iv))
-+		return -EINVAL;
-+
- 	aoac_rpt->gtk_rx_iv[key_idx][0] =
- 		u32_get_bits(c2h_info.u.c2hreg[1], RTW89_C2HREG_AOAC_RPT_1_W1_IV_0);
- 	aoac_rpt->gtk_rx_iv[key_idx][1] =
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index bd83743fb35d0..903e88297ce25 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -823,13 +823,13 @@ static bool valid_regdb(const u8 *data, unsigned int size)
+ 	country = &hdr->country[0];
+ 	while ((u8 *)(country + 1) <= data + size) {
+ 		if (!country->coll_ptr)
+-			break;
++			return true;
+ 		if (!valid_country(data, size, country))
+ 			return false;
+ 		country++;
+ 	}
+ 
+-	return true;
++	return false;
+ }
+ 
+ static void set_wmm_rule(const struct fwdb_header *db,
 -- 
 2.53.0
 
