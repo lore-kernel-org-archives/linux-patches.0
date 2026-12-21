@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874476;
-	b=vr9gYJC2s5RJg6SBz7eGa2Vp5r+yhc83LCXmFkKPlHrBqXnQ/NgvQSnABki0ZiEJUggs
-	 6lChmtr4t4WYK0cA/QxkAhpD7jSvTHz/Z1psDeDbP6zDAoknkwQskQb++sv3CEOMqPoMY
-	 HKJAkv/VzQe+kphe/e2PpHudxpLtn/13+m4rvst9gPIA2P6MRLT7Dp/pnCYZ3Mdh8INkr
-	 c7pyNy880S+ThXXuvhWoachKT4HdMLSadXdDKmUU+JJW/7hHi04kISVIzkg8/x6GTuhxU
-	 Pd3W4aLcn7Cm/OZUi/xAp4EMyN8YdQ2vb4LoIvgSHWJSQrBuBzVI7Mvlrg7JmHQvnVQ==
+	t=1797874477;
+	b=1M2oKAwj5JGKsJ/KTLQLaELKpR/AKBt5fwqm/xbdp2UXXjObV9UkVkY95lh5NTb2+IsF
+	 Vsdp89ACq1LIqDOSAbN0IV87OcQIDxdeVwMBoNRjp1hSaXeKtimnLBzBjz3PpXJKzIMTG
+	 Hmnimd49ZG9Cl28iHGRIUxoxMFozzQVVsO4SeGhU97SFrad6oUIei3rSMVQPdACxWpR39
+	 GDqbkksiRswbYfZJFSa2SC5Zl849UvIQz90Xoeohn5GKzQ0tT1rxkrU6nR2YOMVQDmErE
+	 VEvtawFW+WjBj61NLnqQD0WsIkk2jdTFTwu0fFXbj4SZlX5B6WaPk4t7q57Y5R+L1NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874477;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SRXBS8AGOPdC2soJvYpME7MhryK8Hz+HFo8r/b3VHUg=;
-	b=rqQjRHBI1UKu9F/De+NJScyJUpwAqfDdm9/K7HNWj5fssesnXBvY2lsW9wWw9HPMY0as
-	 mUqIdoKAaByE2E/AUgM5XTncHm2OGcTkJPPvNYIOzmmtafso+D7vFa5n7bgyIX8wFtM/y
-	 FiJhzkxU3WlLQs2GU4YJ4NsU+6yfJjxN2TWHCpO+5cewxqbjC1y+97yZyuiDG2Os1gNGl
-	 Mg/jJ2dVQA6K03tVs4iGbXWulg6zonFNam1zimHeU6gk3nn9NWO2V8/XC3HuvrjgkJ/Fv
-	 rBh3r9iabMSDY9Xl8T+bnVXRXBKpunuXlGrCGLANTpGNN+IHYfyides+exSSOn/oH8w==
+	bh=IIT2ukz08VTRg+8hbAqG5N/r+GaecwCXe2iqECVidls=;
+	b=VpTPPi1StXUA6wpBmza36uss81iYh+GJl3LgzTD8MiYcfZQsDhOYmXDEiVF2KN1H2k5W
+	 xUhOzXvlMCwjOe/YiVI2xlfolqyLshrA071u9sjizi49tys4SUjqQuBJANivI4cjC9gMG
+	 IGRFy4ClwPo0iq5j/u9UjzZB6NgLHEvXGkaDvpDdAJE7k3HwMhVjlN6xIHffW8A4Pk8uG
+	 DtsK8nxR9lMckC5J1z1Gooz7+Myw1cb5J4uwSJSTUuIOjcENhc3tANEAEowUO6huz/qTy
+	 y3sut5Jxdci8wv8CGfAsAo+s5u91fgSqmcWYOAcESD4AtnUlEcbzlnSguThajnDdMTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYEOKAy3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFPXSOid;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F10611D7C8;
-	Mon, 21 Dec 2026 17:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E93611D7E7;
+	Mon, 21 Dec 2026 17:34:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYEOKAy3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2BD81F000D9;
-	Mon, 21 Dec 2026 17:34:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFPXSOid
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF831F000DB;
+	Mon, 21 Dec 2026 17:34:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874476;
-	bh=SRXBS8AGOPdC2soJvYpME7MhryK8Hz+HFo8r/b3VHUg=;
+	s=k20260515; t=1797874477;
+	bh=IIT2ukz08VTRg+8hbAqG5N/r+GaecwCXe2iqECVidls=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KYEOKAy3NYgNbV7Z9CYiSKrl5vrxmxZBMB1IMtb2u4HwA90Ey/Zv6s8JQprsOZKsT
-	 lEr004fh7So6w1TmRvXJFY3OI4tCYL0dA6iIzmMIelFnpVwRgBiaPeov3U9kJWkldX
-	 Wao3jHWDblED7cvyeBqw0+XxjXMYLKVqujAJnePhpwl5fpI5aZq/PpTWYS653eWuWw
-	 MCV7HzNTV3IpMHMw7wUzvDGzn8vlqDJKUtI0diGXH/UTyIg+eDwBFAp32yZ8tUva7D
-	 CXroEnYuklPRCLyQNNKdQwtz/iyB2vHuBehOj0byUYTpG67ILk8SMxGj7ux1PhS9Mw
-	 QbxKsm0AoI8cg==
+	b=ZFPXSOidnmLDih+iVXIE9t1cwUXZ8C5ZtkVe62NS0YUyZsznr3A8YWcgllY+dGbtJ
+	 eNaXoYoLHdN4xGg8bWbtF5lokb8zGUpVrUKAu9DDkvRDsdwX5TNC81QILR9rJaCCUV
+	 JpNzf18p4YbjLY4Kg+Fqy1qQ9grCmax/Owq6rdf3jW469pjzH67u1a6S6M6aogKymP
+	 EIHgJ0HpnJYAIp/WM74kTaH1aM3CtjC2p17v1E2Pw385K4apQrgmVIC9DginYmWaUv
+	 71MsDuIaM88/4xkjzYEdez3spXCNhhqxFdctlHAvTtbKChqykGchQ8gYWx36Il4IfZ
+	 Rr/O7wU4sLMzA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andrei-Alexandru Bleortu <me@andrei-z.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Aaron Kling <webgeek1234@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: keep the BSS color while a color change is pending
-Date: Mon, 21 Dec 2026 12:00:02 -0500
-Message-ID: <20261221171316.1184659-687-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] Bluetooth: btbcm: Add entry for BCM4356A3 UART bluetooth
+Date: Mon, 21 Dec 2026 12:00:03 -0500
+Message-ID: <20261221171316.1184659-688-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,339 +72,270 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andrei-Alexandru Bleortu <me@andrei-z.com>
+From: Aaron Kling <webgeek1234@gmail.com>
 
-[ Upstream commit cd9c0566b5b3ccff979b47dbb4abc9e4ad1ada30 ]
+[ Upstream commit 371d16580886bafdb1203b0818cdeafd153bbf08 ]
 
-When a BSS color change starts, mac80211 tells the driver that the BSS
-color is disabled, as the Beacon frames say during the countdown, but it
-also sets the color to 0. While the BSS Color Disabled subfield is 1, an
-HE STA shall keep using its nonzero color, the one it used before, in the
-BSS_COLOR of the HE PPDUs it transmits (IEEE Std 802.11-2024, 26.11.4),
-and a driver can only do so if it still knows the color.
+This patch adds the device ID for the bluetooth chip used in the
+Nvidia specific Broadcom BCM4356 PCI-E WiFi / UART BT chip.
 
-Keep the current color and only clear enabled.
+Startup log:
 
-Assisted-by: LLM
-Signed-off-by: Andrei-Alexandru Bleortu <me@andrei-z.com>
-Link: https://patch.msgid.link/e696e399eee2f42c2907c45c85aa894705bee1bf.1791111135.git.me@andrei-z.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+  Bluetooth: hci0: BCM: chip id 122
+  Bluetooth: hci0: BCM: features 0x0f
+  Bluetooth: hci0: BCM4356A3
+  Bluetooth: hci0: BCM4356A3 (001.004.009) build 0000
+  Bluetooth: hci0: BCM4356A3 'brcm/BCM4356A3.nvidia,p2894-2551-b00.hcd' Patch
+  Bluetooth: hci0: BCM: features 0x0f
+  Bluetooth: hci0: BCM4356A3 37.4MHz Class 1.5 Nvidia mDarcy-0108
+  Bluetooth: hci0: BCM4356A3 (001.004.009) build 0109
+
+Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `cd9c0566b5b3` to the checked-out Linux `v7.3.6` tree.**
-During a BSS color-change countdown, this tree overwrites the access
-point’s current color with zero before notifying the driver. The patch
-preserves the current color while clearing the enabled flag. That
-changes a real firmware input on supported MediaTek access points. The
-upstream patch applies cleanly, and the patched `cfg.c` compiled against
-the local kernel configuration. [Faulty call](/home/sasha/linux-
-cve/net/mac80211/cfg.c:5801) · [MT7915 firmware
-command](/home/sasha/linux-
-cve/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c:4079) · [MT7996
-firmware command](/home/sasha/linux-
-cve/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c:5065)
+I've finished checking; here is the full analysis.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: mac80211`. Action verb `keep`. Preserve
-the current BSS color while a change is pending. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Andrei-Alexandru
-Bleortu <me@andrei-z.com>` · `Link:` to the [original submission](https:
-//patch.msgid.link/e696e399eee2f42c2907c45c85aa894705bee1bf.1791111135.g
-it.me@andrei-z.com) · `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>`. These are all four trailers. |
-| 1.3 Body | The author cites IEEE 802.11-2024 §26.11.4: the AP
-continues transmitting its previous nonzero color in HE PPDUs during the
-disabled interval. mac80211 discards the value the driver needs to do
-that. The message gives no affected kernel version, crash trace, or
-observed client outage. [Submitted
-patch](https://lists.openwall.net/linux-kernel/2026/10/04/400) |
-| 1.4 Hidden fix | The subject uses “keep,” but the body identifies a
-specific state-transition bug. The diff corrects the value delivered to
-drivers during that transition. |
+**Step 1.1 (subject).** Record: [Bluetooth: btbcm] [Add] [adds the UART
+subversion-table entry for the BCM4356A3 chip so the driver can name it
+and load its firmware]
 
-### Phase 2 — Diff analysis
+**Step 1.2 (tags).** Record: The only tags are Signed-off-by: Aaron
+Kling (author) and Signed-off-by: Luiz Augusto von Dentz (Bluetooth
+maintainer, who applied it). There are no Fixes:, Reported-by:, Tested-
+by:, Reviewed-by: or Link: tags, which is expected for this pipeline.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `net/mac80211/cfg.c`, one hunk in
-`ieee80211_color_change()`, three lines added and one removed. One call
-argument changes. |
-| 2.2 Before and after | On the `if (changed)` branch, the helper
-previously received `(color = 0, enabled = 0)`. It now receives `(color
-= link_conf->he_bss_color.color, enabled = 0)`. The requested
-replacement color is already stored separately in `color_change_color`.
-Successful finalization publishes that value with `enabled = 1`.
-[Start](/home/sasha/linux-cve/net/mac80211/cfg.c:5795) ·
-[Finalization](/home/sasha/linux-cve/net/mac80211/cfg.c:5645) |
-| 2.3 Mechanism | A logic error conflates the color value with its
-enable flag. The notification helper writes both arguments into the link
-configuration, sets `BSS_CHANGED_HE_BSS_COLOR`, and also propagates the
-values to matching nontransmitting BSS profiles. [Notification
-helper](/home/sasha/linux-cve/net/mac80211/cfg.c:5598) |
-| 2.4 Quality | The replacement reads the same link configuration the
-helper updates, under the existing wiphy lock. The change is confined to
-the pending notification. Regression risk is low and concentrated in how
-drivers consume a nonzero color together with a cleared enable flag. |
+**Step 1.3 (body).** Record: The chip is the Nvidia-specific Broadcom
+BCM4356 combo part (PCIe Wi-Fi, UART Bluetooth). The startup log shows
+lmp_subver 001.004.009 (0x2409) and firmware
+`brcm/BCM4356A3.nvidia,p2894-2551-b00.hcd` loading once the entry
+exists. The symptom without the entry is not stated in the message;
+Phase 2 works it out from the code.
 
-### Phase 3 — Git history
+**Step 1.4 (hidden fix?).** Record: This is a hardware-enablement table
+entry, the btbcm equivalent of a device ID. It is not a disguised bug
+fix, but it does fix "this controller never gets its firmware patch
+loaded under the standard name".
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | Blame attributes the current call to
-`414e736c3db0`, which converted color changes to per-link handling. The
-original implementation, `5f9404abdf2a` (“mac80211: add support for BSS
-color change”), already passed `(0, 0)`. Ancestry checks place its first
-mainline release at **v5.15** and confirm it is in local `HEAD`. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer. The introducing diff
-independently establishes the origin. |
-| 3.3 Related history | `eb87d3e08992` added notification of
-nontransmitting BSS profiles. `414e736c3db0` added per-link handling.
-`f600832794c9` reworked transmitting-profile lookup. The zero argument
-survived these changes. The submitted candidate was patch 2/2. |
-| 3.4 Author | The path-limited author search found this candidate
-through its upstream commit and no earlier mac80211 commit by Andrei-
-Alexandru Bleortu in that history. The listed mac80211 maintainer,
-Johannes Berg, committed and signed it. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:15661) |
-| 3.5 Prerequisites | The local tree has the helper, the per-link
-configuration, and both color fields. The candidate references no symbol
-introduced by patch 1. Its standalone application and compilation were
-verified. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list research
+**Step 2.1.** Record: One file, `drivers/bluetooth/btbcm.c`, with +1/−0.
+It changes only the `bcm_uart_subver_table[]` static data. Scope: a
+single-line table addition.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` found the October 4 submission by
-author and subject after its patch-ID query returned a server error. `b4
-dig -a` identified one revision of this color patch. The posted version
-included a three-line explanatory comment omitted from the commit. The
-functional edit matches. The retrieved thread contained no objection,
-requested revision, or stable nomination for patch 2. [Original submissi
-on](https://patch.msgid.link/e696e399eee2f42c2907c45c85aa894705bee1bf.17
-91111135.git.me@andrei-z.com) |
-| 4.2 Recipients | `b4 dig -w` identified Johannes Berg, Felix Fietkau,
-`linux-wireless`, `linux-kernel`, and the author. Berg’s maintainer
-sign-off is recorded. The commit carries no formal `Reviewed-by` or
-`Tested-by` trailer. |
-| 4.3 Report and testing | The link is a patch submission. The cover
-letter reports that the series ran with the companion ath11k changes on
-the QCN9074 and IPQ5018 radios of two U6 Enterprise APs. The companion
-color patch specifically records testing on QCN9074. I found no
-independent user report or over-the-air capture establishing client
-impact. [Author’s hardware report](https://lore-
-kernel.gnuweeb.org/linux-
-wireless/cover.1791111135.1.git.me%40andrei-z.com/) · [ath11k test
-record](https://lore-kernel.gnuweeb.org/ath11k/c180e6f0f96e4d27d96130aae
-f7d7d363b67e549.1791111136.git.me%40andrei-z.com/) |
-| 4.4 Series context | Patch 1 adds a station airtime-weight operation.
-The later discussion of its rejection concerns that operation. The
-separate ath11k color patch fixes a second place that discards the color
-when building `WMI_VDEV_PARAM_BSS_COLOR`. Local ath11k needs that driver
-change for the transmit parameter to retain the color. Local MT7915 and
-MT7996 already encode color and enable separately. [ath11k
-submission](https://lkml.iu.edu/2610.0/06818.html) · [Local ath11k
-code](/home/sasha/linux-cve/drivers/net/wireless/ath/ath11k/mac.c:3815)
-|
-| 4.5 Stable discussion | The stable archive’s mbox search returned “No
-results found” for both the exact subject and a query pairing “BSS Color
-Disabled” with “countdown.” I found no stable-specific nomination or
-objection in those searches. |
+**Step 2.2.** Record: `btbcm_initialize()` (btbcm.c:565) reads
+`lmp_subver` and looks it up in `bcm_uart_subver_table` for UART buses.
+- **Before:** 0x2409 is not in the table, so `hw_name` is NULL. The only
+  firmware names tried are `brcm/BCM.<board>.hcd` and `brcm/BCM.hcd`. If
+  neither exists, the driver logs "BCM: firmware Patch file not found"
+  and the controller keeps running its ROM firmware ("build 0000").
+- **After:** `hw_name = "BCM4356A3"`. It tries
+  `brcm/BCM4356A3.<board>.hcd` and `brcm/BCM4356A3.hcd` first, then
+  still falls back to the two generic names.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3.** Record: Category (h), a hardware ID-table addition. It
+maps the chip's subversion to its name so the chip-specific firmware
+patch file gets found.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `ieee80211_color_change()` is the sole
-modified function. |
-| 5.2 Callers | mac80211 registers it as the cfg80211 `.color_change`
-callback. `nl80211_color_change()` reaches it through
-`rdev_color_change()` from the `NL80211_CMD_COLOR_CHANGE_REQUEST`
-Generic Netlink handler. [Registration](/home/sasha/linux-
-cve/net/mac80211/cfg.c:6125) · [Dispatch](/home/sasha/linux-
-cve/net/wireless/rdev-ops.h:1474) |
-| 5.3 Callees | The function prepares the probe response and beacon,
-records the target color, and reports that the change started. A pending
-update reaches `ieee80211_color_change_bss_config_notify()` and then the
-driver’s `link_info_changed` or `bss_info_changed` callback. The
-immediate-completion branch calls `ieee80211_color_change_finalize()`.
-[Color-change path](/home/sasha/linux-cve/net/mac80211/cfg.c:5752) ·
-[Driver dispatch](/home/sasha/linux-cve/net/mac80211/driver-ops.c:493) |
-| 5.4 Reachability | Userspace can request the change on an up AP with
-an active beacon and `NL80211_EXT_FEATURE_BSS_COLOR`. The command
-requires `CAP_NET_ADMIN` in the relevant user namespace. A successful
-request with a beacon countdown greater than one exercises the pending
-path. [Request checks](/home/sasha/linux-
-cve/net/wireless/nl80211.c:18985) · [Command
-permissions](/home/sasha/linux-cve/net/wireless/nl80211.c:20611) ·
-[Capability enforcement](/home/sasha/linux-
-cve/net/netlink/genetlink.c:1186) |
-| 5.5 Similar patterns | The ordinary AP beacon-update path already
-changes the color-enable flag independently. For supported AP hardware
-BSS slots, MT7915 and MT7996 copy the numeric color into a firmware
-command even when disabled. This establishes a concrete standalone
-effect in this checkout. [Beacon update](/home/sasha/linux-
-cve/net/mac80211/cfg.c:2016) · [MT7915](/home/sasha/linux-
-cve/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c:4079) ·
-[MT7996](/home/sasha/linux-
-cve/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c:5065) |
+**Step 2.4.** Record: The change is obviously correct. 0x2409 does not
+appear anywhere else in the file, so it cannot collide with an existing
+entry. The generic fallback names stay in the search list, so anyone who
+had renamed firmware to `BCM.hcd` keeps working. Regression risk is
+essentially zero.
 
-### Phase 6 — Local-tree cross-check
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile independently reports `7.3.6`. The zeroing
-call is present at [cfg.c line 5801](/home/sasha/linux-
-cve/net/mac80211/cfg.c:5801). |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted the exact upstream hunk with a 32-line offset. I
-applied it to a temporary copy of the `HEAD` file and built `cfg.o` with
-Kbuild against this checkout’s configuration. Compilation succeeded. |
-| 6.3 Equivalent fix | The local file history includes related beacon
-and multi-BSSID changes. Direct inspection confirms the live call still
-overwrites the color, and the driver notification helper stores the zero
-it receives. |
+**Step 3.1.** Record: The table and lookup logic have been in btbcm for
+many years. The most recent change to the table in this tree is
+04c217a7fc8f2 ("Add entry for BCM4343A2"), merged for v7.1 and present
+here. The diff inserts the new line right after it.
 
-### Phase 7 — Subsystem context
+**Step 3.2.** Record: There is no Fixes: tag. The "bug" is a missing
+table entry for hardware that predates this tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** mac80211 provides shared wireless
-behavior across drivers. This defect concerns access points using BSS
-color changes. |
-| 7.2 Activity | The 20 most recent local `net/mac80211` commits include
-beacon, encryption, queue, and mesh fixes. The subsystem is active,
-while ancestry traces this particular behavior to the original color-
-change implementation. |
+**Step 3.3.** Record: In linux-next, btbcm.c has 371d16580886b (this
+commit) on top of c5b9532d041b0 ("Add Synaptics 4384 chip support").
+That commit added the BCM4384A0/B0 entries, which appear only as
+trailing context in the shown diff and are not needed. The patch is
+standalone.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: The author is an external contributor
+(Tegra/Shield community). It was applied by the subsystem maintainer.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Operators of color-change-capable mac80211 HE
-access points. MT7915 and MT7996 provide concrete local examples where
-the corrected value reaches the firmware command. |
-| 8.2 Trigger | An authorized AP color change enters its pending-
-notification branch while the current color is nonzero. The incorrect
-assignment is deterministic whenever those conditions hold. Deployment
-frequency is unverified. |
-| 8.3 Severity | **MEDIUM.** mac80211 gives supported drivers the wrong
-transmit-color configuration during the countdown. The evidence
-establishes the incorrect firmware input. Packet loss, disassociation,
-and throughput degradation attributable to it were unverified. |
-| 8.4 Risk versus benefit | **Moderate, targeted benefit and low
-regression risk.** One argument restores information that existing
-drivers consume. The verified limitation is ath11k’s separate handling
-of its transmit parameter. |
+**Step 3.5.** Record: There are no dependencies. `git apply --check` of
+371d16580886b on v7.3.6 succeeds ("Hunk #1 succeeded at 506 (offset -2
+lines)").
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-**9.1 Record:** The case for backporting rests on the long-standing
-local bug, a reachable AP operation, two concrete firmware consumers,
-reported hardware testing, clean application, and successful
-compilation. The limiting evidence is that the hardware report covers
-combined patches and the client-visible effect was not measured
-independently.
+**Step 4.1.** Record: `b4 dig -a` finds v1 (2026-07-17, msgid
+20260717-bcm4356a3-bt-v1-1-…) and a RESEND (2026-09-14). On the RESEND,
+Luiz asked for a startup log. Aaron supplied one from an "Nvidia SHIELD
+TV 2019 Pro", and Luiz asked him to respin with that log in the message.
+The committed version carries it. There were no NAKs or technical
+objections.
 
-**9.2 Record:**
+**Step 4.2.** Record: linux-bluetooth and Luiz were on the thread, and
+Luiz applied it.
 
-| Stable criterion | Assessment |
-|---|---|
-| Obviously correct and tested | **PASS.** The field has the required
-current value, the author reports combined hardware testing, and the
-local patched object compiles. |
-| Fixes a real bug affecting users | **PASS.** A supported AP operation
-sends zero in an existing firmware configuration field. |
-| Important issue | **PASS.** A deployed wireless protocol operation
-supplies incorrect transmit configuration. The local stable rules allow
-concrete functional defects of this kind. Severity is medium. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| Small and contained | **PASS.** One argument, one hunk, one file,
-`+3/−1`. |
-| No new feature or API | **PASS.** The fix uses the existing callback
-and configuration field. |
-| Applies to the local tree | **PASS.** The exact hunk applies without
-modification and the patched object builds. |
+**Step 4.3.** Record: There is no separate bug report. The real-hardware
+evidence is the author's boot log.
 
-**9.3 Record:** No exception category applies. This qualifies as a
-functional bug fix.
+**Step 4.4.** Record: It is a single patch, not part of a series.
 
-**9.4 Record:** Backport the mac80211 commit on its own merits to
-`v7.3.6`. The verified correction to the MediaTek firmware commands is
-sufficient to justify it independently of the ath11k follow-up.
+**Step 4.5.** Record: A lore search of stable-list mail found 95
+matches. The release announcements include an earlier btbcm table
+addition ("Add entry for BCM4335C0 UART bluetooth") shipped in several
+stable releases, so this kind of entry has gone to stable before. I
+found no stable discussion of this specific commit.
 
-### Verification
+## Phase 5: Semantic analysis
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, `HEAD`, Makefile, and project-memory
-location. The matching project directory had no memory index. A path-
-limited upstream subject search found
-`cd9c0566b5b3ccff979b47dbb4abc9e4ad1ada30`. `git show` confirmed the
-subject, body, author, committer, and four trailers. |
-| 2 | Compared the supplied preimage and postimage Git blobs, obtained
-`+3/−1` with `--numstat`, and read the local start, notification, and
-finalization functions. The sole functional difference is the color
-argument. |
-| 3 | Used line-limited blame, inspected the introducing diff, and
-checked ancestry against `v5.14`, `v5.15-rc1`, `v5.15`, and `HEAD`.
-Path-limited recent-history, author, and message searches identified the
-per-link conversion and related changes. `MAINTAINERS` confirmed Berg’s
-role. |
-| 4 | Ran `b4 dig` in its default, revisions, recipients, and saved-
-thread modes. Read the four-message mac80211 thread and the three-
-message ath11k thread. Direct lore web and Atom fetches failed, but the
-mbox retrieval and archive searches succeeded. The stable queries had
-zero matches. The author’s attribution to the 2024 IEEE clause was
-verified in the submission. Independent inspection of the full 2024
-clause was unavailable. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
-traced the nl80211 handler, permission check, cfg80211 callback,
-mac80211 notification, and driver firmware encoders. Checked the feature
-advertisements and AP hardware-slot guards for both MediaTek examples. |
-| 6 | Confirmed `v7.3.6` with `git describe`, the Makefile, and the
-configured kernel release. Checked local file history and the current
-implementation. The exact patch passed `git apply --check`, and Kbuild
-produced an x86-64 `cfg.o` from the patched temporary copy. The
-checkout’s `cfg.c` matched `HEAD` afterward. |
-| 7 | Inspected the mac80211 maintainer entry, Kconfig, and the latest
-20 path-limited subsystem commits. |
-| 8 | Checked the request gates, beacon countdown branch, independent
-color and enable fields, and ath11k’s disabled-value encoding. Local
-radio behavior, packet captures, deployment frequency, and client
-symptoms remain unverified. |
-| 9 | Compared the verified results with the checkout’s stable rules.
-The decision relies on incorrect driver and firmware configuration
-demonstrated in this tree. |
+**Step 5.1.** Record: No function changes; only the
+`bcm_uart_subver_table` data.
+
+**Step 5.2.** Record: The table is used only in `btbcm_initialize()`
+(btbcm.c:613–621), which runs during controller setup for UART Broadcom
+devices driven by hci_bcm.
+
+**Step 5.3.** Record: The resulting `hw_name` feeds the log output and
+the firmware filename list passed to `firmware_request_nowarn()`.
+
+**Step 5.4.** Record: The path is reachable at device setup when hci_bcm
+attaches to a UART controller reporting subver 0x2409. It is not
+reachable by unprivileged users and has no security relevance.
+
+**Step 5.5.** Record: There is a long string of identical one-line
+additions in this file (BCM4343A2, BCM4373A0, BCM43430B0, BCM4335A0,
+BCM4334B0, BCM4359C0, BCM2076B1, …).
+
+## Phase 6: Local tree (v7.3.6)
+
+**Step 6.1.** Record: `git describe` gives v7.3.6. The table and lookup
+are present, the 0x2409 entry is absent, and the BCM4356A2/BCM4343A2
+neighbours are present. The Shield TV base DT
+(`tegra210-p2894-0050-a08.dts`, "nvidia,darcy") exists here, but it has
+no Bluetooth node. The p2894-2551-b00 board in the log is not in
+mainline, so this hardware is reached through out-of-tree DTs or
+btattach.
+
+**Step 6.2.** Record: Applies cleanly (offset −2).
+
+**Step 6.3.** Record: No other fix for this chip exists in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: drivers/bluetooth (Broadcom UART firmware loader).
+PERIPHERAL: it is driver- and hardware-specific.
+
+**Step 7.2.** Record: The file sees moderate activity, and table
+additions arrive regularly.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Affects only owners of devices with a BCM4356A3
+UART Bluetooth controller, such as Nvidia Shield TV 2019 units running
+mainline-based kernels.
+
+**Step 8.2.** Record: Triggers on every boot or attach of such a
+controller.
+
+**Step 8.3.** Record: Without the entry, the chip-specific firmware
+patch is never found under its proper name. Bluetooth runs on unpatched
+ROM firmware or needs a non-standard `BCM.hcd` rename. Severity is
+MEDIUM as a hardware-enablement issue, not a crash.
+
+**Step 8.4.** Record: Benefit is moderate for a small user population.
+Risk is extremely low: a one-line const-table entry with a unique key,
+and the old fallback names are still tried. Benefit clearly outweighs
+risk.
+
+## Phase 9: Synthesis
+
+**For:**
+- It is a one-line hardware ID-table addition to an existing driver, the
+  standard "new device ID" exception.
+- It was tested on real hardware (boot log in the message) and applied
+  by the maintainer after review.
+- It applies cleanly and has no dependencies.
+- Identical btbcm entries have shipped in stable before.
+
+**Against:**
+- The user base is niche, and the mainline DT lacks a Bluetooth node for
+  the Shield TV, so most users run out-of-tree DTs or btattach.
+- It does not fix a crash.
+
+**Unresolved:** I did not confirm whether the BCM4356A3 firmware file is
+shipped in linux-firmware.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (boot log on real hardware).
+2. Fixes a real issue: PASS (chip-specific firmware is not loaded
+   without the entry).
+3. Important issue: covered by the exception category rather than
+   severity.
+4. Small and contained: PASS (+1 line).
+5. No new features or APIs: PASS (ID entry for an existing driver).
+6. Applies to the local tree: PASS.
+
+**Exception category:** device ID / hardware enablement entry for an
+existing driver.
+
+## Verification
+- [Phase 1] Read the commit message of 371d16580886b in linux-
+  next/master. Only two SoB tags; the boot log shows subver 001.004.009.
+- [Phase 2] Read `btbcm_initialize()` (btbcm.c:565–690). Confirmed the
+  lookup, the `hw_name`-based firmware names, the generic fallbacks, and
+  the "Patch file not found" error path.
+- [Phase 2] `grep 0x2409 drivers/bluetooth/btbcm.c` returned nothing, so
+  there is no key collision.
+- [Phase 3] `git log -- drivers/bluetooth/btbcm.c` on HEAD and linux-
+  next. The only linux-next commit beyond 04c217a7fc8f2, apart from this
+  one, is c5b9532d041b0, and it is not needed.
+- [Phase 3] `git merge-base --is-ancestor 04c217a7fc8f2 HEAD` succeeded,
+  so the BCM4343A2 neighbour line is present.
+- [Phase 3/6] `git apply --check` of the format-patch succeeded with
+  offset −2.
+- [Phase 4] `b4 dig -a`: v1 on 2026-07-17 and a RESEND on 2026-09-14.
+- [Phase 4] `b4 dig -m` thread: the maintainer asked for a log, the
+  author provided a Shield TV 2019 Pro log, and the maintainer asked for
+  a respin including it. No objections.
+- [Phase 4] `lei q` on stable-list mail: release announcements include
+  "btbcm: Add entry for BCM4335C0 UART bluetooth" as a precedent.
+- [Phase 5] Confirmed `bcm_uart_subver_table` has a single user, at
+  btbcm.c:613–621.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+  `tegra210-p2894-0050-a08.dts` exists with no Bluetooth node, and no
+  `p2894-2551` DT is in the tree.
+- UNVERIFIED: whether linux-firmware ships BCM4356A3 firmware (it does
+  not affect the verdict).
+
+A one-line ID-table entry for an existing driver, tested on real
+hardware, applies cleanly, and carries almost no regression risk. It
+fits the device-ID exception in the stable rules.
 
 **YES**
 
- net/mac80211/cfg.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/bluetooth/btbcm.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index 070c421a41974..30d783e34e472 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -5832,7 +5832,9 @@ ieee80211_color_change(struct wiphy *wiphy, struct net_device *dev,
- 	cfg80211_color_change_started_notify(sdata->dev, params->count, link_id);
- 
- 	if (changed)
--		ieee80211_color_change_bss_config_notify(link, 0, 0, changed);
-+		ieee80211_color_change_bss_config_notify(link,
-+							 link_conf->he_bss_color.color,
-+							 0, changed);
- 	else
- 		/* if the beacon didn't change, we can finalize immediately */
- 		ieee80211_color_change_finalize(link);
+diff --git a/drivers/bluetooth/btbcm.c b/drivers/bluetooth/btbcm.c
+index 63c4c788d9c48..065536d4ec762 100644
+--- a/drivers/bluetooth/btbcm.c
++++ b/drivers/bluetooth/btbcm.c
+@@ -508,6 +508,7 @@ static const struct bcm_subver_table bcm_uart_subver_table[] = {
+ 	{ 0x6606, "BCM4345C5"	},	/* 003.006.006 */
+ 	{ 0x230f, "BCM4356A2"	},	/* 001.003.015 */
+ 	{ 0x2310, "BCM4343A2"	},	/* 001.003.016 */
++	{ 0x2409, "BCM4356A3"	},	/* 001.004.009 */
+ 	{ 0x220e, "BCM20702A1"  },	/* 001.002.014 */
+ 	{ 0x420d, "BCM4349B1"	},	/* 002.002.013 */
+ 	{ 0x420e, "BCM4349B1"	},	/* 002.002.014 */
 -- 
 2.53.0
 
