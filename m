@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873373;
-	b=sJui7dUJ3XmKKRLUVeUJW3KY6yHFrAiK+YDaXyeHPJL84WbNNaLbTPS+/JTjvzfgN5ix
-	 34yZABKDkc/5Kr1FR9vdWREmIZZ/E0/5fx+5k+SHW8+q8skh6q5h/0xfX5Y+Bqj6u3dLG
-	 ixDnRuheis5cl34IyjQPslIBBYwl2h5GuQCI/OCDnmbVcsKfZ9VA3Jd7WlwH7LlikybVv
-	 3SRZ7Twf3nidvdRc0V6DCjajs3XB9FGDDMyumWe//Orj0qKQqPU3TtFvUauNP2mJLYrD3
-	 yBeaDVomu7YQcvCmuxFQdK9ylxCobQn/+fzk/iFC3CVyILZtt/1JSfSIcgwaZw6jr+g==
+	t=1797873375;
+	b=rAH5OzJpe/zY0z+Mzj5XeAe5zidNkAA2w8xW7UKuF8UcI0dsvVzz1rjVLyIiQlesUrDi
+	 qpKlDF9VsDlv9fLL+Pn5F1384L5v0kAz60DYWvIU2mqvJwvx2gFYDS6dJNf+Mb9VHVApq
+	 /1WhZchw1mRKDqLz8sF+84h1nNwNh+Fj0sr3E1X2HcwcCA7wDUA3h0m2t2A/n+TUeoJXH
+	 3KCoj/pqEDw5JOiLDVQPevDhJ68AAUbfDVOJv3+p7eul2eZvaZUshtvsNI3oHkvGp2Lg9
+	 XwjNfDMUkj0QjAZUx13u+4xX+vX/qXBvuM1VT9SSEDk09nV+QTYSy2Ce9VItAhCLBWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873375;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
-	b=tGXehRCE0Q7L6W5XksaHqqEcSyELHZx5iMAvGDK6/N7oVupWXNPYlZTRNdMJHdqQRAgI
-	 uSebbGYzN+XkAGLnTlEimUBQSDGqB4GuQfu8owXTWGAg+em3jzJb8MBmG/L122Toj5Dgj
-	 rmvYStaSCmXaeepiETwP/+Fmj0NWsqB2rumISHD1wUWBJBwtEA9HFXj1ZAZsy+/TvHPWy
-	 ODwVAPUgcGwamAwrVNu92z5VakoQ8EffhXDeDf88Lo8BWn6Bg3IqY6YcAUnQBcBvCXv4Q
-	 tAhxjH5mTNkhZjwUv8EdPPh+rJ8tzVlaBSPBur/gDV9fitqmVwoItPQ67XZN2MKvVSg==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=2hKkxG3+KfJ+ofrjN/zYbHxKSU5Kohp2+By3/cHizHE=;
+	b=TuuToINyRUTMq2hQJ7CRP3F5qZ2K2gS0e6f8++SZSKRL6BWlKW6X7fSHWi9j6jL8afkL
+	 co/TnA5fn6YQLM5u+eHS94ust6o45pnIJlNzCagw1UkosUjML7VJ3UNh+IvPEJA5XxLl3
+	 sM+7IZmuUFcKuueclhE7ZQJaJGdkix46l7k+3otCdRftnHdEzLE1xjBi9Shu/NCCevzOX
+	 v4sWHet/nhoBhlpvJDYz8IDFonoUY77ICqy65b92EatgA9aBa3h6MM3miy1xzpaxEXHP1
+	 qhjUVMbJHrxP+5ZmZ7SRegAWvzwkMtckLmvGRDl/kitCTcU1sol9JrWYR1muEFZLUHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWV6KlF1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297C1606CB91;
-	Mon, 21 Dec 2026 17:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F43606A6B3;
+	Mon, 21 Dec 2026 17:16:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06611F000D9;
-	Mon, 21 Dec 2026 17:16:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWV6KlF1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA3E11F000D9;
+	Mon, 21 Dec 2026 17:16:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873372;
-	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
+	s=k20260515; t=1797873375;
+	bh=2hKkxG3+KfJ+ofrjN/zYbHxKSU5Kohp2+By3/cHizHE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZD1ybroaCXIwMhGXjLZr+PI5Q1yuofSTyfTtxo1F6HkGzTKatar0u/h32/VYt3kS6
-	 dnvF7lRZuCmgmSpVwf1jXEBT8KhXvwLXnxaqNnSaMtmUd7ETMOU6+ar0tfM02rlpGE
-	 EisQy76gMkJWIz/Av2dmHeVgnHHZ7WjT3F2z4ffVeg+r/SYsDc+tLFrhpNxzKAcG5f
-	 8U9/JT1MWQq3wvwXCz6S79dwuX0ix3dZpnwMQdMOuVbxPqIJl5dVuqiTMa3hBvyhAm
-	 ZtLpNT1+YyhLooIzzPqi8gzQHMn0Moi6Pu0IYzdqvxZs9alK3GbgJA2v/RDZ3n6gGy
-	 zE4UVDUVDIcsQ==
+	b=QWV6KlF1akWiJJ20etdfJuh/fAZrpE4R1LLBDqPJgyl12pmvhgM+iUjZx0V9j6nq+
+	 7+72rKUxLjawQKvPHWCzVMKBnDo+CEmzJeFkMN9J12WUzqKJNtPiQ08BxPDohR36ly
+	 xQX9o44wyv+zUSvp8NujkdF/IchNjPYW0GM3ni5cxZ9PTuF83Ep2IYaIOi+6MgQiP8
+	 26gidyt1zkvnMrUpcSKTSKBAUJ7rNAAyuVWoyBOwP9ymLdNRpDsJH4oPs0M8p2m+P3
+	 UWu8iOl2GZI9F7VyKukwzUh0BdBrCiiz+IL+2Jgjej5+cf/v8KVAYYL0VKyfXVEg0R
+	 tsmfBOuUs/mLQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Logan Gunthorpe <logang@deltatee.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Ren Tamura <ren.tamura.oss@gmail.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	dmaengine@vger.kernel.org,
+	lizefan.x@bytedance.com,
+	hannes@cmpxchg.org,
+	shuah@kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] dmaengine: switchtec-dma: fix use-after-free of swdma_dev in remove()
-Date: Mon, 21 Dec 2026 11:50:11 -0500
-Message-ID: <20261221171316.1184659-96-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests: cgroup: Enable the cpu controller in test_cpu
+Date: Mon, 21 Dec 2026 11:50:12 -0500
+Message-ID: <20261221171316.1184659-97-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,307 +70,236 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Logan Gunthorpe <logang@deltatee.com>
+From: Ren Tamura <ren.tamura.oss@gmail.com>
 
-[ Upstream commit 9f744689c49defa61238836829202d1473da2ea5 ]
+[ Upstream commit 7b56cc82e5f94ef428c58666c9edd6c7f33e5691 ]
 
-dma_async_device_unregister() can drop the last reference on dma_dev
-and free swdma_dev synchronously via switchtec_dma_release(), but
-switchtec_dma_remove() then uses swdma_dev->bar for iounmap().
+test_cpu uses cg_read_strstr() to check for "cpu" in the root cgroup's
+cgroup.subtree_control. The substring also matches "cpuset", so a
+hierarchy with only cpuset enabled skips writing "+cpu" during setup.
 
-Cache bar in a local variable before the unregister call.
+The tests then run without the required controller enabled and report
+failures. When cpu is unavailable in that hierarchy, the suite also
+reports failures instead of skipping.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Logan Gunthorpe <logang@deltatee.com>
-Link: https://patch.msgid.link/20260902062153.31048-8-logang@deltatee.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Always write "+cpu" during setup and skip if the write fails. Enabling a
+controller that is already enabled is a no-op, so a separate presence
+check is unnecessary. This requires write access to
+cgroup.subtree_control even when cpu is already enabled.
+
+Assisted-by: LLM
+Signed-off-by: Ren Tamura <ren.tamura.oss@gmail.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9f744689c49de` to the checked-out Linux v7.3.6 tree.** When
-unregister drops the last DMA-device reference, the release callback
-frees `swdma_dev` before `switchtec_dma_remove()` reads its BAR pointer.
-Saving that pointer while the object is still alive fixes the invalid
-read and preserves the PCI cleanup order. The patch applies cleanly, the
-patched driver object builds, and a focused callback test passed. [Local
-removal path](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1368) ·
-[Local release callback](/home/sasha/linux-
-cve/drivers/dma/switchtec_dma.c:1228)
+## Analysis: "selftests: cgroup: Enable the cpu controller in test_cpu"
+(upstream 7b56cc82e5f94)
 
-### Phase 1 · Commit message
+### Phase 1: Commit message
+- **1.1** Record: subsystem `selftests: cgroup`, verb "Enable". It fixes
+  the setup check in test_cpu, which mistakes "cpuset" for "cpu".
+- **1.2** Record: tags are `Assisted-by: LLM`, the author's SoB (Ren
+  Tamura) and the maintainer's SoB (Tejun Heo). There is no Reported-by,
+  Tested-by, Reviewed-by or Cc: stable. The submission carried `Fixes:
+  820a4f88ee46 ("cgroup: Add new test_cpu.c test suite in cgroup
+  selftests")`. Tejun says he dropped that tag when applying.
+- **1.3** Record: `cg_read_strstr(root, "cgroup.subtree_control",
+  "cpu")` also matches "cpuset". When cpuset is enabled and cpu is not,
+  setup never writes "+cpu" and the tests fail. When the cpu controller
+  is missing (not built, or `cgroup_disable=cpu`), the suite reports
+  failures where it should skip.
+- **1.4** Record: this is an open fix to test logic, not a hidden fix.
+  It changes no kernel code.
 
-- **1.1 Record:** Subsystem `dmaengine: switchtec-dma`. Action `fix`.
-  The stated intent is to prevent a use-after-free during PCI driver
-  removal.
-- **1.2 Record:** The complete trailers, in order, are `Reported-by:
-  Sashiko <sashiko-bot@kernel.org>`, the report `Link`, `Reviewed-by:
-  Frank Li <Frank.Li@nxp.com>`, `Signed-off-by: Logan Gunthorpe
-  <logang@deltatee.com>`, the submission `Link`, and `Signed-off-by:
-  Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailer. [Report link](https://lore.kernel.
-  org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org) ·
-  [Submission link](https://patch.msgid.link/20260902062153.31048-8-
-  logang@deltatee.com)
-- **1.3 Record:** The message identifies both the last-reference release
-  and the subsequent read of `swdma_dev->bar` for `iounmap()`. It gives
-  no affected version, crash trace, or observed user symptom.
-- **1.4 Record:** The fix is explicit. Its significance is that
-  evaluating the argument to `iounmap()` already reads freed memory,
-  even if the old pointer value happens to survive.
+### Phase 2: Diff
+- **2.1** Record: one file, `tools/testing/selftests/cgroup/test_cpu.c`,
+  +2/-3, all in `main()`. A surgical, test-only change.
+- **2.2** Record: before, setup wrote "+cpu" only if the substring "cpu"
+  was absent. After, it always writes "+cpu" and skips the whole suite
+  if the write fails.
+- **2.3** Record: a logic bug (substring false positive). I checked the
+  kernel side in `cgroup_subtree_control_write()`. A controller that is
+  already enabled is removed from `enable` and the write continues.
+  `cgroup_vet_subtree_control_enable()` then returns 0 because
+  `!enable`. So writing "+cpu" again is a harmless no-op, as the commit
+  says.
+- **2.4** Record: the fix is obviously correct. The only change in
+  behaviour is that the test now needs write access to the root
+  `cgroup.subtree_control` even when cpu is already on. The tests create
+  cgroups directly under the root anyway, so they already need that
+  level of access. There is no kernel runtime risk.
 
-### Phase 2 · Diff
+### Phase 3: Git history
+- **3.1** Record: blame puts lines 838-840 in 820a4f88ee4636 (David
+  Vernet, 2022, merged around v5.19). The bug has existed since
+  test_cpu.c was added.
+- **3.2** Record: the Fixes: target was in the submission only.
+  820a4f88ee46 is in this tree.
+- **3.3** Record: the diff context depends on 0c893d170ff8e ("set the
+  test plan after the setup checks"), which moved `ksft_set_plan()`
+  below the setup checks. That commit is in v7.3, so it is in this tree.
+  The patch is standalone, not part of a series.
+- **3.4** Record: the author also has other small cgroup fixes upstream
+  (with_stress.sh arguments, READ_ONCE/WRITE_ONCE pairing, a
+  tools/cgroup NUMA sum). Tejun, the cgroup maintainer, applied it.
+- **3.5** Record: there are no dependencies beyond 0c893d170ff8e, which
+  is already present.
 
-- **2.1 Record:** One file, `drivers/dma/switchtec_dma.c`, two
-  insertions and one deletion. Both hunks modify
-  `switchtec_dma_remove()`.
-- **2.2 Record:** The first hunk saves `swdma_dev->bar` at function
-  entry. The second passes that saved value to `iounmap()` after
-  unregister. Both affect normal removal of a bound device.
-- **2.3 Record:** This is an object-lifetime bug. The DMA device is
-  embedded in `swdma_dev`. Its release callback frees that allocation.
-  The BAR mapping was obtained separately with `ioremap()`, and the
-  release callback does not unmap it. [Object layout](/home/sasha/linux-
-  cve/drivers/dma/switchtec_dma.c:173) · [Release and mapping
-  setup](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1228)
-- **2.4 Record:** The driver assigns the BAR field once. Capturing it
-  earlier preserves the mapping address and leaves channel shutdown, IRQ
-  cleanup, unmapping, region release, and PCI disable in their original
-  order. Regression risk is very low.
+### Phase 4: Mailing list
+- **4.1** Record: `b4 dig` found a single version, v1, at https://patch.
+  msgid.link/179074810117.139422.8287518907118199923@gmail.com. The
+  submission includes a validation report on a mainline KVM guest:
+  - With only cpuset enabled, the old binary gives 2 passes and 7
+    failures; the new one passes all 9.
+  - With cpu disabled at boot, the old binary reports failures; the new
+    one skips with exit 4.
+- **4.2** Record: the patch went to tj, hannes, mkoutny, shuah, void,
+  cgroups@, linux-kselftest@ and LKML. Tejun's only reply: "Applied to
+  cgroup/for-7.4 with the Fixes tag dropped and the subject
+  capitalized." He gave no reason for dropping Fixes and made no stable
+  nomination.
+- **4.3** Record: there is no separate bug report; the author found the
+  problem.
+- **4.4** Record: not part of a series.
+- **4.5** Record: a `lei` search of lore/stable for the subject found
+  nothing.
 
-### Phase 3 · Git history
+### Phase 5: Code semantics
+- **5.1** Record: only `main()` changes.
+- **5.2/5.3** Record: `cg_read_strstr()` in `cgroup_util.c:145` is a
+  plain `strstr()`, which confirms the false match. `cg_write()` returns
+  non-zero on a short or failed write.
+- **5.4** Record: this code only runs as a userspace selftest; it is not
+  a kernel path.
+- **5.5** Record: the other `cg_read_strstr(root, ...)` checks look for
+  "memory", "pids" and "cpuset", none of which collide.
+  `test_core.c:397` checks "cpu" against `cgroup.controllers` and has
+  the same weakness, but this commit does not touch it.
 
-- **3.1 Record:** `git blame` attributes both the unregister-then-read
-  sequence and `kfree(swdma_dev)` to Kelvin Cao’s `d9587042b50f6`, which
-  introduced the driver skeleton. Ancestry checks place it after v7.0
-  and in v7.1-rc1. **v7.1 was the first release with the bug.**
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  `d9587042b50f6` independently confirmed that it installed the release
-  callback and introduced the faulty ordering. That commit is an
-  ancestor of local `HEAD`.
-- **3.3 Record:** Local file history includes fixes for descriptor
-  double-free, channel-resource leakage, and registration-failure
-  cleanup (`8cba9a0fb1627`, `40c59812a3193`, `01b4ef445a756`). The
-  removal callback still reads the field after unregister.
-- **3.4 Record:** Logan Gunthorpe is a listed Switchtec DMA maintainer
-  alongside Kelvin Cao. His path-limited history includes the related
-  Switchtec fixes and DMA work on PLX and IOAT. [Switchtec
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:26432)
-- **3.5 Record:** The patch is independently applicable. For example,
-  the local `switchtec_dma_chans_release()` still returns `int`, while
-  an earlier series patch makes it `void`. The candidate does not use
-  that return value, and it applies and compiles without that change.
+### Phase 6: Local tree (v7.3.6)
+- **6.1** Record: the buggy check is at
+  `tools/testing/selftests/cgroup/test_cpu.c:838-840`.
+- **6.2** Record: `git apply --check` against v7.3.6 passes cleanly.
+- **6.3** Record: 7b56cc82e5f94 is not an ancestor of HEAD, and no other
+  fix for this is present. No follow-up commit referencing it exists in
+  origin/master.
 
-### Phase 4 · Mailing-list evidence
+### Phase 7: Subsystem
+- **7.1** Record: kselftests for cgroup. Peripheral: test code only.
+- **7.2** Record: the file is actively maintained, with several recent
+  fixes (HZ-based duration, nice test fixes, plan placement).
 
-- **4.1 Record:** `b4 dig` matched the patch ID to **v6 07/10**. The
-  archived submissions show this particular fix first appeared in v2.
-  Its three changed lines are identical in v2 through v6. Frank Li
-  reviewed v3. The v6 cover letter identifies two *other* patches
-  dropped after review. I found no objection to caching the BAR or later
-  revision of this fix. [Frank Li’s
-  review](https://lore.kernel.org/dmaengine/amfMSVyuqhV4KKgv@lizhi-
-  Precision-Tower-5810/) · [v6 cover letter](https://lore.kernel.org/dma
-  engine/20260902062153.31048-1-logang@deltatee.com/)
-- **4.2 Record:** `b4 dig -w` confirmed the recipients included Vinod
-  Koul, Frank Li, Kelvin Cao, and the DMAengine, PCI, and Linux kernel
-  lists. Local `MAINTAINERS` identifies Koul as the DMAengine maintainer
-  and Li as a reviewer. [DMAengine maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:7700)
-- **4.3 Record:** The original July 17 message was a Sashiko automated
-  code review. It rated the pre-existing teardown issue **High** and
-  identified the synchronous free and subsequent BAR access. It supplied
-  no sanitizer trace or hardware failure report. The affected-user count
-  is unknown. [Original report](https://lore.kernel.org/dmaengine/202607
-  17223431.625EE1F000E9@smtp.kernel.org)
-- **4.4 Record:** The ten-patch v6 series also addressed descriptor
-  handling, registration failures, and other drivers. The v6 reply to
-  this patch raised separate pre-existing concerns. None of the reviewed
-  messages identified a prerequisite for the BAR fix. [Series and review
-  discussion](https://lore-kernel.gnuweeb.org/linux-
-  pci/20260902062833.A931C1F000E9%40smtp.kernel.org/T/)
-- **4.5 Record:** Searching the stable archive for `swdma_dev` found no
-  candidate-specific technical objection or reviewer nomination in the
-  returned material.
+### Phase 8: Impact and risk
+- **8.1** Record: affects people who run the cgroup kselftests on stable
+  kernels (CI farms, distro QA).
+- **8.2** Record: it triggers when the root cgroup has cpuset enabled
+  but not cpu (some init setups, or running test_cpuset alone first), or
+  when the cpu controller is unavailable but cpuset is present. The
+  default Makefile order runs test_cpu before test_cpuset, so a plain
+  fresh run is usually not affected.
+- **8.3** Record: the failure is 7 false test failures, or failures that
+  should be skips. Severity is LOW to MEDIUM: CI noise and wrong
+  results, no kernel impact.
+- **8.4** Record: the benefit is modest (correct selftest results on
+  stable). The risk is about zero: 5 lines of test code, with the kernel
+  no-op behaviour verified.
 
-### Phase 5 · Code semantics
+### Phase 9: Synthesis
+**For backporting:**
+- It is a real, reproducible test-logic bug.
+- It is tiny and obviously correct, and the author validated it.
+- The cgroup maintainer applied it.
+- It applies cleanly, and its one context prerequisite is already in
+  7.3.
+- It cannot affect kernel runtime behaviour.
+- Stable trees regularly take selftest fixes that remove false failures,
+  because CI on stable trees runs these suites.
 
-- **5.1 Record:** `switchtec_dma_remove()` is the only modified
-  function.
-- **5.2 Record:** It is the `.remove` callback of
-  `switchtec_dma_pci_driver`. The PCI core invokes it through
-  `pci_device_remove()` during detach. [Driver
-  registration](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1457)
-  · [PCI callback dispatch](/home/sasha/linux-cve/drivers/pci/pci-
-  driver.c:521)
-- **5.3 Record:** `dma_async_device_unregister()` calls
-  `dma_device_put()`. Its `kref_put()` calls `dma_device_release()`
-  synchronously when the count reaches zero. The core then invokes
-  `switchtec_dma_release()`, which frees `swdma_dev`. The next driver
-  statement reads the freed object. This sequence requires no competing
-  thread. [DMA unregister](/home/sasha/linux-
-  cve/drivers/dma/dmaengine.c:1320) · [DMA release and
-  put](/home/sasha/linux-cve/drivers/dma/dmaengine.c:425) · [Last-
-  reference callback](/home/sasha/linux-cve/include/linux/kref.h:62)
-- **5.4 Record:** Both PCI device removal and administrative driver
-  unbind reach the callback. The sysfs `unbind` attribute is root-owned
-  and mode `0200` by default. I verified no ordinary unprivileged
-  trigger. [PCI device stop](/home/sasha/linux-
-  cve/drivers/pci/remove.c:20) · [Driver unbind](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** The other `iounmap(swdma_dev->bar)` in this driver is
-  in creation-error cleanup and precedes `kfree(swdma_dev)`. The
-  neighboring PLX DMA removal path uses only `pdev` after DMA
-  unregister. [Switchtec error cleanup](/home/sasha/linux-
-  cve/drivers/dma/switchtec_dma.c:1326) · [PLX
-  teardown](/home/sasha/linux-cve/drivers/dma/plx_dma.c:609)
+**Against:**
+- It has no kernel impact.
+- The trigger setups are fairly narrow.
+- Tejun dropped the submitter's Fixes: tag without saying why. That is a
+  weak sign that he did not see it as stable material.
 
-### Phase 6 · Applicability to this checkout
+Stable rules checklist:
+1. Obviously correct and tested: PASS (kernel no-op confirmed in
+   `cgroup_subtree_control_write`; author's validation).
+2. Fixes a real bug: PASS (false failures, and failures where it should
+   skip).
+3. Important issue: FAIL in the strict sense. Only test results are
+   wrong, but selftest fixes are an accepted class.
+4. Small and contained: PASS (+2/-3, one function).
+5. No new features: PASS.
+6. Applies to the local tree: PASS (clean `git apply --check`).
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  commit `1a0388846138e`. The Makefile independently reports 7.3.6. The
-  faulty read is present at line 1383. [Local source](/home/sasha/linux-
-  cve/drivers/dma/switchtec_dma.c:1381)
-- **6.2 Record:** `git apply --check --verbose` accepted both upstream
-  hunks at a 12-line offset. I applied the patch without edits to a
-  temporary copy of the file from `HEAD` and compiled `switchtec_dma.o`
-  against the checkout’s prepared x86-64 build. The checkout’s `.config`
-  has this optional driver disabled, so I built the object explicitly.
-- **6.3 Record:** File history and the current removal body show no
-  equivalent fix. The related channel-cleanup changes still leave the
-  BAR load after the potentially final put.
+**9.3** Exceptions: this is a test-only fix, close to the
+build/documentation class in risk.
 
-### Phase 7 · Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** under the requested classification.
-  This is the driver for DMA functions on supported Switchtec PCIe
-  switches. The patch changes no generic DMAengine code. [Driver
-  Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:590)
-- **7.2 Record:** The local `drivers/dma/` history shows active
-  maintenance. Its latest 20 entries include teardown, validation, and
-  error-handling fixes. The Switchtec-specific history independently
-  dates this bug to driver introduction.
-
-### Phase 8 · Impact and risk
-
-- **8.1 Record:** The affected population is systems with
-  `CONFIG_SWITCHTEC_DMA` built in or loaded and a matching PCI function
-  bound to the driver.
-- **8.2 Record:** The trigger is device teardown when unregister drops
-  the last reference. An idle bound device can meet that condition.
-  Registration initializes the reference count to one, and this driver
-  sets `DMA_PRIVATE`, so registration skips automatic public-channel
-  references. Frequency in deployed systems is unknown. [DMA
-  registration](/home/sasha/linux-cve/drivers/dma/dmaengine.c:1245)
-- **8.3 Record:** **HIGH** severity. The verified failure is a kernel
-  heap use-after-free while obtaining the address to unmap. A particular
-  crash, incorrect unmap, or security outcome was not established.
-- **8.4 Record:** **High benefit for affected systems, very low
-  regression risk.** The patch removes a reachable invalid read with one
-  local pointer and preserves teardown order. A test of the patched
-  callback confirmed that `iounmap()` received the original address both
-  when mock unregister retained the BAR field and when it cleared it.
-
-### Phase 9 · Stable decision
-
-- **9.1 Record:** Evidence for backporting includes the verified last-
-  reference path, the bug’s presence in v7.3.6, subsystem review, clean
-  application, successful compilation, and passing callback test. The
-  scope of impact is limited to matching hardware during teardown.
-  Physical-device behavior and field incidence remain unverified.
-- **9.2 Record:** Applying the requested criteria to this checkout
-  yields the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The BAR is captured while its
-owner is live. The object build and both mock callback cases passed.
-Hardware teardown was not tested. |
-| Fixes a real bug | PASS | The local final-reference callback frees the
-object before its field is read. |
-| Important issue | PASS | Reachable kernel heap use-after-free during
-device removal. |
-| Small and contained | PASS | Two insertions, one deletion, one
-function. |
-| No new feature or API | PASS | Adds one local variable. |
-| Applies to this tree | PASS | Both upstream hunks applied without
-edits and the patched object compiled. |
-
-- **9.3 Record:** No exception category is needed. This is a driver
-  memory-safety fix.
-- **9.4 Record:** Backport the upstream change as written to this tree.
+**9.4** Decision: it is a harmless, correct fix that makes the cgroup
+cpu selftest give correct pass/skip results on this tree. It has no
+regression risk to the kernel, so I lean towards including it.
 
 ### Verification
+- [Phase 1] `git show 7b56cc82e5f94`: tags are Assisted-by, author SoB
+  and Tejun's SoB; nothing else.
+- [Phase 1/4] The lore mbox shows the original `Fixes: 820a4f88ee46` and
+  Tejun's "Fixes tag dropped" reply.
+- [Phase 2] Read `cg_read_strstr()` and `cg_write()` in `cgroup_util.c`:
+  a strstr match and a short-write check.
+- [Phase 2] Read `kernel/cgroup/cgroup.c` around lines 3591 and 3670:
+  re-enabling a controller clears its `enable` bit, and the vet check
+  returns 0.
+- [Phase 3] `git blame` puts lines 838-840 in 820a4f88ee4636; `git
+  describe --contains` places it in the 2022 (v5.19) cycle.
+- [Phase 3] `git merge-base --is-ancestor 0c893d170ff8e v7.3`: present,
+  so the context prerequisite is in the tree.
+- [Phase 3] `git log --author='Ren Tamura' origin/master`: 4 small
+  cgroup-area commits.
+- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -w`: cgroup maintainers and
+  the lists were Cc'd.
+- [Phase 4] `lei q` on lore/stable: no prior stable discussion.
+- [Phase 5] `git grep cg_read_strstr(root`: no other substring
+  collisions on `subtree_control`.
+- [Phase 6] `git describe HEAD` gives v7.3.6, `git apply --check` is
+  clean, and the commit is absent from HEAD.
+- [Phase 6] `git log --grep=7b56cc82e5f9 origin/master`: no follow-up
+  fixes.
+- [Phase 8] Makefile order puts test_cpu before test_cpuset, so the
+  false failures mainly hit non-default orders, controller-disabled
+  kernels, or init setups that enable cpuset without cpu.
+- UNVERIFIED: how many stable CI setups actually hit the cpuset-only
+  configuration, and why Tejun dropped the Fixes: tag.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the full commit with `git show -s`. Verified subject, body,
-author, and all trailers against the supplied candidate. |
-| 2 | Checked `git show --numstat`, both diff hunks, the embedded DMA
-device, BAR assignment, release callback, and unmap sites. Confirmed the
-sole behavioral change is when the address is read. |
-| 3 | Used line-limited `git blame`, inspected `d9587042b50f6`, checked
-ancestry against release tags and `HEAD`, and read file- and author-
-limited history. The older local `master` search returned no match. The
-path-limited `origin/master` history identified the upstream commit. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. The first lookup printed the
-matching URL before timeout. The `-a` attempts timed out, and direct
-archive pages returned access or fetch errors. `-w` completed. Recovered
-the v6 thread as an mbox and used archive queries to verify the original
-report, individual v2–v6 diffs, Frank Li’s review, and the stable-list
-search. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace PCI detach, DMA reference handling, synchronous release, and
-both drivers’ teardown paths. Checked default sysfs ownership and
-permissions. |
-| 6 | Checked the exact release tag, Makefile, local file history, and
-current source. Ran the apply check, applied the candidate to a
-temporary copy of `HEAD`, and built an x86-64 ELF driver object.
-Verified the tracked driver file remained identical to `HEAD`. |
-| 7 | Read both relevant `MAINTAINERS` entries, driver Kconfig and
-Makefile selection, PCI registration, and the latest 20 path-limited DMA
-subsystem commits. |
-| 8 | Checked initial reference ownership and `DMA_PRIVATE` handling.
-Ran the extracted patched callback against two mock unregister
-behaviors. Both assertions on BAR identity and cleanup order passed. |
-| 9 | Compared the verified findings with the checked-out stable rules.
-**Unverified:** physical-device teardown, field failure rate, and any
-observed crash or exploit. The decision rests on the local lifetime
-violation. |
+The fix is tiny, correct, test-only, applies cleanly to 7.3.6, and gives
+the cgroup cpu selftest correct pass/skip results with no risk to the
+kernel.
 
 **YES**
 
- drivers/dma/switchtec_dma.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ tools/testing/selftests/cgroup/test_cpu.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
-index fecbc6cee7c49..f037a4f59670e 100644
---- a/drivers/dma/switchtec_dma.c
-+++ b/drivers/dma/switchtec_dma.c
-@@ -1370,6 +1370,7 @@ static int switchtec_dma_probe(struct pci_dev *pdev,
- static void switchtec_dma_remove(struct pci_dev *pdev)
- {
- 	struct switchtec_dma_dev *swdma_dev = pci_get_drvdata(pdev);
-+	void __iomem *bar = swdma_dev->bar;
+diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
+index 9680a92ca6901..b8105bb0000d2 100644
+--- a/tools/testing/selftests/cgroup/test_cpu.c
++++ b/tools/testing/selftests/cgroup/test_cpu.c
+@@ -915,9 +915,8 @@ int main(int argc, char *argv[])
+ 	if (cg_find_unified_root(root, sizeof(root), NULL))
+ 		ksft_exit_skip("cgroup v2 isn't mounted\n");
  
- 	switchtec_dma_chans_release(pdev, swdma_dev);
+-	if (cg_read_strstr(root, "cgroup.subtree_control", "cpu"))
+-		if (cg_write(root, "cgroup.subtree_control", "+cpu"))
+-			ksft_exit_skip("Failed to set cpu controller\n");
++	if (cg_write(root, "cgroup.subtree_control", "+cpu"))
++		ksft_exit_skip("Failed to set cpu controller\n");
  
-@@ -1382,7 +1383,7 @@ static void switchtec_dma_remove(struct pci_dev *pdev)
- 
- 	dma_async_device_unregister(&swdma_dev->dma_dev);
- 
--	iounmap(swdma_dev->bar);
-+	iounmap(bar);
- 	pci_release_mem_regions(pdev);
- 	pci_disable_device(pdev);
- }
+ 	ksft_set_plan(ARRAY_SIZE(tests));
+ 	for (i = 0; i < ARRAY_SIZE(tests); i++) {
 -- 
 2.53.0
 
