@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870190;
-	b=Dv3JObehQIkTtlGovdX5HZL+y6zLhFBttbEWNQAhL0Wi82QH3BoZiOgdaPfgYU5ATpd+
-	 jQw4Y62+Mk9FlSLgqiBNWDSxSKLpsuC5+yqZTvfcGGpPXUg3ZaBH1cTp+39lzjq4EFgSW
-	 877QJxL38BpYVw4BEIQKkJTFneUHga0jc8vwqz2TbQwgFgiLz0TtkS1L+ep8SJOeFYxgd
-	 dF08zbXrZcvaQTuv2+NNQGaHRNQTZ1mXE8vDTXLmgxe7/ubCATPUBrwAY7FPR17hbgoye
-	 USJvZdO/c7CUHRbiRThwlXN4IYVIF+/hXqwTNIUvaKZU/nCqNyfANO7zkUvqm9yB2RA==
+	t=1797870192;
+	b=Wsv4EZS8Cg+LSyXiL++9WQWnxXdCdkV6BJ5KN+YyehAaLtP0ui7GTHeGNMaYM/f8dgOi
+	 7nS65ZcKuF/HntJGtQLaVRl1qkapM4F9yHEGP+BAVtvfIw7k8A8RyP8V7DMHVypkfl/sJ
+	 HTFKiT1bPkmIm9JMjtY/7CxvK3x8Rimkl5A7ImpbNAv9qTrqwFltmjyPnb614f2y6GCZN
+	 kY9wWS2nKuvyv5MaqWJgF42R3F4+WAhp7RNtJGCGkNYd08OVVJErYJ5oNvw+vEL1oSBts
+	 jAYHzm685gPGsxCBpzo03IHKW5MOUgFrhoDwiIf53AOP72VPUTGecJ8YVq2+aTPOFdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870192;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WdfTz8aQCUyraZDwjAfkkLWgeYf6FiZt2XuKZPy77Zw=;
-	b=BcnhGJcF0rTyxgCXTtyk6W0ScHKRt57wkC1Yvr/WAJxlTVaLl0u5tD/wSKnz7f8P4V6u
-	 Wsi4VDSlpAsmUwNhvJlxbGEjhGjKa9gvSDdCST3N7xlT6+XgMbiAreYNWqiTIR3f7csB9
-	 MZYPeMERyTGeMMRHoKSyofY8yuDBM9NCYbFN/TA1mMlFAe+zVdVSmRcCg73bJ9kwRYkOg
-	 F7gT8BBCHwkMbhY31p+kC7ozJeTwBO30GKarEmhDAhhaSDNkatkWCit4YxID8Pt3+gS0J
-	 xMaxa7tile0uqO1WmGZZyl1KSXGkDe780egqxYn8/CiC3c4SiHN3IPZt9Six51+k7jw==
+	bh=zqqeq5roaXo8esW293TcW8YHumBmg0nQcdD8YENh5i0=;
+	b=p+27ywYHcnshObtAJb8cXHTF88bwvvYCo0sUfBNUVbxTfQmFFk2a71UMGBTCFCMx4x1b
+	 3lW6DCe9AQagl6T5n2x4TIyUD/LnKaHWQ0LTpoa15t844N6D6gicrl06qeMc4igCmHC5X
+	 hJNZrQvBTBIyMXUzRvQf/KjYIZaMNf1f8mm1tWPm9R+j1R3R67XHNxsqCykWmddRGiizO
+	 ulfzKC53HSBspXCsY4TPgTOQ4iHnES6MJZmKjFvpL0WLu4uJj1jG2D11B0xrxjOalvYO7
+	 YQCeKBt4yWxlC7Q5i6edLtUsEd7w8jf4vB8Au5sWry9yYHUeWGOtV0frF8Pyzt5Yu8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k2WE1x9v;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E1ae8yGs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411D2606A31A;
-	Mon, 21 Dec 2026 16:23:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF528606A31A;
+	Mon, 21 Dec 2026 16:23:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k2WE1x9v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A30F21F000D9;
-	Mon, 21 Dec 2026 16:23:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E1ae8yGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37EF41F000D9;
+	Mon, 21 Dec 2026 16:23:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870190;
-	bh=WdfTz8aQCUyraZDwjAfkkLWgeYf6FiZt2XuKZPy77Zw=;
+	s=korg; t=1797870192;
+	bh=zqqeq5roaXo8esW293TcW8YHumBmg0nQcdD8YENh5i0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k2WE1x9vFJny+QcQktbGfnqVEtdZAdSdcLpeu7qJeEJ8VUI5wQtT2sfDLFEozoqwu
-	 ofsg9lcPANSsx/7CU/su05Z8Z4qVE8S12p0VZzrT74FGuwzTUGiDhWr0EOR2YyS0Ke
-	 2/BK3SDLxQDcFpxAI1fqeZ5kkkXEQPhTyuH+zzLI=
+	b=E1ae8yGs7SvLdno8uygzSyVB4cfA4gT0hrSkD58eF/U5LE7og0+65B1oRjtrPAcde
+	 Co8HUk6mj5Z+usoZENKQfp9VK9KxfawjlH6Egqzmzf83k/eSQV3y8iDWYL0Z7HdhJZ
+	 EUCaFTSvi6D2evQjXuOcostEFv8qO7xRaRHwuzQA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	bui duc phuc <phucduc.bui@gmail.com>,
+	Rosen Penev <rosenp@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 320/336] watchdog: orion_wdt: Propagate errors from optional IRQ lookup
-Date: Mon, 21 Dec 2026 16:54:21 +0100
-Message-ID: <20261221155110.824389529@linuxfoundation.org>
+Subject: [PATCH 6.18 321/336] watchdog: orion: clear pending timer events when stopping on Armada
+Date: Mon, 21 Dec 2026 16:54:22 +0100
+Message-ID: <20261221155110.848026067@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,50 +68,147 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 3bbbeb7fddf54a7d7116b2defe0a63a9b583c84e ]
+[ Upstream commit 196df36d1e82c408dc1c2783bac2a2d9f9b8800c ]
 
-platform_get_irq_optional() returns a positive IRQ number on success or
-a negative error code on failure. For an optional IRQ, -ENXIO indicates
-that no IRQ is available, while other errors should be propagated.
+On Armada SoCs the expiry and pretimeout interrupts are driven by the
+WDT expired and TIMER1 bits of the timer events status register, and
+nothing clears them while the watchdog is stopped. Probe stops a
+watchdog that is not running and then requests both interrupts, so a
+pending event left behind by an earlier user is delivered right away:
+the expiry handler panics the machine, and the pretimeout handler
+reports a pretimeout for a watchdog that is not even registered yet.
 
-Propagate errors such as -EPROBE_DEFER and -EINVAL instead of continuing
-probe without the IRQ.
+Seen on a Linksys WRT3200ACM (Armada 385) by letting the watchdog
+count down with reset output disabled, then loading the driver: the
+expiry interrupt fired during probe and the board rebooted from the
+panic. With a pending TIMER1 event, probe logged "watchdog0: pretimeout
+event".
 
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-Link: https://lore.kernel.org/r/20260810082606.42623-1-phucduc.bui@gmail.com
+Clear both bits in the Armada stop paths, so a stopped watchdog never
+has an event pending and the interrupts are requested without one.
+Only clear the TIMER1 bit when the pretimeout interrupt is in use, as is
+already done for the TIMER1 enable bit.
+
+The stop paths disable TIMER1 only when WDIOF_PRETIMEOUT is set, but
+probe set it after stopping the watchdog, so a TIMER1 left running was
+not stopped and could raise a new event after its status was cleared.
+Look up the pretimeout interrupt before stopping the watchdog, and still
+request it afterwards.
+
+Fixes: 463f96e0cdac ("watchdog: orion: Add support for Armada 370 and Armada XP SoC")
+Fixes: e07a4c79ca75 ("watchdog: orion_wdt: use timer1 as a pretimeout")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://patch.msgid.link/20261211221604.263555-2-rosenp@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-Stable-dep-of: 196df36d1e82 ("watchdog: orion: clear pending timer events when stopping on Armada")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/orion_wdt.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/watchdog/orion_wdt.c |   45 +++++++++++++++++++++++++++++--------------
+ 1 file changed, 31 insertions(+), 14 deletions(-)
 
 --- a/drivers/watchdog/orion_wdt.c
 +++ b/drivers/watchdog/orion_wdt.c
-@@ -622,6 +622,10 @@ static int orion_wdt_probe(struct platfo
+@@ -306,7 +306,7 @@ static int orion_stop(struct watchdog_de
+ static int armada375_stop(struct watchdog_device *wdt_dev)
+ {
+ 	struct orion_watchdog *dev = watchdog_get_drvdata(wdt_dev);
+-	u32 reg, mask;
++	u32 reg, mask, status;
  
- 	/* Request the IRQ only after the watchdog is disabled */
- 	irq = platform_get_irq_optional(pdev, 0);
-+	if (irq < 0 && irq != -ENXIO) {
-+		ret = irq;
+ 	/* Disable reset on watchdog */
+ 	atomic_io_modify(dev->rstout_mask, dev->data->rstout_mask_bit,
+@@ -317,17 +317,23 @@ static int armada375_stop(struct watchdo
+ 
+ 	/* Disable watchdog timer */
+ 	mask = dev->data->wdt_enable_bit;
+-	if (wdt_dev->info->options & WDIOF_PRETIMEOUT)
++	status = WDT_A370_EXPIRED;
++	if (wdt_dev->info->options & WDIOF_PRETIMEOUT) {
+ 		mask |= TIMER1_ENABLE_BIT;
++		status |= TIMER1_STATUS_BIT;
++	}
+ 	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
+ 
++	/* Don't leave an expiry or pretimeout event pending */
++	atomic_io_modify(dev->reg + TIMER_A370_STATUS, status, 0);
++
+ 	return 0;
+ }
+ 
+ static int armada370_stop(struct watchdog_device *wdt_dev)
+ {
+ 	struct orion_watchdog *dev = watchdog_get_drvdata(wdt_dev);
+-	u32 reg, mask;
++	u32 reg, mask, status;
+ 
+ 	/* Disable reset on watchdog */
+ 	reg = readl(dev->rstout);
+@@ -336,10 +342,16 @@ static int armada370_stop(struct watchdo
+ 
+ 	/* Disable watchdog timer */
+ 	mask = dev->data->wdt_enable_bit;
+-	if (wdt_dev->info->options & WDIOF_PRETIMEOUT)
++	status = WDT_A370_EXPIRED;
++	if (wdt_dev->info->options & WDIOF_PRETIMEOUT) {
+ 		mask |= TIMER1_ENABLE_BIT;
++		status |= TIMER1_STATUS_BIT;
++	}
+ 	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
+ 
++	/* Don't leave an expiry or pretimeout event pending */
++	atomic_io_modify(dev->reg + TIMER_A370_STATUS, status, 0);
++
+ 	return 0;
+ }
+ 
+@@ -572,7 +584,7 @@ static int orion_wdt_probe(struct platfo
+ 	struct orion_watchdog *dev;
+ 	const struct of_device_id *match;
+ 	unsigned int wdt_max_duration;	/* (seconds) */
+-	int ret, irq;
++	int ret, irq, pre_irq;
+ 
+ 	dev = devm_kzalloc(&pdev->dev, sizeof(struct orion_watchdog),
+ 			   GFP_KERNEL);
+@@ -610,6 +622,18 @@ static int orion_wdt_probe(struct platfo
+ 	watchdog_set_drvdata(&dev->wdt, dev);
+ 
+ 	/*
++	 * Optional 2nd interrupt for pretimeout. Look it up before stopping
++	 * the watchdog, so that the stop also stops TIMER1.
++	 */
++	pre_irq = platform_get_irq_optional(pdev, 1);
++	if (pre_irq < 0 && pre_irq != -ENXIO) {
++		ret = pre_irq;
 +		goto disable_clk;
 +	}
- 	if (irq > 0) {
- 		/*
- 		 * Not all supported platforms specify an interrupt for the
-@@ -637,6 +641,10 @@ static int orion_wdt_probe(struct platfo
++	if (pre_irq > 0)
++		orion_wdt_info.options |= WDIOF_PRETIMEOUT;
++
++	/*
+ 	 * Let's make sure the watchdog is fully stopped, unless it's
+ 	 * explicitly enabled. This may be the case if the module was
+ 	 * removed and re-inserted, or if the bootloader explicitly
+@@ -639,15 +663,8 @@ static int orion_wdt_probe(struct platfo
+ 		}
+ 	}
  
- 	/* Optional 2nd interrupt for pretimeout */
- 	irq = platform_get_irq_optional(pdev, 1);
-+	if (irq < 0 && irq != -ENXIO) {
-+		ret = irq;
-+		goto disable_clk;
-+	}
- 	if (irq > 0) {
- 		orion_wdt_info.options |= WDIOF_PRETIMEOUT;
- 		ret = devm_request_irq(&pdev->dev, irq, orion_wdt_pre_irq,
+-	/* Optional 2nd interrupt for pretimeout */
+-	irq = platform_get_irq_optional(pdev, 1);
+-	if (irq < 0 && irq != -ENXIO) {
+-		ret = irq;
+-		goto disable_clk;
+-	}
+-	if (irq > 0) {
+-		orion_wdt_info.options |= WDIOF_PRETIMEOUT;
+-		ret = devm_request_irq(&pdev->dev, irq, orion_wdt_pre_irq,
++	if (pre_irq > 0) {
++		ret = devm_request_irq(&pdev->dev, pre_irq, orion_wdt_pre_irq,
+ 				       0, pdev->name, dev);
+ 		if (ret < 0) {
+ 			dev_err(&pdev->dev, "failed to request IRQ\n");
 
 
