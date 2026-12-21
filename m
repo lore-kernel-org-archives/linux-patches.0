@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874960;
-	b=N9GrtXFuirqyxCmwhCOlAeHpMV9Rel2GE+4/t15vDSgh20TXOLtYzUINMyQX3+BW2U1e
-	 NmYg1lsi2I40VISgq+YvXqW+qMe8mGwmYEEQ3TlZnYlQPW/4TERB7gwVqipqP/oJRKjRo
-	 +XlKx5fPWZXrQhd+lO4E/9BiGmp7WVRgbjXej/rYgvxh66fEpe6qcMKOPg61yo8ZF2h62
-	 KOIS9nhAzozl3ZkzMYdC6/qpjafEqcGCmXcSD0HEGFxEHuwp7m/S390/6+j7tyW/cRjpv
-	 9M8MDkLlet7BB18U7j6eZneqe/Fi8p3WNTwAMG+IDaxiEhHQNsyh/nRoE1SFSHbtIjw==
+	t=1797874962;
+	b=XZelIIqT/giPrv9V3bNglA0KsDeCtp4rHcsCepNyaImHXLuYFGVPCWzZToY2Dm5Z1Go1
+	 Yf4VVnUJS5sdRlAZSKNHuVgSeRBwqB3Yp8Xt8pYj6J/3dAgp0m62ln+5bhjNS+xv12JQ9
+	 Snqd5feuqOZEQG85YAf0w0DWKiBEP4hiyq3E7Gw18Bh8WRuKY2ERK6tshXpxFgGy0yXwn
+	 9DVN2rLnBfDzNP/C9pbAaJD17vz4jmk2ZGlHnjEBDRZO0LyPPVHC8pdTdW68A3zopQz4D
+	 W22kOuNVVqrp+9Tev9rnd3q2D+1IHISaPwnl3En8G+9ZRLrFM9y74FAvsROBSfDNl0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874962;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=U4py85O3oFIFDV6gIlokst4cT9pDgFNzLSYhwLovwSA=;
-	b=VTLzjlbbVlPYt6lb25kur0ebQojNBwoKMSBtHHtYRbZ85xXm2pgA+c0mr6NJwM6GsCD6
-	 vHf16pAZeBHnsXMnWvJ17uRd8b9HwwROAHDghI37r7aVbU2kFd9yHVmo/ijsb7PVj2sMw
-	 wt5znFx/ADiFWdNZkCKkvdw/hU3gNpfZOLtdhFxjhBG+3D9MVJQGjg/5R/BjRbcnL2npN
-	 EpZd2b1myNil3rTepr/ubkScRxRp7BPgQ8LlXkynYthy3AFwDS4FpsdGUcVngnSYqR7Of
-	 X5MIXkULeVpvh6ZQ1JUXgZPbrx2nmLosqW96w++UDC8pvejD/jCWP+NnvFPaZH/loEQ==
+	bh=ML3j6+iBrBKRuY+T+/m3AoB7zvw0VgH4wF0LkK6zhHQ=;
+	b=XVbKoYHbAKyAeAyan2gFy/aQiKPJcrbZpiq8Vju6VJnqYNyp5f5BPeHnGnJr3ajSuWXm
+	 0tdvuxQtbY/0MS5SO/xysOnjLj60u6QxY2KtEobxKroosxyPsZwy7e36ff7d6NObnCMP9
+	 7bLM70dDq9cNR18vG76J4gLmx8ZvywZNUZGk6skuISEDJuR75XH3j9KKeP6ndFxGyIhY1
+	 kum6u6OVts6FoiOeK2Hrw19jRD24TPfWHqjdnTgAiJSPZtlDn9pjm3dShswPPDlVyqQNG
+	 nT/sRc+UiLno0uj1EtyKxdYimb5oi5GE3HY0h4l2S9txYUjnLnebEQwZPEBkjMF7MUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kI3wVE11;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPQaLyz0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B856560C4A45;
-	Mon, 21 Dec 2026 17:42:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51AF760C4A61;
+	Mon, 21 Dec 2026 17:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kI3wVE11
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED82C1F000D9;
-	Mon, 21 Dec 2026 17:42:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPQaLyz0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335531F000DE;
+	Mon, 21 Dec 2026 17:42:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874960;
-	bh=U4py85O3oFIFDV6gIlokst4cT9pDgFNzLSYhwLovwSA=;
+	s=k20260515; t=1797874962;
+	bh=ML3j6+iBrBKRuY+T+/m3AoB7zvw0VgH4wF0LkK6zhHQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kI3wVE11VLttH34Md5EoMGFnPlEpHybCT46DBI3v0x2mIKDLLD+mnnFgUPp/ZBdhU
-	 kd/uIGiGaE3cXgXstP9G+gQHPoY43lpPT+LeF79Oboj8jcIn8M2Hv2OozFkKBbABjf
-	 KcsxXf17YmN2MeC3d7cKofrAnLFgx1qd4MqB5hL7OKzQSi/a4D9lx5lMOpH+mk8ybm
-	 yLYX5CrUVM4023dRQjKmaqmz1EkeYxsBhKPculQrxr5tj+fe9IsgbCRJOkYM5KDzhs
-	 ius7jhVyfah3idfBTm/GDNWsCMtLy//yvAiK3v1LIHDeYQFQvnomvTIaKEiLVbBb/P
-	 G9IRccaehPyrw==
+	b=lPQaLyz0uxSFojzZpeD8Qjq22Rdp90YqwSbn/Pj7OFG8LbQT9ocVKRDDMQeQQ8t2n
+	 dn1VK3i262U3ceUfFYTWkz+WCnsONVJo4q88hGvmyILiKZwBNtojpIloszakcJslgH
+	 Ah2N6KhiGZCNQ02gYSfIKJG+osCUFi+r3J+0YOydLvbQLOMo2q9/KGeH/gXGPV37+/
+	 /hENtvNav6x28QYQPaqO8IQCNd0mTH3XcmqBrfk1A+D2wl+qAWxdie2OFG5Y+LXKY3
+	 4UOD68cVmC1n530xTKFQ0hI7BdVQqYRwRyVesbspBP1ytvgbmHHL4a+tFCWHY/ionS
+	 076AhYIXLJnjw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eduard Zateev <hackerowskiy@gmail.com>,
-	syzbot+d0a52209bddfa0948065@syzkaller.appspotmail.com,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Liu Eason <liudongxjtu@outlook.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: cfg80211: validate WEXT station BSSID
-Date: Mon, 21 Dec 2026 12:04:36 -0500
-Message-ID: <20261221171316.1184659-961-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/conexant: Fix silent speaker on Huawei MateBook 14 (SN6140)
+Date: Mon, 21 Dec 2026 12:04:37 -0500
+Message-ID: <20261221171316.1184659-962-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,320 +71,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eduard Zateev <hackerowskiy@gmail.com>
+From: Liu Eason <liudongxjtu@outlook.com>
 
-[ Upstream commit 2531f6539d2f844f24fdfad6eea1361af68b3359 ]
+[ Upstream commit b57f5571a3e88febd38d60f9a9cefd8937a383ba ]
 
-WEXT IBSS and managed mode store the BSSID in the same
-wdev->wext.bssid buffer. cfg80211_ibss_wext_siwap() keeps a pointer to
-that buffer in wext.ibss.bssid. After changing to station mode,
-cfg80211_mgd_wext_siwap() accepts a multicast AP address and copies it
-to the buffer. Switching back to IBSS then follows that pointer and
-uses the multicast address as a fixed BSSID.
+On the Huawei MateBook 14 (PCI SSID 19e5:329e), the SN6140 codec
+silently routes the speaker output through the headphone pin's
+connection select: whatever DAC the headphone pin 0x16 is connected to,
+the speaker pin 0x17 follows.  The generic parser attaches the playback
+stream to DAC 0x10 (shared by the headphone path) and mutes that DAC
+when no headphone is plugged, silencing the internal speaker while the
+headphone jack keeps working.
 
-mac80211 can create a beacon with that address, but cfg80211_get_bss()
-rejects it, causing WARN_ON(!bss) in cfg80211_ibss_joined() after the
-join has been reported.
+Add a quirk for this machine that suppresses the auto-mute, binds the
+speaker pin to the shared DAC 0x10, removes the mute switch on that DAC
+so userspace cannot mute it, and re-applies the routing after every
+output update; at init it routes both pins to DAC 0x10, enables the
+speaker EAPD (which the driver otherwise leaves off) and unmutes the
+DAC.
 
-Reject invalid station BSSIDs before copying them. A mac80211_hwsim WEXT
-ioctl test reproduces the reported BSSID and warning; the original
-syzbot report has no reproducer.
+Note that this is a different problem than the existing Huawei
+Matebook quirk for SSID 19e5:3289 (commit d152afd1cd7a), which fixes a
+missing headphone jack; that machine has working speakers.
 
-Reported-by: syzbot+d0a52209bddfa0948065@syzkaller.appspotmail.com
-Link: https://syzkaller.appspot.com/bug?extid=d0a52209bddfa0948065
-Signed-off-by: Eduard Zateev <hackerowskiy@gmail.com>
-Link: https://patch.msgid.link/20261007142855.1472524-1-hackerowskiy@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Tested on Ubuntu 26.04 (kernels 7.0.0-30 and 7.0.0-31): the speaker
+plays at boot without any userspace helper, and keeps working across
+suspend/resume.
+
+Signed-off-by: Liu Eason <liudongxjtu@outlook.com>
+Link: https://lore.kernel.org/ME3PR01MB75042406F30EE48AB6DA3595BD862@ME3PR01MB7504.ausprd01.prod.outlook.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2531f6539d2f` to the checked-out v7.3.6 tree.** The local
-code accepts an invalid station BSSID into storage shared with ad-hoc
-mode. mac80211 can then mark an ad-hoc network joined and turn carrier
-on, while cfg80211 warns and drops the join notification. The three-line
-guard prevents the invalid write, preserves automatic address selection,
-and applies cleanly. [Station setter](/home/sasha/linux-
-cve/net/wireless/wext-sme.c:228) · [mac80211 join](/home/sasha/linux-
-cve/net/mac80211/ibss.c:365) · [cfg80211 warning](/home/sasha/linux-
-cve/net/wireless/ibss.c:70)
+# Backport analysis: "ALSA: hda/conexant: Fix silent speaker on Huawei
+MateBook 14 (SN6140)" for v7.3.6
 
-### Phase 1 — Commit message
+The upstream commit is b57f5571a3e88. It landed in v7.4-rc1 and applies
+cleanly to this tree. It is a hardware quirk: on one Huawei laptop the
+internal speaker plays nothing, and the quirk fixes that. The new code
+only runs on that one machine.
 
-- **1.1 Record:** The subsystem is `wifi: cfg80211`. The action is
-  “validate.” The patch checks a fixed BSSID supplied through the WEXT
-  station interface.
-- **1.2 Record:** The complete recorded trailers are below. The commit
-  has one reporter and no `Fixes`, `Tested-by`, `Reviewed-by`, `Acked-
-  by`, or stable `Cc` trailer.
+## Phase 1: Commit message
 
-  | Trailer | Value |
-  |---|---|
-  | `Reported-by` |
-  `syzbot+d0a52209bddfa0948065@syzkaller.appspotmail.com` |
-  | `Link` | [syzbot
-  report](https://syzkaller.appspot.com/bug?extid=d0a52209bddfa0948065)
-  |
-  | `Signed-off-by` | `Eduard Zateev <hackerowskiy@gmail.com>` |
-  | `Link` | [Original patch submission](https://patch.msgid.link/202610
-  07142855.1472524-1-hackerowskiy@gmail.com) |
-  | `Signed-off-by` | `Johannes Berg <johannes.berg@intel.com>` |
+- **1.1 Subject.** Subsystem is `ALSA: hda/conexant`. The verb is "Fix".
+  It claims to fix a silent internal speaker on the Huawei MateBook 14
+  (PCI SSID 19e5:329e, SN6140 codec).
+- **1.2 Tags.**
+  - Signed-off-by: Liu Eason (author).
+  - Link: to the lore thread.
+  - Signed-off-by: Takashi Iwai (ALSA maintainer).
+  - There are no Fixes:, Reported-by:, Tested-by: or Cc: stable tags.
+    The author tested it on their own machine.
+- **1.3 Body.**
+  - On this laptop the speaker pin 0x17 always follows the headphone pin
+    0x16's connection select.
+  - The generic parser puts playback on DAC 0x10. That DAC is shared
+    with the headphone path, and the parser mutes it when no headphone
+    is plugged in. So the speaker is silent and only the headphone jack
+    works.
+  - Tested on Ubuntu 26.04 kernels 7.0.0-30 and 7.0.0-31, across boot
+    and suspend/resume.
+- **1.4 Hidden fix?** No. It is an openly stated hardware workaround for
+  a non-working speaker.
 
-- **1.3 Record:** The author identifies a shared buffer as the root
-  cause. The station setter can overwrite an address previously
-  validated by the IBSS setter. The body reports a `mac80211_hwsim` test
-  that reproduced the BSSID and warning. It names no affected release.
-  [Author’s submission](https://lists.openwall.net/linux-
-  kernel/2026/10/07/1264)
-- **1.4 Record:** This is an explicit correctness fix. The message
-  identifies both the invalid state and the resulting `WARN_ON(!bss)`.
+## Phase 2: Diff
 
-### Phase 2 — Diff analysis
+- **2.1 Inventory.** One file, `sound/hda/codecs/conexant.c`, +67/-0. It
+  adds:
+  - one enum value and one fixup table entry;
+  - one `SND_PCI_QUIRK` line;
+  - three new static functions: `cxt_mb14_route_unmute()`,
+    `cxt_mb14_automute()` and `cxt_fixup_matebook14_sn6140()`.
 
-- **2.1 Record:** One file, `net/wireless/wext-sme.c`, one function,
-  `cfg80211_mgd_wext_siwap()`, and one hunk. The diff adds three lines,
-  including a blank line, and removes zero.
-- **2.2 Record:** Before the patch, a non-broadcast multicast address
-  could pass the automatic-mode check, reach disconnect handling, and be
-  copied. The new guard returns `-EINVAL` before those side effects.
-  All-zero and broadcast requests have already become `NULL` at that
-  point. Valid unicast addresses continue through the existing path.
-  [Setter](/home/sasha/linux-cve/net/wireless/wext-sme.c:244) · [Address
-  predicate](/home/sasha/linux-cve/include/linux/etherdevice.h:233)
-- **2.3 Record:** The bug is missing input validation on one writer of
-  shared state. `wext.ibss.bssid` can still point to `wext.bssid` when
-  the station setter changes its contents. [IBSS
-  assignment](/home/sasha/linux-cve/net/wireless/ibss.c:469) · [Shared
-  storage](/home/sasha/linux-cve/include/net/cfg80211.h:7296)
-- **2.4 Record:** Regression risk is low. The guard uses the same
-  predicate, sentinel handling, and error code as the existing IBSS
-  setter. An isolated test of the patched station setter passed all
-  1,536 address and connection-state combinations. [Existing IBSS
-  guard](/home/sasha/linux-cve/net/wireless/ibss.c:446)
+  Scope: single file, quirk-only.
+- **2.2 What each stage does.**
+  - PRE_PROBE: sets `suppress_auto_mute`, installs an `automute_hook`,
+    and overrides the connection list of pin 0x17 to DAC 0x10.
+  - PROBE: removes the mute capability from DAC 0x10 via
+    `snd_hda_override_amp_caps()`.
+  - INIT and every output update: routes 0x16 and 0x17 to connection 0,
+    enables EAPD on 0x17, and unmutes DAC 0x10 at gain 0x40.
+- **2.3 Category.** Hardware workaround (an SSID-matched quirk).
+- **2.4 Quality.**
+  - Every helper it uses already exists here and is used elsewhere:
+    `suppress_auto_mute`, `automute_hook`, `snd_hda_gen_update_outputs`,
+    `snd_hda_override_conn_list`, `query_amp_caps`,
+    `snd_hda_override_amp_caps`, `snd_hda_codec_amp_stereo`.
+  - The risk is confined to SSID 19e5:329e.
+  - One quirk in the behaviour: the hook resets DAC 0x10 to gain 0x40 on
+    every output update, so a jack event can override the user's volume.
+    That only affects this laptop, and it's still far better than no
+    speaker.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame attributes the unchecked station write to
-  `f21293549f60` (“cfg80211: managed mode wext compatibility”). The
-  earlier `cbe8fa9c5e88` established the IBSS pointer to the shared
-  buffer. Ancestry checks place the station write’s first mainline
-  release at v2.6.32 and confirm it is in local `HEAD`. That dates the
-  write. The current warning location comes from the later
-  `708f9d43d6a2`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  `f21293549f60` independently confirmed that it added both sentinel
-  handling and the unchecked copy.
-- **3.3 Record:** Local file history includes `a2f5286ca4f3`, which
-  validates information elements in another WEXT setter, and
-  `f42d22d3f796`, which changes locking syntax. The candidate changes
-  neither mechanism. The matching submission is a standalone patch.
-- **3.4 Record:** The path-limited author search found this candidate as
-  Eduard Zateev’s only `net/wireless` result through the upstream
-  commit, and found none in local `HEAD`. `MAINTAINERS` lists Johannes
-  Berg, the committer and second signatory, as cfg80211 maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:112)
-- **3.5 Record:** No prerequisite was identified. The local file already
-  includes the Ethernet helper header, uses the required data
-  structures, and is byte-identical to the candidate’s parent version.
+- **3.1 Blame.** The neighbouring Huawei quirk (19e5:3289) is
+  d152afd1cd7a6, which `git blame` shows at line 1166 of this tree. The
+  SN6140 support this quirk builds on is in the tree.
+- **3.2 Fixes: tag.** None.
+- **3.3 Related commits.**
+  - Recent file history here includes 7b9b202f15448 (SN6140 S3 delay)
+    and d152afd1cd7a6.
+  - In mainline, the only later commits to this file are three unrelated
+    quirk additions (b84bc6835a6b9, 84f01b7c17d32, dbfd3fb74ce4a).
+  - No later mainline commit mentions b57f5571a3e8, so there are no
+    follow-up fixes.
+  - It is a standalone patch, not part of a series.
+- **3.4 Author.** First-time contributor. The patch was applied by
+  maintainer Takashi Iwai.
+- **3.5 Prerequisites.** None. `git apply --check` of the upstream patch
+  on v7.3.6 succeeds.
 
-### Phase 4 — Mailing list and bug report
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
-  -a` found one revision, v1, dated October 7, 2026. The archived thread
-  contained only the submission, with no reviewer objection, revision
-  request, or stable nomination. [Patch thread](https://lore.kernel.org/
-  all/20261007142855.1472524-1-hackerowskiy@gmail.com/)
-- **4.2 Record:** `b4 dig -w` confirmed Johannes Berg, linux-wireless,
-  linux-kernel, the author, and syzbot were included. Berg signed and
-  committed the patch. The record establishes maintainer involvement
-  without a separate review or test attestation.
-- **4.3 Record:** Syzbot recorded one occurrence on commit
-  `7b12c538697f`. The trace shows IBSS creation with a multicast BSSID
-  followed by the warning at `net/wireless/ibss.c:72`. The original
-  report explicitly says it had no reproducer. The author separately
-  reports reproducing the symptom with hwsim. The number of affected
-  production users is unknown. [Syzbot report and
-  trace](https://syzkaller.appspot.com/bug?extid=d0a52209bddfa0948065) ·
-  [Author’s test account](https://lists.openwall.net/linux-
-  kernel/2026/10/07/1264)
-- **4.4 Record:** The revision lookup and author/subject archive search
-  found one unnumbered patch. Neither the posting nor the diff
-  identifies a companion patch.
-- **4.5 Record:** Stable-list searches by subject, syzbot ID, and
-  warning title found no specific discussion. A broader search returned
-  12 release announcements or replies without a match for the candidate
-  subject, reporter ID, or station setter. No stable-specific objection
-  or nomination was found in those results.
+- **4.1 Thread.** `b4 dig` found the messages but couldn't fetch the
+  thread, so I downloaded `t.mbox.gz` from lore directly.
+  - v1 (2026-09-12): Takashi asked for a resubmit because the mailer had
+    mangled whitespace, and asked the author to drop the "Sir/Madam"
+    greeting and fix the name spelling. No technical objections.
+  - v2 (2026-09-19) changelog:
+    - moved the amp-caps override to PROBE, since at PRE_PROBE it was a
+      silent no-op;
+    - re-applies the routing via the automute hook;
+    - unmutes at -30dB instead of 0dB;
+    - added suspend/resume testing.
+  - Takashi on 2026-09-28: "Applied to for-next branch now." The applied
+    version is v2, the latest.
+- **4.2 Reviewers.** Takashi Iwai (maintainer), linux-sound list, and
+  perex.
+- **4.3 Bug report.** None separate. The reporter is the author, who
+  owns the hardware.
+- **4.4 Series.** Standalone patch.
+- **4.5 Stable discussion.** None found in the thread.
 
-### Phase 5 — Code semantics
+## Phase 5: Code semantics
 
-- **5.1 Record:** `cfg80211_mgd_wext_siwap()` is the sole modified
-  function.
-- **5.2 Record:** Its direct caller is the station branch of
-  `cfg80211_wext_siwap()`, registered for `SIOCSIWAP`. It runs in the
-  userspace ioctl path under RTNL and the wiphy lock.
-  [Dispatch](/home/sasha/linux-cve/net/wireless/wext-core.c:999) ·
-  [Caller](/home/sasha/linux-cve/net/wireless/wext-compat.c:1360)
-- **5.3 Record:** The setter checks the address, can call
-  `cfg80211_disconnect()`, updates the cached BSSID, and calls
-  `cfg80211_mgd_wext_connect()`. The added return precedes all three
-  side effects. [Setter body](/home/sasha/linux-cve/net/wireless/wext-
-  sme.c:248)
-- **5.4 Record:** The mode-change path preserves the separate WEXT BSSID
-  storage. WEXT IBSS join passes its saved parameters to the driver.
-  mac80211 uses the fixed address, builds its beacon, marks the
-  interface joined, and calls `cfg80211_ibss_joined()`. The BSS lookup
-  skips entries with an invalid address. The resulting early return
-  precedes allocation and queuing of `EVENT_IBSS_JOINED`, which explains
-  the lost notification. [Mode change](/home/sasha/linux-
-  cve/net/wireless/util.c:1275) · [IBSS join
-  parameters](/home/sasha/linux-cve/net/wireless/ibss.c:283) · [Lookup
-  filter](/home/sasha/linux-cve/net/wireless/scan.c:1667) · [Event
-  handling](/home/sasha/linux-cve/net/wireless/ibss.c:70)
-- **5.5 Record:** Both the sibling WEXT IBSS setter and the nl80211 IBSS
-  join path validate fixed BSSIDs with `is_valid_ether_addr()`. They
-  provide local precedent for the station check.
-  [WEXT](/home/sasha/linux-cve/net/wireless/ibss.c:450) ·
-  [nl80211](/home/sasha/linux-cve/net/wireless/nl80211.c:13594)
+- **5.1–5.3 Functions.** The new fixup function is reached only through
+  `snd_hda_pick_fixup()` → `snd_hda_apply_fixup()` in `cx_probe`. That
+  path uses the `cxt5066_fixups` table, the default branch that also
+  covers SN6140 (0x14f11f87).
+  - The hook is called from `call_update_outputs()` (generic.c), which
+    runs on jack events.
+  - With `suppress_auto_mute` set, `check_auto_mute_availability()`
+    returns early (generic.c:4703).
+- **5.4 Reachability.** Normal audio use on this laptop: boot, playback,
+  jack events, resume.
+- **5.5 Similar patterns.** `automute_hook` overrides already exist in
+  this file (the headset-mode fixup at line 403). `suppress_auto_mute`
+  is also used by sigmatel.c.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile confirms 7.3.6. The unchecked station
-  write, shared IBSS pointer, lookup filter, and warning are all
-  present.
-- **6.2 Record:** The target file and upstream parent both have blob ID
-  `b5914f3658db46c9f96875ed798e281a7b74f043`. `git apply --check
-  --verbose` succeeded against the checkout. No backport adjustment is
-  needed.
-- **6.3 Record:** `74f8274103b7` added the sibling IBSS setter’s guard.
-  `708f9d43d6a2` moved the BSS lookup and warning into the join-
-  reporting function. Both are local ancestors, and inspection confirms
-  the station setter still permits the invalid write.
+- **6.1** `sound/hda/codecs/conexant.c` exists in v7.3.6, and the enum,
+  fixup table and quirk-table context match the patch exactly. Without
+  the quirk, this laptop's speaker is broken here too.
+- **6.2** Clean apply (`git apply --check` returned 0).
+- **6.3** No other fix for 19e5:329e is in the tree.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-- **7.1 Record:** **IMPORTANT**, with config-specific exposure. This is
-  cfg80211’s compatibility interface for Wireless Extensions.
-  `CONFIG_CFG80211_WEXT` controls compilation of `wext-sme.o`.
-  [Kconfig](/home/sasha/linux-cve/net/wireless/Kconfig:187) ·
-  [Makefile](/home/sasha/linux-cve/net/wireless/Makefile:14)
-- **7.2 Record:** The last 20 local `net/wireless` commits show active
-  maintenance, including BSS ownership and input-validation fixes. File
-  history and blame establish that this particular station write is
-  longstanding.
+- **7.1** HDA codec driver, PERIPHERAL/IMPORTANT: laptop audio.
+- **7.2** Actively maintained, with frequent quirk additions that
+  routinely go to stable.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** The affected population is users of cfg80211 WEXT on
-  interfaces supporting station and ad-hoc operation. The WEXT
-  dispatcher also excludes wiphys advertising MLO support. [Handler
-  selection](/home/sasha/linux-cve/net/wireless/wext-core.c:696)
-- **8.2 Record:** The failure requires an invalid fixed address and
-  reuse of cached state across modes. The WEXT set operation requires
-  `CAP_NET_ADMIN` in the initial user namespace. The evidence
-  establishes privileged local reachability. Field frequency is unknown.
-  [Permission check](/home/sasha/linux-cve/net/wireless/wext-core.c:988)
-  · [Capability implementation](/home/sasha/linux-
-  cve/kernel/capability.c:413)
-- **8.3 Record:** **MEDIUM.** The observed failure is a kernel warning.
-  The verified functional consequence is that cfg80211 drops join
-  completion after mac80211 has marked the interface joined. The report
-  establishes neither memory corruption nor a system-wide hang.
-- **8.4 Record:** **Moderate benefit, low risk.** The patch fixes a
-  demonstrable failure in a limited path. Its only new rejection is a
-  non-broadcast multicast address supplied as a fixed station BSSID. It
-  also rejects that input before disturbing an existing connection.
+- **8.1 Who is affected:** owners of the Huawei MateBook 14 with SSID
+  19e5:329e.
+- **8.2 Trigger:** every boot. The internal speaker is always silent
+  unless a userspace workaround is used.
+- **8.3 Severity:** MEDIUM-HIGH for those users. A core hardware
+  function (the built-in speaker) doesn't work. It is not a crash.
+- **8.4 Benefit vs risk:** high benefit for affected users. Risk to
+  everyone else is near zero, because all new code runs only when that
+  SSID matches.
 
-### Phase 9 — Stable decision
+## Phase 9: Synthesis
 
-- **9.1 Record:** The case for backporting rests on the observed
-  warning, lost join event, matching validation in sibling code, passing
-  setter tests, and exact local source match. The limiting factors are
-  the privileged legacy interface and unknown field incidence. A full
-  patched-kernel hwsim run and independent end-to-end test attestation
-  remain unverified.
-- **9.2 Record:** Assessment against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9):
+**For backporting:**
+- It is a hardware quirk, which is an explicit stable exception.
+- It fixes a completely silent internal speaker.
+- The maintainer applied it after a review round.
+- It was tested on real hardware, including suspend/resume.
+- It applies cleanly, needs no prerequisites, and has no follow-up
+  fixes.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Existing IBSS validation
-  matches. The isolated patched setter passed all 1,536 cases. |
-  | Fixes a real bug | PASS | Syzbot captured the warning and the author
-  reproduced the symptom. |
-  | Important issue | PASS | The warning accompanies a lost join event
-  and inconsistent join state. |
-  | Small and contained | PASS | Three added lines in one function. |
-  | No new feature or API | PASS | The existing setter returns its
-  existing invalid-input error for an invalid fixed address. |
-  | Applies to this tree | PASS | Identical parent blob and successful
-  `git apply --check`. |
+**Against:**
+- At 67 lines it is larger than a pin-table quirk.
+- It went to for-next, not for-linus.
+- There's a minor volume-reset behaviour on jack events, limited to this
+  machine.
 
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary bug fix.
-- **9.4 Record:** The verified functional benefit and low regression
-  risk support taking the patch unchanged on v7.3.6.
+**Unresolved:** none that matter for the decision.
 
-### Verification
+**Stable rules:**
+1. Obviously correct and tested: PASS. Tested by the author; uses
+   existing helpers.
+2. Fixes a real bug: PASS. Silent speaker.
+3. Important issue: PASS, as a hardware-enablement quirk (not a crash).
+4. Small and contained: PASS. 67 lines, all behind one SSID.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show` confirmed the author, committer, body, and all five trailers. |
-| 2 | `git show --numstat`, the unified diff, and `git show --check`
-confirmed the single three-line hunk. Read the Ethernet predicate and
-sibling setter. Compiled the patched setter with the checkout’s address
-helpers and stubbed connection calls. All 1,536 combinations passed
-checks of return value, buffer contents, pointer state, and connection-
-call counts. |
-| 3 | Ran line-limited blame on both writers, inspected the originating
-and related commits, checked release and `HEAD` ancestry, and searched
-path-limited file, function, and author history. Checked the author and
-committer against `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the patch and reporter
-threads from lore’s compressed mailboxes and checked the syzbot
-dashboard. Direct lore HTML requests returned HTTP 403, so I used the
-mailbox and public-inbox search interfaces for the thread and stable-
-list checks. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-inspection to trace ioctl dispatch, mode cleanup, both BSSID writers,
-the driver join, lookup, and event delivery. Compared the sibling WEXT
-and nl80211 guards. |
-| 6 | Checked the tag, Makefile, `HEAD`, worktree file, blob IDs,
-ancestry, related-fix history, and patch applicability. The initial
-sandbox launcher failed because `/tmp` had exhausted its inodes. The
-checkout checks completed on retry. |
-| 7 | Read the cfg80211 maintainer entry, Kconfig, object selection, and
-last 20 subsystem commits. |
-| 8 | Checked WEXT device eligibility, set-command permissions, the
-namespace used by `capable()`, and the order of driver state changes and
-cfg80211 event queuing against the reported stack. |
-| 9 | Read the local stable rules and checked each criterion against the
-preceding evidence. Full-system post-fix testing and production
-incidence remain unverified. |
+**Exception category:** hardware quirk/workaround (`SND_PCI_QUIRK` plus
+fixup).
+
+## Verification
+
+- [Phase 1] Read the upstream commit b57f5571a3e88 message: tags are
+  author SoB, Link and maintainer SoB only.
+- [Phase 2] Diff: +67 lines in `conexant.c`, all reachable only through
+  the new fixup ID for SSID 19e5:329e.
+- [Phase 2] Confirmed each helper exists in this tree:
+  `suppress_auto_mute`/`automute_hook` (generic.h:213/277),
+  `snd_hda_gen_update_outputs` (generic.c:4425, exported),
+  `snd_hda_override_conn_list` (hda_codec.h:372),
+  `query_amp_caps`/`snd_hda_override_amp_caps` (hda_local.h:516-517).
+- [Phase 3] `git describe` on HEAD gives v7.3.6. `git describe
+  --contains b57f5571a3e88` gives v7.4-rc1~….
+- [Phase 3] `git blame` line 1166: d152afd1cd7a6 (the Huawei 19e5:3289
+  quirk) is present.
+- [Phase 3] `git log b57f5571a3e88..origin/master -- conexant.c`: three
+  unrelated quirk additions, no follow-ups to this commit.
+- [Phase 4] `b4 dig -a` matched the patch-id but couldn't fetch the
+  thread. Fetched the lore mbox: v1 got a whitespace/format NAK, v2 was
+  "Applied to for-next".
+- [Phase 4] Decoded the v2 attachment changelog: amp-caps override moved
+  to PROBE, routing re-applied via the hook, -30dB unmute.
+- [Phase 5] `check_auto_mute_availability()` returns early on
+  `suppress_auto_mute` (generic.c:4703). `call_update_outputs()` uses
+  `automute_hook`.
+- [Phase 5] `cx_probe`: SN6140 (0x14f11f87) goes through the default
+  branch to the `cxt5066_fixups` table, where the quirk is added.
+- [Phase 6] The upstream patch applied with `git apply --check` succeeds
+  on v7.3.6.
+- UNVERIFIED: how many units with SSID 19e5:329e exist; there is only
+  the author's single report.
 
 **YES**
 
- net/wireless/wext-sme.c | 3 +++
- 1 file changed, 3 insertions(+)
+ sound/hda/codecs/conexant.c | 67 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
-diff --git a/net/wireless/wext-sme.c b/net/wireless/wext-sme.c
-index b5914f3658db4..3db73a0765c9b 100644
---- a/net/wireless/wext-sme.c
-+++ b/net/wireless/wext-sme.c
-@@ -245,6 +245,9 @@ int cfg80211_mgd_wext_siwap(struct net_device *dev,
- 	if (is_zero_ether_addr(bssid) || is_broadcast_ether_addr(bssid))
- 		bssid = NULL;
+diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
+index 9bfdbf5c90325..91cbd728372f1 100644
+--- a/sound/hda/codecs/conexant.c
++++ b/sound/hda/codecs/conexant.c
+@@ -312,6 +312,7 @@ enum {
+ 	CXT_FIXUP_HP_A_U,
+ 	CXT_FIXUP_ACER_SWIFT_HP,
+ 	CXT_FIXUP_HUAWEI_MATEBOOK_HP,
++	CXT_FIXUP_MATEBOOK14_SN6140,
+ };
  
-+	if (bssid && !is_valid_ether_addr(bssid))
-+		return -EINVAL;
+ /* for hda_fixup_thinkpad_acpi() */
+@@ -817,6 +818,67 @@ static void cxt_fixup_hp_a_u(struct hda_codec *codec,
+ 		cxt_setup_gpio_unmute(codec, 0x2);
+ }
+ 
++/* Huawei MateBook 14 (SN6140): the speaker output follows the headphone
++ * pin's connection select in hardware.  Both pins must be routed to the
++ * shared DAC 0x10, which carries the playback stream; the generic
++ * parser mutes that DAC when no headphone is plugged, silencing the
++ * speaker.  Suppress the auto-mute, bind the speaker pin to the shared
++ * DAC, remove its mute switch and keep it unmuted; the auto-mute hook
++ * re-applies the routing after every output update.
++ */
++static void cxt_mb14_route_unmute(struct hda_codec *codec)
++{
++	/* route both pins to the shared DAC 0x10, enable the speaker
++	 * EAPD and unmute the DAC at a moderate gain; the vmaster
++	 * volume takes over once userspace starts
++	 */
++	snd_hda_codec_write(codec, 0x16, 0, AC_VERB_SET_CONNECT_SEL, 0);
++	snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_CONNECT_SEL, 0);
++	snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLENABLE, 0x02);
++	snd_hda_codec_amp_stereo(codec, 0x10, HDA_OUTPUT, 0,
++				 HDA_AMP_VOLMASK | HDA_AMP_MUTE, 0x40);
++}
 +
- 	if (wdev->conn) {
- 		/* both automatic */
- 		if (!bssid && !wdev->wext.connect.bssid)
++static void cxt_mb14_automute(struct hda_codec *codec)
++{
++	snd_hda_gen_update_outputs(codec);
++	cxt_mb14_route_unmute(codec);
++}
++
++static void cxt_fixup_matebook14_sn6140(struct hda_codec *codec,
++					const struct hda_fixup *fix, int action)
++{
++	struct conexant_spec *spec = codec->spec;
++
++	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
++		static const hda_nid_t dac_0x10[] = { 0x10 };
++
++		spec->gen.suppress_auto_mute = 1;
++		spec->gen.automute_hook = cxt_mb14_automute;
++		/* Bind the speaker pin to the shared DAC 0x10.
++		 */
++		snd_hda_override_conn_list(codec, 0x17, 1, dac_0x10);
++		return;
++	}
++	if (action == HDA_FIXUP_ACT_PROBE) {
++		unsigned int caps;
++
++		/* Remove the mute switch on the shared DAC so that
++		 * userspace (WirePlumber) cannot mute it when the
++		 * headphone route becomes unavailable (e.g. after
++		 * resume).  Must be done here: the codec regmap is not
++		 * available at pre-probe time.
++		 */
++		caps = query_amp_caps(codec, 0x10, HDA_OUTPUT);
++		snd_hda_override_amp_caps(codec, 0x10, HDA_OUTPUT,
++					  caps & ~AC_AMPCAP_MUTE);
++		return;
++	}
++	if (action != HDA_FIXUP_ACT_INIT)
++		return;
++	cxt_mb14_route_unmute(codec);
++}
++
+ /* ThinkPad X200 & co with cxt5051 */
+ static const struct hda_pintbl cxt_pincfg_lenovo_x200[] = {
+ 	{ 0x16, 0x042140ff }, /* HP (seq# overridden) */
+@@ -1062,6 +1124,10 @@ static const struct hda_fixup cxt_fixups[] = {
+ 			{ }
+ 		},
+ 	},
++	[CXT_FIXUP_MATEBOOK14_SN6140] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = cxt_fixup_matebook14_sn6140,
++	},
+ };
+ 
+ static const struct hda_quirk cxt5045_fixups[] = {
+@@ -1164,6 +1230,7 @@ static const struct hda_quirk cxt5066_fixups[] = {
+ 	SND_PCI_QUIRK(0x17aa, 0x397b, "Lenovo S205", CXT_FIXUP_STEREO_DMIC),
+ 	SND_PCI_QUIRK_VENDOR(0x17aa, "Thinkpad/Ideapad", CXT_FIXUP_LENOVO_XPAD_ACPI),
+ 	SND_PCI_QUIRK(0x19e5, 0x3289, "Huawei Matebook", CXT_FIXUP_HUAWEI_MATEBOOK_HP),
++	SND_PCI_QUIRK(0x19e5, 0x329e, "Huawei MateBook 14", CXT_FIXUP_MATEBOOK14_SN6140),
+ 	SND_PCI_QUIRK(0x1c06, 0x2011, "Lemote A1004", CXT_PINCFG_LEMOTE_A1004),
+ 	SND_PCI_QUIRK(0x1c06, 0x2012, "Lemote A1205", CXT_PINCFG_LEMOTE_A1205),
+ 	SND_PCI_QUIRK(0x1d05, 0x3012, "MECHREVO Wujie 15X Pro", CXT_FIXUP_HEADSET_MIC),
 -- 
 2.53.0
 
