@@ -1,65 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873411;
-	b=Q0n2j3bLrEeIy7flTrZKRsQ7LsHp+GaDyqZ4dxGIVGFuW78u4/wn0toGWiO1/V6oyTNk
-	 TAXb74mOzRW/kOG66HfoFpk+PiNreSFeo6WUS4lcC2wQhm+aq8/fLEdy63PfLRdsX3W1U
-	 TNiXlExRP74bVU025bq+y8f3oelcGiosJPP6dLMUKCHdWhV23nyTmgdtV2cVURn1I3wMx
-	 hX7vW6C6MfOGsW+Y/YINBCRsv4xT061nylMrT9nmxsaI/c7sk40FLv+j3nW2MTvHA11D2
-	 sgIrlC9ELeB+OD10NeJqe/U3+4nLgjYJlpxo/ffVRAEMVEu08+ivXuV3iKUIAd+AlsQ==
+	t=1797873413;
+	b=HbFLO3V/5LIo+mpUrvwxwFGETT/q2sxTOoH005M2i6NXzAdrxNkCHndOYVKJlK804W4l
+	 L7RJk5G90hfZuLSBblMzjMDWNynWRofibYVeqW0+w5qldFjLqUFBjecfItjilVpSMfF+Z
+	 3CsOG+lJ5PoB8B07JSGmZToOwnX95CVP4ITgwlvfp+VJ/TwTPrlppnG+kvkw6VLHfz1Ik
+	 g+Eh+aSU2NalKofCR7/LtqmWCmuSslzh1yH1rsG66EloEbv6pSMGr741VZzcsk0WOnA6v
+	 L5Oz64ekkkTHhqqn/169javpAbxn9Eyo4wT3F25GWUzzknxjUt+3wM8I6Vru42aJdhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=LbhaXQL1laIYfJDos1L8R31bdWtqH4pSP5YDAuewRhU=;
-	b=vPySDTWWb+nMJ+5PXVA6Tqck+c9ADh4X5X7tRmgVFra+95Z3g1VQPy2ropvco5d8Ci2A
-	 36G1MAYq4ArYzIoBtYDKoXPCF8xR5HBtoqTHeTxA57VzQXAFQFdE+DCyfmj6E4ASo5tPg
-	 rZ8C+SfvDOFivSTX1q1tn0syK4Eqn+utf0oj1RuqfUssvQbwaV19dfQ+Y8Q3STRfEdN8G
-	 6WPFq+TorrIiQsuK8bEaoI7lAPWA32qEVBvHlQFZzVRSA5CTlqTWVf2xJLLePbvQf7k2v
-	 ore7sKLIVSjvWzxK481AfXgpQcr9lE6NcyYokz3wf2a8/ea/Kzd9oZuY2XmmqHouerQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=MEfduFthg6Cnq3tWIVeJAPj4kK5XJ0v6QB6GO0iLiCY=;
+	b=CdWSLb4lo1Ql1w64LOkF84JknX7EzNkJYtiYT3FvUFFRxOlFXakR53ZzAVNG8H/63S1G
+	 RW6ZhEsAm49183jguWkKTVX1MhuUg/TCAmHsXcidQaRdIvfv5CRiYEq15T9aNtjEU9Yel
+	 V2rhJ4szaYFd/H4qJemavUH6r6zPC6LTVdDO8Mm/tHP8HDiiVA19RxBKm+RFDDcDWDIok
+	 gxNuepFrB8H4hHZ6c1/YDCI7yCvKAk2f5HX8OsIgRJ1Y3qyvBam876WkuTsZN/Fx8KPIH
+	 ugcIZTBZ4oAk9HEd129nrX4gUF2x2ILyBOGjuJeKOWj9FRKkRlnmkva4YQcQPSaRWRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+h+3gbl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrZDVncs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4F660A5BD1;
-	Mon, 21 Dec 2026 17:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB0D607C89D;
+	Mon, 21 Dec 2026 17:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+h+3gbl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5C141F000D9;
-	Mon, 21 Dec 2026 17:16:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrZDVncs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FAE71F008B4;
+	Mon, 21 Dec 2026 17:16:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873410;
-	bh=LbhaXQL1laIYfJDos1L8R31bdWtqH4pSP5YDAuewRhU=;
+	s=k20260515; t=1797873412;
+	bh=MEfduFthg6Cnq3tWIVeJAPj4kK5XJ0v6QB6GO0iLiCY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F+h+3gblnt7Xggz6Z8mItoaI4RbUWj7sIzX2C8TsakNhoShezefqCH4sSlD4+eOFa
-	 1TgOMYFJkP2AXUoONsXDmhVSEb4GQgJoD9ZK0rnMo5lMYlxZhWz7T/1Pd+23pk8wH7
-	 GrxOTWlcunigShsG4l4irkSPIFiU1wfbf6stBHrDWf7Im163jh7MjgUfsSWKOaGFvl
-	 DIcmU67nRTKEgaZRMDAc6MXRMv+veZcybwpctC8LiyYRL7PoiFBD5sbM6/L1FxOhyD
-	 2vvaZQGN068PfStUTyO6mtXsVGCtWFQr3asEI3YpuzhwNuujzzfvJWPE59oY4AoJUy
-	 8ptwevtkNIIIg==
+	b=RrZDVncs2W2O92FsBmzltYUws45Z+OAoA+ftpA1rxeuOi6wNUyzqh1KpGMgxu1oF6
+	 5VgcCnDbKHYHAhjbWozkUdGBDkqJeC+FscUBD72nPuNavSexbEFif0m9hknMfb15TK
+	 PYi1sd/+0ZfoVAtODIYHUkYZnj2s74OXXiajdgr6Uvjc47Nzl0aXXBZD2WL/ZVZn2z
+	 AKSLIBXaksNiaxGD8EOs5aHduS28GBkgC0Q4u2hfZMaXW5D4Odq2kZ71YXZAHsvlzX
+	 xXQMrTxV+uhlS6/ddX+Qkegz4h/O+W5debDk0Dwrp7qlQek5LpLojhwps9tjOn52wQ
+	 36EDAoZtF7Wqw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	"Sashiko (gemini)" <sashiko-bot@kernel.org>,
-	Victor Nogueira <victor@mojatatu.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Baojun Xu <baojun.xu@ti.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	xiyou.wangcong@gmail.com,
-	jiri@resnulli.us,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	cake@lists.bufferbloat.net,
-	netdev@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net/sched/sch_cake: reduce parent backlog when clearing a tin
-Date: Mon, 21 Dec 2026 11:50:29 -0500
-Message-ID: <20261221171316.1184659-114-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: amd: acp: Add support for more projects on ACP7.0
+Date: Mon, 21 Dec 2026 11:50:30 -0500
+Message-ID: <20261221171316.1184659-115-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,344 +66,362 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jamal Hadi Salim <jhs@mojatatu.com>
+From: Baojun Xu <baojun.xu@ti.com>
 
-[ Upstream commit d7010be1ba2337372ea32142951858f936c26e0d ]
+[ Upstream commit a08578200344eb4b700d273b3b316f44bb8fcde1 ]
 
-The issue:
-CAKE has purged unused tins on DiffServ reconfiguration since commit
-83f8fd69af4f ("sch_cake: Add DiffServ handling") without propagating the
-resulting backlog reduction to classful parents. The issue was noticed
-while reviewing 7cbfb180945c, but predates that change.
+Add ACPI match table entries to support additional projects using the
+TAS2783 codec on the ACP7.0 platform.
 
-cake_clear_tin() drops every packet from a tin with
-kfree_skb_reason() but never calls qdisc_tree_reduce_backlog(), so a
-CAKE qdisc under a classful parent (e.g. HTB) leaves the dropped packets
-in the parent qdisc's and class's qlen/backlog accounting forever. The
-normal dequeue path does reduce the parent; only the live reconfigure
-purge misses it.
-
-The fix:
-Tins are cleared from cake_reset() and, on reconfigure, from
-cake_configure_rates(). The qdisc core already owns the parent delta for
-the reset path: qdisc_purge_queue() snapshots qlen/backlog, runs
-qdisc_reset(), then reduces the tree, so propagating the reduction from
-cake_clear_tin() itself would subtract the same backlog twice. Snapshot
-CAKE's qlen/backlog around only the reconfiguration purge in
-cake_configure_rates() and reduce the parent once afterwards, matching
-the delta pattern already used by cake_enqueue().
-
-Conditions to recreate the bug:
-put CAKE (diffserv8) under an HTB class, flood DSCP-classified traffic
-into a high tin so it backlogs, then change CAKE to diffserv3. The HTB
-parent keeps the purged packets in its qlen and backlog; a kernel with
-the fix shows the parent at the leaf's backlog (426b/5p) instead of
-retaining the purged packets.
-
-Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20260816012109.2865223-1-ooonea@gmail.com
-Link: https://lore.kernel.org/netdev/20260816012109.2865223-1-ooonea@gmail.com/
-Link: https://lore.kernel.org/netdev/8733ugtry8.fsf@toke.dk/
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Link: https://patch.msgid.link/QDISC-5RTM.v3.r0.20261020053711-2@mojatatu.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Baojun Xu <baojun.xu@ti.com>
+Link: https://patch.msgid.link/20261103131755.1558-1-baojun.xu@ti.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6. It's a 7-line fix for a real bug:
-a classful parent's packet counts stay wrong after CAKE drops packets
-during a reconfigure. Benefit is moderate, risk very low, and it applies
-cleanly with no prerequisites. The one point against: the author's cover
-letter calls the series "hardening for net-next (no Fixes:, no Cc:
-stable)".
+Backport `a08578200344` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). It adds five HP board IDs to an existing audio-driver
+quirk. The tree already has the SoundWire machine tables and TAS2783
+codec driver, the patch applies cleanly, and the patched source
+compiles. Before-and-after tests confirmed the intended driver-selection
+change for all five IDs. End-to-end playback on those five models
+remains unverified.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**1.1 Subject.** Record: [net/sched/sch_cake] ["reduce"] When CAKE
-clears a tin (one of its priority queues) during a reconfigure, also
-lower the parent qdisc's qlen and backlog counts.
+- **1.1 Record:** Subsystem `ASoC: amd: acp`. Action `Add`. The claimed
+  intent is to support additional ACP7.0 systems using TAS2783 speaker
+  amplifiers.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Baojun Xu
+  <baojun.xu@ti.com>`, `Link:
+  https://patch.msgid.link/20261103131755.1558-1-baojun.xu@ti.com`, and
+  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
+  reporter, tester, reviewer, fixes, or stable trailers. [Original submi
+  ssion](https://patch.msgid.link/20261103131755.1558-1-
+  baojun.xu@ti.com)
+- **1.3 Record:** The body identifies the codec and platform. It gives
+  no kernel version, board-specific BIOS flag, playback symptom,
+  reproduction procedure, or test result. Its description of “ACPI match
+  table entries” is imprecise. The diff adds DMI entries that override
+  an ACPI-derived decision.
+- **1.4 Record:** This is a hardware workaround under an enablement
+  subject. A matching board bypasses a firmware flag that can prevent
+  the SoundWire-capable PCI driver from probing.
 
-**1.2 Tags.** Record:
-- Reported-by: Sashiko (gemini), an AI review bot.
-- Reviewed-by: Victor Nogueira (Mojatatu).
-- Acked-by: Toke Høiland-Jørgensen, the CAKE maintainer.
-- SoBs: Jamal Hadi Salim (tc maintainer, author) and Jakub Kicinski.
-- Three Link: tags: sashiko, the original autorate patch thread, and
-  Toke's ack.
-- No Fixes: tag. The body names 83f8fd69af4f ("sch_cake: Add DiffServ
-  handling") as where the bug came from.
-- No Cc: stable.
+### Phase 2 — Diff
 
-**1.3 Body.** Record: `cake_clear_tin()` frees every packet in the
-removed tins but never calls `qdisc_tree_reduce_backlog()`. A classful
-parent such as HTB therefore keeps counting those packets in its qlen
-and backlog forever. The commit gives a reproducer: CAKE in diffserv8
-mode under HTB, traffic backlogged in a high tin, then switch to
-diffserv3.
+- **2.1 Record:** One file, one hunk, **35 additions and zero
+  deletions**. Only `acp70_acpi_flag_override_table[]` changes. No
+  function body changes. [Local override table](/home/sasha/linux-
+  cve/sound/soc/amd/acp-config.c:26)
+- **2.2 Record:** On ACP revision `0x70` or later, the five boards
+  previously fell through to `snd_amd_acp_acpi_find_config()`. After the
+  patch, HP board vendor plus one of the following board names returns
+  configuration flag `0` before the ACPI lookup. This is a probe-time
+  decision. [Local selector](/home/sasha/linux-cve/sound/soc/amd/acp-
+  config.c:263)
 
-**1.4 Hidden fix?** Record: No disguise. This is an explicit fix for a
-missing parent update, a bug pattern that has shown up in many qdiscs.
+  | HP project | DMI board name |
+  |---|---|
+  | Cashmere-A | `8EF5` |
+  | Sundae | `8F6D` |
+  | SundaeWhip UMA | `8FA4` |
+  | SundaeWhip DSC | `8FA5` |
+  | Kata-A | `9056` |
 
-## Phase 2: Diff analysis
+- **2.3 Record:** The mechanism is driver selection. The ACPI helper
+  reads `acp-audio-config-flag` and defaults to
+  `FLAG_AMD_LEGACY_ONLY_DMIC` when the property cannot be read.
+  `snd_acp63_probe()` returns `-ENODEV` for a nonzero flag. Returning
+  zero lets that driver proceed to its hardware checks and SoundWire
+  discovery. [ACPI lookup](/home/sasha/linux-cve/sound/soc/amd/acp-
+  config.c:263) · [PCI probe](/home/sasha/linux-
+  cve/sound/soc/amd/ps/pci-ps.c:574)
+- **2.4 Record:** The entries follow the adjacent HP quirks and
+  introduce no callback, allocation, locking, or API. Regression risk is
+  low. Both vendor and board name must match, but `DMI_MATCH` uses
+  substring comparison, so the strings do not guarantee exact model
+  identity. [DMI matcher](/home/sasha/linux-
+  cve/drivers/firmware/dmi_scan.c:847)
 
-**2.1** Record: One file, `net/sched/sch_cake.c`, +7/-0, all in
-`cake_configure_rates()`. A surgical single-function change.
+### Phase 3 — Git history
 
-**2.2** Record: Before the change, the loop that clears the unused tins
-lowered CAKE's own qlen and backlog (through `cake_dequeue_one()`) but
-never told the parent. After the change, the code records qlen and
-backlog before the loop, computes how much was dropped, and calls
-`qdisc_tree_reduce_backlog(sch, dqlen, dbacklog)` once if anything was
-dropped. Only the `!rate_adjust` (reconfigure) path is affected.
+- **3.1 Record:** Blame attributes the ACPI flag path to `8527ecc6cf25`,
+  first released in v6.8, and the DMI override to `d0426510a9e1`, first
+  released in v7.0. Both are ancestors of local `HEAD`. The evidence
+  identifies when the mechanism appeared. It does not date the first
+  affected HP firmware.
+- **3.2 Record:** No `Fixes:` target exists to follow. The identifiable
+  omission in this checkout is the five board matches.
+- **3.3 Record:** The same table already covers HP boards `8EA1` and
+  `8EA2` through `8393e0bf593b` and `4d6642d64cd0`. The latter records a
+  controlled hardware comparison on `8EA2`: without the override there
+  was no internal speaker PCM, and with it the TAS2783 amplifiers
+  enumerated and the playback PCM appeared. This verifies the mechanism
+  on a related HP model. [HP hardware test](https://patch.msgid.link/202
+  60825224640.13662-1-hskmahde@gmail.com)
+- **3.4 Record:** Baojun Xu is a listed TI audio maintainer and authored
+  `dedf4ccbcbd2`, which added ACP7.x SoundWire machine data for TAS2783.
+  Vijendar Mukunda is the listed AMD ASoC maintainer. [TI
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:26997) · [AMD
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:1047)
+- **3.5 Record:** The override, Baojun’s machine data, and
+  `28114992dd2f`, which added another TAS2783 machine configuration and
+  codec selection, are all in local `HEAD`. The entire ACP70 SoundWire
+  machine-table file is byte-identical here and in the candidate’s
+  upstream parent. I found no missing kernel prerequisite for this
+  patch. [Local machine table](/home/sasha/linux-
+  cve/sound/soc/amd/acp/amd-acp70-acpi-match.c:795)
 
-**2.3** Record: A logic/accounting bug: a missing parent qlen/backlog
-update and a missing `qlen_notify` call.
+### Phase 4 — Mailing-list and hardware evidence
 
-**2.4** Record: The fix uses the same snapshot-and-subtract pattern as
-the drop loop in `cake_enqueue()`, which I checked at lines 1946-1968.
-It is deliberately not placed inside `cake_clear_tin()`, because
-`cake_reset()` is reached through `qdisc_purge_queue()`, which already
-updates the parent (`include/net/sch_generic.h:1093`). Putting it there
-would subtract the same packets twice. The new call only runs when
-packets were actually dropped. Regression risk is very low.
+- **4.1 Record:** `b4 dig` matched v2 by patch ID and found two
+  revisions. V1 proposed 296 additions and one deletion across two
+  files. Automated review questioned link IDs, ASUS matching, and
+  machine-table ordering. Andy Shevchenko flagged a stray blank-line
+  removal. V2 dropped all topology edits and ASUS entries. Its automated
+  review flagged the inaccurate commit description. Mark Brown applied
+  v2 upstream. I found no v2 NAK or reviewer request for stable in the
+  retrieved thread. [V1 discussion](https://lore.kernel.org/all/20261103
+  034415.1495-1-baojun.xu@ti.com/T/) · [V2 discussion](https://lore.kern
+  el.org/all/20261103131755.1558-1-baojun.xu@ti.com/T/)
+- **4.2 Record:** `b4 dig -w` showed Mark Brown, Takashi Iwai, Andy
+  Shevchenko, AMD, HP and TI recipients, and the `linux-sound`, `alsa-
+  devel`, and `linux-kernel` lists. Brown’s reply confirms maintainer
+  acceptance. The retrieved thread contains no independent hardware-test
+  acknowledgment. [Maintainer reply](https://lore.kernel.org/all/1793727
+  13592.2270148.14622565162095930987.b4-ty@b4/)
+- **4.3 Record:** The commit link leads to the patch submission.
+  Searches found no independent failure report for these five boards.
+  The `linux-firmware` manifest does corroborate TAS2783 firmware under
+  four IDs, with link 0 and amplifier IDs `9`, `A`, `C`, and `D`
+  matching the local topology. I found no `9056` entry. The driver
+  constructs firmware names from the **PCI subsystem device ID**, so the
+  missing DMI-numbered filename alone does not establish a Kata-A
+  firmware failure. [Firmware manifest
+  examined](https://gitlab.com/kernel-firmware/linux-
+  firmware/-/blob/3c804b10fbda6f0f103cc9007cd7c6a6e5be4c0e/WHENCE) ·
+  [Firmware-name construction](/home/sasha/linux-
+  cve/sound/soc/codecs/tas2783-sdw.c:1190)
+- **4.4 Record:** The maintainer identified v2 as `[1/1]`. The revision
+  and author searches found no later submission or companion kernel
+  patch for these five entries. [V2 thread](https://lore.kernel.org/all/
+  20261103131755.1558-1-baojun.xu@ti.com/T/)
+- **4.5 Record:** Stable-list searches by exact subject and by board IDs
+  plus TAS2783/ACP7.0 returned no candidate-specific discussion. A
+  broader search found the related HP OmniBook quirk. I found no stated
+  stable objection.
 
-## Phase 3: Git history
+### Phase 5 — Code semantics and reachability
 
-**3.1** Record: The tin-clearing logic dates from 83f8fd69af4f in v4.19,
-so it is present in this tree.
+- **5.1 Record:** No functions are added or modified.
+  `snd_amd_acp_find_config()` is the sole reader of the changed table.
+- **5.2 Record:** The selector has 12 direct callers, all PCI probe
+  functions. Six are in AMD’s ACP, ACP7x, PS, Renoir, Vangogh, and YC
+  drivers. Six are in the SOF drivers for ACP63, ACP70, ACP7x, Renoir,
+  Rembrandt, and Vangogh. For this case, the PS probe accepts zero, the
+  generic ACP probe requires a legacy flag, and the ACP70 SOF probe
+  requires a SOF flag. [PS probe](/home/sasha/linux-
+  cve/sound/soc/amd/ps/pci-ps.c:585) · [Generic ACP
+  probe](/home/sasha/linux-cve/sound/soc/amd/acp/acp-pci.c:113) · [ACP70
+  SOF probe](/home/sasha/linux-cve/sound/soc/sof/amd/pci-acp70.c:86)
+- **5.3 Record:** `dmi_check_system()` evaluates the table. On a miss,
+  `snd_amd_acp_acpi_find_config()` calls `acpi_dev_get_property()`.
+  After a successful probe, `acp63_sdw_machine_select()` checks
+  discovered peripherals against the existing machine descriptions.
+  [Machine selection](/home/sasha/linux-cve/sound/soc/amd/ps/pci-
+  ps.c:309)
+- **5.4 Record:** PCI probe → configuration check → SoundWire discovery
+  → machine selection and registration → ALSA card registration.
+  Hardware enumeration triggers the changed code. Users encounter the
+  result through the available audio devices. [Discovery and
+  registration](/home/sasha/linux-cve/sound/soc/amd/ps/pci-ps.c:647) ·
+  [ALSA card registration](/home/sasha/linux-cve/sound/soc/amd/acp/acp-
+  sdw-legacy-mach.c:573)
+- **5.5 Record:** The neighboring `8EA1` and `8EA2` entries use the same
+  HP vendor/board-name pairing and the same zero-return path. [Existing
+  HP entries](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:87)
 
-**3.2** Record: There is no Fixes: tag to follow. The named origin,
-83f8fd69af4f, is in this tree.
+### Phase 6 — Local applicability
 
-**3.3** Record: The candidate is upstream d7010be1ba233, patch 2/4 of
-the v3 series "sch_cake: fixes for accounting and reconfiguration".
-- Patch 1/4 (d23a16d907dc9, "serialize reconfiguration with the
-  datapath") is **not** in 7.3.6. It is not a prerequisite: the two
-  patches touch different hunks, and the candidate's context in
-  `cake_configure_rates()` is identical here.
-- Related commits already in this tree: 7cbfb180945ce and a3729e0df005a.
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+  consistent with the Makefile. All five IDs are absent from the local
+  AMD ASoC code. The selector, SoundWire probe, machine table, and
+  TAS2783 driver are present.
+- **6.2 Record:** `git apply --check --verbose` accepted the upstream
+  diff without adjustment. I applied it to a temporary copy of the local
+  source and compiled `acp-config.o` successfully against the checkout’s
+  prepared x86-64 kernel headers.
+- **6.3 Record:** File history, board-name searches, and the before-
+  patch selector test found no equivalent override. The candidate itself
+  is not an ancestor of `HEAD`.
 
-**3.4** Record: The author is Jamal Hadi Salim, the tc subsystem
-maintainer.
+### Phase 7 — Subsystem context
 
-**3.5** Record: There are no dependencies. `git apply --check` succeeds
-on v7.3.6 with only a one-line offset.
+- **7.1 Record:** **PERIPHERAL** in scope. The change affects AMD ASoC
+  platform-audio selection on matching machines. The local legacy
+  SoundWire machine configuration selects the TAS2783 driver when its
+  SDCA and EFI conditions are satisfied. [Machine
+  Kconfig](/home/sasha/linux-cve/sound/soc/amd/acp/Kconfig:168)
+- **7.2 Record:** The subsystem is active. The latest 20 local AMD ASoC
+  changes include SoundWire fixes, board quirks, and TAS2783 Kconfig
+  dependency corrections `68ad2892b7f0` and `febeaa22ec3d`.
 
-## Phase 4: Mailing list
+### Phase 8 — Impact and risk
 
-**4.1** Record: `b4 dig -a` shows the series went v1 (2026-10-08), v2
-(10-15), v3 (10-20). The applied version is v3, merged to net-next on
-2026-10-22.
-- The cover letter says: "All four are hardening for net-next (no
-  Fixes:, no Cc: stable): the counter wrap, the missing parent-backlog
-  propagation and the reconfiguration race all predate any contract we
-  could anchor a regression on."
-- This is the author's own judgment against stable. It reads as "old
-  bug, not a recent regression" rather than "harmless".
-- There were no NAKs.
+- **8.1 Record:** The affected population is users of matching HP boards
+  with the relevant ACP and SoundWire audio configuration.
+- **8.2 Record:** The decision runs at PCI probe. A nonzero firmware
+  flag, or an unreadable property that defaults to the legacy DMIC-only
+  flag, makes the override consequential. A firmware flag already equal
+  to zero yields the same selection result. Ordinary playback does not
+  invoke the selector.
+- **8.3 Record:** **MEDIUM severity** for hardware functionality. The
+  verified failure mechanism can leave the internal speakers without a
+  playback PCM. The related `8EA2` hardware test demonstrated that
+  outcome. The exact pre-patch symptoms on the five candidate boards
+  remain unverified.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** Restoring eligibility for SoundWire probing can restore a
+  missing audio function. The main residual risks are an unintended DMI
+  substring match and a board whose actual firmware or topology differs
+  from the author’s description.
 
-**4.2** Record: Toke (CAKE maintainer) acked it, Victor reviewed it, and
-Jakub applied it.
+### Phase 9 — Stable decision
 
-**4.3** Record: The report came from an AI review of the earlier
-autorate patch, not from a user hitting the bug in the field. The commit
-includes a reproducer.
+- **9.1 Record:** Evidence for inclusion is the narrow hardware quirk,
+  existing local dependencies, clean application, successful
+  compilation, before-and-after selector tests, and measured precedent
+  on related HP hardware. Evidence limiting confidence is the absence of
+  per-board BIOS readings and playback tests, especially for `9056`.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  local rules explicitly admit hardware quirks and device ID additions.
+  [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**4.4** Record: The other patches in the series (1, 3, 4) are
-independent of this one.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Compiled the patched source
+  and tested the selector on all five IDs with simulated inputs.
+  Hardware playback coverage remains unverified. |
+  | Fixes a real user problem or adds a device ID | PASS | Adds five
+  named board IDs to an existing driver-selection workaround. |
+  | Important issue | PASS | A blocked SoundWire probe can remove
+  internal speaker playback. Hardware quirks expressly qualify. |
+  | Small and contained | PASS | One static table, 35 added lines, one
+  file. |
+  | No new feature or API | PASS | Reuses the existing driver, topology,
+  and override behavior. |
+  | Applies to this tree | PASS | Exact upstream diff passed the
+  applicability check and the patched file compiled. |
 
-**4.5** Record: I found no stable-specific discussion.
+- **9.3 Record:** The applicable exception is a **board-specific
+  hardware quirk in an existing driver**.
+- **9.4 Record:** The five entries are suitable for v7.3.6 as submitted.
+  The recommendation rests on the verified driver-selection change and
+  local hardware support. Successful playback on every listed board
+  remains an open hardware-validation question.
 
-## Phase 5: Code semantics
+### Verification
 
-**5.1** Record: The only modified function is `cake_configure_rates()`.
-
-**5.2** Record: The `rate_adjust=false` path is reached through
-`cake_reconfigure()`, which has these callers:
-
-| Caller | Context | Effect of the fix |
-|---|---|---|
-| `cake_change()` | under `sch_tree_lock()` | the real trigger |
-| `cake_enqueue()` autorate | under the root qdisc lock | `cake_enqueue`
-already calls `qdisc_tree_reduce_backlog` here |
-| `cake_init()` | queue is empty | no-op |
-| `cake_config_replace()` / `cake_mq_change()` | cake_mq children |
-children carry `TCQ_F_NOPARENT` (`sch_mq.c:99`), so the parent walk
-stops at once; no-op |
-
-When CAKE is the root qdisc, the walk stops at `TC_H_ROOT`, so the
-change is also a no-op there.
-
-**5.3** Record: The function calls `cake_clear_tin()`, which uses
-`cake_dequeue_one()`. That helper lowers CAKE's own qlen and backlog
-(lines 1985-1987) but never touches the parent.
-
-**5.4** Record: The path is `tc qdisc change ... cake diffserv3` →
-`cake_change` → `cake_reconfigure` → `cake_configure_rates`. It needs
-CAP_NET_ADMIN, which is also available inside a user namespace.
-
-What happens without the fix:
-- The parent's qlen and backlog stay too high indefinitely.
-- If the purge empties CAKE completely, the parent never gets
-  `qlen_notify`. Its class stays on the active list with an empty child.
-- With a DRR parent, `drr_dequeue()` peeks that class, gets NULL, warns
-  via `qdisc_warn_nonwc`, and returns NULL. Traffic through the whole
-  DRR qdisc stalls until packets arrive for that class again. I
-  confirmed this at `sch_drr.c:382-386`. HFSC (`sch_hfsc.c:1642-1645`)
-  stalls the same way when it picks that class.
-- HTB deactivates the class lazily (`sch_htb.c:900`), so the visible
-  effect there is the wrong qlen and backlog.
-- Deleting the class is safe in this tree: the DRR and HFSC delete paths
-  call `qdisc_purge_queue()`, which notifies the parent. So no use-
-  after-free.
-
-**5.5** Record: The `cake_enqueue` overflow path already uses the same
-delta pattern. I checked that its snapshot is taken after the autorate
-reconfigure, so nothing is counted twice.
-
-## Phase 6: This tree
-
-**6.1** Record: This is v7.3.6. The buggy code exists here, identical to
-mainline before the fix.
-
-**6.2** Record: It applies cleanly.
-
-**6.3** Record: No other fix for this bug is in the tree. No follow-up
-fixes reference d7010be1ba233 up to next-20261127.
-
-## Phase 7: Subsystem
-
-**7.1** Record: net/sched, a widely used qdisc (CAKE). Importance:
-IMPORTANT.
-
-**7.2** Record: The file is actively maintained, with many recent
-annotation and hardening fixes.
-
-## Phase 8: Impact and risk
-
-**8.1** Record: Affects users of CAKE under a classful parent (HTB, DRR,
-HFSC, ETS and similar).
-
-**8.2** Record: Triggered by a live change of CAKE's diffserv mode to
-fewer tins while packets sit in the removed tins. This is uncommon but
-realistic, and needs net-admin rights, possibly inside a user namespace.
-
-**8.3** Record: Severity MEDIUM. The parent's qlen and backlog stay
-wrong permanently. A DRR or HFSC parent can stall traffic, with a
-`qdisc_warn_nonwc` warning, until the class gets traffic again. I found
-no crash or use-after-free path in this tree.
-
-**8.4** Record: Benefit medium, risk very low (7 lines, guarded, follows
-an existing pattern). The trade-off is favorable.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- For: a real, reproducible accounting bug since v4.19, with a possible
-  scheduling stall. A tiny, obviously correct fix. Acked by the CAKE
-  maintainer and written by the tc maintainer. Applies cleanly with no
-  dependencies.
-- Against: the author explicitly labelled it net-next hardening, not
-  stable. Found by AI review rather than reported by users. Rare
-  trigger.
-- Unresolved: I did not compile it.
-
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS (reviewed, acked, reproducer
-   given).
-2. Fixes a real bug: PASS.
-3. Important: PASS at moderate severity (persistent stats corruption and
-   a possible stall).
-4. Small and contained: PASS (+7 lines).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
-
-**9.3 Exception category.** Record: none applies.
-
-**9.4 Decision.** Record: This is the same kind of missing-parent-update
-fix that stable has taken for other qdiscs. The risk is negligible, so
-the author's "net-next only" label does not outweigh a real, user-
-visible fix.
-
-## Verification
-- [Phase 1] Read the full commit message of upstream d7010be1ba233 and
-  its tags.
-- [Phase 2] `git show d7010be1ba233`: +7 lines in
-  `cake_configure_rates()` only.
-- [Phase 3] `git merge-base --is-ancestor`: 83f8fd69af4f is in HEAD;
-  7cbfb180945ce is in HEAD; d23a16d907dc9 is not. The candidate is in
-  v7.4-rc1.
-- [Phase 3] `git apply --check` of the format-patch on v7.3.6: succeeds
-  (hunk offset -1).
-- [Phase 3] Searched for `Fixes: d7010be1ba23` up to next-20261127:
-  none. Later cake commits there are unrelated.
-- [Phase 4] `b4 dig -a`: v1 → v2 → v3, applied version is v3. Read the
-  v3 thread mbox: cover letter says "hardening for net-next (no Fixes:,
-  no Cc: stable)"; no NAKs; Toke acked.
-- [Phase 4] lei fetch of Toke's 8733ugtry8.fsf@toke.dk: a plain Acked-
-  by, no comments.
-- [Phase 5] `cake_dequeue_one()` lowers only CAKE's own qlen and
-  backlog; `cake_reset()` is reached through `qdisc_purge_queue()`,
-  which already updates the parent.
-- [Phase 5] `cake_reconfigure` callers checked: `cake_change` and
-  `cake_mq_change` use `sch_tree_lock`; enqueue runs under the root
-  lock; mq children have `TCQ_F_NOPARENT` (`sch_mq.c:99`).
-- [Phase 5] `qdisc_tree_reduce_backlog()` (`sch_api.c:793`): stops at
-  `TC_H_ROOT` and `NOPARENT`, notifies the parent only when the child is
-  empty.
-- [Phase 5] DRR dequeue stalls on an empty active class
-  (`sch_drr.c:382-386`); HFSC returns NULL (`sch_hfsc.c:1642`); HTB
-  deactivates lazily (`sch_htb.c:900`); DRR and HFSC delete paths call
-  `qdisc_purge_queue` (no use-after-free).
-- [Phase 5] `cake_enqueue` takes its drop snapshot after the autorate
-  `cake_reconfigure`, so nothing is counted twice.
-- [Phase 6] `git describe`: v7.3.6; the code is identical to mainline
-  before the fix.
-- UNVERIFIED: did not build the patched `sch_cake.o` (I only checked
-  that the types and helper exist), and did not run the reproducer.
-- UNVERIFIED: whether anyone has actually hit the DRR/HFSC stall in
-  practice; there are no user reports.
-
-I left two scratch files behind: `/tmp/cake-d7010.patch` and `/tmp/cake-
-dig/`.
+| Phase | Actions and results |
+|---|---|
+| 1 | Resolved the subject on `origin/master`. `git show` confirmed SHA,
+author, committer, message, and all three trailers. |
+| 2 | Compared the supplied blob IDs and upstream diff. Both showed the
+same five entries and `+35/−0`. Read the local selector, DMI macros, and
+matcher to verify revision gating, substring semantics, and fallback
+behavior. |
+| 3 | Ran line-limited `git blame`, path-limited file and author
+histories, a selector-name history search, and `git merge-base --is-
+ancestor` checks. Read the original selector, override, TAS2783 support,
+and adjacent HP commits. Compared the machine-table blob IDs and checked
+maintainer roles. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read both revision
+mailboxes. Direct web access failed, and `b4` rejected combining `-w`
+with `-m`. Separate calls recovered the recipients and full thread.
+Repeated the archive searches through `lei` by subject, author, board
+ID, and codec. Checked the TI firmware submissions and the pinned
+firmware manifest. |
+| 5 | Semcode was unavailable. `git grep` identified the sole table
+reader and 12 probe callers. Read the relevant probe guards, SoundWire
+discovery, peripheral matching, platform-device registration, and ALSA
+card registration. |
+| 6 | Checked the version tag, Makefile, target ancestry, local board
+IDs, scoped history, and patch applicability. Built the patched
+translation unit in a temporary directory. The tracked target file
+remained unchanged. |
+| 7 | Read AMD and TI maintainer entries, AMD and codec
+Kconfig/Makefiles, and the latest 20 local AMD ASoC commits. |
+| 8 | Compiled and ran the local DMI matcher and ACP selector with
+simulated PCI, DMI, and ACPI inputs. **32 cases passed before and 32
+after**. They covered all five IDs, nonzero and zero flags, an absent
+property, mismatched vendors, an older revision, an existing quirk, and
+an unrelated HP board. Compared the result with the published `8EA2`
+hardware test. |
+| 9 | Read the checkout’s stable rules and confirmed upstream ancestry.
+**Unverified:** actual BIOS flag, installed firmware, runtime topology,
+playback result, and affected-user count for each of the five boards. |
 
 **YES**
 
- net/sched/sch_cake.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/soc/amd/acp-config.c | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
-index 05d4b2e8fefa2..c382d108ed262 100644
---- a/net/sched/sch_cake.c
-+++ b/net/sched/sch_cake.c
-@@ -2619,10 +2619,17 @@ static void cake_configure_rates(struct Qdisc *sch, u64 rate, bool rate_adjust)
- 	}
- 
- 	if (!rate_adjust) {
-+		u32 backlog = sch->qstats.backlog, qlen = sch->q.qlen;
-+
- 		for (c = qd->tin_cnt; c < CAKE_MAX_TINS; c++) {
- 			cake_clear_tin(sch, c);
- 			qd->tins[c].cparams.mtu_time = qd->tins[ft].cparams.mtu_time;
- 		}
-+
-+		backlog -= sch->qstats.backlog;
-+		qlen -= sch->q.qlen;
-+		if (qlen)
-+			qdisc_tree_reduce_backlog(sch, qlen, backlog);
- 	}
- 
- 	qd->rate_ns   = qd->tins[ft].tin_rate_ns;
+diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
+index f190d3cdc81e3..b89e3e6172f2c 100644
+--- a/sound/soc/amd/acp-config.c
++++ b/sound/soc/amd/acp-config.c
+@@ -98,6 +98,41 @@ static const struct dmi_system_id acp70_acpi_flag_override_table[] = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "8EA2"),
+ 		},
+ 	},
++	{
++		/* HP Cashmere-A */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8EF5"),
++		},
++	},
++	{
++		/* HP Sundae */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8F6D"),
++		},
++	},
++	{
++		/* HP SundaeWhip UMA */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8FA4"),
++		},
++	},
++	{
++		/* HP SundaeWhip DSC */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8FA5"),
++		},
++	},
++	{
++		/* HP Kata-A */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "9056"),
++		},
++	},
+ 	{
+ 		/* Dell 14S DS14265 */
+ 		.matches = {
 -- 
 2.53.0
 
