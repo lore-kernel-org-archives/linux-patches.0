@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874284;
-	b=BEijM8b1pXugP8liG3P+w12EyeZpgAtzuUlVQMiL4kPDTg9L4TzpWblZh4fXpW/Xwu5x
-	 qK8HgySB89lbqPJYuPCMmYO1/VwBQwbHDvk1PtPV0tM1SgM5CJt8vFjl1yEka9qfMgajA
-	 bG/qiqRvsb+T7Jj37JA4uS3aXquZaUz2k3b/JJGmVRkC7onzcJoMHEJHgUrXxNTIpgkZJ
-	 a4F3SFTIfgv/lL5A/5JApbN94Qy247294pu7HwVN4N9dh5GfhLkJlRgANM4klRPa7Pm+r
-	 wNy6lI/vkUGDGBS7HKIdpHjsipLw8/vIXieSJ1SZu/tE6AxBTCAsDlBgRPa+IaOumdQ==
+	t=1797874286;
+	b=VfnuSyvdFW7vQ439rjIdS1AYchBE+gRpadeVU/o+NDUxjJPEaqEWL4u4/jIPHlERhsMk
+	 hABbiHnI4SPRGl+9nyJLnPOmhrv265EHZzrfN/pL47DuCROny0wwlEgjMCAknOX8To/Hn
+	 r0GoPzw+JKiCpZU04jZL5iTcpHtMOoVwNR+awJbZBIONhZq6lR25f6BiEcpL73XuQQqZI
+	 GhaDm8u0xqNvKomvbwpjswxLiyAT6AwGFxP8tjGVdGbwdKGFFPXBrlq6wayG4DAuzh+JN
+	 aiyUvO+PQ8Rqaz+he3rIj1R2AI5AsjR/BvjGzLit1ofIMkOt0nyR20jI9BMxCSJ+6tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874286;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=8UlUdeJNdHoCNNYLaRUZaEA63O2X6grTmQAaP/XbgJo=;
-	b=1X1chrv56hGq4smfFDN1FNsqphcqpAC4ZPBpGD3y5rz+2BbRRDar6Cpu+uNLAa9XcTwF
-	 hjXhndtXoYreynKDP+D6rHiqj5TP8FFBiGDjRDFw43YKEZP23KjoEHC1DqGTNDF9UuGXi
-	 qz622FEfsUFh9kTbpzCczwfPxUkRtpJwXo6Thoz0ESFNZl2LKGf7h2XjwKu/gHiimwPc2
-	 9dctDXssLNRtk03iEjenDibgXhOHLtKuVxq7tIWK0JlmFGlffJR4cFRHmv3thvipZmroG
-	 0IUC7vFnIutt0AkdMoDIHODPS2vJEbwXrHulWnnl26HBkUng7n8AxouVgDgnIPv+wnw==
+	bh=PZhy4eomGV/nyMaJQ5ruU2Lxb9GQJ28cVI9vfx5s1gA=;
+	b=oafihZl90OUoiIEgzrzp9kO7sE38wNe9bz1l/h/i4Y47bXo8G2EAMJ8e0W3xGtrZtRUk
+	 tXGr4YFz4jZn1bzNJzM/ugyhhbkXF+/9Eh4NPwOEBUV3LUynBuwSG3Fd5v6bg/zkwCPQQ
+	 9jxxzQPge5Ziz50WQLCA2MX+cmoudsZOGtnqyPF6lP5Ipyq7UNNY0D+vhiA2i/Riv440b
+	 etMiUKPnzgOmoHt6sTjDHvZ9d7GyhyJfB4oIj52WvYZNW+eVYCrFH9rS/sDYNxe9OFkiO
+	 NOixSeRhsfzut9SF6blG9I0Hqor5kEQu3cMnTh9G8C2EaVtwxe4ci//HtrjqmPc/Phg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSAvRNUb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzCJq8hD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4463C606A665;
-	Mon, 21 Dec 2026 17:31:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 505C6606A662;
+	Mon, 21 Dec 2026 17:31:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSAvRNUb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF94D1F008B5;
-	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzCJq8hD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0BB1F00AC4;
+	Mon, 21 Dec 2026 17:31:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874284;
-	bh=8UlUdeJNdHoCNNYLaRUZaEA63O2X6grTmQAaP/XbgJo=;
+	s=k20260515; t=1797874286;
+	bh=PZhy4eomGV/nyMaJQ5ruU2Lxb9GQJ28cVI9vfx5s1gA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KSAvRNUb0zs/b2p9p52QKj5FNy1OC35nyX+F3L9pi/Y0g2PAKT89V0Sh5mHlMzM0L
-	 qgiAAO9dcRDnPgHRvUNyzH+TJQ4zY5ZBVphYBEqSjCNtRMo1Ckvd4HQtYFMCGzM60W
-	 ITRcirIy/LGIsnfXEKn+uu9x8FhH+pDdrrJU1fD8dPCxff/5oiRvtoc7dD1w3aub4e
-	 IMCmkPyUw09NOPBuA8kGuJaWCuZCBl+9sYa9f/Jkez0BwSD/Zjvl1xYRi1IjDSu955
-	 xk6UNg+vHeZmjYiKZjXGFfbnTCdE/vdFOPbu/GTu2Wz4JNBtiTjaYZuW/Cfmm+fseC
-	 3AelfnPzp71bA==
+	b=kzCJq8hD6vNCTFV1SQCBvB8bHSc4ku+jVD/bAxUwnfws4m5s24LL5w/X3N9vgJALo
+	 C+I6gx0usYiDhNuyncvRU3xWSdbuaL0dfShxk02Kc3FZiEFaOJsyt4DLbxV3KOMEIj
+	 AmIaJ7ToByF3/2neByCPa6m8iULE5rSyNW3nCTxnLYI21pISoHE1CyS9nSstg4bWUJ
+	 39TwIme0RFuxtq76fnOvCWspQDPrTIE8x6yFO1pBI64/vbcT2APhWAimnij3JbLkOI
+	 /FcNnFRYvFrjNiU5kKPdBvIdC+mu4UrzPNtsXcQeqny/qVZJOxMiPn7nVL4OBQiwLg
+	 1+sXQULz3n+Hw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Jinjie Ruan <ruanjinjie@huawei.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: iwlwifi: mvm: remove indirection_tbl debugfs entry
-Date: Mon, 21 Dec 2026 11:58:14 -0500
-Message-ID: <20261221171316.1184659-579-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] 8021q: Fix data race when publishing vlan net_device pointers
+Date: Mon, 21 Dec 2026 11:58:15 -0500
+Message-ID: <20261221171316.1184659-580-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,272 +73,469 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
 
-[ Upstream commit b154c5bdb728491765f7b6cb24a3f989b962865a ]
+[ Upstream commit 2e9ff7bb668b6f62f4789718f70fd1ec2eb87c12 ]
 
-The RSS indirection table debugfs knob is not used, and its pattern
-repetition logic triggered a static analysis out-of-bounds report on
-the trailing copy that forms a one-past-the-end pointer.  Rather than
-reworking unused code, drop the entry entirely.
+A plain C read and assignment of the net_device pointer
+in the vlan_devices_arrays leaf entries lack proper atomicity
+and ordering barriers. A concurrent lockless reader on the packet
+receive fast-path could observe a torn or partially initialized
+net_device pointer, leading to a potential out-of-bounds read or kernel
+panic.
 
-Assisted-by: GitHub-Copilot:claude-opus-5
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260923160318.bc19cf5a20b9.I04cbf6a929070775a7e0cb04c7330421e6777f4e@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+The data race occurs between the netlink/ioctl configuration paths
+(holding the per-netns rtnl_nets_lock or RTNL lock) and the softirq
+receive fast-path (holding rcu_read_lock()):
+
+  CPU 0 (Writer, rtnl_nets_lock/RTNL)      CPU 1 (Reader, rcu_read_lock())
+  -----------------------------------      -------------------------------
+   rtnetlink_rcv_msg()
+     // RTM_NEWLINK handler with RTNL_FLAG_DOIT_PERNET
+     rtnl_newlink()
+       ops->newlink() == vlan_newlink()
+   OR
+   vlan_ioctl_handler()
+     [ADD_VLAN_CMD] -> register_vlan_device()
+
+     register_vlan_dev()
+       vlan_group_set_device()
+                                      netif_receive_skb_core()
+                                          vlan_do_receive()
+                                              vlan_find_dev()
+                                                 __vlan_group_get_device()
+                                                  // Speculative / torn read
+                                                  [Loads bad net_device *]
+           [Plain C store]
+           array[vlan_id] = dev;
+                                                  // Dereferences bad pointer
+                                                  // during device status check
+                                                  vlan_dev->flags (PANIC!)
+
+Fix this by using rcu_assign_pointer() in vlan_group_set_device()
+and rcu_dereference_raw() in __vlan_group_get_device() to enforce
+proper ordering and memory atomicity for the leaf entry traversal.
+
+Link: https://sashiko.dev/#/patchset/20260825095422.3166067-1-ruanjinjie%40huawei.com
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. The commit message says it is
-only cleaning up an unused knob, but in this tree (`v7.3.6`) the code it
-removes crashes the kernel when root writes 0 or 1 bytes to the debugfs
-file. Removing the file is how mainline fixed that crash.
+The VLAN leaf-pointer race is present in this 7.3.6 tree, and the fix is
+a small RCU publication change that applies cleanly here.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Subject.** Record: "wifi: iwlwifi: mvm:" / "remove" / drop the
-  RSS `indirection_tbl` debugfs write entry.
-- **1.2 Tags.** Record: Author SoB Emmanuel Grumbach (Intel). Committer
-  SoB Miri Korenblit, who sends the iwlwifi patches. One Link: to
-  patch.msgid.link. `Assisted-by: GitHub-Copilot`. There is no Reported-
-  by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- **1.3 Body.** Record: it says the knob is unused, and that a static
-  analyser flagged the trailing `memcpy`, which forms a one-past-the-end
-  pointer.
-- **1.4 Hidden fix?** Record: yes, and a different one from the one
-  described. The one-past-the-end report is harmless: it is a zero-
-  length copy. The real bug is that `nbytes = count / 2` is 0 when the
-  write is 0 or 1 bytes. The code then runs `ARRAY_SIZE(...) / nbytes`
-  and `% nbytes`, which is an integer divide-by-zero.
+**Step 1.1**
+Record: [8021q] [Fix] data race when publishing VLAN `net_device`
+pointers into `vlan_devices_arrays`.
 
-## Phase 2: Diff
+**Step 1.2**
+The copy under review lists:
+- Link: `https://sashiko.dev/#/patchset/20260825095422.3166067-1-
+  ruanjinjie%40huawei.com`
+- Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+- Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+- Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 
-- **2.1 Scope.** Record: one file, `mvm/debugfs.c`. 50 lines are deleted
-  and none added. It removes `iwl_dbgfs_indirection_tbl_write()`, its
-  `MVM_DEBUGFS_WRITE_FILE_OPS` line and its `MVM_DEBUGFS_ADD_FILE`
-  registration.
-- **2.2 Flow.** Record: before, a root write parsed hex, repeated the
-  pattern across the 128-entry table and sent `RSS_CONFIG_CMD` to the
-  firmware. After, the file no longer exists.
-- **2.3 Bug mechanism.** Record: logic/arithmetic bug.
-  - The wrapper in `mvm/debugfs.h:20-26` passes `count = min(count,
-    255)` straight to the handler.
-  - `hex2bin(dst, src, 0)` returns 0, which I checked in
-    `lib/hexdump.c:64-78`.
-  - So `echo -n 1 > .../indirection_tbl` reaches `128 / 0`, which gives
-    a #DE oops.
-  - For `nbytes` from 1 to 127 the copies stay in bounds, so the
-    analyser's report is a false positive.
-- **2.4 Quality.** Record: deleting self-contained static debug code is
-  obviously correct. The only regression risk is that debugfs users lose
-  the knob, and the maintainer says nobody uses it.
+The submitted v3 mail (Message-ID
+`20260902073334.397685-2-ruanjinjie@huawei.com`) also carries `Cc:
+stable@vger.kernel.org` and `Fixes: 5c15bdec5c38 ("[VLAN]: Avoid a
+4-order allocation.")`. Kuniyuki Iwashima replied with Reviewed-by on 4
+Sep 2026. No syzbot tag. It is patch 1/2 of a net-next series.
+
+**Step 1.3**
+Record: The writer is `register_vlan_dev()` → `vlan_group_set_device()`
+under RTNL (`rtnl_newlink` / `ADD_VLAN_CMD`). The reader is
+`netif_receive_skb_core()` → `vlan_do_receive()` → `vlan_find_dev()` →
+`__vlan_group_get_device()` under `rcu_read_lock()`. A plain store/load
+of the leaf `net_device *` can let the RX path observe a bad pointer and
+then touch `vlan_dev->flags`, which the author describes as an out-of-
+bounds read or panic. Root cause given: the leaf slot is not published
+with RCU ordering. No kernel version range is stated in the message.
+
+**Step 1.4**
+Record: This is an explicit bug fix, not a disguised cleanup. The
+subject and body both describe a concurrent publication race on the
+receive path.
+
+## Phase 2: Diff analysis
+
+**Step 2.1**
+Record: `net/8021q/vlan.c` (+1/−1 type annotation) and
+`net/8021q/vlan.h` (+6/−6). Functions touched:
+`vlan_group_prealloc_vid()`, `__vlan_group_get_device()`,
+`vlan_group_set_device()`, and the `vlan_group` field type. Scope:
+single-subsystem, surgical.
+
+**Step 2.2**
+- `vlan_group`: `struct net_device **` becomes `struct net_device __rcu
+  **`. Sparse annotation only.
+- `vlan_group_prealloc_vid()`: local `array` gets the same `__rcu` type.
+  The existing `smp_wmb()` plus plain publication of the array pointer
+  is unchanged.
+- `__vlan_group_get_device()`: the leaf load changes from a plain C read
+  to `rcu_dereference_raw()`. The `smp_rmb()` that pairs with prealloc
+  stays.
+- `vlan_group_set_device()`: the leaf store changes from `array[slot] =
+  dev` to `rcu_assign_pointer(...)`.
+
+**Step 2.3**
+Record: Synchronization / memory-safety fix. The leaf slot is written on
+the configuration path and read locklessly on RX. `rcu_assign_pointer()`
+is a release store (and `WRITE_ONCE` when publishing NULL).
+`rcu_dereference_raw()` is a `READ_ONCE` load and does not require the
+RCU lockdep hold, which matches the header comment that callers use
+either `rcu_read_lock()` or RTNL.
+
+**Step 2.4**
+Record: The change is the standard RCU publish/read pair. It does not
+add locks, change return values, or alter the control-plane sequence.
+`rcu_dereference_raw()` is the right reader helper: `vlan_find_dev()`
+runs under RCU on RX and under RTNL from notifiers and
+`vlan_for_each()`. A lockdep-checked `rcu_dereference()` would warn on
+the RTNL callers. Regression risk is low: a release barrier on VLAN
+add/delete, and a single `READ_ONCE` on lookup.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** Record: the pattern logic came in with 43413a975d06e
-  ("iwlwifi: mvm: support rss queues configuration command", 2015-12-31,
-  about v4.5), so the bug is roughly ten years old and present here.
-- **3.2 Fixes: tag.** Record: none; the bug origin is 43413a975d06e
-  above.
-- **3.3 File history.** Record: the file has had unrelated churn (TAS,
-  the `suppress_cmd_error` changes, the d3 test code removal). This is
-  patch 01/15 of an iwlwifi-next batch, and it stands alone.
-- **3.4 Author.** Record: Emmanuel Grumbach is a long-time iwlwifi
-  developer at Intel. The patch went in through the iwlwifi maintainer
-  flow.
-- **3.5 Dependencies.** Record: none.
+**Step 3.1**
+Record: The plain leaf store is `536d1d4a076210` (Jiri Pirko,
+2011-07-20), line `array[...] = dev` in `vlan_group_set_device()`, and
+that commit is an ancestor of HEAD. The plain leaf load is the same era.
+The array-pointer race was fixed separately by `c1102e9d49eb36` (Di Zhu,
+2021-04-19, "net: fix a data race when get vlan device"), which added
+`smp_wmb()` / `smp_rmb()` around the array pointer after a real crash
+("illegal VLAN device address" in the receive path). That barrier pair
+is already in this tree and this patch leaves it in place. The leaf slot
+was never given the same treatment.
+
+**Step 3.2**
+Record: The reviewed patch’s `Fixes: 5c15bdec5c38` ("[VLAN]: Avoid a
+4-order allocation.", 2007-03-02) is an ancestor of HEAD. That commit
+introduced the split array the leaf slots live in. No intermediate
+commit in this tree replaces the plain leaf store with
+`rcu_assign_pointer()`.
+
+**Step 3.3**
+Record: Recent `vlan.c` / `vlan.h` history in this tree is unrelated
+(state propagation, feature sync, VLAN 0 refcount). This change is patch
+1/2. Patch 2/2 (`d199b0d0bb01`, "8021q: publish vlan_devices_arrays
+entries with acquire/release") only replaces the existing `smp_wmb()` /
+`smp_rmb()` with `smp_store_release()` / `smp_load_acquire()` and says
+"No functional change intended." It is not in this tree and is not a
+prerequisite. Patch 1 keeps the 2021 barriers.
+
+**Step 3.4**
+Record: Author is Jinjie Ruan. The patch was reviewed by Kuniyuki
+Iwashima and applied by net maintainer Jakub Kicinski. v1–v2 lived in a
+larger series; Kuniyuki asked for this fix to be split out; v3 is that
+split.
+
+**Step 3.5**
+Record: No missing helper. `rcu_assign_pointer()` and
+`rcu_dereference_raw()` are in `include/linux/rcupdate.h` in this tree.
+The patch does not depend on patch 2/2. It can be applied alone.
 
 ## Phase 4: Mailing list
 
-- **4.1 Submission.** Record: `b4 dig -a` finds a single revision: v1,
-  "[PATCH iwlwifi-next 01/15]", 2026-09-23. The thread has 16 messages
-  (cover letter plus 15 patches) and no replies, NAKs or stable
-  nominations.
-- **4.2 Reviewers.** Record: no review replies on the thread; the
-  committer is Miri Korenblit.
-- **4.3 Bug report.** Record: a lore search turned up "[PATCH iwlwifi-
-  fixes 1/5] wifi: iwlwifi: mvm: debugfs: avoid zero divisor in RSS
-  writer" from the same author, sent 2026-09-30. It adds `if (!nbytes ||
-  nbytes > sizeof(...)) return -EINVAL;`, which confirms the authors
-  knew about the divide-by-zero.
-- **4.4 Related series.** Record: patches 3/5, 4/5 and 5/5 of that fixes
-  series reached mainline (01d682fdd6e3e, b1d515352b883, f77034f1f5b11).
-  Patch 1/5 is not in mainline or in this tree. This removal
-  (b154c5bdb7284, in `v7.4-rc1`) is mainline's only fix for the crash.
-- **4.5 Stable list.** Record: no stable discussion found.
+**Step 4.1**
+Record: `b4` is installed, but the commit is not in this tree, so `b4
+dig -c <sha>` cannot be used. Lore returned HTTP 403. Openwall has the
+v3 submission and the apply notice.
 
-## Phase 5: Code reach
+- Cover: https://lists.openwall.net/netdev/2026/09/02/128
+  (`20260902073334.397685-1`)
+- Patch 1/2: https://lists.openwall.net/netdev/2026/09/02/129
+- Patch 2/2: `20260902073334.397685-3`
+- Applied to net-next by Jakub on 5 Sep 2026 as `2e9ff7bb668b` (this
+  fix) and `d199b0d0bb01` (the barrier conversion):
+  https://lists.openwall.net/netdev/2026/09/05/140
 
-- **5.1–5.3 Functions and callees.** Record: the only function is the
-  debugfs write handler. It is reached from the `vfs_write` →
-  `_iwl_dbgfs_indirection_tbl_write` wrapper and calls `hex2bin`,
-  `memcpy`, `netdev_rss_key_fill` and `iwl_mvm_send_cmd_pdu`.
-- **5.4 Reachability.** Record: only a write by root to a `0200` debugfs
-  file. That needs `CONFIG_IWLWIFI_DEBUGFS` and an MVM-driven device.
-- **5.5 Similar patterns.** Record: none relevant. `hex2bin` and
-  `netdev_rss_key_fill` are still used elsewhere (`inject_packet`,
-  `inject_beacon_ie`, `fw.c:67`), so the removal leaves nothing unused.
+v3 changelog: "Fix C=1 sparse warning as Jakub pointed out. Split out
+from following patch set as Kuniyuki suggested." The v2 sparse error was
+`vlan.h:91` incompatible address spaces on `rcu_assign_pointer()`
+because the slot was not `__rcu`. v3 adds the `__rcu` annotation; that
+is the diff under review. No NAK on v3.
+
+**Step 4.2**
+Record: To: David Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni,
+Simon Horman, Kuniyuki Iwashima, and netdev. Kuniyuki’s Reviewed-by is
+at https://lists.openwall.net/netdev/2026/09/05/45.
+
+**Step 4.3**
+Record: No separate bugzilla or syzbot report for the leaf race. The
+2021 array-pointer fix in this tree documents a production crash on the
+same reader (`vlan_do_receive()` vs `register_vlan_dev()`).
+
+**Step 4.4**
+Record: Series is two patches. Only 1/2 fixes the leaf race. 2/2 is an
+equivalent-barrier rewrite for the array pointer and is not required for
+this fix to be correct.
+
+**Step 4.5**
+Record: The author marked the patch `Cc: stable@vger.kernel.org`. I did
+not find a stable-list thread rejecting it. `2e9ff7bb668b` is not an
+ancestor of this HEAD.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1**
+Record: `vlan_group_set_device()`, `__vlan_group_get_device()`,
+`vlan_group_prealloc_vid()`.
+
+**Step 5.2**
+Writers of the leaf, both under `ASSERT_RTNL()`:
+- `register_vlan_dev()` publishes the new device after
+  `register_netdevice()`.
+- `unregister_vlan_dev()` publishes NULL before
+  `unregister_netdevice_queue()`.
+
+Readers of `__vlan_group_get_device()`:
+- `vlan_find_dev()` → `vlan_do_receive()` from
+  `__netif_receive_skb_core()` (`net/core/dev.c`).
+- `__vlan_find_dev_deep_rcu()` (bridge, DSA, mlxsw, qlcnic, cxgb,
+  cdc_mbim, bnxt_re, bpf filter).
+- `vlan_group_for_each_dev()` in the VLAN netdevice notifier, which the
+  code says runs under RTNL.
+- `vlan_for_each()`, which `ASSERT_RTNL()`.
+
+**Step 5.3**
+Record: The reader returns the pointer, and `vlan_do_receive()`
+immediately uses `vlan_dev->flags`, `vlan_dev->dev_addr`, and
+`vlan_dev_priv()`. The writer’s publish helper becomes
+`rcu_assign_pointer()` (`smp_store_release` for a non-NULL device,
+`WRITE_ONCE` for NULL).
+
+**Step 5.4**
+Record: Reachable from the packet receive path.
+`netif_receive_skb_internal()` and `netif_receive_skb_core()` both take
+`rcu_read_lock()` before `__netif_receive_skb_core()`, which calls
+`vlan_do_receive()` whenever `skb_vlan_tag_present()` is set. Creating
+or deleting a VLAN while tagged traffic arrives is a normal
+configuration event. VLAN creation itself needs `CAP_NET_ADMIN`; the
+racing reader is network RX.
+
+**Step 5.5**
+Record: The array pointer already has an explicit barrier pair from
+`c1102e9d49eb36`. The leaf slot is the remaining plain access. No other
+direct stores to `vlan_devices_arrays[][]` elements exist; `vlan_core.c`
+only `kfree()`s the arrays at teardown.
 
 ## Phase 6: This tree
 
-- **6.1 Buggy code present?** Record: yes. The identical function is at
-  `debugfs.c:1213`, and the 128-entry table is defined at
-  `fw/api/rx.h:902`.
-- **6.2 Backport difficulty.** Record: `git apply --check` succeeds with
-  offsets of 66–68 lines. After applying, no `indirection_tbl`
-  references remain.
-- **6.3 Related fixes already here?** Record: no `!nbytes` guard, so the
-  zero-divisor fix is absent.
+**Step 6.1**
+Record: HEAD is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL =
+6`). `net/8021q/vlan.h` still has the plain store at line 91 and the
+plain load at line 65. Both `536d1d4a076210` and `5c15bdec5c38` are
+ancestors. `2e9ff7bb668b` is not.
+
+**Step 6.2**
+Record: Clean apply. `git hash-object` of the two files matches the diff
+index lines exactly (`vlan.c` `2d2efb877975d...`, `vlan.h`
+`c41caaf94095f...`).
+
+**Step 6.3**
+Record: No other fix for this leaf race is in the tree. The 2021 array-
+pointer barrier is present and remains valid with this patch.
 
 ## Phase 7: Subsystem
 
-- **7.1 Subsystem.** Record: an iwlwifi debug interface; IMPORTANT
-  driver, but a PERIPHERAL code path.
-- **7.2 Activity.** Record: the subsystem is very active.
+**Step 7.1**
+Record: `net/8021q`, 802.1Q VLAN demux on the receive path. Criticality:
+IMPORTANT. `CONFIG_VLAN_8021Q` is standard on distro and cloud kernels;
+the lookup sits in `__netif_receive_skb_core()`.
+
+**Step 7.2**
+Record: The VLAN files are still actively touched in this tree (feature
+sync, VLAN 0 refcount, workqueue state propagation). The buggy leaf
+store itself has been stable since 2011.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** Record: Intel Wi-Fi (MVM) users whose kernel
-  is built with `CONFIG_IWLWIFI_DEBUGFS`.
-- **8.2 Trigger.** Record: root writes 0 or 1 bytes to the file. It
-  reproduces every time, but needs privilege.
-- **8.3 Severity.** Record: kernel oops from a divide error. That is
-  MEDIUM here, because only root can trigger it through debugfs.
-- **8.4 Risk vs benefit.** Record: the benefit is low to medium and the
-  risk is close to zero. The change only deletes code, touches no shared
-  state, and nothing else references what it removes.
+**Step 8.1**
+Record: Config-specific to `CONFIG_VLAN_8021Q`, then every host that
+receives VLAN-tagged frames on a device while a VLAN is added or
+removed. That includes bridges, VMs, and containers that use 802.1Q.
+
+**Step 8.2**
+Record: Trigger is concurrent RX of a tagged skb and
+`vlan_group_set_device()` for that VID. The window is the publication of
+one pointer. It is timing-dependent and short, and it is hit on a path
+that already produced a field crash when the array pointer lacked a
+barrier. A local unprivileged process cannot create the VLAN; an admin
+operation plus in-flight tagged traffic can.
+
+**Step 8.3**
+Record: Failure mode is a bad `net_device *` consumed on the RX softirq
+(`vlan_dev->flags` and further fields). Severity: HIGH (oops / panic on
+the receive path). Hardware tearing of an aligned pointer-sized store is
+not something Linux relies on for correctness; the defect that matters
+here is the missing release ordering plus a plain concurrent load, which
+is a real data race under the kernel memory model.
+`rcu_assign_pointer()` exists so readers cannot observe the pointer
+before the writer’s prior initialization.
+
+**Step 8.4**
+Record: Benefit is high for any VLAN deployment: it closes a receive-
+path race of the same shape as the 2021 crash fix. Risk is low: about 14
+lines, no API change, no new lock, control-plane barrier only. Patch 2/2
+should stay out of stable; it is a performance rewrite and is not needed
+for this fix.
 
 ## Phase 9: Synthesis
 
-- **9.1 Evidence.**
-  - For: a real, reproducible oops present since about v4.5. Mainline's
-    only fix for it is this removal, because the targeted fix was
-    dropped. The patch applies cleanly and only deletes code.
-  - Against: the trigger needs root and a debugfs-enabled build. The
-    commit message misdescribes the bug. Users lose a debugfs file, but
-    debugfs is not ABI.
-- **9.2 Stable rules checklist.**
-  1. Obviously correct and tested: PASS (pure removal, in mainline since
-     `v7.4-rc1`).
-  2. Fixes a real bug: PASS (the divide-by-zero).
-  3. Important issue: PASS, at the low end (an oops, root only).
-  4. Small and contained: PASS (−50 lines, one file).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS.
-- **9.3 Exception category.** Record: none applies.
-- **9.4 Decision.** Record: backport. It is a harmless pick that removes
-  a real crash and is the only upstream fix for it.
+**Step 9.1**
+For: real RX-vs-RTNL data race; panic-class failure; same reader that
+crashed in production when the array pointer was published without a
+barrier; bug present since 2007/2011 and still in 7.3.6; fix is the
+usual RCU pair; author Cc’d stable; Reviewed-by Kuniyuki Iwashima;
+applied by Jakub Kicinski; sparse failure from v2 is fixed by the
+`__rcu` annotation in this diff; blob hashes match, so it applies as-is;
+patch 2/2 is not a dependency.
 
-## Verification
+Against: no syzbot reproducer for this specific leaf slot; the race
+window is short; "torn pointer" overstates hardware tearing of an
+aligned word. Those do not outweigh a missing release publish on a
+pointer that softirq immediately dereferences.
 
-- [Phase 1] Read the commit tags: no Reported-by, Fixes: or Cc: stable.
-- [Phase 2] Read the wrapper in `debugfs.h:14-27`: it passes `min(count,
-  255)` to the handler.
-- [Phase 2] Read `hex2bin` in `lib/hexdump.c`: it returns 0 when the
-  length is 0, so the divide by `nbytes` is reached.
-- [Phase 3] `git log -S num_repeats`: the code was introduced by
-  43413a975d06e in 2015.
-- [Phase 3] Found the upstream commit as b154c5bdb7284 on
-  `origin/master`; it is in `v7.4-rc1` and later.
-- [Phase 4] `b4 dig -a`: only v1 of the patch exists. `b4 dig -m`: the
-  thread has 16 messages and no replies.
-- [Phase 4] `lei` found the iwlwifi-fixes 1/5 zero-divisor patch. Its
-  subject is not in mainline, and there is no `!nbytes` guard in this
-  tree.
-- [Phase 6] `git describe` shows `v7.3.6`. The patch applies with
-  offsets, and no `indirection_tbl` references remain afterwards.
-- [Phase 5] `hex2bin` and `netdev_rss_key_fill` are still used
-  elsewhere, so the removal leaves nothing unused.
-- UNVERIFIED: why the iwlwifi-fixes 1/5 patch was dropped. The likeliest
-  reason is that this removal superseded it, but I found no message
-  saying so.
-- UNVERIFIED: which distributions build with `CONFIG_IWLWIFI_DEBUGFS`,
-  and whether arbitrary queue indices sent to the firmware cause further
-  problems. Neither affects the verdict.
-- NOT DONE: I did not build the change.
+Unresolved: sparse was not re-run in this tree. v3 was merged to net-
+next after Jakub’s C=1 report, and `__rcu` is a sparse attribute, so gcc
+codegen is unchanged aside from the `READ_ONCE` / `smp_store_release`
+the macros expand to.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Standard helpers, maintainer
+   review, merged to net-next. The v3 sparse fix is part of this diff.
+2. Fixes a real bug that affects users? PASS. Lockless RX lookup races
+   with VLAN registration in code this tree still has.
+3. Important? PASS. Bad pointer dereference on the network receive path
+   (HIGH).
+4. Small and contained? PASS. Two files, annotation plus two helper
+   swaps.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Context blobs are identical to HEAD.
+
+**Step 9.3**
+Record: Not a device-id, quirk, DT, or docs exception. It qualifies as a
+normal stable bug fix.
+
+**Step 9.4**
+This should be backported to the checked-out 7.3.6 tree. The leaf
+`net_device` pointer is still published with a plain store and consumed
+under `rcu_read_lock()` from VLAN receive. The repair is small, uses
+primitives already in this tree, keeps the 2021 array barrier, and does
+not need the follow-up acquire/release rewrite.
+
+Verification:
+- [Phase 1] Parsed the provided tags (Link, Jinjie Ruan SOB, Kuniyuki
+  Reviewed-by, Jakub Kicinski SOB).
+- [Phase 1] Openwall v3 mail `20260902073334.397685-2` also has `Cc:
+  stable@vger.kernel.org` and `Fixes: 5c15bdec5c38`.
+- [Phase 2] Diff matches current `vlan.h` lines 25–26, 65, and 91 and
+  `vlan.c` `vlan_group_prealloc_vid()`: plain leaf store/load, `__rcu`
+  added, `rcu_assign_pointer` / `rcu_dereference_raw`.
+- [Phase 2] `include/linux/rcupdate.h`: `rcu_assign_pointer()` uses
+  `smp_store_release` (or `WRITE_ONCE` for NULL);
+  `rcu_dereference_raw()` is `READ_ONCE` without an RCU lockdep check.
+- [Phase 3] `git blame`: leaf store from `536d1d4a076210` (2011); array
+  barrier from `c1102e9d49eb36` (2021), commit message describes a real
+  illegal-pointer crash in `vlan_do_receive()`.
+- [Phase 3] `git merge-base --is-ancestor`: `5c15bdec5c38`,
+  `536d1d4a076210`, and `c1102e9d49eb36` are in HEAD; `2e9ff7bb668b` and
+  `d199b0d0bb01` are not.
+- [Phase 4] v3 cover: sparse fix and split requested by Kuniyuki.
+  Reviewed-by posted 4 Sep 2026. Applied to net-next 5 Sep 2026. Patch
+  2/2 states "No functional change intended."
+- [Phase 4] Lore fetch returned HTTP 403; Openwall was used instead. `b4
+  dig` was not run because the commit is not in this checkout.
+- [Phase 5] `vlan_do_receive()` calls `vlan_find_dev()` and then reads
+  `vlan_dev->flags`. Callers include `__netif_receive_skb_core()`,
+  `__vlan_find_dev_deep_rcu()` users, the VLAN notifier
+  (`vlan_group_for_each_dev`), and `vlan_for_each()` under RTNL.
+- [Phase 5] `netif_receive_skb_internal()` and
+  `netif_receive_skb_core()` take `rcu_read_lock()` before the core
+  receive function.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `git hash-object` of both
+  files matches the patch index lines, so the diff applies cleanly.
+- [Phase 6] Current leaf access is still the plain C store and load.
+- [Phase 8] Failure mode: bad `net_device` pointer used on RX softirq.
+  Severity HIGH.
+- UNVERIFIED: sparse `C=1` was not re-run locally. No stable-list
+  rejection thread was found.
 
 **YES**
 
- .../net/wireless/intel/iwlwifi/mvm/debugfs.c  | 50 -------------------
- 1 file changed, 50 deletions(-)
+ net/8021q/vlan.c |  2 +-
+ net/8021q/vlan.h | 12 ++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c b/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
-index e6b9896dc4ac3..87060de48df7d 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
-@@ -1211,53 +1211,6 @@ iwl_dbgfs_scan_ant_rxchain_write(struct iwl_mvm *mvm, char *buf,
- 	return count;
+diff --git a/net/8021q/vlan.c b/net/8021q/vlan.c
+index 2d2efb877975d..6df80cad40a21 100644
+--- a/net/8021q/vlan.c
++++ b/net/8021q/vlan.c
+@@ -49,7 +49,7 @@ const char vlan_version[] = DRV_VERSION;
+ static int vlan_group_prealloc_vid(struct vlan_group *vg,
+ 				   __be16 vlan_proto, u16 vlan_id)
+ {
+-	struct net_device **array;
++	struct net_device __rcu **array;
+ 	unsigned int vidx;
+ 	unsigned int size;
+ 	int pidx;
+diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
+index c41caaf94095f..3cb4c82941301 100644
+--- a/net/8021q/vlan.h
++++ b/net/8021q/vlan.h
+@@ -22,8 +22,8 @@ enum vlan_protos {
+ struct vlan_group {
+ 	unsigned int		nr_vlan_devs;
+ 	struct hlist_node	hlist;	/* linked list */
+-	struct net_device **vlan_devices_arrays[VLAN_PROTO_NUM]
+-					       [VLAN_GROUP_ARRAY_SPLIT_PARTS];
++	struct net_device __rcu **vlan_devices_arrays[VLAN_PROTO_NUM]
++						     [VLAN_GROUP_ARRAY_SPLIT_PARTS];
+ };
+ 
+ struct vlan_info {
+@@ -54,7 +54,7 @@ static inline struct net_device *__vlan_group_get_device(struct vlan_group *vg,
+ 							 unsigned int pidx,
+ 							 u16 vlan_id)
+ {
+-	struct net_device **array;
++	struct net_device __rcu **array;
+ 
+ 	array = vg->vlan_devices_arrays[pidx]
+ 				       [vlan_id / VLAN_GROUP_ARRAY_PART_LEN];
+@@ -62,7 +62,7 @@ static inline struct net_device *__vlan_group_get_device(struct vlan_group *vg,
+ 	/* paired with smp_wmb() in vlan_group_prealloc_vid() */
+ 	smp_rmb();
+ 
+-	return array ? array[vlan_id % VLAN_GROUP_ARRAY_PART_LEN] : NULL;
++	return array ? rcu_dereference_raw(array[vlan_id % VLAN_GROUP_ARRAY_PART_LEN]) : NULL;
  }
  
--static ssize_t iwl_dbgfs_indirection_tbl_write(struct iwl_mvm *mvm,
--					       char *buf, size_t count,
--					       loff_t *ppos)
--{
--	struct iwl_rss_config_cmd cmd = {
--		.flags = cpu_to_le32(IWL_RSS_ENABLE),
--		.hash_mask = IWL_RSS_HASH_TYPE_IPV4_TCP |
--			     IWL_RSS_HASH_TYPE_IPV4_UDP |
--			     IWL_RSS_HASH_TYPE_IPV4_PAYLOAD |
--			     IWL_RSS_HASH_TYPE_IPV6_TCP |
--			     IWL_RSS_HASH_TYPE_IPV6_UDP |
--			     IWL_RSS_HASH_TYPE_IPV6_PAYLOAD,
--	};
--	int ret, i, num_repeats, nbytes = count / 2;
--
--	ret = hex2bin(cmd.indirection_table, buf, nbytes);
--	if (ret)
--		return ret;
--
--	/*
--	 * The input is the redirection table, partial or full.
--	 * Repeat the pattern if needed.
--	 * For example, input of 01020F will be repeated 42 times,
--	 * indirecting RSS hash results to queues 1, 2, 15 (skipping
--	 * queues 3 - 14).
--	 */
--	num_repeats = ARRAY_SIZE(cmd.indirection_table) / nbytes;
--	for (i = 1; i < num_repeats; i++)
--		memcpy(&cmd.indirection_table[i * nbytes],
--		       cmd.indirection_table, nbytes);
--	/* handle cut in the middle pattern for the last places */
--	memcpy(&cmd.indirection_table[i * nbytes], cmd.indirection_table,
--	       ARRAY_SIZE(cmd.indirection_table) % nbytes);
--
--	netdev_rss_key_fill(cmd.secret_key, sizeof(cmd.secret_key));
--
--	mutex_lock(&mvm->mutex);
--	if (iwl_mvm_firmware_running(mvm))
--		ret = iwl_mvm_send_cmd_pdu(mvm, RSS_CONFIG_CMD, 0,
--					   sizeof(cmd), &cmd);
--	else
--		ret = 0;
--	mutex_unlock(&mvm->mutex);
--
--	return ret ?: count;
--}
--
- static ssize_t iwl_dbgfs_inject_packet_write(struct iwl_mvm *mvm,
- 					     char *buf, size_t count,
- 					     loff_t *ppos)
-@@ -1933,8 +1886,6 @@ MVM_DEBUGFS_READ_WRITE_FILE_OPS(scan_ant_rxchain, 8);
- MVM_DEBUGFS_READ_WRITE_FILE_OPS(fw_dbg_conf, 8);
- MVM_DEBUGFS_WRITE_FILE_OPS(fw_dbg_clear, 64);
- MVM_DEBUGFS_WRITE_FILE_OPS(dbg_time_point, 64);
--MVM_DEBUGFS_WRITE_FILE_OPS(indirection_tbl,
--			   (IWL_RSS_INDIRECTION_TABLE_SIZE * 2));
- MVM_DEBUGFS_WRITE_FILE_OPS(inject_packet, 512);
- MVM_DEBUGFS_WRITE_FILE_OPS(inject_beacon_ie, 512);
- MVM_DEBUGFS_WRITE_FILE_OPS(inject_beacon_ie_restore, 512);
-@@ -2134,7 +2085,6 @@ void iwl_mvm_dbgfs_register(struct iwl_mvm *mvm)
- 	MVM_DEBUGFS_ADD_FILE(fw_dbg_clear, mvm->debugfs_dir, 0200);
- 	MVM_DEBUGFS_ADD_FILE(dbg_time_point, mvm->debugfs_dir, 0200);
- 	MVM_DEBUGFS_ADD_FILE(send_echo_cmd, mvm->debugfs_dir, 0200);
--	MVM_DEBUGFS_ADD_FILE(indirection_tbl, mvm->debugfs_dir, 0200);
- 	MVM_DEBUGFS_ADD_FILE(inject_packet, mvm->debugfs_dir, 0200);
- 	MVM_DEBUGFS_ADD_FILE(inject_beacon_ie, mvm->debugfs_dir, 0200);
- 	MVM_DEBUGFS_ADD_FILE(inject_beacon_ie_restore, mvm->debugfs_dir, 0200);
+ static inline struct net_device *vlan_group_get_device(struct vlan_group *vg,
+@@ -82,13 +82,13 @@ static inline void vlan_group_set_device(struct vlan_group *vg,
+ 					 struct net_device *dev)
+ {
+ 	int pidx = vlan_proto_idx(vlan_proto);
+-	struct net_device **array;
++	struct net_device __rcu **array;
+ 
+ 	if (!vg || pidx < 0)
+ 		return;
+ 	array = vg->vlan_devices_arrays[pidx]
+ 				       [vlan_id / VLAN_GROUP_ARRAY_PART_LEN];
+-	array[vlan_id % VLAN_GROUP_ARRAY_PART_LEN] = dev;
++	rcu_assign_pointer(array[vlan_id % VLAN_GROUP_ARRAY_PART_LEN], dev);
+ }
+ 
+ /* Must be invoked with rcu_read_lock or with RTNL. */
 -- 
 2.53.0
 
