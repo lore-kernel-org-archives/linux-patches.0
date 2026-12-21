@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869894;
-	b=eIw7MWIcWNfsQ/uQoZDMQNyAxqZcJEAaq58fXfe1+y5vpk99DRVrm+G+XMSMVRAR5htY
-	 l8nrrrQE64kaNH+ov8pTbk+Q0bmle/C51c2Tj/P/Cfm6SIAN4NSSh/n3KHlYzmzIdwC6h
-	 vBFsj1O82RVXwv+LbvyHPp6vtgu9FKlKwHcDEONYM/7idkAYa/6tuHOoRT6xyOeFF+Hiv
-	 3wGg/dt5iI/BlWBfAgVuzRzQHXOsr8GPiLQrkIBViWvQ4QCFigsfO7ZzirDUzDC7GFMFH
-	 0z9VUexgu/tfAla9LxotVZNS+EpYa7in680npPeiqRjJUUS/G9n8VjF1mWZdOWgijmQ==
+	t=1797869897;
+	b=bddWLUBF/ffpCaS/qLc7oAshjOGnk/y0Yitkr5pDbp2BKKttcP+mFRHzedTH+pML9bKD
+	 vN41t1udkeHy88nTbBArzUskNfzXqXQOmZXe0qUWky+RtIwsQ1jKuvItdbTm83IXTOFop
+	 Z79MHc/OBBLFjRB9MkOWAAw5EZjmW74FuwtIshbShxvLrGOaq5xXo/YGvoV07rK/srp1s
+	 SD4VR9BGP6i1c4mHyCyVDg2RpKFHbaOPGbTMRTQttalz+hqgozTWa6FdLa5mL/yOVfc7w
+	 T3ar4JrCuAlcBBi7BFSB1B/rhjB0IkRoaGjregHHBZYv8tkW0Xs0e0UTkEkajeArx1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869897;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wIxaR/6LmoWMKnrDBPUuHBD1s0jmDdoNYu2aSzV3kO0=;
-	b=RAK9uzlRUXls2srUN95wqCnK+eOiHNta6QyvGD1lNXD7/3x09Q3ys0hCX0mCitto9kj2
-	 tfpVUsdO+9r2YL7hnZCy++bv98eqNFS6Hz82hLUiAw8baoY4F0wlXk2cgM2CBLVIz9Ix9
-	 IhAVz6eit2E2N8ydmjatv+WNvD5qdspAqx2QPdotlPeO4hy6/1gsjk9KGVymjMQ/OHozs
-	 CrZuZ/BIwARIQZ3hyEDMqvWHrf3zuliPbg9EhSVqkIKAwuJoZM3iH1N3+pzTICWduVUwY
-	 gNDi1oRBCvLh0cybbVNQQHCpe4AJgnyNB6REj/asvGSIsjcjYBz4YeMYw5zct/SUpBQ==
+	bh=ITT41CAL+dn4eV0+L8gw/KMyS7yPvTiyOj5tUAojocM=;
+	b=wUCiK3XJTDp/8kw6rH6bPLRgIY5WHeerjsd+4O12/rCSOe4b5fcGOcOIrh2Nmv/lUDQP
+	 01EYnDl6Mda2WPF8F6BNDbO0KmDZnBRrFG5seOk4LpEpwHc75TITX06aXWfqsPRCatk+c
+	 KyCvpRAhlOpohy9bMHcb9vPf7Z1C8rhA/I+XTkKi7oC6CzDsGVXKkjlb1mHLtkqc1mO5O
+	 BP7f3fNscKfLj9p6Ydp61zcA5v/9n1FZ5QTo4wAiOOVFRRTCp0zgZoy3dwQziQqDTLLR1
+	 AxrSujSfMB4ZKVrD9gEgLRF43HYKIXN5kwPQrwahyVt5AS68zTHFA0wEI6lJaQKKIHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDGl+H6B;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sJ1yjm4h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1BDC606A31A;
-	Mon, 21 Dec 2026 16:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A3A606A31A;
+	Mon, 21 Dec 2026 16:18:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDGl+H6B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D24F1F000D9;
-	Mon, 21 Dec 2026 16:18:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sJ1yjm4h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5A031F000D9;
+	Mon, 21 Dec 2026 16:18:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869894;
-	bh=wIxaR/6LmoWMKnrDBPUuHBD1s0jmDdoNYu2aSzV3kO0=;
+	s=korg; t=1797869897;
+	bh=ITT41CAL+dn4eV0+L8gw/KMyS7yPvTiyOj5tUAojocM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dDGl+H6BuqQzgFdnrQ6NVlx7l7epcc9OTOrd27+tfgTONmT+qGxAEtp5qcNfOus24
-	 3I9cnh1PzPDlTja2plqByPQAkliwOq/AeKtSOoZZH/Vo8/fP2faVy6i6ION5Gq/2QD
-	 7W7exhAwvKApttfHNTFTyCOqNFRGVMGFXVUpvh+o=
+	b=sJ1yjm4hfhPUCsKSOPCh6wezyZKcF2LhkLqNJITBcS8F//8cTlL74MWizRQ7OyuYI
+	 A6oSkf0s++uEtUQa2S7W1iGU7nmv2ArAbbkZt5Oq5Ps8pmQ4Z9itKQvKr2olR1wXmU
+	 65VOttZSwdnJEfn9gqnNmXw767TLT8pvp0ZJ88ss=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avi Weiss <thnkslprpt@gmail.com>,
+	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
 	Inki Dae <inki.dae@samsung.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 217/336] drm/exynos: hdmi: free EDID on connector update failure
-Date: Mon, 21 Dec 2026 16:52:38 +0100
-Message-ID: <20261221155108.418999784@linuxfoundation.org>
+Subject: [PATCH 6.18 218/336] drm/exynos: scaler: Fix runtime PM reference leak in scaler_commit
+Date: Mon, 21 Dec 2026 16:52:39 +0100
+Message-ID: <20261221155108.441377913@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,41 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
 
-[ Upstream commit 0b887e0fb612359240b8eaa39691543934c7bb73 ]
+[ Upstream commit a7f229934aaa7daaf825c4e5b3b68d51bc364913 ]
 
-If drm_edid_connector_update() fails, hdmi_get_modes() returns
-without freeing the EDID allocated by drm_edid_read_ddc(). It's
-an unlikely error path but nevertheless possible and should be
-cleaned up fully.
+scaler_commit() calls pm_runtime_resume_and_get(), but when the
+scaler_reset() soft reset does not complete it returns -EIO directly
+without dropping the reference.  On the success path the reference is
+only dropped from the frame-end interrupt handler, and scaler->task
+is not yet assigned on the error path, so the interrupt handler will
+not drop it either.
 
-Free the EDID before returning, while keeping the existing return
-value of 0.
+Each failed scaler commit therefore leaks one runtime PM reference and
+the scaler can never runtime suspend afterwards.
 
-Fixes: f6e4f57fd90dc ("drm/exynos: hdmi: convert to struct drm_edid")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+This restores the pm_runtime_put() call that was already present in
+the error path before the conversion to
+pm_runtime_resume_and_get().
+
+Fixes: 445d3bed75de ("drm/exynos: use pm_runtime_resume_and_get()")
+Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
 Signed-off-by: Inki Dae <inki.dae@samsung.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/exynos/exynos_hdmi.c | 4 +++-
+ drivers/gpu/drm/exynos/exynos_drm_scaler.c | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_hdmi.c b/drivers/gpu/drm/exynos/exynos_hdmi.c
-index 01813e11e6c6c..6b7980d505382 100644
---- a/drivers/gpu/drm/exynos/exynos_hdmi.c
-+++ b/drivers/gpu/drm/exynos/exynos_hdmi.c
-@@ -893,8 +893,10 @@ static int hdmi_get_modes(struct drm_connector *connector)
- 	drm_edid = drm_edid_read_ddc(connector, hdata->ddc_adpt);
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_scaler.c b/drivers/gpu/drm/exynos/exynos_drm_scaler.c
+index c8a1b6b0a29c3..dc81896859453 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_scaler.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_scaler.c
+@@ -372,8 +372,10 @@ static int scaler_commit(struct exynos_drm_ipp *ipp,
+ 	if (ret < 0)
+ 		return ret;
  
- 	ret = drm_edid_connector_update(connector, drm_edid);
--	if (ret)
-+	if (ret) {
-+		drm_edid_free(drm_edid);
- 		return 0;
+-	if (scaler_reset(scaler))
++	if (scaler_reset(scaler)) {
++		pm_runtime_put(scaler->dev);
+ 		return -EIO;
 +	}
  
- 	cec_notifier_set_phys_addr(hdata->notifier, info->source_physical_address);
+ 	scaler->task = task;
  
 -- 
 2.53.0
