@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873829;
-	b=vJHDdBjD1YxTm/E1QeD+aOlCFRdTDtWur4m0pNJyw8WziDHOILcRjyMJjxNVZEhl0pZG
-	 38XhaGOup/lVpD95zEGM6epaH5T3I9G9KPvGZIcLoPKZqs7DISsLjKnp8FowAa1l41kjP
-	 LpQyKv+Uj1han1FzXzwA+F5CUJ/gB8dRwWOCClC3YTjJmRHdKzeJzVyTBvOyXYjM7Lz4A
-	 d41V6FfzgwUwRg1GIuHnmALjHgG1SsKjOCxvuAAAsjvB8N67YzLrY8MZ1IGiTE21DkdeX
-	 rLqkoek8aIJpI0VQJbbScOowSpY/O09PGWBAjA9qZYVTb1izncZDNs4aZbqRk+x8QvA==
+	t=1797873831;
+	b=O8s79b7BLdOKbrKpcNtCpeLPO+9AW7Y4cn2uW1vwi67YqUquFG+f7LvCSTMrenuMe6Sb
+	 3LIm0eQoryyaAl6KIBtWMbpcjV8oXKXyEIgfvSsL7qX2b6hjKHYphNTij1+u95w0z1YUE
+	 MlACdE8EmKUmgnfX9mq2pmvQ1ev8dipMqVZ4NOR9k18JY2PolzD/heIicrSrsfBj7XBBT
+	 4154FEVwabbpPQEh04S8gWi3yRzdRHF+kfqd2jkImOUfuqD1gFZLG6y0E5JpY2PLlrKH5
+	 6/wLnedFZvdiqXbXGsfqrPuGlDw7RdvN++lekxV9Joe1WEGCt5pqN1tE777EHGQHFeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873831;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=LCUDARBbcA34YY9YVNnprMUiFxNJU3twhj9p9PeiX0k=;
-	b=bDsFv27znRfpyvZ+rWwh0eJsniuewUILl3+hWGDvI37isg/hN3v17If6VsyfAGw4Q4n8
-	 XjFh/CpuKZYZ3JsRiyUHIh5eyIKVuQQA7RISrBDaVHtVysmylGdIdv0lkRw6ZkGBXGe9L
-	 gCI1/wIymFjZKhA/+8ypfHzvk1LuQFXpqoz6FvK4w2gu58371ZlgVNOgj9Oh0AXKTzIaG
-	 zprKaV/6LzONzSB0z1vWHgdCs9ARTUycW5StPOER2w6oPtbpw9ExHM/IGi5BGgc+NQO5c
-	 Yap+A0GR8PpZ3NkFH0DrKcwynqD+xqyRsTnwe0nztJBbTNjH6PsQyVUssmZvUS/QITg==
+	bh=XG216PvwYCyRbGlhTZb77GGcBtjlNzOj918/qSWxGIM=;
+	b=LGjUm2SM4lDN2VwW/mFon315Md+5U9bgYg6OBMpHNGeo/IDqhgzLzU9AskWjUzjFK+Gl
+	 3FiJExYuU2JHYIHGxAQbsvw4WAxuu7jas27gq7p41iO2JEULbopUQgGgZsPLle3SZw7CZ
+	 E4fCQBMElH/oDRoqSha76KFbigUI6tsdvit7Cdh4ZcZO9w1fChB1Ujn9dUPuYnh2QNKFR
+	 x46VkgXSgveexwQBgPKIw+ELg24+WKqRTpWbideccyw88P48nZAz5CcQGtBOELbJZsbLj
+	 a0XTsxUivN5AkjHMgjq/Yn4QG/g6vbNFjergfSlbhkUnqu5+vt0mb1dtTZUt4Fd8tfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ImmCsEz/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXsacF3L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EAA60A2611;
-	Mon, 21 Dec 2026 17:23:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFB3606A337;
+	Mon, 21 Dec 2026 17:23:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImmCsEz/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41ED1F000DA;
-	Mon, 21 Dec 2026 17:23:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXsacF3L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E6A1F008B4;
+	Mon, 21 Dec 2026 17:23:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873828;
-	bh=LCUDARBbcA34YY9YVNnprMUiFxNJU3twhj9p9PeiX0k=;
+	s=k20260515; t=1797873831;
+	bh=XG216PvwYCyRbGlhTZb77GGcBtjlNzOj918/qSWxGIM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ImmCsEz/TWSXdPe4B4i2cMyYfreCk4wXDQ8hEEJZyGjmVL3FPtlBZJVDL07QwMHYW
-	 GUnFbXtEpZk/QZH/qeve68PV7gyI4uHDdOgQpMnbig2poLXRDikKX3ydEoEh2u7dfZ
-	 OBS/wIGd45oeF+V8ii45ZqfFUE1TkmTKZ7DRUaACY8lF+u4PJnEJEFZMC0GaO5elsW
-	 BiLdKwarwD1U9er/CN0K0VQ+YAbWhmoQ/gK+pGaELdUdi3JyLK9EoXkchyiSM1zZzx
-	 OZpNdnBXUxahuz+0/2M4F4xyhNaV0dfxHeEi5U7fZv0YMkud3JbJF90fNR6vjNuGUx
-	 Rja2d++zOSXpQ==
+	b=OXsacF3Lq/oWZ6s0cNSPHWk5w52Foevu6Cq0XJc5P3upsOmSL+LP/kFiwaQDP4oe2
+	 3cYEb6Ukf5C0K8W1Khr7JZ7egtokwilfhg0WkwwrF6cGTOcqsGUJw3OLneEIxwCyda
+	 7ryG1qmbnEc3cW3hl7fELb2e9M2PH5pfqXrh16/i6tDed+r2OxKDqNuWDrV4fJMDaa
+	 ZBBJd7K7NUEbK+Igg6tZ5UjMtnKjmZV/LAwBezQJ7wuUEc4M4cUogwSmmrc4LRJCmI
+	 NG7l1Y8Q9vAnJuGZ57Qsj7+HFX6a91vrDcYaoZN7kimeqo4onu7ln0U0V8O9+YZYA1
+	 mmmnGa9nfxDiw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Maulik Shah <maulik.shah@oss.qualcomm.com>,
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Tao Zhou <tao.zhou1@amd.com>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soc: qcom: rpmh-rsc: Update CMD_MSGID_LEN to 4 bytes for read request
-Date: Mon, 21 Dec 2026 11:54:19 -0500
-Message-ID: <20261221171316.1184659-344-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: set pa base and lfb size for uniras
+Date: Mon, 21 Dec 2026 11:54:20 -0500
+Message-ID: <20261221171316.1184659-345-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,350 +75,392 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Maulik Shah <maulik.shah@oss.qualcomm.com>
+From: Tao Zhou <tao.zhou1@amd.com>
 
-[ Upstream commit 7990c024226030b7ecf424f8ed8bd0f1aca22e17 ]
+[ Upstream commit 9a94a53ba0706a5c7a0abcaa4a15a9d3944829fd ]
 
-Newer SoC like hawi with RSC version v4.5 support 4 byte message read
-request instead of default 8 byte on older SoCs. The write request
-continues to be 8 bytes.
+Avoid hardcode, get the parameters from amdgpu(retire SOCKET_LFB_SIZE
+macro).
+For the algorithms of ras address conversion and get_die_id,
+not only pa, (pa + pa_base) is also needed.
 
-The CMD_MSGID_LEN field is [3:0] bits. Describe the length bits as a
-GENMASK() and use FIELD_PREP() when programming 4-byte or 8-byte message
-length.
-
-Tested-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com> #Hawi
-Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261007-rsc_read-v3-1-7501c014fb37@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out 7.3.6 tree. Hawi is
-already supported here, and RPMH reads on its RSC v4.5 controller are
-programmed with the wrong message length. The hardware tester reported
-that the SoC does not boot without this change. Older RSC versions and
-all writes keep the existing 8-byte length.
+The UMC v12 RAS address conversion in this 7.3.6 tree still treats every
+socket as 192GB of HBM and ignores the node’s hive physical-address
+base. That mis-maps ECC bad pages on GPUs whose framebuffer is not
+192GB, and on multi-GPU XGMI nodes. The patch replaces those constants
+with the sizes the rest of amdgpu already uses, and it applies to the
+code that is in this tree.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1.** Record: [soc: qcom: rpmh-rsc] [Update] [program a 4-byte
-`CMD_MSGID_LEN` for read requests on RSC v4.5 and newer, while writes
-and older controllers stay at 8 bytes].
+**Record:** [drm/amd/ras] [set] Replace the hardcoded per-socket
+framebuffer size with the device’s PA base and local framebuffer size
+for unified RAS address conversion.
 
-**Step 1.2.** Record:
-- Tested-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com> on Hawi
-- Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
-- Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-- Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-- Link: https://patch.msgid.link/20261007-rsc_read-v3-1-
-  7501c014fb37@oss.qualcomm.com
-- Signed-off-by: Bjorn Andersson <andersson@kernel.org> (Qualcomm
-  maintainer)
-- No Fixes:, Reported-by:, or Cc: stable tag. That absence is expected
-  for this review.
-- The pipeline trailer on the local object was ignored.
+Tags present:
+- Signed-off-by: Tao Zhou <tao.zhou1@amd.com> (author)
+- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+- No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link:. Absence of
+  those tags is expected for this review.
 
-**Step 1.3.** Record: RSC v4.5, used by Hawi, expects a 4-byte read
-message. The driver always programmed 8 bytes, which is correct for
-older SoCs and for writes. `CMD_MSGID_LEN` is bits [3:0]; the patch
-turns that into a `GENMASK()` and uses `FIELD_PREP()` for 4 or 8. The v3
-note says patch 2 of the earlier series was dropped and this change is
-unchanged and standalone. Mukesh Ojha replied on the v3 thread: without
-this patch, Hawi does not boot.
+The body says the 192GB `SOCKET_LFB_SIZE` macro must go, and that RAS
+address conversion and `get_die_id` need `(pa + pa_base)`, not `pa`
+alone. The failure mode is a wrong system physical address and a wrong
+die id when replaying legacy EEPROM bad-page records. No stack trace or
+version range is given.
 
-**Step 1.4.** Record: This is a hardware protocol fix, not a disguised
-cleanup. The `GENMASK()`/`FIELD_PREP()` change is how the length field
-is written correctly.
+This is a bug fix written as “avoid the hardcode.” Wrong PA or die id
+retires the wrong HBM page.
 
-## Phase 2: Diff analysis
+## Phase 2: Diff
 
-**Step 2.1.** Record: `drivers/soc/qcom/rpmh-rsc.c` only. About +11/−3.
-Functions touched: the `CMD_MSGID_LEN` macro and `__tcs_buffer_write()`.
-Single-file surgical change. `CMD_MSGID_LEN` is not used anywhere else.
+**Record:** Six files, about +30/−13. Functions touched:
+`ras_umc_eeprom_rec2nps_addr_legacy`, `ras_umc_hw_init`,
+`umc_v12_0_ma2pa`, `umc_v12_0_get_die_id`,
+`amdgpu_ras_mgr_init_umc_config`. Internal structs `ras_umc_config`,
+`ras_umc`, and the `get_die_id` function pointer. Single-subsystem,
+surgical.
 
-**Step 2.2.** Record:
-- Before: `#define CMD_MSGID_LEN 8`, then `cmd_msgid = 8`, then OR in
-  response-required and write bits. Every command, read or write, got
-  length 8 in bits [3:0].
-- After: `cmd_msgid` starts at 0 or `CMD_MSGID_RESP_REQ`. Reads on
-  `major > 4` or `(major == 4 && minor >= 5)` get `FIELD_PREP(GENMASK(3,
-  0), 4)`. Every other command gets `FIELD_PREP(..., 8)`. Writes still
-  set `CMD_MSGID_WRITE`.
-- `FIELD_PREP(GENMASK(3, 0), 8)` is 8. `CMD_MSGID_RESP_REQ` is bit 8 and
-  `CMD_MSGID_WRITE` is bit 16, so they do not overlap the length field.
-  Older controllers and all writes keep the previous msgid bits.
+Before, `umc_v12_0_ma2pa` adds and subtracts `socket_id * 0x3000000000`
+(192GB) around the channel hash, and NPS2/4/8 section offsets are
+fractions of that same constant. `umc_v12_0_get_die_id` XORs bits of the
+node-local PA only. After, both use `pa_base` (`physical_node_id *
+node_segment_size`) and the NPS offsets use `lfb_size` from
+`adev->gmc.xgmi.node_segment_size`. The function pointer gains a
+`ras_core` argument so `get_die_id` can see `pa_base`.
 
-**Step 2.3.** Record: Hardware protocol / quirk. The length field was a
-hardcoded value. On RSC v4.5+ reads it must be 4. The fix selects that
-length from the version already read in `rpmh_rsc_probe()`.
-
-**Step 2.4.** Record: Obviously correct for the stated hardware rule,
-and limited to one field in one function. Regression risk on existing
-SoCs is low because non-v4.5 traffic still encodes length 8. The version
-check treats every future major version above 4 the same way; that
-matches the author's description of the new format.
+**Record:** Logic/correctness fix. The channel-hash comment already says
+the hash is computed on the absolute address. The absolute offset was a
+fixed 192GB times `socket_id`. The die-id hash (bits 12, 13, 20, 27, 28,
+34, 41, 42) was missing that base. One implementation and one caller of
+`get_die_id` are both updated. No new userspace API. Regression risk is
+limited to NPS2/4/8 driver-side conversion if `node_segment_size` is
+still 0 (XGMI LFB not programmed); NPS1 and a zero `pa_base` match
+today’s socket-0 behavior. The value is the same one
+`amdgpu_xgmi_get_relative_phy_addr()` already uses for hive PAs.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: In tag `v7.3.6`, `__tcs_buffer_write()` still does
-`u32 cmd_msgid = CMD_MSGID_LEN` with `#define CMD_MSGID_LEN 8`. Read
-support and the version registers are already there. `drv->ver.major`
-and `drv->ver.minor` are filled from `RSC_DRV_ID` in probe. Minor-
-version support came from `88704a0cd7190` (2023). RSC v4 register
-support came from `84684c57c9cd4` (2025). Both are ancestors of
-`v7.3.6`.
+**Record:** `SOCKET_LFB_SIZE` and the `ma2pa` offset were introduced by
+`8bd7fe95a4990` (“drm/amd/ras: Add umc v12_0 ras functions”, YiPeng
+Chai, 2025-03-17, committed 2025-10-13). `umc_v12_0_get_die_id` was
+added by `220b9c3ad727b` (Tao Zhou, 2026-07-27, committed 2026-08-06)
+and is an ancestor of HEAD. Both commits are in this tree. There is no
+Fixes: tag. Recent history on these files is the uniras UMC v12 series
+by the same author (`220b9c3ad727b`, `bbda86fdf2e4f`, `2844ade998974`).
+This patch is a follow-up to that series, not patch N of a set, and it
+does not need a later commit. Tao Zhou is the UMC v12 RAS author;
+Hawking Zhang reviewed it.
 
-**Step 3.2.** Record: No Fixes: tag. The behavior dates from the
-original length constant; it became wrong for Hawi once RSC v4.5 reads
-were exercised. Read support itself is `edbafe65eef2b` (7 Aug 2026, “Add
-support to read back resource settings”), which is an ancestor of
-`v7.3.6`.
-
-**Step 3.3.** Record: Recent rpmh-rsc history in this tree includes the
-read-support commit, RSC v3/v4 work, and PM-notifier devres conversion.
-None of those is a prerequisite missing from this tree. v3 of the series
-dropped the companion “Skip read requests on unsupported platforms”
-patch and a cover letter. That second patch is not in this tree and is
-not required for this change.
-
-**Step 3.4.** Record: Maulik Shah wrote both the read API and this
-length fix. Konrad Dybcio and Abel Vesa reviewed it. Bjorn Andersson
-applied it.
-
-**Step 3.5.** Record: The patch uses `msg->is_read`, `drv->ver.major`,
-`drv->ver.minor`, and `linux/bitfield.h`. All of those exist in
-`v7.3.6`. It applies on its own. Upstream object
-`7990c024226030b7ecf424f8ed8bd0f1aca22e17` is not an ancestor of
-`v7.3.6` or of `HEAD`.
+`amdgpu_xgmi_get_relative_phy_addr()` and `gmc.xgmi.node_segment_size`
+already exist. `ras_umc_get_ip_func()` binds this code to UMC 12.0 and
+12.5 only. The patch stands alone on this tree.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: `b4 dig` matched upstream `7990c0242260` to https:
-//patch.msgid.link/20261007-rsc_read-v3-1-7501c014fb37@oss.qualcomm.com.
-Evolution: v1 → v2 (length expressed with `FIELD_PREP()`) → v3 (patch 2
-dropped, patch 1 unchanged). v3 is what was applied. No NAKs. Konrad and
-Abel sent Reviewed-by. Bjorn applied it as `[1/1]`. Mukesh Ojha, who
-tested it on Hawi, wrote that without this patch Hawi does not boot.
+**Record:** Submitted to amd-gfx on 2026-08-10 by Tao Zhou. Hawking
+Zhang replied the same day with Reviewed-by and no comments or NAKs. It
+was a single patch (30 insertions, 13 deletions), not a multi-version
+series. Alex Deucher included it in the drm-next-7.4 pull on 2026-09-10,
+next to a separate EEPROM `hw_init` fix that is not a prerequisite.
+linux-yocto-dev records the commit on 2026-08-25, after the 7.3 RAS
+renames that are already in this tree. No stable nomination and no
+objection turned up. `b4 dig` could not be run because the commit is not
+in this checkout. lore.kernel.org returned 403; the thread content came
+from the amd-gfx archive mirror and the 7.4 pull message.
 
-**Step 4.2.** Record: Recipients included Bjorn Andersson, Konrad
-Dybcio, Dmitry Baryshkov, Kamal Wadhwa, Mark Brown, `linux-arm-msm`, and
-`linux-kernel`. The subsystem maintainer applied it.
+## Phase 5: Call paths
 
-**Step 4.3.** Record: No separate bugzilla or syzbot report. The failure
-report is the on-hardware test: Hawi does not boot if reads use an
-8-byte msgid length.
+**Record:** Modified functions are `umc_v12_0_ma2pa`,
+`umc_v12_0_get_die_id`, `ras_umc_hw_init`,
+`ras_umc_eeprom_rec2nps_addr_legacy`, `amdgpu_ras_mgr_init_umc_config`.
 
-**Step 4.4.** Record: v2 also had “Skip read requests on unsupported
-platforms”. The author deferred it. This commit does not depend on it.
-
-**Step 4.5.** Record: The thread asks for the fix so Hawi can boot.
-There is no discussion of a reason to keep it out of stable. It was
-submitted 7 Oct 2026 and applied 13 Oct 2026, after the 7.3 release
-branch, which is why `v7.3.6` (23 Nov 2026) does not contain it.
-
-## Phase 5: Code paths
-
-**Step 5.1.** Record: `__tcs_buffer_write()` is the only function
-changed.
-
-**Step 5.2.** Record: Callers in `rpmh-rsc.c` are `rpmh_rsc_send_data()`
-(active transfers, including reads) and `rpmh_rsc_write_ctrl_data()`
-(sleep/wake programming). `rpmh_rsc_send_data()` waits indefinitely for
-a free TCS. The TCS is released from the completion IRQ in
-`tcs_tx_done()`. A read that the hardware does not complete leaves that
-TCS allocated.
-
-**Step 5.3.** Record: The function writes `RSC_DRV_CMD_MSGID`,
-`CMD_ADDR`, and, for writes only, `CMD_DATA`, then updates `CMD_ENABLE`.
-
-**Step 5.4.** Record: `rpmh_read()` sets `is_read` and calls into
-`rpmh_rsc_send_data()`. Callers on the boot path in this tree:
-- `rpmh_regulator_determine_initial_mode()` from
-  `rpmh_regulator_probe()`, plus voltage and mode readback
-- `qcom_icc_bcm_get_bw()` from `qcom_icc_rpmh` probe, once per BCM
-
-Both are reachable on a normal Hawi boot. `rpmh_read()` waits up to 10
-seconds (`RPMH_TIMEOUT_MS`). If the completion IRQ never arrives, later
-active RPMH traffic can block forever in `wait_event_lock_irq()` inside
-`rpmh_rsc_send_data()`. That matches the reported boot failure. The
-hardware’s refusal of an 8-byte read is the tester’s report; the
-indefinite TCS wait is what the code does if completion never comes.
-
-**Step 5.5.** Record: `CMD_MSGID_LEN` has no other users. Sleep/wake
-writes go through the same function with `is_read` clear, so they stay
-at length 8.
+`umc_v12_0_ma2pa` is reached from `ras_umc_ma2pa()` only when the RAS
+trusted application does not support `QUERY_ADDRESS`
+(`ras_psp_check_supported_cmd()` is true only if the TA was preloaded).
+Callers are bank-to-EEPROM conversion during ECC retirement and EEPROM
+record replay. `get_die_id` runs for legacy EEPROM records (no saved
+NPS, no channel-index v2), which the in-tree comment limits to NPS1, 16
+UMCs, HBM. `amdgpu_ras_mgr_lookup_bad_pages_in_a_row()` is called from
+address-validity checks used by error injection. Uniras itself is
+enabled only for MP0 13.0.6, 13.0.12, and 13.0.14
+(`amdgpu_ras_mgr_sw_init`). No second `get_die_id` implementation
+exists. The only config writer is `amdgpu_ras_mgr_init_umc_config()`.
 
 ## Phase 6: This tree
 
-**Step 6.1.** Record: This checkout is Linux 7.3.6 (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`; `git describe` is
-`v7.3.6-9106-gd1461b6bd0c5b`). The buggy assignment is in
-`v7.3.6:drivers/soc/qcom/rpmh-rsc.c`. Hawi is already in that tag
-(`qcom,hawi-rpmhpd` from `596ca99cf04f3`, plus clock, pinctrl,
-interconnect, LLCC, and other Hawi drivers). Regulator readback
-(`09d99ff7fc3c8`) is also in `v7.3.6`. The bug is in this tree; the fix
-is not in the `v7.3.6` tag.
-
-**Step 6.2.** Record: The `v7.3.6` function matches the patch context
-(`cmd_msgid = CMD_MSGID_LEN`, the same surrounding write of
-msgid/addr/data). It applies cleanly. `linux/bitfield.h` is a core
-header.
-
-**Step 6.3.** Record: No other fix for this length is in `v7.3.6`. `git
-log --grep='Skip read requests' -- drivers/soc/qcom/rpmh-rsc.c` is
-empty.
+**Record:** HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). `SOCKET_LFB_SIZE` is still `0x3000000000ULL` in
+`ras_umc_v12_0.h`, and `get_die_id` still takes only `(mca_addr, pa)`.
+The bug is present. The pre-change lines match this checkout, and the
+helpers the patch calls are already here, so it should apply cleanly.
+Nothing else in this tree replaces the hardcode (`git log -S
+SOCKET_LFB_SIZE` on the RAS and UMC v12 files finds only
+`8bd7fe95a4990`).
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: `drivers/soc/qcom/` RPMH RSC. Important, not core:
-every Qualcomm platform that uses RPMh for regulators, clocks, power
-domains, and interconnect. The behavior change is only Hawi / RSC v4.5+.
-
-**Step 7.2.** Record: The driver is mature (versioned register maps back
-to v2.7) and still actively updated for new SoCs. Hawi support landed in
-this series before 7.3.6; the read-length fix did not.
+**Record:** `drivers/gpu/drm/amd/ras/` plus the amdgpu RAS manager.
+Important for users of AMD datacenter GPUs with UMC 12 and uniras,
+peripheral for everyone else. The subsystem is under active development
+in this release; the buggy hardcode has been there since the UMC v12 RAS
+code was added, and the missing `pa_base` in `get_die_id` landed in 7.3
+itself.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Platform-specific. Hawi, and any other RSC with
-major > 4 or major == 4 and minor >= 5. Other Qualcomm SoCs keep the
-8-byte encoding.
+**Record:** Driver-specific. Trigger is an ECC event, bad-page
+retirement, or replay of a legacy bad-page EEPROM on an uniras UMC
+12.0/12.5 GPU, especially when HBM size is not 192GB or the GPU is not
+XGMI node 0. Not an unprivileged syscall attack. Hardware ECC and root-
+only injection reach it.
 
-**Step 8.2.** Record: Triggered on boot, when the regulator and
-interconnect drivers issue `rpmh_read()`. Not a userspace-triggered
-security bug. It happens on every boot of the affected hardware.
+Failure mode: the retired physical page and, for legacy records, the die
+id are wrong, so a bad HBM page stays in use or a good page is offlined.
+That is GPU memory data corruption, severity HIGH. It is not a kernel
+oops.
 
-**Step 8.3.** Record: Failure mode is failure to boot the SoC, as
-reported by the Hawi tester. Severity is critical for that platform. A
-malformed read that never completes holds a TCS, and
-`rpmh_rsc_send_data()` waits forever for a free one, so later RPMH votes
-(power, clocks, bandwidth) can stall.
-
-**Step 8.4.** Record: Benefit is high: Hawi is already enabled in this
-tree and does not boot correctly. Risk is very low: one file, the old
-length is preserved for every command that is not a v4.5+ read, and the
-change was tested on that hardware.
+Benefit is high for those GPUs and low for everyone else. Risk is low:
+small, internal, reviewed by the RAS maintainer. The residual risk is
+NPS2/4/8 driver-side math if `node_segment_size` was never filled in
+(`gfxhub_v1_2_get_xgmi_info()` sets it only when `PF_MAX_REGION != 0` or
+the GPU is connected to the CPU). In that case `pa_base` is 0, which
+matches a socket-0 hash, and NPS1 does not use `lfb_size`.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: real boot failure on hardware this tree already
-supports; tested on Hawi; reviewed by Konrad Dybcio and Abel Vesa;
-applied by the Qualcomm maintainer; tiny and behavior-preserving for
-older RSC versions; all prerequisites (`is_read`,
-`ver.major`/`ver.minor`, read API, Hawi drivers) are in `v7.3.6`.
-Against: none that hold up. The deferred “skip reads” patch is a
-separate change, not a dependency. Unresolved: no public programming
-manual was checked; the length rule comes from the author and the Hawi
-test.
+For backporting: the wrong constant is in this tree; `get_die_id`
+without `pa_base` was added in this tree; wrong retirement addresses
+corrupt GPU memory results; the change is small and internal; Hawking
+Zhang reviewed it and it shipped in 7.4; required helpers already exist.
 
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. Hardware test on Hawi, two
-   reviewers, maintainer applied it. Old msgid bits are unchanged.
-2. Fixes a real bug that affects users? PASS. Hawi does not boot with
-   the 8-byte read length.
-3. Important issue? PASS. Boot failure on a supported SoC.
-4. Small and contained? PASS. One function, well under 100 lines.
-5. No new features or APIs? PASS. Corrects an existing register field.
-6. Can apply to this tree? PASS. `v7.3.6` context matches, and the
-   symbols the patch uses are already present.
+Against: no crash report or syzbot hit; the message says “avoid
+hardcode”; a zero `node_segment_size` changes NPS2/4/8 offsets versus
+the old 192GB constant when the TA is not preloaded; only uniras
+MI300-class parts hit the path.
 
-**Step 9.3.** Record: This is a hardware workaround for RSC v4.5+ read
-commands, in a driver that already exists here. It is also a functional
-boot fix, not a new driver or a new API.
+Stable checklist:
+1. Obviously correct and tested: PASS. Straight substitution of the
+   constant with the driver’s existing hive PA base and LFB size;
+   maintainer Reviewed-by.
+2. Fixes a real bug: PASS. Address conversion and die id use the wrong
+   base and size.
+3. Important: PASS. Wrong ECC page retirement on HBM (data integrity),
+   severity HIGH.
+4. Small and contained: PASS. About 30 lines, one driver, no UAPI.
+5. No new features or APIs: PASS. Internal struct fields and an internal
+   function-pointer argument.
+6. Applies to this tree: PASS. Pre-image matches v7.3.6.
 
-**Step 9.4.** The 7.3.6 tree has Hawi and the RPMH read path, and it
-still programs every read as 8 bytes. That is the bug this commit fixes,
-and the fix is small enough to take.
+Not a device-ID, quirk, DT, build, or documentation exception. It
+qualifies as a normal bug fix.
+
+This should be backported to 7.3.6. It corrects ECC bad-page addresses
+for the UMC v12 uniras path that this tree already ships.
 
 Verification:
-- [Phase 1] Parsed the message: Tested-by on Hawi, Reviewed-by Konrad
-  Dybcio and Abel Vesa, Link to the v3 msgid, maintainer SOB. No Fixes:
-  or Cc: stable.
-- [Phase 2] Diff is only `drivers/soc/qcom/rpmh-rsc.c`: `CMD_MSGID_LEN`
-  becomes `GENMASK(3, 0)`; reads on RSC >= 4.5 use length 4; everything
-  else uses length 8. `FIELD_PREP` of 8 into bits [3:0] equals the old
-  constant. Grep shows no other `CMD_MSGID_LEN` users.
-- [Phase 3] `v7.3.6` still has `#define CMD_MSGID_LEN 8` and `cmd_msgid
-  = CMD_MSGID_LEN`. `ver.major`/`ver.minor` are set in probe.
-  `edbafe65eef2b`, `84684c57c9cd4`, and `88704a0cd7190` are ancestors of
-  `v7.3.6`. Upstream `7990c0242260` is not an ancestor of `v7.3.6` or
-  `HEAD`.
-- [Phase 4] `b4 dig -c 7990c0242260` found the v3 thread. v2→v3 dropped
-  the unrelated skip-read patch. Mukesh Ojha: without this, Hawi does
-  not boot. Konrad and Abel Reviewed-by. Bjorn applied it as 1/1. `b4
-  dig -w` shows Bjorn, Konrad, linux-arm-msm, and linux-kernel were on
-  the patch.
-- [Phase 5] `__tcs_buffer_write()` is called from `rpmh_rsc_send_data()`
-  and `rpmh_rsc_write_ctrl_data()`. `rpmh_read()` callers are the RPMH
-  regulator probe/readback path and `qcom_icc_bcm_get_bw()` during
-  interconnect probe. `rpmh_rsc_send_data()` waits indefinitely for a
-  free TCS; release happens only in `tcs_tx_done()`.
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  Makefile is 7.3.6. `git grep qcom,hawi v7.3.6` shows Hawi drivers,
-  including `rpmhpd.c`. `596ca99cf04f3` and `09d99ff7fc3c8` are
-  ancestors of `v7.3.6`. No earlier length fix in this file.
-- [Phase 8] Failure mode from the Hawi tester is failure to boot. The
-  kernel side of a non-completing read is a TCS held until the IRQ, then
-  an indefinite wait. Severity is critical for that platform and
-  unchanged for older ones.
-- UNVERIFIED: The RSC v4.5 programming manual was not read. The 4-byte
-  requirement and the boot failure rest on the author’s description and
-  the on-hardware test, not on a datasheet check.
+- [Phase 1] Parsed subject and body; tags are author SOB, Hawking Zhang
+  Reviewed-by, Alex Deucher SOB; no Fixes/Reported-by/Cc stable
+- [Phase 2] Diff matches the six RAS files; `SOCKET_LFB_SIZE` is
+  `0x3000000000ULL`; `get_die_id` has one definition and one caller
+- [Phase 2] Channel hash uses PA bits 19–21, 26–28, 33–35, 40–42, 47
+  (`UMC_V12_0_CHANNEL_HASH_*`), so a non-192GB base changes the hash
+- [Phase 3] `git blame`: hardcode from `8bd7fe95a4990`; `get_die_id`
+  from `220b9c3ad727b`; both `git merge-base --is-ancestor` of HEAD
+  succeed
+- [Phase 3] `amdgpu_xgmi_get_relative_phy_addr()` returns `addr +
+  physical_node_id * node_segment_size` (amdgpu_xgmi.c)
+- [Phase 4] amd-gfx submission 2026-08-10, Reviewed-by Hawking Zhang the
+  same day, no NAK; included in drm-next-7.4 pull 2026-09-10
+- [Phase 4] lore.kernel.org fetch returned 403; `b4 dig` not run (commit
+  is not in this checkout)
+- [Phase 5] `ras_umc_ma2pa` uses driver `ma2pa` only when TA
+  `QUERY_ADDRESS` is unsupported; uniras gated on MP0 13.0.6/12/14; UMC
+  ops only for IP 12.0 and 12.5
+- [Phase 5] `gfxhub_v1_2_get_xgmi_info()` stores `node_segment_size`
+  only if `max_region` or `connected_to_cpu`
+- [Phase 6] `git describe HEAD` is v7.3.6; `SOCKET_LFB_SIZE` still
+  present; no later fix in this tree
+- [Phase 8] Failure mode is wrong HBM page retirement, not a kernel oops
+- UNVERIFIED: exact HBM size per MP0 13.0.12/13.0.14 SKU was not
+  confirmed from this tree; the 192GB comment is the only in-tree size
+  claim
 
 **YES**
 
- drivers/soc/qcom/rpmh-rsc.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/ras/core/ras.h            |  4 ++++
+ drivers/gpu/drm/amd/ras/core/ras_umc.c        |  7 +++++--
+ drivers/gpu/drm/amd/ras/core/ras_umc.h        |  7 ++++++-
+ drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c  | 20 ++++++++++++-------
+ drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h  |  3 ---
+ .../gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c  |  2 ++
+ 6 files changed, 30 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/soc/qcom/rpmh-rsc.c b/drivers/soc/qcom/rpmh-rsc.c
-index f881af35ecfc5..1fb3a6d35eba7 100644
---- a/drivers/soc/qcom/rpmh-rsc.c
-+++ b/drivers/soc/qcom/rpmh-rsc.c
-@@ -7,6 +7,7 @@
- #define pr_fmt(fmt) "%s " fmt, KBUILD_MODNAME
+diff --git a/drivers/gpu/drm/amd/ras/core/ras.h b/drivers/gpu/drm/amd/ras/core/ras.h
+index b4e40d7cc0e05..ea01944b08904 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras.h
++++ b/drivers/gpu/drm/amd/ras/core/ras.h
+@@ -280,6 +280,10 @@ struct ras_psp_config {
+ struct ras_umc_config {
+ 	uint32_t umc_vram_type;
+ 	uint32_t num_umc;
++	/* this node's base in the hive PA space: physical_node_id * lfb_size */
++	uint64_t pa_base;
++	/* local frame buffer size */
++	uint64_t lfb_size;
+ };
  
- #include <linux/atomic.h>
-+#include <linux/bitfield.h>
- #include <linux/cpu_pm.h>
- #include <linux/delay.h>
- #include <linux/interrupt.h>
-@@ -86,7 +87,7 @@ enum {
- #define TCS_AMC_MODE_TRIGGER		BIT(24)
+ struct ras_eeprom_config {
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.c b/drivers/gpu/drm/amd/ras/core/ras_umc.c
+index 95a98b411fc79..2dc1c0b6ac496 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc.c
+@@ -411,8 +411,9 @@ static int ras_umc_eeprom_rec2nps_addr_legacy(struct ras_core_context *ras_core,
+ 	 * only ever existed on NPS1 systems)
+ 	 */
+ 	if (ras_core->ras_umc.ip_func && ras_core->ras_umc.ip_func->get_die_id) {
+-		die_id = ras_core->ras_umc.ip_func->get_die_id(record->address,
+-			RAS_PFN_TO_ADDR(EEPROM_RECORD_UMC_ADDR_PFN(record)));
++		die_id = ras_core->ras_umc.ip_func->get_die_id(ras_core,
++				record->address,
++				RAS_PFN_TO_ADDR(EEPROM_RECORD_UMC_ADDR_PFN(record)));
+ 	} else {
+ 		RAS_DEV_ERR(ras_core->dev, "get_die_id is not supported!\n");
+ 		return -EOPNOTSUPP;
+@@ -855,6 +856,8 @@ int ras_umc_hw_init(struct ras_core_context *ras_core)
+ 			ras_umc->umc_vram_type);
+ 		return -ENODATA;
+ 	}
++	ras_umc->pa_base = ras_core->config->umc_cfg.pa_base;
++	ras_umc->lfb_size = ras_core->config->umc_cfg.lfb_size;
  
- /* TCS CMD register bit mask */
--#define CMD_MSGID_LEN			8
-+#define CMD_MSGID_LEN			GENMASK(3, 0)
- #define CMD_MSGID_RESP_REQ		BIT(8)
- #define CMD_MSGID_WRITE			BIT(16)
- #define CMD_STATUS_ISSUED		BIT(8)
-@@ -499,13 +500,20 @@ static void __tcs_buffer_write(struct rsc_drv *drv, int tcs_id, int cmd_id,
- 			       const struct tcs_request *msg)
+ 	ras_umc->umc_ip_version = ras_core->config->umc_ip_version;
+ 	ras_umc->ip_func = ras_umc_get_ip_func(ras_core, ras_umc->umc_ip_version);
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.h b/drivers/gpu/drm/amd/ras/core/ras_umc.h
+index af76de70ddd1d..63b6c4210964a 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc.h
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc.h
+@@ -139,7 +139,8 @@ struct ras_umc_ip_func {
+ 		uint32_t nps);
+ 	uint64_t (*nps_pa_to_row_pa)(struct ras_core_context *ras_core,
+ 		uint64_t pa, enum umc_memory_partition_mode nps, bool zero_pfn_ok);
+-	uint32_t (*get_die_id)(uint64_t mca_addr, uint64_t pa);
++	uint32_t (*get_die_id)(struct ras_core_context *ras_core,
++		uint64_t mca_addr, uint64_t pa);
+ };
+ 
+ struct eeprom_store_record {
+@@ -168,6 +169,10 @@ struct ras_umc {
+ 	u32 umc_ip_version;
+ 	u32 umc_vram_type;
+ 	u32 num_umc;
++	/* this node's base in the hive PA space: physical_node_id * lfb_size */
++	u64 pa_base;
++	/* local frame buffer size */
++	u64 lfb_size;
+ 	const struct ras_umc_ip_func *ip_func;
+ 	struct radix_tree_root root;
+ 	struct mutex  tree_lock;
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
+index ccdbc5c4bab1a..4bf993325a3f6 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
+@@ -243,6 +243,8 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
+ 	uint32_t socket_id = addr_in->socket_id;
+ 	uint32_t channel_index;
+ 	uint64_t err_addr = addr_in->err_addr;
++	uint64_t pa_base = ras_core->ras_umc.pa_base;
++	uint64_t lfb_size = ras_core->ras_umc.lfb_size;
+ 
+ 	if (node_inst != UMC_INV_AID_NODE) {
+ 		if (ch_inst >= UMC_V12_0_CHANNEL_INSTANCE_NUM ||
+@@ -318,11 +320,11 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
+ 		OFFSET_IN_256B_BLOCK(na);
+ 
+ 	/* calc channel hash based on absolute address */
+-	soc_pa += socket_id * SOCKET_LFB_SIZE;
++	soc_pa += pa_base;
+ 	/* the umc channel bits are not original values, they are hashed */
+ 	UMC_V12_0_SET_CHANNEL_HASH(channel_index, soc_pa);
+ 	/* restore pa */
+-	soc_pa -= socket_id * SOCKET_LFB_SIZE;
++	soc_pa -= pa_base;
+ 
+ 	/* get some channel bits from na_nps directly and
+ 	 * add nps section offset
+@@ -330,16 +332,16 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
+ 	if (nps == UMC_MEMORY_PARTITION_MODE_NPS2) {
+ 		soc_pa &= ~(0x1ULL << UMC_V12_0_PA_CH5_BIT);
+ 		soc_pa |= ((na_nps & 0x100) << 5);
+-		soc_pa += (node_inst >> 1) * (SOCKET_LFB_SIZE >> 1);
++		soc_pa += (node_inst >> 1) * (lfb_size >> 1);
+ 	} else if (nps == UMC_MEMORY_PARTITION_MODE_NPS4) {
+ 		soc_pa &= ~(0x3ULL << UMC_V12_0_PA_CH4_BIT);
+ 		soc_pa |= ((na_nps & 0x300) << 4);
+-		soc_pa += node_inst * (SOCKET_LFB_SIZE >> 2);
++		soc_pa += node_inst * (lfb_size >> 2);
+ 	} else if (nps == UMC_MEMORY_PARTITION_MODE_NPS8) {
+ 		soc_pa &= ~(0x7ULL << UMC_V12_0_PA_CH4_BIT);
+ 		soc_pa |= ((na_nps & 0x700) << 4);
+-		soc_pa += node_inst * (SOCKET_LFB_SIZE >> 2) +
+-			(channel_index >> 4) * (SOCKET_LFB_SIZE >> 3);
++		soc_pa += node_inst * (lfb_size >> 2) +
++			(channel_index >> 4) * (lfb_size >> 3);
+ 	}
+ 
+ 	addr_out->pa = soc_pa;
+@@ -496,10 +498,14 @@ static void umc_v12_0_mca_ipid_parse(struct ras_core_context *ras_core, uint64_t
+  * umc number: 16
+  * hbm type: UMC_VRAM_TYPE_HBM
+  */
+-static uint32_t umc_v12_0_get_die_id(uint64_t mca_addr, uint64_t pa)
++static uint32_t umc_v12_0_get_die_id(struct ras_core_context *ras_core,
++		uint64_t mca_addr, uint64_t pa)
  {
- 	u32 msgid;
--	u32 cmd_msgid = CMD_MSGID_LEN;
-+	u32 cmd_msgid;
- 	u32 cmd_enable = 0;
- 	struct tcs_cmd *cmd;
- 	int i, j;
+ 	uint32_t die = 0;
  
- 	/* Convert all commands to RR when the request has wait_for_compl set */
--	cmd_msgid |= msg->wait_for_compl ? CMD_MSGID_RESP_REQ : 0;
-+	cmd_msgid = msg->wait_for_compl ? CMD_MSGID_RESP_REQ : 0;
++	/* use absolute PA */
++	pa += ras_core->ras_umc.pa_base;
 +
-+	if (msg->is_read && (drv->ver.major > 4 ||
-+			     (drv->ver.major == 4 && drv->ver.minor >= 5)))
-+		cmd_msgid |= FIELD_PREP(CMD_MSGID_LEN, 4);
-+	else
-+		cmd_msgid |= FIELD_PREP(CMD_MSGID_LEN, 8);
-+
- 	if (!msg->is_read)
- 		cmd_msgid |= CMD_MSGID_WRITE;
+ 	/* we only calculate die id for nps1 mode(save_nps == ch_idx_v2 == 0) */
+ 	die += (((pa >> 12) & 0x1ULL) ^
+ 			((pa >> 20) & 0x1ULL) ^
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
+index 034da843a0086..6bddb8d94d43b 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
+@@ -302,9 +302,6 @@
+ #define UMC_V12_0_TOTAL_CHANNEL_NUM \
+ 	(UMC_V12_0_AID_NUM_MAX * UMC_V12_0_UMC_INSTANCE_NUM * UMC_V12_0_CHANNEL_INSTANCE_NUM)
  
+-/* one device has 192GB HBM */
+-#define SOCKET_LFB_SIZE   0x3000000000ULL
+-
+ extern const struct ras_umc_ip_func ras_umc_func_v12_0;
+ 
+ int ras_umc_get_badpage_count(struct ras_core_context *ras_core);
+diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
+index e039249b41afe..77daa4e5103db 100644
+--- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
++++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
+@@ -285,6 +285,8 @@ static int amdgpu_ras_mgr_init_umc_config(struct amdgpu_device *adev,
+ 
+ 	umc_cfg->umc_vram_type = adev->gmc.vram_type;
+ 	umc_cfg->num_umc = adev->gmc.num_umc;
++	umc_cfg->lfb_size = adev->gmc.xgmi.node_segment_size;
++	umc_cfg->pa_base = amdgpu_xgmi_get_relative_phy_addr(adev, 0x0ULL);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
