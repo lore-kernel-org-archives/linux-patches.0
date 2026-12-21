@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875228;
-	b=vuwXJzMUnqlfsLwJo5Pi0K8Mz7wmiHg/qUAcdk+ei8WHYyzN0q5sw244jmfZfHw3ws9h
-	 uCZ0rcSuErNGUb59yKRaKg8xJRSDydP8mtRPKQ3XduFFAte99Qu7ePkZ2uhZyiUr8Swpd
-	 /lapCl9+uK6iAhvgAo/VGZlpPIpCAhwVoiUpLqSLaAOtByxrt8a7CIhu2guWwXLTJPdk7
-	 eqjx9bJIfuZMOkxdk8BjfqFe6mq3NBHTJhRXZY/B1Fbm9MuEaXC0mW5kAYqWtlJHh3Jtl
-	 MMInRp/4sCmC4jeCmacSK7VrshVHnWr0WPb5avV9vTnxeerbdr9zNAoHQcyRTQXb1yg==
+	t=1797875230;
+	b=yH8AXWXwNQppIQMtQePZB+wjYIbQfrocy8T36/vaX3BG7CZt9FnuEFCBmRimx4lPiewl
+	 bUeAdwmXj3dxhCH5xepcT1MmAKNIWz6/VzEImoZ3c+6NattCAjk8HX3ppD7JQ00TL31P9
+	 iLxV90/939uCfaI75eS3yXYebMYHvbXIrKWjIFYrIN+caguB40sR0RW8Uk5Fky/0Iv+AJ
+	 eGP8Uy9bsX8SgpTCGRolWAbSIiMvpoRVM3sZQL72NaVXbE7fTONhPdOIiNDasHZt93SOr
+	 Ig8PhW1m7YwRfq/22pG3yrsS4soTWQgxCjMqIPqE/U4Uzh7tM4jduQvz1/ZlmHOMrIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875230;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=h9TTge1Y+QG3GCeX5p+wUFDYzGwrLivP5Im1Ha6HpJU=;
-	b=MEpBLHTEMvyUCL1oKQc/PJHEAXqQLm6cCqCU154Ov/0mCqaup833AMxSUVn9IZMWE4WP
-	 05inPOvthK+vd88gmzdZCddrpwc+V+34r1CHPa8I2eQQgKqXDvkWpxG77dIa/srFJN6eJ
-	 ho+dRBk3a7ELu4KJe5ZsH5M4mimfifIiQ91+gAGvHDL2idYTjEFLOeWEcig74E8Qo6mpm
-	 tvRptIGie5EznRdKHGrtprmd32zQaqpFUQQ7iqa/38LDC3t/Vl9sEYMo8Nqq7qoUDGwvU
-	 8w+jjPgbcpr/yOiGYIZt6plDb0jnlrUSG1jfjJtHsAQ8FmnEiTRMEdgTSuj7GXVN7nQ==
+	bh=W8NTI2mEdVDpiyFRkAKyPtzXl6I4qCh5oOhsZCTIcz4=;
+	b=iFE5ANOsCq7TuLX52gYW6UWiZtgZkvx+2F8j0M7CLIjtHDYlhNSi64au/8orYKz7kuTr
+	 nE0Pnu3qY+F7rcpZ3lS8uNfnL7/xwNHeCY1nKnpy9jBtJncWUl05N5AD8Gwr5+7j21Vtl
+	 kYTTtSiDHWgoRFCkHoZyPUF+0aB5gpaco8I6eRkBjr3R+Ga69bmlPxeJC/ST9OKwiQCcf
+	 N+QReQipJ6S/gudjCKqx3rwS5CSOr2x5gED2hheTzvtuzVKGQMjCmmCrbKjL9W1dFpYOv
+	 /j5nIjA2QBoOVGeVZP7hFTAVMEdtVjm3G7EQ5JLZeIAu1ZeLcaeF9CjYcRr3r+lMqxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdpyUioj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQgHnmS7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132DB6190763;
-	Mon, 21 Dec 2026 17:47:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4647060D1479;
+	Mon, 21 Dec 2026 17:47:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdpyUioj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E5981F000E8;
-	Mon, 21 Dec 2026 17:47:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQgHnmS7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B14061F000E4;
+	Mon, 21 Dec 2026 17:47:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875227;
-	bh=h9TTge1Y+QG3GCeX5p+wUFDYzGwrLivP5Im1Ha6HpJU=;
+	s=k20260515; t=1797875229;
+	bh=W8NTI2mEdVDpiyFRkAKyPtzXl6I4qCh5oOhsZCTIcz4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OdpyUiojSmtlQLvnKkKvKjBZ8CVvsWcMiDDXz+yx88/OFfveUKca69IX8V6l1d399
-	 ozCTHOjLiNmp9zcKOjho16V6oaAgbQnTsiZruvLZCWkbalYTGr2mZRl4r26ckO/NyG
-	 ODym+cQC0uneLcsOC3O2s/q+XnMIrxkQqKjgCyfvYtLgzmhlfMXcQ52G4ZYfOXOU24
-	 BgRLj/JCiT04v8VOWF/oQwSV+nsjyocA60tyjbmxXJdVrYws996U7kc+MaHBK41iy+
-	 wpkFoDQwyukxHO6NyMkx1P3cugp/k83RwJFSlLo/TA/ByV3jUH2cweJxWSiAgEdaB+
-	 Azz1hS8fXQsOA==
+	b=IQgHnmS78qDFliiFbOZhwK0BPw9+LHAUjA84UwyCZMUS7lvTWWKt1yBTMCj/s5NdI
+	 oJoAe0sNoSrHfEcFpyh/uV7XshbCBVA2ebKQxfL+WusBtiK72+DyhhgkbX7rQ2rDv+
+	 mKJcnk3fmtaFw/HaRK1QpLCNBkoIJSqieJyYaYO6ao/Z5IQ085hTuUcBN+KljT31bs
+	 PE6v9JRvGLSv/Ibgfgw3q0Fb5muTVCMI3PjkTOpAonXomauGI6xk79efMl7VxHFj02
+	 qjN+B0Z75D6SOUIDLmQRMmDOOxO28gzkYsh63gz1ZfAnquG/LYiKJRm+of2MS2NLmb
+	 I1KKueJe5+eNA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Richard Nunley <richard.w.nunley@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	miklos@szeredi.hu,
-	linux-fsdevel@vger.kernel.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] fuse: zero the partial EOF page in copy_file_range()
-Date: Mon, 21 Dec 2026 12:07:04 -0500
-Message-ID: <20261221171316.1184659-1109-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btusb: Add Realtek RTL8821CE device 13d3:3558
+Date: Mon, 21 Dec 2026 12:07:05 -0500
+Message-ID: <20261221171316.1184659-1110-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,330 +72,210 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Richard Nunley <richard.w.nunley@gmail.com>
 
-[ Upstream commit 9b82a8aed794c8775a38142579686cf383f7f26b ]
+[ Upstream commit ac043b566ac3e7e27a58a6c9a3411e59466a0658 ]
 
-In __fuse_copy_file_range() extending a destination file across a hole via
-copy_file_range() fails to zero the tail of a partial EOF folio when the
-destination offset starts on a page beyond the old i_size.
+The IMC Networks Bluetooth controller with USB ID 13d3:3558 uses an
+RTL8821CE. Without BTUSB_REALTEK, btusb uses generic initialization and
+does not load the controller firmware. BLE connections then fail before
+pairing with HCI error 0x3e.
 
-Commit 34b5c4a6e4fb ("fuse: zero the partial EOF page when extending a
-file") already fixed several cases of this bug but missed the
-copy_file_range() case.
+Add the device ID to the RTL8821CE table. This enables loading
+rtl_bt/rtl8821c_fw.bin and rtl_bt/rtl8821c_config.bin, after which a
+BLE HID keyboard pairs successfully.
 
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Signed-off-by: Richard Nunley <richard.w.nunley@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9b82a8aed794` to the checked-out v7.3.6 tree.** Its FUSE
-copy path can return stale bytes from a newly created file hole, and a
-reporter observed those bytes written back to the server. The nine-line
-fix clears the gap before FUSE publishes the larger file size. A three-
-way merge preserved every upstream insertion, and the patched source
-compiled against this checkout. [Local copy path](/home/sasha/linux-
-cve/fs/fuse/file.c:3067) · [Reporter’s console log](https://gist.githubu
-sercontent.com/shaos26/b7d8226d784c14ce316263de1779bd94/raw/59a9f0c87769
-dae27cff05ace7e808daa10ad2f5/console-output.txt)
+**Recommendation: YES.** This is a new USB device ID added to an
+existing driver, which the stable rules allow. It's two lines, it fixes
+a controller that doesn't work for its users, and it applies cleanly to
+the local 7.3.6 tree.
 
-### Phase 1 — Commit message
+### Phase 1: Commit message
+- **1.1 Subject.** Record: subsystem `Bluetooth: btusb:`; verb "Add";
+  adds USB ID 13d3:3558 (IMC Networks, Realtek RTL8821CE) to the
+  RTL8821CE table.
+- **1.2 Tags.** Record: SoB from Richard Nunley (author) and Luiz
+  Augusto von Dentz (Bluetooth maintainer, who committed it). There are
+  no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Link: tags.
+- **1.3 Body.** Record:
+  - Without `BTUSB_REALTEK`, btusb uses generic initialization and never
+    loads the RTL8821C firmware or config.
+  - BLE connections then fail before pairing with HCI error 0x3e.
+  - The author says a BLE HID keyboard pairs once the ID is added, so
+    this was tested on real hardware.
+- **1.4 Hidden fix?** Record: no hidden fix. It is openly a device ID
+  addition that enables already-supported hardware.
 
-- **1.1 Record:** Subsystem `fuse`, action `zero`. The intent is to zero
-  the tail of the destination’s old EOF page when `copy_file_range()`
-  extends the file across a hole.
-- **1.2 Record:** The complete trailer list is `Signed-off-by: Miklos
-  Szeredi <mszeredi@redhat.com>`. The reference to `34b5c4a6e4fb`
-  appears in the body. There are no reporter, test, review,
-  acknowledgment, link, stable, or `Fixes:` trailers.
-- **1.3 Record:** The author identifies the missed case precisely. When
-  the copy starts on a page beyond the old EOF page, the destination
-  grows while the cached tail of the old page retains its contents. The
-  message names the earlier partial fix and gives no affected version,
-  crash trace, or test result.
-- **1.4 Record:** This is an explicit file-data correctness fix. The
-  observable symptom is a read returning nonzero bytes from the new
-  hole. [Original bug report](https://lists.openwall.net/linux-
-  kernel/2026/10/20/54)
+### Phase 2: Diff
+- **2.1 Changes.** Record: `drivers/bluetooth/btusb.c` (`btusb_main.c`
+  in this tree), +2/−0, one entry in the `quirks_table[]` array. One
+  file, surgical.
+- **2.2 Code flow.** Record:
+  - **Before:** 13d3:3558 matches only btusb's generic class entry
+    (wireless class 0xe0/0x01/0x01), so `hdev->setup` is not set to the
+    Realtek setup routine and no firmware is downloaded.
+  - **After:** `driver_info = BTUSB_REALTEK | BTUSB_WIDEBAND_SPEECH`.
+    Probe then sets `hdev->setup = btusb_setup_realtek` and `recv_event
+    = btusb_recv_event_realtek` (local tree, `btusb_main.c:4274` and
+    `:4453`), and btrtl loads `rtl_bt/rtl8821c_fw.bin`.
+- **2.3 Bug category.** Record: (h) hardware enablement through a device
+  ID table entry.
+- **2.4 Quality.** Record: obviously correct. It copies the sibling
+  entries 13d3:3529 and 13d3:3533 exactly. It only affects devices with
+  this VID:PID, so the regression risk is effectively zero.
 
-### Phase 2 — Diff analysis
+### Phase 3: Git history
+- **3.1 Blame.** Record:
+  - The RTL8821CE table section exists here with 13d3:3529
+    (`1eec3b95b5ce7`, around v6.3) and 13d3:3533 (`525459da4bd62`,
+    around v6.19).
+  - RTL8821C support is in `btrtl.c` (`CHIP_ID_8821C`,
+    `rtl_bt/rtl8821c_fw`).
+- **3.2 Fixes: tag.** Record: none; not applicable to a device ID
+  addition.
+- **3.3 File history.** Record:
+  - In this tree, `btusb.c` was renamed to `btusb_main.c` by
+    `10ed5a995f9f8`, the stable backport of upstream `be58267a34ae`,
+    taken as a Stable-dep of `df5e35f1663a`.
+  - Upstream, this patch was made against the pre-rename `btusb.c`.
+    `origin/master` now also has `btusb_main.c`.
+  - The patch is standalone, not part of a series.
+- **3.4 Author.** Record: first-time contributor. The patch was applied
+  by Luiz von Dentz, the Bluetooth maintainer.
+- **3.5 Dependencies.** Record: none beyond the existing `BTUSB_REALTEK`
+  and btrtl 8821C support, which are both here.
 
-- **2.1 Record:** `fs/fuse/file.c` gained nine lines, with zero
-  deletions. Both hunks are in `__fuse_copy_file_range()`.
-- **2.2 Record:** The first hunk declares `loff_t old_size`. The second
-  reads the destination size under its existing inode lock, after
-  `file_modified()` succeeds. When `pos_out > old_size`, it calls
-  `truncate_pagecache_range(inode_out, old_size, pos_out - 1)` before
-  destination writeback and the server request. [Local insertion
-  point](/home/sasha/linux-cve/fs/fuse/file.c:2999)
-- **2.3 Record:** The bug is a mismatch between two byte ranges. v7.3.6
-  invalidates pages covering the **copied data**, starting at
-  `ALIGN_DOWN(pos_out, PAGE_SIZE)`. An earlier EOF page falls outside
-  that range. The fix separately covers the **hole**, from the first
-  byte beyond the old file through the byte immediately before the copy.
-  The local MM helper zeroes the covered portion of a partial folio.
-  [Copy invalidation](/home/sasha/linux-cve/fs/fuse/file.c:3067) ·
-  [Partial-folio zeroing](/home/sasha/linux-cve/mm/truncate.c:217)
-- **2.4 Record:** Regression risk is low. The interval excludes both
-  existing file bytes and the copy destination. The principal side
-  effect is that cache cleanup can occur before a request that later
-  fails or returns zero bytes. In that case the cleanup concerns bytes
-  beyond the sampled EOF, and `fuse_write_update_attr()` requires a
-  positive byte count to grow the inode. [Size-update
-  guard](/home/sasha/linux-cve/fs/fuse/file.c:1219)
+### Phase 4: Mailing list
+- **4.1 Thread.** Record: `b4 dig` matched by patch-id to <https://patch
+  .msgid.link/20260809-master-v1-1-c62bc61debdd@gmail.com>. There was
+  only a v1. The thread has the patch, the BlueZ CI bot report and the
+  patchwork "applied to bluetooth-next" notice.
+- **4.2 Reviewers.** Record: no reviewer comments, NAKs or stable
+  nominations. The CI bot passed CheckPatch, BuildKernel, BuildKernel32,
+  CheckAllWarning and CheckSparse. Only GitLint failed, which is commit-
+  message style.
+- **4.3 Bug report.** Record: no separate report. The author is the
+  affected user.
+- **4.4 Series.** Record: none; single patch.
+- **4.5 Stable list.** Record: a `lei` search of lore for "13d3:3558"
+  found nothing.
 
-### Phase 3 — Git history
+### Phase 5: Code semantics
+- **5.1 Functions.** Record: no function changed, only a table entry.
+- **5.2–5.4 Callers and reachability.** Record: `quirks_table` is used
+  by `btusb_probe()` (USB device enumeration). Plugging in or booting
+  with this module activates the Realtek setup path.
+- **5.5 Similar patterns.** Record: dozens of identical Realtek VID:PID
+  entries in the same table, including both siblings in this exact
+  section.
 
-- **3.1 Record:** Blame and the original diff trace the copy
-  implementation to `88bc7d5097a1`, first present in v4.20. It had no
-  old-EOF gap cleanup. `9b46418c40fe` later added invalidation limited
-  to the copied pages. The omission dates to the original
-  implementation. Direct runtime evidence here is from the v7.3
-  development tree.
-- **3.2 Record:** There is no `Fixes:` target. I inspected the body-
-  referenced `34b5c4a6e4fb` and verified it is an ancestor of local
-  `HEAD`. It addressed buffered write, setattr, and fallocate. Its diff
-  left the copy path untouched.
-- **3.3 Record:** Two relevant local fixes are `ac8661910ebe`, which
-  guards invalidation after a zero-byte reply, and `0d503ae69249`, which
-  corrects reply handling. Neither clears the gap after the old EOF.
-  Upstream commit `9ea515bbfb8c` immediately follows the candidate and
-  adds its regression test.
-- **3.4 Record:** Miklos Szeredi is the listed FUSE core maintainer.
-  Author-filtered history also identifies him as the author of the
-  companion test and several local FUSE fixes. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:10758)
-- **3.5 Record:** The fix stands alone. Upstream `d1c723c516dc` changed
-  how FUSE invalidates the copied range and revised an adjacent comment.
-  The candidate uses an existing helper on the gap *before* the copy.
-  The local merge and object build succeeded without that upstream
-  change.
+### Phase 6: Local tree
+- **6.1 Code present?** Record: the tree is v7.3.6. The RTL8821CE
+  section is at `btusb_main.c:525-529`, and 0x3558 is not present yet.
+- **6.2 Apply.** Record:
+  - Rewriting the path from `btusb.c` to `btusb_main.c` makes `git apply
+    --check` pass cleanly.
+  - Cherry-pick rename detection should handle this as well.
+- **6.3 Already fixed?** Record: no. 0x3558 does not appear anywhere in
+  the file.
 
-### Phase 4 — Mailing lists and external evidence
+### Phase 7: Subsystem
+- **7.1 Subsystem.** Record: Bluetooth USB driver, IMPORTANT. Realtek
+  combo cards are common in laptops.
+- **7.2 Activity.** Record: very active. ID additions like this go to
+  stable routinely.
 
-- **4.1 Record:** `b4 dig` returned archive server errors and could not
-  match the exact submission. Manual searches found the maintainer’s
-  pull request listing the fix and selftest together. The exact patch’s
-  revision history, reviewer comments, and objections remain unverified.
-  [Maintainer’s pull request](https://lkml.rescloud.iu.edu/hypermail/lin
-  ux/kernel/2611.2/17332.html)
-- **4.2 Record:** `b4 dig -w` could not establish recipients for the
-  exact patch. The original **bug report** went to Szeredi and copied
-  `fuse-devel` and `linux-kernel`. The candidate carries the
-  maintainer’s own sign-off. [Bug-report
-  headers](https://lists.openwall.net/linux-kernel/2026/10/20/54)
-- **4.3 Record:** One reporter, shaos, described three fresh QEMU boots
-  with the failure. I separately retrieved the attached console log. It
-  records **3,072 of 3,072 tail bytes nonzero**, successful `fsync`, and
-  stale writeback received by the server. The reporter’s controls
-  returned zeros. The reported kernel commit `fe2ec83746e5` is an
-  ancestor of this checkout. [Report](https://lists.openwall.net/linux-
-  kernel/2026/10/20/54) · [Console log](https://gist.githubusercontent.c
-  om/shaos26/b7d8226d784c14ce316263de1779bd94/raw/59a9f0c87769dae27cff05
-  ace7e808daa10ad2f5/console-output.txt)
-- **4.4 Record:** Hungyu Lin posted a separate implementation for the
-  same report, clearing the gap after a positive server reply. Szeredi’s
-  committed implementation clears it before the request. The companion
-  selftest explicitly checks that the server handled the copy and that
-  the old EOF tail reads back as zero. [Lin’s proposal](https://lkml.iu.
-  edu/hypermail/linux/kernel/2611.0/05719.html) · [Maintainer’s pull req
-  uest](https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2611.2/17332
-  .html)
-- **4.5 Record:** Lin copied stable on his proposal, establishing stable
-  interest in the underlying defect. Direct stable-archive queries
-  failed. I could not verify a reviewer nomination or objection specific
-  to Szeredi’s implementation. [Posted proposal and trailers](https://lk
-  ml.iu.edu/hypermail/linux/kernel/2611.0/05719.html)
+### Phase 8: Impact and risk
+- **8.1 Who is affected.** Record: owners of the IMC Networks 13d3:3558
+  module, typically AzureWave/IMC RTL8821CE combo cards in laptops.
+- **8.2 Trigger.** Record: every boot or probe on that hardware.
+- **8.3 Failure mode.** Record: firmware is never loaded, and BLE
+  connect and pairing fails with HCI 0x3e. Severity is MEDIUM: Bluetooth
+  is unusable on that device, but nothing crashes.
+- **8.4 Benefit vs. risk.** Record: high benefit for the affected
+  hardware and near-zero risk, since the entry only matches this
+  VID:PID.
 
-### Phase 5 — Code semantics
-
-- **5.1 Record:** `__fuse_copy_file_range()` is the sole modified
-  function.
-- **5.2 Record:** Its direct caller is `fuse_copy_file_range()`,
-  registered as the regular FUSE file operation. The wrapper can fall
-  back to splice on `-EOPNOTSUPP` or `-EXDEV`. [Wrapper and
-  registration](/home/sasha/linux-cve/fs/fuse/file.c:3089)
-- **5.3 Record:** The relevant callees are `fuse_writeback_range()`,
-  `fuse_simple_request()`, the post-copy `truncate_inode_pages_range()`,
-  and `fuse_write_update_attr()`. Local destination writeback starts at
-  `pos_out` and runs to `LLONG_MAX`, so it also misses an earlier EOF
-  page. The added helper reaches that page before the request.
-  [Writeback implementation](/home/sasha/linux-cve/fs/fuse/file.c:2848)
-  · [MM range helper](/home/sasha/linux-cve/mm/truncate.c:914)
-- **5.4 Record:** The userspace path is `copy_file_range()` →
-  `vfs_copy_file_range()` → the destination file operation →
-  `fuse_copy_file_range()` → `__fuse_copy_file_range()`. An ordinary
-  caller with appropriate access to regular files on an existing FUSE
-  mount can reach it. VFS checks source readability, destination
-  writability, and access to the ranges. [Syscall](/home/sasha/linux-
-  cve/fs/read_write.c:1651) · [VFS dispatch](/home/sasha/linux-
-  cve/fs/read_write.c:1555) · [File-mode checks](/home/sasha/linux-
-  cve/fs/read_write.c:1787)
-- **5.5 Record:** Local `fuse_perform_write()` already uses the same
-  `[old_size, pos - 1]` interval for a buffered write beyond EOF.
-  Extending setattr and fallocate also use `truncate_pagecache_range()`.
-  [Buffered write](/home/sasha/linux-cve/fs/fuse/file.c:1374) ·
-  [Setattr](/home/sasha/linux-cve/fs/fuse/dir.c:2301) ·
-  [Fallocate](/home/sasha/linux-cve/fs/fuse/file.c:2932)
-
-### Phase 6 — Checked-out tree
-
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The local function contains the affected ordering and
-  copied-range invalidation. [Local implementation](/home/sasha/linux-
-  cve/fs/fuse/file.c:2957)
-- **6.2 Record:** A default-context `git apply --check` failed on the
-  neighboring comment. The same diff with two context lines passed. A
-  three-way file merge also succeeded, preserved all nine upstream
-  additions exactly, and produced a patch that passed the default check
-  against this checkout. The patched translation unit compiled to an
-  x86-64 object. [Checked v7.3.6 patch](/tmp/fuse-backport-
-  review.NHdSdqtf/backport.patch)
-- **6.3 Record:** The path-limited EOF and copy history searches found
-  the sibling fixes from Phase 3. Reading the current function confirmed
-  that none supplies equivalent gap cleanup.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT**, filesystem-specific. The change affects
-  regular-file copying in FUSE. The tree supports FUSE through
-  `CONFIG_FUSE_FS`. [FUSE Kconfig](/home/sasha/linux-
-  cve/fs/fuse/Kconfig:2)
-- **7.2 Record:** The last 20 local `fs/fuse/` commits include November
-  fixes to copy replies, short reads, and folio handling. The subsystem
-  is active, while the affected copy path dates to 2018.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The demonstrated population is users of cached, non-
-  writeback FUSE files. The upstream test uses `FOPEN_KEEP_CACHE` and
-  exercises a server-handled copy. [Bug
-  report](https://lists.openwall.net/linux-kernel/2026/10/20/54)
-- **8.2 Record:** The destination has a partial cached EOF page with
-  modified bytes past EOF, and the successful copy begins on a later
-  page. Ordinary file access on an existing mount suffices. The report
-  demonstrates repeatability under those conditions. Deployment
-  frequency is unknown.
-- **8.3 Record:** **CRITICAL under the stated data-corruption rubric.**
-  A normal read returned incorrect file contents, and the server
-  received those contents on writeback. The evidence establishes a file-
-  integrity failure within the reporter’s file. [Recorded readback and w
-  riteback](https://gist.githubusercontent.com/shaos26/b7d8226d784c14ce3
-  16263de1779bd94/raw/59a9f0c87769dae27cff05ace7e808daa10ad2f5/console-
-  output.txt)
-- **8.4 Record:** **High benefit for affected workloads, low backport
-  risk.** The fix prevents confirmed incorrect file data using the same
-  interval and helper that this tree already uses for buffered writes.
-  The additional cache work is confined to copies starting beyond EOF.
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The case for inclusion rests on observed incorrect reads
-and writeback, the matching local code, an existing helper, a dedicated
-upstream selftest, and a verified local backport. The limitations are
-the specific trigger, pre-request cache work on unsuccessful copies, and
-the absence of an end-to-end run on patched v7.3.6. The original patch
-review and deployment prevalence remain unverified.
-
-**9.2 Record:** I applied the requested six criteria against the
-checkout’s stable rules. [Local stable-kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Verified MM semantics and
-operation ordering. The patched object built, and 64 focused checks
-passed for the exact new guard and interval. Upstream has a dedicated
-filesystem regression test. |
-| Fixes a real user-visible bug | PASS | Reporter observed nonzero hole
-contents on three boots. |
-| Fixes an important issue | PASS | The console log confirms stale data
-reached the server on writeback. |
-| Small and contained | PASS | Nine additions in one existing function.
-|
-| No new features or APIs | PASS | Uses existing inode and page-cache
-interfaces. |
-| Applies to the local tree | PASS | Three-way merge preserved every
-insertion. The context-refreshed patch passed `git apply --check` and
-compiled. |
-
-**9.3 Record:** No exception category is needed. This meets the ordinary
-filesystem data-corruption criterion.
-
-**9.4 Record:** Include the fix in the checked-out tree. The evidence
-supports backporting the nine upstream lines with the local comment
-context.
+### Phase 9: Synthesis
+- **For:**
+  - It falls under the device ID exception.
+  - It's 2 lines and identical to its neighbors.
+  - The author tested it on real hardware.
+  - The maintainer applied it.
+  - Driver support and firmware handling are already in this tree.
+  - It applies cleanly.
+- **Against:** nothing, apart from the trivial path change caused by the
+  rename.
+- **Unresolved:** none that affect the decision.
+- **Stable rules checklist:**
+  1. Correct and tested: PASS. The author tested on hardware and CI
+     built it.
+  2. Real bug: PASS. The controller is unusable for BLE without the
+     entry.
+  3. Important: PASS under the device ID and hardware enablement
+     exception.
+  4. Small: PASS, +2 lines.
+  5. No new features or APIs: PASS. It's an ID in an existing driver.
+  6. Applies to the local tree: PASS, cleanly against `btusb_main.c`.
+- **Exception category:** new device ID for an existing driver.
 
 ### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the Git commit object and matched the subject, author,
-message, and complete trailer list to the supplied candidate. |
-| 2 | Compared the supplied pre- and post-image blobs, inspected `git
-show --numstat --patch`, and read the local copy, size-update, and MM
-helper bodies. Confirmed both ranges and their ordering. |
-| 3 | Ran bounded line blame, inspected the original copy implementation
-and later invalidation diff, searched file and author history, and
-checked release ancestry with `git merge-base --is-ancestor`. Confirmed
-the v4.20 origin, local sibling fix, and companion test. |
-| 4 | Ran `b4 dig -c`, retried the lookup, and ran `-a` and `-w`. All
-returned archive errors. Searched lore and mirrors by subject, author,
-and symptom. Read the original report, alternate proposal, and
-maintainer pull request. The web fetch of the raw log failed, but direct
-retrieval succeeded and confirmed its readback and writeback results. |
-| 5 | Semcode was unavailable. Used scoped Git and source searches to
-trace the syscall, VFS checks, FUSE operation, writeback, size
-publication, MM zeroing, and sibling extension paths. |
-| 6 | Checked `git describe`, `HEAD`, Makefile version, file history,
-and worktree state. Tested default and reduced diff context, performed
-an isolated three-way merge, compared its insertions with upstream,
-checked the refreshed patch, and compiled the patched file with local
-v7.3.6 headers. |
-| 7 | Read `MAINTAINERS`, FUSE Kconfig, the filesystem build entry, and
-the last 20 `fs/fuse/` commits. |
-| 8 | Cross-checked the report against the local path and inspected the
-companion test’s copy-offload and zero-readback assertions. Ran 64 guard
-and interval checks with a stubbed MM helper. All passed. |
-| 9 | Read the local stable rules and assessed all six criteria.
-**Unverified:** end-to-end execution on patched v7.3.6. The host was
-running a different kernel, had no `/dev/fuse`, and the checkout’s saved
-configuration disabled FUSE. The object build and range checks are the
-local test results. |
+- [Phase 1] Read upstream commit `ac043b566ac3e` on `origin/master`:
+  author Richard Nunley, committer SoB Luiz von Dentz, no other tags.
+- [Phase 2] Diff is +2 lines in `quirks_table`, the same flags as
+  13d3:3529/3533. Confirmed the `BTUSB_REALTEK` probe path sets
+  `btusb_setup_realtek` and `btusb_recv_event_realtek`
+  (`btusb_main.c:4274`, `:4453`).
+- [Phase 2] The only 0x13d3 wildcard entry is
+  `USB_VENDOR_AND_INTERFACE_INFO(0x13d3, 0xff, ...)` for Broadcom
+  (`btusb_main.c:169-170`). It doesn't match a class-0xe0 Realtek
+  device, so without this entry the device gets the generic path.
+- [Phase 3] `git describe --contains`: 13d3:3529 entry `1eec3b95b5ce7`
+  is from the 6.3 cycle, and 13d3:3533 entry `525459da4bd62` is from
+  6.19.
+- [Phase 3] `10ed5a995f9f8` (backport of `be58267a34ae`) renamed
+  `btusb.c` to `btusb_main.c` in this tree.
+- [Phase 3] `btrtl.c` has `CHIP_ID_8821C`, `rtl_bt/rtl8821c_fw` and
+  `MODULE_FIRMWARE("rtl_bt/rtl8821c_fw.bin")`.
+- [Phase 4] `b4 dig -a`: single v1 at
+  patch.msgid.link/20260809-master-v1-1-c62bc61debdd@gmail.com.
+- [Phase 4] Thread mbox: BlueZ CI build checks pass (GitLint failed,
+  which is style only); patchwork-bot says "applied to
+  bluetooth/bluetooth-next.git"; no NAKs or reviewer comments.
+- [Phase 4] `lei` lore search for 13d3:3558: no other discussions found.
+- [Phase 6] `git describe HEAD` = v7.3.6. The RTL8821CE table is present
+  at `btusb_main.c:525`, and 0x3558 is absent.
+- [Phase 6] Path-rewritten `git apply --check` against `btusb_main.c`:
+  applies cleanly.
+- UNVERIFIED: the HCI 0x3e failure and successful keyboard pairing come
+  from the author's commit message. I couldn't test them, and they don't
+  affect the decision because ID additions qualify on their own.
 
 **YES**
 
- fs/fuse/file.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/bluetooth/btusb_main.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-index 0e8858ceafbf8..767adcf4f78f4 100644
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -3004,6 +3004,7 @@ static ssize_t __fuse_copy_file_range(struct file *file_in, loff_t pos_in,
- 	struct fuse_write_out outarg;
- 	struct fuse_copy_file_range_out outarg_64;
- 	u64 bytes_copied;
-+	loff_t old_size;
- 	ssize_t err;
- 	/* mark unstable when write-back is not used, and file_out gets
- 	 * extended */
-@@ -3028,6 +3029,14 @@ static ssize_t __fuse_copy_file_range(struct file *file_in, loff_t pos_in,
- 	if (err)
- 		goto out;
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 2cc28d4af2dbc..dc12898cf4fd3 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -527,6 +527,8 @@ static const struct usb_device_id quirks_table[] = {
+ 						     BTUSB_WIDEBAND_SPEECH },
+ 	{ USB_DEVICE(0x13d3, 0x3533), .driver_info = BTUSB_REALTEK |
+ 						     BTUSB_WIDEBAND_SPEECH },
++	{ USB_DEVICE(0x13d3, 0x3558), .driver_info = BTUSB_REALTEK |
++						     BTUSB_WIDEBAND_SPEECH },
  
-+	/*
-+	 * Copying to an offset past EOF extends the file over a hole.  Drop the
-+	 * cache over the newly exposed range before the new size is published.
-+	 */
-+	old_size = i_size_read(inode_out);
-+	if (pos_out > old_size)
-+		truncate_pagecache_range(inode_out, old_size, pos_out - 1);
-+
- 	/*
- 	 * Write out dirty pages in the destination file before sending the COPY
- 	 * request to userspace.  After the request is completed, truncate off
+ 	/* Realtek 8822CE Bluetooth devices */
+ 	{ USB_DEVICE(0x0bda, 0xb00c), .driver_info = BTUSB_REALTEK |
 -- 
 2.53.0
 
