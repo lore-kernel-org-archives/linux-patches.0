@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870087;
-	b=HEQMALTqbxQbItbQMzP+9zFOPb6rAF+YrQPSJC5f+VB0CWyIk1BqAgiExtrtWjiY82el
-	 ThUE0GWDbfkO5aU9IJyPo1IDmpze5Jzo8YZ02vqOSZomvnqdgxsv6mFxwV4RKoVqND/UE
-	 XiaZzXO2Mhy9fNgFm2/CyPmVAwzFy+DvsgPSN5xpgfu3Jo8MNLBfeqWzxO5qzLg/Aq4zu
-	 lw+65/62ZSFu+5OZ0yE64LH5datgmB2qOZU/yYpR8x5kzRYSXDfihggdOYnGU1qs5tWtk
-	 U1VSH0CFeBc0SM7x7buAXEq/xjLZLmlMfQ3mjpcYkHivlHxltYFlt+UzrASudBNEPhQ==
+	t=1797870090;
+	b=fcCnx8rNqUktlsKomEIGyAnVb6kh2jJimB7aN3fs6jPsqTw1FSkwSGqXmyhDtqB03Wg7
+	 EiMY019jtRVVhLpIuSuNI6SQFbypEdMCIFltBKciLGaCX20JfPx69EQHbIj23qg/0SPWj
+	 A8r+SfPUDOUN4DPZJh3yOX6LNFA19CQr4aIUSn0jHYbPCBD1uLUuZq//yd/3vHDdRC/iz
+	 lXuOfiHHB50WhvkXIT4ZfDGBEV/FrtWDi7I4Kw60ZgfpAW0QHHB4C0guH/v3tqoSyLxBh
+	 QDsk/DU+A1DL0a+Prz1cneN2Fwptc+vW121RW6NzCGRHrpQe4/vDJwMNPtEUxfmCqdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870090;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H/GXLCca8wNHQjfKSoriTSw+UUNsdlo7i6jh9NLaafo=;
-	b=XQ8SNCq46y0szxa+XxWzEYuHJB1RdEyuaSaYKF9HWAkJP62wC++rP5pi3oqa8wKO+IfF
-	 DFiiIF8KpUpXyXsW5ptW3PMaUpf/uMGIJ+0lpazkrrFwZmoWoiOoT8J0+gkfd1/MBsEmV
-	 wKZx4MyLCeLTLegjlbjwI6UOHvb6Y1362UUaOUR4ZTZYhhIjG3H0FWhhY2kAbhyBH7jns
-	 u2nBpP+PQqG3lLpJpVYntOMS5O7kdIM/TJwpR8UbAAbD8/hCfM5kA8nT4uGHQshN8yY5Q
-	 qsJMVnT5wjzO+WjBeZCrq5vG8f5gtoncRlBWSUYrhZwp9yCp13WTuHtKpehp2xeBl5Q==
+	bh=sO3b01U3GwtzMWE7E/PZ9vZ/BTin+VjXCWSdWnylrlA=;
+	b=mqQoeUNJtidxPp3putcp3w549FX7kcYyQPxJQ0DR0eHt755jZxosLuzAF0AcuTm9nYS1
+	 xUmUnSVU1o64xdhqoFeL7rKn/opJxlqNYdR/NEADJ6vtMJDwRUqaRxetxrIG4rb/J6SRy
+	 SZF/OCoU7AfnTiVKZjkt19jMI0PhwlHVxGfC4kv5x/Xo8KfFP32izl0F171tsOE/qWfNk
+	 kJ/jzkgwIRXaAK3iVXfsAy+XcCxTvhyyptKxtmeXqRZ4AzWgfG7s3ET5g7wC9+dgyPRts
+	 D93JiljmBJI1RFRBUNUlbywFPQd2hoaT4S+yHUJ2J0/sYPFwCo9su4OIPIT6mGHRwkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iHPLNRZ2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wJA9g0/o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DDF1606A333;
-	Mon, 21 Dec 2026 16:21:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB96606A31A;
+	Mon, 21 Dec 2026 16:21:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iHPLNRZ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06CF11F000D9;
-	Mon, 21 Dec 2026 16:21:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wJA9g0/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9973D1F000D9;
+	Mon, 21 Dec 2026 16:21:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870087;
-	bh=H/GXLCca8wNHQjfKSoriTSw+UUNsdlo7i6jh9NLaafo=;
+	s=korg; t=1797870090;
+	bh=sO3b01U3GwtzMWE7E/PZ9vZ/BTin+VjXCWSdWnylrlA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iHPLNRZ2RVFrn0TZpFcdANcQPeWXJ80YElS/mrvvL9kSo0EgmGpk0SifCTTSx4kXs
-	 OWhMLqlLMqzBwrwzQZJxwWPmO14fxa+t8ryEpQziYvPMxijdVPuad5p2qXjj89yOgU
-	 iLQI/ChHvM9hfH1dDUfcSmUpalI9Rg3Lx2WMzJgw=
+	b=wJA9g0/oHp78lNux8+7+cZF4YGQHqZS3yld9CmE3y5wib/PwlpAvyhYvm2DxXJs0M
+	 7XbNBPYLwcPFHx19yVab+BRVp0ManGnE7rObToEt20wt949ZXsoJ0212bp2GrKSgK8
+	 D5deOKqxXUUqrwYqUYYSJF5cwrBG19f3I1nlitLA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	"Padhi, Beleswar" <b-padhi@ti.com>,
 	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Russell King <rmk+kernel@armlinux.org.uk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 296/336] ARM: 9530/1: amba: Fix race condition during DMA configure at IOMMU probe time
-Date: Mon, 21 Dec 2026 16:53:57 +0100
-Message-ID: <20261221155110.253661256@linuxfoundation.org>
+Subject: [PATCH 6.18 297/336] ARM: 9534/1: mm: update fixmap PMD in LPAE physical address switch code
+Date: Mon, 21 Dec 2026 16:53:58 +0100
+Message-ID: <20261221155110.276397342@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,72 +71,94 @@ Content-Transfer-Encoding: 8bit
 
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit eacb8a14086e8f0bfd818954ccc876e1058344ca ]
+[ Upstream commit 188f388188bbe19a5544a93d52f3abbf2a38081a ]
 
-amba_dma_configure() can be called from the IOMMU layer via
-iommu_init_device() with iommu_probe_device_lock dropped, while the
-driver core is concurrently binding a driver to the same device.
-In that case dev->driver may change between the moment @drv is
-computed at the function entry and the moment dev->driver is checked
-again before dereferencing @drv:
+early_fixmap_init() populates the fixmap PMD entry with the physical
+address of bm_pte. On platforms using early_paging_init() to switch to
+a different physical address space (like Keystone 2), the remap code
+doesn't update that entry, so after the switch it points to the old,
+no longer valid physical address. Any early_ioremap()/early_memremap()
+use after early_mm_init() then hangs the boot.
 
-  Unable to handle kernel NULL pointer dereference at virtual address 00000000000000b8
-  ...
-  pc : amba_dma_configure+0x3c/0x74
-  lr : amba_dma_configure+0x2c/0x74
-  ...
-  Call trace:
-   amba_dma_configure+0x3c/0x74 (P)
-   __iommu_probe_device+0x408/0x4bc
-   probe_iommu_group+0x3c/0x64
-   bus_for_each_dev+0x7c/0xe0
-   iommu_device_register+0xd4/0x248
-   arm_smmu_device_probe+0xc08/0xea8
-   platform_probe+0x5c/0x9c
-   ...
+This went unnoticed because nothing used the early fixmap after the
+switch. Commit aa05faf81583 ("of: reserved_mem: allocate and map the
+reserved_mem array early") started using early_memremap() from
+arm_memblock_init() and exposed it, breaking boot on TI K2G.
 
-This has been observed on the Thundercomm RUBIK Pi 3 board, where the
-deferred probe of the GPU SMMU raced with the probe of the CoreSight
-AMBA devices.
+Fix this by adding the physical address offset to the fixmap PMD entry
+in lpae_pgtables_remap_asm, together with the other page table entries.
+To make it possible, make asm/fixmap.h usable from assembly code.
 
-Fix this the same way as it has been done for the platform bus in
-commit 95deee37a123 ("platform: Fix race condition during DMA configure
-at IOMMU probe time"): read dev->driver only once with READ_ONCE() and
-use that local copy both for the NULL check and for accessing the
-driver_managed_dma flag.
+Closes: https://lore.kernel.org/all/b6c27681-f4c5-491a-82c0-7475e256f881@ti.com/
 
-Fixes: bcb81ac6ae3c ("iommu: Get DT/ACPI parsing into the proper probe path")
+Reported-by: Padhi, Beleswar <b-padhi@ti.com>
+Fixes: d8dc7fbd53ee ("ARM: re-implement physical address space switching")
+Fixes: a5f4c561b3b1 ("ARM: 8415/1: early fixmap support for earlycon")
+Tested-by: Beleswar Padhi <b-padhi@ti.com>
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/amba/bus.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ arch/arm/include/asm/fixmap.h | 10 ++++++++--
+ arch/arm/mm/pv-fixup-asm.S    | 10 ++++++++++
+ 2 files changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/amba/bus.c b/drivers/amba/bus.c
-index d58f9550f8775..cc7195464d094 100644
---- a/drivers/amba/bus.c
-+++ b/drivers/amba/bus.c
-@@ -327,7 +327,7 @@ static void amba_shutdown(struct device *dev)
+diff --git a/arch/arm/include/asm/fixmap.h b/arch/arm/include/asm/fixmap.h
+index 707068f852c27..2d623537320e0 100644
+--- a/arch/arm/include/asm/fixmap.h
++++ b/arch/arm/include/asm/fixmap.h
+@@ -2,10 +2,14 @@
+ #ifndef _ASM_FIXMAP_H
+ #define _ASM_FIXMAP_H
  
- static int amba_dma_configure(struct device *dev)
- {
--	struct amba_driver *drv = to_amba_driver(dev->driver);
-+	struct device_driver *drv = READ_ONCE(dev->driver);
- 	enum dev_dma_attr attr;
- 	int ret = 0;
+-#define FIXADDR_START		0xffc80000UL
+-#define FIXADDR_END		0xfff00000UL
++#include <linux/const.h>
++
++#define FIXADDR_START		UL(0xffc80000)
++#define FIXADDR_END		UL(0xfff00000)
+ #define FIXADDR_TOP		(FIXADDR_END - PAGE_SIZE)
  
-@@ -338,8 +338,8 @@ static int amba_dma_configure(struct device *dev)
- 		ret = acpi_dma_configure(dev, attr);
- 	}
++#ifndef __ASSEMBLER__
++
+ #include <linux/pgtable.h>
+ #include <asm/kmap_size.h>
  
--	/* @drv may not be valid when we're called from the IOMMU layer */
--	if (!ret && dev->driver && !drv->driver_managed_dma) {
-+	/* @dev->driver may not be valid when we're called from the IOMMU layer */
-+	if (!ret && drv && !to_amba_driver(drv)->driver_managed_dma) {
- 		ret = iommu_device_use_default_domain(dev);
- 		if (ret)
- 			arch_teardown_dma_ops(dev);
+@@ -63,4 +67,6 @@ void __init early_fixmap_init(void);
+ static inline void early_fixmap_init(void) { }
+ 
+ #endif
++
++#endif /* !__ASSEMBLER__ */
+ #endif
+diff --git a/arch/arm/mm/pv-fixup-asm.S b/arch/arm/mm/pv-fixup-asm.S
+index 1d9f52c71ad0d..4894dff3a0fe4 100644
+--- a/arch/arm/mm/pv-fixup-asm.S
++++ b/arch/arm/mm/pv-fixup-asm.S
+@@ -9,6 +9,7 @@
+ #include <linux/pgtable.h>
+ #include <asm/asm-offsets.h>
+ #include <asm/cp15.h>
++#include <asm/fixmap.h>
+ #include <asm/page.h>
+ 
+ 	.section ".idmap.text", "ax"
+@@ -50,6 +51,15 @@ ENTRY(lpae_pgtables_remap_asm)
+ 	adc	r5, r5, r1
+ 	strd	r4, r5, [r7]
+ 
++	/* Update level 2 entry for the early fixmap (points to bm_pte) */
++	add	r7, r2, #0x1000
++	movw	r3, #((FIXADDR_TOP >> SECTION_SHIFT) << L2_ORDER)
++	add	r7, r7, r3
++	ldrd	r4, r5, [r7]
++	adds	r4, r4, r0
++	adc	r5, r5, r1
++	strd	r4, r5, [r7]
++
+ 	/* Update level 1 entries */
+ 	mov	r6, #4
+ 	mov	r7, r2
 -- 
 2.53.0
 
