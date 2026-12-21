@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873672;
-	b=Xrw8UfAZ8gL9TW+T834KUzeL6tTP6Kn7xjZIgq5JayTBCOfQOrK4rEnq7irRlKYCsNh5
-	 rtk8AfFdIjhyj18rH64/nYw2uaEgSH6ZhDQk9mc1amhuy50LnnCMR6RLnS1ojWTLePxjT
-	 qUmtCyKLu4f/RX7Pl+J4DbJNlcoc/KVxasb8bdWmL74YgCAyo5b22hyD/DDk81ByIOUn4
-	 0pSsxdG9uZyH0yiq8x9rJGyVpiFH7OZd15/tZCXKWGZ/aaWdW0wVfa5MN+fE/78KDZmnj
-	 8wbqVeegkDyu3AG9rs0VVqpGtqYMLR38QoKiW5m3GNdtYtDP4jW30pZsi7GbteKirnA==
+	t=1797873674;
+	b=OUYBjhGHV53bjQzdzZLa+QL/vqmS9yacBmyHyzMwtY0byQTdhZoNG9H+R0O+/lRHtJTV
+	 +yzglZ3Bmn6KIwuzMJT8lLQ7XTbVNo3F9+tFzvUg0x6QHFBpkRUynyl3dvH2ljQzWxWYQ
+	 vIcTzB7vBmKDe1wE8v9VSU4XgUVcIdPbBnoLIwTLYL93NrKgIoZw471m6E/CjhIgd8IMm
+	 aYyhXKB1mfLgnOB/KUKjR7QiMtB02jj3gs/xanq6oQFm9p6kyPBztQNQrkvz3uQCZs8cP
+	 jCApCe2D4IW1wjPsOk1B0GH78UrnmiTLdGrjcM9+wcZatUoUkqkX1/ETAtRwMK33Wsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873672;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873674;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=aeXJr/7slYsvoAil+gvghcS+oIM/ZAlMzPv90Vbe+kQ=;
-	b=aQokNk4F0Hljbc9/QijERDjQJPhKS6eivZFPI46rbLLqGrlNrdQTl2opbeBLyidsfLAn
-	 msjhYcI+d7V75Q7Q2ObLN6oM4QcG1iytxNPar4OSamBDzhzUJuDi0le99hkgnZM4UykSA
-	 Ea4lG0BgYPrtfJFxihG6oGRuSMV4lo70MhwR2LA/mVjNcSVicTt3k1MiD8X32lmaVAZXT
-	 Q/kHbGN7cCfpZ3J2PQEbjXRH/wTcI/iNhS5IF8YwA4ahMXCTbDdSEAYDkuCgu2Bq5mkKC
-	 qjoG0CTyIUuRNZAkz23569PcMnBqjXQy/n10Uh9jVQIU3PPObfx0mFW5P+bglcQ6Mbw==
+	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
+	b=YBD1mcuNa/EHlG7e6DkERai7l+Gl+JUwFdzjsovjaOGLuTvUAZMfM7Ob2fC6vk2V3Dr0
+	 Y/WHcmD5jDLna59IajK1rTqbukKekuMeRaKTBmLL8p2nxmFXFrk+gQeY+4tgmFnyeH6c0
+	 OnMOiuDbzA0wGIbtaFc7/s5u+C2w2XL+wUBSQDAr5gsMXCGRebehouxbnt70wRlQwiIMf
+	 bx+BStIILj+DTf1FG1P2S/hQsEYxKkMz8oIaQcUiPnAI+8h4Z82QmtImMTNIA/iEOStt3
+	 qqsJ4XhT3UturyTZk9qPKFATkUAYglIDoT2QMf+y21/1v3rGo6StK4Q/owHetIVJDaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAhSKFoa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EADA7607D6D8;
-	Mon, 21 Dec 2026 17:21:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8C3607D6F7;
+	Mon, 21 Dec 2026 17:21:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAhSKFoa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA9271F000DB;
-	Mon, 21 Dec 2026 17:21:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9835A1F000E7;
+	Mon, 21 Dec 2026 17:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873671;
-	bh=aeXJr/7slYsvoAil+gvghcS+oIM/ZAlMzPv90Vbe+kQ=;
+	s=k20260515; t=1797873674;
+	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KAhSKFoaFwxKOpZFweVZGZ5DQC52POQRW61fwHcgCFhSGnmBC9sHzwaq3WGiL+jM+
-	 b44SgE5Pq7pTASTRjBX3MEOBG2tiRsTacK47FoczOpiNhOpVb1PQHQ0ZgjMolylCcn
-	 p5rr4+Jr/CoEBByL1Vc50UlRYrpJXIlb3ZZSUPnTGhBla6adst+ZqytuIXM2Ci48O/
-	 D0JEb+8cxj5NL+TZcrCCciEg3sTY4zirKpdNKmjRb4hIFOPdFrELjPF3OkzstS7z/r
-	 iimhelaM0X2k9gqb9jfPSIoSvaGgW/VL90M10Ih7wiwQyjJ43OyotbRLkDAIa63wyv
-	 /GW5nyqgeHScA==
+	b=QTxQLV3QR9NCBjYdR2FP54bZD+b5iNu/Y/Z/SyDB+uZRIMMJNcgO8oxAh+z7PkYoe
+	 X/9FEFVSNE7pnpzODZNwr9v/TBn152HclgpniKE+J7bCDfFP7ltwJxX56iHpJiCGH2
+	 xIHG2lKyvukL/hN93StFj8dWc9haYI/YNvQ31iH4yLzbVIvqasp1KxQmLNM2aXhJXe
+	 jiV23IJJB1NYhegPwbfJ8z5XGAsPi4s1h2N7cWFcPpTE7SSIDOFajG1qRaXZ4T6dQh
+	 RYLCyfRGI+hXGpgG6vdJQTrjqhaF0er6Ubc5xh2e0vcZujX9OIKEDLhfNGqtYeDmdH
+	 e9Q/No1mnnwIQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lianqin Hu <hulianqin@vivo.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add iface reset and delay quirk for rongyuan GS20
-Date: Mon, 21 Dec 2026 11:52:53 -0500
-Message-ID: <20261221171316.1184659-258-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: detect BT HID activity from scoreboard
+Date: Mon, 21 Dec 2026 11:52:54 -0500
+Message-ID: <20261221171316.1184659-259-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,224 +75,310 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lianqin Hu <hulianqin@vivo.com>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 8af4d760f61fefa60d9e397d596f09a7d2c96be4 ]
+[ Upstream commit 98ded88f18c0012d213351e01c4fc83aebb59be6 ]
 
-Setting up the interface when suspended/resuming fails on this card.
-Adding a reset and delay quirk will eliminate this problem.
+The BT scoreboard reports HID activity on a dedicated bit, but the
+driver only mirrored the A2DP, PAN and HFP activity bits into the BT
+link info. HID was therefore never marked present, so coexistence
+decisions that depend on an active HID device treated it as absent.
 
-usb 1-1: New USB device found, idVendor=1237, idProduct=17b8
-usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
-usb 1-1: Product: GS20
-usb 1-1: Manufacturer: rongyuan
-usb 1-1: SerialNumber: 20250228
+Read the HID activity bit alongside the other profile bits so that an
+active HID link is reflected in the BT link state.
 
-Signed-off-by: Lianqin Hu <hulianqin@vivo.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/TYUPR06MB62171DFA33D7E17FD3F73D24D29F2@TYUPR06MB6217.apcprd06.prod.outlook.com
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260916072238.62574-13-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a two-line USB audio quirk entry for an existing driver. It
-applies cleanly to v7.3.6 and should be backported.
+I recommend backporting `98ded88f18c0` to the checked-out **Linux
+v7.3.6** tree (`1a0388846138e`). When a Bluetooth scoreboard update is
+the only indication that HID became active, this driver can select the
+idle coexistence policy for an active HID link. The two-line patch
+applies cleanly and corrects that decision. A local test also confirmed
+the reverse transition: clearing the HID bit restores the idle policy.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** the subsystem is `ALSA: usb-audio`. The verb is
-  "Add", which is the usual wording for a quirk entry. It adds an
-  interface reset and delay quirk for the rongyuan GS20 (USB 1237:17b8).
-  Record: hardware quirk.
-- **1.2 Tags:** Signed-off-by Lianqin Hu (vivo) and Signed-off-by
-  Takashi Iwai (ALSA maintainer). There is a Link: to patch.msgid.link.
-  There are no Fixes:, Reported-by:, Tested-by: or Cc: stable tags,
-  which is expected.
-- **1.3 Body:** setting up the interface fails on this card across
-  suspend/resume, and the quirk is said to fix it. The commit includes
-  the device's enumeration log (Mfr "rongyuan", Product "GS20").
-- **1.4 Hidden fix?** Not hidden. It is a plain device-specific
-  workaround for broken hardware behaviour.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: rtw89: coex`. The verb is “detect.” The
+intent is to recognize Bluetooth HID activity reported by the
+scoreboard. |
+| 1.2 Tags | `Signed-off-by: Ching-Te Ku <ku920601@realtek.com>` and
+`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The only other
+trailer is the `Link:` to the [original submission](https://patch.msgid.
+link/20260916072238.62574-13-pkshih@realtek.com). |
+| 1.3 Body | The author identifies a missing profile bit in scoreboard
+decoding. The claim that HID was “never marked present” applies
+specifically to that path. The local Bluetooth-info message handler
+independently sets `hid->exist` from `btinfo.lb2.hid`. The message gives
+no affected release, trace, or observed peripheral symptom. [Bluetooth-
+info parser](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:9068) |
+| 1.4 Hidden fix | This corrects an existing policy input. The tree
+already implements HID-specific coexistence actions and already consumes
+the field this patch updates. [Policy selection](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:6744) |
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Inventory:** `sound/usb/quirks.c`, +2/-0, one new entry in the
-  `quirk_flags_table[]` data table. No code changes.
-- **2.2 Flow change:**
-  - Before: the device 1237:17b8 matched no quirk and got default
-    handling.
-  - After: `chip->quirk_flags` gets `QUIRK_FLAG_FORCE_IFACE_RESET |
-    QUIRK_FLAG_IFACE_DELAY` for this device only.
-- **2.3 Mechanism:** this is a hardware workaround. In the local tree:
-  - `IFACE_DELAY` adds `msleep(50)` after `usb_set_interface`
-    (`sound/usb/endpoint.c:947`, `sound/usb/clock.c:659`).
-  - `FORCE_IFACE_RESET` sets `need_prepare` and `iface_ref->need_setup`
-    when an output endpoint stops (`sound/usb/endpoint.c:1711`), so the
-    interface is set up again on restart.
-- **2.4 Quality:** obviously correct. It is gated on one VID:PID, so
-  nothing changes for any other device. The same flag pair is already
-  used by about 20 other entries in this file, for example the HUAWEI
-  USB-C HEADSET entry right next to it. Regression risk is close to
-  zero.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/coex.c`,
+with **2 additions and 0 deletions**. The two hunks touch `enum
+btc_b2w_scoreboard` and `_update_bt_scbd()`. |
+| 2.2 Before and after | The first hunk names bit 23 `BTC_BSCB_HID_ACT`.
+The second assigns its Boolean value to `bt_2g->hid_desc.exist`
+alongside A2DP, PAN, and HFP. Previously, a scoreboard refresh preserved
+whatever HID value was there before. [Local decode
+site](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:7884) |
+| 2.3 Mechanism | This is a stale-state bug in the normal update path.
+It works in both directions: the driver can miss HID activation or
+retain HID after the scoreboard reports inactivity. |
+| 2.4 Quality | The assignment follows the three neighboring decoders.
+It adds no allocation, lock, I/O, or interface change. The material risk
+is that a stale scoreboard with bit 23 clear can overwrite HID state
+previously learned from Bluetooth-info. |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** not applicable, since no existing lines change. Both
-  flags and the table already exist in this tree
-  (`sound/usb/usbaudio.h:313` and `:322`).
-- **3.2 Fixes: tag:** none. This is a quirk addition, not a regression
-  fix.
-- **3.3 File history:** the surrounding commits in mainline are
-  independent device quirk additions. The patch is standalone and was
-  not part of a series.
-- **3.4 Author:** Lianqin Hu has a steady record of identical "iface
-  reset and delay" quirk patches in mainline:
-  - 9575766a682f5 (HUAWEI)
-  - b5e24d6377f90 (Generic USB Headphone)
-  - 8c63f59dcf474 (JKY Q2A)
-  - later ones for RYDZ devices, among others
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `04e91bb237a43` added PAN and HFP alongside A2DP.
+`36f90091ee57d` established the current per-radio assignments. Both
+first appeared in the v7.3 development cycle and are ancestors of this
+checkout. That dates the current code layout. The first firmware release
+to report HID in bit 23 is unverified. |
+| 3.2 Fixes target | There is no `Fixes:` trailer. Blame and the
+introducing diffs establish the history of the neighboring assignments.
+|
+| 3.3 Related changes | Local history includes `cf7f33eb04618` for
+Bluetooth-info parsing and `dd7e70e76bf63` for profile-based low-power
+control. Neither decodes scoreboard HID. The candidate was submitted as
+patch 12/15. |
+| 3.4 Author | Ching-Te Ku regularly contributed to this code, including
+both changes above. `MAINTAINERS` names the second signatory, Ping-Ke
+Shih, as the rtw89 maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:23045) |
+| 3.5 Dependencies | The local tree supplies every field and function
+the patch needs. A later upstream change, `d6c34b67ad5c1`, repairs
+scoreboard acquisition on non-firmware-event paths. That change is
+absent locally. It matters for the stale-cache risk, but the HID decode
+works independently on an incoming scoreboard event. |
 
-  All of these went through Takashi Iwai.
-- **3.5 Dependencies:** none. The flags and table format are already in
-  v7.3.6.
+### Phase 4 — Mailing list
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, v1. The retrieved thread contains the maintainer’s
+series-application reply. It contains no patch-specific objection, test
+report, or stable nomination. [Original
+patch](https://lore.kernel.org/linux-
+wireless/20260916072238.62574-13-pkshih@realtek.com/) |
+| 4.2 Participants | Ping-Ke Shih submitted the patch to `linux-
+wireless@vger.kernel.org`, copying Ching-Te Ku. The maintainer’s sign-
+off and reply establish involvement. The patch carries no separate
+`Reviewed-by:` or `Tested-by:` trailer. |
+| 4.3 Bug report | The linked message is the patch itself. Archive
+searches located the patch and series discussion. A separate user
+report, affected-user count, or measurement of HID disruption remains
+unverified. |
+| 4.4 Series | The cover letter identifies RTL8922DE coexistence as the
+series focus. Patch 11 changes per-band Hi-LNA handling and patch 13
+checks firmware statistics. The HID patch applies and builds
+independently of both. [Series cover
+letter](https://lore.kernel.org/linux-
+wireless/20260916072238.62574-1-pkshih@realtek.com/) |
+| 4.5 Stable discussion | Stable-archive searches for the exact subject,
+`BTC_BSCB_HID_ACT`, and the HID-scoreboard description returned no
+matches. |
 
-- **4.1 Discussion:** `b4 dig` found the single v1 posting from
-  2026-10-12. Takashi Iwai replied "Applied to for-next branch. Thanks."
-  There were no objections and no other revisions.
-- **4.2 Recipients:** Jaroslav Kysela, Takashi Iwai, linux-sound and
-  LKML, so the right maintainers saw it.
-- **4.3 Bug report:** the only report is the reporter's own description.
-  There are no external links.
-- **4.4 Series:** none. It is a single patch.
-- **4.5 Stable discussion:** a lore subject search for "rongyuan GS20"
-  matched only the 7.4-rc1 sound pull request and a reply to it. There
-  was no stable discussion.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `_update_bt_scbd()` is the sole modified
+function. It updates the selected Bluetooth radio’s 2.4 GHz link
+information. [Function body](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:7808) |
+| 5.2 Callers | There are three direct callers. `rtw89_btc_c2h_handle()`
+handles a Bluetooth scoreboard event, `btc_fw_event()` reconciles
+firmware report readback, and `_run_coex()` refreshes cached state
+during initialization or radio-state changes. [Event
+handler](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:9809) · [Report
+readback](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:3599) · [Initialization
+and radio state](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:8476) |
+| 5.3 Callees | The function can call `_reset_btc_var()` when Bluetooth
+re-enables and calls `_update_bt_ctrl_lps()` after decoding. The latter
+checks A2DP, HFP, and PAN. The verified HID effect is in coexistence
+policy selection. [Low-power control](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:7779) |
+| 5.4 Reachability | Firmware work dispatches the scoreboard event to
+`rtw89_btc_c2h_handle()`, which decodes it and calls `_run_coex()`. In
+the 2.4 GHz station path, `_action_by_bt()` can dispatch an HID-only
+profile to `_action_bt_hid()` and an empty profile to
+`_action_bt_idle()`. Those actions program coexistence policy. This is
+an ordinary device-event path. [Firmware dispatch](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:9144) · [Station
+dispatch](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:8604) · [HID
+action](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:5846) |
+| 5.5 Sibling patterns | The scoreboard uses the same Boolean assignment
+for the three neighboring profiles. The separate Bluetooth-info parser
+updates all four, including HID. This explains why the fault depends on
+which report supplies the latest state. |
 
-- **5.1 Functions:** none are modified. Only table data changes.
-- **5.2–5.4 Reach:** the flags are used in the endpoint set-interface
-  and stop paths, which run during PCM prepare and stream restart. That
-  includes resume, which is when this device fails. The path is
-  reachable by any user playing audio on the device.
-- **5.5 Similar patterns:** about 20 entries in the local `quirks.c`
-  already use the same `FORCE_IFACE_RESET | IFACE_DELAY` pair.
+### Phase 6 — Applicability to this checkout
 
-## Phase 6: Local tree
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, and the
+Makefile reports `7.3.6`. The local scoreboard block updates A2DP, PAN,
+and HFP and omits HID. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted both hunks. The second moved by 71 lines with intact
+context. Both the original and patched `coex.c` compiled as kernel
+objects against the local v7.3.6 build headers. |
+| 6.3 Equivalent fix | Inspection of the decoder and path-limited
+history found no equivalent scoreboard assignment. Bluetooth-info can
+supply HID state separately, but it cannot correct the decision made on
+a scoreboard-only transition. |
 
-- **6.1 Code present:** the tree is v7.3.6, and the infrastructure is
-  present. There is no existing 1237:17b8 entry (grep found none). The
-  upstream commit 8af4d760f61fe landed for 7.4-rc1 (`next-20261012`) and
-  is not an ancestor of HEAD.
-- **6.2 Apply:** `git apply --check` succeeds, at offset -246 lines with
-  no fuzz. The context lines (Audioengine D1, HUAWEI, Jieli) are
-  identical to the local tree.
-- **6.3 Related fixes:** none are present for this device.
+### Phase 7 — Subsystem
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, driver-specific.** This is Realtek Wi-
+Fi/Bluetooth radio coexistence. The local tree includes RTL8922DE
+support, the hardware named in the series. [Driver
+Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/Kconfig:175) |
+| 7.2 Activity | The latest 20 local rtw89 commits show active
+maintenance, including coexistence, firmware parsing, USB, and Kconfig
+fixes. The recent local `coex.c` GPIO-MUX fix touches a different part
+of the file. |
 
-- **7.1:** USB audio is a common driver; its impact here is limited to
-  people who own this device.
-- **7.2:** the quirk table is very active, with frequent quirk additions
-  that routinely go to stable.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of scoreboard-capable rtw89 hardware whose
+Bluetooth firmware reports HID activity in bit 23. The RTL8922D chip
+data enables scoreboard support. [Chip data](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3777) |
+| 8.2 Trigger | A scoreboard reports a different HID state from the
+cached one, and coexistence policy consults the profile before a
+separate Bluetooth-info update corrects it. The event comes from
+firmware. Field frequency and direct unprivileged control were not
+established. |
+| 8.3 Severity | **MEDIUM, functional.** A focused test reproduced idle
+policy for an HID-only report, plain A2DP policy for an A2DP-plus-HID
+report, and retained HID policy after HID cleared. The patch corrected
+all three. Physical input loss or latency was not measured. |
+| 8.4 Balance | **Moderate benefit, low risk.** The change corrects a
+reproducible policy error in two lines. The main caveat is the local use
+of cached scoreboard data on radio-state changes. Firmware coverage and
+hardware behavior on that path remain unverified. |
 
-- **8.1 Who is affected:** only owners of the rongyuan GS20.
-- **8.2 Trigger:** suspend and resume, or restarting a stream, with the
-  device attached. This is common for that hardware.
-- **8.3 Failure mode:** interface setup fails, so audio stops working
-  after resume. Severity is MEDIUM: a functional hardware failure, not a
-  crash.
-- **8.4 Risk and benefit:**
-  - Benefit is moderate: it makes a real device work across suspend.
-  - Risk is negligible: two data lines that only match this VID:PID.
+### Phase 9 — Synthesis
 
-## Phase 9: Synthesis
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** the local omission, reachable policy consumer,
+reproduced wrong actions, clean application, and successful compilation.
+**Against:** a clear bit can replace an earlier Bluetooth-info value
+even when the cached scoreboard is stale. **Unresolved:** firmware
+coverage, event frequency, and end-user symptom severity. |
+| 9.2 Stable rules | **1. Correct and tested — PASS** for the decode and
+policy dispatch in a focused software test. **2. Real bug — PASS**
+because valid scoreboard data produces the wrong driver action. **3.
+Important issue — PASS** as a functional hardware-policy error of medium
+severity. **4. Small and contained — PASS**, two additions in one file.
+**5. No new feature or API — PASS**, existing HID state and policy. **6.
+Applies locally — PASS**, clean application and object build. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.3 Exception | No exception is needed. This is a correction to an
+existing driver’s interpretation of hardware state. |
+| 9.4 Decision basis | The demonstrated benefit is correct coexistence
+policy selection on a valid scoreboard event. That is sufficient to
+backport the patch to this tree without assuming a crash, a security
+impact, or a particular peripheral symptom. |
 
-**9.1 Evidence.**
-- For backporting:
-  - It is a hardware quirk exception.
-  - It is two lines and data-only.
-  - The flags already exist in this tree.
-  - It applies cleanly.
-  - The maintainer applied it.
-  - The author has many identical quirk patches already in mainline.
-- Against backporting: no independent Tested-by, and it went to for-next
-  rather than for-linus.
-- Unresolved: none of significance.
+### Verification
 
-**9.2 Stable rules checklist.**
-1. Obviously correct: PASS. Same pattern as about 20 existing entries;
-   the author tested on the device.
-2. Real bug: PASS. Interface setup fails on suspend/resume.
-3. Important: PASS under the quirk exception, because the device's audio
-   is broken.
-4. Small: PASS, +2 lines.
-5. No new features or APIs: PASS. Only existing flags are used.
-6. Applies to the local tree: PASS. Clean apply, offset only.
-
-**9.3 Exception category:** hardware quirk for an existing driver (USB
-audio quirk table).
-
-**9.4 Decision:** backport. It is a device-specific workaround of
-exactly the kind stable takes routinely, it has essentially no
-regression risk, and it applies to v7.3.6 without changes.
-
-## Verification
-
-- [Phase 1] Parsed tags: two SoBs (author, then maintainer Takashi Iwai)
-  and a Link:. No Reported-by, Tested-by or Fixes.
-- [Phase 2] Diff: one table entry, `DEVICE_FLG(0x1237, 0x17b8, ...)`,
-  with `FORCE_IFACE_RESET | IFACE_DELAY`.
-- [Phase 2] Flag consumers in the local tree: `sound/usb/endpoint.c:947`
-  (`msleep(50)` after set_interface), `sound/usb/clock.c:659`, and
-  `sound/usb/endpoint.c:1711` (forces re-setup on stop).
-- [Phase 3] Upstream commit is 8af4d760f61fe (`git describe --contains`
-  gives next-20261012~98^2~1). `git merge-base --is-ancestor` confirms
-  it is not in HEAD.
-- [Phase 3] Author history: 15 `sound/usb` commits by Lianqin Hu in
-  mainline, mostly the same quirk type.
-- [Phase 3] Sibling quirks (9575766a682f5, b5e24d6377f90, 8c63f59dcf474,
-  19eadf550ba51) are ancestors of HEAD, so they were in mainline before
-  v7.3.
-- [Phase 4] `b4 dig -c`: found the single v1 at the patch.msgid.link URL
-  above.
-- [Phase 4] `b4 dig -a`: only v1 exists.
-- [Phase 4] `b4 dig -w`: Kysela, Iwai, linux-sound and LKML were on Cc.
-- [Phase 4] Thread mbox: Takashi Iwai replied "Applied to for-next
-  branch". No objections.
-- [Phase 4] `lei` lore search: only hits are the 7.4-rc1 sound pull
-  request and a reply to it. No stable discussion.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- [Phase 6] grep: no 0x1237/17b8/rongyuan entry in `sound/usb/quirks.c`.
-- [Phase 6] `git apply --check`: succeeds, hunk at offset -246.
-- [Phase 6] Both flags are defined at `sound/usb/usbaudio.h:313` and
-  `:322`, and about 20 table entries already use them.
-- UNVERIFIED: how the device behaves without the quirk, beyond the
-  author's description. No independent tester or bug report was found.
+- **Phase 1.** Located the commit by its message ID in path-limited
+  upstream history. `git show` confirmed the author, subject, body, and
+  three trailers.
+- **Phase 2.** `git diff-tree`, blob comparison, and `--numstat`
+  confirmed the supplied preimage and postimage, both hunks, and the
+  `+2/−0` scope.
+- **Phase 3.** Blamed the enum, profile assignments, Bluetooth-info
+  writer, and HID policy reader. Inspected the introducing commits, file
+  history, author history, and `MAINTAINERS`. Release-tag ancestry
+  checks dated the current layout to v7.3. `git show` and ancestry
+  checks confirmed the later non-event scoreboard fix is absent from
+  `HEAD`.
+- **Phase 4.** Ran `b4 dig` in its default, revision, recipient, and
+  mbox modes. Read the cover letter, patch, and series reply. Direct web
+  and HTML archive fetches failed, including with HTTP 403. The mbox was
+  retrieved successfully, and public-inbox searches returned the
+  wireless series and no matching stable discussion.
+- **Phase 5.** Used `git grep` and source inspection to trace all three
+  direct callers, firmware dispatch, the separate HID writer, and the
+  policy branches. Semcode was unavailable.
+- **Phase 6.** Verified the tag, Makefile version, and local decoder.
+  Ran `git apply --check --verbose`, applied the patch to a temporary
+  copy, and built the original and patched `coex.o`. The checkout’s
+  `.config` disables rtw89, so these were explicit object builds.
+- **Phase 7.** Checked the driver Kconfig, RTL8922D scoreboard
+  capability, and the latest 20 path-limited subsystem commits.
+- **Phase 8.** Compiled and ran the actual profile assignments and
+  `_action_by_bt()` dispatch in a host test with stubbed hardware
+  actions. It exercised all 16 combinations of HID, A2DP, PAN, and HFP
+  with both prior HID values. **Stale HID results fell from 16/32 to
+  0/32.** The three sibling profiles decoded correctly in both versions.
+  These counts describe test cases, not field incidence.
+- **Phase 9.** Compared the results with the checked-out stable rules.
+  On-device behavior, firmware-by-firmware bit support, and peripheral
+  latency remain unverified.
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
+ drivers/net/wireless/realtek/rtw89/coex.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index c9657a4a9fd9e..b16d510463cba 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2584,6 +2584,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x1101, 0x0003, /* Audioengine D1 */
- 		   QUIRK_FLAG_GET_SAMPLE_RATE),
-+	DEVICE_FLG(0x1237, 0x17b8, /* rongyuan GS20 */
-+		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
- 	DEVICE_FLG(0x12d1, 0x3a07, /* HUAWEI USB-C HEADSET */
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE | QUIRK_FLAG_MIXER_CAPTURE_MIN_MUTE |
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index 5ef548339d2ad..8962b46dfe91b 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -517,6 +517,7 @@ enum btc_b2w_scoreboard {
+ 	BTC_BSCB_BT_CONNECT_56G = BIT(17),
+ 	BTC_BSCB_BT_LNAB0_56G = BIT(18),
+ 	BTC_BSCB_BT_LNAB1_56G = BIT(19),
++	BTC_BSCB_HID_ACT = BIT(23),
+ 	BTC_BSCB_BT_15DOT4 = BIT(24),
+ 	BTC_BSCB_BT_PROTECT = BIT(27),
+ 	BTC_BSCB_PAN_ACT = BIT(28),
+@@ -7897,6 +7898,7 @@ static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
+ 		bt_2g->a2dp_desc.exist = !!(val & BTC_BSCB_A2DP_ACT);
+ 		bt_2g->pan_desc.exist = !!(val & BTC_BSCB_PAN_ACT);
+ 		bt_2g->hfp_desc.exist = !!(val & BTC_BSCB_HFP_ACT);
++		bt_2g->hid_desc.exist = !!(val & BTC_BSCB_HID_ACT);
+ 
+ 		bt->lna_constrain = 4 + !!(val & BTC_BSCB_BT_LNAB0) +
+ 				    !!(val & BTC_BSCB_BT_LNAB1) * 2;
 -- 
 2.53.0
 
