@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869453;
-	b=cdK/w7s7YlmtsosnxT7L6NICOpxiXRrPhreMcEpi90YZf1Ma4QYaQUZmgaZzIyJIl+UZ
-	 x41W9rhgix+VvMj4EKkfeOEBxBamhDn7Cyu5gy8qbGRWhMb7OLDWY09Xa0PiwYfb3EN8g
-	 f8wOok+4lL6hm8s7VBREb/KCLLEJ4gQGeT8d+WCDuOkqrXbWBl1H9pwTznNezrFb5uBTe
-	 3k+yp4REbhW48o02qvYzWACf1cJDnO0iLPUilOefHK5ivgKtdfBrfFi6MwcmuvysqE3Rq
-	 TiQLGoS0+ravV/7l6s7zl89Hy1j4HX96n9vVaNUvQdcU1cb/sUDKwJf8qSfqTz5g8qA==
+	t=1797869455;
+	b=oOTIDq4dJL16OMnhLy17bbVx85hETS6b+MeB16jCVMAGAlDtnKB60BbDob7bUdCqK78F
+	 MgqT57afShV1sDSqZuDD4RfUBSn5Y1U+HRSW0c8HlKpvDMhT1cYVkJ+CnBfV1YaHgufVb
+	 gaxTm2Gu9Pzl4TFo3gAMV3u19kl03WS/4p3VAWYS3YTsBOARxGq2OOFRxM0fPNmLuL5+p
+	 fgViroK6RPGD9echEUpUQGxrw2mFlnQWeQ5SKrH/Hq7oYSe98E9x1OboJIeuO3zPVlt4u
+	 sRVuBH4ojZXG/EdVdK4A911pNdWZrGxMfwRWy593ZHioMKepXHypV7pNxVGMorWsZOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869455;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y5ablxP9/3il0vuwfiXhAFIsX4EKB9qxPD7OZ/+QADc=;
-	b=xIX7OwP0rlmBO8WjrKAeQaFf5KrA8Me8e63gSJv4rcOHR85ap659q3+tPzsEydk24m9w
-	 boeQ9oVb8jhcLaNQhFriVALrj3pQegLT15cStk0Ws4GryYoz3u/gUK+rzmo7aogGGx/kb
-	 C5+f977GuXlFfFFIeDLbhIXmOYMALPLQgYOQev5kBDULgUkKnLQEGOyftCZjLC6qTdJkI
-	 fPXQxI5fp23WAsk/p2lcq3r/8G9dpjvvsvIgEkufllOw/7pbduJZssONoa5Rh7nV53bYa
-	 ycVx5JGRUAaJrTevu67UPhprbqqepMUBeqMgFJwLbsZxTamcPUofeUweUpISgoQtZdg==
+	bh=8hy93CjSXzyz9GnaS77vwxl4B3wgIW8mx79cy7yqNyw=;
+	b=xq1w5FTQ5WBEKw5t79SjKQwP18ymEbhEoC/2DOzustt5BnX5IGpGu4PPXsnSOAHmIDQo
+	 MweRsUIBM6euFL09IdGjavR8R8aZCZLK0L72NR9Yg9+Yd2s7uuDKuKHdjhm2WZ3po1aL2
+	 9zz+I3NaNJeKarSWAkriZmzG+gE9A1cuu6j5Onf2v2/lcVI0xEz3V/UeS8JDyUj1+nBsZ
+	 Fg9SMvqxtojyZGVeT2L0b5omthY34RwRt6epPGKCfft3EAsQbL8GVcUSAifiIPxOk0tpV
+	 45U39gtSW6TaaPT/c571khxK3xfeo8onOuPau9f6thXG306f6cziNbLrNyRLMffKjOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QQyebpX1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xs+Nj+1t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18511606A31A;
-	Mon, 21 Dec 2026 16:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E242606A333;
+	Mon, 21 Dec 2026 16:10:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QQyebpX1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762FC1F000D9;
-	Mon, 21 Dec 2026 16:10:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xs+Nj+1t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 080AC1F000D9;
+	Mon, 21 Dec 2026 16:10:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869452;
-	bh=y5ablxP9/3il0vuwfiXhAFIsX4EKB9qxPD7OZ/+QADc=;
+	s=korg; t=1797869455;
+	bh=8hy93CjSXzyz9GnaS77vwxl4B3wgIW8mx79cy7yqNyw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QQyebpX1FfiR3QXAZ1e5HRWqIl4SEwYS7SqYKJoWkmRHncVBt25EFdxCKDlVlXNy/
-	 bjkKULHghr+G0xu4W4EzNJvacyQrSlQ+h+M7E6wZn9OfapvLeskPscmotIM0MeOqWR
-	 9Rn+stc15sPZCnA0pDbxpE/C8yvjSQZMMKpmaHaE=
+	b=xs+Nj+1tu3uCbjcGjj7dyAe+MjzlPhGmaoBXegMTFjRleOKYiglv74flQHEZOXcTP
+	 816/GrUnR6IGGmpC4qeuAItW97qMEK4DuUwTA3fxqDJDm1/R+RkYdXQbAAQENrsSD2
+	 jM9/wxmfOPYqOob9SQA7yJwyYTqB74prfafIpz8k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Hageman <jhageman@janestreet.com>,
-	Eric Hagberg <ehagberg@janestreet.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Ido Schimmel <idosch@nvidia.com>,
+	Hyunwoo Kim <imv4bel@gmail.com>,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 043/336] ipv4: igmp: do not send empty MODE_IS_INCLUDE records
-Date: Mon, 21 Dec 2026 16:49:44 +0100
-Message-ID: <20261221155104.326675307@linuxfoundation.org>
+Subject: [PATCH 6.18 044/336] ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4
+Date: Mon, 21 Dec 2026 16:49:45 +0100
+Message-ID: <20261221155104.351163292@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,89 +68,195 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Hagberg <ehagberg@janestreet.com>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-commit 6cb22dc8d3d2b03d5396d4a31879b79da64756e6 upstream.
+commit 10d1066aa67c856816581a4c474dc57db092078e upstream.
 
-RFC 3376 section 5.2 describes the reply to a Group-and-Source-Specific
-Query. The Current-State Record carries the queried sources that are
-in the interface's source list, and:
+tcp_v4_err() and udp_err() look up the socket that sent the quoted
+packet by its IPv4 address fields, and can find an IPv6 socket that
+never sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder
+(127.0.0.6) in those fields, which a remote sender can write in the
+quoted header, and a UDP socket bound to :: is found by port alone.
 
-   If the resulting Current-State Record has an empty set of source
-   addresses, then no response is sent.
+The IPv4 handler then acts on the IPv6 socket. A Fragmentation Needed
+caches an IPv4 route in it, which the next IPv6 transmit reads as an
+rt6_info, 32 bytes past the end of the rtable:
 
-add_grec() does not do this. When no source qualifies (stotal == 0) it
-emits a bare group record header for both query response types, so the
-host sends MODE_IS_INCLUDE with zero sources. Commit ad12583f46bc
-("[IPV4]: Fix multiple bugs in IGMPv3") added this for a source list
-that is not empty but has no source to report. That is right for the
-other record types, but not for MODE_IS_INCLUDE.
+  BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020
+  Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239
 
-This happens when the queried source is dropped while the response is
-pending:
+A destination unreachable aborts a pending IPv6 handshake, and
+ipv4_sk_update_pmtu() reads a cached rt6_info as an rtable.
 
-  1. A socket has joined (S1, G) and (S2, G).
-  2. The querier sends Q(G, {S2}), for example because another host on
-     the link has just left (S2, G).
-  3. igmp_marksources() marks S2 (sf_gsresp) and sets pmc->gsquery, and
-     the group timer is armed.
-  4. Before the timer fires the socket leaves (S2, G). S2 is removed
-     from pmc->sources but pmc->gsquery stays set.
-  5. The timer fires. is_in() rejects S1 because it is not marked, so
-     stotal is 0 and IS_IN(G, {}) is sent.
+This is remotely reachable in at least three ways. A TCP child that
+cookie_v6_check() creates from an ACK with a v4-mapped source address is
+hashed by the placeholder (2^29 guesses for the cookie). An ordinary IPv6
+connection is found the same way if its hash equals the hash of the
+placeholder tuple (2^32 attempts, as long as nothing leaks the keys).
+The third way is an L2TP tunnel socket over UDP/IPv6 bound to ::, which
+is found by port alone.
 
-A querier that follows RFC 3376 section 6.4.1 adds nothing for an
-IS_IN record with no sources. Some IGMP snooping switches do act on it.
-We found this on a network where several hosts drop the same source of
-an SSM group within about a second of each other. After the empty
-record the switch (Arista EOS 4.35.4M) removed the host's port from
-every (S, G) entry of the group. The host then lost the traffic from S1
-until the next General Query, which can take the whole query interval
-(125 seconds by default).
+Fix this where the handlers act on the socket:
+- tcp_v4_err() ignores the error if the socket sends IPv6: its
+  icsk_af_ops build an IPv6 header, or it is a request made from an
+  IPv6 SYN. The address alone is not enough, as an IPv6 connection can
+  have a v4-mapped local address.
+- udp_err() and __udp4_lib_err_encap() ignore an IPv6 socket whose
+  local address is neither :: nor v4-mapped, and ipv4_sk_update_pmtu()
+  leaves a cached route of another family alone. The latter covers an
+  unconnected kernel L2TP socket bound to ::, which sends IPv6.
 
-MODE_IS_INCLUDE with no sources is never useful. INCLUDE with an empty
-source list is how RFC 3376 (sections 3.1 and 5.1) describes an
-interface that has no reception state for the group. So skip the record
-header whenever the type is MODE_IS_INCLUDE and there is no source to
-report, whichever query asked for it. pmc->gsquery is still cleared, so
-later queries are answered in full. Empty MODE_IS_EXCLUDE,
-CHANGE_TO_INCLUDE and CHANGE_TO_EXCLUDE records are valid and are still
-sent.
+Also, make mptcpv6_handle_mapped() and mptcp_subflow_tcp_fallback() use
+WRITE_ONCE() so this can't introduce a data race with tcp_v4_err(),
+which now reads icsk_af_ops even while the user owns the socket.
 
-The problem was found from packet captures while debugging
-intermittent multicast loss. The fix was tested on 6.12.117 hosts
-behind that switch: 0 of 76 staggered leaves lost traffic on two
-patched hosts, against 8 of 38 on an unpatched host that ran next to
-them. It was also tested on 7.3.7 (UML) with a veth pair and a script
-that injects the queries. Without the patch the host answers the raced
-query with IS_IN(G, {}). With the patch it sends nothing, and it still
-answers the next General Query with IS_IN(G, {S1}).
+Tested on v7.4-rc7 and on stable 7.3, 6.18, 6.12, 6.6 and 6.1 with KASAN.
+Without the patch, a forged ICMPv4 error triggers the report above
+through each of the three routes; with it, none do. v4-mapped sockets
+and dual-stack sockets that send IPv4 still get their ICMP errors.
 
-Fixes: ad12583f46bc ("[IPV4]: Fix multiple bugs in IGMPv3")
+I found the second and third remote routes during an LLM-based variant
+analysis of netdev patches that had KASAN reports. Hyunwoo Kim found the
+first route.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Reported-by: James Hageman <jhageman@janestreet.com>
-Tested-by: James Hageman <jhageman@janestreet.com>
-Signed-off-by: Eric Hagberg <ehagberg@janestreet.com>
-Link: https://patch.msgid.link/20261211192103.207547-2-ehagberg@janestreet.com
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
+Link: https://lore.kernel.org/netdev/avFvW7nn7GIZmZ-a@v4bel/
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Link: https://patch.msgid.link/20261216080634.11985-1-juanagusnicco@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/igmp.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/ipv4/route.c     |    3 ++-
+ net/ipv4/tcp_ipv4.c  |   28 ++++++++++++++++++++++++++++
+ net/ipv4/udp.c       |   15 ++++++++++++++-
+ net/mptcp/protocol.h |    2 +-
+ net/mptcp/subflow.c  |    2 +-
+ 5 files changed, 46 insertions(+), 4 deletions(-)
 
---- a/net/ipv4/igmp.c
-+++ b/net/ipv4/igmp.c
-@@ -609,7 +609,8 @@ empty_source:
- 		if (type == IGMPV3_ALLOW_NEW_SOURCES ||
- 		    type == IGMPV3_BLOCK_OLD_SOURCES)
- 			return skb;
--		if (pmc->crcount || isquery) {
-+		if (type != IGMPV3_MODE_IS_INCLUDE &&
-+		    (pmc->crcount || isquery)) {
- 			/* make sure we have room for group header */
- 			if (skb && AVAILABLE(skb) < sizeof(struct igmpv3_grec)) {
- 				igmpv3_sendpack(skb);
+--- a/net/ipv4/route.c
++++ b/net/ipv4/route.c
+@@ -1173,7 +1173,8 @@ void ipv4_sk_update_pmtu(struct sk_buff
+ 
+ 	odst = sk_dst_get(sk);
+ 
+-	if (sock_owned_by_user(sk) || !odst) {
++	if (sock_owned_by_user(sk) || !odst ||
++	    odst->ops->family != AF_INET) {
+ 		__ipv4_sk_update_pmtu(skb, sk, mtu);
+ 		goto out;
+ 	}
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -495,6 +495,23 @@ EXPORT_IPV6_MOD(tcp_ld_RTO_revert);
+  *
+  */
+ 
++/* Checks the ops, not sk_family, because v4-mapped sockets and requests
++ * made from an IPv4 SYN are AF_INET6 too but send IPv4.
++ */
++static bool tcp_sk_sends_ipv6(const struct sock *sk)
++{
++#if IS_ENABLED(CONFIG_IPV6)
++	if (sk->sk_family != AF_INET6)
++		return false;
++	if (sk->sk_state == TCP_NEW_SYN_RECV)
++		return inet_reqsk(sk)->rsk_ops->family == AF_INET6;
++	return READ_ONCE(inet_csk(sk)->icsk_af_ops)->net_header_len ==
++	       sizeof(struct ipv6hdr);
++#else
++	return false;
++#endif
++}
++
+ int tcp_v4_err(struct sk_buff *skb, u32 info)
+ {
+ 	const struct iphdr *iph = (const struct iphdr *)skb->data;
+@@ -534,6 +551,11 @@ int tcp_v4_err(struct sk_buff *skb, u32
+ 
+ 	seq = ntohl(th->seq);
+ 	if (sk->sk_state == TCP_NEW_SYN_RECV) {
++		if (unlikely(tcp_sk_sends_ipv6(sk))) {
++			sock_gen_put(sk);
++			__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);
++			return -ENOENT;
++		}
+ 		tcp_req_err(sk, seq, type == ICMP_PARAMETERPROB ||
+ 				     type == ICMP_TIME_EXCEEDED ||
+ 				     (type == ICMP_DEST_UNREACH &&
+@@ -547,6 +569,12 @@ int tcp_v4_err(struct sk_buff *skb, u32
+ 	}
+ 
+ 	bh_lock_sock(sk);
++	if (unlikely(tcp_sk_sends_ipv6(sk))) {
++		bh_unlock_sock(sk);
++		sock_put(sk);
++		__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);
++		return -ENOENT;
++	}
+ 	/* If too many ICMPs get dropped on busy
+ 	 * servers this needs to be solved differently.
+ 	 * We do take care of PMTU discovery (RFC1191) special case :
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -870,6 +870,17 @@ static int __udp4_lib_err_encap_no_sk(st
+ 	return -ENOENT;
+ }
+ 
++static bool inet6_sk_no_ipv4_addr(const struct sock *sk)
++{
++#if IS_ENABLED(CONFIG_IPV6)
++	return sk->sk_family == AF_INET6 &&
++	       !ipv6_addr_any(&sk->sk_v6_rcv_saddr) &&
++	       !ipv6_addr_v4mapped(&sk->sk_v6_rcv_saddr);
++#else
++	return false;
++#endif
++}
++
+ /* Try to match ICMP errors to UDP tunnels by looking up a socket without
+  * reversing source and destination port: this will match tunnels that force the
+  * same destination port on both endpoints (e.g. VXLAN, GENEVE). Note that
+@@ -924,7 +935,7 @@ static struct sock *__udp4_lib_err_encap
+ 		up = udp_sk(sk);
+ 
+ 		lookup = READ_ONCE(up->encap_err_lookup);
+-		if (!lookup || lookup(sk, skb))
++		if (!lookup || inet6_sk_no_ipv4_addr(sk) || lookup(sk, skb))
+ 			sk = NULL;
+ 	}
+ 
+@@ -966,6 +977,8 @@ int __udp4_lib_err(struct sk_buff *skb,
+ 			       iph->saddr, uh->source, skb->dev->ifindex,
+ 			       inet_sdif(skb), udptable, NULL);
+ 
++	if (sk && unlikely(inet6_sk_no_ipv4_addr(sk)))
++		sk = NULL;
+ 	if (!sk || READ_ONCE(udp_sk(sk)->encap_type)) {
+ 		/* No socket for error: try tunnels before discarding */
+ 		if (static_branch_unlikely(&udp_encap_needed_key)) {
+--- a/net/mptcp/protocol.h
++++ b/net/mptcp/protocol.h
+@@ -877,7 +877,7 @@ static inline void mptcp_subflow_tcp_fal
+ 	sk->sk_write_space = sk_stream_write_space;
+ 	sk->sk_error_report = ctx->tcp_error_report;
+ 
+-	inet_csk(sk)->icsk_af_ops = ctx->icsk_af_ops;
++	WRITE_ONCE(inet_csk(sk)->icsk_af_ops, ctx->icsk_af_ops);
+ }
+ 
+ void __init mptcp_proto_init(void);
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -1651,7 +1651,7 @@ void mptcpv6_handle_mapped(struct sock *
+ 		return;
+ 
+ 	subflow->icsk_af_ops = icsk->icsk_af_ops;
+-	icsk->icsk_af_ops = target;
++	WRITE_ONCE(icsk->icsk_af_ops, target);
+ }
+ #endif
+ 
 
 
