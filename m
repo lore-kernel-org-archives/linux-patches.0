@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868666;
-	b=PkqWoGXbToXCsOkI39vSosrEdgNHBqRL8WyUujUNeZ9xm2PJgT0rJgUy/zLsSuBGg0yJ
-	 3BXeSd/TjDq1jGVKwcvbo6X5211hsMun7DaZOHhQV3ax+onT6JmG2Zwooi/+jranvlhDE
-	 uDwydGYpoLtTYoIdCcurv3p005r53Vnwn7Sh21NG0A5fiPIR4O+ARkIKCYbqsNxu8HqaS
-	 VZvQa/R/nhskCWl8xQiHUgK1RByCW/Xf2Ltjw5X6FEzWusRefOnHOh6FV113MfS0VXE3O
-	 dPCSkjXNUR3yMXKus7oROPXrB8uyRCbTuNf6KqUt/qF0mF0oyqcVGQ2GHmMQFrrfSnw==
+	t=1797868668;
+	b=MEDE5eD7EGqP3QOrWRTPzpIjt7wRajEv4tRUL/Th2j67c807vRASjRuFii+hQThYCF+s
+	 pY5rNvVoJfhtKK09LMKsyLMjR2FKLfKBF5RvMWet1ZVS4gflHlPq+OiPoT8h2QoMjEPkm
+	 igU+Uki2C8EmaIfkOYQS+DXfohzbCo66TCJzGj/d02ZP2JwBE8ydNdclnTeQay1I4ZAao
+	 t1WyYiT5ZqVcO4C1uBCbAOywij//whFJdhqR2h4WBuRbyI5Rzv/RzJHYgBdmqs6zrCSSI
+	 LokKSuFIPFbxQw1wdpW79lACbpz6FmbNhRsNTyY7wHUk4n6vs0cqrFudb2rSDY+mEzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868668;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WBwF9vWeFJbVL7y0N7mXy4Z47yduzYgT/2Bd2C0Ikuc=;
-	b=NdhO9/bqR7Xuiwv7Lf2XgnkL8wvhuptjnhLDGmFK8BVAD1+Jou8B0icKEwyK865OE20R
-	 PjcMKRFMcUtYJIUN5HtJsXQpJ4iIRED/C07yc58jToJH81E0Rumyd4ztYH0t0d7oBRloK
-	 YCPkEjHfA3NjnJaLSE7UGu6R0m/TfM+8YxZR8h5dkUsZWVrG1knKYTukf7A7VuuLxLGPk
-	 uEpDupJx5+2dhPeYCqubhgkyN+L/AJWH7/CDWo0svROKJzORoczcuN4w3edQeh69FFvgd
-	 T9AKgcdy47+sNvMLNFVefHGHaIdVu4IV80JpbJnQ/OjxVbaG+093oASVutZ+5r3IwqA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=V0uXq8PEqbOeMqCi1u4SWG1SIFpFN38OVgjQ72gZckA=;
+	b=QJYH4/fA6oVCekatU9w2m2Giv6yM5hDDLMfw6P9sqeo2thXXLPpBx8BBHz7rXrb+XakQ
+	 hB/oQBlw/5JEJP+sgJf4RPPVi8gRmqiwNE99ac+j01o8aXAjP5EXzvdJsstv+PGkGgQkC
+	 nc5zWnOiM5Y9m8Z3dZqo0P4na3DzBaqhsdQV7Dr1WF4rINQwnazjIMBaWqKybu62DWbHW
+	 P3wYRwwIB7uZFRpeVH+CrCvWiGKgIwJ9tSdvv5/VBrBOzkbs68Fz2fHYHQo5E6PD2zrUK
+	 Jb3iOcJW8s9xgM2b3VfNbP9jBDRqBVceOgoh3eljZxED+b2mQSOZbHVstuahX7HRh3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tA+dKx1X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wzr+5clr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5184B606A31A;
-	Mon, 21 Dec 2026 15:57:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA0E606A31A;
+	Mon, 21 Dec 2026 15:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tA+dKx1X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B232E1F000D9;
-	Mon, 21 Dec 2026 15:57:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wzr+5clr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39AF21F000D9;
+	Mon, 21 Dec 2026 15:57:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868666;
-	bh=WBwF9vWeFJbVL7y0N7mXy4Z47yduzYgT/2Bd2C0Ikuc=;
+	s=korg; t=1797868668;
+	bh=V0uXq8PEqbOeMqCi1u4SWG1SIFpFN38OVgjQ72gZckA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tA+dKx1XXMWRfG01ISHmaEYi0cHVcWPTpxOhRpP8aeAitKuHJWNJUyPfR+HVKHhYi
-	 KNSbgaeo7BIneJTkx+Y0masEoEG9d4YKydUKXdHBnKIINry4f3N9UW80Hs4Y2B3WXq
-	 sRDbsAEATT3f0PYcvmsHNS7eTdA7ojrvKa7Ertto=
+	b=Wzr+5clrbKd+CRs+hKcowRBxnO0YQJpDTLobpEECXOrN/0etDqJCHwI7h0b/YYhmV
+	 BuzsNmdwyJwBeAdxtZDZrRlt6kMMuhAsrM7BgsYJpTcjgXzaX0nlfqS0fR7ruZFfqC
+	 b1eUOs9DbeeNJaWA/kBpnODyHb4prcj005LRVJc8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Nils=20B=C3=BCchner?= <nils@buechner.me>,
-	Ulf Hansson <ulfh@kernel.org>,
+	Jeremy Dean Clifton <deaner92@yahoo.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 089/359] pmdomain: mediatek: Dont power off default-off domains in probe cleanup
-Date: Mon, 21 Dec 2026 16:49:49 +0100
-Message-ID: <20261221155108.119142885@linuxfoundation.org>
+Subject: [PATCH 7.3 090/359] Bluetooth: hci_conn: Refuse new connections once HCI_UP is cleared
+Date: Mon, 21 Dec 2026 16:49:50 +0100
+Message-ID: <20261221155108.143163880@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -62,81 +62,60 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Nils Büchner <nils@buechner.me>
+From: Jeremy Dean Clifton <deaner92@yahoo.com>
 
-[ Upstream commit 18aa3ee4772f621c77d049c7650092dd51e219dd ]
+[ Upstream commit 56abe5c17b4d7e3bdc83b9671549f407a7113ceb ]
 
-scpsys_remove_one_domain() runs the power-off sequence for every domain
-that reads back as on. Domains with MTK_SCPD_KEEP_DEFAULT_OFF are
-registered with genpd as off and are never powered on by the driver
-before the provider is added, so their clocks are not enabled. When the
-bootloader left such a domain on and scpsys_probe() fails (typically
--EPROBE_DEFER) after it was added, the cleanup disables those clocks
-anyway, triggering "already disabled"/"already unprepared" warnings from
-the clock core.
+hci_dev_close_sync() clears HCI_UP and later calls hci_conn_hash_flush()
+to delete every connection. A connection created by __hci_conn_add()
+after the flush has run is never deleted. It keeps the hci_dev_hold()
+reference and the sysfs device taken in __hci_conn_add(), so the
+hci_dev is never freed, and its works can still be queued after the
+workqueue is drained.
 
-Seen on MT8183 Juniper once the audio domain is KEEP_DEFAULT_OFF: six
-clk_core_disable/unprepare WARNs with backtraces on every boot.
+Check HCI_UP in __hci_conn_add(), which serves both hci_conn_add() and
+hci_conn_add_unset(). All callers hold hdev->lock: the HCI event
+handlers, create_pa_complete() in hci_sync.c, and the l2cap, sco, iso
+and mgmt paths that reach the hci_connect_*() and hci_bind_*() helpers.
+hci_conn_hash_flush() runs under hdev->lock too, so a connection is
+either added before the flush and deleted by it, or refused.
 
-Skip the power-off sequence for these domains; only drop the clock
-references.
+Also include lockdep_assert_held() so the locking rule is checked.
 
-Runtime-tested on an Acer Chromebook Spin 311 (MT8183, juniper) with a
-7.0-based kernel (the hardware is not set up to boot mainline);
-build-tested on mainline with W=1. On the device with the audio
-domain marked MTK_SCPD_KEEP_DEFAULT_OFF: the six clk core warnings on
-the deferred first probe are gone and audio still works.
-
-The change and this changelog were drafted with an AI coding assistant
-during a debugging session on the hardware; they were reviewed and
-tested by the submitter.
-
-Fixes: c1f3163d8ff3 ("soc: mediatek: pm-domains: Add default power off flag")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nils Büchner <nils@buechner.me>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Placed the MTK_SCPD_KEEP_DEFAULT_OFF guard before the existing powered_on check in scpsys_remove_one_domain(). ]
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Jeremy Dean Clifton <deaner92@yahoo.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pmdomain/mediatek/mtk-pm-domains.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ net/bluetooth/hci_conn.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index c8d4778426b04..33f37b72c58ea 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -1087,6 +1087,16 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd, bool powered_on)
- 			"failed to remove domain '%s' : %d - state may be inconsistent\n",
- 			pd->genpd.name, ret);
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index 54ef17b0764a0..e86b7a310ad60 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -1043,6 +1043,15 @@ static struct hci_conn *__hci_conn_add(struct hci_dev *hdev, int type,
+ 	struct hci_conn *conn;
+ 	struct smp_irk *irk = NULL;
  
-+	/*
-+	 * Domains with MTK_SCPD_KEEP_DEFAULT_OFF are registered as off and were
-+	 * never powered on by this driver (nothing can use them before the
-+	 * provider is added), so their clocks were never enabled. If the
-+	 * bootloader left one on, running the power-off sequence here would
-+	 * disable clocks that are not enabled.
-+	 */
-+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
-+		goto put_clocks;
++	lockdep_assert_held(&hdev->lock);
 +
- 	if (powered_on) {
- 		if (scpsys->soc_data->type == SCPSYS_MTCMOS_TYPE_HW_VOTER)
- 			scpsys_hwv_power_off_internal(pd);
-@@ -1094,6 +1104,7 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd, bool powered_on)
- 			scpsys_power_off_internal(pd);
- 	}
- 
-+put_clocks:
- 	clk_bulk_put(pd->num_clks, pd->clks);
- 	clk_bulk_put(pd->num_subsys_clks, pd->subsys_clks);
- }
++	/* hci_dev_close_sync() clears HCI_UP before hci_conn_hash_flush().
++	 * A connection added after that would never be flushed, so refuse
++	 * it. The caller holds hdev->lock, which the flush also takes.
++	 */
++	if (!test_bit(HCI_UP, &hdev->flags))
++		return ERR_PTR(-ENETDOWN);
++
+ 	switch (type) {
+ 	case ACL_LINK:
+ 		if (!hdev->acl_mtu)
 -- 
 2.53.0
 
