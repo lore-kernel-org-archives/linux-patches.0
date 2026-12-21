@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874424;
-	b=aMd2zDkgoStZ1ZnVqHEaR88YIdzfYfINW+V/zrlMweRjfaT8IcO2/tq9ZXxVu4QwoyJP
-	 TOht5oaYfD+xKTRWAJXvN1ybFo2DCxQHr/mBRy0hVFhsF415tP1iDgHwMW3vjxOqq5ut6
-	 y81MNhw68JYZltz9+eVHD1Bh4VY4EQmuwamUoYbExCuyQTc07/mD9WUlsZCr5Q2M8XtRK
-	 tCd8t+6tmgvcX/D5+jQ2Sp4TQud0eCSahUKK1x3HgaIK5+UO4SRw5imZoIZXkBwZcxKGg
-	 xjdYNBlr0L+3w549CeuAFEDs4RENOIrEaB8C2Z4Ps7MT/YUfhGHQ/CTuZEa0ijZlBUQ==
+	t=1797874426;
+	b=dECklHkUE5DZkChQFUp9Kr6GgRMMcl97efXN9PMIIhAqIrrEETZIQ7EggYZe2heBhzgD
+	 Y1QmT/y5zRFuD+LGAT7/GgnZG1l5L2UngoveDDJMjxzdZkEYbu3KwEDfb8Jfet3/t3wn4
+	 5lFHaeQ3npKzaKn5HN9cpT4Bf3B5jAJlEy4INKxuV9HEwv+SO2t08fuhFl2VItieG+Rz7
+	 yGz5Ud+WMkIlBf2gf0B11PDOc7p9car/t+LHOvuwnYg5/0UerobJwQ8O5qWZzytr/hnPz
+	 xSYudRUpl/MFhkgwwxlaPeqdv7gMTDf5IbTEA1Z9MTwGGSYS8womwXI1WZruSo9lFKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874426;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=QxgzTTzVOkc5pSIdxqFAFQRg2uSLno8ajmZGFG/c4C4=;
-	b=nMPsE7VMS9XS0QuerkV5G3J+UhUJndK99LhhE1Fi6t8oh3PWrdR1nBtt2OFcLxP1VUE7
-	 q5iJh4bu7ZZBa3sf2B7He01v4KYbVr1So3HR/3aFQMvc3yJnHBLfstG3JKxEUxdYfABAj
-	 vNZqnL1ZIvUc7TfOmLf3yZgnjXl4eg6C+hfZ9nFWm2FcWhkdXSzDsMp8SF0YUaikLAmZG
-	 iCPGduVENnwRBpaeApY1QAAIyk1+RRGpXZUAjXc8tRVbIODcM6LyMxs1pdPrSRqwwSylD
-	 AO8njwcLdyKVuRiRhMX8Ij3CuR7xk/0/oeVXVciQHTFgRDk011iXBki+XY2QjAW9CEw==
+	bh=nHTqgE8EC341nzVxc8fk24BIA4YB4GrkNxbfyPKVjRs=;
+	b=13Mkg1Of9hnstDsDQ4his+Jtuh82mGMrwyaLNK3DM9yDO8rsgFJiW6qZb9S+bkcHUw2B
+	 OW4ZqmQ4xwk7wjXnrnN4hNASIBakBFfeLgzlGAOzpe2+MyVTr6HahvgEnVlYFtpIHlObw
+	 uz9OnsK3D2pM+0uE6T/UATCEn7bfsk01hRRJFz+Al2Y80BZG/kg4VvjSxx0CWU6UaaAmP
+	 G82Z3RHO1cYR1b2fyNcdyS2WsaL6+39leLznv++0r9VfNaHzfgt8AmkjZbvKOy6hNZPUF
+	 mJJMnQu0qA/o/WU87L3ShwM1DVOKfi6N+tHDvBQC5bctx5vXW9SroipQ7DiUO+HsmQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knZx4FnV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjScd0Hd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA685611576D;
-	Mon, 21 Dec 2026 17:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 416EA611577C;
+	Mon, 21 Dec 2026 17:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knZx4FnV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1C51F000E8;
-	Mon, 21 Dec 2026 17:33:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjScd0Hd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346981F000DC;
+	Mon, 21 Dec 2026 17:33:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874424;
-	bh=QxgzTTzVOkc5pSIdxqFAFQRg2uSLno8ajmZGFG/c4C4=;
+	s=k20260515; t=1797874426;
+	bh=nHTqgE8EC341nzVxc8fk24BIA4YB4GrkNxbfyPKVjRs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=knZx4FnV1cawMMZzVxW4PR77zbGdxs2K2PDH5x0VDDa68T/TXI4aWfIZjlSPH/Fg3
-	 mTU7jXOKb5Ed/yEt8HNgfd3NO2Nv1mj0gOYDdXRUThYNf7swat3H0F+iDRKVLGbndn
-	 CLRoLkqdFv9uvKizr1xKUEAwYZgQ2b+/HyDMqz0LSDe7FRIUn7Uj7nkwEfpua+Ygg7
-	 kWhakNkUKo7FAO7CkQcStHhgsH/KHWMsNM9N8twWwoHejZGSVclL/taGLCMJLfeCVw
-	 Tm1HBkx6XieY8b6PZ3+bFN5NJrnMpeUFpVDmdH1DToo14EQzjSKv/Nuqq/2lH+av+E
-	 L2as9AZD7J5TA==
+	b=UjScd0HdqYmsco2/tq1V5lVFWTFeU6SX35yvAM+jyGDVVVuwv8IEgq8yGfFgDz+JT
+	 BjWiTFGWtwEgs7m+KO0h0Px4F6sXgIwYXR4iqQNf+FSUsFyN7BZCTcZzU97EAuXJIq
+	 14pc1MScZgQ+nyHnI1Fj6+C46W+aDjs/FuIRocBwhNSUNG5oKVclj2IEuPF9lreOBr
+	 AOtONXHfYU22ESzZE/8Qfc2AHS39VQwXmJeu42ZNXTzmSi7apyKEY7SuS84sO4SZnz
+	 8WhMUG8puo5izc90YxFYapHWJ23xdFauoXTWqyPhsd/aXcktLnAeJQJiWsE86NiR3z
+	 0hzkOlJvksD8A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bharat Dev Burman <bharat.singh7924@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Myeonghun Pak <mhun512@gmail.com>,
+	Ijae Kim <ae878000@gmail.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda/realtek: Enable mute LED on HP Pavilion Gaming 15 dk-2xxx
-Date: Mon, 21 Dec 2026 11:59:29 -0500
-Message-ID: <20261221171316.1184659-654-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] PNP: Detach device after resource transition failure
+Date: Mon, 21 Dec 2026 11:59:30 -0500
+Message-ID: <20261221171316.1184659-655-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,308 +70,307 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bharat Dev Burman <bharat.singh7924@gmail.com>
+From: Myeonghun Pak <mhun512@gmail.com>
 
-[ Upstream commit c79cbc470fe20824274229622b02061c1e506fcb ]
+[ Upstream commit d54229a6b6d68296a4d9c5067c3bc061da639a66 ]
 
-The mute LED on the HP Pavilion Gaming 15 dk-2xxx (PCI SSID 103c:88e5)
-does not work out of the box.
+pnp_device_probe() attaches the PNP device before it activates or
+disables its resources.  The attach changes the status from PNP_READY
+to PNP_ATTACHED, but errors from either resource transition return
+directly and leave that status behind.  A later bind or manual PNP
+configuration attempt then sees a device that is still marked in use.
 
-Add a quirk entry to map this device to ALC245_FIXUP_HP_MUTE_LED_COEFBIT,
-which was verified to control the mute LED properly by a laptop owner
-via hda-verb testing.
+Route both errors through the existing failure path so it restores the
+status to PNP_READY.  Do not disable the device or clean its resources:
+pnp_activate_dev() only marks it active after a successful start, while
+pnp_disable_dev() preserves the active state and resource table when
+stopping fails.
 
-Signed-off-by: Bharat Dev Burman <bharat.singh7924@gmail.com>
-Link: https://patch.msgid.link/20261208232657.19592-2-bharat.singh7924@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+This issue was identified during our ongoing static-analysis research while
+reviewing kernel code.
+
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Link: https://patch.msgid.link/20260910203727.63489-1-mhun512@gmail.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The mute LED on the HP Pavilion Gaming 15 dk-2xxx stays dead because
-this 7.3.6 tree never maps PCI SSID `103c:88e5` to the coefficient-bit
-fixup that already drives the same LED on other HP models. That is a
-one-entry hardware quirk, and it belongs in this tree.
+Backport `d54229a6b6d6` to the checked-out **v7.3.6** tree. A failed PNP
+resource transition leaves an unbound device marked `PNP_ATTACHED`. Even
+after the original resource problem clears, that stale status blocks
+another bind and prevents an administrator from reconfiguring the
+device. The patch restores `PNP_READY` on both error paths, preserves
+the original error, and applies cleanly.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subject: `ALSA: hda/realtek:` / **Enable** / map HP
-Pavilion Gaming 15 dk-2xxx so its mute LED works.
+| Step | Record: |
+|---|---|
+| 1.1 | **PNP**, verb **Detach**. Release the attachment acquired by
+`pnp_device_probe()` when activation or disabling fails. |
+| 1.2 | `Co-developed-by: Ijae Kim <ae878000@gmail.com>` · `Signed-off-
+by: Ijae Kim <ae878000@gmail.com>` · `Signed-off-by: Myeonghun Pak
+<mhun512@gmail.com>` · `Signed-off-by: Rafael J. Wysocki
+<rafael.j.wysocki@intel.com>`. The fifth trailer is the [Link to the
+original submission](https://patch.msgid.link/20260910203727.63489-1-
+mhun512@gmail.com). |
+| 1.3 | The authors found the issue through static analysis. Both
+resource-error returns bypass detach after a successful attach. The
+reported consequence is a device that appears busy on a subsequent bind
+or configuration attempt. The message gives no affected version,
+hardware incident, or crash trace. |
+| 1.4 | This is an explicit error-recovery fix. The missing operation
+releases a software attachment acquired earlier in the same probe. |
 
-**Step 1.2.** Tags in the upstream commit
-`c79cbc470fe20824274229622b02061c1e506fcb`:
-- Signed-off-by: Bharat Dev Burman `<bharat.singh7924@gmail.com>`
-- Link: `https://patch.msgid.link/20261208232657.19592-2-
-  bharat.singh7924@gmail.com`
-- Signed-off-by: Takashi Iwai `<tiwai@suse.de>`
-- No `Fixes:` tag (expected for this review)
-- No `Reported-by:` / `Tested-by:` / `Reviewed-by:` in the git message
-- The v2 email was sent **Cc: stable@vger.kernel.org** and to `linux-
-  sound@vger.kernel.org`. Takashi Iwai (HDA maintainer) and Realtek’s
-  Kailang Yang were on the recipients. The stable Cc is in the mail
-  headers, not a `Cc:` trailer in the committed text.
+### Phase 2 — Diff and correctness
 
-**Step 1.3.** The mute LED on HP Pavilion Gaming 15 dk-2xxx (PCI SSID
-`103c:88e5`) does not work out of the box. The author maps it to
-`ALC245_FIXUP_HP_MUTE_LED_COEFBIT`, which a laptop owner checked with
-`hda-verb`. No stack trace, no version range, no crash. The failure is a
-dead mute LED.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, one hunk, one function. `drivers/pnp/driver.c`,
+**+2/−2**, entirely within `pnp_device_probe()`. |
+| 2.2 | For an inactive device requiring activation, a negative
+`pnp_activate_dev()` result now goes to `fail`. For an active device
+whose driver requests disabling, a negative `pnp_disable_dev()` result
+takes the same path. Both previously returned immediately. |
+| 2.3 | The bug is an unbalanced attach. `pnp_device_attach()` changes
+`PNP_READY` to `PNP_ATTACHED`. At `fail`, `pnp_device_detach()` restores
+`PNP_READY` under `pnp_lock`, then probe returns the original error. |
+| 2.4 | The cleanup matches the operation that succeeded. Activation
+sets `active` only after a successful start. A failed stop returns
+before `pnp_disable_dev()` clears `active` or cleans the resource table.
+Detach itself only updates attachment status. The initial attach failure
+still returns directly, protecting an existing attachment. [Probe and
+detach](/home/sasha/linux-cve/drivers/pnp/driver.c:60) · [Resource
+transitions](/home/sasha/linux-cve/drivers/pnp/manager.c:383) |
 
-**Step 1.4.** This is not a disguised cleanup. The subject and body
-describe a missing device quirk.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces both direct returns to `1da177e4c3f4`, the initial
+Linux 2.6.12-rc2 Git snapshot. Both are visible in that snapshot. Git
+establishes that lower bound, but cannot identify the original pre-Git
+introduction. |
+| 3.2 | There is no `Fixes:` trailer. I checked the blamed snapshot
+directly and verified it is an ancestor of this checkout. |
+| 3.3 | The relevant intervening change is `e0f03e87fc6f2`, which moved
+hardware disabling out of `pnp_device_detach()` and into removal. It is
+an ancestor of local `HEAD`. More recent changes to `driver.c` include
+allocation conversions and an ISAPNP uevent fix. |
+| 3.4 | The path-limited author search found no earlier `drivers/pnp`
+commit by Myeonghun Pak in local history. The PNP maintainer listed in
+`MAINTAINERS` is Rafael J. Wysocki, who signed this commit. [PNP
+maintainer entry](/home/sasha/linux-cve/MAINTAINERS:21696) |
+| 3.5 | No prerequisite backport is needed. The local detach helper
+already has the required semantics, and the entire local `driver.c`
+matches the candidate’s parent blob. |
 
-**Step 2.1.** One file, `sound/hda/codecs/realtek/alc269.c`: **+2 /
-−0**. The only change is a new row in `alc269_fixup_tbl[]`. Scope:
-single-file data-table addition.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2.** Before, SSID `103c:88e5` is absent, so probe falls through
-to the HP vendor quirk `ALC269_FIXUP_HP_MUTE_LED`. That path only
-programs a VREF mute LED when DMI contains `HP_Mute_LED_%d_%x`. After,
-the SSID matches `ALC245_FIXUP_HP_MUTE_LED_COEFBIT` during
-`alc269_probe()` and the coefficient-bit LED callback is installed at
-pre-probe. Only this PCI subsystem ID takes the new path.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by patch ID. `-a` found one
+revision, v1. The saved thread contains the patch and Rafael Wysocki’s
+upstream acceptance. His reply requested no changes and made no stable
+recommendation. [Submission](https://patch.msgid.link/20260910203727.634
+89-1-mhun512@gmail.com) · [Maintainer
+reply](https://lore.kernel.org/linux-acpi/CAJZ5v0gsa3ybAQvusfO0WZX+ZjK9L
+GOD3HUWHiO+5HVC8WUXgg@mail.gmail.com/) |
+| 4.2 | `b4 dig -w` identified both authors, Rafael Wysocki, `linux-
+acpi`, and `linux-kernel`. Maintainer acceptance is verified. The thread
+contains no independent test report or formal review trailer. |
+| 4.3 | The `Link:` leads to the static-analysis submission. Neither
+message identifies an affected user or machine. A separate incident
+report and the number of affected users remain unverified. |
+| 4.4 | `b4` identified a standalone `[PATCH]`. The matched thread and
+diff identify no companion patch. |
+| 4.5 | Separate stable-list discussion remains **unverified**. Direct
+archive searches returned HTTP 403 or 503, mirror requests timed out,
+and web search returned no match. This did not affect the decision. |
 
-**Step 2.3.** Hardware quirk. `alc245_fixup_hp_mute_led_coefbit()` sets
-coefficient index `0x0b`, mask `3 << 2`, on `2 << 2`, off `1 << 2`, then
-registers `coef_mute_led_set`. The same fixup is already used for other
-HP SSIDs in this file, including `103c:88ee`.
+### Phase 5 — Call paths and user impact
 
-**Step 2.4.** The change is the usual `SND_PCI_QUIRK` line, limited to
-one SSID, and it reuses an existing fixup. A wrong coefficient would
-affect only this laptop’s LED path; the owner’s `hda-verb` check and the
-identical programming on nearby HP boards make that unlikely. No API,
-locking, or control-flow change.
+| Step | Record: |
+|---|---|
+| 5.1 | `pnp_device_probe()` is the only modified function. |
+| 5.2 | It is the PNP bus `.probe` callback. The generic driver core
+invokes it through `call_driver_probe()`. There is also a direct caller
+through the bus callback in `pnp_request_card_device()`. On probe
+failure, that caller clears the generic driver and card link, leaving
+the PNP probe responsible for its attachment status. [Bus
+callback](/home/sasha/linux-cve/drivers/pnp/driver.c:277) · [Card-device
+caller](/home/sasha/linux-cve/drivers/pnp/card.c:332) |
+| 5.3 | Probe calls attach, conditionally activates or disables
+resources, and then can match an ID and invoke the driver’s probe. The
+two failures occur before the driver callback and before assignment of
+`pnp_dev->driver`. The generic failed-probe cleanup also skips the bus
+remove callback. [PNP probe](/home/sasha/linux-
+cve/drivers/pnp/driver.c:82) · [Driver-core failure
+path](/home/sasha/linux-cve/drivers/base/dd.c:707) |
+| 5.4 | A sysfs bind on a matching device reaches
+`device_driver_attach()`, `__driver_probe_device()`, `really_probe()`,
+and the bus probe. A subsequent attach sees the stale status and returns
+`-EBUSY`. Independently, `resources_store()` checks `PNP_ATTACHED`
+before interpreting any configuration command and returns `-EBUSY`
+itself. [Manual bind](/home/sasha/linux-cve/drivers/base/bus.c:258) ·
+[Resource write](/home/sasha/linux-cve/drivers/pnp/interface.c:336) |
+| 5.5 | Two local paths corroborate the intended cleanup. The same PNP
+probe already detaches when the driver callback fails. The `aha152x`
+driver explicitly pairs successful PNP attach with detach when
+activation fails. [Existing probe cleanup](/home/sasha/linux-
+cve/drivers/pnp/driver.c:113) · [SCSI driver example](/home/sasha/linux-
+cve/drivers/scsi/aha152x.c:3251) |
 
-## Phase 3: Git history
+### Phase 6 — Applicability to this checkout
 
-**Step 3.1.** `ALC245_FIXUP_HP_MUTE_LED_COEFBIT` and
-`alc245_fixup_hp_mute_led_coefbit()` are in
-`v7.3.6:sound/hda/codecs/realtek/alc269.c` (enum at line 4389, fixup
-entry at line 6954). The function body arrived with the Realtek driver
-split `aeeb85f26c3bb` (2025-07-11), which is an ancestor of `v7.3.6`. At
-`v7.3.6` the table already has the neighbors this patch inserts between:
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` reported **v7.3.6** at `1a0388846138`. The
+Makefile agrees. Both faulty returns are present at lines 99 and 105.
+[Local code](/home/sasha/linux-cve/drivers/pnp/driver.c:95) |
+| 6.2 | `git apply --check` passed. The checked-out file and upstream
+preimage both hash to `6d58b146508136b00dc78eee20120308d4cc74df`. No
+backport adjustment is required. |
+| 6.3 | The local file still contains both direct returns. Inspection of
+the generic and card-device failure paths found no compensating detach.
+|
 
-```
-103c:88dd  HP Pavilion 15z-ec200          ALC285_FIXUP_HP_MUTE_LED
-103c:88eb  HP Victus 16-e0xxx
-ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT
-103c:88ed  HP Victus 16-e0xxx (MB 88ED)
-ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT
-```
+### Phase 7 — Subsystem context
 
-`103c:88e5` is not in that file at `v7.3.6`, and `git grep 0x88e5 v7.3.6
--- sound/` is empty. Upstream `c79cbc470fe` is not an ancestor of
-`v7.3.6`.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** within the PNP subsystem. This is shared probe
+code for PNP devices. The local configuration enables `CONFIG_PNP`.
+[Kconfig](/home/sasha/linux-cve/drivers/pnp/Kconfig:6) |
+| 7.2 | The subsystem remains maintained. Its recent path history
+includes ACPI PNP changes and a distinct card-registration cleanup fix,
+`fcdae14b64e9a`. The two returns under review substantially predate that
+work. |
 
-**Step 3.2.** No `Fixes:` tag. Nothing to follow. The missing row is an
-omission, not a regression of a specific earlier commit.
+### Phase 8 — Impact and risk
 
-**Step 3.3.** Recent history of `alc269.c` is a stream of the same kind
-of SSID quirk. This patch does not depend on another commit in a series.
-The message-id suffix `-2` is the v2 submission, not patch 2/N.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users need a PNP device and a driver requiring the
+relevant transition. In-tree examples include the 8250 PNP serial driver
+with default flags and the Sound Blaster 16 PNP card driver with
+`PNP_DRIVER_RES_DISABLE`. [Serial driver](/home/sasha/linux-
+cve/drivers/tty/serial/8250/8250_pnp.c:518) · [Sound
+driver](/home/sasha/linux-cve/sound/isa/sb/sb16.c:608) |
+| 8.2 | Triggering requires a successful attach followed by an
+activation or disable error. No timing race is required. Frequency in
+deployed systems is unknown. Automatic probing can reach the code. The
+verified manual interfaces are owner-writable by default, with mode
+`0200` for bind and `0644` for resources. |
+| 8.3 | **MEDIUM** severity. A single resource failure can keep the
+affected device unavailable on later attempts, even when those attempts
+could otherwise succeed. The verified consequence is loss of device use
+and configuration access. |
+| 8.4 | Benefit outweighs the low regression risk. The patch lets a
+subsequent operation retry the actual hardware transition. Its only
+added action is the existing status rollback on two post-attach errors.
+|
 
-**Step 3.4.** Bharat Dev Burman also added `72919c57a055f` (“ALSA:
-hda/realtek: add HP Victus 16-e0xxx mute LED quirk”) in this file.
-Takashi Iwai committed the upstream patch.
+### Phase 9 — Synthesis and stable criteria
 
-**Step 3.5.** No prerequisite commit. The enum, the fixup function, and
-`snd_hda_gen_add_mute_led_cdev()` are already in this tree. The patch
-can stand alone.
+**9.1 Record:** The case for backporting rests on a directly verified
+recovery failure, an exact source match, and two narrowly scoped
+replacements. The limits are the unknown field frequency and lack of a
+physical-device test. Neither is needed to establish why the stale
+status blocks recovery.
 
-## Phase 4: Mailing list
+**9.2 Record:**
 
-**Step 4.1.** `b4 dig -c c79cbc470fe20824274229622b02061c1e506fcb` found
-the thread:
-- v1 (2026-12-06): https://patch.msgid.link/20261206163627.87681-1-
-  bharat.singh7924@gmail.com
-- v2 (2026-12-09): https://patch.msgid.link/20261208232657.19592-2-
-  bharat.singh7924@gmail.com
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Patched `driver.o` compiled
+against the local configuration. An isolated test of the actual probe,
+attach, detach, activate, and disable function bodies passed with mocked
+low-level operations. |
+| Fixes a real user-visible bug | **PASS** | Both bind and manual
+resource configuration consult the stale attachment state. |
+| Important issue | **PASS** | Device availability and administrator
+recovery are impaired. This meets the local rules’ provision for
+concrete user-impacting failures. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:14) |
+| Small and contained | **PASS** | Two replaced statements in one
+function. |
+| No new feature or API | **PASS** | Both branches reuse an existing
+cleanup label and helper. |
+| Applies to this tree | **PASS** | Identical preimage, successful apply
+check, and successful object build. |
 
-v1 and v2 add the same two lines. Takashi rejected v1 only because the
-context did not match (`88eb` had changed): “The patch can't be applied
-either Linus upstream or sound.git tree for-next branch cleanly. Please
-rebase and resubmit.” v2 was rebased onto the current table. Takashi
-replied “Applied now. Thanks.” No NAK of the quirk itself. v2 is the
-committed revision.
+**9.3 Record:** No exception category is needed. This is a functional
+error-path fix.
 
-**Step 4.2.** `b4 dig -w` recipients include Takashi Iwai, Jaroslav
-Kysela, Kailang Yang, `linux-sound@vger.kernel.org`, and
-`stable@vger.kernel.org`. The maintainer applied it.
+**9.4 Record:** The technical evidence supports backporting the commit
+as written to v7.3.6.
 
-**Step 4.3.** There is no bugzilla or syzbot report. The only user
-evidence is the commit text: a laptop owner confirmed the coefficient
-with `hda-verb`. That is unverified beyond the author’s statement; the
-mail thread does not add a separate test report.
+### Verification
 
-**Step 4.4.** Not a multi-patch series. v2 is a rebase of the same one-
-line quirk.
-
-**Step 4.5.** Lore HTML search returned 403, so a separate stable-list
-archive search could not be read. The v2 message itself was delivered to
-`stable@vger.kernel.org` (`X-Mailing-List: stable@vger.kernel.org` in
-the mbox). Nothing in the thread argues against stable.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** No function body changes. The edited object is
-`alc269_fixup_tbl[]`. The fixup it points at is
-`alc245_fixup_hp_mute_led_coefbit()`. The consumer is `alc269_probe()`.
-
-**Step 5.2.** `alc269_probe()` is the Realtek ALC269 codec `.probe`
-(`alc269.c` line 9784). `snd_hda_pick_fixup()` walks `alc269_fixup_tbl`
-by PCI SSID and returns on the first match
-(`sound/hda/common/auto_parser.c`). If `fixup_id` is already set, later
-pin and vendor lookups do nothing. After this entry matches, the HP
-vendor fallback `ALC269_FIXUP_HP_MUTE_LED` is not used for this machine.
-
-**Step 5.3.** The coefbit fixup, on `HDA_FIXUP_ACT_PRE_PROBE`, fills
-`spec->mute_led_coef` and calls `snd_hda_gen_add_mute_led_cdev(codec,
-coef_mute_led_set)`.
-
-**Step 5.4.** Reachable when the HDA driver probes an ALC269-class codec
-on this laptop (`CONFIG_SND_HDA_CODEC_ALC269`). That is every boot of
-this model, not a syscall an unprivileged user aims at a bug. Other
-machines do not match `103c:88e5`.
-
-**Step 5.5.** The same table already binds
-`ALC245_FIXUP_HP_MUTE_LED_COEFBIT` to many HP SSIDs, including Victus
-`103c:88ee` immediately below the insertion point. This is the
-established pattern, not a new mechanism.
-
-## Phase 6: This tree
-
-**Step 6.1.** Checkout is `v7.3.6-9106-gd1461b6bd0c5b`, Makefile
-`7.3.6`. The quirk table, the coefbit fixup, and the
-`88dd`/`88eb`/`88ed` neighbors are in `v7.3.6`. SSID `103c:88e5` is not.
-The bug is present in this tree. Upstream `c79cbc470fe` is not an
-ancestor of `v7.3.6` (`merge-base --is-ancestor` exit 1).
-
-**Step 6.2.** The v2 hunk context matches `v7.3.6` around the insertion
-(same `88dd`, `88eb`, `88ed`, `88ee` lines). Expected apply: clean, or
-trivial line-number fuzz. The fixup symbol does not need a rename or a
-dependency commit.
-
-**Step 6.3.** No other quirk in `sound/` at `v7.3.6` mentions `0x88e5`.
-Nothing else already programs this SSID.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Sound / HD-audio Realtek codec. **IMPORTANT** for laptop
-audio users, **PERIPHERAL** relative to core kernel: only owners of this
-SSID change behavior.
-
-**Step 7.2.** `alc269.c` is actively receiving SSID quirks (many in the
-recent path-limited log). The fixup this patch reuses has been in the
-file since the 2025 driver split and through `v7.3.6`.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Driver-specific and config-specific: HP Pavilion Gaming 15
-dk-2xxx with PCI subsystem `103c:88e5`, when
-`CONFIG_SND_HDA_CODEC_ALC269` is built.
-
-**Step 8.2.** Trigger is codec probe on that hardware. It is not a race
-and not an unprivileged security trigger. Every boot of that laptop hits
-it.
-
-**Step 8.3.** Failure mode: mute LED does not follow mute state.
-Severity **MEDIUM** as a user-visible hardware defect. It is not an
-oops, hang, or data corruption. `Documentation/process/stable-kernel-
-rules.rst` lists a hardware quirk as a problem stable accepts.
-
-**Step 8.4.** Benefit: mute LED works on a shipping laptop, using a
-fixup this tree already trusts for sibling HP boards. Risk: two lines,
-one SSID, no shared-structure change. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**For:** Real bug on real hardware; owner-tested coefficient; maintainer
-applied v2; explicitly mailed to stable; two-line SSID quirk; required
-fixup and table context already in `v7.3.6`; same pattern as existing HP
-mute-LED entries; stable rules name hardware quirks as in-scope.
-
-**Against:** Not a crash, leak, or security bug. Impact is one laptop
-model’s LED. User testing is the author’s report, not an independent
-`Tested-by`.
-
-**Unresolved:** Could not read lore HTML (403). No separate stable-list
-discussion beyond the patch being Cc’d there.
-
-Stable checklist:
-1. Obviously correct and tested: **PASS**. Standard table entry; `hda-
-   verb` check; maintainer applied it.
-2. Fixes a real bug that affects users: **PASS**. Mute LED dead on this
-   SSID.
-3. Important issue: **PASS** as a hardware quirk (stable rules name that
-   category). Not a crash or security bug.
-4. Small and contained: **PASS**. +2 lines, one file.
-5. No new features or APIs: **PASS**. Reuses
-   `ALC245_FIXUP_HP_MUTE_LED_COEFBIT`.
-6. Applies to this tree: **PASS**. Fixup and insertion context are in
-   `v7.3.6`; SSID is not.
-
-Exception category: audio codec hardware quirk (`SND_PCI_QUIRK` for one
-laptop).
-
-This should be backported to this 7.3.6 tree.
-
-Verification:
-- [Phase 1] `git show -s c79cbc470fe`: subject, body, Bharat and Takashi
-  sign-offs, Link tag; no `Fixes:` trailer
-- [Phase 1] v2 mbox: `Cc: stable@vger.kernel.org`, `X-Mailing-List:
-  stable@vger.kernel.org`
-- [Phase 2] Upstream stat: `sound/hda/codecs/realtek/alc269.c | 2 ++`;
-  local file shows the new `103c:88e5` row between `88dd` and `88eb`
-- [Phase 2] Read `alc245_fixup_hp_mute_led_coefbit()` (coef `0x0b`, mask
-  `3 << 2`) and `alc269_fixup_hp_mute_led()` (DMI `HP_Mute_LED_%d_%x`
-  only)
-- [Phase 3] `git grep v7.3.6`: enum and fixup present; `0x88e5` absent
-  from `sound/`
-- [Phase 3] `git merge-base --is-ancestor aeeb85f26c3bb v7.3.6` exit 0;
-  `c79cbc470fe` vs `v7.3.6` exit 1
-- [Phase 3] `git log --author="Bharat Dev Burman" --
-  sound/hda/codecs/realtek/alc269.c`: this quirk and the Victus 16-e0xxx
-  quirk
-- [Phase 4] `b4 dig -c c79cbc470fe`: v1 and v2 URLs; v2 is the applied
-  revision
-- [Phase 4] v1 mbox: Takashi asked for a rebase only; v2 mbox: “Applied
-  now. Thanks.”
-- [Phase 4] `b4 dig -w`: Takashi, Kailang, linux-sound, stable
-- [Phase 4] UNVERIFIED: lore HTML and the stable-list search page
-  returned HTTP 403; thread content came from `b4` mboxes
-- [Phase 5] `alc269_probe()` calls `snd_hda_pick_fixup()` on
-  `alc269_fixup_tbl`; `snd_hda_pick_fixup()` returns immediately if
-  `fixup_id` is already set
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6
-- [Phase 6] `v7.3.6` lines around the insertion match the v2 context
-  (`88dd`, `88eb`, `88ed`, `88ee`); `630c45e92db44b` (88ed) is an
-  ancestor of `v7.3.6`
-- [Phase 7] `sound/hda/codecs/realtek/Kconfig`: `SND_HDA_CODEC_ALC269`
-- [Phase 8] Failure mode taken from the commit text and from the vendor-
-  fallback function: LED not programmed unless the DMI string exists
+- **Phase 1:** Compared the supplied message with `git log` on the
+  upstream release history. Verified the subject, body, author, five
+  trailers, and upstream commit identity.
+- **Phase 2:** Used `git show --numstat`, the actual diff, and the local
+  probe, manager, and sysfs source to verify both changed branches,
+  error propagation, and state-update ordering.
+- **Phase 3:** Ran bounded `git blame`, inspected the initial snapshot
+  and `e0f03e87fc6f2`, checked ancestry with `git merge-base --is-
+  ancestor`, and searched path-limited file, function, and author
+  history.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
+  messages in the saved mailbox. This recovered the thread despite
+  direct web-fetch failures. Broader archive searches remained
+  inconclusive after retry.
+- **Phase 5:** Used `git grep`, `rg`, and source inspection because
+  semcode was unavailable. Traced automatic probing, manual bind, direct
+  card probing, generic cleanup, resource writes, and the analogous SCSI
+  unwind.
+- **Phase 6:** Checked the tag, Makefile version, local file against
+  `HEAD`, both Git blob IDs, recent history, and `git apply --check`.
+  All applicability checks passed.
+- **Phase 7:** Checked `MAINTAINERS`, PNP Kconfig and Makefiles,
+  `.config`, and the last 20 path-limited `drivers/pnp` commits.
+- **Phase 8:** Checked actual driver flags, card-driver flag
+  propagation, resource-manager error exits, sysfs modes, and default
+  ownership. **Unverified:** deployed failure frequency, affected-user
+  count, and physical-hardware behavior.
+- **Phase 9:** Read the checkout’s stable rules and compiled the patched
+  object against its v7.3.6 headers and configuration. After correcting
+  a source-extraction error in the temporary test harness, the isolated
+  test passed resource-assignment, start, and stop failures, successful
+  retries after activation and disable errors, protection of an existing
+  attachment, and driver-callback failure cleanup.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/pnp/driver.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 5cce6302cafe9..d88d1a20227b2 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7855,6 +7855,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x88d0, "HP Pavilion 15-eh1xxx (mainboard 88D0)", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x88d1, "HP Pavilion 15-eh1xxx (mainboard 88D1)", ALC245_FIXUP_HP_MUTE_LED_V1_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88dd, "HP Pavilion 15z-ec200", ALC285_FIXUP_HP_MUTE_LED),
-+	SND_PCI_QUIRK(0x103c, 0x88e5, "HP Pavilion Gaming 15 dk-2xxx",
-+		      ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88eb, "HP Victus 16-e0xxx", ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88ed, "HP Victus 16-e0xxx (MB 88ED)",
- 		      ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
+diff --git a/drivers/pnp/driver.c b/drivers/pnp/driver.c
+index 6d58b14650813..80c2a0f15b808 100644
+--- a/drivers/pnp/driver.c
++++ b/drivers/pnp/driver.c
+@@ -96,13 +96,13 @@ static int pnp_device_probe(struct device *dev)
+ 		if (!(pnp_drv->flags & PNP_DRIVER_RES_DO_NOT_CHANGE)) {
+ 			error = pnp_activate_dev(pnp_dev);
+ 			if (error < 0)
+-				return error;
++				goto fail;
+ 		}
+ 	} else if ((pnp_drv->flags & PNP_DRIVER_RES_DISABLE)
+ 		   == PNP_DRIVER_RES_DISABLE) {
+ 		error = pnp_disable_dev(pnp_dev);
+ 		if (error < 0)
+-			return error;
++			goto fail;
+ 	}
+ 	error = 0;
+ 	if (pnp_drv->probe) {
 -- 
 2.53.0
 
