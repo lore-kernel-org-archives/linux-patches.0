@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874192;
-	b=Pe7xtJRAjl0RoL1dq9aVGt1iM7I7WES12PK2gaceJWF1/AnwviLVV8bKlefOSLoW2JU+
-	 A9EwoOu+xcNjyH3JWi9EaO/xrP5uafnydPzboaQYUmhtqJ1YeTclE0dm8WIX8XnCsGlJr
-	 8wf+EswSy02HyBJzq7wv6+cOO1mOGzIFYV1K4M/ck7k0x883UDPwhwzyx2chmydG5O2OD
-	 QK6GJEcLlEiO1rc9HQ9KneJbIqyqH7JK9A9JBYc++mmeNEsjHnkaAS4rrbzDzdUkzwnJn
-	 Wg4msmQu5xtcbGJK3t8W0lH5zk+G1fFdD/lc/BHb7Xkrgrb3uZmvy5HzB03+x1m/sdg==
+	t=1797874194;
+	b=vIyRhkmz/TwQ+/FK9npcUb+OR1E2/xh8cQY/8Lm+gg3D5dI5Ha9HR44a2bh6ItVqXJea
+	 2yKGETylhbSh+luNMOyjr+F6AqJSx0s0HBUJEmpmW4U8M2wpyNg5DDcx0mI9odf+Zy2xz
+	 Q0+q0fNxoLzty2y33bv2k7b6n0f2t1FrGhO4/9E+KMOxXQDaT8tyL9IbP7J7Ujfv0uLsy
+	 Z8UfqAWKdh9/vLFSeHYTLF+2hA1VYpiPLja1dZ661ggSoVUHGSWN4GTWCwVk2cGv5+D9V
+	 aQvKErhfEESKQeyirfKg5BsBM/RMN6wclljosURDI6Tc5qVxXIZVr1W7cckmdNp7IgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874194;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ONBC5+ZcvOqKnCLbIpEeHwz5aVNRcvCbTuv48u6G8IQ=;
-	b=NbQbjfw4Kc8uh/aH3NRfFiOEHQfBWbcCmeUcOjvCdfhmZi4mDhreiPlEu7nh/y9fboUg
-	 Zy6HgRLqkXM47BlaE8t12XnGCy2djGYqqib5aQndnhk+GkAfIKfAsUhb80WcLS9RzJ7Nl
-	 lDchpa21+R9pGTNxECqhuORp2JWS1pBGq8ceQWS0q8Qz31piGiIcfot9HE/Pvt3qibtUi
-	 TOOhZxSHsad3y0cpg24vksuMnC/vbD13qo5sfoLMcdEwT8LPkAyfIZWHj1yWfSYBXAQ4f
-	 6etbkfrWbYTx71/dSAQlzAZUoGEbdkPXisb2+QVtmaUqgpmeRttFkLtYNIXYonrEeHQ==
+	bh=WVFlA9sUEgn4r1JMYGhV742cTFY/DUfOxvztchrZXRM=;
+	b=X/AQmvzlOONaAoZO+30WbilPko1KG41LpozpKLg2UGyB/Dw+kon6eajU5wDQdlHYMmYb
+	 KgUoPnmtjqrvjwcxwM18n6F1i2InvanA7WTG9UKR7/HEYa8nbZwZr76BuhasckglpCX+u
+	 I3rNn9mEdGap8E4M4FRMI/kDzIZDwyAdCiEfWH/4f7N1RK3VH8nLCa5pz+lugawajZlBf
+	 rRQkiX1wVtrXh0q2G/F8c5N7nT6RWp87dKEKXp7LaNYdY1H4oiHx9XEmXUaNUVsdWPoMH
+	 yk3t64nlEMwEn4iHwwMPjx0ynr9Wy8XoQgrTJzQSPPombMaQTqyXYngMj7Ie1z2Kh4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huZ0Ft5A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nes8dT0b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C34607919D;
-	Mon, 21 Dec 2026 17:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C69B60791BF;
+	Mon, 21 Dec 2026 17:29:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huZ0Ft5A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD611F000DC;
-	Mon, 21 Dec 2026 17:29:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nes8dT0b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D726F1F000DD;
+	Mon, 21 Dec 2026 17:29:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874192;
-	bh=ONBC5+ZcvOqKnCLbIpEeHwz5aVNRcvCbTuv48u6G8IQ=;
+	s=k20260515; t=1797874194;
+	bh=WVFlA9sUEgn4r1JMYGhV742cTFY/DUfOxvztchrZXRM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=huZ0Ft5ALREjttIYT4atTqCQXEztfkdjGGqLm/90XrzdMTmDhN9Cubk8IfhlHJaL+
-	 ELozuvvTVSLVnPuoAkdi9F34yUa6xFi+IFcPBlv8Vsfs/w571VE08X72uSRP3pn3Kc
-	 7DTLPOp1r3eo9Rm5WnAtrnHNbNEV03hBCnbBy/MGt4V2Akj7Trsin22r1kHKV6JRdw
-	 abTc/M4ZXdNUb3uIvc+8QJCFtTx42CPF75lxV+osi0G7Gjznky73dEj/WunVNKsZQe
-	 VUKJnXNRBuoU3vpb2cUHG+L/LRGckaCQfzFp7K2xNluYWNPT1vWQtWaVLGt9xI3IQB
-	 Mu7UcbhXmehwg==
+	b=Nes8dT0biDEbm8uY82nsmwVsJIBh42su9RQQmo+YOcow7gkrxv74McmqScJDE1GZO
+	 AMNdmZjGunD8Y+IqWU+64qVgFa1+4OtYK506fbVbiUuOEj4/UYTprttueeF9d5t+TX
+	 styUMSsz/fiy1g57Qs3uh3d16R0M9cePTTawXX2lbbtdxE1H+woaSch8e5zDig6o+F
+	 JB2Jgxb8L5DQ6Ue1YaVYn4XCqP6hQP9X0EFD9XlOXgYQ1UHWtBHJMnF6oLF9V1a11C
+	 tVOcFTCOMwiO34Bjp2BPNYZohR5zc3hiXXE872FqX5QwSC2Q5FgKT6b/x80mybvyzE
+	 5frbly5ix906w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Christian Brauner <brauner@kernel.org>,
-	kernel test robot <yi1.lai@intel.com>,
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Liam Girdwood <liam.r.girdwood@intel.com>,
+	Takashi Iwai <tiwai@suse.de>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	viro@zeniv.linux.org.uk,
-	linux-fsdevel@vger.kernel.org,
+	vkoul@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] libfs: hold one mount reference for all pins
-Date: Mon, 21 Dec 2026 11:57:24 -0500
-Message-ID: <20261221171316.1184659-529-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: compress: pin card module while stream is open
+Date: Mon, 21 Dec 2026 11:57:25 -0500
+Message-ID: <20261221171316.1184659-530-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,385 +74,391 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Christian Brauner <brauner@kernel.org>
+From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 
-[ Upstream commit 02a336a831f02a18047bacbd49018a237af8a172 ]
+[ Upstream commit 59b7978580c70aa0934e9b1968f77e9f876cd658 ]
 
-simple_pin_fs() takes a reference on the internal mount for every pin
-and simple_release_fs() drops it again. So every debugfs, tracefs,
-securityfs, configfs, apparmorfs, drm and vfio file that is created and
-removed costs a mntget() and a mntput() on that mount.
+Take a module reference in snd_compr_open() and release it in
+snd_compr_free(). This pins the card driver module for the
+lifetime of an open compress stream and prevents card removal
+while the stream file is still in use.
 
-The mount comes from vfs_kern_mount() and not from kern_mount(), so it
-never gets MNT_NS_INTERNAL and mntput_no_expire() can't take the fast
-path for it. Each of those mntput()s ends up in
-mntput_no_expire_slowpath(), takes mount_lock and sums the per-cpu
-counters in mnt_get_count() to find out whether it dropped the last
-reference. It never did for anything but the last pin, that's what the
-pin count is for.
+Adjust the open() cleanup paths to drop the added module
+reference only when it was acquired, and keep release ordering
+safe by dropping the module reference before freeing stream
+data.
 
-The reference per pin never bought anything. The pin count under
-pin_fs_lock is what keeps the mount alive, nothing looks at the mount's
-refcount to find out how many pins there are and the mount is only torn
-down once the last pin is gone.
-
-Keep the reference vfs_kern_mount() returned as the one reference the
-pins hold. Further pins only bump the count and the last
-simple_release_fs() drops the reference. The refcount of a pinned mount
-now changes when it is first pinned and when the last pin goes away.
-Everything in between is a spinlock and a counter.
-
-Reported-by: kernel test robot <yi1.lai@intel.com>
-Closes: https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-lkp@intel.com
-Link: https://patch.msgid.link/20261026-work-libfs-pin_fs-v1-1-99ef52ee10a3@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Reviewed-by: Liam Girdwood <liam.r.girdwood@intel.com>
+Reviewed-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261007084955.1256-2-peter.ujfalusi@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `02a336a831f0` to the checked-out Linux v7.3.6 tree.** This
-tree contains the change against which Intel’s kernel test robot
-measured a **28.2% drop in `stress-ng` KVM throughput**, from 2,245 to
-1,612 operations per second. The benchmark repeatedly creates and
-destroys VMs. I traced that workload to the per-file debugfs mount
-releases that this patch eliminates. The patch applies cleanly, builds,
-and passed focused reference-lifetime tests. **The percentage of
-throughput recovered by the patch remains unverified.** [Intel
-regression report](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
-lkp@intel.com) · [Upstream
-patch](https://patch.msgid.link/20261026-work-libfs-
-pin_fs-v1-1-99ef52ee10a3@kernel.org)
+**Backport `59b7978580c7` to the checked-out v7.3.6 tree.** An open ALSA
+compress file can outlive the card driver module whose callbacks it
+still uses. The patch closes that lifetime gap, applies cleanly, and
+compiles against this checkout. Its protection covers ordinary module
+unload. Device disconnect while the module stays loaded is a separate
+issue addressed by later patches in the series.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | **Subsystem:** `libfs`. **Verb:** “hold.” The intent is to let
-all outstanding pins on one internal mount share a single mount
-reference. |
-| 1.2 | All four trailers are `Reported-by: kernel test robot
-<yi1.lai@intel.com>`, `Closes:` the Intel report, `Link:` the original
-submission, and `Signed-off-by: Christian Brauner (Amutable)
-<brauner@kernel.org>`. There is one reporter. The commit carries no
-`Fixes`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable Cc trailer.
-[Closes target](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
-lkp@intel.com) · [Link target](https://patch.msgid.link/20261026-work-
-libfs-pin_fs-v1-1-99ef52ee10a3@kernel.org) |
-| 1.3 | The author identifies a redundant last-reference check on every
-pin release. These mounts have a null `mnt_ns`, so each non-null
-`mntput()` takes the mount write lock and counts references. The commit
-body gives no affected version, crash trace, or timing. The linked
-report supplies the workload, regression commit, and measurement. |
-| 1.4 | The subject understates the stable relevance. The code change is
-an optimization, but the linked report documents a substantial
-regression on a userspace workload. The evidence supports a performance
-fix. It does not establish a reference leak, premature unmount, or
-lockup. |
+| 1.1 Subject | Subsystem `ALSA: compress`. Action `pin`. Keep the card
+driver module loaded for the lifetime of an open compressed stream. |
+| 1.2 Tags | `Signed-off-by` Peter Ujfalusi
+`<peter.ujfalusi@linux.intel.com>` and Mark Brown
+`<broonie@kernel.org>`. `Reviewed-by` Liam Girdwood
+`<liam.r.girdwood@intel.com>` and Takashi Iwai `<tiwai@suse.de>`. The
+message has one `Link` and no `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or `Cc` trailer. [Linked submission](https://patch.msgid.lin
+k/20261007084955.1256-2-peter.ujfalusi@linux.intel.com) |
+| 1.3 Body | The author identifies a missing module reference, describes
+its acquisition and release, and explains the error-path changes. The
+message gives no affected version, observed crash, stack trace, or
+reproduction report. |
+| 1.4 Hidden fix | This is an explicit lifetime fix. The cleanup changes
+ensure each failed open drops exactly the references it acquired. |
 
-## Phase 2 — Diff and ownership
+### Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `fs/libfs.c`, with **7 additions and 5 deletions**
-across `simple_pin_fs()` and `simple_release_fs()`. |
-| 2.2 | **Pin hunk.** Previously every successful pin took
-`mntget(*mount)`, and the first creator dropped its temporary mount
-reference. With the patch, the winning creator publishes the mount and
-transfers its initial reference by clearing the local `mnt`. Later pins
-increment `*count`. A competing creator that finds a published mount
-still drops its own unused mount. **Release hunk.** Previously every
-release dropped a mount reference. Now only the decrement to zero saves
-the mount, clears the shared pointer under `pin_fs_lock`, and drops the
-reference after unlocking. |
-| 2.3 | **Performance regression in reference accounting.** On this tree
-`mnt_get_count()` makes two passes over all possible CPUs under
-`CONFIG_SMP`, separated by `smp_mb()`. An intermediate pin release
-previously paid that cost even though another pin held the mount alive.
-The patched intermediate release passes `NULL` to `mntput()`, which
-returns immediately. [Local count implementation](/home/sasha/linux-
-cve/fs/namespace.c:291) · [Local release slow path](/home/sasha/linux-
-cve/fs/namespace.c:1417) |
-| 2.4 | The ownership argument holds across allocation failure,
-competing first pins, independent mount references, and a new pin
-arriving while the previous mount’s final put is in progress. I
-exercised those cases with the extracted helper bodies. The patch adds
-no lock, changes no signature, and keeps the final `mntput()` outside
-the spinlock. The residual risk is the shared use of these helpers
-across several subsystems. |
+| 2.1 Inventory | One file, `sound/core/compress_offload.c`, with **18
+insertions and 10 deletions** across `snd_compr_open()` and
+`snd_compr_free()`. |
+| 2.2 Before and after | **Open initialization** sets `data` and
+`runtime` to `NULL` and `ret` to zero so partial allocation can use one
+cleanup path. **After minor lookup**, open takes `compr->card->module`.
+If that fails, it drops the lookup reference and returns `-EFAULT`.
+Wrong direction, either allocation failure, and driver-open failure all
+release the acquired module reference. Successful open retains it.
+**Final release** drops it after work cancellation, any STOP callback,
+task cleanup, the driver’s `free` callback, and buffer cleanup, while
+the stream data is still available. |
+| 2.3 Mechanism | `snd_lookup_minor_data()` takes a device reference on
+`card_dev`. The local open path drops it before returning. Separately,
+the compress file operations name the compress core as their owner.
+Neither supplies the missing open-to-close reference on the card driver.
+[Minor lookup](/home/sasha/linux-cve/sound/core/sound.c:99) · [Compress
+file operations](/home/sasha/linux-
+cve/sound/core/compress_offload.c:1417) |
+| 2.4 Quality | The get/put balance is correct on every changed exit.
+Existing direction and allocation errors retain their return values. The
+new `-EFAULT` applies when the module reference cannot be obtained. The
+patch adds no lock, changes no structure layout, and leaves stream I/O
+untouched. |
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame traces the per-pin `mntget()` and per-release `mntput()`
-to `1da177e4c3f41`, the Linux 2.6.12-rc2 Git import. Their earlier
-origin is unverified. The **measured regression** has a more recent
-boundary. Commit `7eb84d54fac5` introduced the two-pass count, first
-appearing in a release candidate at v7.3-rc7. It is an ancestor of local
-`HEAD`. |
-| 3.2 | There is no `Fixes:` target. I followed `7eb84d54fac5` from the
-report and verified that its parent is `bba9960c073d`, Intel’s
-comparison baseline. The change fixed an undercount during synchronous
-unmount. The candidate preserves that correctness fix and reduces how
-often pin releases need the count. |
-| 3.3 | The recent local `fs/libfs.c` history covers writeback, lookup,
-and other helpers. Upstream changes between the local file and the
-candidate’s parent affect other lines. The submitted patch stands alone.
-|
-| 3.4 | `MAINTAINERS` lists Christian Brauner as a VFS maintainer. He
-authored both the two-pass counting change and this candidate. His local
-filesystem history also includes `statmount` and `listmount` fixes. [VFS
-maintainer entry](/home/sasha/linux-cve/MAINTAINERS:10061) |
-| 3.5 | No prerequisite backport is needed. The candidate uses existing
-helpers and locking. Local commit `a291a5cf0023e` removed redundant
-barriers around the count, but the local slow path still takes the lock
-and sums the counters on every non-null release of this mount. |
+| 3.1 Blame | `b21c60a4edd22` introduced compress open, saved the driver
+operations, and invoked the driver’s `free` callback without a module
+pin. It first appeared in **v3.3**, verified against the v3.2 and v3.3
+tags. It is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
+Inspection of `b21c60a4edd22` confirms the omission in the original
+code. Later commit `a0830dbd4e42b` added the temporary card-instance
+reference and its open-time release. |
+| 3.3 Related history | Recent local changes cover `SET_PARAMS` buffer
+cleanup, gapless buffer geometry, metadata state, and accelerator task
+state. Upstream `fd7f98db9c285` subsequently registers open files with
+the card, and `b04c9229ee31b` stops active streams on disconnect. Both
+follow this candidate. |
+| 3.4 Author | Peter Ujfalusi is a listed SOF maintainer and a repeat
+contributor to the compress core. His local history includes the
+`SET_PARAMS` buffer-leak fix and compress state checks. Vinod Koul is
+the listed compressed-audio maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:25631) |
+| 3.5 Dependencies | The candidate uses existing module APIs and fields
+already present in v7.3.6. It implements module pinning independently of
+the later disconnect changes. The clean application and object builds
+confirm this at source and compile time. |
 
-## Phase 4 — Mailing lists and benchmark
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by exact patch ID. Its revision
-search returned one v1 dated October 26, 2026. The retrieved thread
-contained the submission alone. I found no reviewer objection, requested
-revision, stable nomination, or independent test result in it.
-[Submission](https://patch.msgid.link/20261026-work-libfs-
-pin_fs-v1-1-99ef52ee10a3@kernel.org) |
-| 4.2 | The patch went to `linux-fsdevel`, with Alexander Viro, Jan
-Kara, the robot, and Christian Brauner copied. Viro is listed as a VFS
-maintainer and Kara as a reviewer. Neither supplied a review trailer or
-a reply in the retrieved thread. |
-| 4.3 | Intel reported **2,245 → 1,612 operations/s** in a 60-second
-`stress-ng` KVM test at 100% threads on a two-socket, 192-thread Xeon
-system. Its published config enables SMP and debugfs and builds KVM as a
-module. The report compares the regression commit with its parent. It
-contains no run with this candidate applied. One automated reporter and
-one hardware configuration are documented. [Robot
-report](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
-lkp@intel.com) · [Intel test materials](https://download.01.org/0day-
-ci/archive/20261013/202610130959.d3ca4cfa-lkp@intel.com/) |
-| 4.4 | The submission is a single patch. Searches by subject and report
-identifier located the patch and the original report. The VFS
-maintainer’s merge summary in `0c8bf38058e5a` confirms the per-file
-slow-path explanation. I found no companion patch or published recovery
-measurement. |
-| 4.5 | Stable-list searches by candidate hash, regression hash, report
-identifier, and subject terms returned no matching discussion. This
-search result carries no weight in the technical verdict. |
-
-## Phase 5 — Callers and reachability
+### Phase 4 — Mailing-list investigation
 
 | Step | Record: |
 |---|---|
-| 5.1 | The only modified functions are the exported `simple_pin_fs()`
-and `simple_release_fs()`. [Local implementations](/home/sasha/linux-
-cve/fs/libfs.c:1096) |
-| 5.2 | Direct callers include debugfs and tracefs creation, failure
-cleanup, and recursive removal helpers, securityfs and AppArmor entry
-creation/removal, configfs pin/release wrappers, DRM and AMD KFD inode
-allocation/free, VFIO device and inode lifetime paths, and
-`iomem_init_inode()`. These include normal object creation and
-destruction as well as initialization and failure cleanup. |
-| 5.3 | The relevant callees are `vfs_kern_mount()`, the `pin_fs_lock`
-operations, and `mntget()`/`mntput()`. `vfs_kern_mount()` uses
-`fc_mount()` without setting `MNT_NS_INTERNAL`. For these mounts the
-release proceeds through `mntput_no_expire_slowpath()`,
-`lock_mount_hash()`, and `mnt_get_count()`. [Mount
-creation](/home/sasha/linux-cve/fs/namespace.c:1300) · [Release
-routing](/home/sasha/linux-cve/fs/namespace.c:1467) |
-| 5.4 | The reported stressor repeatedly issues `KVM_CREATE_VM` and
-closes the VM fd. With debugfs initialized, `kvm_create_vm_debugfs()`
-creates entries for VM and vCPU statistics. Final VM teardown calls
-`kvm_destroy_vm_debugfs()`, then `debugfs_remove()`. Its `remove_one()`
-callback releases a pin **for each removed entry**. This connects the
-measured workload to the exact hunk. [Benchmark source at the tested
-revision](https://github.com/ColinIanKing/stress-
-ng/blob/f179fd9c6/stress-kvm.c) · [KVM statistics
-creation](/home/sasha/linux-cve/virt/kvm/kvm_main.c:1008) · [debugfs
-removal](/home/sasha/linux-cve/fs/debugfs/inode.c:758) |
-| 5.5 | Tracefs uses the same temporary pin around recursive removal.
-AppArmor also illustrates why independent references remain valid.
-`aa_mk_null_file()` takes its own `mntget(mount)` for `aa_null.mnt`
-before releasing its pin. The candidate preserves that reference.
-[Tracefs removal](/home/sasha/linux-cve/fs/tracefs/inode.c:758) ·
-[AppArmor caller](/home/sasha/linux-
-cve/security/apparmor/apparmorfs.c:2826) |
+| 4.1 Submission and revisions | `b4 dig` matched **v5 01/28** by patch
+ID. Archived messages establish v1 through v5. V2–v5 have the committed
+patch ID. V1 has the same added and removed code, with older allocator
+calls in the surrounding context. V5 was the latest matching submission
+found. [Original review thread](https://lore.kernel.org/linux-
+sound/20261007084955.1256-2-peter.ujfalusi@linux.intel.com/) |
+| 4.2 Review | `b4 dig -w` confirms the submission included Vinod Koul,
+Jaroslav Kysela, Takashi Iwai, Liam Girdwood, Mark Brown, and `linux-
+sound`. Iwai reviewed the pin and separately suggested card-file
+registration to guard operations after disconnect. The author agreed. No
+NAK of the pin appeared in the retrieved replies. [Iwai’s
+review](https://lore.kernel.org/linux-sound/87a4px78vb.wl-
+tiwai@suse.de/) |
+| 4.3 Report and testing | The linked message is a patch submission. No
+individual crash report or affected-user count was identified. The v5
+cover reports compressed playback testing on Arrow Lake with IPC4 and
+IPC3 testing by NXP. It does not document a dedicated module-unload
+test. [Series test report](https://lore.kernel.org/linux-
+sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/) |
+| 4.4 Series | The broader series adds SOF IPC4 compressed audio. Patch
+1 corrects an existing ALSA core path. Patch 2 registers files with the
+card for disconnect handling. Patch 3 stops active streams and wakes
+waiters on disconnect. The new SOF feature is unnecessary for patch 1.
+[Series and patch order](https://lore.kernel.org/linux-
+sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/) |
+| 4.5 Stable discussion | No stable nomination or objection appeared in
+the retrieved patch discussion. Direct stable-inbox searches returned
+access or server errors. An archive-wide subject search found the
+submissions and replies on `linux-sound`. An exhaustive stable-list
+result remains unverified and carries no weight in the verdict. |
 
-## Phase 6 — Applicability to this checkout
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138`. Both the per-pin ownership code and the two-pass SMP
-counter are present. |
-| 6.2 | `git apply --check --verbose` succeeded without offsets or
-conflicts. I applied the patch to a temporary copy of the local file and
-built `libfs.o` against this checkout. Both helper symbols were present
-in the resulting x86-64 object. No backport adjustment was required. |
-| 6.3 | Inspection of the local helper bodies, scoped history searches,
-and the namespace barrier follow-up found no equivalent fix. Local
-`simple_release_fs()` still calls `mntput()` on the mount for every
-release. [Local release helper](/home/sasha/linux-cve/fs/libfs.c:1117) |
+| 5.1 Functions | The candidate modifies `snd_compr_open()` and
+`snd_compr_free()`. |
+| 5.2 Callers | `snd_compress_dev_register()` registers
+`snd_compr_file_ops`. ALSA’s `snd_open()` dispatches the file’s `.open`
+to `snd_compr_open()`. VFS final file release dispatches `.release` to
+`snd_compr_free()`. These are file-lifetime paths. [ALSA
+dispatch](/home/sasha/linux-cve/sound/core/sound.c:143) · [VFS
+release](/home/sasha/linux-cve/fs/file_table.c:512) |
+| 5.3 Callees | Open looks up the minor, allocates stream state, and
+calls `compr->ops->open()` under `compr->lock`. Release synchronizes
+delayed work and calls the saved driver operations, including
+`ops->free()` on every final release. [Local open and
+release](/home/sasha/linux-cve/sound/core/compress_offload.c:75) |
+| 5.4 Reachability | The local Freescale ASRC M2M driver provides a
+concrete example. It creates its card with `THIS_MODULE`, installs its
+own compress operations, and registers the device. Its registered
+`.free` callback resides in that driver. An open file therefore has a
+real driver-code dependency through final release. [ASRC
+registration](/home/sasha/linux-cve/sound/soc/fsl/fsl_asrc_m2m.c:684) ·
+[Driver operations](/home/sasha/linux-
+cve/sound/soc/fsl/fsl_asrc_m2m.c:627) |
+| 5.5 Sibling implementations | PCM, control, rawmidi, and hwdep already
+acquire card-module references. PCM also illustrates the separate
+lifetimes explicitly by both registering the file with the card and
+acquiring the module. [PCM open](/home/sasha/linux-
+cve/sound/core/pcm_native.c:2903) · [Control open](/home/sasha/linux-
+cve/sound/core/control.c:68) |
 
-## Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **CORE — VFS infrastructure.** The helper is shared, while the
-demonstrated impact is confined to workloads that exercise its callers.
-|
-| 7.2 | The last 20 local `fs/` changes show active maintenance,
-including `namei`, splice, writeback, and filesystem fixes. Blame
-establishes that the pin ownership pattern itself is long-standing. The
-recent change relevant to this decision is the higher cost of counting
-mount references. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | The measured population is KVM users repeatedly creating and
-destroying VMs on an SMP system with debugfs active. Other pin-helper
-users execute the same accounting, but their performance impact was not
-measured. |
-| 8.2 | Ordinary VM creation and final release reach the path. No
-unusual error or race is needed. A process permitted to open `/dev/kvm`
-and create a VM can exercise it. Access depends on device permissions.
-The report provides no estimate of how often production workloads create
-VMs at the tested rate. |
-| 8.3 | **MEDIUM severity — substantial throughput regression.** Intel
-measured 28.2% less throughput under the stated conditions. The
-retrieved evidence documents no crash, hang, corruption, or security
-impact. |
-| 8.4 | **High benefit for the demonstrated workload, low implementation
-risk.** In a focused test with 128 overlapping pins, the original
-helpers made 128 explicit `mntget()` calls and 129 non-null `mntput()`
-calls, including the creator’s temporary put. The patched helpers made
-zero explicit gets and one non-null put. Both implementations released
-the mount at the correct time. This verifies the work eliminated without
-assigning a throughput gain to the patch. |
-
-## Phase 9 — Stable decision
+### Phase 6 — Local-tree applicability
 
 | Step | Record: |
 |---|---|
-| 9.1 | **For:** A substantial measured regression, its introducing
-commit in local history, a verified workload-to-helper path, a self-
-contained upstream patch, a clean build, and passing ownership tests.
-**Against:** The change affects shared VFS lifetime code, and the
-performance evidence comes from one synthetic workload. **Unresolved:**
-Throughput on patched v7.3.6, production impact, and independent in-
-kernel runtime validation. |
-| 9.2 | The six requested criteria are assessed below. The local rules
-specifically recognize notable performance regressions and call for
-distribution-user impact evidence for that submission route. Intel used
-an `x86_64-rhel-9.4` configuration. I found no separate distribution-
-user report. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:16) |
-| 9.3 | No device-ID, quirk, device-tree, build, or documentation
-exception applies. |
-| 9.4 | The measured regression exists in this tree’s history, and the
-candidate demonstrably eliminates a repeated global-lock and CPU-scan
-operation on the measured path. That is sufficient technical benefit for
-this small backport. |
+| 6.1 Affected code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile agrees. Local open saves `compr->ops` and
+drops the lookup reference. Local release still calls
+`data->stream.ops->free()` without a card-module pin.
+[Open](/home/sasha/linux-cve/sound/core/compress_offload.c:118) ·
+[Release](/home/sasha/linux-cve/sound/core/compress_offload.c:164) |
+| 6.2 Backport difficulty | **Clean apply.** Both worktree and index
+`git apply --check` passed. A patched copy of the local source compiled
+as an x86-64 kernel object with the accelerator code disabled and
+enabled. No source adjustment was needed. |
+| 6.3 Equivalent fix | The local function bodies and path-limited
+history show no equivalent module pin. The recent compress fixes change
+other paths. |
 
-| Stable criterion | Result | Evidence |
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, ALSA compressed-offload core. The
+changed functions are shared by registered compress devices. Kbuild
+gates the implementation on `CONFIG_SND_COMPRESS_OFFLOAD`.
+[Kbuild](/home/sasha/linux-cve/sound/core/Makefile:57) |
+| 7.2 Activity | The last 20 local `sound/core` commits include PCM,
+rawmidi, timer, and jack lifetime fixes. The compress file also has
+recent fixes, while blame dates this specific omission to its
+introduction. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of compress devices backed by unloadable card
+drivers. The local Freescale ASRC driver is a tristate example that
+selects compress support. [ASRC configuration](/home/sasha/linux-
+cve/sound/soc/fsl/Kconfig:6) |
+| 8.2 Trigger | A compress file remains open when ordinary card-module
+unload would otherwise succeed. A user with device access can hold the
+file open. Module removal requires `CAP_SYS_MODULE`. The exposure lasts
+for the file’s lifetime and does not require two instructions to race.
+Trigger frequency is unverified. [Module removal
+checks](/home/sasha/linux-cve/kernel/module/main.c:804) |
+| 8.3 Severity | **HIGH.** The file retains callable driver operations
+after successful open. If their owning module unloads, later use can
+reach unavailable driver code and cause a kernel fault. This consequence
+follows from the local callback and unload paths. No particular crash or
+security exploit was verified. |
+| 8.4 Trade-off | High benefit for affected configurations, low
+regression risk. One reference per successful open makes ordinary unload
+refuse a busy module. The principal limitation is independent device
+unbind or disconnect, which can occur while a module remains loaded.
+[Module stop logic](/home/sasha/linux-cve/kernel/module/main.c:772) ·
+[Disconnect review](https://lore.kernel.org/linux-sound/87a4px78vb.wl-
+tiwai@suse.de/) |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The local tree contains the missing reference and a
+driver that depends on it. The fix balances acquisition and release,
+follows established ALSA practice, received subsystem review, applies
+directly, and builds. The narrower trigger and separate disconnect issue
+limit its coverage. A dedicated unload test, an observed crash, incident
+frequency, and exhaustive stable-list history remain unverified.
+
+**9.2 Record:** Assessment against the requested stable criteria. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
+
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | **PASS** | Ownership checks,
-isolated build, and focused execution tests passed. End-to-end KVM
-recovery remains unmeasured. |
-| 2. Real bug affecting users | **PASS** | A userspace KVM workload lost
-measurable throughput after a commit present in this checkout. |
-| 3. Important issue | **PASS** | A 28.2% throughput regression on the
-documented workload is material. |
-| 4. Small and contained | **PASS** | Two adjacent helpers in one file,
-+7/−5. |
-| 5. No new feature or API | **PASS** | Both signatures and exports are
-preserved. |
-| 6. Applies to this tree | **PASS** | The exact diff applied and the
-patched translation unit compiled. |
+| Obviously correct and tested | PASS | Balanced paths, two reviewer
+endorsements, reported series testing, and two local object builds.
+Dedicated unload testing remains unverified. |
+| Fixes a real user-affecting bug | PASS | A registered compress file
+can retain driver callbacks without holding the owning card module. |
+| Important issue | PASS | A stale driver callback can fault in kernel
+context. |
+| Small and contained | PASS | One file, two functions, +18/−10. The
+default-context diff is 78 lines including headers. |
+| No new feature or API | PASS | Uses existing module-reference APIs
+within open and release. |
+| Applies to the local tree | PASS | Patch checks and compilation
+succeeded against v7.3.6. |
 
-## Verification
+**9.3 Record:** No exception category is needed. This is a driver-module
+lifetime correction.
 
-- **Phase 1.** Read the upstream Git object and compared its subject,
-  body, and four trailers with the submitted message and archived patch.
-- **Phase 2.** Inspected both diff hunks, allocation and publication,
-  the null guard in `mntput()`, `mount_lock`, and both SMP counter
-  passes. `checkpatch.pl` reported zero errors and warnings.
-- **Phase 3.** Ran bounded blame on both helpers and the release slow
-  path. Inspected the initial import, regression commit, its parent, and
-  the later barrier change. Used path-limited file and author histories,
-  checked `MAINTAINERS`, and verified ancestry with `git merge-base
-  --is-ancestor`.
-- **Phase 4.** Ran `b4 dig` by commit, revision, recipients, and thread.
-  Read the patch and robot mboxes, Intel’s config and job metadata, and
-  the VFS merge summary. Direct web fetches and some archive queries
-  failed or timed out. Direct mbox downloads and narrower `lei` searches
-  succeeded. The retrieved threads contained no follow-up test.
-- **Phase 5.** Semcode was unavailable. Used `git grep` with function
-  context, inspected the callers’ pin counters, and traced the tested
-  stress-ng revision through KVM creation, final release, and recursive
-  debugfs removal. Checked tracefs and AppArmor as independent caller
-  patterns.
-- **Phase 6.** Verified the tag, commit, and Makefile version. Compared
-  the upstream parent with local code, searched local history for
-  equivalent fixes, checked application, built the patched object in a
-  temporary directory, and inspected its symbols. The reviewed source
-  files showed no working-tree changes.
-- **Phase 7.** Checked the VFS ownership entry and the last 20 local
-  `fs/` commits against the helper-specific blame.
-- **Phase 8.** Compiled and ran the original and patched helper bodies
-  with test doubles for mount and lock operations. Checked allocation
-  failure, overlapping pins, two competing first creators, a separately
-  held mount reference, and a new pin during the previous mount’s final
-  put. All checks passed.
-- **Phase 9.** Compared the findings with the checked-out stable rules.
-  **Unverified:** No patched KVM benchmark or distribution-user impact
-  report was found. This environment has no `/dev/kvm`, and its build
-  config disables KVM. The recommendation relies on the reported
-  regression and the verified removal of slow-path calls, with no
-  assumed recovery percentage.
+**9.4 Record:** The ordinary-unload defect is independently sufficient
+to warrant the backport to this checkout.
+
+### Verification
+
+- **Phase 1.** Matched the subject and both supplied blob IDs to
+  `59b7978580c7`. Read the full commit body and trailers with `git
+  show`.
+- **Phase 2.** Inspected the complete diff, `--numstat`, both local
+  function bodies, and each return path. `git diff --check` passed.
+- **Phase 3.** Blamed lines 75–169, inspected `b21c60a4edd22` and
+  `a0830dbd4e42b`, and checked release ancestry with `git merge-base
+  --is-ancestor`. Reviewed path-limited file, author, and function
+  history plus both follow-up diffs.
+- **Phase 4.** `b4 dig -c` succeeded on retry after an initial timeout.
+  `b4 dig -w` returned the recipients. `b4 dig -a` timed out, so I
+  compared the five archived submissions and their patch IDs directly.
+  Read the v1 and v5 thread mailboxes, Iwai’s reply, the author’s
+  response, and the cover’s testing notes. Browser and stable-inbox
+  requests encountered access errors. Archive-wide search recovered the
+  sound-list discussion.
+- **Phase 5.** Semcode was unavailable. Traced registration, file-
+  operation dispatch, final release, ASRC callbacks, card-device
+  references, and sibling ALSA module pins in local source.
+- **Phase 6.** Verified the tag, Makefile version, affected source, and
+  absence of an equivalent fix. Ran worktree and index patch checks.
+  Compiled the patched object twice in a temporary directory. The
+  checkout’s source file remained unchanged.
+- **Phase 7.** Read `MAINTAINERS`, Kconfig, Kbuild, and the 20 most
+  recent local `sound/core` commits.
+- **Phase 8.** Inspected module acquisition, release, ordinary unload
+  refusal, capability checks, and the driver’s callback registration.
+  Severity is a code-based assessment. Hardware unload behavior was not
+  exercised locally.
+- **Phase 9.** Compared those findings with the checkout’s stable rules.
+  The recommendation rests on the verified lifetime defect and local
+  applicability.
 
 **YES**
 
- fs/libfs.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ sound/core/compress_offload.c | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/fs/libfs.c b/fs/libfs.c
-index 53b3d12566406..a84c46ffe0755 100644
---- a/fs/libfs.c
-+++ b/fs/libfs.c
-@@ -1074,10 +1074,11 @@ int simple_pin_fs(struct file_system_type *type, struct vfsmount **mount, int *c
- 		if (IS_ERR(mnt))
- 			return PTR_ERR(mnt);
- 		spin_lock(&pin_fs_lock);
--		if (!*mount)
-+		if (!*mount) {
- 			*mount = mnt;
-+			mnt = NULL;
-+		}
- 	}
--	mntget(*mount);
- 	++*count;
- 	spin_unlock(&pin_fs_lock);
- 	mntput(mnt);
-@@ -1087,11 +1088,12 @@ EXPORT_SYMBOL(simple_pin_fs);
- 
- void simple_release_fs(struct vfsmount **mount, int *count)
+diff --git a/sound/core/compress_offload.c b/sound/core/compress_offload.c
+index 20eb4e95c2006..54f143f9496ea 100644
+--- a/sound/core/compress_offload.c
++++ b/sound/core/compress_offload.c
+@@ -75,11 +75,11 @@ static inline void snd_compr_task_free_all(struct snd_compr_stream *stream) { }
+ static int snd_compr_open(struct inode *inode, struct file *f)
  {
--	struct vfsmount *mnt;
-+	struct vfsmount *mnt = NULL;
- 	spin_lock(&pin_fs_lock);
--	mnt = *mount;
--	if (!--*count)
-+	if (!--*count) {
-+		mnt = *mount;
- 		*mount = NULL;
+ 	struct snd_compr *compr;
+-	struct snd_compr_file *data;
+-	struct snd_compr_runtime *runtime;
++	struct snd_compr_file *data = NULL;
++	struct snd_compr_runtime *runtime = NULL;
+ 	enum snd_compr_direction dirn;
+ 	int maj = imajor(inode);
+-	int ret;
++	int ret = 0;
+ 
+ 	if ((f->f_flags & O_ACCMODE) == O_WRONLY)
+ 		dirn = SND_COMPRESS_PLAYBACK;
+@@ -101,16 +101,21 @@ static int snd_compr_open(struct inode *inode, struct file *f)
+ 		return -ENODEV;
+ 	}
+ 
++	if (!try_module_get(compr->card->module)) {
++		snd_card_unref(compr->card);
++		return -EFAULT;
 +	}
- 	spin_unlock(&pin_fs_lock);
- 	mntput(mnt);
- }
++
+ 	if (dirn != compr->direction) {
+ 		pr_err("this device doesn't support this direction\n");
+-		snd_card_unref(compr->card);
+-		return -EINVAL;
++		ret = -EINVAL;
++		goto __error;
+ 	}
+ 
+ 	data = kzalloc_obj(*data);
+ 	if (!data) {
+-		snd_card_unref(compr->card);
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto __error;
+ 	}
+ 
+ 	INIT_DELAYED_WORK(&data->stream.error_work, error_delayed_work);
+@@ -121,9 +126,8 @@ static int snd_compr_open(struct inode *inode, struct file *f)
+ 	data->stream.device = compr;
+ 	runtime = kzalloc_obj(*runtime);
+ 	if (!runtime) {
+-		kfree(data);
+-		snd_card_unref(compr->card);
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto __error;
+ 	}
+ 	runtime->state = SNDRV_PCM_STATE_OPEN;
+ 	init_waitqueue_head(&runtime->sleep);
+@@ -134,9 +138,12 @@ static int snd_compr_open(struct inode *inode, struct file *f)
+ 	f->private_data = (void *)data;
+ 	scoped_guard(mutex, &compr->lock)
+ 		ret = compr->ops->open(&data->stream);
++
++__error:
+ 	if (ret) {
+ 		kfree(runtime);
+ 		kfree(data);
++		module_put(compr->card->module);
+ 	}
+ 	snd_card_unref(compr->card);
+ 	return ret;
+@@ -164,6 +171,7 @@ static int snd_compr_free(struct inode *inode, struct file *f)
+ 	data->stream.ops->free(&data->stream);
+ 	if (!data->stream.runtime->dma_buffer_p)
+ 		kfree(data->stream.runtime->buffer);
++	module_put(data->stream.device->card->module);
+ 	kfree(data->stream.runtime);
+ 	kfree(data);
+ 	return 0;
 -- 
 2.53.0
 
