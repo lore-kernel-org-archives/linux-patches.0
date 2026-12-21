@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869914;
-	b=4OBCU8RzpQefLN37kYn4s0z4hi8u+yIShEARjFTnj2Kyii79i+hEGp4BZzyD600aVwwc
-	 ITQAQ3DQ1Srh81e7WiDmjwcFlxLkRffSayvhroRniyJUbTYwv+7ftAdKr3pavQ9/++vNa
-	 aMq6iO9gYRpcwrw7TZX842y37/1Tx+6T99+vT8HmtpLf0+rGHDK8tVocpA2mRM3due/pN
-	 o+6Ng68mbjtUWXocbTm9BpfxDpUpuaflCIWETgLvQOw/2WGs5xz0JbfhTsd1lYEY57kvV
-	 oQA/s4gkVrnBS7uFWGEMcs8/Iw8xcpqNkV/xdjDIwegoCk+MOSsGkup8lmec3KRyYsQ==
+	t=1797869917;
+	b=0IIC/l+DYbtx7nGM1rG2e50k+JhnJ+IlZj6Vfs+v1occj2KmHFFrXaiQ39Bx9Y9gPSsb
+	 4kcT8P9gYgk1+84nHOLHO26X2hZ/vAMIgdhRtGsh7jnJytykvmsK7lhBqpWhCsTlaTHQS
+	 j4xYUoq9ObRZ5+ZJIJnGP045pGelxnz4Fh+ncvC3oGryrx1iM4IhKzyxtwTXIm38+Lj+h
+	 Gv7QkOrKnmxt9j0SWcnvsEU662HlI5xyU3hbwl7afjMBmVgamhCk1Gs2JARlfPKMyOy2F
+	 c9NA40jaFKW9OmCpSgnk076igC7l8hUNwAgHZX1W/TPLgWp3jmyFwmalAmhawwWK6+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869917;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2jEnn451SPKd/KHMRjDZkUOuy4d9n1mhsEHDrQUyffU=;
-	b=1Y8m/eqXLHW2zoYoBDC4PGaZuvLjC/QYtqbylXZnyHWHAG4B++NlaADqcYB15Av5ACpa
-	 RaMDYc7leLbGhsOgmnYv5dIVd818kunTIgRLuU4zi2ohyMDtp05zMeIZwPDnEdLqyAA92
-	 xJbtTwaEBfy7N0y5HqF885XEXdNDTCwlNbUXYXtACb5Qat2jOLdzc5//MA/hb2sAkYUi+
-	 MSXdkmQjD7YL/9gqBBJyffV42HH0dVlWrdGS+eApgSs7hcnPrGt/2w/zUoEbQ6fYqYUZz
-	 /Z6I0KKagLW0gU0YUcd/1YC53MJ16fMqdGjhhqFXpWHSLNFbF4VGApVwItkN2GBm0jg==
+	bh=8lVVDSPaywiMa6DgSfYG6sldpVHD88QueAHcpCda1Us=;
+	b=vXvSK2j9/14XcotfpJCkntKCcu6+J/QZgnqt8If0MLRR/0Sb7xIvKdo8SVNWSRlAsMH8
+	 HCcmvfmfK9YZp2BLF+3GpzbwVq8bi79x6wdE78JPpsaHvup6t3nQj1HascujPX11l3X0n
+	 SeDL43l88iWB6Cf+Xmu5vuLRQYCwhaSW9gUkd4x9/7DInbR4sxcV4ZXE9neFC516I8GF+
+	 gG+u245++yNP4ywNZLXdOe0e/8VqN7PufItiKu7mCCYMpvGk4577Ne9WPtFjNN/8ndykp
+	 sGf432Mjwv9HOXHfudFYa8r3U7bMUDD6CexHJ4rJ0TJGKKIN9fJiB4IRNZnD+1g3m+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tAMfsjE6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tz3wYTa5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C93606A31A;
-	Mon, 21 Dec 2026 16:18:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E2F606A333;
+	Mon, 21 Dec 2026 16:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tAMfsjE6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AA2E1F000D9;
-	Mon, 21 Dec 2026 16:18:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tz3wYTa5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91A9D1F000D9;
+	Mon, 21 Dec 2026 16:18:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869914;
-	bh=2jEnn451SPKd/KHMRjDZkUOuy4d9n1mhsEHDrQUyffU=;
+	s=korg; t=1797869917;
+	bh=8lVVDSPaywiMa6DgSfYG6sldpVHD88QueAHcpCda1Us=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tAMfsjE6QYwfvBPv7t1XVFuGBzL0ogv3Ycef5L+a4BYjUVkcut0E1HA369zYNDhiZ
-	 dlhyTRJCgOImxuzEyYfDKjCyLotirob4MYlRh65H+Vy4NNSDPW/1XPwZck/ohtjYFp
-	 GsNEyOy0lzEb9xrmUJ0rj3S6P1rFRpX0B2Rr/t5s=
+	b=Tz3wYTa5/OI0FBrWAInovOg/TTrcFLCDDJhcprMxTRjW61ncsf46da1b1d86vRY7U
+	 seoF7QBIrH3oUXmZim5O8wmZ9cyCi6I+s5wJQT35JH56QtGtN1FbjPpqblS8uVmJTD
+	 Wu6yDYzR0nQEPCCZp8SwzkfcOYF3d4k/GSVTk4R8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Charlene Liu <charlene.liu@amd.com>,
-	Deshui Guo <deshui.guo@amd.com>,
-	Ivan Lipski <ivan.lipski@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Hung <alex.hung@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 181/336] drm/amd/display: Add set_low_power_state for DCN315 clk_mgr
-Date: Mon, 21 Dec 2026 16:52:02 +0100
-Message-ID: <20261221155107.544500999@linuxfoundation.org>
+	Tao Cui <cuitao@kylinos.cn>,
+	Huacai Chen <chenhuacai@loongson.cn>
+Subject: [PATCH 6.18 172/336] LoongArch: Use larch_insn_read() for the step target instruction
+Date: Mon, 21 Dec 2026 16:51:53 +0100
+Message-ID: <20261221155107.333968025@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -71,80 +67,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Deshui Guo <deshui.guo@amd.com>
+From: Tao Cui <cuitao@kylinos.cn>
 
-commit 75153a3579a0e9f24f8ea9bab0557803ece49808 upstream.
+commit f5cfd92dbad894c16ca72c71e53da5029304e4a3 upstream.
 
-[WHY]
-DCN315 clk_mgr does not implement set_low_power_state, while DCN31,
-DCN35 and DCN42 do. When power_down_on_boot runs with no active
-display (e.g. the 30s power down timeout when the iGPU drives no
-display), the clk_mgr low power hook is skipped and PMFW is never
-told that display is idle. The idle optimization is only sent from
-update_clocks, which does not run without a commit.
+Stepping to an address whose instruction page is not readable kills
+the whole debugging session on LoongArch: the kernel faults on the
+read, the fault re-enters the debugger, and the re-entry guard kills
+all breakpoints and panics with "Recursive entry to debugger":
 
-[HOW]
-Add dcn315_set_low_power_state, aligned with the DCN31 version and
-the existing safe_to_lower path in dcn315_update_clocks: when there
-is no active display and the state is not already low power, send
-SetDisplayIdleOptimizations and mark pwr_state as low power. The
-existing update_clocks path restores mission mode when a display
-becomes active.
+  KGDB: re-enter exception: ALL breakpoints killed
+  CPU: 1 UID: 0 PID: 72 Comm: mount Not tainted 7.4.0-rc5-next-20261204
+  Call Trace:
+   [<90000000003dab14>] kgdb_reenter_check+0x138/0x144
+   [<90000000003dabb8>] kgdb_handle_exception+0x98/0x104
+   [<9000000000249a20>] kgdb_loongarch_notify+0x7c/0xf4
 
-Cc: Charlene Liu <charlene.liu@amd.com>
-Signed-off-by: Deshui Guo <deshui.guo@amd.com>
-Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Reviewed-by: Alex Hung <alex.hung@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit f1b5f6c7912c4396a57d5017731206b130f7037e)
+get_step_address() decodes the instruction at the step target by
+dereferencing the instruction pointer directly, so an unreadable
+target faults inside the debugger itself. Read the instruction with
+the fault-tolerant larch_insn_read() instead and reject unreadable
+targets: the same step is then answered with an error reply and the
+session survives.
+
+Tested on qemu-system-loongarch64 -M virt (TCG) with kgdboc=ttyS0:
+breakpoints and single steps work normally, a step to an unmapped
+address gets an error reply.
+
 Cc: stable@vger.kernel.org
+Fixes: e14dd076964e ("LoongArch: Add basic KGDB & KDB support")
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/display/dc/clk_mgr/dcn315/dcn315_clk_mgr.c |   26 +++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+ arch/loongarch/kernel/kgdb.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn315/dcn315_clk_mgr.c
-+++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn315/dcn315_clk_mgr.c
-@@ -589,6 +589,29 @@ static void dcn315_enable_pme_wa(struct
- 	dcn315_smu_enable_pme_wa(clk_mgr);
- }
+--- a/arch/loongarch/kernel/kgdb.c
++++ b/arch/loongarch/kernel/kgdb.c
+@@ -298,13 +298,18 @@ static int get_step_address(struct pt_re
+ 	char cj_val;
+ 	unsigned int si, si_l, si_h, rd, rj, cj;
+ 	unsigned long pc = instruction_pointer(regs);
+-	union loongarch_instruction *ip = (union loongarch_instruction *)pc;
++	union loongarch_instruction insn, *ip = &insn;
  
-+static void dcn315_set_low_power_state(struct clk_mgr *clk_mgr_base)
-+{
-+	int display_count;
-+	struct clk_mgr_internal *clk_mgr = TO_CLK_MGR_INTERNAL(clk_mgr_base);
-+	struct dc *dc = clk_mgr_base->ctx->dc;
-+	struct dc_state *context = dc->current_state;
-+
-+	if (clk_mgr_base->clks.pwr_state != DCN_PWR_STATE_LOW_POWER) {
-+		display_count = dcn315_get_active_display_cnt_wa(dc, context);
-+		/* if we can go lower, go lower */
-+		if (display_count == 0) {
-+			union display_idle_optimization_u idle_info = { 0 };
-+
-+			idle_info.idle_info.df_request_disabled = 1;
-+			idle_info.idle_info.phy_ref_clk_off = 1;
-+			idle_info.idle_info.s0i2_rdy = 1;
-+			dcn315_smu_set_display_idle_optimization(clk_mgr, idle_info.data);
-+			/* update power state */
-+			clk_mgr_base->clks.pwr_state = DCN_PWR_STATE_LOW_POWER;
-+		}
+ 	if (pc & 3) {
+ 		pr_warn("%s: invalid pc 0x%lx\n", __func__, pc);
+ 		return -EINVAL;
+ 	}
+ 
++	if (larch_insn_read((void *)pc, &insn.word)) {
++		pr_warn_ratelimited("%s: failed to read pc 0x%lx\n", __func__, pc);
++		return -EINVAL;
 +	}
-+}
 +
- static struct clk_mgr_funcs dcn315_funcs = {
- 	.get_dp_ref_clk_frequency = dce12_get_dp_ref_freq_khz,
- 	.get_dtb_ref_clk_frequency = dcn31_get_dtb_ref_freq_khz,
-@@ -596,7 +619,8 @@ static struct clk_mgr_funcs dcn315_funcs
- 	.init_clocks = dcn31_init_clocks,
- 	.enable_pme_wa = dcn315_enable_pme_wa,
- 	.are_clock_states_equal = dcn31_are_clock_states_equal,
--	.notify_wm_ranges = dcn315_notify_wm_ranges
-+	.notify_wm_ranges = dcn315_notify_wm_ranges,
-+	.set_low_power_state = dcn315_set_low_power_state
- };
- extern struct clk_mgr_funcs dcn3_fpga_funcs;
+ 	*next_addr = pc + LOONGARCH_INSN_SIZE;
  
+ 	si_h = ip->reg0i26_format.immediate_h;
 
 
