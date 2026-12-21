@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874471;
-	b=DIKe3bBvAJy72LnKeF8+V5LpL47LuIHwYUbNS58R+IRe4MEN/DTuIj8DarhuIjtVsMQC
-	 VhkQoRuzdOJuSzddoWrV4FkQGhE3i7A9eIk9FVG2VY9VCFpz5avVYnV8LyEwFbZTxozkX
-	 I1rHbsQFL/kKzP3OGWm9uGk3ccErQyG9uI7ha7zLDzb8dC+CxFjSaCmbTZ84dOPdu9ZlX
-	 C43ZxALL6cBh8W17LiCilLNJ2WlMFlPL6xPeedosueHuyB+/Io71USZ2O/UDTcadn2X+O
-	 ExRv5rMo4pYJJPnEdQPFRoEUoyo0o/D+1EA1XxrVZSZOt2n9IpAU2Q4uZvQvBBYXBhw==
+	t=1797874472;
+	b=2CHaPHpROjWZk/EX9bzczSUM+8MTReJQPKDm6ZncOuAD+HJTxMrQ88soDhxB8gZHjwJ8
+	 YDM0MbeJdErwftZkk4dJyiW5br5F3ElhnF2Dkoc4fJjca7WvGsnggiA619kZCVOglcmJO
+	 JoEHoH+zelTz/SHJYom/eCqU/UrHmIgs1vtomzkbZwQ8dy6VIciQmd3ZfzmKiMPwN91K9
+	 Q/NUFJu93Cc7F4Ol6s0uvQiAN6O0tAY3jmAJ9I8CfRm0gtLQIOCK73/ClforPfLUkZqAH
+	 ueKTdmLFUU/PexWZ2Ye8+4/CT9+nHlT3R8JMjYoOsRfuLkLN+3b1PKe+pHTCijgRm8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874472;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=2XeikNYnCsZxEu3P8Rz6B/uER02lek99dm6Z9D5rNV0=;
-	b=bScML7leQGHDlcyKeDANPo9uYQWuohpfv4zcCR3M8LJTIHsTQtB33II3TPpCDLsWFU6N
-	 9HtK76zgRlG/vAR/PmgnqDJJdzN6uWIirmnD1Ic5HtOt6NSWucSGniB9WDj0aPkKK0n7U
-	 upj/7Ror8SbijZTkSxxi5Gj2gSjHX9TFVUBX1zuGW8VWP3ddhM0y/IAImsUtntAkjkyZU
-	 Zsl+NA5X5FcK59tMh6Rtp8EYTNOVy9OsfzB48imtvBqI4yZ3B9uY3zpL99szXCDvMWlXw
-	 x1F4+M+ttU7mRgSV4k33TQtytapeIZthyoKcLJ3Y2R3rcb96IIic1Gxoylxan9hUA9g==
+	bh=uzk9w4WNOmRKtT5d01cC4tYXGhnZoKToCmgkT/W28nw=;
+	b=eOgt7Gu04C83HiXEjZUJEwe0lFTWCxJes9+o+Na/Eh3K9swQ0PKL3E4JQLYghOsai1j6
+	 eVRX1VktS6aJICBtqhg1YecElSJcriZxN+H18i9fAmZ0KH3Vm1Ax4oE/aH/5jh8ik5Xnb
+	 tJ4ZB0qTBafJANvOZcoI4Vy9Vq6jMWYfArBXRVH2c9G0YLrOmBrXEcegwnWoGX2HXwzHU
+	 M+JSXmDEmH4M2bLknLuEA3Qf9EjlmS8VdcLmkJ1MEh+T0kyd1pCqZspJbp/rwzP7qjiDy
+	 te6K8QvFoxE5/+U6bT/YIyK+tPvYgtnM+yy+gr3WWl8WdtS2SdnkeDhTuCyr8Xu+WlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+M6cIQ1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C83160A8D0E;
-	Mon, 21 Dec 2026 17:34:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2A360A8D22;
+	Mon, 21 Dec 2026 17:34:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+M6cIQ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 244441F000DC;
-	Mon, 21 Dec 2026 17:34:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7928F1F000DA;
+	Mon, 21 Dec 2026 17:34:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874471;
-	bh=2XeikNYnCsZxEu3P8Rz6B/uER02lek99dm6Z9D5rNV0=;
+	s=k20260515; t=1797874472;
+	bh=uzk9w4WNOmRKtT5d01cC4tYXGhnZoKToCmgkT/W28nw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F+M6cIQ19q73hkPhGxG452QhWrGh3atn3r3hOBsGj7fpZx6kKvADDNXNw1Aqg7dUj
-	 ykktgyJFxprIJvcJLI6hfyrFvrcTZ13hckJfDRi5dHIYV26uZ1JtbR81RBrjijsY83
-	 GzD2kBZg8JiT9lLvSk6yIt9qp6BJZFw2wxPKLFc4IZEmybHTYUI/HCIznQal+WHY/+
-	 ieqNzEC+kkEsBOkolFzockdsi7XWm7J1CvmQBykYOC2mAFTNpeLA3vxiX8PWrGlYkT
-	 ADuHN+45we0Nzku2BqFaK3U/2WhgcX1bk137PjJMuuxZFS1B0LxfDN3cnb/cS/OhqO
-	 W863jXrk94Ehg==
+	b=YZfUKo3GSPbn/QIG2XUSLHF3QwwJf1mMyetn7F30Z+Aus3HnMTx3MNZl7hlapOmuu
+	 xF8ulqdbSJ8sVECJ7dMu8v8zGeyTSn42rkWJO0Ju1TXBJmRi046InDtXvh08vWsSTa
+	 y7ZQIJsXd/MXguOzFXk9lKlElFoN2i2mvdtKQ9GgwjwzV9A8maOJAixG8I9sXIU0Aq
+	 saFDL9y1afakUJaGMj4q6OPcTgqzRmvLA3rm07K96vPEcVUGBGMAWGTIHrqL8VgAiL
+	 FbsVtChh4MhjhkEb8lUhrPRhRYwdEx4wZ06Er82wb7E4zz2ahGySsBtWMKq1f9YzpE
+	 Ookq5WUxTediw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Marco Giunta <marco_giunta@outlook.it>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Link Mauve <linkmauve@linkmauve.fr>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	mpe@ellerman.id.au,
+	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: ideapad-laptop: Map Smart Connect hotkey to KEY_LINK_PHONE
-Date: Mon, 21 Dec 2026 11:59:59 -0500
-Message-ID: <20261221171316.1184659-684-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] =?UTF-8?q?powerpc/sstep:=20Don=E2=80=99t?= =?UTF-8?q?=20define=20variables=20we=20won=E2=80=99t=20be=20using?=
+Date: Mon, 21 Dec 2026 12:00:00 -0500
+Message-ID: <20261221171316.1184659-685-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,239 +71,305 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Marco Giunta <marco_giunta@outlook.it>
+From: Link Mauve <linkmauve@linkmauve.fr>
 
-[ Upstream commit ccc8c8481c1fce1ec092a91883f3a7604f70fc06 ]
+[ Upstream commit 16736e0587530a2ad074ef716a6a2f1d45f63827 ]
 
-On certain 2025 Lenovo laptops, such as the Yoga Pro 7 14ASP10 and Legion
-Pro 7 16AFR10H, the F11 key includes a symbol showing a laptop, a tablet
-and a smartphone. According to the user manual, the key starts the Lenovo
-Smart Connect app, which connects the laptop to phones and tablets.
+When compiling with W=1 on 32-bit PowerPC, -Wunused-but-set-variable was
+set, and alongside -Werror caused the build to fail with this error:
+```
+../arch/powerpc/lib/sstep.c: In function 'analyse_instr':
+../arch/powerpc/lib/sstep.c:1350:28: error: variable 'suffix' set but not used [-Werror=unused-but-set-variable]
+ 1350 |         unsigned int word, suffix;
+      |                            ^~~~~~
+../arch/powerpc/lib/sstep.c:1346:38: error: variable 'rc' set but not used [-Werror=unused-but-set-variable]
+ 1346 |         unsigned int opcode, ra, rb, rc, rd, spr, u;
+      |                                      ^~
+cc1: all warnings being treated as errors
+```
 
-These laptops send WMI hotkey event 0x48 (scancode 0x148) when the key
-is pressed, which is currently reported as KEY_UNKNOWN. Map it to
-KEY_LINK_PHONE as the closest match, as thinkpad_acpi does for the
-Microsoft Phone Link and Intel Unison keys, see
-commit 7ba618e893a4 ("platform/x86: thinkpad_acpi: Add support for new
-phone link hotkey") and commit b511bbfe4242 ("platform/x86: thinkpad_acpi:
-handle HKEY 0x1402 event").
-
-Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
-Link: https://patch.msgid.link/SN6PR19MB2303EBD5288E51BA50D904EFFCB92@SN6PR19MB2303.namprd19.prod.outlook.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Link Mauve <linkmauve@linkmauve.fr>
+Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20260730065007.964703-3-linkmauve@linkmauve.fr
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ccc8c8481c1fc: ideapad-laptop, map the Smart Connect hotkey to
-KEY_LINK_PHONE (local tree v7.3.6)
+**Backport `16736e058753` to the checked-out v7.3.6 tree.** GCC 15.2
+reproduced both reported errors in `analyse_instr()` with
+`pmac32_defconfig` and `W=1`. The backport cleared both errors, and the
+PPC64 control build also passed. One line of surrounding context differs
+from upstream. I applied and tested the fix without its companion
+cleanup.
 
-My verdict is YES. This adds a hotkey keymap entry for existing
-hardware, the same kind of change as a device-ID or quirk addition. It
-is one table line in a driver this tree already has. The patch doesn't
-apply cleanly but goes in with fuzz 1, and ideapad keymap additions have
-gone to stable at least eight times before.
+## Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 Record:** `powerpc/sstep` is the subsystem. “Don’t define” is
+  the action. The patch limits two decoder variables to the kernel
+  configuration that reads them.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Link Mauve
+  <linkmauve@linkmauve.fr>`, `Reviewed-by: Christophe Leroy (CS GROUP)
+  <chleroy@kernel.org>`, `Signed-off-by: Madhavan Srinivasan
+  <maddy@linux.ibm.com>`, and the `Link` to the original submission.
+  There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
+  stable `Cc` trailers. [Original submission](https://patch.msgid.link/2
+  0260730065007.964703-3-linkmauve@linkmauve.fr)
+- **1.3 Record:** The author supplied GCC diagnostics for both `suffix`
+  and `rc`. On PPC32, `W=1` exposes the unused-but-set warning, and
+  `-Werror` stops compilation. The message names the architecture and
+  flags but gives no affected release range.
+- **1.4 Record:** The cleanup wording describes a build fix. Both
+  diagnostics reproduced at the reported lines in this checkout.
 
-**1.1 Subject.** Record: subsystem `platform/x86: ideapad-laptop`; verb
-"Map"; intent: report WMI hotkey 0x48 as KEY_LINK_PHONE instead of
-KEY_UNKNOWN.
+## Phase 2 — Diff
 
-**1.2 Tags.** Record:
-- Signed-off-by: Marco Giunta, the author.
-- Link: patch.msgid.link/SN6PR19MB2303…
-- Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
-- No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+- **2.1 Record:** The patch changes one function, `analyse_instr()`, in
+  one file, with seven lines added and two removed across two hunks.
+  [Decoder source](/home/sasha/linux-cve/arch/powerpc/lib/sstep.c:1340)
+- **2.2 Record:** The first hunk puts the `rc` and `suffix` declarations
+  and the `ppc_inst_suffix()` assignment under `CONFIG_PPC64`. The
+  second puts the extraction of `rc` from instruction bits 6–10 under
+  the same guard. Both affect normal decoder setup.
+- **2.3 Record:** Every read of `rc` is in 64-bit multiply-add handling.
+  Every read of `suffix` is in 64-bit prefixed-instruction handling. On
+  PPC32, `ppc_inst_suffix()` returns constant zero, and the `rc`
+  assignment is a shift and mask. Removing those evaluations discards no
+  side effect. [Instruction accessor](/home/sasha/linux-
+  cve/arch/powerpc/include/asm/inst.h:64)
+- **2.4 Record:** The guards cover exactly the two unused locals and
+  their assignments. The function signature, opcode cases, and return
+  paths are untouched. I assess regression risk as low.
 
-**1.3 Body.** Record: on 2025 Lenovo laptops (Yoga Pro 7 14ASP10, Legion
-Pro 7 16AFR10H), the F11 "Smart Connect" key sends WMI event 0x48
-(scancode 0x148). The kernel reports it as KEY_UNKNOWN, so the key does
-nothing useful. The commit maps it to KEY_LINK_PHONE, as thinkpad_acpi
-already does for its phone-link keys.
+## Phase 3 — Git history
 
-**1.4 Hidden bug fix?** Record: not a hidden memory-safety fix. It is a
-hardware-enablement fix: a key on shipping hardware does not work, and
-adding a keymap entry fixes it.
+- **3.1 Record:** `930d6288a267` introduced `rc` for multiply-add
+  decoding in the v5.1 development cycle. `650b55b707fd` introduced the
+  unconditional `suffix` assignment in the v5.8 cycle. Blame attributes
+  the current spelling of the `rc` assignment to `777e26f0edf8`, which
+  switched to the instruction accessor. All three commits are ancestors
+  of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. The introducing
+  diffs and release ancestry independently establish the source history.
+  They do not date the first compiler failure.
+- **3.3 Record:** The candidate was patch 2/2. Its immediate parent,
+  `a3b88f816f1b`, converted bit-width guards throughout `sstep.c` and is
+  absent locally. The latest local file changes include `cd54714e938d`
+  for scoped user access and `a26c4dbb3d9c` for VSX helper linkage.
+- **3.4 Record:** Link Mauve has prior PowerPC work in local history,
+  including `73b741adb264`. The local `MAINTAINERS` entry lists
+  Christophe Leroy as a PowerPC reviewer and Madhavan Srinivasan as
+  maintainer. [PowerPC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:15018)
+- **3.5 Record:** The companion patch accounts for one context mismatch.
+  `git apply -C2` applied both fix hunks to an isolated copy of v7.3.6,
+  and both word sizes compiled. The guard conversion is unnecessary for
+  this backport.
 
-## Phase 2: Diff
+## Phase 4 — Mailing-list evidence
 
-**2.1 Inventory.** Record: one file, +2/-0 (a comment and a `KE_KEY`
-entry in the static `ideapad_keymap[]` table). No function logic
-changes. Single-file, surgical.
+- **4.1 Record:** `b4 dig` matched the patch by patch ID and found v1
+  and v2. On v1, Leroy independently observed the `W=1` condition and
+  requested `CONFIG_PPC64` and a shared declaration. V2 incorporated all
+  three points. He reviewed both patches. No NAK or stable nomination
+  appeared in the recovered discussion. [V1
+  review](https://lore.kernel.org/linuxppc-
+  dev/c48b748a-67d9-4fd4-b516-c54d2cf70704@kernel.org/) · [V2
+  review](https://lore.kernel.org/linuxppc-
+  dev/3c39b0e5-8265-4d39-ab39-196ccf560a05@kernel.org/)
+- **4.2 Record:** `b4 dig -w` confirmed that Srinivasan, Leroy, Michael
+  Ellerman, Nicholas Piggin, `linuxppc-dev`, and LKML were among the
+  recipients. Leroy supplied the recorded review.
+- **4.3 Record:** The author supplied the compiler output, and Leroy
+  confirmed the warning condition on his build. The number of affected
+  users is unknown.
+- **4.4 Record:** Patch 1/2 changed 51 guard lines in each direction.
+  Patch 2/2 contains the build fix. The isolated build verified that the
+  smaller change suffices here. [Series cover
+  letter](https://lore.kernel.org/linuxppc-
+  dev/20260730065007.964703-1-linkmauve@linkmauve.fr/)
+- **4.5 Record:** The global archive search recovered the submission and
+  review threads. Stable-specific archive requests returned errors, so
+  any separate stable-list discussion remains **unverified** and carries
+  no weight in the decision.
 
-**2.2 Flow.** Record: `ideapad_wmi_notify()` →
-`ideapad_input_report(priv, value | IDEAPAD_WMI_KEY)` →
-`sparse_keymap_report_event()`. Before the patch, 0x148 has no table
-entry and is reported as KEY_UNKNOWN. After it, 0x148 is reported as
-KEY_LINK_PHONE.
+## Phase 5 — Code semantics
 
-**2.3 Mechanism.** Record: category (h), a hardware workaround. It is a
-keymap-table addition, the same class as a device-ID or quirk entry.
+- **5.1 Record:** `analyse_instr()` is the only modified function.
+- **5.2 Record:** The direct PowerPC callers are `fix_alignment()`,
+  `wp_get_instr_detail()`, `mce_find_instr_ea_and_phys()`,
+  `can_optimize()`, `kvmppc_emulate_loadstore()`, `emulate_step()`, and
+  the test helper `emulate_compute_instr()`.
+- **5.3 Record:** The relevant helpers are `ppc_inst_val()`,
+  `ppc_inst_primary_opcode()`, and `ppc_inst_suffix()` for decoding, and
+  `mlsd_8lsd_ea()` for a 64-bit consumer of `suffix`. The multiply-add
+  cases read `regs->gpr[rc]`.
+- **5.4 Record:** One verified runtime chain is `alignment_exception()`
+  → `fix_alignment()` → `analyse_instr()`. It can decode a userspace
+  instruction. The reported failure occurs earlier, when Kbuild compiles
+  the unconditional `sstep.o` target. [Alignment
+  handler](/home/sasha/linux-cve/arch/powerpc/kernel/align.c:292) ·
+  [Kbuild target](/home/sasha/linux-cve/arch/powerpc/lib/Makefile:67)
+- **5.5 Record:** The neighboring `suffixopcode`, `prefixtype`, and
+  `prefix_r` declarations already use `CONFIG_PPC64`. The patch follows
+  that local pattern.
 
-**2.4 Quality.** Record: obviously correct. KEY_LINK_PHONE (0x1bf)
-exists in uapi, and no other entry uses 0x48, so nothing conflicts. The
-only behaviour change is on machines that already send 0x48, which today
-get KEY_UNKNOWN. Regression risk is essentially zero.
+## Phase 6 — Applicability to this checkout
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The local declarations are at lines 1346 and 1350, and
+  the unconditional assignments are at lines 1354 and 1472. [Local
+  decoder](/home/sasha/linux-cve/arch/powerpc/lib/sstep.c:1346)
+- **6.2 Record:** Plain `git apply --check` failed on the second hunk
+  because the following context says `#ifdef __powerpc64__` locally and
+  `#ifdef CONFIG_PPC64` upstream. `git apply -C2 --check` succeeded. I
+  inspected the applied diff and verified that it retained the local
+  guard and made exactly the intended edits.
+- **6.3 Record:** File history and a warning-specific commit search
+  found no equivalent fix. The unmodified checkout reproduced both
+  errors.
 
-**3.1 Blame.** Record: the neighbouring WMI keymap entries come from
-02c6e43397c39e, 36e66be874a7ea, f492f5f3e4e540, f32e02417614d3 and
-cbf3dc32609b97. The keymap infrastructure has been in the tree for many
-releases.
+## Phase 7 — Subsystem context
 
-**3.2 Fixes:.** Record: no Fixes: tag, which is expected for a keymap
-addition.
+- **7.1 Record:** **PERIPHERAL by architecture scope.** The affected
+  code is the PowerPC instruction decoder. Its object is built
+  unconditionally within the PowerPC library.
+- **7.2 Record:** The local PowerPC history is active. Its most recent
+  20 entries include interrupt, ftrace, BPF, and KASAN fixes. The unused
+  assignments have separate, older origins verified by blame.
 
-**3.3 File history.** Record: upstream, the commit sits between
-995b085f0e287 (adds the 0x46 Mode key) and 97fa641b21c0b. 995b085f0e287
-is not in v7.3.6, and its added line is in this patch's trailing
-context. That is the only interaction. There is no functional
-dependency.
+## Phase 8 — Impact and risk
 
-**3.4 Author.** Record: occasional contributor (one other platform
-commit, 6f5f85d10e937). The pdx86 maintainer reviewed and applied it.
+- **8.1 Record:** The affected population is builders of 32-bit PowerPC
+  kernels with extra warnings and fatal warning handling.
+- **8.2 Record:** On `pmac32_defconfig`, `W=1` alone reproduced the
+  failure. That configuration enables `CONFIG_PPC_WERROR`, which adds
+  architecture-local `-Werror` even with global `CONFIG_WERROR`
+  disabled. No runtime action or timing condition is involved. [PowerPC
+  warning policy](/home/sasha/linux-cve/arch/powerpc/Kbuild:2) · [W=1
+  handling](/home/sasha/linux-cve/scripts/Makefile.warn:111)
+- **8.3 Record:** **MEDIUM severity overall.** The compiler cannot
+  produce a required object under the affected settings, blocking that
+  kernel build. The demonstrated impact is build availability.
+- **8.4 Record:** The benefit is high for affected builders and the
+  regression risk is low. Both patched object builds passed. PPC64
+  disassembly and relocations matched the baseline exactly. PPC32
+  disassembly differed even in a same-flags comparison, so the PPC32
+  correctness assessment rests on the verified dead assignments and
+  successful compilation. Runtime behavior was not tested.
 
-**3.5 Prerequisites.** Record: only KEY_LINK_PHONE (1bebc7869c99d),
-which is in this tree. The commit stands alone.
+## Phase 9 — Decision
 
-## Phase 4: Mailing list
+- **9.1 Record:** The evidence for backporting is the independently
+  confirmed build condition, exact local reproduction, narrow source
+  change, subsystem review, and successful patched builds. The limiting
+  factors are the strict-warning trigger and the minor context
+  adjustment. Wider deployment impact and separate stable-list
+  discussion are unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**4.1 Discussion.** Record: `b4 dig -a` found a single v1 (2026-09-16)
-and no other revisions. The thread has two messages: the patch and
-Ilpo's "applied to review-ilpo-next" reply. No objections, no stable
-discussion.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | All consumers are 64-bit-only.
+  Both patched object builds passed. |
+  | Real bug affecting users | PASS | GCC reproduced both reported
+  errors on local PPC32. |
+  | Important issue | PASS | A required object fails to build. The
+  stable rules explicitly include build errors. |
+  | Small and contained | PASS | One function, one file, +7/−2. |
+  | No new feature or API | PASS | Only local declarations and
+  assignments change. |
+  | Applicable to the local tree | PASS | Tested with a context-only
+  adjustment and no companion commit. |
 
-**4.2 Reviewers.** Record: Ilpo Järvinen, the subsystem maintainer.
-
-**4.3 Bug report.** Record: none linked. The motivation is the author's
-own hardware and the user manual.
-
-**4.4 Series.** Record: standalone single patch.
-
-**4.5 Stable history.** Record: in ~/stable-queue, the only ideapad-
-laptop patch in 7.3.6 is an unrelated one (evaluate-acpi-methods).
-Earlier stable releases did take ideapad keymap additions: 6.1.4,
-6.1.50, 6.1.142, 6.4.13, 6.6.95, 6.11.11, 6.12.31 and 6.14.9.
-
-## Phase 5: Code semantics
-
-**5.1 Functions.** Record: none modified; only the data table changes.
-
-**5.2 Callers.** Record: the table is consumed by `ideapad_input_init()`
-through sparse_keymap. Lookups happen from the WMI fn-key notify path.
-
-**5.3 Callees.** Record: `sparse_keymap_report_event()` turns the
-scancode into an input event.
-
-**5.4 Reachability.** Record: reached when the user presses the physical
-key. No security relevance.
-
-**5.5 Similar patterns.** Record: thinkpad_acpi maps 0x1320 and 0x1402
-to KEY_LINK_PHONE (thinkpad_acpi.c:3289-3290). Both of the thinkpad
-commits the message cites (7ba618e893a4, b511bbfe4242) are in the tree.
-
-## Phase 6: Local tree
-
-**6.1 Code present?** Record: yes. `drivers/platform/x86/lenovo/ideapad-
-laptop.c` has `ideapad_keymap[]` with the WMI entries, and the 0x48 slot
-is unmapped.
-
-**6.2 Apply.** Record: `git apply --check` fails because the 0x46
-context line is missing. `patch -p1 --dry-run` succeeds with fuzz 1
-(offset 4), and `git apply -C2` succeeds. The resolution is trivial:
-drop the context line.
-
-**6.3 Related fixes.** Record: none already present.
-
-## Phase 7: Subsystem
-
-**7.1** Record: platform/x86 vendor driver; PERIPHERAL, but covering a
-large population of Lenovo consumer laptops.
-
-**7.2** Record: actively maintained, with regular keymap additions as
-new models ship.
-
-## Phase 8: Impact and risk
-
-**8.1** Record: owners of 2025 Lenovo Yoga/Legion models whose firmware
-sends 0x48.
-
-**8.2** Record: triggered every time the key is pressed.
-
-**8.3** Record: the key emits KEY_UNKNOWN and is unusable. Userspace can
-remap only through hwdb, by scancode. Severity is LOW-MEDIUM, a
-functional hardware issue.
-
-**8.4** Record: small benefit (a working key on current hardware)
-against near-zero risk (one table entry). The trade-off is favourable.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- For: a hardware keymap addition to an existing driver, two lines,
-  reviewed by the maintainer, with a long record of the same kind of
-  change going to stable.
-- Against: not a crash or security fix, and it needs a fuzzed apply.
-- Unresolved: nothing material.
-
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS.
-2. Fixes a real issue: PASS (a non-working key on shipping laptops).
-3. Important issue: FAIL on strict severity, but the hardware exception
-   covers it.
-4. Small and contained: PASS (+2 lines).
-5. No new features or APIs: PASS. KEY_LINK_PHONE already exists, so this
-   only maps hardware to an existing code.
-6. Applies to this tree: PASS, with fuzz 1.
-
-**9.3 Exception.** Record: the hardware quirk/keymap category,
-equivalent to a device-ID addition.
+- **9.3 Record:** The applicable exception is a **build fix**.
+- **9.4 Record:** Backport the two guard hunks to v7.3.6. The broader
+  guard conversion adds no required functionality for this fix.
 
 ## Verification
-- [Phase 1] Read the upstream commit ccc8c8481c1fc on origin/master:
-  tags as listed; first in next-20261016.
-- [Phase 2] Read `ideapad_wmi_notify()`: fn-key events go through
-  `ideapad_input_report()`, then `sparse_keymap_report_event()`. No 0x48
-  entry exists in the local keymap.
-- [Phase 3] git blame on lines 1355-1370 shows a long-standing keymap.
-  `git merge-base --is-ancestor 995b085f0e287 HEAD` returned 1 (not in
-  tree), which explains the context mismatch.
-- [Phase 3] 1bebc7869c99d (KEY_LINK_PHONE), 7ba618e893a4 and
-  b511bbfe4242 are all ancestors of HEAD.
-- [Phase 4] `b4 dig -a` found only v1. The saved thread holds just the
-  maintainer's "applied" reply, with no objections and no stable
-  discussion.
-- [Phase 4] ~/stable-queue: ideapad keymap additions in 6.1.4, 6.1.50,
-  6.1.142, 6.4.13, 6.6.95, 6.11.11, 6.12.31 and 6.14.9.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` failed
-  on context; `patch --dry-run` succeeded with fuzz 1; `git apply -C2
-  --check` succeeded.
-- UNVERIFIED: whether other Lenovo models send 0x48 with a different
-  meaning. If any did, they would get KEY_LINK_PHONE instead of
-  KEY_UNKNOWN, which is harmless.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the project-memory location, checkout identity, Makefile
+version, and upstream commit message. The matching project had no memory
+directory. The initial sandbox launch failed because `/tmp` had
+exhausted its inodes. Subsequent checkout checks succeeded. |
+| 2 | Read the upstream diff and `--numstat`, mapped each variable use
+to its preprocessor guard, and inspected both accessor implementations.
+Confirmed two hunks and no PPC32 consumer. |
+| 3 | Ran bounded blame, inspected the introducing diffs, checked
+release and `HEAD` ancestry with `merge-base --is-ancestor`, and
+searched file, author, and function history by path. Confirmed both
+origins and the companion commit’s absence. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read the recovered reviews,
+and searched by subject, author, and diagnostic. Direct web fetches
+failed, but `b4` recovered both revisions. The separate stable archive
+search remained inconclusive. |
+| 5 | Used source searches and manual call tracing because semcode was
+unavailable. Verified the seven direct PowerPC callers, representative
+runtime chain, helper behavior, sibling guards, and unconditional object
+selection. |
+| 6 | Matched the isolated source checksum to `HEAD`, checked default
+and reduced-context application, and inspected the resulting diff.
+Initial isolated builds lacked host-tool and preparation inputs.
+Supplying them from the same release allowed the tests to reach
+`sstep.c`. |
+| 7 | Read `MAINTAINERS` and the latest 20 path-limited PowerPC history
+entries to verify roles and subsystem activity. |
+| 8 | Cross-built `arch/powerpc/lib/sstep.o` with GCC 15.2 using
+`pmac32_defconfig` and `ppc64_defconfig`. Strict results before/after
+were **fail/pass on PPC32** and **pass/pass on PPC64**. Checked
+architecture warning flags, repeated the PPC32 control with only this
+diagnostic demoted, and compared `objdump -dr` output. |
+| 9 | Checked the local stable rules against the observed results.
+Removed the disposable build files and verified the checkout’s `sstep.c`
+still matched `HEAD`. Full kernel links and boots were outside the
+object-build test. |
 
 **YES**
 
- drivers/platform/x86/lenovo/ideapad-laptop.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/powerpc/lib/sstep.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 63186d655b34f..affd16a134a58 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -1362,6 +1362,8 @@ static const struct key_entry ideapad_keymap[] = {
- 	{ KE_KEY,	0x44 | IDEAPAD_WMI_KEY, { KEY_PROG1 } },
- 	/* Eye */
- 	{ KE_KEY,	0x45 | IDEAPAD_WMI_KEY, { KEY_PROG3 } },
-+	/* Lenovo Smart Connect */
-+	{ KE_KEY,	0x48 | IDEAPAD_WMI_KEY, { KEY_LINK_PHONE } },
- 	/* Performance toggle also Fn+Q, handled inside ideapad_wmi_notify() */
- 	{ KE_KEY,	0x3d | IDEAPAD_WMI_KEY, { KEY_PROG4 } },
- 	/* Mode, opens a profile chooser; the Fn+Q button cycles the profile */
+diff --git a/arch/powerpc/lib/sstep.c b/arch/powerpc/lib/sstep.c
+index f0d6aa657c1ac..971a00d6a07f6 100644
+--- a/arch/powerpc/lib/sstep.c
++++ b/arch/powerpc/lib/sstep.c
+@@ -1342,16 +1342,19 @@ int analyse_instr(struct instruction_op *op, const struct pt_regs *regs,
+ {
+ #ifdef CONFIG_PPC64
+ 	unsigned int suffixopcode, prefixtype, prefix_r;
++	unsigned int rc, suffix;
+ #endif
+-	unsigned int opcode, ra, rb, rc, rd, spr, u;
++	unsigned int opcode, ra, rb, rd, spr, u;
+ 	unsigned long int imm;
+ 	unsigned long int val, val2;
+ 	unsigned int mb, me, sh;
+-	unsigned int word, suffix;
++	unsigned int word;
+ 	long ival;
+ 
+ 	word = ppc_inst_val(instr);
++#ifdef CONFIG_PPC64
+ 	suffix = ppc_inst_suffix(instr);
++#endif
+ 
+ 	op->type = COMPUTE;
+ 
+@@ -1469,7 +1472,9 @@ int analyse_instr(struct instruction_op *op, const struct pt_regs *regs,
+ 	rd = (word >> 21) & 0x1f;
+ 	ra = (word >> 16) & 0x1f;
+ 	rb = (word >> 11) & 0x1f;
++#ifdef CONFIG_PPC64
+ 	rc = (word >> 6) & 0x1f;
++#endif
+ 
+ 	switch (opcode) {
+ #ifdef __powerpc64__
 -- 
 2.53.0
 
