@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870040;
-	b=y4fyZUQlt42BYOG+Ol5QIjRwTT5Z8VIsqnX/AEVbZkT5M7omUftjpkzweMnKSYQX4ixH
-	 2710hqJqPqnnA7iytUt1E01zFML69N9CvK+t1XsJy3AiWBFf67mXJAnHOPO6erIVg6z+g
-	 vnwShzn9TeAlLOEfDwBNzjUTV/3mNkjsXVWNNWQVWSFD9WL4pBLlWHDumd6xUVeCj0uuG
-	 TM79e6RBo3HxqddtQyd0gQ3KUBrPXG2BgOtmK0OczW+gssIo604/p2udM/kCuRN7qjJT7
-	 UNPaNH2HdHyCUhaJZEhXI8JNCH5fJnw5xW8TYstsq33y5vIC2PRAwr15mIoeg+YEabg==
+	t=1797870042;
+	b=TSKVd7RFI689r4WoqHkuthF4a9t5lb718BpPdH4cxRL3WO9tXKfKKY8i46//tb3aEMD6
+	 kvHu3HAT+Z6miptIZbACPcMnoHIhKJS+ULzWsRJJabWfFZxdmcB99L3E+h+NKOJfWrA5d
+	 NoRAG+2l0m2rxuo9sakNRgfuYWJvSeCoHSWzEVcnkjtcCQkNvhT6j/uDmOV4u0hMkb+8e
+	 /woj2i8i0aLtrY9Ob6+wM7hOQ7zQGNsZDCWoRb8TCu5KYwGnqAV46NvOUdgXzMPd0Ggbn
+	 soParjR9hnTnVkhoakuGGTytmcmW7LZAbJTliiYe/Yx0dwGyXiMU5Dcawt3f//H23jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870042;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=U7a6rDzkdim3GhkSKbgZPFYW3tdNWOPg9yWjn3MQkp4=;
-	b=vLf4CtDCC12VfmxRiUd+po7RvIB93zjZV5izDu/OiAWVuhKsBB3lHsS+Poe4qqI+EKDX
-	 u8Jp5yXuJ9px+xLfvV+NcVC/8wkmU1Rt7NG+YYGazkYi216rZad66kqJiSTOAuAAG1DCn
-	 urwmCnPyfr2lGLjO68vyhQg3En06CSfQZAOPTNQOPo40M1XeIrPDceAN/qz3oUS9yW22E
-	 zORXV4MqkTlyfxSxdyglFdDfLh+v8aBQ0yugzEOMLPPYnxqAjJy+UJNjEY9MEFDRupvC8
-	 l7RtILKoiShutB7CwCEdNF8hDWtMboK1UiPQg6IuXaBmNels2V6h6p+zp3dxPakqMlg==
+	bh=fAN1K3NOAVMdCeybXsmP485iETTKvmSsm6795oKGyNI=;
+	b=CI0znpDeiqZJ1bEudrFKOkj9/cifKH5pV3RsCn5YqnqoQ5HoHSw0Apv1/fQLZt74FzUy
+	 Jwjuu1ZTVTwBe2P4CKQBLdf/paV7xgXAb0wU+pxAnKtyGNKYHJnlDXafM/IZwFnP/mDpq
+	 cL9NhMgxQIGxkej0A6t+nw/fJ+eTjiBQKeUGEGTtJ+LdD8nc4A/mTYWSJ/Y4IaYFUoZUy
+	 yl07D7qc3NWVBDlAB3HJ5tocV9L9w3hEhIAM4uiFbGo7pcndsGZwl6NyxSYtD8m7PKdrq
+	 r//V/p4vSSISJtJg4e4bOLTOqs30fRYNlgeBySz8YbgHkdLfWmNYTxCL1yt7Vt3FTqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eYhY6BRp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qjIfUf0D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E22F6606A31A;
-	Mon, 21 Dec 2026 16:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780B7606A334;
+	Mon, 21 Dec 2026 16:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eYhY6BRp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501051F000DE;
-	Mon, 21 Dec 2026 16:20:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qjIfUf0D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7F421F000D9;
+	Mon, 21 Dec 2026 16:20:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870039;
-	bh=U7a6rDzkdim3GhkSKbgZPFYW3tdNWOPg9yWjn3MQkp4=;
+	s=korg; t=1797870042;
+	bh=fAN1K3NOAVMdCeybXsmP485iETTKvmSsm6795oKGyNI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eYhY6BRpd/IDVObRLe0i946j1YzTxtcINnx3nN7/EbGuRYdz6OxBSpokii+lyi0t7
-	 gIN8/3Na87kmlE4uNhTxSUw1bbieMCNNZ1VWLfz5Gbe7wWb7vyRSJU2oGCg3wTYJfI
-	 JM9SxQ1iCtomzm/wgo/otP1ql68+Pf/2HlC3OT+U=
+	b=qjIfUf0DWDgzJdGjNqM1wRxNZTtPMGisSLIlMbFhDQ/0wfpjov3BQDuQM1CS9iOJE
+	 9qbaNivRWjzf5zDzt/ZMIVh1wJO15mjxbJ2ow9/kUb3eDSSSBSYv7pPzsmodiY+QwV
+	 ZgGslsMLFgh6kCGacCfS2/sWvuJL7CnUT449afEY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shirong Zhao <shxzhaosr@163.com>,
-	Inki Dae <inki.dae@samsung.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Gwanhyun Lee <gwanhyunlee@gmail.com>,
+	Junyoung Jang <graypanda.inzag@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 270/336] drm/exynos: reject zero-sized plane destination
-Date: Mon, 21 Dec 2026 16:53:31 +0100
-Message-ID: <20261221155109.655154299@linuxfoundation.org>
+Subject: [PATCH 6.18 279/336] tun: clamp zero-copy copylen to remaining payload length
+Date: Mon, 21 Dec 2026 16:53:40 +0100
+Message-ID: <20261221155109.865744549@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,49 +71,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shirong Zhao <shxzhaosr@163.com>
+From: Junyoung Jang <graypanda.inzag@gmail.com>
 
-[ Upstream commit bc3a28cc7f94739e1f53ff245a8a0b3a5cfaa509 ]
+[ Upstream commit 7c7f57e5376f3dd412582a16bd5354a57092b54c ]
 
-exynos_plane_mode_set() computes the scaling ratio as
+tun_get_user() also derives copylen from hdr_len or GOODCOPY_LEN
+without bounding it to len after removing the virtio header. A
+padded header can make a short frame cross vhost-net's zero-copy
+threshold. tun_alloc_skb() then reserves more linear packet data than
+zerocopy_sg_from_iter() copies, and the uncopied tail can be delivered
+to the network stack.
 
-	exynos_state->h_ratio = (src_w << 16) / crtc_w;
-	exynos_state->v_ratio = (src_h << 16) / crtc_h;
+Limit copylen to len before the NAPI fragments and skb allocation
+branches. The requested copy length then cannot exceed the supplied
+payload. The normal skb-building path is unchanged.
 
-crtc_w/crtc_h are taken directly from the userspace atomic plane state.
-drm_atomic_plane_check() only bounds them from above (against INT_MAX),
-never rejects zero, so a DRM atomic commit with CRTC_W or CRTC_H set to 0
-reaches this division and raises a divide error.  The check runs before
-exynos_drm_plane_check_size() as well.
+This matching tun issue was noted during review of the tap zero-copy
+fix. An AI coding assistant helped prepare the /dev/net/tun
+reproducer. In x86-64 QEMU/vhost-net, a 14-byte input produced a
+128-byte frame with a nonzero uncopied tail. The patched kernel
+delivered 14 bytes, completed 300 repeated short sends, and still
+selected zero-copy for a later 400-byte frame.
 
-Reject a zero destination size in exynos_plane_atomic_check().
-
-Fixes: 3cabaf7ea704 ("drm/exynos: add ratio calculation")
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
-Signed-off-by: Inki Dae <inki.dae@samsung.com>
+Suggested-by: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
+Fixes: 0690899b4d45 ("tun: experimental zero copy tx support")
+Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261119144241.360238-4-graypanda.inzag@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/exynos/exynos_drm_plane.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/net/tun.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_plane.c b/drivers/gpu/drm/exynos/exynos_drm_plane.c
-index 7c3aa77186d34..b03761279ee8a 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_plane.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_plane.c
-@@ -241,6 +241,13 @@ static int exynos_plane_atomic_check(struct drm_plane *plane,
- 	if (!new_plane_state->crtc || !new_plane_state->fb)
- 		return 0;
- 
-+	/*
-+	 * A zero destination width/height divides by zero in
-+	 * exynos_plane_mode_set(); the DRM core only bounds these from above.
-+	 */
-+	if (!new_plane_state->crtc_w || !new_plane_state->crtc_h)
-+		return -EINVAL;
-+
- 	/* translate state into exynos_state */
- 	exynos_plane_mode_set(exynos_state);
- 
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index 15ea9f991a5fd..8a100328c1b04 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -1794,6 +1794,7 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 		 * The rest of the buffer is mapped from userspace.
+ 		 */
+ 		copylen = min(hdr_len ? hdr_len : GOODCOPY_LEN, good_linear);
++		copylen = min_t(size_t, copylen, len);
+ 		linear = copylen;
+ 		iov_iter_advance(&i, copylen);
+ 		if (iov_iter_npages(&i, INT_MAX) <= MAX_SKB_FRAGS)
 -- 
 2.53.0
 
