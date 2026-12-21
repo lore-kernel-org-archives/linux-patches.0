@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874816;
-	b=Gein9ftXfqBaMPIj0Ax5zPsBer5HxX/jmbc611I5shFv6akRPFJbXgxHtPeN5UnPlo63
-	 1ze+3ab0rrMt0ht/c6pqf2QUvGnAI+Qh4VGrkPAVXJgRSTG1kjqw+eNciwTU9SUlzXLQq
-	 0b4ZYPq25egzUk8p12OnNgFi8+KWSycwqGWQJTcxv0FqiY62f6Dg4OjvrlJeCLC7DduUp
-	 CUJEWawiNU10GqSkxfDSSQb9wTsrsJfUW++L1MONvt8tCJiBViBWwVDH5B7V8MGSGxXco
-	 YfdMQrjCEWuN/5twp1ZJSr1t0SXE+8fZmm763Wx1YQ2PdSlO324UJ25IjcdtYzPUW9w==
+	t=1797874817;
+	b=kIUBA2BJLhbnp7RnweDurVoN8AsDllt3iQc/I8BnHgu0ASgXxEmvTI4ET0dS3Rf7EzOh
+	 Msy2D197fTjTxIbzEw+RBWZV61NoYdSKmw7TMgRrNukF2e+TBVtwQoz7XEvjp8gua39Bb
+	 DUrni0RPx49qsuhJ3vX6La//r91UMj1f5LF3mNOyyrN0PwKRFgIsAMNAmVyvSfZqmPknj
+	 ZyPHvOxgQTh5Y13yX6TwioUWDw97A/sVVnPolVkMXa1NaBnZ8LbS1WYqWU9DXi+RKyzj0
+	 kPVl+1rSLnkAyr1eEw4VsTONaIIWNB3BXtwKMIcTOLV1WUgD+zyi9ENsAAmMt/cgfbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874817;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sSEG8g6zOdCUqdm8IvNEiEq8vL9FNkouYO/PojVlvnE=;
-	b=ZduY2PeQx+m8mPsewfSJ4rl7hTw7ox01A0R4qZSZYIVPQ0PSMHsASOMXMzyPZzimtbPE
-	 4W49gIO80Ok2L3dvmvAkCbvvDn1sLx8DrE0tN6yqs36aZ3+YzC4TXyr4Euwa0+N0kCRLI
-	 30o6cqqrqyzHWeP3PaZbh0N6xEFXz54bEQT8Z5jZkd4vQmU2uS2vvrooDiUl6QtQi8sa5
-	 uqPX3E+ycg5kRqyToMKx8Bq2Be0ArJjbyjreKuiFPhiPqCBou4E+UXszFpCnNdsi88CBB
-	 9fAImrajKLfj23oYwudt8s2JrGGLRi1o0tdUS3RJDvKysR8NzBk6BpbCiPRy3uVp9Xw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=gvwwt2yAnnqBhzpTsoEG74D8a24Qlnbso/foCq6MG0Q=;
+	b=UZGZ71U+jGRNyj7vRlPecfQDYZq2T6KdeLXanLbS9kFRNlZQoT0Gn+6iQp262IY2EgkI
+	 K8GxrWKY0iYTVfUFd71escuDg5r7PYQ6LmgnKm5c2vnot0ZdR+ZdB5dCtciALzWv/H2A5
+	 Z9k9Noho4RMuEqb6Yl6Pw3hIG1tW3pvtIf8rJ1bXkFQMug7wjJ+gGSpynh3bqvnk69FE5
+	 2jEfWZNnD1kYZAHM3UZorQi31Oz7hFTvuZE/IrkLSWms14Hy8RhCKAxsDOEUsBlquJQka
+	 vFDvn2Nt0wV2XjowISorrhJeGzuG1URqCN/6aU75y59jCzJsrXY2FZe4w5oMMnnxFHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSRnkfPf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWBk8aYV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CFE66084248;
-	Mon, 21 Dec 2026 17:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95086614E70B;
+	Mon, 21 Dec 2026 17:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSRnkfPf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161CD1F000DA;
-	Mon, 21 Dec 2026 17:40:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWBk8aYV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 922041F000DA;
+	Mon, 21 Dec 2026 17:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874816;
-	bh=sSEG8g6zOdCUqdm8IvNEiEq8vL9FNkouYO/PojVlvnE=;
+	s=k20260515; t=1797874817;
+	bh=gvwwt2yAnnqBhzpTsoEG74D8a24Qlnbso/foCq6MG0Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MSRnkfPfnEZooQv/yCVOFpktlu3JKqX1/uTOii/Bdd1D6q0V7AQTIWvpN59YzFm6d
-	 Uo3ZO8g0W32zYTZRIFao16+TtGZerlDG+uk+4gTDnArR9qSUWpu9uzk+T6jUI8adSZ
-	 aYYEomdP01DSmwyHycdWVxvwdURqm3Jj8lnDpl9fc3P7PDqvaphHAxjDiazHUryPWz
-	 PowlQYlxbj+ElZCzJzJx7d5HKM3d0k9i136scMkVv3v9jc6C1x1eilwz+CJBvTqZcg
-	 C2R/mYgyhGQoh+Zf8sKgQ2r/5wcYcupvg37Q/DgdQ4TDp9QgIZBxLHUFr8r0sWBBsv
-	 QqISpWt/yqP9w==
+	b=dWBk8aYVeggPkGuU0urdeCC5AS+g6rDGGjI1LGW0kHLOal+wH6EiOtvP2H2Qq0GFW
+	 GIoIair6sRnK6xy9eO0Al1Bqqth481Sxc97xjJ/Ebbe5sM3MSvLZSWNPOhMrwwlI9z
+	 9Gdz0hmkHSxMM9Pu5I5i8zGT+AaOw91+nWfsPixpc1WbSf5kzmKkhWSWmi4zvboY5y
+	 MhBzBoZXr8YPosBMg/uyDhYbjxi5jX/xnTIq5C2KxMislY7vly6auDAtRr/z0+sz1r
+	 dhCgecYhKY+miR0CnUXaSVJqav363U97hbJFVFqYQC4uIrJf4DVTM3mVJ7UoLglwIh
+	 bkild2yxhgTwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Vladimir Murzin <vladimir.murzin@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Marc Zyngier <maz@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	tglx@linutronix.de,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: es8328: Move clk acquisition to the bus probe
-Date: Mon, 21 Dec 2026 12:03:11 -0500
-Message-ID: <20261221171316.1184659-876-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] irqchip/gic-v3: Ensure change to DS is visible
+Date: Mon, 21 Dec 2026 12:03:12 -0500
+Message-ID: <20261221171316.1184659-877-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,334 +67,231 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Vladimir Murzin <vladimir.murzin@arm.com>
 
-[ Upstream commit 10a45015665e8cb4f865106015246d472d7d7a3d ]
+[ Upstream commit 254772534e40060abe5321093400947e03b13d54 ]
 
-component->dev is the underlying i2c/spi device whose devres is only
-released on physical device removal, not on ASoC card unbind. Getting
-the codec clock with devm_clk_get(component->dev, ...) in the component
-probe therefore leaks a clk reference on every card bind/unbind cycle.
+Sashiko reported missing GIC synchronization when the
+FLAGS_WORKAROUND_INSECURE path modifies DS. Specifically, an immediate
+read of the DS state after the write might not observe the effect of
+that write, which can lead to misreporting the DS state.
 
-Move the devm_clk_get() to es8328_probe() (the shared i2c/spi bus level
-probe) so the clk reference is tied to the physical device lifetime.
+Updates to the DS bit are tracked by RWP, so poll it after the write
+before proceeding to read back the DS state.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-9-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Reviewed-by: Marc Zyngier <maz@kernel.org>
+Link: https://patch.msgid.link/20260930161123.46368-1-vladimir.murzin@arm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `10a45015665e` to the checked-out v7.3.6 tree.** Each
-successful ES8328 card rebind acquires another clock consumer reference
-on the codec’s bus device. Card removal disables the clock, but the
-references and their managed-resource records accumulate until the bus
-driver detaches. The patch fixes that mismatch by acquiring the clock
-once per bus probe. It applies without edits, builds for both I²C and
-SPI, and passed an isolated callback test. ES8328 hardware testing
-remains unverified.
+## Analysis of "irqchip/gic-v3: Ensure change to DS is visible" for the
+local tree (v7.3.6)
 
-### Phase 1 · Commit message
+### Phase 1: Commit message forensics
+- **1.1** Subsystem `irqchip/gic-v3`. The verb is "Ensure", a word that
+  usually marks a fix. The commit adds a missing write-completion (RWP)
+  poll after setting GICD_CTLR.DS. Record: [irqchip/gic-v3] [ensure]
+  [wait for RWP before reading back DS]
+- **1.2** Tags: SoB Vladimir Murzin (Arm); SoB Thomas Gleixner (tip
+  maintainer); Reviewed-by Marc Zyngier (GICv3 maintainer); Link to
+  patch.msgid.link/20260930161123.46368-1-vladimir.murzin@arm.com. There
+  is no Reported-by tag, but the body credits "Sashiko", the AI review
+  bot. No Fixes:, Tested-by or Cc: stable.
+- **1.3** The bug: in the FLAGS_WORKAROUND_INSECURE path, the code
+  writes DS=1 to GICD_CTLR and reads it straight back. The write may not
+  have taken effect yet, so the read can report DS=0 and the kernel
+  misreports the DS state. DS updates are tracked by GICD_CTLR.RWP. No
+  stack trace, no versions named.
+- **1.4** This is a real fix, a missing hardware synchronisation. It was
+  found by code review, not by a user hitting it.
 
-- **1.1 Record:** Subsystem `ASoC: codecs: es8328`. Action `Move`. The
-  stated intent is to acquire the codec clock in the shared bus probe.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
-  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
-  .4041197-9-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
-  <broonie@kernel.org>`. The commit carries no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer.
-  [Original submission](https://patch.msgid.link/20260923061305.4041197-
-  9-chancel.liu@oss.nxp.com)
-- **1.3 Record:** The author identifies a resource lifetime mismatch.
-  The component probe runs again when the card rebinds, while
-  `component->dev` continues to own resources from the previous bind.
-  The message describes accumulating references and gives no crash,
-  affected version, or user incident.
-- **1.4 Record:** The neutral verb “Move” understates the change. Moving
-  this particular call changes how often a reference is acquired and
-  fixes a recurring leak.
+### Phase 2: Diff analysis
+- **2.1** One file, +2/-0: a forward declaration of
+  `gic_dist_wait_for_rwp()` and a single call in `gic_prio_init()`
+  (`__init`). Surgical.
+- **2.2** Before: `writel_relaxed(DS)`, then an immediate
+  `readl_relaxed(GICD_CTLR) & DS`. After: write, poll RWP until clear
+  (bounded to 1 s), then read.
+- **2.3** Category: synchronisation / hardware ordering. If the readback
+  is stale:
+  - `cpus_have_security_disabled = false`.
+  - Because `cpus_have_group0` is true on this path, `dist_prio_irq` is
+    set to `__gicv3_prio_to_ns(0xc0)` = 0xe0 (lines 224-226), even
+    though the distributor now runs with DS=1 and uses priorities
+    unshifted.
+  - With pseudo-NMI enabled, the unmasked PMR is `GICV3_PRIO_UNMASKED` =
+    0xe0. Interrupts at priority 0xe0 are then never below the PMR, so
+    all normal IRQs stay masked.
+  - That is exactly the "dead machine" that 773c05f417fa1 was written to
+    prevent.
+  - Secondary CPUs would also trip `WARN_ON(gic_dist_security_disabled()
+    != cpus_have_security_disabled)` at line 1174.
+- **2.4** Obviously correct. It matches the existing pattern in
+  `gic_dist_init()` (GICD_CTLR write followed by
+  `gic_dist_wait_for_rwp()`, lines 928-929 and 966-967). It runs once at
+  boot, only on rk3399 with DS=0 and Group0 available. Worst case is a 1
+  s poll timeout with a ratelimited error. Regression risk is
+  essentially nil.
 
-### Phase 2 · Diff analysis
+### Phase 3: Git history
+- **3.1** Blame on lines 175-189: 4cb77793842a ("Fix rk3399 workaround
+  when secure interrupts are enabled", Feb 2025, Cc: stable). That
+  commit restructured code from 773c05f417fa1 ("Work around insecure GIC
+  integrations", v6.13-rc3, also stable-tagged).
+- **3.2** No Fixes: tag. The logical origin is 773c05f417fa1, and
+  `merge-base --is-ancestor` confirms it is in this tree.
+- **3.3** Recent file history (UBSAN shift fix, redistributor and
+  partition-node fixes) does not touch `gic_prio_init`. The patch is
+  standalone.
+- **3.4** The author (Arm) has no other commits to irq-gic-v3.c in
+  v7.3..origin/master. The reviewer is the GIC maintainer.
+- **3.5** No dependencies. `gic_dist_wait_for_rwp()` exists here (line
+  356). The patch applies cleanly (`git apply --check` passed on
+  v7.3.6).
 
-- **2.1 Record:** One file, `sound/soc/codecs/es8328.c`, with 5
-  insertions and 8 deletions across `es8328_component_probe()` and
-  `es8328_probe()`.
-- **2.2 Record:** The first hunk removes the clock lookup from component
-  probe. That callback still enables the regulators, prepares and
-  enables the saved clock, and disables the regulators if clock enable
-  fails. The second hunk acquires the clock in bus probe before
-  regulator acquisition and component registration. A lookup failure now
-  returns the clock provider’s error from bus probe.
-- **2.3 Record:** This is a clock-reference and devres leak.
-  `devm_clk_get()` allocates a managed record whose release callback
-  calls `clk_put()`. `es8328_remove()` calls `clk_disable_unprepare()`,
-  which performs no put. On the next bind, the driver overwrites
-  `es8328->clk` while the previous record remains on the bus device.
-  [ES8328 probe and remove](/home/sasha/linux-
-  cve/sound/soc/codecs/es8328.c:811) · [Managed clock acquisition and
-  release](/home/sasha/linux-cve/drivers/clk/clk-devres.c:12)
-- **2.4 Record:** The fix is surgical. It uses the same device and
-  unnamed clock. The material behavior change is earlier detection of a
-  missing or deferred clock provider. The binding requires `clocks`, and
-  `dev_err_probe()` preserves the provider’s errno, including
-  `-EPROBE_DEFER`. [ES8328 binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/sound/everest,es8328.yaml:57) ·
-  [Probe error handling](/home/sasha/linux-cve/drivers/base/core.c:5151)
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds a single v1 (2026-09-30) and the tip-bot2
+  irq/drivers notice (2026-10-15). It landed upstream as 254772534e400,
+  in v7.4-rc1.
+- **4.2** Recipients were linux-arm-kernel, LKML, tglx and Radu Rendec.
+  Marc Zyngier replied "Ah, well spotted" and gave his Reviewed-by.
+- **4.3** No bug report. The source is the Sashiko review bot.
+- **4.4** Standalone patch, not part of a series.
+- **4.5** The thread has no stable nomination and no objections. A `lei`
+  subject search returned only unrelated hits, so I could not check the
+  stable list properly (marked unverified).
 
-### Phase 3 · Git history
+### Phase 5: Code semantics
+- **5.1** Modified function: `gic_prio_init()`.
+- **5.2** Its only caller is `gic_init_bases()` at line 2048, once at
+  boot, before `gic_dist_init()`. That ordering means no RWP wait
+  happens between the DS write and the readback.
+- **5.3** Callees: `gic_dist_security_disabled()` (GICD_CTLR read) and
+  `gic_do_wait_for_rwp()` (`readl_relaxed_poll_timeout_atomic`).
+- **5.4** Reachability: boot only, with
+  `of_machine_is_compatible("rockchip,rk3399")` (line 1867), firmware
+  leaving DS=0, and Group0 accessible. The fatal outcome additionally
+  needs pseudo-NMI (`irqchip.gicv3_pseudo_nmi=1`). No userspace trigger.
+- **5.5** Every other GICD_CTLR write in the driver is already followed
+  by an RWP wait. This one was the outlier.
 
-- **3.1 Record:** Blame identifies `da4ce5607149` as introducing the
-  current `component->dev` spelling in v4.17. The underlying acquisition
-  pattern dates to the original driver, `567e4f98922c`, first present in
-  v3.18. Its codec probe used `devm_clk_get(codec->dev, NULL)`, and
-  remove only disabled the clock. Both commits are ancestors of local
-  `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of the
-  original driver and its component conversion established the origin
-  independently.
-- **3.3 Record:** Recent local changes include resume error unwinding
-  (`8232e6079ae6`) and DAPM routing (`5f988d622318`). The upstream file
-  also gained DAI format declarations in `1427806905e4`. Those seven
-  added lines explain the application offset and are independent of
-  clock ownership.
-- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
-  history includes `fsl-asoc-card` component setup and clock-management
-  work. Mark Brown, the committer and second signatory, is a listed ASoC
-  maintainer. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 Record:** No prerequisite was identified. The shared bus probe,
-  private clock field, managed clock API, and probe-error helper all
-  exist locally. The isolated build used the ES8328 patch alone.
+### Phase 6: Local tree
+- **6.1** The tree is v7.3.6 (`git describe`, Makefile 7.3.6). The buggy
+  code is present at lines 175-189 and has been since v6.13/v6.14.
+- **6.2** Clean apply verified.
+- **6.3** No equivalent fix is present (`git log v7.3..origin/master`
+  shows the fix only upstream).
 
-### Phase 4 · Mailing-list evidence
+### Phase 7: Subsystem
+- **7.1** The arm64 GICv3 interrupt controller is an important driver.
+  The affected path is platform-specific (RK3399).
+- **7.2** Actively maintained; this function was touched for stable-
+  tagged rk3399 fixes in 2024-25.
 
-- **4.1 Record:** `b4 dig` matched the commit to v2 patch 08/21. It
-  found v1 on September 21 and v2 on September 23, 2026. The ES8328
-  diffs have identical patch IDs. The cover letter credits review
-  feedback for the subject-prefix change. The retrieved discussion
-  contained no ES8328-specific objection, NAK, or stable nomination. [v1
-  patch](https://patch.msgid.link/20260921104640.1941554-9-
-  chancel.liu@oss.nxp.com) · [v2 patch](https://patch.msgid.link/2026092
-  3061305.4041197-9-chancel.liu@oss.nxp.com)
-- **4.2 Record:** `b4 dig -w` confirmed that both listed ASoC
-  maintainers, Mark Brown and Liam Girdwood, received the patch, along
-  with `linux-sound` and `linux-kernel`. Brown signed the commit. The
-  retrieved v2 thread contained reviews of sibling patches, with no
-  individual ES8328 review reply.
-- **4.3 Record:** The author explicitly says the ES8328 finding came
-  from code analysis. Repeated card binding had demonstrated the broader
-  lifetime problem on WM8962. No ES8328 hardware result, reporter count,
-  or field failure was verified. [Series cover letter](https://patch.msg
-  id.link/20260923061305.4041197-1-chancel.liu@oss.nxp.com) · [Earlier
-  WM8962 report](https://patch.msgid.link/20260913101531.2787654-1-
-  chancel.liu@oss.nxp.com)
-- **4.4 Record:** The 21-patch series fixes resource ownership in
-  several codecs. ES8328 uses its existing shared probe and consumes no
-  code from a sibling patch. [Series cover letter](https://patch.msgid.l
-  ink/20260923061305.4041197-1-chancel.liu@oss.nxp.com)
-- **4.5 Record:** No stable-specific technical discussion was verified.
-  Exact archive queries returned errors. A broader stable-list query
-  returned 996 messages, with no matching ES8328 clock or rebind
-  subject. Archive coverage is incomplete, so this carries no weight in
-  the verdict.
+### Phase 8: Impact and risk
+- **8.1** Affects RK3399 boards (the 773c commit calls the SoC
+  "relatively popular").
+- **8.2** Trigger: every boot on affected RK3399 firmware, but it only
+  fails if the GIC-500 has not finished the DS write when the readback
+  happens. That timing is hardware-dependent and I could not verify it.
+  773c05f417fa1 was tested by Chen-Yu Tsai and worked, which suggests
+  the stale read is not common in practice.
+- **8.3** If it hits: with pseudo-NMI, priorities are mis-programmed and
+  IRQs stay masked, so the machine hangs (critical). Without pNMI, DS is
+  silently misreported and IRQ priority becomes 0xe0, still below the
+  default PMR of 0xf0, so the effect is low.
+- **8.4** Small benefit (makes a stable-tagged hardware workaround
+  robust); risk close to zero (2 lines, `__init`, platform-gated). The
+  trade favours backporting.
 
-### Phase 5 · Code semantics
+### Phase 9: Synthesis
+- **For:** obviously correct per the GICv3 architecture (RWP tracks DS
+  writes) and the driver's own pattern; reviewed by the GIC maintainer;
+  2 lines; applies cleanly; protects a workaround that itself went to
+  stable and whose failure mode is a dead machine; no dependencies.
+- **Against:** no user report (an AI review finding); the failure
+  depends on hardware timing; it only matters on RK3399 and is fatal
+  only with pseudo-NMI.
+- **Unresolved:** whether real RK3399 GIC-500 silicon ever returns a
+  stale DS on immediate readback.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (missing architecturally required sync).
+  3. Important: PASS, conditionally (hang with pNMI on RK3399).
+  4. Small: PASS (+2).
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** none, though it is effectively a hardening of
+  a hardware workaround.
 
-- **5.1 Record:** The two modified functions are
-  `es8328_component_probe()` and `es8328_probe()`. The corresponding
-  teardown callback is `es8328_remove()`.
-- **5.2 Record:** `es8328_i2c_probe()` and `es8328_spi_probe()` both
-  pass their physical device to `es8328_probe()`. ASoC stores that
-  device in `component->dev`. Separately, card bind reaches
-  `soc_probe_link_components()`, `soc_probe_component()`, and
-  `snd_soc_component_probe()`, which invokes the codec callback. [I²C
-  entry](/home/sasha/linux-cve/sound/soc/codecs/es8328-i2c.c:32) · [SPI
-  entry](/home/sasha/linux-cve/sound/soc/codecs/es8328-spi.c:22) ·
-  [Component device assignment](/home/sasha/linux-cve/sound/soc/soc-
-  component.c:32)
-- **5.3 Record:** Under the common clock framework, a successful lookup
-  creates a consumer and takes a clock-core reference. Bus-driver
-  cleanup releases managed resources in reverse order. Acquiring the
-  clock before registering the component therefore keeps the handle
-  valid through component teardown. [Clock consumer
-  creation](/home/sasha/linux-cve/drivers/clk/clk.c:4261) · [Managed
-  component registration](/home/sasha/linux-cve/sound/soc/soc-
-  devres.c:29) · [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540)
-- **5.4 Record:** The i.MX ES8328 machine driver registers the sound
-  card on its platform device. Unregistering that card reaches
-  `snd_soc_unbind_card()`, component removal, and `es8328_remove()`. The
-  separate I²C codec can remain bound throughout. The Novena device tree
-  describes this exact card/codec arrangement. [Machine
-  driver](/home/sasha/linux-cve/sound/soc/fsl/imx-es8328.c:221) · [Card
-  unbind](/home/sasha/linux-cve/sound/soc/soc-core.c:1995) · [Novena
-  sound card](/home/sasha/linux-
-  cve/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts:190)
-- **5.5 Record:** The local ES8311, ES8316, and ES8323 drivers also
-  acquire managed clocks from `component->dev`. Their separate series
-  entries corroborate the pattern. None is an ES8328 dependency.
-
-### Phase 6 · Local-tree applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The checked-out file matches the `HEAD` blob and
-  contains the offending lookup at line 826. [Local
-  lookup](/home/sasha/linux-cve/sound/soc/codecs/es8328.c:826)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
-  a seven-line offset. A separate application to a temporary copy also
-  succeeded with fuzz disabled. No backport adjustment is needed.
-- **6.3 Record:** File history and the current probe/remove bodies show
-  no equivalent fix. The local remove path balances clock enablement,
-  while bus devres still owns every lookup.
-
-### Phase 7 · Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** under the requested classification.
-  This is a hardware-specific ASoC codec driver. I²C and SPI front ends
-  share the affected implementation. [Codec
-  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1297)
-- **7.2 Record:** The codec subsystem is active. Its 20 most recent
-  local commits include runtime-PM unbind, clock-gating, and power-down
-  fixes. ES8328-specific blame establishes that this particular defect
-  is longstanding.
-
-### Phase 8 · Impact and risk
-
-- **8.1 Record:** Exposure is driver- and configuration-specific. It
-  includes ES8328 and devices matched by the same driver, including the
-  I²C ES8388 ID, on systems using real clock acquisition. The checkout’s
-  current `.config` disables `SND_SOC`. The tree supports affected
-  builds, and the isolated build enabled both bus drivers and
-  `COMMON_CLK`.
-- **8.2 Record:** Accumulation requires repeated card binds while the
-  codec bus driver stays attached. Ordinary PCM playback does not
-  traverse the component probe. The verified userspace route is
-  administrative driver rebinding through owner-writable `0200` sysfs
-  attributes. No ordinary unprivileged trigger or field frequency was
-  verified. [Driver bind and unbind attributes](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **8.3 Record:** **MEDIUM** severity. Each successful acquisition
-  retains a clock consumer and a devres record. Rebinds grow the
-  retained state until bus-driver teardown. No ES8328 crash, OOM, data
-  loss, or security consequence was verified.
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  eliminates recurring allocations on a supported lifecycle path. The
-  main risk is the earlier clock dependency at probe. The clock is
-  already mandatory, its error is propagated, and its enable/disable
-  sequencing is preserved.
-
-### Phase 9 · Stable-rule assessment
-
-- **9.1 Record:** Evidence for backporting includes a verified local
-  leak, a concrete machine-driver path, clean application, successful
-  builds, and callback-level testing. The limitations are the narrower
-  trigger, earlier provider lookup, and lack of ES8328 hardware
-  validation. Field frequency and independent stable-list discussion
-  remain unverified.
-- **9.2 Record:**
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Ownership matches the bus
-  lifetime. The patched objects compiled, and the isolated callback test
-  passed. |
-  | Fixes a real bug | PASS | Repeated card binding acquires references
-  that card unbind leaves on the bus device. |
-  | Important issue | PASS | A repeatable, cumulative kernel-resource
-  leak on supported hardware, assessed as medium severity. |
-  | Small and contained | PASS | One file, two functions, +5/−8 lines. |
-  | No new feature or API | PASS | Uses existing driver fields and
-  existing clock and driver-core APIs. |
-  | Applies to this tree | PASS | Both hunks apply without edits and
-  both bus variants compile. |
-
-- **9.3 Record:** No exception is needed. This qualifies as a resource-
-  leak fix under the ordinary stable rules. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
-- **9.4 Record:** The verified leak and low-risk standalone fix justify
-  backporting to v7.3.6.
+**Conclusion:** This is a minimal, maintainer-reviewed hardware-
+synchronisation fix to a stable-tagged RK3399 workaround. Without it,
+the workaround can misdetect DS and hang the machine with pseudo-NMI.
+Regression risk is negligible.
 
 ### Verification
-
-- **Phase 1.** Checked the repository root, version tag, Makefile
-  version, and `HEAD`. Located the exact commit by a path-limited
-  subject search and read its full message and trailers.
-- **Phase 2.** Inspected `git show --numstat`, both diff hunks, the
-  surrounding clock and regulator paths, the DT binding, and
-  `dev_err_probe()`. `git diff --check` passed.
-- **Phase 3.** Ran line-limited blame, inspected the original driver and
-  component conversion, and checked ancestry at the adjacent release
-  tags and local `HEAD`. Reviewed path-limited file, subsystem, author,
-  and function history and the ASoC maintainer entry.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Compared v1/v2 patch
-  IDs, read the 28-message v2 mailbox, cover letter, and earlier report,
-  and searched the stable archive. Direct web access and several exact
-  archive queries failed. `b4` recovered the original submissions and
-  review thread. An initial standalone `b4` library query needed
-  configuration initialization and succeeded on retry.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body inspection to trace both bus callers, card registration
-  and teardown, callback dispatch, managed clock allocation and release,
-  and sibling codec patterns.
-- **Phase 6.** Compared the local file hash with `HEAD`, reviewed recent
-  file history, and ran the clean-application checks. The checkout’s
-  codec source remained unchanged.
-- **Phase 7.** Read codec Kconfig, Makefile entries, device match
-  tables, and the 20 most recent path-limited codec commits.
-- **Phase 8.** Checked the Novena board description, machine driver,
-  sysfs permissions, clock consumer allocation, and bus cleanup. Built
-  patched `es8328.o`, `es8328-i2c.o`, and `es8328-spi.o` against v7.3.6
-  with both bus variants and the common clock framework enabled.
-- **Phase 9.** Ran the actual patched probe/remove callback bodies with
-  mocked kernel services. Three card cycles made zero additional clock
-  lookups and balanced clock and regulator enables. The test also passed
-  deferred clock lookup, clock-enable failure, and regulator-enable
-  failure cases. This was an isolated test. ES8328 hardware behavior,
-  affected-user count, and field failure severity beyond the verified
-  leak remain unverified.
+- [Phase 1] `git show 254772534e400`: tags match the candidate (Murzin,
+  tglx, Marc Zyngier R-b, Link); no Reported-by, no Fixes.
+- [Phase 2] Read `drivers/irqchip/irq-gic-v3.c:160-231`: `ds` feeds
+  `cpus_have_security_disabled`, which selects the
+  `__gicv3_prio_to_ns()` remap; `GICV3_PRIO_IRQ`=0xc0 and
+  `GICV3_PRIO_UNMASKED`=0xe0 (arm-gic-v3-prio.h:28-29).
+- [Phase 2] Line 1174 WARN_ON compares DS against
+  `cpus_have_security_disabled` when NMI is supported.
+- [Phase 2] `gic_dist_init` lines 928-929 and 966-967 already pair
+  GICD_CTLR writes with `gic_dist_wait_for_rwp()`.
+- [Phase 3] `git blame -L 168,195`: code from 4cb77793842a (Cc: stable,
+  Fixes 773c05f417fa1) and 773c05f417fa1.
+- [Phase 3] `git merge-base --is-ancestor 773c05f417fa1 HEAD`: in tree.
+  `git describe --contains`: 773c is v6.13-rc3-era, 4cb7 is irq-
+  urgent-2025-02-22.
+- [Phase 3] `git log v7.3..origin/master -- irq-gic-v3.c`: the fix is
+  upstream as 254772534e400, an ancestor of v7.4-rc1.
+- [Phase 3] `git apply --check` of the upstream diff on v7.3.6: applies
+  cleanly.
+- [Phase 4] `b4 dig -a`: a single v1 plus the tip-bot2 notice. `b4 dig
+  -m`: Marc Zyngier "Ah, well spotted", R-b; no NAKs, no stable
+  discussion.
+- [Phase 5] `gic_prio_init()` is called once from `gic_init_bases()`
+  (line 2048), before `gic_dist_init()`. The flag is set only by
+  `gic_enable_quirk_rk3399()` (lines 1863-1868).
+- [Phase 6] `git describe HEAD` is v7.3.6 and the Makefile says 7.3.6.
+- UNVERIFIED: whether RK3399 GIC-500 hardware actually returns a stale
+  DS on immediate readback.
+- UNVERIFIED: whether there was any stable-list discussion (the lei
+  query returned unrelated results).
 
 **YES**
 
- sound/soc/codecs/es8328.c | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ drivers/irqchip/irq-gic-v3.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/soc/codecs/es8328.c b/sound/soc/codecs/es8328.c
-index aaa6646ad4c5e..e4d073ccb98e4 100644
---- a/sound/soc/codecs/es8328.c
-+++ b/sound/soc/codecs/es8328.c
-@@ -822,14 +822,6 @@ static int es8328_component_probe(struct snd_soc_component *component)
- 		return ret;
- 	}
+diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
+index 187bd149f68c0..08fdff928ec3c 100644
+--- a/drivers/irqchip/irq-gic-v3.c
++++ b/drivers/irqchip/irq-gic-v3.c
+@@ -164,6 +164,7 @@ static inline bool gic_dist_security_disabled(void)
  
--	/* Setup clocks */
--	es8328->clk = devm_clk_get(component->dev, NULL);
--	if (IS_ERR(es8328->clk)) {
--		dev_err(component->dev, "codec clock missing or invalid\n");
--		ret = PTR_ERR(es8328->clk);
--		goto clk_fail;
--	}
--
- 	ret = clk_prepare_enable(es8328->clk);
- 	if (ret) {
- 		dev_err(component->dev, "unable to prepare codec clk\n");
-@@ -899,6 +891,11 @@ int es8328_probe(struct device *dev, struct regmap *regmap)
+ static bool cpus_have_security_disabled __ro_after_init;
+ static bool cpus_have_group0 __ro_after_init;
++static void gic_dist_wait_for_rwp(void);
  
- 	es8328->regmap = regmap;
+ static void __init gic_prio_init(void)
+ {
+@@ -179,6 +180,7 @@ static void __init gic_prio_init(void)
+ 			val = readl_relaxed(gic_data.dist_base + GICD_CTLR);
+ 			val |= GICD_CTLR_DS;
+ 			writel_relaxed(val, gic_data.dist_base + GICD_CTLR);
++			gic_dist_wait_for_rwp();
  
-+	es8328->clk = devm_clk_get(dev, NULL);
-+	if (IS_ERR(es8328->clk))
-+		return dev_err_probe(dev, PTR_ERR(es8328->clk),
-+				     "codec clock missing or invalid\n");
-+
- 	for (i = 0; i < ARRAY_SIZE(es8328->supplies); i++)
- 		es8328->supplies[i].supply = supply_names[i];
- 
+ 			ds = gic_dist_security_disabled();
+ 			if (ds)
 -- 
 2.53.0
 
