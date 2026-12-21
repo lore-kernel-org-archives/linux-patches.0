@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870025;
-	b=3X3q20Vmc77TBA0hCTr82uMGE/PjhZl3LSLK43AHpyoBn40ztwGH+Nd3T9gILQOMMXLi
-	 ywFvUrr0nqe4ZqU6wCfDvQq58vf5Meo8rRUig+XuCNk7riQWmyQrTxz2b+A1nYy/6xZCm
-	 1ehfkPlrv96CUpF8N2cSZpf7z8M87QEgo0ynv9fWCwwnv07kKIYwJDscNStHiFM3XZcAO
-	 i3LOR48GSvXYVxHe+zCS1zSrCRmG49mXjKmeIT+nLtbE0jpofYfuW5O7elITD2cJNhL3p
-	 7fh78jt0GliDG4XP54thucB8gU37HMQj8mOtXjsoy+jdFQSmikdPKk7yvT3Q9Ojnzow==
+	t=1797870027;
+	b=LOOBO6Ihh2Yh0dwaH7CyfsuvbKJPAvi7FaCv/j8rNAigRYCTvXbTaDjKlfcdxz4BMbXx
+	 B0KqaqU5cOOJ7hWOftpJqYPeo8eqKagotc3ZYcDjt2NDvwn+vOXfUfBEkZZ3YqIo4c+Dc
+	 Y39t1alw2DjmobuYBcTDc3v4myCcGgeJpqbTeXl/cs53juS7ZiZjGtNzO7R0UvKcNvb6P
+	 ScwKpkpRkdFbOCwgPeWEnoFsPN9k6iafsAyCqRA/05A1x8zIzJMPK++rqryWwqL7cayJ7
+	 d8cNYr8XiEn9FtaCpjQflLOglPcpO0KBiSomDrpVuPQt5VEC61fiEq35b6EevuAJ3JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870027;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lXV+8I4ZaQD8UXvfxR+4F155riRommCbR34yqLL5JS8=;
-	b=TCu+EbbwhxwZbbAsuUg3bFWJdHvukH5wEP33I3u+iXv7eQP5MsAsoQVqmG/lRE5+9Ty2
-	 89sMax9T0bONZYRzD8ytdcAfPqhM4mhCH2Ry8IuoB/jdMg4vull3VNXlwOi+msyq6Qtgx
-	 FDO6MEy0MAsejg1sr73jtVW3sBr0RRjMXQCMXevVRB248E0fHd2nQQ4n2ZvHcMgPnQX54
-	 kz14a8PXKVZHl/R0THmwpY+/e43XldIcsuDKtmNujaHU4/jjGeu5R1DBklVfFd2osJs2w
-	 UKfBq0114zqRXwGTxnqyihVrfVHzDZjpQgzUVXBuLMV/f9mlxGXb0IUDyAsJHkddNjA==
+	bh=OIVxwlT+UGxzJEQ3vzd/kIeGUXVxXlFvBoMhXBfJhoI=;
+	b=tPSfWPEFekbW9PD79WP/d+Wkuq5L+BighqO5u2uXHeHEGncKb0mgEEezoPYHWOKoIfJ2
+	 r0G8vCaH3MlgWTNCscrgeN4CbBaTO23rrf/bfbD58bKRrs4V+vj7CruVRIzS0H096rw3z
+	 36EYV1mKsXkO7rwIcE+GW9i8+UKBTa6l3KvEhh8szGHzgx2RmnIDTo5WO3yKwFdcP44pe
+	 rbd9X/nJSBwJIGp4IBHInkMyaH+45CcZueFrVuqpxbmr7CbJeVYA2jxT0cwV8am4MBdi9
+	 MR5sDg4Eg7S3Qsgngw8pGFDcALJatQ6q4pKeUMgMEcnnw0C+dIqXP1xVZqKY7CA5CUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VUuP3Cle;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yW+gRsEL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F76606A31A;
-	Mon, 21 Dec 2026 16:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76563606A31A;
+	Mon, 21 Dec 2026 16:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VUuP3Cle
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E99B1F000DA;
-	Mon, 21 Dec 2026 16:20:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yW+gRsEL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7ED91F000D9;
+	Mon, 21 Dec 2026 16:20:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870024;
-	bh=lXV+8I4ZaQD8UXvfxR+4F155riRommCbR34yqLL5JS8=;
+	s=korg; t=1797870027;
+	bh=OIVxwlT+UGxzJEQ3vzd/kIeGUXVxXlFvBoMhXBfJhoI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VUuP3Cle1oypYjjxRrJypTYUNuV4LUZy8GtjWEHHdaWEIFJkXW9HA1D1/idnc2FyJ
-	 wKrQtUByoxeM3feZmhn6uZcONZ9Em5MP+pZ0b5TSyCuYnwNh6Z6wTAXXpJfMWLl5K7
-	 LqtwrggrYSMLztOmYRmpsjKYHf8kAUjNh6De71zw=
+	b=yW+gRsELW+I+eAH7UHM9J3UTjvdvi3nxFCYdJmDCJaBT3LQj9vhRqiAAkk38qFeer
+	 8s0KVQFtEwzgcLxgxYYETyyyWITI75rKKANZCWSze3Cw0nIm0sxpWKcm9dsb49Qsva
+	 NJm/KcFUFZkCndKDPO7YE922gmJCkd622Nk6v2MA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Maciej Strozek <mstrozek@opensource.cirrus.com>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 226/336] ASoC: ops: Fix volume limit for SX controls
-Date: Mon, 21 Dec 2026 16:52:47 +0100
-Message-ID: <20261221155108.629730935@linuxfoundation.org>
+Subject: [PATCH 6.18 227/336] ASoC: fsl_sai: Enter cache-only mode before disabling clocks
+Date: Mon, 21 Dec 2026 16:52:48 +0100
+Message-ID: <20261221155108.652888584@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,45 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Maciej Strozek <mstrozek@opensource.cirrus.com>
+From: Shengjiu Wang <shengjiu.wang@nxp.com>
 
-[ Upstream commit 8ebc1c130e9e3ccbd166ad600cd08af988f25097 ]
+[ Upstream commit c187bb58a2ca5e15b9fa53c96d066958477224cf ]
 
-SX controls define the max value as steps from the minimum. Current
-calculation in snd_soc_limit_volume() can reject limits for SX controls.
-Adjust the limit check to interpret max value as steps from minimum in
-case of SX controls.
+Runtime suspend disables the SAI bus clock before putting the regmap
+in cache-only mode. If the interrupt handler runs in that interval,
+its volatile status read can reach the hardware with the clock off.
 
-Fixes: fb9ad2448508 ("ASoC: ops: add correct range check for limiting volume")
-Signed-off-by: Maciej Strozek <mstrozek@opensource.cirrus.com>
-Link: https://patch.msgid.link/20261210142820.1907103-2-mstrozek@opensource.cirrus.com
+Switch the regmap to cache-only mode before disabling the clocks. The
+regmap lock serializes the transition with in-flight register accesses,
+and subsequent status reads fail without touching the hardware. The
+interrupt handler already checks those read errors.
+
+Fixes: 2277e7e36b4b ("ASoC: fsl_sai: Don't use devm_regmap_init_mmio_clk")
+Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
+Link: https://patch.msgid.link/20261210020957.2465166-1-shengjiu.wang@oss.nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/soc-ops.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ sound/soc/fsl/fsl_sai.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/soc-ops.c b/sound/soc/soc-ops.c
-index 6630cf87d266d..1ac53de664af4 100644
---- a/sound/soc/soc-ops.c
-+++ b/sound/soc/soc-ops.c
-@@ -498,8 +498,15 @@ int snd_soc_limit_volume(struct snd_soc_card *card, const char *name, int max)
- 	if (kctl) {
- 		struct soc_mixer_control *mc =
- 			(struct soc_mixer_control *)kctl->private_value;
-+		int ctl_max;
+diff --git a/sound/soc/fsl/fsl_sai.c b/sound/soc/fsl/fsl_sai.c
+index 03107feb9ecaa..242a31fa53358 100644
+--- a/sound/soc/fsl/fsl_sai.c
++++ b/sound/soc/fsl/fsl_sai.c
+@@ -1807,6 +1807,9 @@ static int fsl_sai_runtime_suspend(struct device *dev)
+ {
+ 	struct fsl_sai *sai = dev_get_drvdata(dev);
  
--		if (max <= mc->max - mc->min) {
-+		if (kctl->info == snd_soc_info_volsw_sx)
-+		/* For SX controls max is the number of steps from min. */
-+			ctl_max = mc->max;
-+		else
-+			ctl_max = mc->max - mc->min;
++	/* Block register access before disabling the clocks. */
++	regcache_cache_only(sai->regmap, true);
 +
-+		if (max <= ctl_max) {
- 			mc->platform_max = max;
- 			ret = snd_soc_clip_to_platform_max(kctl);
- 		}
+ 	if (sai->mclk_streams & BIT(SNDRV_PCM_STREAM_CAPTURE))
+ 		clk_disable_unprepare(sai->mclk_clk[sai->mclk_id[0]]);
+ 
+@@ -1818,8 +1821,6 @@ static int fsl_sai_runtime_suspend(struct device *dev)
+ 	if (sai->soc_data->flags & PMQOS_CPU_LATENCY)
+ 		cpu_latency_qos_remove_request(&sai->pm_qos_req);
+ 
+-	regcache_cache_only(sai->regmap, true);
+-
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
