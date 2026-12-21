@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873660;
-	b=qizAGnqGIeiM4XlEGDowN38Abv5ArXNYRd4X/MsoFqIRRqlGobA28TqvrU/m4gKiUxoK
-	 S8yG4DTmRutBFTlr50vuQQ2Yt7ElOSy+GLG3LA1T2TmmxmvCY+kp2b/4tJGtz9wxHN+rX
-	 OxU7RLLl09IsiG4JO0U+K+yseR+QVEcibtb264MsZ5h4P6d9a5o50Pb/XJsWPtN4Z4mri
-	 KBtupcbSPNjpJ36dpflFerxtW4ZGSuK9eoDQ4msmM+GKmWmIQjghfP6+SWTDYOCIaiAMU
-	 bnawtG0WrDK7LIKPGH7P3j9wy1Ge2FMQdbFkH4HdTCMkNfNUR9LAIDq/ieKlJg6YwWg==
+	t=1797873662;
+	b=AYtOWHmwY6q1E0MKI3dRhnbvzLGoamRw7XIPBbd9jrEPXrkcT54Y06sDODh6sraL3Gdz
+	 VshSb8Twi6PtWhagon/EXxTi4pQrL/ErTetSn9SSrlYnl3aKzPwxOx+oJ5KmCpYTGVzdy
+	 6tth9F30PJg4FnHk/DoCFCG9gsX3m8m957tvKCF5gW0USYipGjnwPiL9yxvTlbVw4EXSN
+	 gsMczKJPgaOH47LNhsHsRexiDbexFLK4oZyI9EUjuCvD0IPBPzJkdR/VXzh90aXxkrb/T
+	 SIQmJOQRQVGM5da+ixnHwpcbwa2c/cse8kwbhD4M4gmefPlJqJaP+FWn4sIZb3WYqgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873662;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=WGV+TkH4L5xxsGntW3kkFEYTUJdeTthF/Gc424Ps3Cg=;
-	b=rbNIGyggZkR11EKh3dl6mbgnA58GpWvUDgDyxUz+3bzBWfsdtOQKOUuYMYZ85ufIBpHw
-	 6CgZ+daNwmRMOGafv5X0L4oxS9khrh6BnzHMF5hrSsB4NdZFL+Amzs5A/dybfsGk/W0M5
-	 /hhZUkYIrgAZyvbuUMVhB1Okl0IAhvJ//edZHIY638jpkPAFCKPkxuRVN3k5LNYPNVVfx
-	 oj3dd6Uwz+JRv8e2gXSNjjEz0wEgpXmJOjWeyG+MM6TCI0ULMY7QBwR9Gz5u23x3wA6AY
-	 +URVqwDCP2NGR5w3/txkjnDGyzyEesqzWk3giQ+PpCAD6Hm1irXAdL1P09A/4mCLeiA==
+	bh=lC0RClzqwlscD7FpqdquHMoPlQLhIS7Uyqz1bhWz5x8=;
+	b=JL31j+w78Hz+U4t1h7ZwlTnG/bxUAlf1ywtcutDV/XgkDN0HKITLcp6CKmhse1ZKsp8D
+	 ZZvUyoU3rrsQwurezyFcmQpRoa0pqAQ9SWxBs3x8uSV2Ds7PfjskzwWsiDMbVaM+L1p4t
+	 YMymBLE60ysB6ovaJWkrrpsZI1HeVRQ1aHQtdN/DaIS0W+uZoywL1ihDbx8YoHGs/wySh
+	 Gw+nIqxftrk9Z3kkgxBw3rZ8tk6hRNGVsMWjQXY7F56O+AlFd9z28RTBb6W0HFnJ7ttPy
+	 74qqdexbgIglKR6TNWwMcrOZGFew5NsZ/A0kDhCom0mjexle3HPb11dc2qOBJM3OEYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLOppPGI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDoEC5Y9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8C6607C882;
-	Mon, 21 Dec 2026 17:21:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCA8607C892;
+	Mon, 21 Dec 2026 17:21:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLOppPGI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96FE1F000DE;
-	Mon, 21 Dec 2026 17:20:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDoEC5Y9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918D91F000E8;
+	Mon, 21 Dec 2026 17:21:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873660;
-	bh=WGV+TkH4L5xxsGntW3kkFEYTUJdeTthF/Gc424Ps3Cg=;
+	s=k20260515; t=1797873661;
+	bh=lC0RClzqwlscD7FpqdquHMoPlQLhIS7Uyqz1bhWz5x8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WLOppPGIcZlVLnKru2elpk3wwPcPMrtjQS0PNSf6R42+kVORofLykmjYfcS23rVck
-	 Bo8CF/W1KQVMhSi1V4lfJjS5oSw7T89IGcYNSbt2cSh5Zw9tukQuX3Lgs5X/Fg3df5
-	 0lZS1Rdvvbo2+1tJVpss0HgzUptiMZKIHvRQBROvs43di5vbWa5nHJzEBzadiDUn6D
-	 BI/L/tUb+MSaPvqO03B9Dv7G4/33p06YFpy1Xk2nNxYC9hMXTJQjHJ1uSjEEShne/f
-	 mKylRs8aufmyDn49Biqc6H1VoldD3LI8rOQjCeVBM2GOpOoNMNiuzFpNuTiZdgxHrM
-	 STxaViQYNjeBw==
+	b=FDoEC5Y9OPjVk9wtIF2YpsEYsm2raJ/tqPJ9J+w9t1vuGmOtvaR/PeiuLIJKKiH30
+	 gibxpPZfVJy0iH1RLdCXXGbBTot2DTOgkyJH7fyBoN421NvWAyXJislGcSyGc0a+oO
+	 I7rwE3vo1p2xEnP6A/L51bOle4BAwa4chaxb05VqviJBelELPQXloD6YwYX2sc1Ad6
+	 fxY+ajc5iDKPf9qQPYp09OBxIzPNOPWhdJoTEC6Ek0eezCraO8+4SI6BPhEMWb19hi
+	 4Xiz7QGEW3132ptx4vjkQKfH/RxWYxKRj9hE/P+NMHEViygh3AHZz7AJqEX41vAXMI
+	 lo0ZPgvL/GUCA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
+Cc: Jan Hoffmann <jan@3e8.eu>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andreas.noever@gmail.com,
-	michael.jamet@intel.com,
-	YehezkelShB@gmail.com,
-	linux-usb@vger.kernel.org,
+	linux@armlinux.org.uk,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] thunderbolt: Switch to use acpi_bus_get_primary_device()
-Date: Mon, 21 Dec 2026 11:52:47 -0500
-Message-ID: <20261221171316.1184659-252-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: sfp: add quirk for XikeStor SKT-2.5G-100M
+Date: Mon, 21 Dec 2026 11:52:48 -0500
+Message-ID: <20261221171316.1184659-253-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,327 +75,366 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+From: Jan Hoffmann <jan@3e8.eu>
 
-[ Upstream commit 37a78048d6161e13f61ab773dcbd6e7ba965e978 ]
+[ Upstream commit a9e94a7faa5691ca4fc48e27eebb5d42fde00e2a ]
 
-Replace acpi_get_first_physical_node() that is slated for removal
-with acpi_bus_get_primary_device() that takes a reference to the
-device it is about to return.
+This 2.5G copper SFP module contains a RTL8221B-VB-CG PHY which can be
+accessed using Rollball protocol.
 
-This addresses a potential use-after-free that may occur if the
-device returned by acpi_get_first_physical_node() is removed right
-after dropping its ACPI companion's physical_node_lock in that
-function.
+Add a SFP quirk to enable Rollball protocol. It includes a small delay
+to avoid unnecessary attempts at reading PHY registers before the
+module is ready.
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-Link: https://patch.msgid.link/1941270.atdPhlSkOF@rafael.j.wysocki
+Note: The RTL8221B PHY in this module becomes stuck in a broken state
+after attempting to read some registers on MMD 30 while it has already
+established a link (this is a general issue with this PHY which happens
+when it is configured for rate adaptation mode). This includes the
+registers 2/3/8 which are read by "get_phy_c45_ids" during PHY probing.
+However, the PHY takes about 4 seconds to establish a link after reset,
+so in practice any host that supports TX_DISABLE should be unaffected,
+as that puts the PHY into reset.
+
+Signed-off-by: Jan Hoffmann <jan@3e8.eu>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/20260920192632.72729-2-jan@3e8.eu
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `37a78048d616` to the checked-out **Linux v7.3.6** tree. Its
-Thunderbolt probe uses a physical device after dropping the lock that
-protects the lookup, without holding a device reference. The replacement
-helper already exists in this tree and takes the reference under that
-lock. The patch applies unchanged, the patched driver builds, and all
-ten mocked callback tests passed.
+Backport `a9e94a7faa56` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). The tree already supports both the RollBall transport
+and the RTL8221B-VB-CG PHY. What it lacks is the EEPROM match that
+connects them for this particular module. The patch applies cleanly, the
+patched SFP object compiles, and a focused test verified the match and
+both timing settings.
 
-### Phase 1 — Commit message
+The main limitation is hardware-specific. On a host that can reset the
+module through `TX_DISABLE`, the one-second initial wait leaves time to
+probe before the author’s observed link-up time of about four seconds.
+If the PHY already has link when probed, it can still enter a state that
+requires a hardware reset. [Author’s hardware observations](https://lore
+.kernel.org/netdev/64e712bb-4c2a-4738-9f99-7c8496e2d4d9@3e8.eu/)
 
-- **1.1 Record:** Subsystem `thunderbolt`. Action verb `Switch`. The
-  stated intent is to use a reference-counted ACPI physical-device
-  lookup.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Rafael J.
-  Wysocki <rafael.j.wysocki@intel.com>`, `Acked-by: Mika Westerberg
-  <mika.westerberg@linux.intel.com>`, and `Link:
-  https://patch.msgid.link/1941270.atdPhlSkOF@rafael.j.wysocki`. There
-  is no reporter, tester, `Fixes:`, or stable trailer. [Original
-  submission and acknowledgment](https://patchew.org/linux/1941270.atdPh
-  lSkOF%40rafael.j.wysocki/)
-- **1.3 Record:** The author describes a potential use-after-free if
-  removal releases the physical device after lookup. The message gives
-  no affected version, observed crash, stack trace, or reproducer.
-  [Patch submission](https://patch.msgid.link/1941270.atdPhlSkOF@rafael.
-  j.wysocki)
-- **1.4 Record:** The helper migration fixes a lifetime bug. The
-  consequential change is where the reference is acquired, while the
-  device is still protected by `physical_node_lock`.
+### Phase 1 — Commit message forensics
 
-### Phase 2 — Diff and ownership
+- **1.1 Record:** The subsystem is `net: sfp`, the action is `add`, and
+  the intent is to select the correct PHY access protocol and startup
+  delay for the XikeStor SKT-2.5G-100M.
+- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
+  Jan Hoffmann <jan@3e8.eu>`, `Reviewed-by: Andrew Lunn
+  <andrew@lunn.ch>`, `Link:
+  https://patch.msgid.link/20260920192632.72729-2-jan@3e8.eu`, and
+  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers.
+  [Original submission](https://patch.msgid.link/20260920192632.72729-2-
+  jan@3e8.eu)
+- **1.3 Record:** The author identifies two hardware behaviors. The
+  module takes time to respond to RollBall commands, and its rate-
+  adapting PHY can get stuck if Clause 45 discovery reads certain MMD 30
+  registers after link-up. The message names no affected kernel release
+  and reports no kernel crash. [Original
+  submission](https://lists.openwall.net/netdev/2026/09/20/260)
+- **1.4 Record:** This is an explicit hardware workaround. Its practical
+  benefit is PHY discovery and management on the named module. The
+  evidence establishes that benefit without assuming that all packet
+  forwarding failed before the patch.
 
-- **2.1 Record:** One function changes, `tb_acpi_add_link()` in
-  `drivers/thunderbolt/acpi.c`. The three hunks total **3 insertions and
-  2 deletions**.
-- **2.2 Record:** The first hunk initializes `dev` to `NULL`, making
-  cleanup safe when a firmware reference points to a different host and
-  lookup is skipped. The second switches to the referenced lookup. The
-  third drops the reference at `out_put`, after PCI inspection, link
-  creation, logging, and the runtime-PM put. The two earlier direct
-  returns occur before device acquisition.
-- **2.3 Record:** Both helpers select the same first physical device.
-  The old helper returns its pointer as the mutex guard expires. The
-  replacement calls `get_device()` before the guard expires. Removal
-  unlinks the physical node under that same mutex and then drops its
-  device reference. The old caller can therefore retain a pointer past
-  final release. Even its first `dev_is_pci()` check reads `dev->bus`.
-  [ACPI lookup helpers](/home/sasha/linux-cve/drivers/acpi/bus.c:801) ·
-  [ACPI unbind](/home/sasha/linux-cve/drivers/acpi/glue.c:324) · [PCI
-  type check](/home/sasha/linux-cve/include/linux/pci.h:1291)
-- **2.4 Record:** The reference lasts through the final use on both link
-  success and failure. A non-PCI device also gets its reference
-  returned, and `put_device(NULL)` is safe. The patch adds no lock
-  around runtime PM or device-link creation. Regression risk is low.
-  [Callback](/home/sasha/linux-cve/drivers/thunderbolt/acpi.c:14) ·
-  [Device reference operations](/home/sasha/linux-
-  cve/drivers/base/core.c:3872)
+### Phase 2 — Diff analysis
+
+- **2.1 Record:** Only `drivers/net/phy/sfp.c` changes, with 15
+  insertions and zero deletions. One hunk adds
+  `sfp_fixup_xikestor_2_5g()`. The other adds one entry to
+  `sfp_quirks[]`. No existing function body changes.
+- **2.2 Record:** Before the patch, the XikeStor identifier matches no
+  quirk. Generic EEPROM decoding can select ordinary Clause 45, Marvell
+  Clause 22, or no MDIO transport. After the patch, the matching module
+  selects `MDIO_I2C_ROLLBALL`, waits 1,000 ms after TX enable before the
+  first probe opportunity, and uses a 1,000 ms retry interval on
+  `-ENODEV`. Both generic timing defaults are 50 ms. [Protocol
+  selection](/home/sasha/linux-cve/drivers/net/phy/sfp.c:2661) · [Probe
+  timing](/home/sasha/linux-cve/drivers/net/phy/sfp.c:2894)
+- **2.3 Record:** The bug category is hardware interoperability. The
+  generic path cannot select the module’s RollBall transport. The new
+  callback sets the transport and timing on the existing per-socket
+  `struct sfp`. [RollBall helper](/home/sasha/linux-
+  cve/drivers/net/phy/sfp.c:412)
+- **2.4 Record:** The vendor and part must both match after EEPROM
+  padding is trimmed. The callback adds no allocation, locking, or
+  direct register access. The material risk is confined to the matching
+  hardware, where enabling PHY discovery can expose the documented post-
+  link PHY fault. [Quirk matcher](/home/sasha/linux-
+  cve/drivers/net/phy/sfp.c:642) · [Hardware discussion](https://lore.ke
+  rnel.org/netdev/64e712bb-4c2a-4738-9f99-7c8496e2d4d9@3e8.eu/)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes today’s lookup line to
-  `f20998f23a8ce`, first released in v6.12. Reading its diff and the
-  original callback traces the unreferenced lookup back to
-  `b2be2b05cf3b1`, first released in **v5.10**. Both commits are
-  ancestors of local `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes:` target. The introduction
-  was verified from the historical diffs and release ancestry.
-- **3.3 Record:** `4d395c5e74398` fixed a NULL parent walk,
-  `953ff25fc9fb8` refactored that walk, and `f20998f23a8ce` narrowed
-  device-link creation to PCIe ports. Each retained the unreferenced
-  lookup. The candidate was submitted in a series, but the other driver
-  conversions are independent of this callback.
-- **3.4 Record:** Rafael J. Wysocki is the listed ACPI maintainer and
-  previously changed this callback in `7f7b571becf37`. Mika Westerberg,
-  who acknowledged the candidate, is a listed Thunderbolt maintainer and
-  authored the original callback. [ACPI
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:278) · [Thunderbolt
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:27224)
-- **3.5 Record:** The functional prerequisite is `72530e1f72b05`, which
-  introduced and exported `acpi_bus_get_primary_device()`. It is an
-  ancestor of local `HEAD`. The series also included `e7280ab196ba4` to
-  expose the header with ACPI disabled. This tree lacks that commit, but
-  builds Thunderbolt’s `acpi.o` only with `CONFIG_ACPI`, where the
-  declaration is already visible. The patched build confirmed that the
-  candidate stands alone here. [Driver Makefile](/home/sasha/linux-
-  cve/drivers/thunderbolt/Makefile:8) · [Header
-  inclusion](/home/sasha/linux-cve/include/linux/acpi.h:30)
+- **3.1 Record:** Blame attributes the generic protocol choice to
+  `e85b1347ace6`, present by v6.1-rc1. The configurable RollBall retry
+  interval (`2f3ce7a56c6e`) and per-module initial wait (`e9301af385e7`)
+  were present by v6.8-rc1. These dates establish the machinery’s
+  provenance. A first affected release for this particular product could
+  not be established.
+- **3.2 Record:** No `Fixes` target exists to follow. The evidence
+  identifies a missing product entry, with no identified commit that
+  removed working XikeStor support.
+- **3.3 Record:** Local history includes the HORACO RollBall quirk
+  (`1bb028baab54`) and the revert of an early bridge probe
+  (`b521003c27eb`). The revert documents genuine RollBall modules
+  failing discovery when probed too early. The XikeStor change fits the
+  existing per-module timing mechanism and stands alone.
+- **3.4 Record:** Hoffmann previously contributed the ZOERAX SFP quirk
+  (`911e2c050963`) and a Realtek 2.5G PHY in-band capability fix
+  (`8744b63e8a9a`). `MAINTAINERS` identifies Russell King as SFP
+  maintainer and reviewer Andrew Lunn as an Ethernet PHY Library
+  maintainer. [SFP maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:24913) · [PHY maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:9760)
+- **3.5 Record:** Every required code element exists locally, including
+  the RollBall helper, timing fields, exact-match macro, MDIO-over-I²C
+  implementation, and Realtek Clause 45 PHY match. No prerequisite
+  cherry-pick was identified. [MDIO transport](/home/sasha/linux-
+  cve/drivers/net/mdio/mdio-i2c.c:487) · [Realtek PHY
+  match](/home/sasha/linux-
+  cve/drivers/net/phy/realtek/realtek_main.c:2825)
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1 09/17**.
-  The saved thread contains Mika Westerberg’s acknowledgment on
-  September 22, 2026. His reply raised no objection, requested no
-  change, and made no stable nomination. [Original thread](https://patch
-  ew.org/linux/1941270.atdPhlSkOF%40rafael.j.wysocki/)
-- **4.2 Record:** `b4 dig -w` listed Thunderbolt maintainers Andreas
-  Noever, Mika Westerberg, and Yehezkel Bernat, plus `linux-acpi` and
-  LKML. Mika supplied the acknowledgment. The recipients list did not
-  include `linux-usb`.
-- **4.3 Record:** The commit link leads to the patch discussion. A
-  separate archive search found no independent Thunderbolt crash report
-  for this lifetime issue. The number of affected users is unknown.
-- **4.4 Record:** The v1 series converted callers across subsystems and
-  ended with removal of the old helper. The later five-patch v2 was a
-  partial resend and did not revise the Thunderbolt patch. The old
-  helper can remain available to other callers when this fix is
-  backported. [V1 cover letter](https://lkml.iu.edu/2609.2/14901.html) ·
-  [V2 cover letter](https://lists.openwall.net/linux-
-  kernel/2026/09/30/2499)
-- **4.5 Record:** The stable archive mirror returned no match for the
-  exact subject or the callback-plus-lock query. I found no stable-
-  specific technical objection or nomination in the material inspected.
-  [Stable archive search](https://lore-kernel.gnuweeb.org/stable/?q=s%3A
-  %22thunderbolt%3A+Switch+to+use+acpi_bus_get_primary_device%28%29%22)
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
+  one revision, v1, and a six-message thread. Lunn gave `Reviewed-by`
+  and asked whether the broader fault could be fixed in the PHY driver.
+  Hoffmann explained that the problematic access occurs during
+  identification, before driver attachment. The thread contains no NAK,
+  replacement revision, or stable nomination. [Review](https://lore.kern
+  el.org/netdev/b4a42595-295e-456b-82a0-91076f72407d@lunn.ch/) ·
+  [Author’s reply](https://lore.kernel.org/netdev/64e712bb-4c2a-4738-
+  9f99-7c8496e2d4d9@3e8.eu/)
+- **4.2 Record:** `b4 dig -w` confirmed that King, Lunn, Heiner
+  Kallweit, David S. Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni,
+  `netdev`, and `linux-kernel` were included. Lunn supplied the review.
+  [Submission headers](https://lists.openwall.net/netdev/2026/09/20/260)
+- **4.3 Record:** The commit link leads to the submission. The author’s
+  follow-up supplies firsthand hardware evidence: affected reads
+  returned `0xdead`, and hardware reset was needed for recovery. The
+  thread establishes one experimenter. An independent tester and the
+  number of affected installations remain unverified. [Hardware
+  report](https://lists.openwall.net/linux-kernel/2026/09/22/2886)
+- **4.4 Record:** This was a single-patch submission. The discussion
+  references a separate OpenWrt workaround that changes generic PHY
+  identification. The XikeStor callback has no dependency on that
+  change. [OpenWrt change](https://github.com/openwrt/openwrt/commit/88d
+  cd8c303b688b344c8f22c24df6a49f6b6b707)
+- **4.5 Record:** I found no stable-specific discussion through searches
+  for the part number or the RTL8221B/MMD 30 issue. The stable archive
+  returned HTTP 404 for those queries and returned two messages for a
+  known v7.3.6 control query. This establishes a search result, not an
+  exhaustive absence of discussion.
 
-### Phase 5 — Call paths and reachability
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `tb_acpi_add_link()` is the only modified function.
-- **5.2 Record:** `tb_acpi_add_links()` registers it as the descending
-  callback to `acpi_walk_namespace()`. Its caller is `tb_probe()`, after
-  `tb_apple_add_links()` returns false. This is driver-probe context.
-  [Namespace walk](/home/sasha/linux-cve/drivers/thunderbolt/acpi.c:91)
-  · [Probe condition](/home/sasha/linux-
-  cve/drivers/thunderbolt/tb.c:3435)
-- **5.3 Record:** The callback resolves `usb4-host-interface`, looks up
-  the physical device, checks its PCI type, and for a matching PCIe root
-  or downstream port calls `pm_runtime_get_sync()`, `device_link_add()`,
-  and `pm_runtime_put()`. The device pointer must remain valid even on
-  paths that reject it before link creation.
-- **5.4 Record:** The verified probe chain is `nhi_pci_probe()` →
-  `nhi_probe()` → `nhi_select_cm()` → `tb_probe()` →
-  `tb_acpi_add_links()` → namespace callback. On removal,
-  `pci_destroy_dev()` calls `device_del()` and later drops the PCI
-  reference. Device deletion reaches `acpi_unbind_one()`, and final PCI
-  release frees the object. The namespace walk releases its namespace
-  mutex around the callback. No direct unprivileged trigger was
-  verified. [Connection-manager selection](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:1183) · [PCI
-  teardown](/home/sasha/linux-cve/drivers/pci/remove.c:32) · [Final
-  release](/home/sasha/linux-cve/drivers/pci/probe.c:2487) · [Namespace
-  locking](/home/sasha/linux-cve/drivers/acpi/acpica/nsxfeval.c:594)
-- **5.5 Record:** This is the only old-helper call in
-  `drivers/thunderbolt`. Local ACPI scan and platform code already pair
-  the new helper with `__free(put_device)`, confirming the same
-  ownership contract. [ACPI scan](/home/sasha/linux-
-  cve/drivers/acpi/scan.c:2213) · [ACPI platform](/home/sasha/linux-
-  cve/drivers/acpi/acpi_platform.c:148)
+- **5.1 Record:** `sfp_fixup_xikestor_2_5g()` is the sole new function.
+  Its only reference in the patched driver is the XikeStor table entry.
+- **5.2 Record:** `sfp_sm_module()` calls `sfp_sm_mod_probe()` on the
+  module-probe timeout. That function looks up the EEPROM identifiers
+  and invokes `quirk->fixup(sfp)` under `st_mutex`. This is module
+  initialization in timed work. [Module probe](/home/sasha/linux-
+  cve/drivers/net/phy/sfp.c:2773) · [Callback
+  dispatch](/home/sasha/linux-cve/drivers/net/phy/sfp.c:2686)
+- **5.3 Record:** The callback calls `sfp_fixup_rollball()` and
+  `msecs_to_jiffies()`. Later, `sfp_sm_probe_for_phy()` uses logical PHY
+  address 17 and Clause 45 for RollBall. `get_phy_device()` invokes
+  `get_phy_c45_ids()` before `sfp_sm_probe_phy()` registers and attaches
+  the PHY. Local code confirms that vendor-MMD discovery can read
+  register 8 and then ID registers 2 and 3. [SFP
+  probe](/home/sasha/linux-cve/drivers/net/phy/sfp.c:2105) · [Clause 45
+  discovery](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:955)
+- **5.4 Record:** A module present at socket probe or detected by the
+  threaded IRQ or poller enters the insertion state machine. With the
+  network device up, TX enable and the timer lead to PHY discovery. One
+  verified administrative path is `mvneta_open()` → `mvneta_start_dev()`
+  → `phylink_start()` → `sfp_upstream_start()` → `sfp_start()`.
+  [Insertion detection](/home/sasha/linux-
+  cve/drivers/net/phy/sfp.c:3186) · [Interface open](/home/sasha/linux-
+  cve/drivers/net/ethernet/marvell/mvneta.c:4584) · [Socket
+  start](/home/sasha/linux-cve/drivers/net/phy/sfp-bus.c:541)
+- **5.5 Record:** Turris modules use the existing RollBall helper. FS
+  modules use a four-second initial wait. The XikeStor-specific one-
+  second setting accounts for the author’s observation that this PHY can
+  already have link at around four seconds. [Sibling
+  quirks](/home/sasha/linux-cve/drivers/net/phy/sfp.c:540) · [Author’s
+  timing observations](https://lore.kernel.org/netdev/64e712bb-4c2a-
+  4738-9f99-7c8496e2d4d9@3e8.eu/)
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local-tree applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The unreferenced lookup is present at line 40. [Local
-  call site](/home/sasha/linux-cve/drivers/thunderbolt/acpi.c:40)
-- **6.2 Record:** The local file and the candidate’s parent have the
-  identical Git blob `53546bc477a5b`. `git apply --check` passed.
-  Applying the patch to a temporary copy produced a byte-for-byte match
-  with the upstream result. A normal Kbuild build then produced the
-  combined `thunderbolt.o` with `CONFIG_USB4=m`, `CONFIG_ACPI=y`, and
-  `CONFIG_PCI=y`.
-- **6.3 Record:** File history, helper searches, and the exact preimage
-  match establish that this checkout still lacks lifetime protection at
-  this call site.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
+  the Makefile. Both the `HEAD` and working-copy versions of `sfp.c`
+  have blob ID `2ec91466acdf3a4dc7caaaf580377668fda68893`, exactly the
+  candidate’s parent blob. The target tree therefore has the precise
+  pre-fix behavior.
+- **6.2 Record:** `git apply --check --verbose` passed without
+  adjustments. The patched `sfp.o` compiled against the checkout’s
+  prepared v7.3.6 x86-64 headers with SFP-related build defines enabled.
+  `nm` confirmed the new callback in the object.
+- **6.3 Record:** The local table, scoped history searches, and a
+  baseline lookup test found no equivalent XikeStor fix. The existing
+  RTL8221B-VB-CG PHY driver supports the chip once discovered. Transport
+  selection happens earlier. [Local quirk table](/home/sasha/linux-
+  cve/drivers/net/phy/sfp.c:635) · [Realtek driver](/home/sasha/linux-
+  cve/drivers/net/phy/realtek/realtek_main.c:3265)
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT, driver-specific.** The affected code is
-  Thunderbolt/USB4 software connection-manager probe on systems using
-  ACPI-described host links. [Driver configuration](/home/sasha/linux-
-  cve/drivers/thunderbolt/Kconfig:2)
-- **7.2 Record:** The latest 20 local Thunderbolt history entries
-  include unplug, tunnel teardown, and reference-management fixes. The
-  latest change to this particular file was `8c3ff7c5ae15c`, which moved
-  the PCI device out of `tb_nhi`.
+- **7.1 Record:** **IMPORTANT**, with hardware-specific reach. The code
+  belongs to networking’s SFP socket and Ethernet PHY support.
+- **7.2 Record:** The last 20 local `drivers/net/phy` commits show
+  active maintenance across PHY drivers, phylink, and SFP. The `sfp.c`
+  history includes device quirks, timing changes, and resource fixes.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure requires a kernel built with USB4 and ACPI
-  support, a probe taking the ACPI link path, and a matching firmware
-  reference. The workspace’s saved `.config` disables USB4. The
-  successful build used a separate configuration enabling it.
-- **8.2 Record:** The lifetime failure requires removal to release the
-  looked-up physical device during the callback’s unreferenced use
-  interval. Probe and teardown paths are verified in source. The
-  frequency on hardware and unprivileged reachability are unverified.
-- **8.3 Record:** **HIGH** potential severity. Dereferencing a released
-  kernel device is a use-after-free. A crash is a possible consequence.
-  The evidence establishes the ownership defect, without an observed
-  crash or demonstrated exploit.
-- **8.4 Record:** The benefit is preventing that memory-safety failure
-  on affected systems. The cost is one temporary reference on a probe
-  path. The identical preimage, existing helper, balanced cleanup, and
-  successful build make the risk-benefit balance favorable.
+- **8.1 Record:** Affected users have the matching copper SFP, kernel
+  SFP cage support, and a host I²C adapter capable of RollBall
+  transfers. The local MDIO implementation requires full I²C
+  functionality for this protocol. [SFP
+  configuration](/home/sasha/linux-cve/drivers/net/phy/Kconfig:73) ·
+  [Adapter capability check](/home/sasha/linux-
+  cve/drivers/net/mdio/mdio-i2c.c:445)
+- **8.2 Record:** The missing transport selection matters during
+  ordinary initialization of that module. The separate PHY fault is
+  timing-dependent and requires the relevant link and PHY mode.
+  Administrative interface-up is reachable through rtnetlink with
+  `CAP_NET_ADMIN`. No unprivileged software-only trigger was verified.
+  [Rtnetlink permission check](/home/sasha/linux-
+  cve/net/core/rtnetlink.c:7068) · [PHY conditions](https://lore.kernel.
+  org/netdev/64e712bb-4c2a-4738-9f99-7c8496e2d4d9@3e8.eu/)
+- **8.3 Record:** **MEDIUM** for loss of PHY discovery and management on
+  the affected module. A post-link probe can have a more serious device-
+  local consequence requiring hardware reset. A kernel crash, data
+  corruption, security impact, or universal loss of connectivity was not
+  established.
+- **8.4 Record:** **High benefit for this module, low overall regression
+  risk.** The exact match confines the protocol and timing changes. The
+  principal residual risk is on a matching host that cannot reset the
+  PHY through `TX_DISABLE`, or where discovery otherwise occurs after
+  link-up. The one-second wait gives the normal reset path time to
+  probe. It provides no hard deadline.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the verified
-  lifetime gap, an existing local prerequisite, a maintainer
-  acknowledgment, clean application, and successful build and callback
-  tests. The limits are the narrow trigger and lack of hardware
-  reproduction or incidence data.
-- **9.2 Record:** The six requested checks give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.1 Record:** Evidence for backporting includes the verified missing
+  transport selection, the author’s hardware observations, PHY
+  maintainer review, exact device match, identical source preimage,
+  successful object build, and passing lookup and timing tests. The
+  concern is the documented post-link PHY fault. Runtime behavior on
+  this checkout with physical XikeStor hardware, especially without
+  `TX_DISABLE`, and the size of the affected population remain
+  unverified.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  The checked-out rules explicitly include hardware quirks. [Local
+  stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Under-lock acquisition, balanced
-release, patched driver build, and ten mocked callback cases. |
-| Fixes a real bug affecting users | PASS | A reachable probe uses a
-device whose final reference can be dropped by teardown. |
-| Important issue | PASS | Potential kernel use-after-free, rated HIGH.
-|
-| Small and contained | PASS | One function, three insertions, two
-deletions. |
-| No new feature or API | PASS | Uses an existing exported helper with
-the same device-selection semantics. |
-| Applies to this tree | PASS | Exact preimage match, clean application,
-and successful v7.3.6 driver build. |
+| Obviously correct and tested | PASS | Reviewed implementation,
+author’s hardware observations, local object build, and focused
+behavioral test. Local testing covered software behavior only. |
+| Fixes a real user-affecting bug | PASS | The baseline lookup misses
+the module, and none of the generic branches selects its RollBall
+transport. |
+| Important issue | PASS | Device-specific loss of PHY management
+qualifies under the hardware-quirk rule. |
+| Small and contained | PASS | One file, 15 added lines, 33 diff lines
+including standard context and headers. |
+| No new feature or API | PASS | Reuses an existing transport, PHY
+driver, timer fields, and quirk interface. |
+| Applies to the local tree | PASS | Identical preimage, clean
+application check, successful object compilation. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  reference-lifetime fix.
-- **9.4 Record:** The technical evidence supports taking this commit
-  unchanged for the local tree.
+- **9.3 Record:** The applicable exception is a vendor- and model-
+  specific hardware workaround in an existing driver.
+- **9.4 Record:** The verified management benefit and exact scope
+  justify the backport to v7.3.6. The broader PHY identification issue
+  remains relevant to hosts that cannot establish the expected reset
+  timing.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit by subject in path-limited history. `git show`
-verified its hash, author, message, and complete trailers. |
-| 2 | Inspected `git show --numstat --patch`, every callback exit, both
-ACPI lookup implementations, `dev_is_pci()`, and the device get/put
-implementations. Confirmed the line counts, shared lookup, under-lock
-get, and NULL-safe put. |
-| 3 | Ran line-limited `git blame`, inspected the original and
-intervening diffs, and checked release boundaries with `git merge-base
---is-ancestor`. Path-limited file and author histories and `MAINTAINERS`
-established provenance. Ancestry checks confirmed the helper in local
-`HEAD` and the no-ACPI header patch outside it. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved messages,
-both cover letters, and the mirrored patch discussion. Some direct lore
-requests returned HTTP 403 or 503. The mirror served the bug and stable
-searches. Archive findings are limited to the material retrieved. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-traced probe, namespace callback, PCI teardown, ACPI unbind, and final
-release. A nearby-code search found the two referenced-helper examples.
-|
-| 6 | Checked `HEAD`, Makefile version fields, both Git blobs, `git
-apply --check`, and the patched file against upstream. An initial object
-build inherited USB4-disabled headers. The independent Kconfig-enabled
-build compiled and linked `drivers/thunderbolt/thunderbolt.o` without
-diagnostics. `nm` confirmed the callback and both reference-operation
-symbols. The tracked driver source was untouched. |
-| 7 | Inspected the driver Kconfig, Makefile, maintainer entry, and the
-latest 20 path-limited subsystem commits. |
-| 8 | Ran the exact patched callback against mocked kernel operations
-for missing ACPI data, property failure, host mismatch, missing device,
-non-PCI, conventional PCI, other PCIe type, root port, downstream port,
-and link failure. After correcting a test-counter naming collision, all
-ten passed with balanced references and expected link results. Hardware
-timing, actual crashes, affected-user count, and unprivileged triggering
-remain unverified. |
-| 9 | Read the local stable rules, verified upstream ancestry, and
-assessed the six criteria against the code, archive, build, and test
-results above. |
+- **Phase 1:** Located the original commit by a path-limited subject
+  search on local `origin/master` and read its complete message. The
+  older local `master` search had no match. Confirmed mainline ancestry
+  with `git merge-base --is-ancestor`.
+- **Phase 2:** Checked `git show --numstat`, both diff hunks, context-
+  inclusive size, and `git show --check`. Read the defaults, helpers,
+  matcher, and timer consumers in the checkout.
+- **Phase 3:** Ran line-limited `git blame`, release-tag ancestry
+  checks, path-limited file and author histories, and helper-name
+  searches. Read the related bridge-probe revert, earlier device quirks,
+  and `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
+  read all six messages. Checked the linked OpenWrt change, list-scoped
+  searches, and the positive control. Direct lore web and Atom requests
+  failed to retrieve the pages. The b4 mailbox and public list mirrors
+  supplied the original discussion.
+- **Phase 5:** Semcode was unavailable. Traced callers and callees in
+  the SFP driver, sfp-bus, phylink, mvneta, MDIO-over-I²C, and PHY core.
+  Checked the register numbers against the local UAPI headers.
+- **Phase 6:** Verified the tag, Makefile version, source blobs, clean
+  application, and prepared-header release. Compiled a temporary patched
+  object and inspected its symbols. A host-side test exercised the
+  actual baseline and patched tables, matcher, and relevant callbacks,
+  with hardware I/O absent and timer conversion stubbed. It passed for
+  space- and NUL-padded IDs, wrong vendor, shorter and longer part
+  numbers, the existing Turris entry, and both XikeStor timing values.
+  The checkout’s `sfp.c` remained unchanged.
+- **Phases 7–9:** Checked the latest 20 subsystem commits, Kconfig
+  dependencies, adapter capability checks, interface-up permissions,
+  hardware evidence, and local stable rules. Initial sandbox launches
+  failed because `/tmp` had exhausted its inodes. The repository checks
+  were rerun successfully. No physical-module test or independent end-
+  to-end result was verified.
 
 **YES**
 
- drivers/thunderbolt/acpi.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/net/phy/sfp.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/drivers/thunderbolt/acpi.c b/drivers/thunderbolt/acpi.c
-index 53546bc477a5b..be91bc6049008 100644
---- a/drivers/thunderbolt/acpi.c
-+++ b/drivers/thunderbolt/acpi.c
-@@ -17,8 +17,8 @@ static acpi_status tb_acpi_add_link(acpi_handle handle, u32 level, void *data,
- 	struct acpi_device *adev = acpi_fetch_acpi_dev(handle);
- 	struct fwnode_handle *fwnode;
- 	struct tb_nhi *nhi = data;
-+	struct device *dev = NULL;
- 	struct pci_dev *pdev;
--	struct device *dev;
- 
- 	if (!adev)
- 		return AE_OK;
-@@ -37,7 +37,7 @@ static acpi_status tb_acpi_add_link(acpi_handle handle, u32 level, void *data,
- 	 * USB3 ports might not even have a physical device yet if xHCI driver
- 	 * isn't bound yet.
- 	 */
--	dev = acpi_get_first_physical_node(adev);
-+	dev = acpi_bus_get_primary_device(adev);
- 	if (!dev || !dev_is_pci(dev))
- 		goto out_put;
- 
-@@ -74,6 +74,7 @@ static acpi_status tb_acpi_add_link(acpi_handle handle, u32 level, void *data,
- 	}
- 
- out_put:
-+	put_device(dev);
- 	fwnode_handle_put(fwnode);
- 	return AE_OK;
+diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
+index 2ec91466acdf3..6bbb02117217a 100644
+--- a/drivers/net/phy/sfp.c
++++ b/drivers/net/phy/sfp.c
+@@ -432,6 +432,19 @@ static void sfp_fixup_rollball_wait4s(struct sfp *sfp)
+ 	sfp->module_t_wait = msecs_to_jiffies(4000);
  }
+ 
++static void sfp_fixup_xikestor_2_5g(struct sfp *sfp)
++{
++	sfp_fixup_rollball(sfp);
++
++	/* This module does not immediately respond to Rollball commands. Add
++	 * a small delay to avoid unnecessary PHY access attempts. Note that
++	 * the delay should not be too long, as the RTL8221B-VB-CG PHY inside
++	 * breaks when reading some registers from MMD 30 if it has already
++	 * established a link (which takes about 4 seconds after reset).
++	 */
++	sfp->module_t_wait = msecs_to_jiffies(1000);
++}
++
+ static void sfp_fixup_fs_10gt(struct sfp *sfp)
+ {
+ 	sfp_fixup_10gbaset_30m(sfp);
+@@ -636,6 +649,8 @@ static const struct sfp_quirk sfp_quirks[] = {
+ 	SFP_QUIRK_F("Turris", "RTSFP-10", sfp_fixup_rollball),
+ 	SFP_QUIRK_F("Turris", "RTSFP-10G", sfp_fixup_rollball),
+ 
++	SFP_QUIRK_F("XikeStor", "SKT-2.5G-100M", sfp_fixup_xikestor_2_5g),
++
+ 	SFP_QUIRK_S("ZOERAX", "SFP-2.5G-T", sfp_quirk_oem_2_5g),
+ };
+ 
 -- 
 2.53.0
 
