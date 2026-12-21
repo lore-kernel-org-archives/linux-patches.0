@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869852;
-	b=l85KBBcMkVOrWzMBzw/aKt24ldz8/j4znfXUECW4Bzve9qfYyH0ne8RZL0aHp4hjQNh+
-	 JAZBM7RKw3JHXfWfP++s8UovcbLVyxQz43mzqeToQQFl+R3YDP2pBfS0dH1or3cWovZkp
-	 QX/ZYu7qSlFkNLMGGonBMVtVy2WVof0ae1Pz6z/5Ln3U0JatGPCDrOtTeJOR7fVOCtJVU
-	 Fo80Ac1VuSrfloMGsb1PHYRXLjIKnWza732kUQsY4f3J6lTG5AxU54pywo3XEymj17Apc
-	 tsuB6MBf1CDLPFSkw1Lb8bRuNxbFsxEzTLGaZQPYQ7J1BWf+8UuKuK3JgRcln5PpDBQ==
+	t=1797869855;
+	b=O28kePlN7/rr8bdUMA1vpuGc5si+VdoPdE7K1NL2DhqrWfozy7aI2DgK/9VLnzg0Z4GF
+	 7RbWwXm3mMmAh42J6AtkFlHc9PkGSKu/ChLCr3ll9BAwH/JFNKAW4JIw1A4tKyhNH4kDm
+	 AlWmUq3/y6qOu96WHuhwp93jAkgCw2MtZ9oDXX9KesRjNPEWqUY/n7SUcI7xMFaMuUa/m
+	 XvsOTOJywoErnUjulCZy8HwWRXuRVNfVn24fOcJDZ9V9g154ERepG0+FLagu7RzGwFuQO
+	 fRgr1YN46NQaaefbmzqsRYABqeiRSoJXfz3KYBejmd6kXJ1zqEqdnePwC7JelVF+emA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869855;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9mYsTOivRChxwZPX0junadfcD/NUEd/uziAWYXfXgN8=;
-	b=iDK0tKddAoHVjuIGQiykGAUvhbOPlbZ/qonLDsTiR5Ufio7BikAow9h4FRrCpc32An5z
-	 kSwyiJurBgWPeDTjeI9HOcG68iIWgYybIL+yDBfteZAHyBih6y0+aPexSEPN9mgWCuCBL
-	 vFZO6whj+YZD0cfmwjYPZo4fO2HFpIaagoKz8GbxJN7D1VhGGij2bkW5bptWi2MuJsiqn
-	 iyrusXk0T7dl5Thll5dNEUkip/q4hnbwA9sUKArCVZ2kab2FIpf0l8Wrnf1jjTkcEUXlv
-	 VqwKdH8JWnoKsFqehD7XzmHhiY7bJJfixvw2hdvFOHp6YGGvqBpmTBeI8oJCcfIKOlA==
+	bh=bG1emI5OluM8+GD1wqGHVIwtrkpNT3FGivJxRwy+MCo=;
+	b=aicGmQPQ2tAo8PQ8N10hK+Vw/kYqL4k8aZ02PAnEgpGTlqc/zqiGZ509wadalAaA3iEm
+	 sXlBsMw3Bya8rPpR4dnrmtTs9NNkXD2F248ch/v7fVf2sCEuqb2an1XmtHwxsETYpLfCL
+	 3AeGWnJlbAP+EvxBrYeqoX3tsDv8dmT/ik7sjsqihAlu3lRemQ78BNpGnqTI+uzV2ltV/
+	 oKpSE3Fw4JdNZC2QnXrL9dkd5TNpupoWUVOaGo6Sh/0gnJe3rWnliKfAT08kpWBibvC4T
+	 8gkseBuvrIRMdOUQNbg7Eo+FNmeewvsDZ+bJSIjYzcAiVSVNOU7QJvvdwlpNE8rm7bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=12vanMpL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M7xe0bos;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CE0606A681;
-	Mon, 21 Dec 2026 16:17:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9BF606A31A;
+	Mon, 21 Dec 2026 16:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=12vanMpL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F4C1F000D9;
-	Mon, 21 Dec 2026 16:17:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M7xe0bos
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D85F1F000D9;
+	Mon, 21 Dec 2026 16:17:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869852;
-	bh=9mYsTOivRChxwZPX0junadfcD/NUEd/uziAWYXfXgN8=;
+	s=korg; t=1797869855;
+	bh=bG1emI5OluM8+GD1wqGHVIwtrkpNT3FGivJxRwy+MCo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=12vanMpL5XU7qwdGHh+037WwR4B0dMYnchZXq+njebTzdCYfWrvhIrk0WL/iQxSuJ
-	 h1WXJfd2PWdoWPaEACVVWP/mMFKDpCTQmBmRJcnTJBTKeWT2RTiyvZuVewzF3IPpjS
-	 +PjUHKQk9NbOzDrmn3xyB/hULujSUDmPbC8l6JZI=
+	b=M7xe0bost3rxkKEfxn6iDrvVEdkMXTkPsro4dsoba1jtngVlqcDsoRPEJyLcsci0W
+	 2FT794Q0XgxSsq4+mHEbGJHf/5BDpm1kEOllVyjunSYAI6/NtdqVrJY6TJ9OZ2+1j3
+	 m9BHVu6uW46XqpACwkIh2S8Zdcbew7LYDSpOUqwQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
-	Dave Airlie <airlied@redhat.com>
-Subject: [PATCH 6.18 175/336] drm/nouveau/bar: order BAR2 WC writes before the GSP-RM flush read
-Date: Mon, 21 Dec 2026 16:51:56 +0100
-Message-ID: <20261221155107.402867261@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Subject: [PATCH 6.18 202/336] KVM: x86: Cancel the hypervisor timer before the local APICs hrtimer
+Date: Mon, 21 Dec 2026 16:52:23 +0100
+Message-ID: <20261221155108.066929967@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,42 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 41f000256e9545e9a06aa412cc62e796953ce694 upstream.
+commit d36a259b1e10ad7ef656a6e1c91d1d0447927832 upstream.
 
-With BAR2 mapped write-combining, both BAR2 data writes and the
-bar->flushBAR2 read in r535_bar_flush() target WC memory. Callers such
-as nv50_instobj_release() only issue wmb() before nvkm_bar_flush(),
-which orders stores against stores and does not prevent the WC flush
-read from issuing ahead of prior WC writes.
+When canceling the local APIC timer, cancel the hypervisor timer (VMX
+Preemption Timer) before canceling the hrtimer, as it's possible for KVM
+to fall back to the hrtimer if the vCPU is preempted and migrated to a
+different pCPU, and reprogramming the hypervisor timer fails.  E.g. if KVM
+is configured to post local APIC timers and APICv is activated while the
+vCPU is scheduled out, then KVM will fallback to the hrtimer and leave said
+timer running after it's supposed to be canceled.
 
-Issue mb() before the flush read in r535_bar_flush() so prior BAR2
-writes drain before the read is issued.
+Leaving the hrtimer running is mostly harmless, but can lead to a WARN if
+the timer was canceled because the LVTT was switched from TSC deadline to
+periodic mode (KVM sees a virtual interrupt for a periodic timer without a
+valid period):
 
-Fixes: 4ffab70118f8 ("drm/nouveau/bar: take the GSP-RM flush pointer from the BAR2 io_mapping")
+  WARNING: arch/x86/kvm/lapic.c:3148 at apic_timer_fn+0xe4/0x120 [kvm]
+
+Fixes: 94be4b85d895 ("KVM: LAPIC: Also cancel preemption timer when disarm LAPIC timer")
 Cc: stable@vger.kernel.org
-Signed-off-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
-Fixes: 5bf0257136a2 ("drm/nouveau/mmu/r535: initial support")
-Link: https://lore.kernel.org/r/20261215193227.60877-4-mohamedahmedegypt2001@gmail.com
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+[sean: massage changelog+comment]
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261216154456.93771-5-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ arch/x86/kvm/lapic.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c
-@@ -42,6 +42,10 @@ r535_bar_flush(struct nvkm_bar *bar)
- 		return;
- 	}
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -1907,11 +1907,17 @@ static void cancel_hv_timer(struct kvm_l
  
-+	/* Ensure prior WC BAR2 writes leave the CPU write-combining buffers
-+	 * before the WC flush read is issued. wmb() only orders stores.
+ static void cancel_apic_timer(struct kvm_lapic *apic)
+ {
+-	hrtimer_cancel(&apic->lapic_timer.timer);
++	/*
++	 * Cancel the hypervisor timer *before* canceling the hrimter, as KVM
++	 * can fall back to the hrtimer if the hypervisor timer is in-use and
++	 * the vCPU task is preempted+migrated (KVM must re-arm the hypervisor
++	 * timer if the vCPU is migrated to a different pCPU).
 +	 */
-+	mb();
- 	ioread32_native(bar->flushBAR2);
+ 	preempt_disable();
+ 	if (apic->lapic_timer.hv_timer_in_use)
+ 		cancel_hv_timer(apic);
+ 	preempt_enable();
++	hrtimer_cancel(&apic->lapic_timer.timer);
+ 	atomic_set(&apic->lapic_timer.pending, 0);
  }
  
 
