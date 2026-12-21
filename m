@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873650;
-	b=q54hZn0+4bAse00YS2lUJJdAcUymSLlr54HycVgd35ASTMpvzY1ZsAR2BfkS14bsB3O4
-	 RPt0jyj7b0WyDfirdFaMXNkuacI53Jj4/TdVpdv7jBfuMNHe0SAwRV0xzRwRhs8gu750B
-	 StZWVfcV9RMHPmlClarDMfDgQGKPpSLYM0jOOridKZBN3wHF1KUyTYD/cWW6KEbbJpD9E
-	 Aq0wK2hCdOGfdzZORalh5ttMBqc0Jj6rNqOrvHrWEK8MKD3K9ZyVC0IhDozRTwe8EbBd7
-	 fTMYRBjNRJpxuBjHtZYn1Wvo9JkVLNTq6KnmP8DOhx1p0Da5As1SGuXiMMRCf5wtAEQ==
+	t=1797873652;
+	b=mNrMNu7eMIdZZ0t6cKjgtaoaVa08JqnolohIbb0GzbBP0SkpWuwC0xeYqGy3r+i4+7JS
+	 fYZ7G/3z/wFDYEGAAVp1NdlW5LYlzVnJQV1Oyi40ld9vG5ARCbRL+fc8C1tHWDn0c7mT3
+	 PRlodBxW/mIG+6hlqLzSBJNyVtgfDSnaOtwR/KRbOs2hzSUNJa9Pr7D3M88+rD0itbhtQ
+	 ZN43coB978yvA+EoO1+lB3Fd0kyUtgDVsN2RkbfOy4Nyky8wpASuWGOCGajcCm/URfgAt
+	 qj0IVZn24pWaZHjZvybd3OF0LHIPL6Abynj1ft2Dp+Oqfb3EXt9lSvFUOq7xyR+3r0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873652;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=wfzaX7XTLIBktNCYFLIACQW9s94FTLHCyg+XMjHskMk=;
-	b=zBHM70X0bzQNRhAGAqTGJ5S/+OFFfUhLSJsw8xTKX0eUn4pK+WkL0xxnM15Sm3Q8hor9
-	 Vh0mH1SC71jMndD6YiE+vqxmBj+EGGNxo6Qy2KXAUNz7fqynvXgOjJlg/bKwV2uCdycBo
-	 mXqx9EqbOGoQ/4PNUdNFopMnNhkl0S5gqNbm2Ix8CBHFZP9z9vRHoEOXBilCaSZDK7Y/G
-	 lxu+PApYRgEVRt/DDy8owva02jSBz/E7BIc5I8dmf52K7P5Bn73YqKP+Sv/tCgSIRcj7Z
-	 Xg0OD3PDrrMJeunezrKfOZuh4jceNyu+jGc6fxoQlcb4PoeE0GPD9b5lX296PdoU4Vw==
+	bh=ufeQS+dS1q3uSdcUUSMG6JpI93HNjmAqxcP+yDQOmNg=;
+	b=vaUT+NU0IQANSzNEzno4Akx5Edwnw44RpJCDIXy//FMBNRZA47LmtUR3VRcq8s8xGb65
+	 Ux3n9rDWAwvwXcGZqWa/YCjhTgwMWXhW3dI0AM+MWntON8mdcHvzXcCgo+LBt/QwWeRA3
+	 dyihidmLrF0phVnNmtYrc+hwPM/9gXtGVVAkY3qJzq9Qrs2+7iQrmEEwam9qSVU7VRtSv
+	 P7+jCqZwca9hxBPY4xXa+kyp+O7AXl5HCc1+1vxhG7YB4I7Y4aPpkYPZdHb82PEHilHfO
+	 hch3zYwz9NdZjv7YK0KNb35x+7D687MVMIabk9mk9PuZt2gqtHpMyaKCirwLLceeHlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrGmn0FR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhWISLpW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24642607B8E8;
-	Mon, 21 Dec 2026 17:20:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A3FB609DFA0;
+	Mon, 21 Dec 2026 17:20:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrGmn0FR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6A021F000DB;
-	Mon, 21 Dec 2026 17:20:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhWISLpW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EEF51F008B5;
+	Mon, 21 Dec 2026 17:20:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873650;
-	bh=wfzaX7XTLIBktNCYFLIACQW9s94FTLHCyg+XMjHskMk=;
+	s=k20260515; t=1797873651;
+	bh=ufeQS+dS1q3uSdcUUSMG6JpI93HNjmAqxcP+yDQOmNg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NrGmn0FRHc+HBnJKfQX8b8rS7hkwYdN3MGZQ9eTzgRT0u7sPDci5KyfDrCk4u3Jv8
-	 6Q8DeYjXItfgQunc0SdXmnj/xbQbuF97hJG7ys+rgHvB5gtmtoqATGiAzmCHiZ8Zqy
-	 SfJmaqTpr0QRJk4k7glijfDEI9ToxfRmYEHV56uhuIrmiD7pPgEUUTJS+coH537t6D
-	 0n9LMo6kE40ogANU0vuYJP/bVmm3/YrQM9KMyHT4o1ZHexVJAYCjMu4i0gNWt84jeC
-	 49RQZEWL+hwnGmclGSvY6sUbc80HB2uQcPqi60w+HVY2aH7CDO61uczZ2zLD8nXjz9
-	 Q1SaZak2WMuUg==
+	b=nhWISLpW5p6NLrEmOk7ppDSWPtCvGzelBCCOIxmE0fVoJVo7Ptks5vuWHIuG10z0f
+	 LFx7gIZgrCBkTP0XKsZ/HLzsa8hsPzUuFDkihFwPQtnJouqDRaKMH1JKE0m4pjXAZ9
+	 RJXxyGVbL20whhQqOQjXSI6TL6N2owtXgfSfr5UZc3Y7OwbONaCl97yZiVLPnOf1I8
+	 ld0rPu60fcUed9xvzVY07IrPKkhL17p6NjNGDH9hPnMfIy2mLZzsg8u9bPo7YkzqzS
+	 +DHWbnAFkoA78uPcCx+X6rVrjPbkn2UCpaVVZg04JsE3w45cX9AvTOnhaT9Z10EtU5
+	 0b1/L8IineBsw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yo-Jung <yo-jung@canonical.com>,
-	Saranya Gopal <saranya.gopal@intel.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
+Cc: Qingshuang Fu <fuqingshuang@kylinos.cn>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jdelvare@suse.com,
-	linux-i2c@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] i2c: i801: Gate SPD instantiation on SPD Write Disable bit
-Date: Mon, 21 Dec 2026 11:52:41 -0500
-Message-ID: <20261221171316.1184659-246-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: net: fou_mcast_encap: load the fou module
+Date: Mon, 21 Dec 2026 11:52:42 -0500
+Message-ID: <20261221171316.1184659-247-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,381 +74,339 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yo-Jung <yo-jung@canonical.com>
+From: Qingshuang Fu <fuqingshuang@kylinos.cn>
 
-[ Upstream commit bf31dd72f0d50d5acc71d7777b5dae6c51b3ba17 ]
+[ Upstream commit 6e0ee63cd2c9f0b0d3892306d4d40bd7ef07b285 ]
 
-When DDR5 memory modules are present, probing the spd5118 hub requires
-page-selection write transactions. If the BIOS has set the SPD Write
-Disable (SPD_WD) bit in SMBHSTCFG, the transaction fails and wedges the
-controller into an unrecoverable "SMBus is busy" state.
+setup_ipv4() creates a GRETAP tunnel with FOU encap and configures a FOU
+port via "ip fou add". Both require the fou module, which cannot be
+auto-loaded.
 
-Pass the PCH SPD Write Disable status into the SMBus core via
-i2c_register_spd_write_disable(). This safely skips spd5118 instantiation
-under write-protection while leaving legacy DDR4 (ee1004) functional.
+The test assumes CONFIG_NET_FOU=y, which matches the default selftests
+config, but fails on kernels built with CONFIG_NET_FOU=m. Without the fou
+module, tunnel creation fails and the test reports a false failure with
+0/100 received packets:
 
-Retain the original #ifdef CONFIG_I2C_I801_MUX preprocessor block around
-mux_pdev to prevent compile-time regressions when the multiplexer driver
-is disabled.
+  RTNETLINK answers: Invalid argument
+  TEST: FOU/GRETAP IPv4 multicast encap resubmit (received 0/100)  [FAIL]
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=213345
-Co-developed-by: Saranya Gopal <saranya.gopal@intel.com>
-Signed-off-by: Saranya Gopal <saranya.gopal@intel.com>
-Signed-off-by: Yo-Jung <yo-jung@canonical.com>
-Tested-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261013080603.808196-1-saranya.gopal@intel.com
+Load the fou module and skip the subtest cleanly when unavailable. This
+matches the existing fou6 handling in this script and the pattern used in
+pmtu.sh.
+
+modprobe is a no-op when CONFIG_NET_FOU=y, so default selftest builds
+remain unchanged.
+
+Signed-off-by: Qingshuang Fu <fuqingshuang@kylinos.cn>
+Link: https://patch.msgid.link/20260917033049.792209-1-fuqingshuang@kylinos.cn
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Analysis of "i2c: i801: Gate SPD instantiation on SPD Write Disable
-bit" for 7.3.y
+**Backport `6e0ee63cd2c9` to the checked-out v7.3.6 tree.** Its IPv4
+FOU/GRETAP selftest can report a multicast regression before it has even
+created the tunnel. With `fou` available but initially unloaded, I
+reproduced the original **0/100 FAIL** and measured **101/100 received,
+PASS** with the patch. With the module unavailable, the patched test
+reported **SKIP**. The patch applies cleanly and changes one shell
+script. [Runtime log](/tmp/fou-backport-review.zNA2ka/guest.log)
 
-**Recommendation: backport to this tree (7.3.6).** The fix is 9 lines,
-uses an API this tree already has, applies cleanly, and stops a
-suspend/resume failure that users have reported on several platforms.
+The runtime check used the checkout’s script and the candidate’s patched
+script on a Debian `7.3.4+deb14-amd64` guest. I verified the
+configuration, affected code, and patch applicability separately against
+the exact v7.3.6 checkout.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1. Subject line**
-- Record: subsystem `i2c: i801:`. Verb "Gate" (prevent or guard).
-  Intent: don't instantiate the spd5118 device when the BIOS has set SPD
-  Write Disable.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `selftests: net: fou_mcast_encap`. The action is
+**load**. The intent is to make the IPv4 subtest request its FOU
+prerequisite before creating the tunnel. |
+| 1.2 Tags | `Signed-off-by: Qingshuang Fu <fuqingshuang@kylinos.cn>`,
+`Link:` to the submission below, and `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`. The committed message has no `Fixes`, `Reported-by`,
+`Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. [Submiss
+ion](https://patch.msgid.link/20260917033049.792209-1-
+fuqingshuang@kylinos.cn) |
+| 1.3 Body | The author reports `RTNETLINK answers: Invalid argument`
+followed by a 0/100 failure. The script assumes the selftest
+configuration’s built-in FOU support. With modular FOU initially
+unloaded, GRETAP setup fails and the script proceeds to count packets.
+The message identifies a configuration condition and gives no release
+range. |
+| 1.4 Hidden fix | This is a test-correctness fix. A setup failure is
+presented to the operator as a packet-delivery failure. I reproduced
+both messages in the guest. |
 
-**Step 1.2. Tags**
-- Record:
-  - `Closes:` bugzilla.kernel.org #213345
-  - `Co-developed-by:` and `Signed-off-by:` Saranya Gopal (Intel)
-  - `Signed-off-by:` Yo-Jung (Canonical)
-  - `Tested-by:` Mark Pearson (Lenovo)
-  - `Reviewed-by:` Andy Shevchenko
-  - `Signed-off-by:` Andi Shyti (i2c host maintainer)
-  - `Link:` to the patch.msgid.link URL
-  - No `Fixes:` or `Cc: stable` tag (expected for this review). No
-    syzbot.
+### Phase 2 — Diff
 
-**Step 1.3. Commit body**
-- Record: DDR5 spd5118 hubs need page-select writes. With SPD_WD set,
-  the controller blocks writes to 0x50-0x57. The commit says this can
-  wedge the controller into "SMBus is busy". The fix passes the SPD_WD
-  state to `i2c_register_spd_write_disable()`, which skips spd5118 but
-  still registers DDR4 ee1004. No version information is given.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `tools/testing/selftests/net/fou_mcast_encap.sh`,
+**+7/−4**, two hunks. The first touches a comment in `setup_ipv4()`. The
+executable change is in the top-level dispatcher. [Local
+script](/home/sasha/linux-
+cve/tools/testing/selftests/net/fou_mcast_encap.sh:53) |
+| 2.2 Before and after | Hunk 1 removes the built-in-only assumption
+from the comment. Hunk 2 replaces unconditional IPv4 setup and ping with
+`modprobe -q fou` followed by either setup and ping or `log_test_skip`.
+Execution then reaches the existing IPv6 branch. |
+| 2.3 Mechanism | Missing test prerequisite. The original dispatcher
+ignores `setup_ipv4()`’s exit status and calls `run_ping_test()` even if
+`eoudp4` does not exist. |
+| 2.4 Quality and risk | The guard fixes the verified unloaded-module
+case without changing the packet-count assertion. Its limitation is that
+`modprobe` checks module availability. It can skip usable built-in FOU
+when module metadata is missing, and a successful load alone cannot
+establish that tunnel encapsulation was compiled in. |
 
-**Step 1.4. Hidden bug fix?**
-- Record: this is an explicit bug fix. It is the long-delayed second
-  half of a 2025 two-patch series. Patch 1/2 (the API) was merged; patch
-  2/2 was reverted at the time for a build failure with
-  `CONFIG_I2C_I801_MUX=n`. This v3 is that patch with the build fixed.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both the assumption and the unconditional calls came from
+Anton Danilov’s `e5382133c51cc`, which introduced the test. Ancestry
+checks place it in **v7.3-rc1**, after v7.2, and in the local HEAD. |
+| 3.2 Introducing commit | The committed candidate has no `Fixes` tag to
+follow. The v1 submission identified `e5382133c51cc`, independently
+confirmed by blame. Its diff added the script, Makefile entry, and test
+configuration. |
+| 3.3 File history | The local file history contains only the
+introducing commit. On the candidate’s upstream history, the next change
+to this file is the candidate itself. |
+| 3.4 Author | Qingshuang Fu is a prior net-selftest contributor. Local
+history includes `11e41444a3f6d` and `2d83aa65dc983` in `fin_ack_lat`.
+The networking maintainer entry lists Jakub Kicinski among the
+maintainers. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:19014) |
+| 3.5 Dependencies | The local script already uses `modprobe` and
+`log_test_skip` for IPv6. The regression test and the underlying
+multicast resubmit change `3cb8d4b9bfeb8` are ancestors of HEAD. The
+candidate needs no companion patch. |
 
-**Step 2.1. Inventory**
-- Record: one file, `drivers/i2c/busses/i2c-i801.c`, +9/-1.
-  - New static helper `i801_register_spd()`.
-  - One call site changed in `i801_probe_optional_targets()`.
-  - Surgical, single-file change.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2. Code flow**
-- Record: before, the driver always called
-  `i2c_register_spd_write_enable()`. After, it calls
-  `i2c_register_spd_write_disable()` when `original_hstcfg &
-  SMBHSTCFG_SPD_WD` is set. This only runs on the probe path.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID. Its
+`-a` output listed v2 alone, but the changelog linked v1, and I
+retrieved both discussions. On v1, Kicinski questioned the fix’s
+importance, requested removal of a comment, and asked whether the author
+had reproduced the failure. V2 went to `net-next`. On v2, an automated
+reviewer raised the tunnel-configuration and built-in-metadata concerns.
+The author deferred a follow-up. [V1 maintainer review](https://lore.ker
+nel.org/netdev/20260916174029.78939f6b@kernel.org/) · [V2 review](https:
+//lore.kernel.org/netdev/178996230975.2160803.17640968761180621275@kerne
+l.org/) |
+| 4.2 Review coverage | `b4 dig -w` identified networking maintainers,
+selftest maintainer Shuah Khan, original test author Anton Danilov, and
+the `netdev`, `linux-kselftest`, and `linux-kernel` lists. Kicinski
+participated directly and signed the commit. |
+| 4.3 Bug report | Fu reported reproducing the failure on Ubuntu
+`6.8.0-138-generic` and observing a skip after patching. That
+establishes one author-reported occurrence. My guest test separately
+verified the successful module-load path. [Author’s report](https://lore
+.kernel.org/netdev/14cff809-d338-4a95-8e7d-10759615b394@kylinos.cn/) |
+| 4.4 Series | Both revisions are single patches. V2 matches the
+upstream commit. The subject and author search located both threads and
+no later revision. |
+| 4.5 Stable discussion | Neither retrieved thread contained an explicit
+stable nomination. Targeted stable-archive queries returned HTTP 404, so
+archive-wide absence of a discussion is **unverified**. |
 
-**Step 2.3. Bug mechanism**
-- Record: logic/hardware-workaround category.
-  - In `i2c-smbus.c:i2c_register_spd()`, `write_disabled` only affects
-    the DDR5/LPDDR5 case (`instantiate = !write_disabled`).
-    DDR/DDR2/DDR3/DDR4 handling is unchanged.
-  - With spd5118 bound on a write-protected bus:
-    - `spd5118_resume()` → `regcache_sync()` writes MR11 and fails with
-      -ENXIO on every resume.
-    - The page-select write in `spd5118_i2c_init()` fails.
-    - NVMEM paging is unusable.
-    - hwmon limit writes fail.
+### Phase 5 — Code semantics
 
-**Step 2.4. Fix quality**
-- Record: obviously correct. It reads a bit the driver already caches
-  (`original_hstcfg`, read at probe) and already uses for the block-read
-  R/#W handling.
-  - The `#ifdef CONFIG_I2C_I801_MUX` structure is kept, so the 2025
-    build failure does not recur.
-  - Regression risk is small. On affected systems the spd5118 hwmon
-    device no longer appears, which is the outcome the hwmon maintainer
-    recommends.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `setup_ipv4()` loses a comment. The top-level shell
+code supplies the new control flow. `run_ping_test()` appears in the
+diff context and retains its implementation. |
+| 5.2 Callers | The net selftest Makefile registers the script in
+`TEST_PROGS`. Its top-level code is the sole caller of `setup_ipv4()` in
+the script. `run_ping_test()` serves both address families.
+[Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/net/Makefile:45) |
+| 5.3 Callees | `setup_ipv4()` asks `ip` to create FOU-encapsulated
+GRETAP links and register the receiver’s FOU port. `run_ping_test()`
+reads the RX counter around 100 pings. `log_test_skip()` records the
+kselftest skip result. [Packet check](/home/sasha/linux-
+cve/tools/testing/selftests/net/fou_mcast_encap.sh:127) · [Skip
+helper](/home/sasha/linux-cve/tools/testing/selftests/net/lib.sh:447) |
+| 5.4 Reachability | Running the selftest reaches this path directly.
+GRETAP’s `ipgre_newlink()` calls `ipgre_newlink_encap_setup()`, then
+`ip_tunnel_encap_setup()` and `ip_encap_hlen()`. Without registered FOU
+operations, the latter returns `-EINVAL`. Loading `fou` registers the
+generic-netlink family and, with tunnel support enabled, the
+encapsulation operations. [GRETAP handler](/home/sasha/linux-
+cve/net/ipv4/ip_gre.c:1399) · [Encapsulation lookup](/home/sasha/linux-
+cve/include/net/ip_tunnels.h:525) · [FOU
+initialization](/home/sasha/linux-cve/net/ipv4/fou_core.c:1245) |
+| 5.5 Similar patterns | The IPv6 subtest already loads `fou6`.
+`pmtu.sh` loads `fou` and additionally checks whether port and tunnel
+creation succeed. That distinction confirms the candidate’s narrower
+coverage. [IPv6 setup](/home/sasha/linux-
+cve/tools/testing/selftests/net/fou_mcast_encap.sh:89) · [PMTU
+setup](/home/sasha/linux-cve/tools/testing/selftests/net/pmtu.sh:407) |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1. Blame**
-- Record:
-  - The unconditional SPD registration has been in i801 for many
-    releases.
-  - The write-disable-aware API, `4d6d35d3417dc` ("i2c: smbus: introduce
-    Write Disable-aware SPD instantiating functions"), went in for v6.16
-    and is in this tree.
-  - The SPD_WD print in probe and the cached `original_hstcfg` are also
-    in the tree.
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The checked-out script, index, and HEAD all match the
+exact candidate preimage, blob `70210d39fba33`. |
+| 6.2 Application | `git apply --check --index` passed for the upstream
+diff. `bash -n` passed for the patched script. No adaptation is
+required. |
+| 6.3 Equivalent fixes | Path-limited history and direct inspection
+agree. The local dispatcher still calls IPv4 setup and ping
+unconditionally. |
 
-**Step 3.2. Fixes: tag**
-- Record: none. The functional gap dates from when spd5118 auto-
-  instantiation via `i2c_register_spd()` began, and that is present in
-  this tree.
+### Phase 7 — Subsystem context
 
-**Step 3.3. File history**
-- Record: recent i801 commits in 7.3.6 include `10dd1a736d557` and
-  `cfc69c2e6c699`, plus device IDs. None conflict.
-  - `HEAD:drivers/i2c/busses/i2c-i801.c` is blob `b29c99ed3883`,
-    identical to the upstream pre-image (`bf31dd72f0d50~1`).
-  - The commit stands alone.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT for network regression testing.** The
+changed file is a userspace kselftest. Production networking code is
+outside the diff. |
+| 7.2 Activity | The latest 20 local commits under
+`tools/testing/selftests/net` include test fixes and new coverage. This
+particular script has had one commit in the local tree. |
 
-**Step 3.4. Author**
-- Record: the Canonical engineer who wrote the 2025 series, plus Intel
-  co-developer Saranya Gopal. Applied by Andi Shyti, the i2c host
-  maintainer.
+### Phase 8 — Impact and risk
 
-**Step 3.5. Dependencies**
-- Record: `i2c_register_spd_write_disable()` and
-  `i2c_register_spd_write_enable()` exist in `drivers/i2c/i2c-smbus.c`
-  and `include/linux/i2c-smbus.h`. `SMBHSTCFG_SPD_WD` and
-  `original_hstcfg` exist in i801. No other prerequisites.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Network-selftest operators running the IPv4 case on
+modular kernels. The supplied net-selftest config requests both
+`CONFIG_NET_FOU=y` and `CONFIG_NET_FOU_IP_TUNNELS=y`. [Selftest
+config](/home/sasha/linux-cve/tools/testing/selftests/net/config:90) |
+| 8.2 Trigger | Run the test with tunnel support enabled and `fou`
+initially unloaded. The v7.3.6 Kconfig accepted `NET_FOU=m` with
+`NET_FOU_IP_TUNNELS=y` when the dependent tunnel drivers were modular.
+This resolves the reviewer’s concern that the combination was
+impossible. The setup requires network-administration privileges in the
+relevant namespace, and inserting a module requires module-loading
+privilege. [Kconfig](/home/sasha/linux-cve/net/ipv4/Kconfig:321) |
+| 8.3 Severity | **MEDIUM for validation.** The original reported 0/100
+and exited 1. The patched script received 101/100 and exited 0. With the
+module file withheld it skipped and exited 4. The measured figure is the
+tunnel interface’s RX-counter delta. [Guest results](/tmp/fou-backport-
+review.zNA2ka/guest.log) |
+| 8.4 Trade-off | The benefit is restored IPv4 multicast regression
+coverage on a verified configuration. The risk is a false skip in a
+minimal test environment, or a residual false failure when FOU loads
+without tunnel support. The demonstrated coverage gain outweighs those
+limitations for this tree. |
 
-## Phase 4: Mailing list research
+### Phase 9 — Stable decision
 
-**Step 4.1. Original thread**
-- Record: `b4 dig` found [PATCH v3] (2026-10-13), the only revision
-  under that subject.
-  - Its changelog records v2 → v3: build fix for `CONFIG_I2C_I801_MUX=n`
-    and the helper Andy asked for.
-  - Andy Shevchenko: "LGTM now, Reviewed-by". Andi Shyti: "pushed to
-    i2c/i2c".
-  - No NAKs.
+**9.1 Record:** The evidence for backporting is a reproducible false
+failure, a measured recovery of packet reception, correct skip behavior
+when the module is absent, and an exact clean application. The evidence
+against is the maintainer’s low assessment of urgency and the limits of
+`modprobe` as a capability check. The prevalence of minimal environments
+affected by false skips is unknown.
 
-**Step 4.2. Reviewers**
-- Record: sent to linux-i2c and Andi Shyti, Cc Andy Shevchenko and Mark
-  Pearson (Lenovo, tester).
+**9.2 Record:** The local stable rules admit fixes for real problems
+that bother users, including issues below production-crash severity.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.3. Bug reports**
-- Record: lore shows repeated independent user reports of `spd5118 …:
-  Failed to write b = 0: -6 / PM: failed to resume async: error -6` on
-  systems logging "SPD Write Disable is set":
-  - Lenovo ThinkPad T14 Gen 6, kernel 7.0.13 (Delaida Muminović,
-    2026-06-30). She tested the v2 patch, confirmed it removes the
-    failure, and gave Tested-by.
-  - Gigabyte Z790 AORUS PRO X, kernel 7.1.8 (2026-08-17). It fails on
-    every suspend cycle.
-  - Dell Precision 7670, kernel 7.1.5 (2026-10-29).
-  - Dell and HP platforms (2025 cover letter).
-  - Armin Wolf, 2026-01-27: "yet another user having problems with
-    resuming from suspend".
-- Guenter Roeck (hwmon maintainer):
-  - "The driver must be black-listed on affected systems."
-  - Read-only mode cannot be supported because the BIOS may change the
-    page selection across suspend.
-- Armin Wolf, 2026-10-29: the upcoming 7.4 kernel "should contain a fix
-  that disables the spd5118 driver on platforms where the write-disable
-  bit is set". Guenter: "Correct."
-- The bugzilla #213345 content could not be fetched (bot challenge).
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS** — reproduced the original
+failure and verified both new branches. |
+| 2. Real bug affecting users | **PASS** — the shipped test reports a
+packet-delivery failure when tunnel setup failed. |
+| 3. Important issue | **PASS** — an entire IPv4 regression check gives
+a false result on a supported configuration. The impact is on
+validation. |
+| 4. Small and contained | **PASS** — one shell script, +7/−4. |
+| 5. No new feature or API | **PASS** — the change loads an existing
+module and uses an existing skip helper. |
+| 6. Applies locally | **PASS** — exact preimage and successful indexed
+apply check. |
 
-**Step 4.4. Related patches**
-- Record:
-  - Earlier abandoned approaches: an adapter-quirk series (Tinsae
-    Tadesse, Feb 2026) and a read-only spd5118 mode (Kean Ren, Sep 2026,
-    rejected by Guenter).
-  - A separate driver-side fix landed in mainline v7.4: `d2e24a5bc9f18`
-    "hwmon: (spd5118) Select page 0 unconditionally during probe". It is
-    not in this tree. It complements this fix but neither depends on the
-    other.
+**9.3 Record:** No exception category is needed. This qualifies as a
+selftest correctness fix.
 
-**Step 4.5. Stable discussion**
-- Record: no stable nomination or objection found for this commit.
+**9.4 Record:** The measured failure and recovery justify backporting
+this commit as written to v7.3.6.
 
-## Phase 5: Semantic analysis
+### Verification
 
-**Step 5.1. Functions**
-- Record: `i801_register_spd()` (new) and
-  `i801_probe_optional_targets()`.
-
-**Step 5.2. Callers**
-- Record: `i801_probe_optional_targets()` is called once, from
-  `i801_probe()` (line 1677). That is the boot/probe path on every Intel
-  PCH system with DMI.
-
-**Step 5.3. Callees**
-- Record: `i2c_register_spd()` walks DMI memory devices and calls
-  `i2c_new_scanned_device()` for 0x50 to 0x57. This change only affects
-  that path.
-
-**Step 5.4. Reachability**
-- Record: reached at boot. The failure then shows on every system
-  suspend/resume (s2idle/S3) through `spd5118_resume()`. No privilege
-  needed beyond normal suspend.
-
-**Step 5.5. Similar patterns**
-- Record: the mux notifier path (`i801_notifier_call`) still uses
-  `_write_enable`. That is unchanged upstream too, and only applies to
-  old ASUS Z8 multiplexed server boards.
-
-## Phase 6: Local tree
-
-**Step 6.1. Buggy code present?**
-- Record: yes. 7.3.6 calls `i2c_register_spd_write_enable()`
-  unconditionally, and spd5118 has the regcache-sync resume path
-  (`spd5118_resume` → `regcache_sync`).
-
-**Step 6.2. Backport complications**
-- Record: `git apply --check` succeeds. The pre-image blob is identical
-  to upstream's, so the result is byte-identical to mainline.
-
-**Step 6.3. Related fixes already here?**
-- Record: neither `d2e24a5bc9f18` nor any other SPD_WD gating is in this
-  tree.
-
-## Phase 7: Subsystem context
-
-**Step 7.1. Subsystem**
-- Record: i2c host driver i801 (Intel PCH SMBus) plus hwmon spd5118.
-  IMPORTANT tier: covers a very large share of Intel desktops and
-  laptops.
-
-**Step 7.2. Activity**
-- Record: actively maintained. The DDR5 SPD_WD issue has been open since
-  2025.
-
-## Phase 8: Impact and risk
-
-**Step 8.1. Who is affected**
-- Record: Intel PCH systems with DDR5/LPDDR5 whose BIOS sets SPD Write
-  Disable. Reports cover Dell, HP, Lenovo and Gigabyte machines, so this
-  is common on current laptops and desktops.
-
-**Step 8.2. Trigger**
-- Record: every suspend/resume cycle on affected systems, deterministic.
-  Also any hwmon limit write or NVMEM read beyond page 0.
-
-**Step 8.3. Failure mode**
-- Record:
-  - Device resume failure reported on every suspend cycle.
-  - Possibly wrong or inaccessible temperature data if the BIOS changes
-    the page.
-  - Broken NVMEM.
-  - The commit claims the SMBus controller can be wedged ("SMBus is
-    busy"); this is unverified.
-  - Severity: MEDIUM-HIGH (suspend/resume regression on common laptops).
-
-**Step 8.4. Risk vs benefit**
-- Record: benefit is high (common hardware, the maintainer-endorsed
-  remedy). Risk is very low: 9 lines on the probe path, and the only
-  behaviour change is not instantiating spd5118 on write-protected DDR5
-  systems, which the maintainer says is required.
-
-## Phase 9: Synthesis
-
-**Evidence for:**
-- Several independent user reports across vendors; Tested-by from Lenovo
-  and from a ThinkPad user (on v2).
-- The hwmon maintainer says the driver must not bind in this
-  configuration.
-- The fix is tiny, uses an API that has been in-tree since v6.16,
-  applies cleanly with an identical pre-image, and is reviewed and
-  maintainer-applied. In mainline since v7.4-rc1 with no follow-up
-  fixes.
-
-**Evidence against:**
-- Affected users lose the spd5118 temperature sensor. The maintainer
-  considers that sensor unreliable when writes are blocked.
-
-**Unresolved:**
-- The bugzilla #213345 contents.
-- The "SMBus is busy" wedge claim.
-
-**Stable rules checklist:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS (Tested-by, R-b, in mainline
-since 7.4-rc1) |
-| 2 | Fixes a real bug | PASS (multiple user reports) |
-| 3 | Important issue | PASS (resume failure on every suspend; broken
-device state) |
-| 4 | Small and contained | PASS (+9/-1, one file) |
-| 5 | No new features or APIs | PASS (uses existing API) |
-| 6 | Applies to the local tree | PASS (clean apply, identical pre-
-image) |
-
-**Exception category:** effectively a hardware workaround for a BIOS-
-configured controller restriction.
-
-## Verification
-- [Phase 1] Parsed the tags in the provided message. The upstream commit
-  is `bf31dd72f0d50` in `origin/master`; it is in v7.4-rc1 (merged via
-  `i2c-7.4-part1`, bb436f2a8568d).
-- [Phase 2] Read `i2c-smbus.c` lines 374-487. `write_disabled` only
-  gates the DDR5/LPDDR5 case; other memory types are unaffected.
-- [Phase 2] Read `spd5118.c`. `spd5118_i2c_init` can write MR11 on
-  probe, and `spd5118_resume` calls `regcache_sync`, which issues
-  writes.
-- [Phase 3] `4d6d35d3417dc` (API) is in this tree, `SMBHSTCFG_SPD_WD` is
-  defined at line 163, and `original_hstcfg` is read at line 1599.
-- [Phase 3] `git rev-parse` shows HEAD and the upstream parent have the
-  same i801 blob (`b29c99ed3883`).
-- [Phase 3] No later commits in `origin/master` reference
-  `bf31dd72f0d5`.
-- [Phase 4] `b4 dig -c bf31dd72f0d50 -a`: v3 thread found. Andy R-b,
-  Andi applied, no objections.
-- [Phase 4] lei/lore search: 2025 v1/v2 history (v2 2/2 reverted for the
-  MUX=n build break); user reports from Lenovo T14 Gen 6, Gigabyte Z790,
-  Dell Precision 7670; Guenter's "must be black-listed"; Armin's "7.4
-  should contain a fix".
-- [Phase 4] `d2e24a5bc9f18` (spd5118 page-0 probe) and `720e4bd86c656`
-  are not in this tree; neither is needed by this commit.
-- [Phase 5] `i801_probe_optional_targets` is called only from
-  `i801_probe` (line 1677). The header provides stubs when
-  `!CONFIG_DMI`, and `I2C_I801` selects `I2C_SMBUS`.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` of the upstream
-  diff succeeds.
-- UNVERIFIED: bugzilla #213345 contents (Anubis bot challenge blocked
-  the fetch).
-- UNVERIFIED: the "SMBus is busy" controller wedge from the commit
-  message. The resume -ENXIO failure is confirmed by several user logs
-  and does not depend on it.
-- Not build-tested locally. The post-image is identical to mainline's
-  and every symbol it uses exists in this tree.
+- **Phase 1.** Read the upstream Git object, compared its body and
+  trailers with the supplied candidate, and confirmed its ancestry in
+  `origin/master`.
+- **Phase 2.** Inspected the complete diff, `--numstat`, and the
+  numbered local script. Confirmed two hunks, one changed file, and the
+  unconditional call after setup.
+- **Phase 3.** Ran line-range blame, path-limited file and author
+  histories, introducing-commit inspection, maintainer lookup, and
+  `merge-base --is-ancestor` against HEAD and release tags. These
+  established the introduction, author context, and prerequisites.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved v1
+  separately, and read all five v1 and four v2 messages. Direct web
+  access failed, but `b4` recovered both threads. Targeted stable
+  searches yielded no usable discussion.
+- **Phase 5.** Inspected the Makefile, script, shell helpers, sibling
+  tests, FOU module objects, generic-netlink lookup, GRETAP handler, and
+  encapsulation registration and lookup. Semcode was unavailable, so I
+  traced the calls in source.
+- **Phase 6.** Checked the version in Git and the Makefile, compared
+  blob IDs, searched local file history, and ran the indexed apply and
+  shell-syntax checks. The checkout’s script remained unchanged.
+- **Phase 7.** Read the networking `MAINTAINERS` entry and compared the
+  latest 20 subsystem commits with this script’s history.
+- **Phase 8.** Resolved the modular configuration with this checkout’s
+  Kconfig. Ran three tests in an isolated guest and verified its
+  shutdown. A separate `modprobe` dry run using synthetic built-in
+  metadata returned 0 with the index present and 1 with an empty module
+  tree, confirming the metadata caveat. [Resolved
+  configuration](/tmp/fou-backport-review.zNA2ka/kconfig) · [Runtime
+  log](/tmp/fou-backport-review.zNA2ka/guest.log)
+- **Phase 9.** Compared those results with the checked-out stable rules.
+  **Unverified:** an end-to-end run on a booted v7.3.6 binary, the
+  number of affected installations, and the completeness of the stable-
+  archive search.
 
 **YES**
 
- drivers/i2c/busses/i2c-i801.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ tools/testing/selftests/net/fou_mcast_encap.sh | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-i801.c b/drivers/i2c/busses/i2c-i801.c
-index b29c99ed38839..810f61e39cad9 100644
---- a/drivers/i2c/busses/i2c-i801.c
-+++ b/drivers/i2c/busses/i2c-i801.c
-@@ -1170,6 +1170,14 @@ static void dmi_check_onboard_devices(const struct dmi_header *dm, void *adap)
- 	}
+diff --git a/tools/testing/selftests/net/fou_mcast_encap.sh b/tools/testing/selftests/net/fou_mcast_encap.sh
+index 70210d39fba33..5f84d58d3075b 100755
+--- a/tools/testing/selftests/net/fou_mcast_encap.sh
++++ b/tools/testing/selftests/net/fou_mcast_encap.sh
+@@ -51,8 +51,6 @@ setup_common() {
  }
  
-+static void i801_register_spd(struct i801_priv *priv)
-+{
-+	if (priv->original_hstcfg & SMBHSTCFG_SPD_WD)
-+		i2c_register_spd_write_disable(&priv->adapter);
-+	else
-+		i2c_register_spd_write_enable(&priv->adapter);
-+}
-+
- /* Register optional targets */
- static void i801_probe_optional_targets(struct i801_priv *priv)
- {
-@@ -1193,7 +1201,7 @@ static void i801_probe_optional_targets(struct i801_priv *priv)
- #ifdef CONFIG_I2C_I801_MUX
- 	if (!priv->mux_pdev)
- #endif
--		i2c_register_spd_write_enable(&priv->adapter);
-+		i801_register_spd(priv);
+ setup_ipv4() {
+-	# IPv4 FOU (CONFIG_NET_FOU) is built in on kernels configured for
+-	# these tests, so no module load is needed here.
+ 	ip -n "$NSENDER" addr add 10.0.0.1/24 dev veth_s
+ 	ip -n "$NRECV" addr add 10.0.0.2/24 dev veth_r
+ 
+@@ -160,8 +158,13 @@ run_ping_test() {
  }
- #else
- static void __init input_apanel_init(void) {}
+ 
+ setup_common
+-setup_ipv4
+-run_ping_test -4 eoudp4 "$TUN4_R" "FOU/GRETAP IPv4 multicast encap resubmit"
++
++if modprobe -q fou; then
++	setup_ipv4
++	run_ping_test -4 eoudp4 "$TUN4_R" "FOU/GRETAP IPv4 multicast encap resubmit"
++else
++	log_test_skip "FOU/GRETAP IPv4 multicast encap resubmit"
++fi
+ 
+ if setup_ipv6; then
+ 	run_ping_test -6 eoudp6 "$TUN6_R" "FOU/ip6gretap IPv6 multicast encap resubmit"
 -- 
 2.53.0
 
