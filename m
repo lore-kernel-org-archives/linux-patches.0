@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874356;
-	b=1XINe96cHbt0tnPXHL24wm6Li7tN4g5ZdbScfI2l2mtJep7sN7wbldbhpXnejiw24Z5H
-	 JbV4ISvBqGijcW5McJ/yXn2lE+OYGMDZPyrO9PFUiZyjeSQqzH3WUVXS66/tF8Q434e8M
-	 AljyUR5iloiqV8FM6LnX94wmr14RF9ZcfHxn1OLVOg628OrJ1+WvzVDpe4CVK0/5Tor1P
-	 IW6ea1O2NtbnrR2bUtbkIXfPuJhUcgCbZ8JodsX3jL0GAsR1hQMR8BXUhdM760AV0RiE1
-	 X0TLtyuhpGKZLlvtT9Yk8I1whtlg9ZNOqHxn9prvYtiAC2Wvi5hFsFmh3IDVZfr+iVw==
+	t=1797874357;
+	b=HV5EYbVonIwqJNuJeIECxjIvkrGdSxNXAmF0hiSRGxLEaHV6NK1GXNh054dlkCVoHNJW
+	 Ejt1huUwEu0jxK3VTpJOfnL4HTxmpCNowNcqeQO97mtCNLAqsK1SBHEbrrYbu5mK1trQk
+	 cBQmCKD3/GR9co/H1mJuXaJahsXv6pJK7CWJT7cjYuvnHvbu2SuRHqig0tQH+kAlXLpBX
+	 5wPspDnX0ziRlBkyZEmVV+azaz8fffxQeoOfaGBdSzDuK9xRnFHbIhwfMCMktPpXqXDdo
+	 VE0RwWREXJiXLuWQ5feeNbNqkxHP/osVqiRhClYwXCV3rKj5T3lAqBAYc6kz+FvH5kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874357;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=fE1cI5JOiB05baGKqEKLYmLAqAVgvo0v9YMv78amU9E=;
-	b=Jq8++dh22aTgezUu89YleMxDJvP/Q+2W6GQKQOcoXf/oL6a90WhQBJVEE1l8K6pZgAHo
-	 pG7JtOpxG2EY0CzwdOhALplI1qZSsHZrD6+UmOC1TmLSvyXa850bxXRQAeox16fER7bO+
-	 RETgZiAL43Wlj2Dkayn+pjAKlbM7qPLcvH/niVRHWu7lwfzSo3+vWzhC3k7GQSXt7tr43
-	 pFlDgawg9GWv/jgFi82/XgPeOGjBifshU7UMn+gfgWGVkXHaksfqMtPZSA9p0vmaI3xpF
-	 nmZlcpj+559y3qHFJJtmLzKBsrURmK5KPvfq/KBa0vjaSiEPdDLLHV409uArYmv0RVw==
+	bh=Ib5Zq4tszHLdi4g4Y5cdZkguM0z8P20TZLrTDnLWBnk=;
+	b=Edvw4gZn4XX+arqxEvMb4TWvSLPkm7n2bVOEzq6YtQkWwin2xn8Y1qytTydjlugF/092
+	 zYYDJuZHPXgun+4XRUGYSZYMRb0jQqM+wSIqZ/BIicTOK0V21LrClOscoCJ0PoGd82bcj
+	 QurJh1VrB+Yip3cHLNHKQ1X/C8L0j2NcvKDnT6ZgS46HGM+Dxz1eFVlLqkaLCqGzwA0/5
+	 UKhg7pXgI8quUVBbMq9Z2aZqrWZlDJ2sCVJK8n1RjpimAs94QkncVw9u0PrQF7DGpBozH
+	 d+1WyWjfCuL75vg9bktjX5ypxHiJEk5i8QtdJZdwrCD0ayJh+Dcidouw7W8YNRls+0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1C992dj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5KqJNBK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B624610CD4D;
-	Mon, 21 Dec 2026 17:32:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD770610CD57;
+	Mon, 21 Dec 2026 17:32:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1C992dj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48A531F000D9;
-	Mon, 21 Dec 2026 17:32:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5KqJNBK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D171F000DB;
+	Mon, 21 Dec 2026 17:32:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874356;
-	bh=fE1cI5JOiB05baGKqEKLYmLAqAVgvo0v9YMv78amU9E=;
+	s=k20260515; t=1797874357;
+	bh=Ib5Zq4tszHLdi4g4Y5cdZkguM0z8P20TZLrTDnLWBnk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c1C992djfJkduSOkUzOOMwNn+XInlPcomnEUABvKQpNPEw035QYM4mHZiu7MbThTc
-	 FK1CbTCRlK2TOwYye8oGYR4Cu6XHD32eFD4McJZeGsFdegyR1WxSfqANYD69mNePWf
-	 ZhEyn23BW5OwvLfdZLi4FSKkorxbwVNqSaEjIZqE3URCtTuNI034+jkANo1z0RrJsD
-	 SJJ84i/3ILAWFV93rdsHGbx8R8v2QfS5CAw04SPW3Fo3ZblyJ8hbeUn6st6BlIUEK0
-	 0y0468fLK1KhFLXLg/855r07NbwR/pRXynRam4+GuxnTFZQGKy4Tx9uhQdaRv9spiA
-	 PZv0E7LK/OFSA==
+	b=j5KqJNBKoN+S43c6UVKvtViURHLTUH5XvtdzI02x4zq4fQiJYc1OR+u8S0duFIY5s
+	 DhvuB8MBrwHHR5HBx8OxYRTIZSETAwJHWyDy1bl///cuYoFADL+JP3S+Uw94tJlhhe
+	 nnF2m2vmoYQ2aORBxlSdPnJeiCd2yAu6UHO5L/XX1KUlundZszdRVuAaF1Rpf3m8dj
+	 zwmiMhKwx/GkEEIge4p5NGlAzcp4AC70COsDnkwuOE+u4v3CWzQE3F8HC2a6dLaih8
+	 LRWNNF32G6cLBCkWXM77+NGMpO2rq0NOLpf/Sa8Cdyt9Bdik/L5vhJV6pgtLsW/j4N
+	 Lm+PFI7G8krLQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cheng-Yang Chou <yphbchou0911@gmail.com>,
-	Tejun Heo <tj@kernel.org>,
+Cc: Ilya Pavlukhin <i.pavluhin@ya.ru>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests/sched_ext: Drop -rdynamic and stop clobbering LDFLAGS
-Date: Mon, 21 Dec 2026 11:58:52 -0500
-Message-ID: <20261221171316.1184659-617-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] platform/x86: serial-multi-instantiate: Add CLSA0102
+Date: Mon, 21 Dec 2026 11:58:53 -0500
+Message-ID: <20261221171316.1184659-618-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,324 +71,221 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cheng-Yang Chou <yphbchou0911@gmail.com>
+From: Ilya Pavlukhin <i.pavluhin@ya.ru>
 
-[ Upstream commit 60204f773b3851ab8320c83c84b0bd1f67189f76 ]
+[ Upstream commit 5a0f971766c276f4efbafbc5d6d9b2f60181d08e ]
 
-CFLAGS passes the link-time flag -rdynamic to compile steps ($(CC) -c),
-where it is unused. Under -Werror, Clang fails the build:
+Instantiate both CS35L41 amplifiers of the CLSA0102 node found on the
+Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0), the same way as for CLSA0100
+and CLSA0101.
 
-    $ make CC=clang-21
-    clang-21: error: argument unused during compilation: '-rdynamic'
-                     [-Werror,-Wunused-command-line-argument]
-
-Nothing needs the exported symbols. Separately, LDFLAGS uses '=' rather than
-'+=', discarding USERLDFLAGS from lib.mk.
-
-Drop -rdynamic and append LDFLAGS with '+='. This fixes builds with
-CC=clang-N while preserving USERLDFLAGS.
-
-v2: Drop -rdynamic instead of moving it to LDFLAGS (Tejun Heo).
-
-Signed-off-by: Cheng-Yang Chou <yphbchou0911@gmail.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=215632
+Assisted-by: Claude Opus 5
+Signed-off-by: Ilya Pavlukhin <i.pavluhin@ya.ru>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260920092808.17234-3-i.pavluhin@ya.ru
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `60204f773b385` to the checked-out **v7.3.6**
-tree. Its original Makefile fails to compile `util.o` with Clang 21.1.8.
-With the candidate applied, the full `sched_ext` selftest runner built
-successfully, honored a user-supplied linker flag, and listed the same
-33 tests as a control runner linked with `-rdynamic`.
+Verdict for 7.3.6: **YES**, as long as the three sibling patches are
+taken with it. On its own this commit does nothing.
 
-### Phase 1 — Commit message
+The patch adds one ACPI ID (`CLSA0102`) to serial-multi-instantiate. It
+is patch 2 of a 4-patch series that makes the bass speakers work on the
+Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0). Today only the two tweeters
+play on that laptop (bugzilla 215632, open since 2022). It is the
+standard device-ID exception: a new ID for an existing driver, matching
+the `CLSA0100` and `CLSA0101` entries already there.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `selftests/sched_ext`. The verbs are “Drop”
-and “stop clobbering.” The intent is to remove a link-only option from
-compilation and preserve caller-supplied linker flags. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Cheng-Yang
-Chou <yphbchou0911@gmail.com>` and `Signed-off-by: Tejun Heo
-<tj@kernel.org>`. The commit has no `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer. |
-| 1.3 Body | The author reports that `make CC=clang-21` fails because
-`-Werror` makes the unused `-rdynamic` argument fatal during
-compilation. The second defect is silent: the local `LDFLAGS =`
-assignment discards `USERLDFLAGS` accumulated by `lib.mk`. The body
-identifies the compiler version and gives no affected kernel version. |
-| 1.4 Hidden fix | Both defects are explicit. The build failure and the
-lost linker flag were independently observable in this checkout. |
+**The series (all upstream, applied together by Takashi Iwai):**
 
-### Phase 2 — Diff analysis
+| # | Upstream | Change | Applies to 7.3.6 |
+|---|---|---|---|
+| 1 | e4f960371ffdc | ACPI: scan: add `CLSA0102` to the serial bus
+ignore list (+1) | clean |
+| 2 | 5a0f971766c27 | **this commit** (+1) | clean |
+| 3 | 7cd9f9f4e1f5f | ALSA: hda: cs35l41: add support for `CLSA0102`
+(+31) | clean |
+| 4 | 2afb053cf1e92 | ALSA: hda/realtek: codec quirk for the 14ACN6
+(+28) | clean, offsets only |
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`tools/testing/selftests/sched_ext/Makefile`, with two additions and two
-deletions. Two variable assignments change. No function or recipe
-changes. |
-| 2.2 Before and after | At line 56, removing `-rdynamic` from `CFLAGS`
-removes it from both compile-only commands and the final runner link.
-`-Werror` stays enabled. At line 65, changing `LDFLAGS =` to `LDFLAGS
-+=` retains the incoming flags and appends the same four libraries in
-the same order. [Local Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/sched_ext/Makefile:56) |
-| 2.3 Mechanism | These are build-system correctness bugs. The compile
-recipe passes a linker option to `clang-21 -c`. Separately, the Makefile
-includes `lib.mk` before overwriting the linker flags it supplies.
-[Compile recipe](/home/sasha/linux-
-cve/tools/testing/selftests/sched_ext/Makefile:214) · [Shared linker
-flags](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:205) |
-| 2.4 Quality and risk | The material risk is losing exported symbols
-that the runner needs. Testcases register through ELF constructors that
-directly call `scx_test_register()`. Relinking the same objects with and
-without `-rdynamic` reduced `.dynsym` from 573 to 164 entries locally
-while preserving the identical list of 33 tests. [Registration
-macro](/home/sasha/linux-
-cve/tools/testing/selftests/sched_ext/scx_test.h:75) |
+---
 
-### Phase 3 — Git history
+## Phase 1: Commit message
+- **1.1** Subsystem is `platform/x86: serial-multi-instantiate`. The
+  action is "Add": a new ACPI HID so both CS35L41 amps on this laptop
+  get created.
+- **1.2** Tags: Link to bugzilla 215632, `Assisted-by: Claude Opus 5`,
+  SoB from the author (Ilya Pavlukhin), SoB from Takashi Iwai (sound
+  maintainer, who took the series), patch.msgid Link (`-3` = patch 2/4).
+  No Fixes:, Reported-by: or Tested-by: tags. The cover letter says the
+  author tested all four speakers on the hardware.
+- **1.3** The ACPI node `CLSA0102` describes two CS35L41 amps (I2C 0x40
+  and 0x41) in one node, like the Legion 7's `CLSA0100`/`CLSA0101`.
+  Without this, the bass speakers stay silent.
+- **1.4** Not a hidden bug fix. This is hardware enablement through a
+  device ID.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both assignments date to David Vernet’s `a5db7817af780`,
-“sched_ext: Add selftests.” Ancestry places their first mainline release
-in v6.12: the commit is absent from v6.11 and present in v6.12-rc1. It
-is an ancestor of local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspecting the blame-identified commit confirmed that it introduced both
-assignments along with the compile and link recipes. Shared
-`USERLDFLAGS` support already existed in `de3ee3f63400a`. |
-| 3.3 File history | Recent changes added test targets, including
-`cc07fae1de5db`. Earlier changes included a `runner.o` build-order fix,
-`9b3c11a867a82`, and a BPF compiler flag change, `01a867c2e090c`.
-Neither corrected the assignments under review. |
-| 3.4 Author | Cheng-Yang Chou is a recurring contributor to these
-selftests. Path-limited history includes the `rt_stall` runner fix
-`6b8d2bc44fbb6` and the `select_cpu_dfl` link-leak fix `e18002d2c7914`.
-Tejun Heo is listed as a sched_ext reviewer and committed this change
-upstream. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24530) |
-| 3.5 Prerequisites | The companion commit `f6365b34c5777` changes the
-separate `tools/sched_ext/Makefile` for demo schedulers. Applying only
-the candidate and building the local selftests succeeded. |
+## Phase 2: Diff
+- **2.1** One file, one line added, in the `smi_acpi_ids[]` table.
+  Surgical.
+- **2.2** Before: no platform device with this HID binds to SMI. After:
+  SMI binds and creates `cs35l41-hda` I2C clients through the existing
+  `cs35l41_hda` node (`IRQ_RESOURCE_AUTO`, `SMI_AUTO_DETECT`).
+- **2.3** Category (h), device ID addition.
+- **2.4** Obviously correct. It reuses the node already used by
+  `CSC3551`, `CLSA0100` and `CLSA0101`, and only touches machines with
+  this HID. The comment above the table says new IDs must also be added
+  to `ignore_serial_bus_ids` in `drivers/acpi/scan.c`, which is patch
+  1/4.
 
-### Phase 4 — Mailing-list research
+## Phase 3: Git history
+- **3.1** `git blame`: `CLSA0100` came in with d9c01c530cc5e3 (2022-01)
+  and `CLSA0101` with 88392a0dd0ab26 (2022-07). The table and the
+  `cs35l41_hda` node are long-standing and present here.
+- **3.2** No Fixes: tag. It is an ID addition.
+- **3.3** It belongs to the 4-patch series above. Alone it is a no-op:
+  - Without patch 1, ACPI lets the I2C core enumerate the node directly,
+    so no platform device exists for SMI to match.
+  - Without patch 3, `cs35l41_hda_i2c_probe()` doesn't recognise the
+    name and returns `-ENODEV`.
+  - Without patch 4, the amps get no I2S clock, and the series commit
+    reports `Enable(1) failed: -110`.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched v2 by patch ID. Its
-revision search returned v2 alone, but a separate lore search recovered
-v1. Tejun challenged v1’s claim that test registration needed dynamic
-symbol export and asked the author to drop the flag entirely. The author
-tested that change. Tejun acknowledged applying v2 upstream. No later
-revision, outstanding objection, or stable nomination appeared in the
-threads inspected. [v1 review](/) · [Author’s test result](https://lore.
-kernel.org/all/20260909224341.G8973@cchengyang.duckdns.org/) · [v2 threa
-d](https://lore.kernel.org/all/20260909151741.24742-1-
-yphbchou0911@gmail.com/) |
-| 4.2 Recipients | The submission went to `sched-ext@lists.linux.dev`
-and all four listed sched_ext reviewers: Tejun Heo, David Vernet, Andrea
-Righi, and Changwoo Min. Tejun gave substantive feedback. [Review reply]
-(https://lore.kernel.org/all/69b6f95a0a592588389a45c36f47c4c2@kernel.org
-/) |
-| 4.3 Bug report | The submission itself contains the compiler failure.
-No separate reporter or bug tracker is cited. The author also reported
-that all testcases registered and ran after removing the flag. The
-number of affected users is unknown. [Original submission](https://lore.
-kernel.org/all/20260908134722.8671-3-yphbchou0911@gmail.com/) ·
-[Author’s follow-up](https://lore.kernel.org/all/20260909224341.G8973@cc
-hengyang.duckdns.org/) |
-| 4.4 Series | V1 was patch 2/2. Patch 1 addressed the demo schedulers.
-V2 resubmitted the selftest change separately, consistent with the
-independently successful local build. [Series cover letter](https://lore
-.kernel.org/all/20260908134722.8671-1-yphbchou0911@gmail.com/) |
-| 4.5 Stable discussion | Searches of the stable archive for `sched_ext`
-and `rdynamic`, and for `rdynamic` from submission through November 27,
-returned no matches. This records the search result only. |
+  None of these partial states can crash anything.
+- **3.4** The author is an outside contributor and these four are their
+  only commits here. The series was approved by Stefan Binding (Cirrus
+  Logic) and Rafael Wysocki (ACPI), and applied by Takashi Iwai.
+- **3.5** Every symbol the series uses exists in 7.3.6:
+  `HDA_CODEC_QUIRK`, `comp_generic_fixup()`,
+  `snd_hda_override_conn_list()`, `CS35L41_EXT_BOOST`, and
+  `CS35l41_VSPK_SWITCH`/`CS35L41_INTERRUPT` (`cs35l41_hda.h:50`). All
+  four patches pass `git apply --check` on 7.3.6.
 
-### Phase 5 — Code semantics
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` found a single revision (v1 4/4, 2026-09-20).
+  Thread `20260920092808.17234-1-i.pavluhin@ya.ru`, 9 messages.
+- **4.2** Rafael acked patch 1/4 and objected only to the `Assisted-by:`
+  tag ("Come on."). Takashi asked for Cirrus confirmation. Stefan
+  Binding replied "Looks all OK to me" and said he would send the
+  firmware to linux-firmware. Takashi then applied all four. No NAKs.
+- **4.3** Bugzilla 215632, "No woofers Yoga Slim 7 Carbon Gen 6 (14"
+  AMD) - 14ACN6": status NEW since 2022-02-22, 15 people on Cc, 54
+  comments, 8 of them about this model.
+- **4.4** All four patches are needed together (see 3.3).
+- **4.5** No stable discussion in the thread. Nobody asked for stable
+  and nobody objected to it.
 
-| Step | Record: |
-|---|---|
-| 5.1 Affected functions | No C function changes. The consumers of the
-changed variables are the host object recipes and the runner link
-recipe. |
-| 5.2 Callers | The top-level selftest Makefile includes `sched_ext`.
-Its default `all` target reaches the runner through `TEST_GEN_PROGS`.
-The runner depends on `runner.o`, `util.o`, libbpf, and the testcase
-objects. [Selftest target](/home/sasha/linux-
-cve/tools/testing/selftests/Makefile:119) · [Runner
-dependencies](/home/sasha/linux-
-cve/tools/testing/selftests/sched_ext/Makefile:217) |
-| 5.3 Callees | Host objects use `$(CC) $(CFLAGS) -c`. The final link
-uses `$(CC) $(CFLAGS) ... $(LDFLAGS)`. BPF objects have a separate
-`$(CLANG) $(BPF_CFLAGS)` recipe. [BPF compile rule](/home/sasha/linux-
-cve/tools/testing/selftests/sched_ext/Makefile:136) · [Host
-rules](/home/sasha/linux-
-cve/tools/testing/selftests/sched_ext/Makefile:201) |
-| 5.4 Reachability | An ordinary user building the selftests with
-`CC=clang-21` and `LLVM` unset reaches the failing compile command. I
-reproduced it as UID 1000. The failure occurs before running a scheduler
-test. |
-| 5.5 Similar patterns | The demo scheduler Makefile also carries
-`-rdynamic` locally. The BPF selftests provide a useful distinction:
-their `test_progs` crash handler calls `backtrace_symbols_fd()`. A
-source search found no corresponding backtrace or dynamic-symbol lookup
-call in the sched_ext tests, their shared sched_ext headers, or libbpf.
-[BPF crash handler](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/test_progs.c:1328) |
+## Phase 5: Code semantics
+- **5.1–5.3** No function changes. The table feeds `smi_probe()` through
+  `acpi_match_table`, which creates the I2C clients that the
+  `cs35l41-hda` driver binds to.
+- **5.4** Reached during ACPI enumeration at boot, and only on machines
+  whose firmware has `CLSA0102`.
+- **5.5** Same pattern as the `CLSA0100`/`CLSA0101` entries in all four
+  files.
 
-### Phase 6 — Applicability to the local tree
+## Phase 6: This tree
+- **6.1** The tree is v7.3.6. The file, the `cs35l41_hda` node and the
+  neighbouring CLSA entries are all present. `CLSA0102` is absent from
+  all four files.
+- **6.2** All four series patches apply cleanly here, patch 4 with line
+  offsets only.
+- **6.3** No earlier support for `CLSA0102` exists in this tree.
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The top-level Makefile agrees. Both faulty assignments
-are present in this checkout. [Kernel version](/home/sasha/linux-
-cve/Makefile:2) |
-| 6.2 Backport difficulty | The exact upstream diff passed `git apply
---check`. I applied it to a temporary copy of the local Makefile and
-built against the checkout’s sources. No adjustment was required. |
-| 6.3 Equivalent fixes | Local file history and direct inspection found
-no equivalent correction. The existing `LLVM` conditional suppresses the
-diagnostic only when `LLVM` is nonempty. The original Makefile still
-failed the tested `CC=clang-21` build and discarded the supplied map
-flag. |
+## Phase 7: Subsystem
+- **7.1** `drivers/platform/x86` glue for HDA side codecs. Peripheral:
+  it only matters for one laptop model.
+- **7.2** The file is mature and changes rarely, mostly ID additions.
 
-### Phase 7 — Subsystem context
+## Phase 8: Impact and risk
+- **8.1** Only owners of the Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0).
+- **8.2** Applies at every boot on that machine. It doesn't make
+  anything reachable from userspace.
+- **8.3** Without the series, two of the four speakers are silent. That
+  is broken hardware support, MEDIUM severity, and a long-standing user
+  complaint.
+- **8.4** High benefit for affected users. Very low risk: the change
+  does nothing on any other machine.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral for runtime impact.** The affected
-component builds userspace selftests for the extensible scheduler. The
-diff touches no kernel scheduler source. |
-| 7.2 Activity | The latest 20 local commits touching the selftest
-directory include new dequeue and CPU-mask tests, runner fixes, and
-fixes for flaky tests. The runner remains an actively maintained test
-target. |
+## Phase 9: Synthesis
+**For:**
+- It is a device-ID addition to an existing driver.
+- It is part of a small (61-line) hardware enablement series, tested on
+  the hardware, approved by Cirrus, acked by Rafael for the ACPI part,
+  and applied by the sound maintainer.
+- The bug has been open since 2022 with many affected users.
+- The whole series applies cleanly to 7.3.6.
 
-### Phase 8 — Impact and risk
+**Against:**
+- It does nothing without patches 1, 3 and 4.
+- The model-specific DSP tuning firmware wasn't in linux-firmware when
+  the series was posted. The driver falls back to the default spk-prot
+  firmware, and Cirrus said they would upstream the tuning.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Builders of the sched_ext selftests who select Clang
-directly, and builders who supply `USERLDFLAGS`. |
-| 8.2 Trigger | The compile failure reproduced with Clang 21.1.8, `LLVM`
-unset, and the Makefile’s normal `-Werror`. Supplying a linker-map
-option independently demonstrated flag loss. Both triggers are build
-settings and require no special privilege or timing. Their prevalence is
-unverified. |
-| 8.3 Severity | **Medium.** The compiler error blocks production of the
-test runner. The linker defect silently omits a requested option. The
-observed impact is confined to building the selftests. |
-| 8.4 Trade-off | **High benefit for affected builders, low regression
-risk.** The patch restores the build and honors the requested link
-option. The full patched runner linked, produced the requested map, and
-retained every test registration seen in the control. |
+**Unresolved:**
+- I didn't check whether the 17aa3856 firmware has since landed in
+  linux-firmware.
 
-### Phase 9 — Stable decision
+**Stable rules:**
+1. Obviously correct and tested: PASS
+2. Real bug for users: PASS (silent bass speakers)
+3. Important: PASS under the device-ID/quirk exception
+4. Small: PASS (1 line; 61 for the series)
+5. No new feature or API: PASS (ID addition)
+6. Applies here: PASS, with the three siblings
 
-**9.1 Record:** The evidence for backporting is a reproduced compiler
-failure, independently verified flag loss, a clean application, a
-successful full build, and unchanged test registration. The limitations
-are the selftest-only scope and reduced dynamic symbol exports. The full
-scheduler test suite was not executed locally. The author reported
-running it during review.
+**Exception category:** new device ID for an existing driver.
 
-**9.2 Record:** The local stable rules explicitly include build errors.
-[Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Before/after compilation, full
-runner build, linker map, registration comparison, and author testing. |
-| Fixes a real user-visible bug | PASS | Clang rejected `util.o`, and
-the original link dropped the requested map option. |
-| Important issue | PASS | A supported selftest build is blocked. Build
-errors qualify under the local rules. |
-| Small and contained | PASS | Two flag assignments in one Makefile,
-`+2/−2`. |
-| No new feature or API | PASS | Restores the existing `USERLDFLAGS`
-mechanism and corrects compiler flag usage. |
-| Applies to this tree | PASS | Exact patch passed the applicability
-check and built on v7.3.6. |
-
-**9.3 Record:** The **build-fix** exception applies.
-
-**9.4 Record:** Backport the candidate as written to the checked-out
-tree.
+**Decision:** YES, as part of the full series. Queue patches 1/4, 3/4
+and 4/4 with it. Taken alone it changes nothing.
 
 ### Verification
-
-- **Phase 1.** Located `60204f773b3851ab8320c83c84b0bd1f67189f76` by a
-  path-limited subject search. `git show` verified the author,
-  committer, complete message, and trailers.
-- **Phase 2.** Compared the supplied blob IDs, inspected the commit diff
-  and `--numstat`, and read both Makefiles. Confirmed two replacements
-  and the compile/link flag flow.
-- **Phase 3.** Used line-limited blame, inspected the introducing and
-  companion commits, checked ancestry with `git merge-base --is-
-  ancestor`, and searched file- and author-specific history. Checked
-  reviewer roles against `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Direct web fetches of lore failed. `b4` and read-only `lei`
-  queries retrieved the original messages, review, author test report,
-  and upstream application reply. Separate stable-archive queries
-  returned zero matches.
-- **Phase 5.** No semcode tools were available. Traced Make
-  prerequisites and recipes directly, inspected the registration
-  constructor and runner list mode, and searched for dynamic lookup and
-  backtrace consumers.
-- **Phase 6.** Verified the tag, `HEAD`, Makefile version, original
-  lines, recent file history, and clean patch application. The first
-  build invocation stopped because its temporary output directory did
-  not exist. After creating it, the original `util.o` target failed on
-  `-rdynamic` and the patched target succeeded. The checkout’s Makefile
-  remained unchanged.
-- **Phase 7.** Inspected the subsystem entry and the latest 20 local
-  commits under `tools/testing/selftests/sched_ext`.
-- **Phase 8.** Built the complete patched target with `CC=clang-21` and
-  default build tools. A second build with `USERLDFLAGS=-Wl,-Map,…`
-  produced the map. The original link rule, tested against the same
-  objects, omitted the option and produced no map. `readelf --dyn-syms`
-  verified the export change, and `runner -l` returned identical lists
-  of 33 unique tests.
-- **Phase 9.** Read the checked-out stable rules and checked each
-  criterion against those results. Local runtime execution of the
-  scheduler tests and the number of affected users remain unverified.
-  Neither is needed to establish the build failure.
+- [Phase 1] Read the full commit messages of all four series commits
+  from `git show`.
+- [Phase 2] Diff is +1 line in `smi_acpi_ids[]`; confirmed the
+  `cs35l41_hda` smi_node at line 351.
+- [Phase 3] `git blame`: `CLSA0100` from d9c01c530cc5e3 (2022-01),
+  `CLSA0101` from 88392a0dd0ab26 (2022-07).
+- [Phase 3] `git log --author=Pavlukhin` found the series:
+  e4f960371ffdc, 5a0f971766c27, 7cd9f9f4e1f5f, 2afb053cf1e92. `git
+  describe --contains` gives `next-20260930`.
+- [Phase 3] `cs35l41_hda_i2c_probe()` returns `-ENODEV` for names it
+  doesn't know, so the commit alone is harmless.
+- [Phase 3] Confirmed in-tree: `HDA_CODEC_QUIRK` (`hda_local.h:315`),
+  `comp_generic_fixup` (`alc269.c:3292`), `snd_hda_override_conn_list`,
+  `CS35L41_EXT_BOOST`, `CS35l41_VSPK_SWITCH`/`CS35L41_INTERRUPT`
+  (`cs35l41_hda.h:50-51`).
+- [Phase 4] `b4 dig -a`: single v1 series. `b4 mbox`: 9 messages; Rafael
+  acked 1/4, Stefan Binding (Cirrus) approved, Takashi applied all four;
+  no NAKs and no stable discussion.
+- [Phase 4] Bugzilla REST API: bug 215632 is NEW since 2022-02-22, 15 on
+  Cc, 54 comments.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` passes
+  for all four series patches.
+- UNVERIFIED: whether the 17aa3856 tuning firmware is in linux-firmware
+  yet. It doesn't affect the decision, since the driver falls back to
+  the default firmware.
 
 **YES**
 
- tools/testing/selftests/sched_ext/Makefile | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/platform/x86/serial-multi-instantiate.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
-index af919a56a4f4f..11f7d2b616905 100644
---- a/tools/testing/selftests/sched_ext/Makefile
-+++ b/tools/testing/selftests/sched_ext/Makefile
-@@ -53,7 +53,7 @@ ifneq ($(wildcard $(GENHDR)),)
-   GENFLAGS := -DHAVE_GENHDR
- endif
- 
--CFLAGS += -g -O2 -rdynamic -pthread -Wall -Werror $(GENFLAGS)			\
-+CFLAGS += -g -O2 -pthread -Wall -Werror $(GENFLAGS)				\
- 	  -I$(INCLUDE_DIR) -I$(GENDIR) -I$(LIBDIR)				\
- 	  -I$(TOOLSINCDIR) -I$(APIDIR) -I$(CURDIR)/include -I$(SCXTOOLSINCDIR)
- 
-@@ -62,7 +62,7 @@ ifneq ($(LLVM),)
- CFLAGS += -Wno-unused-command-line-argument
- endif
- 
--LDFLAGS = -lelf -lz -lpthread -lzstd
-+LDFLAGS += -lelf -lz -lpthread -lzstd
- 
- IS_LITTLE_ENDIAN = $(shell $(CC) -dM -E - </dev/null |				\
- 			grep 'define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__')
+diff --git a/drivers/platform/x86/serial-multi-instantiate.c b/drivers/platform/x86/serial-multi-instantiate.c
+index 3e89fcdd45f78..d535025a3f733 100644
+--- a/drivers/platform/x86/serial-multi-instantiate.c
++++ b/drivers/platform/x86/serial-multi-instantiate.c
+@@ -426,6 +426,7 @@ static const struct acpi_device_id smi_acpi_ids[] = {
+ 	/* Non-conforming _HID for Cirrus Logic already released */
+ 	{ "CLSA0100", (unsigned long)&cs35l41_hda },
+ 	{ "CLSA0101", (unsigned long)&cs35l41_hda },
++	{ "CLSA0102", (unsigned long)&cs35l41_hda },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(acpi, smi_acpi_ids);
 -- 
 2.53.0
 
