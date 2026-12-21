@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874987;
-	b=huj/k92HgTwB2fHzGK4FwPXR1srVq9UleWVGZIVdVGoKUaid1F+SBTN7VasFJpovlcwx
-	 O9FHn5Ramhwxtv4djJqs9zSqbx+yg60YhxZiedzmjtX17DL1HpAXF2OotdA2VvpQqrxWu
-	 BskkE8HfDTvWNETMpj7AEuVvIMkzMdYjqj2Z0rA5Bu7iNF6rAciFzjFJPAKlSj7d+aNxc
-	 tR7v6rHQm61PX669tSx0E2fNfDCBXCxIQfSXNpLT1TGTzCC0l9N5YBK/m9NYiIG60FLuh
-	 h5xmyaHAxkziliFcduah1JBO1+ZA0oeiJlCdtIjmr12eBH3h0paptRrvGWR63b6tnzA==
+	t=1797874990;
+	b=PghwAv9AIOvrWSy1oxrv41fV2vx9K8aEn3Ke0MC+PWfP82qMHL1GiuUdOQA+uo0Z4ONQ
+	 dJU2QPBR9+09yw/GdCR7OZnEdxT3KvYuRvsRAlIut4XudjZclEKoA3VbvcKgU4v5EwptC
+	 AI/kOWCxWIX+0l/ZjSnoXHrxzoMPM4f/Qo1gl8v0ky3uHI5q3fxcFBKMNBotmrt1Ve4mY
+	 dLrC3flIYx3gqQNkvHUcoJLElNnrbky0g3knkkkXdRKQqCSTfgma1W/JVZAjj6lDUJqQy
+	 za1IDwKKEfNWRRxKfVD74HEfoynlPLSAYnX491nMz/b7ldRISFqge2X+OUx8TaOWi3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874990;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=KEsUJ8DPbnpDBXAclrpgjz09ZDSLWrmXUVEQQ65HjIA=;
-	b=Zbo4MtAUfiGDGIVlo+17o1xr8TocWuLqE6Au1YAebIuxoFaeenaSHsNCfopLynp/uFyn
-	 mM1sx2kuf4e9+AcNM2M1FN5NmnKJY97LinHuwVqVqGCBFGQ2u2iod6Tt4iXSSgg3+WIba
-	 v+PbEQ7YvKEADFXFtICMa2Oh6Ngty0MGHkau02IpW+yRFgReW33QAuvD916ALbqCFc6pV
-	 HgGaskNMuOikeIQoF31a0rBkJqHA2uU/NPf+t0NBVrksD5kSxxPXRFvghje5HnaZguKoR
-	 5egUqIsq9lkUP6uacw2nO/fqNqDDPjbWinKiKxiVDQTzSJ2HOi/J08Z2s/+0P0+Hxrg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
+	b=sVX1emCMcuznqJs73BzhpHzwXdT7ZRTtM+pggKY6bY1jRw2oP0RceJH2KA0rp/Ujyzst
+	 SK8LD6m3Tk6hmPZUA9WfMIkWpPHQ6AT9YZhV4y/yMX9VkzUuQlCmU0oq5NIi5+IV4j/A+
+	 VnpQt9j+pgyfBrEMpRNjOvGsu2C9bkHl46XtYN1XXLissqf3kwqEzeKc3gW/4o2BN/cyo
+	 qnv4Wpqdds+J5OarMNJZ4Nj6/PHvd+HIhMViZSDcgRy3TWPBNDWkwlx91qLMxDG5EYn2C
+	 Wqg7uzFi9oKMpREP60Rcpp4ql5fNMFTunqGwNEi7BoBzrhYKSS+LrcxL3MuBYuei0gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipy+hAP7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF3FC60C62B8;
-	Mon, 21 Dec 2026 17:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAD860C654F;
+	Mon, 21 Dec 2026 17:43:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipy+hAP7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08EDD1F000DA;
-	Mon, 21 Dec 2026 17:43:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D0641F000E7;
+	Mon, 21 Dec 2026 17:43:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874987;
-	bh=KEsUJ8DPbnpDBXAclrpgjz09ZDSLWrmXUVEQQ65HjIA=;
+	s=k20260515; t=1797874989;
+	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ipy+hAP7C/igz6qTHqRulcGcAjKGGg+DbQC0F0ZPvS2jtDgPFIshna9OtMncynBGS
-	 CCIVzWxEbZf9aMetWvaL4IEwX4J6okMy/tMEeZITrA7XT4jS1T693rd2vsQHy1yB6+
-	 Hg0OQ1w55D/7Nkst1IIn9TaqX5FSzDZ5ZWBDF5hrnrMS3wh+MuVPfp99XagZmd5iPu
-	 YJEmuQFAlOB8XAzS/05yxEErKKfhOU6K8jFQfOgSMdRhWV0hisa/XxIonJ4EipX7SR
-	 /XIYE8NHTDaQpwRsKxXYs1watzMxuYIN0TL22Go24tOTOmGvpD0yH7BQKFQNItsTSa
-	 vqutF6BXBa/ig==
+	b=RXgbiP2iDqsGyjYH8ZrNtitKDShPBHeaY7n/bedKW7EIJQAwGpsZUIIZvsmIhnZOw
+	 55Il2P83YkmgCPMyMRUzDgneBHS2cWDqUQQUZR0NCFVXt1SGmx28e7o1Fd3ZwXuyiu
+	 RPPM4ppVk/1gt2roxjxV0+zD26mQapuk/r3/NDoxXVEiIPNtLHeS0+CJIfP7+UuQOD
+	 4cKXg6roiDhvt5cr4retd3hvVFupv0Tz4o9bpIbOxDFVl5cC4vWrFBaoWFtKvCZr8+
+	 70EJntCTL+Upn+WI0TdkPl2NmW7cug6Z/FJTiZ0JSKA1dFaspf1vxdeJw1jJMXSBkL
+	 XSQx0kxmFrIBA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
+Cc: Ido Schimmel <idosch@nvidia.com>,
+	Nikolay Aleksandrov <nikolay@nvidia.com>,
+	Gabriel Goller <g.goller@proxmox.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] sorttable: parse nm output correctly
-Date: Mon, 21 Dec 2026 12:04:53 -0500
-Message-ID: <20261221171316.1184659-978-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] selftests: forwarding: bridge_mdb_max: Add a test for rejected MDB entries
+Date: Mon, 21 Dec 2026 12:04:54 -0500
+Message-ID: <20261221171316.1184659-979-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,337 +70,492 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+From: Ido Schimmel <idosch@nvidia.com>
 
-[ Upstream commit 4719513c0fa2a39a2410448120a83cb1a416b194 ]
+[ Upstream commit 335ae22c2e9db0514fd27615b9bf0c9e2a8302cf ]
 
-sorttable reads a list of functions from vmlinux, provided by the output of
-nm, with the -S flag specified providing function sizes.
+Add a test that checks that MDB entries that are rejected because the
+port reached its maximum number of MDB entries (mcast_max_groups) do not
+count towards the maximum number of MDB entries in the bridge
+(mcast_hash_max).
 
-It does so using fscanf(fp, "%16s %16s %c %*s\n", ...) reading address,
-size, type (a single character) and name.
+The test lowers mcast_hash_max so that only three more entries can be
+added. It then configures the port's maximum so that new (*, G) entries
+are rejected and tries to add four of them. Next, it raises the maximum
+by one so that a new (*, G) entry is accepted, but its (S, G) entry is
+rejected, and tries this with four groups. Finally, it checks that
+multicast snooping was not disabled because the bridge ran out of MDB
+entries.
 
-However, nm outputs no size for a symbol which has none, meaning that it
-misinterprets these entries - interpreting the type character as the size,
-and, if the name is a single character, ignores the newline and swallows
-the address of the next entry.
+Like the other tests, the test is run for entries added both by the
+control path (IGMP / MLD reports) and by the configuration path
+(RTM_NEWMDB), and for both the port and port-VLAN maximums.
 
-Size-less single character names exist (e.g. the assemblers' loop counters
-left over as local absolute symbols):
+Without "bridge: mcast: Delete empty MDB entry when port group creation
+fails", the new tests fail (other tests omitted):
 
-      0000000000000001 a i
-      000000000000000f a i
-      0000000000000050 a j
-      0000000000000052 a t
-      000000000000009f a i
-      0000000000000200 a i
+ # ./bridge_mdb_max.sh
+ INFO: 802.1d tests
+ TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ INFO: 802.1q tests
+ TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ INFO: 802.1q mcast_vlan_snooping 1 tests
+ TEST: cfg4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
 
-sorttable is looking for functions and these are not that, and with nm's
-output sorted, it just so happens to be that what's swallowed is never a
-function.
-
-However the next commit in this series stops sorting nm's output, so this
-bug can results in function names being lost.
-
-Fix the issue by using '%*[^\n]' in fscanf() rather than '%*s' such that
-the scan cannot move past the newline.
-
-Then, compare the address and size fields (which are always padded to the
-same width if output by nm) - if they differ, then this is a misread, so
-simply discard the entry.
-
-It's fine to discard these, as sorttable's raison d'être is to discover
-whether a call site is contained within a function and an empty function
-can't contain anything.
-
-Assisted-by: LLM
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Link: https://patch.msgid.link/20260923-build-speedup-v4-4-73128809a4a4@kernel.org
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Acked-by: Nikolay Aleksandrov <nikolay@nvidia.com>
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+Tested-by: Gabriel Goller <g.goller@proxmox.com>
+Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
+Link: https://patch.msgid.link/20261016101407.2030133-3-idosch@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4719513c0fa2` to the checked-out v7.3.6 tree.** I reproduced
-a lost ftrace site using the tree’s normal, name-sorted GNU `nm -S`
-output. In an x86-64 build, the size-less symbol `j` immediately
-preceded `jbd2__journal_restart`. The original `sorttable` zeroed that
-function’s tracing entry. The patched tool preserved it. Disassembly
-confirmed that the address contains a call to `__fentry__`. The later
-`nm -p` optimization is unnecessary to trigger the bug. [Build
-comparison](/tmp/sorttable-review.NrrQUiBU/ftrace-comparison.txt) ·
-[Actual symbol rows](/tmp/sorttable-review.NrrQUiBU/out/.tmp_vmlinux.nm-
-sort:17818)
+## Analysis: selftests: forwarding: bridge_mdb_max: Add a test for
+rejected MDB entries (upstream 335ae22c2e9db)
 
-### Phase 1 — Commit message
+The local tree is **v7.3.6**. I recommend backporting. This test is
+patch 2/2 of a net series. Patch 1/2 is the kernel fix, and it is
+already in this tree as 3842c22aaf34d. The test applies cleanly, changes
+no kernel code, and gives 7.3.y a regression check for that fix.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `sorttable`. Action `parse`. The stated intent
-is to read symbol records correctly when `nm` omits the size. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Lorenzo Stoakes (ARM)
-<ljs@kernel.org>` · `Link: https://patch.msgid.link/20260923-build-
-speedup-v4-4-73128809a4a4@kernel.org` · `Signed-off-by: Nathan
-Chancellor <nathan@kernel.org>`. No other trailers appear. |
-| 1.3 Body | The author explains how a one-character name lets
-`fscanf()` consume the next row’s address. The message gives actual
-symbol examples and anticipates lost functions with unsorted input. It
-names no affected release and reports no crash. The local build
-establishes that sorted input can also lose a function. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/09/23/2508) |
-| 1.4 Hidden fix | The parser defect is explicit. The additional finding
-is its standalone effect on ftrace in this checkout. |
+### Phase 1: Commit message
+- **1.1 Subject:** `selftests: forwarding: bridge_mdb_max:`, verb "Add",
+  adds a regression test for rejected MDB entries.
+- **1.2 Tags:**
+  - Acked-by: Nikolay Aleksandrov (bridge maintainer).
+  - Tested-by and Reviewed-by: Gabriel Goller (Proxmox).
+  - Link: 20261016101407.2030133-3-idosch@nvidia.com.
+  - SoB: Ido Schimmel (author) and Jakub Kicinski (net maintainer).
+  - No Fixes:, Reported-by: or Cc: stable tags.
+- **1.3 Body:** The test checks that entries rejected because of the
+  port's `mcast_max_groups` limit don't count towards `mcast_hash_max`.
+  It lowers `hash_max` to leave three free slots, then pushes rejected
+  (*,G) and (S,G) entries. Last, it checks that snooping is still
+  enabled. The commit shows all 12 variants failing without "bridge:
+  mcast: Delete empty MDB entry when port group creation fails".
+- **1.4 Hidden fix?** No. This is test-only, and it pairs with a real
+  kernel fix.
 
-### Phase 2 — Diff and behavior
+### Phase 2: Diff
+- **2.1 Scope:** One file, `bridge_mdb_max.sh`, +138/-0.
+  - Three new helpers: `bridge_mcast_snooping_get`,
+    `bridge_mcast_hash_max_get`, `bridge_mdb_entries_count`.
+  - One new test, `test_maxgroups_hash_max`, with 12 wrappers covering
+    8021d, 8021q and 8021qvs × cfg4/ctl4/cfg6/ctl6.
+  - Wired into the existing `test_*_maxgroups_*` suites. `ALL_TESTS` is
+    unchanged.
+- **2.2 Flow:** Only adds a test. At the end it restores state: `mdb
+  flush`, re-enable snooping, restore `hash_max`, maxgroups back to 0.
+- **2.3 Category:** Not a kernel bug fix. It is a regression test for an
+  MDB-exhaustion bug. Without the fix, a host behind a port that hit its
+  limit can disable snooping on the whole bridge.
+- **2.4 Quality/risk:** Shell only. It cannot affect any running kernel.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `parse_symbols()` in
-`scripts/sorttable.c`, **14 insertions and one deletion**, including the
-explanatory comment. |
-| 2.2 Before and after | Previously, on `0000000000000050 a j`, the
-scanner assigned `a` to the size and `j` to the type. The whitespace
-before `%*s` let it consume the following function’s address. The new
-scanset stops at the newline, and the width check discards the misread
-row before type filtering. |
-| 2.3 Mechanism | Record-boundary and field-validation error on the
-normal build path. A missing function range can make `sort_mcount_loc()`
-zero a valid call site. |
-| 2.4 Quality | The change is confined to input parsing. On the affected
-image, the patched parser recovered every sized `t`, `T`, and `W` range
-in the input, with zero extra ranges. GNU and LLVM `nm` fixtures also
-exercised both 32-bit and 64-bit field widths. [Parser and type
-filter](/home/sasha/linux-cve/scripts/sorttable.c:312) |
+### Phase 3: Git history
+- **3.1 Blame:** The file comes from 3446dcd7df05e ("Add a new
+  selftest"). The latest local change is a8470953b4caf. The kernel bug
+  comes from b57e8d870d522, first in the v6.3 cycle, so it is present
+  here.
+- **3.2 Fixes target:** None on the test itself. The companion fix
+  carries `Fixes: b57e8d870d52`, which is in this tree.
+- **3.3 Related commits:** The companion fix is upstream 1d0590f96fa41,
+  which is the direct parent of the test (`next-20261021~174^2~12^2~1`).
+  In 7.3.y it is 3842c22aaf34d, and `git merge-base --is-ancestor`
+  confirms it is in HEAD.
+- **3.4 Author:** Ido Schimmel wrote the original `bridge_mdb_max` test
+  and the fix.
+- **3.5 Dependencies:**
+  - The `{cfg,ctl}{4,6}_entries_add` helpers already take `n` and `grp`
+    arguments (file lines 186-312).
+  - `bridge mdb flush` is already used in the file (lines 1293, 1313,
+    1335).
+  - It applies standalone.
 
-### Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds one revision only (v1). The series is
+  "[PATCH net 0/2] bridge: mcast: Fix MDB exhaustion by rejected
+  entries". The 5-message thread has the cover letter, both patches,
+  Gabriel Goller's Tested-by/Reviewed-by and the patchwork-bot "applied"
+  notice. There are no objections and no explicit stable discussion.
+- **4.2** Bridge maintainer Nikolay acked it, and the net maintainer
+  applied it.
+- **4.3** The fix's report is from Yunlong Ma (in 3842c22aaf34d's
+  Closes:). The test has no report of its own.
+- **4.4** It is a 2-patch series, and patch 1 is already in 7.3.y.
+- **4.5** I found no stable-specific discussion in the thread. I did not
+  do a separate lore/stable search.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `ef378c3b8233`, “scripts/sorttable: Zero out weak
-functions in mcount_loc table,” introduced the scanner. It first
-appeared in the v6.15 release cycle and is an ancestor of local `HEAD`.
-|
-| 3.2 Introducing commit | There is no `Fixes:` trailer. I inspected the
-blame-identified commit directly. It introduced the function-range
-lookup to remove tracing entries left behind by overridden weak
-functions. |
-| 3.3 File history | Subsequent changes covered pre-entry
-instrumentation, endianness, ELF parsing, and RISC-V. The original scan
-remained in place. The candidate was posted as patch 4 of 22. |
-| 3.4 Author | Lorenzo Stoakes had prior contributions to the local
-build scripts, including `59351365ac27` and `281b61d408d4` in
-`mksysmap`. The local Kbuild maintainer entry lists Nathan Chancellor
-and Nicolas Schier. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:14124) |
-| 3.5 Dependencies | The next commit, `c2970d8b52d1`, adds `-p` to this
-`nm` invocation. Its parent is the parser fix. The local build
-reproduced the defect with the original invocation and the fix applied
-alone. |
+### Phase 5: Code semantics
+- **5.1-5.4** The test drives the paths the fix changed:
+  - The ctl tests send IGMP/MLD reports, which go through
+    `__br_multicast_add_group()` and then
+    `br_multicast_new_port_group()` failure followed by
+    `br_multicast_del_group()`.
+  - The cfg tests use RTM_NEWMDB, which goes through
+    `br_mdb_add_group()` and `br_mdb_add_group_src_fwd()`. All of these
+    are present in this tree with the fix.
+- **5.5** It follows the same pattern as the existing
+  `test_maxgroups_too_many_entries` tests.
 
-### Phase 4 — Mailing-list research
+### Phase 6: Local tree
+- **6.1** Both the test file and the fixed kernel code exist here.
+- **6.2** `git diff 335ae22c2e9db~1 HEAD -- bridge_mdb_max.sh` is empty,
+  so the local file matches upstream's pre-image byte for byte. `git
+  apply --check` passes.
+- **6.3** The companion fix is present. The test itself is not.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched v4 patch 04/22 by
-patch ID. `b4 dig -a` found series v1–v4. The v4 changelog identifies
-the parser fix as newly added after Sashiko questioned `sorttable`. The
-v5 and v6 cover letters list it as already upstream. I found no patch-
-specific objection or stable nomination in the retrieved v4 thread. [v4
-thread](https://lore.landau.one/lkml/20260923-build-
-speedup-v4-0-73128809a4a4%40kernel.org/T/) · [v5 cover
-letter](https://lists.openwall.net/linux-kernel/2026/11/04/2855) · [v6
-cover letter](https://lore-kernel.gnuweeb.org/rust-for-
-linux/20261124-build-speedup-v6-0-141a4f861c67%40kernel.org/) |
-| 4.2 Recipients | `b4 dig -w` confirmed Chancellor, Schier, `linux-
-kbuild`, `linux-kernel`, and the LLVM list were included. Chancellor
-signed off. The commit records no `Reviewed-by`, `Acked-by`, or `Tested-
-by` trailer. |
-| 4.3 Bug report | The `Link:` points to the submission. I found no
-separate affected-user report or affected-user count. The cover letter
-reports multi-architecture testing of the series. [Author’s test report]
-(https://lkml.indiana.edu/hypermail/linux/kernel/2609.2/21120.html) |
-| 4.4 Series | Patch 4 corrects parsing. Patch 5 changes symbol ordering
-for build speed. Only patch 4 was used in the successful comparison. |
-| 4.5 Stable discussion | Stable-archive searches for the exact subject
-and for `sorttable` with `swallows` returned no matches on the
-accessible mirror. Broader archive coverage remains unverified. |
+### Phase 7: Subsystem
+- Selftests for net/bridge multicast snooping. The bridge is in the
+  IMPORTANT tier, and its tests are regularly maintained.
+- 7.3.y already carries selftest backports, for example d9af0b56bb2d3,
+  1c7e736601bf7 and 781f1375270ef.
 
-### Phase 5 — Code semantics
+### Phase 8: Impact and risk
+- **8.1** It affects only people who run kselftests: CI, distros and the
+  stable testing farms.
+- **8.2–8.3** No runtime trigger or failure mode, because no kernel code
+  changes.
+- **8.4**
+  - **Benefit:** a regression check in 7.3.y for a snooping bypass that
+    a host behind a limited port can trigger.
+  - **Risk:** essentially zero. The worst case is a test failure in
+    environments with an old iproute2, and the script already gates on
+    that (line 1423).
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `parse_symbols()` is the sole modified function. |
-| 5.2 Caller | `main()` calls it for `sorttable -s`. The final kernel
-link invokes the host tool when `CONFIG_BUILDTIME_TABLE_SORT=y`.
-`CONFIG_BUILDTIME_MCOUNT_SORT` enables the real parser. [Link
-invocation](/home/sasha/linux-cve/scripts/link-vmlinux.sh:162) · [Build
-guard](/home/sasha/linux-cve/scripts/Makefile:52) |
-| 5.3 Callees | The parser reads the symbol file, filters `t`, `T`, and
-`W`, converts address and size with `strtoull()`, appends ranges with
-`add_field()`, then sorts them for lookup. |
-| 5.4 Reachability | `sort_mcount_loc()` uses `find_func()` and writes
-zero for an unmatched site. At boot, `ftrace_init()` passes this table
-to `ftrace_process_locs()`, which skips zero entries. The build
-therefore determines which sites ftrace can register. [Build-time
-filtering](/home/sasha/linux-cve/scripts/sorttable.c:523) · [Boot-time
-consumer](/home/sasha/linux-cve/kernel/trace/ftrace.c:7688) |
-| 5.5 Similar patterns | A search under `scripts/` found this scan
-format only in `sorttable.c`. The nearby `kallsyms` reader already takes
-one line at a time with `getline()`. [kallsyms
-reader](/home/sasha/linux-cve/scripts/kallsyms.c:116) |
+### Phase 9: Synthesis
+- **For:**
+  - It pairs with a fix already in this tree.
+  - Same author and series.
+  - Acked and tested.
+  - Applies cleanly.
+  - Zero runtime risk.
+  - It checks a security-relevant fix (snooping can be disabled from a
+    port that hit its limit).
+- **Against:** It is not itself a bug fix.
+- **Unresolved:** I did not run the test in a VM.
 
-### Phase 6 — Local applicability
+**Stable rules checklist:**
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The local scanner is the original one. The checkout’s
-existing `.config` disables the function tracer, so I used a separate
-tracing-enabled build configuration from the same source. [Test
-configuration](/tmp/sorttable-review.NrrQUiBU/out/.config:1986) |
-| 6.2 Backport difficulty | **Clean apply.** Local `scripts/sorttable.c`
-and the candidate’s parent have the identical Git blob `d7b50581c732`.
-`git apply --check` succeeded. |
-| 6.3 Equivalent fix | Local source inspection, path-limited history,
-and the baseline build confirm the defect persists. The local link
-script uses `${NM} -S`; neither the candidate nor the later `-p` commit
-is an ancestor of `HEAD`. |
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct and tested | PASS (Tested-by, acked) |
+| 2 | Fixes a real bug | PASS, indirectly: it tests the real bug fixed
+by 3842c22aaf34d |
+| 3 | Important issue | PASS for the companion fix (bridge-wide snooping
+disable) |
+| 4 | Small and contained | PASS (+138, test-only) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to the local tree | PASS (`apply --check` clean) |
 
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** This is a Kbuild host tool that
-generates metadata consumed by dynamic ftrace. The demonstrated effect
-is on function-tracing coverage. |
-| 7.2 Activity | The last 20 commits under `scripts/` show ongoing
-Kbuild fixes. `sorttable.c` also received recent RISC-V and compiler-
-warning changes. Blame dates the affected scan itself to February 2025.
-|
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of kernels built with build-time mcount sorting
-and a symbol layout that loses an instrumented function. The reproduced
-configuration used x86-64, dynamic ftrace, built-in ext4/JBD2, and SHA-1
-assembly. |
-| 8.2 Trigger | During an ordinary link, GNU `nm -S` emitted `a j`
-immediately before `T jbd2__journal_restart`. The local SHA-1 assembly
-object itself contains the absolute symbol `j`. This is deterministic
-for the tested image and requires no runtime syscall or timing race. |
-| 8.3 Severity | **MEDIUM.** A legitimate function silently loses
-tracing coverage. Of 13,422 entries, the original tool produced 67 zeros
-and the patched tool produced 66. The sole restored value was
-`0xffffffff811bf930`, the verified `__fentry__` call in
-`jbd2__journal_restart`. [Measured table difference](/tmp/sorttable-
-review.NrrQUiBU/ftrace-comparison.txt) |
-| 8.4 Risk and benefit | **Low backport risk, concrete benefit.** One
-parser change restores an actual site. Two smaller test configurations
-had identical final tracing entries before and after the fix,
-demonstrating that the effect depends on which adjacent symbols are
-instrumented. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a reproduced loss of tracing coverage, a clean
-standalone patch, and an exact before-and-after comparison. **Against:**
-the effect is configuration-dependent and limited to tracing.
-**Unresolved:** prevalence across production configurations and direct
-observation through tracefs on a booted test image. |
-| 9.2 Stable criteria | **1 PASS** — verified with parser fixtures and a
-real linked image. **2 PASS** — a valid tracing site was discarded. **3
-PASS** — silent loss of supported ftrace coverage is a demonstrated
-functional defect of medium severity. **4 PASS** — one function, +14/−1.
-**5 PASS** — no feature or API addition. **6 PASS** — identical parent
-file and clean application. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | The build completed successfully with both tools. This
-qualifies on incorrect generated output under the ordinary bug-fix rule.
-|
-| 9.4 Decision | Backport the parser fix alone to v7.3.6. |
+- **9.3 Exception category:** A selftest that accompanies a fix
+  backported to the same tree. Stable routinely takes these.
+- **9.4 Decision:** YES.
 
 ### Verification
-
-- **Phase 1.** Read the full upstream commit and compared its subject,
-  body, and four trailers with the supplied candidate.
-- **Phase 2.** Inspected the hunk and `--numstat`. Compiled both parser
-  versions. On 32-bit and 64-bit GNU `nm` fixtures, only the patched
-  parser retained the function following a size-less `i`. LLVM `nm`
-  printed an explicit zero size in these fixtures, and both parsers
-  retained the function.
-- **Phase 3.** Ran line-limited blame, inspected `ef378c3b8233` and
-  `c2970d8b52d1`, checked release ancestry, and searched file- and
-  author-scoped history. These checks identified the introduction,
-  subsequent changes, and dependency direction.
-- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Direct lore
-  requests returned HTTP 403/503, including the mbox export. Two mirrors
-  supplied the 30-message v4 thread. I checked the original submission,
-  cover letters, replies, and stable-archive results. Some broader
-  searches timed out or encountered a bot challenge.
-- **Phase 5.** Semcode was unavailable. `git grep` and direct source
-  reads traced the command-line caller, Kconfig guards, range lookup,
-  table write, boot-time consumer, and sibling parser.
-- **Phase 6.** Checked the tree identity, Makefile version, source
-  cleanliness, blob identity, ancestry, and `git apply --check`. The
-  separate build reported kernel release `7.3.6`.
-- **Phase 7.** Read the local `MAINTAINERS` entry and the 20 most recent
-  path-scoped commits for both `scripts/` and `scripts/sorttable.c`.
-- **Phase 8.** Built three tracing-enabled configurations. For the
-  affected build, I captured the ELF immediately before sorting,
-  verified the saved symbol file against fresh `nm -S` output, and ran
-  both tools on identical copies. The baseline matched Kbuild’s output.
-  I compared every `__mcount_loc` value and disassembled the one
-  restored address. [Comparison results](/tmp/sorttable-
-  review.NrrQUiBU/ftrace-comparison.txt)
-- **Phase 9.** Checked the result against the local stable rules. The
-  verdict rests on the observed build artifact. Runtime tracefs output
-  and deployment frequency remain unverified.
+- [Phase 1] Parsed the tags as listed. There is no Fixes: or Reported-
+  by: on the test.
+- [Phase 2] Diff: one file, +138/-0, three helpers, one test function
+  and 12 wrappers wired into the existing suites.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git merge-base --is-ancestor 3842c22aaf34d HEAD` reports it
+  is in the tree. Its message names upstream 1d0590f96fa41 and `Fixes:
+  b57e8d870d52`.
+- [Phase 3] `git describe --contains`: 1d0590f96fa41 is the parent of
+  335ae22c2e9db, both in next-20261021, so they are one series.
+- [Phase 3] `git show 3842c22aaf34d`: it adds `br_multicast_del_group()`
+  and calls it on failure in `br_mdb_add_group()`,
+  `br_mdb_add_group_src_fwd()` and `__br_multicast_add_group()`.
+- [Phase 3/6] `git log -- bridge_mdb_max.sh` locally: the latest change
+  is a8470953b4caf.
+- [Phase 3/6] `git diff 335ae22c2e9db~1 HEAD` on that file is empty, so
+  the local copy is identical to the upstream pre-image.
+- [Phase 6] `git apply --check` on the format-patch of 335ae22c2e9db
+  succeeds.
+- [Phase 3.5] grep: the helpers accept `n` and `grp`. `bridge mdb flush`
+  is already used. The iproute2 `mcast_max_groups` gate is at line 1423.
+- [Phase 4] `b4 dig -a`: single v1 revision, 2-patch net series.
+- [Phase 4] `b4 dig -m`: 5 messages with Nikolay's Ack, Goller's
+  Tested/Reviewed and the patchwork-bot applied notice. No NAKs and no
+  stable discussion.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/net/` shows 6
+  commits, so selftest backports already happen in 7.3.y.
+- UNVERIFIED: I did not run the test in this tree.
 
 **YES**
 
- scripts/sorttable.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ .../net/forwarding/bridge_mdb_max.sh          | 138 ++++++++++++++++++
+ 1 file changed, 138 insertions(+)
 
-diff --git a/scripts/sorttable.c b/scripts/sorttable.c
-index d7b50581c7329..88e49a5c42512 100644
---- a/scripts/sorttable.c
-+++ b/scripts/sorttable.c
-@@ -322,10 +322,23 @@ static int parse_symbols(const char *fname)
- 		return -1;
- 	}
+diff --git a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
+index 625162fd7e8b4..4ebffe4588a20 100755
+--- a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
++++ b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
+@@ -399,6 +399,24 @@ bridge_port_vlan_maxgroups_set()
+ 	bridge vlan set $locus mcast_max_groups $max
+ }
  
--	while (fscanf(fp, "%16s %16s %c %*s\n", addr_str, size_str, &type) == 3) {
-+	while (fscanf(fp, "%16s %16s %c%*[^\n]", addr_str, size_str, &type) == 3) {
- 		uint64_t addr;
- 		uint64_t size;
- 
-+		/*
-+		 * nm outputs size-less entries with a missing 2nd value, which
-+		 * means fscanf() just misread its fields.
-+		 *
-+		 * These don't matter as a call site cannot be in an empty
-+		 * function, so just skip them.
-+		 *
-+		 * nm pads address and size to the same width, so if their
-+		 * widths differ, this is a misread.
-+		 */
-+		if (strlen(size_str) != strlen(addr_str))
-+			continue;
++bridge_mcast_snooping_get()
++{
++	ip -j -d link show dev br0 |
++	    jq '.[].linkinfo.info_data.mcast_snooping'
++}
 +
- 		/* Only care about functions */
- 		if (type != 't' && type != 'T' && type != 'W')
- 			continue;
++bridge_mcast_hash_max_get()
++{
++	ip -j -d link show dev br0 |
++	    jq '.[].linkinfo.info_data.mcast_hash_max'
++}
++
++bridge_mdb_entries_count()
++{
++	bridge -j mdb show dev br0 |
++	    jq '[.[].mdb[] | [.grp, .src, .vid]] | unique | length'
++}
++
+ test_ngroups_reporting()
+ {
+ 	local CFG=$1; shift
+@@ -938,6 +956,114 @@ test_8021qvs_maxgroups_too_many_entries_ctl6()
+ 	test_maxgroups_too_many_entries ctl6 port_vlan "dev $swp1 vid 10"
+ }
+ 
++test_maxgroups_hash_max()
++{
++	local CFG=$1; shift
++	local context=$1; shift
++	local locus=$1; shift
++
++	local hash_max n i
++
++	RET=0
++
++	hash_max=$(bridge_mcast_hash_max_get)
++
++	# Make sure the port has entries, so that max == n is not 0 (no limit).
++	${CFG}_entries_add "$locus" temp 2 120
++	check_err $? "$locus: Couldn't add MDB entries"
++	n=$(bridge_${context}_ngroups_get "$locus")
++
++	# Leave room for three more MDB entries.
++	ip link set dev br0 type bridge \
++		mcast_hash_max $(($(bridge_mdb_entries_count) + 3))
++	check_err $? "Couldn't set mcast_hash_max"
++
++	# Port at its maximum: (*, G) entries are rejected.
++	bridge_${context}_maxgroups_set "$locus" "$n"
++	check_err $? "$locus: Couldn't set maximum"
++	for i in $(seq 121 124); do
++		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
++	done
++
++	# One more slot: (*, G) is accepted, (S, G) is rejected.
++	bridge_${context}_maxgroups_set "$locus" $((n + 1))
++	check_err $? "$locus: Couldn't set maximum"
++	for i in $(seq 125 128); do
++		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
++	done
++
++	[[ $(bridge_mcast_snooping_get) == 1 ]]
++	check_err $? "Multicast snooping disabled by rejected MDB entries"
++
++	bridge mdb flush dev br0
++	ip link set dev br0 type bridge mcast_snooping 1
++	ip link set dev br0 type bridge mcast_hash_max "$hash_max"
++	bridge_${context}_maxgroups_set "$locus" 0
++	check_err $? "$locus: Couldn't set maximum to 0"
++
++	log_test "$CFG: $context maxgroups: rejected entries do not exhaust MDB"
++}
++
++test_8021d_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port "dev $swp1"
++}
++
++test_8021q_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port_vlan "dev $swp1 vid 10"
++}
++
+ test_maxgroups_too_many_cross_vlan()
+ {
+ 	local CFG=$1; shift
+@@ -1177,6 +1303,7 @@ test_8021d_maxgroups_cfg4()
+ 	test_8021d_maxgroups_zero_cfg4
+ 	test_8021d_maxgroups_too_low_cfg4
+ 	test_8021d_maxgroups_too_many_entries_cfg4
++	test_8021d_maxgroups_hash_max_cfg4
+ }
+ 
+ test_8021d_maxgroups_ctl4()
+@@ -1184,6 +1311,7 @@ test_8021d_maxgroups_ctl4()
+ 	test_8021d_maxgroups_zero_ctl4
+ 	test_8021d_maxgroups_too_low_ctl4
+ 	test_8021d_maxgroups_too_many_entries_ctl4
++	test_8021d_maxgroups_hash_max_ctl4
+ }
+ 
+ test_8021d_maxgroups_cfg6()
+@@ -1191,6 +1319,7 @@ test_8021d_maxgroups_cfg6()
+ 	test_8021d_maxgroups_zero_cfg6
+ 	test_8021d_maxgroups_too_low_cfg6
+ 	test_8021d_maxgroups_too_many_entries_cfg6
++	test_8021d_maxgroups_hash_max_cfg6
+ }
+ 
+ test_8021d_maxgroups_ctl6()
+@@ -1198,6 +1327,7 @@ test_8021d_maxgroups_ctl6()
+ 	test_8021d_maxgroups_zero_ctl6
+ 	test_8021d_maxgroups_too_low_ctl6
+ 	test_8021d_maxgroups_too_many_entries_ctl6
++	test_8021d_maxgroups_hash_max_ctl6
+ }
+ 
+ test_8021q_maxgroups_cfg4()
+@@ -1205,6 +1335,7 @@ test_8021q_maxgroups_cfg4()
+ 	test_8021q_maxgroups_zero_cfg4
+ 	test_8021q_maxgroups_too_low_cfg4
+ 	test_8021q_maxgroups_too_many_entries_cfg4
++	test_8021q_maxgroups_hash_max_cfg4
+ }
+ 
+ test_8021q_maxgroups_ctl4()
+@@ -1212,6 +1343,7 @@ test_8021q_maxgroups_ctl4()
+ 	test_8021q_maxgroups_zero_ctl4
+ 	test_8021q_maxgroups_too_low_ctl4
+ 	test_8021q_maxgroups_too_many_entries_ctl4
++	test_8021q_maxgroups_hash_max_ctl4
+ }
+ 
+ test_8021q_maxgroups_cfg6()
+@@ -1219,6 +1351,7 @@ test_8021q_maxgroups_cfg6()
+ 	test_8021q_maxgroups_zero_cfg6
+ 	test_8021q_maxgroups_too_low_cfg6
+ 	test_8021q_maxgroups_too_many_entries_cfg6
++	test_8021q_maxgroups_hash_max_cfg6
+ }
+ 
+ test_8021q_maxgroups_ctl6()
+@@ -1226,6 +1359,7 @@ test_8021q_maxgroups_ctl6()
+ 	test_8021q_maxgroups_zero_ctl6
+ 	test_8021q_maxgroups_too_low_ctl6
+ 	test_8021q_maxgroups_too_many_entries_ctl6
++	test_8021q_maxgroups_hash_max_ctl6
+ }
+ 
+ test_8021qvs_maxgroups_cfg4()
+@@ -1234,6 +1368,7 @@ test_8021qvs_maxgroups_cfg4()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_cfg4
+ 	test_8021qvs_maxgroups_too_low_cfg4
+ 	test_8021qvs_maxgroups_too_many_entries_cfg4
++	test_8021qvs_maxgroups_hash_max_cfg4
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg4
+ }
+ 
+@@ -1243,6 +1378,7 @@ test_8021qvs_maxgroups_ctl4()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_ctl4
+ 	test_8021qvs_maxgroups_too_low_ctl4
+ 	test_8021qvs_maxgroups_too_many_entries_ctl4
++	test_8021qvs_maxgroups_hash_max_ctl4
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl4
+ }
+ 
+@@ -1252,6 +1388,7 @@ test_8021qvs_maxgroups_cfg6()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_cfg6
+ 	test_8021qvs_maxgroups_too_low_cfg6
+ 	test_8021qvs_maxgroups_too_many_entries_cfg6
++	test_8021qvs_maxgroups_hash_max_cfg6
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg6
+ }
+ 
+@@ -1261,6 +1398,7 @@ test_8021qvs_maxgroups_ctl6()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_ctl6
+ 	test_8021qvs_maxgroups_too_low_ctl6
+ 	test_8021qvs_maxgroups_too_many_entries_ctl6
++	test_8021qvs_maxgroups_hash_max_ctl6
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl6
+ }
+ 
 -- 
 2.53.0
 
