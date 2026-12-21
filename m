@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874391;
-	b=M9u3a4ihZ95El6Tfx9Y+6nyHux2dQ4fuG2mHYsdoNqxrG/2l+vjf1ucyNmV+uKQ/uEhu
-	 z6dHUlQh7jH6uMHIp7esJyMb0RUrCECeYLk6IchE2wK/EWn03tZ6TrLs7aIgS9u7XNPdf
-	 BtmYMoPS+dM3yKfaU3kmcnSlL1BopUUXuz3QCgUtEiC3/qwuw84gzSk5PEsE8aX9Jxmu/
-	 lwEpipp9jda1nhYuRHqiRwueIu8IjNhV33ltwtr4/ddsvd9F5eh2hOkrX46nsw4Y2Tx+4
-	 LBV2WEuseDFwhESFtrLYswr25f35q7r16IeWrJtbmK01CLjXBlEJxNmDe+OUHNyKzwQ==
+	t=1797874392;
+	b=jghAHfm6UpE2jqrpFmyMUCIev1v++dd4GlKTcsQHVCFHifLw77T1EYq8eHc4z7L9qqSO
+	 hILSbIaAfOwYw1XNVbZM0WB20x8r8Or/MPxoBBXIWqxwLd0al3ULkHRumujoS/pt/8qdE
+	 hwxk0SlBG+YIINR9KsDzNZxm4i8WALJU5+/8/i1YD9gUJ6r57lwb4lJwhuNLoHXG2wplw
+	 w9Ih4e9uAb5QSWduYCoTkEpF4txAJ1cdk9bRPszVL7ze5N6OPk8ZaJhFg7Bud+hOyOf8K
+	 xniNQPx+zZU8zr9SjUPoTuyRkerXcJ5sYPl3gcr2WGfET9PohNsbq939cQAttGjwBbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874392;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/QM9CgWZ4+mdDPdaZU3vL5KZiHd/E2ejK1xDrFGgk30=;
-	b=BUGlTH80CKLi0YyWBxQ19Z693TIKkEAraK7rHUoxgjXAGIHmJDexAAImEbx5nEOXS116
-	 zi+dougF8cHV2X3XQvILAnCTuUo6SMv4Vs8mCFLQHnKQh/9OaGc6Sarq2kClZVTpNjxmp
-	 DqtLXZzEslCdY9zuAA5C20vjhFMW/Twz7tii4D7+jdwVVCgLVJ/4dBlMK01zrVE/WDJVO
-	 pcVL7b9yX2sxnzW7Y74u0slXmw91e8PeS0NoZcYtv2g3Y3OZnROaHthgNmVwpQcf/RQhK
-	 0EQPAOI71YL9CZZMF0Bz13jsRv+q4l0wCtLF7R7Mbu6BNLShiTjf5VL1J2BqqyehBsQ==
+	bh=CFUj5MSBAKm4EhgbwIEuJLxoYEgEpHKjA6gS9anDdNU=;
+	b=nIX2zTurSEZIadNSsW0J2p/TJFyxmke/cCU4VYSzNOvEdT414/haf0W7kpsoK3cbLWcd
+	 rvDyocord0lFtg0QD8LZhgR4A07LMV+P+uget8h7eQgPbFsSY1c79YfzkkJFI63TYcQbN
+	 CHFwa/QeRMpnf4rSlOgGEm4etNA/PDC7MXAsIDf8r7LV+P/i7AQbWQQL9stc92hoprjL0
+	 XVhFXUpS2tFizo8/ZKfe/xZuI4Fk+Tf53updIYkpqSODCz/d01nYFGqJjLgboxVps/V+e
+	 tf+o26RHO8OdoxDmudTKzZ/E5HQecOqZbt7adQsmLsq6hEScdcE1rHhTrhcH6qpAaFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsvtdZ+U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWesxDtw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A0A609DFB2;
-	Mon, 21 Dec 2026 17:33:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FB86112167;
+	Mon, 21 Dec 2026 17:33:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsvtdZ+U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 734A31F000DA;
-	Mon, 21 Dec 2026 17:33:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWesxDtw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45C531F000DA;
+	Mon, 21 Dec 2026 17:33:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874390;
-	bh=/QM9CgWZ4+mdDPdaZU3vL5KZiHd/E2ejK1xDrFGgk30=;
+	s=k20260515; t=1797874392;
+	bh=CFUj5MSBAKm4EhgbwIEuJLxoYEgEpHKjA6gS9anDdNU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PsvtdZ+UwS7raaeZ3aaX8P1KnCwKmvgbOH+2PejV71GDsNeJbZWs2C2ZoLIGMRaxv
-	 vrR9HBgnvXilXKZDafsia+2dgMznR9day1csAKTJZ8utClpV/xPDbBX6h84iliZX9r
-	 h/IuvHsW7i0DDIsKzZ9i3dAu9am12lF2ZCsQiaZhrC6mQqCDa5M87yYBf+MEXst/Ss
-	 PKIMqGPtl9sFoxFKQXs1roC6p6gZ/yyCSfTa1TMhRHkPr2fjON+NEGyuMvMtx68vTe
-	 3L+IOFsVQfse3g3CSKMf2+cs62oCyJFMnazKfMi8R1xRvI7AbliaqmwnVWtTi1Ajv8
-	 JZcD6LN2TUzEw==
+	b=aWesxDtwNUDA3/DonJN9pL8XdUAUEDx9PZNFxjciOedjlKQ/YZh6AUAKCJpDyk0mf
+	 XxiufAT7bsjm46L8CU50Eb6fvDutu1aU9pbf574PulSvYrOHz6hzi+H8corBgH5pak
+	 UXVCqrkejMzn4/UVRviGsoWjy2+GkkqndjpdaPVVbXiFu5ZHPQOqW5LcuUCVIlNvpO
+	 +ngYkn541BWs7scbIKz6srBH8BNqQgT+86Biy6BqsXcWDOabemoXMZ0HyMPTTQzDnp
+	 8ZE3xnQNIMAdHMljl2IUxlZvOkYePoIhMKfO48X0AlzF99975XHRDHsL+hoROrU7nI
+	 pf9p9igpUZB5w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shaoyun Liu <shaoyun.liu@amd.com>,
-	Hawking Zhang <Hawking.Zhang@amd.com>,
+Cc: Mukul Joshi <mukul.joshi@amd.com>,
+	Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
+	Felix.Kuehling@amd.com,
 	christian.koenig@amd.com,
 	Xinhui.Pan@amd.com,
 	airlied@gmail.com,
@@ -54,9 +55,9 @@ Cc: Shaoyun Liu <shaoyun.liu@amd.com>,
 	amd-gfx@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: move tlb invalidation to mes sched pipe
-Date: Mon, 21 Dec 2026 11:59:11 -0500
-Message-ID: <20261221171316.1184659-636-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] drm/amdkfd: Skip pairwise CU mask check for GFX12.1
+Date: Mon, 21 Dec 2026 11:59:12 -0500
+Message-ID: <20261221171316.1184659-637-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,303 +76,346 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shaoyun Liu <shaoyun.liu@amd.com>
+From: Mukul Joshi <mukul.joshi@amd.com>
 
-[ Upstream commit 485a873e7a971b516c78fcdea17a6b0990fdcd7e ]
+[ Upstream commit 155d09cc41dc13c9318cde90309d2e5daa9c1feb ]
 
-The heavy weight shootdown need special handling in MES sched pipe
+GFX12.1 doesn't follow the pair-wise CU mask requirement as
+is the case for GFX 10,GFX 11 and GFX 12.
+Currently, the ioctl call is returning error because of this
+incorrect condition of checking for a pair of CUs to be enabled
+in the CU mask.
+Fix the issue by removing this check for GFX 12.1.
 
-Signed-off-by: Shaoyun Liu <shaoyun.liu@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The buggy pipe selection is still in this 7.3.6 tree, and the change is
-a small routing fix for GFX 12.1 TLB shootdown. It should be backported
-here.
+The local tree is Linux 7.3.6. GFX 12.1 KFD support and its CU-mask
+mapper are already here, but `AMDKFD_IOC_SET_CU_MASK` still rejects
+valid masks. This one-line version check should be backported.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Record: [drm/amdgpu] [move] TLB invalidation from the MES
-KIQ pipe to the MES scheduler pipe on GFX 12.1.
+**Step 1.1:** Record: [drm/amdkfd] [Skip] [pairwise CU-mask check for
+GFX 12.1]. The verb is “skip”: drop a validation that does not apply to
+this ASIC.
 
-**Step 1.2.** Tags present:
-- Signed-off-by: Shaoyun Liu (author)
-- Reviewed-by: Hawking Zhang
-- Signed-off-by: Alex Deucher (amdgpu maintainer)
+**Step 1.2:** Tags present:
+- Signed-off-by: Mukul Joshi <mukul.joshi@amd.com> (author)
+- Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
+  maintainer)
 
-No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That absence
-is expected for this review and is not a negative signal. Sasha Levin’s
-sign-off is ignored.
+No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+Fixes: and Cc: stable is expected for this review and is not a negative
+signal. No syzbot report.
 
-**Step 1.3.** Record: Heavyweight GPU TLB shootdown on GFX 12.1 must be
-handled by the MES scheduler pipe. The message does not include a stack
-trace, oops, or version range. The inline comment says
-`MES_MISC_OP_WRM_REG_WR_WAIT` is the TLB-invalidation op and must use
-the scheduler pipe on gfx_12_1.
+**Step 1.3:** Record: GFX 12.1 does not require user CU masks to enable
+CUs in adjacent pairs, unlike GFX 10, 11, and 12. `pqm_update_mqd()`
+still applies that check, so the set-CU-mask ioctl returns an error.
+Root cause is an incorrect version condition, not a hardware failure. No
+stack trace and no version range in the message.
 
-**Step 1.4.** Record: This is a hidden correctness fix. “Need special
-handling” means the current pipe is the wrong firmware queue for that
-operation.
+**Step 1.4:** Record: This is an explicit bug fix, not a cleanup in
+disguise. It removes a check that rejects valid userspace input on
+hardware this driver already supports.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: `drivers/gpu/drm/amd/amdgpu/mes_v12_1.c` only.
-About +3/−2. Functions: `mes_v12_1_misc_op`, `mes_v12_1_inv_tlbs_pasid`.
-Single-file surgical change.
+**Step 2.1:** Record: One file,
+`drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c`. Function
+`pqm_update_mqd()`. About +2/−1. Single-file surgical change.
 
-**Step 2.2.**
-- `mes_v12_1_misc_op`: with unified MES, every misc op was sent to
-  `AMDGPU_MES_KIQ_PIPE`. After the change, `MES_MISC_OP_WRM_REG_WR_WAIT`
-  stays on `AMDGPU_MES_SCHED_PIPE`. Other ops still use KIQ.
-  `MES_MISC_OP_SET_SHADER_DEBUGGER` already forces the scheduler pipe
-  later in the switch.
-- `mes_v12_1_inv_tlbs_pasid`: the `MES_SCH_API_INV_TLBS` packet was
-  submitted on `AMDGPU_MES_KIQ_PIPE`. It is now submitted on
-  `AMDGPU_MES_SCHED_PIPE`. The coop-mode master-XCC lookup already
-  indexed `MES_PIPE_INST(xcc_id, AMDGPU_MES_SCHED_PIPE)`, so the submit
-  pipe now matches that index.
+**Step 2.2:** Record: Before, any GC version `>= 10.0.0` with a user CU
+mask walks the mask two bits at a time and returns `-EINVAL` unless each
+pair is `0x0` or `0x3`. After, that walk runs only for `10.0.0 <=
+version < 12.1.0`. GFX 10, 11, and 12.0 are unchanged. GFX 12.1 and
+anything newer skip the walk and continue into `update_queue()`. This is
+the normal ioctl path, not an error-path cleanup.
 
-**Step 2.3.** Record: Logic/hardware-routing fix. GFX 12.1 TLB
-invalidation (register write-wait shootdown and the PASID `INV_TLBS`
-API) was queued to the KIQ pipe. Firmware requires the scheduler pipe
-for heavyweight shootdown (`flush_type` 2 in `struct INV_TLBS`).
+**Step 2.3:** Record: Logic/correctness fix, hardware-specific. The user
+bitmask on GFX 12.1 is one bit per logical CU. Adjacent bits are
+different XCCs, not a WGP pair. The 2022 WGP check treats them as pairs
+and rejects a legal mask before `mqd_symmetrically_map_cu_mask_v12_1()`
+can program it. That mapper still expands each accepted user bit to a
+hardware pair (`en_mask = 0x3`); this patch only stops rejecting the
+user format that mapper expects.
 
-**Step 2.4.** Record: The change is minimal and matches an existing
-exception in the same function. It does not change the packet contents,
-only the destination ring. Regression risk is low: the scheduler pipe
-already executes these ops when unified MES is off, and this file is
-only installed for GC 12.1.0. Side effect: `amdgpu_mes_hdp_flush()` also
-uses `WRM_REG_WR_WAIT`, so HDP flush moves to the scheduler pipe as
-well. That matches the readiness check in `amdgpu_kiq_hdp_flush()`,
-which already tests `mes.ring[0]` (scheduler pipe).
+**Step 2.4:** Record: Obviously correct for this tree. GFX 10/11/12.0
+behavior is unchanged. The comment above the check still says every WGP
+ASIC must be pairwise; that comment is now slightly broad, and it does
+not change behavior. Regression risk is limited to GC versions `>=
+12.1.0`. In this tree the only such KFD device is GC 12.1.0
+(`kfd_device.c` default probe returns NULL for any other GC version).
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame` shows the misc-op KIQ choice comes
-from `e220edf2d6fd6d` (“drm/amdgpu/mes_v12_1: initial support”,
-committed 2025-12-08). The `INV_TLBS` KIQ submit comes from
-`d0c989a0aad3f` (“Use the MES INV_TLBS API for tlb invalidation on
-gfx12_1”, committed 2026-01-05). Both are ancestors of HEAD.
+**Step 3.1:** Record: `git blame` attributes the pairwise test to
+`cff35798fad565` (“drm/amdkfd: fix cu mask for asics with wgps”,
+Jonathan Kim, 2022-06-30). That commit is an ancestor of HEAD. It
+correctly forced pairwise masks for GFX 10+ because KFD cannot tell CU
+mode from WGP mode. The condition has no upper bound, so it started
+applying to GFX 12.1 when that IP was added.
 
-**Step 3.2.** No Fixes: tag. The introducing commits are in this tree
-(`git merge-base --is-ancestor` succeeded for both).
+**Step 3.2:** Record: No Fixes: tag. The behavior this patch corrects is
+the interaction of `cff35798fad565` with GFX 12.1 CU masking added later
+by `a0806e7fe7aa6` (2026-01-05, “drm/amdkfd: Implement CU Masking for
+GFX 12.1”), also an ancestor of HEAD. That commit installed a GFX 12.1
+mapper that consumes user bits one at a time, and left the ioctl gate
+unchanged.
 
-**Step 3.3.** Recent history on this file includes `6a42895ac1b71`,
-which intentionally used KIQ (pipe 1) to distribute invalidations across
-XCCs. This commit moves the heavyweight path back to the scheduler pipe.
-It does not depend on that distribution change; it only replaces the
-pipe argument. Standalone, not “patch X/Y” in the subject. A same-day
-mail batch also contained an unrelated writeback-slot fix and a KFD
-teardown fix; neither is a prerequisite.
+**Step 3.3:** Record: Recent history of this file is unrelated
+queue/CRIU work. `git log --grep=pairwise --
+drivers/gpu/drm/amd/amdkfd/` shows only `cff35798fad565`. No earlier fix
+for the GFX 12.1 case. The submitted mail was marked 01/13 inside a
+larger amd-gfx bundle, but this diff does not depend on the other
+subjects in that bundle (UALink, NPA, and similar 7.4 features).
 
-**Step 3.4.** Shaoyun Liu wrote the GFX 12.1 `INV_TLBS` support and the
-XCC distribution change. Hawking Zhang reviewed the original MES 12.1
-bring-up and this patch. Alex Deucher committed it.
+**Step 3.4:** Record: Mukul Joshi is the author of the GFX 12.1 KFD
+enablement in this tree, including `1fca2832e02e7` (KFD support),
+`01bbc4a4b9478` (MQD manager), and `a0806e7fe7aa6` (CU masking). Alex
+Deucher signed the patch off.
 
-**Step 3.5.** No referenced prerequisite. `MES_MISC_OP_WRM_REG_WR_WAIT`,
-`AMDGPU_MES_SCHED_PIPE`, and
-`mes_v12_1_submit_pkt_and_poll_completion()` all exist here. The patch
-is standalone.
+**Step 3.5:** Record: No prerequisite commit beyond code already in this
+tree (`KFD_GC_VERSION`, `IP_VERSION`, `pqm_update_mqd`, and the v12.1
+mapper). Standalone.
 
-## Phase 4: Mailing list
+## Phase 4: Mailing list and external research
 
-**Step 4.1.** `b4 dig` against the related in-tree commit failed (lore
-returned an error). Lore search via fetch returned 403. A web mirror of
-the 2026-08-21 submission by Alex Deucher shows the same diff, the same
-Reviewed-by, and no replies, NAKs, or later revisions. The committed
-text is the submitted text.
+**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
+<sha>` cannot be run. lore.kernel.org returned an Anubis challenge
+(403). The submission text was recovered from the amd-gfx archive
+mirror: Alex Deucher sent Mukul Joshi’s patch on 2026-08-21, already
+carrying Harish Kasiviswanathan’s Reviewed-by. The body and diff match
+the candidate. It was later listed in the September 2026 `drm-next-7.4`
+pull. No NAK or revision request appeared in the retrieved submission.
+No Cc: stable in that text.
 
-**Step 4.2.** Recipients could not be retrieved (`b4 dig -w` needs the
-commit object; this commit is not in the tree). The sign-off chain is
-author, Hawking Zhang, Alex Deucher.
+**Step 4.2:** Record: Recipients from `b4 dig -w` are unverified (no
+local SHA, lore blocked). The patch reached mainline through Alex
+Deucher, the amdgpu maintainer, with an AMD reviewer already on it.
 
-**Step 4.3.** No bug-report Link or Reported-by. No syzbot report.
+**Step 4.3:** Record: No bugzilla, syzbot, or Link: tag. The only
+failure description is the author’s: the ioctl returns an error.
+Severity from a public tracker is unverified.
 
-**Step 4.4.** The mirror grouped this with two unrelated patches sent
-the same day. This change does not depend on them.
+**Step 4.4:** Record: The 01/13 label is a bundle of separate amd-gfx
+patches. This hunk does not need them. The 7.4 pull also contains large
+new features from the same author; those are not part of this commit.
 
-**Step 4.5.** No stable-list discussion found. Lore stable search was
-not possible (lore fetch failed).
+**Step 4.5:** Record: Stable-list search could not be completed (lore
+blocked). No stable discussion was visible in the retrieved amd-gfx
+text. Unverified whether anyone later asked for or rejected a stable
+backport.
 
-## Phase 5: Call paths
+## Phase 5: Code semantic analysis
 
-**Step 5.1.** Functions changed: `mes_v12_1_misc_op`,
-`mes_v12_1_inv_tlbs_pasid`.
+**Step 5.1:** Record: Only `pqm_update_mqd()` is modified.
 
-**Step 5.2.** `misc_op` is `mes_v12_1_funcs.misc_op`.
-`MES_MISC_OP_WRM_REG_WR_WAIT` is issued by
-`amdgpu_mes_reg_write_reg_wait()`, used by:
-- `amdgpu_gmc_fw_reg_write_reg_wait()` → `gmc_v12_1_flush_gpu_tlb()`
-  (VMID TLB flush, invalidate engine 17)
-- `amdgpu_mes_hdp_flush()` → `amdgpu_kiq_hdp_flush()`
+**Step 5.2:** Callers, from `git grep`:
+- `kfd_ioctl_set_cu_mask()` in `kfd_chardev.c`, the
+  `AMDKFD_IOC_SET_CU_MASK` handler (`kfd_ioctl.h`). This is the path
+  that passes `minfo.cu_mask.ptr`.
+- `set_perfcount()` in `kfd_device_queue_manager.c`. It passes a zeroed
+  `minfo` with only a perfcount flag, so `cu_mask.ptr` is NULL and the
+  pairwise check is not taken.
 
-`invalidate_tlbs_pasid` is called from `gmc_v12_1_flush_gpu_tlb_pasid()`
-when unified MES is on, `mes.ring[0]` is ready, and scheduler firmware
-is at least 0x6f. That GMC hook is `amdgpu_gmc_flush_gpu_tlb_pasid()`,
-used by `amdgpu_vm_flush_compute_tlb()` and `amdgpu_tlb_fence_work()`.
+**Step 5.3:** Record: On success, `pqm_update_mqd()` calls
+`dqm->ops.update_queue()`, which reaches the v12.1 MQD update and
+`mqd_symmetrically_map_cu_mask_v12_1()`. That function tests one user
+bit (`1U << (i % 32)`) and, if set, writes a hardware pair into the SE
+mask.
 
-**Step 5.3.** Both paths end in
-`mes_v12_1_submit_pkt_and_poll_completion()`, which waits up to 2100 ms
-and logs `MES(%d, %d) failed to respond` on timeout.
-`gmc_v12_1_flush_gpu_tlb_pasid()` ignores the return value.
+**Step 5.4:** Record: Userspace `ioctl(AMDKFD_IOC_SET_CU_MASK)` →
+`kfd_ioctl` → `kfd_ioctl_set_cu_mask` → `pqm_update_mqd`. `kfd_open()`
+allows any 64-bit process that can open `/dev/kfd`; it does not require
+`CAP_SYS_ADMIN`. A mask with only bit 0 set yields `cu_pair == 0x1`,
+which is neither 0 nor `0x3`, so the ioctl returns `-EINVAL` and never
+programs the queue. A full mask of all ones still passes, so queues that
+do not use partial CU masks keep working.
 
-**Step 5.4.** Reachable from GPU VM use. `amdgpu_tlb_fence_work()`
-passes `flush_type` 2. `struct INV_TLBS` documents that as heavyweight.
-`amdgpu_uni_mes` defaults to 1, and GC 12.1.0 sets `enable_uni_mes` from
-that, so the KIQ route is the default. Any process that can submit GPU
-work can hit a TLB flush. Not an unprivileged host-kernel privilege
-escalation; it is the normal GPU map/unmap path.
-
-**Step 5.5.** `mes_v12_0_inv_tlbs_pasid()` still submits to KIQ. The
-comment limits the requirement to gfx_12_1, and this file is only bound
-for `IP_VERSION(12, 1, 0)`. No sibling change is required for this tree.
+**Step 5.5:** Record: The pairwise test exists only in
+`pqm_update_mqd()`. The generic mapper in `kfd_mqd_manager.c` still uses
+`en_mask = 0x3` for GC `>= 10.0.0`. GFX 12.1 does not use that mapper;
+it has its own. No sibling copy of the ioctl check needs the same edit.
 
 ## Phase 6: This tree
 
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (Makefile 7.3.6,
-tagged 2026-11-23). `mes_v12_1.c` is present. Lines 577–580 still send
-every unified-MES misc op to KIQ. Line 969 still submits `INV_TLBS` to
-KIQ. The bug is in this tree. It arrived with MES 12.1 (December 2025)
-and the `INV_TLBS` API (January 2026), both before 7.3.
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy condition is
+present at `kfd_process_queue_manager.c` lines 666–678:
+`KFD_GC_VERSION(...) >= IP_VERSION(10, 0, 0)` with no upper bound. KFD
+initializes GC 12.1.0 (`kfd_device.c`, `gfx_target_version = 120500`,
+`gfx_v12_1_kfd2kgd`). The v12.1 CU-mask implementation from
+`a0806e7fe7aa6` is in this tree. The string “Skip pairwise CU mask
+check” is not in the tree; the fix is not applied.
 
-**Step 6.2.** The pre-change lines match the patch. Expected to apply
-cleanly, possibly with a small line-number offset. No conflicting local
-edit.
+**Step 6.2:** Record: The three-line context matches this file. The lore
+hunk was against line 663; here the same statement is at line 668.
+Expected to apply cleanly with a small line offset. No conflicting local
+change to this condition.
 
-**Step 6.3.** `git log --grep` on this file found no earlier “move tlb
-invalidation to mes sched pipe”. The bug is still unfixed here.
+**Step 6.3:** Record: `git log --grep=pairwise` and `--grep="CU mask"`
+on `drivers/gpu/drm/amd/amdkfd/` show no other fix for this ioctl
+failure. GFX 9.4.3 CU-mask commits are a different bug.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: DRM amdgpu, GFX 12.1 MES / GPU VM. Important for
-users of that GPU, peripheral relative to the whole kernel.
+**Step 7.1:** Record: DRM amdgpu/amdkfd, the compute userspace interface
+for AMD GPUs. Criticality: IMPORTANT for users of that GPU, peripheral
+relative to the whole kernel. Only GFX 12.1 is affected.
 
-**Step 7.2.** The file is actively changing (MES 12.1 is new and still
-being corrected). The bug is in code that already shipped in 7.3, not in
-a subsystem this tree lacks.
+**Step 7.2:** Record: The file and the GFX 12.1 KFD paths are actively
+developed (CU masking landed 2026-01-05; later 7.3 commits touch the
+same MQD manager). The bug is in code this stable series already ships,
+not in a subsystem added after the branch.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Driver-specific. GC 12.1.0 with unified MES, which
-is the default (`amdgpu_uni_mes = 1`).
+**Step 8.1:** Record: Driver-specific and ASIC-specific. Users of a GFX
+12.1 GPU who issue `AMDKFD_IOC_SET_CU_MASK` with a non-pairwise mask.
+Other ASICs and workloads that never set a partial CU mask are
+unaffected.
 
-**Step 8.2.** Trigger: GPU VM TLB flush, including heavyweight
-`flush_type` 2 from the TLB fence worker, and the register shootdown in
-`gmc_v12_1_flush_gpu_tlb()`. Common for GFX 12.1 clients. A local user
-with access to the render node can hit it.
+**Step 8.2:** Record: Trigger is a normal ROCm/KFD ioctl, not a race and
+not an error path. Any process that can open `/dev/kfd` can issue it. On
+this ASIC, adjacent user bits are different XCCs, so the masks the v12.1
+mapper was written for fail the old check. How often ROCm sends a
+partial mask is not quantified beyond the author’s statement that the
+ioctl is returning an error.
 
-**Step 8.3.** Record: If the KIQ pipe does not complete the shootdown,
-the submit helper times out after 2.1 s and the PASID caller drops the
-error, so the flush does not happen. A skipped heavyweight TLB
-invalidation leaves stale GPU translations (GPU faults or wrong GPU
-memory access). The commit text does not include a captured oops; the
-severity follows from the path, not from a filed crash. Severity: HIGH.
+**Step 8.3:** Record: Failure mode is `-EINVAL` from an existing ioctl,
+so CU masking does not work. Not an oops, hang, memory corruption, or
+privilege boundary change. Severity: MEDIUM as a functional break of a
+supported userspace API on hardware this tree already enables. The
+hardware WGP pairing itself stays inside
+`mqd_symmetrically_map_cu_mask_v12_1()`.
 
-**Step 8.4.** Benefit is high for GFX 12.1 users on this tree: default
-configuration, VM flush path, wrong firmware queue. Risk is low: two
-call sites, no new API, no lock or data-structure change, scheduler pipe
-already implements these packets. Benefit outweighs risk.
+**Step 8.4:** Record: Benefit is high for GFX 12.1 compute users: the
+CU-mask feature added in this series actually accepts the masks its own
+mapper implements. Risk is very low: one extra comparison, no new API,
+no change for GC `< 12.1.0`, and no other KFD GC version in this tree
+sits above that line. Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-For backporting: the wrong pipe is on the default GFX 12.1 TLB flush
-path; heavyweight flush type 2 is a real caller; failure is a timed-out
-or skipped shootdown; the fix is three lines, maintainer-reviewed, and
-matches code already in 7.3.6.
+**Step 9.1:**
 
-Against: no public crash report; the exact firmware failure string is
-not in the message; HDP flush moves with the same opcode; scheduler-pipe
-latency can increase versus the old KIQ shortcut. None of that makes the
-current routing correct.
+For backporting:
+- Real, userspace-visible bug: `AMDKFD_IOC_SET_CU_MASK` returns
+  `-EINVAL` for masks GFX 12.1 is designed to accept.
+- The matching implementation (`mqd_symmetrically_map_cu_mask_v12_1`) is
+  already in 7.3.6 and consumes one user bit at a time.
+- Two-line condition, behavior of GFX 10/11/12.0 preserved.
+- Reviewed by an AMD KFD developer and applied by the amdgpu maintainer
+  in the 7.4 cycle.
+- Applies to this file with only a line-number offset.
 
-Stable checklist:
-1. Obviously correct and tested: PASS. Pipe-only change, reviewed by
-   Hawking Zhang, applied by Alex Deucher. The firmware constraint
-   itself is the vendor statement, not something re-derived here.
-2. Fixes a real bug that affects users: PASS. Default unified MES on GC
-   12.1.0 queues heavyweight shootdown to KIQ.
-3. Important: PASS. Failed TLB invalidation on a GPU VM path (HIGH).
-4. Small and contained: PASS. One file, two sites.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Pre-image matches.
+Against:
+- Not a crash, leak, UAF, deadlock, or data corruption.
+- Only GFX 12.1 users who set a non-pairwise CU mask hit it.
+- The upper bound also skips any future GC `>= 12.1.0`. This tree has no
+  such KFD device.
+- The comment above the check is not updated.
+- No public bug tracker or stable nomination was verified.
 
-Exception category: hardware/firmware routing workaround in an existing
-driver, not a new device ID or DT change. It still qualifies as a bugfix
-under the normal rules.
+Unresolved: full lore reply thread and any later stable-list discussion
+(lore blocked; commit SHA not in this tree). Neither is needed to see
+that the check and the v12.1 mapper disagree.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. The condition matches the v12.1
+   mapper already in this tree. Maintainer sign-off. No separate Tested-
+   by tag.
+2. Fixes a real bug that affects users? PASS. The ioctl fails on
+   supported hardware.
+3. Important issue? PASS at MEDIUM. It breaks a shipped userspace API on
+   an ASIC this stable tree supports. It is not a panic, but leaving the
+   GFX 12.1 CU-mask path gated by the wrong rule makes that feature fail
+   for its normal masks.
+4. Small and contained? PASS. One comparison in one function.
+5. No new features or APIs? PASS. Same ioctl, same structure. It stops
+   rejecting input the in-tree mapper already handles.
+6. Can apply to the local tree? PASS. The exact predicate is in
+   `pqm_update_mqd()`; prerequisites `cff35798fad565` and
+   `a0806e7fe7aa6` are ancestors of HEAD.
+
+**Step 9.3:** Record: Not a device-ID, DT, build, or documentation
+patch. It is a hardware-specific correctness fix of the same kind as a
+quirk: the generic GFX 10+ rule is wrong for GFX 12.1, which this tree
+already supports.
+
+**Step 9.4:** Backport it to this 7.3.6 tree. The CU-mask ioctl is wrong
+for the only GFX 12.1 device KFD supports here, the fix is tiny, and it
+does not change older ASICs.
 
 ## Verification
 
-- [Phase 1] Subject and body parsed from the candidate. Tags: Liu,
-  Hawking Zhang, Alex Deucher. No Fixes, Reported-by, or stable Cc.
-- [Phase 2] Diff is the `enable_uni_mes` condition in
-  `mes_v12_1_misc_op` plus `AMDGPU_MES_KIQ_PIPE` →
-  `AMDGPU_MES_SCHED_PIPE` in `mes_v12_1_inv_tlbs_pasid`. Current file
-  still has the old lines at 577–580 and 969.
-- [Phase 2] `MES_MISC_OP_SET_SHADER_DEBUGGER` already overrides `pipe`
-  to the scheduler pipe at line 631.
-- [Phase 3] Blame: misc-op pipe from `e220edf2d6fd6d`; `INV_TLBS` KIQ
-  submit from `d0c989a0aad3f`. Both are ancestors of HEAD.
-- [Phase 3] `git log --oneline` on `mes_v12_1.c` shows no prior copy of
-  this fix. `6a42895ac1b71` is the earlier “use KIQ to distribute
-  inv_tlbs” change and is already in the tree.
-- [Phase 4] `b4 dig -c d0c989a0aad3f` failed: lore server error. Lore
-  URL fetch returned 403. Web mirror of the 2026-08-21 posting shows
-  this diff, Reviewed-by Hawking Zhang, and no discussion. UNVERIFIED:
-  full lore recipient list and any stable-list thread.
-- [Phase 5] `amdgpu_uni_mes` defaults to 1 (`amdgpu_drv.c`). GC 12.1.0
-  sets `enable_uni_mes` in `amdgpu_discovery_set_mes_ip_blocks()`.
-- [Phase 5] `amdgpu_tlb_fence_work()` calls
-  `amdgpu_gmc_flush_gpu_tlb_pasid(..., flush_type=2, ...)`.
-  `mes_v12_api_def.h` defines flush type 2 as heavyweight.
-- [Phase 5] `gmc_v12_1_flush_gpu_tlb_pasid()` calls
-  `invalidate_tlbs_pasid` only when unified MES is on and `mes.ring[0]`
-  is ready, but the implementation submits to KIQ (`AMDGPU_MES_PIPE_1`).
-  `AMDGPU_MES_SCHED_PIPE` is pipe 0.
-- [Phase 5] Timeout path in `mes_v12_1_submit_pkt_and_poll_completion()`
-  is 2100 ms, then `-ETIMEDOUT`. The PASID caller ignores the return.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Blob of `mes_v12_1.c` is
-  `f1098118d5c05d…`, not the patch’s pre-image, but the changed
-  statements match. Bug present; fix absent.
-- [Phase 8] Affected population is GC 12.1.0 with unified MES. Exact
-  oops text from a user report: UNVERIFIED. That did not decide the
-  verdict; the mis-routed heavyweight shootdown on the default path did.
-
-The patch corrects GFX 12.1 TLB shootdown routing on the default
-unified-MES path, is limited to code this tree already has, and is small
-enough to take.
+- [Phase 1] Parsed the supplied message: author Mukul Joshi, Reviewed-by
+  Harish Kasiviswanathan, SOB Alex Deucher. No Fixes:, Reported-by:,
+  Link:, or Cc: stable.
+- [Phase 2] Diff is the `pqm_update_mqd()` predicate: add
+  `KFD_GC_VERSION(...) < IP_VERSION(12, 1, 0)`.
+- [Phase 2] Read `mqd_symmetrically_map_cu_mask_v12_1()`: user bit test
+  is `1U << (i % 32)`; hardware write is still `en_mask = 0x3`.
+- [Phase 2] Read generic `mqd_symmetrically_map_cu_mask()`:
+  `wgp_mode_req` and `en_mask = 0x3` for GC `>= 10.0.0`.
+- [Phase 3] `git blame -L 650,690`: pairwise loop from `cff35798fad565`
+  (2022-06-30). `git merge-base --is-ancestor` confirms it is in HEAD.
+- [Phase 3] `git show a0806e7fe7aa6`: GFX 12.1 CU masking, 2026-01-05,
+  ancestor of HEAD. `git log --grep=pairwise` on amdkfd shows no other
+  fix.
+- [Phase 3] `git log --author='Mukul Joshi' --
+  drivers/gpu/drm/amd/amdkfd/` lists the GFX 12.1 enablement commits,
+  including CU masking.
+- [Phase 4] `b4` is installed. `b4 dig -c` was not run: the commit is
+  not in this tree and no SHA was provided.
+- [Phase 4] Web search found the 2026-08-21 amd-gfx submission and the
+  September 2026 `drm-next-7.4` pull listing this subject. Diff text
+  matches. No NAK in that excerpt.
+- [Phase 4] lore.kernel.org and lore stable search failed the Anubis
+  challenge. Stable-list history is UNVERIFIED.
+- [Phase 5] `git grep pqm_update_mqd`: callers are
+  `kfd_ioctl_set_cu_mask` and `set_perfcount`. Perfcount passes a zeroed
+  `minfo` with no CU mask.
+- [Phase 5] `AMDKFD_IOC_SET_CU_MASK` is in
+  `include/uapi/linux/kfd_ioctl.h` and the ioctl table. `kfd_open()`
+  rejects only 32-bit processes, not unprivileged 64-bit openers.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `7.3.6`. Lines
+  666–678 still have the unbounded `>= IP_VERSION(10, 0, 0)` check.
+- [Phase 6] `kfd_device.c` KFD GC versions top out at `IP_VERSION(12, 1,
+  0)`. Unknown GC versions are not registered.
+- [Phase 6] No commit in this file’s history replaces this check.
+- [Phase 8] Failure mode verified in code: `cu_pair && cu_pair != 0x3`
+  returns `-EINVAL`. Not a crash path.
+- UNVERIFIED: full review replies on lore, any later stable nomination,
+  and how often production ROCm sends a partial mask. The code
+  disagreement does not depend on those.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-index 6e8a1c8587921..86faa64a7c6a1 100644
---- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-@@ -566,7 +566,8 @@ static int mes_v12_1_misc_op(struct amdgpu_mes *mes,
- 	union MESAPI__MISC misc_pkt;
- 	int pipe;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+index 9316a5fceefd7..e4cc31826b008 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+@@ -665,7 +665,8 @@ int pqm_update_mqd(struct process_queue_manager *pqm,
  
--	if (mes->adev->enable_uni_mes)
-+	/*OP_WRM_REG_WR_WAIT is used to do tlb invalidation which need to be handled in sched pipe for gfx_12_1.*/
-+	if (mes->adev->enable_uni_mes && input->op != MES_MISC_OP_WRM_REG_WR_WAIT)
- 		pipe = AMDGPU_MES_KIQ_PIPE;
- 	else
- 		pipe = AMDGPU_MES_SCHED_PIPE;
-@@ -960,7 +961,7 @@ static int mes_v12_1_inv_tlbs_pasid(struct amdgpu_mes *mes,
- 	if (ret < 0)
- 		return -EINVAL;
- 	mes_inv_tlbs.invalidate_tlbs.hub_id = ret;
--	return mes_v12_1_submit_pkt_and_poll_completion(mes, xcc_id, AMDGPU_MES_KIQ_PIPE,
-+	return mes_v12_1_submit_pkt_and_poll_completion(mes, xcc_id, AMDGPU_MES_SCHED_PIPE,
- 			&mes_inv_tlbs, sizeof(mes_inv_tlbs),
- 			offsetof(union MESAPI__INV_TLBS, api_status));
+ 	/* ASICs that have WGPs must enforce pairwise enabled mask checks. */
+ 	if (minfo && minfo->cu_mask.ptr &&
+-			KFD_GC_VERSION(pqn->q->device) >= IP_VERSION(10, 0, 0)) {
++			KFD_GC_VERSION(pqn->q->device) >= IP_VERSION(10, 0, 0) &&
++			KFD_GC_VERSION(pqn->q->device) < IP_VERSION(12, 1, 0)) {
+ 		int i;
  
+ 		for (i = 0; i < minfo->cu_mask.count; i += 2) {
 -- 
 2.53.0
 
