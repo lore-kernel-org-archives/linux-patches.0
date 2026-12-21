@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868684;
-	b=S3xjReNwCfhfeJZkKP+BiXNErPLquA2KPh12tlTbCaaNw+jJkHEi4LM1CiGObAWyVQOf
-	 t0qLQ/FsCwfJ8oB1He3AroqyzhPg8zPfoPRNvE/PlGiIehAHWqo0ghxvksaAFzFJ6oAav
-	 7j5iaMxVSHMHkmlfyQo7nfWpJmWxMHhnkRUwlMAcuKt5ZGHDD5FEPf73j05IFujmJPVsN
-	 eqEUepRliApzJkQyylUFuIRa+ZbxVizCB6AlO6Y1yFqq05QWQk6/xF3f8+O1hVpK9wt41
-	 kL9Jn3KP6z15+DnEGdNmQUGdxr6K7LKWDXi0B0g+PAOsKcQVU4/3BuVMExdckpH4MKQ==
+	t=1797868686;
+	b=iz1v2lAjcyTB+M6O/pBUutsHL4zgKypk/393wSOcUywVv/7x2Y4H52owJSbyX9F+54bw
+	 8FJlzP2rGi+9SjT7H/3beX0srpTqkhRR1rX9mrs7xxpQEsLmNdQ5/DV/MeotzpjyzL4yt
+	 eINlWV5F2k/MKPDMNyb5mcRsyfd9KmL2cTDNBNNF8VsOmfEECwg4p4fYhtgE5byCt4rIH
+	 r3RLD96/HnPffKIKMC2TrdWQEXt/L7cfKCC/rTuf0MxIQ36DSArsNQRMArLgb5SPDfKhN
+	 ZBhr8yQ8IpNjniN7tEM7Fv7rOawzke2ShO954BxV9SfcLWx2NwmQl72eHrWWsY3rBrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868686;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KlAMCfs/sPHJ4Vf12uzuRHF6qrYtAXV3P/PEz+WcULw=;
-	b=P1awPZjMK90TdNV0Zzs3E2B5BSW4kMT9AkA/ywcwVZKcMukxs/4ALUdLOyymLfEk1NJW
-	 2dTMOCA9Lx61NjBAWeo3t6M1/r4n8hvzB/e7xYFcLUlMn6H9wVAYyL0RdNrrHLIpZQTFr
-	 RWMTN8sTwz1D1cdHyUqDQFoN5EaGsXiKkN30yQ1izy6h38dZFTzLlC7LI05dhrvrcgBek
-	 /YqwwjdPOPBLxCbeRQfNTI4VE3p7cr2JgaSucb1IIt1/BvhbJKS5jMPr3PDfWvPjpbW3R
-	 LdaVUgii4d9BImS/0z+kTVerfGtzdzpDnh+p+xlPg6FzE5zTRRGsC2YnVLgTS5KA5vg==
+	bh=hcIbHsxHM08Y09J/PJB1do2j7GaUL8fxfqCxLiMutXs=;
+	b=1pmAWc6BlnFKbohEF7g6eKTr90tWDOP5srMo/X262xE2DZoheC6QnVcSsgtFUPBB8+nn
+	 Oon8nsvL1H28oh1GoNXZh+dbuClOUq6Lw5O5vfxcHdR8XjLPLI8ALO08Ni5lGcSnu69ZI
+	 unCo2bQPfkfM5qKJPe1c/dQWm/2kbkUZ1HkBuOiBspGSXGh25NhpXDDluaYKNm0QIKE23
+	 rxXa9c7G2NJ69o8MNiv7l+Hf79WWQWepWT2c2Y6AzAt2st4otCZK1qWqI0uwT/X7Wy8sX
+	 NgHs1r8jeOXcmU0UgyR4F6O/GwrQeUl37xRivHBZiIil/f1IHI5sdUElvUQmIyoPwUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="amjlHwH/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JFlTAwCa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EDF606A31A;
-	Mon, 21 Dec 2026 15:58:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C85F606A31A;
+	Mon, 21 Dec 2026 15:58:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=amjlHwH/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4318A1F000D9;
-	Mon, 21 Dec 2026 15:58:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JFlTAwCa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD75B1F000D9;
+	Mon, 21 Dec 2026 15:58:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868683;
-	bh=KlAMCfs/sPHJ4Vf12uzuRHF6qrYtAXV3P/PEz+WcULw=;
+	s=korg; t=1797868686;
+	bh=hcIbHsxHM08Y09J/PJB1do2j7GaUL8fxfqCxLiMutXs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=amjlHwH/Twba0ZG02bGotefIA39lPGVDAyhJUeAW3OhX2km7TqCGRTyr1LZEq7OMg
-	 5aK3DOCZrybDTjsTdGEkU7xgn0Qcwr4E6dPeMT1UFYYRN1Mhw4p/jzNl97fFgAvXh+
-	 M5ymgbKkMUC0OJRX6whT2NssasxiKeU9JdeIM0M0=
+	b=JFlTAwCakAmWpSy/LtvVQTxJDVHKpyWbTS0lNRSNG+Eqo1uVT2khsbxtJcT3Po8dr
+	 X3bQ55KcPCBOjzNGwne1wE0mN3p92jYBihJSAmiZyocF76Q4hVL0O/0luRh6HbjUxw
+	 ZHn4Qrky3OHAAr+pUQD/+wDLvDK4HkXARre0N50Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <mszeredi@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 095/359] misc: fastrpc: make put_work scheduling lock-free
-Date: Mon, 21 Dec 2026 16:49:55 +0100
-Message-ID: <20261221155108.264080070@linuxfoundation.org>
+Subject: [PATCH 7.3 096/359] fuse: use "vdax" naming for virtiofs DAX
+Date: Mon, 21 Dec 2026 16:49:56 +0100
+Message-ID: <20261221155108.287477609@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,88 +68,177 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+From: Miklos Szeredi <mszeredi@redhat.com>
 
-[ Upstream commit d2aa638ce2187b0bf32a7027316b3c1701885d53 ]
+[ Upstream commit b6397651e5ef00968fe690bfcf1f03da2c0cc31e ]
 
-fastrpc_context_schedule_put_work() guards the once-only schedule_work()
-with fl->lock. That helper is called from fastrpc_rpmsg_callback(), which
-runs in hard-IRQ context on the glink rx interrupt, while every other
-user of fl->lock takes it with a plain spin_lock() in process context
-with interrupts enabled.
+We are introducing DAX functionality largely unrelated to the virtiofs
+code.  Rename dax -> vdax for the virtiofs case for clarity.
 
-If the glink interrupt fires on a CPU that is already holding fl->lock,
-for example fastrpc_context_put_wq() -> fastrpc_context_free() or
-fastrpc_free_map() running in a kworker on that CPU, the handler spins
-on the lock the interrupted code holds. The holder can never run again,
-so the CPU hangs with interrupts masked, an RCU stall is reported for
-it, and the system is eventually reset by the watchdog. It is easy to
-hit because schedule_work() queues onto the local CPU's worker pool, so
-the worker that takes fl->lock tends to run on the very CPU that
-receives the glink interrupt.
+Also rename CONFIG_FUSE_DAX -> CONFIG_FUSE_VDAX.
 
-The same helper is also called by fastrpc_notify_users() while it holds
-user->lock, and ctx->fl == user, so a context left on fl->pending or
-fl->interrupted when the channel is removed deadlocks on the same lock
-there too.
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 
-The flag is only used to make sure put_work is queued once, so no lock
-is needed. Turn it into an atomic_t and claim it with atomic_xchg().
-Whichever caller sees the old value 0 queues the work; any later or
-racing caller sees 1 and does nothing. This makes the helper safe from
-hard-IRQ context and with fl->lock already held.
+Use the virtiofs DAX names for FUSE_IS_VDAX() and
+fuse_vdax_inode_cleanup() so the unmount fix can move the cleanup
+call out of the SB_ACTIVE check. Keep CONFIG_FUSE_DAX and the other
+DAX identifiers unchanged.
 
-Fixes: 28b1f55cba43 ("misc: fastrpc: fix context leak and hang on signal-interrupted invoke")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232434.537327-2-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Stable-dep-of: af26326fe131 ("virtiofs: fix DAX range leak on unmount")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/misc/fastrpc.c | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ fs/fuse/dax.c    |  2 +-
+ fs/fuse/dir.c    |  2 +-
+ fs/fuse/file.c   | 12 ++++++------
+ fs/fuse/fuse_i.h |  4 ++--
+ fs/fuse/inode.c  |  6 +++---
+ fs/fuse/iomode.c |  2 +-
+ 6 files changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 1552239fa5f64..3802b134a045b 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -276,8 +276,8 @@ struct fastrpc_invoke_ctx {
- 	bool is_work_done;
- 	/* process updates poll memory instead of glink response */
- 	bool is_polled;
--	/* set once put_work has been scheduled for this ctx, guarded by fl->lock */
--	bool put_work_scheduled;
-+	/* set once put_work is queued; atomic as it's set from IRQ context */
-+	atomic_t put_work_scheduled;
- 	struct kref refcount;
- 	struct list_head node; /* list of ctxs */
- 	struct completion work;
-@@ -656,17 +656,13 @@ static void fastrpc_context_put_wq(struct work_struct *work)
- 	fastrpc_context_put(ctx);
- }
- 
--/* Schedules put_work at most once per ctx; racing callers may both try. */
-+/*
-+ * Schedules put_work at most once per ctx. Must stay lock-free: it runs from
-+ * the glink rx hard-IRQ and from fastrpc_notify_users() with fl->lock held.
-+ */
- static void fastrpc_context_schedule_put_work(struct fastrpc_invoke_ctx *ctx)
+diff --git a/fs/fuse/dax.c b/fs/fuse/dax.c
+index b7912362b4355..34e145db7aa0a 100644
+--- a/fs/fuse/dax.c
++++ b/fs/fuse/dax.c
+@@ -384,7 +384,7 @@ static void inode_reclaim_dmap_range(struct fuse_conn_dax *fcd,
+  * that fuse inode interval tree. If that lock is taken then lock validator
+  * complains of deadlock situation w.r.t fs_reclaim lock.
+  */
+-void fuse_dax_inode_cleanup(struct inode *inode)
++void fuse_vdax_inode_cleanup(struct inode *inode)
  {
--	bool do_schedule;
--
--	spin_lock(&ctx->fl->lock);
--	do_schedule = !ctx->put_work_scheduled;
--	ctx->put_work_scheduled = true;
--	spin_unlock(&ctx->fl->lock);
--
--	if (do_schedule)
-+	if (!atomic_xchg(&ctx->put_work_scheduled, 1))
- 		schedule_work(&ctx->put_work);
- }
+ 	struct fuse_conn *fc = get_fuse_conn(inode);
+ 	struct fuse_inode *fi = get_fuse_inode(inode);
+diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
+index 8cb09aa8edc86..e3ad2cac7f3f9 100644
+--- a/fs/fuse/dir.c
++++ b/fs/fuse/dir.c
+@@ -2178,7 +2178,7 @@ int fuse_do_setattr(struct mnt_idmap *idmap, struct dentry *dentry,
+ 		is_truncate = true;
+ 	}
  
+-	if (FUSE_IS_DAX(inode) && is_truncate) {
++	if (FUSE_IS_VDAX(inode) && is_truncate) {
+ 		filemap_invalidate_lock(mapping);
+ 		fault_blocked = true;
+ 		err = fuse_dax_break_layouts(inode, 0, -1);
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index 0e8858ceafbf8..77abe2c562027 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -119,7 +119,7 @@ static void fuse_file_put(struct fuse_file *ff, bool sync)
+ 			 * DAX inodes may need to issue a number of synchronous
+ 			 * request for clearing the mappings.
+ 			 */
+-			if (ra && ra->inode && FUSE_IS_DAX(ra->inode))
++			if (ra && ra->inode && FUSE_IS_VDAX(ra->inode))
+ 				args->may_block = true;
+ 			args->end = fuse_release_end;
+ 			if (fuse_simple_background(ff->fm, args,
+@@ -256,7 +256,7 @@ static int fuse_open(struct inode *inode, struct file *file)
+ 	int err;
+ 	bool is_truncate = (file->f_flags & O_TRUNC) && fc->atomic_o_trunc;
+ 	bool is_wb_truncate = is_truncate && fc->writeback_cache;
+-	bool dax_truncate = is_truncate && FUSE_IS_DAX(inode);
++	bool dax_truncate = is_truncate && FUSE_IS_VDAX(inode);
+ 
+ 	if (fuse_is_bad(inode))
+ 		return -EIO;
+@@ -1861,7 +1861,7 @@ static ssize_t fuse_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	if (fuse_is_bad(inode))
+ 		return -EIO;
+ 
+-	if (FUSE_IS_DAX(inode))
++	if (FUSE_IS_VDAX(inode))
+ 		return fuse_dax_read_iter(iocb, to);
+ 
+ 	/* FOPEN_DIRECT_IO overrides FOPEN_PASSTHROUGH */
+@@ -1882,7 +1882,7 @@ static ssize_t fuse_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	if (fuse_is_bad(inode))
+ 		return -EIO;
+ 
+-	if (FUSE_IS_DAX(inode))
++	if (FUSE_IS_VDAX(inode))
+ 		return fuse_dax_write_iter(iocb, from);
+ 
+ 	/* FOPEN_DIRECT_IO overrides FOPEN_PASSTHROUGH */
+@@ -2425,7 +2425,7 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
+ 	struct inode *inode = file_inode(file);
+ 
+ 	/* DAX mmap is superior to direct_io mmap */
+-	if (FUSE_IS_DAX(inode))
++	if (FUSE_IS_VDAX(inode))
+ 		return fuse_dax_mmap(file, vma);
+ 
+ 	/*
+@@ -2896,7 +2896,7 @@ static long fuse_file_fallocate(struct file *file, int mode, loff_t offset,
+ 		.mode = mode
+ 	};
+ 	int err;
+-	bool block_faults = FUSE_IS_DAX(inode) &&
++	bool block_faults = FUSE_IS_VDAX(inode) &&
+ 		(!(mode & FALLOC_FL_KEEP_SIZE) ||
+ 		 (mode & (FALLOC_FL_PUNCH_HOLE | FALLOC_FL_ZERO_RANGE)));
+ 
+diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+index 5f8616c9eceee..e3519e554b87a 100644
+--- a/fs/fuse/fuse_i.h
++++ b/fs/fuse/fuse_i.h
+@@ -1219,7 +1219,7 @@ void fuse_free_conn(struct fuse_conn *fc);
+ 
+ /* dax.c */
+ 
+-#define FUSE_IS_DAX(inode) (IS_ENABLED(CONFIG_FUSE_DAX) && IS_DAX(inode))
++#define FUSE_IS_VDAX(inode) (IS_ENABLED(CONFIG_FUSE_DAX) && IS_DAX(inode))
+ 
+ ssize_t fuse_dax_read_iter(struct kiocb *iocb, struct iov_iter *to);
+ ssize_t fuse_dax_write_iter(struct kiocb *iocb, struct iov_iter *from);
+@@ -1230,7 +1230,7 @@ int fuse_dax_conn_alloc(struct fuse_conn *fc, enum fuse_dax_mode mode,
+ void fuse_dax_conn_free(struct fuse_conn *fc);
+ bool fuse_dax_inode_alloc(struct super_block *sb, struct fuse_inode *fi);
+ void fuse_dax_inode_init(struct inode *inode, unsigned int flags);
+-void fuse_dax_inode_cleanup(struct inode *inode);
++void fuse_vdax_inode_cleanup(struct inode *inode);
+ void fuse_dax_dontcache(struct inode *inode, unsigned int flags);
+ bool fuse_dax_check_alignment(struct fuse_conn *fc, unsigned int map_alignment);
+ void fuse_dax_cancel_work(struct fuse_conn *fc);
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index e9552be3637bc..3cb5f5a25b964 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -148,7 +148,7 @@ static void fuse_evict_inode(struct inode *inode)
+ 	/* Will write inode on close/munmap and in all other dirtiers */
+ 	WARN_ON(inode_state_read_once(inode) & I_DIRTY_INODE);
+ 
+-	if (FUSE_IS_DAX(inode))
++	if (FUSE_IS_VDAX(inode))
+ 		dax_break_layout_final(inode);
+ 
+ 	truncate_inode_pages_final(&inode->i_data);
+@@ -156,8 +156,8 @@ static void fuse_evict_inode(struct inode *inode)
+ 	if (inode->i_sb->s_flags & SB_ACTIVE) {
+ 		struct fuse_conn *fc = get_fuse_conn(inode);
+ 
+-		if (FUSE_IS_DAX(inode))
+-			fuse_dax_inode_cleanup(inode);
++		if (FUSE_IS_VDAX(inode))
++			fuse_vdax_inode_cleanup(inode);
+ 		if (fi->nlookup) {
+ 			fuse_chan_queue_forget(fc->chan, fi->forget, fi->nodeid,
+ 					       fi->nlookup);
+diff --git a/fs/fuse/iomode.c b/fs/fuse/iomode.c
+index b31da3b021a5c..f2a01b288f60e 100644
+--- a/fs/fuse/iomode.c
++++ b/fs/fuse/iomode.c
+@@ -200,7 +200,7 @@ int fuse_file_io_open(struct file *file, struct inode *inode)
+ 	 * io modes are not relevant with DAX and with server that does not
+ 	 * implement open.
+ 	 */
+-	if (FUSE_IS_DAX(inode) || !ff->args)
++	if (FUSE_IS_VDAX(inode) || !ff->args)
+ 		return 0;
+ 
+ 	/*
 -- 
 2.53.0
 
