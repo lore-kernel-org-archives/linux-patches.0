@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869405;
-	b=IlduMQZRX7eq3wNyIoBDayGPK+/ELTqEkv3sOOTRCG0rJksxMQDz8fYr6G+WKZEzGe7i
-	 r3tsWsd9zObfQJQNLjviA+QYl2cb3DyxvN+xR8ueGRJaVRHigRXfGqzp1kGbtgoJ4NQsr
-	 9cWF0S+mNTmO5Vi1pqpTkicriIC+J8mN1txS4tTbUXkX6RQXGtoXHiOKpv6+cnQZQcuJ6
-	 jzfMYNFy3SHj57aA8dG7u6CQhuPAvx4Xnty1/hPFHbLhHJi1IafcYst7OindPgot77mtg
-	 zPrhkfW5B7z4ohz8IUZg1M1BPHf4F52XILM/JjnC7Zy4xyugdCNgW/waEXaGAnSMQHg==
+	t=1797869407;
+	b=uKccbvbJCsWOTSjLasnKUq+RSlWeYjymbiacG0lVR2H9COMDWv44GYzoNJJb0C0Zo67x
+	 ePx6Q0OGIuYdJrD67O5LDDTyVR12ylcCRtOJqQL1ClR9w5PfUMeYeJClU5IBxBnuwNURF
+	 fP9ibZsK/RrSmG1Hd7ckCG2aGO2ztGl15jx2htwvgYbH3548RGbtzLiBkZBdAFIbBk1Q/
+	 rF2KC72/qve3ZvMG/kXfcrco01sPg7jsJUDQQT6wFflIZ+AdUD/XsACHzIkVsnCCDYU2u
+	 fyQVNvHo7ezXdKwTsfqPlSsHotoVX7tFC8AVNug9yeLVnAuGShDAePXMmX++2+cl5kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869407;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gbf33dc3t/2vKKl/B9ZwRDzHOGpzbFsxQz+AjVOc8wE=;
-	b=0JdjSKwEtDfF8hXmLzvTrQHAN3j9T4r5iRmvOgeBf9q7vODkQSOj3Boh9vrz5D327ADY
-	 cPyVvP/9aLJwgx/lBiAYKJfTT6qt6ZauoE1hhcSC/cfzbmlYPuJ9wlnyTajP13TQytNVj
-	 psbN1px/zEA24mqsPgvXJzSyPPLAnSJ3QqQXxm2M48wIeqMI53r/jxEZjIFw4mTlGOBxk
-	 PADNwGqazbs/uVtCkDQFnQglqWs0Vj1M5s19cfwDIe8u/SZAe66ln4oYuqeEVm+2ZdWR0
-	 YBVQhccVsul9qEDFTgwcQZ/wtggdlqFUnl7CLpZGML1oUKErL2zde176XxUf9qv/ivA==
+	bh=LlmbiJK1sBkZln/Qk2kgLThz8mGkt3Wzb9H1y480wn8=;
+	b=NEzwa47nh5l8pLRPO2kvRzFH4uBW1xZ5JFbglYfouNw6MKDxRbhNWtsOkIx1ilrahqst
+	 cnYtbQjfgvahRBCAjPlpgEnAYtQ/lwXQm9LJJSjuY5+JcpHuGSfeYxJNq6F1V8Q4vQtrq
+	 HddEMpPjyBM3OTrfv8AJ4Hg4WzdDqmtsN1Imgsx5sQx29XuBgKPUwReB5tVdAQduZxnOA
+	 Xrk+dhfIZLHR21FrYg//f4gGqVzpRHHoK8c6khBYWIk6fyMbN7svf4VUkTtUwHvgoRF0x
+	 ZDNiENwt/4wOjJHA8x7rrGiVfDi4Pd2RbM/3JEgNRNksbdmUUp2ifX3j1EYSZLhXK6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w5Xb12O6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IWPj02oe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1F6606A31A;
-	Mon, 21 Dec 2026 16:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7CE606A337;
+	Mon, 21 Dec 2026 16:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w5Xb12O6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACE831F000D9;
-	Mon, 21 Dec 2026 16:10:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IWPj02oe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DC411F000D9;
+	Mon, 21 Dec 2026 16:10:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869405;
-	bh=gbf33dc3t/2vKKl/B9ZwRDzHOGpzbFsxQz+AjVOc8wE=;
+	s=korg; t=1797869407;
+	bh=LlmbiJK1sBkZln/Qk2kgLThz8mGkt3Wzb9H1y480wn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w5Xb12O6x3cKqoYR+WNEUtiwlz9AaBLe8xdPDnomQudoK0OYzjGerGIFYib5oYssy
-	 j656juRB6AIBn8GNiMzB1jhdjM4oe2ODRqeaAs9zmqd64hGVFlWY81gn/cJCp+3Ryg
-	 3ITxuU/UY7k+yb8TMMn46iYopAQHzL2ke/qdXpfU=
+	b=IWPj02oeHfXuWFnPBQyUxJn7FcYvawI8DkgE8ZhO/oNUgqKmY+4wYJmChlfE2E92E
+	 cfjZpoepa5+bhBdDCFtDqJaM1Ytyfhaz+wOdcITjp8Mjcv5bkoUQDrGT4B+37QXO/B
+	 ksSCx6lO8NEk+4lJd/KPO7lQzjmFLXX9bFgpO+7A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amir Goldstein <amir73il@gmail.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 6.18 023/336] ovl: do not report atomic write limits in statx
-Date: Mon, 21 Dec 2026 16:49:24 +0100
-Message-ID: <20261221155103.860418948@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>
+Subject: [PATCH 6.18 024/336] ovl: check ownership before changing system.* xattrs
+Date: Mon, 21 Dec 2026 16:49:25 +0100
+Message-ID: <20261221155103.883868666@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,53 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Goldstein <amir73il@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-commit 1968af98d3f027aa84a3df72bff6d8cbf62aa679 upstream.
+commit 355f76d45b4bddf95e15aab6f2ea9a036450386c upstream.
 
-ovl_getattr() returns the statx of the real file, including the atomic
-write limits and STATX_ATTR_WRITE_ATOMIC.  But overlayfs files do not
-set FMODE_CAN_ATOMIC_WRITE, so a write with RWF_ATOMIC to an overlayfs
-file fails with EOPNOTSUPP.
+A missing permission check for system.* xattrs can let a task copy up
+files that it doesn't own, and change xattrs that the upper fs reserves
+for the owner.
 
-fsx enables atomic writes when statx reports atomic write limits, so
-generic/091, generic/263 and generic/760 fail on overlayfs over xfs
-with "dowrite: write: Operation not supported".
+overlayfs works on the layers with the mounter's creds, so it has to
+check the caller on the overlay inode first. But xattr_permission()
+leaves system.* names to the filesystem, and only the POSIX ACLs get a
+check, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:
 
-Keep STATX_WRITE_ATOMIC in the result mask, but clear
-STATX_ATTR_WRITE_ATOMIC and the limits, which tells the caller that
-atomic writes are not supported.
+    vfs_setxattr()
+      xattr_permission()                  0 for system.*
+      ovl_other_xattr_set()
+        ovl_xattr_set()
+          ovl_copy_up()                   as the mounter
+          ovl_do_setxattr()               as the mounter
+            f2fs_xattr_advise_set()
+              inode_owner_or_capable()    tests the mounter
 
-Fixes: 0f9ca80fa4f9 ("fs: Add initial atomic write support info to statx")
+The copy up stays even if the upper fs doesn't support the name.
+
+The fix used here is to require the owner or CAP_FOWNER on the overlay
+inode first, as ovl_set_acl() does.
+
+Other tasks can no longer set or remove these xattrs on a fuse or NTFS
+upper fs. Where their calls failed with EOPNOTSUPP, ENODATA or
+EOVERFLOW, they now fail with EPERM.
+
+Fixes: 1175b6b8d963 ("ovl: do operations on underlying file system in mounter's context")
 Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Link: https://patch.msgid.link/20261214125400.2751010-1-amir73il@gmail.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/overlayfs/inode.c |   12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ fs/overlayfs/xattrs.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -178,6 +178,18 @@ int ovl_getattr(struct mnt_idmap *idmap,
- 	generic_fill_statx_attr(inode, stat);
- 
- 	/*
-+	 * Overlayfs files do not support RWF_ATOMIC, so do not report the
-+	 * atomic write limits of the real file.
-+	 */
-+	if (stat->result_mask & STATX_WRITE_ATOMIC) {
-+		stat->attributes &= ~STATX_ATTR_WRITE_ATOMIC;
-+		stat->atomic_write_unit_min = 0;
-+		stat->atomic_write_unit_max = 0;
-+		stat->atomic_write_unit_max_opt = 0;
-+		stat->atomic_write_segments_max = 0;
-+	}
-+
+--- a/fs/overlayfs/xattrs.c
++++ b/fs/overlayfs/xattrs.c
+@@ -230,6 +230,14 @@ static int ovl_other_xattr_set(const str
+ 			       const char *name, const void *value,
+ 			       size_t size, int flags)
+ {
 +	/*
- 	 * For non-dir or same fs, we use st_ino of the copy up origin.
- 	 * This guaranties constant st_dev/st_ino across copy up.
- 	 * With xino feature and non-samefs, we use st_ino of the copy up
++	 * The VFS leaves system.* to the filesystem, and the real filesystem
++	 * only gets to check the mounter's creds.
++	 */
++	if (strncmp(name, XATTR_SYSTEM_PREFIX, XATTR_SYSTEM_PREFIX_LEN) == 0 &&
++	    !inode_owner_or_capable(idmap, inode))
++		return -EPERM;
++
+ 	return ovl_xattr_set(dentry, inode, name, value, size, flags);
+ }
+ 
 
 
