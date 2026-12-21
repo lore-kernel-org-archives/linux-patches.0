@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868996;
-	b=AH00BEs9Pa96LaC4f68BzWh2u/sCZvY/yFBBW8W3dEweJ6zqMDI/Xkp2kG87SnT08NEL
-	 ij//IZuPx2/AIcmoM3xXMtJuNi9TB3bNnXo6K5TP7O8UjIJmrYylPNMI980ScoqrGp940
-	 QBYIAh5PLfzvsJI99tnEyAKdrBmC3rJ+KDauuIQco55ZnUBR0AvhEo75Q7YSDASMhIN/e
-	 8l8jqe5qECsBh6OnG5ICQ4dh3gZ/KyQJPMB157sQUdBI8xc8OUR5b4w0PyAjkHA9YzU9W
-	 MwTGFUvM6rNsTcQG+A5jW/JuC/TO/plNXhGXsgmwKX79haXXhLmF/WjHZ25xmT/ksWQ==
+	t=1797868999;
+	b=XrA++EtkC8Nnh/Wakn/30j+jMxYIOw6syCW30Clc5QvjoO/62PA1O6rxDJh0GqSVvaTo
+	 qzk2LwRskykczEtuXFT6vJ59rc0/O1eH5pSXnyGgyyo85l4d1UHazCPDvDMydEpOWHC0D
+	 a924+N0bJ1g8smZjz508yhk+r3EZXW5rb8BZ/Yyjw5g8a3yjaETnD9JvPNXOeyTPJggl5
+	 tlQkCQb/Uda0tumdTA9yWHAt/7GwafB9VMjz47RA11dgO+jEm979saBxhTO8XFmGy02Y4
+	 0KpruGoXFP+PkwNM2Gfd5ZxpaPwtBejoDbRgNbmAuXSYeCimv9dmyNo3L5ugnCu4cRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868999;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I6KQGwIDhVfYpf8AMsWSmBJmPmw+1izTkcsw/7HIvDA=;
-	b=sBu4FW4FYIrhsdWWU87kPfEP+QAE08qg3wHW5odd/sNffIYUqv/ya5BEjWYoWo95FV7p
-	 TErXA91wt7IdmPWixiAtPSgbAoFiR0jCKjTQpWw2O/7VX3QFbawystjpP+whkWVxqRUSG
-	 F26rlznCzpJZ4uyatVaM1QtRINjuAXX2y6YyDtMeleLEV+65OCvZwvKP9teUeN3TYmn/3
-	 RYy8P5TWVJB5hyKvK0P0xrNo3hMTD3b1etqxcqSNPZxSYVkYPO10b0K4ehlEXKbGkUDND
-	 IkGQ4mwaSDINQrvm4yjCBXSJy3kGFEgghbqc/y9XTsISFY7YVRVeRxZkdZGe9m0HWfg==
+	bh=BJ2WF0IxZW9Gl6vyiEe70NM8Dx193ZwS83TaHdv7Icc=;
+	b=pxT26N4+SKkPAROujVai6FHNycB8JqHpBrkKhFLQq662ivq025ZaS4E6X9s/gc8+KXmB
+	 PQRhwoVc7bpShllCP8ppfk6J0qTjARy/pFNC1sOv9Zitfz6w4bWAAtJGr5CpH1s1KTxdZ
+	 FVf7c8aB22/wKgTt24Nxhl58X8+41pK1isb5AfsVOQlCUa3HH4TceJ9w99MlmR2lCD2mf
+	 2Ggag3iF5Jgq8KB/K75BCcyHj/FAV6/8HsydhEEPplvgqVSEgpK+tfzpUT5SE0VTWhAij
+	 LaILllBhxVmAevaMX4MaWuP7laxYJoXMNvpauXj3yurQ9NZvCrcgv+lFhSOsV7HZnNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ElePz3q7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RMGnsPts;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717FA606A334;
-	Mon, 21 Dec 2026 16:03:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E675E606A334;
+	Mon, 21 Dec 2026 16:03:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ElePz3q7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFCDE1F000D9;
-	Mon, 21 Dec 2026 16:03:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RMGnsPts
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54B261F000DB;
+	Mon, 21 Dec 2026 16:03:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868996;
-	bh=I6KQGwIDhVfYpf8AMsWSmBJmPmw+1izTkcsw/7HIvDA=;
+	s=korg; t=1797868998;
+	bh=BJ2WF0IxZW9Gl6vyiEe70NM8Dx193ZwS83TaHdv7Icc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ElePz3q7cH0tXaviTEysQuLwyUmdbyYdmsIDK/mfcCH17LOMsHh8Lyx0VcFiMo2c0
-	 3LLlhIaYlIGu0eEscenzVdE3bAI7DZVpdN247UZ1wL9wgyeVrkgTlVumCCFpHwhpDT
-	 KUvp8Ki1bZ+bUtNpA8QT2GWMPA89a+T2VPstRjPM=
+	b=RMGnsPtskmHs5AGlM99TU6s8dAFfkWj9HRiVZfyd/HUglFSrC4lj9OFMjnFSkJ1rg
+	 97fGUArgQZxlCAIDw00xWneCcKUkyZRisE2RqNJdUAVa3j1wp4YdRUNP6gPXNiropL
+	 rKVjsMWOhXFepeAmQ7NThpjj9Y6vrKncIhDTONgw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Andre Eikmeyer <dev@deq.rocks>,
-	Ricardo Pardini <ricardo@pardini.net>
-Subject: [PATCH 7.3 175/359] drm/amd/pm: use the VBIOS trained UCLK levels on the MacBookPro16,1
-Date: Mon, 21 Dec 2026 16:51:15 +0100
-Message-ID: <20261221155110.136121682@linuxfoundation.org>
+	Asad Kamal <asad.kamal@amd.com>,
+	Lijo Lazar <lijo.lazar@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 176/359] drm/amd/pm: fix hwmon power1_input above 2147 W
+Date: Mon, 21 Dec 2026 16:51:16 +0100
+Message-ID: <20261221155110.159104179@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,106 +68,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andre Eikmeyer <dev@deq.rocks>
+From: Asad Kamal <asad.kamal@amd.com>
 
-commit ecdd53ec501161de43c7628f6e94368b5b37045a upstream.
+commit 8960ebedbee908a08dc1bf4484447423bc96e745 upstream.
 
-The Radeon Pro 5300M and 5500M of the MacBookPro16,1 (Navi 14 boards
-1002:7340/106b:0210 and 1002:7340/106b:020f) stop answering SMU messages
-as soon as UCLK switches into its third level. This happens at boot or
-at the latest under dGPU load and ends in a CPU CATERR that resets the
-machine.
+hwmon power1_input and power1_average return microwatts through an int,
+so values above 2147.48 W look like errors. Return the status separately
+and pass the value back through a u32.
 
-Apple's VBIOS trains the UMC p-state sets at 95, 496, 598 and 736 MHz
-(umc_info v3.3), but its pptable lists 95, 496, 736 and 750 MHz. Level 2
-then runs 736 MHz on a set trained at 598 MHz.
-
-Take the UCLK levels of these boards from umc_info.
-
-Tested on three MacBookPro16,1, two with the 5500M and one with the 5300M.
-
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # MacBookPro16,1, Pro 5500M (106b:020f)
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
+Fixes: a5600853167a ("drm/amd/pm: fix error flow in sensor fetching")
+Signed-off-by: Asad Kamal <asad.kamal@amd.com>
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4326bc366ed2b79341c41bc9139865188ae52247)
+(cherry picked from commit 29d00aa47c46771fdbc2f4b970ea3eda830ef625)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/pm/swsmu/smu11/navi10_ppt.c |   56 ++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c |   31 +++++++++++++++++++------------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
---- a/drivers/gpu/drm/amd/pm/swsmu/smu11/navi10_ppt.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/smu11/navi10_ppt.c
-@@ -470,6 +470,60 @@ static int navi10_store_powerplay_table(
- 	return 0;
+--- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
++++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
+@@ -3350,44 +3350,51 @@ static ssize_t amdgpu_hwmon_show_vddnb_l
  }
  
-+static bool navi14_needs_trained_uclk(struct amdgpu_device *adev)
-+{
-+	struct pci_dev *pdev = adev->pdev;
-+
-+	return pdev->vendor == PCI_VENDOR_ID_ATI &&
-+		pdev->device == 0x7340 &&
-+		pdev->subsystem_vendor == PCI_VENDOR_ID_APPLE &&
-+		(pdev->subsystem_device == 0x020f ||
-+		 pdev->subsystem_device == 0x0210);
-+}
-+
-+/*
-+ * The pptable of these boards lists other UCLK levels than the VBIOS trained
-+ * the UMC p-state sets at, and the SMU hangs switching into such a level.
-+ */
-+static void navi14_use_trained_uclk_levels(struct smu_context *smu)
-+{
-+	struct amdgpu_device *adev = smu->adev;
-+	PPTable_t *pptable = smu->smu_table.driver_pptable;
-+	struct atom_umc_info_v3_3 *umc_info;
-+	uint16_t trained[NUM_UCLK_DPM_LEVELS];
-+	uint16_t size;
-+	uint8_t frev, crev;
-+	int index, i;
-+
-+	if (!navi14_needs_trained_uclk(adev) ||
-+	    pptable->DpmDescriptor[PPCLK_UCLK].NumDiscreteLevels != NUM_UCLK_DPM_LEVELS)
-+		return;
-+
-+	index = get_index_into_master_table(atom_master_list_of_data_tables_v2_1,
-+					    umc_info);
-+	if (amdgpu_atombios_get_data_table(adev, index, &size, &frev, &crev,
-+					   (uint8_t **)&umc_info) ||
-+	    frev != 3 || crev != 3 || size < sizeof(*umc_info))
-+		return;
-+
-+	for (i = 0; i < NUM_UCLK_DPM_LEVELS; i++) {
-+		trained[i] = le32_to_cpu(umc_info->pstate_uclk_10khz[MAX_UCLK_DPM_LEVEL - i]) / 100;
-+		if (!trained[i] || (i && trained[i] <= trained[i - 1]))
-+			return;
-+	}
-+
-+	for (i = 0; i < NUM_UCLK_DPM_LEVELS; i++) {
-+		if (pptable->FreqTableUclk[i] == trained[i])
-+			continue;
-+		dev_info(adev->dev, "UCLK level %d: %u MHz -> %u MHz, as trained by the VBIOS\n",
-+			 i, pptable->FreqTableUclk[i], trained[i]);
-+		pptable->FreqTableUclk[i] = trained[i];
-+	}
-+
-+	pptable->DcModeMaxFreq[PPCLK_UCLK] = min(pptable->DcModeMaxFreq[PPCLK_UCLK],
-+						 trained[MAX_UCLK_DPM_LEVEL]);
-+}
-+
- static int navi10_setup_pptable(struct smu_context *smu)
+ static int amdgpu_hwmon_get_power(struct device *dev,
+-				  enum amd_pp_sensors sensor)
++				  enum amd_pp_sensors sensor, u32 *val)
  {
- 	int ret = 0;
-@@ -482,6 +536,8 @@ static int navi10_setup_pptable(struct s
- 	if (ret)
- 		return ret;
+ 	struct amdgpu_device *adev = dev_get_drvdata(dev);
+ 	u32 query = 0;
+ 	int r;
  
-+	navi14_use_trained_uclk_levels(smu);
++	if (!val)
++		return -EINVAL;
 +
- 	ret = navi10_append_powerplay_table(smu);
- 	if (ret)
- 		return ret;
+ 	r = amdgpu_pm_get_sensor_generic(adev, sensor, (void *)&query);
+ 	if (r)
+ 		return r;
+ 
+ 	/* convert to microwatts */
+-	return query * 1000;
++	*val = query * 1000;
++
++	return 0;
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_avg(struct device *dev,
+ 					   struct device_attribute *attr,
+ 					   char *buf)
+ {
+-	ssize_t val;
++	u32 val;
++	int r;
+ 
+-	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER);
+-	if (val < 0)
+-		return val;
++	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER, &val);
++	if (r)
++		return r;
+ 
+-	return sysfs_emit(buf, "%zd\n", val);
++	return sysfs_emit(buf, "%u\n", val);
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_input(struct device *dev,
+ 					     struct device_attribute *attr,
+ 					     char *buf)
+ {
+-	ssize_t val;
++	u32 val;
++	int r;
+ 
+-	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER);
+-	if (val < 0)
+-		return val;
++	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER, &val);
++	if (r)
++		return r;
+ 
+-	return sysfs_emit(buf, "%zd\n", val);
++	return sysfs_emit(buf, "%u\n", val);
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_cap_generic(struct device *dev,
 
 
