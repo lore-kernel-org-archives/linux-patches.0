@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869056;
-	b=nWfaB7TOzYwK1Zp17ekpfvcei1frtHkIfwnKv2+TjAFZWJiZlF5FmALfNWlzOp0pucHG
-	 4xB1hCd5W4d2qiIkd/5JCLFu1XyBHAdHNn44/5Hyjwiff3PCKDXOCIJ8TupdXgL4HOCa7
-	 xlrir40MYrj95intmyTxZGiSoCihMNZ6OIJodWJHklyXqxBdFfd9uQEx2f9AWDkw+mkB2
-	 U0ZrW+3IFtSbOSYLdpLqbKnlsMpkHc+LHciBBAeRSPbT2PN52/2J0EOZEpiBf/aixzZR4
-	 6x9+u37np9mYR/1ZmMaGHSulXhuil0PyL10oRz0vDIgoxXlWgZABdTVvCwedu4Uuh4w==
+	t=1797869059;
+	b=HzfXNTa67GNr1acLG+uA8Xh1P81oXpEMGFDOUrFbcyTry8HToJ5C4NB3OZHXBpxd08z6
+	 l6ne49mccsJFhHGia+iZkKdAvz1f/+WfsumbDOH6uPrEyeID3rPdRw1RMrraMwK2cbOdJ
+	 cj6b9ZwjOTnNh5fq0BBN/4lfi1ghR6r6sZJive3ZTQFF1iZ/GsH4f7+fLgPb/wxwm4DI3
+	 iF40O3Oo+Tv3LFRAWwiRLIiya35HCFBituFXHbqJrPtaDRW5N2csVaOaZhk46usqT4IBe
+	 Dlxbqzele5zYxemrEfPuNuOxtlxISU6GsCKxnU6H6oWvmaTHMlqb0rtCkRj/TcXmn+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869059;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h/eQ2iuUUzD7xqvwCrVx1qOiY1zPaPW+eSwUoqOgaZ8=;
-	b=KjSAE54nnN9S7N4ZeiGGbHVdEV6zishfEG9vODtFKPbZKp7sPABNMaIbMecbephyh5Yp
-	 HwiAIqRh9fS4rjglkVc2Uww75CFlXtMt8iDTNIGD4LdCEY/5K7K7JObp0c+JIq5/C9vFt
-	 3BKUg2k9BUgSE3Y71mTk0cdKRyNKJ+9AwzpcQdVymYmg1ExSmJUN7w3xIytbrpmaib1TQ
-	 yAPhSiXS21m8OcROUhVvCcJcYyxbfDjVIMjxAYKFfSZW8EkBYxmy9RAgcRQQ6v/nQwwOm
-	 35PFqXISYFv6bL5DYOvsgNAS8JYelXHuDZHKvNyYWj+9aR7WRN/iiaG5x60W7DrG4ng==
+	bh=K2IX+UDGgmXWiDCAOj2jj9hK+WVBKFpiZgmn592+n2s=;
+	b=vuTyQ/RbxFI7C+tvztWDIRx0x0FXKy38Cd7hNOkFTybwg1a5YnviyVATJ3beriJlIRZh
+	 yHvDBkjbPkpztQoLod1XwLgp97vdGHtdx/GTYp8JLsCXWLviWEeBMc/BeQwLYSm5iphBf
+	 CV3RBevmNfWkfdxeTHAoutIS3fXQxDrsHBw1FF+0V6Ghu3Jdeye7jnRAXCskAPTy/RY8Q
+	 rDGa3lhSzinwlYJ335nHqgKt2C86mFxgdype5UXTPn2JlSFHqlA3tNyCzB67e8Pi0tktQ
+	 N3DnHW6KiSQnDZTXpMGfk+I3c8kG2yv4PFohCtWvalS3GgmfXLJ8EBm5fczwmmrO9lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJuwXbiq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tSfgapDi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB1B4606A687;
-	Mon, 21 Dec 2026 16:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBDE606A684;
+	Mon, 21 Dec 2026 16:04:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJuwXbiq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC8131F000D9;
-	Mon, 21 Dec 2026 16:04:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tSfgapDi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7000A1F000D9;
+	Mon, 21 Dec 2026 16:04:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869056;
-	bh=h/eQ2iuUUzD7xqvwCrVx1qOiY1zPaPW+eSwUoqOgaZ8=;
+	s=korg; t=1797869058;
+	bh=K2IX+UDGgmXWiDCAOj2jj9hK+WVBKFpiZgmn592+n2s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EJuwXbiqB6wS0erCIPE2lLUIVmsXit+EGoqfmN+Es2MY2/3Ar0kya4DSEaQm8QI87
-	 lb73UZmi5TRRvvkhNbTb2RGI+r3ylpBwebre7PkCt2w8EgoyI1Zm39lOXCel+8WROd
-	 YFM5BAAso0uoP5wWgpUkI0h6F/fKSc8zAjaFh6FM=
+	b=tSfgapDi+CIX/Jx3XMGPiIiOU6FqfGdUDz7YgtIe9NETAJtPrF+ad0REUBajdWlPl
+	 scUQ+WNqxf9htDDcbCSl//LGUg/oQYSybLjTUFBqVAcOzLxAulOmODiYcKQ/0EsJzl
+	 krPd3lolRNYE+XM8Q/OBX2QPxhgBg6FFT354FtfA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Claudio Imbrenda <imbrenda@linux.ibm.com>,
 	Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: [PATCH 7.3 244/359] KVM: s390: ucontrol: Do not mask -ENOMEM when translating
-Date: Mon, 21 Dec 2026 16:52:24 +0100
-Message-ID: <20261221155111.728567910@linuxfoundation.org>
+Subject: [PATCH 7.3 245/359] KVM: s390: vsie: Drop shadow gmaps when a memslot is deleted or moved
+Date: Mon, 21 Dec 2026 16:52:25 +0100
+Message-ID: <20261221155111.751102043@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,64 +67,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
 
-commit c5ec726b736fbf1097b21a54412c90dc2f40e73f upstream.
+commit 7cb86c0b112283708100a53a900e3955ab36a419 upstream.
 
-Do not mask -ENOMEM or any other error when vcpu_ucontrol_translate()
-is called. In case of failure, return the error without masking it to
--EREMOTE.
+Shadow gmaps map host frames directly and do not hold references to
+them; they rely on vsie unshadow events from the parent gmap to stay
+consistent. When a memslot is deleted or moved, dat_delete_slot()
+removes the parent entries with the raw exchange helpers, which do not
+raise unshadow events, and kvm_arch_flush_shadow_memslot() is empty.
+
+Once userspace unmaps the memory of the old slot, the mmu notifier finds
+no memslot and does nothing, the host frames are freed, and existing
+shadow gmaps still map them. A nested guest (guest 3) can then read and
+write freed host memory.
+
+Remove all shadow gmaps right after the parent entries of the old slot
+have been removed, still under kvm->mmu_lock and before the ioctl
+returns, so before userspace can unmap the memory. Memslot deletion is
+rare; vSIE recreates shadows on demand.
 
 Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
 Cc: stable@vger.kernel.org
+Assisted-by: LLM
 Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/s390/kvm/gmap/gmap.c |    5 ++++-
- arch/s390/kvm/s390/s390.c |   10 ++++++----
- 2 files changed, 10 insertions(+), 5 deletions(-)
+ arch/s390/kvm/gmap/gmap.c    |   21 +++++++++++++++++++++
+ arch/s390/kvm/gmap/gmap.h    |    1 +
+ arch/s390/kvm/gmap/kvm_mmu.c |   10 +++++++++-
+ 3 files changed, 31 insertions(+), 1 deletion(-)
 
 --- a/arch/s390/kvm/gmap/gmap.c
 +++ b/arch/s390/kvm/gmap/gmap.c
-@@ -899,7 +899,10 @@ static int gmap_ucas_translate_simple(st
-  * This allows ucontrol VMs to use the normal fault resolution path, like
-  * normal VMs.
-  *
-- * Return: %0 in case of success, otherwise %-EREMOTE.
-+ * Return:
-+ * * %0 in case of success,
-+ * * %-ENOMEM if running out of memory,
-+ * * otherwise %-EREMOTE.
-  */
- int gmap_ucas_translate(struct kvm_s390_mmu_cache *mc, struct gmap *gmap, gpa_t *gaddr)
+@@ -1278,6 +1278,27 @@ static void gmap_unshadow(struct gmap *s
+ 	gmap_put(sg);
+ }
+ 
++/**
++ * gmap_unshadow_all() - Remove all shadow gmaps of a parent gmap.
++ * @parent: The parent gmap.
++ *
++ * Shadow gmaps map host frames directly and do not hold references to them.
++ * Use this when parent gmap entries are removed without raising vsie
++ * unshadow events, e.g. when a memslot is deleted or moved.
++ *
++ * Context: Takes parent->children_lock; kvm->mmu_lock may be held.
++ */
++void gmap_unshadow_all(struct gmap *parent)
++{
++	struct gmap *sg, *next;
++
++	guard(spinlock)(&parent->children_lock);
++	list_for_each_entry_safe(sg, next, &parent->children, list) {
++		if (is_shadow(sg))
++			gmap_unshadow(sg);
++	}
++}
++
+ void _gmap_handle_vsie_unshadow_event(struct gmap *parent, gfn_t gfn)
  {
---- a/arch/s390/kvm/s390/s390.c
-+++ b/arch/s390/kvm/s390/s390.c
-@@ -4320,8 +4320,9 @@ static int kvm_s390_fixup_prefix(struct
- 	gfn_t gfn;
- 	int rc;
- 
--	if (vcpu_ucontrol_translate(vcpu, &gaddr))
--		return -EREMOTE;
-+	rc = vcpu_ucontrol_translate(vcpu, &gaddr);
-+	if (rc)
-+		return rc;
- 	gfn = gpa_to_gfn(gaddr);
- 
- 	rc = kvm_s390_faultin_gfn_simple(vcpu, NULL, gfn, true);
-@@ -4624,8 +4625,9 @@ static int vcpu_dat_fault_handler(struct
- 	};
- 	int rc;
- 
--	if (vcpu_ucontrol_translate(vcpu, &gaddr))
--		return -EREMOTE;
-+	rc = vcpu_ucontrol_translate(vcpu, &gaddr);
-+	if (rc)
-+		return rc;
- 	f.gfn = gpa_to_gfn(gaddr);
- 
- 	rc = kvm_s390_faultin_gfn(vcpu, NULL, &f);
+ 	struct vsie_rmap *rmap, *rnext, *head;
+--- a/arch/s390/kvm/gmap/gmap.h
++++ b/arch/s390/kvm/gmap/gmap.h
+@@ -110,6 +110,7 @@ int gmap_insert_rmap(struct kvm_s390_mmu
+ int gmap_protect_rmap(struct kvm_s390_mmu_cache *mc, struct gmap *sg, gfn_t p_gfn, gfn_t r_gfn,
+ 		      kvm_pfn_t pfn, int level, bool wr);
+ void _gmap_handle_vsie_unshadow_event(struct gmap *parent, gfn_t gfn);
++void gmap_unshadow_all(struct gmap *parent);
+ struct gmap *gmap_create_shadow(struct kvm_s390_mmu_cache *mc, struct gmap *gmap,
+ 				union asce asce, int edat_level);
+ void gmap_split_huge_pages(struct gmap *gmap);
+--- a/arch/s390/kvm/gmap/kvm_mmu.c
++++ b/arch/s390/kvm/gmap/kvm_mmu.c
+@@ -101,8 +101,16 @@ int s390_kvm_mmu_prepare_memory_region(s
+ 	}
+ 	scoped_guard(write_lock, &kvm->mmu_lock) {
+ 		kvm_s390_update_cmma_dirty(kvm, old);
+-		if (change == KVM_MR_DELETE || change == KVM_MR_MOVE)
++		if (change == KVM_MR_DELETE || change == KVM_MR_MOVE) {
+ 			rc = dat_delete_slot(kvm->arch.gmap->asce, old->base_gfn, old->npages);
++			/*
++			 * The parent entries were removed without vsie unshadow
++			 * events, and shadow gmaps do not hold references to
++			 * the host frames they map. Drop all shadows before
++			 * userspace can unmap the memory of the old slot.
++			 */
++			gmap_unshadow_all(kvm->arch.gmap);
++		}
+ 		if (!rc && (change == KVM_MR_MOVE || change == KVM_MR_CREATE))
+ 			rc = dat_create_slot(mc, kvm->arch.gmap->asce, new->base_gfn, new->npages);
+ 	}
 
 
