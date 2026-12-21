@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874352;
-	b=fyDYzOqQMi8H5snPfLkG5zE0PDAIfVeokioWOW0lEOt3oIivkYyuSgiDIUe2amik2SOI
-	 rCbhkLfRQ9wbp4Y+M7RHOqHVxPf7Wn/0GuiT1lFBkWNmoHupdlW8FCUP9M2r0uootAkRD
-	 kAAo3yYhIq91Ovg9Wcm2bNfKJpKNwBCBn97b0W0JE3yp7tmRNR1OTNNiLj2GA+LbBP8Wn
-	 HKxz/RqmSkCrtltnBiUJoGnJJTLXAWhcqROwnuMpQmPdeNmd2pZlG/1Sz6BBagXvHPdWV
-	 A9sNA30PnOnO2/LsBvBg6JQx2J1vHP1f5E94n/CnbnrgYCOV0/H4J04lnIkMwWMxZcQ==
+	t=1797874353;
+	b=CmpqNfw+Wlq5NxRKiSlXspNmOf79axTQeHG1WUPUSyZGKsollVNI4ZansK5ktlzwGxOb
+	 NekVlW6MaseFJnuKIyaygw6cJVY1c1Eky6rPgRnqFq2MLXM6FkTecgofM7Wdv82Jg2qBm
+	 r2x2YMJO41KkXL44x77saoXRnGbEbPtGtWwfbgRSpH2kv3mhNbyLqEUgDZ6vYm+k79NIq
+	 4++6p8QQ7DLDF7W454gV/HA3eOJ9j+qVOWZST+4h7onpkgCUGySo4wGBgKIsHwH2DwRRu
+	 R88Z2k1Jv8FcH02oXfx2bCZOUhTdozrUCRHK9BOAuAESwyLRu5oxhGLJkBBAnUD0ydg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=rQBtH3lHa1MFHpcrQ3Z3hx9o+CgeFLROuAWVjb4H/Os=;
-	b=gt7B3howl8epgA/Y5UtaKjlxCErBraipajSM+4SjY9Xni5yFNDb7zO0G6LFayd9dh/Ab
-	 +dLT2KPMS/S91GKjo2sXdc09gbqoJaBjNHupBAqdbv+/uR36OgmotHEBc2Dv9bCxDgYut
-	 XPxcc5Q1PToqqv/UsaXbU3ImgFBYCLeP5yTXGTxlcHZOj4T+O6wfoR+HLiWlayTO7c2QP
-	 DXEmUpr27QDOMf7r6vHlyir9Xysr8UzrLAf7KcwC2vwks1XjrzEaMk1n0z1ihe16BOlmx
-	 mtkLIzelMDdo1iKd9sDiALm8mJRKnnqR/UuaKzr5UfafBriE4rnTLiw4C+KunqugNMg==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=i6TbqJR+txOwoIOn5tBaqzGiguSlz7EACh6CFtJiW58=;
+	b=gpVL2D8o7cE2KBWph4HOMHi1l8LsYXkOHm5sy4dZ85POIO6xbXDYckTbkWaa9Oe2kpI4
+	 RJdDjzI9/51IslIyBkAowj/WgGZyxLAZQqOOZq5yYtKztliLRYvzYVNMI1LTJg7XHhTea
+	 tSixEIKfANpRR6s9j6vynrr8Y0kaCSy9eqo3XEfLV0qwqxUMHgnrzQx2MMYjH1KarESb8
+	 U+niQdviZH65aEgNwUIXdjmjhAjpOV0m0JFyPxLzvQcQdvPCHTZLc9bWlJV43+dREVq3N
+	 Sw/J2mmTSOgTyIspHu7VDV0AMXLl6K4TPW0moT8HzBvxo55bePEL1wwmMIw3eOS15Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBqMHwgp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOXyI1xD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41752610BD52;
-	Mon, 21 Dec 2026 17:32:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89ACB607B8C8;
+	Mon, 21 Dec 2026 17:32:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBqMHwgp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E451F000E7;
-	Mon, 21 Dec 2026 17:32:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOXyI1xD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419101F000DD;
+	Mon, 21 Dec 2026 17:32:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874351;
-	bh=rQBtH3lHa1MFHpcrQ3Z3hx9o+CgeFLROuAWVjb4H/Os=;
+	s=k20260515; t=1797874353;
+	bh=i6TbqJR+txOwoIOn5tBaqzGiguSlz7EACh6CFtJiW58=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FBqMHwgpm1HddQMV9kLdFGZANKD9bxCs8TGfv9INUfpfxNh6v3WxdbzOnvnDTb35B
-	 Gh+2iwJOvDknlJFSpqLT5iT5oGarKDHgdwNWNJ4DBLgsJQuBxJYugq8j7FTTo9pmr8
-	 7KqTBKiNRG42dKq0M9Y3egh4wwPQMsVK1s5aIruxIWDR7PtpaDveMFU7QKB+R004lh
-	 amMa8fk36r36PP6nfm9N/GnwjHRqAU4wixvRSLqYY/mgxfkp/wBmhRqFNkTNZWRuu3
-	 3QLbE5oqnETniADz6hSi4ANpafG5ulZDZGGKMFqRWleuIkIWzcSlQ1hYO6/QxM4jE2
-	 kJM6uIexOTSgQ==
+	b=WOXyI1xDcfONyjldsMWASgYQDa+TaIOwUqOWImDuLSA+6pJS6Ou8vo9j81UfmGUHZ
+	 s968XoifIUb7GS6aRj4tMQjG8brbletx1QI/q5qASeWTCjeAkwvjLPPvE/MzeO6ebA
+	 bZSsfQr/F697J6gY4fCiGOUErSlYhuNRNHnv2lZPwB3sx1tcKF/+ULIQrpR3ZSD3/m
+	 5oZGxIATcNV8c5J3JCnPh83zu0V2CWnjF2MTpajgx9ORQ/2DeYPwsZPosmTJ+80CYI
+	 5t8yaVZdkVo4blSLm40MrRxn9gjml6wtvLtL5zRZN/aP16WTJhvGQm5/YlYtxFoqia
+	 Kzcm8mQP3EH9Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zak Brighton Knight <zakbrightonknight@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Skip probe-time interface setup for MSI MAG X570S ALC4080
-Date: Mon, 21 Dec 2026 11:58:49 -0500
-Message-ID: <20261221171316.1184659-614-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: tlv320aic3x: Register regulator notifier from the bus probe
+Date: Mon, 21 Dec 2026 11:58:50 -0500
+Message-ID: <20261221171316.1184659-615-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,237 +69,354 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zak Brighton Knight <zakbrightonknight@gmail.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 379ba557f555245eb9cb6c2a9d7a1eef704c786f ]
+[ Upstream commit 3efb5b99f642736d132c10d368e6a9818dfd0bd8 ]
 
-The Realtek ALC4080 USB audio on the MSI MAG X570S Tomahawk Max WiFi
-(USB ID 0db0:a073, the same ID as the MAG X570S Torpedo Max mixer map)
-has six streaming interfaces with 68 altsettings in total. For each of
-them, __snd_usb_parse_audio_interface() switches the interface to alt 0,
-initialises pitch and the sample rate and switches back, which costs
-about 64 ms per altsetting here, mostly spent inside usb_set_interface().
-Probing the card therefore takes about 6.4 seconds, on every boot.
+aic3x registers its regulator disable notifiers from the ASoC component
+probe, but the associated devres cleanup is tied to the underlying bus
+device.
 
-That setup is redundant with snd_usb_endpoint_prepare() at stream-open
-time, so set QUIRK_FLAG_SKIP_IFACE_SETUP for this device.
+The notifiers are only mishandled when the sound card is unregistered
+and re-registered while the bus device stays bound. On that path the
+component probe runs again and re-registers the same notifier_block on
+the still-registered regulator notifier chain and corrupts the chain.
 
-Tested on 7.2.11 with the equivalent quirk_flags=0db0:a073:skip_iface_setup
-module option, re-probing the device via its sysfs "authorized"
-attribute: probe time went from 6.45 s to 0.57 s, all 68 altsettings
-are still listed in /proc/asound/cardX/stream*, and playback and
-capture work.
+Move the notifier registration to aic3x_probe(), the shared bus probe
+helper called from the I2C and SPI probes, so it runs once per bus
+device bind, right after the supplies are requested there.
 
-Assisted-by: LLM
-Signed-off-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
-Link: https://patch.msgid.link/20261026140934.3575940-1-zakbrightonknight@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260913101531.2787654-5-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "ALSA: usb-audio: Skip probe-time interface setup for MSI MAG
-X570S ALC4080" go to v7.3.6?
+**Backport `3efb5b99f642` to the checked-out Linux v7.3.6 tree.** When a
+sound card is re-registered while its TLV320AIC3x codec stays bound, the
+driver tries to register the same regulator notifier twice. On this
+tree, the notifier core warns and returns `-EEXIST` before modifying the
+chain. ASoC propagates that error, so the sound card fails to come back.
+That loss of audio is sufficient reason to backport the fix. The patch
+applies unchanged. [Notifier duplicate check](/home/sasha/linux-
+cve/kernel/notifier.c:17) · [ASoC card failure path](/home/sasha/linux-
+cve/sound/soc/soc-core.c:2063)
 
-**Short answer:** yes. It is a two-line quirk-table entry that uses a
-quirk flag this tree already has, and it applies cleanly. It cuts a
-6.4-second sound-card probe on every boot to 0.57 seconds for one MSI
-motherboard audio device. The risk is limited to that one USB ID.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: tlv320aic3x`. Action verb `Register`.
+The intent is to register regulator notifiers once per codec bus bind. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Link:
+https://patch.msgid.link/20260913101531.2787654-5-
+chancel.liu@oss.nxp.com` · `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. These are the complete trailers. |
+| 1.3 Body | The author identifies a mismatch between component-probe
+registration and bus-device cleanup. The message claims chain corruption
+on card rebind. The local code establishes a more precise consequence:
+duplicate rejection and failed card registration. The message gives no
+affected version, codec-specific trace, or test result. |
+| 1.4 Hidden fix | The neutral subject describes a real lifecycle fix.
+Repeating component probe encounters a still-live registration owned by
+the bus device. |
 
-- **1.1 Record:** Subsystem `ALSA: usb-audio`. Verb "Skip". Intent: set
-  QUIRK_FLAG_SKIP_IFACE_SETUP for USB ID 0db0:a073 (Realtek ALC4080 on
-  MSI X570S boards).
-- **1.2 Record:** Tags present:
-  - `Assisted-by: LLM`
-  - `Signed-off-by:` Zak Brighton Knight (author) and Takashi Iwai (ALSA
-    maintainer)
-  - `Link: https://patch.msgid.link/20261026140934.3575940-1-
-    zakbrightonknight@gmail.com`
-  - No Reported-by, Tested-by, Fixes or Cc: stable. The author tested it
-    themselves (described in the body).
-- **1.3 Record:** The device has 6 streaming interfaces with 68
-  altsettings. For each altsetting, `__snd_usb_parse_audio_interface()`
-  calls `usb_set_interface()` and initialises pitch and sample rate, at
-  about 64 ms each. Card probe takes about 6.4 s on every boot. The
-  author tested on 7.2.11 using the
-  `quirk_flags=0db0:a073:skip_iface_setup` module option:
-  - probe time dropped from 6.45 s to 0.57 s
-  - all 68 altsettings still listed
-  - playback and capture work
-- **1.4 Record:** Not a disguised fix. It is an openly described
-  hardware workaround for a device-specific probe delay.
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/tlv320aic3x.c`, **13
+insertions and 15 deletions**. Two existing functions change. |
+| 2.2 Hunk behavior | `aic3x_component_probe()` loses the registration
+loop and its two local variables. `aic3x_probe()` gains that loop
+immediately after successful `devm_regulator_bulk_get()` and before
+component registration. A notifier-registration error now fails bus
+probe. |
+| 2.3 Mechanism | The four notifier blocks are embedded in the bus
+device’s private state. The fix gives registration the same lifetime as
+the blocks, the regulator handles, and their managed cleanup. |
+| 2.4 Quality and risk | The callback can now run before component
+probe. I checked its actual inputs: it uses the initialized private
+back-pointer, optional reset GPIO, and regmap. It never dereferences the
+ASoC component. On partial bus-probe failure, devres unregisters
+successful notifiers before releasing the supplies.
+[Callback](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic3x.c:1381) ·
+[Notifier cleanup](/home/sasha/linux-cve/drivers/regulator/devres.c:629)
+· [Reverse release order](/home/sasha/linux-
+cve/drivers/base/devres.c:540) |
 
-- **2.1 Record:** `sound/usb/quirks.c`, +2 lines, one `DEVICE_FLG()`
-  entry in `quirk_flags_table[]`. Single-file, surgical.
-- **2.2 Record:**
-  - Before: the device gets the per-altsetting probe-time setup.
-  - After: `stream.c` hits `if (chip->quirk_flags &
-    QUIRK_FLAG_SKIP_IFACE_SETUP) continue;` and skips it.
-  - Stream-open setup in `snd_usb_endpoint_prepare()` is unchanged.
-- **2.3 Record:** Category (h), hardware quirk-table entry.
-- **2.4 Record:** Obviously correct: a table entry for a flag that
-  already exists. The entry is placed in sorted order (between 0x0d8c
-  and 0x0e0b). Any regression would be limited to devices with USB ID
-  0db0:a073.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `5a895f8a0921` introduced the notifier loop.
+**`0bb423f2eaaf` introduced the lifetime mismatch** by converting
+registration to devres and deleting explicit unregistration from
+component removal. Ancestry checks place that change first in v5.1 and
+confirm it is in local `HEAD`. |
+| 3.2 Fixes tag | The candidate has no `Fixes:` trailer. I inspected the
+blame-identified introducing commit directly, including the deleted
+remove callback. |
+| 3.3 File history | `b015df6ac03e` renamed the probes and
+`a96d2ba2d824` separated the I²C interface. Later local changes include
+class-D initialization, endpoint support, and a clock-divider fix. The
+registration loop still lives in component probe. |
+| 3.4 Author | Chancel Liu is a recurring ASoC contributor. Local
+history includes `de27e0cadcce` on bound-component setup and
+`d091132889c1` on FSL SAI resume. Mark Brown, the final signatory, is a
+listed ASoC maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:25662) |
+| 3.5 Dependencies | The common bus helper, supply handles, callback,
+and managed notifier API all exist locally. The other series members
+change separate codec drivers. No prerequisite or adaptation is needed.
+|
 
-- **3.1 Record:** The flag and its `stream.c` check came from
-  38c322068a26a ("ALSA: usb-audio: Add QUIRK_FLAG_SKIP_IFACE_SETUP"),
-  contained in v7.0-rc2. That commit also enabled the flag for all
-  Focusrite devices. A second user, af79b081ce332 (SMSL USB DAC), is
-  also in this tree.
-- **3.2 Record:** No Fixes: tag. 38c322068a26a is the prerequisite, and
-  it is present.
-- **3.3 Record:** Upstream is 379ba557f5552 in linux-next/master, a
-  standalone v1. Recent quirks.c history in v7.3.y already includes
-  similar quirk-only entries, for example b732d57875d8f (PreSonus
-  sample-rate read-back) and 658109ba39303 (Logitech C200).
-- **3.4 Record:** The author is an occasional contributor. The
-  maintainer, Takashi Iwai, applied it.
-- **3.5 Record:** No further dependencies. linux-next has no later
-  change to the flag's semantics: the `-G SKIP_IFACE_SETUP` search shows
-  only the three commits above.
+### Phase 4 — Mailing-list evidence
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+**v1, patch 4/6**. Its revision search returned only v1. Mark Brown
+acknowledged applying the series upstream. The retrieved thread
+contained no objection, requested revision, or stable nomination for
+patch 4. [Submission](https://lore.kernel.org/all/20260913101531.2787654
+-5-chancel.liu@oss.nxp.com/) · [Maintainer reply](https://lore.kernel.or
+g/all/178939428864.1239410.292115422550832572.b4-ty@b4/) |
+| 4.2 Review | Original recipients included ASoC maintainers Liam
+Girdwood and Mark Brown, TI and Cirrus developers, `linux-sound`, and
+`linux-kernel`. Charles Keepax reviewed patches 1, 2, 5, and 6. I found
+no individual `Reviewed-by` for patch 4. |
+| 4.3 Report and testing | The cover letter explicitly identifies
+**WM8962** as the codec the author verified. It describes TLV320AIC3x as
+another driver with the same pattern. I found no separate TLV320AIC3x
+runtime report or affected-user count. [Series cover letter](https://lor
+e.kernel.org/all/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
+| 4.4 Series | The siblings cover WM8962, WM8995, TLV320AIC31xx,
+CS42L52, and CS42L56. None supplies code used by patch 4. |
+| 4.5 Stable discussion | Targeted stable-archive searches found no
+discussion nominating or objecting to this specific fix. [Stable archive
+search](https://lore.kernel.org/stable/?q=s%3Atlv320aic3x+AND+s%3Anotifi
+er) |
 
-- **4.1 Record:** `b4 dig -a` finds only v1 (2026-10-26). The thread has
-  two messages: the patch, and Takashi's "Applied now. Thanks." on
-  2026-10-27. No objections and no stable discussion.
-- **4.2 Record:** Sent to Takashi Iwai, with Cc to Jaroslav Kysela and
-  linux-sound. The right maintainers.
-- **4.3 Record:** There is no separate bug report. The author is also
-  the reporter and tester.
-- **4.4 Record:** Not part of a series.
-- **4.5 Record:** A lei search for the subject found only the original
-  patch and Takashi's reply; the other hits were unrelated. Nothing on
-  stable.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The changed functions are `aic3x_component_probe()`
+and `aic3x_probe()`. The unchanged `aic3x_regulator_event()` determines
+whether the earlier registration is safe. |
+| 5.2 Callers | `aic3x_i2c_probe()` and `aic3x_spi_probe()` directly
+call `aic3x_probe()`. ASoC calls the component probe through
+`soc_component_dev_aic3x.probe` when binding card components.
+[I²C](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic3x-i2c.c:40) ·
+[SPI](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic3x-spi.c:35) ·
+[Component dispatch](/home/sasha/linux-cve/sound/soc/soc-
+component.c:328) |
+| 5.3 Callees | `devm_regulator_register_notifier()` calls
+`regulator_register_notifier()`, which uses the blocking notifier chain.
+Successful registration attaches cleanup to `regulator->dev`, the
+codec’s consumer device. Duplicate registration propagates `-EEXIST` to
+the codec probe. [Managed registration](/home/sasha/linux-
+cve/drivers/regulator/devres.c:646) · [Regulator
+core](/home/sasha/linux-cve/drivers/regulator/core.c:5279) |
+| 5.4 Reachability | Card cleanup removes its components and clears
+`component->card`. A later `snd_soc_register_card()` reaches
+`snd_soc_bind_card()`, `soc_probe_link_components()`, and the codec
+probe again. The bus device can remain bound throughout. The DA850 EVM
+device tree supplies a concrete configuration with a separate sound card
+and I²C codec. [Component removal](/home/sasha/linux-cve/sound/soc/soc-
+core.c:1425) · [Card registration](/home/sasha/linux-cve/sound/soc/soc-
+core.c:2431) · [Board wiring](/home/sasha/linux-
+cve/arch/arm/boot/dts/ti/davinci/da850-evm.dts:146) |
+| 5.5 Similar patterns | Local WM8962, WM8995, and TLV320AIC31xx code
+also registers managed regulator notifiers from component probe. Their
+separate upstream patches address the same ownership pattern. |
 
-- **5.1 Record:** No functions are modified. It is table data, read when
-  the card is probed.
-- **5.2 / 5.3 Record:**
-  - The flag is checked in `__snd_usb_parse_audio_interface()`
-    (`stream.c:1258`), which runs when the card is probed.
-  - I confirmed in this tree that `snd_usb_endpoint_prepare()`
-    (`endpoint.c:1473`) does the same work at stream open:
-    `endpoint_set_interface`, `snd_usb_init_pitch` and
-    `init_sample_rate`. So the setup being skipped is redundant, as the
-    commit says.
-- **5.4 Record:** The delay hits every boot and every re-plug for anyone
-  with this board.
-- **5.5 Record:** The same flag is used for Focusrite (vendor-wide) and
-  the SMSL DAC. The same ID already has a mixer map in `mixer_maps.c`
-  ("MSI MAG X570S Torpedo Max"), so the ID is known and in use in this
-  driver.
+### Phase 6 — Applicability to the checkout
 
-## Phase 6: This tree
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The offending call is present at
+[tlv320aic3x.c:1637](/home/sasha/linux-
+cve/sound/soc/codecs/tlv320aic3x.c:1637). |
+| 6.2 Backport difficulty | **Clean apply.** The local driver blob
+`b38393a8130ff` exactly matches the upstream patch preimage. `git apply
+--check --verbose` succeeded. |
+| 6.3 Equivalent fix | The local component still registers the
+notifiers, and its driver has no component-remove callback to unregister
+them. File history and direct source inspection found no equivalent fix.
+|
 
-- **6.1 Record:** `git describe` is v7.3.6. The flag, its `stream.c`
-  check and its quirk_flags name string are all present.
-- **6.2 Record:** `git apply --check` passes (Hunk #1 at offset -262
-  lines). Clean apply.
-- **6.3 Record:** There is no existing entry for 0db0:a073 in
-  `quirk_flags_table`.
+### Phase 7 — Subsystem
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | ASoC codec driver. **Peripheral** in kernel-wide
+scope, with a direct availability impact on cards using this codec
+family. |
+| 7.2 Activity | The latest 20 local codec-directory commits include
+power-down GPIO, unbind, clocking, and control fixes. The specific
+ownership mismatch dates to v5.1. |
 
-- **7.1 Record:** USB audio driver, peripheral but widely used. Onboard
-  ALC4080 is common on AMD X570S boards.
-- **7.2 Record:** The quirk table is actively maintained, and quirk
-  entries regularly go to stable.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using this codec through I²C or SPI with
+regulator support enabled. With `CONFIG_REGULATOR` disabled, managed
+notifier registration is a success-returning stub. The workspace
+`.config` has both `SND_SOC` and `REGULATOR` disabled. [Codec
+configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2356) ·
+[Regulator stub](/home/sasha/linux-
+cve/include/linux/regulator/consumer.h:608) |
+| 8.2 Trigger | Card re-registration while the codec stays bound. This
+is a sequential lifecycle issue and requires no timing race. The
+verified manual userspace path uses owner-write-only driver bind
+attributes. I found no ordinary unprivileged PCM trigger. Field
+frequency is unknown. [Driver attributes](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **Medium overall**: the affected card cannot
+instantiate after rebind, so its audio is unavailable. The local
+duplicate check preserves the chain. The evidence establishes neither
+memory corruption nor a system-wide crash. |
+| 8.4 Trade-off | **High benefit on the affected path, low backport
+risk.** Registration moves earlier, which changes callback availability
+and when allocation errors surface. The required callback state is
+already initialized, error handling remains device-managed, and both
+transports use the corrected helper. |
 
-- **8.1 Record:** Only owners of MSI X570S boards that report USB ID
-  0db0:a073.
-- **8.2 Record:** Happens on every boot and every re-probe. No user
-  action needed.
-- **8.3 Record:** About 6 s of extra probe time on every boot. No crash
-  or corruption. Severity is low to medium: a real, user-visible
-  hardware misbehaviour.
-- **8.4 Record:**
-  - Benefit: moderate, about 6 s saved per boot for affected users.
-  - Risk: very low. Two lines, one device ID, a flag that is already
-    used elsewhere, and author-tested for playback and capture.
+### Phase 9 — Synthesis and stable rules
 
-## Phase 9: Synthesis
+**9.1 Record:** The case for backporting rests on a verified card-
+registration failure, an exact source match, correct cleanup ordering,
+and a focused test of the patched probes. The limits are the narrow
+trigger, unknown field frequency, and absence of a TLV320AIC3x hardware
+rebind test.
 
-- **9.1 Evidence for:**
-  - Hardware quirk using an existing flag.
-  - Applies cleanly.
-  - Maintainer applied it.
-  - Measured, large improvement, tested by the author.
-  - The same kind of change has been taken before.
+**9.2 Record:** I evaluated the six requested criteria against the
+[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:8).
 
-  **Evidence against:**
-  - The issue is a delay, not a crash.
-  - Only one tester, on one board.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Callback inputs and teardown
+order verified. Patched object compiled with regulator support. A mocked
+lifecycle test exercised the exact patched probe bodies. Hardware
+testing reported upstream covered WM8962. |
+| Fixes a real user-visible bug | **PASS** | `-EEXIST` propagates
+through component probe and prevents card registration. |
+| Important issue | **PASS** | The affected sound card loses
+functionality after rebind. |
+| Small and contained | **PASS** | One file, two functions, `+13/−15`. |
+| No new features or APIs | **PASS** | Moves an existing loop using the
+existing callback and API. |
+| Applies to the local tree | **PASS** | Identical preimage and
+successful apply check. |
 
-  **Unresolved:** whether other boards sharing this ID behave
-differently.
-- **9.2 Stable rules:**
+**9.3 Record:** No exception category is needed. This is a driver
+correctness fix.
 
-  | # | Criterion | Result |
-  |---|---|---|
-  | 1 | Obviously correct and tested | PASS (author-tested; trivial
-  table entry) |
-  | 2 | Fixes a real bug | PASS (measured 6.4 s probe stall) |
-  | 3 | Important issue | Not a crash, but covered by the quirk
-  exception below |
-  | 4 | Small and contained | PASS (+2 lines) |
-  | 5 | No new features or APIs | PASS (the flag already exists) |
-  | 6 | Applies to this tree | PASS |
+**9.4 Record:** The verified loss of card functionality outweighs the
+limited change in probe timing.
 
-- **9.3 Record:** Exception category: hardware quirk/workaround in a
-  quirk table.
-- **9.4 Record:** Backport.
+### Verification
 
-## Verification
-- [Phase 1] Read the commit message of upstream 379ba557f5552 (linux-
-  next/master).
-- [Phase 2] `git show --stat`: `sound/usb/quirks.c` only, +2 lines.
-- [Phase 3] `git log -S SKIP_IFACE_SETUP`: flag added by 38c322068a26a
-  (in v7.0-rc2); SMSL user af79b081ce332 is in HEAD.
-- [Phase 3] `git log HEAD..linux-next/master` on `stream.c`,
-  `usbaudio.h` and `endpoint.c`: no change to the flag's semantics.
-- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -m`: two messages, Takashi
-  applied it, no objections.
-- [Phase 4] lei subject search: no stable-list discussion.
-- [Phase 5] `stream.c:1258` skip check confirmed. `endpoint.c`
-  `snd_usb_endpoint_prepare()` does the interface, pitch and rate setup.
-- [Phase 5] `mixer_maps.c:749` already maps 0db0:a073 (MSI MAG X570S
-  Torpedo Max).
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` succeeds.
-- UNVERIFIED: that every board using 0db0:a073 behaves like the tested
-  Tomahawk Max WiFi. Same chip and ID, so this is likely but not tested.
+- **Phase 1.** Located the exact subject in `origin/master`, confirmed
+  upstream ancestry, and read the complete commit message and trailers
+  with `git show`.
+- **Phase 2.** Compared the before/after blobs, checked `--numstat`, and
+  read both changed functions, the callback, managed notifier cleanup,
+  and driver-core failure cleanup.
+- **Phase 3.** Blamed both probe regions, inspected `5a895f8a0921` and
+  `0bb423f2eaaf`, and checked ancestry against v5.0, v5.1, and local
+  `HEAD`. Path-limited file, author, and follow-up history supported the
+  provenance and dependency findings.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the cover letter, six patches, four review replies, and maintainer
+  reply. Direct web fetches failed and direct HTTP archive searches
+  returned 403. `b4` retrieved the thread, and `lei` completed the
+  report and stable-list searches.
+- **Phase 5.** Semcode was unavailable. Source searches traced both bus
+  probes, card removal and re-registration, error propagation, consumer
+  ownership, and sibling drivers. Checked the DA850 EVM card-to-codec
+  link.
+- **Phase 6.** Verified the tag and Makefile version, compared the local
+  and upstream preimage hashes, ran the apply check, and inspected
+  current code for alternative cleanup.
+- **Phase 7.** Read the ASoC `MAINTAINERS` entry and the latest 20 local
+  commits under `sound/soc/codecs`.
+- **Phase 8.** Checked codec Kconfig, regulator stubs, workspace
+  configuration, bind-attribute modes, and the notifier core’s duplicate
+  check. Traced `-EEXIST` through ASoC’s error and cleanup paths.
+- **Phase 9.** Compiled the patched codec object against the checkout’s
+  headers with ASoC and regulator support enabled for that compilation.
+  Confirmed the object references the real regulator registration API. A
+  host test using the patched probe and callback bodies with mocked
+  services passed four registrations, an early disable callback, two
+  successive component probes without re-registration, and registration
+  failure at each of the four supplies. **Unverified:** physical
+  TLV320AIC3x rebind behavior and deployment frequency.
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/codecs/tlv320aic3x.c | 28 +++++++++++++---------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 799dc45b8c053..7ce242ba0461d 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2577,6 +2577,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x0d8c, 0x0102, /* C-Media CM6206 */
- 		   QUIRK_FLAG_GET_SAMPLE_RATE),
-+	DEVICE_FLG(0x0db0, 0xa073, /* MSI MAG X570S Tomahawk/Torpedo Max (ALC4080) */
-+		   QUIRK_FLAG_SKIP_IFACE_SETUP),
- 	DEVICE_FLG(0x0e0b, 0xfa01, /* Feaulle Rainbow */
- 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x0ecb, 0x205c, /* JBL Quantum610 Wireless */
+diff --git a/sound/soc/codecs/tlv320aic3x.c b/sound/soc/codecs/tlv320aic3x.c
+index b38393a8130ff..405c60ec1448a 100644
+--- a/sound/soc/codecs/tlv320aic3x.c
++++ b/sound/soc/codecs/tlv320aic3x.c
+@@ -1627,24 +1627,9 @@ static int aic3x_init(struct snd_soc_component *component)
+ static int aic3x_component_probe(struct snd_soc_component *component)
+ {
+ 	struct aic3x_priv *aic3x = snd_soc_component_get_drvdata(component);
+-	int ret, i;
+ 
+ 	aic3x->component = component;
+ 
+-	for (i = 0; i < ARRAY_SIZE(aic3x->supplies); i++) {
+-		aic3x->disable_nb[i].nb.notifier_call = aic3x_regulator_event;
+-		aic3x->disable_nb[i].aic3x = aic3x;
+-		ret = devm_regulator_register_notifier(
+-						aic3x->supplies[i].consumer,
+-						&aic3x->disable_nb[i].nb);
+-		if (ret) {
+-			dev_err(component->dev,
+-				"Failed to request regulator notifier: %d\n",
+-				 ret);
+-			return ret;
+-		}
+-	}
+-
+ 	regcache_mark_dirty(aic3x->regmap);
+ 	aic3x_init(component);
+ 
+@@ -1845,6 +1830,19 @@ int aic3x_probe(struct device *dev, struct regmap *regmap, kernel_ulong_t driver
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to request supplies\n");
+ 
++	for (i = 0; i < ARRAY_SIZE(aic3x->supplies); i++) {
++		aic3x->disable_nb[i].nb.notifier_call = aic3x_regulator_event;
++		aic3x->disable_nb[i].aic3x = aic3x;
++		ret = devm_regulator_register_notifier(aic3x->supplies[i].consumer,
++						       &aic3x->disable_nb[i].nb);
++		if (ret) {
++			dev_err(dev,
++				"Failed to request regulator notifier: %d\n",
++				ret);
++			return ret;
++		}
++	}
++
+ 	aic3x_configure_ocmv(dev, aic3x);
+ 
+ 	ret = devm_snd_soc_register_component(dev, &soc_component_dev_aic3x, &aic3x_dai, 1);
 -- 
 2.53.0
 
