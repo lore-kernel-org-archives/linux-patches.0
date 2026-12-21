@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874800;
-	b=LX+u2EFbNBfpRN0ztCrCRPPQp+gC+Sz1N0c7kXRcHctqiGFySa/ooP11eREsEZ+C/y1v
-	 F0XkDJfRIFToAb3wLCtjHyq1DaXU3Cr80xpyL+owihxPikT8krxfpvFCP9ulxb4EkNyRi
-	 VUPlF1vfrLU2vnJil0XofuKFPnWSdaSAiJQk19j+9ngHT+yH/ljLMhX4IZIAsLSNhBDaM
-	 H9lqIwZsGAJYSeHXzBE+aanC+6jBKf6LsPndRUG0ANrAhHXo56YiVwJl48opIap8PERQK
-	 BAxUmmPyYE3usjlEIJZRhCxWfjpyPY3UqJoE4Y8IxQ1B1UkS4swJHcuAddjj1FDFqqw==
+	t=1797874802;
+	b=ssb25nOMMThlTovceqbafpnpLmbntzXBy9QzVrVt1Zz1mAkt1YhCNClAhA7wARGz5/AJ
+	 MnEMvEb1FYBPFH09WngXNnDvg+GVJltnVHgoyU15T9jkWvyPqgPYROsbI52Oz6kCeiZIu
+	 aAdu3rPyYiYiWFJvcCDq7j0sOI+ak2DgP6ZEJLKQCg+5OqNSC/rVLRsyHSN0fiyhpmKj4
+	 X7v83yM44hjnrz8P43bMymbdfP8+cGG3/RzgVuuw+nKlettvh7sE71PnSW4iPT7PeXDHf
+	 YKFe5VsW756vpSHh2uEmSjlXJy/9lCxBtPA1eCj9JMnarUiBC/b2/LSy/cRIlnI6cCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874802;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Jc8YMOJ8AgiCNoCJqcdLKby12pjw8/laGpF7oiyE43E=;
-	b=DqL0VgrT0OryCDkDZmVDmbMqcCuQZ+/vsTVVr9hoza6wqiv/jeusq4ZOvU7ZCNhsce9B
-	 TzHyCMW2RL1cE5s4ADttvtJhfUEVsxzCXTrgSCCAbAYmtVBM81awzLCrPTmNrWRZo9qEc
-	 wnhkwv52C/wRhSeyBOSaU3zw4b6Fqt/VG5o4Acv+FiqGRt4Yf8BHwAu8cn1277aFfRFcp
-	 CRt82a/Sry0e3VZwY11r0PX1SOWdHrwhlflqxETNkdC88/KYMKkVSwiqfUL3Hh6aTQZvg
-	 rJPh8pfEOw7a4FuQ4cgI1FZDCYucoNqpro4mSmP5cJ6k4iUI9IzcmsdQDjBeRrcNo2g==
+	bh=9uTxTQN0/jqjpiAiZZzpp2JDQdcokpiJj75WABgajGQ=;
+	b=BzaWkYZ5LDn10LaMixJPq+UveFn+XhcI8EDtdwnWuZgJ8VXWzWgORyYUf+b0xRFfWVhK
+	 QqHD7aYEdny2faXGC/AH/rpEVFvfdH7BlvXXhdL0cgZxAmuvpPj4t3/txyYRLPrHVP2UB
+	 YO5JtW2eESNmp/C/blM5wMBTpqkDfw7OQB2Qh9FN4MPj7iAm4Qx4/ds2/A7603GJky7XT
+	 aKT+0oyM46FTzktyJFKcEXi+oFMQNYcY6n2PXkK1ONyl/JLU3LURRZB/+N5KIQAjlDrF0
+	 yuOT5FlVJqAV4/ayybDqojOqTb/46A+K3CoOiJPkiS19BNdHHxjEWfLP82ur9GU+V3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dl64kKuB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvdTjee9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDFA760BAC15;
-	Mon, 21 Dec 2026 17:40:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355B260BBC14;
+	Mon, 21 Dec 2026 17:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dl64kKuB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3DB1F000E7;
-	Mon, 21 Dec 2026 17:39:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvdTjee9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 055B51F000DB;
+	Mon, 21 Dec 2026 17:40:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874800;
-	bh=Jc8YMOJ8AgiCNoCJqcdLKby12pjw8/laGpF7oiyE43E=;
+	s=k20260515; t=1797874802;
+	bh=9uTxTQN0/jqjpiAiZZzpp2JDQdcokpiJj75WABgajGQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dl64kKuBz02iXdJaOUeWnmvW9e8yOxJm5iV31aGNIRK7VVApDMMyTlNqt2gJzobGc
-	 BJv10azm9+3mXx4V+yfF1GLM7vpjGgt0HsqWuRFOmFxp0682tPw4mPRwqjQXDUGFB+
-	 JATNgtvIVogPK0+o3DvEkqBzdH09MJTjFTmyWydnXJMFHhTXUn2R2qQLcjZDKyrRgQ
-	 4dWTfuXnQm3C4j349ugCciBAByWCpiKC1yN8iDPgoJ2rg4mkjIoyzNyU6pS4HoYJ0X
-	 ZuTGQIt99+Jx5taiR1GeZoiifKL+0jvX69M5qOuS+snE7DizbjNj0omZheM2kTALWe
-	 hxDczASsmAjcA==
+	b=UvdTjee9pzelstO2B4NITRVf0jg7HBVt1t3cGmbjhXqxy04UCQNxx88z47BJaqp5u
+	 HaA62u8FngMBcP+yN2cHhLc2FmTpRmEPG2zlNadXVIsbzzv8N6rJGR2wJu1F6ZRYJx
+	 rFqcvE+rcoHiHTlxOzhysur7eue+qC+9TEUk6yWkvLRi0v4dYoO//1yMWdLW7cf365
+	 84HDgbQ30rF96rSq1ch8H+ghsluFnTBigps+G5GoyCaOw70bU2h18i5GXkb5T0SG5+
+	 mQpCeQsxAwD1FVRPO+ROJ41AB0djLeoWCPr2VJ+5ElD5JVapmdBaOEzYAI+eqsUMYK
+	 LXBc4SiB0S0LA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	hkallweit1@gmail.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: mac80211: don't read runt headers in injection
-Date: Mon, 21 Dec 2026 12:03:02 -0500
-Message-ID: <20261221171316.1184659-867-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: phy: Fix device_set_wakeup_enable() reference in kernel-doc
+Date: Mon, 21 Dec 2026 12:03:03 -0500
+Message-ID: <20261221171316.1184659-868-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,320 +72,284 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit a5f361bc57aed2beb44580474fbe05c610df32a5 ]
+[ Upstream commit d4f90143b9ffdac1fae765354b72366ad6c5ce65 ]
 
-For injection we only check the header is in the skb
-head, but e.g. ACK/CTS are really short, and we then
-try to use A2 anyway. Require A1 (no S1G extension
-frames) and use A2 only when present.
+The phy_may_wakeup() documentation refers to
+device_set_wakeup_enabled(), but the function is named
+device_set_wakeup_enable(). Correct the reference.
 
-Assisted-by: LLM
-Link: https://patch.msgid.link/20261005224950.0f3c3e88abde.I03477f2444a9f2cb2888d00320ac7c4504f150a3@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Link: https://patch.msgid.link/20260917063051.52727-1-kmehltretter@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a5f361bc57ae` to the checked-out Linux v7.3.6 tree**
-(`1a0388846138`). Its monitor transmit path can compare a six-byte
-transmitter address that an ACK or CTS frame does not contain. The patch
-preserves those frames, skips the invalid comparison, and requires
-enough linear data for the first address. Both hunks apply cleanly. The
-patched source compiled, and an isolated test of the two guards passed
-8,060,928 cases.
+Backport `d4f90143b9ff` to the checked-out **Linux v7.3.6** tree. Its
+`phy_may_wakeup()` documentation names a nonexistent helper. I verified
+that the patch applies cleanly and that regenerating the documentation
+changes exactly that name to `device_set_wakeup_enable()`, the helper
+this tree declares and implements. [Incorrect
+reference](/home/sasha/linux-cve/include/linux/phy.h:1700) · [Helper
+implementation](/home/sasha/linux-cve/drivers/base/power/wakeup.c:495)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `wifi: mac80211`; action “don't read”; intent is to
-  prevent address reads beyond short injected headers.
-- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
-  off-by: Johannes Berg <johannes.berg@intel.com>`, and the `Link:` to
-  the [original submission](https://patch.msgid.link/20261005224950.0f3c
-  3e88abde.I03477f2444a9f2cb2888d00320ac7c4504f150a3@changeid). There
-  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`,
-  or stable `Cc` trailers.
-- **1.3 Record:** The author identifies a mismatch between checking the
-  frame’s computed header length and subsequently assuming a second
-  address exists. ACK and CTS are the stated examples. The message gives
-  no affected release, crash trace, or observed user symptom.
-- **1.4 Record:** This is an explicit bounds fix. The invalid read is
-  identifiable directly from the comparison and the header layout.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `net: phy:` · `Fix` · Correct the wakeup setter named in
+the kernel-doc for `phy_may_wakeup()`. |
+| 1.2 Tags | `Signed-off-by: Karl Mehltretter
+<kmehltretter@gmail.com>`<br>`Reviewed-by: Andrew Lunn
+<andrew@lunn.ch>`<br>`Reviewed-by: Florian Fainelli
+<florian.fainelli@broadcom.com>`<br>`Link:` [September 17 submission](ht
+tps://patch.msgid.link/20260917063051.52727-1-
+kmehltretter@gmail.com)<br>`Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>` |
+| 1.3 Body | The author identifies the extra trailing `d` in
+`device_set_wakeup_enabled()`. The symptom is an incorrect API name in
+the documentation. The message gives no affected version, crash report,
+or build failure. |
+| 1.4 Hidden fix | The subject accurately describes the entire change.
+The diff contains no executable fix. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, `net/mac80211/tx.c`, with 5 insertions and 2
-  deletions in `ieee80211_monitor_start_xmit()`. Both hunks affect
-  monitor transmission. [Local function](/home/sasha/linux-
-  cve/net/mac80211/tx.c:2427)
-- **2.2 Record:** The first hunk changes the minimum linear data after
-  radiotap from `hdrlen` to `max(hdrlen, end of addr1)`. A shortfall
-  takes the existing skb drop path. The second hunk permits the
-  interface-address comparison only when `hdrlen` reaches the end of
-  `addr2`.
-- **2.3 Record:** A1 ends at byte 10 and A2 at byte 16.
-  `ieee80211_hdrlen()` returns 10 for ACK/CTS and 4 for extension
-  frames. The old comparison reads six bytes beyond an ACK/CTS header.
-  The new A2 guard uses the header length, so trailing bytes cannot be
-  mistaken for a transmitter address. [Header layout](/home/sasha/linux-
-  cve/include/linux/ieee80211.h:297) · [Header-length
-  calculation](/home/sasha/linux-cve/net/wireless/util.c:506) · [Address
-  comparison](/home/sasha/linux-cve/include/linux/etherdevice.h:381)
-- **2.4 Record:** The two checks address different requirements. A1
-  needs accessible linear bytes, while the A2 lookup needs a field that
-  belongs to the header. A complete ACK/CTS passes the first check and
-  skips the lookup. The patch adds no lock, allocation, or API. One
-  scope detail matters: it imposes a 10-byte linear minimum on extension
-  frames, without categorically rejecting every extension frame.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `include/linux/phy.h`, with one line removed
+and one added. The hunk edits the comment above `phy_may_wakeup()`. |
+| 2.2 Before and after | The return-value description changes
+`device_set_wakeup_enabled()` to `device_set_wakeup_enable()`. The
+declaration and both descriptions of wakeup behavior stay identical. |
+| 2.3 Mechanism | Documentation correctness. The misspelled identifier
+occurs only in this comment in the local C sources and headers. The
+corrected identifier matches the [PM header](/home/sasha/linux-
+cve/include/linux/pm_wakeup.h:118). |
+| 2.4 Quality | The change removes one character. A before-and-after
+kernel-doc extraction confirmed that this was the only difference in the
+generated entry. Runtime regression risk is negligible. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame through the function move traced the unguarded
-  A2 comparison to `25d834e16294`, first released in v2.6.28.
-  `5d9cf4a5d7d4` moved it into the current callback, and `b203ca39126b`
-  changed the comparison helper. The four-byte extension-header case
-  came from `1d47f1198d58`, first released in v5.10. Both lines of
-  history are present in this checkout.
-- **3.2 Record:** There is no `Fixes:` target to follow. The introducing
-  changes above were verified from their diffs and release ancestry.
-- **3.3 Record:** Local commit `6f63e919fe1e` changed the validation
-  from total skb length to linear head length. It still accepts a
-  complete 10-byte ACK/CTS before the unconditional A2 comparison.
-  Nearby changes `a9da56f46b23` and `4755b3876cba` address radiotap
-  iterator initialization and injected rates.
-- **3.4 Record:** Johannes Berg is the listed mac80211 maintainer. His
-  nearby commits include the iterator and rate fixes. The candidate
-  carries his sign-off. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:15662)
-- **3.5 Record:** The candidate has no missing prerequisite here. A
-  later upstream change, `339564c7ac50`, rechecks the header *after*
-  radiotap FCS removal. That addresses a separate point at which the skb
-  can become shorter. Its additional check is absent locally and does
-  not protect the earlier A2 comparison.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `b344bfacf1de` (`net: phy: add phy_may_wakeup()`)
+introduced the comment and typo together. The typo first shipped in
+v6.19. It was absent at v6.18 and present at v6.19-rc1 and v6.19. |
+| 3.2 Introducing commit | The committed message has no `Fixes:`
+trailer. The posted v2 identifies `b344bfacf1de`, which I independently
+verified by inspecting its diff and confirming it is an ancestor of
+local `HEAD`. [Posted v2](https://lists.openwall.net/linux-
+kernel/2026/09/17/572) |
+| 3.3 File history | Later header changes include Clause 45 helpers and
+EEE support. Local blame still attributes the incorrect line to its
+introducing commit. |
+| 3.4 Author | The path-limited author history through the candidate
+returned this patch alone. Karl Mehltretter is the contributor. Reviewer
+Andrew Lunn is a listed Ethernet PHY Library maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:9760) |
+| 3.5 Prerequisites | The documented function and the correctly named
+setter both exist locally. The patch needs no prerequisite commit. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **09/10**,
-  posted October 5, 2026. Its revision search found v1 only. The
-  recovered thread contained the cover letter and ten patches, with no
-  review reply, objection, or stable nomination. [Patch
-  thread](https://lore.kernel.org/linux-wireless/20261005224950.0f3c3e88
-  abde.I03477f2444a9f2cb2888d00320ac7c4504f150a3@changeid/T/)
-- **4.2 Record:** `b4 dig -w` listed `linux-wireless@vger.kernel.org`
-  and Berg’s posting and Intel addresses. The appropriate list received
-  the patch. The thread supplies no independent review or test
-  endorsement.
-- **4.3 Record:** The cover letter attributes the series to private
-  Sashiko reports. The candidate links to its submission. I found no
-  public candidate-specific crash report, sanitizer result, or affected-
-  user count in the recovered material. [Series cover
-  letter](https://lore.kernel.org/linux-
-  wireless/20261005204950.2303430-12-johannes@sipsolutions.net/)
-- **4.4 Record:** The series covers several independent defects,
-  including radiotap parsing, rate validation, and beacon allocation.
-  Applying and compiling 09/10 alone on the local source verified its
-  standalone applicability.
-- **4.5 Record:** The archive search for the candidate wording surfaced
-  the wireless series and upstream pull traffic. Direct stable-archive
-  access returned HTTP 403, and the exact stable-list query through b4
-  returned HTTP 404. Stable-specific nomination or objection outside the
-  recovered thread remains unverified.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the September 11 v1 by
+patch ID. Its `-a` output listed only v1, but the commit link and
+retrieved mailboxes establish a September 17 v2. Andrew Lunn requested
+targeting `net` and identifying the introducing commit, explaining the
+value to developers working on stable kernels. V2 made those submission
+changes with the same source diff. The newer-revision check found no
+later posting. [Lunn’s review](https://lists.openwall.net/linux-
+kernel/2026/09/14/1881) · [V2 and
+changelog](https://lkml.iu.edu/2609.2/03498.html) |
+| 4.2 Reviewers and recipients | `b4 dig -w` identified Andrew Lunn,
+Heiner Kallweit, Russell King, Jakub Kicinski, Florian Fainelli, Maxime
+Chevallier, `netdev`, and `linux-kernel` among the recipients. Lunn and
+Fainelli each replied to v2 with `Reviewed-by`. |
+| 4.3 Bug report | The commit link leads to the patch submission.
+Neither retrieved thread contains a separate incident report, an
+affected-user count, or a runtime failure. |
+| 4.4 Series | V1 and v2 are revisions of one standalone patch. The
+thread contains no companion patch or technical objection to the
+correction. |
+| 4.5 Stable discussion | Lunn explicitly described the benefit for
+stable-tree developers in the netdev review. A separate `linux-stable`
+discussion remains **unverified** because direct archive access and
+list-filtered searches failed. [Stable
+rationale](https://lists.openwall.net/linux-kernel/2026/09/14/1881) |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `ieee80211_monitor_start_xmit()` is the only modified
-  function.
-- **5.2 Record:** Its registered caller is the network-device transmit
-  operation. mac80211 installs `ieee80211_monitorif_ops` for
-  `NL80211_IFTYPE_MONITOR`. This is a transmit callback on a running
-  monitor interface. [Callback registration](/home/sasha/linux-
-  cve/net/mac80211/iface.c:1008) · [Interface setup](/home/sasha/linux-
-  cve/net/mac80211/iface.c:1986)
-- **5.3 Record:** The callback validates radiotap, computes the 802.11
-  header length, and uses `ether_addr_equal()` to select a local
-  interface. It subsequently performs channel checks, parses radiotap,
-  and calls `ieee80211_xmit()`. Transmit preparation uses A1 for station
-  and multicast handling. [Interface lookup](/home/sasha/linux-
-  cve/net/mac80211/tx.c:2502) · [Downstream A1 use](/home/sasha/linux-
-  cve/net/mac80211/tx.c:1292)
-- **5.4 Record:** Monitor injection is a documented userspace operation.
-  The packet-socket send path reaches device transmission and its
-  `ndo_start_xmit` callback. Creating that socket requires `CAP_NET_RAW`
-  in the user namespace governing the network namespace. [Injection
-  documentation](/home/sasha/linux-
-  cve/Documentation/networking/mac80211-injection.rst:7) · [Packet-
-  socket capability check](/home/sasha/linux-
-  cve/net/packet/af_packet.c:3404)
-- **5.5 Record:** `ieee80211_tx()` and `ieee80211_get_hdrlen_from_skb()`
-  already enforce a 10-byte total-length minimum elsewhere. The monitor
-  queue selector also checks the computed header length, but does not
-  perform this A2 interface lookup. None supplies the missing guard at
-  the comparison. [TX minimum](/home/sasha/linux-
-  cve/net/mac80211/tx.c:2013) · [Wireless helper](/home/sasha/linux-
-  cve/net/wireless/util.c:552) · [Monitor queue
-  selector](/home/sasha/linux-cve/net/mac80211/iface.c:980)
+| Step | Record: |
+|---|---|
+| 5.1 Functions changed | None. `phy_may_wakeup()` is the documented
+function. |
+| 5.2 Callers | The three local direct callers are
+`mdio_bus_phy_may_suspend()`, `phy_suspend()`, and
+`phylink_phy_pm_speed_ctrl()`. They consult wakeup state during PHY
+power management. [MDIO suspend check](/home/sasha/linux-
+cve/drivers/net/phy/phy_device.c:313) · [PHY suspend](/home/sasha/linux-
+cve/drivers/net/phy/phy_device.c:1998) · [phylink speed
+control](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2607) |
+| 5.3 Callees | `phy_may_wakeup()` tests `phy_can_wakeup()`, then reads
+`device_may_wakeup()` for a driver-model wakeup-capable PHY, otherwise
+`phy_drv_wol_enabled()`. The setter named in the comment describes how
+the state is configured. [Function body](/home/sasha/linux-
+cve/drivers/net/phy/phy_device.c:252) |
+| 5.4 Reachability | The runtime path includes `phylink_suspend()` →
+`phylink_phy_pm_speed_ctrl()` → `phy_may_wakeup()`. The defect reaches
+readers through the header and its kernel-doc output. There is no
+userspace runtime trigger for a comment typo. [Networking documentation
+input](/home/sasha/linux-cve/Documentation/networking/kapi.rst:125) |
+| 5.5 Similar patterns | The neighboring `phy_can_wakeup()`
+documentation correctly names `device_set_wakeup_capable()`. The tree-
+wide C-source and header search found no second instance of the
+misspelled call. |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
-  the Makefile. The reviewed source matches `HEAD`. It contains both the
-  header-length-only check and the unconditional A2 comparison. [Length
-  check](/home/sasha/linux-cve/net/mac80211/tx.c:2474) ·
-  [Comparison](/home/sasha/linux-cve/net/mac80211/tx.c:2508)
-- **6.2 Record:** Both working-tree and index `git apply --check`
-  passed. An isolated copy accepted the patch with zero fuzz and
-  compiled to `tx.o` against the checkout’s configured headers. No
-  backport adjustment was needed.
-- **6.3 Record:** The related linear-head and radiotap fixes are
-  present. Inspection of the callback and path-limited history found no
-  equivalent guard. The later post-FCS recheck is also absent.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The incorrect reference is present at
+[include/linux/phy.h:1700](/home/sasha/linux-
+cve/include/linux/phy.h:1700). |
+| 6.2 Application | `git apply --check --verbose` succeeded with an
+18-line offset. The patch needs no editing. |
+| 6.3 Equivalent fix | The checked-out header and its generated
+documentation both contain the typo. The intervening path history showed
+no effective correction. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT.** mac80211 is the hardware-independent
-  802.11 stack. The affected operation is specific to monitor
-  transmission. This checkout’s configuration enables mac80211,
-  cfg80211, and packet sockets. [mac80211 Kconfig](/home/sasha/linux-
-  cve/net/mac80211/Kconfig:2)
-- **7.2 Record:** The latest 20 local mac80211 commits show active
-  maintenance across injection, encryption, beacon handling, and TX
-  scheduling. The blame history independently establishes the age of
-  this particular defect.
+| Step | Record: |
+|---|---|
+| 7.1 Subsystem | **IMPORTANT** — Ethernet PHY Library, a shared
+networking subsystem. The affected audience for this particular defect
+is its API documentation readers. |
+| 7.2 Activity | The latest 20 local commits under `drivers/net/phy/`
+show active maintenance, including Marvell Wake-on-LAN interrupt
+handling and Realtek resume corrections. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of mac80211 monitor
-  injection. The A2 comparison is reached when the interface scan
-  encounters a running interface other than monitor or AP-VLAN.
-- **8.2 Record:** A valid short control header suffices for the field
-  mismatch. Timing is immaterial. The verified userspace route requires
-  access to a packet socket; creating one is capability-gated. How often
-  users encounter the defect in practice is unknown.
-- **8.3 Record:** **HIGH for the kernel bounds violation.** The
-  established failure is a kernel read outside the declared frame
-  header, potentially beyond the linear packet data, during interface
-  selection. Allocation-boundary crossing, panic, disclosure, and
-  privilege escalation were not demonstrated.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The patch removes a concrete invalid read while retaining
-  valid one-address control frames. Headers containing both addresses
-  retain their interface lookup. The change uses the existing drop path,
-  and its boundary behavior passed isolated testing.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Developers consulting the PHY API in this stable
+tree, including driver authors looking up the wakeup setter. |
+| 8.2 Trigger | Reading the header or extracting the `phy_may_wakeup()`
+entry exposes the wrong name. I reproduced the latter locally. No
+particular hardware, timing, or privileges are involved. |
+| 8.3 Severity | **LOW.** The documented identifier is wrong. No runtime
+malfunction or documentation-build failure was demonstrated. |
+| 8.4 Trade-off | The benefit is modest and verified: readers get the
+name of an existing API. The change applies cleanly, and its entire
+observable effect in the tested documentation entry is the corrected
+name. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Final synthesis
 
-- **9.1 Record:** Evidence for backporting includes the verified local
-  read, documented reachability, long history, clean application,
-  successful compile, and boundary tests. The limits are restricted
-  exposure, no independent runtime report, and no live-radio test. The
-  separate FCS issue limits what this candidate fixes. None of those
-  limitations undermines the demonstrated A2 defect.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  candidate is also an ancestor of the locally available upstream
-  mainline ref. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+**9.1 Record:** The local defect, exact API match, successful
+documentation test, clean application, and maintainer’s stable-specific
+rationale favor backporting. The limiting factor is low severity. The
+unverified separate stable-list history does not affect the technical
+decision.
 
-| Criterion | Result | Evidence |
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The guards match the verified
-field offsets. The patched object compiled and the isolated predicate
-tests passed. |
-| Fixes a real user-reachable bug | PASS | The documented monitor TX
-path compares an absent A2 on short control headers. |
-| Important issue | PASS | Kernel packet-bounds violation in a reachable
-transmit operation. |
-| Small and contained | PASS | One function, one file, +5/−2. |
-| No new feature or API | PASS | Two validation conditions using
-existing primitives. |
-| Applies to this tree | PASS | Both apply checks and the isolated
-patched build succeeded. |
+| Obviously correct and tested | PASS | The spelling matches the
+implementation, and kernel-doc generated the expected correction. |
+| Fixes a real bug affecting users | PASS | The networking API
+documentation gives developers a nonexistent helper name. |
+| Important runtime issue | FAIL | Severity is low. The defect affects
+documentation accuracy. |
+| Small and contained | PASS | One character in one comment in one
+header. |
+| No new feature or API | PASS | All declarations and executable code
+are identical. |
+| Applies to the local tree | PASS | Dry-run application succeeded
+without adjustment. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  direct bug fix.
-- **9.4 Record:** Backport the candidate on its own technical merits to
-  v7.3.6.
+**9.3 Record:** The requested documentation-fix exception applies. The
+local stable rules exclude trivial spelling changes *without user
+benefit*. Here the spelling determines which kernel API a reader looks
+up, and the PHY maintainer identified that benefit for stable-tree
+developers. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:30) · [Maintainer
+rationale](https://lists.openwall.net/linux-kernel/2026/09/14/1881)
+
+**9.4 Record:** The technical evidence supports backporting the patch as
+written to v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Resolved the exact subject in path-limited upstream history and
-read the commit object. The subject, body, trailers, and author match
-the supplied candidate. Local `master` did not contain the match;
-`origin/master` and `v7.4-rc1` resolved the same object. |
-| 2 | Inspected `git show --numstat -p`, both hunks, the complete
-callback, `struct ieee80211_hdr`, `ETH_ALEN`, `offsetofend`,
-`skb_headlen()`, `ieee80211_hdrlen()`, and `ether_addr_equal()`.
-Verified the change count, offsets, length values, six-byte comparison,
-and drop behavior. |
-| 3 | Ran narrow blames in `tx.c` and `util.c`, followed the comparison
-through its move and helper conversion, and inspected the original diff.
-Release-tag and `HEAD` ancestry checks established the introduction
-dates and local presence. Path-limited file, function-name, and author
-history identified the iterator, rate, queue, and post-FCS changes.
-Checked Berg’s role in `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
-recovered mbox and cover letter. Direct web reads failed, but b4
-recovered the original thread. A supplementary b4 query initially lacked
-configuration; the initialized search returned the series and pull
-traffic. The exact stable-list lookup remained inconclusive. |
-| 5 | Semantic-index tools were unavailable. Used `git grep`, `rg`, and
-source reads to verify callback registration, packet-socket transmission
-and capability checks, downstream A1 uses, queue selection, and sibling
-length guards. Also checked the monitor-injection documentation. |
-| 6 | Verified `HEAD`, Makefile version, reviewed-source identity,
-working-tree and index applicability, zero-fuzz application, and
-compilation in a temporary directory. An isolated harness exercised the
-patched predicates with the local header-length function and kernel
-field definitions. Its first build lacked the kernel’s anonymous-
-structure compiler option. With the configured option, all 65,536 frame-
-control values × 41 linear lengths × 3 radiotap lengths passed. The
-checkout’s `tx.c` still matched `HEAD` afterward. Initial sandbox
-launches failed from `/tmp` inode exhaustion; the repository checks were
-rerun successfully. |
-| 7 | Read Kconfig, `.config`, the subsystem maintainer entry, and the
-latest 20 path-limited subsystem commits to establish scope, enabled
-configuration, and activity. |
-| 8 | Checked the loop filters, packet-socket permission gate, short-
-header cases, and interface assignment against the local code. These
-establish conditional reachability and the invalid read. Live failure
-frequency and consequences beyond that read remain unverified. |
-| 9 | Read this checkout’s stable rules, verified upstream ancestry, and
-assessed the six criteria against the local source, apply checks,
-compile, and predicate tests. |
+| 1 | Identified the repository and `HEAD` with `git rev-parse`, `git
+describe HEAD`, and the Makefile version fields. A path-limited subject
+search identified `d4f90143b9ff`. `git show` verified its author, body,
+and complete trailer list. The matching project directory had no memory
+index. |
+| 2 | Compared the supplied blob IDs and Git diff, checked `--numstat`
+and full-commit `--stat`, and inspected the PM declaration and
+implementation. Confirmed `+1/−1` in one header and the exact API
+spelling. |
+| 3 | Ran line-limited `git blame`, inspected the introducing diff,
+checked ancestry, and searched release snapshots. Reviewed file, author,
+and function-name histories with path limits. Checked maintainer roles
+against `MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`. Retrieved both threads with `b4
+mbox`, including a newer-revision check on v2. Read the two v1 messages
+and four v2 messages and cross-checked the archived posts. Direct Lore
+web requests failed. After initializing the `b4` search configuration,
+the title search returned the six netdev messages, while stable-list-
+filtered queries returned server errors. A separate stable-list thread
+remains unverified. |
+| 5 | Used `git grep`, `rg`, and function-body inspection because
+semcode was unavailable. Verified all three direct callers, the suspend
+call chain, both wakeup-query branches, the neighboring comment, and the
+networking kernel-doc directive. |
+| 6 | Confirmed the working header matched `HEAD`, inspected intervening
+header history, and ran `git apply --check --verbose`. Applied the patch
+to a temporary copy of the local header and ran `tools/docs/kernel-doc`
+before and after. Both runs completed without diagnostics, and the
+output comparison passed. |
+| 7 | Read the Ethernet PHY Library entry in `MAINTAINERS` and the
+latest 20 path-limited commits under `drivers/net/phy/`. |
+| 8 | Compared the source and generated entry. Those checks establish
+the reader-facing defect and bound the impact to documentation. |
+| 9 | Read the checked-out stable rules and evaluated the six requested
+criteria against the diff, local application test, generated
+documentation, and review discussion. |
 
 **YES**
 
- net/mac80211/tx.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ include/linux/phy.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index 65b4cb501ebce..0b04e66122ece 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -2478,7 +2478,9 @@ netdev_tx_t ieee80211_monitor_start_xmit(struct sk_buff *skb,
- 	hdr = (struct ieee80211_hdr *)(skb->data + len_rthdr);
- 	hdrlen = ieee80211_hdrlen(hdr->frame_control);
- 
--	if (skb_headlen(skb) < len_rthdr + hdrlen)
-+	if (skb_headlen(skb) < len_rthdr +
-+			       max_t(int, hdrlen,
-+				     offsetofend(struct ieee80211_hdr, addr1)))
- 		goto fail;
- 
- 	/*
-@@ -2512,7 +2514,8 @@ netdev_tx_t ieee80211_monitor_start_xmit(struct sk_buff *skb,
- 		if (tmp_sdata->vif.type == NL80211_IFTYPE_MONITOR ||
- 		    tmp_sdata->vif.type == NL80211_IFTYPE_AP_VLAN)
- 			continue;
--		if (ether_addr_equal(tmp_sdata->vif.addr, hdr->addr2)) {
-+		if (hdrlen >= offsetofend(struct ieee80211_hdr, addr2) &&
-+		    ether_addr_equal(tmp_sdata->vif.addr, hdr->addr2)) {
- 			sdata = tmp_sdata;
- 			break;
- 		}
+diff --git a/include/linux/phy.h b/include/linux/phy.h
+index 5f8d65868e0ff..da2febc6425ed 100644
+--- a/include/linux/phy.h
++++ b/include/linux/phy.h
+@@ -1697,7 +1697,7 @@ static inline bool phy_can_wakeup(struct phy_device *phydev)
+  * phy_may_wakeup() - indicate whether PHY has wakeup enabled
+  * @phydev: The phy_device struct
+  *
+- * Returns: true/false depending on the PHY driver's device_set_wakeup_enabled()
++ * Returns: true/false depending on the PHY driver's device_set_wakeup_enable()
+  * setting if using the driver model, otherwise the legacy determination.
+  */
+ bool phy_may_wakeup(struct phy_device *phydev);
 -- 
 2.53.0
 
