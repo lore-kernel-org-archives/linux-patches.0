@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873478;
-	b=WKOFpDvMG2f44XfSrdoexD8B0qrfhUfrbKnuCAX6FaOZdFEZ500T/xVAt1ljLvj1BeeA
-	 dOLOAPldj6Qe2clc6sYHHMXOPzIdq2gx1u/pkogFjWgww7h/sFYDIuMGbwaCbRUYtaFgA
-	 /uCfTJP8Cz/uWwM6/G7dBIiwJY7TtnWow8+252Z+dRX/HBh3seiDVagDlpQlPwSzQYIH+
-	 fhdvlQxj+nZnGlSn0FoSnBoUVPnxkMyf0Z4ItFOhZfpFU8mn6nUQ0FQSxDwarz6xO+pGw
-	 kVUv+HN7p0mKYeo9o1d4q/wBLOp518p7C+o4QRYNC1AdoJtS53VWtjDIQNVl1/YWqbQ==
+	t=1797873479;
+	b=J5UO23VPHMVF1lMn+3jy6Ww7Hc8g2OPN4er/iB4MY3xsNA+wKG96k9qB7HuLC3r+dPOt
+	 3DFTErqKO0BSxxSBmOxQLJ2Z+HeGjQ3WY5pXJ7pvzv+dYucApUlU0pnqORsOMSgqZHXED
+	 3rjaQHiiFPCfaPC+C9IOFEy4GyVWV8cvVWkX6SJ4+Y7z5L5gf4JDCg5rXeJTxJPkgt5dm
+	 kkfPq38Ig1+El5CL65FXcOamD1+LnBTWTSk3NVmekt3txl3m3ciT1zLTAQsaTEVzI+lwH
+	 n2iQjf+0nmrkC4ZrxoP3CgsQernFllMPLY/ZgqkzUXg6eA0Gd5luhSNff0nYFhYAdlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZyexUiyOuTafZdMX6stJMl6kjRTfDtTv0NDgq9U0rpw=;
-	b=2fjMud3YU/N8iT+M80CLaSF4N9FuA5/Wtz37+oI1ykDUjyL3G0h+4tIm1FxJ+Vmqbosn
-	 eBTe2fcQ9NHB+h+vEXDo5ucYvn8lwGDyq5got3Me8dPV7eyvHZwuitR4/ijkkSnDHfxYb
-	 lfE4Hyap3weCy7dz9IPgB841e4UPsx08f8eRi5F00jHaQMPcQGyvNLy25WhD5quxaIBnI
-	 qptyM2lO94wl81UgnT08+gQ4FBzbgEgCLqKdbs6BMbTWjPIYFAXpvQS3pGG1e5NbEktGU
-	 Jmjesp+PB1/HfUvQMS6PACaS3nmbKnGCwDecifuQHxnslAGyMFLcRcWy+yWk0vyiwiw==
+	bh=hxjFRsd1o7yjPvYqFQLbD1abjp2yHZ1WHW70JooLqFI=;
+	b=ooYc1mo82lM6Jq8w6bzNXp0M77mKnV3Zr42FGqz15mDT7F4Ziempzo0C/eJBZhhzlC3c
+	 xGinojbvgxKmu5FwcQ1n4bMxcVYxNT9c6DV5GLEKzKk9EbjJmgefekeUqHy5w4PtyWVw4
+	 5TQ3dOxOv88YUYtKx3ze9FxzgIFG/lxOdZiAQoJmdcNAuxnjvCcP2QYDpcU0K7uMrtQQH
+	 xNdINmCXouUL3p25j0/TUzG1Z/cxymzeV+XHSBGD/QkOqIFHRhVAPd1pdp4MHiNcigO2Z
+	 w8vz63PGIPRg7rj9FulBKbeE5knKzBZXJscF7CGqHXJp0GylfvIKfYAi2MtRmPG7C/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XX5Po+V6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN9PBSC1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2CE6072A12;
-	Mon, 21 Dec 2026 17:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 518F96072A26;
+	Mon, 21 Dec 2026 17:17:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XX5Po+V6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28A01F000E8;
-	Mon, 21 Dec 2026 17:17:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN9PBSC1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0CD1F00AC4;
+	Mon, 21 Dec 2026 17:17:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873477;
-	bh=ZyexUiyOuTafZdMX6stJMl6kjRTfDtTv0NDgq9U0rpw=;
+	s=k20260515; t=1797873479;
+	bh=hxjFRsd1o7yjPvYqFQLbD1abjp2yHZ1WHW70JooLqFI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XX5Po+V6Gmbiyd7xfZZAk3GGHQ1b2gPveNtBl07rhJ8aB/wyMPcCH32DVxkcfxSJj
-	 VUmRgWjNrLlpnx0vQnS9kdfQM7aM8e6tnf5Pg0WR6ruHvm/wI803Oe7tYzWeKrbk24
-	 m8bpwccAG/uiQnqbdg8Wv3VeVgq9dOlTM2oqIlrSiJrqX+9LIFcEEtG/6vxy8IzS1I
-	 E3sN12X9VFC8yeV/B2VS8vt/bT5SdYvrlAwEPH+41cOq5+vBds4Kk+NbrsybEYCW4G
-	 8plxwkc0tCLHZUEsUA0lRtK7t/VNjUQbX1Ga29x66+CaCz7PCGhqESowByuvfbsNk1
-	 kWifStVgMMgFw==
+	b=GN9PBSC14DxKVOBI0vHe4Ct2l2UD1id/Mqn+Eg7byXqspHyXXm8Y25lcGqtVcd27g
+	 PqmymgVPn9kvjYvYbqjZMKIoxbdCGZjop+tpjuWcLu/3/mKKkYH0q8VmiJ0wQEJJxg
+	 4hSSlh+iyZNXqbPh+N8acSvumEx/k5ZaiG5uwSILsa0vYgNUzCR1BflivJa0/LMONd
+	 X3nbETYR2WpRk2qkiFg4l3G92d/45XPqhMZEkATfxM2n/m7a61QWoBX0Sxv9F0t9/2
+	 NBw4uFela/NmByZDv/SJLZJUWvJl7U5lm7cJABdm9foiqfnTAvJvg7+oW96NTYcOPF
+	 qkAhqeD+op9LA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Steve Grubb <sgrubb@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Eli Billauer <eli.billauer@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: preserve socketpair output on setup failure
-Date: Mon, 21 Dec 2026 11:51:05 -0500
-Message-ID: <20261221171316.1184659-150-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] char: xillybus: Remove duplicate error path code
+Date: Mon, 21 Dec 2026 11:51:06 -0500
+Message-ID: <20261221171316.1184659-151-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,368 +68,220 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Steve Grubb <sgrubb@redhat.com>
+From: Eli Billauer <eli.billauer@gmail.com>
 
-[ Upstream commit 65734bbe4a9fb78fca55b27c969656bfad1c7dc3 ]
+[ Upstream commit ca263d97a83cd6e2e646197e46396519ac57dcb6 ]
 
-socketpair() writes the reserved descriptor numbers to userspace before
-creating the sockets and their file objects. A later failure therefore
-leaves a modified caller's array despite returning an error, contrary to
-POSIX. For example, socketpair(AF_UNIX, SOCK_STREAM, -1, fd) returns
-EPROTONOSUPPORT but replaces the array's sentinel values with unused fd
-numbers.
+Remove dedicated code for the error path, which is both redundant and
+incorrect: It calls kref_put() before mutex_unlock(&chan->lock). As
+kref_put() may result in releasing the memory containing the mutex, this
+could lead to UAF.
 
-Defer the output stores until both file objects have been created, before
-installing either descriptor. If a store faults, drop both file references
-before releasing the reserved descriptor slots. Keep the early descriptor
-reservation and the existing setup-failure cleanup paths.
-
-In practice, I doubt anyone notices. But this aligns with the expected
-behavior
-
-Signed-off-by: Steve Grubb <sgrubb@redhat.com>
-Link: https://patch.msgid.link/JyK226D0S5CWGUpAC4MO4A@redhat.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: Deepseek:v4-pro Kimi:K2.6 ChatGPT:GPT-5.5 Claude:Sonnet-4.6
+Assisted-by: Sashiko-0.2.5:gemini-3.1-pro-preview
+Signed-off-by: Eli Billauer <eli.billauer@gmail.com>
+Link: https://patch.msgid.link/20261009074557.19996-3-eli.billauer@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `65734bbe4a9f` to the checked-out v7.3.6 tree.** On this
-tree, `socketpair()` can return `EPROTONOSUPPORT` after overwriting both
-entries of a valid output array with descriptor numbers it never
-installs. That violates a documented guarantee applications can rely on
-during error handling. The patch fixes the ordering in one function and
-applies cleanly. Its benefit is syscall correctness. The evidence
-establishes neither a crash nor a security issue. [Local socketpair
-implementation](/home/sasha/linux-cve/net/socket.c:1839) · [POSIX
-return-value specification](https://man7.org/linux/man-
-pages/man3/socketpair.3p.html) · [Linux
-socketpair(2)](https://man7.org/linux/man-pages/man2/socketpair.2.html)
+# Analysis: char: xillybus: Remove duplicate error path code (upstream
+ca263d97a83cd)
 
-### Phase 1 — Commit message
+The local tree is **v7.3.6**. The buggy error path is present here and
+the patch applies cleanly.
 
-| Step | Record |
-|---|---|
-| 1.1 | Record: The subsystem is `net`, the verb is *preserve*, and the
-intent is to leave the caller’s output intact when socketpair setup
-fails. |
-| 1.2 | Record: The complete trailers are `Signed-off-by: Steve Grubb
-<sgrubb@redhat.com>`, `Link:
-https://patch.msgid.link/JyK226D0S5CWGUpAC4MO4A@redhat.com`, and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
-reporter, tester, reviewer, acknowledgement, `Fixes`, or stable
-trailers. |
-| 1.3 | Record: The author gives a concrete example. With a writable
-array containing sentinels, `socketpair(AF_UNIX, SOCK_STREAM, -1, fd)`
-returns an unsupported-protocol error after replacing both sentinels.
-The cause is the two stores before socket creation. The message names no
-affected release and expresses doubt that applications commonly notice.
-[Original submission](https://lists.openwall.net/netdev/2026/09/10/523)
-|
-| 1.4 | Record: This is an explicit correctness fix. The observable
-defect is the change to caller-owned memory on an error return. |
+## Phase 1: Commit message forensics
+- **1.1** Record: subsystem is `char: xillybus` (the XillyUSB driver).
+  The verb is "Remove", which reads like a cleanup, but the body says it
+  is a UAF fix.
+- **1.2** Record: tags are two Assisted-by (LLM tools plus Sashiko), the
+  author's SoB (Eli Billauer, the driver author), Greg KH's SoB and a
+  Link to the v6 2/7 posting. There is no Fixes:, Reported-by:, Tested-
+  by: or Cc: stable.
+- **1.3** Record: in the `unmutex_fail` path, `kref_put(&xdev->kref,
+  cleanup_dev)` runs before `mutex_unlock(&chan->lock)`. If that put
+  drops the last reference, `cleanup_dev()` frees `xdev->channels`,
+  which holds the mutex. The unlock then writes to freed memory.
+- **1.4** Record: yes, this is a hidden bug fix. Up to v3 the author's
+  changelog said the ordering "makes no difference". Greg pointed to
+  Sashiko's review of v3, and from v4 on the changelog names the UAF.
 
-### Phase 2 — Diff and ownership
+## Phase 2: Diff analysis
+- **2.1** Record: one file, `xillyusb.c`, +1/−5, all in
+  `xillyusb_open()`. Surgical.
+- **2.2** Record:
+  - Before: the early-failure gotos (device error, bad mode, O_NONBLOCK
+    rejection, -EBUSY) jump to `unmutex_fail`, which does kref_put and
+    then mutex_unlock.
+  - After: the `unmutex_fail` label moves in front of the existing
+    `mutex_unlock(); kref_put(); return rc;` tail, so the unlock comes
+    first.
+- **2.3** Record: the bug class is UAF from lock/refcount ordering. The
+  fix unlocks the mutex before the put that can free it.
+- **2.4** Record: obviously correct. The shared tail is the same
+  sequence the other error paths already use, and the fix adds no new
+  locking. Regression risk is close to zero.
 
-| Step | Record |
-|---|---|
-| 2.1 | Record: Only `net/socket.c` changes, with 11 insertions and 12
-deletions in `__sys_socketpair()`. |
-| 2.2 | Record: The first edit updates the reservation comment. The
-second removes both output stores immediately after descriptor
-reservation. The third puts them after both `sock_alloc_file()` calls
-and before auditing or installing either descriptor. A store error now
-drops both file references and takes the existing descriptor-release
-exit. |
-| 2.3 | Record: The bug is premature publication. The old setup-error
-paths correctly release the reserved slots, but that cleanup cannot undo
-the earlier writes to userspace. Deferring the stores covers socket
-creation, security-hook rejection, protocol pairing, and file allocation
-failures. |
-| 2.4 | Record: At the new store site, the function owns two files and
-two reserved slots. On error, two `fput()` calls drop the file
-references and two `put_unused_fd()` calls release the slots. Two
-limitations matter. If only the second store faults, the first entry can
-still change, as it could before. If the buffer is invalid and setup
-also fails, the setup error can now take precedence over `EFAULT`.
-[Socket file allocation](/home/sasha/linux-cve/net/socket.c:550) ·
-[Descriptor installation and ownership](/home/sasha/linux-
-cve/fs/file.c:679) |
+## Phase 3: Git history
+- **3.1** Record: `git blame` shows the misordered `kref_put` came from
+  282a4b71816b6, "Prevent use-after-free due to race condition" (2022).
+  That commit moved `kref_get` to the top of open and added the put in
+  `unmutex_fail` in the wrong place. The label itself dates from
+  a53d1202aef12 (v5.14, driver introduction).
+- **3.2** Record: no Fixes: tag. The effective culprit, 282a4b71816b6,
+  is in this tree.
+- **3.3** Record: this is patch 2/7 of the "Harden driver" series. Patch
+  1/7 (305876de50cc6) touches `fifo_init()` and `setup_channels()`,
+  which are separate hunks. `git apply --check` on v7.3.6 succeeds with
+  only a 3-line offset, so the patch stands alone.
+- **3.4** Record: Eli Billauer wrote the driver and maintains it.
+- **3.5** Record: no dependencies.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1** Record:
+  - `b4 dig -a` found v1 (2026-06-30), v3, v4, v5 and v6 (2026-10-09,
+    the applied version).
+  - Greg's reply to v3 2/7 said "some sashiko comments seem like this
+    might not be the correct changelog text". The changelog was
+    rewritten in v4 to describe the UAF.
+  - There were no NAKs. Greg's other comments were about a clang build
+    error in v1 (6/7) and guard()+goto in 1/7, neither of which touches
+    this patch.
+- **4.2** Record: Greg (char/misc maintainer) reviewed and applied the
+  series.
+- **4.3** Record: there is no external bug report. The bug was found by
+  AI-assisted review and Sashiko.
+- **4.4** Record: the series is 7 patches. The other six are hardening
+  and arithmetic changes and are not needed for this one.
+- **4.5** Record: a lei search of the stable list for xillybus since
+  2026-07 found nothing.
 
-| Step | Record |
-|---|---|
-| 3.1 | Record: Blame assigns both early stores to Al Viro’s
-`016a266bdfeda`, *socketpair(): allocate descriptors first*. Its diff
-shows that the stores previously followed file creation. The introducing
-commit is absent from v4.14, present in v4.15, and an ancestor of this
-checkout. |
-| 3.2 | Record: There is no `Fixes` trailer to follow. I inspected the
-blame-identified commit directly. Its stated purpose was to simplify
-failure exits. |
-| 3.3 | Record: Intervening changes include `6debc8d834ebc`, which
-introduced the syscall helper, and `d47cd9450d3b1`, which added the
-socketpair security hook. Both early stores survived those changes. The
-submission is a standalone `1/1` patch. |
-| 3.4 | Record: The path-limited author history shows earlier networking
-contributions by Steve Grubb, including `d6fe3945b42d0` and
-`5bdb98868062c`. The general networking maintainer list names Jakub
-Kicinski, the committer. It does not list Grubb as a general networking
-maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:19014) |
-| 3.5 | Record: No prerequisite is needed. Every helper the patch uses
-exists locally, and the entire local file matches the candidate’s parent
-blob. |
+## Phase 5: Code semantics
+- **5.1** Record: only `xillyusb_open()` is modified.
+- **5.2** Record: the only caller is `.open` in the driver's fops
+  (xillyusb.c:1897), so any `open()` of a /dev/xillyusb_* node reaches
+  it.
+- **5.3** Record: `cleanup_dev()` deallocates the endpoints, destroys
+  the workqueue, calls `usb_put_dev()`, then `kfree(xdev->channels)` and
+  `kfree(xdev)`. `chan->lock` lives inside `xdev->channels[]`.
+- **5.4** Record: the race goes like this:
+  1. `open()` takes its reference under `kref_mutex`, then gets
+     preempted before `mutex_lock(&chan->lock)`.
+  2. `xillyusb_disconnect()` runs to completion. It sets `xdev->error`
+     through `report_io_error()`, which takes an extra reference for the
+     work item. Its per-channel lock loop goes through uncontended, and
+     it drops its own reference.
+  3. `wakeup_all()` drops the work item's reference. The open's
+     reference is now the last one.
+  4. `open()` locks `chan->lock`, sees `xdev->error`, jumps to
+     `unmutex_fail`, and its `kref_put` calls `cleanup_dev`, which frees
+     the channels.
+  5. `mutex_unlock()` then runs on freed memory.
 
-### Phase 4 — Mailing list and external evidence
+  The trigger is open() racing with USB unplug. Any user with access to
+the device node can hit it.
+- **5.5** Record: every other kref_put in the driver is already ordered
+  correctly (lines 609, 1421, 1772, 2262).
 
-| Step | Record |
-|---|---|
-| 4.1 | Record: `b4 dig` matched the submission by patch ID. `-a` found
-one revision, v1, dated September 10, 2026. The automated review
-identified the two-store partial-write case and asked that the earlier
-ordering change be documented. The retrieved thread contains no human
-NAK, request for a stable backport, or later revision. [Original
-thread](https://patch.msgid.link/JyK226D0S5CWGUpAC4MO4A@redhat.com) ·
-[Review reply](https://lists.openwall.net/netdev/2026/09/11/364) |
-| 4.2 | Record: `b4 dig -w` showed netdev and networking maintainers
-David Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni among the
-recipients, along with Kuniyuki Iwashima, Willem de Bruijn, Simon
-Horman, and Shuah Khan. Kicinski signed off. The thread supplies no
-independent human review or test attestation. [Submission and
-recipients](https://lists.openwall.net/netdev/2026/09/10/523) |
-| 4.3 | Record: The linked submission contains the author’s example. The
-archive search found no independent incident report for it. The POSIX
-specification and Linux manual both document preservation of the output
-array on failure. The number of affected applications is unknown. [POSIX
-socketpair()](https://man7.org/linux/man-pages/man3/socketpair.3p.html)
-· [Linux socketpair(2)](https://man7.org/linux/man-
-pages/man2/socketpair.2.html) |
-| 4.4 | Record: The author and subject search returned the submission,
-automated review, and application notification. No companion patch or
-test dependency surfaced. |
-| 4.5 | Record: Stable-list queries for the subject and the underlying
-sentinel behavior returned no matching discussion. I found no technical
-objection specific to this stable tree. |
+## Phase 6: Local tree
+- **6.1** Record: the buggy code is at xillyusb.c:1425-1428 in v7.3.6
+  and has been there since 282a4b71816b6 (2022).
+- **6.2** Record: applies cleanly (offset 3).
+- **6.3** Record: no earlier fix for this is in the tree.
 
-### Phase 5 — Code semantics and reachability
+## Phase 7: Subsystem
+- **7.1** Record: a peripheral driver, used only with XillyUSB FPGA
+  hardware.
+- **7.2** Record: mature, low-churn code, with occasional fixes from its
+  author.
 
-| Step | Record |
-|---|---|
-| 5.1 | Record: `__sys_socketpair()` is the sole modified function. |
-| 5.2 | Record: There are three direct call sites in the searched kernel
-sources. The native `socketpair` syscall calls the helper directly. The
-native and compat `socketcall` dispatchers also call it for
-`SYS_SOCKETPAIR`. All three run on behalf of a userspace caller. [Native
-syscall](/home/sasha/linux-cve/net/socket.c:1931) · [Native
-dispatcher](/home/sasha/linux-cve/net/socket.c:3255) · [Compat
-dispatcher](/home/sasha/linux-cve/net/compat.c:467) |
-| 5.3 | Record: The helper reserves slots, creates two sockets, runs the
-security hook and protocol pairing operation, allocates two files,
-audits the pair, and installs the files. `sock_alloc_file()` releases
-its socket on allocation failure. Once it succeeds, the socket is
-associated with the file, which explains the use of `fput()` on the new
-exit. [Socket file allocation](/home/sasha/linux-cve/net/socket.c:550) ·
-[Socket file release](/home/sasha/linux-cve/net/socket.c:1524) |
-| 5.4 | Record: For the reported example, `sock_create()` calls
-`__sock_create()`, which dispatches to the family’s `create` operation.
-AF_UNIX registers `unix_create()`. It rejects protocol `-1` with
-`-EPROTONOSUPPORT`. On local HEAD, both output stores have already run
-at that point. [Family dispatch](/home/sasha/linux-
-cve/net/socket.c:1676) · [AF_UNIX protocol check](/home/sasha/linux-
-cve/net/unix/af_unix.c:1149) |
-| 5.5 | Record: `do_pipe2()` provides a local comparison. It prepares
-both files before copying the descriptor numbers, drops both references
-and reservations on a copy fault, and installs the files after
-successful output. [Pipe implementation](/home/sasha/linux-
-cve/fs/pipe.c:1115) |
+## Phase 8: Impact and risk
+- **8.1** Record: only users of XillyUSB hardware are affected.
+- **8.2** Record: needs open() racing with a device unplug. The window
+  is narrow but real, and it can be reached without privileges beyond
+  device node access.
+- **8.3** Record: UAF on a mutex in freed slab memory, which can corrupt
+  memory or oops. Severity HIGH.
+- **8.4** Record: benefit is moderate (a real UAF in a niche driver) and
+  risk is negligible (a 1-line label move), so the ratio is clearly
+  favorable.
 
-### Phase 6 — Applicability to the checkout
+## Phase 9: Synthesis
+- **For:** it fixes a real UAF, and the change is tiny and obviously
+  correct. It came from the driver author and was applied by Greg.
+  Sashiko and Greg's review confirmed the problem. It applies
+  standalone.
+- **Against:** a niche driver, a narrow race, and no in-the-field
+  report.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Fixes a real bug: PASS. The race path was traced in code.
+  3. Important issue: PASS. It is a UAF.
+  4. Small and contained: PASS. +1/−5.
+  5. No new features: PASS.
+  6. Applies to the local tree: PASS.
+- **Exception category:** none applies.
 
-| Step | Record |
-|---|---|
-| 6.1 | Record: `git describe HEAD` gives `v7.3.6`, at `1a0388846138e`.
-The two premature stores are at lines 1868 and 1872, before the first
-`sock_create()` at line 1881. [Local code](/home/sasha/linux-
-cve/net/socket.c:1868) |
-| 6.2 | Record: **Clean apply.** Both `HEAD:net/socket.c` and the
-candidate’s parent resolve to blob
-`c05d86e63abf7d2205ffa983322e9261e5c1884a`. `git apply --check
---verbose` succeeded without modifying the checkout. |
-| 6.3 | Record: The local code still exhibits the defect. The path-
-limited history search found no equivalent correction, and the candidate
-itself is not an ancestor of HEAD. |
+## Verification
+- [Phase 1] Read the upstream commit ca263d97a83cd in linux-next/master:
+  the tags are as listed and there is no Fixes: tag.
+- [Phase 2] Read `xillyusb_open()` in v7.3.6: `unmutex_fail` does
+  kref_put and then mutex_unlock (lines 1425-1428).
+- [Phase 3] `git blame`: the put in `unmutex_fail` came from
+  282a4b71816b6 and the label from a53d1202aef12.
+- [Phase 3] `git show 305876de50cc6` (1/7): it changes different
+  functions, so it is not a prerequisite.
+- [Phase 3] `git apply --check`: succeeds on v7.3.6, Hunk #1 at offset
+  3.
+- [Phase 4] `b4 dig -a`: v1 through v6 found. Thread mboxes for v1, v3,
+  v4 and v6 were downloaded and the replies read. Greg's v3 2/7 reply
+  cited Sashiko on the changelog. No NAKs.
+- [Phase 4] `lei` search of the stable list: no prior discussion.
+- [Phase 5] Read `cleanup_dev()`: it frees `xdev->channels`, which
+  contains `chan->lock`.
+- [Phase 5] Read `xillyusb_disconnect()`, `report_io_error()` and
+  `wakeup_all()`: confirmed how the reference counts drop, which makes
+  the open's reference the last one in the race.
+- [Phase 5] Read `xillybus_find_inode()` and the fops wiring: open is
+  reachable from userspace.
+- [Phase 6] `git describe`: v7.3.6, and the buggy code is present.
+- UNVERIFIED: nobody has reproduced the race. The case rests on code
+  reading and on Sashiko's and the maintainer's confirmation.
 
-### Phase 7 — Subsystem context
-
-| Step | Record |
-|---|---|
-| 7.1 | Record: **CORE** networking syscall code. The helper is shared
-across socket families and syscall entry points. The checkout’s
-configuration enables both `CONFIG_NET` and `CONFIG_UNIX`. |
-| 7.2 | Record: Networking is actively maintained. The latest 20 local
-`net/` commits include fixes in Bluetooth, netlink, TCP, IPv6, and other
-networking code. Blame independently establishes that this particular
-ordering dates to 2017. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record |
-|---|---|
-| 8.1 | Record: Affected callers are applications using `socketpair()`
-that encounter a setup failure after both slots have been reserved. An
-application with a valid output array can observe the bug directly. |
-| 8.2 | Record: The unsupported-protocol case is deterministic and needs
-no race. I ran the author’s example as UID 1000 with zero effective
-capabilities on the separate running host. It returned `-1` with
-`EPROTONOSUPPORT` and changed `[-71, -72]` to `[4, 5]`. The frequency in
-production is unverified. |
-| 8.3 | Record: **MEDIUM** for syscall correctness. The caller loses
-both prior values and receives numbers for descriptors the failed call
-never installed. The verified consequence ends there. |
-| 8.4 | Record: **Moderate benefit, low regression risk.** The patch
-restores a documented guarantee across several real setup-error paths.
-The concrete trade-off is that a bad output pointer can be detected
-later, after setup work, and a competing setup error can determine the
-returned errno. The second-store fault limitation predates the patch. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The evidence for backporting is a reproducible
-userspace-visible regression, an exact match to the local source,
-balanced cleanup, and a clean application. The considerations against
-are limited evidence of production impact, later detection of an invalid
-output pointer, and the remaining partial-write case. Independent
-production impact and an end-to-end run of a patched v7.3.6 kernel
-remain unverified.
-
-**9.2 Record:** I applied the checklist against the checked-out rules.
-[Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Assessment |
-|---|---|
-| Obviously correct and tested | **PASS.** An isolated harness compiled
-the exact old and new function bodies. Eleven cases per version verified
-output values, return codes, simulated resource ownership, and
-installation behavior. Kernel helpers were stubbed. |
-| Fixes a real user-visible bug | **PASS.** The local source trace, host
-observation, and before-and-after harness agree. |
-| Fixes an important issue | **PASS.** A failed public syscall
-overwrites a valid output buffer contrary to its documented contract.
-That is a concrete stable-user benefit at medium severity. |
-| Small and contained | **PASS.** One function, one file, 11 insertions
-and 12 deletions. |
-| No new feature or API | **PASS.** The existing syscall signature and
-successful output are preserved. |
-| Applies to this tree | **PASS.** Identical preimage and successful
-`git apply --check`. |
-
-**9.3 Record:** No exception category is needed. This qualifies as an
-ordinary syscall correctness fix.
-
-**9.4 Record:** Backport the commit as written to v7.3.6. It corrects
-the documented setup-failure behavior without a prerequisite or local
-adjustment.
-
-### Verification
-
-- **Phase 1.** Compared the supplied message, all trailers, author, and
-  committer with `git show -s --format=fuller 65734bbe4a9f`. The
-  original submission corroborated the example and the author’s
-  assessment of its practical impact.
-- **Phase 2.** Compared the preimage and postimage blobs, checked
-  `--numstat` and `diff-tree`, and read the full function and file-
-  release helpers. These establish the edit counts, store order, cleanup
-  ownership, partial-write limitation, and error precedence.
-- **Phase 3.** Ran line-limited `git blame`, inspected `git show
-  016a266bdfeda`, and tested ancestry against v4.14, v4.15, and HEAD.
-  Path-limited file, function, and author histories identified the
-  intervening changes. Checked `MAINTAINERS` for the networking roles.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read all three
-  thread messages and the full automated review. Queried the archive for
-  related submissions, the example, and stable-list discussion. Direct
-  archive web fetches failed, so I used b4 and the public netdev mirror.
-  The Open Group site returned HTTP 403, so I verified the requirement
-  in the reproduced POSIX specification and the Linux manual.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, syscall tables,
-  and direct source reads to locate the three callers, trace AF_UNIX
-  dispatch, check file ownership, and compare `do_pipe2()`.
-- **Phase 6.** Checked the Makefile version, `git describe HEAD`, both
-  file blob IDs, ancestry, local history, and `git apply --check`. The
-  reviewed file had no working-tree changes. Initial sandbox launches
-  failed because `/tmp` had exhausted its inodes; the subsequent checks
-  completed.
-- **Phase 7.** Read the networking Makefiles, Kconfig, local `.config`,
-  and latest 20 path-limited `net/` commits. These establish that the
-  reported AF_UNIX path is configured and that the subsystem is active.
-- **Phase 8.** Checked host release, UID, and effective capabilities
-  before interpreting the live observation. The host was
-  `7.3.4+deb14-amd64`. Separately, the exact-function harness exercised
-  success, each descriptor reservation, each socket creation, the
-  security hook, protocol pairing, each file allocation, and each
-  userspace store. All 22 before-and-after expectations passed,
-  including the partial first-entry update on a second-store fault.
-- **Phase 9.** Read the local stable rules and confirmed upstream
-  ancestry on `origin/master`. The verdict relies on the verified
-  syscall contract, local control flow, and clean applicability.
-  Production incidence and full-kernel runtime testing of the patched
-  checkout remain **unverified**.
+This is a one-line reordering that fixes a real use-after-free in the
+XillyUSB open error path. It is self-contained, applies cleanly to
+v7.3.6 and carries essentially no regression risk.
 
 **YES**
 
- net/socket.c | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ drivers/char/xillybus/xillyusb.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/net/socket.c b/net/socket.c
-index 13b4755d65517..ed89e3b130afd 100644
---- a/net/socket.c
-+++ b/net/socket.c
-@@ -1851,10 +1851,7 @@ int __sys_socketpair(int family, int type, int protocol, int __user *usockvec)
- 	if (SOCK_NONBLOCK != O_NONBLOCK && (flags & SOCK_NONBLOCK))
- 		flags = (flags & ~SOCK_NONBLOCK) | O_NONBLOCK;
+diff --git a/drivers/char/xillybus/xillyusb.c b/drivers/char/xillybus/xillyusb.c
+index 34e7ad3bcab36..4215a936bc9e0 100644
+--- a/drivers/char/xillybus/xillyusb.c
++++ b/drivers/char/xillybus/xillyusb.c
+@@ -1416,16 +1416,12 @@ static int xillyusb_open(struct inode *inode, struct file *filp)
+ 	if (filp->f_mode & FMODE_WRITE)
+ 		chan->open_for_write = 0;
  
--	/*
--	 * reserve descriptors and make sure we won't fail
--	 * to return them to userland.
--	 */
-+	/* Reserve both descriptors before creating the sockets. */
- 	fd1 = get_unused_fd_flags(flags);
- 	if (unlikely(fd1 < 0))
- 		return fd1;
-@@ -1865,14 +1862,6 @@ int __sys_socketpair(int family, int type, int protocol, int __user *usockvec)
- 		return fd2;
- 	}
++unmutex_fail:
+ 	mutex_unlock(&chan->lock);
  
--	err = put_user(fd1, &usockvec[0]);
--	if (err)
--		goto out;
+ 	kref_put(&xdev->kref, cleanup_dev);
+ 
+ 	return rc;
 -
--	err = put_user(fd2, &usockvec[1]);
--	if (err)
--		goto out;
--
- 	/*
- 	 * Obtain the first socket and check if the underlying protocol
- 	 * supports the socketpair call.
-@@ -1916,6 +1905,16 @@ int __sys_socketpair(int family, int type, int protocol, int __user *usockvec)
- 		goto out;
- 	}
+-unmutex_fail:
+-	kref_put(&xdev->kref, cleanup_dev);
+-	mutex_unlock(&chan->lock);
+-	return rc;
+ }
  
-+	/* Publish the descriptors now that it shouldn't fail. */
-+	err = put_user(fd1, &usockvec[0]);
-+	if (!err)
-+		err = put_user(fd2, &usockvec[1]);
-+	if (err) {
-+		fput(newfile2);
-+		fput(newfile1);
-+		goto out;
-+	}
-+
- 	audit_fd_pair(fd1, fd2);
- 
- 	fd_install(fd1, newfile1);
+ static ssize_t xillyusb_read(struct file *filp, char __user *userbuf,
 -- 
 2.53.0
 
