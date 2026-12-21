@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874527;
-	b=y69JqBeD+C1W5BJC02OPweUq1SQ3QkAgwgUCV1PSP9Y9ylh41JDOavhZ7rpcN55fFX7O
-	 AJs4OnZgrwLQ0vjypV2K9JKJvUiZlk3rclrNj8mRmobtC2Cso1ueVqppdFXD7rnF54LGz
-	 Z2aVFEyD6ia+k0htRb+2OqN2ofsxIUfBLgfCg6vX27gx02lKLaw0hkrzJWgGmrqeZG35T
-	 i0tJUNTZ5UHp0rWE9bODdEaCaFpjtYlhMNMc7HR8+q9nY4Opk2NtOZwiiKQUikR2m3geQ
-	 tX4kck/MYXNM+TzA6D3jLo9RiuqfN0MhrKe9zDDoNvyKTeUD130NVffj8dFXEDtSluA==
+	t=1797874528;
+	b=RrySqE1ia8B2DdO7Kg7uSBiRMjTxcuFhZ6sp3i/cMNoutvmLSP04Q3CHjMHIZI7DDq8R
+	 2Z+qr8FpoUwHQOiof4IypwWLlRBSzM56OpKdkmqjNyH2XKXeYQNGbl+2Zy+z7rfI4Vfdy
+	 h9egeYStpXwiTPv75UI8N/2DKDFrEuXvhdsuM1ZAquNPsRWdIddTcgMRvrp2OwwmxFTy2
+	 q7hHVGm3Gz8HDasiWKIov8u//5G7m8e3D9+yj70NEDXy57TsM1zLMb5X8Ts6sDXiUHFZg
+	 lvfJO0Q3gyrBfgQ1ajJegT0j2arYbURD6qW6a2xTk0pQxMsefGgwwyw8r4bX/7bXprw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874528;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=LbrA4qc9Qvj4xYCur5W01DpciMNHirQBdAPJvbZdX2I=;
-	b=mdQMEaRTl+P0BXbYZVQ9AWQpRKAydZliIxeSYhigsqjPn8cs/sLwWgObx8e+QdJynGAs
-	 yTFqm12p7vLj2zCA4wnY7ykFcTjv0bjsUi8TEuj0MgCiZCK7+OcjrhV+r1V98BICaHXUa
-	 ZE8Gv4HPzKLQS7QElOytvFn+s4zh0newrwSmgFAZQ37CwKI2KID4Xoj3S7guCUDL6pCHD
-	 aY4ihVwWg5Vo4BHic+tYx6723a9+K3e3MoX+oV5xjG8pTgqxl1iLhQ8lH5HOh6RwAZJc1
-	 DdSCp+iqSiIZd6EQ4+egzZUiFBJM84ESvlzD9ANh2AbrOLIJ+vdgN+lAa2GoJLlpNMA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=BuUIpmN/L/J7Q2bYtMC2mo9RAEKsBNbDoFk5h18/kME=;
+	b=FvwNrY69DBhTrdaAqstZdXzZy7WQZM1fq1654qgIBIXOaCdFtIoaRWGe7dLfF+eGL18O
+	 ueJsttuupaWEGRrozH3GlxniX7qtRqqx8Q9Z/+amrpFgRX4mxCkpRf5lhTuat9sr8cMWe
+	 gsOKPYopNnKTBVfHBShvrc9JR7GYpT85MpOBeIjU7PuvCj27j6BrrTcogPu45zdBjm9ee
+	 bvMTzuj2A7ivCJ80DpImQx55CxM0X207fOC3KExETxjNgHGIoiqvzl6tiRCKs36lGeVkW
+	 tVXl5Y5dGzc8I0kaYEfru9qtCqT/NKEJlAm22kC5X4GP9JP/WJuo1heeAFV3tUfYzZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNXa9gkP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnmxwMWP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5C5607F8D1;
-	Mon, 21 Dec 2026 17:35:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E9C607F8EA;
+	Mon, 21 Dec 2026 17:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNXa9gkP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799561F000DD;
-	Mon, 21 Dec 2026 17:35:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnmxwMWP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 555D11F000DD;
+	Mon, 21 Dec 2026 17:35:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874526;
-	bh=LbrA4qc9Qvj4xYCur5W01DpciMNHirQBdAPJvbZdX2I=;
+	s=k20260515; t=1797874528;
+	bh=BuUIpmN/L/J7Q2bYtMC2mo9RAEKsBNbDoFk5h18/kME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LNXa9gkPniV33lypaROnCVV1IOMpd/5fpitPjyiko7HiWp0iFJcuFJ6ADScYVrM/w
-	 zfIJ/QBvFcXHLJYWTPmgZv0wlphQiBR+mMoOQ7vU/5OaK+W/hDZlPKxPkbmKwpB42x
-	 F8BVNWSATR//8tSDDfRSTkamIkqbsRHNfkjZlfu0z1S7IWW71Mu0NYau4lCSQ0RDGu
-	 wc1Ocwcy9z3DPF9Bvv2l6K7warR4rb56Ri7vwFzM+gwQZ7qtsu8D2ECDqPZBrv8ELV
-	 VWq1STLTlXZOYyljGw3jJ87jS/Tea6+c5NhxlEfUzzY+ziY8j/2a+perul6p3IT9lH
-	 EEawHg6Mf/IwA==
+	b=OnmxwMWPwehAefnA9SQ8dIufBKcrIWanq8bZ3NXNH4C6bnONvi8gTieJkZaD3Ym2l
+	 7LWK2P7HPLCp6iV7xs7d5osHHP3orUymhQjDr4qVedY8ngU6a1+duJO4RX1VYSz25a
+	 hZ6OvetB5TRPJCYt5jJv6veucpwgP+mmqUodumUCkh6Lt5n943Jfu8fomqzeyn8ojy
+	 tBulfUXTF51mUAMqoWOUgoBCgqjKEQDbPySzRhlFsoLpGeaFYr+iIxhejXydFZDzlD
+	 1wwnI6S8L0EJwG2K2bs8FDa50NROZw9sP9ZOXkWolrX9ITlFAhNHurx+PUvPk3SzfS
+	 0rE0JUg81/j/Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Chih-Kang Chang <gary.chang@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86/amd/pmc: Add PMC driver support for AMD 1Ah Family DCh SoC
-Date: Mon, 21 Dec 2026 12:00:33 -0500
-Message-ID: <20261221171316.1184659-718-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: wow: check AOAC report key index
+Date: Mon, 21 Dec 2026 12:00:34 -0500
+Message-ID: <20261221171316.1184659-719-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,218 +69,212 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+From: Chih-Kang Chang <gary.chang@realtek.com>
 
-[ Upstream commit 3d9d391f42ec3cd32e23b02c4b2443d7c3b3e9b8 ]
+[ Upstream commit cab0aec92072f99cb6a529b6fb1ef71542620f3b ]
 
-Add the PCI root complex device ID (0x1b20) for AMD Family 1Ah model DCh
-to the PMC driver. This new model shares the same PMC configuration as
-the existing Family 1Ah model 80h, so reuse amd_1ah_m80_cpu_info for the
-device data.
+Check the key index reported by firmware before updating the GTK RX IV
+information in the AOAC report.
 
-Signed-off-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Link: https://patch.msgid.link/20260929155317.1710272-1-Shyam-sundar.S-k@amd.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+The key index is obtained from the firmware C2H register and is used
+to select the GTK RX IV entry. Make sure the reported index is within
+the available GTK RX IV entries before processing the report.
+
+Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260923072741.54118-4-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: platform/x86/amd/pmc: Add PMC driver support for AMD 1Ah
-Family DCh SoC
+Recommendation: **YES** for 7.3.6. The patch adds a 3-line bounds check
+on a firmware-reported key index. Without it, an index of 4 or more
+writes past the end of an array inside `struct rtw89_dev`. No crash has
+ever been reported: an LLM tool found it, and only bad firmware can
+trigger it.
 
-**Recommendation: YES for 7.3.6.** This is a two-line PCI device-ID
-addition to a driver that already exists here. It reuses a config struct
-that is also already here and applies cleanly. Without it, the PMC
-driver refuses to probe on Family 1Ah model DCh systems, so s2idle can't
-reach S0i3 on that hardware.
+## Phase 1: Commit message
+- **1.1** Subsystem `wifi: rtw89: wow:`. Verb "check", meaning a missing
+  bounds check is added on the key index reported by firmware.
+- **1.2** Tags: two Signed-off-by (Chih-Kang Chang as author, Ping-Ke
+  Shih as the rtw89 maintainer) and a Link: to
+  `20260923072741.54118-4-pkshih@realtek.com`. There is no Reported-by,
+  Tested-by, Fixes: or Cc: stable.
+- **1.3** The key index is read from the firmware's C2H register and
+  used to pick a GTK RX IV entry. The commit checks it is in range
+  before use. It does not describe a symptom.
+- **1.4** This is a hidden out-of-bounds write fix.
 
-### Phase 1: Commit message
-- **1.1 Record:** Subsystem `platform/x86/amd/pmc`. Verb is "Add". It
-  adds PCI root-complex ID 0x1b20 (Fam 1Ah model DCh) and maps it to the
-  existing `amd_1ah_m80_cpu_info`.
-- **1.2 Record:** Author is Shyam Sundar S K (AMD, maintainer of the AMD
-  PMC driver).
-  - Reviewed-by: Mario Limonciello (AMD) and Ilpo Järvinen (pdx86
-    maintainer).
-  - Link: patch.msgid.link/20260929155317.1710272-1-Shyam-
-    sundar.S-k@amd.com.
-  - No Reported-by, Fixes, Cc: stable or Tested-by.
-- **1.3 Record:** No bug text. DCh "shares the same PMC configuration
-  as" M80h.
-- **1.4 Record:** It isn't a hidden bug fix. It belongs to the device-ID
-  exception class.
+Record: the index from firmware is not validated before it indexes an
+array.
 
-### Phase 2: Diff
-- **2.1 Record:** Two lines added: one `PCI_DEVICE_DATA` entry in
-  `pmc_pci_ids[]` in pmc.c, and one `#define` in pmc.h. Single driver,
-  surgical.
-- **2.2 Record:** Before the change, `amd_pmc_set_cpu_info()` gets NULL
-  from `pci_match_id()` for root device 0x1b20 and returns `-ENODEV`, so
-  `amd_pmc_probe()` fails. After it, the device matches and gets
-  `amd_1ah_m80_cpu_info`.
-- **2.3 Record:** Category (h), a hardware device-ID addition.
-- **2.4 Record:** Obviously correct. Matching is on the full root device
-  ID, so no existing platform's behaviour changes.
+## Phase 2: The diff
+- **2.1** One file, `wow.c`, 3 lines added in
+  `rtw89_wow_get_aoac_rpt_reg()`. Surgical.
+- **2.2** Before: `key_idx = u32_get_bits(c2hreg[0], GENMASK(23,16))`,
+  so 0 to 255, and then `gtk_rx_iv[key_idx][0..7]` is written. The array
+  is `u8 gtk_rx_iv[4][8]` (`core.h`). After: if `key_idx >= 4`, return
+  -EINVAL.
+- **2.3** Category is out-of-bounds write. An index of 255 writes 8
+  bytes about 2 KB past the array. That lands in `rtw89_wow_param`
+  (which holds the `wait` completion, `ptk_alg` and other fields) or
+  further into `rtw89_dev`.
+- **2.4** Obviously correct. The caller `rtw89_wow_get_aoac_rpt()`
+  already handles errors: it logs and skips
+  `rtw89_wow_update_key_info(false)`, and resume continues. Valid GTK
+  key IDs are 0 to 3, so a correct firmware value is never rejected. The
+  old code silently corrupted memory in exactly the cases the new check
+  rejects.
 
-### Phase 3: Git history
-- **3.1 Record:** Blame shows the table entries come from c3a2521bcc8e49
-  (M20H/M60H) and 043af31c8d303 (M80H, v7.2 merge window). Both are in
-  this tree.
-- **3.2 Record:** No Fixes: tag, so there is nothing to follow.
-- **3.3 Record:** The upstream commit is 3d9d391f42ec3, merged for v7.4.
-  It is a standalone single patch.
-  - Related backports already here: a2b02a7870a04 (drops `scratch_reg`
-    from M80 info), d7d78fc750c15 and 6565df5ee31b8.
-  - Mainline 5013243b80341 (only create the idlemask debugfs file if
-    `scratch_reg` exists) is not here, but isn't needed.
-    `amd_pmc_idlemask_read()` in this tree already returns `-EINVAL`
-    when `scratch_reg` is 0 (pmc.c:488).
-- **3.4 Record:** The author is the AMD PMC/PMF maintainer and wrote the
-  M20H/M60H/M80H entries too.
-- **3.5 Record:** No dependencies. `amd_1ah_m80_cpu_info` exists here
-  (pmc.c:181).
+Record: OOB write fix with essentially no regression risk.
 
-### Phase 4: Mailing list
-- **4.1 Record:** `b4 dig -a` finds only v1 (2026-09-29). The thread has
-  Mario's Reviewed-by and Ilpo's "applied to review-ilpo-next"
-  (2026-10-12). No objections and no stable nomination.
-- **4.2 Record:** pdx86 maintainer Ilpo reviewed and applied it.
-- **4.3 Record:** No bug report exists; this is hardware enablement.
-- **4.4 Record:** A lore search on the subject returns the patch, the
-  review, the apply notice and the v7.4-1 pdx86 pull. The other two hits
-  are unrelated.
-- **4.5 Record:** No stable discussion found.
+## Phase 3: Git history
+- **3.1** git blame: every line of this function comes from
+  ff53fce5c78ba2 (May 2024, merged for v6.10). It is an ancestor of
+  HEAD.
+- **3.2** No Fixes: tag. The effective origin is ff53fce5c78ba2, which
+  is in this tree.
+- **3.3** It is patch 3/3 of a series. Patch 1/3 (SER link map reset) is
+  unrelated. Patch 2/3, 39884f761fe68, adds a C2H skb length check in
+  `mac.c`; it is a separate code path and not a prerequisite.
+- **3.4** The author is a Realtek rtw89 developer. Ping-Ke Shih, who
+  applied it, is the rtw89 maintainer.
+- **3.5** No dependencies. `git apply --check` on 7.3.6 succeeds (hunk
+  at line 552, offset 6).
 
-### Phase 5: Code semantics
-- **5.1 Record:** Only the data table changes. The consumer is
-  `amd_pmc_set_cpu_info()`.
-- **5.2 Record:** It is called only from `amd_pmc_probe()`. That runs
-  when the platform driver binds to an AMDI0005–AMDI000C ACPI device;
-  the root is fetched with `pci_get_domain_bus_and_slot(0,0,0)`.
-- **5.3 Record:** On success, probe:
-  - maps the PMC registers through SMN; `amd_smn_init` finds roots
-    generically with `pci_get_class(PCI_CLASS_BRIDGE_HOST)`, so no ID
-    list is needed there;
-  - registers the LPS0 s2idle handler;
-  - sends the OS hint (`MSG_OS_HINT_RN`) using M80H's SMU mailbox
-    registers.
-- **5.4 Record:** It is reached at boot on that hardware and on every
-  s2idle cycle afterwards.
-- **5.5 Record:** `amd_is_stb_supported()` has no M80H case and so
-  returns false for DCh, which is the same as M80H. Nothing else
-  switches on the M80H ID inside pmc/.
+Record: standalone; applies cleanly.
 
-### Phase 6: Local tree (v7.3.6)
-- **6.1 Record:** The driver, the M80H entry and `amd_1ah_m80_cpu_info`
-  are all present.
-- **6.2 Record:** `git apply --check` succeeds; the pmc.c hunk applies
-  at a 1-line offset.
-- **6.3 Record:** Nothing in this tree covers 0x1b20.
+## Phase 4: Mailing list
+- **4.1** b4 dig found `[PATCH rtw-next 3/3]` (v1 only), cover letter
+  "add out-of-bound checking … reported by LLM tool". The only reply is
+  Ping-Ke's "3 patch(es) applied to rtw-next". No NAKs and no stable
+  discussion.
+- **4.2** Posted to linux-wireless by the maintainer.
+- **4.3** No bug report exists. It was found by an LLM tool.
+- **4.4** Siblings 39884f761fe68, 4b639de3bd853, 0a53612e780cd and
+  cfa33d16a4187 are similar rtw89 hardening patches, none in this tree.
+- **4.5** Nothing in `queue-7.3`. A different rtw89 WoW fix ("fix IE
+  length passed to cfg80211_find_ie()") went into 7.3.4.
 
-### Phase 7: Subsystem
-- **7.1 Record:** AMD laptop/desktop power management. Peripheral to
-  IMPORTANT, since it controls whether s2idle reaches S0i3 on AMD client
-  platforms.
-- **7.2 Record:** Actively maintained, with several fixes already
-  backported to 7.3.y.
+## Phase 5: Code semantics
+- **5.1** Function changed: `rtw89_wow_get_aoac_rpt_reg()`.
+- **5.2** Its only caller is `rtw89_wow_get_aoac_rpt(rtwdev, false)`,
+  which runs during WoWLAN resume (`wow.c:1435`) before interrupts are
+  enabled.
+- **5.3** Callees: `rtw89_fw_msg_reg()` (H2C/C2H register exchange) and
+  `u32_get_bits()`.
+- **5.4** Reach: system resume with WoWLAN configured
+  (`hw->wiphy->wowlan` is set under CONFIG_PM for 8851B, 8852A, 8852B,
+  8852BT and 8852C). A user cannot control the value; only firmware can.
+- **5.5** The packet path in `mac.c` copies `gtk_rx_iv` whole and does
+  not index by `key_idx`. `rtw89_wow_update_key_info()` indexes
+  `gtk_rx_iv` with mac80211's `key->keyidx`, so this was the one
+  unchecked use.
 
-### Phase 8: Impact and risk
-- **8.1 Record:** Only affects systems with root complex 0x1b20 (Fam 1Ah
-  model DCh).
-- **8.2 Record:** Every boot and every suspend on that hardware.
-- **8.3 Record:** Without the ID, probe fails with `-ENODEV` and no LPS0
-  handler is registered. Suspend-to-idle then never reaches S0i3, which
-  means high power draw in suspend on new AMD laptops. Severity is
-  MEDIUM-HIGH (functional hardware support).
-- **8.4 Record:** Benefit is high for owners of that hardware. Risk is
-  very low: two lines, and other platforms can't match the new ID.
+## Phase 6: Local tree
+- **6.1** Tree is v7.3.6. The vulnerable code is present unchanged.
+- **6.2** Clean apply.
+- **6.3** No equivalent fix is present.
 
-### Phase 9: Synthesis
-- **9.1 Evidence for:** the device-ID exception applies, the patch is
-  trivial, it was reviewed by the maintainer and by AMD, and the config
-  it reuses already exists here. **Evidence against:** none. **Open
-  questions:** none of substance.
-- **9.2 Checklist:**
-  1. Correct: PASS.
-  2. Real issue: PASS, the driver doesn't bind on DCh.
-  3. Importance: PASS under the device-ID exception.
-  4. Small: PASS, 2 lines.
-  5. No new feature or API: PASS (exception class).
-  6. Applies to this tree: PASS.
-- **9.3 Record:** New device ID for an existing driver.
-- **9.4 Decision:** YES.
+## Phase 7: Subsystem
+Realtek Wi-Fi 6/7 driver (8851B/8852x, common in laptops). IMPORTANT
+tier, actively developed.
 
-### Verification
-- [Phase 1] Read the upstream commit 3d9d391f42ec3 message and tags
-  (`git show`).
-- [Phase 2] Diff is 2 insertions across pmc.c and pmc.h (`git show
-  --stat`).
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] Blame of pmc.c:199-201 shows c3a2521bcc8e49 and
-  043af31c8d303; 043af31c8d303 is contained in platform-
-  drivers-x86-v7.2-1.
-- [Phase 3] `git log v7.3..HEAD -- pmc/` lists 4 backports, including
-  a2b02a7870a04.
-- [Phase 3] `git log v7.3..origin/master` (v7.4-rc5) shows 3d9d391f42ec3
-  and 5013243b80341.
-- [Phase 3] Read `amd_pmc_idlemask_read()`: it guards `!scratch_reg` at
-  pmc.c:488, so 5013243b80341 isn't needed.
-- [Phase 4] `b4 dig -a` shows a single v1. The `-m` mbox has Mario's
-  Reviewed-by and Ilpo's applied notice.
-- [Phase 4] `lei q` on the subject found 6 hits: the patch thread, the
-  v7.4-1 pull, and 2 unrelated messages. None is stable-related.
-- [Phase 5] Read `amd_pmc_set_cpu_info()` and `amd_pmc_probe()`: an
-  unmatched root returns `-ENODEV` before LPS0 registration.
-- [Phase 5] arch/x86/kernel/amd_node.c:227 finds SMN roots by PCI class,
-  so it needs no ID.
-- [Phase 5] `amd_is_stb_supported()` has no M80H case, so DCh behaves
-  the same as M80H.
-- [Phase 5] `git grep` on origin/master shows `1AH_MDCH`/0x1b20 used
-  only in the two lines this patch adds.
-- [Phase 6] `git apply --check` passes on v7.3.6 (1-line offset).
-- UNVERIFIED: real-world DCh hardware behaviour. This relies on AMD's
-  statement that DCh shares M80h's PMC configuration, which Mario
-  Limonciello (AMD) also reviewed.
+## Phase 8: Impact and risk
+- **8.1** Who is affected: rtw89 users who use WoWLAN.
+- **8.2** Trigger: firmware reports a key index of 4 or more during
+  resume. Normal firmware should not do this. The register field is 8
+  bits wide, so firmware bugs or corrupted register reads are the
+  realistic triggers. It is not user-triggerable.
+- **8.3** Failure mode: OOB write of 8 bytes into `rtw89_dev`, which can
+  corrupt a completion or state flags. Severity is HIGH if it happens,
+  but the probability is low.
+- **8.4** Benefit low to medium; risk very low (3 lines, error path
+  already handled). The trade favours inclusion.
+
+## Phase 9: Synthesis
+**For:** it closes a real OOB write on device-supplied data; 3 lines;
+obviously correct; maintainer-applied; clean apply; code present since
+v6.10.
+**Against:** no observed failure; the trigger needs misbehaving
+firmware; it was found by a tool.
+**Unresolved:** whether any shipped firmware ever reports `key_idx` of 4
+or more.
+
+Stable rules checklist:
+1. Obviously correct: PASS (a trivial bounds check against
+   `ARRAY_SIZE`).
+2. Fixes a real bug: PASS (an unchecked index can write out of bounds).
+   The trigger is theoretical.
+3. Important: PASS, marginally. The failure is memory corruption, but
+   its probability is low.
+4. Small: PASS (+3 lines).
+5. No new features: PASS.
+6. Applies: PASS (`git apply --check` succeeded).
+
+Exception category: none. It is a plain hardening fix that bounds a
+device-supplied index.
+
+Risk is about as low as a change gets, and it removes a write past the
+end of a kernel array. That matches how small bounds checks on device or
+firmware supplied indices are usually handled in stable.
+
+## Verification
+- [Phase 1] Read the commit message of cab0aec92072f: two SoBs and a
+  Link:, no other tags.
+- [Phase 2] `core.h`: `u8 gtk_rx_iv[4][8]` in `struct
+  rtw89_wow_aoac_report`, which is embedded in `rtw89_wow_param` ahead
+  of `wait`. `fw.h:68`: `RTW89_C2HREG_AOAC_RPT_1_W0_KEY_IDX GENMASK(23,
+  16)`, so the field ranges 0 to 255.
+- [Phase 3] `git blame -L 550,560 wow.c` points at ff53fce5c78ba2, which
+  `git describe --contains` places in the v6.10 merge window. `merge-
+  base --is-ancestor` confirms it is in HEAD. The fix itself is not in
+  HEAD.
+- [Phase 3] `git show 39884f761fe68`: sibling patch, a separate `mac.c`
+  length check, not a prerequisite.
+- [Phase 4] `b4 dig -a`: a single v1 series. The mbox contains only the
+  cover letter ("reported by LLM tool") and the maintainer's "applied"
+  reply. No stable mention.
+- [Phase 4] `~/stable-queue`: no queued rtw89 WoW patch for 7.3.
+  `releases/7.3.4` contains the IE length WoW fix.
+- [Phase 5] grep: the only caller is `rtw89_wow_get_aoac_rpt(rtwdev,
+  false)` at `wow.c:631`, called from the resume path at `wow.c:1435`.
+  The error is logged and resume continues.
+- [Phase 5] `wowlan_stub` is set for 8851B, 8852A, 8852B, 8852BT and
+  8852C, and `wiphy->wowlan` is set under CONFIG_PM.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  succeeds with offset 6.
+- UNVERIFIED: whether any real firmware reports `key_idx` of 4 or more.
+  No such report was found.
+- UNVERIFIED: whether USB-attached rtw89 devices reach this WoW path. It
+  does not affect the verdict.
 
 **YES**
 
- drivers/platform/x86/amd/pmc/pmc.c | 1 +
- drivers/platform/x86/amd/pmc/pmc.h | 1 +
- 2 files changed, 2 insertions(+)
+ drivers/net/wireless/realtek/rtw89/wow.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
-index c2ca56ef3d4ee..07d8e6356cfc8 100644
---- a/drivers/platform/x86/amd/pmc/pmc.c
-+++ b/drivers/platform/x86/amd/pmc/pmc.c
-@@ -199,6 +199,7 @@ static const struct pci_device_id pmc_pci_ids[] = {
- 	{ PCI_DEVICE_DATA(AMD, 1AH_M20H_ROOT, NULL) },
- 	{ PCI_DEVICE_DATA(AMD, 1AH_M60H_ROOT, NULL) },
- 	{ PCI_DEVICE_DATA(AMD, 1AH_M80H_ROOT, &amd_1ah_m80_cpu_info) },
-+	{ PCI_DEVICE_DATA(AMD, 1AH_MDCH_ROOT, &amd_1ah_m80_cpu_info) },
- 	{ }
- };
- 
-diff --git a/drivers/platform/x86/amd/pmc/pmc.h b/drivers/platform/x86/amd/pmc/pmc.h
-index 6973a639d7e31..4633abf2cca1c 100644
---- a/drivers/platform/x86/amd/pmc/pmc.h
-+++ b/drivers/platform/x86/amd/pmc/pmc.h
-@@ -194,6 +194,7 @@ void amd_mp2_stb_deinit(struct amd_pmc_dev *dev);
- #define PCI_DEVICE_ID_AMD_1AH_M20H_ROOT		0x1507
- #define PCI_DEVICE_ID_AMD_1AH_M60H_ROOT		0x1122
- #define PCI_DEVICE_ID_AMD_1AH_M80H_ROOT		0x115b
-+#define PCI_DEVICE_ID_AMD_1AH_MDCH_ROOT		0x1b20
- #define PCI_DEVICE_ID_AMD_MP2_STB		0x172c
- 
- int amd_stb_s2d_init(struct amd_pmc_dev *dev);
+diff --git a/drivers/net/wireless/realtek/rtw89/wow.c b/drivers/net/wireless/realtek/rtw89/wow.c
+index 178c59692b13f..c3ac4c313fd05 100644
+--- a/drivers/net/wireless/realtek/rtw89/wow.c
++++ b/drivers/net/wireless/realtek/rtw89/wow.c
+@@ -552,6 +552,9 @@ static int rtw89_wow_get_aoac_rpt_reg(struct rtw89_dev *rtwdev)
+ 	aoac_rpt->key_idx =
+ 		u32_get_bits(c2h_info.u.c2hreg[0], RTW89_C2HREG_AOAC_RPT_1_W0_KEY_IDX);
+ 	key_idx = aoac_rpt->key_idx;
++	if (key_idx >= ARRAY_SIZE(aoac_rpt->gtk_rx_iv))
++		return -EINVAL;
++
+ 	aoac_rpt->gtk_rx_iv[key_idx][0] =
+ 		u32_get_bits(c2h_info.u.c2hreg[1], RTW89_C2HREG_AOAC_RPT_1_W1_IV_0);
+ 	aoac_rpt->gtk_rx_iv[key_idx][1] =
 -- 
 2.53.0
 
