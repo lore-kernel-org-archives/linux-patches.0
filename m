@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873598;
-	b=QFuQHmxxTELsxKlvFd1KmNMh5N+MQLC+hATvzPCDJj0QRipMQYziZdWO8KcZooxh5NnO
-	 dCGtufAi1xmH+mln8efBunXFKzloxeZf4SkGBLo72YQTtEUYUI3NGSXyH8t3I4BusaW2N
-	 oMMqkIYQrAY8ehrlk2hkMJefVpOaAoo23eGC+Pj37yhkCZHFhmtr/jaZPQNeGQJOkhZnK
-	 XnmUxy7ZfR9vf0Y4VuPM9355BeuZAgXDXfwAxXhKR0p7Gu0Mxgc9EUmM76DsfUwH7casS
-	 MGnMUtRrr+4dukOlyCJoC6YfFUeu2vR1XleaYItLmMuOuu9t5TSd1s3xs8jDD3d2KWw==
+	t=1797873599;
+	b=Cg8pUdTY7//wtWd6PlW5dJ8SCx0cmLiPChjabT48qmrErGOlFVBE3GYejL5oEzgrAU+T
+	 0JsJFthj2FUIU9+e0NnmWLFVbGdnemTiDbtwCWAS6jeqyCpsGt0O3e2UbyipgkxclK5Gh
+	 PDlkfnsk6qGXnofJxnY0lnI8DwB26xfCfJAcRPnfhlLW0NmFh4KpAOR//pfvajQ5zASAC
+	 hiFbWLRblemWSJPGe4I1Tk1kUnNfRB9ktfmvh5P9tCyL+MmLx2+dt478wXkA5jg5zyz5H
+	 q2TULmjLM0xXMu8pVtD7ECAFT7WQqcsmYo3UDn40ylUPWzZy61TGD0oQ1HkWV2VAf2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873599;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ik6KWqFU/ZUkUuZRGcbbf3v6wH9HHqr3djq0b7SN3n4=;
-	b=IekF+bshdHbvAz3ESZXoZvjGcQIPf7H4Fo917ibbu+t6dtgxz4S7g4hdInHw2NIVFlEw
-	 RFufvYi2yXAT9O4QrBiGSdFtHYWV4aUTLy92spjCag2nRtDPfVwEfFeVVt6FqZUIpaFHW
-	 PpNeTm3b6aew7yGn3F0BN5nV7IrRRJm1+v+/yxn3fKpjwoBkpqbsg3HsZuFbcHv2+PmDm
-	 nca9Ez6upwd52uTISpcP48dQ+wk/+VX/+K7nKqzHdGi3LYn96fySIDW7e3AzN6laMvR0L
-	 9JBsFsz3ycUI+8xIzPW8Nu6TBzCbX4Kk+oCnl96IPoMGkbS0DY3MBIRquCeiGkmEu5Q==
+	bh=vBSFym0PViy7QDZCJDZllptYgpMf6u9lVGkTJKobJjc=;
+	b=E9bwE1GVdl4aDNX32QN+WmVbXLEgUl9jMk3+xhVL150o5x6X7LpOlf0ZzrXOVfb5WbeQ
+	 6yhskXcO5JhKooQllqCyalnh1gJ2tWJ1t6d9DkA7sk5XgYxMufX5FyDNPhFW0fONwU1H0
+	 F11tG/mwqtlPFQddAL/tXpks+/0Fs4t1aN2X5YqfZrYkRhiig4KD6KvZazV8kuYWAw5e+
+	 QJtprzmOvywM0+VLm3GowyMMh+lNwSfFj1BUTq0Vbp0DcmI+w4m3BKHaCWQIQau8FXUyD
+	 6JDP6+e1j3h3R/OW/xiQTHXSedSiv9zpHdBQmnxRMLy4UjBiAUJGtZzN1cTSSrqhOgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ERPBRhRk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xds2S0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9C9606DA6F;
-	Mon, 21 Dec 2026 17:19:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8927160A5BCD;
+	Mon, 21 Dec 2026 17:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ERPBRhRk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0548B1F000DC;
-	Mon, 21 Dec 2026 17:19:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xds2S0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DAF1F000E7;
+	Mon, 21 Dec 2026 17:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873597;
-	bh=ik6KWqFU/ZUkUuZRGcbbf3v6wH9HHqr3djq0b7SN3n4=;
+	s=k20260515; t=1797873599;
+	bh=vBSFym0PViy7QDZCJDZllptYgpMf6u9lVGkTJKobJjc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ERPBRhRkPFzrWEFW5Fr5tC+K5BVDJX1bgikuBInxUuRoWd5eg6KtHEcNZUMgG8rSh
-	 /6+8IVlK1swDSeS8dtAsjrkEvMTJwbo9drVpl7AivHjSYlMUGMyU+HSnZM5G4NiM++
-	 2c4nCscP3pFcQ8XtKL8teh4nP2F/L03s+u3Y8FHPiiAvZ2PR1HRCRn+uSFsih5dglp
-	 D49L88vAZHqrKwAojTpikNYmk4nOUZlk1VbC+QNnFi83Ux/5iy6Lt5NX/ddCRI5PH4
-	 ehMpO1/3pumsoL5sIlYhxVuGuu8XMs+E/R/dmI3fMUZzu6JNIDlsINFJ89RPoPEuok
-	 V63bkiX9Q5jCA==
+	b=T0Xds2S01SUyTmt4ZHm9vqFKJThLfNPvFpmUB0kBL1vfS6FiemeWX0FUShcp+JIto
+	 yEZGrSsglQS4Jszg7306QPk1k6dwDsJoPdSxj9KW0xV22Nevq4oEOUiS2oK2Zhry9Z
+	 BaK1nuubA1Qmje2TpCC1ZwN9iGUzskEllMwTu3rYbaCFooaJtynUWd7WNP2rpI+giW
+	 lRlS9MpxzzIBaQz/aPm/SkcY/yVfdDNhocbIoExxXYV9YhwzSkvrzCRI0xjVMOyg7j
+	 kYmZ/BWTNi5NGYWBvxwpReN3PMNsBM8MgvC1dfQZ5eOsrcI7ZzziTCkzKcyHy1nXcH
+	 BPjpzUXzWmvPA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hyunchul Lee <hyc.lee@gmail.com>,
-	Baolin Liu <liubaolin@kylinos.cn>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Thomas Zimmermann <tzimmermann@suse.de>,
+	Yongbang Shi <shiyongbang@huawei.com>,
 	Sasha Levin <sashal@kernel.org>,
+	xinliang.liu@linaro.org,
+	tiantao6@hisilicon.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ntfs: fix lookup of POSIX names with Windows-invalid characters
-Date: Mon, 21 Dec 2026 11:52:11 -0500
-Message-ID: <20261221171316.1184659-216-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/hibmc: Set up vblank event to be send on the next vblank
+Date: Mon, 21 Dec 2026 11:52:12 -0500
+Message-ID: <20261221171316.1184659-217-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,455 +73,355 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hyunchul Lee <hyc.lee@gmail.com>
+From: Thomas Zimmermann <tzimmermann@suse.de>
 
-[ Upstream commit 351bdddcc0f1844c123fd65fa89ef816c76a69f4 ]
+[ Upstream commit 225635a3f482aa45841eff9e6128a747e98933d7 ]
 
-POSIX FILE_NAME entries may contain characters such as '?' that are
-invalid in the Windows namespace. Directory index lookup currently
-passes an invalid-character error value to ntfs_collate_names(),
-causing lookup and removal of such names to fail with -EINVAL.
+Do not send the vblank event when the page flip completes, but when
+the vblank interrupt fires. Sending the vblank event at the wrong time
+can break synchronization of the display update with the vblank period.
 
-Allow callers to disable invalid-character errors when collation is
-used for index traversal, and suppress those errors when comparing
-POSIX FILE_NAME attributes.
+Use the vblank helper drm_crtc_vblank_atomic_flush(), which sets up
+the vblank event accordingly. In case of an error, it still sends out
+the vblank event immediately; thus not starving consumers.
 
-Signed-off-by: Hyunchul Lee <hyc.lee@gmail.com>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>
+Link: https://patch.msgid.link/20260827082915.61176-3-tzimmermann@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. In this tree, a file with `?`,
-`*`, `<`, `>` or `"` in its name can be created on a default mount but
-then cannot be deleted or renamed. The fix is small, applies cleanly,
-and has a real user report and a tester.
+**Backport `225635a3f482` to the checked-out v7.3.6 tree.** HiBMC
+currently sends a flip-completion event during atomic flush, so a
+display client can receive the previous vblank’s sequence and timestamp
+before the next refresh occurs. The patch arms the event for the next
+vblank and preserves immediate delivery if DRM cannot acquire a vblank
+reference. It applies cleanly, the patched driver builds, and the author
+reports testing the series on an RH1288 v3. [Local flush
+callback](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:423) · [Series cover
+letter and hardware test](https://www.mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg630840.html)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**1.1 Subject.** Record: subsystem `ntfs:`; verb "fix"; it fixes lookup
-of POSIX names that contain characters Windows doesn't allow.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/hibmc`. The action is “Set up” a pending
+event for delivery on the next vblank. |
+| 1.2 Tags | `Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>`
+and `Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>`. The third and
+final trailer is the `Link` to the [original submission](https://patch.m
+sgid.link/20260827082915.61176-3-tzimmermann@suse.de). |
+| 1.3 Body | The author identifies lost synchronization between display
+updates and the vblank period. The cause is immediate event delivery on
+the commit path. The proposed helper defers delivery when vblank is
+available. The message gives no affected version, crash trace, or
+reproducer. |
+| 1.4 Hidden fix | This is an explicit timing fix. Although the diff
+removes a private callback, it changes when userspace receives a
+completion event. [Upstream commit](https://kernel.googlesource.com/pub/
+scm/linux/kernel/git/next/linux-
+next/+/225635a3f482aa45841eff9e6128a747e98933d7) |
 
-**1.2 Tags.** Record:
-- Author and SoB: Hyunchul Lee, an NTFS co-developer and reviewer of the
-  related 71feaa7686fb9.
-- Tested-by: Baolin Liu (kylinos).
-- SoB: Namjae Jeon, the NTFS maintainer.
-- No Fixes:, Reported-by:, Link: or Cc: stable tags.
+### Phase 2 — Diff
 
-**1.3 Body.** Record: POSIX FILE_NAME entries can hold `?` and similar
-characters. Directory index lookup passes "return an error on invalid
-characters" to `ntfs_collate_names()`, so lookup and removal of such
-names fail. The user sees failed deletes.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c`, with **2 additions and
+14 deletions**. It removes `hibmc_crtc_atomic_flush()` and changes one
+entry in `hibmc_crtc_helper_funcs`. |
+| 2.2 Three hunks | The first includes the helper declaration. The
+second removes the private callback that sent and cleared the pending
+event under `event_lock`. The third registers
+`drm_crtc_vblank_atomic_flush()` in the same callback slot. This changes
+the normal display commit path. |
+| 2.3 Mechanism | The old callback immediately reports the most recently
+processed vblank. The replacement takes the event from the new CRTC
+state under `event_lock`. If `drm_crtc_vblank_get()` succeeds, it queues
+the event for the current count plus one. If it fails, it sends the
+event immediately. [Local helper](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank_helper.c:51) · [DRM arm and send
+implementations](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank.c:1085) |
+| 2.4 Quality and risk | The change is limited to event delivery and
+uses existing DRM locking and reference handling. There is one timing
+qualification. A vblank between the plane update and event arming can
+make the notification one refresh late. DRM documents this limitation. I
+did not verify that it occurred on HiBMC. [CRTC event
+contract](/home/sasha/linux-cve/include/drm/drm_crtc.h:387) |
 
-**1.4 Hidden fix?** Record: no, it is an explicit fix.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `da52605eea8f` introduced both the immediate send and its
+callback registration. `1d98b9161172` added the hardware vblank
+interrupt handler. Both were present by v4.10-rc1. The immediate-send
+code is still in v7.3.6. |
+| 3.2 Fixes target | The commit has no `Fixes` trailer. Blame and
+inspection of the original display-engine commit independently establish
+the origin. |
+| 3.3 File history | Recent local changes include the shadow-plane
+conversion `60b5fa6edfef` and atomic-state type rename `5164f7e7ff8e`.
+Neither changed immediate delivery. The candidate was posted as patch 2
+of 2. |
+| 3.4 Author | Thomas Zimmermann is listed as a DRM-misc maintainer and
+has prior HiBMC changes covering plane validation, framebuffer pitch,
+and memory management. Reviewer Yongbang Shi is a named HiBMC
+maintainer. [DRM-misc entry](/home/sasha/linux-cve/MAINTAINERS:8664) ·
+[HiBMC entry](/home/sasha/linux-cve/MAINTAINERS:8810) |
+| 3.5 Prerequisites | `d54dbb5963bd`, which introduced the shared
+helper, is an ancestor of local `HEAD`. Patch 1, `6ddd3164f656`, changes
+the return value for **unhandled** interrupts. The local handler already
+acknowledges a real vblank and calls `drm_handle_vblank(dev, 0)`. Patch
+2 therefore works independently. [Local IRQ handler](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:40) |
 
-**2.1 Inventory.** Record: 5 files, +33/−22.
-- `unistr.c`: `ntfs_collate_names()` and `ntfs_file_compare_values()`.
-- `collate.c`: `ntfs_collate_file_name()`.
-- `dir.c`: two pairs of calls in `ntfs_lookup_inode_by_name()`.
-- `attrib.c`: `ntfs_attr_find()` and `ntfs_external_attr_find()`.
-- `ntfs.h`: prototypes.
+### Phase 4 — Mailing list and external research
 
-All changes stay inside the ntfs driver.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch by exact
+patch ID. Its revision search found v1 only. The six-message thread
+contains Shi’s review and Zimmermann’s reply, with no objection,
+requested revision, or stable nomination. [Submission](https://patch.msg
+id.link/20260827082915.61176-3-tzimmermann@suse.de) · [Review
+exchange](https://mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg634631.html) |
+| 4.2 Recipients | `b4 dig -w` identified HiBMC maintainers Yongbang Shi
+and Tian Tao, reviewer Xinwei Kong, DRM maintainers, and `dri-devel`.
+Shi supplied the recorded review. |
+| 4.3 Report and testing | The commit link identifies the patch
+submission. I found no separate user report or affected-user count. The
+author explicitly reports testing the series on an **RH1288 v3**. Test
+procedure and timing measurements were not supplied. [Cover
+letter](https://www.mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg630840.html) |
+| 4.4 Series | The cover letter assigns distinct purposes to the two
+patches. Patch 1 corrects IRQ return values. Patch 2 connects event
+delivery to the hardware vblank path. The diffs confirm that separation.
+[Series description](https://www.mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg630840.html) |
+| 4.5 Stable discussion | Direct lore archive queries returned HTTP 403.
+The stable-list mirror returned “No results found” for HiBMC with vblank
+or page-flip subject terms. A broader HiBMC query on the same mirror
+returned results. No stable-specific rationale surfaced in those
+searches. [Stable archive query](https://lore-kernel.gnuweeb.org/stable/
+?q=s%3Ahibmc+AND+%28s%3Avblank+OR+s%3A%22page+flip%22%29) |
 
-**2.2 Hunks.** Record:
-- **`unistr.c`:** `int err_val` becomes `bool check_invalid`. When it is
-  true the function returns -EINVAL, otherwise it ignores invalid
-  characters. `ntfs_file_compare_values()` turns the check off when the
-  key is `FILE_NAME_POSIX`.
-- **`collate.c`:** -EINVAL becomes true. The return is the same, but
-  POSIX keys now collate normally.
-- **`dir.c`:**
-  - Before: `err_val=1`. Reaching an invalid character returned 1, so
-    the loop took "continue" (treated the key as sorting after this
-    entry). That walks the B+tree the wrong way and can miss a matching
-    entry that sits in a child node.
-  - After: names collate by character value.
-- **`attrib.c`:** 1 becomes true, so the return changes from 1 to
-  -EINVAL. Both are non-zero and not -1, so the caller still does
-  "continue". No behaviour change.
+### Phase 5 — Code semantics and reachability
 
-**2.3 Mechanism.** Record: logic/correctness bug in collation.
-`ntfs_index_lookup()` (`index.c:702-707`) turns -EINVAL from
-`ntfs_collate()` into "Collation error. Perhaps a filename contains
-invalid characters?" and returns -ERANGE.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The only removed function is
+`hibmc_crtc_atomic_flush()`. Its replacement is the existing
+`drm_crtc_vblank_atomic_flush()`. |
+| 5.2 Callers | `hibmc_de_init()` registers the CRTC callbacks. On the
+HiBMC commit path, `drm_atomic_helper_commit_planes()` updates the plane
+and then invokes `funcs->atomic_flush(crtc, state)`. Flush runs in
+commit context, including worker context for a nonblocking commit.
+[Callback registration](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:545) · [Flush
+invocation](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_atomic_helper.c:3064) |
+| 5.3 Callees | The shared callback gets a vblank reference and arms or
+immediately sends the event. On a real vblank, `hibmc_interrupt()` calls
+`drm_handle_vblank()`. DRM dispatches due events for the matching CRTC
+and drops their references. [Event dispatch](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank.c:1882) |
+| 5.4 Reachability | A page-flip ioctl with `DRM_MODE_PAGE_FLIP_EVENT`
+creates a `DRM_EVENT_FLIP_COMPLETE`. HiBMC’s
+`drm_atomic_helper_page_flip()` puts that event into the CRTC state and
+submits a nonblocking commit. The atomic modesetting ioctl can also
+attach an event and reach the same flush. Both ioctls require DRM
+modesetting authority. [Page-flip ioctl](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_plane.c:1516) · [Atomic event
+setup](/home/sasha/linux-cve/drivers/gpu/drm/drm_atomic_uapi.c:1439) ·
+[Ioctl permissions](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_ioctl.c:706) |
+| 5.5 Similar code | Bochs, Cirrus-QEMU, Hyper-V and VeriSilicon use the
+same flush helper in this tree. The neighboring HiSilicon Kirin driver
+implements the same get/arm/send decision explicitly. [Kirin event
+handling](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/kirin/kirin_drm_ade.c:518) |
 
-**2.4 Quality.** Record: the fix is minimal and easy to check. It only
-changes results when the key holds one of the five invalid characters.
-Every caller is converted; grep shows no others in this tree. Regression
-risk is low.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6** at
+`1a0388846138`. The Makefile agrees. The local callback still sends the
+event immediately at line 431. [Affected line](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:431) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check` passed
+against both the working tree and index. The only difference between the
+local file and the upstream parent is an unrelated CRTC state-creation
+callback. With the patch applied to a temporary copy, Kbuild compiled
+the changed object and linked the full `hibmc-drm.o` driver object
+against the prepared v7.3.6 tree. |
+| 6.3 Equivalent fixes | Inspection of the registered callback and path-
+limited vblank/page-flip history found no equivalent fix. The helper is
+declared, exported, and built through `DRM_KMS_HELPER`, which HiBMC
+selects. [Helper export](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank_helper.c:72) · [HiBMC
+Kconfig](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/Kconfig:2) |
 
-**3.1 Blame.** Record: the collation code comes from 5218cd102aec7 and
-1e9ea7e04472d (the ntfs driver revival, first in v7.1). The `index.c`
--ERANGE handling comes from 0a8ac0c1fa0b99. All of it is in v7.3.6.
+### Phase 7 — Subsystem context
 
-**3.2 Fixes: tag.** Record: none present. The closely related
-71feaa7686fb9 ("ntfs: apply Windows name checks only with
-windows_names", v7.3-rc1) is in this tree. It moved the bad-character
-check behind the `windows_names` option, so a default mount now accepts
-`question?mark`. That makes this collation bug reachable by any user on
-a default mount.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
+change is confined to the HiSilicon HiBMC PCI display driver. It affects
+a userspace-visible KMS event on that hardware. |
+| 7.2 Activity | The last 20 local HiBMC commits include work on plane
+handling, display detection, DisplayPort, and IRQ setup. The specific
+immediate-send statement nevertheless dates to the original display-
+engine implementation. |
 
-**3.3 File history.** Record: the ntfs driver is getting many active
-fixes in 7.3.y (for example 08d1c24d04e24 and 5594e147c4831). This
-commit is standalone, not part of a series.
+### Phase 8 — Impact and risk
 
-**3.4 Author.** Record: the author is a core NTFS developer, and the
-patch was applied by the maintainer.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the HiBMC display controller with
+`CONFIG_DRM_HISI_HIBMC` enabled and an active KMS client consuming flip
+events. |
+| 8.2 Trigger | An ordinary event-bearing display commit suffices. If
+flush runs between refreshes, the old callback can notify the client
+before the next vblank. Such requests are available to the DRM master or
+an appropriately authorized lessee. The ioctls have no separate root-
+only flag. Actual incidence was not measured. |
+| 8.3 Severity | **MEDIUM.** A client using the completion event to
+synchronize display updates can receive the wrong refresh sequence and
+timestamp. That is a functional error in what the event communicates.
+The evidence establishes no crash, corruption, or security impact.
+[Page-flip contract](/home/sasha/linux-
+cve/include/uapi/drm/drm_mode.h:1131) |
+| 8.4 Trade-off | **Meaningful benefit for affected clients, low
+backport risk.** The patch removes premature notification on the working
+vblank path, retains error-path delivery, and builds without adaptation.
+The remaining timing limitation is the possible one-refresh delay
+documented in phase 2. |
 
-**3.5 Dependencies.** Record: none. `git apply --check` against v7.3.6
-succeeds, with line offsets only.
+### Phase 9 — Stable decision
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** a verified userspace-visible timing
+error, an existing local helper and IRQ path, hardware testing of the
+series, HiBMC maintainer review, clean application, and a successful
+driver-object build. **Against or unresolved:** impact is hardware-
+specific, exact frame-latch timing was not measured, and I did not run
+the patched local kernel on HiBMC hardware. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** Code
+inspection, upstream hardware test, and local build. **2. Real user-
+facing bug — PASS.** The old path can report a previous refresh as flip
+completion. **3. Important issue — PASS.** Reliable flip notification is
+part of the KMS interface, with medium functional severity. **4. Small
+and contained — PASS.** One file, +2/−14. **5. No new feature or API —
+PASS.** Existing callback and helper. **6. Applies locally — PASS.**
+Clean application and compilation on v7.3.6. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exceptions | None needed. This qualifies as a driver correctness
+fix. |
+| 9.4 Decision | Backport this commit on its own to v7.3.6. The
+companion IRQ diagnostic change and the upstream CRTC state-creation
+conversion are unnecessary for this fix. |
 
-**4.1 Thread.** Record: `b4 dig` found a single v1 at
-https://patch.msgid.link/20260913010236.17541-1-liubaolin12138@163.com,
-a 5-message thread.
-- Baolin Liu posted the patch on Hyunchul's behalf; it came from GitHub
-  issue #87.
-- Namjae replied "Applied it to #ntfs-next."
-- No NAKs and no stable discussion.
+### Verification
 
-**4.2 Reviewers.** Record: the maintainer (Namjae Jeon) and the ntfs
-list were on the thread.
-
-**4.3 Bug report.** Record: GitHub issue #87, a real user report with a
-specific filename. The tester ran:
-- create, sync, drop caches, look up again, then delete, for
-  `question?mark`, `asterisk*mark`, `less<than`, `greater>than`,
-  `double"quote` and the issue's filename;
-- the same in a 1000-entry directory;
-- and checked that neither "Collation error" nor "Delete failed" showed
-  up in the log.
-
-**4.4 Related patches.** Record: none needed. 71feaa7686fb9 is already
-in this tree.
-
-**4.5 Stable discussion.** Record: none found.
-
-## Phase 5: Code semantics
-
-**5.1 Functions.** Record: `ntfs_collate_names`,
-`ntfs_file_compare_values`, `ntfs_collate_file_name`,
-`ntfs_lookup_inode_by_name`, `ntfs_attr_find`,
-`ntfs_external_attr_find`.
-
-**5.2 Callers.** Record: `ntfs_collate()` → `ntfs_index_lookup()`, which
-is used by:
-- `ntfs_ie_add()` (create and link);
-- `ntfs_index_remove()` (unlink at `namei.c:936`, rename);
-- inode writeback (`inode.c:2716`, which updates the index entry's size
-  and flags);
-- `object_id.c` and `reparse.c`, which use different collation rules and
-  are not affected.
-
-**5.3 Callees.** Record: not relevant. Collation is pure computation.
-
-**5.4 Reachability.** Record: reachable by any user through `touch
-'a?b'; rm 'a?b'` on a default rw mount. Unlink compares the key against
-its own entry, reaches the `?`, and gets -EINVAL, which becomes -ERANGE.
-It fails cleanly before `ntfs_attr_record_rm()` (`namei.c:936-938`), so
-the file simply can't be removed.
-
-**5.5 Similar patterns.** Record: all callers are covered by the patch.
-
-## Phase 6: Local tree
-
-**6.1 Code present?** Record: yes. The tree is v7.3.6; the buggy code
-has been here since v7.1 and is reachable by default since 71feaa7686fb9
-(v7.3-rc1).
-
-**6.2 Backport difficulty.** Record: clean apply.
-
-**6.3 Earlier fix here?** Record: no. 351bdddcc0f18 is not an ancestor
-of HEAD, and I found no follow-up fix up to v7.4-rc5.
-
-## Phase 7: Subsystem
-
-**7.1** Record: fs/ntfs, IMPORTANT (a filesystem, data-access level).
-
-**7.2** Record: very active, with many fixes flowing to 7.3.y.
-
-## Phase 8: Impact and risk
-
-**8.1 Affected users.** Record: ntfs users, specifically files with
-`"*<>?` in their names (created by this driver or by ntfs-3g).
-
-**8.2 Trigger.** Record: deterministic, and an unprivileged user can
-trigger it on a writable mount.
-
-**8.3 Failure mode.** Record:
-- the file can't be deleted or renamed (-ERANGE plus a kernel error
-  message);
-- lookups in large directories can miss the file;
-- inode writeback silently fails to update the directory index entry.
-
-Severity is MEDIUM-HIGH: a functional filesystem failure, not a crash.
-
-**8.4 Ratio.** Record: benefit is medium-high, risk is low (about 55
-lines, mechanical, only changes the invalid-character case). Favourable.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- For: real user report, Tested-by with a full reproducer, applied by
-  the maintainer, clean apply, small and contained. The bug is reachable
-  on a default mount in this tree because of 71feaa7686fb9.
-- Against: not a crash or corruption; no Cc: stable.
-- Unresolved: I did not build the tree with the patch applied.
-
-**9.2 Stable rules.**
-
-| Rule | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Tested-by with full reproducer |
-| Real bug | PASS | GitHub #87 |
-| Important | PASS | files can't be deleted or renamed, writeback fails
-|
-| Small | PASS | +33/−22 |
-| No new features | PASS | |
-| Applies to this tree | PASS | clean apply |
-
-**9.3 Exception category.** Record: none applies.
-
-## Verification
-- [Phase 1] Read the upstream commit 351bdddcc0f18 (v7.4-rc1) with `git
-  show`: tags as listed above.
-- [Phase 2] Read `unistr.c`, `collate.c` and `index.c:680-740` in the
-  local tree: confirmed -EINVAL leads to -ERANGE in
-  `ntfs_index_lookup()`, and that `dir.c` passes 1 and `attrib.c` treats
-  any non -1 value as "continue".
-- [Phase 3] `git blame`: code from 5218cd102aec7 and 1e9ea7e04472d (in
-  v7.1, not in v7.0); 71feaa7686fb9 is in this tree and moved the bad-
-  character check behind `windows_names`.
-- [Phase 3] `git apply --check` on v7.3.6: clean, offsets only.
-- [Phase 4] `b4 dig -a` found a single v1; read the `-m` mbox: tester's
-  procedure, "Applied it to #ntfs-next", no objections.
-- [Phase 5] Grepped callers: `ntfs_ie_add`, `ntfs_index_remove`
-  (`namei.c:936`), `inode.c:2716`; unlink fails before modifying the
-  record.
-- [Phase 6] `git describe` gives v7.3.6; the fix is not an ancestor of
-  HEAD; no follow-ups found up to v7.4-rc5.
-- UNVERIFIED: no compile test of the patched tree (the signature change
-  converts every caller found by grep).
-- UNVERIFIED: GitHub issue #87 itself was not fetched; I relied on the
-  tester's summary in the thread.
+| Phase | Actions and results |
+|---|---|
+| 1 | Used a file-limited subject lookup and `git show` to verify the
+commit identity, subject, body, author and all three trailers. The local
+`master` lookup had no match. The `origin/master` lookup found the exact
+commit, and an ancestry check confirmed it there. |
+| 2 | Read all three hunks, checked `--numstat`, and inspected the local
+flush, arm, send and event-dispatch implementations. Checked the
+documented ordering limitation against the local plane-update-before-
+flush call order. |
+| 3 | Blamed the callback, registration, IRQ handler and helper.
+Inspected the original display-engine change and the sibling IRQ diff.
+Used `merge-base --is-ancestor` for the release boundary and helper
+dependency. Examined the last 20 file commits, the author’s path-limited
+history, and the relevant maintainer entries. |
+| 4 | Ran `b4 dig -c 225635a3f482`, then `-a`, `-w` and `-m`. Read the
+six-message mbox and cross-checked the cover letter and review through a
+second archive. Direct web fetches failed, including an HTTP 403 on
+retry. Mirror searches recovered the series and provided a working
+control for the stable-list search. |
+| 5 | Semcode was unavailable. Used source searches and function-body
+inspection to follow both ioctls through commit, plane update, flush,
+interrupt and event release. Checked access controls and sibling-driver
+implementations. |
+| 6 | Verified `HEAD`, the release Makefile, prepared build version,
+local driver contents, helper export, Kconfig and Makefile wiring.
+Compared the local file with the upstream parent, checked application
+against worktree and index, built the patched driver in a temporary
+directory, and verified the changed object references
+`drm_crtc_vblank_atomic_flush`. |
+| 7 | Read the driver’s PCI match table and Kconfig, checked
+`MAINTAINERS`, and inspected 20 path-limited subsystem commits. |
+| 8 | Compared the documented KMS event semantics with the actual
+sequence and timestamp selected by each delivery path. Verified hardware
+IRQ registration and the modesetting access checks. User count, observed
+failure frequency, and exact hardware latch timing remain unverified. |
+| 9 | Checked the six criteria against the local stable rules and the
+preceding results. Local testing covered compilation and relocatable
+driver linkage. Runtime hardware evidence comes from the author’s series
+test. |
 
 **YES**
 
- fs/ntfs/attrib.c  |  8 ++++----
- fs/ntfs/collate.c |  6 +++---
- fs/ntfs/dir.c     |  8 ++++----
- fs/ntfs/ntfs.h    |  4 ++--
- fs/ntfs/unistr.c  | 29 ++++++++++++++++++++---------
- 5 files changed, 33 insertions(+), 22 deletions(-)
+ drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 12444cbf34916..900ff1e52acef 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -949,7 +949,7 @@ static int ntfs_attr_find(const __le32 type, const __le16 *name,
+diff --git a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
+index b4ab53db1c087..72ce696e6d112 100644
+--- a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
++++ b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
+@@ -20,6 +20,7 @@
+ #include <drm/drm_gem_atomic_helper.h>
+ #include <drm/drm_gem_framebuffer_helper.h>
+ #include <drm/drm_vblank.h>
++#include <drm/drm_vblank_helper.h>
  
- 				rc = ntfs_collate_names(name, name_len,
- 						(__le16 *)((u8 *)a + le16_to_cpu(a->name_offset)),
--						a->name_length, 1, IGNORE_CASE,
-+						a->name_length, true, IGNORE_CASE,
- 						upcase, upcase_len);
- 				/*
- 				 * If @name collates before a->name, there is no
-@@ -962,7 +962,7 @@ static int ntfs_attr_find(const __le32 type, const __le16 *name,
- 					continue;
- 				rc = ntfs_collate_names(name, name_len,
- 						(__le16 *)((u8 *)a + le16_to_cpu(a->name_offset)),
--						a->name_length, 1, CASE_SENSITIVE,
-+						a->name_length, true, CASE_SENSITIVE,
- 						upcase, upcase_len);
- 				if (rc == -1)
- 					return -ENOENT;
-@@ -1353,7 +1353,7 @@ static int ntfs_external_attr_find(const __le32 type,
- 			register int rc;
- 
- 			rc = ntfs_collate_names(name, name_len, al_name,
--					al_name_len, 1, IGNORE_CASE,
-+					al_name_len, true, IGNORE_CASE,
- 					vol->upcase, vol->upcase_len);
- 			/*
- 			 * If @name collates before al_name, there is no
-@@ -1366,7 +1366,7 @@ static int ntfs_external_attr_find(const __le32 type,
- 				continue;
- 
- 			rc = ntfs_collate_names(name, name_len, al_name,
--					al_name_len, 1, CASE_SENSITIVE,
-+					al_name_len, true, CASE_SENSITIVE,
- 					vol->upcase, vol->upcase_len);
- 			if (rc == -1)
- 				goto not_found;
-diff --git a/fs/ntfs/collate.c b/fs/ntfs/collate.c
-index 744fdfd7bf585..5417288c58256 100644
---- a/fs/ntfs/collate.c
-+++ b/fs/ntfs/collate.c
-@@ -100,11 +100,11 @@ static int ntfs_collate_file_name(struct ntfs_volume *vol,
- {
- 	int rc;
- 
--	rc = ntfs_file_compare_values(data1, data2, -EINVAL,
--			IGNORE_CASE, vol->upcase, vol->upcase_len);
-+	rc = ntfs_file_compare_values(data1, data2,
-+				      true, IGNORE_CASE, vol->upcase, vol->upcase_len);
- 	if (!rc)
- 		rc = ntfs_file_compare_values(data1, data2,
--			-EINVAL, CASE_SENSITIVE, vol->upcase, vol->upcase_len);
-+			true, CASE_SENSITIVE, vol->upcase, vol->upcase_len);
- 	return rc;
+ #include "hibmc_drm_drv.h"
+ #include "hibmc_drm_regs.h"
+@@ -420,19 +421,6 @@ static void hibmc_crtc_atomic_begin(struct drm_crtc *crtc,
+ 	/* We can add more initialization as needed. */
  }
  
-diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
-index 95a07d091f037..edc72244043ed 100644
---- a/fs/ntfs/dir.c
-+++ b/fs/ntfs/dir.c
-@@ -238,7 +238,7 @@ u64 ntfs_lookup_inode_by_name(struct ntfs_inode *dir_ni, const __le16 *uname,
- 		 */
- 		rc = ntfs_collate_names(uname, uname_len,
- 				(__le16 *)&ie->key.file_name.file_name,
--				ie->key.file_name.file_name_length, 1,
-+				ie->key.file_name.file_name_length, false,
- 				IGNORE_CASE, vol->upcase, vol->upcase_len);
- 		/*
- 		 * If uname collates before the name of the current entry, there
-@@ -257,7 +257,7 @@ u64 ntfs_lookup_inode_by_name(struct ntfs_inode *dir_ni, const __le16 *uname,
- 		 */
- 		rc = ntfs_collate_names(uname, uname_len,
- 				(__le16 *)&ie->key.file_name.file_name,
--				ie->key.file_name.file_name_length, 1,
-+				ie->key.file_name.file_name_length, false,
- 				CASE_SENSITIVE, vol->upcase, vol->upcase_len);
- 		if (rc == -1)
- 			break;
-@@ -495,7 +495,7 @@ u64 ntfs_lookup_inode_by_name(struct ntfs_inode *dir_ni, const __le16 *uname,
- 		 */
- 		rc = ntfs_collate_names(uname, uname_len,
- 				(__le16 *)&ie->key.file_name.file_name,
--				ie->key.file_name.file_name_length, 1,
-+				ie->key.file_name.file_name_length, false,
- 				IGNORE_CASE, vol->upcase, vol->upcase_len);
- 		/*
- 		 * If uname collates before the name of the current entry, there
-@@ -514,7 +514,7 @@ u64 ntfs_lookup_inode_by_name(struct ntfs_inode *dir_ni, const __le16 *uname,
- 		 */
- 		rc = ntfs_collate_names(uname, uname_len,
- 				(__le16 *)&ie->key.file_name.file_name,
--				ie->key.file_name.file_name_length, 1,
-+				ie->key.file_name.file_name_length, false,
- 				CASE_SENSITIVE, vol->upcase, vol->upcase_len);
- 		if (rc == -1)
- 			break;
-diff --git a/fs/ntfs/ntfs.h b/fs/ntfs/ntfs.h
-index dcf827dae79a4..dda29707315fc 100644
---- a/fs/ntfs/ntfs.h
-+++ b/fs/ntfs/ntfs.h
-@@ -235,14 +235,14 @@ bool ntfs_are_names_equal(const __le16 *s1, size_t s1_len,
- 		const __le16 *upcase, const u32 upcase_size);
- int ntfs_collate_names(const __le16 *name1, const u32 name1_len,
- 		const __le16 *name2, const u32 name2_len,
--		const int err_val, const u32 ic,
-+		const bool check_invalid, const u32 ic,
- 		const __le16 *upcase, const u32 upcase_len);
- int ntfs_ucsncmp(const __le16 *s1, const __le16 *s2, size_t n);
- int ntfs_ucsncasecmp(const __le16 *s1, const __le16 *s2, size_t n,
- 		const __le16 *upcase, const u32 upcase_size);
- int ntfs_file_compare_values(const struct file_name_attr *file_name_attr1,
- 		const struct file_name_attr *file_name_attr2,
--		const int err_val, const u32 ic,
-+		const bool check_invalid, const u32 ic,
- 		const __le16 *upcase, const u32 upcase_len);
- int ntfs_nlstoucs(const struct ntfs_volume *vol, const char *ins,
- 		const int ins_len, __le16 **outs, int max_name_len);
-diff --git a/fs/ntfs/unistr.c b/fs/ntfs/unistr.c
-index 7f11a2825527f..733bd6fe8599d 100644
---- a/fs/ntfs/unistr.c
-+++ b/fs/ntfs/unistr.c
-@@ -64,7 +64,8 @@ bool ntfs_are_names_equal(const __le16 *s1, size_t s1_len,
-  * @name1_len:	first Unicode name length
-  * @name2:	second Unicode name to compare
-  * @name2_len:	second Unicode name length
-- * @err_val:	if @name1 contains an invalid character return this value
-+ * @check_invalid:	if true and @name1 contains an invalid character,
-+ *			return -EINVAL
-  * @ic:		either CASE_SENSITIVE or IGNORE_CASE
-  * @upcase:	upcase table (ignored if @ic is CASE_SENSITIVE)
-  * @upcase_len:	upcase table size (ignored if @ic is CASE_SENSITIVE)
-@@ -74,13 +75,14 @@ bool ntfs_are_names_equal(const __le16 *s1, size_t s1_len,
-  *  -1 if the first name collates before the second one,
-  *   0 if the names match,
-  *   1 if the second name collates before the first one, or
-- * @err_val if an invalid character is found in @name1 during the comparison.
-+ * -EINVAL if @check_invalid is true and an invalid character is found in
-+ * @name1 during the comparison.
-  *
-  * The following characters are considered invalid: '"', '*', '<', '>' and '?'.
-  */
- int ntfs_collate_names(const __le16 *name1, const u32 name1_len,
- 		const __le16 *name2, const u32 name2_len,
--		const int err_val, const u32 ic,
-+		const bool check_invalid, const u32 ic,
- 		const __le16 *upcase, const u32 upcase_len)
+-static void hibmc_crtc_atomic_flush(struct drm_crtc *crtc,
+-				    struct drm_atomic_commit *state)
+-
+-{
+-	unsigned long flags;
+-
+-	spin_lock_irqsave(&crtc->dev->event_lock, flags);
+-	if (crtc->state->event)
+-		drm_crtc_send_vblank_event(crtc, crtc->state->event);
+-	crtc->state->event = NULL;
+-	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
+-}
+-
+ static int hibmc_crtc_enable_vblank(struct drm_crtc *crtc)
  {
- 	u32 cnt, min_len;
-@@ -98,8 +100,8 @@ int ntfs_collate_names(const __le16 *name1, const u32 name1_len,
- 			if (c2 < upcase_len)
- 				c2 = le16_to_cpu(upcase[c2]);
- 		}
--		if (c1 < 64 && legal_ansi_char_array[c1] & 8)
--			return err_val;
-+		if (check_invalid && c1 < 64 && legal_ansi_char_array[c1] & 8)
-+			return -EINVAL;
- 		if (c1 < c2)
- 			return -1;
- 		if (c1 > c2)
-@@ -111,8 +113,8 @@ int ntfs_collate_names(const __le16 *name1, const u32 name1_len,
- 		return 0;
- 	/* name1_len > name2_len */
- 	c1 = le16_to_cpu(*name1);
--	if (c1 < 64 && legal_ansi_char_array[c1] & 8)
--		return err_val;
-+	if (check_invalid && c1 < 64 && legal_ansi_char_array[c1] & 8)
-+		return -EINVAL;
- 	return 1;
- }
- 
-@@ -191,14 +193,23 @@ int ntfs_ucsncasecmp(const __le16 *s1, const __le16 *s2, size_t n,
- 
- int ntfs_file_compare_values(const struct file_name_attr *file_name_attr1,
- 		const struct file_name_attr *file_name_attr2,
--		const int err_val, const u32 ic,
-+		const bool check_invalid, const u32 ic,
- 		const __le16 *upcase, const u32 upcase_len)
- {
-+	bool compare_check = check_invalid;
-+
-+	/*
-+	 * POSIX file names may contain characters that are invalid in the
-+	 * Windows namespace, so compare them without treating them as errors.
-+	 */
-+	if (file_name_attr1->file_name_type == FILE_NAME_POSIX)
-+		compare_check = false;
-+
- 	return ntfs_collate_names((__le16 *)&file_name_attr1->file_name,
- 			file_name_attr1->file_name_length,
- 			(__le16 *)&file_name_attr2->file_name,
- 			file_name_attr2->file_name_length,
--			err_val, ic, upcase, upcase_len);
-+			compare_check, ic, upcase, upcase_len);
- }
- 
- /*
+ 	struct hibmc_drm_private *priv = to_hibmc_drm_private(crtc->dev);
+@@ -502,7 +490,7 @@ static const struct drm_crtc_funcs hibmc_crtc_funcs = {
+ static const struct drm_crtc_helper_funcs hibmc_crtc_helper_funcs = {
+ 	.mode_set_nofb	= hibmc_crtc_mode_set_nofb,
+ 	.atomic_begin	= hibmc_crtc_atomic_begin,
+-	.atomic_flush	= hibmc_crtc_atomic_flush,
++	.atomic_flush	= drm_crtc_vblank_atomic_flush,
+ 	.atomic_enable	= hibmc_crtc_atomic_enable,
+ 	.atomic_disable	= hibmc_crtc_atomic_disable,
+ 	.mode_valid = hibmc_crtc_mode_valid,
 -- 
 2.53.0
 
