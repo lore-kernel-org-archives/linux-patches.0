@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874630;
-	b=IMQ1x+jL1s9nROUQR0qqvepC0WkvWR26yvYztLVAVMMbIrk3SinWf5tzNiXOgWnStaXI
-	 8kPl9jtrz0OIzIQf5zGU2qKDm8pZOqzqNMfQxDHApnu3lFD6UnZEWXsTrsIp+NoZshN2G
-	 cvietc0cVZy2TJiZVqDaejS3WLePlGgWXMeB5iDmBpC2vnqYbVCYxVFy4rfKTjIeNYfZS
-	 Emgt9al6v3RUGbMfQ62d9eX+hYL3K3qXGPLq1OBoE1jwO7ms8JfDHzmsFe3OQLhHcTlK9
-	 +MnjLVEVLEtuAtwb7Gcz3W324WSz33GZ26EIcgd7sDuZjOHIIqbEZcym+mzCupdvtLQ==
+	t=1797874632;
+	b=y2dvItkbHYUEWZjwg9kd+pOAv/Pf61WD+/g4YypW8Nplas5hsO97bxu+9rPUx0z3HQRl
+	 H12Pg50P2QhY6CgXrqvc2QgQaTyDFih0Bxi2+27yEF2JLChYaboH9q6DpdZXQ7wJyr4ns
+	 S1p+c2lp4QFPeV8DJRPA5V/z8nOBkpWI61H+JyDVzSaHfxajux2F0Xap08q3URLQCbMG9
+	 8DmFx+zJx/VkYbmnDZVwVWWmcYKAKACrZppyhJv8iCLK+R71mb0X+cS7Bluy92LUZ1fao
+	 HsdSs/nGdcCAVcuvSB3O/XAEjrEQT2BUgRVamHJZ7IwiHZ9stEQf0Ron466MHN0tvCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874632;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4Plg1JkJn98oM+2ddqgWbXP7yzVL7b3Dd0nFga6UzW8=;
-	b=wGpRhCY26F4w/ZKiwfYxAiZfVC6qOhxg5MTX0Z5sLmc74CpQFC2RcqrFoD0Jvy4XXwXV
-	 m35Bn2Bqs6UjHAIm4CioLcHX1n+BzC13rDPFsZAiDHzYJyovjrU7NcjPw5Dhr0C2W8Y8p
-	 OBIYcKmrLSCDK9YdgC7LpJ6mfBcNuZoJUqNW18cGD4YF3Wi3IFjrqIuF/mpU2qkJRfRm5
-	 XP2o61eaqOhs4ATetqH4f3/Vbqa7QFONumE8XF3zM/9UcwZYwsxw4srlVW4Efhviyxm3Q
-	 tHsUJsQSY5AIvHQakIbwiqImU7K5gqumsukuL7olIg5JWKlWK5gSbyFPSF06lPp7yUQ==
+	bh=NkdVGNkDfE2Z2gECberDpATydzMKxsXHUz0uB0lHTHA=;
+	b=f7ohy8+wruf5dwN1muR3auuQzHXNv6fynAtPhfv7N3bdUmhzkBh77d4qT3UF06cojk72
+	 MGnu4ryR/k+KUoVONn5B2LBX1QMm2td3YLaMu5TohifgCosOgJXTO7PbBUQkbhELl+9YG
+	 aFRqUaGsfBlx7fsjtRoHdbNrQ6BmkcMe7JfNeT+V6Qtxe70O/Z7bluldqiAAeOmClG2cx
+	 BxypK0B/hz81l+od5vo/B5G7ddjcViVJGugQjmg6QOEGQNr42fgyPf+xJi5oiBpnedMXw
+	 Txp0fjGFOjX/2RH5vDC7lZ3DiU4XnqYGNoRBic/T2nmnfVXDSiKrLfgt/hl/u74uPVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tyxg9rW9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ma2k3QoU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063756133DDD;
-	Mon, 21 Dec 2026 17:37:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E34A360B139B;
+	Mon, 21 Dec 2026 17:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tyxg9rW9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C9A1F000D9;
-	Mon, 21 Dec 2026 17:37:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ma2k3QoU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB471F000D9;
+	Mon, 21 Dec 2026 17:37:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874629;
-	bh=4Plg1JkJn98oM+2ddqgWbXP7yzVL7b3Dd0nFga6UzW8=;
+	s=k20260515; t=1797874631;
+	bh=NkdVGNkDfE2Z2gECberDpATydzMKxsXHUz0uB0lHTHA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tyxg9rW9zxkeDvqgUwHBUwgZsQKMeW4bxHeJz6hDEo5Ubz16d6apOaRSrmaOwChln
-	 CuPCXW3so26VY2N8VbqYAEU7gCaFj3rcHYS1IKv0R9zyWGZT2kI95oBIMPdYrAbkEe
-	 +cm3o/GWPckoD6IZaAr409BUo6fboJbg/6WK8/by1UojiyN4DH7b7Dy8ryrVumwo9o
-	 irU6zH8g6H4lCoBiS8KtsfYsgl5hKGL6yQp8vuhg6Pwu7jat4Zz4YShJx4VkCbqmFU
-	 gmddohZQMfbEtXad8ocsj71+QkkeFKKk7T9i/hiF9hulw2tXhadESdeeYEBc9GwTX4
-	 Jf2Ac0LScLmdw==
+	b=Ma2k3QoU+lXp+ES2scMcCCKvE89/zjC/JT1efPXsQmtkL4v4wQSi62EHrLwiAYqLp
+	 iOzlDVvAwQI8DuRbECEfpxKxtE/33bMygJgOxp12F1gYQrBJdQV2CdnuTc8srCq4le
+	 jEuL5TTJxRrqEKbVrGxtHbmsz9LiyhIQXqW8aPqaxupMRQPHv+uYGN5onSYQ2J9qsS
+	 PB4HfmkwWlIloga2kQWte/5F20dlx1blIYMFeh8XN+yd/JDx/+aM6q7u9CPhZCWpot
+	 o8E30d+agl8TyQ5yycebSLB24sUdELcZvobz5GhUD94M5uNufAV752a8kvdx0V7ZGE
+	 q/21pTqw705VA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>,
+	Douglas Anderson <dianders@chromium.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	thierry.reding@gmail.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: mld: avoid leaking error recovery buffer
-Date: Mon, 21 Dec 2026 12:01:28 -0500
-Message-ID: <20261221171316.1184659-773-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/panel-edp: Support MNE007QS3-F and TM140VDXP15 edp panel
+Date: Mon, 21 Dec 2026 12:01:29 -0500
+Message-ID: <20261221171316.1184659-774-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,239 +72,404 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
 
-[ Upstream commit d9504926b43d721659db69c81eae534b09c63d32 ]
+[ Upstream commit ae3592a2b58a9acc6e6211440f0f638b79b96e9b ]
 
-If we allocated a recovery buffer, but didn't eventually send the
-recovery command (for example because we failed to load the FW),
-We won't free the buffer until the module is unloaded.
-If in between another FW error occured, we will override the pointer
-with a new allocated buffer without freeing the previous one.
+MNE007QS3-F raw edid:
+00 ff ff ff ff ff ff 00 0e 77 87 14 00 00 00 00
+0f 24 01 04 a5 1e 13 78 03 2c c5 94 5c 59 95 29
+1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 35 30 80 a0 70 b0 24 40 30 20
+66 00 2d bc 10 00 00 1a 00 00 00 fd 00 28 3c 4b
+4b 10 01 0a 20 20 20 20 20 20 00 00 00 fe 00 3d
+4c 20 20 20 20 20 20 20 20 20 20 ff 00 00 00 fc
+00 4d 4e 45 30 30 37 51 53 33 2d 46 0a 20 01 41
 
-Fix this by freeing a previous buffer before allocating a new one.
+70 20 79 02 00 21 00 1d c8 0b 5d 07 80 07 b0 04
+80 3f 79 5c 9e 05 95 9c f2 1d 02 45 54 b0 5c b0
+5c 00 42 12 78 22 00 14 8c 5a 02 85 7f 07 9f 00
+2f 80 1f 00 af 04 23 00 05 00 05 00 2b 00 0c 27
+00 28 3b 00 00 27 00 28 3b 00 00 2e 00 06 00 42
+b0 5c b0 5c 81 00 1e 72 1a 00 00 03 01 28 3c 00
+00 53 ff 53 ff 3c 00 00 00 00 e3 05 04 00 e6 06
+01 01 53 53 ff 00 00 00 00 00 00 00 00 00 7e 90
 
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Link: https://patch.msgid.link/20260922144819.36e637b8162a.Ida6e834d7f5d1e69d46c47e2e46db1e87a57ac71@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+TM140VDXP15 raw edid:
+00 ff ff ff ff ff ff 00 51 a1 37 21 00 00 00 00
+0b 24 01 04 a5 1e 13 78 03 2b a5 97 5b 57 8c 28
+20 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 24 31 80 a0 70 b0 3c 40 30 20
+a6 00 2d bc 10 00 00 1a 00 00 00 fd 00 28 3c 4c
+4c 10 01 0a 20 20 20 20 20 20 00 00 00 fe 00 3d
+4c 20 20 20 20 20 20 20 20 20 20 ff 00 00 00 fc
+00 54 4d 31 34 30 56 44 58 50 31 35 0a 20 01 dd
+
+70 20 79 02 00 21 01 1d c2 0b 58 07 80 07 b0 04
+80 71 69 5b 79 d5 8c 87 82 20 02 45 54 b0 5c b0
+5c 00 42 12 78 22 00 14 3f 66 02 85 7f 07 9f 00
+2f 80 1f 00 af 04 3b 00 05 00 05 00 2b 00 0c 27
+00 28 3b 00 00 27 00 28 3b 00 00 2e 00 06 00 42
+b0 5c b0 5c 81 00 17 72 1a 00 00 03 01 28 3c 00
+00 53 ff 53 ff 3c 00 00 00 00 e3 05 04 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 0a 90
+
+Signed-off-by: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Link: https://patch.msgid.link/20260820012554.4038893-1-zhouhaikun5@huaqin.corp-partner.google.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# iwlwifi mld: free the old error recovery buffer before allocating a
-new one (v7.3.6): backport YES
+The local tree is Linux 7.3.6. These two panel IDs are missing from
+`edp_panels[]`, and the two-line addition belongs in this tree: without
+it, those panels hit a boot-time warning and run the slow fallback power
+sequence.
 
-This is a 7-line, clearly correct fix for a memory leak on the firmware
-error-recovery path. The leak happens when a recovery fails and a later
-firmware error starts another one. The buggy code is in this tree and
-the upstream commit applies cleanly here.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
+**Step 1.1**
+Record: [drm/panel-edp] [Support] [add CSW MNE007QS3-F (0x1487) and TMA
+TM140VDXP15 (0x2137) to the generic eDP panel delay table]
 
-- **1.1 Subject.** Subsystem is `wifi: iwlwifi: mld`. The verb is "avoid
-  leaking", and the claimed intent is to stop the error recovery buffer
-  from leaking.
-- **1.2 Tags.**
-  - Reviewed-by: Johannes Berg (iwlwifi/wireless maintainer).
-  - Link: patch.msgid.link/20260922144819.36e637b8162a…@changeid.
-  - SoB: Miri Korenblit (iwlwifi maintainer, who wrote the driver).
-  - No Reported-by, Tested-by or Fixes: tag. No syzbot.
-- **1.3 Body.** The recovery buffer is allocated when a firmware error
-  triggers a SW reset. If the recovery command is never sent (for
-  example, firmware load fails), the buffer stays allocated. The next
-  firmware error overwrites `mld->error_recovery_buf` with a new
-  allocation and loses the old one. The symptom is a kernel memory leak.
-  No affected versions are named.
-- **1.4 Hidden fix?** No. It is plainly a leak fix.
+**Step 1.2**
+Tags present:
+- Signed-off-by: Haikun Zhou \<zhouhaikun5@huaqin.corp-
+  partner.google.com\> (author; Huaqin ChromeOS partner)
+- Reviewed-by: Douglas Anderson \<dianders@chromium.org\>
+- Signed-off-by: Douglas Anderson \<dianders@chromium.org\> (applier)
+- Link: https://patch.msgid.link/20260820012554.4038893-1-
+  zhouhaikun5@huaqin.corp-partner.google.com
 
-## Phase 2: Diff
+No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. Absence
+of Fixes: and Cc: stable is expected for this review. No syzbot report.
 
-- **2.1 Scope.** One file (`mld/mld.c`), +7/-0, in one function:
-  `iwl_mld_read_error_recovery_buffer()`.
-- **2.2 Before and after.**
-  - Before: it allocates with `kzalloc(src_size, GFP_ATOMIC)` and
-    assigns `mld->error_recovery_buf` unconditionally on success, so any
-    earlier buffer is lost.
-  - After: it calls `kfree(mld->error_recovery_buf)` and sets the
-    pointer to NULL before allocating.
-- **2.3 Mechanism.** A resource leak: a pointer is overwritten without
-  being freed. The buffer is normally freed in only two places:
-  - `iwl_mld_send_recovery_cmd()` (fw.c:411). This runs from
-    `iwl_mld_start_fw` only when `in_hw_restart` is set, and after the
-    firmware load and several config commands have succeeded. Any
-    earlier `return ret` skips it.
-  - `iwl_op_mode_mld_stop()` (mld.c:530) on module unload.
-- **2.4 Quality.** `kfree(NULL)` is safe, and the pointer is cleared
-  right after the free. I checked whether the new kfree could free a
-  buffer while it is being sent:
-  - `sw_reset` runs from `iwl_trans_restart_wk`. That worker first calls
-    `iwl_op_mode_dump_error` with `IWL_ERR_CONTEXT_WORKER` (iwl-
-    trans.h:1012), which takes `wiphy_lock` in `iwl_mld_dump_error`. So
-    it waits for any in-flight `start_fw`, which holds the wiphy lock
-    and frees the buffer itself.
-  - The restart path is single-threaded: one delayed work, and
-    `ieee80211_restart_hw` is only called from `restart_nic`.
-  - I found no new risk.
+**Step 1.3**
+Record: The body is the two raw EDIDs and nothing else. No crash, oops,
+or version range is described. The EDIDs identify the panels the table
+must recognize. Failure mode is implied by the driver, not stated in the
+message: an unrecognized panel ID takes the unknown-panel path.
+
+**Step 1.4**
+Record: This is a hardware ID / power-sequence entry, the panel-edp form
+of a device ID. The subject verb is "Support", and the change is the
+entry that stops the unknown-panel fallback for these two IDs.
+
+## Phase 2: Diff analysis
+
+**Step 2.1**
+Record: `drivers/gpu/drm/panel/panel-edp.c`, +2/−0. Functions touched:
+the `edp_panels[]` initializer only. Scope: single-file, two table rows.
+
+**Step 2.2**
+Hunk 1: before, CSW product IDs jump from 0x1486 (MNE001BS6-2) to
+0x1519. After, 0x1487 is MNE007QS3-F with `&delay_200_500_e50`.
+Hunk 2: before, TMA jumps from 0x2094 (TL140VDMS03-01) to 0x2139
+(TM156VDXP25). After, 0x2137 is TM140VDXP15 with the same delay profile.
+Both rows sit on the normal probe path inside
+`generic_edp_panel_probe()`, which copies `detected_panel->delay` when
+`find_edp_panel()` hits.
+
+**Step 2.3**
+Record: [hardware quirk / panel ID] The IDs match the EDIDs. CSW 0x1487:
+manufacturer bytes `0e 77` decode to C/S/W, product `87 14` is 0x1487,
+name descriptor is `MNE007QS3-F`. TMA 0x2137: bytes `51 a1` decode to
+T/M/A, product `37 21` is 0x2137, name is `TM140VDXP15`.
+`delay_200_500_e50` is hpd_absent 200 ms, unprepare 500 ms, enable 50
+ms. Sibling rows MNE007QS3-6 (0x143f) and MNE007QS3-7 (0x1448) already
+use that profile in this file. Sort order is preserved (0x1486 < 0x1487
+< 0x1519, and 0x2094 < 0x2137 < 0x2139).
+
+**Step 2.4**
+Record: Obviously correct for the match itself. No new API, lock, or
+structure. The only behavioral change is for these two IDs: they leave
+the fallback (unprepare 2000 ms, enable 200 ms, plus `WARN_ON`) and use
+the named profile. Douglas Anderson accepted it and asked whether a
+disable delay was needed because some neighbors have one. The author
+replied that the hardware meets the vendor spec after testing.
+MNE007QS3-6 and MNE007QS3-7 in this tree also have no disable delay.
+Regression surface is limited to boards that actually have these two
+panels.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** All of `iwl_mld_read_error_recovery_buffer` comes from
-  d1e879ec600f9b (Miri Korenblit, 2025-02-16), the initial mld driver
-  import, merged for v6.15. It is unchanged since then.
-- **3.2 Fixes: tag.** Not applicable (none present). The effective
-  origin is d1e879ec600f9b, which is in this tree.
-- **3.3 File history.** The recent mld.c commits in v7.3.6 are unrelated
-  (NAN, BIOS, hcmd names, recovery state reset). The same 15-patch
-  series has patch 11/15, c5dda1236138b "log error when missing a
-  recovery buffer" (fw.c, logging only). It is not a prerequisite.
-- **3.4 Author.** Miri Korenblit is the iwlwifi maintainer and wrote
-  this code.
-- **3.5 Dependencies.** None. `git show d9504926b43d7 | git apply
-  --check` passes on v7.3.6.
+**Step 3.1**
+Record: The missing rows sit between lines introduced by `1f223eb221ee`
+(Haikun Zhou, 2026-07-06, MNE001BS6-2) and `e3e411061067` (CSW 0x1519),
+and between `518867b09394` (TMA 0x2094, 2025-07-31) and `c8d3d795dd40`
+(TMA 0x2139). `delay_200_500_e50` has been in the file since
+`5540cf8f3e8d` (Douglas Anderson, 2021-09-14). The generic unknown-panel
+fallback and `edp_panels[]` lookup are long-standing in this driver.
+
+**Step 3.2**
+Record: No Fixes: tag. Nothing to follow. The behavior being corrected
+is the absence of these IDs from a table that already exists here.
+
+**Step 3.3**
+Record: Recent history of this file is the same class of change
+(`Support MNE001BS6-2 and MNF601BS4-1`, `Add Sharp LQ120P1JX51`, `Add
+BOE NE140QDM-NX2`, `Add CMN N116BCP-EA2`). The Sharp commit in this tree
+states the user-visible result of a missing row: a `WARN_ON` in probe
+and conservative timings. `1f223eb221ee`, `6ed8d820cea9`,
+`354b9c43d36c`, and `35b6cf07851a` are all ancestors of `v7.3`. This
+patch is standalone. No "patch X/Y".
+
+**Step 3.4**
+Record: Haikun Zhou already landed the same style of CSW panel entries
+in this tree (`1f223eb221ee`). Douglas Anderson is the listed reviewer
+for `drivers/gpu/drm/panel/panel-edp.c` in MAINTAINERS and is the person
+who applied this patch.
+
+**Step 3.5**
+Record: No prerequisite commit. The macros, the delay object, and both
+insertion points exist. The patch does not depend on code added after
+7.3.
 
 ## Phase 4: Mailing list
 
-- **4.1 Thread.** I fetched it with `b4 mbox` on the msgid. It is patch
-  12/15 of "[PATCH iwlwifi-next 00/15] wifi: iwlwifi: updates -
-  2026-09-22". The thread has 16 messages (cover letter plus 15 patches)
-  and no replies: no NAKs, no stable nomination, no review comments.
-- **4.2 Reviewers.** Johannes Berg's Reviewed-by is in the commit. It
-  went through iwlwifi-next.
-- **4.3 Bug report.** None. The bug was found internally.
-- **4.4 Series.** It is self-contained. The other patches in the series
-  are independent.
-- **4.5 Stable list.** A `lei` search for the subject returned nothing.
-  I found no stable discussion.
+`b4 dig -c` needs an object this checkout does not contain (upstream id
+cited by the maintainer is `ae3592a2b58a`). The msgid thread was fetched
+directly.
+
+**Step 4.1**
+Record: https://lore.kernel.org/dri-
+devel/20260820012554.4038893-1-zhouhaikun5@huaqin.corp-
+partner.google.com/
+One revision only (v1). Douglas Anderson, 2026-08-21: "Looks OK and I've
+pushed the change" with Reviewed-by, and noted the lack of a disable
+delay, asking for a follow-up if one is required. Author, 2026-08-24:
+"The hardware meets the vendor specifications after testing." No NAK. No
+Cc: stable in the thread.
+
+**Step 4.2**
+Record: To: Douglas Anderson, Neil Armstrong, Sam Ravnborg. Cc: dri-
+devel, linux-kernel, Daniel Vetter, David Airlie. The panel-edp reviewer
+was on To: and reviewed it.
+
+**Step 4.3**
+Record: No separate bugzilla or syzbot report. The EDIDs are the
+hardware evidence. Dave Airlie's `[git pull] drm for 7.4-rc1`
+(2026-10-22) lists `panel-edp: Support MNE007QS3-F, TM140VDXP15, and
+KD116N36-30NB-A001`, so the change is in mainline 7.4 and missed 7.3
+(tagged 2026-10-18).
+
+**Step 4.4**
+Record: Single patch, not a series. The 7.4 pull line also names
+KD116N36-30NB-A001; that is a separate panel entry and is not required
+for these two rows.
+
+**Step 4.5**
+Record: A lore stable query for this subject returned HTTP 404 from this
+host, so no stable-list discussion was retrieved. Nothing in the dri-
+devel thread explains a decision to keep it out of stable.
 
 ## Phase 5: Code semantics
 
-- **5.1 Function.** `iwl_mld_read_error_recovery_buffer()`.
-- **5.2 Callers.** Only `iwl_mld_restart_nic()` (mld.c:642), which is
-  called from `iwl_mld_sw_reset()` (mld.c:729). That is called from
-  `iwl_trans_opmode_sw_reset()` in the trans restart worker (iwl-
-  trans.c:254) on every firmware error recovery while
-  `fw_status.running` is set and `restart_required` is set.
-- **5.3 Callees.** `kzalloc(GFP_ATOMIC)`, `iwl_trans_read_mem_bytes`,
-  `kfree`.
-- **5.4 Reachability.** The path runs when the device firmware asserts.
-  Users cannot trigger it directly; it depends on firmware or hardware
-  faults. The leak needs the recovery to fail before `send_recovery_cmd`
-  runs (firmware load failure, or an early config command failing),
-  followed by another firmware error.
-- **5.5 Similar code.** mvm has the same pattern unfixed (mvm/ops.c:2046
-  assigns without freeing first). That doesn't affect this decision.
+**Step 5.1**
+Record: No function body changes. Data added to `edp_panels[]`, consumed
+by `find_edp_panel()` and `generic_edp_panel_probe()`.
+
+**Step 5.2**
+Record: `generic_edp_panel_probe()` is called from `panel_edp_probe()`
+when the node is compatible `"edp-panel"` (the generic AUX-bus panel,
+`panel-edp.c` around lines 931 and 1666). That runs at device probe for
+the built-in panel. `find_edp_panel()` has that one caller.
+
+**Step 5.3**
+Record: On a hit, probe copies `*panel->detected_panel->delay`
+(hpd_absent, unprepare, enable). On a miss,
+`panel_edp_set_conservative_timings()` sets unprepare to 2000 ms and
+enable to 200 ms and `WARN_ON(!panel->detected_panel)` logs `Unknown
+panel %s %#06x`. `panel_edp_disable()` sleeps only when `delay.disable`
+is non-zero, so a zero disable field is an omitted extra wait.
+
+**Step 5.4**
+Record: Reachable on every boot and every panel power cycle for a
+machine whose eDP panel EDID is one of these two IDs and whose DT uses
+`edp-panel`. That is the normal ChromeOS / DT laptop path
+(`CONFIG_DRM_PANEL_EDP`, which depends on OF, backlight, and PM). It is
+not a syscall an unprivileged user aims at; it is the display coming up.
+
+**Step 5.5**
+Record: The file is a long list of the same `EDP_PANEL_ENTRY` pattern.
+MNE007QS3-6 and MNE007QS3-7 already use `delay_200_500_e50`. No second
+copy of these two IDs exists in the file.
 
 ## Phase 6: This tree
 
-- **6.1 Code present?** Yes. v7.3.6 has the identical function at
-  mld.c:613-638.
-- **6.2 Backport difficulty.** It applies cleanly as-is.
-- **6.3 Related fixes already here?** None.
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6`. Makefile is VERSION 7,
+PATCHLEVEL 3, SUBLEVEL 6 (`Linux 7.3.6`, 2026-11-23). `v7.3` is
+2026-10-18. `panel-edp.c` and `edp_panels[]` are present. Grep finds no
+`MNE007QS3-F`, `TM140VDXP15`, `0x1487`, or `0x2137`. The unknown-panel
+bug exists here for those EDIDs. `git log --grep` on this file is empty
+for both names.
+
+**Step 6.2**
+Record: Clean apply aside from line-number drift. Local context is
+identical to the hunks: 0x1486 is immediately followed by 0x1519, and
+0x2094 is immediately followed by 0x2139. `delay_200_500_e50` is already
+defined at line 1787. Mainline's table is longer (lore hunk is around
+line 2236; this tree is around 2145), which is offset, not a conflict.
+
+**Step 6.3**
+Record: No earlier or alternate fix for these two IDs is in this tree.
 
 ## Phase 7: Subsystem
 
-- **7.1** iwlwifi mld is the driver for Intel Wi-Fi 7 parts (BE200/BE201
-  and later), common in current laptops. Criticality: IMPORTANT, driver-
-  specific.
-- **7.2** The driver is under very active development.
+**Step 7.1**
+Record: DRM panel driver, `drivers/gpu/drm/panel/panel-edp.c`.
+Criticality: IMPORTANT for machines with these panels, peripheral for
+everyone else. The driver itself is the generic eDP panel driver, not a
+staging driver.
+
+**Step 7.2**
+Record: Actively maintained. The last 25 commits on this file are mostly
+new panel rows plus a few real bug fixes (i2c adapter leak, T8 timing
+that caused flicker). The table has been the supported way to name a
+panel since the identity match landed in 2024 (`bf201127c1b8`).
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** Users of Intel mld-driven Wi-Fi hardware.
-- **8.2 Trigger.** Repeated firmware errors where a recovery fails
-  partway. This is realistic on flaky firmware or hardware, where
-  firmware assert loops are a known field pattern. It cannot be
-  triggered by unprivileged users.
-- **8.3 Severity.** Each failed recovery cycle leaks one buffer of
-  `error_log_size` bytes, a size taken from the firmware TLV (iwl-
-  drv.c:1295). Leaks accumulate until the module is unloaded. Severity
-  is MEDIUM: a leak on an error path, not a crash.
-- **8.4 Risk vs benefit.** Benefit is modest. Risk is very low: two
-  statements, `kfree(NULL)` is safe, and the access is serialized as
-  described in 2.4.
+**Step 8.1**
+Record: Driver-specific and board-specific. Users of laptops whose
+internal panel is CSW MNE007QS3-F or Tianma TM140VDXP15, bound as `edp-
+panel`.
+
+**Step 8.2**
+Record: Trigger is probe and every later prepare/unprepare of that panel
+(boot, suspend/resume, display power). It does not require a special
+userspace action. Timing is deterministic once the EDID matches.
+
+**Step 8.3**
+Record: Failure mode is a deliberate `WARN_ON` plus `dev_warn` on every
+probe, and power sequencing stuck at the unknown-panel margins
+(unprepare 2000 ms versus 500 ms, enable 200 ms versus 50 ms). That is a
+boot warning and about 1.5 s extra on each panel power-off. Severity:
+MEDIUM as a warning and a resume/interactivity delay, and it is the case
+the stable rules call out as a device ID. The panel still comes up on
+the fallback; the fallback is the bug the table exists to retire. HPD
+wait on the fallback is the DT value or a 2 s poll timeout, so the new
+200 ms hpd_absent is the tested panel value, not a shorter guess
+invented here.
+
+**Step 8.4**
+Record: Benefit is high for those devices (warning gone, normal delays,
+same profile as the rest of the MNE007QS3 family). Risk is very low: two
+lines, existing delay object, maintainer-applied, author-tested. A too-
+short enable would matter only on these two IDs, and the maintainer's
+disable-delay question was answered with a vendor-spec test. Benefit
+outweighs risk.
 
 ## Phase 9: Synthesis
 
-- **For:**
-  - It is a real leak in code that is in this tree.
-  - The fix is trivially correct, written by the maintainer and reviewed
-    by Johannes Berg.
-  - It applies cleanly and has no dependencies.
-- **Against:**
-  - The trigger is limited to error recovery.
-  - There is no user report.
-  - The leak per event is bounded.
-- **Unresolved:**
-  - The typical `error_log_size` value. It is set by the firmware and I
-    couldn't check it without firmware images.
-  - How often failed recoveries happen in the field.
+**Step 9.1**
+For: real panels, IDs checked against the published EDIDs, two-line
+device-ID change, driver and delay symbol already in 7.3.6, context
+matches, reviewed and applied by the panel-edp maintainer, author tested
+to the vendor spec, same delay already used by MNE007QS3-6/7, upstream
+in the 7.4 drm pull, removes a per-boot `WARN_ON` and the 2 s unprepare
+fallback.
+Against: no crash, CVE, or data corruption; panels do light up on
+conservative timings; maintainer wondered about a disable delay; no Cc:
+stable in the thread.
+Unresolved: stable-list search URL 404'd, so a prior stable rejection
+was not found. No follow-up disable-delay patch showed up in the dri-
+devel thread.
 
-**Stable rules checklist:**
-1. Obviously correct: PASS (two lines, `kfree` plus NULL).
-2. Fixes a real bug: PASS (the leak is verified by reading both free
-   sites).
-3. Important issue: PASS, marginal (a leak that repeats with every
-   failed recovery cycle).
-4. Small and contained: PASS (+7 lines, one function).
-5. No new features: PASS.
-6. Applies to this tree: PASS (`git apply --check` passes).
+**Step 9.2**
+1. Obviously correct and tested? PASS. ID math matches the EDIDs,
+   maintainer pushed it, author reported vendor-spec testing.
+2. Fixes a real bug that affects users? PASS. Unknown-panel `WARN_ON`
+   and conservative timings on every boot for these panels. Stable rules
+   also allow a device ID on its own.
+3. Important? PASS as a device ID / hardware timing quirk. Severity of
+   the fallback is a warning plus a large suspend delay, which is the
+   issue this table is maintained to fix.
+4. Small and contained? PASS. +2 lines, one file.
+5. No new features or APIs? PASS. Two rows in an existing table,
+   existing delay struct.
+6. Applies to this tree? PASS. Neighbors and `delay_200_500_e50` are
+   present; only the line numbers differ from 7.4.
 
-No exception category applies.
+**Step 9.3**
+Record: Device ID addition to an existing driver, and a hardware power-
+sequence quirk. Both are stable exceptions. The driver is already in
+7.3.6.
 
-## Verification
-- [Phase 1] Read the upstream commit with `git show d9504926b43d7` (on
-  origin/master, `describe --contains` gives next-20261014). Tags are
-  Reviewed-by Johannes Berg and a Link; there is no Reported-by or
-  Fixes.
-- [Phase 2] Read mld.c:613-646 and fw.c:379-425. The only frees are
-  fw.c:411 (inside `send_recovery_cmd`) and mld.c:530 (`op_mode_stop`).
-  The `send_recovery_cmd` call at fw.c:497 sits after several early
-  `return ret` paths.
-- [Phase 2] Concurrency: the restart worker calls
-  `iwl_op_mode_dump_error` before `sw_reset` (iwl-trans.c:220 and 254).
-  The context is `WORKER` (iwl-trans.h:1012), so `iwl_mld_dump_error`
-  takes `wiphy_lock` (mld.c:701-704).
-- [Phase 3] `git blame` traces lines 613-646 to d1e879ec600f9b
-  (2025-02-16, merged for v6.15).
-- [Phase 3] `git log` on mld.c in v7.3.6 shows no related fix. `git
-  apply --check` on v7.3.6 is clean.
-- [Phase 4] `b4 mbox` on the msgid gives 16 messages and no replies. The
-  patch is 12/15 of an iwlwifi-next batch; patch 11/15 only touches
-  logging in fw.c.
-- [Phase 4] The `lei` lore search for the subject returned no other
-  postings.
-- [Phase 5] grep: the only caller chain is `sw_reset` → `restart_nic` →
-  `read_error_recovery_buffer`. `sw_reset` returns early unless
-  `fw_status.running` and `restart_required` are set.
-- [Phase 6] `git describe HEAD` is v7.3.6, and the identical buggy
-  function is present.
-- UNVERIFIED: the typical `error_log_size` value, and how often
-  recoveries fail in the field.
+**Step 9.4**
+These two panels are shipping hardware that this tree already knows how
+to drive, except their IDs were never added. Probe warns and then waits
+2 s to unprepare. The fix is the same two-line table update this tree
+has taken for the rest of the MNE007QS3 family, it applies as written,
+and the maintainer already took it upstream.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied commit: author
+  SOB, Douglas Anderson Reviewed-by and SOB, lore Link; no Fixes,
+  Reported-by, or Cc: stable
+- [Phase 2] Diff is two `EDP_PANEL_ENTRY` lines in `edp_panels[]`; local
+  file has the same neighbors at lines 2145–2146 and 2205–2206
+- [Phase 2] EDID decode: CSW 0x1487 name `MNE007QS3-F`; TMA 0x2137 name
+  `TM140VDXP15`
+- [Phase 2] `delay_200_500_e50` at lines 1787–1791 is hpd_absent 200,
+  unprepare 500, enable 50; MNE007QS3-6/7 already use it (lines
+  2137–2138)
+- [Phase 2] Miss path: `generic_edp_panel_probe()` lines 829–833
+  `WARN_ON` and `panel_edp_set_conservative_timings()` sets unprepare
+  2000, enable 200
+- [Phase 3] `git blame` on the insertion points and on
+  `delay_200_500_e50` (`5540cf8f3e8d`, 2021-09-14)
+- [Phase 3] `git merge-base --is-ancestor`: the similar panel commits
+  `1f223eb221ee`, `6ed8d820cea9`, `354b9c43d36c`, `35b6cf07851a` are in
+  `v7.3`
+- [Phase 3] `git log --grep=MNE007QS3-F` and `TM140VDXP15` on this file:
+  no hits
+- [Phase 4] Lore thread fetched: maintainer applied it 2026-08-21, asked
+  about disable delay; author said vendor-spec testing passed 2026-08-24
+- [Phase 4] drm 7.4-rc1 pull lists `panel-edp: Support MNE007QS3-F,
+  TM140VDXP15`
+- [Phase 4] Stable lore query returned HTTP 404; no stable discussion
+  read
+- [Phase 5] Caller is `panel_edp_probe()` for compatible `edp-panel`
+  (lines 931, 1666)
+- [Phase 5] `panel_edp_disable()` sleeps only if `delay.disable` is set
+  (lines 406–407)
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile 7.3.6; `v7.3` dated
+  2026-10-18
+- [Phase 6] `CONFIG_DRM_PANEL_EDP` exists
+  (`drivers/gpu/drm/panel/Kconfig:1248`), depends on OF, backlight, PM
+- [Phase 7] MAINTAINERS reviewer for this file is Douglas Anderson
+- UNVERIFIED: Could not run `b4 dig -c` on `ae3592a2b58a` because that
+  object is not in this checkout; the lore msgid thread was used instead
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/mld/mld.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/gpu/drm/panel/panel-edp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mld.c b/drivers/net/wireless/intel/iwlwifi/mld/mld.c
-index 6e991fb99ff39..b7b1e3686336c 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/mld.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/mld.c
-@@ -621,6 +621,13 @@ static void iwl_mld_read_error_recovery_buffer(struct iwl_mld *mld)
- 	if (!src_size)
- 		return;
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index 2b455369ed700..96783d5e27fc7 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -2143,6 +2143,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x146e, &delay_80_500_e50_d50, "MNE007QB3-1"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x147c, &delay_200_500_e50_d100, "MNE007QB3-1"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1486, &delay_200_500_e50_d100, "MNE001BS6-2"),
++	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1487, &delay_200_500_e50, "MNE007QS3-F"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1519, &delay_200_500_e80_d50, "MNF601BS1-3"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1529, &delay_200_500_e80_d50, "MNF307QS3-2"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x153f, &delay_200_500_e200_d50, "MNF601BS4-1"),
+@@ -2203,6 +2204,7 @@ static const struct edp_panel_entry edp_panels[] = {
  
-+	/*
-+	 * If we have a the recovery buffer from a previous (failing) recovery -
-+	 * free it here
-+	 */
-+	kfree(mld->error_recovery_buf);
-+	mld->error_recovery_buf = NULL;
-+
- 	recovery_buf = kzalloc(src_size, GFP_ATOMIC);
- 	if (!recovery_buf)
- 		return;
+ 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x0811, &delay_200_500_e80_d50, "TM140VDXP01-04"),
+ 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2094, &delay_200_500_e50_d100, "TL140VDMS03-01"),
++	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2137, &delay_200_500_e50, "TM140VDXP15"),
+ 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2139, &delay_200_500_e80_pu100, "TM156VDXP25"),
+ 
+ 	{ /* sentinal */ }
 -- 
 2.53.0
 
