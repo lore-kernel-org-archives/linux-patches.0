@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873340;
-	b=4NW9WljLvHEGdN/k+BBC2P+cXjkd7fklVD4/p095cfT98Vu5Vrz7Jh4TohPg5c9pzCqs
-	 WzQ7Hz+qGC1eUg9TulURkyptMjV6U6Xqc/UmJLxbngJguwxOj8zHtanXqw6jUJQqru6gt
-	 DVT51NgudPo3fzKjcoGTxkmg6Oby21md8hlnzSeo8lZHwQ6XriSgqywDtUSYs1raPYRc3
-	 bTm3j18egqGlOEIjZFRHFO4jbHy16PX4waFz7kic+RV8S80l5DqjoHMlWCF4DWJhEQFX9
-	 j4vc2T+TiQGr2Fmhfuh+qVW8nDi2895LKyYSxr13diY9uGZEXWsSjgV12Kj4bp1dZoA==
+	t=1797873342;
+	b=00EhW1Von0QGzWLAIwX3yQ1GbHdQFRfBoxXtrZ982YK86Np9u9cqtgwAbCz+IJHl7j0h
+	 HZSu1/ED176ElilUiEJQchi2R9LSx5yPBQvdzYnQeB5cTWNqi9FG8zeNgEwDHCG1vrDz7
+	 NHhQGdiloYpMxTSbn3EMBd9LYo3dfNxtRiF9FEFzpnVvnA9DCzhH08WzGtGb+DpYmxpKu
+	 yj+Inqp3ePB98PQXnxukDzUn4Rkh3usqe4Eq7kOJjK+jyVj/lCEjyYelUQQ1hmzHno0/4
+	 yvIcUc6zGrGjj1EUq3Yrp2xtt40xXxxWXZ/7hTTdi9Ps/O/wcV7PK38g0E2wEUduS5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873342;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1Yy4eWxgLuy6vfax+YGyvdZRxRIaoZKnNU7MDaye8xs=;
-	b=ox0KTBaECK1LA+6sHtsklIfoRxzGLGd2AHwkW76QQ6yGi9FTXHxrDGESfxpKo5LBshvL
-	 OPBB23TwLspvkReUdmJkpTuUaZnujZALMg043mq63Zefj43Atg9ks8NScJjQiboYBr/n1
-	 BaVK6rLr5+R7C9e4qxAG3idCGnXEgFBh/lVyk6y/RSvP4ZV/NThZQNY9xNSfyd3k/+rNW
-	 Zbw9LfHGozC0ZIo+8zngx7p3SdNsvbI+/waiEHCJkaj2RTXeYcOejlkpGh9YB9EUkegBv
-	 06W7KB6cizVHbuOBAh79eQpFnYL2yBu9C+/iwfDAuGdcDUDH0bnvhQzbZ4fyvfLEHfg==
+	bh=Igfb91e6TwSvsFAd4YMFSEIDC8HT+HJfjXnrnOll/3Q=;
+	b=bvHWiPv+od/4CvZCQBSyi4YOgrSTgTKitZeOLD/QGdpyDyEnVu0RmaDbqiazXHFm+bNT
+	 jdHxleHQDD7MBuV/KBDkvZPxZvKvhb/E7xDL20kzCip06/2+wcLbgbJEFx5HybfdFbR6c
+	 KIlh9dpGa8GzisDVUV7tEOdn4g7empRbrQ9Kmu4aOJmMCi6Mz4misozTj3XzARM3lFnpP
+	 hi+ZREe/15aTESDmikXAwLaueFBN84q5rx665G2Cj2bWkt6uCMHLwkD9WjQZdwPNIT1Zj
+	 Pgy1R+QOtxTWkGtCAAldvs6i9J9ae3SlILi3NbPKCbWpcCBf6PYOOBu3kOgw+uwZ6mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWGCn9pl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSH68s4H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3C9606B9AE;
-	Mon, 21 Dec 2026 17:15:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E728C60A261A;
+	Mon, 21 Dec 2026 17:15:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWGCn9pl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F13321F000E7;
-	Mon, 21 Dec 2026 17:15:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSH68s4H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A83FB1F000E7;
+	Mon, 21 Dec 2026 17:15:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873340;
-	bh=1Yy4eWxgLuy6vfax+YGyvdZRxRIaoZKnNU7MDaye8xs=;
+	s=k20260515; t=1797873341;
+	bh=Igfb91e6TwSvsFAd4YMFSEIDC8HT+HJfjXnrnOll/3Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bWGCn9plhcSksVDnIhMBlOPXuNwLDpMRL/HyVJIB9SWyBQDxl3veZ2RiwRN8i75Fi
-	 gq+6NuawYZZIT9/P61/EkIXWAR3PEXtNhXaJdk+asf1w+iU96BskkJfOdf7tH8iv19
-	 S5Ver1xytvRO3WVu7EaMjBerYB7uX7ZEQ61QDFA1mgFfPRThtttV+FHSrHXje0S46L
-	 sarEH2OLrRKWTnxTG/eJ4PBt2deO23u8qPV+ysrB1j6RzWpzaM2JQIdxZO1HvyGBS9
-	 jHSRWH6u2YiT/kBs8j8mEUqy6CPctUjKE3u9fs5jSimTl6com/8C9/9FUAFzmRER+g
-	 SpfNfPDI7YTLA==
+	b=LSH68s4HuVRf5GReDTgzqQRNE2UawNdEC/Q6aN8NREKEY7jSRclK5W5oEERAWz16x
+	 3OKHdkH9Ng2cdhxmnw0ADixrv7kv+fABksxB6vz9egKtBGaAYpphdOxdF2yl882y4W
+	 BLi6PEnid0W9Wuhaqyl1Chg0kWJ7N2LZfsprm7yzJwQjSM/1WDCxsfGV1nJARe4OC+
+	 sh4JDiK0AG8z5GFFSApbu8Q1ueTiLVVXYWJtXVX1/x9CKG10JPsB+WlWEG4kLYC9kT
+	 G8UQv4lpdAETNYTM9a2CFJhgMbvStF4Gqw3dWsWFPfea35ZkPMeVZQexe4dAZ4BMdl
+	 dLdkwMIIfpGRg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: devlink: populate multi-attr attrs for region read and line card
-Date: Mon, 21 Dec 2026 11:49:53 -0500
-Message-ID: <20261221171316.1184659-78-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: amd: yc: Add DMI quirk for Acer Nitro AN515-46
+Date: Mon, 21 Dec 2026 11:49:54 -0500
+Message-ID: <20261221171316.1184659-79-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,386 +72,298 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit b1380f907cb0e02f12114a2d94a7e20a59fda723 ]
+[ Upstream commit 874d50f9be871d1ded0452d3807b04484e7745a6 ]
 
-Three attributes are emitted repeatedly inside their nest:
+Add a DMI match entry so the ACP6x sound card is selected on the
+Acer Nitro AN515-46.
 
- - devlink_nl_region_read_fill() calls
-   devlink_nl_cmd_region_read_chunk_fill() once per 256 byte unit
- - devlink_nl_region_snapshots_id_put() emits one
-   DEVLINK_ATTR_REGION_SNAPSHOT sub-nest per entry on the region's
-   snapshot list
- - devlink_nl_linecard_fill() emits one DEVLINK_ATTR_LINECARD_TYPE per
-   linecard->types_count entry
-
-In all three cases we're missing the multi-attr properties, and the
-attributes themselves are missing from the attr list used by C code gen.
-
-Link: https://patch.msgid.link/20260915161341.1053476-7-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222239
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `b1380f907cb0` to the checked-out v7.3.6 tree.** I reproduced
-the defect with the local YNL decoder. Given two 256-byte chunks in one
-reply, it returned only the chunk at offset 256. With the candidate
-applied, it returned both chunks at offsets 0 and 256. The same test
-confirmed that the fix preserves multiple snapshot IDs and supported
-line-card types. The patch applies cleanly, and the generated kernel C
-source and header are byte-identical before and after.
+The Acer Nitro AN515-46 quirk should be backported to this 7.3.6 tree.
+The Yellow Carp ACP6x machine driver is already here, the laptop's ACPI
+does not enable the digital mic, and one DMI table entry turns it on.
 
-### Phase 1 — Commit message forensics
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `netlink: specs: devlink`. Action `populate`.
-The intent is to describe repeated attributes in devlink replies and
-expose their enclosing attributes to C code generation. |
-| 1.2 Tags | `Link:
-https://patch.msgid.link/20260915161341.1053476-7-kuba@kernel.org` and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>` are the complete
-trailers. |
-| 1.3 Body | The author identifies three kernel emission loops, one per
-region-read chunk, region snapshot, or supported line-card type. The
-spec omits their multiplicity and relevant reply attributes. The message
-gives no affected version, crash trace, or user report. |
-| 1.4 Hidden fix | The verb understates the effect. The local Python
-decoder overwrites earlier entries, and the generated C reply structures
-omit fields the kernel supplies. Both effects were verified locally. |
+**Step 1.1:** Record: [ASoC: amd: yc] [Add] [DMI quirk so the ACP6x card
+is selected on the Acer Nitro AN515-46].
 
-### Phase 2 — Diff analysis
+**Step 1.2:** Record:
+- Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222239
+- Link:
+  https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn
+- Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+- Signed-off-by: Mark Brown <broonie@kernel.org>
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Acked-by on the
+  upstream commit `874d50f9be871d1ded0452d3807b04484e7745a6`
+- Upstream author date 2026-11-10, committed by Mark Brown 2026-11-30
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `Documentation/netlink/specs/devlink.yaml`,
-with 24 insertions and 4 deletions. No function is modified. |
-| 2.2 Hunk behavior | The first three changes mark `region-snapshot`,
-`region-chunk`, and nested `linecard-type` as repeatable. For `region-
-get`, the patch removes the request-list anchor and explicitly adds
-`region-size`, `region-max-snapshots`, and `region-snapshots` to the
-reply. The `region-read` dump reply gains `region-chunks`. The
-`linecard-get` reply gains `linecard-state`, `linecard-type`, `linecard-
-supported-types`, and `nested-devlink`. Both GET dump replies inherit
-the corrected lists. Every request description compares equal after YAML
-expansion. |
-| 2.3 Mechanism | This is a reply-decoding correctness bug. Python YNL
-assigns a scalar for an attribute declared singular, overwriting its
-previous value. The C generator uses each operation’s reply list to
-determine which fields its parser exposes. |
-| 2.4 Quality and risk | The change matches the kernel emitters and
-scopes multiplicity to the correct nests. In particular, the current
-line-card type still decodes as one string, while the supported types
-decode as a list. The compatibility consideration is the corrected
-Python result shape and the changed layout of regenerated userspace C
-reply structures. |
+**Step 1.3:** Record: The internal ACP6x DMIC is not created on the Acer
+Nitro AN515-46, so capture falls back to the muffled ALC287 analog mic.
+The author states the fix is a DMI match that selects `acp6x_card`. Bug
+222239 was filed against 7.2.15-300.fc45 on an AN515-46 (Ryzen 7 6800H,
+AMD ACP `[1022:15e2]` rev 60) with `product_name=Nitro AN515-46`,
+`board_vendor=RB`, `board_name=Jimny_RBH`. Zhang Heng wrote that the
+acpidump shows this machine needs the quirk.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is not a hidden bug fix. It is an explicit
+hardware-quirk addition.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `7199c86247e9` introduced the abbreviated region and line-
-card GET descriptions, first released in v6.6. `f2f9dd164db0` introduced
-the abbreviated region-read reply, first released in v6.7.
-`68c84289bcc0` introduced the three subset entries without multiplicity,
-first released in v6.8. All three are ancestors of this checkout. |
-| 3.2 Fixes target | No `Fixes:` trailer was supplied. The provenance
-above comes from line blame and release-tag ancestry. |
-| 3.3 Related changes | This is patch 6 of a nine-patch series. The
-relevant earlier change describes `nested-devlink`, which the candidate
-names in the line-card reply. The local tree contains that definition in
-`d9a8d1dc40a6`. |
-| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski for both YNL and
-general networking. His local spec history includes the `nested-devlink`
-definition and `496a3e469fe0`, which describes the parent-device
-namespace ID. |
-| 3.5 Prerequisites | The local generator supports subset overrides,
-repeated nests, and repeated strings. Applying only this candidate to
-the local spec was sufficient to generate, compile, and exercise the
-corrected userspace parsers. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list research
+**Step 2.1:** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/−0. One new
+element in `yc_acp_quirk_table`. Single-file, surgical.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
-found v1 on September 10 and v2 on September 15. Automated review of v1
-identified that `region-get` still omitted its snapshot list. V2 added
-it along with region size and maximum snapshot count. V2 is the revision
-matching the commit. No NAK appeared in the retrieved thread. [V1
-review](https://lists.openwall.net/netdev/2026/09/11/393) · [V2
-submission](https://lists.openwall.net/netdev/2026/09/15/554) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
-`netdev`, devlink maintainer Jiri Pirko, YNL maintainer Donald Hunter,
-and networking maintainers. The patch-specific v2 feedback I found was
-automated. [Original submission](https://patch.msgid.link/20260915161341
-.1053476-7-kuba@kernel.org) |
-| 4.3 Bug report | The commit link leads to the patch. The v2 review
-described last-value-wins decoding and suggested a `Fixes:` tag. I
-verified the decoding behavior independently. No separate field report
-or affected-user count was established. [V2
-review](https://lists.openwall.net/netdev/2026/09/16/554) |
-| 4.4 Series context | Patch 3 supplied the `nested-devlink` description
-already present locally. Patch 8, `826e2a736e33`, addresses a separate
-omission of alignment padding in several subsets, including `dl-region-
-chunk`. Its effect is distinguishable in testing below. |
-| 4.5 Stable discussion | The retrieved netdev thread contained no
-explicit stable nomination or objection. Direct stable-archive requests
-returned HTTP 403 or 503, and indexed searches found no separate
-request. The wider stable-list history remains unverified. |
+**Step 2.2:** Record: Before, `dmi_first_match()` skips this laptop and
+`acp6x_probe()` returns `-ENODEV` when ACPI also does not set the card.
+After, board vendor `RB` plus product name `Nitro AN515-46` sets driver
+data to `&acp6x_card`, and the probe registers the DMIC card. Normal
+probe path only; other machines are unchanged.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3:** Record: Hardware quirk. `DMI_MATCH` is a substring match
+(`strstr` in `dmi_matches()`). The pair matches the reporter's DMI
+strings and follows the existing `RB` + `Nitro ANV15-41` / `Nitro
+AN17-41` entries. Those product names do not overlap `Nitro AN515-46`.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The patch changes YAML. The three kernel producers
-named in the message are `devlink_nl_region_read_fill()`,
-`devlink_nl_region_snapshots_id_put()`, and
-`devlink_nl_linecard_fill()`. |
-| 5.2 Callers | `devlink_nl_region_read_dumpit()` calls the read filler.
-The region GET do and dump paths reach the snapshot helper through
-`devlink_nl_region_fill()`. Line-card GET do, dump, and notification
-paths call the line-card filler. |
-| 5.3 Callees | The read filler obtains at most 256 bytes per iteration
-and calls `devlink_nl_cmd_region_read_chunk_fill()` to emit data and
-address. The snapshot helper calls `devlink_nl_region_snapshot_id_put()`
-once per list entry. The line-card filler calls `nla_put_string()` once
-per supported type and emits the current type separately. |
-| 5.4 Reachability | Generic Netlink dispatch registers all three
-operations. Region GET and line-card GET allow unprivileged queries for
-visible objects. Region READ sets `GENL_ADMIN_PERM`, which dispatch
-checks against `CAP_NET_ADMIN`. |
-| 5.5 Similar patterns | The same spec already marks repeated DPIPE
-table nests and device-info version nests with `multi-attr`. The line-
-card change uses the subset override so that only the supported-types
-nest changes multiplicity. |
+**Step 2.4:** Record: Obviously correct and minimal. A non-match leaves
+the bug in place; it does not change other laptops. No new API, lock, or
+data structure. The bugzilla draft matched `DMI_PRODUCT_NAME` against
+`Jimny_RBH` (that is the board name). The committed patch uses `Nitro
+AN515-46`, which is the product name the reporter published.
 
-Sources for these paths are the local [region
-implementation](/home/sasha/linux-cve/net/devlink/region.c:94), [line-
-card implementation](/home/sasha/linux-cve/net/devlink/linecard.c:73),
-[operation registrations](/home/sasha/linux-
-cve/net/devlink/netlink_gen.c:1029), and [Python reply
-decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:999).
+## Phase 3: Git history
 
-### Phase 6 — Local applicability
+**Step 3.1:** Record: The machine driver dates to `fa991481b8b22`
+(2021-10-18, "ASoC: amd: add YC machine driver using dmic"), which is in
+`v7.3.6`. The surrounding Swift SFA16-41 and IRBIS 15NBC1011 entries are
+in `v7.3.6` at the insertion point. `git blame` attributes the new entry
+to `3c3bb5b9f99cc` (Zhang Heng, 2026-11-10).
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`.
-Its spec contains all three singular subset entries and all three
-incomplete reply descriptions. |
-| 6.2 Backport difficulty | Clean apply. `git apply --check --verbose`
-accepted all seven default-context hunks with line offsets only. The
-local schema validated the patched YAML. |
-| 6.3 Other fixes | The local `nested-devlink` and parent-device
-corrections do not fix these replies. The baseline decoder and generated
-headers independently demonstrate that the defect persists at `HEAD`. |
+**Step 3.2:** Record: No Fixes: tag. Nothing to follow.
 
-### Phase 7 — Subsystem and maintainer context
+**Step 3.3:** Record: The file is a long series of one-entry DMI quirks.
+This patch is standalone, not "patch X/Y". The same author also wrote
+`c1418abd81f5a` ("Fall back to DMI quirk table when `_WOV` returns 0").
+That change is not in the `v7.3.6` tag. It is not required for this
+laptop (Phase 5).
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** for devlink diagnostics and
-management. The affected consumers use the machine-readable networking
-spec to interpret device replies. |
-| 7.2 Activity | The local 20-commit histories show active maintenance
-in both `net/devlink/` and `Documentation/netlink/specs/`, including
-region snapshot lifetime fixes and devlink specification corrections. |
+**Step 3.4:** Record: Zhang Heng is a regular contributor of `yc` DMI
+quirks. Mark Brown, the ASoC maintainer, applied the patch.
 
-### Phase 8 — Impact and risk
+**Step 3.5:** Record: The patch only needs `yc_acp_quirk_table`,
+`acp6x_card`, and the existing `check_dmi_entry` path. All three are in
+`v7.3.6`. It applies at the Swift SFA16-41 / IRBIS boundary with no
+context drift.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of spec-driven devlink clients querying devices
-with regions or line cards. Kernel support is gated by
-`CONFIG_NET_DEVLINK`. |
-| 8.2 Trigger | A reply containing two or more like-named entries in one
-nest deterministically loses earlier entries in the old Python decoder.
-Generated C clients lack the omitted reply fields even for one entry.
-The operation-specific privilege checks are recorded in step 5.4. |
-| 8.3 Severity | **MEDIUM.** A successful diagnostic read can silently
-return incomplete data to the application. In the two-chunk test, 256 of
-512 payload bytes were absent from the decoded result. The snapshot
-inventory and supported-type list were likewise truncated. |
-| 8.4 Trade-off | The benefit is complete diagnostic output on the
-affected paths. Kernel regression risk is very low: generated kernel
-source and header compared byte-for-byte equal. The practical risk is
-confined to consumers of the corrected userspace representations. |
+## Phase 4: Mailing list and bug report
 
-### Phase 9 — Synthesis and stable rules
+**Step 4.1:** Record: `b4 dig` found a single v1,
+https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn.
+The saved thread has the submission and Mark Brown's apply message only.
+He applied it to `broonie/sound.git for-7.4` as commit `874d50f9be87`.
+No NAK, no requested changes, no stable nomination in the thread.
 
-**9.1 Record:** The evidence for backporting is a reproduced loss of
-reply data, a clean standalone application, and successful Python and
-generated C parser tests. The considerations against are the userspace
-result-shape change and the separate padding limitation. A strict Python
-decoder rejected a chunk containing `DEVLINK_ATTR_PAD` both before and
-after this patch. That limitation does not diminish the demonstrated fix
-for repeated entries. Live-hardware behavior and deployment prevalence
-remain unverified.
+**Step 4.2:** Record: Recipients were Mark Brown, `linux-
+sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
 
-**9.2 Record:** Assessment against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9).
+**Step 4.3:** Record: Bug 222239, status NEW, importance P3, one
+reporter (AstomKhan, 2026-11-06). Modules `snd_acp6x_pdm_dma`,
+`snd_soc_dmic`, and `snd_soc_acp6x_mach` load with use count 0; `arecord
+-l` shows only ALC287 analog. Zhang's 2026-11-10 comment says the
+attached acpidump confirms a DMI entry is required. No user Tested-by
+after the final strings.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Local Python and generated C
-parsers preserved both entries in all three test cases. |
-| Fixes a real user-visible bug | PASS | The original Python decoder
-discarded data, and original C reply structures omitted it. |
-| Important issue | PASS | Silent loss of requested diagnostic data
-meets the rules’ user-visible correctness threshold. |
-| Small and contained | PASS | One YAML file, +24/−4. |
-| No new feature or kernel API | PASS | The kernel already emits these
-attributes. All parsed request descriptions and generated kernel code
-compare equal. |
-| Applies to this tree | PASS | The exact patch passed the apply check
-and worked against the v7.3.6 tools. |
+**Step 4.4:** Record: Not part of a multi-patch series.
 
-**9.3 Record:** The documentation/specification correction exception
-applies. The executable decoder tests also establish a functional
-benefit.
+**Step 4.5:** Record: No stable-list discussion in the thread. Lore web
+fetch returned 403; the mbox from `b4 dig -m` is the discussion that was
+available.
 
-**9.4 Record:** The verified benefit to devlink users and the small
-regression surface justify backporting this commit to v7.3.6.
+## Phase 5: Code semantics
 
-### Verification
+**Step 5.1:** Record: `yc_acp_quirk_table` only. The probe that consumes
+it is `acp6x_probe()`.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile version, exact HEAD tag, and
-project-memory location. The matching project had no `memory/` index. A
-path-limited subject lookup and `git show` confirmed the upstream SHA,
-author, body, and both trailers. |
-| 2 | Inspected the full diff, blob IDs, and `--numstat`. Compared
-parsed YAML before and after. Only the indicated replies gained
-attributes, and all request descriptions compared equal. |
-| 3 | Ran line-range blame, path-limited file and author histories, `git
-show`, and `git merge-base --is-ancestor` checks against HEAD and
-release tags. Read the maintainer entries and generator type handling. A
-malformed initial maintainer-search expression was corrected and rerun
-successfully. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved thread, the
-netdev archive copies, and the series patches. Direct archive access was
-intermittent. The stable-list search limitation is recorded in step 4.5.
-|
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace registrations, callers, loops, attribute writes, sibling specs,
-and decoder assignment behavior. |
-| 6 | Ran `git apply --check`, applied the patch to a temporary copy of
-the local spec, validated it, and generated userspace and kernel C
-sources and headers before and after. Both userspace versions compiled.
-Both kernel outputs compared identical. The checkout’s reviewed files
-remained clean. |
-| 7 | Checked `MAINTAINERS`, `net/Kconfig`, `net/Makefile`, and path-
-limited subsystem histories for ownership, configuration, and activity.
-|
-| 8 | Ran local Python decoding against paired chunks, snapshot IDs, and
-type strings. Ran the three patched generated C reply parsers on in-
-memory Netlink messages and checked counts, values, chunk addresses, and
-payload bytes. Two initial test-harness compile errors in dump-list
-cleanup were corrected before the successful run. Separately confirmed
-the pre-existing strict-Python padding error. |
-| 9 | Checked the local stable rules, upstream ancestry, patch scope,
-apply result, and test results. No live-device test, field incidence
-estimate, or exhaustive stable-list result was used to decide the
-verdict. |
+**Step 5.2:** Record: `yc_acp_quirk_table` is used only from
+`acp6x_probe()` via `dmi_first_match()`. `acp6x_probe()` is the probe of
+platform device `acp_yc_mach`, registered from `snd_acp6x_probe()` in
+`sound/soc/amd/yc/pci-acp6x.c` when the PCI revision is 0x60, 0x6f, or
+0x62 and the pin config selects PDM mode. The bug report's device is rev
+60, which this PCI probe accepts. This runs at device enumeration on
+boot.
+
+**Step 5.3:** Record: On match, the probe sets platform driver data to
+`&acp6x_card` and calls `devm_snd_soc_register_card()`.
+
+**Step 5.4:** Record: Reachable on this laptop whenever the ACP6x PCI
+driver binds. The acpidump shows why the quirk is the path that works:
+
+- `\_SB.PCI0.GP17.ACP._WOV` exists and returns `\F5WV`.
+- `\F5WV` is a `Name` initialized to `0x01` in `ssdt5` and is not
+  written by any other table, so `_WOV` returns 1.
+- `AcpDmicConnected` does not appear in any extracted table, so
+  `is_dmic_enable` stays false.
+
+In `v7.3.6`, a successful non-zero `_WOV` does not return early. With
+`AcpDmicConnected` absent, the probe falls through to the DMI table and
+returns `-ENODEV` when nothing matches. This entry is what makes `card`
+non-NULL. The separate `_WOV == 0` fallback is a different path; this
+machine's `_WOV` returns 1.
+
+**Step 5.5:** Record: `v7.3.6` already has the same shape of entry for
+`RB` / `Nitro ANV15-41` and `RB` / `Nitro AN17-41`. No existing string
+matches `Nitro AN515-46`.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: Local tree is `v7.3.6-9106-gd1461b6bd0c5b`,
+Makefile `7.3.6`. `sound/soc/amd/yc/acp6x-mach.c` and `acp6x_probe()`
+exist in tag `v7.3.6`. `git merge-base --is-ancestor
+874d50f9be871d1ded0452d3807b04484e7745a6 v7.3.6` is false, and `v7.3.6`
+has no `Nitro AN515-46` entry. The bug is present on this baseline. The
+reporter hit it on 7.2.15, which uses the same probe logic.
+
+**Step 6.2:** Record: Clean apply. The pre- and post-context lines
+(Swift SFA16-41, then IRBIS 15NBC1011) are unchanged in `v7.3.6`.
+
+**Step 6.3:** Record: No other commit in `v7.3.6` adds this product.
+`git log --grep='Nitro AN515-46' -- sound/soc/amd/yc/acp6x-mach.c` shows
+only this change.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: `sound/soc/amd` machine driver. Driver-specific.
+Importance is the laptop's internal microphone, not a core kernel path.
+
+**Step 7.2:** Record: The quirk table is actively extended; `v7.3.6`
+already carries many equivalent entries, and the driver itself has been
+in-tree since 2021. `CONFIG_SND_SOC_AMD_YC_MACH` depends on
+`SND_SOC_AMD_ACP6x` and `ACPI` (`X86 && PCI`). Fedora's 7.2 kernel built
+it.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Users of the Acer Nitro AN515-46 (board vendor
+`RB`). Every other machine keeps its current behavior.
+
+**Step 8.2:** Record: Trigger is boot-time probe on that DMI identity.
+Not an unprivileged syscall attack. The reporter's machine hits it on
+every boot: DMIC card absent, only the analog mic is listed.
+
+**Step 8.3:** Record: Missing internal digital microphone. Severity
+MEDIUM (broken audio function on that laptop; the analog mic still
+enumerates). No oops, leak, or corruption. This is the hardware-quirk
+exception: a one-entry workaround so existing driver code binds to
+broken/incomplete BIOS data.
+
+**Step 8.4:** Record: Benefit is a working DMIC for this laptop, which
+is what bug 222239 asks for. Risk is very low: seven lines, data only,
+same pattern as quirks already in this file. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real user bug with DMI strings and an acpidump;
+`_WOV` returns 1 and `AcpDmicConnected` is absent, so the DMI table is
+the enabling path in `v7.3.6`; strings match the report; identical to
+quirks already shipped in this driver; maintainer applied it; tiny and
+machine-specific.
+
+Against: no runtime Tested-by from the reporter, and the failure is a
+missing mic rather than a crash. The draft bugzilla patch used the board
+name in the product field; the committed patch uses the product name the
+reporter gave.
+
+Unresolved: none that affect the verdict. The acpidump return value of
+`_WOV` was checked directly.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Table entry matches reported DMI;
+   maintainer applied it; acpidump confirms the probe reaches the table.
+   No separate runtime Tested-by.
+2. Fixes a real bug that affects users? PASS. Bug 222239, internal DMIC
+   not created.
+3. Important issue? PASS as a hardware quirk for non-functional onboard
+   audio. Failure severity itself is MEDIUM.
+4. Small and contained? PASS. +7 lines, one file.
+5. No new features or APIs? PASS. Existing card, new match only.
+6. Can apply to this tree? PASS. Context is present in `v7.3.6` and the
+   dependency path does not need the `_WOV == 0` fallback.
+
+**Step 9.3:** Record: Hardware quirk / workaround for an existing
+driver. That category is stable material.
+
+**Step 9.4:** Backport it. Owners of this Nitro lose the internal
+digital mic on 7.3.6, the fix is the same seven-line DMI pattern this
+file already uses, and the ACPI tables show the quirk is sufficient on
+this baseline.
+
+Verification:
+- [Phase 1] Upstream `874d50f9be87`: subject, Closes bug 222239, SOBs
+  from Zhang Heng and Mark Brown; no Fixes/Reported-by/Tested-by
+- [Phase 2] Diff is +7 in `yc_acp_quirk_table`: `DMI_BOARD_VENDOR "RB"`
+  and `DMI_PRODUCT_NAME "Nitro AN515-46"`
+- [Phase 2] `dmi_matches()` in `drivers/firmware/dmi_scan.c` uses
+  `strstr` unless `exact_match` is set
+- [Phase 3] Driver introduced by `fa991481b8b22` (2021-10-18), ancestor
+  of `v7.3.6`; insertion context Swift SFA16-41 / 15NBC1011 present in
+  `v7.3.6`
+- [Phase 3] `c1418abd81f5a` / upstream `cadc502ad7ec` (`_WOV == 0`
+  fallback) is not an ancestor of `v7.3.6`
+- [Phase 4] `b4 dig -c 874d50f9be87`: single v1; `b4 dig -w`: Brown,
+  linux-sound, linux-kernel; mbox contains only the patch and Brown's
+  for-7.4 apply
+- [Phase 4] Bugzilla 222239: reporter on 7.2.15, DMI strings as cited,
+  Zhang confirmed from acpidump; attachment 311416 used product name
+  `Jimny_RBH`; committed patch uses `Nitro AN515-46`
+- [Phase 5] `acp6x_probe()` calls `dmi_first_match(yc_acp_quirk_table)`;
+  `snd_acp6x_probe()` accepts PCI rev 0x60 and registers `acp_yc_mach`
+- [Phase 5] `v7.3.6` probe returns `-ENODEV` only when `_WOV` evaluates
+  successfully and is 0; otherwise it reaches the DMI table
+- [Phase 5] acpidump from attachment 311420, `iasl -d ssdt5.dat`: `_WOV`
+  returns `\F5WV`; `Name (F5WV, 0x01)`; `F5WV` occurs only in
+  `ssdt5.dat`; no `AcpDmicConnected` in any extracted table
+- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
+  VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6; quirk ancestor check against
+  `v7.3.6` failed; `git grep Nitro AN515-46 v7.3.6` found nothing
+- [Phase 6] `v7.3.6` already has `RB` / `Nitro ANV15-41` and `RB` /
+  `Nitro AN17-41`
+- [Phase 7] `CONFIG_SND_SOC_AMD_YC_MACH` depends on `SND_SOC_AMD_ACP6x
+  && ACPI`
+- [Phase 8] Failure mode is a missing DMIC card on one laptop model,
+  triggered at probe
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml | 28 ++++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index 85b6fb5a78afb..584fa11591b15 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -1235,6 +1235,7 @@ attribute-sets:
-     attributes:
-       -
-         name: region-snapshot
-+        multi-attr: true
- 
-   -
-     name: dl-region-snapshot
-@@ -1249,6 +1250,7 @@ attribute-sets:
-     attributes:
-       -
-         name: region-chunk
-+        multi-attr: true
- 
-   -
-     name: dl-region-chunk
-@@ -1339,6 +1341,7 @@ attribute-sets:
-     attributes:
-       -
-         name: linecard-type
-+        multi-attr: true
- 
-   -
-     name: dl-selftest-id
-@@ -1985,7 +1988,7 @@ operations:
-         post: devlink-nl-post-doit
-         request:
-           value: 42
--          attributes: &region-id-attrs
-+          attributes:
-             - bus-name
-             - dev-name
-             - index
-@@ -1993,7 +1996,15 @@ operations:
-             - region-name
-         reply: &region-get-reply
-           value: 42
--          attributes: *region-id-attrs
-+          attributes:
-+            - bus-name
-+            - dev-name
-+            - index
-+            - port-index
-+            - region-name
-+            - region-size
-+            - region-max-snapshots
-+            - region-snapshots
-       dump:
-         request:
-           attributes: *dev-id-attrs
-@@ -2059,6 +2070,7 @@ operations:
-             - index
-             - port-index
-             - region-name
-+            - region-chunks
- 
-     -
-       name: port-param-get
-@@ -2458,14 +2470,22 @@ operations:
-         post: devlink-nl-post-doit
-         request:
-           value: 78
--          attributes: &linecard-id-attrs
-+          attributes:
-             - bus-name
-             - dev-name
-             - index
-             - linecard-index
-         reply: &linecard-get-reply
-           value: 80
--          attributes: *linecard-id-attrs
-+          attributes:
-+            - bus-name
-+            - dev-name
-+            - index
-+            - linecard-index
-+            - linecard-state
-+            - linecard-type
-+            - linecard-supported-types
-+            - nested-devlink
-       dump:
-         request:
-           attributes: *dev-id-attrs
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 5325ecd0515db..2d5772370aaa2 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -682,6 +682,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Swift SFA16-41"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "RB"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-46"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
