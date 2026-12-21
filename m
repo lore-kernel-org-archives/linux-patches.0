@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875281;
-	b=scPKkPSMwH2u49+Be5yDsYqRW7X5bRSLFe+wDp4wYgtidQaXae42L8V5RGtqFagUYG29
-	 E6Q60BmRL3OO26fM0oJbPsaD5rpMSzgarlNVF5VOU9iEjBexvkVyzsEBTAzOvgmJc5faN
-	 swIxEOLX0A/0TlnaAWmhXGtGTEuJMsxd/AdGf1pXktQShmHjlwFaaAbLKLRb2F/X/bypv
-	 5d9zcQR2XnZf0e3rGgjG/mBjS/GtULQXQUu1PBrUZZ4ItENxhNo1UC+SaDzMrfruXtZzC
-	 Xlsrn2ic5pZNLSLNDW/P6/NeLHcis3LpAQko65tEaXWAU/4M47o1ICOgcxMm4pFllJw==
+	t=1797875283;
+	b=0sNBNlcmHXGIasvX9Eze23NK+C6OicAR+phCUUZT/mPcncaDxiiLN3HU3dzBygGtoL5Q
+	 WQiFeR/a0alo7c2VhhxM4mMQ0+Zng+QapnNsEdvrMqb8YUkAtNYKXSn7k5NweXBFe86OA
+	 DZBDuYz3L9JJlbKdRlgRDho/OgEVo0NWFuC7lz6NLpCOY4z1HtVI8sCksrqFIhA7Fah0w
+	 A7QOuo9yrwexUoYkdopDwq8tG+rsps5kuBE9Hq5bK8FOJgKTtVeVjM/CehI+ReImIYC22
+	 usnyJjpP30Tb7afR9VXAAKDi4b0Dbw5RfumqNAbkjViV7m9QIiOUTymuZOCxyQfxlfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875283;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SelmOtiAcaFrWavm86STyspjYVgaB3iZ3kOT86I/vKk=;
-	b=y2svkRTT0fP4MKrxkydelA2aP8rR6mwasXMfXNOpqxfFlk8hWbWJpPqztVinSg6THi85
-	 kM7eamvB8mnVWWF7bMgVVKpyBV0CmVqD8WBUWome91LpHC5KSgf86bfm6mtvg8k0pQwSN
-	 ISOBqYJv7jKk5EWzlojqqVtc04cp8UguWSqKvjS78Ghut3Nrr23Nd6fJNo28bgQMDAmxv
-	 k7mHrKc362ehDBfHdVsmdJsf3OshjKZXVE2IXEz9Wlt65yDxu6oCOep1VRx8+dLL29dx+
-	 yatJLAxgHXDb+SYot16erLxBsQWIS2RTrly65NHhvH6h2N5515E3hRbEjstNjEK6Dow==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=RfctOxao90nu/tWuvog51JyjcbHh2LnhY/MxLQ3YVfE=;
+	b=wPhW5xdE+TwPfr+uBYQTP2VQEcp2wfeOF2Ioxs7lLFikPklbUA+HfvUeDSpGw1Pf2C9B
+	 GTJkXSIFKe9WsxRtbPYjj3UcHUIJ9DpJfaQMS7gI7l3YR64qv9gc/u77tc7bvBH6THEuN
+	 oOgG/71p5LW2tRDa2xs9mgieyaTYa+aPcTyePElEJ8Y3LHtoTVZ64w7KbDLvYfjNX+f4W
+	 cfJiwikYFBhgx9CjPkSEzBjPtxo2vTuWXEQVy+QmNir7oT9cB3O25OZ8Zt+XssTgeOxAa
+	 jEw6ZEIxstPhYlfpqBXMsUBQJodd4KI8UbK/anjaon8NOekakG51VjJBytKF0twZ5eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EINpDhUR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i035GeCY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3573760D466E;
-	Mon, 21 Dec 2026 17:48:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F5C60D467F;
+	Mon, 21 Dec 2026 17:48:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EINpDhUR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B34371F000DA;
-	Mon, 21 Dec 2026 17:47:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i035GeCY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6251F000E8;
+	Mon, 21 Dec 2026 17:48:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875280;
-	bh=SelmOtiAcaFrWavm86STyspjYVgaB3iZ3kOT86I/vKk=;
+	s=k20260515; t=1797875283;
+	bh=RfctOxao90nu/tWuvog51JyjcbHh2LnhY/MxLQ3YVfE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EINpDhURwOnlJbz3RX1bjpWm/kGZUXzduripjtbLyAEe3g5TfyvhbHB8RnBCa3MDc
-	 9yX3x+pM2vip7gk8vq1ziaXMLKbP3n2dnbpvVt5os66chqTfOc2BVu8LIvTn33B1fR
-	 0JAaTM+UD3WRruVHIpxYSYDk42eNBHnNX75vesH26CfRBbEVhlUPtT5MU+4m6cKAd1
-	 ZdFgrS4bLjlt1foPa6mGVTM/eyL5ILaxGyFEx7usaJ0buwIPe18S0R+SEVecajp3g8
-	 635sA7TpyilR5Vm6WGBZOD6B3G476cIweFn6nu76BC0pqsXBBq4++cbcXEBhh9C6sl
-	 LXHCEtjJtqM5g==
+	b=i035GeCYAl41jNhyo1dyyI1hUA9GEIRNQpmegFHKvTDP3yZqVfJogbnm8idK1eJbK
+	 Bld403EJDubd6/iTqi6jL8NI9xz6/DRjFOx6CZR+GXxGIEkW7Xnb/78FRglhW50cNY
+	 dn7QbqvUSqG9DNpiCWAPtFOmpPSFhDCPapMATeYHjO4xYyOjMkVVj0o0LXOhSMY2BK
+	 GrVlcU+5wYUsehVJVktSFSDJ/Jeh0MKO6wZbp/rhiqETb9CHdCbgKsxNmfEhHkibk3
+	 nS4y55+dgSedWEHDebDUnz+pMuugvB4apkNDWcn8Ze0QWfQGZ0f0PqEqt38WpilQH7
+	 SIeOA6hCRwo4A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Daniel Vacek <neelx@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	orsonzhai@gmail.com,
+	zhang.lyra@gmail.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: zoned: avoid underflow of space info bytes_zone_unusable
-Date: Mon, 21 Dec 2026 12:07:29 -0500
-Message-ID: <20261221171316.1184659-1134-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: sprd: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 12:07:30 -0500
+Message-ID: <20261221171316.1184659-1135-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,339 +69,318 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit a22acd489f3e882805c3a47d0f75a29704db5411 ]
+[ Upstream commit e88fd9fe81d729992e270c055bf108a48ec52dea ]
 
-The two functions btrfs_free_reserved_bytes() and
-btrfs_reset_unused_block_groups() both manipulate
-space_info->bytes_zone_unusable without using the accessor function
-btrfs_space_info_update_bytes_zone_unusable() potentially risking an
-underflow (in case of btrfs_reset_unused_block_groups()).
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup — the driver has no remove function. Also drop the
+now-unused local variable np.
 
-Use btrfs_space_info_update_bytes_zone_unusable() in both function, in
-the case of btrfs_free_reserved_bytes() it is mostly for documenting
-purposes.
-
-Reviewed-by: Daniel Vacek <neelx@suse.com>
-Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-13-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `a22acd489f3e` to the checked-out **v7.3.6** tree
-(`1a0388846138`). Its zone-reset path can subtract more unusable space
-than the selected `space_info` owns. The resulting unsigned wrap affects
-a counter Btrfs exposes through sysfs and uses to grant space
-reservations. The existing accessor detects that debit, warns, and
-clamps the counter to zero. Both patched kernel objects compiled, and a
-focused arithmetic test passed.
+**Backport `e88fd9fe81d7` to the checked-out Linux v7.3.6 tree.** A
+successful Spreadtrum audio probe creates a reserved-memory assignment
+that survives driver unbind. The same assignment leaks if audio
+component registration fails later in probe. With a coherent DMA pool,
+the stale assignment can make the next probe warn because the pool is
+still attached. The patch applies cleanly, and v7.3.6 already provides
+the managed helper it needs.
+
+## Phase 1 — Commit message
+
+- **1.1 Record:** `ASoC: sprd` is the subsystem prefix. The verb is
+  “Use.” The stated intent is to release the audio platform device’s
+  reserved-memory assignment on removal.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+  <liviu.dudau@arm.com>`, `Link: https://patch.msgid.link/20260902194712
+  .2003414-13-mukesh.ojha@oss.qualcomm.com`, and `Signed-off-by: Mark
+  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. The scope of Dudau’s
+  public review is qualified in phase 4.
+- **1.3 Record:** The author identifies an unmatched initialization call
+  and the absence of a remove callback. The message gives no affected
+  version, user report, crash trace, or reproduction procedure.
+  [Original submission](https://patch.msgid.link/20260902194712.2003414-
+  13-mukesh.ojha@oss.qualcomm.com)
+- **1.4 Record:** The API-conversion subject understates the change. The
+  body explicitly identifies a cleanup bug, and the local code confirms
+  that a successful assignment allocates persistent bookkeeping.
+
+## Phase 2 — Diff
+
+- **2.1 Record:** One hunk changes `sprd_soc_platform_probe()` in
+  `sound/soc/sprd/sprd-pcm-dma.c`, with **1 insertion and 2 deletions**.
+- **2.2 Record:** The old probe passes `pdev->dev.of_node` and index `0`
+  to `of_reserved_mem_device_init_by_idx()`. The new probe calls
+  `devm_of_reserved_mem_device_init()`, which uses the same node and
+  index and registers a release callback on success. The local `np`
+  becomes unnecessary. Both versions warn on initialization failure,
+  continue to component registration, and return its result. [Local
+  probe](/home/sasha/linux-cve/sound/soc/sprd/sprd-pcm-dma.c:460) ·
+  [Managed helper](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:804)
+- **2.3 Record:** This is a resource-lifetime bug. Successful assignment
+  allocates an `rmem_assigned_device` and puts it on a global list.
+  Release removes the device’s entries, calls each provider’s release
+  operation when present, and frees the records. The established leak is
+  the assignment record and attached provider state.
+  [Assignment](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:704) ·
+  [Release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:778)
+- **2.4 Record:** Cleanup order is correct. The probe registers the
+  audio component after the memory assignment, and devres runs callbacks
+  in reverse order. The component therefore unregisters before the pool
+  detaches. The helper adds one small allocation that can fail with
+  `-ENOMEM`, in which case the driver takes its existing warning-and-
+  continue path. [Component registration](/home/sasha/linux-
+  cve/sound/soc/soc-devres.c:29) · [Devres release
+  order](/home/sasha/linux-cve/drivers/base/devres.c:540)
+
+## Phase 3 — Git history
+
+- **3.1 Record:** Blame identifies Baolin Wang’s `1587a061ef56` (“ASoC:
+  sprd: Add reserved DMA memory support”) as the introduction of the
+  unmatched call. Ancestry checks place it after v5.1 and in v5.2-rc1,
+  v5.2, and local `HEAD`. Its first mainline release was **v5.2**.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
+  blame-identified commit directly. It added the assignment to provide a
+  shared pool for audio DMA buffers. The subsequent local file history
+  contains no matching release.
+- **3.3 Record:** The relevant intervening changes include
+  `ba447289fd06`, which converted PCM buffer allocation, and
+  `595201d39108`, which removed redundant error messages. Neither
+  releases the OF assignment. The candidate was submitted in a series
+  but is independently applicable.
+- **3.4 Record:** Mukesh Ojha authored parallel conversions in MediaTek
+  and SOF audio drivers and signed off on the OF helper. The local ASoC
+  maintainer entry names Liam Girdwood and Mark Brown. Brown signed off
+  on this commit. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** The prerequisite is `b71ace1a003e` (“of: reserved_mem:
+  Introduce devres-managed initialization function”). It is an ancestor
+  of local `HEAD`. The tree contains the declaration, GPL export, and
+  configuration-disabled stub. No other series patch is required.
+
+## Phase 4 — Mailing lists
+
+- **4.1 Record:** `b4 dig` matched the upstream patch by patch ID. It
+  found v1 as patch 42/42 and v2 as patch 12/12. Mark Brown’s v1
+  feedback concerned splitting the broad conversion series and landing
+  the helper first. V2 was rebased. Brown’s v2 reply identifies the
+  exact Spreadtrum commit. I found no later revision or Spreadtrum-
+  specific objection in the retrieved discussion. [V1
+  patch](https://marc.info/?l=openbmc&m=178329450504389&w=2) · [V1 feedb
+  ack](https://lore.kernel.org/all/ceeca378-3c76-4b2c-81b4-
+  0ff1bb1e99be@sirena.org.uk/) · [V2 cover
+  letter](https://lists.openwall.net/linux-kernel/2026/09/02/2774)
+- **4.2 Record:** `b4 dig -w` confirmed that both ASoC maintainers,
+  Spreadtrum binding maintainers Orson Zhai, Baolin Wang and Chunyan
+  Zhang, and `linux-sound` were included. **Dudau’s archived review
+  explicitly names HDLCD, Komeda and Mali-DP.** I found no separate
+  Spreadtrum review from him and give that trailer no driver-specific
+  weight. [Dudau’s
+  reply](https://lore.kernel.org/all/akzliqtjZVwNw594@e142607/) ·
+  [Spreadtrum binding maintainers](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/sound/sprd,pcm-platform.yaml:9)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  thread and targeted archive searches supplied no affected-user count,
+  hardware test, or independent bug report.
+- **4.4 Record:** The other eleven v2 patches change other audio
+  drivers. Review comments on two sibling patches concerned an error
+  message and subject wording. Neither requires a change to the
+  Spreadtrum patch. [Series and file
+  inventory](https://lists.openwall.net/linux-kernel/2026/09/02/2774)
+- **4.5 Record:** Stable-list searches returned no matching discussion
+  of this conversion or the underlying cleanup bug. Direct archive
+  access was intermittent, so this establishes only what the searches
+  found.
+
+## Phase 5 — Code semantics and reachability
+
+- **5.1 Record:** `sprd_soc_platform_probe()` is the only modified
+  function. The patch adds no function.
+- **5.2 Record:** The sole driver reference installs it as
+  `sprd_pcm_driver.probe`. The platform bus invokes it for a matching
+  device. Its execution context is driver binding, outside the PCM
+  playback and interrupt paths. [Driver registration](/home/sasha/linux-
+  cve/sound/soc/sprd/sprd-pcm-dma.c:476) · [Platform
+  probe](/home/sasha/linux-cve/drivers/base/platform.c:1481)
+- **5.3 Record:** The probe calls reserved-memory initialization,
+  conditionally warns, then calls `devm_snd_soc_register_component()`.
+  That last call can fail after the memory assignment succeeds. The
+  driver core reaches `device_unbind_cleanup()` on both probe failure
+  and detach, and that function runs devres. [Probe
+  failure](/home/sasha/linux-cve/drivers/base/dd.c:764) ·
+  [Detach](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Common
+  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+- **5.4 Record:** Userspace can request detach through the owner-write-
+  only sysfs `unbind` attribute. Its handler calls
+  `device_driver_detach()`. The platform remove wrapper invokes a driver
+  callback only if one exists, and this driver supplies none. No
+  ordinary PCM operation or unprivileged trigger was established. [Sysfs
+  handler and mode](/home/sasha/linux-cve/drivers/base/bus.c:235) ·
+  [Platform remove](/home/sasha/linux-cve/drivers/base/platform.c:1519)
+- **5.5 Record:** Spreadtrum has no second cleanup site. A local sibling
+  driver, MediaTek MT8183, explicitly registers
+  `of_reserved_mem_device_release()` as a devres action after successful
+  initialization. [MT8183 implementation](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8183/mt8183-afe-pcm.c:798)
+
+## Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The unmatched call is present at [sprd-pcm-
+  dma.c:465](/home/sasha/linux-cve/sound/soc/sprd/sprd-pcm-dma.c:465).
+- **6.2 Record:** `git apply --check` succeeded. The local driver file
+  is byte-identical to the candidate’s parent blob. Applying the patch
+  to an isolated copy produced the exact upstream result blob,
+  `2d5ffbe17e814`. The patched driver and OF implementation both
+  compiled for arm64 with `CONFIG_ARCH_SPRD=y`, `CONFIG_SND_SOC_SPRD=m`,
+  and `CONFIG_OF_RESERVED_MEM=y`.
+- **6.3 Record:** The local probe, driver callbacks, platform DMA
+  cleanup, and path-limited history show no equivalent repair. The
+  earlier managed PCM-buffer conversion handles a different allocation.
+
+## Phase 7 — Subsystem
+
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  changed code belongs to the Spreadtrum ASoC PCM DMA platform driver.
+  Its Kconfig option is `CONFIG_SND_SOC_SPRD`.
+  [Kconfig](/home/sasha/linux-cve/sound/soc/sprd/Kconfig:4)
+- **7.2 Record:** The driver directory receives periodic maintenance.
+  Its local history includes 2026 fixes for compressed-buffer sizing and
+  probe diagnostics. Blame still attributes this assignment to its
+  original 2019 commit.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is systems using this driver
+  that successfully attach a reserved-memory region. I found no
+  `sprd,pcm-platform` node in the in-tree board DTS/DTSI files. The
+  binding example omits `memory-region`, so it cannot establish which
+  shipping boards exercise this path. [Binding
+  example](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/sound/sprd,pcm-platform.yaml:41)
+- **8.2 Record:** The trigger is successful assignment followed by
+  unbind or later probe failure. It requires no race. A missing region
+  takes the warning path before an assignment record is created.
+- **8.3 Record:** **MEDIUM severity.** The old code leaves kernel
+  bookkeeping and provider state attached. With a coherent pool, rebind
+  of the same device can get `-EBUSY` because `dev->dma_mem` is still
+  set, producing the driver’s warning. With a CMA pool, another
+  successful initialization can add another record. A crash, loss of
+  audio, or exhaustion of the entire reserved region was not verified.
+  [Coherent-pool busy check](/home/sasha/linux-
+  cve/kernel/dma/coherent.c:87) · [Coherent-pool
+  release](/home/sasha/linux-cve/kernel/dma/coherent.c:358) · [CMA
+  callbacks](/home/sasha/linux-cve/kernel/dma/contiguous.c:493)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  restores the resource lifetime on two concrete paths. It changes one
+  call in probe, preserves the region selection and warning policy, and
+  has the prerequisite already available locally.
+
+## Phase 9 — Synthesis
+
+- **9.1 Record:** The evidence for backporting is the unmatched
+  allocation, the provider-specific rebind consequence, correct teardown
+  order, clean application, and successful targeted tests. The
+  limitations are narrow hardware exposure, one additional devres
+  allocation, and lack of a hardware runtime result. The deployed-board
+  population remains unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Verified callback order, arm64
+  compilation, and six mocked probe/teardown cases. |
+  | Fixes a real bug | PASS | A successful assignment creates a list
+  entry that the old teardown leaves behind. |
+  | Important issue | PASS | Persistent resource leak and a concrete
+  coherent-pool reassignment failure. |
+  | Small and contained | PASS | One function, one insertion, two
+  deletions. |
+  | No new feature or API | PASS | The driver adopts an existing
+  exported helper. |
+  | Applies to this tree | PASS | Exact preimage match, clean apply
+  check, and successful compilation. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver resource-leak fix.
+- **9.4 Record:** Backport the commit unchanged to the checked-out tree.
 
 ## Verification
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `git log` and `git show` identified the subsystem as
-`btrfs: zoned`, the action as `avoid`, and the claimed intent as
-preventing `bytes_zone_unusable` underflow. |
-| 1.2 Tags | The complete trailers are `Reviewed-by: Daniel Vacek
-<neelx@suse.com>`, `Signed-off-by: Johannes Thumshirn
-<johannes.thumshirn@wdc.com>`, and `Signed-off-by: David Sterba
-<dsterba@suse.com>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, `Link`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies two direct updates and attributes the
-underflow risk specifically to the subtraction during zone reset. The
-message gives no affected version, observed failure, stack trace, or
-reproducer. |
-| 1.4 Hidden fix | The reset change explicitly fixes arithmetic
-behavior. The author describes the reservation-release change as
-primarily documentary. Reading the accessor confirms that it also traces
-the credit. |
-
-### Phase 2 — Diff and arithmetic
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat -p` found **2 insertions and 2
-deletions**. Each file has one replacement, in
-`btrfs_free_reserved_bytes()` and `btrfs_reset_unused_block_groups()`. |
-| 2.2 Before and after | Reservation release credits the same
-`num_bytes` to a writable zoned group through the accessor. After a
-successful zone reset, Btrfs passes `-reclaimed` to the accessor in
-place of direct unsigned subtraction. The reset error path is outside
-the change. [Reservation release](/home/sasha/linux-cve/fs/btrfs/block-
-group.c:4061) · [Reset debit](/home/sasha/linux-
-cve/fs/btrfs/zoned.c:3225) |
-| 2.3 Mechanism | `bytes_zone_unusable` is `u64`. The helper accepts an
-`s64` delta, checks a negative delta against the current balance,
-executes `WARN_ON(1)` on a shortfall, and sets the balance to zero if
-execution continues. A debit equal to the balance legitimately reaches
-zero without warning. [Counter declaration](/home/sasha/linux-
-cve/fs/btrfs/space-info.h:155) · [Accessor
-implementation](/home/sasha/linux-cve/fs/btrfs/space-info.h:266) |
-| 2.4 Quality and risk | Both sites already hold the lock the helper
-asserts. Valid updates retain their arithmetic result, and both gain the
-existing tracepoints. The material regression consideration is
-`panic_on_warn=1`, which can turn a detected imbalance into a panic.
-Clamping bounds the damage but cannot reconstruct the correct balance of
-two misaccounted groups. [Kernel warning policy](/home/sasha/linux-
-cve/kernel/panic.c:528) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Line-range `git blame`, `git show`, and release-tag
-ancestry checks identified `453a73c3069a` as the origin of the unchecked
-reset debit, first in mainline v6.14. `bf9821ba4792` introduced the
-reservation-release credit in v6.12. Both are ancestors of this
-checkout. |
-| 3.2 Introducing commit | The candidate has no `Fixes` target.
-Inspection of the blamed commits showed that `453a73c3069a` introduced
-in-place zone reset for fully unusable block groups. `bf9821ba4792`
-fixed a missing credit for freed reservations. Its historical ENOSPC
-report concerned that missing credit and does not establish an ENOSPC
-incident for this candidate. |
-| 3.3 Related changes | The path-limited 20-commit history and
-candidate-parent history identified `5fabb1cf25d7`, a local metadata
-write-pointer fix, and `c5f878eefdd4`, the preceding upstream reset-
-error requeue change. They address different operations. The candidate
-is independently applicable. |
-| 3.4 Author | Two path-limited author histories showed repeated zoned
-Btrfs fixes by Johannes Thumshirn, including reset, zone-finish, and
-active-zone handling. `MAINTAINERS` lists David Sterba, the final
-signatory, as Btrfs maintainer. [Btrfs
-maintainership](/home/sasha/linux-cve/MAINTAINERS:5675) |
-| 3.5 Prerequisites | Accessor blame identified `8cd44dd1d17a` for the
-zoned-counter accessor and `7de9ca1f30b7` for its current calling
-convention. The required interface and both call sites exist locally.
-Path-limited function-name searches, the application check, and the
-object builds found no prerequisite for these two replacements. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig -c`, its retry, `-a`, and `-w`
-encountered archive server errors. Direct web fetches also missed the
-patch pages. An archive mirror identified the thread, and `lei`
-retrieved the original messages. I found v1 on September 14 and v2 on
-October 2, 2026. Both posted diffs and the committed diff have the same
-patch ID, `61fc9a348296e79dccab7b1c11870574e4441468`. No later revision
-surfaced in the subject search. [Original
-submission](https://lore.kernel.org/linux-
-btrfs/20260914085248.347198-5-johannes.thumshirn@wdc.com/) · [v2
-submission](https://lore.kernel.org/linux-
-btrfs/20261002073715.2191177-5-johannes.thumshirn@wdc.com/) |
-| 4.2 Review | Both revisions went to `linux-btrfs`. V1 copied Naohiro
-Aota, David Sterba, and Qu Wenruo. V2 copied Aota and the author. Sterba
-suggested enforcing accessor use more broadly. Thumshirn declined the
-extra churn. Daniel Vacek explicitly reviewed v2. The retrieved patch
-replies contained no NAK or stable nomination. [Sterba’s
-review](https://lore.kernel.org/linux-
-btrfs/20260914150811.GJ54722@twin.jikos.cz/) · [Author’s
-reply](https://lore.kernel.org/linux-
-btrfs/ar9dTrpxbbJ2ha9D@mayhem.fritz.box/) · [Vacek’s
-review](https://lore.kernel.org/linux-btrfs/CAPjX3FeuysXEhHRECegEjXHuuC=
-k=hrGBV4ORymSS3FD4q_Cxw@mail.gmail.com/) |
-| 4.3 Bug report | The cover letter describes a code-review finding. The
-retrieved threads and a separate search on the function and counter
-yielded no user incident, sanitizer report, or filesystem reproduction
-for this debit. The number of affected users is unknown. [Series cover
-letter](https://lore.kernel.org/linux-
-btrfs/20260914085248.347198-1-johannes.thumshirn@wdc.com/) |
-| 4.4 Series | This was patch 4/4. The preceding patches cover active-
-zone counting, extent-buffer lifetime, and requeue after reset failure.
-Patch 3 explains the extra surrounding code in the supplied diff. The
-local build verified that patch 4 works without it. [Series and review
-thread](https://lore-kernel.gnuweeb.org/linux-
-btrfs/20261002073715.2191177-4-johannes.thumshirn@wdc.com/) |
-| 4.5 Stable discussion | The direct stable-archive web lookup failed.
-Corrected, date-bounded `lei` searches of the stable list by counter
-name and by counter plus `underflow` returned no matching discussion
-from September 1 through November 30, 2026. |
-
-### Phase 5 — Call paths and accounting ownership
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | Semcode was unavailable. Diff headers, `git
-grep`, and function-body inspection identified exactly the two functions
-listed in Phase 2. |
-| 5.2 Callers | `flush_space()` is the sole direct caller of the reset
-function, in `RESET_ZONES`. The four direct reservation-release callers
-are `btrfs_free_tree_block()`, `btrfs_free_reserved_extent()`,
-`move_existing_remap()`, and `do_remap_reloc_trans()`. The tree-block
-caller takes an earlier pinning path on zoned filesystems. [Reset
-caller](/home/sasha/linux-cve/fs/btrfs/space-info.c:949) · [Tree-block
-release](/home/sasha/linux-cve/fs/btrfs/extent-tree.c:3621) · [Reserved-
-extent release](/home/sasha/linux-cve/fs/btrfs/extent-tree.c:4932) |
-| 5.3 Callees and side effects | Reset issues `blkdev_zone_mgmt(...,
-REQ_OP_ZONE_RESET, ...)`, updates free space under the space-info and
-block-group locks, then calls `btrfs_return_free_space()`. Reservation
-release adjusts the reservation and calls
-`btrfs_try_granting_tickets()`. The ticket calculation consumes
-`btrfs_space_info_used()`, which includes the affected counter. [Space-
-used calculation](/home/sasha/linux-cve/fs/btrfs/space-info.h:290) ·
-[Ticket calculation](/home/sasha/linux-cve/fs/btrfs/space-info.c:590) |
-| 5.4 Reachability | I traced the buffered-write path through
-`btrfs_check_data_free_space()`, `btrfs_reserve_data_bytes()`, and
-`reserve_bytes()`. An unsatisfied reservation can queue the data-reclaim
-worker. Its flush sequence includes `RESET_ZONES`. A user with ordinary
-file-write permission can therefore reach reclaim indirectly. Whether
-any particular write reaches the debit depends on space pressure and an
-eligible group. [Write entry](/home/sasha/linux-
-cve/fs/btrfs/file.c:1445) · [Reservation](/home/sasha/linux-
-cve/fs/btrfs/delalloc-space.c:143) · [Reclaim states](/home/sasha/linux-
-cve/fs/btrfs/space-info.c:1430) |
-| 5.5 Similar patterns | A Btrfs-wide search found exactly these two
-direct arithmetic assignments to `bytes_zone_unusable`. Block-group
-removal and read-only transitions already use the checked helper for
-debits. [Removal](/home/sasha/linux-cve/fs/btrfs/block-group.c:1128) ·
-[Read-only transition](/home/sasha/linux-cve/fs/btrfs/block-
-group.c:1492) |
-
-### Phase 6 — Applicability to this checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local defect | `git describe --exact-match HEAD` returned
-`v7.3.6`, consistent with the Makefile. Both raw updates are present.
-Crucially, zoned Btrfs creates a primary space-info and subgroups with
-the **same type flags and separate balances**. Fully unusable groups go
-onto a filesystem-wide list. Reset selects from that list by type flags,
-while debiting the caller’s `space_info`. Matching flags therefore do
-not establish that the reclaimed bytes were credited to the balance
-being debited. [Subgroup creation](/home/sasha/linux-cve/fs/btrfs/space-
-info.c:295) · [Credit to the owner](/home/sasha/linux-
-cve/fs/btrfs/space-info.c:382) · [Unused list](/home/sasha/linux-
-cve/fs/btrfs/block-group.c:1866) · [Reset selection](/home/sasha/linux-
-cve/fs/btrfs/zoned.c:3141) |
-| 6.2 Application | `git apply --check --verbose` accepted the standard
-commit diff with line offsets only. I also checked the supplied 20-line
-context. Its `zoned.c` hunk fails because the trailing requeue code is
-absent. Using the ordinary commit diff requires no code adjustment. I
-applied it in a temporary source tree and compiled both `block-group.o`
-and `zoned.o` with `CONFIG_BTRFS_FS=y` and `CONFIG_BLK_DEV_ZONED=y`. |
-| 6.3 Equivalent fix | Path-limited history searches and inspection of
-both statements found no equivalent local guard. The nearby assertion
-compares `reclaimed` with the **block group’s capacity**. It does not
-check the **space-info balance** that is about to be debited. [Assertion
-and subtraction](/home/sasha/linux-cve/fs/btrfs/zoned.c:3222) |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — Btrfs filesystem space accounting.
-The affected behavior is specific to zoned mode. The Btrfs Makefile
-gates `zoned.o` on `CONFIG_BLK_DEV_ZONED`, and the reset function also
-checks the mounted filesystem’s mode. [Build
-configuration](/home/sasha/linux-cve/fs/btrfs/Makefile:39) · [Runtime
-check](/home/sasha/linux-cve/fs/btrfs/zoned.c:3117) |
-| 7.2 Activity | `git log -20 --no-merges HEAD -- fs/btrfs` showed
-active maintenance, with local commits dated November 17–23, including a
-zoned block-group fix. The age of this particular debit was established
-separately by blame and ancestry. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of writable zoned Btrfs filesystems
-performing space reclaim. The wrong `u64` value is directly visible
-through the `bytes_zone_unusable` sysfs attribute and feeds reservation
-decisions. [Sysfs attribute](/home/sasha/linux-cve/fs/btrfs/sysfs.c:903)
-· [Reservation decision](/home/sasha/linux-cve/fs/btrfs/space-
-info.c:1820) |
-| 8.2 Trigger | The accounting debit follows a successful reset of an
-eligible fully unusable group that passes the read-only check. Wrap
-occurs if `reclaimed` exceeds the selected balance. Code inspection
-establishes the ownership mismatch that permits this. Its frequency and
-an end-to-end unprivileged reproduction are unverified. |
-| 8.3 Severity | **MEDIUM for verified impact** — incorrect filesystem
-space reporting and incorrect input to reservation decisions. I compiled
-the checkout’s accessor and the candidate’s exact call expressions into
-a focused C test. Credit, ordinary debit, exact debit, zero debit, and
-excessive debit all passed. With a 4 KiB balance and an 8 KiB debit, the
-old expression wrapped to `2^64 − 4096`; the accessor recorded one
-warning and returned zero. The test stubbed kernel warning, trace, and
-lock hooks. It did not exercise a mounted filesystem. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
-prevents a large false balance at a point that can immediately grant
-waiting reservations. It reuses established code under the required
-lock. Its limits are the warning policy and the fact that the underlying
-ownership discrepancy can persist. No attributable on-disk corruption,
-crash, or specific application error was verified. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a concrete local ownership mismatch, a
-reachable unchecked debit, a user-visible counter, reservation
-consumers, independent review, clean standard application, successful
-object builds, and tested arithmetic. **Against:** the clamp provides
-partial recovery, and a warning can panic a system configured for that
-behavior. **Unverified:** field frequency, a user incident, and mounted-
-filesystem runtime testing. |
-| 9.2 Stable rules | **1. Correct and tested — PASS:** source review,
-two object builds, and five focused arithmetic cases. **2. Real user-
-affecting bug — PASS:** a permitted debit can wrap a reported and
-consumed counter. **3. Important issue — PASS:** allocator-accounting
-correctness during reclaim. **4. Small and contained — PASS:** two
-substitutions. **5. No new feature or API — PASS:** existing internal
-helper. **6. Applies locally — PASS:** the standard diff applied and
-compiled. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| 9.3 Exception | None applies. This qualifies as a filesystem
-accounting fix under the ordinary stable criteria. |
-| 9.4 Decision | Include the two-line fix in the checked-out v7.3.6
-tree. The verified benefit is preventing unsigned wrap in live space
-accounting. |
+- **Phase 1:** Located the upstream object on `origin/master`, confirmed
+  ancestry there, and compared its subject, body, and trailers with the
+  supplied candidate.
+- **Phase 2:** Inspected `git show --numstat --patch`, both OF
+  initialization APIs, the assignment list, the release routine, the
+  ASoC devres wrapper, and reverse-order callback execution.
+- **Phase 3:** Ran bounded blame, inspected `1587a061ef56` and
+  `b71ace1a003e`, checked ancestry with `git merge-base --is-ancestor`,
+  and reviewed file-, directory-, and author-limited history.
+- **Phase 4:** Ran `b4 dig` in match, revision, recipient, and mbox
+  modes. The initial lookup returned HTTP 503. A retry found the patch.
+  I read the 16-message v2 thread and relevant v1 replies. Direct web
+  requests also encountered access errors. Mailing-list mirrors and
+  `lei` searches supplied the additional results reported above.
+- **Phase 5:** Semcode was unavailable. Source searches and direct reads
+  traced the platform callback, sysfs detach, probe-failure cleanup,
+  devres release, provider callbacks, and MT8183 comparison.
+- **Phase 6:** Checked the release tag and Makefile version, compared
+  Git blobs, ran `git apply --check`, cross-compiled both objects, and
+  used `nm` to confirm that the driver references the symbol defined by
+  the OF object.
+- **Phase 7:** Checked the driver Kconfig, Makefile, maintainer entry,
+  binding, and last 20 directory commits.
+- **Phase 8:** Checked the coherent and CMA provider implementations,
+  sysfs permissions, and board DTS/DTSI files. A host harness using the
+  patched probe and actual managed-wrapper bodies passed normal
+  teardown, rebind, component-registration failure, absent region, and
+  both devres-allocation failure cases. The harness mocked the providers
+  and devres machinery.
+- **Phase 9:** Compared those results with the local stable rules.
+  **Unverified:** execution on Spreadtrum hardware, field incidence, and
+  any separate driver-specific test or review by Dudau. The decision
+  rests on the local code and verified backport behavior.
 
 **YES**
 
- fs/btrfs/block-group.c | 2 +-
- fs/btrfs/zoned.c       | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/sprd/sprd-pcm-dma.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
-index 38c69754c1d5a..d9e19fd6e70b2 100644
---- a/fs/btrfs/block-group.c
-+++ b/fs/btrfs/block-group.c
-@@ -4081,7 +4081,7 @@ void btrfs_free_reserved_bytes(struct btrfs_block_group *cache, u64 num_bytes,
- 	if (bg_ro)
- 		space_info->bytes_readonly += num_bytes;
- 	else if (btrfs_is_zoned(cache->fs_info))
--		space_info->bytes_zone_unusable += num_bytes;
-+		btrfs_space_info_update_bytes_zone_unusable(space_info, num_bytes);
+diff --git a/sound/soc/sprd/sprd-pcm-dma.c b/sound/soc/sprd/sprd-pcm-dma.c
+index f509a4601de25..2d5ffbe17e814 100644
+--- a/sound/soc/sprd/sprd-pcm-dma.c
++++ b/sound/soc/sprd/sprd-pcm-dma.c
+@@ -459,10 +459,9 @@ static const struct snd_soc_component_driver sprd_soc_component = {
  
- 	space_info->bytes_reserved -= num_bytes;
- 	space_info->max_extent_size = 0;
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 040e26b1d93df..5faba37d1aca2 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -3304,7 +3304,7 @@ int btrfs_reset_unused_block_groups(struct btrfs_space_info *space_info, u64 num
- 		ASSERT(reclaimed == bg->zone_capacity,
- 		       "reclaimed=%llu bg->zone_capacity=%llu", reclaimed, bg->zone_capacity);
- 		bg->free_space_ctl->free_space += reclaimed;
--		space_info->bytes_zone_unusable -= reclaimed;
-+		btrfs_space_info_update_bytes_zone_unusable(space_info, -reclaimed);
- 		spin_unlock(&bg->lock);
- 		btrfs_return_free_space(space_info, reclaimed);
- 		spin_unlock(&space_info->lock);
+ static int sprd_soc_platform_probe(struct platform_device *pdev)
+ {
+-	struct device_node *np = pdev->dev.of_node;
+ 	int ret;
+ 
+-	ret = of_reserved_mem_device_init_by_idx(&pdev->dev, np, 0);
++	ret = devm_of_reserved_mem_device_init(&pdev->dev);
+ 	if (ret)
+ 		dev_warn(&pdev->dev,
+ 			 "no reserved DMA memory for audio platform device\n");
 -- 
 2.53.0
 
