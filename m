@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874974;
-	b=dASrikyIbTQLYFvNgLYR1JkIat2XSQ4BCuFrgTdlxH57I6HZc/h1EyCGVIvg8a8ORfYU
-	 00LMjvlBS7AjKmqLmtOnqSGx1tJva2HULJbC0IjNQYM7EeRqChyCgUxSzJZeejyy2roeH
-	 rafdHU2g4wWWXefthVsthxiBmlYgAx3J6kgWtWsWaS7CdmV4oP+1NoQRXaDJv8ndG50MF
-	 ZEX9trZgBSYxsBfp6uA37QYy+oDOI/ocX2X3CHUhIvXJ/2e4OtjGNWCqxnlpMoQpsO4zh
-	 Xi/+k93m+L210ufptfL9v/Iude6CRMpvguZt/thMHqCDzlbDM9tGQIf8Zm+0J8bk+9A==
+	t=1797874976;
+	b=KBvgnq37yqT0RmD+Ho+wZEp9Fsn6MfF8HqHn2HaNVpkPsZEPXtuoNIMxSD12eSgGmOoP
+	 IwHcLkyEPAEcB/S3Nor7BAwKIjiVoHHY3u9jAwPaOnj3/17xK5oNuuF+kbQSAVNsGgtdo
+	 eMYPX934aumoXK+9J/wDkn/CaR3ba05sR4xzPZWoAkhOl5IU0IThyS0u/UVIe9IibEKed
+	 girF+ZlDpi/NDImMz3N9yW6D4Q3N9uOKcnyPzC6tkFlKBpmc78LtT+EmdvcgpZSjJFNLy
+	 7yf4evGs5hsLFeiHNsKoI2OpmCEGG5kID8MhaEzmvI7TP/8N5S1Az4PF93zUQZtnetw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874976;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=s6ovKwqXj5HXHk0dtIq90z8UMR713euQfEQ3BN/ewd0=;
-	b=JoDVTkxMtzEaxpKmVySVACFHeZzbYpe+U4SZUZzvOxj0HU13oeh/T4vjHoGJboyK3P3V
-	 4nfEzDts3iikGuU+OLGzXIpzYnJjioP86eEE+exiWCgTR1Qjm1SWKgamKhkcJGN5bkHyc
-	 DlVhtrEhTW9DknVUpvwZ+zs32uKf51MHIsrlHWimMOCVZlcRLgqPaoj/cf+5nN06A52fD
-	 jm7UzQ65AA5F31Ycwo3CW5iQrY8wz6/UVh8qpI49jheeLtZLEbmS3d1mdb5e6+VJC1q2+
-	 at7qNnjQWARnuuInZeZ2C2Gg8WA6AcEtMFnX2Rtd3isNvoqoSCJx4wGAoYP5Sf2nnWw==
+	bh=43CtioXCpEQIpKCXDcvhxsv/V43KedYVRv7P0yro/70=;
+	b=VTTLFkzift/WxnY1SsDq8z5mthLF6Dv0PSoAuZYvsvvCwx3wwoBXaeCsRY7OhgFEDykG
+	 oMXypbQnP+APG7edyyM5ZAq7viwglX8EcrmfFxCCykFx8vGIN5b1f3xA8d8KBDMuI5HJ1
+	 tVwnyfaOXUNvBPEg08KdKfPQy3lLsjXxn2M2akOqElT4lEk1Pj5r334Dbr7eJyn2B0YNg
+	 ukp1iQEkK6opXJm5d0JNIjbEEc79Kti4KEhfLtk/6HxrmReZW9zjRtrNtrgbf0tJ8Ai/J
+	 rBMzCwnTtmF0h5xrqESpMT9GnhiJ9rGNtiYzQ0mNwvEQ9+RFT0YGWkPeLkr1Du2+cAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdMQ1u2U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVUV5bAl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4CB960C55EF;
-	Mon, 21 Dec 2026 17:42:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395DD60730F7;
+	Mon, 21 Dec 2026 17:42:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdMQ1u2U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 576951F000DC;
-	Mon, 21 Dec 2026 17:42:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVUV5bAl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40BAA1F000DA;
+	Mon, 21 Dec 2026 17:42:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874973;
-	bh=s6ovKwqXj5HXHk0dtIq90z8UMR713euQfEQ3BN/ewd0=;
+	s=k20260515; t=1797874975;
+	bh=43CtioXCpEQIpKCXDcvhxsv/V43KedYVRv7P0yro/70=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gdMQ1u2U7hIZ3HQvBCN7+nSJkJgB72p8jeM7fh+B5rNtktkQB3rESqyuDTc5F8Zwg
-	 3/qvRsknD97PlyyQfiQcIzyl1Jw9q5vSwq8JLJ7w4MMSjYMbPEKTfzIwUBl+8n9S6r
-	 YxQZ8xibQxad2H4ckKF4WZ7F+UFMmgDQiSb3BrOWxsKbc4jKmG3QZZo6fuj+1UKVil
-	 yCS8AA5XWO5Fyg5DtQWMEojAWjzljS4q1JHtrZg2yygK7HzcUsvCXouDCa8zzKwjJW
-	 jR04bQ4tFZQNOPT39gXneqrKexAyBX0GEU3a4/VMNe/paU2mXQEPSpgen2Nst9VKcC
-	 Yr077CGFIJdxw==
+	b=jVUV5bAlUFa8aDuhv2eLhTVC7e2SWIfNRM7cNVCSsoBJyHtRHgIF2gkdPCZY/oJur
+	 4WYZRcWyh+6VfyBps/mhsga4qpaTj8bfcmbz4CX6yB2cyEIvthHyOMHrl+q0RAlMUb
+	 /PO45MChapkUfw0pgG2PHPX2pzJQI1MgfhgRk8JyGh7hZ2tipT0sMoPGCgbT2kj3kC
+	 WkSw7CPuK5gnHKqBuNzH1q+EaYv6HHKnyIY0ob6lKGlJyaS+SjXzldy+vcDce/Bt6w
+	 QcDtjQ40EWMnnkieZ0adSa7uibO6FJndEiMjz+NJqTHVsLeTo3QzETTg6/RkHrVLNh
+	 K/Z0O28kxlkBg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	anton.ivanov@cambridgegreys.com,
-	johannes@sipsolutions.net,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	linux-um@lists.infradead.org,
+	pierre-louis.bossart@linux.intel.com,
+	lgirdwood@gmail.com,
+	yung-chuan.liao@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	daniel.baluta@nxp.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	sound-open-firmware@alsa-project.org,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] um: make stub compilation more robust
-Date: Mon, 21 Dec 2026 12:04:44 -0500
-Message-ID: <20261221171316.1184659-969-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: SOF: sof-audio: Fix the pipeline_list population
+Date: Mon, 21 Dec 2026 12:04:45 -0500
+Message-ID: <20261221171316.1184659-970-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,328 +77,335 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 
-[ Upstream commit d5f40f0b4bd185bf477c4a579774d2eafd302da7 ]
+[ Upstream commit be887709bd9980ec2e3a5361a59e60f2e5038028 ]
 
-With clang, stub compilation could result in getting stack
-frames where none are allowed, or ways of making it be not
-relocatable. Set -ftrivial-auto-var-init=uninitialized for
-more code, and -fomit-frame-pointer as well to avoid these
-issues.
+Two issues with the way sof_set_up_widgets_in_path() adds a pipeline to
+the list of pipelines to be triggered:
 
-Link: https://patch.msgid.link/20260923173523.9cb03214335b.Ie1487657bc0f464f4911e95f532ab010b32864b8@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+The count is incremented before the array entry is written, so the last
+entry of the list is NULL for a short window. A concurrent user of the
+list, like sof_ipc4_trigger_pipelines(), can see the incremented count
+with the entry still unset.
+
+A widget which is not part of a pipeline has no spipe, but it is still
+added to the list, resulting in a NULL entry within the count.
+
+Store the entry before incrementing the count and skip the widgets
+without a pipeline.
+
+Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Link: https://patch.msgid.link/20261007084955.1256-11-peter.ujfalusi@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d5f40f0b4bd1` to the checked-out v7.3.6 tree.** I built the
-x86-64 UML stubs with Clang 22.1.8 and frame pointers enabled. Before
-the patch, `stub_signal_restorer()` pushed `%rbp` before issuing
-`rt_sigreturn`, moving the stack pointer eight bytes away from where the
-host expects it. With the candidate applied alone, the restorer issued
-the syscall with `%rsp` unchanged. Both builds linked successfully, so a
-build-only check would have missed this defect. [UML
-restorer](/home/sasha/linux-cve/arch/um/kernel/skas/stub.c:176) ·
-[x86-64 signal-frame lookup](/home/sasha/linux-
-cve/arch/x86/kernel/signal_64.c:246)
+Backport `be887709bd998` to the checked-out **Linux v7.3.6** tree. Its
+SOF audio driver can count a NULL pointer as a pipeline, retain that
+entry after setup fails, and later hand the list to IPC4 code that
+dereferences each counted entry. The NULL guard fixes a concrete
+bookkeeping error independently of the concurrency claim. The patch
+applies cleanly, and the patched list-building function passed focused
+behavioral tests. [List construction](/home/sasha/linux-
+cve/sound/soc/sof/sof-audio.c:627) · [Setup error
+handling](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:832) · [IPC4
+consumer](/home/sasha/linux-cve/sound/soc/sof/ipc4-pcm.c:439)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `um`. Action “make … more robust.” The
-  stated intent is to preserve the stack and relocation requirements of
-  UML stub code compiled with Clang.
-- **1.2 Record:** The two trailers are `Signed-off-by: Johannes Berg
-  <johannes.berg@intel.com>` and the `Link:` to the original submission.
-  There are no reporter, tester, reviewer, acknowledgement, `Fixes:`, or
-  stable trailers. [Original submission](https://patch.msgid.link/202609
-  23173523.9cb03214335b.Ie1487657bc0f464f4911e95f532ab010b32864b8@change
-  id)
-- **1.3 Record:** The author describes two compiler outputs that the
-  stubs cannot tolerate: an extra stack frame and code that cannot
-  execute after relocation. The commit identifies no affected kernel
-  release, crash trace, or specific linker diagnostic. The cover letter
-  identifies Clang 23 as the compiler the author was using. [Series
-  cover letter](https://lore.kernel.org/linux-
-  um/20260923153523.987904-5-johannes@sipsolutions.net/)
-- **1.4 Record:** The subject understates a correctness fix. The local
-  restorer explicitly requires an untouched stack, and the unpatched
-  object violates that requirement in the tested configuration.
+- **1.1 Record:** `ASoC: SOF: sof-audio` is the subsystem prefix. The
+  verb is *Fix*. The stated intent is to ensure the PCM trigger list
+  counts only populated pipeline entries.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Peter
+  Ujfalusi <peter.ujfalusi@linux.intel.com>`, the `Link:` below, and
+  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  `Cc` trailers. [Original submission](https://patch.msgid.link/20261007
+  084955.1256-11-peter.ujfalusi@linux.intel.com)
+- **1.3 Record:** The author describes two ways a reader can encounter
+  NULL. The writer increments `count` before filling the slot, and it
+  can explicitly store a widget’s NULL `spipe`. The message identifies
+  the IPC4 trigger as a consumer. It gives no affected version, crash
+  trace, or reproducer.
+- **1.4 Record:** This is an explicit correctness fix. The second defect
+  requires no timing coincidence to create the invalid entry.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 | `arch/um/kernel/skas/Makefile` changes by +8/−2 and
-`arch/x86/um/Makefile` by +3/−0. Total +11/−2 across two UML build
-files. No function body changes. |
-| 2.2 | The SKAS hunk adds `-fomit-frame-pointer` to `stub.o` and
-`stub_exe.o`. It extends the existing `-ftrivial-auto-var-
-init=uninitialized` override from `stub_exe.o` to `stub.o`. The x86 hunk
-adds only the initialization override to `stub_segv.o`. |
-| 2.3 | A compiler-generated push changes the address from which the
-host reads the saved signal context. Separately, automatic stack
-initialization can introduce an external helper reference that code
-mapped as a standalone stub page cannot rely on. The local build
-confirmed the stack defect. It emitted no external `memset` reference in
-either build. |
-| 2.4 | The per-object flags follow the inherited flags in the actual
-compile commands. The scope is narrow. The trade-off is reduced frame-
-pointer information in two objects and reduced automatic stack
-initialization in two additional objects. |
+- **2.1 Record:** One file, `sound/soc/sof/sof-audio.c`, changes by
+  **+5/−1**. Both hunks are in `sof_set_up_widgets_in_path()`.
+- **2.2 Record:** The first hunk checks `swidget->spipe` after
+  successful widget setup. A widget without a pipeline now goes directly
+  to `sink_setup`, so its downstream widgets are still visited. The
+  second hunk stores a newly discovered pipeline in `pipelines[i]`
+  before incrementing `count`. Duplicate detection and source-to-sink
+  ordering are preserved. [Widget traversal](/home/sasha/linux-
+  cve/sound/soc/sof/sof-audio.c:599)
+- **2.3 Record:** The verified defect is a NULL entry inside the counted
+  portion of the array. IPC4 checks the array pointer and count, then
+  dereferences `pipelines[0]`. It also dereferences later entries while
+  building the trigger list. [First entry](/home/sasha/linux-
+  cve/sound/soc/sof/ipc4-pcm.c:442) · [Later entries](/home/sasha/linux-
+  cve/sound/soc/sof/ipc4-pcm.c:503) · [Dereference in
+  helper](/home/sasha/linux-cve/sound/soc/sof/ipc4-pcm.c:176)
+- **2.4 Record:** The guard is surgical and correct for the trigger
+  list. The store reorder also produced the intended instruction order
+  in the local x86-64 build. Two ordinary C stores alone provide no
+  portable cross-CPU publication guarantee. I give the patch credit for
+  excluding NULL entries without treating it as a complete
+  synchronization fix. [Kernel memory-ordering
+  documentation](/home/sasha/linux-cve/Documentation/memory-
+  barriers.txt:268)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame identifies `dac494bf54f76` as the commit that
-  introduced `stub_signal_restorer()` and its untouched-stack
-  requirement. It is absent from v6.15, present in v6.16-rc1, and an
-  ancestor of this checkout. The existing initialization override comes
-  from `1e3071d629b2`.
-- **3.2 Record:** The candidate has no `Fixes:` target to follow. I
-  checked the restorer’s introducing commit directly.
-- **3.3 Record:** The Makefile history includes `32e8eaf263d9`
-  introducing the stub executable, `1e3071d629b2` addressing a
-  documented Clang `memset` link failure in that executable, and
-  `d3b08e5f3f282` fixing its GCOV build. The earlier `memset` diagnostic
-  concerns `stub_exe.o`, which already has the override here.
-- **3.4 Record:** `MAINTAINERS` lists Johannes Berg as a UML maintainer.
-  Path-limited author history shows other UML work, including the
-  neighboring linker-script fix `779c65ede6800`. [UML
-  maintainers](/home/sasha/linux-cve/MAINTAINERS)
-- **3.5 Record:** The candidate parent has unrelated MMU/NOMMU
-  differences near the top of the SKAS Makefile. The three stub C
-  sources and the common per-object build rules match the candidate
-  parent. Applying and building this patch alone verified that neither
-  neighboring patch is required for these objects.
+- **3.1 Record:** Blame identifies `19137532dbe32` as introducing the
+  count-before-store append and `9c04363d222bc` as converting its
+  payload to `swidget->spipe`. Both entered mainline in the v6.3 cycle
+  and are ancestors of this checkout.
+- **3.2 Record:** There is no `Fixes:` target. I inspected both blame
+  origins. A related fix, `251a2b1185153`, added the IPC4 zero-count
+  check after an earlier setup-failure issue. A positive count
+  containing NULL still passes that check.
+- **3.3 Record:** Local file history includes `f462697680aa1`, which
+  split widget preparation and setup, and `74b11b22b5942`, which changed
+  traversal of aggregated DAIs. The candidate fits the resulting local
+  function. It was posted in a series and has standalone value here.
+- **3.4 Record:** Peter Ujfalusi is a listed SOF maintainer. His local
+  history also includes IPC4 topology fixes `94648dc65e66d` and
+  `c599f0f52139f`. Mark Brown is a listed ASoC maintainer. [SOF
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:25691) · [ASoC
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** The candidate uses existing fields and the existing
+  `sink_setup` label. The adjacent commits `9d16a6633f460` and
+  `973851a710c12` address trigger/free serialization and widget teardown
+  respectively. Neither is a prerequisite for fixing list population.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing list and external evidence
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to `[PATCH 2/3]`.
-  Its revision search returned v1. The downloaded thread contained the
-  cover letter and three patches, with no review replies, objections, or
-  stable nominations. [Patch thread](https://lore.kernel.org/all/2026092
-  3173523.9cb03214335b.Ie1487657bc0f464f4911e95f532ab010b32864b8@changei
-  d/)
-- **4.2 Record:** `b4 dig -w` identified the UML mailing list and
-  Johannes Berg’s two addresses. The thread establishes maintainer
-  authorship and submission to the subsystem list. Independent review
-  and testing were unverified.
-- **4.3 Record:** The commit link leads to the patch. The cover letter
-  describes the author’s Clang 23 experience. A dated archive search for
-  `stub_signal_restorer` and Clang returned the patch itself. The number
-  of affected installations is unknown.
-- **4.4 Record:** Patch 1 places `.lbss`, `.ldata`, and `.lrodata` in
-  the appropriate linker sections. Patch 3 changes how UML probes `--no-
-  warn-rwx-segments`. Neither supplies a flag, symbol, or build rule
-  used by patch 2. [Series cover letter and
-  patches](https://lore.kernel.org/linux-
-  um/20260923153523.987904-5-johannes@sipsolutions.net/)
-- **4.5 Record:** Searches of the stable archive by subject terms and by
-  restorer name plus Clang returned no match between submission and
-  November 28, 2026. I found no stable-specific technical objection.
+- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v5
+  10/28**. The series went through v1–v5. This fix first appeared
+  separately in v3, and its v3, v4, v5, and committed diffs have
+  identical patch IDs. In v2, Pierre-Louis Bossart asked whether the
+  related teardown change could move earlier or be submitted separately.
+  I found no patch-specific NAK or stable nomination in the retrieved
+  threads. [v2 review](https://lore.kernel.org/r/3fa25bea-1525-41d6-
+  b4e3-2b16ddd59e92@linux.dev) · [v5 cover
+  letter](https://lore.kernel.org/linux-
+  sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/)
+- **4.2 Record:** `b4 dig -w` and the original headers confirm that Mark
+  Brown, Liam Girdwood, and `linux-sound` received the patch, alongside
+  SOF maintainers and reviewers including Bard Liao, Daniel Baluta, Kai
+  Vehmanen, and Pierre-Louis Bossart. Brown acknowledged applying the
+  series. The individual patch carries no formal review trailer.
+  [Maintainer reply](https://lore.kernel.org/r/179137184235.2423942.7003
+  058373537926327.b4-ty@b4)
+- **4.3 Record:** The commit link leads to the patch submission. I found
+  no independent crash report or affected-user count. The cover letter
+  reports series testing on Arrow Lake IPC4 speaker and headphone
+  playback, plus IPC3 testing by NXP. It does not identify a test of
+  this specific fault. [Series test
+  report](https://lore.kernel.org/linux-
+  sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/)
+- **4.4 Record:** The series adds IPC4 compressed audio. Its revision
+  notes explicitly explain the split between correcting list population
+  and serializing teardown. The ordinary PCM caller and IPC4 consumer
+  already exist in v7.3.6. [Series revision
+  notes](https://lore.kernel.org/linux-
+  sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/)
+- **4.5 Record:** Stable-list searches by subject and function were
+  inconclusive. Direct archive queries returned HTTP 403 or server
+  errors, and indexed web searches returned no results. Independent
+  stable discussion remains unverified.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** No C function is edited. The critical function whose
-  generated code changes is `stub_signal_restorer()`. The affected
-  objects also contain the stub startup and signal-handling code.
-- **5.2 Record:** `userspace_tramp()` supplies the relocated addresses
-  of `stub_signal_interrupt()` and `stub_signal_restorer()` in seccomp
-  mode. In ptrace mode it supplies `stub_segv_handler()` and a zero
-  restorer address. `init_syscall_regs()` separately sets the
-  instruction pointer for `stub_syscall_handler()`. [Process
-  setup](/home/sasha/linux-cve/arch/um/os-Linux/skas/process.c:294) ·
-  [Syscall stub setup](/home/sasha/linux-cve/arch/um/os-
-  Linux/skas/mem.c:69)
-- **5.3 Record:** `_start()` enters `real_init()`, which maps the stub
-  code page and installs the handlers with `rt_sigaction`. The seccomp
-  signal handler returns through the restorer, which issues
-  `stub_syscall0(__NR_rt_sigreturn)`. On x86-64 the host locates the
-  frame from `regs->sp - sizeof(long)`. [Stub
-  initialization](/home/sasha/linux-
-  cve/arch/um/kernel/skas/stub_exe.c:55) · [Restorer](/home/sasha/linux-
-  cve/arch/um/kernel/skas/stub.c:170) · [Host
-  implementation](/home/sasha/linux-cve/arch/x86/kernel/signal_64.c:255)
-- **5.4 Record:** The address-space setup path is `mm_init()` →
-  `init_new_context()` → `start_userspace()` → `userspace_tramp()`. Once
-  seccomp mode is active, ordinary guest application syscalls are
-  redirected through a signal. An unprivileged guest process can
-  therefore exercise the affected return path. [UML address-space
-  creation](/home/sasha/linux-cve/arch/um/kernel/skas/mmu.c:43) ·
-  [Seccomp mode description](/home/sasha/linux-cve/arch/um/os-
-  Linux/start_up.c:443)
-- **5.5 Record:** The existing `stub_exe.o` initialization override is
-  the local precedent. The x86 fault handler and the generic stub
-  handlers occupy `.__syscall_stub`, which the UML linker scripts
-  collect for mapping. [x86 fault stub](/home/sasha/linux-
-  cve/arch/x86/um/stub_segv.c:11) · [Linker section](/home/sasha/linux-
-  cve/arch/um/kernel/dyn.lds.S:88)
+- **5.1 Record:** `sof_set_up_widgets_in_path()` is the only modified
+  function.
+- **5.2 Record:** Its direct callers are `sof_walk_widgets_in_order()`
+  in the `SOF_WIDGET_SETUP` case and the function’s own recursive sink
+  traversal. `sof_pcm_prepare()` reaches it through
+  `sof_widget_list_setup()`. [Prepare callback](/home/sasha/linux-
+  cve/sound/soc/sof/pcm.c:361) · [Setup dispatch](/home/sasha/linux-
+  cve/sound/soc/sof/sof-audio.c:694)
+- **5.3 Record:** `sof_widget_setup_unlocked()` can return success
+  immediately for a widget without private data. Topology loading
+  initializes widgets with zeroed storage and assigns non-scheduler
+  widgets to pipelines by matching pipeline ID. Consequently, successful
+  widget setup alone does not establish that `spipe` is valid. [Widget
+  setup](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:152) ·
+  [Topology association](/home/sasha/linux-
+  cve/sound/soc/sof/topology.c:2247)
+- **5.4 Record:** ALSA PCM prepare and trigger operations reach the SOF
+  callbacks through ASoC. There is an important constraint on the crash
+  claim. Ordinary DSP-backed setup subsequently rejects a missing
+  pipeline with `-EINVAL`. Its rollback frees and unprepares widgets
+  without resetting `pipeline_list->count`, and the normal count reset
+  is gated by `setup_done`. Thus a failed prepare can leave the counted
+  NULL behind. Separately, ALSA gates normal START on prepared state,
+  and DPCM defers triggers during a front-end update. I could verify the
+  invalid retained state and the unsafe consumer, but not a same-stream
+  setup/trigger overlap on hardware. [Completion and
+  rollback](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:797) ·
+  [Count reset](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:846) ·
+  [ALSA START checks](/home/sasha/linux-
+  cve/sound/core/pcm_native.c:1474) · [DPCM trigger
+  deferral](/home/sasha/linux-cve/sound/soc/soc-pcm.c:2577)
+- **5.5 Record:** The IPC4 chained-DMA trigger also dereferences every
+  counted pipeline. A nearby trigger-list builder already stores its
+  pipeline instance ID before incrementing its count. [Chained-DMA
+  consumer](/home/sasha/linux-cve/sound/soc/sof/ipc4-pcm.c:368) ·
+  [Sibling append](/home/sasha/linux-cve/sound/soc/sof/ipc4-pcm.c:165)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** HEAD is `1a0388846138`, tagged **v7.3.6**. The top-
-  level Makefile agrees. The local restorer and original per-object
-  flags are present, and the baseline disassembly demonstrates the
-  defect in this tree.
-- **6.2 Record:** `git apply --check --verbose` passed for both
-  Makefiles. The SKAS hunk applied with a four-line offset. No edits
-  were needed. The patched build compiled all three affected objects and
-  linked and embedded the static stub executable.
-- **6.3 Record:** The earlier fix covers `stub_exe.o` automatic
-  initialization. The checked-out rules still allow the unwanted frame
-  in `stub.o`, as confirmed by its compiler command and disassembly.
-  [Local SKAS rules](/home/sasha/linux-
-  cve/arch/um/kernel/skas/Makefile:40) · [Local x86
-  rules](/home/sasha/linux-cve/arch/x86/um/Makefile:47)
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The checked-out producer contains both original
+  statements in their original order and has no `spipe` check before
+  append. [Local producer](/home/sasha/linux-cve/sound/soc/sof/sof-
+  audio.c:636)
+- **6.2 Record:** `git apply --check --verbose` passed both hunks with a
+  one-line offset. No edits were required. A patched temporary copy
+  compiled as an x86-64 kernel object against this checkout’s prepared
+  headers.
+- **6.3 Record:** The older empty-list guard is present. Inspection of
+  the current producer and consumer confirms that it cannot protect a
+  nonempty list containing NULL. [Local IPC4 guard](/home/sasha/linux-
+  cve/sound/soc/sof/ipc4-pcm.c:438)
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** by kernel-wide scope. The affected code
-  implements x86 User-Mode Linux. Within a UML instance using seccomp,
-  the restorer is part of ordinary guest execution.
-- **7.2 Record:** The last 20 path-limited commits show ongoing UML
-  maintenance, including host compatibility and scheduling fixes. The
-  relevant restorer predates this stable release.
+- **7.1 Record:** **IMPORTANT, driver-specific.** The changed code
+  belongs to ASoC Sound Open Firmware. The verified consumer is the IPC4
+  PCM implementation, built with `CONFIG_SND_SOC_SOF_IPC4`. [SOF build
+  rules](/home/sasha/linux-cve/sound/soc/sof/Makefile:13)
+- **7.2 Record:** The subsystem is active. The latest 20 local SOF
+  commits include DMA teardown, IPC4 topology, and event-handler locking
+  fixes. Blame nevertheless dates this particular append logic to 2023.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The demonstrated impact is specific to x86-64 UML
-  built with Clang and frame pointers enabled, running with seccomp
-  process handling.
-- **8.2 Record:** Seccomp mode is opt-in in this checkout. Once selected
-  and operational, an ordinary guest syscall can reach signal return.
-  The stack displacement is present in the compiled instructions and
-  requires no timing race. [Mode selection](/home/sasha/linux-
-  cve/arch/um/os-Linux/start_up.c:424)
-- **8.3 Record:** **HIGH** for the affected configuration. The host
-  reads the saved context from the wrong address. Its bad-frame path
-  forces `SIGSEGV`. The incorrect address is verified from the object
-  and host source. The exact guest-visible termination or boot symptom
-  was not runtime-tested. [Host bad-frame handling](/home/sasha/linux-
-  cve/arch/x86/kernel/signal.c:368)
-- **8.4 Record:** **High benefit for affected UML users, low backport
-  risk.** The patch corrects a verified calling-convention violation on
-  an ordinary execution path. Its scope is three objects, and the same
-  configuration successfully built the embedded executable before and
-  after the change.
+- **8.1 Record:** The affected population is users of SOF audio with the
+  IPC4 pipeline list and a relevant widget topology. The defect is in
+  per-stream playback or capture setup.
+- **8.2 Record:** The persistent defect requires an allocated list and a
+  visited widget whose setup succeeds with `spipe == NULL`. A process
+  with PCM device access can reach the ordinary callbacks. The frequency
+  of affected topologies and an independently demonstrated unprivileged
+  crash are unknown.
+- **8.3 Record:** **HIGH potential impact.** Reading such an entry in
+  the IPC4 trigger path dereferences NULL and can cause a kernel oops.
+  The faulty append and error-path retention are visible in source. A
+  field oops or system-wide panic was not verified.
+- **8.4 Record:** **Favorable benefit at low regression risk.** The
+  patch excludes an entry that cannot represent a triggerable pipeline
+  while preserving widget setup, downstream traversal, and valid
+  pipeline order. It changes no allocation, lock, ABI, or firmware
+  message.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The strongest evidence for backporting is the before-
-  and-after machine code, the host’s stack-based frame lookup, and the
-  successful standalone application and build. The factors weighing
-  against are the opt-in runtime mode and the localized loss of compiler
-  hardening and unwind information. Open questions are the exact runtime
-  symptom, Clang 23 and 32-bit behavior, and which compiler
-  configuration emits an external initialization helper in the newly
-  covered objects.
-- **9.2 Record:** The six requested stable criteria give the following
-  results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+- **9.1 Record:** The case for backporting rests on the local
+  producer/consumer mismatch, retention across setup failure, clean
+  application, and focused tests. The limitations are the lack of a
+  field crash report, unknown incidence, and incomplete evidence for the
+  concurrency claim. The verified NULL-entry defect is sufficient on its
+  own.
+- **9.2 Record:** The six criteria below are assessed against the
+  checkout’s stable rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | **PASS** | Targeted Clang build and
-  disassembly show the restorer preserves `%rsp` after the fix. |
-  | Fixes a real user-affecting bug | **PASS** | The original object
-  supplies the wrong stack address on a reachable guest signal-return
-  path. |
-  | Important issue | **PASS** | Restoring guest execution depends on
-  reading the correct signal frame. |
-  | Small and contained | **PASS** | +11/−2 in two UML Makefiles. |
-  | No new features or APIs | **PASS** | Only per-object compiler
-  options and comments change. |
-  | Applies to the local tree | **PASS** | Clean application and
-  successful targeted build on v7.3.6. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The NULL guard preserves sink
+traversal. The patched function passed focused tests, and upstream
+reported series-level hardware testing. |
+| Fixes a real bug affecting users | PASS | PCM setup can retain a
+counted NULL in a list whose IPC4 consumers require valid pointers. |
+| Important issue | PASS | A counted NULL can cause a kernel oops when
+consumed. |
+| Small and contained | PASS | One function, one file, +5/−1. |
+| No new feature or API | PASS | Only existing list-population logic
+changes. |
+| Applies to this tree | PASS | Both hunks passed the apply check, and
+the patched object compiled. |
 
-- **9.3 Record:** This qualifies as a compiler/build correctness fix.
-  Its demonstrated consequence is incorrect executable code even when
-  linking succeeds.
-- **9.4 Record:** Backport the candidate alone to v7.3.6.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver correctness fix.
+- **9.4 Record:** Recommend the standalone backport to **v7.3.6** on the
+  verified NULL-entry defect.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the commit by a path-limited subject search. `git show`
-verified the subject, author, body and complete trailer list. |
-| 2 | `git show --numstat --patch`, both local Makefiles, the top-level
-compiler flags and `arch/um/scripts/Makefile.rules` verified the counts,
-affected objects and flag ordering. The generated `.cmd` files confirmed
-the effective options. |
-| 3 | Ranged `git blame`, path-limited file and author histories, commit
-inspection, `MAINTAINERS`, and `git merge-base --is-ancestor`
-established provenance, release bounds and local prerequisites. A
-parent-to-HEAD comparison verified source parity for all three stub C
-files and the common rules. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four messages.
-Direct web access failed for some archive URLs. Initial `lei` queries
-also hit `/tmp` inode exhaustion or returned overly broad results. The
-corrected, dated `lei` searches completed and returned the original
-patch on the combined archive and zero matches on stable. |
-| 5 | Semcode was unavailable. `git grep` and source inspection traced
-address-space creation, handler registration, stub placement, handler
-return and the host’s frame lookup. |
-| 6 | The exact tag and Makefile verified v7.3.6. `git apply --check
---verbose` passed. An isolated Kbuild used `ARCH=um`, Clang 22.1.8,
-`CONFIG_FRAME_POINTER=y`, and `CONFIG_INIT_STACK_ALL_ZERO=y`. Initial
-scratch setup encountered an unmatched export path, a missing scheduler
-header, and exhausted `/tmp` inodes. After correcting the scratch setup,
-both builds completed. |
-| 7 | The `MAINTAINERS` entry and the last 20 commits under `arch/um`
-and `arch/x86/um` verified subsystem ownership and activity. |
-| 8 | `llvm-objdump` showed `pushq %rbp` before the baseline syscall and
-no stack adjustment before the patched syscall. `llvm-nm` and `llvm-
-readelf` found no undefined helper or syscall-stub text relocation in
-this comparison. Both builds emitted the same unused `-mno-3dnow`
-warning. |
-| 9 | Compared the results with the checkout’s stable rules. Removed the
-temporary build and verified that the checkout’s UML files were
-unchanged. **Unverified:** full UML boot, Clang 23, 32-bit execution,
-and a newly introduced `memset` failure. The verdict rests on the
-verified x86-64 restorer defect. |
+| 1 | Located `be887709bd998` with a date- and path-limited lookup. `git
+show` confirmed the author, subject, body, and all three trailers. |
+| 2 | Compared the before/after blobs, inspected both hunks, and checked
+`--numstat`. Applied the diff to a temporary copy, compiled it, and
+inspected the append instructions. The x86-64 object stores the pointer
+before incrementing the count. |
+| 3 | Ran line-limited blame, inspected both origin commits and the
+older empty-list fix, and used `merge-base --is-ancestor` against
+release tags and HEAD. Examined path-limited file, author, and adjacent
+series history and checked `MAINTAINERS`. |
+| 4 | The first bounded `b4 dig` timed out. Its retry, `-a`, and `-w`
+completed. Direct web/raw access failed, but the v5 thread mbox and
+earlier threads retrieved through `b4` provided the cover letter,
+recipients, review, and test report. Compared patch IDs across v3–v5 and
+the commit. Stable-specific archive searches remained inconclusive. |
+| 5 | Semcode was unavailable. Used source searches and function bodies
+to trace topology assignment, recursive setup, error rollback, PCM state
+checks, trigger dispatch, and both IPC4 consumers. |
+| 6 | Verified the tag, Makefile version, clean target file, local
+source, and related file history. `git apply --check` passed. The
+temporary object build succeeded. The checkout’s `.config` disables
+ASoC, so this was an isolated object build. |
+| 7 | Checked SOF build rules, maintainer entries, and the latest 20
+path-limited subsystem commits. |
+| 8 | Ran the actual patched traversal function with stubbed hardware
+and graph helpers. It passed checks for a pipeline-less intermediate
+widget, downstream traversal, valid pipeline order, duplicate
+suppression, an absent array, and setup-error propagation. No hardware
+crash or concurrent interleaving was tested. |
+| 9 | Compared the verified defect, test scope, patch size,
+dependencies, and applicability with the local stable rules. Field
+incidence, same-stream concurrency, and independent stable-list
+discussion were excluded from the decision. |
 
 **YES**
 
- arch/um/kernel/skas/Makefile | 10 ++++++++--
- arch/x86/um/Makefile         |  3 +++
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ sound/soc/sof/sof-audio.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/arch/um/kernel/skas/Makefile b/arch/um/kernel/skas/Makefile
-index 3384be42691f8..0df1e49300f66 100644
---- a/arch/um/kernel/skas/Makefile
-+++ b/arch/um/kernel/skas/Makefile
-@@ -40,8 +40,14 @@ targets += stub_exe.dbg stub_exe $(stub_exe_objs-y)
- CFLAGS_stub.o := $(CFLAGS_NO_HARDENING)
- CFLAGS_stub_exe.o := $(CFLAGS_NO_HARDENING)
+diff --git a/sound/soc/sof/sof-audio.c b/sound/soc/sof/sof-audio.c
+index af64e2f1170bb..00c7970d9384b 100644
+--- a/sound/soc/sof/sof-audio.c
++++ b/sound/soc/sof/sof-audio.c
+@@ -628,6 +628,10 @@ static int sof_set_up_widgets_in_path(struct snd_sof_dev *sdev, struct snd_soc_d
+ 		if (!pipeline_list->pipelines)
+ 			goto sink_setup;
  
--# Clang will call memset() from __builtin_alloca() when stack variable
--# initialization is enabled, which is used in stub_exe.c.
-+# stub_signal_restorer() must not touch stack pointer, clang doesn't
-+# always omit the frame pointer automatically
-+CFLAGS_stub.o += -fomit-frame-pointer
-+CFLAGS_stub_exe.o += -fomit-frame-pointer
++		/* a widget which is not part of a pipeline has nothing to trigger */
++		if (!swidget->spipe)
++			goto sink_setup;
 +
-+# Clang's stack var initialisation can use memset() or similar and that
-+# cannot be done for this code since we embed/move the stub
-+CFLAGS_stub.o += $(call cc-option, -ftrivial-auto-var-init=uninitialized)
- CFLAGS_stub_exe.o += $(call cc-option, -ftrivial-auto-var-init=uninitialized)
+ 		/*
+ 		 * Add the widget's pipe_widget to the list of pipelines to be triggered if not
+ 		 * already in the list. This will result in the pipelines getting added in the
+@@ -640,8 +644,8 @@ static int sof_set_up_widgets_in_path(struct snd_sof_dev *sdev, struct snd_soc_d
+ 		}
  
- UNPROFILE_OBJS := stub.o stub_exe.o
-diff --git a/arch/x86/um/Makefile b/arch/x86/um/Makefile
-index f9ea75bf43aca..100b68f601f92 100644
---- a/arch/x86/um/Makefile
-+++ b/arch/x86/um/Makefile
-@@ -47,4 +47,7 @@ include/generated/user_constants.h: $(obj)/user-offsets.s FORCE
- UNPROFILE_OBJS := stub_segv.o
- CFLAGS_stub_segv.o := $(CFLAGS_NO_HARDENING)
+ 		if (i == pipeline_list->count) {
+-			pipeline_list->count++;
+ 			pipeline_list->pipelines[i] = swidget->spipe;
++			pipeline_list->count++;
+ 		}
+ 	}
  
-+# see arch/um/kernel/skas/Makefile - this goes into the stub
-+CFLAGS_stub_segv.o += $(call cc-option, -ftrivial-auto-var-init=uninitialized)
-+
- include $(srctree)/arch/um/scripts/Makefile.rules
 -- 
 2.53.0
 
