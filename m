@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874647;
-	b=idYqPPTWr5WWqW6yvobtHixPebyK0O0vjQBitOvP++8bE2tNfBPfba7WenNaZrisLA3D
-	 2GnyzHJIo4oYMH1tS7RsrF+X46UtVfjX0Ho0qgPKStl78Y3xxmVSYs5HEjQX4pM5CR6rQ
-	 ew02xuocVNlyMGIF8YcWVpvpwwJZkhZAzPaZ7uaTlvVKezELUD9pd9Xh+4Euq3QooFbLY
-	 14cf8gTt5/owGHxKvL0aQev8ES7C5fbvzfNqrsQ6Xxj/UzsjO9g8JrdLpCDq22GvhtF3P
-	 9uF0yMy/A953UeJhVXzkVv+V1DKhQqvMbBtarpxiazOJ5epbt8xoLJ+DrjJ++PhQEOg==
+	t=1797874649;
+	b=zkjLDbHI0O8F/Fq5118E3SsWOIBgMHq4IUiCjIrkxrDilJ2ROZhGvN4eVev2T/dTccf6
+	 N+97K7ccMc83/MEaw08+Eot8CGmy0Hbu/wuUN+gRLaBb/fg13U185xM2TrZ/zV6IpTiFA
+	 cxEByZcAF/IM8YXlwA6GHiuix3DB7iNT7UeNc10I9DZIZMtPZ/iq9450C/1earvwaHK5b
+	 Fr3CcewaI/2PI2Lon0VRajiuQ1oTvQw0R9QrxmvtbiGUb+GX7KbvSv7aSNxWnrNNBJZ0m
+	 V0rh3nDfJWn9BogJEQKqRuHsVBqrBOhTh00UL9OPIeZ8NOOnjgz/+hhPn4OfdDSBYzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874649;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=0DPRjvs/3s/8GOk+2aocRzg+5vs9VNNsatyg4scDeFo=;
-	b=hAO51Z5TuLxtusyi4oPfHDSauQLZf4cHMLFYZRCNnrcdZkldpi2s/eMSRR/ANETODcNC
-	 Q/MFnLn+AVtyHqQkIv0HlpBzDFwDnuF3qY8mo48CU1VyRhinj2qILbE3pefyiMZf3912o
-	 HMIsSvoTNnqkZitzyBN5DcohEsLrq2ZAJGP/Hl7z9cJWvyxdiCxgvtMLWd1DUcf8+84FI
-	 5q3PCNfs/xXdYDRQzd5CTpnhfwiluvbTcvsJV4hQtTV1yqqqduAEro4xQzzVoShsiLZmZ
-	 +nth8Iak85O+oUWZn0we6i4VygIg0XnZhl6hcmV9a5v86/FwpIxM7P5auzhvDe2jBEg==
+	bh=EgA2Y1wzqFoP23xm9thaUFfxYlFae4W6A99S8nKZUUc=;
+	b=c8GzMoytbYcYmGnI8QSkAMyWoN9hw1OQ5lnnl9t4kPaQ5KpemMILbZ4FRSevk3ua8AlA
+	 EWzBGafu9yo2lkXmbEL4Msd3V6dm5VlJ6fuJcnI0b+fTw6ibBa/M7Mqjs2p/xtV58aljX
+	 6Hnt0DYOWx9G7LZZ2w54uVeUjHooPSlfnZUixDTTwzS0UJl6yXOlgnr6MfZwQe/tuuAn1
+	 BrYnk96gHK25F+EfqyN1L1mBtO5QXsRotnNSQ+ePm+nfjRgCcZVJtW8IzqCZJyABXtL1K
+	 cS8FEK1sPZSlMp2acLT0JazNuaf5AWZHH8nCwEaDAce4kmObNNON/n6n+pJ/NVBXkfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjGexm3i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BydsSFbL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A6A60B2EA1;
-	Mon, 21 Dec 2026 17:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219DD6137B80;
+	Mon, 21 Dec 2026 17:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjGexm3i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067241F008B3;
-	Mon, 21 Dec 2026 17:37:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BydsSFbL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EF3A1F000E8;
+	Mon, 21 Dec 2026 17:37:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874647;
-	bh=0DPRjvs/3s/8GOk+2aocRzg+5vs9VNNsatyg4scDeFo=;
+	s=k20260515; t=1797874648;
+	bh=EgA2Y1wzqFoP23xm9thaUFfxYlFae4W6A99S8nKZUUc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gjGexm3iPlewAjrcPRqGede6vBPlL6U9YrrKSADXx7us/SSAJwlwsKVZESvfUB8z7
-	 k7o0Fc0fhXVyYCkNpMDlFULqFLqxQa4jv3dvxH6jZsFRrLsiYLs+PFsTiiV+r4Bl16
-	 JxAsTlVYhDafZ6KJOlrqioKtnHy+OrvJmkfttUAd3ZCDbfs93QmsJSaciX9NSLw47k
-	 7shh7VS9g1sMKVfDm7SLRUDqYXfv0qzorps7Sa+B7VJR64+YQ8noDm191UjxkdhoC6
-	 DnU//0xkeCEo5AEG6exeUVpJuICgAKThCXRBJUtgm6I+3JL4Kkq63nKHVgTPoL4NkR
-	 f/LWe1MyhAGBA==
+	b=BydsSFbLLe42tgN5wemM4egqVig8x1BHPcdrWWdPiuod52XI6n3bG8rMXY/0py9gc
+	 QWL5Gr+4YKr5KumOZS9aW3dWpWmaTwxVeGQRWVamm/iu5wMo9w1eGD7AdczuRrlg18
+	 dtJFt/SBWY2UtFkrKS41fzavSjpKbzNtKo4gckz8jQKobtqpzrbIvtm23544Hh6HCn
+	 pxWbWysESjjbVktK3q37OnYQrKHORuTr3fZoenveRgukeNwRYZsCo/bE2bYF1nGRyc
+	 GZnLvyofPoCWi9llNLU6Bqu6VeVth7dH7nGAZLRqjCjmGvi1pNWb5UeONhTPUp2iNT
+	 0lG8MQOfwAxjg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: yinguobing <yinguobing@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Douglas Anderson <dianders@chromium.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	thierry.reding@gmail.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add quirk for Huawei WRT-WX9 (ALC256, 19e5:320d)
-Date: Mon, 21 Dec 2026 12:01:38 -0500
-Message-ID: <20261221171316.1184659-783-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: add CSOT MNE007QB1-1 entry
+Date: Mon, 21 Dec 2026 12:01:39 -0500
+Message-ID: <20261221171316.1184659-784-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,329 +73,357 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: yinguobing <yinguobing@gmail.com>
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-[ Upstream commit 7f5672dc187d2b14dbe06374011c4b9e10b04532 ]
+[ Upstream commit 8a43738e56d9eb76a573cabab4c9c0e73eab23b2 ]
 
-On the Huawei MateBook WRT-WX9 whose ALC256 codec reports subsystem ID
-19e5:320d, headphone jack presence detection never works: the
-"Headphone Jack" control stays off, PipeWire keeps the speaker route
-active, and audio plays from the internal speakers and the headphones at
-the same time.  Unplugging the headphones leaves the speakers working, so
-only insertion detection is broken.
+14" 1920x1200 IPS panel used on Lenovo ThinkPad T14s Gen 7 (Mahua).
+The panel identifies as CSW 0x1465 over eDP AUX and is not in
+edp_panels[] today, so probe falls back to conservative timings.
 
-The existing quirk for this machine family is registered for 19e5:320f
-only, so this variant receives no fixup at all.  ALC256 on this board
-needs ALC269_FIXUP_HEADSET_MODE; without it the codec's jack detection is
-never enabled and GET_PIN_SENSE on the headphone pin (0x21) always reads 0.
+EDID, read over the panel's DP AUX DDC bus:
 
-Verified on the affected machine by booting with
-snd-hda-intel.model=headset-mode, which applies the same fixup: the
-"Headphone Jack" control then reports "on" when a plug is inserted,
-GET_PIN_SENSE on pin 0x21 returns 0x80000000, the "Headphones" port
-becomes available in PipeWire, and the speaker is muted automatically on
-insertion.  HDMI audio profiles and the internal microphone keep working.
+  00 ff ff ff ff ff ff 00 0e 77 65 14 00 00 00 00
+  00 23 01 04 a5 1e 13 78 07 37 3a a3 55 4d 9c 25
+  0c 50 55 00 00 00 01 01 01 01 01 01 01 01 01 01
+  01 01 01 01 01 01 35 3c 80 a0 70 b0 23 40 30 20
+  66 00 2d bc 10 00 00 18 00 00 00 fd 00 1e 3c 4a
+  4a 10 01 0a 20 20 20 20 20 20 00 00 00 fe 00 43
+  53 4f 54 20 54 33 0a 20 20 20 20 20 00 00 00 fc
+  00 4d 4e 45 30 30 37 51 42 31 2d 31 0a 20 01 6a
 
-Add a SND_PCI_QUIRK entry for 19e5:320d using ALC269_FIXUP_HEADSET_MODE.
+  70 20 79 02 00 20 00 0c 40 8b f6 65 14 00 00 00
+  00 00 19 00 21 00 1d c8 0b 5d 07 80 07 b0 04 00
+  3d 7a 54 cc 94 99 66 52 0f 02 35 54 00 80 00 80
+  00 80 12 78 26 00 09 02 00 00 00 00 00 01 00 00
+  22 00 14 0f 5a 02 05 7f 07 9f 00 2f 00 1f 00 af
+  04 22 00 05 00 05 00 81 00 15 74 1a 00 00 03 51
+  1e 3c 00 00 00 00 00 00 3c 00 00 00 00 8d 00 00
+  00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 90
 
-Signed-off-by: yinguobing <yinguobing@gmail.com>
-Link: https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+  Manufacturer: CSW
+  Model: 0x1465
+  Made in: 2025
+  Display Product Name: 'MNE007QB1-1'
+  ASCII String: 'CSOT T3'
+  DTD 1: 1920x1200 60.006199 Hz 16:10 (302 mm x 189 mm)
+
+Datasheet was not available, so timings are not datasheet-derived.
+The delay_200_500_e50 preset matches the sibling CSOT MNE007QB/QS
+entries already in the file.
+
+Assisted-by: Claude:claude-opus-4-7
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Link: https://patch.msgid.link/20260918120515.595782-3-srinivas.kandagatla@oss.qualcomm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7f5672dc187d` to the checked-out v7.3.6 tree.** On the
-affected Huawei WRT-WX9, plugging in headphones leaves the internal
-speakers playing. The reporter verified that the existing `headset-mode`
-fixup restores jack detection and speaker muting. This tree has that
-fixup and the ALC256 driver, but lacks the `19e5:320d` entry that
-selects it. I verified that the one-line change merges and compiles
-locally. [Hardware report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7q
-cwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com) · [Local quirk
-table](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496)
+**Backport `8a43738e56d9` to the checked-out v7.3.6 tree.** The supplied
+EDID identifies a real panel that this tree treats as unknown. On a
+successful EDID read, the missing entry triggers `WARN_ON()` and selects
+a 200 ms enable delay. The one-line entry recognizes the panel and
+selects an existing 50 ms enable preset. The commit applies cleanly with
+normal Git context, and I cross-compiled the patched arm64 driver.
+[Local probe](﻿/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+edp.c:820) · [Timing preset](/home/sasha/linux-
+cve/drivers/gpu/drm/panel/panel-edp.c:1787)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ALSA: hda/realtek`. Action `Add`. The
-  commit maps the Huawei WRT-WX9 subsystem ID `19e5:320d` to
-  `ALC269_FIXUP_HEADSET_MODE`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: yinguobing
-  <yinguobing@gmail.com>`, `Link:` to the submission, and `Signed-off-
-  by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes:`, `Reported-
-  by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or `Cc:` trailers.
-  The author supplied the hardware test in the submission. [Original sub
-  mission](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMT
-  pXGSTVK_k9J6Svg@mail.gmail.com)
-- **1.3 Record:** With headphones inserted, pin `0x21` returned `0`, the
-  ALSA jack control stayed off, and PipeWire kept the speaker route
-  active. With `snd-hda-intel.model=headset-mode`, the pin returned
-  `0x80000000`, the jack control switched on, and the speakers muted.
-  Unplugging restored speaker output. The internal microphone and HDMI
-  profiles still worked. The commit gives no kernel version. The
-  original report identifies `7.0.0-38-generic` as the test kernel.
-  [Hardware measurements](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qc
-  wndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com)
-- **1.4 Record:** The subject describes a table addition. Its purpose is
-  an explicit functional fix for headphone insertion and audio routing.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `drm/panel-edp` · `add` · Recognize the CSOT MNE007QB1-1
+by its EDID identity. |
+| 1.2 Tags | `Assisted-by: Claude:claude-opus-4-7`. `Signed-off-by:
+Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>`. `Reviewed-
+by: Abel Vesa <abel.vesa@oss.qualcomm.com>`. `Reviewed-by: Douglas
+Anderson <dianders@chromium.org>`. `Signed-off-by: Douglas Anderson
+<dianders@chromium.org>`. The `Link` trailer points to the [v2 submissio
+n](https://patch.msgid.link/20260918120515.595782-3-
+srinivas.kandagatla@oss.qualcomm.com). |
+| 1.3 Body | The author identifies the panel in the ThinkPad T14s Gen 7
+LCD and reports that probe selects conservative power-sequencing delays.
+I decoded the supplied EDID and confirmed `CSW 0x1465`, `MNE007QB1-1`,
+1920×1200, and both block checksums. The message gives no affected
+kernel version, crash report, or measured latency. The author had no
+datasheet. |
+| 1.4 Hidden fix | The subject accurately describes a device-ID
+addition. Its additional effect is visible in the local source:
+recognizing the ID also avoids the unknown-panel kernel warning.
+[Warning branch](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+edp.c:829) |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `sound/hda/codecs/realtek/alc269.c` changes by
-  **+1/−0**. The sole hunk adds an initializer to `alc269_fixup_tbl[]`.
-  It changes no function.
-- **2.2 Record:** Before the change, the table has a WRT-WX9 entry for
-  `19e5:320f` only. Afterward, `19e5:320d` selects the same fixup as the
-  tested `headset-mode` override. The change acts during normal codec
-  probe. [Quirk table](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:8496) · [Model
-  mapping](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8649)
-- **2.3 Record:** The bug is a missing board-specific audio quirk. One
-  detail qualifies the commit message’s statement that the board
-  receives no fixup at all. The local tree has a Huawei vendor fallback
-  for `ALC255_FIXUP_MIC_MUTE_LED`. That fallback supplies no headset-
-  mode handling. The proposed headset fixup also chains the microphone-
-  mute LED fixup. [Vendor fallback](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:8637) · [Fixup
-  chain](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:4897)
-- **2.4 Record:** The change is surgical. `SND_PCI_QUIRK` uses an exact
-  vendor and a `0xffff` subsystem-device mask. The `320f` variant
-  retains its own pin configuration. The main residual uncertainty is
-  hardware coverage: the report documents one `320d` machine. [Quirk
-  definition](/home/sasha/linux-cve/include/sound/core.h:433) · [ID
-  matcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:924)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/gpu/drm/panel/panel-edp.c`, **+1/−0**. One
+initializer in `edp_panels[]`. No function changes. |
+| 2.2 Before and after | With a readable EDID, this ID currently misses
+the table. Probe warns, sets `enable = 200` and `unprepare = 2000`, and
+returns success. With the entry, probe copies `delay_200_500_e50`, with
+`enable = 50`, `unprepare = 500`, and `hpd_absent = 200`, all in
+milliseconds. The unprepare value sets the minimum interval before
+powering up again. It is not a fixed sleep on every shutdown.
+[Fallback](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:755)
+· [Power-up wait](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+edp.c:455) |
+| 2.3 Mechanism | Missing hardware identity in an existing lookup table.
+The new row supplies a name and a power-delay preset. Display modes
+still come from EDID. [Entry macro](/home/sasha/linux-
+cve/drivers/gpu/drm/panel/panel-edp.c:1929) |
+| 2.4 Quality | The EDID verifies the identity. Both immediate neighbors
+use the same preset. The remaining technical risk is whether the shorter
+delays meet this particular panel’s requirements across all power
+cycles. The author’s hardware test supports the choice, but the
+datasheet limits are unverified. [Neighboring
+entries](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2141) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the neighboring Huawei entries to
-  `aeeb85f26c3bb`, the Realtek driver split. Following the old path
-  identifies `cbcdf8c4d35cd` as the original `320f` quirk, present by
-  v6.0 and in local `HEAD`. Neither commit establishes when the `320d`
-  hardware first needed its own entry. The earliest verified failure in
-  this investigation is the reporter’s test kernel.
-- **3.2 Record:** The candidate has no `Fixes:` target. Inspection of
-  `cbcdf8c4d35cd` confirms that it handled only `320f`.
-- **3.3 Record:** The recent file history includes independent headset,
-  speaker, and LED fixes. Nearby upstream commit `f82a447ceebd1` handles
-  a different Huawei machine and ID, `1e83:3e21`. The candidate uses
-  none of its additions.
-- **3.4 Record:** The author-scoped HDA history through the candidate
-  returned this submission only. `MAINTAINERS` lists Takashi Iwai and
-  Jaroslav Kysela for sound. Iwai signed the commit and replied to the
-  submission. [Sound maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25610) · [Iwai’s
-  reply](https://lore.kernel.org/all/8733tlsw8y.wl-tiwai@suse.de/)
-- **3.5 Record:** The local tree supplies the quirk macro, table, fixup
-  ID, callback, and chained LED fixup. The patch references no
-  prerequisite commit. Its one-line effect was independently verified
-  against the local file.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `5540cf8f3e8d` introduced generic EDID probing, the
+unknown-panel warning, and the preset in the v5.16 development cycle.
+`518867b09394` added the two adjacent CSOT IDs. The omission of this
+later panel has no separate bug-introducing commit identified. |
+| 3.2 Fixes target | No `Fixes:` trailer. There is no nominated
+introducing commit to follow. |
+| 3.3 File history | Related changes include identity-aware matching in
+`bf201127c1b8`, extraction of the fallback helper in `2cbee8ae55f5`, and
+other panel-ID additions. The candidate was submitted in a board series
+and is independently applicable. |
+| 3.4 Author | The panel-directory author search found the candidate on
+its upstream history and no earlier match on local `HEAD`. Srinivas
+Kandagatla also authored the ThinkPad board DTS. `MAINTAINERS` names
+Douglas Anderson as the generic eDP reviewer and Neil Armstrong as the
+panel subsystem maintainer. [Maintainer entries](/home/sasha/linux-
+cve/MAINTAINERS:8139) |
+| 3.5 Prerequisites | The macro, matcher, preset, and generic AUX probe
+all exist locally. Neither the board binding nor its DTS supplies a
+symbol or data structure needed by this row. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` found the original submission by author and
-  subject after its exact patch-ID lookup failed. The attachment adds
-  the same line with different surrounding context. `b4 dig -a` found
-  one revision, v1. The recovered thread consists of the submission and
-  Iwai’s acceptance reply. Neither message contains a change request,
-  objection, or stable nomination. [Submission](https://patch.msgid.link
-  /CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com) ·
-  [Reply](https://lore.kernel.org/all/8733tlsw8y.wl-tiwai@suse.de/)
-- **4.2 Record:** `b4 dig -w` and the message headers identify `alsa-
-  devel`, `linux-sound`, Takashi Iwai, and Jaroslav Kysela as
-  recipients. Iwai replied. The thread contains no independent hardware-
-  test report.
-- **4.3 Record:** One reporter identified the laptop and codec subsystem
-  ID `0x19e5320d` and provided before-and-after ALSA, pin-sense, and
-  PipeWire observations. The demonstrated failure is simultaneous
-  speaker and headphone playback during ordinary use. [Original hardware
-  report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTp
-  XGSTVK_k9J6Svg@mail.gmail.com)
-- **4.4 Record:** The posting has one patch attachment. Revision,
-  subject, and author searches found the same thread. No companion patch
-  was identified.
-- **4.5 Record:** The stable-archive search returned no match for
-  `19e5:320d`. The broader WRT-WX9 search found older messages whose
-  diffs specify `320f`. I found no stable-specific objection or
-  nomination for this variant.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the upstream commit by
+patch ID. The panel patch was v1 2/4 and v2 2/3, with identical diffs.
+Abel Vesa requested the EDID. Douglas Anderson also requested it and
+asked whether a datasheet could confirm the delays. V2 supplied the EDID
+and disclosed the missing datasheet. I found no panel NAK or stable
+nomination in either thread. [v1 review](https://lore.kernel.org/all/CAD
+=FV=X-Te1fieogNaMuyFAa2q33RKUCVXAUFcce_r7csXAwVg@mail.gmail.com/) · [v2
+submission](https://lore.kernel.org/all/20260918120515.595782-3-
+srinivas.kandagatla@oss.qualcomm.com/) |
+| 4.2 Reviewers | `b4 dig -w` confirmed Anderson, Armstrong, Vesa,
+Jessica Zhang, and `dri-devel` among the recipients. Vesa explicitly
+reviewed v2. The commit records reviews from Vesa and Anderson. [Vesa’s
+reply](https://lore.kernel.org/all/wgj5qfghiglcwzg5ouhjr4hv7mgsb5zlerwrm
+ouq4kt2o3ywsl@wkt7trsfjygh/) |
+| 4.3 Report and testing | The v1 cover lists the internal eDP display
+among the functions tested on the platform. V2 reports it working. The
+symptom search returned the v2 series and replies. I found no separate
+failure report, timing measurement, or count of affected users. [v1
+hardware test](https://lore.kernel.org/all/20260913201835.250085-1-
+srinivas.kandagatla@oss.qualcomm.com/) · [v2 hardware status](https://lo
+re.kernel.org/all/20260918120515.595782-1-
+srinivas.kandagatla@oss.qualcomm.com/) |
+| 4.4 Series | V2 comprised the board binding, panel entry, and board
+DTS. The later v3 board series explicitly dropped the panel patch. V2 is
+the last panel revision found. V1 also identified Qualcomm PHY work for
+platform bring-up. The panel entry itself builds independently on this
+checkout. [v3 cover](https://lore.kernel.org/all/20260928145122.1337186-
+1-srinivas.kandagatla@oss.qualcomm.com/) |
+| 4.5 Stable discussion | Direct stable-list searches for `MNE007QB1-1`
+and `CSW 0x1465` both returned “No results found.” No stable-specific
+endorsement or objection was identified. [Stable archive
+search](https://lore.kernel.org/stable/?q=MNE007QB1-1) |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The only changed object is `alc269_fixup_tbl[]`. The
-  existing functions relevant to the decision are `alc269_probe()`,
-  `snd_hda_pick_fixup()`, and `alc_fixup_headset_mode()`. [Probe and
-  table lookup](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:9458)
-- **5.2 Record:** The local driver registers codec ID `0x10ec0256` as
-  ALC256 and uses `alc269_probe()` as its probe callback. That callback
-  passes the model list and quirk table to `snd_hda_pick_fixup()`. The
-  matching code checks the codec subsystem ID as a fallback, so the
-  codec ID pair supplied by the reporter is relevant even though the
-  initializer is named `SND_PCI_QUIRK`. [ALC256
-  registration](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:9537) · [Subsystem-ID
-  lookup](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:1020)
-- **5.3 Record:** `alc_fixup_headset_mode()` sets the headset pin-
-  parsing flags before probe, installs the headset and automute hooks
-  during probe, and updates headset state at initialization.
-  `alc_update_headset_mode()` reads jack presence and updates the
-  outputs. [Fixup implementation](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/realtek.c:2130) · [Headset-state
-  handling](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/realtek.c:2035)
-- **5.4 Record:** A physical insertion reaches the HDA jack-event
-  handler. The registered headphone callback dispatches the Realtek
-  automute hook, which updates headset state and outputs. ALSA reports
-  the jack state to userspace. The reporter observed the resulting
-  PipeWire route change. [Jack-event dispatch](/home/sasha/linux-
-  cve/sound/hda/common/jack.c:731) · [Callback
-  registration](/home/sasha/linux-cve/sound/hda/codecs/generic.c:4730) ·
-  [Realtek callback](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/realtek.c:2102)
-- **5.5 Record:** The neighboring Huawei entries select board-specific
-  fixups. In particular, `320f` uses
-  `ALC256_FIXUP_ASUS_MIC_NO_PRESENCE`, which overrides a microphone pin.
-  Keeping separate exact entries preserves that distinction. [Huawei
-  entries](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496)
-  · [`320f` pin fixup](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:5878)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Only `edp_panels[]` changes. Its direct consumer is
+`find_edp_panel()`. |
+| 5.2 Callers | `generic_edp_panel_probe()` calls the matcher.
+`panel_edp_probe()` calls generic probe for the `edp-panel` compatible.
+The DP AUX endpoint probe reaches this path. The platform probe
+explicitly skips that generic compatible. [Probe
+dispatch](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2235)
+|
+| 5.3 Callees | Generic probe powers the panel, reads the EDID base
+block, extracts the ID, and calls the matcher. The matcher tries ID plus
+name first, then ID alone. A power or EDID-read failure separately
+selects conservative timings. [Generic probe](/home/sasha/linux-
+cve/drivers/gpu/drm/panel/panel-edp.c:774) ·
+[Matcher](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2211)
+|
+| 5.4 Reachability | Device enumeration performs identification. Later
+DRM display operations reach `panel_edp_enable()` through the panel
+bridge and consume the selected delay. No direct unprivileged syscall
+trigger for identification was identified. [Bridge
+enable](/home/sasha/linux-cve/drivers/gpu/drm/bridge/panel.c:148) ·
+[Panel enable](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+edp.c:557) |
+| 5.5 Similar cases | CSW `0x1462` and `0x1468` use the proposed preset.
+CSW `0x146e` uses different delays. The neighboring entries support the
+choice while showing why the missing datasheet still matters. [CSOT
+table](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2141) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Local-tree applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile confirms 7.3.6. The target driver and
-  headset-mode mapping exist, and a sound-tree search found no
-  `19e5:320d` entry. [Kernel version](/home/sasha/linux-cve/Makefile:2)
-  · [Local fixup](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:4897)
-- **6.2 Record:** The upstream diff fails ordinary `git apply --check`
-  because its trailing context includes a `19e5:3e13` entry absent
-  locally. **No prerequisite is needed.** The original email attachment
-  passes `git apply --check`, and a three-way file merge of the upstream
-  commit against local source succeeds with exactly one insertion. The
-  resulting `alc269.o` compiled against the local prepared tree.
-- **6.3 Record:** The current table and path-limited history contain the
-  `320f` fix and the vendor LED fallback. Neither maps `320d` to headset
-  mode. I found no equivalent local fix.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138e`. The generic driver and warning branch are present. The
+table lacks `CSW 0x1465`. This checkout also lacks the ThinkPad Gen 7
+LCD board DTS, so the stock tree does not describe the reported laptop.
+A system supplying a suitable device tree can use this driver entry. |
+| 6.2 Application | The actual upstream commit passed `git apply
+--check` against the worktree and index, with a two-line offset. The
+**20-line-context diff in the request** fails because it includes the
+unrelated `0x1487` row, which is absent locally. Using the commit’s
+normal context requires no code adjustment. The patched arm64 `panel-
+edp.o` compiled successfully. |
+| 6.3 Equivalent fixes | The local file history search found no fix
+naming this model or ID. Inspection of the table and both lookup passes
+confirmed the missing match. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** in reach. The change is in ALSA’s
-  Realtek HDA codec driver and selects behavior by subsystem ID. The
-  ALC269-family driver is built under `CONFIG_SND_HDA_CODEC_ALC269`.
-  [Kconfig](/home/sasha/linux-cve/sound/hda/codecs/realtek/Kconfig:45) ·
-  [Build rule](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/Makefile:20)
-- **7.2 Record:** The last 20 local Realtek-directory commits show
-  active maintenance, including fixes for headset microphones, internal
-  speakers, and mute LEDs.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is one
+hardware identity in the DRM generic eDP panel driver. |
+| 7.2 Activity | The most recent 20 panel-directory commits include
+panel additions, timing changes, dependency fixes, and driver fixes. The
+local driver also has recent additions using the same table mechanism. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The demonstrated affected population is users of a
-  Huawei WRT-WX9 with the ALC256 codec reporting `19e5:320d`, on kernels
-  using this driver.
-- **8.2 Record:** Ordinary headphone insertion is sufficient. The
-  reporter found the failure repeatable. A user needs physical access to
-  the jack and no administrative operation to encounter the symptom.
-  [Hardware report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZ
-  NxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com)
-- **8.3 Record:** **MEDIUM** severity. The speakers play audio the user
-  routed to headphones, and automatic switching fails. The report
-  documents a functional audio regression with directly observable
-  output.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The change restores expected behavior on every insertion for
-  the reported machine. An exact match selects an existing, hardware-
-  tested fixup, and that fixup retains the Huawei LED handling.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems with this panel, a generic `edp-panel`
+endpoint, and `CONFIG_DRM_PANEL_EDP` enabled. The arm64 defconfig builds
+the driver as a module. [Kconfig](/home/sasha/linux-
+cve/drivers/gpu/drm/panel/Kconfig:1248) · [arm64
+defconfig](/home/sasha/linux-cve/arch/arm64/configs/defconfig:1032) |
+| 8.2 Trigger | A successful probe-time EDID read returning this
+identity reaches the warning on local `HEAD`. It requires neither a race
+nor an error injection. The delay also matters on subsequent panel
+enables and sufficiently rapid power cycles. |
+| 8.3 Severity | **MEDIUM under default settings.** Probe emits a kernel
+warning and continues with longer delays. The fixed enable sleep drops
+by 150 ms. A system explicitly configured with `panic_on_warn=1` can
+panic on this warning, but no such incident was reported. [Warning
+policy](/home/sasha/linux-cve/Documentation/admin-
+guide/sysctl/kernel.rst:893) |
+| 8.4 Trade-off | **Favorable, with narrow benefit and low regression
+risk.** Matching systems avoid the warning and excess waits. The one
+model-specific uncertainty is timing margin. End-to-end resume
+improvement and repeated power-cycle reliability were not measured in
+the material reviewed. |
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes measured hardware
-  behavior, a missing local ID, equivalence to the tested model
-  override, maintainer acceptance, and a successful local object build.
-  The practical limitation is a context mismatch in the upstream diff.
-  The posted attachment and three-way merge both resolve it. The first
-  affected release, behavior on additional `320d` units, and a hardware
-  boot of the patched v7.3.6 tree remain unverified.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local stable rules explicitly include hardware quirks that fix a real
-  user problem. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.1 Record:** The verified EDID, deterministic local warning, existing
+preset, on-device display test, two reviews, clean application, and
+successful arm64 compilation favor inclusion. The missing board DTS
+limits immediate benefit for stock configurations. The unavailable
+datasheet and lack of repeated-cycle results limit confidence in the
+timing margins.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Exact ID maps to the fixup
-tested on the affected laptop. The merged source compiles locally. |
-| Fixes a real user bug | PASS | ALSA jack state, codec pin sense,
-PipeWire routing, and audible output were checked. |
-| Fixes an important issue | PASS | Repeatable loss of speaker
-automuting during normal headphone use qualifies as a hardware quirk. |
-| Small and contained | PASS | One table entry, one file, +1/−0. |
-| No new feature or API | PASS | Reuses an existing fixup and codec
+**9.2 Record:**
+
+| Stable criterion | Assessment |
+|---|---|
+| 1. Obviously correct and tested | **PASS.** The ID matches the
+hardware dump, the series author tested the internal display, and the
+patched local driver compiles. |
+| 2. Fixes a real issue | **PASS.** The observed hardware identity
+demonstrably enters the local unknown-panel warning and fallback
+branches. |
+| 3. Important failure | **FAIL** as a demonstrated serious incident.
+The ordinary effect is a warning and additional delay. No crash,
+corruption, or deadlock was reported. |
+| 4. Small and contained | **PASS.** One inserted table entry in one
 driver. |
-| Can apply to this tree | PASS | Posted attachment applies directly.
-Three-way merging the upstream change produces the same insertion. |
+| 5. No new feature or API | **PASS.** Uses the existing identity and
+delay mechanism. |
+| 6. Applies to this tree | **PASS.** Normal-context application and
+patched arm64 object build both succeeded. |
 
-- **9.3 Record:** The applicable exception is a **hardware-specific
-  audio quirk** in an existing driver.
-- **9.4 Record:** The technical evidence supports backporting this
-  single entry to v7.3.6.
+**9.3 Record:** The local stable rules explicitly admit a device-ID
+addition as an independent basis for inclusion. This EDID identity
+qualifies. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
+
+**9.4 Record:** The device-ID exception, verified local effect, and
+successful build support taking this commit on v7.3.6 independently of
+the board series.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified `7f5672dc187d` by path-limited subject search and read
-its full Git message. Compared its subject, trailers, claimed mechanism,
-and test results with the original email. |
-| 2 | Inspected the commit diff, blob pair, and `--numstat`. Confirmed
-one initializer, +1/−0. Read the exact-match macro, sibling entry,
-vendor fallback, and fixup chain. |
-| 3 | Blamed the Huawei rows and model mapping. Read the driver split,
-original `320f` commit, and neighboring Huawei commit. Used `merge-base
---is-ancestor` to verify the sibling’s history. Checked file, author,
-and fixup-related history with path limits and read `MAINTAINERS`. |
-| 4 | Ran `b4 dig` normally and with `-a`, `-w`, and `-m`. Read both
-recovered messages, original headers, and the attachment. The public web
-fetch failed. The b4 archive service supplied the thread and the
-subject, author, and stable-list search results. |
-| 5 | With semcode unavailable, searched local source and read HDA
-driver binding, probe, PCI/codec matching, fixup dispatch, jack
-callbacks, output muting, and sibling quirks. Confirmed that
-`0x80000000` is the HDA pin-presence bit. [Presence
-definition](/home/sasha/linux-cve/include/sound/hda_verbs.h:415) |
-| 6 | Checked `HEAD`, the Makefile, target-file contents, and relevant
-history. Tested the upstream diff, a reduced-context diff, the original
-attachment, and a three-way merge. Confirmed the merged file differs by
-+1/−0 and compiled it as an isolated x86-64 object. The checkout’s saved
-configuration disables the Realtek driver, so this was an object-level
-build check. |
-| 7–8 | Read the driver Kconfig and Makefile and inspected 20 local
-subsystem commits. Grounded the reach and severity assessment in the
-exact ID match, normal jack-event path, and reporter’s measurements. |
-| 9 | Checked the six criteria against the local stable rules.
-**Unverified:** the first affected kernel, further affected units, and
-runtime behavior of a patched v7.3.6 kernel on the laptop. Runtime
-evidence comes from the reporter’s equivalent-fixup test. |
+| 1 | Matched the subject in path-limited upstream history, read the
+commit and trailers, and decoded the 256-byte EDID. Both block checksums
+passed. |
+| 2 | Inspected `git show --numstat --patch`, the entry macro, fallback
+helper, preset, and delay consumers. Confirmed one insertion and the
+before/after delay values. |
+| 3 | Blamed the preset, warning, and adjacent rows. Inspected the
+originating commits and checked ancestry against release tags and
+`HEAD`. Ran file-, function-, and author-scoped history searches and
+checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`. Read the archived v1, v2, and v3
+threads and compared the v1/v2 patch IDs. Initial web and archive
+requests returned access or server errors. Direct mbox retrieval and
+archive searches succeeded. The fault-term search found eight messages
+in the v2 thread. Both stable-list searches returned no results. |
+| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
+AUX dispatch, EDID decoding and matching, DRM panel callbacks, and
+neighboring table entries. |
+| 6 | Verified the tag, Makefile version, board-DTS absence, local
+history, standard-context application, and wide-context failure. Cross-
+compiled a patched copy of local `HEAD` with arm64 defconfig. Initial
+partial-source builds lacked generated-header inputs. After supplying
+the required source files, the object built successfully. Binutils
+confirmed one encoded `0x0e771465` in the compiled table. The checkout
+and index retained the original driver. |
+| 7 | Read the panel maintenance entries and inspected the 20 most
+recent path-limited subsystem commits. |
+| 8 | Checked the Kconfig gate, arm64 defconfig, enable sleep, minimum
+power-off interval, and warning policy. **Unverified:** datasheet
+minima, repeated-cycle behavior, measured end-to-end latency, and
+affected installation count. |
+| 9 | Checked the six criteria against the local stable rules and
+verified the candidate’s upstream ancestry. The recommendation relies on
+the device-ID exception and behavior verified in this checkout. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
+ drivers/gpu/drm/panel/panel-edp.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index d78d166aeeab8..82828e4b356fb 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8684,6 +8684,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1854, 0x0490, "LG Gram Style 14 (14Z90RS)", ALC298_FIXUP_LG_GRAM_STYLE_14),
- 	SND_PCI_QUIRK(0x1854, 0x0554, "LG gram 16 (16Z90TR)", ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS),
- 	SND_PCI_QUIRK(0x19e5, 0x3204, "Huawei MACH-WX9", ALC256_FIXUP_HUAWEI_MACH_WX9_PINS),
-+	SND_PCI_QUIRK(0x19e5, 0x320d, "Huawei WRT-WX9", ALC269_FIXUP_HEADSET_MODE),
- 	SND_PCI_QUIRK(0x19e5, 0x320f, "Huawei WRT-WX9 ", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x19e5, 0x3212, "Huawei KLV-WX9 ", ALC256_FIXUP_ACER_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x19e5, 0x3e13, "Huawei MACHR-WX9", ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS),
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index b66751df502c4..29f250e6e64dc 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -2141,6 +2141,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x144b, &delay_200_500_e80, "MNE001BS1-4"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1457, &delay_80_500_e80_p2e200, "MNE007QS3-8"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1462, &delay_200_500_e50, "MNE007QS5-2"),
++	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1465, &delay_200_500_e50, "MNE007QB1-1"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1468, &delay_200_500_e50, "MNE007QB2-2"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x146e, &delay_80_500_e50_d50, "MNE007QB3-1"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x147c, &delay_200_500_e50_d100, "MNE007QB3-1"),
 -- 
 2.53.0
 
