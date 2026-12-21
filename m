@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873429;
-	b=EojSlVVTB7j0TV5vQI4zx2Bg+oW1wIHpESkPjf9RYsB71P7bBDYdJjPxeiFR+mPQ1LmN
-	 tAkkniU8lhu7DoWJMZOSBB/sVpud90sEov7wG/mDUQkwrI001RPGgzm3J60zRNkH8N7Sj
-	 m42S9/a34/Kbjgt2reb/Ec8+CCADOLWrAQ0meiRg9ce2t+SGO1ySuIISBTP7r6NPSK3BM
-	 eEQcMRoTtjXZB4Dc8pOE4+1vPTEY4oKsInjzSmEaWOEQ/48LjfqzjcIvXzacGgkBWqcxF
-	 uAQPZwvVY5a51dmMXbjeFv991Siw6yA6U+6nwquL68XgmvBLBcYfsxia3Tdd3mWtlVg==
+	t=1797873431;
+	b=ldBphsG/XN/Vdosys04s9JCMhHf2aplhlsdvMSpnQNJ//DKDjIkvD0HrcmWTgKjTtFqC
+	 LLPG+buAwq6+f3VeOg7vpqFbsQlhX37mOaRV2WhWh89pRUKvcK8xWZhVVEdJKLq+XkyWg
+	 hGvX6dLe3O0pWs7V9ODiIsjiQN5k1dwQS8H5t3iQAVc/HRgowTd9f4IP9seFJGMkGLMZ4
+	 FdT0+2MCG3vYFk5iQ0LIhiiHaOszczziSSfrFhg3eKvNLAtMdCfTadcOHBB6OZ9IQeUGp
+	 qU/wLtTPxP5EeB5z6PAf6TlvJA/sEQFa738RPI+EtRcO2ngURI4pqNt7KkyhWo1XdwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ISZF5//2VZD0O58W18C/emASDg29kRbv9GpToy8yQd4=;
-	b=31yQ/LT1lICWMpq1f3h2PxRZcYQPKjogarLtKqDxMSHSmYP0KV5LTHa3D3nCEMo1ilxq
-	 SfEdaTfUX+zODuBGAKfY8u46KZ7vYm1+U46o9NFdptqE8RYwwNjAQ8GDVySgIDC00bO/M
-	 Rw6zhBXtWyQUK4PyKB1e2jaIWdzqvXnybHnghy2hWNFkr64dbX3GLxi/Me5uQu49zGb+x
-	 7LYcIDxuMeE+PHCl7kGOVWCmXsTdSC3cq2Ayokp2rdptOucNDT1Lgvv1boPtJXGEelXct
-	 6LRTFtYVKHbuw35SIDr9C1rCJOGozUJRhA4Lir1erfv7pocj6icreXQLZdJlc4m9MPA==
+	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
+	b=iKDjjYVuytjbIqZ+QGymkJaKZVDTwPKcSfe1DQPx20MyqfTfqSduyXRq2zzvoP8ImH/k
+	 fFyZObO3rYrjxh/PolD7r63Y9uk1MuEl8B5TKSk4okX7GZSW/yqQlIw5NPdjniky1RIb8
+	 dWEWtf5D5CHv6dUG7MSHEXnuRXwg5Ih6n7m7JYIVmQYx61q7j5Rz+zKNdo/T/ey6hvGL+
+	 s0E3MBCKJnKzK1bmb1LOlOs6MXIAGdPz1wJHOegAQUjTKlZjptaKUe+3JAAAY1pI7YP9V
+	 u6Rlo3Nn/6ZMkv14dVpLhUPC5QeRo89gbWo7+iPj+MIpsaEP/NfCr8xLw10lz4Ud3fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8PZPVmP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D24606EB0A;
-	Mon, 21 Dec 2026 17:17:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15462606F3AB;
+	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8PZPVmP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D468D1F000D9;
-	Mon, 21 Dec 2026 17:17:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002531F000DD;
+	Mon, 21 Dec 2026 17:17:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873429;
-	bh=ISZF5//2VZD0O58W18C/emASDg29kRbv9GpToy8yQd4=;
+	s=k20260515; t=1797873430;
+	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T8PZPVmPMGZMG99MRouvPHuoJvvxux4yKm+52EE24woNdjzA8hlSVPiecFxsBx6qh
-	 lLYcAyFPrnjn0K0QL090AuAgxBpiHh9/7rt/WAoxNAU03rgg6Yy8mDuDmF0bYMjhHH
-	 Mb0QRMgbCV1e+L8Scv12zlfFZOF46FescIxS35aRAi7m6zbntiLTit4ShQabjf0w4C
-	 npm20ZQyrdwdlgdSQvyCDReXDeDNke6pUAEXHJwuWBD6dh9l8iMFkzbigZP4pfjILV
-	 zkmp13jtzsBPdNvabiL4odnxR3IkxIzFtkkx+sK860IsJ2ov7m8xCzNTVSSSH6WcXl
-	 Rn+nzXRQ1X7aQ==
+	b=fgQZzvLAYQESAJZ3Ws5/OK2WEGPV0E8YHCfFWXv6LU4eOCO1//qqP1PWCks+cSanj
+	 1o8nQUdNvfpIjPj97N4zW1657YxUZOM07zW4WhI+w4LzfjQj0echdPKJouox++zEfG
+	 XOIU2z6stI+k+t5rbEj+Za4fMfZF5KO4SCr6vtQ0jGTOKS1PdxlCM6gV+FB4n8EYo5
+	 ahOd3EuluVbeKs1akcsQqQ/1P38QRLLVUTwESO+bPo0TeFx+psKsqDh/tbsJvJyJM4
+	 4i33xV2BoRrMpV/6WUW8z6A/6Al1R82mZWBdw8haoKDX7fbRr/h7sFTLe2Al6HTY0d
+	 XYZOQCW3DPyBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lyude Paul <lyude@redhat.com>,
-	Dave Airlie <airlied@redhat.com>,
+Cc: Sean Young <sean@mess.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	bskeggs@redhat.com,
-	kherbst@redhat.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/nouveau: Fix cleanup bug in nouveau_drm_device_new()
-Date: Mon, 21 Dec 2026 11:50:38 -0500
-Message-ID: <20261221171316.1184659-123-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] media: rc: Validate carrier range in LIRC_SET_REC_CARRIER ioctl
+Date: Mon, 21 Dec 2026 11:50:39 -0500
+Message-ID: <20261221171316.1184659-124-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,415 +70,338 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lyude Paul <lyude@redhat.com>
+From: Sean Young <sean@mess.org>
 
-[ Upstream commit db684a65df75ebd5c592b331e5b1beac10950523 ]
+[ Upstream commit e252955466d7605921c7c99f97e5b4d234938a11 ]
 
-Sashiko caught this while reviewing the patches for enabling atomic by
-default - if we fail to allocate the DRM device pointer, we'll attempt to
-free the error pointer that it returns rather than the actual struct.
-Let's fix this while we're at it.
+Ensure that the low value of the carrier range is smaller than the
+high value. This fixes an underflow in ite_set_rx_carrier_range().
 
-Signed-off-by: Lyude Paul <lyude@redhat.com>
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20260813204803.2097176-2-lyude@redhat.com
+Signed-off-by: Sean Young <sean@mess.org>
+Acked-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The buggy `goto done` path is in this tree (v7.3.6) and turns a failed
-`drm_dev_alloc()` during nouveau probe into an invalid-pointer
-dereference. The fix is a two-line error-path correction and applies on
-its own.
+**Backport `e252955466d7` to the checked-out v7.3.6 tree.** Its LIRC
+ioctl accepts a reversed receive-carrier range, and the ITE driver
+returns success after using that range in an unsigned subtraction. The
+patch rejects the request before it changes receiver state. Both hunks
+apply cleanly, both patched files compile, and focused tests passed. The
+verified impact is incorrect receiver configuration. [Local ioctl
+handler](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490) · [ITE
+calculation](/home/sasha/linux-cve/drivers/media/rc/ite-cir.c:197)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [drm/nouveau] [Fix] cleanup bug in `nouveau_drm_device_new()`
-when DRM device allocation fails.
+- **1.1 Record:** Subsystem `media: rc`. Action verb `Validate`. The
+  patch checks the ordering of the receive-carrier bounds in
+  `LIRC_SET_REC_CARRIER`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Sean Young
+  <sean@mess.org>` and `Acked-by: Hans Verkuil
+  <hverkuil+cisco@kernel.org>`. The commit carries no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Link`, or stable `Cc`
+  trailer.
+- **1.3 Record:** The author identifies an underflow on the
+  `ite_set_rx_carrier_range()` path. The subtraction itself is in its
+  callee, `ite_set_carrier_params()`. The message gives no affected
+  version, crash trace, or field report. Its wording says the low value
+  must be smaller, but the actual patch allows equal bounds.
+- **1.4 Record:** This is an explicit arithmetic correctness fix. The
+  loopback hunk also changes one observable case involving an unset
+  lower bound. [Submitted
+  patch]​(https://lkml.iu.edu/hypermail/linux/kernel/2609.1/18243.html)
 
-**Step 1.2**
-Record: Tags present in the commit:
-- Signed-off-by: Lyude Paul \<lyude@redhat.com\>
-- Reviewed-by: Dave Airlie \<airlied@redhat.com\>
-- Link:
-  https://patch.msgid.link/20260813204803.2097176-2-lyude@redhat.com
+### Phase 2 — Diff analysis
 
-No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable tag.
-Absence of Fixes: and Cc: stable is expected for this review. The
-message-id suffix `-2-` matches patch 1/5 of the series (cover letter is
-`-1-`).
+| Step | Record |
+|---|---|
+| 2.1 | **Record:** `drivers/media/rc/lirc_dev.c` adds two lines in
+`lirc_ioctl()`. `drivers/media/rc/rc-loopback.c` removes five in
+`loop_set_rx_carrier_range()`. Two hunks, both within RC. |
+| 2.2 | **Record:** The ioctl previously forwarded any positive upper
+bound to the callback. It now returns `-EINVAL` when the saved lower
+bound exceeds it. Loopback previously rejected both reversed ranges and
+a zero minimum. With the patch, the core rejects reversed ranges, while
+loopback accepts an unset minimum and stores zero. |
+| 2.3 | **Record:** The ITE callback stores both bounds and calls
+`ite_set_carrier_params()`. In receive mode with a nonzero lower bound,
+that helper computes `high_freq - low_freq` using unsigned operands.
+Reversed bounds wrap before the allowance is calculated and clamped. The
+driver then passes that allowance to its hardware programming callback
+and returns success. |
+| 2.4 | **Record:** The ordering check is correctly placed before the
+driver call. Equal positive bounds still work. An omitted lower bound
+still reaches ITE’s explicit zero-minimum branch, which disables
+demodulation. The loopback zero-minimum change is the concrete
+compatibility consideration. |
 
-**Step 1.3**
-Record: If `drm_dev_alloc()` fails, the error path frees the `ERR_PTR`
-it returned instead of the `struct nouveau_drm` that was allocated.
-Found by Sashiko during review of the “enable atomic by default” series,
-not from a crash report. No kernel version range is named. Root cause as
-stated by the author: the shared cleanup runs on the error pointer.
+The relevant local implementations are the [LIRC range
+cases](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490), [loopback
+setter and filter](/home/sasha/linux-cve/drivers/media/rc/rc-
+loopback.c:73), [ITE setter](/home/sasha/linux-cve/drivers/media/rc/ite-
+cir.c:285), and [ITE register writer](/home/sasha/linux-
+cve/drivers/media/rc/ite-cir.c:517).
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a hidden one. The subject says
-“Fix”. The series it rode in with is a behavior change; this patch is
-the drive-by correctness fix.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame traces the ITE subtraction to `620a32bba4a2`,
+  the original driver, first released in v2.6.39. That release’s LIRC
+  handler already forwarded the bounds without comparing them. In v4.16,
+  `42e0442f8a23` moved the handler and `4957133fe32f` reworked its
+  locking. The loopback rejection traces to `801c73c04ad5`, first
+  released in v2.6.38.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
+  the original driver, historical ioctl, and release ancestry
+  independently establishes when the faulty path existed.
+- **3.3 Record:** Recent local changes to the touched files include
+  `b0ce89f6f6ed` for a LIRC-disabled build failure and `dccc0c3ddf8f`
+  for unregister synchronization. Neither supplies a carrier-order
+  check. The candidate was submitted in a series, but its two hunks
+  stand alone.
+- **3.4 Record:** Sean Young is the listed RC-CORE / LIRC maintainer.
+  His local subsystem history includes a related input-validation fix,
+  `926abc5ff330`, for the `ir_toy` transmit carrier. Hans Verkuil is
+  listed as a media subsystem maintainer. [RC
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22836) · [Media
+  maintainer roles](/home/sasha/linux-cve/Documentation/driver-
+  api/media/maintainer-entry-profile.rst:384)
+- **3.5 Record:** The candidate uses an existing per-open field,
+  callback, and error code. Comparison with its upstream parent found
+  differences in LIRC unregister and ITE probe, outside the changed
+  path. Applying and compiling the candidate alone confirmed that it
+  needs no companion patch here.
 
-**Step 2.1**
-Record: One file, `drivers/gpu/drm/nouveau/nouveau_drm.c`. The
-functional change is +2/−1 in `nouveau_drm_device_new()`. Single-
-function, single-file surgical fix.
+### Phase 4 — Mailing-list research
 
-**Step 2.2**
-Record: On `IS_ERR(drm->dev)` after `drm_dev_alloc()`:
-- Before: `ret = PTR_ERR(drm->dev); goto done;`, and `done` calls
-  `nouveau_drm_device_del(drm)` whenever `ret` is nonzero.
-- After: `kfree(drm); return ERR_PTR(ret);` and the shared cleanup is
-  skipped.
+- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
+  archive mirror yielded three submissions of this patch, v3 17/17, v4
+  17/19, and v5 18/20. All three have the same Git patch ID as the
+  commit. The v5 patch had zero direct replies. On September 22, Hans
+  Verkuil explicitly acknowledged the series. [v3
+  submission](https://lists.openwall.net/linux-kernel/2026/09/04/1685) ·
+  [v4 submission](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/0174
+  4.html) · [v5 submission](https://lkml.iu.edu/hypermail/linux/kernel/2
+  609.1/18243.html) · [Hans’s acknowledgement](https://lore-
+  kernel.gnuweeb.org/linux-
+  media/1885a637-54c9-4478-8ff1-6d01caaf603a@kernel.org/)
+- **4.2 Record:** The v5 message was addressed to `linux-media`, Sean
+  Young, and Mauro Carvalho Chehab, with Rik van Riel and `linux-kernel`
+  copied. The headers establish receipt, and Hans’s separate reply
+  establishes his acknowledgement. [Original v5 message](https://lore-
+  kernel.gnuweeb.org/linux-media/fbda0dc5a43e7430bdf5e7c1ce8648902876f97
+  6.1789460680.git.sean@mess.org/)
+- **4.3 Record:** There was no linked bug report. Searching the media
+  archive for the underflow and the ITE callback returned the three
+  patch revisions. No independent incident, affected-user count, or
+  hardware test was verified.
+- **4.4 Record:** The cover letter says patches 7–17 were new in v3,
+  which accounts for this patch first appearing as 17/17. It became
+  18/20 in v5 with the same diff. The other patches covered locking,
+  teardown, and separate driver fixes. [Series discussion](https://lore-
+  kernel.gnuweeb.org/linux-media/cover.1789460680.git.sean@mess.org/T/)
+- **4.5 Record:** The stable archive mirror returned no subject match.
+  Searching for the ITE callback returned older, unrelated timeout
+  discussions. I found no patch-specific stable nomination, objection,
+  or reason to exclude it in the records examined.
 
-`nouveau_drm_device_del()` does this first:
+### Phase 5 — Code semantics and reachability
 
-```715:728:drivers/gpu/drm/nouveau/nouveau_drm.c
-static void
-nouveau_drm_device_del(struct nouveau_drm *drm)
-{
-        if (drm->dev)
-                drm_dev_put(drm->dev);
-        // ... nvif dtors, mutex_destroy, kfree(drm)
-}
-```
+- **5.1 Record:** The only modified functions are `lirc_ioctl()` and
+  `loop_set_rx_carrier_range()`.
+- **5.2 Record:** LIRC registers `lirc_ioctl()` as `.unlocked_ioctl`,
+  and its compat handler forwards to the same operation. The only
+  invocation of `s_rx_carrier_range` found in the local tree is in this
+  ioctl. ITE installs its implementation during probe, and loopback
+  installs its implementation during initialization. [LIRC file
+  operations](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:700) ·
+  [ITE registration](/home/sasha/linux-cve/drivers/media/rc/ite-
+  cir.c:1383) · [Loopback registration](/home/sasha/linux-
+  cve/drivers/media/rc/rc-loopback.c:236)
+- **5.3 Record:** `lirc_ioctl()` reads a `u32` from userspace, takes the
+  device mutex, checks registration, and dispatches. The ITE callback
+  takes its existing spinlock and calls the carrier-programming helper.
+  The loopback callback logs and stores the bounds used by
+  `loop_tx_ir()` to filter carriers. [Ioctl entry](/home/sasha/linux-
+  cve/drivers/media/rc/lirc_dev.c:362) · [Loopback
+  filter](/home/sasha/linux-cve/drivers/media/rc/rc-loopback.c:95)
+- **5.4 Record:** A process with access to the registered `/dev/lircN`
+  node can reach this path through `ioctl()` in process context. The
+  handle starts zero-initialized. The documented range operation saves
+  the lower bound on that handle and uses the carrier ioctl for the
+  upper bound. These cases contain no capability check. [VFS
+  dispatch](/home/sasha/linux-cve/fs/ioctl.c:583) · [LIRC
+  open](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:127) · [Range
+  API](/home/sasha/linux-cve/Documentation/userspace-api/media/rc/lirc-
+  set-rec-carrier-range.rst:40)
+- **5.5 Record:** ITE and loopback are the two local implementations of
+  the receive-range callback. Loopback already detected reversed bounds.
+  A nearby precedent for checking a hardware parameter in the core is
+  the send-duty-cycle ioctl. [Duty-cycle validation](/home/sasha/linux-
+  cve/drivers/media/rc/lirc_dev.c:480)
 
-`drm_dev_put()` only skips a NULL device:
+### Phase 6 — Applicability to this checkout
 
-```955:959:drivers/gpu/drm/drm_drv.c
-void drm_dev_put(struct drm_device *dev)
-{
-        if (dev)
-                kref_put(&dev->ref, drm_dev_release);
-}
-```
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile independently reports 7.3.6. Both the
+  unchecked dispatch and the original ITE subtraction are present.
+  [Kernel version](/home/sasha/linux-cve/Makefile:2)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks. I
+  then applied the exact diff to temporary copies of the files from
+  `HEAD` and compiled both patched translation units against the
+  checkout. No adjustment was needed.
+- **6.3 Record:** Local path-limited history and direct source
+  inspection found no equivalent common check. Loopback’s existing
+  driver-specific rejection leaves ITE exposed to the arithmetic error.
 
-An `ERR_PTR` is non-NULL, so `kref_put()` dereferences it (`struct
-drm_device`’s `ref` sits after `if_version`). That is an invalid kernel
-access. `__drm_dev_alloc()` has already freed its own allocation and
-returned the error pointer, so there is no `drm_device` to put.
+### Phase 7 — Subsystem context
 
-At the point of failure, `kzalloc_obj()` has zeroed `drm` and only
-`drm->nvkm` has been stored. `dev_set_drvdata`, `nvif_parent_ctor`,
-`mutex_init`, and the nvif constructors all run after this check.
-`kfree(drm)` is the whole cleanup this path needs. Both callers free the
-`nvkm` device themselves when `nouveau_drm_device_new()` returns an
-error pointer (`nouveau_drm_probe` → `fail_nvkm`,
-`nouveau_platform_device_create` → `err_free`).
+- **7.1 Record:** **PERIPHERAL** for the verified hardware impact. The
+  shared code is the media remote-control subsystem’s LIRC interface.
+  ITE consumer infrared receivers are the affected hardware, and `rc-
+  loopback` is the software implementation affected by the second hunk.
+  [RC configuration](/home/sasha/linux-cve/drivers/media/rc/Kconfig:252)
+- **7.2 Record:** RC is active in this checkout. The latest 20 path-
+  limited commits include November fixes for carrier validation,
+  locking, teardown, and error handling. Blame nevertheless dates this
+  particular subtraction to the original ITE driver.
 
-**Step 2.3**
-Record: Memory-safety / error-path bug. `IS_ERR` pointer passed to
-`drm_dev_put()` → `kref_put()`. The fix returns before that cleanup. The
-nvif destructors are safe on a zeroed object
-(`nvif_object_constructed()` is false when `client` is NULL;
-`nvif_user_dtor()` checks `user.func`), and they are not required here
-because those objects were never constructed. `mutex_destroy()` of the
-not-yet-initialized mutex is also skipped; with `CONFIG_DEBUG_MUTEXES`
-that call is real, and without it, it is a no-op. The oops is in
-`drm_dev_put()`, which runs first.
+### Phase 8 — Impact and risk
 
-**Step 2.4**
-Record: Obviously correct and minimal. The success path and the later
-`goto done` paths (real `drm_device`, mutex initialized, nvif objects
-constructed) are unchanged. Regression risk is limited to this
-allocation-failure path. No API or structure change.
+- **8.1 Record:** The hardware impact concerns kernels built with RC
+  core, LIRC, and `CONFIG_IR_ITE_CIR`, on a system with the
+  corresponding receiver. `CONFIG_RC_LOOPBACK` exposes the software-
+  driver behavior. The checkout’s existing `.config` disables RC core,
+  so I enabled the relevant definitions for the isolated object builds.
+  [RC build wiring](/home/sasha/linux-cve/drivers/media/rc/Makefile:6)
+- **8.2 Record:** The trigger is a reversed range on the same open
+  handle. It is deterministic and requires device access. An
+  unprivileged process can reach the handler if local permissions allow
+  that access. Deployment permissions and trigger frequency are
+  unverified.
+- **8.3 Record:** **MEDIUM severity.** The ioctl reports success for an
+  impossible interval, and the ITE receive path calculates a hardware
+  tolerance from a wrapped difference. The subsequent clamp limits the
+  programmed allowance. I found no evidence establishing a panic, memory
+  corruption, or privilege escalation.
+- **8.4 Record:** **Moderate benefit, low risk.** The guard prevents
+  incorrect receiver programming before any state change. The main
+  compatibility cost is specific and tested: setting only an upper bound
+  on a fresh loopback handle now succeeds and stores a zero minimum,
+  where it previously returned `-EINVAL`.
 
-## Phase 3: Git history
+### Phase 9 — Stable decision
 
-**Step 3.1**
-Record: The `goto done` on `IS_ERR(drm->dev)` comes from
-`961ae5f9807bb1` (“drm/nouveau: handle pci/tegra drm_dev_{alloc,
-register} from common code”, Ben Skeggs, 2024-07-26). `git merge-base
---is-ancestor 961ae5f9807bb1 HEAD` is true. That commit is an ancestor
-of v6.12 as well. The bug has been in this driver since that refactor.
+- **9.1 Record:** The evidence for backporting is the verified ioctl-to-
+  hardware path, the age of the bug, clean applicability, successful
+  compilation and boundary tests, and the maintainer acknowledgement.
+  The counterweights are the limited hardware population and the change
+  to loopback’s fresh-handle behavior. Physical receiver behavior and
+  field incidence remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-**Step 3.2**
-Record: No Fixes: tag. The introducing commit was identified by blame,
-not by a tag. It is in this tree.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both patched objects compiled.
+Tests of the extracted patched branches and loopback setter passed,
+including rejection without changing stored bounds. |
+| Fixes a real user-facing bug | PASS | The local ioctl accepts reversed
+bounds and the ITE callback returns success after consuming them. |
+| Important issue | PASS | Silently programming receiver tolerance from
+wrapped arithmetic is a concrete device malfunction of moderate
+severity. |
+| Small and contained | PASS | Two inserted lines and five deleted lines
+across two RC files. |
+| No new feature or API | PASS | The patch validates existing ioctls and
+uses their existing error convention. |
+| Applies to the local tree | PASS | Both hunks applied verbatim to
+v7.3.6. |
 
-**Step 3.3**
-Record: Recent history of `nouveau_drm.c` in this tree includes other
-real fixes (autosuspend teardown, nvif double-free, nvkm leak on
-aperture removal). `git log --grep="cleanup bug in
-nouveau_drm_device_new" -- drivers/gpu/drm/nouveau/nouveau_drm.c` is
-empty, so this fix is not already applied. The patch is 1/5 of “Enable
-atomic modesetting by default”. Patches 2–5 change the default modeset
-behavior and the driver-selection shape of this function. This patch
-does not need them: its pre-image matches the function still in this
-tree, which still takes a `const struct drm_driver *`.
+- **9.3 Record:** No exception category is needed. This is a direct
+  correctness fix.
+- **9.4 Record:** Take the upstream patch as written for this checkout.
+  The verified receiver-programming error justifies the small, tested
+  change.
 
-**Step 3.4**
-Record: Lyude Paul is a regular nouveau author (GSP, display, KMS
-commits in this tree). Dave Airlie (DRM maintainer) is the recorded
-reviewer. Danilo Krummrich (nouveau maintainer) was on the Cc list of
-the submission.
+### Verification
 
-**Step 3.5**
-Record: No prerequisite commit. `drm_dev_alloc`,
-`nouveau_drm_device_del`, and both callers are already in this tree. The
-series base `9b388fc3d0e63a4f5b022d326151e176e8d82e25` exists as a git
-object and is not an ancestor of HEAD. The hunk context still matches
-lines 748–756 of the local file, so the patch stands alone here.
-
-## Phase 4: Mailing list
-
-`b4 dig -c` could not be used: this commit is not in the local history,
-so there is no hash to look up. The Link message-id was used instead.
-
-**Step 4.1**
-Record: Submission is https://lore.freedesktop.org/nouveau/2026081320480
-3.2097176-2-lyude@redhat.com/ — `[PATCH RESEND v7 1/5]`. Cover letter: h
-ttps://lore.freedesktop.org/nouveau/20260813204803.2097176-1-
-lyude@redhat.com/ (“Enable atomic modesetting by default”). Revisions
-visible in the changelog and on lore: the same two-line fix is in v5,
-v6, v7, and RESEND v7. Earlier review notes in the patch:
-- v3: do not use devm; it breaks unbind (Sashiko)
-- v5: rebasing error fixed; error handling returned to the direct
-  `kfree` because a second `drm_driver` allocation was dropped
-
-The fetched v7/RESEND pages show the patch and no public NAK. The
-applied commit adds Reviewed-by: Dave Airlie. No reviewer asked for Cc:
-stable in the text that was retrieved.
-
-**Step 4.2**
-Record: To: dri-devel, linux-kernel, nouveau. Cc: Maarten Lankhorst,
-Simona Vetter, Maxime Ripard, Danilo Krummrich. Openwall’s copy of the
-resend also lists David Airlie and Thomas Zimmermann. The DRM and
-nouveau maintainers were on the submission.
-
-**Step 4.3**
-Record: No bugzilla, syzbot, or user crash report. The bug was found by
-code review. Severity is from the code path, not from a reporter.
-
-**Step 4.4**
-Record: Series of 5, all in `nouveau_drm.c` (cover letter: +71/−45
-overall). Only patch 1 is this fix. Patches 2–5 print `nouveau.atomic`,
-rework `drm_driver` selection, restrict atomic to NV50+, and turn atomic
-on by default. Those are a behavior change and are not required for this
-fix.
-
-**Step 4.5**
-Record: A stable-list search for this subject did not turn up a stable
-discussion or a reason it was rejected. kernel.org lore itself returned
-an anti-bot page to a direct fetch; the thread was read from
-lore.freedesktop.org.
-
-## Phase 5: Code semantics
-
-No semcode tools are available in this session. Call sites were found
-with search and direct reads.
-
-**Step 5.1**
-Record: Function modified: `nouveau_drm_device_new()`.
-
-**Step 5.2**
-Record: Two callers, both probe paths:
-- `nouveau_drm_probe()` (PCI driver `.probe`) at line 886
-- `nouveau_platform_device_create()` (Tegra platform device) at line
-  1470
-
-Not an interrupt or syscall hot path. Reachable when nouveau binds a
-device.
-
-**Step 5.3**
-Record: On the fixed path the function calls `kzalloc_obj()`,
-`drm_dev_alloc()`, then `kfree()`. `drm_dev_alloc()` →
-`__drm_dev_alloc()` → `drm_dev_init()`, which can fail with `-ENOMEM`
-(device, inode, minor, GEM, unique name, managed action), `-ENODEV` (DRM
-core not initialized), or `-EINVAL` (missing parent or illegal driver-
-feature mix). Both callers pass a real `struct device`, so the missing-
-parent case is not hit from these call sites.
-
-**Step 5.4**
-Record: PCI/Tegra probe → `nouveau_drm_device_new()` → `drm_dev_alloc()`
-failure → `nouveau_drm_device_del()` → `drm_dev_put(ERR_PTR)` →
-`kref_put()`. Userspace does not call this directly. It runs when the
-driver probes, including module load and device bind. An unprivileged
-user does not have a normal way to force this except by causing the
-allocation failure during a probe that is already happening.
-
-**Step 5.5**
-Record: The later failure labels in the same function still use `goto
-done` after `drm->dev` is a real pointer. Those paths are the ones
-`nouveau_drm_device_del()` was written for. No sibling copy of this
-`IS_ERR` + `goto done` pattern showed up in the two callers.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). The buggy `goto done` is at
-`drivers/gpu/drm/nouveau/nouveau_drm.c:751-753`. Introduced by
-`961ae5f9807bb1` in 2024, which is an ancestor of this checkout.
-
-**Step 6.2**
-Record: Clean apply. Local lines 748–756 match the patch context
-(`drm->nvkm = device`, `drm_dev_alloc`, `IS_ERR`, `goto done`, then
-`drm->dev->dev_private = drm`). No rework needed.
-
-**Step 6.3**
-Record: No earlier fix for this cleanup bug in this file’s history.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: DRM nouveau (NVIDIA GPU driver). Criticality: IMPORTANT for
-machines using nouveau, not core kernel.
-
-**Step 7.2**
-Record: The file is still actively changed in this tree (GSP, PM, leak
-fixes). The buggy cleanup itself has been stable since the 2024
-refactor.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific. PCI NVIDIA GPUs probed by nouveau, and Tegra
-platform devices behind `CONFIG_NOUVEAU_PLATFORM_DRIVER`.
-
-**Step 8.2**
-Record: Trigger is `drm_dev_alloc()` failing during probe. The realistic
-cause is allocation failure inside DRM device setup. It is not the
-success path and not a typical boot. When it happens, it is
-deterministic, not a race. An unprivileged user is not the usual
-trigger.
-
-**Step 8.3**
-Record: Failure mode is an oops: `drm_dev_put()` dereferences the error
-pointer in `kref_put()`. Probe is process context, so the oops hits the
-probe task; with `panic_on_oops` it panics the machine. That replaces a
-clean `-ENOMEM`/`-ENODEV` probe failure. Severity: HIGH (oops on a real
-error path; trigger is uncommon).
-
-**Step 8.4**
-Record: Benefit is stopping a probe oops on every nouveau bind that
-fails DRM device allocation. Risk is very low (two lines, failure path
-only, callers already expect `ERR_PTR`). Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-
-For backporting:
-- Deterministic invalid-pointer dereference in `drm_dev_put()` when
-  nouveau probe cannot allocate a DRM device.
-- Bug is in this tree and has been since `961ae5f9807bb1`.
-- Fix is two lines, matches the local function, and leaves the success
-  path alone.
-- `kfree(drm)` matches ownership: the wrapper is the only object this
-  function owns at that point; callers free `nvkm`.
-- Reviewed by Dave Airlie; nouveau maintainer was Cc’d; earlier review
-  dropped a devm approach that would have broken unbind.
-- Does not depend on the atomic-by-default patches.
-
-Against backporting:
-- No user or syzbot report; found in review.
-- Trigger is allocation failure during probe, so it is uncommon.
-- It shipped inside a five-patch feature series. Only this patch belongs
-  in stable. The other four change the atomic default.
-
-Unresolved: no public reply text on the RESEND v7 page beyond the patch
-itself; the Reviewed-by is in the commit that was submitted for review,
-and that commit object is not in this checkout. kernel.org lore blocked
-a direct fetch. Neither gap changes the code-level result.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The error-pointer path is visible
-   in the local function and in `drm_dev_put()`. The patch went through
-   v3–v7 with review comments incorporated. Dave Airlie reviewed the
-   committed form. No separate Tested-by.
-2. Fixes a real bug that affects users? PASS. Nouveau probe oopses
-   instead of failing when `drm_dev_alloc()` fails.
-3. Important issue? PASS. Kernel oops on device probe. Severity HIGH,
-   not a routine warning.
-4. Small and contained? PASS. +2/−1 in one function.
-5. No new features or APIs? PASS. The atomic-default work is other
-   patches in the series.
-6. Can apply to this tree? PASS. Context matches v7.3.6.
-
-**Step 9.3**
-Record: Not a device-ID, quirk, DT, build, or documentation exception.
-It qualifies as a normal bug fix.
-
-**Step 9.4**
-
-Backport this patch to v7.3.6. It stops `nouveau_drm_device_new()` from
-handing `drm_dev_alloc()`’s error pointer to `drm_dev_put()` during PCI
-and Tegra probe. The change is small, matches this tree, and does not
-need the rest of the atomic-modesetting series.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the given commit: Reviewed-by
-  Dave Airlie, Link message-id
-  `20260813204803.2097176-2-lyude@redhat.com`. No Fixes:, Reported-by:,
-  or Cc: stable.
-- [Phase 2] Read `nouveau_drm_device_new()` and
-  `nouveau_drm_device_del()` in `drivers/gpu/drm/nouveau/nouveau_drm.c`
-  (lines 715–799). Failure path is `goto done` →
-  `drm_dev_put(drm->dev)`.
-- [Phase 2] Read `drm_dev_put()` / `__drm_dev_alloc()` in
-  `drivers/gpu/drm/drm_drv.c`. `drm_dev_put()` dereferences any non-NULL
-  pointer; alloc failure frees the container and returns `ERR_PTR`.
-- [Phase 2] Read `kref_put()` in `include/linux/kref.h` and `struct
-  drm_device.ref` in `include/drm/drm_device.h`.
-- [Phase 2] Read both callers (`nouveau_drm_probe`,
-  `nouveau_platform_device_create`): on `IS_ERR` they only
-  `nvkm_device_del()`.
-- [Phase 2] Read `nvif_mmu_dtor`, `nvif_device_dtor`,
-  `nvif_client_dtor`, `nvif_object_dtor`, `nvif_user_dtor`,
-  `nvif_parent_dtor`, and `mutex_destroy`. Zeroed nvif objects are not
-  constructed; the oops is the `drm_dev_put()` call, which happens
-  first.
-- [Phase 3] `git blame -L 748,756` → `961ae5f9807bb1`. `git merge-base
-  --is-ancestor 961ae5f9807bb1 HEAD` succeeded. Same check against v6.12
-  succeeded.
-- [Phase 3] `git log --oneline -20 --
-  drivers/gpu/drm/nouveau/nouveau_drm.c` and `--grep` for the subject:
-  fix not present. Lyude Paul has other nouveau commits in this tree.
-- [Phase 3] `git cat-file -t 9b388fc3d0e63a4f5b022d326151e176e8d82e25`
-  is a commit; `git merge-base --is-ancestor` of that base vs HEAD
-  failed. Local hunk text still matches the patch.
-- [Phase 4] `b4 dig` not run: commit is not in this git history. Fetched
-  the RESEND v7 patch and the 0/5 cover letter from
-  lore.freedesktop.org. v5–v7 carry the same diff. v3/v5 changelog
-  records Sashiko’s devm objection. Stable-list web search found no
-  discussion of this patch. Direct kernel.org lore fetch hit an anti-bot
-  page.
-- [Phase 5] `nouveau_drm_device_new` references: definition plus the two
-  probe callers only.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Buggy lines are present; grep
-  shows the fix is not.
-- [Phase 8] Failure mode is from the code path above (invalid
-  `kref_put`), not from an executed oops.
-- UNVERIFIED: No runtime repro of the oops. No separate mail reply from
-  Dave Airlie was fetched; Reviewed-by is taken from the commit message
-  under review.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, Makefile, and exact-subject
+path-limited history. Located `e252955466d7` on `origin/master` and read
+its full message and trailers. The project-specific memory directory had
+no memory index. |
+| 2 | Compared the supplied blob IDs, `git show --stat --patch`, and
+both local functions. Read the signedness, subtraction, clamp, hardware
+register write, loopback filter, and zero-minimum ITE branch. |
+| 3 | Ran line-limited blame on all three relevant files, inspected the
+introducing commits and historical sources, and checked adjacent release
+tags with `git merge-base --is-ancestor`. Examined recent file history,
+author history, function-name history, maintainer entries, and the diff
+against the upstream parent. |
+| 4 | Ran `b4 dig -c`, retried the lookup, and ran `-a` and `-w`. Direct
+lore access returned archive errors, including HTTP 403. Retrieved the
+original mail from a mirror, read the v5 thread and acknowledgement, and
+computed patch ID `182de87de6f90df1948d3f6a9abf7a66e59caa09` for each of
+v3, v4, and v5. Searched the media and stable archives by subject and
+callback. |
+| 5 | Semcode was unavailable. Used source searches to trace native and
+compat dispatch, file-handle initialization, device registration, both
+callback assignments, callback invocation, and the two consumers.
+Checked the UAPI documentation and nearby validation. |
+| 6 | Confirmed the relevant working files matched `HEAD`, ran the
+clean-apply check, and applied the patch to temporary copies. Built
+`lirc_dev.o` and `rc-loopback.o` and verified that the objects contain
+the affected function symbols. |
+| 7 | Read RC Kconfig, Makefile, maintainer records, and the 20 most
+recent local RC commits to establish scope and activity. |
+| 8 | Compiled and ran isolated assertions against the patched ioctl
+cases and actual loopback setter. Ordered, equal, reversed, unset-
+minimum, zero-bound, and missing-callback cases all passed. Checked
+stored state after rejection. No live ITE receiver or end-to-end
+hardware test was verified. |
+| 9 | Checked mainline ancestry, the local stable rules, diff size, API
+scope, build results, and behavioral results against all six criteria.
+The decision relies on the verified configuration error and fix. |
 
 **YES**
 
- drivers/gpu/drm/nouveau/nouveau_drm.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/media/rc/lirc_dev.c    | 2 ++
+ drivers/media/rc/rc-loopback.c | 5 -----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
-index 6424d0fa1f39b..8a1269ea336b3 100644
---- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-@@ -755,7 +755,8 @@ nouveau_drm_device_new(const struct drm_driver *drm_driver, struct device *paren
- 	drm->dev = drm_dev_alloc(drm_driver, parent);
- 	if (IS_ERR(drm->dev)) {
- 		ret = PTR_ERR(drm->dev);
--		goto done;
-+		kfree(drm);
-+		return ERR_PTR(ret);
- 	}
+diff --git a/drivers/media/rc/lirc_dev.c b/drivers/media/rc/lirc_dev.c
+index 9a97383dd9b57..f7b8f1f66d9bc 100644
+--- a/drivers/media/rc/lirc_dev.c
++++ b/drivers/media/rc/lirc_dev.c
+@@ -492,6 +492,8 @@ static long lirc_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 			ret = -ENOTTY;
+ 		else if (val <= 0)
+ 			ret = -EINVAL;
++		else if (fh->carrier_low && fh->carrier_low > val)
++			ret = -EINVAL;
+ 		else
+ 			ret = dev->s_rx_carrier_range(dev, fh->carrier_low,
+ 						      val);
+diff --git a/drivers/media/rc/rc-loopback.c b/drivers/media/rc/rc-loopback.c
+index 53d0540717b36..9d56e77c9351f 100644
+--- a/drivers/media/rc/rc-loopback.c
++++ b/drivers/media/rc/rc-loopback.c
+@@ -74,11 +74,6 @@ static int loop_set_rx_carrier_range(struct rc_dev *dev, u32 min, u32 max)
+ {
+ 	struct loopback_dev *lodev = dev->priv;
  
- 	drm->dev->dev_private = drm;
+-	if (min < 1 || min > max) {
+-		dev_dbg(&dev->dev, "invalid rx carrier range %u to %u\n", min, max);
+-		return -EINVAL;
+-	}
+-
+ 	dev_dbg(&dev->dev, "setting rx carrier range %u to %u\n", min, max);
+ 	lodev->rxcarriermin = min;
+ 	lodev->rxcarriermax = max;
 -- 
 2.53.0
 
