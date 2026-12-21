@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869305;
-	b=amMFqPfyo+B3ctJuJTZZL0jkfoXer2L9C9x9nr9KMSG9yhtqR4nZbaD7J976HZn+rlej
-	 qa9yrFKXRjBD3aAUC17oI645mjIuQvcwUZ6kNwTsCc04sZxl2u6V3xT3+qwPsA9F0vjD4
-	 NW4YrpaK/rSh3kdbxP3akjktaeUfw4WAWS+RN29CP05za5pd7EbDtx3ZzFra30D9xoG4Z
-	 eSN0caTugHrx6YYPLoybU2Y3LcuHRWrSWFMNyAHfghXhpC87hFVePLSaEzJvmeM4W+cVK
-	 lMqZtR/uAnWmwBqO8/9Y/d+yWQJgcX9GiGkuylLolzM/JYGGmTxZ8aPefu7oSuOufog==
+	t=1797869307;
+	b=ciXjzMKhqApgC2UdJlPPjQTYXQNDbEsrOTH1lt49L3u7FtkxpHYd23elY8NhR6UFW9jO
+	 dYiaLaHZ+DPNxYUrrjwjAg5AhRZwDzzvgn76hKvHEQ0k2EdOmyL5dwS63DETBWKh/bUPL
+	 6l8EVADyOTU5qKbGnXmisKOAXDq6KhXtbAf9sCzDa3qCqTMZvCojLxfTlSPQz+y5hoZAi
+	 gTKnXq2JMWNu2AIJvqtQ62pr0c/+xsD/OLr600n1QJwWGH3evW5zFhmJKShY2ppXIRgWH
+	 8jit32CT1p74hSPlw7+qmP2AuCHB8jTof/ev5jUn6rL7D8z7Gdg4KtiSSP7UsbkDErg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cFOJ+NUa7VIfw/lptR29M3RqJvt2OWmfOgRDs0OqIPA=;
-	b=fjhRy8btXu41e8T0BYb8nd0HUORuOmUMVpZUAL1AboOUcdECKmjhiAH+v7gjc3nLiSz7
-	 iu7PlMd6MByYGHwVyMXpF7xzq7XQPZkGZct0Yxmq0PVidMd1vxfHjCmk3MjaRyA3JQxYi
-	 9ormP/SDSsqceB69SQR5Xm0Dcd6csjCATIiTGc1zcMqEDrKNisSfLTsq/Cts+Hne2jDc/
-	 1Jxq1To3lQmtqUwOo0fVfPOpNy3THuXK/4NqL0nWE87NL2ZLfYUvl8zB7mZyCrwvWQfwG
-	 +Pe9mDlM/gEqh8sjdT7TsF3qu5HUnc4kso82Qym+iObAes1+4G4DBnwQPcsWavIDyLQ==
+	bh=BPAv/MOmUv8kd1tEQuAfRp5bVp5zzxeOhdU2zHrTE18=;
+	b=lfOydr/x5dxw1seDjE3w4a7tWyGcBy0s98udjlod5kByiOxYjb+WARzVCrSe8LPkFPhJ
+	 3Cv3KSZZTFFYG3NdFkPk7v++rUved6LXODo0F4ZWB1dZW7OZTWdeOuD0GmVu4yUVAQnfB
+	 6Otlm4S8Js2dV49NLrw3jHaHVoKaYRLka14DHIj5cJASglKStcSul6CeynKwgU3iKI1RQ
+	 t6Nmdf6R7M/IfPPMIYeUvfXgQ/SHTKEfctbgRkizh4Qgyg2q4KjutB/QOFCrsRHK1EG0M
+	 1b4E44+EsycXJRIlBcalTA8g7xDG4q1rzA+m40e6BOlgCRm8U8LmI1VUqnRS5fZzRsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hnE2I19L;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tik4mqea;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A3D1606A31A;
-	Mon, 21 Dec 2026 16:08:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B270606A31A;
+	Mon, 21 Dec 2026 16:08:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hnE2I19L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77FE71F000D9;
-	Mon, 21 Dec 2026 16:08:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tik4mqea
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 066071F000D9;
+	Mon, 21 Dec 2026 16:08:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869305;
-	bh=cFOJ+NUa7VIfw/lptR29M3RqJvt2OWmfOgRDs0OqIPA=;
+	s=korg; t=1797869307;
+	bh=BPAv/MOmUv8kd1tEQuAfRp5bVp5zzxeOhdU2zHrTE18=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hnE2I19L4ZgRzlc1x/uWrwgYysmTHl6owiG93u29HP+7NX2cRx0eJoESuP9Ywq1Eg
-	 HmyJd+h8mWKduwEOdXH7BjteT+WiEwxdNvsUAFsqos3p/jvXHXYl8AaFb6UI2aA8ss
-	 xIEc1eQxyKHFhrC71gw/I800s7Km2XttX8YaBmII=
+	b=Tik4mqea+u6E/EOjeQV2bf7PGK5wQAeWb6slJye/bcMwgE8BEN+gQDu5loTEljc4K
+	 CarN1t67naSRmOKuvJaOR21jC9iK8q3qeuB+6ShOX9ulJtLfOc6hHMKnyTpSar8FVO
+	 fyXE9UmBm6K16V1AcU1IkqFwGiV34UPFzT24U+CY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gabriele Monaco <gmonaco@redhat.com>,
-	Nathan Chancellor <nathan@kernel.org>,
+	Matt Fleming <matt@readmodwrite.com>,
+	Marek Kroemeke <mkroemeke@cloudflare.com>,
+	Simon Schippers <simon.schippers@tu-dortmund.de>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 343/359] kbuild: fix bash-completion for make on newer versions
-Date: Mon, 21 Dec 2026 16:54:03 +0100
-Message-ID: <20261221155113.987437575@linuxfoundation.org>
+Subject: [PATCH 7.3 317/359] veth: order rx_notify_masked store before __napi_schedule()
+Date: Mon, 21 Dec 2026 16:53:37 +0100
+Message-ID: <20261221155113.394184763@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,38 +71,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gabriele Monaco <gmonaco@redhat.com>
+From: Marek Kroemeke <mkroemeke@cloudflare.com>
 
-[ Upstream commit 4288bc8b9372c8eda4552ec6b5a9283ceea889ae ]
+[ Upstream commit 3eebbf8fa9964c7d1c197d62f6610ed6309dcbbe ]
 
-Newer versions of bash-completion, like the one shipping on Fedora 45,
-moved some core completion scripts, including make's from the completion
-to the completion-core folder. As a result, the make completion script
-breaks on these systems.
+__veth_xdp_flush() stores rx_notify_masked = true and then calls
+__napi_schedule(). With threaded NAPI, ____napi_schedule() sets
+NAPI_STATE_SCHED_THREADED with a relaxed set_bit() before
+wake_up_process(). An awake NAPI kthread in napi_thread_wait() sees the
+bit with test_bit(), without the barriers in wake_up_process().
 
-Add the $dir/bash-completion/completions-core to the searched dirs.
+On weakly ordered CPUs such as ARM64, the rx_notify_masked store can
+become visible after the set_bit(). The kthread can then complete a
+full poll in between (masked is rq->rx_notify_masked):
 
-Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
-Fixes: eb47ee018173 ("kbuild: add Kbuild bash completion")
-Link: https://patch.msgid.link/20261216133055.294981-1-gmonaco@redhat.com
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+  producer CPU                    NAPI kthread
+  ------------                    ------------
+  WRITE_ONCE(masked, true)
+  set_bit(SCHED_THREADED)
+                                  test_bit(SCHED_THREADED)
+                                  veth_poll()
+                                    napi_complete_done()
+                                    smp_store_mb(masked, false)
+  store masked = true lands, overwrites false
+
+  any producer CPU, later
+  __veth_xdp_flush()
+    masked is true: skip NAPI
+
+Now rx_notify_masked is true while NAPI is idle. __veth_xdp_flush()
+never schedules NAPI again, and the ring stays full. We saw this on
+ARM64 (Ampere Altra Max) with threaded NAPI and a qdisc on the veth:
+the TXQ stayed stopped for good. veth has no ndo_tx_timeout, so
+nothing recovers it.
+
+Without a qdisc, veth_xmit() drops the packet instead of stopping the
+TXQ. The stuck queue then silently drops all its packets, until the
+receiving veth goes down or the last of XDP and GRO is turned off on
+it. Kernels before commit dc82a33297fc ("veth: apply qdisc backpressure
+on full ptr_ring to reduce TX drops") drop in the same way, with or
+without a qdisc.
+
+Commit 68468d8c4cd4 ("veth: fix races around rq->rx_notify_masked")
+opened this window in v5.17, when it moved napi_schedule_prep(), a
+fully ordered atomic, before the store.
+
+Add smp_wmb() between the store and __napi_schedule(). It pairs with
+the kthread side: the test_bit() control dependency in
+napi_thread_wait() and the fully ordered try_cmpxchg() in
+napi_complete_done() order the later smp_store_mb() in veth_poll(). On
+x86_64 smp_wmb() is only a compiler barrier.
+
+The ordering gap is in the threaded NAPI handoff: ____napi_schedule()
+sets NAPI_STATE_SCHED_THREADED with a relaxed set_bit(). A barrier there
+would also cover other drivers with the same pattern. This patch fixes
+veth only, to keep the stable backport small. A core change can follow
+separately.
+
+Verified with herd7 7.58, with the LKMM of v6.18.65 and with herd7's
+arm64 model. Without smp_wmb(), every test reaches the bad state:
+rx_notify_masked is true while NAPI is idle. With smp_wmb() in
+__veth_xdp_flush(), the producer handoff tests report Never, also with
+two producers, with two polls by the kthread, and for arm64 with
+dmb ishst. The tests and results are here:
+
+  https://github.com/netoptimizer/veth-backpressure-performance-testing/tree/main/memory-model
+
+Fixes: 68468d8c4cd4 ("veth: fix races around rq->rx_notify_masked")
+Suggested-by: Matt Fleming <matt@readmodwrite.com>
+Signed-off-by: Marek Kroemeke <mkroemeke@cloudflare.com>
+Reviewed-by: Simon Schippers <simon.schippers@tu-dortmund.de>
+Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Link: https://patch.msgid.link/20261209135831.191149-2-hawk@kernel.org
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- scripts/bash-completion/make | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/veth.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/scripts/bash-completion/make b/scripts/bash-completion/make
-index 42e8dcead25a9..0dcc6991a7acc 100644
---- a/scripts/bash-completion/make
-+++ b/scripts/bash-completion/make
-@@ -10,6 +10,7 @@ __kbuild_load_default_make_completion()
- 
- 	for dir in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do
- 	        dirs+=("$dir"/bash-completion/completions)
-+	        dirs+=("$dir"/bash-completion/completions-core)
- 	done
- 	IFS=$ifs
- 
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index 2b28448cf9a43..12455f915a068 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -306,6 +306,10 @@ static void __veth_xdp_flush(struct veth_rq *rq)
+ 	if (!READ_ONCE(rq->rx_notify_masked) &&
+ 	    napi_schedule_prep(&rq->xdp_napi)) {
+ 		WRITE_ONCE(rq->rx_notify_masked, true);
++		/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED.
++		 * Pairs with try_cmpxchg() in napi_complete_done().
++		 */
++		smp_wmb();
+ 		__napi_schedule(&rq->xdp_napi);
+ 	}
+ }
 -- 
 2.53.0
 
