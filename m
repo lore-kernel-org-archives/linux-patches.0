@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868946;
-	b=Pu87ShwesGbYgqNQiqdUkM8kV3KlZE9eRxj57TpyY93t5SE1uoFV+YF1eJ2RiEHBRFYw
-	 eQ83oNTTTVJwe29d/QWSeCMHEId4gy+gt1DDra0yV4W0pckLigHsqQ3ekGnRtDMFWhYz3
-	 +vZ0OlqpKbUalH2TQxeesQZh9EbND17vuTVrWkzXt4BXfz4LvxWfg2JDz1iP+8KoPhaon
-	 aa21ZKfXCPp1iLviKfGSXraeAq6ogDtffIi0VuwwSTS9MZLP1tQeRmRwVzVW+/NWk9ikQ
-	 PP6zY8M4kYE1lgkMlEHYpqSx+fEmBWsK6mCOx14G1nNlanDDCVKv2XNEkyXb6bgMhSQ==
+	t=1797868948;
+	b=AmUhyDRZIyUOVGlxs0zbR6N0kU+3qGJKqhAz5KmRQuSVNXJcyBEdQQpyJ2TpMVbvy3df
+	 cGmKmAR6chHn+i7ZPpZtxywg8w04iyiJpZYD8VzPSuWYeHHIsBM4WrW/qJVutgOWIMTLj
+	 bPvkWJ9EhZ9xfCAPNO6FvZILaaac/qb55wP7E17m0v9SuRTe+agv0ZL9/gb6GIJqBrEa/
+	 tk5h2SnyJDAOPtCZDw8f/87y+g87C6pNsL1O5+Jl4IIPfPPnBHRlm1+HziI6G1ku+jUGR
+	 VHC+MzESYwgIQkSwZVlzpiEbCfZZO5pv9LUM/+BDKwH/NVP6OiRl+K4EqXib8qFghYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868948;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1T1wJKH48nSek3QHLmJd9Ons7px5xLssujgvBVZlybE=;
-	b=388922HPo4EvgwxzqOBXMK9YliQffy2T+FmoVT8wsZ7KnR1bb6fx8dWolVL55IkBWLC3
-	 4WGYLy4lTCScZYtbhwRhT3KrsMmCsySZUKbmg62tfvIIFDDwIw5fS2POLhg8RacTNSwiM
-	 duvH0Y+LmxXwQ6ZVzsEtpgw9Iw892tb/KhGCNK23th6JQp7iCFKlEie5RilfXz17ZWCeL
-	 g2XJhNA3isJiMa9NEp2mT14oGq5EB+ORxNP/74lBbsRErV0WiZAzWa8fKl75wbjo1CcqI
-	 59SGLCk2yWqNCqdwlZ6j8ZRLLhbvIuLfdWNhBvvtP9c+y/90bt4apJJ91gQbWw2n9wQ==
+	bh=XkHUuMVPaRFh6B/uK4h5a/yVsdZNT2Q9Jzx9wwZ742M=;
+	b=So0zPxGsiYPq70smywV4oW3UZz11Qkak8PW16ZDjzAyQ3srtiwuG9yM0YsdWpcqwgzJN
+	 yoq/Id0ZHPn2lIXcHFnTc9WZsAAuWEi31x4t9pV4veELyxraUf1cL/o06ZSGNH7GxLNIv
+	 dfYqZiyEVQxDdTwuv1h8JwbF7vuNyTcwPxpxosibD/fI0I6Fx4f9VuKFuBXwJB7QIWSpG
+	 1pwbGMtRfY4WM+0JfWXrCtaMG9krvu+VupKt7T9Pong4pEQXCjGGUktyqR3gZRVaK6Xdg
+	 bk+3Z9cQME6KK6YR/1B/cqnZlhVcrJ3o/KrQYbbLdj+xz2WVxlKki8c7OTRmt/ez2YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jjFzMDJ3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E4SnHgfg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5033E606A31A;
-	Mon, 21 Dec 2026 16:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54A9606A31A;
+	Mon, 21 Dec 2026 16:02:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jjFzMDJ3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1F411F000D9;
-	Mon, 21 Dec 2026 16:02:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E4SnHgfg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33BF51F000D9;
+	Mon, 21 Dec 2026 16:02:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868946;
-	bh=1T1wJKH48nSek3QHLmJd9Ons7px5xLssujgvBVZlybE=;
+	s=korg; t=1797868948;
+	bh=XkHUuMVPaRFh6B/uK4h5a/yVsdZNT2Q9Jzx9wwZ742M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jjFzMDJ3rUKs0QG/UrW+5zlk9/yhcNqAKHoBNTXLBYC+w1ugqrzzff9vhzC/yb9Mr
-	 RgIqiMEY4wSEAAxKcWIm15f8qeWGa961fEhXnem8BiWjou70sonY4/2x7oXBzwbFGx
-	 mm52SozNUWQ09zAcqlQCGO1vtbA4DUknzNL1q0uM=
+	b=E4SnHgfgdnuklDMI/xpDVD2PZpOYR32Ip8jlA/pcqPYTLsS+ZTWJ8CAedtbnUuNRB
+	 usYy7/k6fJDHMOEmT2uqHT5lEErF/gNDok8Z+shjVETlR1xSm96pdYXjPVwjwhFfpT
+	 s6QQPedKrlaPzg7w3fj5t1vP1zjfxvzFSV4m56+0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Javier Martinez Canillas <javierm@redhat.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>
-Subject: [PATCH 7.3 173/359] drm/bridge: ite-it66121: fix silent probe regression due to reset timing
-Date: Mon, 21 Dec 2026 16:51:13 +0100
-Message-ID: <20261221155110.090196530@linuxfoundation.org>
+	Yongqiang Sun <Yongqiang.Sun@amd.com>,
+	Philip Yang <philip.yang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 200/359] drm/amdkfd: reject KFD fd inherited across execve
+Date: Mon, 21 Dec 2026 16:51:40 +0100
+Message-ID: <20261221155110.713154126@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,51 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+From: Yongqiang Sun <Yongqiang.Sun@amd.com>
 
-commit 91c6675cf1b62b61fcdf3f9c245857e1dbb7a135 upstream.
+commit e8a4c8ce53b52a870b92f100adc1bdb20a4e8982 upstream.
 
-Commit e02b5262fd28 ("drm/bridge: it66121: acquire reset GPIO in probe")
-rightfully added code to make the reset pin really work instead of being a
-no-op, but that change introduced a regression making probe fail most of
-the times, at least on some hardware.
+A /dev/kfd fd opened without O_CLOEXEC survives execve() of the group
+leader. The old mm is then released through the MMU notifier, which
+destroys the process queue manager and sets p->mm to NULL. kfd_ioctl()
+and kfd_mmap() still accepted the fd, because they only checked the
+group leader.
 
-On a BeagleBone Black rev.D the IT66122 silently fails probing >90% of the
-times. This is because:
+A later AMDKFD_IOC_CREATE_QUEUE then reached find_available_queue_slot()
+with a NULL queue_slot_bitmap and oopsed in find_first_zero_bit() with
+p->mutex held. The mutex stays locked after the oops, which can block
+the release worker.
 
- 1. the regmap_read() calls just after it66121_hw_reset() to read the ID
-    registers fail
- 2. there is no error checking for these regmap_read(), execution
-    continues silently
- 3. this results in not matching any of the IDs from it66xx_chip_info
- 4. and this results in silently returning -ENODEV
+Require process->mm to match current->mm in kfd_ioctl() and
+kfd_mmap(), so only the task that owns the address space can use the
+fd. This also covers a clone(CLONE_VM) sibling that keeps the old mm
+alive after exec.
 
-Empirical tests showed a small delay after de-asserting reset fixes
-probing. Likely the device needs some ramp-up time after reset. No such
-requirement is mentioned in the docs I could find, so the amount of delay
-was chosen by testing: 10 ms worked in 100% of 25 test runs, so setting a
-20 ms delay should provide a safe margin.
-
-Fixes: e02b5262fd28 ("drm/bridge: it66121: acquire reset GPIO in probe")
+Signed-off-by: Yongqiang Sun <Yongqiang.Sun@amd.com>
+Reviewed-by: Philip Yang <philip.yang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 81f329a9bab1fe0c24e6daa3e758c20f9a71124b)
 Cc: stable@vger.kernel.org
-Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
-Link: https://patch.msgid.link/20261105-drm-ite-it66121-fix-reset-v2-1-02039d66af29@bootlin.com
-Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/bridge/ite-it66121.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |   15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
---- a/drivers/gpu/drm/bridge/ite-it66121.c
-+++ b/drivers/gpu/drm/bridge/ite-it66121.c
-@@ -356,6 +356,8 @@ static void it66121_hw_reset(struct it66
- 	gpiod_set_value(ctx->gpio_reset, 1);
- 	msleep(20);
- 	gpiod_set_value(ctx->gpio_reset, 0);
-+	/* Post-reset delay not specified, value found by testing */
-+	msleep(20);
- }
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+@@ -3676,8 +3676,15 @@ static long kfd_ioctl(struct file *filep
+ 		ptrace_attached = true;
+ 	rcu_read_unlock();
  
- static inline int it66121_preamble_ddc(struct it66121_ctx *ctx)
+-	if (process->lead_thread != current->group_leader
+-	    && !ptrace_attached) {
++	/*
++	 * The fd must be used by the task that opened it, with the address
++	 * space it was opened in. A fd that survives execve() (no O_CLOEXEC)
++	 * keeps the group leader, but current->mm is then a new mm and the old
++	 * one is torn down by the MMU notifier, which also destroys the
++	 * queue manager.
++	 */
++	if ((process->lead_thread != current->group_leader ||
++	     process->mm != current->mm) && !ptrace_attached) {
+ 		dev_dbg(kfd_device, "Using KFD FD in wrong process\n");
+ 		retcode = -EBADF;
+ 		goto err_i1;
+@@ -3800,7 +3807,9 @@ static int kfd_mmap(struct file *filep,
+ 	if (!process)
+ 		return -ESRCH;
+ 
+-	if (process->lead_thread != current->group_leader)
++	/* Same check as kfd_ioctl(): refuse a fd inherited across execve() */
++	if (process->lead_thread != current->group_leader ||
++	    process->mm != current->mm)
+ 		return -EBADF;
+ 
+ 	mmap_offset = vma->vm_pgoff << PAGE_SHIFT;
 
 
