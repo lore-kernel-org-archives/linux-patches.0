@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875247;
-	b=AHbZLX16w5syontkNHM3kNVNhXD5MEPT0N5wKoEBdHhvLeVfyyMgeQAtpwclC7F8OtnJ
-	 /nm6a30BFJ/ferlm71dibdtIFYXOFkDWYQsg9vT8Gv2Ww+JZO/Y1MqNi3oP3nzsHS+gCC
-	 G3Ut5/HhutCvD3xZqHgCiq7OPhCcvTfB51Cc0yYEVeprcm+oo4/Ut+k3B9rG5QqbjvEr0
-	 3NGz7Pbb0sA5+VTa/OF62xr+QjBNF4oWKBuCbgzqSdxe63RunSI4YlRW0r4uD9O/sEyst
-	 AqVQ+TXWeFkHzBddxYKawxW6xrAeKQw3sJbodW7+EtnOR72RPtxUJHt3wwR59wnCBXg==
+	t=1797875249;
+	b=lSNcXc9k/NTs+N8tahdNqtNJP/NsMuMvQfxW4KFWgP7ZbSzUHp3pfx1dM8rJxTqZB8m/
+	 3H7Em13kIXsySisHPLn5VxjRGeINceujsdoUqpS0hggaXSA1kwlKv+8BTp634uPAHxI0s
+	 6aTErKhQhute9VMbKPsVtHKbviTvQHDXzRPZSsWZ2xPXaeyRoCeScL9Cb0h4ft26z8w4j
+	 yaJ2U3xuWiuUZpIWFXS0K4cafeUV+X+jcijcTsbxBiXei8qc0zjbKzxT/YzkItdGSi8Mc
+	 ziFLb4A0z25uS+AMs6/axZOTg77Ifxfygo8gXZlvnAyM1OsloYh4DqzTKnvLcSz3k3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875249;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=N1kHLTR5kNqghX0AvkcF9mngqtI2gEuzmk3UJXf9RdM=;
-	b=t57hEMDyHYIiADuA+wdxTyEeKRpbgrs8SyQKJvQBvLTzUeDyyxCZwU8UFXtCh67zznoe
-	 If8jpDes3nDPHjUcdDP/jfNkIk9R7Bx9cRKuh7yE8l91Rm7mzWwZYXY+I4bitHOztgxDf
-	 n7QTCk7NEPMskcIyBiiwNMoA952nF4Ck2a9/DzHpg6d0GJ6kbWpzH3e8X/ylUzxBQeO9q
-	 BnSfNgTd3UeKZAyK5kktlbAgz3FMYYRa+Hg8zQc/UWkexD8Zd7ycareozCC2SQSFYSoov
-	 r3xQaa/iCVr0QuXqrkp65yqU8EHE0N+t419/8Xwnhme0Gv2y23j5m2UxQ7yBy9f43RQ==
+	bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=;
+	b=icvgq+IbVY+m13dRHdqCzmHTj9/hPBjx2/IQ9iEUjGRzT+vzmyShMIHgJO4ddfDrmM6e
+	 9+GTI3yGnw2HSetcYoT3lGxjlINcQ1ZDeqqosRa4vJ6RSr5JJmjr6wbYP9Amng/OGRRdv
+	 DyEs8h01uXk329Uq3q6dI9l/JZTVnKrL9aUfA6Stea25+duklrrwFQnbI4FnqkzSBc3dI
+	 DA6J6x9RkpEnIh51UuxK9JfNIijD2/jlMMb4w56iIMTbfWetHE5KeuJ0jd7ehUICuzIAC
+	 wWENBzSsq/s7UcgbJvNs4nCwpYNDYuuAx/xdBe4uOJU7xCWRLqtRNNJV7JqGJ4Fdbqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8pTrRmO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH+HL9Hy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DA4608BA61;
-	Mon, 21 Dec 2026 17:47:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692B261949CF;
+	Mon, 21 Dec 2026 17:47:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8pTrRmO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38D311F000D9;
-	Mon, 21 Dec 2026 17:47:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH+HL9Hy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EF31F008B5;
+	Mon, 21 Dec 2026 17:47:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875247;
-	bh=N1kHLTR5kNqghX0AvkcF9mngqtI2gEuzmk3UJXf9RdM=;
+	s=k20260515; t=1797875249;
+	bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c8pTrRmO+jnWpETOoCJ/0cwqx6y+1nKhTh1lz2HN+uM6ft8XC0SkuoRpj1FVZzm2I
-	 3e8Kyde1j36e9GelaBaoAck5WUi8/DQQHXq/sFuv9yFSmrbVlUpSp1ZnXc3RqLywaa
-	 ul+oJ9NipgDKRZ0kvkjk3ZuUBEswAF44NTmrArzufxc4VucuoxT1wqkyvvYp3t+6W4
-	 g7qEzUDyFoE2b8gB35zYVoV2tcvkL/0wWCcimO+uASTuZ63zSkfwg6z7E957yJDiBT
-	 LBvYDXO2KrMDuqgzObUTqEau4Fg5qkIZXbI7ygF+5xQymkJFuiaJ3eaycULxNOb6eq
-	 Y2OcF0VYQPWnA==
+	b=DH+HL9HyWnKAJ+HYEDmy6UhbeY2q5B/u31klCgRQjrHaIOKhTSawf7Eg55/7cc8iY
+	 Z0uEq00ZpF0qIUPy5mmsU8APCdvDiUOeApoaBsJwCbgG0Uf/3gLcuRV4leoHLiGAIP
+	 QFKXXVm+C/nsDasVSEOlDH5tX2zgb7OGfXNRwN1Diklv3M4gEtn3nfk47omP578e2E
+	 T998LgzPPWAFrYZEZLncOXNLMbx+65g7pugppAKP+ZSftiZLWMdgN6HIXM8IKjirc0
+	 fFO+yQkh+zAFJvWdvSDsRV6ZGStdwrtfGEydi28q5tp53NVSXO1jRd4L0PsfVBIIVA
+	 vwTgfgNPdbqMg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Viktor Sharha <vsharha07@gmail.com>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Brian Masney <bmasney@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	mturquette@baylibre.com,
+	sboyd@kernel.org,
+	afaerber@suse.de,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-actions@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] HID: quirks: add ALWAYS_POLL quirk for Keychron Link receiver
-Date: Mon, 21 Dec 2026 12:07:13 -0500
-Message-ID: <20261221171316.1184659-1118-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] clk: actions: owl-pll: cast delay to unsigned long for udelay()
+Date: Mon, 21 Dec 2026 12:07:14 -0500
+Message-ID: <20261221171316.1184659-1119-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,321 +74,293 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Viktor Sharha <vsharha07@gmail.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 314f3a84a49480488e67fabbae70a2262ea2a33c ]
+[ Upstream commit e9e54518246f84aa07a12930a9f3d6f5b060eca2 ]
 
-The Keychron Link 2.4 GHz receiver (3434:d030) exposes a joystick on an
-interface of its own. Keychron's Hall-effect keyboards, such as the
-K4 HE, send a burst of joystick reports on that interface every time
-the user switches actuation profile, even when no profile uses the
-joystick.
+The 'delay' field in struct owl_pll_hw is u8, but udelay() internally
+compares its argument against MAX_UDELAY_MS * 1000 (2000). Since a u8
+can never exceed 255, the compiler warns of a tautological comparison
+that is always false:
 
-Desktop environments do not open joystick devices, so usbhid does not
-poll that interface and the reports are never read. The receiver then
-stops delivering keyboard input on its other interfaces until the host
-re-enumerates it or the keyboard is switched to wired mode and back. A
-key held during the switch also keeps auto-repeating, because its
-release never arrives.
+  drivers/clk/actions/owl-pll.c:189:2: error: result of comparison of
+  constant 2000 with expression of type 'u8' is always false
 
-Holding the joystick device open, or booting with
-usbhid.quirks=0x3434:0xd030:0x00000400, avoids the problem. Windows is
-not affected, as it polls every HID interface.
+Cast the delay value to unsigned long to widen the type and silence the
+W=1 warning without changing behavior.
 
-Link: https://github.com/Keychron/qmk_firmware/issues/532
-Signed-off-by: Viktor Sharha <vsharha07@gmail.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Assisted-by: LLM
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Signed-off-by: Brian Masney <bmasney@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `314f3a84a494` to the checked-out **Linux 7.3.6** tree. A K4 HE
-owner reproduced complete loss of wireless keyboard input on Linux 7.3
-and restored it by enabling the exact quirk this patch sets. The local
-driver implements that quirk, the receiver has no matching entry, and
-both patch hunks apply cleanly. [Hardware
-report](https://github.com/Keychron/qmk_firmware/issues/532) · [Local
-polling implementation](/home/sasha/linux-cve/drivers/hid/usbhid/hid-
-core.c:1194)
+Backport `e9e54518246f8` to the checked-out **Linux v7.3.6** tree. I
+reproduced the build failure with Clang 21.1.8 and the ARM
+`multi_v7_defconfig`. The unmodified `owl-pll.o` built with default
+warnings, warned with `W=1`, and failed with `W=1e`. Applying the one-
+line cast made both strict builds pass. The patch applies cleanly and
+preserves the delay value passed to the hardware callback.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 1.1 Subject | Subsystem `HID: quirks`. Action `add`. The patch enables
-`ALWAYS_POLL` for the Keychron Link receiver. |
-| 1.2 Tags | `Signed-off-by: Viktor Sharha <vsharha07@gmail.com>` and
-`Signed-off-by: Jiri Kosina <jkosina@suse.com>`. No `Fixes`, `Reported-
-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailer. The sole
-`Link` trailer points to [Keychron issue
-532](https://github.com/Keychron/qmk_firmware/issues/532). |
-| 1.3 Body | Switching actuation profiles sends joystick reports even
-with no joystick mapping. When that interface is unopened, keyboard
-reports stop arriving. A held key can repeat because its release never
-arrives. The author reports recovery by switching to wired mode and
-back, and prevention by opening the joystick or setting the quirk. The
-commit gives no kernel version or stack trace. [Original submission](htt
-ps://lore.kernel.org/all/20261028232945.20169-1-vsharha07@gmail.com/) |
-| 1.4 Hidden fix | The subject describes a table addition. Its purpose
-is explicit in the body: preserve keyboard input during a normal
-hardware operation. |
+| 1.1 | **Record:** `clk: actions: owl-pll` is the subsystem prefix. The
+verb is **cast**. The stated intent is to widen the delay argument at
+the `udelay()` call site. |
+| 1.2 | **Record:** The complete trailers are `Assisted-by: LLM`,
+`Signed-off-by: Rosen Penev <rosenp@gmail.com>`, and `Signed-off-by:
+Brian Masney <bmasney@redhat.com>`. There are no reporter, tester,
+reviewer, acknowledgement, link, `Fixes:`, or stable trailers. |
+| 1.3 | **Record:** The author reports a compiler diagnostic at `owl-
+pll.c:189`. The ARM macro compares its argument against 2000, while the
+driver supplies a `u8` whose maximum is 255. The message identifies
+`W=1` and gives the diagnostic. It names no affected kernel version or
+runtime symptom. |
+| 1.4 | **Record:** This is an explicit build fix. Its practical
+consequence is that enabling warnings as errors prevents the driver
+object from building. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 2.1 Inventory | `drivers/hid/hid-ids.h` gains three lines, including
-one blank line. `drivers/hid/hid-quirks.c` gains two. Total **+5/−0**,
-confined to HID. No function changes. |
-| 2.2 Before and after | The header hunk names vendor `0x3434` and
-product `0xd030`. The table hunk makes that USB pair select
-`HID_QUIRK_ALWAYS_POLL` during device setup. Previously the joystick
-interface followed normal open-driven polling. |
-| 2.3 Mechanism | Hardware interoperability. Scheduling interrupt-IN
-transfers allows the host to consume pending joystick reports while the
-interface has no listener. The reporter verified that doing so preserves
-keyboard input. The precise reason the receiver blocks its sibling
-interface is an inference about its firmware. [Hardware
-report](https://github.com/Keychron/qmk_firmware/issues/532) |
-| 2.4 Quality | The exact USB ID bounds the change. The flag applies to
-the receiver’s matching HID interfaces, so an otherwise idle endpoint
-can remain polled while active. That is the behavior exercised by the
-boot-parameter test. [USB match definition](/home/sasha/linux-
-cve/include/linux/hid.h:818) · [Quirk lookup](/home/sasha/linux-
-cve/drivers/hid/hid-quirks.c:1349) |
+| 2.1 | **Record:** One file, one hunk, `+1/−1`, entirely within
+`owl_pll_set_rate()`. [Changed call site](/home/sasha/linux-
+cve/drivers/clk/actions/owl-pll.c:189) |
+| 2.2 | **Record:** On the normal programmable-PLL path, the driver
+writes the rate register and then waits. The patch changes
+`udelay(pll_hw->delay)` to `udelay((unsigned long)pll_hw->delay)`.
+Fixed-frequency PLLs take an earlier return. |
+| 2.3 | **Record:** The diagnostic comes from the comparison inside the
+constant-argument arm of the `udelay()` macro. Clang diagnoses that
+expression even though the variable-delay path is used here. The cast
+retains every possible `u8` value and removes the narrow-type
+diagnostic. [ARM macro](/home/sasha/linux-
+cve/arch/arm/include/asm/delay.h:82) · [Field
+declaration](/home/sasha/linux-cve/drivers/clk/actions/owl-pll.h:32) |
+| 2.4 | **Record:** The fix is confined to the argument. Disassembly
+under identical `W=1` flags showed different register allocation and
+instruction ordering, but both objects load the same unsigned byte, pass
+it in `r0`, and call the same `arm_delay_ops.udelay` function after
+`regmap_write()`. |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 3.1 Blame | Both target hunks are insertions. Blame identifies
-neighboring entries, including `2884e21b1861` for the AULA receiver.
-`0b750b3baa2d` introduced the polling workaround, first present in the
-v3.18 release. Neither commit dates the Keychron failure. Its first
-affected kernel is unknown. |
-| 3.2 Fixes target | No `Fixes` trailer or identified kernel regression
-to trace. The report establishes affected hardware on Linux 7.3. |
-| 3.3 File history | Local precedents include the AULA receiver
-(`2884e21b1861`), SDINNOVATION keyboard (`cdb669a3b8f8`) and Anne Pro 2
-(`eea6b9207e9a`). Each has its own match. No companion change is needed
-for Keychron. |
-| 3.4 Author | The path-limited author search found this patch alone in
-the candidate’s `drivers/hid/` history and no match in local `HEAD`.
-Sharha also filed the hardware report. Kosina, the second signatory, is
-a listed HID maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:11598) |
-| 3.5 Prerequisites | The table, USB match macro, quirk bit and polling
-implementation all exist locally. The submission is standalone. |
+| 3.1 | **Record:** Blame attributes both the `u8 delay` field and its
+use here to `9831289f6f629` (“clk: actions: Add configurable PLL
+delay”). It replaced a fixed wait to support different S500 PLL delays.
+It first appeared in the v5.1 cycle and is an ancestor of local `HEAD`.
+This dates the source pattern, not the first compiler diagnostic. |
+| 3.2 | **Record:** There is no `Fixes:` target. I inspected the
+introducing commit identified by blame instead. |
+| 3.3 | **Record:** The two later local changes to this file were
+`bab79506fd16d` (redundant assignment) and `234b3015358e4` (rate
+determination). The local file still matches the candidate’s parent blob
+exactly. |
+| 3.4 | **Record:** Rosen Penev has other clock-driver build changes,
+including DaVinci `COMPILE_TEST` support and Nuvoton build coverage. The
+Actions-specific author search found only this patch. Brian Masney, the
+committer and second signatory, is listed as a common-clock maintainer.
+|
+| 3.5 | **Record:** No prerequisite was identified. The cast uses an
+existing C type, the underlying delay callback already accepts `unsigned
+long`, and the patch builds standalone. |
 
-### Phase 4 — Mailing list and hardware evidence
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID and
-found one revision, v1, posted October 28. The retrieved thread contains
-the patch and Kosina’s November 19 acceptance. It contains no objection,
-change request or stable nomination. [Patch thread](https://lore.kernel.
-org/all/20261028232945.20169-1-vsharha07@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` identified Sharha, HID maintainers Jiri
-Kosina and Benjamin Tissoires, `linux-input`, and `linux-kernel`. Kosina
-replied. [Original submission](https://lists.openwall.net/linux-
-kernel/2026/10/28/2669) |
-| 4.3 Bug report | One firsthand reporter documented the K4 HE on
-CachyOS Linux 7.3 with KDE Plasma, using official keyboard firmware
-1.1.1 and 1.2.0. Both holding the joystick open and setting
-`usbhid.quirks=0x3434:0xd030:0x00000400` restored reliable profile
-switching. Those are two tests by the same person. [Keychron issue
-532](https://github.com/Keychron/qmk_firmware/issues/532) |
-| 4.4 Series | The revision search and author search found one
-unnumbered patch. The receiver-and-joystick search returned the
-submission and maintainer reply. |
-| 4.5 Stable discussion | The stable archive search for `"Keychron Link"
-OR "3434:d030"` returned no results. The verdict rests on the hardware
-test and local code. |
+| 4.1 | **Record:** `b4 dig` matched the patch by patch ID. Brian Masney
+asked for a subject typo correction, clarification that the warning
+appears with `W=1`, and an updated assistance trailer. V2 addressed
+those points with the same code change. It was the latest revision
+found. The retrieved discussion contained no technical objection or
+stable nomination. [V1
+review](https://lore.kernel.org/all/aqSWlPP4YfAi15rE@redhat.com/) · [V2
+submission](https://lore.kernel.org/all/20260912000527.231245-1-
+rosenp@gmail.com/) |
+| 4.2 | **Record:** `b4 dig -w` confirmed the clock maintainers Stephen
+Boyd, Brian Masney, and Jerome Brunet, the Actions maintainers Andreas
+Färber and Manivannan Sadhasivam, and the clock, ARM, Actions, and
+kernel mailing lists were included. Masney replied. The recipient list
+establishes no review by the other recipients. |
+| 4.3 | **Record:** The author supplied the compiler diagnostic. The
+archive search found the submissions and review, with no separate bug
+report or affected-user count. |
+| 4.4 | **Record:** V2 was a single patch. The author-and-subject search
+returned V1 and V2, and the maintainer’s reply identified it as `1/1`.
+[Maintainer reply](https://lore.kernel.org/all/178965838714.360090.14541
+070378650623903.b4-ty@b4/) |
+| 4.5 | **Record:** A stable-list search for `owl-pll` and `delay`
+returned no matches. The verdict rests on the local build result. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 5.1 Functions | The patch modifies only ID definitions and
-`hid_quirks[]`. Its direct consumer is `hid_gets_squirk()`. [Table
-lookup](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:1363) |
-| 5.2 Callers | `usbhid_probe()` creates a HID device per matching USB
-interface and copies the receiver’s VID/PID. `hid_add_device()` and
-`__hid_device_probe()` look up quirks. This makes the new row effective
-during enumeration and binding. [USB probe](/home/sasha/linux-
-cve/drivers/hid/usbhid/hid-core.c:1371) · [HID probe](/home/sasha/linux-
-cve/drivers/hid/hid-core.c:2835) |
-| 5.3 Callees | `hid_generic_probe()` calls `hid_hw_start()`, which
-dispatches to `usbhid_start()`. With the quirk set, it marks input
-polling active and calls `hid_start_in()` to submit the interrupt-IN
-transfer. When the interface is unopened, `hid_irq_in()` skips input-
-event delivery and resubmits the successful transfer. `usbhid_close()`
-preserves quirked polling. [Start](/home/sasha/linux-
-cve/drivers/hid/usbhid/hid-core.c:1194) ·
-[Completion](/home/sasha/linux-cve/drivers/hid/usbhid/hid-core.c:274) ·
-[Close](/home/sasha/linux-cve/drivers/hid/usbhid/hid-core.c:748) |
-| 5.4 Reachability | The physical profile switch reaches the failure
-during ordinary keyboard use. The alternative joystick-open workaround
-also agrees with the local call chain: `joydev_open()` →
-`input_open_device()` → input device open → `hidinput_open()` →
-`hid_hw_open()` → `usbhid_open()`. [Joystick open](/home/sasha/linux-
-cve/drivers/input/joydev.c:257) · [USB HID open](/home/sasha/linux-
-cve/drivers/hid/usbhid/hid-core.c:682) |
-| 5.5 Similar patterns | The adjacent AULA wireless keyboard receiver
-uses the same two-line table pattern and flag. [Local quirk
-table](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:117) |
+| 5.1 | **Record:** `owl_pll_set_rate()` is the only modified function.
+|
+| 5.2 | **Record:** Its sole direct reference is the `.set_rate` entry
+in `owl_pll_ops`. The Owl PLL declaration macros attach those operations
+to clocks. The common clock framework dispatches through
+`core->ops->set_rate`. [Operations table](/home/sasha/linux-
+cve/drivers/clk/actions/owl-pll.c:194) · [Framework
+dispatch](/home/sasha/linux-cve/drivers/clk/clk.c:2507) |
+| 5.3 | **Record:** The callback obtains the PLL setting from
+`_get_pll_table()` or `owl_pll_calculate_mul()`, updates the register
+through `regmap_read()` and `regmap_write()`, then calls `udelay()`. |
+| 5.4 | **Record:** A runtime rate request can follow `clk_set_rate()` →
+`clk_core_set_rate_nolock()` → `clk_change_rate()` → the Owl callback.
+The build failure occurs while compiling the function and requires
+neither hardware nor a userspace clock request. |
+| 5.5 | **Record:** The only other `udelay()` in `drivers/clk/actions/`
+is `udelay(1)` in the reset driver. The similar Palmas and MMP clock-
+driver calls use `int` and `unsigned int` delay fields, respectively. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 6.1 Affected code | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile agrees. The local open-driven path is
-present, and the quirk table has no entry for `3434:d030`. |
-| 6.2 Backport difficulty | `git apply --check` passed for both the
-ordinary upstream diff and the supplied 20-line-context form. Only line
-offsets differed. No adjustment is required. |
-| 6.3 Equivalent fix | Searches by receiver name, numeric IDs and local
-file history found no equivalent quirk. The upstream candidate is not an
-ancestor of local `HEAD`. |
+| 6.1 | **Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+at `1a0388846138`. The uncast call is present at line 189, and the local
+32-bit ARM header defines `MAX_UDELAY_MS` as 2. |
+| 6.2 | **Record:** `git apply --check --verbose` passed. The checkout,
+`HEAD`, and candidate parent all have the same driver blob,
+`869690b79cc16`. No backport adjustment is needed. |
+| 6.3 | **Record:** Path-limited history found the configurable-delay
+introduction. The reproduced diagnostic confirms that no equivalent fix
+is effective in this checkout. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** in scope. The USB HID driver serves
-keyboards generally, but this change selects one receiver ID. Loss of
-the affected keyboard’s input is significant to its user. |
-| 7.2 Activity | The latest 20 local `drivers/hid/` commits include
-November keyboard, mouse, controller and transport fixes. The always-
-poll implementation predates this recent activity. |
+| 7.1 | **Record:** **PERIPHERAL**, in the requested classification. The
+affected file implements the Actions Semiconductor Owl PLL provider.
+`CONFIG_CLK_ACTIONS` includes `owl-pll.o` and depends on `ARCH_ACTIONS`
+or `COMPILE_TEST`. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/clk/actions/Kconfig:2) · [Object
+selection](/home/sasha/linux-cve/drivers/clk/actions/Makefile:3) |
+| 7.2 | **Record:** Local Actions clock history shows ongoing but
+intermittent maintenance, including rate-callback conversions in January
+2026. Blame shows the delay expression itself has persisted since 2019.
+|
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 8.1 Population | Users of the matching USB receiver with `usbhid`.
-Direct hardware evidence covers the K4 HE in 2.4 GHz mode. [Hardware
-report](https://github.com/Keychron/qmk_firmware/issues/532) |
-| 8.2 Trigger | The reporter observed the failure on every profile
-switch with the joystick interface unopened. A person using the keyboard
-can trigger it without kernel privileges. |
-| 8.3 Severity | **HIGH for the affected device.** Keyboard input stops,
-and a missed release can leave a key repeating. The documented impact is
-loss of keyboard control until recovery. |
-| 8.4 Trade-off | **High benefit, low regression risk.** The fix
-restores the keyboard after a routine user action. Its cost is polling
-otherwise idle interfaces on this receiver. The exact setting has
-hardware-test evidence. Its power impact was not measured. |
+| 8.1 | **Record:** The verified affected population is builders
+compiling the Actions clock driver for 32-bit ARM with Clang and extra
+warnings. The tested `multi_v7_defconfig` enables `ARCH_ACTIONS`,
+`CLK_ACTIONS`, and `CLK_OWL_S500`. |
+| 8.2 | **Record:** With Clang 21.1.8, compiling the object was
+sufficient. Default flags produced no diagnostic, `W=1` produced the
+warning, and `W=1e` made it fatal. Kbuild also enables `-Werror` through
+`CONFIG_WERROR`. There is no runtime trigger for this failure. [Warning
+selection](/home/sasha/linux-cve/scripts/Makefile.warn:113) · [Warnings-
+as-errors selection](/home/sasha/linux-cve/scripts/Makefile.warn:201) |
+| 8.3 | **Record:** **MEDIUM** severity. A strict build stops before
+producing the object. No runtime failure was reported in the patch
+discussion. |
+| 8.4 | **Record:** The benefit is concrete for strict ARM builds.
+Regression risk is very low because the cast preserves the delay value,
+as confirmed in the generated code, and leaves the driver interface
+intact. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for backporting includes a same-series hardware
-report, two successful workaround tests, a verified local polling path,
-an exact USB match, maintainer acceptance, and a clean apply. The trade-
-off is extra polling on that receiver. The first affected kernel,
-internal receiver firmware behavior, and power cost remain unverified. I
-did not run a local build or a patched 7.3.6 hardware test.
+**9.1 Record:** The evidence for backporting is the reproduced build
+error, successful patched build, exact preimage match, and value-
+preserving one-line change. The limiting factor is that default-warning
+builds already succeed. Hardware execution and the number of affected
+builders remain unverified. Neither is needed to establish the compiler
+failure.
 
-**9.2 Record:** The six requested criteria evaluate as follows. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7)
+**9.2 Record:** The local stable rules explicitly include build errors.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The reporter tested the exact ID
-and flag. Local static and parameter lookup feed that same bit to
-`usbhid_start()`. |
-| Real user bug | PASS | A K4 HE owner reproduced input loss and
-verified recovery. |
-| Important issue | PASS | Normal profile switching can disable the
-wireless keyboard. |
-| Small and contained | PASS | Five inserted lines in two HID files. |
-| No new feature or API | PASS | The change selects an existing quirk. |
-| Applies to this tree | PASS | Both patch-context checks succeeded
-against 7.3.6. |
+| Obviously correct and tested | PASS | Value-preserving cast,
+successful strict ARM object build, disassembly checked. |
+| Fixes a real user-affecting bug | PASS | The original object build
+exits with an error under `W=1e`. |
+| Important issue | PASS | Reproducible build blocker in a supported ARM
+configuration. |
+| Small and contained | PASS | One changed line in one driver callback.
+|
+| No new feature or API | PASS | Only the type of the delay argument
+expression changes. |
+| Applies to this tree | PASS | Exact parent blob, clean apply check,
+successful patched build. |
 
-**9.3 Record:** This qualifies as a device-specific hardware workaround
-in an existing driver.
+**9.3 Record:** The applicable exception is a **build fix**.
 
-**9.4 Record:** The tested workaround directly addresses the failure
-observed on this kernel series, and the checkout can take it without
-prerequisites or edits.
+**9.4 Record:** The verified strict-build failure and very low
+regression risk justify backporting this commit to v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, project-memory location, `HEAD`,
-release description and Makefile. No matching memory index was present.
-A path-limited subject search located the candidate on `origin/master`.
-`git show` confirmed its subject, body, author and three trailers. |
-| 2 | Inspected the complete upstream diff, blob IDs, statistics and
-both local insertion sites. Confirmed two ID definitions, one quirk
-entry and no function edits. |
-| 3 | Blamed both insertion neighborhoods and the USB HID start/open
-code. Read the original quirk and AULA commits. Ancestry checks
-established the polling implementation’s release boundary and presence
-in `HEAD`. Path-limited file, author and function-history searches plus
-`MAINTAINERS` established the precedents and roles above. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`, then read both messages in
-the saved mailbox. Read the linked hardware report. Direct lore web
-requests failed, but the mailbox fetch succeeded. Public-inbox POST
-searches returned the original thread and reported no matching stable-
-list messages. |
-| 5 | Used `git grep`, `rg` and source reads to follow ID matching,
-static and parameter lookup, USB probe, generic HID start, joystick
-open, interrupt completion, close and stop. Confirmed
-`HID_QUIRK_ALWAYS_POLL` is `BIT(10)`, equal to the tested `0x400`. [Flag
-definition](/home/sasha/linux-cve/include/linux/hid.h:406) |
-| 6 | Checked the target files against `HEAD`, searched the local source
-and history for an equivalent match, checked candidate ancestry, and ran
-both apply checks. Both hunks passed without modifying the checkout. |
-| 7 | Read HID and USB HID `MAINTAINERS` and Kconfig entries and
-inspected the latest 20 local HID commits. |
-| 8 | Compared the reporter’s trigger, recovery and test results with
-the local polling and completion paths. Severity, benefit and risk are
-assessments of those observations. |
-| 9 | Checked the six criteria against the local stable rules, upstream
-diff, hardware report and apply results. Firmware internals, first
-affected release, power consumption and independent execution on patched
-7.3.6 remain unverified. |
+| 1 | Located the candidate with a path-limited subject search. `git
+show -s --format=fuller` verified the subject, body, authorship, and
+complete trailers. |
+| 2 | `git show --numstat -p` established the single-line change. Read
+the local function, field declaration, and ARM macro. Compared both
+compilations with `llvm-objdump -dr` to verify the delay argument and
+call. |
+| 3 | Ran line-limited blame, inspected `9831289f6f629`, and checked
+ancestry against `v5.0`, `v5.1-rc1`, `v5.1`, and `HEAD`. Ran path-
+limited file, author, and function-name history searches and checked
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Direct web fetches failed, so I
+retrieved both complete threads with `lei q --no-save` and searched the
+public and stable archives. The retrieved messages verified revisions,
+recipients, review feedback, and single-patch scope. |
+| 5 | Semcode was unavailable. `git grep` and source reads traced the
+operations table, S500 clock registration, framework dispatch, callees,
+and neighboring delay calls. |
+| 6 | Checked the exact release tag, Makefile version, driver blob IDs,
+working-tree contents, related history, and forward patch applicability.
+|
+| 7 | Read the Actions Kconfig, Makefile, and maintainer entries.
+Inspected the latest 20 local commits under `drivers/clk/actions/`. |
+| 8 | Built only `drivers/clk/actions/owl-pll.o` from isolated v7.3.6
+sources. Initial scratch setup omitted several Kbuild inputs. After
+restoring them from `HEAD`, the default, `W=1`, and `W=1e` checks
+completed. The original strict build exited 2 at line 189. Patched `W=1`
+and `W=1e` builds exited 0 without diagnostics. |
+| 9 | Checked the local stable rules and mainline ancestry. Removed the
+scratch directory and verified the checkout’s driver still matched
+`HEAD`. No full kernel link or hardware test was performed. |
 
 **YES**
 
- drivers/hid/hid-ids.h    | 3 +++
- drivers/hid/hid-quirks.c | 2 ++
- 2 files changed, 5 insertions(+)
+ drivers/clk/actions/owl-pll.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 97b972accac18..a60351d7475cf 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -798,6 +798,9 @@
- #define USB_VENDOR_ID_KENSINGTON	0x047d
- #define USB_DEVICE_ID_KS_SLIMBLADE	0x2041
+diff --git a/drivers/clk/actions/owl-pll.c b/drivers/clk/actions/owl-pll.c
+index 869690b79cc16..5e30ce35f2f5e 100644
+--- a/drivers/clk/actions/owl-pll.c
++++ b/drivers/clk/actions/owl-pll.c
+@@ -186,7 +186,7 @@ static int owl_pll_set_rate(struct clk_hw *hw, unsigned long rate,
  
-+#define USB_VENDOR_ID_KEYCHRON		0x3434
-+#define USB_DEVICE_ID_KEYCHRON_LINK	0xd030
-+
- #define USB_VENDOR_ID_KWORLD		0x1b80
- #define USB_DEVICE_ID_KWORLD_RADIO_FM700	0xd700
+ 	regmap_write(common->regmap, pll_hw->reg, reg);
  
-diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
-index 952e1aec1ab69..dbc40bb9c3adf 100644
---- a/drivers/hid/hid-quirks.c
-+++ b/drivers/hid/hid-quirks.c
-@@ -117,6 +117,8 @@ static const struct hid_device_id hid_quirks[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_INNOMEDIA, USB_DEVICE_ID_INNEX_GENESIS_ATARI), HID_QUIRK_MULTI_INPUT },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_JESS, USB_DEVICE_ID_AULA_MINI_60_HE_PRO),
- 		HID_QUIRK_ALWAYS_POLL },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_KEYCHRON, USB_DEVICE_ID_KEYCHRON_LINK),
-+		HID_QUIRK_ALWAYS_POLL },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_PIXART_USB_OPTICAL_MOUSE_ID2), HID_QUIRK_ALWAYS_POLL },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_EASYPEN_M406), HID_QUIRK_MULTI_INPUT },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_EASYPEN_M506), HID_QUIRK_MULTI_INPUT },
+-	udelay(pll_hw->delay);
++	udelay((unsigned long)pll_hw->delay);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
