@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873227;
-	b=r3vCU2MoslBgVD0XWe7bJ3WVPowr0UWWWPHWlro73cWAtBkLDKCCjSuCfSxPZy3F701P
-	 97J0Zf1OQILPGt+li1Z9KeSym5N4pUaG/js+Pi7BfNqY+ajnLitRjWDWzsCFg890Gipfg
-	 labl38l1/IJv1EuDzdyXL6QK8qttSwVd/Szau/A6pH7Xyl4np+D7Vhu/RR6ovftEGumTY
-	 y9iajHRf88hQmiYCyZIU0NIUMWDxxeQ3k9VtJseB6XV0uu+OCTQhpZjBcXggaHIa43+4v
-	 8EnE8LhYAVo0kDeHlgK0Io03GNLFnVwyZHUWmLdHGdW7FaZmgyBvhkkU89y9XjzYkeg==
+	t=1797873229;
+	b=jkjxITy7c+ymm/1Y+KeL06MZ4cFxphYk0jhbfUmLQ4Jz3YnawN/noGO0qEtXOB6vwBWA
+	 sTI0nSQDmBu3vEHdOLcSReIm+Y0iyNi0ipKDINZYsU4mRaa3Tcpxtlv3QBz1YGo5Md682
+	 wpxPqrAru1SGgEQpXPmi7qypGyot04UBDRouuF7qJXc/cNhBwU3iHDWnAnm1ASYDnEIBs
+	 BPB7UL+0TQX+1+Gay755n3e2H8eA2tw0GzatY8EMls8wL/0QQENO3LV+v1lgMJV/9MtPz
+	 D7520/WxvBNQTBPtX+8iGg66cY5WoLZh2TtRuucrK+2DsCNf4pRLYjkmJ0ej0M8DgrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873229;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=F/UYd5RrGScd0qsVRGgcyAdvixtDoE7hLuikI7go/Kc=;
-	b=PpimdrJLKQn6DGXos1+1wVod8+DaaKN1p/F1mn52KWTm6B9LswqN8M5SbDeCv6tFuEev
-	 Z/f6GFuT9EJFnzDp79eYtUIkuXtk6V8XK6ikQyv9lskqZB1JnYrO3xrJprKBw72+a+o2L
-	 G6rQ+9uLTXjIu6SG213BPGgkyEb07eWChWi07l7CyQQHLEG8cr+msIjoidY8OKvNHAmEl
-	 w5IwkoU/RGeix+msLU+F227SuLCRvUcb/Rn6aXWIbvtMuU1x3jalBzZX7pESDiRp8MFdJ
-	 p8a3IE1U412syA+76cqkxSEi5dXbC4mgyrALyqBpTvFMbMe9ROwyVbJewHXderGcrDg==
+	bh=pFEwEx4nj9UXG8Udz8AKKxfQrASvbREwMAoR1jEmhew=;
+	b=s+NOhCpfyVvrpQ9yv0RZm0fuQk8BmJxWaqx55dXe0jYa/WUmCWUiHpjEjzqBaRL6aq5O
+	 fGhBhkwXzQxvXyleDlt5AeiKIWFxjJazNlu9ASpif2FBYOA7ded+zozSbzX8wDghjGYbk
+	 8lBpk0XWhhM61VnGCME5nCDMbBwfYb+MBNCjG/hiPwlmb7iXxsf2HLI8GEPvPhd0r+/Rs
+	 PGvAiJI01JJtAmHHsr9p9BY4NWZO3Vsvmf8nMAdyHenp+5e1BqUYFcSGgFGHacwnWJ1Wh
+	 wb9xe5k1apvG5xW1sguSJJ9WeR/uZDWHrpH7ahzXEl85/uEn0RWKGCw+nxmvDqqDIvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQpOhmt2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TCVwL7/I";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3940A606A6AD;
-	Mon, 21 Dec 2026 17:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D051606A31A;
+	Mon, 21 Dec 2026 17:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQpOhmt2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE4E81F000DB;
-	Mon, 21 Dec 2026 17:13:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCVwL7/I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 742C91F000DB;
+	Mon, 21 Dec 2026 17:13:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873226;
-	bh=F/UYd5RrGScd0qsVRGgcyAdvixtDoE7hLuikI7go/Kc=;
+	s=k20260515; t=1797873228;
+	bh=pFEwEx4nj9UXG8Udz8AKKxfQrASvbREwMAoR1jEmhew=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WQpOhmt2pS2DDbMJ+m5hhRMB7UaG3Afc67KgIXzm61qLer+zczOGLmq3jaXs/+BGD
-	 HEt8mbtHg0umc6KXrKSXS/kEYXecu1x185KC5s6bagJM3mdav3Sm7ncuJyP6k+a/tV
-	 aHkSBSLkso31d2xQ4OO5Q0z1LGP5MSFpVokRPTO0xVS/3wIC0O6KMIgV7ANu4ByHZ/
-	 8ELG4NnC1OEL+lh9jSr32ImCZ+tDkwITKPy+YN9wuql0S0/la+8sI0ihWlQgOMANYB
-	 vZ2sbpqfEbY1oUYUL4ERy2lHBpfqH0ec84oN5Oexg7FaqBtuxoLzLJ+P2N00zab7k5
-	 qWjrjMpFwvnbQ==
+	b=TCVwL7/Ij93dSkSFrFbOVNILhfaf6SWVAP8SLcWs/PD+GG3I90rD1XBiFrpg2gaQm
+	 O2S8SLsuP3tWAnJ6TShO2+B1Y8TQfSbDaEDb+1p3TARJpo7r5p8z711A5Spk+zeIh5
+	 2R/pbHxwhaZ3CvIku8kHGdp1sU8htyVDYbMQCoNVMA/8YhwGb94tuXrEdOu3mklExa
+	 Sp0T337+3zccU68Xey1YNbY8NiYc1zVaLJMkTH0CIYGYFHP994oVz6xOcW2SBfNzNT
+	 DO2k0I0X3sXhKFDp+CizcoJPSzsSQButBpr0KTNRSGJr2lXjskNd/djzlujHGnKgyy
+	 DVq6dA0EhfHrA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
+	syzbot+ac648b0525be1feba506@syzkaller.appspotmail.com,
 	Sasha Levin <sashal@kernel.org>,
-	dmaengine@vger.kernel.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: bestcomm: gen_bd: fix out-of-bounds access in PSC parameter lookup
-Date: Mon, 21 Dec 2026 11:48:52 -0500
-Message-ID: <20261221171316.1184659-17-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211: fix potential ack-skb leak on error path
+Date: Mon, 21 Dec 2026 11:48:53 -0500
+Message-ID: <20261221171316.1184659-18-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,301 +75,193 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit a8d1f582fae8231bd0cf66164ef140cd410382d4 ]
+[ Upstream commit 5cb31978dddd15e51112500000d48f02279118bb ]
 
-The bcom_psc_params[] array has 6 entries (indices 0-5), but
-bcom_psc_gen_bd_rx_init() checked against MPC52xx_PSC_MAXNUM which can
-be 12 when CONFIG_PPC_MPC512x is set, allowing indices 6-11 to pass
-and read past the array. The tx init function had no bounds check at
-all.
+In case this warning hits, which shouldn't but could at
+least due to an unrelated mesh bug, an ack SKB will not
+be freed correctly if present. Fix that.
 
-A malformed device tree with a large cell-index could therefore trigger
-an out-of-bounds read. The garbage initiator and ipr values would then
-be used for MMIO writes via out_8(&bcom_eng->regs->ipr[...], ...),
-potentially causing out-of-bounds MMIO accesses.
-
-Assisted-by: LLM
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260915072608.57887-1-rosenp@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Reported-by: syzbot+ac648b0525be1feba506@syzkaller.appspotmail.com
+Link: https://patch.msgid.link/20260922144845.729cf61a017b.Iabf0248920a1e70c9f6f321fbf163fc10e5f0884@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a8d1f582fae82` to the checked-out Linux v7.3.6 tree**
-(`1a0388846138e`). Its MPC5200 audio probe calls both BestComm helpers
-with the same device-tree index before checking either result. The patch
-makes both helpers reject an invalid index before reading the six-entry
-table. It applies cleanly, cross-compiles for PowerPC, and passed a
-boundary test for both helpers.
+# Should "wifi: mac80211: fix potential ack-skb leak on error path" be
+backported to 7.3.6?
 
-### Phase 1 — Commit message
+Yes. It is a one-line, maintainer-written fix for a syzbot report that
+has a C reproducer, it applies cleanly to this tree, and the risk is
+close to zero. I could not trace exactly how syzbot's reproducer reaches
+the changed path; the details are under Phase 5.
 
-- **1.1 Record:** `dmaengine: bestcomm: gen_bd` · `fix` · bound the
-  receive and transmit PSC parameter lookups.
-- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
-  off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-by: Frank Li
-  <Frank.Li@nxp.com>`, the `Link` below, and `Signed-off-by: Vinod Koul
-  <vkoul@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailer. [Original submission](https://patc
-  h.msgid.link/20260915072608.57887-1-rosenp@gmail.com)
-- **1.3 Record:** The author identifies two defects. RX uses a platform
-  limit that can exceed the table length. TX reads the table without
-  checking the index. The message describes a possible invalid MMIO
-  write and gives no observed crash, trace, or affected release.
-- **1.4 Record:** This is an explicit bounds fix. The diff directly
-  addresses both reads described in the message.
+The tree is v7.3.6. The upstream commit is 5cb31978dddd1 and first
+shipped in v7.4-rc1.
 
-### Phase 2 — Diff
+## Phase 1: Commit message
+- **1.1 Subject:** subsystem `wifi: mac80211:`, verb "fix", intent: an
+  ack skb leaks on the error path.
+- **1.2 Tags:**
+  - Reported-by: syzbot+ac648b0525be1feba506
+  - Link: patch.msgid.link/20260922144845…
+  - Signed-off-by: Johannes Berg (mac80211 maintainer)
+  - No Fixes:, Cc: stable, Reviewed-by or Tested-by tags.
+- **1.3 Body:** when the `WARN_ON(!chanctx_conf)` in
+  `ieee80211_tx_skb_tid()` fires, the ack skb attached to the frame is
+  not released. The author says this "shouldn't but could" happen, "at
+  least due to an unrelated mesh bug".
+- **1.4 Hidden fix?** No. It is an explicit leak fix.
 
-- **2.1 Record:** One file, `drivers/dma/bestcomm/gen_bd.c`, with four
-  lines added and one removed across two initialization helpers.
-- **2.2 Record:** In `bcom_psc_gen_bd_rx_init()`, the rejection
-  threshold changes from `MPC52xx_PSC_MAXNUM` to
-  `ARRAY_SIZE(bcom_psc_params)`. In `bcom_psc_gen_bd_tx_init()`, the
-  same check now precedes the first lookup. Both return `NULL` on
-  rejection. [Local helper definitions](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/gen_bd.c:315)
-- **2.3 Record:** The table has entries 0–5. With `CONFIG_PPC_MPC512x`,
-  the old RX limit is 12, so it admits 6–11. TX lacks a guard in either
-  configuration. Both reset routines subsequently use the retrieved
-  initiator to index the 32-byte `ipr` register array. An invalid MMIO
-  write is therefore possible if initialization reaches that write and
-  the retrieved initiator is out of range. [Platform
-  limit](/home/sasha/linux-
-  cve/arch/powerpc/include/asm/mpc52xx_psc.h:27) · [Register
-  definition](/home/sasha/linux-
-  cve/arch/powerpc/include/asm/mpc52xx.h:92)
-- **2.4 Record:** The checks precede task allocation and use the
-  caller’s existing failure convention. The valid path retains the same
-  lookup and arguments. Regression risk is low.
+## Phase 2: Diff
+- **2.1 Scope:** net/mac80211/tx.c, +1/−1, in `ieee80211_tx_skb_tid()`
+  only. Single-line surgical fix.
+- **2.2 Before and after:** on the non-MLD path with no channel context,
+  the skb used to be freed with `kfree_skb()`. Now it goes through
+  `ieee80211_free_txskb()`. That function calls
+  `ieee80211_report_used_skb(…, dropped=true)` and then
+  `dev_kfree_skb_any()`. The report call removes the `status_data_idr`
+  entry from `local->ack_status_frames` and handles the ack skb
+  (reported as not acked). It also handles MLME_CONN_TX and
+  `status_data` frames.
+- **2.3 Category:** resource leak, of both an IDR entry and the cloned
+  ack skb. The leftover IDR entry triggers `WARN_ONCE("Have pending ack
+  frames!")` in `ieee80211_free_ack_frame()` when the hardware is freed
+  (main.c:1755 here).
+- **2.4 Quality:** obviously correct. `ieee80211_free_txskb()` is
+  mac80211's standard way to drop a TX skb. The same caller already uses
+  it on its other error path: offchannel.c:1048, after
+  `ieee80211_start_roc_work()` fails. The context is safe because the
+  rcu lock is already dropped and `dev_kfree_skb_any` works in any
+  context. No regression risk is apparent.
 
-### Phase 3 — Git history
+## Phase 3: Git history
+- **3.1 Blame:** the lines come from eef25a6679adb3 ("remove band from
+  TX info in MLO", 2022). The same `WARN_ON(!chanctx_conf)` +
+  `kfree_skb()` pattern already existed in the older inline version in
+  ieee80211_i.h. The bug is long-standing and present here.
+- **3.2 Fixes: tag:** none, so nothing to follow.
+- **3.3 Related commits:** the companion fix 930336208fe2c ("mesh: don't
+  send peering close in listen") was posted 8 seconds earlier for a
+  different syzbot report. The two are independent. 930336208fe2c is not
+  in 7.3.6 either, and this fix does not need it.
+- **3.4 Author:** Johannes Berg, the mac80211 maintainer.
+- **3.5 Dependencies:** none. It only uses `ieee80211_free_txskb()`,
+  which already exists here.
 
-- **3.1 Record:** Blame identifies `7ba6d6dc8d58` as introducing the
-  six-entry table, RX check, and unchecked TX lookup in v2.6.27. The RX
-  limit first widened in v2.6.34 through `e9cb0a49247e`. Both commits
-  are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes` trailer to follow. The two origins
-  above were independently verified against adjacent release tags.
-- **3.3 Record:** Local file history shows the driver move, an SPDX
-  edit, and `adec566b05288`, which changed descriptor clearing to
-  `memset_io()`. None corrected the PSC lookups.
-- **3.4 Record:** Rosen Penev has other DMA contributions, including
-  BestComm changes. Local `MAINTAINERS` lists Vinod Koul as the DMA
-  maintainer and Frank Li as reviewer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:7700)
-- **3.5 Record:** Two nearby upstream commits, `152fd3f4a2456` and
-  `1ff9bed1b5547`, split the table declaration and made the generic init
-  helpers static, respectively. Neither is a prerequisite. The bounds
-  patch applied and compiled against the local definitions without
-  either cleanup.
+## Phase 4: Mailing list
+- **4.1** `b4 dig` found a single v1 (2026-09-22) with no replies in the
+  thread, so there were no objections and no stable nomination.
+- **4.2** Recipients: linux-wireless and syzbot.
+- **4.3** The syzbot report (extid ac648b0525be1feba506) is titled
+  "WARNING in ieee80211_free_ack_frame (2)". It has had a C reproducer
+  since 2021-11 and was seen on upstream, net and net-next up to
+  2026-07. The sample trace runs through the hwsim netns-exit teardown.
+  The syzbot page lists 5cb31978dddd as the fix commit.
+- **4.4** This is a standalone patch, not part of a series.
+- **4.5** I did not search the stable list. I grepped ~/stable-
+  queue/queue-7.3 for this fix and the mesh companion and found neither.
 
-### Phase 4 — Mailing-list evidence
+## Phase 5: Code semantics
+- **5.1–5.3 Paths:** `ieee80211_tx_skb_tid()` sends every internal
+  management frame through `ieee80211_tx_skb()`, from about 40 call
+  sites. Only one path attaches an ack skb before calling it:
+  `ieee80211_mgmt_tx()` (offchannel.c:1024–1032), reached from nl80211
+  `NL80211_CMD_FRAME`. SMPS, TTLM and UHR-OMP frames carry
+  `status_data`, and with this fix they also get their "dropped" status
+  callback.
+- **5.4 Reachability:** `ieee80211_mgmt_tx()` checks the channel context
+  under the wiphy lock before it sends. I could not work out how
+  syzbot's reproducer reaches the WARN with an ack skb attached (marked
+  UNVERIFIED below). The syzbot page does credit this commit as the fix.
+- **5.5 Similar patterns:** the same caller's ROC error path already
+  uses `ieee80211_free_txskb()`.
 
-- **4.1 Record:** `b4 dig` matched v4 by patch ID. Its revision search
-  found v2–v4, and a subject search recovered v1. Frank Li requested
-  that v2’s changes be split, then specifically questioned v3’s omission
-  of the TX check. V4 restored that check and received his review. An
-  automated v4 comment flagged the placement of the pre-existing `struct
-  psc;` declaration. The reviewed thread contains no NAK or stable
-  nomination.
-  [v1](https://patch.msgid.link/20260530030152.49759-1-rosenp@gmail.com)
-  · [v2 review](https://lore.kernel.org/r/aqQncwl99bTdW3av@SMW015318/) ·
-  [v3 review](https://lore.kernel.org/r/aqga2QY7UyRQuold@SMW015318/) ·
-  [v4 thread](https://lore.kernel.org/r/20260915072608.57887-1-
-  rosenp@gmail.com/)
-- **4.2 Record:** `b4 dig -w` identified Koul, Li, `dmaengine`, and
-  `linux-kernel` among the recipients. Li supplied the review and Koul
-  confirmed mainline application.
-- **4.3 Record:** The commit link leads to the patch submission.
-  Searches found patch discussion but no independent incident report,
-  hardware test result, or affected-user count.
-- **4.4 Record:** The maintainer’s reply identifies the patch as 1/1.
-  The earlier revisions are alternatives to the final patch, with no
-  companion patch required.
-- **4.5 Record:** Searches by stable list ID, stable recipient, subject,
-  and table name found no stable-specific discussion. This did not
-  affect the recommendation.
+## Phase 6: This tree
+- **6.1** The buggy code is present at net/mac80211/tx.c:6654–6656. The
+  function signature differs from mainline: no `sta` argument here.
+- **6.2** `git apply --check` succeeds, with "Hunk #1 succeeded at 6653
+  (offset 101 lines)". It applies cleanly.
+- **6.3** No earlier fix for this is in the tree.
 
-### Phase 5 — Code semantics
+## Phase 7: Subsystem
+mac80211 is an important subsystem: every softmac Wi-Fi driver uses it.
+It is actively developed.
 
-- **5.1 Record:** The only modified functions are
-  `bcom_psc_gen_bd_rx_init()` and `bcom_psc_gen_bd_tx_init()`.
-- **5.2 Record:** A checkout-wide C-source search found one direct
-  caller of each, `mpc5200_audio_dma_create()`. It calls RX, then TX,
-  then tests both task pointers. **An RX rejection alone cannot protect
-  TX.** [Call sequence and error handling](/home/sasha/linux-
-  cve/sound/soc/fsl/mpc5200_dma.c:353)
-- **5.3 Record:** Each wrapper passes its table values to the
-  corresponding generic initializer. That initializer allocates a task,
-  saves the initiator and priority, and calls reset. Both resets use the
-  saved values in `out_8()`. [RX write](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/gen_bd.c:151) · [TX write](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/gen_bd.c:235)
-- **5.4 Record:** The MPC5200 I²S and AC’97 platform probes both call
-  `mpc5200_audio_dma_create()`. It checks the presence and length of
-  `cell-index`, reads its value, and passes it to both helpers without a
-  range check. With the patch, an invalid index reaches the caller’s
-  existing `-ENODEV` path. This establishes device-probe reachability.
-  No ordinary unprivileged userspace trigger was verified. [Property
-  handling](/home/sasha/linux-cve/sound/soc/fsl/mpc5200_dma.c:337) ·
-  [I²S probe](/home/sasha/linux-cve/sound/soc/fsl/mpc5200_psc_i2s.c:171)
-  · [AC’97 probe](/home/sasha/linux-
-  cve/sound/soc/fsl/mpc5200_psc_ac97.c:269)
-- **5.5 Record:** RX and TX account for all accesses indexed by
-  `psc_num` in this table. Nearby BestComm FEC and ATA register writes
-  use fixed initiator constants.
+## Phase 8: Impact and risk
+- **8.1 Who is affected:** mac80211 users. Triggering needs
+  `CAP_NET_ADMIN`, which syzbot gets through hwsim in a user namespace.
+- **8.2 Trigger:** rare, since it requires a WARN path that "shouldn't"
+  fire.
+- **8.3 Severity:** medium. An skb and an IDR entry leak and a WARN
+  fires at teardown; with `panic_on_warn` set, that WARN becomes a
+  crash.
+- **8.4 Risk vs benefit:** small benefit against essentially zero risk.
 
-### Phase 6 — Local applicability
+## Phase 9: Synthesis
+- **9.1 Evidence:**
+  - For: syzbot report with a C reproducer, written by the maintainer,
+    one line, uses the standard API, applies cleanly, and the bug has
+    existed for a long time.
+  - Against: the trigger is rare, and nobody asked for it in stable.
+  - Open question: the exact reproducer path.
+- **9.2 Stable rules:**
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
-  Makefile confirms 7.3.6. Both faulty lookups are present in its
-  source.
-- **6.2 Record:** `git apply --check --verbose` accepted the exact
-  upstream diff. Both hunks matched four lines earlier in the local
-  file. No edit or prerequisite was needed.
-- **6.3 Record:** Inspection of the current helpers, the caller, and
-  path-limited history found no equivalent guard.
+| # | Rule | Result |
+|---|------|--------|
+| 1 | Obviously correct and tested | PASS |
+| 2 | Fixes a real bug | PASS (leak plus WARN, syzbot) |
+| 3 | Important issue | PASS, marginally (medium: leak plus WARN) |
+| 4 | Small and contained | PASS (1 line) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS (clean, with offset) |
 
-### Phase 7 — Subsystem
+- **9.3 Exception category:** none applies.
 
-- **7.1 Record:** **PERIPHERAL.** The affected code is the Freescale
-  MPC5200 BestComm DMA driver, reached here through PSC audio. Both
-  audio configurations select `PPC_BESTCOMM_GEN_BD`. [Audio
-  Kconfig](/home/sasha/linux-cve/sound/soc/fsl/Kconfig:227) · [BestComm
-  Kconfig](/home/sasha/linux-cve/drivers/dma/bestcomm/Kconfig:6)
-- **7.2 Record:** The last 20 local BestComm changes show intermittent
-  maintenance. The most recent change to `gen_bd.c` in this checkout was
-  the unrelated 2021 descriptor-clearing fix.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The verified population is systems probing MPC5200
-  BestComm PSC audio. The RX mismatch additionally requires
-  `CONFIG_PPC_MPC512x`; the TX defect is independent of that option.
-- **8.2 Record:** The trigger is an out-of-range firmware-supplied PSC
-  index during device probe. The call sequence requires no race. Its
-  frequency in deployed device trees is unknown.
-- **8.3 Record:** **HIGH** for the affected probe path. The out-of-
-  bounds table read follows directly from the code. An unintended MMIO
-  write is a conditional consequence. No hardware corruption or system
-  crash was verified.
-- **8.4 Record:** The benefit is eliminating a reachable memory-safety
-  fault before hardware initialization. The risk is low because both
-  checks derive from the actual table length, preserve valid ports, and
-  use error handling the caller already implements.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes the verified probe
-  path, both defects in local source, subsystem review, clean
-  application, a PowerPC cross-build, and passing boundary tests. The
-  limiting factors are the platform-specific exposure and lack of a
-  documented field incident. Hardware behavior after an erroneous MMIO
-  access remains unverified.
-- **9.2 Record:** The six requested criteria were checked against the
-  local rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both patched wrappers passed
-valid- and invalid-index checks. Driver and callers cross-compiled for
-PowerPC. |
-| Fixes a real bug affecting users | PASS | Both audio probes pass a
-firmware value to the unchecked TX lookup. |
-| Important issue | PASS | Out-of-bounds read feeding hardware register
-programming. |
-| Small and contained | PASS | One file, two helpers, +4/−1 lines. |
-| No new feature or API | PASS | Existing signatures and `NULL` failure
-convention are preserved. |
-| Applies to this tree | PASS | Exact upstream diff passed the forward
-applicability check. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness fix.
-- **9.4 Record:** The standalone patch is suitable for the checked-out
-  v7.3.6 tree.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked `git describe HEAD`, the Makefile, and `git show -s
---format=fuller` for the candidate. These established the target,
-subject, body, author, committer, and trailers. The matching project
-directory had no memory index. |
-| 2 | Inspected the upstream diff and numstat, local table, both
-wrappers, both resets, and the PowerPC register and limit definitions.
-Verified the line counts, both guard changes, and conditional MMIO
-consequence. |
-| 3 | Ran line-limited blame on the wrappers, table, and platform limit.
-Checked ancestry against HEAD and adjacent release tags. Read path-
-limited file and author histories, the nearby diffs, and `MAINTAINERS`.
-|
-| 4 | Ran `b4 dig` in lookup, revision, recipient, and mbox modes. Read
-the archived revisions and replies and searched for related reports and
-stable-list messages. Direct web fetches failed. b4 recovered the
-archive evidence, including after initializing its configuration for the
-supplemental searches. |
-| 5 | Semcode was unavailable. Used `git grep` and direct source
-inspection to verify callers, probe ordering, property handling, error
-propagation, reset operations, and sibling driver patterns. |
-| 6 | Checked the upstream diff with `git apply --check --verbose`,
-applied it without fuzz to a disposable source copy, and checked local
-history for an equivalent change. |
-| 7 | Inspected the BestComm and audio Kconfig entries, Makefiles, and
-the last 20 path-limited BestComm commits. |
-| 8 | Cross-compiled the patched driver, shared DMA caller, and both
-audio probe objects. After correcting the initial test configuration,
-verified that `PPC_MPC52xx`, `PPC_MPC512x`, both audio drivers, and
-`PPC_BESTCOMM_GEN_BD` were enabled together. A separate host test using
-the patched wrapper bodies and stubbed hardware callees verified correct
-forwarding for all six valid IDs and rejection of all eight invalid test
-cases before delegation. |
-| 9 | Compared the evidence with the local stable rules. Removed the
-disposable build and test files and verified the reviewed driver files
-were unchanged. Initial sandbox launches had failed from temporary inode
-exhaustion; the checks subsequently completed. |
-
-**Unverified:** No physical-board run, field-incident count, observed
-hardware corruption, or unprivileged trigger was established. The
-decision rests on the verified out-of-bounds lookup in the local probe
-path.
+## Verification
+- [Phase 1] `git show 5cb31978dddd1`: the tags are as listed above.
+- [Phase 2] `ieee80211_free_txskb()` (status.c:1388) calls
+  `report_used_skb()`, whose `status_data_idr` branch handles the ack
+  skb, and then frees.
+- [Phase 3] `git blame`: the lines come from eef25a6679adb3 (2022), and
+  the same pattern exists in the older inline ieee80211_i.h version.
+- [Phase 3] Mesh companion 930336208fe2c: the mesh plink frames it
+  touches set NO_ACK and attach no ack skb, so it is independent of this
+  fix.
+- [Phase 4] `b4 dig -a`/`-w`/`-m`: single v1, one message in the thread,
+  sent to linux-wireless and syzbot.
+- [Phase 4] syzbot page: "WARNING in ieee80211_free_ack_frame (2)", has
+  a C reproducer, and lists 5cb31978dddd as the fix commit.
+- [Phase 5] grep: `ieee80211_mgmt_tx()` is the only path that attaches
+  an ack skb and then calls `ieee80211_tx_skb_tid()`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeds. `git
+  describe --contains`: v7.4-rc1.
+- UNVERIFIED: the exact sequence by which syzbot's reproducer reaches
+  the WARN with an ack skb attached.
+- UNVERIFIED: whether syzbot has seen the crash stop since the fix
+  landed.
 
 **YES**
 
- drivers/dma/bestcomm/gen_bd.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ net/mac80211/tx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/dma/bestcomm/gen_bd.c b/drivers/dma/bestcomm/gen_bd.c
-index 61b5746e1a972..7bbe9cd7b39ce 100644
---- a/drivers/dma/bestcomm/gen_bd.c
-+++ b/drivers/dma/bestcomm/gen_bd.c
-@@ -321,7 +321,7 @@ static const struct bcom_psc_params bcom_psc_params[] = {
- struct bcom_task * bcom_psc_gen_bd_rx_init(unsigned psc_num, int queue_len,
- 					   phys_addr_t fifo, int maxbufsize)
- {
--	if (psc_num >= MPC52xx_PSC_MAXNUM)
-+	if (psc_num >= ARRAY_SIZE(bcom_psc_params))
- 		return NULL;
- 
- 	return bcom_gen_bd_rx_init(queue_len, fifo,
-@@ -342,6 +342,9 @@ EXPORT_SYMBOL_GPL(bcom_psc_gen_bd_rx_init);
- struct bcom_task *
- bcom_psc_gen_bd_tx_init(unsigned psc_num, int queue_len, phys_addr_t fifo)
- {
-+	if (psc_num >= ARRAY_SIZE(bcom_psc_params))
-+		return NULL;
-+
- 	struct psc;
- 	return bcom_gen_bd_tx_init(queue_len, fifo,
- 				   bcom_psc_params[psc_num].tx_initiator,
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 5854979be1958..25a4050450058 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -6666,7 +6666,7 @@ void ieee80211_tx_skb_tid(struct ieee80211_sub_if_data *sdata,
+ 			rcu_dereference(sdata->vif.bss_conf.chanctx_conf);
+ 		if (WARN_ON(!chanctx_conf)) {
+ 			rcu_read_unlock();
+-			kfree_skb(skb);
++			ieee80211_free_txskb(&sdata->local->hw, skb);
+ 			return;
+ 		}
+ 		band = chanctx_conf->def.chan->band;
 -- 
 2.53.0
 
