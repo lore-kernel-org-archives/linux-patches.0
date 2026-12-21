@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870187;
-	b=RIZydWnEtt0p3v4mDXU6CXdm+y1NtSnlP9asvaZCcxNrxYRQq6m9M6ITrl+cuSfLa6DU
-	 MTJTE4ZEX0peGvOxJkBQqtvYnYCM9jp6tthWqc56dkiPjgI2WIQYp4e7phJTIr6gVUm3T
-	 vmS6hG/DYVueMJEJkJnxWQ3hQoaEW13MtOr37wFiL0dRdRNZbE2Uao8EtBtkjg4XTOe7o
-	 2Sk3Y2DU6H+BCSP+NZN3bHyW+c8Aw5c36GW/JIGReSm8W0igjQQQhCa1Q8Zs208it3LNu
-	 m3GDJ0KWBQOSFyQywSjNBZ8F4WCIxf/FTw8s+etyXBLVEC9fL1xLWFqVHnD6+un3jrg==
+	t=1797870190;
+	b=Dv3JObehQIkTtlGovdX5HZL+y6zLhFBttbEWNQAhL0Wi82QH3BoZiOgdaPfgYU5ATpd+
+	 jQw4Y62+Mk9FlSLgqiBNWDSxSKLpsuC5+yqZTvfcGGpPXUg3ZaBH1cTp+39lzjq4EFgSW
+	 877QJxL38BpYVw4BEIQKkJTFneUHga0jc8vwqz2TbQwgFgiLz0TtkS1L+ep8SJOeFYxgd
+	 dF08zbXrZcvaQTuv2+NNQGaHRNQTZ1mXE8vDTXLmgxe7/ubCATPUBrwAY7FPR17hbgoye
+	 USJvZdO/c7CUHRbiRThwlXN4IYVIF+/hXqwTNIUvaKZU/nCqNyfANO7zkUvqm9yB2RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870190;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D3xMt1mjC1MW/Uwl8tmc9jS5/gchbnpXTaHPF4Wv3sE=;
-	b=HDOzO1q4F7g5snKsMW94tZacOVF1rm+MkbRiUY3RRrw6ivYHmfdBXtZtrtn0Zwlibgl+
-	 B1h4hsahBZzwL7A+a2gQrgEMDfpdPUBb9fJMDCOMv05+iTi4uuqQHyxGN3xE7W2T42p6+
-	 lE4gYnT8D1sfrlTVEzORGDjci9mm43qOjiGDPx0QN/IGiYXQhLwBDSo7tyqsKYrN1R/BK
-	 o95hTJhnCwsEw+oUVX0Kzsmdmz1EP1dKJLBHirW8rJGA4O4bV9h1X/GHpuKAxlImMuPjl
-	 VNigw+pTZHsQ0WgZbktE5QmqMwfPgy8//RhtV3rZQxRrGY8o2JQMID01gVYhNGFe1JA==
+	bh=WdfTz8aQCUyraZDwjAfkkLWgeYf6FiZt2XuKZPy77Zw=;
+	b=BcnhGJcF0rTyxgCXTtyk6W0ScHKRt57wkC1Yvr/WAJxlTVaLl0u5tD/wSKnz7f8P4V6u
+	 Wsi4VDSlpAsmUwNhvJlxbGEjhGjKa9gvSDdCST3N7xlT6+XgMbiAreYNWqiTIR3f7csB9
+	 MZYPeMERyTGeMMRHoKSyofY8yuDBM9NCYbFN/TA1mMlFAe+zVdVSmRcCg73bJ9kwRYkOg
+	 F7gT8BBCHwkMbhY31p+kC7ozJeTwBO30GKarEmhDAhhaSDNkatkWCit4YxID8Pt3+gS0J
+	 xMaxa7tile0uqO1WmGZZyl1KSXGkDe780egqxYn8/CiC3c4SiHN3IPZt9Six51+k7jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XfOt2ERW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k2WE1x9v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE38A606A31A;
-	Mon, 21 Dec 2026 16:23:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411D2606A31A;
+	Mon, 21 Dec 2026 16:23:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XfOt2ERW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CFE71F000D9;
-	Mon, 21 Dec 2026 16:23:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k2WE1x9v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A30F21F000D9;
+	Mon, 21 Dec 2026 16:23:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870187;
-	bh=D3xMt1mjC1MW/Uwl8tmc9jS5/gchbnpXTaHPF4Wv3sE=;
+	s=korg; t=1797870190;
+	bh=WdfTz8aQCUyraZDwjAfkkLWgeYf6FiZt2XuKZPy77Zw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XfOt2ERWa0cNDvwnTyS9E1v5vV4v1mkvnTAJUwzb6YPxlFWu0U6v+CGDH3weOYzs5
-	 MzrKYGbzPCmg/X0/8l3b1jL3v+wwKkTQY9lLaJuh1H54ZftR9tETbUX3j7EkJN/+u+
-	 Q7b4AJH0LA9DLLiLjf2jUgfCOmTX1lcY0+QRQBRc=
+	b=k2WE1x9vFJny+QcQktbGfnqVEtdZAdSdcLpeu7qJeEJ8VUI5wQtT2sfDLFEozoqwu
+	 ofsg9lcPANSsx/7CU/su05Z8Z4qVE8S12p0VZzrT74FGuwzTUGiDhWr0EOR2YyS0Ke
+	 2/BK3SDLxQDcFpxAI1fqeZ5kkkXEQPhTyuH+zzLI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 319/336] i2c: imx: unmap the DMA buffer when a transfer is terminated
-Date: Mon, 21 Dec 2026 16:54:20 +0100
-Message-ID: <20261221155110.799805850@linuxfoundation.org>
+Subject: [PATCH 6.18 320/336] watchdog: orion_wdt: Propagate errors from optional IRQ lookup
+Date: Mon, 21 Dec 2026 16:54:21 +0100
+Message-ID: <20261221155110.824389529@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,49 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-[ Upstream commit 603d50c9660e3a1ea29c97183c4ea48e1582ac73 ]
+[ Upstream commit 3bbbeb7fddf54a7d7116b2defe0a63a9b583c84e ]
 
-The buffer of a DMA transfer is unmapped in the DMA completion callback
-only. When the wait for the completion times out the transfer is
-terminated, the callback does not run and the mapping is never released.
+platform_get_irq_optional() returns a positive IRQ number on success or
+a negative error code on failure. For an optional IRQ, -ENXIO indicates
+that no IRQ is available, while other errors should be propagated.
 
-Unmap the buffer in i2c_imx_dma_wait(), after the transfer has completed
-or has been terminated.
+Propagate errors such as -EPROBE_DEFER and -EINVAL instead of continuing
+probe without the IRQ.
 
-Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
-Requires: 2c5dc3ef342c ("i2c: imx: wait for a DMA transfer in one helper")
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
-Cc: <stable@vger.kernel.org> # v3.19+
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261208181036.1795541-4-mehmet.fide@gmail.com
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Link: https://lore.kernel.org/r/20260810082606.42623-1-phucduc.bui@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Stable-dep-of: 196df36d1e82 ("watchdog: orion: clear pending timer events when stopping on Armada")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-imx.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/watchdog/orion_wdt.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -469,8 +469,6 @@ static void i2c_imx_dma_callback(void *a
- 	struct imx_i2c_struct *i2c_imx = (struct imx_i2c_struct *)arg;
- 	struct imx_i2c_dma *dma = i2c_imx->dma;
+--- a/drivers/watchdog/orion_wdt.c
++++ b/drivers/watchdog/orion_wdt.c
+@@ -622,6 +622,10 @@ static int orion_wdt_probe(struct platfo
  
--	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
--			dma->dma_len, dma->dma_data_dir);
- 	complete(&dma->cmd_complete);
- }
+ 	/* Request the IRQ only after the watchdog is disabled */
+ 	irq = platform_get_irq_optional(pdev, 0);
++	if (irq < 0 && irq != -ENXIO) {
++		ret = irq;
++		goto disable_clk;
++	}
+ 	if (irq > 0) {
+ 		/*
+ 		 * Not all supported platforms specify an interrupt for the
+@@ -637,6 +641,10 @@ static int orion_wdt_probe(struct platfo
  
-@@ -485,6 +483,8 @@ static int i2c_imx_dma_wait(struct imx_i
- 
- 	if (result)
- 		dmaengine_terminate_sync(dma->chan_using);
-+	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
-+			 dma->dma_len, dma->dma_data_dir);
- 
- 	return result;
- }
+ 	/* Optional 2nd interrupt for pretimeout */
+ 	irq = platform_get_irq_optional(pdev, 1);
++	if (irq < 0 && irq != -ENXIO) {
++		ret = irq;
++		goto disable_clk;
++	}
+ 	if (irq > 0) {
+ 		orion_wdt_info.options |= WDIOF_PRETIMEOUT;
+ 		ret = devm_request_irq(&pdev->dev, irq, orion_wdt_pre_irq,
 
 
