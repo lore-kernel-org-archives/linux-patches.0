@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874118;
-	b=f/eZIQeDsmLlKVXP+uREBNLaxZRkLzUq5s1ZR2joIhuMQ+R5BVYGz8ipKOe7QCJ/5Mc1
-	 CFbiEoZohTZ5RE9dr/rzDqqm0ENJsHt94OabFyXXLlTU4aCmqHtAYCRxL4hiGSCZRof55
-	 3vFrmfYijCOeWxmk1gGFR8Ckzl+nrI8xY24n9FL0Ls65rS9ioPtWEl5FDcx5cLLpYvaXK
-	 7CPPg0iFN9gTWDluVhIy/2qeIHF6rUrkxKuExRiTzClprYYcjQPbzRR54w270pIXnBDxn
-	 StXQBUUvIBycmdtSM40Jc7GvSKO2RRsd7gbywmrYRyb5GLjAbx5n/bJDkh57hLhjiuQ==
+	t=1797874120;
+	b=rZOCPu941eBIHvi/762Vpaucf0hmEgRBZhE472Yp8Z4RNz++f0bbMjhvJFX22ywd3LSG
+	 NoMO2xgLtLFQNjQX0lL2g7+vGvszBg9O9IiAEfNl68EAJBsGQXjOI/FmSXQLVR5BBQYua
+	 akQbYqCEPinP3rkFAXuANBq4NT5TeALgE5vwEoqibtyCnm/Kq79q9hmgE7Q0hYKqpcsSY
+	 4xig9cq8kAtVRjhpuQ3u2rrave70wejrsGLJ5E/joUOtphyESR7XtWu3wX8ncw7/C8h6Z
+	 az638lbGYOjgOji+adZo78HbPy/s4pIRTEWwi579RuGF0dZEWkEhARwbq3KQP9016PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874120;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Ew12IZfDAezp3xfzDfYtr+aRV8A957aGHsdBkMHFScE=;
-	b=mhY4iN7AeAweznJzlmHCm/sX4yUblSLViQMZ1wZqsnLHdf5ZlTjcU89S41RGyrsGS2uE
-	 vRG3EpRUJCSnwFlK5JSuvFsNmktLSFyzFSf1N2DMpxDxAdLN12ntfDNviUuVlPK52SjA7
-	 ud8v7ilcQsg3PFSuX573/E+gMgQzeuyLmBU8I1jZ9caAzE9rjbOPzsh/rAN2MaWuGVhMf
-	 iANIW9wJ7le5TFnryTFXwtzW5kfvGXGyS1Kr5TEjCQ3f5uT0OK+KaQyILMHWeR6vh8Uiu
-	 qFB6NL7HsOG8+S++RYmohg1+6XtJYWWebIvv5nfCs9Pa1vXaQVC0CiYl/zPsg6nwtrg==
+	bh=W9iCpPVSjxgdXqoaaHiPp25QLXt+v2C7QyoCamRB1rg=;
+	b=aT/uj4TN1eXV3p7lvs+7g9Xvlu4tnZ7+IvPu57iFWuDdechrjt3i8d2vCYGPSBDJJEqY
+	 cXnZkLY+a8Q+UftJBYaY8ZfaX+GtKShvQ5O/ugqpOR7Z/1razvHwK82JxZrtJTOXWO1nL
+	 1CFrwqXhf5SfFyukvfkGwjWMp7jymax8LGAeQMl82FxAIrnx/0JtFeTVP6gNQPVCqGc7i
+	 vjB+dtbG/H845qcnnP3cOKi/spv6pSYpSe6PXGyDGe+SMkq2P0YS39PBXijDzRN3PsH6r
+	 rkZg5G20FDIOY5drX1qb44HCu/FnV0NhZg68yNJFITu4J8GOR0r0UPe18hTDt/JdbZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jILyRMR/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA88RnOS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870ED60929D7;
-	Mon, 21 Dec 2026 17:28:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F2760929F2;
+	Mon, 21 Dec 2026 17:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jILyRMR/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BA231F000DC;
-	Mon, 21 Dec 2026 17:28:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA88RnOS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10B761F000DB;
+	Mon, 21 Dec 2026 17:28:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874118;
-	bh=Ew12IZfDAezp3xfzDfYtr+aRV8A957aGHsdBkMHFScE=;
+	s=k20260515; t=1797874120;
+	bh=W9iCpPVSjxgdXqoaaHiPp25QLXt+v2C7QyoCamRB1rg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jILyRMR/ewE2raUJkpwWCZ7V2iSO7LHElxQo/c0DQn3OG+wg4iz0F7eImHztOwVvk
-	 flNkoAIRSKcndEE22UuCKvfuVs/B93L5x+JJHrWyQsrZkV6GccmteF4qo3yrp6ovdP
-	 EfSwfZn8JbJXxksmoNMsL1B9tvwb440WB4W5/C/1gFMMN2gIhcFDzjREMT2dkdNAD9
-	 g0DKrBV6LbIpPI5KmUnuJm4N1v/pnj4EI5yqbIV45TeFkv99JoBwp7/qCTAAPfcmf4
-	 kt31MobmO5wt5HqSUxKvvmswUp7T6T2aTQGP9dNpiCgDLRU8GtC7E229x3vIqDV2kP
-	 ek6laHhloXgFg==
+	b=SA88RnOSAmuuINnmJdK2hGHUtHt7QXsdHz9oJYVD9LMVd349eXJKL0PHIGxIN9s1E
+	 9QHlSSMZI9y8AVVK+lnST9c8arfslbRgWL0rfhQ8PwkMSeQhxJ34MqzAUNrAWpd28A
+	 0SOFPWZKTgqV7cyFkh54MYYvCBaIsL1Nf5I6EJfcwwFYUzA1/C5fmeJOb8jRAGNkg7
+	 or/4S51yqrM8M0DdQZmctJUJcsi4sjA4NCe5q/cpBkdugN039WikiNre4k3KKEfCv9
+	 qSgcfo7pw/vv9ULpfTEJ+jx/+1I6hPnkMopc1y1UNa5Cvrs0H2rOBRxYQeCnhBeF9g
+	 v3av7t6CFEmPA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Divyanshu Jha <divyanshuj2006@gmail.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
+	oliver@neukum.org,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: document wiphy mutex for radar/CAC events
-Date: Mon, 21 Dec 2026 11:56:45 -0500
-Message-ID: <20261221171316.1184659-490-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: usb: cdc_ncm: add Apple Silicon MacBook Air (05ac:1903) device ID
+Date: Mon, 21 Dec 2026 11:56:46 -0500
+Message-ID: <20261221171316.1184659-491-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,328 +75,371 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Divyanshu Jha <divyanshuj2006@gmail.com>
 
-[ Upstream commit d35dec0124b787a480d31f7afa41d5b81fc43b12 ]
+[ Upstream commit a8d0451967fc0a34c4b0c21368986a81b4e14862 ]
 
-The DFS state of channels and the CAC state of the wdev is
-protected by the wiphy mutex, so the radar and CAC events
-must be reported by drivers with the wiphy mutex held. In
-mac80211 we do this, but some drivers don't yet:
- - mwifiex/nxpwifi have an event handling worker,
- - qtnfmac also does it from event processing, and
- - mt7915 and mt7996 don't acquire a mutex for background
-   radar events.
+The Apple Silicon MacBook Air exposes a CDC-NCM interface (05ac:1903)
+when connected host-to-host over USB-C.
 
-Document the requirement.
+The device tested is an Apple MacBook Air (13-inch, M1, 2020), Model A2337
+(MacBookAir10,1) with an Apple M1 chip. Unlike
+commit a5148bc2fa27 ("net: usb: cdc_ncm: add Apple Mac USB-C direct networking quirk")
+which hypothesized all Apple Silicon Macs share PID 0x1905 ("Mac"), this
+M1 MacBook Air exposes PID 0x1903 with iProduct string "MacBook Air".
 
-Link: https://patch.msgid.link/20261006120655.6fba1ce72650.I57002ac3e57d2ac4613eb0cb0e6d17bedccf0cbd@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Like other Apple CDC-NCM peripherals (0x1902 and 0x1905), Apple's
+firmware omits the CDC status interrupt endpoint. This causes the
+standard cdc_ncm probe to fail with a missing endpoint error:
+
+  cdc_ncm 1-7:1.0: bind() failure
+  cdc_ncm: probe of 1-7:1.0 failed with error -22
+
+Add device ID 05ac:1903 to cdc_devs binding to
+apple_private_interface_info so the driver bypasses the interrupt
+check and initializes host-to-host networking successfully:
+
+  cdc_ncm 1-7:1.0 usb0: register 'cdc_ncm' at usb-...,
+  CDC NCM (Apple Private), ...
+
+Relevant 'lsusb -v' descriptor output:
+
+  Device Descriptor:
+    bcdUSB               2.10
+    idVendor           0x05ac Apple, Inc.
+    idProduct          0x1903 MacBook Air
+    bcdDevice           10.01
+    iManufacturer           1 Apple Inc.
+    iProduct                2 MacBook Air
+    Configuration Descriptor:
+      Interface Descriptor:
+        bInterfaceNumber        0
+        bInterfaceClass         2 Communications
+        bInterfaceSubClass     13 CDC NCM
+        bNumEndpoints           0
+      Interface Descriptor:
+        bInterfaceNumber        1
+        bInterfaceClass        10 CDC Data
+        bNumEndpoints           2
+      Interface Descriptor:
+        bInterfaceNumber        2
+        bInterfaceClass         2 Communications
+        bInterfaceSubClass     13 CDC NCM
+        bNumEndpoints           0
+      Interface Descriptor:
+        bInterfaceNumber        3
+        bInterfaceClass        10 CDC Data
+        bNumEndpoints           2
+
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Signed-off-by: Divyanshu Jha <divyanshuj2006@gmail.com>
+Link: https://patch.msgid.link/20261024122051.14427-1-divyanshuj2006@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `d35dec0124b7` to the checked-out **Linux v7.3.6** tree. Its
-driver documentation omits a locking requirement that already matters
-here. `nl80211_start_radar_detection()` holds the wiphy mutex while
-checking channel DFS state and recording that CAC has started. The two
-event helpers access the same state without acquiring that mutex
-themselves. Both documentation hunks apply unchanged and pass kernel-doc
-validation. [CAC start path](/home/sasha/linux-
-cve/net/wireless/nl80211.c:12057) · [Event handlers](/home/sasha/linux-
-cve/net/wireless/mlme.c:1155)
+Backport `a8d0451967fc` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). Its CDC-NCM driver has the Apple private-interface
+profile, but the M1 MacBook Air’s `05ac:1903` interfaces fall through to
+a generic profile that requires a status endpoint the device does not
+provide. The six-line patch applies cleanly. The author documented
+successful network-interface registration on the affected hardware.
+[Hardware report and
+patch](https://lists.openwall.net/netdev/2026/10/24/83)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `wifi: cfg80211:` is the subsystem prefix. The action is
-**document**. Drivers must hold the wiphy mutex when reporting radar
-detection or a channel availability check (CAC) event. |
-| 1.2 Tags | The complete trailers are `Link:` to the [original submissi
-on](https://patch.msgid.link/20261006120655.6fba1ce72650.I57002ac3e57d2a
-c4613eb0cb0e6d17bedccf0cbd@changeid) and `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>`. |
-| 1.3 Body | Berg identifies asynchronous reporting paths in mwifiex,
-nxpwifi and qtnfmac, and background radar reporting in mt7915 and
-mt7996. The stated problem is unsynchronized access to channel DFS and
-wireless-device CAC state. The message gives no affected version, crash,
-reproducer or observed user symptom. |
-| 1.4 Hidden fix | The omission is a driver API documentation bug. The
-commit makes the caller’s obligation explicit. Existing drivers execute
-the same code after it is applied. |
+| 1.1 Subject | Subsystem `net: usb: cdc_ncm`. Action `add`. The intent
+is to match the MacBook Air’s USB product ID to the existing Apple
+profile. |
+| 1.2 Tags | `Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>` · `Signed-
+off-by: Divyanshu Jha <divyanshuj2006@gmail.com>` · `Link: https://patch
+.msgid.link/20261024122051.14427-1-divyanshuj2006@gmail.com` · `Signed-
+off-by: Jakub Kicinski <kuba@kernel.org>`. No `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identified a 13-inch M1 MacBook Air, model A2337
+(`MacBookAir10,1`). Its descriptors show zero endpoints on NCM control
+interfaces **0 and 2**, and two endpoints each on data interfaces **1
+and 3**. The author reported bind failure before the patch and `usb0`
+registration afterward. The test kernel version was unspecified.
+[Original submission](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 1.4 Hidden fix | The subject describes a device-ID addition. The body
+explicitly documents its user-visible purpose: recovering a USB network
+interface that fails to register. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `include/net/cfg80211.h`, with **2
-insertions and 1 deletion**. Both hunks edit kernel-doc. No function
-body or declaration changes. |
-| 2.2 Before and after | The radar comment described when to report
-detection. It now also specifies the required mutex. The CAC comment
-already instructed full-MAC drivers to report completion or abort. It
-now specifies the same mutex. [Radar entry](/home/sasha/linux-
-cve/include/net/cfg80211.h:9772) · [CAC entry](/home/sasha/linux-
-cve/include/net/cfg80211.h:9815) |
-| 2.3 Mechanism | This is a synchronization-contract correction. The
-event handlers write shared state directly. The patch tells callers
-which lock to hold across the call. |
-| 2.4 Quality | Both statements agree with the local CAC start path and
-with mac80211’s explicit lock assertions. The diff introduces no lock
-acquisition, lock-order change or runtime regression path. [CAC
-start](/home/sasha/linux-cve/net/wireless/nl80211.c:12083) · [mac80211
-radar worker](/home/sasha/linux-cve/net/mac80211/util.c:3728) |
+| 2.1 Inventory | One hunk in `drivers/net/usb/cdc_ncm.c`, **6
+additions, 0 deletions**. Only the `cdc_devs[]` table changes. |
+| 2.2 Before and after | During normal USB probe, the generic NCM match
+selects `cdc_ncm_info`. The two new entries take precedence for
+`05ac:1903` interfaces 0 and 2 and select
+`apple_private_interface_info`. [Local ID table and generic
+fallback](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2001) |
+| 2.3 Mechanism | `cdc_ncm_bind_common()` requires bulk IN and OUT for
+both profiles. It requires a status endpoint only when `FLAG_LINK_INTR`
+is set. The generic profile sets that flag. The Apple private profile
+omits it. [Endpoint check](/home/sasha/linux-
+cve/drivers/net/usb/cdc_ncm.c:937) · [Profile
+definitions](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:1918) |
+| 2.4 Quality | The USB match macro checks vendor, product, and
+interface number. Both entries correspond to control interfaces in the
+descriptor dump. The patch reuses the full Apple profile, including its
+existing `FLAG_SEND_ZLP` behavior. Regression exposure is confined to
+those matches. [Match definition](/home/sasha/linux-
+cve/include/linux/usb.h:1077) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and origin | `04f39047af2a6` introduced radar/CAC reporting
-and the original comments in v3.9. `5b97f49d653d3` later moved the
-comments. The present-day mutex contract evolved afterward. In
-particular, `5435af6e6ac0` added the mac80211 radar worker’s wiphy
-assertion in v6.7. The precise first commit requiring this mutex for
-both helpers is unverified. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer exists. The history above
-comes from blame, the introducing diffs and release ancestry. |
-| 3.3 Related history | Upstream series patch 8, `18b54e7928b47`,
-changed DFS expiry and propagation locking. Patch 9, `666a90322677f`,
-acquired the mutex in an hwsim caller. The candidate is patch 10.
-Neither functional change is present in local `HEAD`. |
-| 3.4 Author | `MAINTAINERS` names Johannes Berg as maintainer for
-cfg80211/nl80211. The author-filtered history also shows his local
-regulatory and RTNL locking work, including `f4e72e3758072`. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:112) |
-| 3.5 Prerequisites | The comment needs neither patch 8 nor patch 9. A
-v7.3.6 driver already needs to serialize with the wiphy-locked nl80211
-path. Patch 8 extends that protection to other DFS writers. Patch 9
-makes one caller comply. Neither establishes the caller’s obligation for
-the first time. |
+| 3.1 Blame | The original driver, `900d495a189d` (first released in
+v2.6.38), required a status endpoint. `3ec8d7572a69` (v6.11) introduced
+the conditional check and Apple private profile. `a5148bc2fa27` (v7.1)
+added Mac PID `1905`, and `746fc0787f61` (v7.3) added `1902`. This is a
+missing hardware ID. The first kernel on which someone observed the
+`1903` failure is unknown. |
+| 3.2 Fixes target | No `Fixes:` target. I inspected the body’s
+reference, `a5148bc2fa27`, and verified it is an ancestor of local
+`HEAD`. It added entries specifically for `1905`. |
+| 3.3 File history | The relevant follow-up was the analogous `1902`
+addition. The latest local file change, `8b70445ba6d5`, concerns
+transmit-side netpoll handling. The candidate is a standalone patch. |
+| 3.4 Author | The scoped `drivers/net/usb/` author search found this
+candidate upstream and no earlier commit by Divyanshu Jha in the local
+history. `MAINTAINERS` names Oliver Neukum for USB CDC Ethernet and
+Jakub Kicinski among the networking maintainers. [USB CDC
+maintainership](/home/sasha/linux-cve/MAINTAINERS:28189) · [Networking
+maintainership](/home/sasha/linux-cve/MAINTAINERS:18896) |
+| 3.5 Prerequisites | The conditional endpoint check, Apple profile,
+match macro, and neighboring Mac entries all exist locally. No
+prerequisite patch is needed. |
 
 ### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the commit by patch ID.
-The documentation diff was identical in v1 and v2, both 9/18, and v3,
-10/19. In v2, Brian Norris identified an unlocked mwifiex caller and
-asked about a lockdep assertion. Berg described the race as longstanding
-and deliberately deferred the assertion. Norris supported documenting
-the contract first and raised a possible worker-teardown lock inversion
-if drivers simply added a mutex. [Norris’s
-review](https://lore.kernel.org/linux-
-wireless/asPiiI6-JpMd3vKr@google.com/) · [Berg’s
-reply](https://lore.kernel.org/linux-wireless/c5990e315e83eb6014d6ab02f9
-846a9d10a901f8.camel@sipsolutions.net/) · [Norris’s follow-
-up](https://lore.kernel.org/linux-wireless/asPuIvquaejUkaLE@google.com/)
-|
-| 4.2 Recipients | `b4 dig -w` identified `linux-
-wireless@vger.kernel.org` and Berg’s submission and Intel addresses.
-Norris’s feedback appears in the v2 discussion. The commit carries no
-formal review trailer. |
-| 4.3 Bug report | The linked message is a patch submission. Norris
-identified the mwifiex issue by inspection. The series cover letter
-mentions syzbot RTNL hangs in the broader wireless stack. It supplies no
-radar/CAC incident attributable to this documentation change. [Series
-cover letter](https://lore.kernel.org/linux-
-wireless/20261006100655.2687533-21-johannes@sipsolutions.net/) |
-| 4.4 Series | The v3 cover reports that the series passed internal CI.
-The archived series distinguishes the functional DFS and hwsim changes
-from the documentation patch. [DFS locking patch](https://patch.msgid.li
-nk/20261006120655.e90b467f7739.I9074ec4427736f66fd5d9d47a53ccd94a1f260bf
-@changeid) · [hwsim patch](https://patch.msgid.link/20261006120655.34c6c
-d54cb9d.I4a45533cc3a020c472f7d90f33e854d7a89b2d3a@changeid) |
-| 4.5 Stable discussion | Stable-archive searches for the documentation
-subject, the DFS locking subject and radar/wiphy-mutex subject terms
-returned no matches. The retrieved patch discussion contained no stable
-nomination or objection to backporting. |
+| 4.1 Discussion and revisions | `b4 dig` found v1 by patch ID. Nicolai
+Buchwitz requested the exact model, descriptors, probe logs, and a
+correction to the table name in the message. Jakub Kicinski invited
+resubmission to `net` and explicitly identified pure ID additions as
+acceptable for stable. V2 supplied the evidence and retained the same
+six-line change. V2 is the revision linked to the commit. I found no
+technical NAK. [V1 discussion](https://lore.landau.one/lkml/aee715a0295e
+51cf132e8897459ebb19@tipi-net.de/T/) · [V2 thread](https://lore-
+kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 4.2 Reviewers and recipients | `b4 dig -w` confirmed Oliver Neukum and
+`netdev` were addressed, with Buchwitz, the networking maintainers,
+`linux-usb`, and `linux-kernel` included. Buchwitz supplied the review
+tag. Kicinski participated directly. [Review exchange](https://lore.land
+au.one/lkml/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) |
+| 4.3 Bug report | The submission itself contains the hardware report
+and before-and-after logs. It documents one tested machine. The success
+excerpt establishes registration on interface 0. Independent testing,
+registration on interface 2, and packet transfer were not separately
+demonstrated. [Hardware
+report](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 4.4 Series | V1 and v2 are revisions of one patch. The posted diff and
+the upstream commit contain the same two table entries. [V2 submission
+and changelog](https://lore-kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 4.5 Stable discussion | Kicinski’s stable-suitability comment is
+verified. Searches of the stable archive did not establish a separate
+nomination or objection. Direct archive access was intermittent, so that
+search is inconclusive. [Maintainer’s reply](https://lore.landau.one/lkm
+l/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The documented functions are
-`__cfg80211_radar_event()` and `cfg80211_cac_event()`. The ordinary and
-background radar wrappers call the former with `offchan` set to `false`
-and `true`, respectively. [Wrappers](/home/sasha/linux-
-cve/include/net/cfg80211.h:9784) |
-| 5.2 Callers | **Radar:** mac80211 radar work and IBSS/mesh channel-
-switch handling, mwifiex and nxpwifi radar handling, nxpwifi debugfs,
-and qtnfmac event processing. **Background radar:** mt7915, mt7996 and
-hwsim. **CAC:** mac80211 timer, cancellation and AP/interface/link stop
-paths, mwifiex and nxpwifi CAC work and event handling, nxpwifi debugfs,
-and qtnfmac event processing. |
-| 5.3 Callees and state | Radar detection calls
-`cfg80211_set_dfs_state()` to mark radar channels unavailable, schedules
-DFS work and sends an nl80211 notification. CAC completion marks
-channels available. CAC start, finish and abort update per-link
-`cac_started` and channel CAC state. Neither event helper acquires the
-wiphy mutex. [Event implementations](/home/sasha/linux-
-cve/net/wireless/mlme.c:1155) · [Channel state
-writes](/home/sasha/linux-cve/net/wireless/chan.c:867) |
-| 5.4 Reachability | An administrator can initiate CAC through
-`NL80211_CMD_RADAR_DETECT`. The handler takes the wiphy mutex, checks
-DFS usability, calls the driver and records CAC state. The mwifiex start
-callback queues delayed work whose completion handler calls
-`cfg80211_cac_event()` without taking the mutex. This is a concrete
-driver path using the documented API. [nl80211
-handler](/home/sasha/linux-cve/net/wireless/nl80211.c:12057) · [mwifiex
-scheduling](/home/sasha/linux-
-cve/drivers/net/wireless/marvell/mwifiex/cfg80211.c:4238) · [mwifiex
-completion](/home/sasha/linux-
-cve/drivers/net/wireless/marvell/mwifiex/11h.c:111) |
-| 5.5 Similar patterns | The mac80211 radar worker and CAC completion
-worker explicitly assert the wiphy mutex. cfg80211’s internal background
-CAC event helper asserts it too. The qtnfmac event dispatcher instead
-takes RTNL around event parsing. [mac80211 CAC
-worker](/home/sasha/linux-cve/net/mac80211/mlme.c:3978) · [Background
-CAC helper](/home/sasha/linux-cve/net/wireless/mlme.c:1231) · [qtnfmac
-dispatcher](/home/sasha/linux-
-cve/drivers/net/wireless/quantenna/qtnfmac/event.c:779) |
+| 5.1 Functions changed | None. The changed object is the static
+`cdc_devs[]` table. |
+| 5.2 Callers and context | `cdc_ncm_driver.id_table` references the
+table. During interface probe, USB core’s `usb_match_id()` returns the
+first matching static entry and passes it to the driver’s `usbnet_probe`
+callback. [USB probe](/home/sasha/linux-
+cve/drivers/usb/core/driver.c:345) · [First-match
+lookup](/home/sasha/linux-cve/drivers/usb/core/driver.c:817) · [Driver
+registration](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2136) |
+| 5.3 Callees | `usbnet_probe()` takes `driver_info` from the matched
+entry and calls its bind callback. Both profiles use `cdc_ncm_bind()`,
+which calls `cdc_ncm_bind_common()`. That function finds the endpoints
+and enforces the profile’s requirements. A bind error exits probe before
+`register_netdev()`. [Bind dispatch](/home/sasha/linux-
+cve/drivers/net/usb/usbnet.c:1822) · [NCM bind](/home/sasha/linux-
+cve/drivers/net/usb/cdc_ncm.c:1067) · [Network
+registration](/home/sasha/linux-cve/drivers/net/usb/usbnet.c:1906) |
+| 5.4 Reachability | Connecting the Mac in the reported USB-C networking
+mode reaches the driver through ordinary USB enumeration and interface
+probe. No userspace networking command is needed to reach the failing
+check. [USB interface creation](/home/sasha/linux-
+cve/drivers/usb/core/message.c:2275) · [Observed
+probe](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 5.5 Similar patterns | The local `1902` and `1905` entries select the
+same private profile for interfaces 0 and 2. The iPhone and iPad entries
+also distinguish private from tethering interfaces. [Existing Apple
+matches](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2001) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Local code | `git describe HEAD` reports `v7.3.6`, commit
-`1a0388846138e`. The Makefile agrees. Both APIs, the missing
-documentation, the wiphy-locked CAC start path and the unlocked mwifiex
-completion path exist in this checkout. |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
-upstream hunks with a −32-line offset. No edits were needed. A temporary
-patched copy rendered both mutex requirements with `scripts/kernel-doc
--Werror`. |
-| 6.3 Other fixes | The local DFS expiry worker and regulatory
-propagation still update DFS state under RTNL. Holding the wiphy mutex
-in a driver therefore does not serialize **every** DFS writer in v7.3.6.
-It does serialize that driver with CAC start and other wiphy-locked
-users. The earlier local mwifiex fix `0d7c2194f17c` covers association
-and management-frame processing; the CAC worker still lacks the lock.
-[DFS expiry](/home/sasha/linux-cve/net/wireless/mlme.c:1073) ·
-[Regulatory propagation](/home/sasha/linux-cve/net/wireless/reg.c:4290)
-|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, consistent with
+the Makefile. The local table lacks `1903`, and the generic profile
+still requires the missing status endpoint. |
+| 6.2 Backport difficulty | **Clean apply.** The local `cdc_ncm.c` and
+the candidate’s upstream parent have the identical Git blob
+`3bd7cb66f3fc`. `git apply --check --index` succeeded on the upstream
+diff. No adjustment is needed. |
+| 6.3 Equivalent fixes | A local USB-network-driver ID search found no
+`0x1903`. The scoped file-history search found no MacBook Air fix. The
+existing Mac matches specify different product IDs. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **Important.** cfg80211 provides the shared
-interface used by the wireless drivers above. This contract concerns DFS
-radar and CAC reporting on supported devices. |
-| 7.2 Activity | The latest 20 local `net/wireless` commits include
-regulatory, namespace and validation fixes. The radar/CAC APIs and the
-mwifiex completion path substantially predate this recent work. |
+| 7.1 Criticality | **PERIPHERAL** for this decision. The change affects
+a hardware-specific match in the USB CDC-NCM network driver. |
+| 7.2 Activity | The latest 20 local `drivers/net/usb/` commits include
+USB-network fixes through November 23, 2026. The most recent CDC-NCM
+change addressed netpoll. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | The direct beneficiaries are driver authors and
-maintainers working against the v7.3.6 cfg80211 API. The relevant
-runtime population uses DFS-capable wireless configurations. |
-| 8.2 Trigger | Drivers report radar detection or a CAC state
-transition. The traced nl80211 start command requires `CAP_NET_ADMIN` in
-the network namespace’s owning user namespace. Event frequency and a
-trigger available to an ordinary unprivileged user were not established.
-[Operation flags](/home/sasha/linux-cve/net/wireless/nl80211.c:20426) ·
-[Permission check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
-| 8.3 Severity | **Low for the documentation omission.** The unlocked
-shared-state access is concrete. No crash, deadlock, corruption,
-security impact or affected-user count was established for these calls.
-|
-| 8.4 Balance | **Modest benefit, negligible runtime risk.** The patch
-gives stable driver maintainers the correct precondition for two
-existing calls. Repairing the identified drivers requires separate
-changes and lock-order review. |
+| 8.1 Affected users | Linux hosts using `CONFIG_USB_NET_CDC_NCM` with a
+Mac presenting `05ac:1903` in the reported USB-C mode. The driver
+depends on `USB_USBNET`. [Local Kconfig](/home/sasha/linux-
+cve/drivers/net/usb/Kconfig:258) |
+| 8.2 Trigger | Ordinary probe of the authorized device with the
+reported endpoint layout. The failure follows from the descriptor and
+selected flags, without a timing window. A user with physical access can
+initiate the connection. |
+| 8.3 Severity | **MEDIUM overall, with complete loss of this networking
+function on the reported device.** The local missing-endpoint path logs
+`bind() failure` and returns `-ENODEV` (`-19`). The author’s log gives
+`-22`. I could verify the bind failure mechanism, but could not
+reconcile that numeric difference with this checkout. [Local error
+return](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:987) · [Reported
+log](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 8.4 Risk–benefit | **High benefit for the affected hardware, very low
+regression risk.** The change enables interface registration using an
+established profile, with the match limited to one vendor/product pair
+and two interface numbers. |
 
 ### Phase 9 — Synthesis
 
-| Step | Record: |
+**9.1 Record:** The evidence for backporting is the documented probe
+failure and successful registration, the descriptor-to-table match, two
+local Mac precedents, maintainer review, and exact applicability. The
+limits are one documented hardware test, no independent packet-transfer
+result, and the unexplained errno difference. The local code establishes
+the endpoint rejection independently of the reported error number.
+
+**9.2 Record:** The checked-out stable rules explicitly admit device-ID
+additions and hardware quirks. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
+
+| Criterion | Result |
 |---|---|
-| 9.1 Evidence | **For:** an existing local caller obligation, an actual
-unlocked driver path, maintainer confirmation, clean application and
-successful documentation validation. **Against:** the patch alone gives
-deployed drivers no runtime relief, and local DFS locking is incomplete.
-**Unresolved:** incident frequency, user-visible severity and the exact
-historical onset of the full locking contract. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** Local code
-supports the wording, both entries passed kernel-doc, and upstream
-reported series CI. **2. Real bug — PASS** for the omitted driver
-precondition. **3. Important runtime issue fixed — FAIL.** This change
-repairs documentation. **4. Small and contained — PASS**, one header,
-+2/−1. **5. No new feature or API — PASS. 6. Applies locally — PASS**,
-both hunks checked. |
-| 9.3 Exception | **Documentation correction**, under the review
-criteria supplied. It conveys a synchronization requirement with a
-demonstrated local use case. |
-| 9.4 Decision basis | The caller requirement is accurate on v7.3.6
-independently of the rest of the RTNL series. Its value is giving driver
-maintainers that information at the API declaration. |
+| 1. Obviously correct and tested | **PASS** — both entries match the
+submitted descriptors, and the author documented successful registration
+on the A2337. |
+| 2. Real user-visible bug | **PASS** — bind failure prevents the USB
+network device from appearing. |
+| 3. Important issue | **PASS** — complete loss of the affected USB
+networking function, covered by the hardware exception. |
+| 4. Small and contained | **PASS** — six added lines in one static
+table. |
+| 5. No new feature or API | **PASS** — the entries select an existing
+driver profile. |
+| 6. Applies to the local tree | **PASS** — identical preimage and
+successful index-aware dry run. |
+
+**9.3 Record:** The exception is a **new USB device ID in an existing
+driver**, selecting an existing hardware workaround.
+
+**9.4 Record:** The technical evidence supports taking the upstream
+change verbatim for the checked-out v7.3.6 tree.
 
 ### Verification
 
-- **Phase 1:** Located the upstream commit by a path-limited subject
-  search. Read the full commit object, message and trailers. Checked the
-  repository root and project-memory location; the matching project had
-  no memory directory.
-- **Phase 2:** Inspected both hunks, `--numstat`, the local
-  declarations, function bodies and whitespace check. Confirmed one
-  header changed and only comments differed.
-- **Phase 3:** Ran line-limited blame on the header, event
-  implementations, nl80211, mac80211 and mwifiex. Inspected the
-  introducing and neighboring commits, path-limited file and author
-  histories, `MAINTAINERS`, and release ancestry.
-- **Phase 4:** Ran `b4 dig` in match, revision, recipient and mbox
-  modes. Compared patch IDs across all three submissions, read the v3
-  cover and all four patch-specific v2 replies, and queried the stable
-  archive. Direct web access failed; b4 and its lore client recovered
-  the messages. Stable searches returned the archive’s no-match
-  response.
-- **Phase 5:** With no semcode tool available, searched the local
-  callers and read the wrappers, event bodies, state setters, work
-  registration, driver callbacks, netlink operation and capability
-  check.
-- **Phase 6:** Verified the tag, Makefile version and tracked wireless
-  sources against `HEAD`. Checked relevant commit ancestry, inspected
-  equivalent local code, and dry-ran the upstream diff. Kernel-doc
-  rejected `/dev/stdin` as an input file, then passed on a temporary
-  patched header. Temporary sandbox inode exhaustion interrupted some
-  read-only commands; the checks completed on retry.
-- **Phases 7–9:** Read the subsystem ownership, Kconfig, recent
-  subsystem history and [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8). Assessed
-  severity against the code and review discussion. No hardware run,
-  crash reproduction or patch-specific runtime outcome was verified or
-  used to justify the decision.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked `HEAD`, the version tag, and Makefile. Located the exact
+candidate with path-limited Git searches. Read its full message, author,
+commit metadata, and trailers. |
+| 2 | Inspected the complete diff, file list, numstat, USB match macro,
+profile flags, and endpoint guard. A descriptor-to-table comparison
+verified that the added entries are exactly `05ac:1903` interfaces 0 and
+2 and precede the generic match. |
+| 3 | Blamed the endpoint guard, Apple profile, and adjacent IDs. Read
+the original driver and three Apple commits. Checked release-tag and
+local ancestry with `git merge-base --is-ancestor`. Searched the file
+and author histories and checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Intermittent HTTP 503 responses
+interrupted the first revision lookup. A retry identified v2. Direct
+lore fetches were unavailable, so I verified both revisions, review
+comments, recipients, and the hardware report through archived copies of
+the original mail. Web and `lei` stable-list searches established no
+separate stable-specific discussion. [V1 thread](https://lore.landau.one
+/lkml/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) · [V2
+thread](https://lore-kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 5 | Semcode was unavailable. Used source searches and direct reads to
+trace USB enumeration, ID lookup, bind dispatch, endpoint validation,
+error propagation, and netdev registration. Compared the neighboring
+Apple entries. |
+| 6 | Compared local and upstream-parent blob IDs, searched local driver
+IDs and history for an equivalent fix, and ran `git diff --check` and
+`git apply --check --index`. Both checks passed. The driver file was
+left untouched. |
+| 7 | Checked the USB CDC and networking maintainer entries and read the
+20 most recent local USB-network-driver commits. |
+| 8 | Checked Kconfig, the module build rule, USB probe authorization,
+and local errno definitions. Compared the local failure and registration
+paths with the author’s reported logs. The numeric discrepancy remains
+unverified. |
+| 9 | Checked the six criteria against the local stable rules and the
+evidence above. Verification here was source analysis and a patch-
+application dry run. I did not perform a local kernel build, hardware
+test, or traffic test. |
 
 **YES**
 
- include/net/cfg80211.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/usb/cdc_ncm.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
-index f72595af35ad2..9ce70fe4bc3cd 100644
---- a/include/net/cfg80211.h
-+++ b/include/net/cfg80211.h
-@@ -9778,6 +9778,7 @@ void cfg80211_cqm_beacon_loss_notify(struct net_device *dev, gfp_t gfp);
-  * @gfp: context flags
-  *
-  * This function is called when a radar is detected on the current chanenl.
-+ * Must be called with the wiphy mutex held.
-  */
- void __cfg80211_radar_event(struct wiphy *wiphy,
- 			    struct cfg80211_chan_def *chandef,
-@@ -9823,7 +9824,7 @@ void cfg80211_sta_opmode_change_notify(struct net_device *dev, const u8 *mac,
-  *
-  * This function is called when a Channel availability check (CAC) is finished
-  * or aborted. This must be called to notify the completion of a CAC process,
-- * also by full-MAC drivers.
-+ * also by full-MAC drivers. Must be called with the wiphy mutex held.
-  */
- void cfg80211_cac_event(struct net_device *netdev,
- 			const struct cfg80211_chan_def *chandef,
+diff --git a/drivers/net/usb/cdc_ncm.c b/drivers/net/usb/cdc_ncm.c
+index 3c6ac561fe863..e92dc7f011ea7 100644
+--- a/drivers/net/usb/cdc_ncm.c
++++ b/drivers/net/usb/cdc_ncm.c
+@@ -2022,6 +2022,12 @@ static const struct usb_device_id cdc_devs[] = {
+ 	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1902, 2),
+ 		.driver_info = (unsigned long)&apple_private_interface_info,
+ 	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1903, 0),
++		.driver_info = (unsigned long)&apple_private_interface_info,
++	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1903, 2),
++		.driver_info = (unsigned long)&apple_private_interface_info,
++	},
+ 	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1905, 0),
+ 		.driver_info = (unsigned long)&apple_private_interface_info,
+ 	},
 -- 
 2.53.0
 
