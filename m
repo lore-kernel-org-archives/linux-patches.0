@@ -1,58 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874105;
-	b=KTMbQuQsUFJUhkdGPI+3gATnFqnLj3tvrlJ4YnIxI6zN7zPoUxwVIqLhtFBsIa6HRSs2
-	 zD0MCbcTsZH0cGWpVBSJg9RXNCqINWsc4hEWtKulfCvzcknUvWotvIV1gc0+PWANd+pil
-	 0qkwxeedZiJSO7TiER/g1nQY99EGJD1m5JW7jvepLBE+WG4aYNPYy8rXM47aFcCYNcT2K
-	 5fe7VYaDI27YFNu/U1+QWMT+6F0NCpVh4lWZyiPehWp8ZJ3SSFDoYPjWb8AJVfT2kfn2Q
-	 grQbUGCaHnL8ZEJvp9MmJt28tdQjqpKvKI2zoD8M8TbguaH+gKcuNH7OEzvo7qh5onw==
+	t=1797874111;
+	b=H9x3QO6fsMKygvU75CYCNYJO/enDaQZhAAo9GxmTG/qWqMIcc0p27fIcu3DvmrVZqUZ8
+	 zMfXZLCpGqcSzEBV+SEItRTgUMrJqw82QB8ROMcgUStvty4wmEY7B4MHJUcDEj6Nx35Gf
+	 orYAzYEkTizuNu5hHn3wtBeiyTK1ET/v9dL7R3IYggRuCeDLeh2EMMAJLAWuUB9Qo5Pno
+	 HcdSSd1isQzd+KJYstidc0dLdRLRObAhz1RdSyNklgSFgAgZfuhhJaRL27IdwtP66IWXi
+	 QURnldg9wMRNyk5UHJtYMqhoSVybZqAFEsLAQTyk70qop1Db7ImXAWkJHhvdzGACe5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UzmMm/UZ4RkJPOm4AoxZanzxPHuAGUaq8ZCgfPss4cA=;
-	b=lk5QhXgj/ryMO020iBPIWNJX3q+wuH7dxqhfoupbCi6SF2JNfps3Z3qLsWG3yMTaQhBc
-	 Y/AVvnkjt8yCvlSqKv+mILWLlGrH3ciHamQ8PK4MNxdNy2lyGUhrVGPgNUwe9lmT5/Vcp
-	 BZ2rt6IDxz2sPC5cw710a+pLZjcp6LQiCY+r3a30qxCDtlCzSBs7dWGzKri9eHqcEDmIJ
-	 LsyBRau4UR4qIOzIP0HP208Cwo9e/EfPqSLc7+ezdnzBgQOwas50P+dmSTysl4yBD3HyH
-	 Yc90hYCHghTQ4CPAF//4u/JHkmxEadHKhWuoIktH1hpWfQDI4NS01VgvoDpLw5PFcFg==
+	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
+	b=iWjftu1E9OoDu2qafBMh1rY7yFfxOveNYvssm6gG4FZ5GNxnp6GJOxOR+Vi7w/sicygg
+	 g157Dyz+FeLUOXSk5jVuMoHTevXzzLrMfhCTGEbbD2KmWFABY2y0xZZGkZOYr6NKC9cVY
+	 9xmiIPsr8kL5hzFZ0gBms/+X4wy4Axb4Bd6Zk2epcbK+81xglA91r+3hBROsf+TYlSQTZ
+	 TblQJ6VPQRIaibXQDF7eUaklqgAOQjeWIPgkAlRKOd/TGLwzWmNxRcS8s+NrrzREd+Q6H
+	 V/0UNwTKjifXKGI/RvciPgx1RMdfaDkmaeJU+130pnKMAIn8ezUeE52WAxG5MWk7vCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCBfE9+z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b9/gymU3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C563960A2633;
-	Mon, 21 Dec 2026 17:28:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9BC60A44FE;
+	Mon, 21 Dec 2026 17:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCBfE9+z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC2CE1F000DA;
-	Mon, 21 Dec 2026 17:28:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9/gymU3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F171F000DC;
+	Mon, 21 Dec 2026 17:28:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874105;
-	bh=UzmMm/UZ4RkJPOm4AoxZanzxPHuAGUaq8ZCgfPss4cA=;
+	s=k20260515; t=1797874111;
+	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fCBfE9+zNTAnlJaEcPXYGiDnOp+xxNYYpz+kTD1ihufCvsDCEQq8QWLvbkdtR8Xf2
-	 0gVuX4LEBgg4ETov9/VPNhCIw4o9WfnAcRcTwAXEAb4MMHtTK6Irx8dTCqSjrCu9/Z
-	 Ov4B09/yfPiW6w1oijS6lmrU8z3z0FHRXi6gm7MN4cRCJTn4GWhxqudpL/FoDWWR/D
-	 6dXQKWq8omVyK830/TL6hLpgmjrPlxeC4ofKqkvUfmT1+nKECCZihnqpxzky6vv4J8
-	 mtiALACZbjegUJz9ltgL+WEzrW0+ZEX7AVi3Mk/cnbtkuY9QhiFVRsI+Zd0+NOCgJh
-	 o/W/txyO+4dMw==
+	b=b9/gymU3A0MAS1EKolMbioKImX/7IElLM3l3eramyQWNUp6Wq7iXx8d6Ut36/KP+H
+	 nPfSYkDringQjAaHtr3YPYC5tF+Z/QLnU2FqZa2pY0R69F9kiQljq0HaqSeDLjcwK2
+	 fb8DNtQOw1zvW3xBgzeYuSZO9YkA/4QOG6x99O1BUruJPQWSV+iwjSRk9Vnd4V4lg6
+	 9OgOt0cHc+BUvha7wHOW/UAfR/CyIIo/Xop2Xs1u3PlENU7TJzlVlkyhkd0/HuEGdi
+	 aqJjr0c0R0Hc+8qNCUGgJO/9p/X02UYLwGAgVzcsNAL2rZQvSP4mJRqxpfVXyrEL9Z
+	 yxGjtMDFsXTkQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Volodymyr Lurin <volodymyr.iurin@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Pauli Virtanen <pav@iki.fi>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-bluetooth@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda/realtek: Add mute LEDs quirk for HP Pavilion Plus 14-EW1XXX.
-Date: Mon, 21 Dec 2026 11:56:38 -0500
-Message-ID: <20261221171316.1184659-483-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: L2CAP: make concurrent l2cap_set_timer() refcounting safe
+Date: Mon, 21 Dec 2026 11:56:41 -0500
+Message-ID: <20261221171316.1184659-486-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,236 +77,263 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Volodymyr Lurin <volodymyr.iurin@gmail.com>
+From: Pauli Virtanen <pav@iki.fi>
 
-[ Upstream commit 75bed736620f70f7a719da5637191f9d7b745b99 ]
+[ Upstream commit aba67d585b993a5a2d6c93181bd2ec50a25cf4c7 ]
 
-The HP Pavilion Plus 14-ew1xxx with subsystem ID 103c:0x8c31 needs the
-ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT bit LED quirk to control speaker
-mute LED and ALC245_FIXUP_HP_GPIO_LED quirk to control mic mute LED.
+Since l2cap_set_timer() does not check return value of
+schedule_delayed_work(), two concurrent calls may result to l2cap_chan
+refcount leak.
 
-Define new ALC245_FIXUP_HP_PAVILION_14_EW1XXX_LEDS fixup that combine
-existing COEF(ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT) and
-GPIO (ALC245_FIXUP_HP_GPIO_LED) fixups. Add the missing quirk entry.
+Change the refcounting by using mod_delayed_work() and checking its
+return value.
 
-Tested on the affected hardware: both the mute and mic-mute key
-LEDs respond correctly to the keyboard hotkeys after this change.
+Code paths aside from l2cap_chan_busy() hold chan->lock, so this has
+little correctness impact.
 
-Based on tests, to control mute LED, it is sufficient to
-flip coef bit #3. While ALC245_FIXUP_HP_X360_MUTE_LEDS works too
-(combines ALC245_FIXUP_HP_MUTE_LED_COEFBIT and ALC245_FIXUP_HP_GPIO_LED),
-it also flip coef bit #2, and side effect of this "flip" is not clear.
-So separate chained quirk introduced to be of safe side.
-
-Signed-off-by: Volodymyr Lurin <volodymyr.iurin@gmail.com>
-Link: https://patch.msgid.link/20261022023839.504841-1-volodymyr.iurin@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Pauli Virtanen <pav@iki.fi>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Upstream commit 75bed736620f7 (in v7.4-rc5) should go into this 7.3.6
-tree: it is a quirk-table entry for one HP laptop, it adds 8 lines, and
-it applies cleanly.
+**Recommendation: YES for 7.3.y.** It fixes a real but narrow refcount
+leak in a path userspace can reach. The change is four lines, applies
+cleanly to v7.3.6 with no prerequisites, and the rest of its series is
+already here.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Subsystem "ALSA: hda/realtek", verb "Add", a mute-LED
-  quirk for the HP Pavilion Plus 14-ew1xxx (SSID 103c:8c31).
-  Record: [ALSA hda/realtek] [Add] [make the mute and mic-mute LEDs work
-  on 103c:8c31]
-- **1.2 Tags.** Signed-off-by Volodymyr Lurin (author) and Takashi Iwai
-  (ALSA maintainer). Link:
-  patch.msgid.link/20261022023839.504841-1-volodymyr.iurin@gmail.com.
-  Record: no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
-  stable tags, which is expected for this kind of quirk.
-- **1.3 Body.** On this laptop the mute LED and the mic-mute LED do not
-  respond to their hotkeys. The fix combines the existing COEF V2 fixup
-  (speaker mute LED, coef 0x0b bit 3) with the existing GPIO fixup (mic-
-  mute LED). The author tested it on the real hardware.
-  The author deliberately did not reuse ALC245_FIXUP_HP_X360_MUTE_LEDS.
-  That fixup also flips coef bit 2, and its side effect on this machine
-  is unknown, so they took the narrower option.
-  Record: [Broken LED hotkeys on one HP model] [Symptom: LEDs never
-  light] [Tested on the device]
-- **1.4 Hidden bug fix?** Not hidden. This is plainly a hardware quirk.
-  Record: hardware enablement quirk, an exception category.
+- **1.1 Subject.** "Bluetooth: L2CAP:", verb "make … safe". It hardens
+  timer refcounting against concurrent callers.
+- **1.2 Tags.** Author SoB is Pauli Virtanen. Committer SoB is Luiz
+  Augusto von Dentz, the Bluetooth maintainer. There are no Reported-by,
+  Tested-by, Reviewed-by, Fixes, Link or Cc: stable tags.
+- **1.3 Body.** `l2cap_set_timer()` ignores the return value of
+  `schedule_delayed_work()`. Two concurrent calls can each take a
+  channel reference while only one work item ends up queued, so one
+  reference leaks. The author says every caller except
+  `l2cap_chan_busy()` holds `chan->lock`, so the impact is small. No
+  symptom, stack trace or version is mentioned.
+- **1.4 Hidden fix?** Yes. This is a refcount-leak fix written up as a
+  safety improvement.
 
-## Phase 2: Diff analysis
+## Phase 2: Diff
 
-- **2.1 Inventory.** One file, `sound/hda/codecs/realtek/alc269.c`,
-  +8/-0. It adds one enum value, one entry in the `alc269_fixups[]`
-  table and one SND_PCI_QUIRK line.
-  Record: single-file, surgical change.
-- **2.2 Before and after.** Before, 103c:8c31 matched no SSID quirk, so
-  no LED classdev was registered. After, it gets
-  `alc245_fixup_hp_mute_led_v2_coefbit` (PRE_PROBE: idx 0x0b, mask and
-  on value both 1<<3), chained to ALC245_FIXUP_HP_GPIO_LED.
-  Record: only machines with SSID 103c:8c31 are affected.
-- **2.3 Mechanism.** Category (h), a hardware workaround / quirk table
-  entry.
-  Record: [Quirk] [New combination of two existing fixups]
-- **2.4 Quality.** The fix is obviously correct. Both building blocks
-  already exist and are already used together the same way:
-  ALC245_FIXUP_HP_X360_MUTE_LEDS chains its COEF fixup to the same GPIO
-  fixup.
-  Record: regression risk is essentially zero outside this one SSID.
+- **2.1 Scope.** One file, `include/net/bluetooth/l2cap.h`, +4/−5, only
+  in the inline `l2cap_set_timer()`. A single-function surgical change.
+- **2.2 Before and after.**
+  - Before: `if (!cancel_delayed_work(work)) hold(chan);
+    schedule_delayed_work(work, timeout);`. Cancel and schedule are two
+    separate steps.
+    - If two callers both see "not pending", both take a reference, but
+      the second `schedule_delayed_work()` returns false. That leaves 2
+      references for 1 queued work, which is a leak.
+    - The same happens if one caller's cancel succeeds (it keeps the old
+      reference) while the other's cancel fails (it takes a new one).
+  - After: take the reference first, then call `mod_delayed_work()`. If
+    it returns true, the work was already pending and already owned a
+    reference, so the new one is dropped. `mod_delayed_work()` grabs the
+    pending bit and requeues as one step (`work_grab_pending` with
+    interrupts disabled), so concurrent callers keep exactly one
+    reference per queued work.
+- **2.3 Bug class.** Reference counting: an extra `l2cap_chan_hold()`
+  with no matching put, so the channel is never freed.
+- **2.4 Fix quality.** Obviously correct. `l2cap_clear_timer()` already
+  uses the same "hold per queued instance" rule.
+  - The workqueue is unchanged: in this tree `schedule_delayed_work()`
+    already queues on `system_percpu_wq`.
+  - Disabled work behaves the same as before. Channel timers are never
+    disabled anyway; `disable_delayed_work_sync` is only used on the
+    conn timers, at l2cap_core.c:1886-1887.
+  - No new locking. Regression risk is very low.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** The prerequisites are all in this tree:
-  - `alc245_fixup_hp_mute_led_v2_coefbit` at alc269.c:1669
-  - `ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT` at alc269.c:4391
-  - `[ALC245_FIXUP_HP_GPIO_LED]` at alc269.c:6695
-  - 0x8c31 has no existing entry.
-
-  Record: everything the patch builds on is present.
-- **3.2 Fixes: tag.** None, so there is nothing to follow.
-- **3.3 File history.** The recent 7.3.y history of this file is a run
-  of LED and quirk backports of the same kind, for example 40ce3ee67f232
-  (HP ENVY 16 8be5, upstream ed7995e4ec37) and 8eb707581c179 (HP ENVY
-  17-cr1xxx, upstream dd83323e4d5e).
-  Record: the patch stands alone and is not part of a series.
-- **3.4 Author.** This is the author's only commit under `sound/` in
-  mainline. Takashi Iwai, the subsystem maintainer, applied it.
-- **3.5 Dependencies.** None.
-  Record: the patch applies standalone.
+- **3.1 Blame.** The hold/cancel/schedule logic comes from c2ec9c1bbd17,
+  371fd8356325, 17cd3f374be6 and 6f74b6f36fc0 (2011-2012, around v3.3).
+  The pattern has been in every tree since.
+- **3.2 Fixes tag.** None, so there is nothing to follow.
+- **3.3 Series.** This is patch 14/16 of "Bluetooth: L2CAP: fix and
+  annotate l2cap_conn::chan_l locking". Upstream it is aba67d585b993.
+  - Nine series members are already in v7.3.6: patches 01–04, 06, 07
+    (878dd63b2828), 08, 11 and 16.
+  - Patches 10 and 15 are absent, and 05/09/12/13 were not checked.
+    Patch 14 does not depend on any of them; it only touches the inline
+    helper.
+- **3.4 Author.** Regular Bluetooth contributor with many L2CAP locking
+  fixes in this cycle; the maintainer applied it.
+- **3.5 Dependencies.** `system_percpu_wq` exists in this tree
+  (workqueue.h:466). `git apply --check` succeeds cleanly on v7.3.6.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig -a` finds a single v1, "[PATCH 1/1]", dated
-  2026-10-21. The thread also contains a reply from Takashi Iwai
-  (87o6cka6f6.wl-tiwai@suse.de), presumably the "applied" note. I did
-  not read its text.
-- **4.2** `b4 dig -w` shows the patch went to Jaroslav Kysela, Takashi
-  Iwai and linux-sound@vger.kernel.org, which are the right people and
-  list.
-- **4.3** There is no separate bug report. The author is the affected
-  user.
-- **4.4** No related series.
-- **4.5** I did not search the stable list. For a single-ID quirk it is
-  not needed.
+- **4.1 Thread.** `b4 dig` finds https://patch.msgid.link/c7b6bea07c6617
+  1e17ead1faeec6a9b07d307e00.1788013041.git.pav@iki.fi. There is a
+  single revision (v1).
+  - The only replies are BlueZ CI (build, sparse and l2cap-tester pass;
+    checkpatch notes are on other patches), the patchwork applied
+    notice, and a maintainer note about conflicts in other patches.
+  - No NAKs and no comments on patch 14.
+- **4.2 Reviewers.** Sent to linux-bluetooth and applied by the
+  maintainer. No explicit Reviewed-by.
+- **4.3 Bug report.** None. The cover letter says the bugs were found by
+  adding context-analysis lock annotations.
+- **4.4 Series.** See 3.3. Patch 14 stands alone.
+- **4.5 Stable list.** A `lei` search for `l2cap_set_timer` finds only
+  this patch and a 2012 jiffies fix. No stable discussion.
 
 ## Phase 5: Code semantics
 
-- **5.1–5.3** The fixup function runs at PRE_PROBE from the realtek
-  codec probe, through `snd_hda_pick_fixup` and `snd_hda_apply_fixup`.
-  It sets coef LED parameters and registers an LED classdev via
-  `snd_hda_gen_add_mute_led_cdev`.
-- **5.4** It is reached only when the codec's PCI SSID equals 103c:8c31.
-- **5.5** The same COEF-plus-GPIO pattern is already used by
-  ALC245_FIXUP_HP_X360_MUTE_LEDS, and the V2 COEF fixup is already used
-  by 88eb, 8a3d and others.
+- **5.1 Function.** `l2cap_set_timer()`, reached through
+  `__set_chan_timer`, `__set_ack_timer`, `__set_retrans_timer` and
+  `__set_monitor_timer`. About 30 call sites in l2cap_core.c, plus
+  l2cap_sock.c:1605.
+- **5.2 Unlocked caller.** Verified: `l2cap_sock_recvmsg()` holds only
+  `lock_sock` and calls `l2cap_chan_busy(pi->chan, 0)` at
+  l2cap_sock.c:1347.
+  - That calls `l2cap_tx(LOCAL_BUSY_CLEAR)`. If `CONN_RNR_SENT` is set,
+    it calls `__set_monitor_timer()` without `chan->lock`
+    (l2cap_core.c:2917-2933 and 2985-2998).
+  - Mainline still has this unlocked call.
+- **5.3 Racing callers.** These hold `chan->lock` and can set the same
+  timers concurrently:
+  - `l2cap_monitor_timeout()` takes the lock and drives `MONITOR_TO`,
+    which calls `__set_monitor_timer`.
+  - Receive-path `RECV_FBIT` handling calls `__set_retrans_timer`.
+- **5.4 Reachability.** Requires an ERTM channel, the local-busy state
+  (socket receive buffer was full), a userspace `recvmsg()`, and
+  incoming frames or a timer expiring at the same moment. A local
+  process can trigger it; the timing window is narrow.
+- **5.5 Similar patterns.** `l2cap_clear_timer()` already conditions its
+  put on the `cancel_delayed_work()` return value. Only the set side was
+  unsafe.
 
-## Phase 6: Local tree
+## Phase 6: This tree
 
-- **6.1** `git describe` gives v7.3.6. The file and every referenced
-  symbol exist here.
-- **6.2** `git apply --check` succeeds, with all three hunks applying at
-  offsets of -102, -144 and -162 lines.
-  Record: clean apply.
-- **6.3** No entry for 8c31 exists in this tree.
+- **6.1** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is present
+  at l2cap.h:844-856.
+- **6.2** Clean apply verified. Mainline's version is identical to the
+  patch, with no later changes.
+- **6.3** No other fix for this race is present, and mainline has no
+  follow-up fixing aba67d585b993.
 
 ## Phase 7: Subsystem
 
-- **7.1** HDA Realtek codec driver. This is PERIPHERAL code in general,
-  but it runs on very many laptops.
-- **7.2** The file is very active, with 34 upstream commits to it
-  between v7.3 and this one, most of them quirks.
+- **7.1** Bluetooth L2CAP is IMPORTANT: it is used widely on laptops,
+  phones and embedded devices. ERTM users include classic profiles such
+  as OBEX/GOEP over L2CAP; that profile list is from memory, not
+  verified.
+- **7.2** The subsystem is very active, with heavy locking-fix churn
+  this cycle, much of it already in 7.3.y.
 
 ## Phase 8: Impact and risk
 
-- **8.1** Only owners of the HP Pavilion Plus 14-ew1xxx are affected.
-- **8.2** Users see the problem every time they press the mute or mic-
-  mute hotkey.
-- **8.3** The failure is LOW to MEDIUM severity: the LEDs give no
-  indication of mute state. It is a real hardware-usability bug.
-- **8.4** The benefit is real for those users. The risk is close to nil
-  because the change only matters on one SSID.
+- **8.1 Affected users.** Bluetooth users with ERTM channels.
+- **8.2 Trigger.** A race between userspace `recvmsg()` clearing local
+  busy and the locked receive or timer paths. It is rare, can be driven
+  by an unprivileged local socket user, and depends on timing.
+- **8.3 Failure mode.** An `l2cap_chan` reference leaks and the channel
+  is never released. That is a memory/resource leak per hit, not a
+  crash. Severity is LOW-MEDIUM.
+- **8.4 Risk vs. benefit.** Benefit is low-moderate: it closes a real
+  refcount leak on a userspace-reachable path. Risk is very low: a four-
+  line inline change using standard workqueue semantics. The balance
+  favours backporting.
 
 ## Phase 9: Synthesis
 
-- **For:**
-  - It is a classic quirk addition that only reuses existing fixups.
-  - It was tested on the hardware and applied by the maintainer.
-  - It is 8 lines and applies cleanly.
-  - Same-pattern LED quirks are routinely taken into 7.3.y.
-- **Against:** it is not a crash or security fix, but quirks are an
-  explicit exception.
-- **Unresolved:** I did not read the text of Takashi Iwai's reply.
+**For:**
+- A verified unlocked concurrent caller exists in this tree, so the
+  refcount bug is real.
+- The fix is tiny, obviously correct, maintainer-applied and CI-tested.
+- No dependencies, clean apply, and the code has been there since around
+  v3.3.
+- The rest of the series is already in 7.3.6.
 
-Stable rules checklist:
-1. Correct and tested: PASS (the author tested it on the affected
-   hardware).
-2. Real bug: PASS (the LEDs do not work).
-3. Important: PASS under the hardware-quirk exception.
-4. Small: PASS (+8 lines).
-5. No new features: PASS (it adds a quirk table entry, not an API).
-6. Applies to this tree: PASS (checked with `git apply --check`).
+**Against:**
+- The author says it has "little correctness impact".
+- There is no report or reproducer.
+- The worst outcome is a leak, not a crash.
 
-Exception category: hardware quirk (audio codec SSID quirk).
+**Unresolved:** how often this happens in practice is unknown.
+
+**Stable rules:**
+
+| Rule | Result |
+|---|---|
+| 1. Obviously correct and tested | PASS (CI l2cap-tester; in mainline
+since Sept 2026) |
+| 2. Fixes a real bug | PASS (verified unlocked caller) |
+| 3. Important issue | PASS, marginally (refcount leak) |
+| 4. Small and contained | PASS (+4/−5, one function) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS (`git apply --check`) |
+
+**Exception categories:** none.
+
+**Decision:** the fix is small and safe, has no dependencies, and closes
+a real refcount leak in a path userspace can reach. It also keeps 7.3.y
+consistent with the rest of this series, which is already here.
 
 ## Verification
-- [Phase 1] Read the commit message. Tags are author SoB, Iwai SoB and
-  Link:; the body states it was tested on the hardware.
-- [Phase 2] `git show --stat 75bed736620f7`: 1 file, 8 insertions.
-- [Phase 3] grep of alc269.c: `alc245_fixup_hp_mute_led_v2_coefbit`
-  (1669), the V2 enum (4391), the `[ALC245_FIXUP_HP_GPIO_LED]` entry
-  (6695) and the X360 COEF+GPIO chain (6966) are all present; no 0x8c31
-  entry.
-- [Phase 3] `git log -- alc269.c`: 40ce3ee67f232 and 8eb707581c179 are
-  LED-quirk backports already in 7.3.y.
-- [Phase 3] `git log --author=Lurin origin/master -- sound/`: only this
-  commit.
-- [Phase 4] `b4 dig -a`: single v1 [PATCH 1/1], plus one reply from
-  Iwai.
-- [Phase 4] `b4 dig -w`: Kysela, Iwai and linux-sound were on the
-  original recipients.
-- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check`: all 3
-  hunks apply.
-- [Phase 6] `git describe --contains` = next-20261026; the commit is in
-  origin/master (v7.4-rc5).
-- UNVERIFIED: the exact wording of Takashi Iwai's reply in the thread.
+
+- [Phase 1] Read the upstream commit aba67d585b993 via `git show`: tags
+  are the two SoBs only.
+- [Phase 2] Diff is +4/−5 in `l2cap_set_timer()`. Confirmed
+  `schedule_delayed_work()` uses `system_percpu_wq` in this tree
+  (workqueue.h:857).
+- [Phase 3] `git blame` puts the code in 2011-2012 (c2ec9c1bbd17,
+  17cd3f374be6, 371fd8356325, 6f74b6f36fc0).
+- [Phase 3] Subject search over v7.3..HEAD: nine of the eleven series
+  patches checked are present (07/16 is 878dd63b2828). Patches 10 and 15
+  are absent.
+- [Phase 3] `git apply --check` of the format-patch succeeds on v7.3.6.
+- [Phase 4] `b4 dig` and the saved thread: single v1, patch 14/16, no
+  reviewer comments or NAKs, CI passed (including l2cap-tester), applied
+  to bluetooth-next by Luiz.
+- [Phase 4] `lei` lore search for `l2cap_set_timer`: no stable requests
+  or related reports.
+- [Phase 5] Verified `l2cap_sock_recvmsg()` calls `l2cap_chan_busy(…,
+  0)` under `lock_sock` only. Verified `l2cap_tx` LOCAL_BUSY_CLEAR calls
+  `__set_monitor_timer()`. Verified `l2cap_monitor_timeout()` takes
+  `chan->lock`.
+- [Phase 5] Channel timers are never disabled; only the conn timers use
+  `disable_delayed_work_sync`.
+- [Phase 6] Mainline `l2cap_set_timer()` matches the patch, and there is
+  no follow-up fix.
+- UNVERIFIED: what else a leaked `l2cap_chan` keeps alive (for example
+  its membership in the global channel list).
+- UNVERIFIED: how often the race happens in practice; no reports were
+  found.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ include/net/bluetooth/l2cap.h | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 91b7071006d2a..03f4f0fbe54b9 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4485,6 +4485,7 @@ enum {
- 	ALC245_FIXUP_HP_MUTE_LED_V1_COEFBIT,
- 	ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT,
- 	ALC245_FIXUP_HP_X360_MUTE_LEDS,
-+	ALC245_FIXUP_HP_PAVILION_14_EW1XXX_LEDS,
- 	ALC287_FIXUP_THINKPAD_I2S_SPK,
- 	ALC287_FIXUP_MG_RTKC_CSAMP_CS35L41_I2C_THINKPAD,
- 	ALC287_FIXUP_CS35L41_I2C_4_THINKPAD_ACPI,
-@@ -7102,6 +7103,12 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC245_FIXUP_HP_GPIO_LED
- 	},
-+	[ALC245_FIXUP_HP_PAVILION_14_EW1XXX_LEDS] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc245_fixup_hp_mute_led_v2_coefbit,
-+		.chained = true,
-+		.chain_id = ALC245_FIXUP_HP_GPIO_LED
-+	},
- 	[ALC287_FIXUP_THINKPAD_I2S_SPK] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc287_fixup_bind_dacs,
-@@ -7939,6 +7946,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8c2d, "HP Victus 15-fa1xxx (MB 8C2D)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x8c2f, "HP Victus 15-fb2xxx", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x8c30, "HP Victus 15-fb1xxx", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
-+	SND_PCI_QUIRK(0x103c, 0x8c31, "HP Pavilion Plus Laptop 14-ew1xxx", ALC245_FIXUP_HP_PAVILION_14_EW1XXX_LEDS),
- 	SND_PCI_QUIRK(0x103c, 0x8c3f, "HP Victus 15-fa1xxx (MB 8C3F)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x8c46, "HP EliteBook 830 G11", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8c47, "HP EliteBook 840 G11", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index 9dc7fc5b2a275..84d024900385d 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -853,12 +853,11 @@ static inline void l2cap_set_timer(struct l2cap_chan *chan,
+ 	BT_DBG("chan %p state %s timeout %ld", chan,
+ 	       state_to_string(chan->state), timeout);
+ 
+-	/* If delayed work cancelled do not hold(chan)
+-	   since it is already done with previous set_timer */
+-	if (!cancel_delayed_work(work))
+-		l2cap_chan_hold(chan);
++	l2cap_chan_hold(chan);
+ 
+-	schedule_delayed_work(work, timeout);
++	/* put(chan) if timer was already queued so it already has a ref */
++	if (mod_delayed_work(system_percpu_wq, work, timeout))
++		l2cap_chan_put(chan);
+ }
+ 
+ static inline bool l2cap_clear_timer(struct l2cap_chan *chan,
 -- 
 2.53.0
 
