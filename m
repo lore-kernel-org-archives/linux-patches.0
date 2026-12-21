@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868656;
-	b=KL+t1zDM+pjv8ONbqx2LC59ZKGr95Uce+TcOps5Ep4jlzV3939EuRQJE9fmauUX1ZX9e
-	 md7APNp4TUkwwHbZSFs84n6qQuE8kz8JfnWOITcQFyuDQEk07pmRJh/T+Aki554VW8pP7
-	 ARnCaorj8lSkliFLb/Rovv2EbY3aDRiap1W0+NqB6pzPTGRTDZjLAZlX9CX5C4KA7Q75T
-	 gCSVzx9dEVTKJnqNSGNqiUX/C1ftGBYqZnMIbVZFran0d/E6z4pjUIoxE5eFJI/i02uwX
-	 2op18gwNYW4iWfXrybxRAcwEptdlzuNVoQKiyPKLq05hFJ63LlOhgv23gCR/yisrQ5A==
+	t=1797868658;
+	b=mzG5kExreOXwegpos60GOQ4qy7iUQhxlcPdPkAKy8M+g+eytqNQ0n7fGcp81fzVTRa54
+	 DxkMsZgiT5XBC8VPqvkOc8IP2nK7P5gnT25oohVIoxCr6uLhUau+jJOdbhx1ppl9hMYUj
+	 F8tPUFnkKJ5pdgG9X5anD/GCZpgIAxWvYH6rZnhvyBPkIJet+h2Ua98g0jFCIh8sCULax
+	 LNCSxgC5SUOIeVB1niziIV1aiMetmyxKPe3+9X/3ELmwNNyLK2xOV7jUpxswpIJq0Q+kW
+	 YKdGy3i5zmZ4/UA3S/QRRac30+Fyy0hhRq6ABJMi60FDAmhqJbbzEOpy3GwdE8mWPzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868658;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=m31XaHUwjWdL0ZHLcRON0uaxDMCqL9/3nUTSMJKfbMI=;
-	b=wFKzLkHebM/ZriY6Az2n/7HApK+ZbrUlW7VJgVh81FylOj9aJKLWayj+QSFbeqmaHwsC
-	 ONe03/PA4WUMizNFByfp950iCP1yWuj2SyRqpJc4UdEJCbAWSX5h4oMKJGrOomXScz0Ig
-	 i1CYssH/iIsW+dsB/BdhrEYtu1WyjqLsqxNrgPSfxOfZGL3bhCtrG1mQcpayu5yte+6Vy
-	 +9RcXRsolRAaKrA1VSJSOnnE+3Z34VaTMnUqrztDdaKejA2MFmLhoK8j6Sk/AkcF9pD4S
-	 PoQyQPKUAQkYlGMzSTbu8wxWrr0AhT7QpQoqbbVD2nM7mlD3nrUQywvPwZZD7/QSYOg==
+	bh=NbT0fWIGskPWcaSyKqAKrc3WZ16Nn8/jvf3ZztTL4+M=;
+	b=1SfeP+UNpZg5Sd/HsM284GrhNnhC3LMD+W8LpmYjQS27lNNPckDpRGLNOUtDrSc5RUqX
+	 mZPA2HhJOv4EBPS3X7NDsF69AiajPEx7VUjjSxyaPxcZ6nNO+fbL/wV1Crc4IJ8ToCBlT
+	 phCAZH4BIL5h6w+SQz+BMDFPwXiYsfYbGTMwfU4YsgSR/10Ps8bDEm4eXIhe7oAJKHtwU
+	 /emoW7LKLwz6olkdpQqNkKleBUmk/V+bARm/OHS4lQ5lpXbIEum9h3wjiyrNvOJY45Doo
+	 bJdKmLNl8X3m5+mVbMW44Bo900rhkRtBup1I3OhB34gM6a6Sqgy+yBHhyb1hBcc/rWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1lip6ubP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vQgM+QCc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C36606A333;
-	Mon, 21 Dec 2026 15:57:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C20D0606A333;
+	Mon, 21 Dec 2026 15:57:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1lip6ubP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44531F000D9;
-	Mon, 21 Dec 2026 15:57:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vQgM+QCc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2901F000D9;
+	Mon, 21 Dec 2026 15:57:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868656;
-	bh=m31XaHUwjWdL0ZHLcRON0uaxDMCqL9/3nUTSMJKfbMI=;
+	s=korg; t=1797868658;
+	bh=NbT0fWIGskPWcaSyKqAKrc3WZ16Nn8/jvf3ZztTL4+M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1lip6ubPzfxCR0CUXLYo3fvuw4elxmDxOd8cTHjnh7uOzXOZX5etzuNII1/B9a/XP
-	 fR08oqbn39cZ8LQAjKPW+/+HvYSluSrbdMpdl7ywmP4xH9jbDaXVAjuoEpIN7xrbTY
-	 Y+bESe4qcmF7Gh1VOeVX+ulOW+Ryf9wNVVg95QX8=
+	b=vQgM+QCc6f0tcAinqCnW1tcmi2IcSaAOtjtEjk9LEYEDd1TP74dVj+amHDiCvMi58
+	 28oxUtnF1sXkVyID4FyuklKQxFR5N0Jvnd+9LHQvLTyTWXaBKZ1cNid4KS/WoVsZKC
+	 yuU2C3QE2E0eA8VlaJaxu+06r4eLV2RbGbZI/sow=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hui Peng <benquike@gmail.com>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 085/359] io_uring/rsrc: fix accounting for cloned buffers with huge pages
-Date: Mon, 21 Dec 2026 16:49:45 +0100
-Message-ID: <20261221155108.020582080@linuxfoundation.org>
+Subject: [PATCH 7.3 086/359] io_uring/waitid: return -EAGAIN for a non-blocking pidfd
+Date: Mon, 21 Dec 2026 16:49:46 +0100
+Message-ID: <20261221155108.043514171@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,137 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hui Peng <benquike@gmail.com>
+From: Nickolai Zeldovich <nickolai@csail.mit.edu>
 
-Commit efde156d91ba123f5db61b2b47ca94a5dd29c945 upstream.
+Commit c82621eb2c9a00b514a459951609e04843d467bb upstream.
 
-Compound pages in registered buffers are accounted per ring, tracked in
-ctx->hpage_acct and charged when a ring takes its first reference to a
-given page. Cloning a buffer takes that reference in the destination ring
-without charging for it, and io_buffer_unmap() only uncharges when it
-drops the last reference to the buffer itself. Those two don't line up
-once a ring drops its last reference to a compound page without also
-being the last user of the buffer, and the charge for it never gets
-dropped.
+IORING_OP_WAITID on a pidfd opened with PIDFD_NONBLOCK completes at
+once with res 0 and an all-zero siginfo when the child has not changed
+state, although WNOHANG was not requested. waitid(2) with the same
+arguments fails with -EAGAIN. An application that submits the same
+request it would pass to waitid(2) and treats res 0 as "the child
+changed state" sees si_signo 0 and si_pid 0 instead.
 
-Charge compound pages on clone when they're new to the destination ring,
-and uncharge them on unmap whenever the ring's reference count for the
-page drops to zero, regardless of whether it's the last user of the
-buffer. Regular pages are only charged by the registering ring, so those
-still get uncharged by whoever releases the buffer last.
+kernel_waitid_prepare() turns an O_NONBLOCK pidfd into WNOHANG in
+wo->wo_flags. kernel_waitid() then maps the resulting 0 return to
+-EAGAIN when the caller did not ask for WNOHANG itself, as added in
+commit ba7d25f3dff6 ("exit: support non-blocking pidfds").
+io_waitid() uses kernel_waitid_prepare() and __do_wait() directly and
+does not do that mapping.
 
-Fixes: df0a52537c0f ("io_uring/rsrc: add huge page accounting for registered buffers")
+Do the same check in io_waitid() before completing the request. Only
+the inline path needs it: with WNOHANG set, __do_wait() never returns
+-ERESTARTSYS, so such a request is never armed on the wait queue.
+
+Reproduced on x86_64 under QEMU: with a PIDFD_NONBLOCK pidfd of a
+running child and options = WEXITED, waitid(2) fails with -EAGAIN and
+IORING_OP_WAITID completed with res 0 before the change; it completes
+with res -EAGAIN after it.
+
+Fixes: f31ecf671ddc ("io_uring: add IORING_OP_WAITID support")
 Assisted-by: LLM
-Signed-off-by: Hui Peng <benquike@gmail.com>
-Link: https://patch.msgid.link/20260919221725.3706704-1-benquike@gmail.com
-[axboe: split from original patch, and correct commit message, there is
- no double un-accounting here, just a leak of the accounting]
+Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Link: https://patch.msgid.link/20261018025824.799245-1-nickolai@csail.mit.edu
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/rsrc.c | 42 ++++++++++++++++++++++++++++++++----------
- 1 file changed, 32 insertions(+), 10 deletions(-)
+ io_uring/waitid.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/io_uring/rsrc.c b/io_uring/rsrc.c
-index 082482df5acef..d7307a6120d13 100644
---- a/io_uring/rsrc.c
-+++ b/io_uring/rsrc.c
-@@ -175,8 +175,8 @@ static void io_free_imu(struct io_ring_ctx *ctx, struct io_mapped_ubuf *imu)
- 		kvfree(imu);
- }
+diff --git a/io_uring/waitid.c b/io_uring/waitid.c
+index 172cf770b29b2..986fb46639e8e 100644
+--- a/io_uring/waitid.c
++++ b/io_uring/waitid.c
+@@ -10,6 +10,7 @@
+ #include <linux/io_uring.h>
  
--static unsigned long io_buffer_unaccount_pages(struct io_ring_ctx *ctx,
--					       struct io_mapped_ubuf *imu)
-+static unsigned long io_imu_unaccount_hpages(struct io_ring_ctx *ctx,
-+					     struct io_mapped_ubuf *imu)
- {
- 	struct page *seen = NULL;
- 	unsigned long acct = 0;
-@@ -189,17 +189,14 @@ static unsigned long io_buffer_unaccount_pages(struct io_ring_ctx *ctx,
- 		struct page *page = imu->bvec[i].bv_page;
- 		struct page *hpage;
+ #include <uapi/linux/io_uring.h>
++#include <uapi/linux/wait.h>
  
--		if (!PageCompound(page)) {
--			acct++;
-+		if (!PageCompound(page))
- 			continue;
--		}
+ #include "io_uring.h"
+ #include "cancel.h"
+@@ -368,6 +369,9 @@ int io_waitid(struct io_kiocb *req, unsigned int issue_flags)
  
- 		hpage = compound_head(page);
- 		if (hpage == seen)
- 			continue;
- 		seen = hpage;
+ 	hlist_del_init(&req->hash_node);
+ 	io_waitid_remove_wq(req);
++	/* a non-blocking pidfd implies WNOHANG, report it as waitid(2) does */
++	if (!ret && !(iw->options & WNOHANG) && (iwa->wo.wo_flags & WNOHANG))
++		ret = -EAGAIN;
+ 	ret = io_waitid_finish(req, ret);
  
--		/* Unaccount on last reference */
- 		if (hpage_acct_unref(ctx, hpage))
- 			acct += page_size(hpage) >> PAGE_SHIFT;
- 		cond_resched();
-@@ -208,18 +205,38 @@ static unsigned long io_buffer_unaccount_pages(struct io_ring_ctx *ctx,
- 	return acct;
- }
- 
-+static unsigned long io_imu_unaccount_reg_pages(struct io_ring_ctx *ctx,
-+						struct io_mapped_ubuf *imu)
-+{
-+	unsigned long acct = 0;
-+	int i;
-+
-+	if (imu->flags & IO_REGBUF_F_KBUF || !ctx->user)
-+		return 0;
-+
-+	for (i = 0; i < imu->nr_bvecs; i++) {
-+		if (!PageCompound(imu->bvec[i].bv_page))
-+			acct++;
-+	}
-+	return acct;
-+}
-+
- static void io_buffer_unmap(struct io_ring_ctx *ctx, struct io_mapped_ubuf *imu)
- {
--	unsigned long acct_pages = 0;
-+	unsigned long acct_pages;
- 
--	/* Always decrement, so it works for cloned buffers too */
--	acct_pages = io_buffer_unaccount_pages(ctx, imu);
-+	/* Compound hpages are accounted per-ring in ctx->hpage_acct */
-+	acct_pages = io_imu_unaccount_hpages(ctx, imu);
- 
- 	if (unlikely(refcount_read(&imu->refs) > 1)) {
--		if (!refcount_dec_and_test(&imu->refs))
-+		if (!refcount_dec_and_test(&imu->refs)) {
-+			if (acct_pages)
-+				io_unaccount_mem(ctx->user, ctx->mm_account, acct_pages);
- 			return;
-+		}
- 	}
- 
-+	acct_pages += io_imu_unaccount_reg_pages(ctx, imu);
- 	if (acct_pages)
- 		io_unaccount_mem(ctx->user, ctx->mm_account, acct_pages);
- 	imu->release(imu->priv);
-@@ -1300,6 +1317,7 @@ static int io_buffer_acct_cloned_hpages(struct io_ring_ctx *ctx,
- 					struct io_mapped_ubuf *imu)
- {
- 	struct page *seen = NULL;
-+	unsigned long acct = 0;
- 	int i, ret = 0;
- 
- 	if (imu->flags & IO_REGBUF_F_KBUF || !ctx->user)
-@@ -1322,10 +1340,14 @@ static int io_buffer_acct_cloned_hpages(struct io_ring_ctx *ctx,
- 		ret = hpage_acct_ref(ctx, hpage, &acct_new);
- 		if (ret)
- 			break;
-+		if (acct_new)
-+			acct += page_size(hpage) >> PAGE_SHIFT;
- 
- 		cond_resched();
- 	}
- 
-+	if (!ret && acct)
-+		ret = io_account_mem(ctx->user, ctx->mm_account, acct);
- 	if (!ret)
- 		return 0;
- 
+ 	io_ring_submit_unlock(ctx, issue_flags);
 -- 
 2.53.0
 
