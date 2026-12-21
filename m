@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869972;
-	b=olIorkBrbqtXT8vKx/jl1Sy/9lHDgabwFZHqnL+s72TPVnnfIGbGJtogSSHVGTLZ1hyO
-	 XGxpLUnkZywTdE3Tyzv7MakULbi6Qp6/Ba9PjrdcuaetumPEc5Va4FDuUMJhzkKt7k1Pt
-	 TuiEGi9t25OUzdbP2J2G3PX+JvKY6zTSJfWNYqeMiaY+KwD0xcwrgMU+4rqN0CWX3Folg
-	 lyNDHDFWQ7Zx8vn/j4TRiWUxPC8ijgceXUk/rPKlp2JAGqjgrfgy/de2+RVW42hfF96h2
-	 qqWtg9CN05bvQu/2LHdEIcJhIKKxOKBVr2bWuqQ4nro7QEVrA3BrPExUfkPUoAOD3Dg==
+	t=1797869975;
+	b=veuKldt1zt8tjmbzn3UE16Bh494hCe3KYQiphrL5Jk1uMrOEC5J+X45xZLkGmCtj1AUs
+	 4rk366vwLImSl2cnVoV04631UbJ9WpyOKCBUl65mfdtSFhmtRpG7wbk7SMsuWd3yomekF
+	 ZE58e6YEcy2XE8vyXwxc43MWIrzhoj1av3sFNDTZEjNx0XcRXs4gYBbsz/BluunBUGxd7
+	 VlTaIdAh28jYSz4iheXySbweEE6rVyeAkGHCMhg1TWiW59PIwfJjbREAV9WAUsElRky+X
+	 GSw6HRFbJCh0RpSl82bb/4phbkBYe1uausLH4TpRTiDwAyQggg2hkTD56cemX+xUpVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869975;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hVITwNXnC/IcXhqvLqJA3ZxJBGDd97Mj6pARcUN3gLw=;
-	b=HA8xOF9KGaOy/qLa9Op1m9vzKLKBa+Z77roGI1n56z+Olau7xdy2FfWYxyyGiIt6SN55
-	 /iGnbN5jUbOFAQnwQGwQW83TB86t99JZaypUt0bMe7nU08bqaJKxS2aIVXlhfmN20cvn2
-	 qEd05ACuz2n9d7uBs6BmLolZn1BrCOSc6hliIy0oTu0VsdAmrDPCPKXHDn67f/bKkkfUb
-	 oNLWy21cmjAV5lWBKLnEcAMTZg5QX7I88jpSXj9BGV4EZpLD8JS4X5iuXdR7hJLQiGCBp
-	 /G8bS+mQ5kjbySrFVWkcuPRRtkCJpufQ0hzzy7GXFIsUU5e9nJt4OA4Znfk9ZZB/KnA==
+	bh=wkIB6KEbMljvVgHimx6a/BzgtblDL0yuRr+NdPDPW1U=;
+	b=nKMv0u0SvkwL2xC6l9kqkE857RCXYLTbdAp7QMLEue/AqXLA4THJ8CimEU23/ELyg/XC
+	 K5HjV/Kj20VcI3p2eAdzGAYc7MXsSCOMGbcuBfB73rBwQWK0IJONurSF5JeXzN7vprhZc
+	 xTg1ie2jJRej2/L5g3cKMV3p+Vy3tASOWkvY77qu8y0Wo9BRIz8MSRN0ikv2cfpLCDQfD
+	 xRdeCpYP6n9fLK8OsRfZJ9x0xsprwqViRlmxRKMK98nuxyAqQos9FVsIMdE9oHzLOYDv1
+	 x8QPpRLAf0GkUT/JyD+qm3WpSFEN0Nxo66vAqYFu5GQuYg2JRn+BRB8hkVd1yqeeRUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gcX8ZbyR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e4o54BJZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2A6606A31A;
-	Mon, 21 Dec 2026 16:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0029B606A31A;
+	Mon, 21 Dec 2026 16:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gcX8ZbyR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCED01F000D9;
-	Mon, 21 Dec 2026 16:19:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e4o54BJZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61EE11F000D9;
+	Mon, 21 Dec 2026 16:19:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869972;
-	bh=hVITwNXnC/IcXhqvLqJA3ZxJBGDd97Mj6pARcUN3gLw=;
+	s=korg; t=1797869974;
+	bh=wkIB6KEbMljvVgHimx6a/BzgtblDL0yuRr+NdPDPW1U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gcX8ZbyR1azH94528qXvE2nk38V2i7+Hw5aXGlNsIm/QtLYU+TYLjgGjI+f/FbS6h
-	 oT/+vVeNXiZBLR2+teRGuWobzIh5vT3wbm62P81MQkyAD/qnncS7//n3hZAb6KRZqG
-	 ZcYy5JFiw+koahyuES/Eg7GwjKaaPx0R2z/J7y2w=
+	b=e4o54BJZ8zYrg9kHVmOzZPiaLjpwRsj38+JmM3ePXuvYDkdmZvHPM8uNQjLrNHYG0
+	 KV70lhtBFgbwBBz+5JEMlYZKMgq2jkzenyo3mKtL3YhbHKPR3U2sZudYf8+4c0xMSX
+	 y0L+qDGrTwmeNRMplLQ0IDQ7EM4++0EyjTchzd+A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guanxin Li <202635561@mail.sdu.edu.cn>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Zhendong Liu <yzddmr6@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 250/336] perf/x86/intel/uncore: Fix use-after-free in uncore_type_exit()
-Date: Mon, 21 Dec 2026 16:53:11 +0100
-Message-ID: <20261221155109.182985689@linuxfoundation.org>
+Subject: [PATCH 6.18 224/336] pinctrl: qcom: sm8750: add the I2C strong pull-up bit
+Date: Mon, 21 Dec 2026 16:52:45 +0100
+Message-ID: <20261221155108.583078141@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,49 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guanxin Li <202635561@mail.sdu.edu.cn>
+From: Zhendong Liu <yzddmr6@gmail.com>
 
-[ Upstream commit 5be101d64ca8a26a1f513e2f449a9c9fdcfa6750 ]
+[ Upstream commit 88518457ca9a2d306ecc71135b1789833b02e0aa ]
 
-uncore_type_init() stores the PMU array in type->pmus before allocating
-the events attribute group. If that allocation fails, the error path
-frees the array and its boxes. The caller then runs uncore_types_exit()
-on the whole list, so uncore_type_exit() accesses the freed array through
-type->pmus.
+The SM8750 TLMM has the I2C strong pull-up control in bit 13 of the pin
+config register, like SM8550, SM8650, X1E80100, Milos and Kaanapali,
+but the driver does not describe it, so "bias-pull-up = <2200>" silently
+falls back to the normal pull-up. sm8750-mtp.dts already asks for it on
+the QUP1 SE3 pins (gpio44/45).
 
-Assign type->pmus after the last allocation succeeds. This leaves the
-pointer NULL on failure and makes the array available to set_mapping()
-on success.
+The downstream SM8750 kernel writes the same bit for its "qcom,i2c_pull"
+pin property, and sets it on the SDA/SCL pins of the I2C-capable serial
+engines, gpio44/45 included.
 
-Fixes: 629eb703d3e4 ("perf/x86/intel/uncore: Fix memory leaks on allocation failures")
-Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261213120826.2466008-1-202635561@mail.sdu.edu.cn
+With the bit described, a plain "bias-pull-up" also clears bit 13
+instead of leaving it as the boot firmware set it, as on the SoCs above.
+
+Tested on a Xiaomi Pad 8 Pro with "bias-pull-up = <2200>" on gpio0/1
+(QUP2 SE0): pinconf-groups reads back "input bias pull up (2200 ohms)",
+so the bit is implemented and holds its value, and the devices on that
+bus and on two other buses set up the same way work. The electrical
+effect of the bit was not measured.
+
+The missing field was found with the help of an AI coding assistant.
+
+Fixes: afe9803e3b82 ("pinctrl: qcom: Add sm8750 pinctrl driver")
+Signed-off-by: Zhendong Liu <yzddmr6@gmail.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261205-upstream3-pinctrl-sm8750-i2c-pull-v1-1-38077e9a2d42@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/events/intel/uncore.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/pinctrl/qcom/pinctrl-sm8750.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/x86/events/intel/uncore.c b/arch/x86/events/intel/uncore.c
-index 3d9973c416ecf..f89fdc44ec0fa 100644
---- a/arch/x86/events/intel/uncore.c
-+++ b/arch/x86/events/intel/uncore.c
-@@ -1005,7 +1005,6 @@ static int __init uncore_type_init(struct intel_uncore_type *type)
- 			goto err;
- 	}
- 
--	type->pmus = pmus;
- 	type->unconstrainted = (struct event_constraint)
- 		__EVENT_CONSTRAINT(0, (1ULL << type->num_counters) - 1,
- 				0, type->num_counters, 0, 0);
-@@ -1031,6 +1030,7 @@ static int __init uncore_type_init(struct intel_uncore_type *type)
- 		type->events_group = &attr_group->group;
- 	}
- 
-+	type->pmus = pmus;
- 	type->pmu_group = &uncore_pmu_attr_group;
- 
- 	if (type->set_mapping)
+diff --git a/drivers/pinctrl/qcom/pinctrl-sm8750.c b/drivers/pinctrl/qcom/pinctrl-sm8750.c
+index 6f92f176edd45..131c5cf2c76db 100644
+--- a/drivers/pinctrl/qcom/pinctrl-sm8750.c
++++ b/drivers/pinctrl/qcom/pinctrl-sm8750.c
+@@ -39,6 +39,7 @@
+ 		.mux_bit = 2,                                         \
+ 		.pull_bit = 0,                                        \
+ 		.drv_bit = 6,                                         \
++		.i2c_pull_bit = 13,                                   \
+ 		.egpio_enable = 12,                                   \
+ 		.egpio_present = 11,                                  \
+ 		.oe_bit = 9,                                          \
 -- 
 2.53.0
 
