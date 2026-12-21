@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868706;
-	b=4+xj7hF58JYlPwSuczRDCwJ7swNbvBMyIbMHz3KXP36j1DJzDSA+lF0+xawHsqlUgYo2
-	 olMxQDTHIJ6oYGgOy8CQxSl1/NurHGLHBc0zRypc57WQ9d23JwEURdnkGmibWoOTAPGqh
-	 wcSMjO/HyOfY61j/8bI1x/RSh54O9iRywVTB+VBTBLl1m/5E4ZPERRrNpfxofZJzg61XT
-	 1lGQhIJKJsGFLvpXimNfS9N2D0p7wCeXzCg3SGshz7Pv1t9XsLJzssdSeo1LkIpMiYYqD
-	 QkuUGULWmymcdlRuWHGDKoxy8CPIuV6yYN1B3jD7Seao/16x7RBTYVpdnaPgPzemvbg==
+	t=1797868708;
+	b=XsjN7ArCAHWHwWdwW6K//ABoAcMr6VcJ+81kPstOK1yZaGVjzS2yd+HJwK9nP7JjqOX0
+	 1/KMTk6Kh1S72y7i6RVsdO+8WtMd2vBX1P2aFOSJVbhh/fxZaWTMBNOk8IMoWczt8e5bN
+	 mEErdgz+6znj5Rz6nN4hCeQmuN9rCwSClnDbnAEJr/M4rnykxXXYiRmOVkeIQfs8+45XP
+	 Rs5VDoM5mGesSxq0erxxTOkI1sNI/UL8KncukhJOoJdPyAwjYeD90ZdV+JIz53g7ih5Zh
+	 inmCOSG8haErwcgoezHNN/l0FsdoTchL5LH9DDGORQKTIxSZO4pMYlxuKcojcWXKIew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868708;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=drUAXefaV9eO5K7b8GzIfg2N/SsAg9qvjOQD3e02UqU=;
-	b=RGY9XMpDvh54+tw2vgkDMKy9t1H+2LYoH4xVKqDK/UqLtXVV6oMUwtI++ncYtD5LoM9t
-	 A9cF4Yt6rAoSo3jkWWhRytVR3ZZfye6YwV677fSDou3PRYTsPA3lZIZ5GLsg4eKUvmZvA
-	 aCfyx1tjiyd7Ug6QPGkx/i4P+KxCONXG2ENgsyBBl4NJhKqO+JljccqaycOAp3V8gYcba
-	 2XSk2fLRfuUMdm7d9bVwh7eosX+IVDxRpIMV+0VnKm0f0rcApEXpqCLjYq+SOF3ABoWTy
-	 2PLIXMjC6gmdVqRYJVcD0J8AHEzPRril1yJ0Vv7l8QEYgeu4tODjcBASHyJcm69aeGg==
+	bh=14vskq2SY0fvflr3YX9w/pQCnU9XhPdMSGF++kOkSVQ=;
+	b=SaVgEtW9GN5i3aWOpaVyx209e6ob33mLPAZq6SfD4BhWQ97v+fnMl+p68WeT1G6sFwas
+	 cojML9Oqew3JGUAbDpA3wEwXbaO9ve0cY4fYe4lfao1kEEbX2OltCvs/sihpHvol9qEH0
+	 reKinlvoYXd3SyBEncmg8v3odpSSFkfcNLqaiyHQfOkvvTLymA651bjtGKhOPWEK1oksh
+	 xtCyP2JyjMmGjedp/FsdlzIozY21+GDJPbSQ+4N59MlwjnhNXB6BAb2UMtXh+o39Xlarr
+	 meWvIqzQqrxKqHunYyH0Vw+ojm75Wak+J2uX3TWU9u6p3EhfWFkg08r5Rdg9N+kXu2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N2SOXW21;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VDWcOIpM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C04606A333;
-	Mon, 21 Dec 2026 15:58:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6963606A31A;
+	Mon, 21 Dec 2026 15:58:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N2SOXW21
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C363C1F000DC;
-	Mon, 21 Dec 2026 15:58:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VDWcOIpM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44CAA1F000D9;
+	Mon, 21 Dec 2026 15:58:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868706;
-	bh=drUAXefaV9eO5K7b8GzIfg2N/SsAg9qvjOQD3e02UqU=;
+	s=korg; t=1797868708;
+	bh=14vskq2SY0fvflr3YX9w/pQCnU9XhPdMSGF++kOkSVQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N2SOXW21bXGhhjHT1CRYolTBMyOP+I9qe9gEQOpqxl5WqTWw8KN59+vh//Z2yrmY3
-	 KO+G1DD2yUAJIZ3Y9P6RsRJqSAr+kAfXcW+PliHvpuid0EeAPPZfknNHHlLEgUXghI
-	 JD8xOXI57pL2FgI3k1z6A0qnMzsqETQbTFAYXI/Y=
+	b=VDWcOIpM/jF3bEP934DSR7Qog8PU9zggksL8TKYa3zEGzB6rQ5c8G8mgwTQ6YOUs2
+	 EIGpYIqvfmHorb08woen/KmrZwjBuxsQJbGJ66gG7C/Ruo/yUioeTXzgO5PvwwZOa2
+	 /SstwbpviDUW9yrmUt80HWyYpfSETYpj1SWrK42I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Paul Moses <p@1g4.org>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 077/359] tcp: clear inherited congestion-control state for a cloned child
-Date: Mon, 21 Dec 2026 16:49:37 +0100
-Message-ID: <20261221155107.831338702@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 104/359] watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume
+Date: Mon, 21 Dec 2026 16:50:04 +0100
+Message-ID: <20261221155108.478153356@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,51 +68,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paul Moses <p@1g4.org>
+From: Lee Jones <lee@kernel.org>
 
-commit fb4241541b310b2f08c207a705e8aa6bc24b6194 upstream.
+[ Upstream commit dbece9ccb781cf8414d41c04046ff3cf367ad5d5 ]
 
-tcp_create_openreq_child() copies icsk_ca_priv and icsk_ca_initialized
-from the listener. tcp_ca_openreq_child() can select a different CA
-for the child without clearing either field. If the child uses CDG,
-tcp_cdg_init() allocates a new gradients array but leaves the copied
-tail index in place. That index can be outside the new array.
+dw_wdt_irq() is registered with IRQF_SHARED and unconditionally reads
+WDOG_INTERRUPT_STATUS_REG_OFFSET.  Because dw_wdt_suspend() asserts
+reset and disables the clocks during normal dpm_suspend() before
+suspend_device_irqs() runs (and resume_device_irqs() runs before
+dw_wdt_resume() re-enables them), a shared interrupt firing in either
+window causes an unclocked register read while the watchdog is in reset.
 
-Reset icsk_ca_initialized on the child. When the route or listener
-supplies the CA, clear icsk_ca_priv before tcp_set_ca_state().
-tcp_assign_congestion_control() already clears it on the default path.
+Track suspended state with WRITE_ONCE()/READ_ONCE() and full I/O-capable
+barriers (mb()/rmb()) so the posted MMIO read-back flush in
+dw_wdt_resume() and the status register read in dw_wdt_irq() are ordered
+portably across weakly-ordered architectures such as RISC-V, and
+synchronise with any in-flight IRQ handler via synchronize_irq() before
+asserting reset and gating clocks in dw_wdt_suspend().
 
-Fixes: 81164413ad09 ("net: tcp: add per route congestion control")
-Reported-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/netdev/DNASOXUN4KAE.1IJL3LGF4E1DO@gmail.com/
+Fixes: 46a1946314bf ("watchdog: dw_wdt: Add pre-timeouts support")
+Cc: stable@vger.kernel.org # 6737912c236a, 7985dcee602d, 050604ae00f1
+Closes: https://sashiko.dev/#/bug/linux-f2a43bc3-4f5e-47b2-8d47-8fd4d6ed485f
 Cc: stable@vger.kernel.org
-Signed-off-by: Paul Moses <p@1g4.org>
-Link: https://patch.msgid.link/049c3f562da4c96fc919ce3d738927a260222402.1796812457.git.p@1g4.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261210113032.2108990-1-lee@kernel.org
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_minisocks.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/watchdog/dw_wdt.c | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
 
---- a/net/ipv4/tcp_minisocks.c
-+++ b/net/ipv4/tcp_minisocks.c
-@@ -500,6 +500,8 @@ void tcp_ca_openreq_child(struct sock *s
- 	u32 ca_key = dst_metric(dst, RTAX_CC_ALGO);
- 	bool ca_got_dst = false;
+diff --git a/drivers/watchdog/dw_wdt.c b/drivers/watchdog/dw_wdt.c
+index 16dd8d272ee33..b0b8f8c8f8f9a 100644
+--- a/drivers/watchdog/dw_wdt.c
++++ b/drivers/watchdog/dw_wdt.c
+@@ -88,6 +88,8 @@ struct dw_wdt {
+ 	struct dw_wdt_timeout	timeouts[DW_WDT_NUM_TOPS];
+ 	struct watchdog_device	wdd;
+ 	struct reset_control	*rst;
++	int			irq;
++	bool			suspended;
+ 	/* Save/restore */
+ 	u32			control;
+ 	u32			timeout;
+@@ -362,6 +364,12 @@ static irqreturn_t dw_wdt_irq(int irq, void *devid)
+ 	struct dw_wdt *dw_wdt = devid;
+ 	u32 val;
  
-+	icsk->icsk_ca_initialized = 0;
++	if (READ_ONCE(dw_wdt->suspended))
++		return IRQ_NONE;
 +
- 	if (ca_key != TCP_CA_UNSPEC) {
- 		const struct tcp_congestion_ops *ca;
++	/* Pairs with mb() in dw_wdt_resume() before accessing MMIO registers. */
++	rmb();
++
+ 	/*
+ 	 * We don't clear the IRQ status. It's supposed to be done by the
+ 	 * following ping operations.
+@@ -383,9 +391,17 @@ static int dw_wdt_suspend(struct device *dev)
+ 	dw_wdt->control = readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
+ 	dw_wdt->timeout = readl(dw_wdt->regs + WDOG_TIMEOUT_RANGE_REG_OFFSET);
  
-@@ -518,6 +520,8 @@ void tcp_ca_openreq_child(struct sock *s
- 	    (!icsk->icsk_ca_setsockopt ||
- 	     !bpf_try_module_get(icsk->icsk_ca_ops, icsk->icsk_ca_ops->owner)))
- 		tcp_assign_congestion_control(sk);
-+	else
-+		memset(icsk->icsk_ca_priv, 0, sizeof(icsk->icsk_ca_priv));
++	WRITE_ONCE(dw_wdt->suspended, true);
++	if (dw_wdt->irq > 0)
++		synchronize_irq(dw_wdt->irq);
++
+ 	err = reset_control_assert(dw_wdt->rst);
+-	if (err)
++	if (err) {
++		/* Pairs with rmb() in dw_wdt_irq(). */
++		mb();
++		WRITE_ONCE(dw_wdt->suspended, false);
+ 		return err;
++	}
  
- 	tcp_set_ca_state(sk, TCP_CA_Open);
- }
+ 	clk_disable_unprepare(dw_wdt->pclk);
+ 	clk_disable_unprepare(dw_wdt->clk);
+@@ -415,6 +431,12 @@ static int dw_wdt_resume(struct device *dev)
+ 
+ 	dw_wdt_ping(&dw_wdt->wdd);
+ 
++	/* Flush posted MMIO writes before unmasking the shared IRQ handler. */
++	readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
++	/* Pairs with rmb() in dw_wdt_irq() to order MMIO before suspended. */
++	mb();
++	WRITE_ONCE(dw_wdt->suspended, false);
++
+ 	return 0;
+ 
+ unprepare_pclk:
+@@ -618,7 +640,8 @@ static int dw_wdt_drv_probe(struct platform_device *pdev)
+ 	 */
+ 	ret = platform_get_irq_optional(pdev, 0);
+ 	if (ret > 0) {
+-		ret = devm_request_irq(dev, ret, dw_wdt_irq,
++		dw_wdt->irq = ret;
++		ret = devm_request_irq(dev, dw_wdt->irq, dw_wdt_irq,
+ 				       IRQF_SHARED | IRQF_TRIGGER_RISING,
+ 				       pdev->name, dw_wdt);
+ 		if (ret)
+-- 
+2.53.0
+
 
 
