@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869965;
-	b=nvXYu38LsRqYAhMx/TUyk+yo0KTO59iTHeErj12CGXVjYOrC6kOgSdnd4naZkKCtIf77
-	 cex0CfxkE3yF46AkOUaUDNhZqyTLh3cxSGDKMzPW8+RDhTOqqiNmuPs6Vf7h9Fzaikt7j
-	 KheyTFxOGfm2KeO+8T77CkQD5ad+rwXfx2ohyZd/3blgvp8hLgNPOvkf5MtfOTtIwetfL
-	 8V/rN6qYmjz3IneZKGH0HtRjqvagFplkeyYMkG6pnx8FrPdKFalJV71soACrhPB1nKgfN
-	 JFCVz4SovQYQPDoNciUh5ygViRsPEV+jIWhLwvPilyE1xjScjdNaY22h9AveERAakRQ==
+	t=1797869967;
+	b=uYC66T5R/Ts4irv65s2WbENfYb5ELI8wRQLotaTgjv2XWH2HIHxwtHujGlObuQJHzYHx
+	 nJ16f+uBx27rII2yRZmCIY2IjrMVqFTE+srJ9xPYhrNG9NEEjjcRtnNtnBYHPNSPHYfxR
+	 CDA05oirfwu3Ak4pGTtZVD6F8svWv+9pbsLzop4QLbwZd3MxMtauv43R7ie0/qyQ9o4YT
+	 wd3Br3BY5RuyQR2dbw6huwdlnj1BRPvduExo8qfnDM/QWqobnaxdJFu+aRhOS1QE2PRkG
+	 tcs7Ygb22Y8YB5mmMTTII8yFZY3Ztd6BGuhYtAueJPCxaWHWgAwNtfpUY6r9GXMU+zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869967;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dnHN9MPuTla+AK5rpUBnPbpxHdRdX3GzgDQYSsPQSao=;
-	b=Pb/IE8grwbTIFYrZ4DRoNG9lutgU48hMpgz9/1qlxlcY4H0TR9cL1RqUASy3cLLyqg6c
-	 XMNSrEUlkivTY3Wf9OKH3B1trvRdoYFLP86cnUn/rCejYXat21d73bkFIVA4dIlTH6Mts
-	 eW+iaRw5CYYl5CbT1nG/+1bW+LcoGylnwzC5rNvYqSjl0kkHHg1PyWjfUUVS8y0qvPZKH
-	 G3F4lBr/Z9Fvggle0U/n1AAEUwCfZMPUYjiWkni+BO/LSQKi0gvjkfM6YsPvHUY11b7sn
-	 bG1t0Zz+wUsyYQQMa4iW5qdyFZUEH1ZeITf825l4jUDgQKsZ+eAL90r+YGe/i/v1e7A==
+	bh=N56huN971TL8LKpWarIkl4jAvY5SxAbJfb1tGi7LuLc=;
+	b=fEf1ilTeXmC+zUkbGJCylfCl67dT6bBk/+ovtdC7goX+mPvw3ubwoPx/Xv+Uyxj/fK8o
+	 UKksCSzokzqZVlZWweEchJf6ezqVs7anC5v2MIzkmZFE1Ww/kKjEPTNu9WDV7b4vxJeC1
+	 qKzHwZ2VLMCTREmrerW71gjV4CbBdHC0SCQVgMdCchIzflLI1cbbVleU2hw1l8DYgtzH2
+	 JtqnKg1iZY4sFw7CTVGLycXhW/dgYPTt55NO9qDsSQLHabQuSi6YirWaY6GXUOCnXrs2/
+	 lyU0PRYGoHzrvuX7xAoab7tW9ZNk6SS6MFuNxsPcyLdGjNl4lva6zMMtvlG6gKhtZjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z8w43tVu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WEr5XHzr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D42606A31A;
-	Mon, 21 Dec 2026 16:19:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B65FB606A31A;
+	Mon, 21 Dec 2026 16:19:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z8w43tVu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507031F000D9;
-	Mon, 21 Dec 2026 16:19:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WEr5XHzr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4A441F000D9;
+	Mon, 21 Dec 2026 16:19:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869964;
-	bh=dnHN9MPuTla+AK5rpUBnPbpxHdRdX3GzgDQYSsPQSao=;
+	s=korg; t=1797869967;
+	bh=N56huN971TL8LKpWarIkl4jAvY5SxAbJfb1tGi7LuLc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=z8w43tVuyfapVg4nkj7RWtbWc28VAYhyhmvZAutzjtpJQn56H2+6TIVj535V4Jhhj
-	 ZLPil+fVRjPSdc7ElFSxue6PMjZTfEJRlDzIVT2eCFoE12JspBuyhbRosK4HZXP8UT
-	 +zz5FmcMvwIu7Ho2ihU96ZffMJs8NRFiyakGVEMc=
+	b=WEr5XHzrK4+fTAdWCrCftbwSbk2gIaCNU6lSokUUpISr58Id9K7eCecOJBxkte027
+	 zRfJ3+UZPvIko+Orv7H5AISotpOBr3YNe0/5I84ulY+lm/laJzJ+cwmU6RltsWmC0f
+	 DPq8gZTaRBwVPd6RRpSq6C88mMAxtljuFKmxiU7E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Mina Almasry <almasrymina@google.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 247/336] tcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and __inet_inherit_port().
-Date: Mon, 21 Dec 2026 16:53:08 +0100
-Message-ID: <20261221155109.114992152@linuxfoundation.org>
+Subject: [PATCH 6.18 248/336] tcp: Fix MTU probe with zerocopy or devmem skb.
+Date: Mon, 21 Dec 2026 16:53:09 +0100
+Message-ID: <20261221155109.137783040@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -71,182 +71,122 @@ Content-Transfer-Encoding: 8bit
 
 From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit c104c8e6afc39691823f37d5f4ab3fd6fa5a7b9b ]
+[ Upstream commit 5ba85acbb5775fcb30fc9d4bb864355988ae241a ]
 
-__inet_bhash2_update_saddr() is called when a socket bind()ed
-to a wildcard address connect()s to a destination.
+When tcp_mtu_probe() creates a new MTU probe, it allocates a
+new skb with tcp_stream_alloc_skb() and clones payload to it
+with tcp_clone_payload().
 
-It finds a new bhash2 bucket with inet_bind2_bucket_find() and
-sets inet_csk(sk)->icsk_bind2_hash to it.
+However, it does not clone uarg nor propagate skb->unreadable.
+Also, tcp_clone_payload() compares skb_frag_page() when merging
+adjacent frags, which returns NULL for every net_iov frag.
 
-However, it uses inet_sk_bound_l3mdev(), and the effective
-l3mdev could change between bind() and connect(), as mentioned
-in the previous patch.
+As a result, SO_EE_ORIGIN_ZEROCOPY notification could be sent
+too early while the new skb references the data, devmem frags
+from different net_iovs could be erroneously merged and corrupt
+the payload, or devmem skb could be read wrongly (e.g. tcpdump),
+triggering the splat below. [0]
 
-Then, inet_csk(sk)->icsk_bind2_hash is overwritten with a wrong
-one which does not correspond to inet_csk(sk)->icsk_bind_hash,
-leading to UAF and general protection fault below. [0]
+Let's propagate uarg and skb->unreadable to MTU probe skb and
+check skb_frag_netmem() in tcp_clone_payload().
 
-Also, __inet_inherit_port() has the same problem.
-
-While the previous patch returns an error, we should not do
-that in both functions.
-
-__inet_bhash2_update_saddr() is called from failure paths, and
-changing net.ipv4.tcp_l3mdev_accept would drop all new connection
-requests for a VRF listener in __inet_inherit_port().
-
-So, let's use inet_csk(sk)->icsk_bind_hash->l3mdev in
-__inet_bhash2_update_saddr() and __inet_inherit_port().
+Note that tcp_can_coalesce_send_queue_head() now refuses to
+coalesce skbs with different skb_zcopy() pointers since the
+MTU probe skb can hold only a single uarg.
 
 [0]:
-BUG: KASAN: slab-use-after-free in inet_put_port (./include/linux/list.h:1037 net/ipv4/inet_hashtables.c:105 net/ipv4/inet_hashtables.c:245 net/ipv4/inet_hashtables.c:252)
-Read of size 8 at addr ffff88810e83c7c0 by task python3/964
-
-CPU: 39 UID: 0 PID: 964 Comm: python3 Not tainted 7.4.0-rc5-00375-g06fe740f7bec #17 PREEMPT(lazy)
-Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+Oops: general protection fault, maybe for address 0xff414336b9cc4098: 0000 [#1] SMP NOPTI
+CPU: 214 UID: 0 PID: 16013 Comm: repro_devmem_ud Tainted: G S      7.4.0-smp
+Tainted: [S]=CPU_OUT_OF_SPEC
+RIP: 0010:memcpy (arch/x86/lib/memcpy_64.S:37)
+Code: cc cc cc cc cc cc cc cc cc cc cc cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 66 90 48 89 f8 48 89 d1 <f3> a4 c3 cc cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
+RSP: 0018:ff65efe9e57b74f8 EFLAGS: 00010206
+RAX: ff414336b9cc4098 RBX: 0000000000000520 RCX: 00000000000004ca
+RDX: 00000000000004ca RSI: 17fbf35600000000 RDI: ff414336b9cc4098
+RBP: 000000000000003c R08: 00000000000004ca R09: ff414336b9cc4098
+R10: 0000000000000562 R11: ffffffffac579060 R12: 00000000000004ca
+R13: ff414336b9cc4098 R14: 0000000000000000 R15: 00000000000004ca
+FS:  000000001aca7400(0000) GS:ff414375c8af2000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000000001acab000 CR3: 0000004106058001 CR4: 0000000000f71ef0
+PKRU: 55555554
 Call Trace:
  <TASK>
- dump_stack_lvl (lib/dump_stack.c:120)
- print_address_description (mm/kasan/report.c:378)
- print_report (mm/kasan/report.c:482)
- kasan_report (mm/kasan/report.c:595)
- inet_put_port (./include/linux/list.h:1037 net/ipv4/inet_hashtables.c:105 net/ipv4/inet_hashtables.c:245 net/ipv4/inet_hashtables.c:252)
- tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2471)
- inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1302)
- __tcp_close (net/ipv4/tcp.c:3311)
- tcp_close (net/ipv4/tcp.c:3323)
- inet_release (net/ipv4/af_inet.c:443)
- __sock_release (net/socket.c:735)
- sock_close (net/socket.c:1529)
- __fput (fs/file_table.c:512)
- fput_close_sync (fs/file_table.c:618)
- __x64_sys_close (fs/open.c:1574 fs/open.c:1597 fs/open.c:1584 fs/open.c:1584)
+ skb_copy_bits (net/core/skbuff.c:3084)
+ tpacket_rcv (net/packet/af_packet.c:2442)
+ dev_queue_xmit_nit (net/core/dev.c:2680)
+ dev_hard_start_xmit (net/core/dev.c:4066)
+ sch_direct_xmit (net/sched/sch_generic.c:411)
+ __dev_queue_xmit (net/core/dev.c:4421)
+ ip6_finish_output2 (include/linux/netdevice.h:3485 include/net/neighbour.h:538 include/net/neighbour.h:552 net/ipv6/ip6_output.c:138)
+ ip6_finish_output (net/ipv6/ip6_output.c:?)
+ ip6_output (include/linux/netfilter.h:314)
+ ip6_xmit (include/net/dst.h:472)
+ inet6_csk_xmit (net/ipv6/inet6_connection_sock.c:121)
+ __tcp_transmit_skb (net/ipv4/tcp_output.c:1773)
+ tcp_write_xmit (net/ipv4/tcp_output.c:1790 net/ipv4/tcp_output.c:2863 net/ipv4/tcp_output.c:3048)
+ __tcp_push_pending_frames (net/ipv4/tcp_output.c:3309)
+ tcp_sendmsg_locked (net/ipv4/tcp.c:1430)
+ tcp_sendmsg (net/ipv4/tcp.c:1467)
+ __sock_sendmsg (net/socket.c:800)
+ ____sys_sendmsg (net/socket.c:2713)
+ ___sys_sendmsg (net/socket.c:2770)
+ __x64_sys_sendmsg (net/socket.c:2802)
  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-RIP: 0033:0x7fa746ec50ee
-Code: 4d 89 d8 e8 94 bd 00 00 4c 8b 5d f8 41 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 11 c9 c3 0f 1f 80 00 00 00 00 48 8b 45 10 0f 05 <c9> c3 83 e2 39 83 fa 08 75 e7 e8 03 ff ff ff 0f 1f 00 f3 0f 1e fa
-RSP: 002b:00007ffecc397970 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
-RAX: ffffffffffffffda RBX: 00007fa746ac5b70 RCX: 00007fa746ec50ee
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000003
-RBP: 00007ffecc397980 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: 00007fa74768f528 R14: 00007fa746b2c130 R15: 00007ffecc397bf8
+RIP: 0033:0x44ce22
+Code: 18 41 8b 93 08 03 00 00 59 5e 48 83 f8 fc 75 1a 83 e2 39 83 fa 08 75 12 e8 1b ff ff ff 0f 1f 00 49 89 ca 48 8b 44 24 20 0f 05 <48> 83 c4 18 c3 66 0f 1f 84 00 00 00 00 00 48 83 ec 10 ff 74 24 18
+RSP: 002b:00007ffc4bc96850 EFLAGS: 00000202 ORIG_RAX: 000000000000002e
+RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 000000000044ce22
+RDX: 0000000004000000 RSI: 00007ffc4bc96990 RDI: 0000000000000008
+RBP: 00007ffc4bc96908 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000008
+R13: 0000000000000005 R14: 0000000000003908 R15: 0000000000000004
  </TASK>
 
-Allocated by task 964:
- kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
- __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
- kmem_cache_alloc_noprof (./include/linux/kasan.h:257 mm/slub.c:4720 mm/slub.c:5033 mm/slub.c:5047)
- inet_bind_bucket_create (net/ipv4/inet_hashtables.c:84)
- inet_csk_get_port (net/ipv4/inet_connection_sock.c:546)
- __inet_bind (net/ipv4/af_inet.c:544)
- __sys_bind (net/socket.c:1947 net/socket.c:1978)
- __x64_sys_bind (net/socket.c:1983 net/socket.c:1981 net/socket.c:1981)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-
-Freed by task 0:
- kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
- kasan_save_free_info (mm/kasan/generic.c:599)
- __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
- __rcu_free_sheaf_prepare (./include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:3041)
- rcu_free_sheaf (mm/slub.c:6182)
- rcu_core (kernel/rcu/tree.c:2650)
- handle_softirqs (kernel/softirq.c:669)
- __irq_exit_rcu (kernel/softirq.c:703 kernel/softirq.c:542 kernel/softirq.c:786)
- sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
- asm_sysvec_apic_timer_interrupt (./arch/x86/include/asm/idtentry.h:674)
-
-Last potentially related work creation:
- kasan_save_stack (mm/kasan/common.c:57)
- kasan_mark_rcu_free_pending (mm/kasan/generic.c:561 mm/kasan/generic.c:571)
- __kfree_rcu_sheaf (mm/slub.c:6306)
- kvfree_call_rcu (mm/slab_common.c:1693 mm/slab_common.c:2048)
- inet_put_port (net/ipv4/inet_hashtables.c:107)
- tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2471)
- inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1302)
- __tcp_close (net/ipv4/tcp.c:3311)
- tcp_close (net/ipv4/tcp.c:3323)
- inet_release (net/ipv4/af_inet.c:443)
- __sock_release (net/socket.c:735)
- sock_close (net/socket.c:1529)
- __fput (fs/file_table.c:512)
- fput_close_sync (fs/file_table.c:618)
- __x64_sys_close (fs/open.c:1574 fs/open.c:1597 fs/open.c:1584 fs/open.c:1584)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-
-The buggy address belongs to the object at ffff88810e83c780
- which belongs to the cache tcp_bind_bucket of size 88
-The buggy address is located 64 bytes inside of
- freed 88-byte region [ffff88810e83c780, ffff88810e83c7d8)
-...
-Oops: general protection fault, probably for non-canonical address 0xfbd59c0000000024: 0000 [#1] SMP KASAN NOPTI
-KASAN: maybe wild-memory-access in range [0xdead000000000120-0xdead000000000127]
-
-Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
+Fixes: bd61848900bf ("net: devmem: Implement TX path")
+Fixes: 736013292e3c ("tcp: let tcp_mtu_probe() build headless packets")
 Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261209114629.3120399-3-kuniyu@google.com
+Reviewed-by: Mina Almasry <almasrymina@google.com>
+Link: https://patch.msgid.link/20261209033521.2368394-1-kuniyu@google.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/inet_hashtables.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ net/ipv4/tcp_output.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
-index 0345a230fe0de..b611406c4679e 100644
---- a/net/ipv4/inet_hashtables.c
-+++ b/net/ipv4/inet_hashtables.c
-@@ -259,7 +259,7 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
- 	bool update_fastreuse = false;
- 	struct inet_bind2_bucket *tb2;
- 	struct inet_bind_bucket *tb;
--	int bhash, l3mdev;
-+	int bhash;
+diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+index afbb7475859db..7514dea5319c8 100644
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -2515,7 +2515,8 @@ static bool tcp_can_coalesce_send_queue_head(struct sock *sk, int len)
+ 		if (len <= skb->len)
+ 			break;
  
- 	bhash = inet_bhashfn(net, port, table->bhash_size);
- 	head = &table->bhash[bhash];
-@@ -275,7 +275,7 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
- 		return -ENOENT;
- 	}
- 	if (tb->port != port) {
--		l3mdev = inet_sk_bound_l3mdev(sk);
-+		int l3mdev = tb->l3mdev;
+-		if (tcp_has_tx_tstamp(skb) || !tcp_skb_can_collapse(skb, next))
++		if (tcp_has_tx_tstamp(skb) || !tcp_skb_can_collapse(skb, next) ||
++		    skb_zcopy(skb) != skb_zcopy(next))
+ 			return false;
  
- 		/* NOTE: using tproxy and redirecting skbs to a proxy
- 		 * on a different listener port breaks the assumption
-@@ -300,10 +300,8 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
+ 		len -= skb->len;
+@@ -2548,7 +2549,7 @@ static int tcp_clone_payload(struct sock *sk, struct sk_buff *to,
+ 			len += todo;
+ 			skb_shinfo(to)->flags |= skb_shinfo(skb)->flags & SKBFL_SHARED_FRAG;
+ 			if (lastfrag &&
+-			    skb_frag_page(fragfrom) == skb_frag_page(lastfrag) &&
++			    skb_frag_netmem(fragfrom) == skb_frag_netmem(lastfrag) &&
+ 			    skb_frag_off(fragfrom) == skb_frag_off(lastfrag) +
+ 						      skb_frag_size(lastfrag)) {
+ 				skb_frag_size_add(lastfrag, todo);
+@@ -2683,6 +2684,8 @@ static int tcp_mtu_probe(struct sock *sk)
+ 	sk_mem_charge(sk, nskb->truesize);
  
- 		goto bhash2_find;
- 	} else if (!inet_bind2_bucket_addr_match(tb2, child)) {
--		l3mdev = inet_sk_bound_l3mdev(sk);
--
- bhash2_find:
--		tb2 = inet_bind2_bucket_find(head2, net, port, l3mdev, child);
-+		tb2 = inet_bind2_bucket_find(head2, net, port, tb->l3mdev, child);
- 		if (!tb2) {
- 			tb2 = inet_bind2_bucket_create(table->bind2_bucket_cachep,
- 						       net, head2, tb, child);
-@@ -934,7 +932,6 @@ static int __inet_bhash2_update_saddr(struct sock *sk, void *saddr, int family,
- 	struct inet_hashinfo *hinfo = tcp_get_hashinfo(sk);
- 	struct inet_bind_hashbucket *head, *head2;
- 	struct inet_bind2_bucket *tb2, *new_tb2;
--	int l3mdev = inet_sk_bound_l3mdev(sk);
- 	int port = inet_sk(sk)->inet_num;
- 	struct net *net = sock_net(sk);
- 	int bhash;
-@@ -990,7 +987,8 @@ static int __inet_bhash2_update_saddr(struct sock *sk, void *saddr, int family,
- 	head2 = inet_bhashfn_portaddr(hinfo, sk, net, port);
+ 	skb = tcp_send_head(sk);
++	nskb->unreadable = skb->unreadable;
++	skb_zcopy_set(nskb, skb_zcopy(skb), NULL);
+ 	skb_copy_decrypted(nskb, skb);
+ 	mptcp_skb_ext_copy(nskb, skb);
  
- 	spin_lock(&head2->lock);
--	tb2 = inet_bind2_bucket_find(head2, net, port, l3mdev, sk);
-+	tb2 = inet_bind2_bucket_find(head2, net, port,
-+				     inet_csk(sk)->icsk_bind_hash->l3mdev, sk);
- 	if (!tb2) {
- 		tb2 = new_tb2;
- 		inet_bind2_bucket_init(tb2, net, head2, inet_csk(sk)->icsk_bind_hash, sk);
 -- 
 2.53.0
 
