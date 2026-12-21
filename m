@@ -1,67 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874129;
-	b=s5L6HuBdpcVKNyGcGZSxueC9jdq5FhHsdZUGAbbY6fwrp2xVcMCWYvfDM38cLkEJC/2x
-	 obDnMRDzEcLdEcCHI/KsymL0WXGV8GpDCJ2ndm+BliXZuo2adMYETEHSZGaAEMFKPAkKT
-	 aVgQWW85uHxUjErN07JN2385vE3TtjB/756gu5OSB/+jNjCaaeAKNGDWqQP6IopUtcjbf
-	 7QpXUN2xJIQCPCiWvis6nC8zW/AiqiXWPjQOTeon48dpH/pKAdhZ2wCU/M7Ax2mUOOjaA
-	 n7+EKlXt0+YQp1h+gajuDmEFZ+Yqx9Vjj9xp7SAhpoS9ZodOBqIMcsTFTzITR8U6a9w==
+	t=1797874131;
+	b=Q7bITYyN7MtUEL9VBR9s/hiZAt+u8KUILOfR6thpmfUrbVfqhoRECNdoEH3kmPOv6HP3
+	 HiMXeUmBu3WjYJp/1i/MZmheaXLBb5zwmgphqkqaAIvnGDJgELG3ZDFIaZheE9u+SSRp9
+	 gmgpRd9no+J5+5daZhmveQqv87QLwl8ynxaX09IP402Q9bI+4Bp3z1Jn7nMwP5okMirom
+	 UhLm0GTV6F0A6pXLhkcfNrIgiOmIEEfSYJVamLUbA8vnTKC1IKJixIgFUd0er6PlYRy/3
+	 GeYZWhPZSnJKYK1eZCmCPu5jTmJSyZ6sduEeN988KMPOa9RyGzjYXhbVYY3XzWQiMow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874131;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=+jj97Sjo0tGM6On069jyt+yIgYSFsVXaCK/qo66ZaLo=;
-	b=Pi2kz/xRZi8nUzYAZn8sY7p+Zy79FOZ3yTpDSDt7nL5XlDziTPW8raMA6rFQ72/qf2jQ
-	 qJA6ADiu1//O9oV10d3d3PhOa8e+4OrBwfazqfdeBjC+VqxCQFGUNCFm2IXqCmSSWOXpr
-	 X6etPYBdSpxUJk34MpJ2zKwJPEiDhmT8zaQXRx2NEs5BSb63swtLDrowybzi5DWL1PIFs
-	 tJDgBSo9P+yezeXy33lmcFRuBWXjGxFlahlG/ADL2FbtOHbpMHXSfd/WJho4WocfEj6OK
-	 Hn6XNxCBug8cHDTFFNY41RnNNQN2wVN3BQAXsTrWNPxc8AswCpzqtkPKIs+QtYHr/xQ==
+	bh=QfrMCm7XwyTU8qabrBV5GY/sclUnczJeG3HzOIVh4MA=;
+	b=CHDSDR7jI9pqUFSqB1zi9326YOyHHCYb0ClurqWtG2qCG8Ls0Cfr3yRl3+ca0P00ufwD
+	 dxGrhAUVVMIt8BlkQBmBaAHoVgqp0G86/VSqd+WKhNy6F6A8bXvUbbhV8ksvuHVEMdyoq
+	 7mE03ossqwGkU822jUD+Q/CljSh7aFszA2jlrF0DnQ3qbUDHJAEmFObELuU5KMLW4Sxr3
+	 BUTgyb//VFWFUz9HcrtyzAMqZk/I7okHirwNBZXzP/VrDaDUQrlcrSlgz1qxh41jZFDK6
+	 rO+/4n/MSdjzs+3zEK75n+oelOmEf2RXaFU3+oGLNinsyru5PrK/H/BwHwuN3mLvv0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTwVNJND;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqNjTlfa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7F1606D408;
-	Mon, 21 Dec 2026 17:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810CE606D417;
+	Mon, 21 Dec 2026 17:28:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTwVNJND
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65F871F000D9;
-	Mon, 21 Dec 2026 17:28:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqNjTlfa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B06E1F008B4;
+	Mon, 21 Dec 2026 17:28:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874129;
-	bh=+jj97Sjo0tGM6On069jyt+yIgYSFsVXaCK/qo66ZaLo=;
+	s=k20260515; t=1797874131;
+	bh=QfrMCm7XwyTU8qabrBV5GY/sclUnczJeG3HzOIVh4MA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kTwVNJNDU/uDPIR9Vnthq5VxCrlVVHC+1Wa+Sy5WFP988AxSLhDqmRzOXfZbScIvw
-	 xscFmudOXkTBQel6SeZRvalKaj5CT/uOzRm83uw02hulzEnq8Z6ts9RktpbfkBAfbo
-	 ivxJ3lHBbxrkkXtqjtW4ZIiitgepGraAJgWElY6Kxr2c+5LID6txhd1ufXbBQ3hzq2
-	 Sy0iRAjhJar/nKvKviQ0zcSgPgKnP7dX2IHZaFDKLZrBd6/MXWgweBYp1mG3aW15jh
-	 bQBQBJOmSKQZbBNrqa9PgT4fAVrzUGxuseBwLcOuOBZbn6vg/7Lt2qNVddUrieqjLp
-	 IPO++/FG5o0fA==
+	b=NqNjTlfaJe9wXLhXu6wXCqYKOI8/Sh3ErQBjZPsC94yvyKspiLmex7JfMA+B6CA7l
+	 IXDm+WSR5xqxHn2Vsp0w/IYN4dPX4+6RsqYsW98XO4gY72TJ5UbJ4IWGT+bcJXZRJ1
+	 6pdM2VF37dk1NpsQE6kE0YukxGNgeahAfxiJ9lHtQQWhH7FivbCkPwRrBhTPRGTek7
+	 juuz7rtKF+7l80lCY+WXa28HLVcmkOdgzjPxiywz5L8KmgReoZwuxHLvgrpnic8JYx
+	 J8aVqq62oQfKb1X2/SE5f6bQvYpfnx9j61mroMnOcOSZ5YVcqPpI4a/heWzj7yHlc/
+	 2qY2ZQ7ABCIUQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Relja Vojvodic <Relja.Vojvodic@amd.com>,
-	Dillon Varone <dillon.varone@amd.com>,
-	Alex Hung <alex.hung@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Update HDMI link rate and DSC handling for DCN60
-Date: Mon, 21 Dec 2026 11:56:49 -0500
-Message-ID: <20261221171316.1184659-494-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] samples/bpf: Build the BPF programs with -fms-extensions
+Date: Mon, 21 Dec 2026 11:56:50 -0500
+Message-ID: <20261221171316.1184659-495-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,639 +71,323 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Relja Vojvodic <Relja.Vojvodic@amd.com>
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-[ Upstream commit f7b1e1654e4d766bd7838e6f4777ca8aecd8c228 ]
+[ Upstream commit 12aa64bbce1247d24f410843e2b71dbc8316e3e7 ]
 
-[WHAT]
-- Updated switch cases to handle new link rates
-- Reverted set stream attribute behaviour to DCN401 version to unblock
-  DSC on DCN 60
+Commit 835a50753579 ("selftests/bpf: Add -fms-extensions to bpf build
+flags") gave the selftests the flag because the kernel is built with
+it, and the generated vmlinux.h carries anonymous members declared by
+tag:
 
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Relja Vojvodic <Relja.Vojvodic@amd.com>
-Signed-off-by: Alex Hung <alex.hung@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+  struct slab {
+  	...
+  	struct freelist_counters;
+  };
+
+samples/bpf did not get it. clang without the flag reads such a line as
+a declaration that declares nothing, one warning per line for every
+sample that includes vmlinux.h:
+
+  ./vmlinux.h:34528:3: warning: declaration does not declare anything
+  [-Wmissing-declarations]
+
+and lays the struct out without the member, so the BTF of the object
+describes a struct the kernel does not have, and a program that touches
+the member does not build at all.
+
+Add the flag, and -Wno-microsoft-anon-tag with it, the way the
+selftests do.
+
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20260925154937.3677406-1-eva.kurchatova@virtuozzo.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out tree, Linux 7.3.6.
-DCN60 HDMI Fixed Rate Link (FRL) support is already in this tree, and
-the patch corrects two failures on that path: HDMI Display Stream
-Compression (DSC) is programmed and then immediately undone, and 16/20
-Gbps links are treated as 10 Gbps or as an unspecified encoding.
+**Backport commit `12aa64bbce12` to the checked-out Linux v7.3.6 tree.**
+With a header generated from this checkout’s own `struct slab`, the
+existing sample flags produced BTF that described a 64-byte kernel
+structure as 48 bytes. They also caused Clang to reject access to its
+`freelist` member. The proposed one-line change corrected both results
+and passed `git apply --check` without adjustment.
 
-## Phase 1: Commit message forensics
+## Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/amd/display] [Update] HDMI link-rate switch
-cases and DCN60 DSC stream-attribute handling.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `samples/bpf` is the subsystem and “Build” is the
+action. The stated intent is to compile BPF samples with the C dialect
+their generated kernel header requires. |
+| 1.2 Tags | `Signed-off-by: Eva Kurchatova
+<eva.kurchatova@virtuozzo.com>` and `Signed-off-by: Alexei Starovoitov
+<ast@kernel.org>`. The sole other trailer is the `Link` to the [original
+submission](https://patch.msgid.link/20260925154937.3677406-1-
+eva.kurchatova@virtuozzo.com). |
+| 1.3 Body | The author reports that Clang warns about a tagged
+anonymous member in `vmlinux.h`, omits it from the enclosing structure,
+and rejects code that accesses the member. The body cites selftests
+commit `835a50753579` as precedent and names no affected release. |
+| 1.4 Hidden fix | The build-oriented subject understates the effect.
+Suppressing a warning alone would leave the layout wrong. The dialect
+flag restores the member, as the compiler and BTF tests below verified.
+|
 
-**Step 1.2:** Record: Reviewed-by: Dillon Varone
-<dillon.varone@amd.com>. Signed-off-by: Relja Vojvodic, Alex Hung, Alex
-Deucher. Tested-by: Dan Wheeler. No Fixes:, Reported-by:, Cc: stable, or
-Link: tags. That absence is expected for a candidate under review.
+## Phase 2 — Diff and correctness
 
-**Step 1.3:** Record: The body says the switch cases now cover new FRL
-rates, and stream-attribute programming is put back on the DCN401
-function to unblock DSC on DCN60. No stack trace, no affected version
-list. The failure mode is HDMI DSC not working, and higher FRL rates
-being handled with the wrong bit rate.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `samples/bpf/Makefile`, **+1/−0**. One hunk
+changes the `$(obj)/%.bpf.o` pattern rule. No C function changes. |
+| 2.2 Before and after | The normal `.bpf.c` compilation invokes `clang
+-g -O2 --target=bpf`. The patch adds `-fms-extensions -Wno-microsoft-
+anon-tag` to that invocation. This rule compiles the BPF object side of
+the samples. [Sample build rule](/home/sasha/linux-
+cve/samples/bpf/Makefile:342) |
+| 2.3 Mechanism | Without the extension, Clang treats `struct
+freelist_counters;` inside `struct slab` as a declaration that
+contributes no member. `-fms-extensions` restores anonymous embedding.
+Testing that flag alone produced the correct layout and a `-Wmicrosoft-
+anon-tag` diagnostic. The second flag suppressed that specific
+diagnostic. |
+| 2.4 Quality | Both flags serve a verified purpose. Their scope is one
+compiler invocation, and the local BPF selftests use the same pair. All
+13 affected sample objects compiled with the change. [Selftest
+flags](/home/sasha/linux-cve/tools/testing/selftests/bpf/Makefile:472) |
 
-**Step 1.4:** Record: This is a bug fix written as an update. "Unblock
-DSC" is a functional failure, and the new switch cases fill holes for
-rates this tree already defines and trains.
+## Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `3f19956010d2` introduced the sample rule in the v5.15
+development cycle. `3993ca9d6495` introduced the specific anonymous
+`freelist_counters` member in the v6.19 development cycle. Both are
+ancestors of local `HEAD`. The second commit establishes when the
+demonstrated slab case became relevant. |
+| 3.2 Fixes target | There is no `Fixes` trailer. I inspected the body’s
+cited commit, `835a50753579`. It added these two flags to the selftests
+alone and is an ancestor of this checkout. |
+| 3.3 File history | The local Makefile history includes `548762f05d19`
+for LoongArch compilation and `94f53edc64e1` for `VMLINUX_BTF` path
+selection. The local file still has the original flag omission. Its
+entire contents match the candidate’s upstream parent. |
+| 3.4 Author | The path-limited author search through the candidate
+found this submission and no other Eva Kurchatova commit in the BPF
+paths searched. Alexei Starovoitov, who signed off and committed it, is
+a listed maintainer for `samples/bpf/`. [BPF
+maintainers](/home/sasha/linux-cve/MAINTAINERS:4950) |
+| 3.5 Dependencies | The added line references no new variable, helper,
+generated file, or API. The selftests change provides precedent. The
+candidate applied and built independently. |
 
-**Step 2.1:** Record: Seven files. `dc_link_exports.c` drops the `<=
-HDMI_FRL_LINK_RATE_12GBPS` cap. `dcn30_fpu.c` and `dml1_frl_cap_chk.c`
-add 16 and 20 Gbps nominal rates. `dc_dsc.c` adds 64 Gbps and 80 Gbps
-aggregate bandwidth cases. `dcn60_dsc.c` changes `max_image_width` from
-5184 to 5760 and rounds slice width up, including `dsc_padding`.
-`dcn60_hpo_frl_stream_encoder.c` deletes
-`hpo_enc60_set_hdmi_stream_attribute` (about 130 lines) and points
-`.hdmi_frl_set_stream_attribute` at
-`hpo_enc401_set_hdmi_stream_attribute`. `link_detection.c` honors
-`debug.skip_detection_link_training` on the HDMI FRL path. Scope: one
-display subsystem, surgical, net deletion.
+## Phase 4 — Mailing list and reports
 
-**Step 2.2:** Record:
-- Encoding check: rates above 12 Gbps returned
-  `DC_LINK_ENCODING_UNSPECIFIED`. After the change, any rate at or above
-  3 Gbps, including 16, 20, and 24, is `DC_LINK_ENCODING_HDMI_FRL`.
-- FRL validators: 16 and 20 Gbps fell into `default` and were given
-  10.0e9. They now get 16.0e9 and 20.0e9. In `dcn30_fpu.c`, an unknown
-  rate leaves `r_bit_nominal` untouched. In `dml1_frl_cap_chk.c`,
-  unknown rates use 20.0e9.
-- DSC bandwidth table: 64000000 and 80000000 kbps used to return false.
-  They now map to 4 lanes at 16 Gbps and 20 Gbps.
-- DCN60 DSC: slice width becomes `(pic_width + dsc_padding +
-  num_slices_h - 1) / num_slices_h`, the same formula already used in
-  `dcn20_dsc.c`.
-- Stream attribute: the DCN60 function always writes
-  `FIFO_PIXEL_ENCODING_TYPE = 0`. The DCN401 function does not touch
-  that field, and it calls `audio_info_immediate_update` only when
-  `enc->afmt` is set.
-- Detection: with `skip_detection_link_training` set, HDMI FRL detection
-  is non-destructive, matching the existing DisplayPort path.
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the submission by exact
+patch ID. `-a` found one revision, v1. Both the saved thread and the
+directly fetched lore thread contained only the submission. Neither
+contained a reviewer objection, requested change, or stable nomination.
+[Original thread](https://lore.kernel.org/bpf/20260925154937.3677406-1-
+eva.kurchatova@virtuozzo.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the recipients included
+BPF maintainers Alexei Starovoitov, Daniel Borkmann, Andrii Nakryiko,
+Eduard Zingerman, and Kumar Kartikeya Dwivedi, along with the BPF, LLVM,
+and Linux kernel lists. The commit records Alexei’s sign-off and
+contains no `Reviewed-by` or `Tested-by` trailer. |
+| 4.3 Bug report | The linked submission contains the compiler
+diagnostic. A lore search for the diagnostic, `freelist_counters`, and
+`samples/bpf` returned the submission itself. I found no independent
+reporter or verified count of affected users. |
+| 4.4 Series | The original subject was `[PATCH bpf-next]`, unnumbered.
+Revision and author searches found a standalone patch. |
+| 4.5 Stable discussion | **Unverified.** The stable archive’s direct
+search returned HTTP 403, including on retry. Stable-list-filtered
+mailbox queries returned HTTP 404, and a separate web search found no
+result. I gave this no weight in the verdict. |
 
-**Step 2.3:** Record: Logic/correctness bug. DCN60 HDMI DSC is
-clobbered, and already-supported 16/20 Gbps rates are mis-rated. Not a
-leak, race, or refcount bug.
+## Phase 5 — Build-path analysis
 
-**Step 2.4:** Record: The DSC function-pointer swap and the 16/20 Gbps
-cases match the code already in this tree. Older rates 3–12 Gbps keep
-the same nominal values. `max_image_width` inside `dsc60_construct` is
-overwritten later. The `default: break` in `dcn30_fpu.c` leaves a zero
-bit rate for 24 Gbps, which this driver does not select as the encoder
-cap. Regression risk for existing 3–12 Gbps links is low.
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The changed executable logic is the
+`.bpf.o` make recipe. |
+| 5.2 Callers | The checkout contains 13 `samples/bpf/*.bpf.c` files.
+They include `vmlinux.h` directly or, for `xdp_sample.bpf.c`, through
+`xdp_sample.bpf.h`. The build reached the affected rule for all 13. |
+| 5.3 Callees | The prerequisite rule runs `bpftool btf dump ... format
+c` or copies a supplied `VMLINUX_H`. Clang then compiles the sample
+against that header. The XDP skeleton rules subsequently consume the
+compiled objects. [Header generation and object
+rules](/home/sasha/linux-cve/samples/bpf/Makefile:313) |
+| 5.4 Reachability | The documented user entry point is `make
+M=samples/bpf`. An ordinary user can reach the fault by compiling a
+sample. I ran the builds as UID 1000 without loading a BPF program.
+[Build instructions](/home/sasha/linux-cve/samples/bpf/README.rst:59) |
+| 5.5 Sibling patterns | The selftests already pass both flags. The
+local kernel build also selects an anonymous-member dialect through
+`CONFIG_CC_MS_EXTENSIONS`. The separate legacy sample `%.o` recipe has
+its own compiler pipeline. [Kernel dialect selection](/home/sasha/linux-
+cve/Makefile:814) |
 
-## Phase 3: Git history
+## Phase 6 — Applicability to this checkout
 
-**Step 3.1:** Record: `dc_link_get_highest_encoding_format`'s 12 Gbps
-ceiling came from `fdaf63d9a83ae` ("drm/amd/display: Add support for FRL
-to DC core", Harry Wentland, 2026-04-24). The 16/20/24 Gbps enum values
-came from `08d4acb07f6c5` the same day. DCN60 files were added by
-`7f7d7ea1fa515` ("drm/amd/display: Add new sources for DCN6",
-2026-08-06). All three commits are ancestors of HEAD.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The sample rule omits both flags and `mm/slab.h`
+contains the tagged anonymous member. I compiled a reference object
+against this checkout and generated a BTF header from it to test that
+exact declaration. [Local slab definition](/home/sasha/linux-
+cve/mm/slab.h:124) |
+| 6.2 Backport difficulty | **Clean apply.** The local Makefile and the
+upstream parent both have blob ID `95a4fa1f1e447`. `git apply --check`
+passed on the actual candidate diff. |
+| 6.3 Equivalent fix | The local selftest Makefile has the fix for its
+own builds. Inspection of the sample command, its file history, and an
+unmodified sample build confirmed that those flags do not reach this
+rule. |
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable.
+## Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Recent history of these files is the DCN6 import
-and earlier FRL enablement. This change is standalone. It does not say
-"patch X/Y" and does not depend on the sibling "Update and revert FRL LT
-Timeout behaviour" commit from the same author.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects the
+optional BPF sample build. The modified file contains no running-kernel
+BPF or allocator code. |
+| 7.2 Activity | The latest 20 local `samples/bpf` history entries show
+intermittent maintenance, including compilation fixes, removals, and
+cleanups. The sample recipe predates the slab declaration that exposes
+the defect. |
 
-**Step 3.4:** Record: Author is Relja Vojvodic (AMD display). Reviewer
-Dillon Varone and committer Alex Deucher are AMD display/GPU
-maintainers. Dan Wheeler is the display tester named in Tested-by.
+## Phase 8 — Impact and risk
 
-**Step 3.5:** Record: `hpo_enc401_set_hdmi_stream_attribute` is already
-a non-static function, declared in `dcn401_hpo_frl_stream_encoder.h`,
-and that header is already included by the DCN60 encoder file.
-`dsc_config.dsc_padding` and `dc->debug.skip_detection_link_training`
-already exist. The patch can apply on its own.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | People compiling BPF samples against a generated
+kernel header containing tagged anonymous members. |
+| 8.2 Trigger | Including the header is enough to produce the warnings.
+Accessing a field supplied by the discarded member produces a hard
+compilation error. Both conditions were demonstrated with Clang 21.1.8
+targeting BPF. |
+| 8.3 Severity | **MEDIUM, build correctness.** All 13 shipped sample
+objects built before and after. Using the host’s full BTF as input, they
+produced 117 `-Wmissing-declarations` warnings before and zero after.
+None of those objects emitted `struct slab`. A separate test against the
+**v7.3.6 checkout’s own definition** verified the incorrect BTF and the
+hard member-access failure. |
+| 8.4 Risk versus benefit | **Low regression risk, concrete benefit.**
+One recipe gains the flag pair already used by selftests. All affected
+objects built, the measured layout matched the kernel reference, and
+member access compiled. Cross-architecture and other compiler-version
+testing remain unverified. |
 
-## Phase 4: Mailing list
+The local reference test distinguishes the compiler bug from the
+warnings observed in the shipped samples. Offsets below are in bytes.
 
-**Step 4.1:** Record: lore.kernel.org returned an Anubis challenge
-(403), so the review thread itself was not readable. A public amd-gfx
-pull for drm-next-7.4 (Alex Deucher, 10 Sep 2026) lists this exact
-subject under Relja Vojvodic. Series revisions and any NAK could not be
-read.
+| v7.3.6 reference test | `sizeof(struct slab)` | `__page_type` offset |
+`slab->freelist` |
+|---|---:|---:|---|
+| Kernel reference BTF | 64 | 48 | Member present |
+| BPF compilation with existing flags | 48 | 32 | Compile error |
+| BPF compilation with candidate flags | 64 | 48 | Compiles |
 
-**Step 4.2:** Record: `b4 dig` needs a commit that is in the local git
-object store. This commit is not in HEAD, so original recipients could
-not be listed that way. The commit tags show AMD display review (Dillon
-Varone), testing (Dan Wheeler), and maintainer sign-off (Alex Deucher).
+## Phase 9 — Stable rules and decision
 
-**Step 4.3:** Record: No bugzilla or syzbot link. The failure is
-described by the author and confirmed in this tree's call sequence, not
-by an external report.
+**9.1 Record:** The case for backporting rests on a measured type-layout
+error, a verified compilation failure, successful builds of all affected
+sample objects, and an exact preimage match. The limiting evidence is
+that the shipped samples compiled before the patch and did not directly
+exercise the slab member. Independent user impact, broader toolchain
+coverage, and stable-list discussion remain unverified.
 
-**Step 4.4:** Record: The same pull lists one other Relja Vojvodic
-commit about FRL link-training timeout. The diff under review does not
-touch that timeout code.
+**9.2 Record:** The local stable rules explicitly recognize build
+errors. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:17)
 
-**Step 4.5:** Record: No stable-list discussion was retrieved. lore was
-blocked.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The corrected BTF matches the
+kernel reference, member access compiles, and all 13 sample objects
+build. |
+| Fixes a real user-facing bug | PASS | An ordinary build emitted the
+reported warnings, and the checkout-derived header reproduced the
+compiler error. |
+| Important issue | PASS | Silently incorrect type metadata and a hard
+build failure meet the build-fix criterion. |
+| Small and contained | PASS | One added line in one Makefile recipe. |
+| No new feature or API | PASS | Only compiler options for existing
+targets change. |
+| Applies to the local tree | PASS | Identical parent blob and
+successful `git apply --check`. |
 
-## Phase 5: Code semantic analysis
+**9.3 Record:** The applicable exception is a **build fix**.
 
-**Step 5.1:** Record: `dc_link_get_highest_encoding_format`,
-`hpo_fpu_enc3_validate_hdmi_frl_output_link`,
-`calculate_compressed_active_time`, `convert_bandwidth_to_frl_params`,
-`dsc60_construct`, `dsc60_prepare_config`,
-`hpo_enc60_set_hdmi_stream_attribute` (removed),
-`should_verify_link_capability_destructively`.
+**9.4 Record:** Backport the upstream change unchanged to this checkout.
 
-**Step 5.2:** Record:
-- `dc_link_get_highest_encoding_format` feeds `frl_validate_mode_timing`
-  and the bandwidth helpers in `link_validation.c`, `link_dpms.c`, and
-  `link_dp_capability.c`.
-- `hpo_fpu_enc3_validate_hdmi_frl_output_link` is called from
-  `hpo_enc3_validate_hdmi_frl_output`. DCN30, DCN401, DCN42, and DCN60
-  all use that validator.
-- `calculate_compressed_active_time` is used by
-  `frl_modified_pix_clock_for_dsc_padding`, which
-  `dc_update_modified_pix_clock_for_dsc_with_padding` calls while
-  building DSC padding.
-- `convert_bandwidth_to_frl_params` is called from `setup_dsc_config`.
-- `hdmi_frl_set_stream_attribute` runs from
-  `setup_hpo_frl_stream_attribute` in `link/hwss/link_hwss_hpo_frl.c`.
+## Verification
 
-**Step 5.3:** Record: The DCN60 attribute function writes
-`FIFO_PIXEL_ENCODING_TYPE = 0` on every pixel format.
-`hpo_enc401_hdmi_set_dsc_config` sets that same field to 1 when DSC is
-enabled (`OPTC_DSC_ENABLED_444` or native subsampled). The DCN401
-attribute function leaves the field alone.
-
-**Step 5.4:** Record: Reachable from a normal HDMI modeset on DCN60.
-`dcn60_init.c` sets `.enable_stream = dcn401_enable_stream`. Order in
-`link_dpms.c`: `link_set_dpms_on_pre_enable_link` calls
-`setup_stream_attribute` first; `link_set_dpms_on_post_enable_link` then
-calls `link_set_dsc_on_stream` for HDMI FRL DSC, which programs the FIFO
-for compression; then `hwss->enable_stream` calls
-`setup_stream_attribute` again. The second call puts
-`FIFO_PIXEL_ENCODING_TYPE` back to 0. That is the DSC unblock. Userspace
-modesets hit this. Only DCN60 sets `IS_FRL_16G_CAPABLE` /
-`IS_FRL_20G_CAPABLE` (`dcn60_dio_link_encoder.c`, including the fallback
-that forces both bits to 1). Older encoders do not, so their negotiated
-rate stays at or below 12 Gbps, where the shared switches are unchanged.
-
-**Step 5.5:** Record: `dcn20_dsc.c` already uses the padded, rounded-up
-slice-width formula. `frl_link_bandwidth_kbps` already returns 64000000
-and 80000000 for 16 and 20 Gbps. `link_dpms.c` already programs the
-symbol clocks for those rates. The missing pieces are the validator, the
-DSC bandwidth table, and the encoding-format check.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Every pre-change line
-in the diff is present: the 12 Gbps ceiling, the 10 Gbps `default` arms,
-`max_image_width = 5184`, `hpo_enc60_set_hdmi_stream_attribute`, and the
-HDMI detection branch without the debug skip. The bug is in this tree.
-It arrived with FRL in April 2026 and with DCN6 in August 2026, both
-before 7.3.6.
-
-**Step 6.2:** Record: Clean apply. The surrounding functions and symbols
-the patch calls are already here. `dcn60_resource.c` sets
-`dsc->max_image_width = 5760` immediately after `dsc60_construct`, so
-that one line does not change runtime behavior. The encoder object is
-allocated with `kzalloc_obj`, so `enc->afmt` is NULL and the extra audio
-update in the DCN401 function does not run.
-
-**Step 6.3:** Record: `git log` on these files shows no earlier fix for
-the 16/20 Gbps nominal rates or for the DCN60 stream-attribute clobber.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: AMD GPU display driver
-(`drivers/gpu/drm/amd/display`). Criticality: IMPORTANT for users of
-DCN6 GPUs on HDMI. Peripheral relative to the whole kernel.
-
-**Step 7.2:** Record: The DCN6 files were added in this release series
-and are actively developed. The broken behavior shipped with that
-initial DCN6 support.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific. DCN6 HDMI FRL, especially modes
-that need DSC or a 16/20 Gbps rate. DisplayPort and 3–12 Gbps links on
-older DCN keep the same nominal-rate cases.
-
-**Step 8.2:** Record: Trigger is a normal HDMI modeset on DCN60. DSC is
-enabled, then `dcn401_enable_stream` reprograms stream attributes and
-clears the compressed FIFO encoding. A 16 or 20 Gbps link, which this
-encoder advertises, is validated and padded as if it were 10 Gbps, and
-`setup_dsc_config` cannot map the 64/80 Gbps aggregates. An unprivileged
-user with access to the DRM modeset interface can hit it.
-`skip_detection_link_training` changes behavior only when
-`DC_SKIP_DETECTION_LT` is set.
-
-**Step 8.3:** Record: Failure mode is a bad HDMI picture: DSC left in
-the uncompressed FIFO format, and high-rate modes rejected or timed with
-the wrong bit rate. Severity HIGH for those displays. It is not a kernel
-oops or a filesystem corruption bug.
-
-**Step 8.4:** Record: Benefit is high for DCN6 HDMI users on this stable
-tree, because the hardware support is already compiled in and the high-
-rate/DSC path does not work. Risk is low: the shared switches do not
-change 3–12 Gbps results, the deleted function is replaced by the DCN401
-function DCN42 already uses, and the encoder's `afmt` pointer is NULL.
-The 24 Gbps `default` arm is incomplete, and link-cap selection in
-`hdmi_frl_retrieve_link_cap` never promotes the encoder to 24 Gbps.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** Record:
-- For: DSC programming is undone on the real DCN60 modeset path; 16/20
-  Gbps rates are already trained and clocked but scored as 10 Gbps;
-  encoding above 12 Gbps is reported as unspecified; the DSC bandwidth
-  helper rejects the aggregates those rates produce; the slice-width
-  formula matches DCN20; the patch is small, tested, and reviewed; it
-  matches this tree.
-- Against: the commit text says "new link rates"; 24 Gbps still has no
-  explicit case; `max_image_width` is a no-op here; the detection change
-  is debug-only; the mailing-list thread body could not be fetched.
-- Unresolved: full lore discussion, and whether AMD's test hit 24 Gbps.
-
-**Step 9.2:** Stable rules:
-1. Obviously correct and tested? PASS. The FIFO clobber follows from the
-   call order in this tree. Tested-by Dan Wheeler is in the commit. The
-   3–12 Gbps cases are unchanged.
-2. Fixes a real bug that affects users? PASS. DCN60 HDMI DSC and 16/20
-   Gbps validation are wrong on hardware this tree already supports.
-3. Important issue? PASS. Broken HDMI output and wrong DSC timing on a
-   supported GPU. HIGH, not a panic.
-4. Small and contained? PASS. Seven files in amdgpu display, mostly case
-   labels, and a net deletion of a duplicate function.
-5. No new features or APIs? PASS. No new ioctl, parameter, or driver.
-   The rates are already in the enum and in the DCN60 encoder.
-6. Can apply to the local tree? PASS. Pre-image matches v7.3.6 and the
-   callees exist.
-
-**Step 9.3:** Record: Not a device-ID, quirk, device-tree, build, or
-documentation exception. It qualifies as a bug fix.
-
-**Step 9.4:** The DCN60 HDMI path in 7.3.6 programs DSC and then clears
-it, and it miscomputes every link above 12 Gbps that the same driver
-already negotiates. The patch is the correction for that code, and it
-does not depend on later 7.4 DSC sequencing rework.
-
-Verification:
-- [Phase 1] Parsed the supplied message: Reviewed-by Dillon Varone,
-  Tested-by Dan Wheeler, SOB Relja Vojvodic / Alex Hung / Alex Deucher.
-  No Fixes, Reported-by, or Cc: stable.
-- [Phase 2] Diff matches the tree: 12 Gbps ceiling at
-  `dc_link_exports.c:371-372`; 10 Gbps `default` in
-  `dcn30_fpu.c:776-778` and `dml1_frl_cap_chk.c:682-684`;
-  `convert_bandwidth_to_frl_params` ends at 48000000; `dcn60_dsc.c:63`
-  is 5184 and slice width is integer division at line 184;
-  `dcn60_hpo_frl_stream_encoder.c:37` defines
-  `hpo_enc60_set_hdmi_stream_attribute` and line 324 installs it;
-  `link_detection.c:978-998` has no HDMI `skip_detection_link_training`
-  arm.
-- [Phase 2] DCN401 attribute function
-  (`dcn401_hpo_frl_stream_encoder.c:192`) does not write
-  `FIFO_PIXEL_ENCODING_TYPE`. DSC config at lines 500-515 sets it to 1
-  when DSC is on. DCN60 attribute function writes 0 at lines 55-70.
-- [Phase 2] `dcn20_dsc.c:419` already has the padded ceiling slice-width
-  formula.
-- [Phase 3] `git blame` on the encoding check: `fdaf63d9a83ae`. Enum
-  16/20/24 Gbps: `08d4acb07f6c5`. DCN60 file added by `7f7d7ea1fa515`
-  (2026-08-06). `git merge-base --is-ancestor` was not required; those
-  commits appear in `git log` of the files and HEAD is `1a0388846138e`
-  Linux 7.3.6.
-- [Phase 3] No Fixes: tag to follow.
-- [Phase 4] Web search found the commit title in Alex Deucher's drm-
-  next-7.4 pull (10 Sep 2026). lore fetch blocked by Anubis. `b4` 0.16.0
-  is installed; `b4 dig` was not run because the commit object is not in
-  this repository.
-- [Phase 5] Call order verified in `link_dpms.c:2571`
-  (`setup_stream_attribute`), `link_dpms.c:2711-2713`
-  (`link_set_dsc_on_stream` for HDMI FRL DSC), `link_dpms.c:2736`
-  (`enable_stream`). `dcn60_init.c:37` assigns `dcn401_enable_stream`,
-  which calls `setup_stream_attribute` again at `dcn401_hwseq.c:935`.
-- [Phase 5] `frl_params` is zero-initialized at
-  `dcn30_hpo_frl_stream_encoder.c:842`, so the new `default: break`
-  stores 0 rather than an uninitialized value. `IS_FRL_16G_CAPABLE` is
-  set only in `dcn60_dio_link_encoder.c`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. `dsc60_construct` is called
-  only from `dcn60_resource.c:1799`, and line 1802 then sets
-  `max_image_width = 5760`. Encoder allocation is `kzalloc_obj` at
-  `dcn60_resource.c:1463`. `skip_detection_link_training` exists at
-  `dc.h:1149` and is set from `DC_SKIP_DETECTION_LT` in
-  `amdgpu_dm.c:675-676`.
-- [Phase 8] Failure mode: HDMI DSC FIFO forced back to uncompressed
-  after DSC programming, and 16/20 Gbps math uses 10 Gbps. Severity HIGH
-  for DCN6 HDMI, not a panic.
-- UNVERIFIED: Review-thread comments, NAKs, and any stable nomination
-  beyond the tags in the commit message. Those did not drive the
-  decision; the call order and the rate tables in this tree did.
+- **Phase 1.** Located `12aa64bbce12` by a path-limited subject search
+  and read `git show --format=fuller`. The subject, message, author,
+  sign-offs, and link matched the supplied candidate.
+- **Phase 2.** Inspected the upstream patch, local sample recipe,
+  selftest flags, and kernel dialect selection. Tested the original
+  flags, the extension alone, and the candidate pair to distinguish
+  layout correction from warning suppression.
+- **Phase 3.** Ran line-limited blame on the sample Makefile,
+  `mm/slab.h`, and the selftest Makefile. Inspected the introducing and
+  cited commits. Bounded release-tag ancestry checks established the
+  introduction cycles, and `git merge-base --is-ancestor` confirmed
+  local presence. Path-limited file, subject, and author searches
+  supplied the history above.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the saved
+  mailbox and the separately fetched compressed lore thread. Both
+  contained one message. Author and diagnostic queries found the
+  original patch. The stable-list searches had the access limitations
+  recorded in step 4.5.
+- **Phase 5.** Enumerated the tracked `.bpf.c` files, traced their
+  includes, and read the documented build entry point, header-generation
+  rule, Clang invocation, and skeleton dependencies. Source searches
+  found no direct use of the slab type or its freelist in those
+  programs.
+- **Phase 6.** Checked the kernel version and `HEAD`, compared Makefile
+  blob IDs, inspected the local declaration, and ran `git apply
+  --check`. The working-tree Makefile and slab header remained
+  unchanged.
+- **Phase 7.** Read the `BPF [GENERAL]` entry in `MAINTAINERS` and the
+  latest 20 path-limited `samples/bpf` history entries.
+- **Phase 8.** Built all 13 object targets through Kbuild in temporary
+  copies of the checkout’s samples, using the running host’s full BTF.
+  Both builds exited successfully. Separately compiled the checkout’s
+  own `mm/slab.h` into a reference object, encoded its BTF with
+  `pahole`, generated its C header with `bpftool`, and compared Clang’s
+  emitted BTF and member-access diagnostics. The two tests used distinct
+  BTF inputs as identified above. [Original build log](/tmp/bpf-cflags-
+  review.iZnaev0u/before-build.log) · [Patched build log](/tmp/bpf-
+  cflags-review.iZnaev0u/after-build.log)
+- **Phase 9.** Checked the measured results and patch scope against the
+  local stable rules, including their explicit build-error criterion.
+  All verification commands finished before the decision.
 
 **YES**
 
- .../drm/amd/display/dc/core/dc_link_exports.c |   3 +-
- .../drm/amd/display/dc/dml/dcn30/dcn30_fpu.c  |  18 ++-
- .../drm/amd/display/dc/dml/dml1_frl_cap_chk.c |   8 +-
- drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c   |   8 ++
- .../drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c  |   4 +-
- .../hpo/dcn60/dcn60_hpo_frl_stream_encoder.c  | 131 +-----------------
- .../drm/amd/display/dc/link/link_detection.c  |   2 +
- 7 files changed, 37 insertions(+), 137 deletions(-)
+ samples/bpf/Makefile | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-index 14fc4ef482f16..4a316ddd36dcc 100644
---- a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-+++ b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-@@ -368,8 +368,7 @@ enum dc_link_encoding_format dc_link_get_highest_encoding_format(const struct dc
- 
- 		if (frl_link_settings->frl_link_rate == HDMI_FRL_LINK_RATE_DISABLE)
- 			return DC_LINK_ENCODING_HDMI_TMDS;
--		else if (frl_link_settings->frl_link_rate >= HDMI_FRL_LINK_RATE_3GBPS &&
--				frl_link_settings->frl_link_rate <= HDMI_FRL_LINK_RATE_12GBPS)
-+		else if (frl_link_settings->frl_link_rate >= HDMI_FRL_LINK_RATE_3GBPS)
- 			return DC_LINK_ENCODING_HDMI_FRL;
- 	}
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c b/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
-index 6f5a11d378992..b8e5985f93077 100644
---- a/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
-@@ -774,12 +774,19 @@ void hpo_fpu_enc3_validate_hdmi_frl_output_link(struct hpo_frl_stream_encoder *e
- 		frl_params->r_bit_nominal = 8.0e9;
- 		break;
- 	case HDMI_FRL_LINK_RATE_10GBPS:
--	default:
- 		frl_params->r_bit_nominal = 10.0e9;
- 		break;
- 	case HDMI_FRL_LINK_RATE_12GBPS:
- 		frl_params->r_bit_nominal = 12.0e9;
- 		break;
-+	case HDMI_FRL_LINK_RATE_16GBPS:
-+		frl_params->r_bit_nominal = 16.0e9;
-+		break;
-+	case HDMI_FRL_LINK_RATE_20GBPS:
-+		frl_params->r_bit_nominal = 20.0e9;
-+		break;
-+	default:
-+		break;
- 	}
- 
- 	if (timing->flags.DSC &&
-@@ -802,12 +809,19 @@ void hpo_fpu_enc3_validate_hdmi_frl_output_link(struct hpo_frl_stream_encoder *e
- 			frl_params->r_bit_nominal = 8.0e9;
- 			break;
- 		case HDMI_FRL_LINK_RATE_10GBPS:
--		default:
- 			frl_params->r_bit_nominal = 10.0e9;
- 			break;
- 		case HDMI_FRL_LINK_RATE_12GBPS:
- 			frl_params->r_bit_nominal = 12.0e9;
- 			break;
-+		case HDMI_FRL_LINK_RATE_16GBPS:
-+			frl_params->r_bit_nominal = 16.0e9;
-+			break;
-+		case HDMI_FRL_LINK_RATE_20GBPS:
-+			frl_params->r_bit_nominal = 20.0e9;
-+			break;
-+		default:
-+			break;
- 		}
- 	}
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c b/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
-index da2c92e5c02f5..bfbc64163d015 100644
---- a/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
-@@ -680,12 +680,18 @@ static double calculate_compressed_active_time(uint32_t h_active,
- 		r_bit_nominal = 8.0e9;
- 		break;
- 	case FRL_LINK_RATE_10GBPS:
--	default:
- 		r_bit_nominal = 10.0e9;
- 		break;
- 	case FRL_LINK_RATE_12GBPS:
- 		r_bit_nominal = 12.0e9;
- 		break;
-+	case FRL_LINK_RATE_16GBPS:
-+		r_bit_nominal = 16.0e9;
-+		break;
-+	case FRL_LINK_RATE_20GBPS:
-+	default:
-+		r_bit_nominal = 20.0e9;
-+		break;
- 	}
- 
- 	f_tb_average = pix_clk / (h_active + h_blank)
-diff --git a/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c b/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
-index ba4988118c689..febb6af43827a 100644
---- a/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
-+++ b/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
-@@ -1290,6 +1290,14 @@ static bool convert_bandwidth_to_frl_params(
- 		*num_lanes = 4;
- 		*frl_rate = 12000;
- 		break;
-+	case 64000000:
-+		*num_lanes = 4;
-+		*frl_rate = 16000;
-+		break;
-+	case 80000000:
-+		*num_lanes = 4;
-+		*frl_rate = 20000;
-+		break;
- 	default:
- 		return false;
- 	}
-diff --git a/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c b/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
-index 0cfedd4268c67..5bb4ed1d1ba73 100644
---- a/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
-+++ b/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
-@@ -60,7 +60,7 @@ void dsc60_construct(struct dcn60_dsc *dsc,
- 	dsc->dsc_shift = dsc_shift;
- 	dsc->dsc_mask = dsc_mask;
- 
--	dsc->max_image_width = 5184;
-+	dsc->max_image_width = 5760;
- }
- 
- static void dsc60_init_reg_values(struct dsc60_reg_values *reg_vals)
-@@ -181,7 +181,7 @@ static bool dsc60_prepare_config(const struct dsc_config *dsc_cfg, struct dsc60_
- 
- 	// TODO: in addition to validating slice height (pic height must be divisible by slice height),
- 	// see what happens when the same condition doesn't apply for slice_width/pic_width.
--	dsc_reg_vals->pps.slice_width = (u16)(dsc_cfg->pic_width / dsc_cfg->dc_dsc_cfg.num_slices_h);
-+	dsc_reg_vals->pps.slice_width = (u16)((dsc_cfg->pic_width + dsc_cfg->dsc_padding + dsc_cfg->dc_dsc_cfg.num_slices_h - 1) / dsc_cfg->dc_dsc_cfg.num_slices_h);
- 	dsc_reg_vals->pps.slice_height = (u16)(dsc_cfg->pic_height / dsc_cfg->dc_dsc_cfg.num_slices_v);
- 
- 	ASSERT(dsc_reg_vals->pps.slice_height * dsc_cfg->dc_dsc_cfg.num_slices_v == dsc_cfg->pic_height);
-diff --git a/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c b/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
-index 3f3704b68021a..bded65896ef51 100644
---- a/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
-+++ b/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
-@@ -32,135 +32,6 @@
- 
- #define VBI_LINE_0 0
- 
--/* setup stream encoder in hdmi mode */
--/* Precondition: link is trained */
--static void hpo_enc60_set_hdmi_stream_attribute(
--	struct hpo_frl_stream_encoder *enc,
--	struct dc_crtc_timing *crtc_timing,
--	struct frl_borrow_params *borrow_params,
--	int odm_combine_num_segments)
--{
--	(void)odm_combine_num_segments;
--	uint32_t h_active;
--	uint32_t h_blank;
--	struct dcn401_hpo_frl_stream_encoder *enc401 = DCN401_HPO_FRL_STRENC_FROM_HPO_FRL_STRENC(enc);
--
--	DC_LOG_DEBUG("Entering [%s]\n", __func__);
--
--	/* Configure pixel encoding */
--	switch (crtc_timing->pixel_encoding) {
--	case PIXEL_ENCODING_YCBCR422:
--		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
--				HDMI_PIXEL_ENCODING, 1);
--		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
--				FIFO_PIXEL_ENCODING_TYPE, 0,
--				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 0);
--		break;
--	case PIXEL_ENCODING_YCBCR420:
--		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
--				HDMI_PIXEL_ENCODING, 2);
--		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
--				FIFO_PIXEL_ENCODING_TYPE, 0,
--				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 1);
--		break;
--	default:
--		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
--				HDMI_PIXEL_ENCODING, 0);
--		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
--				FIFO_PIXEL_ENCODING_TYPE, 0,
--				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 0);
--		break;
--	}
--
--	/* Configure color depth */
--	switch (crtc_timing->display_color_depth) {
--	case COLOR_DEPTH_888:
--		REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--				HDMI_DEEP_COLOR_DEPTH, 0,
--				HDMI_DEEP_COLOR_ENABLE, 0);
--		break;
--	case COLOR_DEPTH_101010:
--		if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
--			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--					HDMI_DEEP_COLOR_DEPTH, 1,
--					HDMI_DEEP_COLOR_ENABLE, 0);
--		} else {
--			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--					HDMI_DEEP_COLOR_DEPTH, 1,
--					HDMI_DEEP_COLOR_ENABLE, 1);
--		}
--		break;
--	case COLOR_DEPTH_121212:
--		if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
--			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--					HDMI_DEEP_COLOR_DEPTH, 2,
--					HDMI_DEEP_COLOR_ENABLE, 0);
--		} else {
--			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--					HDMI_DEEP_COLOR_DEPTH, 2,
--					HDMI_DEEP_COLOR_ENABLE, 1);
--		}
--		break;
--	default:
--		break;
--	}
--
--	/* When compression active, CD/PP/Phase field shall be zero in GCP */
--	if (crtc_timing->flags.DSC) {
--		REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
--				HDMI_DEEP_COLOR_DEPTH, 0,
--				HDMI_DEEP_COLOR_ENABLE, 0);
--	}
--
--	/* Configure horizontal active and blank size */
--	h_active = crtc_timing->h_addressable + crtc_timing->h_border_left + crtc_timing->h_border_right;
--	h_blank = crtc_timing->h_total - h_active;
--
--	if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR420 ||
--			crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
--		h_active /= 2;
--		h_blank /= 2;
--	}
--
--	REG_SET_2(HDMI_TB_ENC_H_ACTIVE_BLANK, 0,
--			HDMI_H_ACTIVE, h_active,
--			HDMI_H_BLANK, h_blank);
--
--	/* Configure borrow parameters */
--	REG_UPDATE(HDMI_TB_ENC_MODE,
--			HDMI_BORROW_MODE, borrow_params->borrow_mode);
--	REG_UPDATE(HDMI_TB_ENC_PACKET_CONTROL,
--			HDMI_MAX_PACKETS_PER_LINE, borrow_params->audio_packets_line);
--	REG_SET_2(HDMI_TB_ENC_HC_ACTIVE_BLANK, 0,
--			HDMI_HC_ACTIVE, borrow_params->hc_active_target,
--			HDMI_HC_BLANK, borrow_params->hc_blank_target);
--
--	/* Enable transmission of General Control packet on every frame */
--	REG_UPDATE_2(HDMI_TB_ENC_VBI_PACKET_CONTROL1,
--		HDMI_GC_CONT, 1,
--		HDMI_GC_SEND, 1);
--
--	/* Disable Audio Content Protection packet transmission */
--	/* TODO: review if this needs to be here */
--	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_ACP_SEND, 0);
--
--	/* Enable Audio InfoFrame packet transmission. */
--	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_AUDIO_INFO_SEND, 1);
--
--	/* update double-buffered AUDIO_INFO registers immediately */
--//	ASSERT(enc->afmt);
--//	enc->afmt->funcs->audio_info_immediate_update(enc->afmt);
--
--	/* Select line number on which to send Audio InfoFrame packets */
--	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_AUDIO_INFO_LINE,
--				VBI_LINE_0 + 2);
--
--	/* set HDMI GC AVMUTE */
--	REG_UPDATE(HDMI_TB_ENC_GC_CONTROL, HDMI_GC_AVMUTE, 0);
--
--	DC_LOG_DEBUG("Exiting [%s]\n", __func__);
--}
--
- static void hpo_enc60_audio_mute_control(
- 	struct hpo_frl_stream_encoder *enc,
- 	bool mute)
-@@ -321,7 +192,7 @@ static const struct hpo_frl_stream_encoder_funcs dcn401_str_enc_funcs = {
- 	.hdmi_frl_enable		= hpo_enc401_enable,
- 	.hdmi_frl_unblank		= hpo_enc401_unblank,
- 	.hdmi_frl_blank			= hpo_enc401_blank,
--	.hdmi_frl_set_stream_attribute	= hpo_enc60_set_hdmi_stream_attribute,
-+	.hdmi_frl_set_stream_attribute	= hpo_enc401_set_hdmi_stream_attribute,
- 	.validate_hdmi_frl_output	= hpo_enc3_validate_hdmi_frl_output,
- 	.update_hdmi_info_packets	= hpo_enc401_update_hdmi_info_packets,
- 	.stop_hdmi_info_packets		= hpo_enc401_stop_hdmi_info_packets,
-diff --git a/drivers/gpu/drm/amd/display/dc/link/link_detection.c b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-index 24f9ecd2acb3b..699c5fff21831 100644
---- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-@@ -995,6 +995,8 @@ static bool should_verify_link_capability_destructively(struct dc_link *link,
- 					}
- 				}
- 			}
-+		} else if (link->dc->debug.skip_detection_link_training) {
-+			destrictive = false;
- 		}
- 	}
- 
+diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
+index 95a4fa1f1e447..c28e65046986d 100644
+--- a/samples/bpf/Makefile
++++ b/samples/bpf/Makefile
+@@ -342,6 +342,7 @@ $(obj)/xdp_router_ipv4.bpf.o: $(obj)/xdp_sample.bpf.o
+ $(obj)/%.bpf.o: $(src)/%.bpf.c $(obj)/vmlinux.h $(src)/xdp_sample.bpf.h $(src)/xdp_sample_shared.h
+ 	@echo "  CLANG-BPF " $@
+ 	$(Q)$(CLANG) -g -O2 --target=bpf -D__TARGET_ARCH_$(SRCARCH) \
++		-fms-extensions -Wno-microsoft-anon-tag \
+ 		-Wno-compare-distinct-pointer-types -I$(srctree)/include \
+ 		-I$(srctree)/samples/bpf -I$(srctree)/tools/include \
+ 		-I$(LIBBPF_INCLUDE) $(CLANG_SYS_INCLUDES) \
 -- 
 2.53.0
 
