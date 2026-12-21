@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874372;
-	b=FUCOBJekb/p+zlfZ0jD/vCx3BRH8VbtvZ9/Btibcrm8+QGzRvE/H9r91/jmdSWLrj3lb
-	 FP1bdYk9KH+U8XIADrhw+HBqqoadiP8LZ6XNK/KFl5w+j14vjROTVPHalWYuYqyCJR4Pf
-	 ka3aP1YhVbRSgIdNwqILfwWx8J5j14y6E+WrT5G9DcHkKcxoLFP29dbUMAUO9YPjCvZc/
-	 f2r/yBTlJcmWSs7jDmm5tcZuGvYJi/eoU8LnmOPWiNZC7r1c0aw/MurIgelVU18dpyXSB
-	 HxmStpSRO+R0Q55UlSuKmaja91YjWJyFbyZpD928l6xZXD1M9JC//Ep0Z+39NlL5wPQ==
+	t=1797874374;
+	b=pLzvPGWRAH5MBzQGRuxLzbSEUxxwrVNTn5TKdbrDVrsaIdsRhthS1dgo761YpCPL1n9U
+	 2uNKdPCpUktGo4nUJMbDeGdYiDNqG6FPptqbjYLd4NQRBdHyKOGyyBiVjdOuP7e7PUOVd
+	 kuN4BP4jI/banbsRfO+Gpt+PE+JSF3KzoPN1x7rbN1YaPBAFynTma2gv3XfXRnx71lb9g
+	 9pRL0S2vaHFplUYXDyO/fwyMDjBTm4/s+K2TuiwfqbU6aIvprKa/U4oSt4f/PKAdEGpVv
+	 gpKpX41INrkQfGV0sTF/mKEEFdiyTb9tuXKCqnFXLp070LKa1QZ9zYgnJdP7cztB4Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874374;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9yVyykNG8vS9+8mvZVzi9W8qjYYdDVN6Y4ZAWRD4BsI=;
-	b=eGG1zriv+bV5aby7ezYq4WaQAOk5UcsJfK1nCIlV5+ld8JNjDVZmVcemSlp4ugTPov1B
-	 5zD1kLEjbMRw7qjsBgmEddiSPzk7Bhsy1xCB+ivYuW63yD73Xsnyf322/JpvFmdNg07LA
-	 Ze4zYULyA4KtO/SbD2CcF1CvFI9kXShrp8ldaNktNiFkBDRYYjC4tT0Iy0Dji2gDFmglu
-	 sRo2Tbvl6F58eoUnkPvY2qqZotZzpmn3ngy7Ay0tSwZ/anJZccYanzA1+VlKb5mTdmzSr
-	 pBE+TzI+OWHJdSLa10BE4s2DE4xR6zl3+4jk6u5YTfh6dTSjw5EEY5iAFVU+96bOfzQ==
+	bh=31jFPIKjzP+AeoIETcoIXHZDsShiNn1/EuSdAWbaUis=;
+	b=AVs6PKJbo82S7KzYI2eSZK3htrCKKzDubquFYrVZZjtbXG3EqVT5kX+JhWQ4h4dAMFKg
+	 FubFahksrlWiih+rvhpTc7h9guqQFD/S5mwGVn+6u9REZzqTSCbkk+/LrJjyusxuaXVgf
+	 Y5ZNo2kpzWRasT9Y6ejebdxyaxxMInlr83Waf6M+4LXdOJXXFJGp8JRQPnh2DPDdtGWw4
+	 mMZ093sUIzpJMJAK93WPqqXR9JL/K5MUkR8V0CSmi0Lxo9EkxO5Uei+koUTXtrzP4BH+p
+	 6QM1XrUXe/4PhU5kc5BGcI403StkAkFL14iC0xHlpP0ascc1jlCA15V4KszR7E095gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSfUa9+R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZlvuOvi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49769607BABF;
-	Mon, 21 Dec 2026 17:32:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40288610EF7F;
+	Mon, 21 Dec 2026 17:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSfUa9+R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145681F000DC;
-	Mon, 21 Dec 2026 17:32:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZlvuOvi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A95D31F000DA;
+	Mon, 21 Dec 2026 17:32:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874372;
-	bh=9yVyykNG8vS9+8mvZVzi9W8qjYYdDVN6Y4ZAWRD4BsI=;
+	s=k20260515; t=1797874373;
+	bh=31jFPIKjzP+AeoIETcoIXHZDsShiNn1/EuSdAWbaUis=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bSfUa9+RpRh52LIPForzpRyTC8kbnRWb6BlFnUuDv7cyfKJwMrhuvd6LKK7OcC1I7
-	 AmSwatC2DZn5elaRHbWKGgwdAEFjgo4pvxQ68d9q+LZcjN61S5lJ08t/MFsfn3F/U6
-	 P1soRhvboW4u5MsdRoWKDO30TxT3Ie7yXDXv2N7X08OVYzQL46G97tT69fnaqCWzM+
-	 ORetJX9tvNqIcLC3DdJ4vql6I1wYimEZamw/XKhEs5UytYhmJSvX8mJZLH2HjEB1fE
-	 gJdkmklsMFBBZQ5a9HRgVsgsUnnDsU92KZG+mFjmGG0prHl2wEsevvLvMng+QjHYql
-	 jMf8S7IAwnwEg==
+	b=oZlvuOvi6kvUA/dWoR+EwNmvoQKPa4OZOH1PPWuKUayYa3I/OL9PmPACnW+6s9fpd
+	 rO4PRof46bGGpvhGjt/h4TlzSUF2xR0owWMBTwytcNcMc0ceupSOdIgZhaY/v4FzIV
+	 GyZxH1SdN11UymjL5DdkkoQb5bWa9DqrHbGUdtt3qBeScAu/OZBFyyVt+PHuKCDK+J
+	 JRWUOLqm7VpTKnTPQsULP2432xeoJ1XNco3dC17NZcsTVRCUveMEbPsrJJrf6vHelk
+	 0VagwIkIxcMNFAGHcMHB0PJ1H2mkeGQ0cSmiQPcJTmGVFSMgvcsuypC2lTWQUhklBv
+	 Oe8s+Zs3Trvwg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: sun wenhan <sun.wenhan@zte.com.cn>,
-	Paul Walmsley <pjw@kernel.org>,
+Cc: Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	paul.walmsley@sifive.com,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	linux-riscv@lists.infradead.org,
+	davem@davemloft.net,
+	yoshfuji@linux-ipv6.org,
+	dsahern@kernel.org,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] riscv: align pcie bus assign logic with ARM64
-Date: Mon, 21 Dec 2026 11:59:01 -0500
-Message-ID: <20261221171316.1184659-626-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ip6_gre: Initialise ign->tunnels_wc[0] before register_netdev().
+Date: Mon, 21 Dec 2026 11:59:02 -0500
+Message-ID: <20261221171316.1184659-627-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,361 +74,307 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: sun wenhan <sun.wenhan@zte.com.cn>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 5e15d0342d3cfb15d5527d8eefa58c2f72d5d541 ]
+[ Upstream commit 3e6af2e485e4cb8bcef0690bdc9a60902b77f905 ]
 
-RISC-V currently relies on the asm-generic default of
-pcibios_assign_all_busses() returning 1, so the kernel always
-re-assigns all PCI bus numbers and ignores the bus numbers already
-set up by the firmware. This has two downsides.
+ip6gre_init_net() links the fallback device ip6gre0 to
+ign->tunnels_wc[0] after publishing it by register_netdev().
 
-As UEFI 2.8 has brought mature firmware support to RISC-V servers,
-the OS can trust and inherit the PCI bus enumeration done by the
-BIOS, skipping a redundant re-enumeration at boot and improving the
-boot time.
+While ip6_gre module is being loaded, there is a small race window.
 
-The unconditional re-assignment also causes bus numbering conflicts
-during PCI rescan. When a root port that is not the last one in the
-hierarchy is removed and the bus is rescanned, the kernel fails
-with:
+If ioctl(SIOCADDTUNNEL) is called before ip6gre0 is linked to
+the hash table, a new device could be linked to ign->tunnels_wc[0].
 
-    pci_bus 0000:01: busn_res: can not insert [bus 01-ff] under
-    [bus 00-ff] (conflicts with (null) [bus 02])
+Then, the fallback device overwrites ign->tunnels_wc[0], and the new
+device will be no longer found by ip6gre_tunnel_lookup(), resulting
+in no RX.
 
-Define pcibios_assign_all_busses() the same way as ARM64, so that
-RISC-V also preserves the bus numbers assigned by the firmware by
-default instead of always re-assigning them. This keeps RISC-V
-consistent with the other major architectures.
+Let's link the fallback device before register_netdev().
 
-Signed-off-by: sun wenhan <sun.wenhan@zte.com.cn>
-Link: https://patch.msgid.link/20260929173053186td0a5D4tn7cNBN-R8JyEp@zte.com.cn
-[pjw@kernel.org: fixed submitter name to align with the S-o-b]
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20260916230353.367014-2-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `5e15d0342d3c` to the checked-out **Linux v7.3.6** tree. In a
-focused test using this tree’s PCI scanner, removing and rediscovering
-the middle of three root ports caused two ports to exchange bus numbers
-and left their child-bus links incorrect. With the candidate applied and
-`PCI_REASSIGN_ALL_BUS` clear, all three ports retained the correct
-buses. The patch applies cleanly, and both affected PCI objects cross-
-compile for RV64.
-
-The benefit depends on the host. A driver that explicitly requests
-reassignment still takes the old path. That includes the normal `pci-
-host-generic` configuration used in an independent QEMU report. The
-reason to backport is the verified fix for hosts that leave the flag
-clear. [Local host-controller policy](/home/sasha/linux-
-cve/drivers/pci/controller/pci-host-common.c:227) · [Independent RISC-V
-report](https://lkml.rescloud.iu.edu/2609.3/00117.html)
+**Backport `3e6af2e485e4c` to the checked-out Linux v7.3.6 tree.** The
+local driver can successfully register a GRE tunnel and then overwrite
+the hash-table entry that receive lookup needs to find it. The candidate
+closes that window by moving one existing pointer assignment. It applies
+cleanly, builds on v7.3.6, and passes a focused initialization-order
+test.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `riscv`, action `align`. The stated intent
-  is to make PCI bus reassignment follow the existing ARM64 policy.
-- **1.2 Record:** The trailers are `Signed-off-by: sun wenhan
-  <sun.wenhan@zte.com.cn>`, the September 29 `Link:`, and `Signed-off-
-  by: Paul Walmsley <pjw@kernel.org>`. Paul also recorded that he
-  corrected the submitter name. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers.
-  [Linked submission](https://patch.msgid.link/20260929173053186td0a5D4t
-  n7cNBN-R8JyEp@zte.com.cn)
-- **1.3 Record:** The author describes a rescan after removal of a non-
-  last root port. The attempted reservation of buses `01–ff` overlaps
-  the surviving reservation for bus `02`. The message also claims a
-  boot-time benefit and mentions UEFI 2.8. It gives neither a timing
-  measurement nor an affected kernel release. [Original thread](https://
-  lore.kernel.org/all/20260929173053186td0a5D4tn7cNBN-
-  R8JyEp@zte.com.cn/)
-- **1.4 Record:** The neutral subject understates a correctness fix. The
-  local scanner can select a surviving sibling’s bus by number after
-  rediscovery changes bridge iteration order. Phase 8 gives the before-
-  and-after result.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ip6_gre`, verb “Initialise”. Set up the
+fallback tunnel’s wildcard bucket before registering `ip6gre0`. |
+| 1.2 Tags | `Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>` ·
+`Link:
+https://patch.msgid.link/20260916230353.367014-2-kuniyu@google.com` ·
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are the
+complete trailers. |
+| 1.3 Body | The author describes a module-load race. A tunnel created
+after `ip6gre0` becomes visible can enter wildcard bucket zero before
+the initializer overwrites its head. The stated symptom is loss of RX on
+the newly created tunnel. The message gives no affected version, crash
+trace, or field report. |
+| 1.4 Hidden fix | The subject describes initialization order, and the
+body explicitly identifies the resulting receive failure. The change has
+standalone bug-fix value. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `arch/riscv/include/asm/pci.h`, **+5/−0**.
-  One hunk adds a comment, one macro definition, and a blank line. No
-  function body changes.
-- **2.2 Record:** Previously, RISC-V inherited a constant `1`. The new
-  macro tests `PCI_REASSIGN_ALL_BUS`. With the flag clear, the scanner
-  processes a valid configured bridge using its existing secondary and
-  subordinate numbers in pass zero. An unconfigured or detectably
-  invalid bridge still goes through reassignment. Device discovery still
-  runs. [Generic default](/home/sasha/linux-cve/include/asm-
-  generic/pci.h:14) · [Bridge scan](/home/sasha/linux-
-  cve/drivers/pci/probe.c:1452)
-- **2.3 Record:** This is a bus-number allocation and lookup bug. Forced
-  reassignment clears bridge numbers in pass zero. In pass one, absent
-  fixed Enhanced Allocation bus numbers, the scanner selects `max + 1`
-  and looks up any existing bus with that number. A rediscovered bridge
-  is appended to the device list, so scan order can differ from the
-  order that produced the existing numbers. [Reassignment
-  path](/home/sasha/linux-cve/drivers/pci/probe.c:1492) · [Device-list
-  insertion](/home/sasha/linux-cve/drivers/pci/probe.c:2764)
-- **2.4 Record:** The expression matches ARM64 and reuses the PCI core’s
-  two existing scan paths. The material regression risk is at boot.
-  Firmware and Linux can choose different valid bus numbers, so a stable
-  update can change a device address used in configuration. [ARM64
-  definition](/home/sasha/linux-cve/arch/arm64/include/asm/pci.h:14) ·
-  [Documented address-based PCI options](/home/sasha/linux-
-  cve/Documentation/admin-guide/kernel-parameters.txt:5040)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `net/ipv6/ip6_gre.c`, confined to
+`ip6gre_init_net()`. Three insertions and two deletions move a two-line
+statement and add a blank line. |
+| 2.2 Before and after | The local initializer sets up the fallback
+device, calls `register_netdev()`, then assigns `ign->tunnels_wc[0]`.
+The patch moves that assignment immediately before registration. |
+| 2.3 Mechanism | `register_netdev()` releases the namespace RTNL lock
+before returning. A tunnel insertion under RTNL can therefore publish a
+new head before the initializer’s unconditional store. RCU makes the
+pointer publication safe for readers, but it does not preserve an
+intervening writer’s value. With the new order, an insertion links the
+new tunnel ahead of the fallback. |
+| 2.4 Quality and risk | The patch adds no lock or receive-path
+operation. I checked the main error-path concern from linking earlier.
+During module load, the GRE protocol handler is installed only after
+per-network initialization succeeds. During namespace creation,
+initialization precedes namespace publication. If initialization fails,
+`ops_init()` discards the failed per-network state. [Registration
+helper](/home/sasha/linux-cve/net/core/dev.c:11699) · [Module
+initialization](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:2331) · [Per-
+network error handling](/home/sasha/linux-
+cve/net/core/net_namespace.c:120) |
 
-### Phase 3 — History and prerequisites
+### Phase 3 — Git history
 
-- **3.1 Record:** `6d60b6ee0c97` introduced the explicit RISC-V constant
-  `1`. It first appeared in v4.15, with ancestry verified against v4.14
-  and v4.15-rc1. `a2912b45b082` moved the same policy into `asm-
-  generic/pci.h` for v6.0. Both commits are ancestors of this checkout.
-- **3.2 Record:** The candidate has no `Fixes:` target. Blame and the
-  original diffs establish the history above.
-- **3.3 Record:** The target header’s local history contains the
-  generic-header conversion, NUMA support, and minimum I/O and memory
-  address changes. A relevant PCI change elsewhere is `fda8749ba736`,
-  which explicitly requests reassignment in `pci_host_common_init()`
-  outside probe-only mode. It is present in v7.3.6. [Local
-  implementation](/home/sasha/linux-cve/drivers/pci/controller/pci-host-
-  common.c:213)
-- **3.4 Record:** An author-email search under `arch/riscv` found only
-  this candidate in the inspected upstream history. Paul Walmsley is a
-  listed RISC-V maintainer. The author is not listed in that entry.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:23495)
-- **3.5 Record:** The candidate is standalone. `PCI_REASSIGN_ALL_BUS`,
-  `pci_has_flag()`, and the configured-bridge scan path all exist
-  locally. No prerequisite patch or adaptation is needed. [Flag
-  definition](/home/sasha/linux-cve/include/linux/pci.h:1167) · [Flag
-  accessor](/home/sasha/linux-cve/include/linux/pci.h:1192)
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both the registration and the subsequent bucket assignment
+trace to `c12b395a46646`, “gre: Support GRE over IPv6”. Its original
+source has that ordering. Release-tag ancestry places its first mainline
+release at v3.7 and confirms it is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Blame, direct inspection of `c12b395a46646`, and ancestry checks
+independently establish the origin. |
+| 3.3 File history | The candidate starts a series. The subsequent
+`3b2813cc6b1f8` converts the buckets to hlists. The local tree still
+uses the singly linked representation on which patch 1 operates. |
+| 3.4 Author | Kuniyuki Iwashima is a recurring IPv6 contributor. Local
+history includes the tunnel teardown conversion `f76758f18fb86` and the
+ERSPAN correction `dd47bcf279f10`. `MAINTAINERS` lists David Ahern and
+Ido Schimmel for IPv4/IPv6. |
+| 3.5 Prerequisites | The candidate uses the bucket, RCU assignment,
+device-private storage, and registration helper already present here. It
+applies and compiles independently of the later series patches. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` found September 22 and September 29
-  submissions, both labeled `[PATCH]`. Paul reported that the first did
-  not apply and that its cited commit `bd8cbe66c01d` could not be found
-  in mainline. The resend removed that reference. His final feedback
-  concerned revision labeling and sender identity. The September 29 diff
-  produces the exact committed header. I found no later revision,
-  technical objection to the resend, or stable nomination in the thread.
-  [First review](https://lists.openwall.net/linux-
-  kernel/2026/09/25/2379) · [Final review](https://lore.kernel.org/all/f
-  d6c0052-5592-45b0-809c-83ea2cf8af64@kernel.org/)
-- **4.2 Record:** `b4 dig -w` showed Paul Walmsley, Palmer Dabbelt,
-  Albert Ou, Alexandre Ghiti, `linux-riscv`, `linux-kernel`, and Jianjun
-  Wang among the recipients. Paul replied. Neither PCI maintainer Bjorn
-  Helgaas nor `linux-pci` appeared on the candidate’s recipient list.
-  [Submission and
-  replies](https://patchew.org/linux/202609220934.68M9Y2eC015972%40mse-
-  db.zte.com.cn/)
-- **4.3 Record:** The first submission attributed the diagnostic to
-  earlier work. It does not establish an independent hardware test by
-  the submitter. A separate report from Jianjun Wang documents swapped
-  subtrees and an NVMe probe failure on a RISC-V QEMU guest. Wang tested
-  a different PCI-core patch on a `pci-host-generic` guest. The number
-  of affected users is unknown. [First
-  submission](https://lists.openwall.net/linux-kernel/2026/09/22/1240) ·
-  [Wang’s report and test
-  results](https://lkml.rescloud.iu.edu/2609.3/00117.html)
-- **4.4 Record:** Both submissions were single patches. Wang’s proposal
-  changes the forced-reassignment path in `drivers/pci/probe.c`. This
-  candidate independently fixes the flag-clear case by selecting the
-  configured-bridge path. [Related PCI-core proposal](https://lore.kerne
-  l.org/all/20260924054115.75574-1-jianjun.wang@linux.alibaba.com/)
-- **4.5 Record:** The stable archive returned no matches for the exact
-  subject or the recent RISC-V/function query. A broader symptom search
-  returned unrelated release mail. I found no stable-specific nomination
-  or objection.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. Its
+revision search found v1, patch 1 of 6. The retrieved thread contained
+the cover letter, six patches, and a Patchwork bot reply. It contained
+no human review objection, change request, test report, or stable
+nomination. [Original submission](https://patch.msgid.link/2026091623035
+3.367014-2-kuniyu@google.com) |
+| 4.2 Recipients | `b4 dig -w` identified David Miller, Eric Dumazet,
+Jakub Kicinski, Paolo Abeni, David Ahern, Ido Schimmel, Simon Horman,
+the author, and `netdev@vger.kernel.org`. Kicinski signed the commit.
+The recipient list establishes who received it, while the trailers
+contain no `Reviewed-by:`. |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+archive search for the bucket and RX symptom returned the series. An
+independent reporter, affected-user count, and field incidence remain
+unverified. |
+| 4.4 Series | The cover letter describes per-network-namespace device
+unregistration. Patches 2–6 change the list representation, teardown,
+and locking. Patch 1 fixes the existing list’s publication order on its
+own. [Series cover letter](https://patch.msgid.link/20260916230353.36701
+4-1-kuniyu@google.com) |
+| 4.5 Stable discussion | A stable-list-filtered archive query returned
+no match. Direct stable archive access failed, so this establishes only
+what the search found. The verdict rests on the local code. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The only modified interface is the architecture macro
-  `pcibios_assign_all_busses()`.
-- **5.2 Record:** The local PCI core has two uses in
-  `pci_scan_bridge_extend()` and one in
-  `pci_cardbus_scan_bridge_extend()`. The former controls bridge
-  scanning. The latter affects reserved CardBus numbers when walking
-  ancestor ranges. [PCI bridge](/home/sasha/linux-
-  cve/drivers/pci/probe.c:1452) · [CardBus](/home/sasha/linux-
-  cve/drivers/pci/setup-cardbus.c:272)
-- **5.3 Record:** The macro reads the global `pci_flags`. The relevant
-  scanner operations are config-space reads and writes,
-  `pci_find_bus()`, `pci_add_new_bus()`, and
-  `pci_bus_insert_busn_res()`. The last function logs the reported
-  conflict. Its caller continues and later attempts to shrink and
-  reinsert the range, so the log alone cannot establish device loss.
-  [Bus lookup](/home/sasha/linux-cve/drivers/pci/search.c:143) ·
-  [Resource insertion and retry](/home/sasha/linux-
-  cve/drivers/pci/probe.c:3313)
-- **5.4 Record:** The global sysfs path is `rescan_store()` →
-  `pci_rescan_bus()` → `pci_scan_child_bus()` →
-  `pci_scan_child_bus_extend()` → `pci_scan_bridge_extend()`. Root-bus
-  enumeration also reaches the scanner at boot, including through the
-  RISC-V ACPI path. [Sysfs entry](/home/sasha/linux-cve/drivers/pci/pci-
-  sysfs.c:463) · [Rescan](/home/sasha/linux-
-  cve/drivers/pci/probe.c:3501) · [ACPI root scan](/home/sasha/linux-
-  cve/drivers/acpi/pci_root.c:1097)
-- **5.5 Record:** ARM64, ARM, and PowerPC use the same reassignment
-  flag. The generic host driver provides the important local
-  qualification. Outside probe-only mode it explicitly sets that flag
-  before invoking `pci_host_probe()`. [Host-driver flag
-  setting](/home/sasha/linux-cve/drivers/pci/controller/pci-host-
-  common.c:227)
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `ip6gre_init_net()` is the only modified
+function. |
+| 5.2 Callers | `ip6gre_net_ops.init` points to it. `ip6gre_init()`
+registers those operations for existing namespaces. `setup_net()`
+invokes registered initializers for a new namespace. [Callback
+registration](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:1617) ·
+[Namespace setup](/home/sasha/linux-cve/net/core/net_namespace.c:433) |
+| 5.3 Callees | The initializer checks `net_has_fallback_tunnels()`,
+allocates `ip6gre0`, assigns its namespace, initializes its private
+tunnel, and registers the device. Registration failure reaches
+`free_netdev()`. [Local initializer](/home/sasha/linux-
+cve/net/ipv6/ip6_gre.c:1579) |
+| 5.4 Reachability | The socket ioctl path dispatches `SIOCADDTUNNEL` to
+`ip6gre_tunnel_siocdevprivate()`. With `CAP_NET_ADMIN` in the user
+namespace governing the tunnel’s network namespace, the handler can call
+`ip6gre_tunnel_locate()`, register a device, link it, and return
+success. Inbound GRE goes through `gre_rcv()`, `ip6gre_rcv()`, and
+`ip6gre_tunnel_lookup()`. Once displaced from its bucket, the new tunnel
+cannot be selected by that lookup. A fallback can receive the packet
+instead, or lookup can fail. [Ioctl dispatch](/home/sasha/linux-
+cve/net/core/dev_ioctl.c:832) · [Driver handler](/home/sasha/linux-
+cve/net/ipv6/ip6_gre.c:1279) · [Tunnel creation](/home/sasha/linux-
+cve/net/ipv6/ip6_gre.c:315) · [Receive lookup](/home/sasha/linux-
+cve/net/ipv6/ip6_gre.c:140) |
+| 5.5 Sibling pattern | The local IPv6 tunnel driver already assigns its
+wildcard fallback pointer in `ip6_fb_tnl_dev_init()` before calling
+`register_netdev()`. [Sibling initializer](/home/sasha/linux-
+cve/net/ipv6/ip6_tunnel.c:1999) · [Registration call](/home/sasha/linux-
+cve/net/ipv6/ip6_tunnel.c:2359) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138e`. The Makefile agrees. The checked-out RISC-V header
-  includes the generic header without overriding the constant-true
-  policy. [Makefile](/home/sasha/linux-cve/Makefile:2) · [RISC-V
-  header](/home/sasha/linux-cve/arch/riscv/include/asm/pci.h:30)
-- **6.2 Record:** The entire target header matches the candidate
-  parent’s blob. `git apply --check --index` passed. Both
-  `drivers/pci/probe.o` and `drivers/pci/setup-cardbus.o` built for RV64
-  with the patch.
-- **6.3 Record:** The checked-out scanner still uses `max + 1` in the
-  affected branch. The local host-common change controls when
-  reassignment is required, but the constant-true RISC-V macro also
-  forces it when the flag is clear. No equivalent fix was found in this
-  tree. [Local scanner](/home/sasha/linux-cve/drivers/pci/probe.c:1514)
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The Makefile agrees. Local line 1603 registers the
+fallback and line 1607 assigns the bucket. [Affected
+code](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:1603) |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
+a seven-line offset. I applied the unmodified patch to a temporary copy
+and built `net/ipv6/ip6_gre.o` for x86-64 with `CONFIG_IPV6_GRE=m`. |
+| 6.3 Other fixes | Direct source inspection confirms the overwrite
+remains possible. The related local `dd47bcf279f10` corrects an ERSPAN
+metadata unlink in `ip6erspan_changelink()`. It does not touch fallback
+registration. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT, platform-specific.** This is RISC-V PCI
-  enumeration policy. The change is confined to the RISC-V header and is
-  consumed by the shared PCI scanner.
-- **7.2 Record:** The last 20 `arch/riscv` commits show active
-  architecture maintenance, including KVM, MM, BPF, and device-tree
-  fixes. The target header itself had last changed in 2022.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for users of GRE over IPv6.
+`CONFIG_IPV6_GRE` selects this driver, and the affected initializer
+additionally requires fallback tunnels to be enabled for the namespace.
+[Kconfig](/home/sasha/linux-cve/net/ipv6/Kconfig:210) · [Fallback
+policy](/home/sasha/linux-cve/include/linux/netdevice.h:743) |
+| 7.2 Activity | The last 20 local `net/ipv6` commits show active
+maintenance across routing, tunnels, and sockets. File-specific history
+also shows recent GRE and ERSPAN fixes. Blame distinguishes this
+longstanding ordering bug from that recent activity. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The benefiting population is RISC-V PCI systems where
-  `PCI_REASSIGN_ALL_BUS` is clear. The flag is global. The ACPI root-
-  scanning path can leave it clear, and the generic host driver skips
-  setting it in probe-only mode. [Global flag](/home/sasha/linux-
-  cve/drivers/pci/setup-bus.c:38) · [ACPI host path](/home/sasha/linux-
-  cve/drivers/pci/pci-acpi.c:1656)
-- **8.2 Record:** The verified trigger is software removal and
-  rediscovery of a non-last root port while sibling buses remain
-  registered. The global sysfs rescan attribute has mode `0200`. This is
-  an administrative operation under default permissions. It does not
-  require a timing race. [Sysfs handlers](/home/sasha/linux-
-  cve/drivers/pci/pci-sysfs.c:463) · [Write-only attribute
-  mode](/home/sasha/linux-cve/include/linux/sysfs.h:266)
-- **8.3 Record:** **High functional impact when a device fails to
-  probe.** The focused test used the local scan functions, three modeled
-  root ports, and simulated PCI configuration and resource operations.
-  With the flag clear, the old header produced bus order `1/3/2`, one
-  range conflict, and incorrect bridge-to-child links. The patched
-  header produced `1/2/3`, zero conflicts, and correct links. With
-  reassignment explicitly set, both headers produced the old result.
-  Wang’s separate guest test establishes the NVMe consequence of the
-  underlying bug. [Independent NVMe
-  result](https://lkml.rescloud.iu.edu/2609.3/00117.html)
-- **8.4 Record:** **Favorable benefit-to-risk ratio.** The benefit is
-  correct device topology after rescan on eligible hosts. The principal
-  risk is visible at boot. In the focused test, firmware numbering
-  starting at `8` became `1` under the old policy and stayed `8` after
-  the patch. Initially unnumbered bridges still received numbers.
-  Address-dependent configurations deserve weight in the decision. [PCI
-  device naming](/home/sasha/linux-cve/drivers/pci/probe.c:2063)
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users configuring a GRE-over-IPv6 tunnel that shares
+wildcard bucket zero with `ip6gre0`. Other hash buckets are unaffected
+by this store. |
+| 8.2 Trigger | A privileged tunnel creation must overlap fallback-
+device publication during module initialization in an existing
+namespace. The window is narrow. Its frequency in deployed systems is
+unverified. |
+| 8.3 Severity | **HIGH for the affected tunnel.** Configuration can
+report success, yet inbound traffic cannot reach that interface through
+GRE lookup. The damage persists beyond the initialization window because
+the entry has been disconnected from the list. |
+| 8.4 Trade-off | The benefit is preventing complete receive loss on an
+affected interface. Regression risk is low given the single
+initialization-order change, the checked failure paths, and successful
+local validation. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the verified
-  topology error and correction, longstanding local exposure, clean
-  application, and successful RV64 compilation. Evidence against
-  includes the change to boot-time PCI addresses and incomplete coverage
-  of forced-reassignment hosts. Physical-board behavior, deployment
-  prevalence, and boot-time improvement remain unverified. The verdict
-  relies on the rescan result.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the local rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Existing ARM64 policy, focused
-before-and-after test, RV64 cross-build |
-| Fixes a real user-affecting bug | PASS | Incorrect bridge-to-child
-links after an administrative rescan |
-| Important issue | PASS | Incorrect device topology can prevent an
-endpoint from probing |
-| Small and contained | PASS | Five added lines in one architecture
-header |
-| No new feature or API | PASS | Uses the existing PCI flag and scan
-paths |
-| Applies to this tree | PASS | Identical parent header, clean apply
-check, successful compilation |
-
-- **9.3 Record:** No exception category is needed. This is a runtime
-  enumeration fix.
-- **9.4 Record:** For v7.3.6, preventing incorrect bridge ownership on
-  flag-clear hosts justifies the change in boot numbering policy.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** verified lost update, user-visible receive
+failure, longstanding local code, clean application, successful build,
+and focused testing. **Against:** narrow timing and limited affected
+population. **Unresolved:** field frequency and live-kernel traffic
+validation. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** The patched
+driver object built, and a harness executing the patched initializer
+verified the bucket at registration entry. **2. Real user-visible bug —
+PASS.** Successful creation can leave RX lookup unable to find the
+device. **3. Important issue — PASS.** The affected tunnel loses receive
+service. **4. Small and contained — PASS.** One function, `+3/−2`. **5.
+No new feature or API — PASS.** One existing assignment moves. **6.
+Applies to this tree — PASS.** The upstream diff applied directly.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:8) |
+| 9.3 Exception | No exception is needed. This qualifies as a networking
+correctness fix. |
+| 9.4 Decision | Backport this commit alone to the checked-out v7.3.6
+tree. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit by path and subject on `origin/master`. Read
-its full message and trailers with `git log` and `git show`. |
-| 2 | Inspected the complete diff, `--numstat`, and local scan branches.
-Confirmed one hunk, +5/−0, and the exact ARM64 flag expression. |
-| 3 | Blamed both headers, inspected both historical commits, and
-checked release and `HEAD` ancestry with `git merge-base --is-ancestor`.
-Searched path-limited file, author, and function history and checked
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. The exact
-patch-ID lookup failed. Author/subject matching recovered the thread,
-and applying the archived resend produced the exact committed blob. Read
-both revisions and maintainer replies. Direct web and some archive GET
-requests failed, so I retrieved the lore thread mbox and used archive
-POST searches for related and stable mail. The reference `bd8cbe66c01d`
-did not resolve locally. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to trace PCI and CardBus callers, boot and sysfs entry
-points, device-list order, bus lookup, conflict handling, and retry.
-Confirmed the RISC-V ACPI path in shared PCI/ACPI code. |
-| 6 | Checked `git describe`, the Makefile, header blob identity, path
-history, and clean application. Built both RV64 objects against the
-patched header and checked their dependencies and `pci_flags`
-references. An initial explicit CardBus-object build used a
-configuration with CardBus disabled. Enabling `PCCARD` and `CARDBUS` in
-the temporary build configuration resolved it. |
-| 7 | Read the RISC-V and PCI maintainer entries and compared the latest
-20 architecture commits with the header history. |
-| 8 | Ran eight focused cases across the original and patched headers,
-covering a clear or set flag, firmware numbering starting at `1` or `8`,
-and initially unnumbered bridges. Checked the resulting bus numbers,
-range conflicts, and child links. This was a host-side scanner test. I
-did not boot the patched kernel on a RISC-V guest or physical board. |
-| 9 | Compared the verified scope, functional result, boot-address risk,
-and local applicability with `Documentation/process/stable-kernel-
-rules.rst`. |
+- **Phase 1.** Located the commit by a path-limited subject search and
+  read `git show`. The local commit object matches the supplied subject,
+  body, and three trailers.
+- **Phase 2.** Compared the preimage and postimage blobs, checked the
+  commit diff and numstat, and inspected `register_netdev()`, driver
+  teardown, and per-network failure handling.
+- **Phase 3.** Ran line-limited blame, inspected the introducing commit,
+  and checked ancestry against release tags and `HEAD`. Examined file-
+  and author-limited histories, related commit diffs, function-name
+  searches, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`, then
+  read all eight saved messages. Direct web fetches failed, and some
+  archive endpoints returned HTTP 403 or 503. The recovered mbox
+  verified the original discussion. The alternate archive search
+  returned the series for the RX symptom and no match for the stable-
+  list-filtered query.
+- **Phase 5.** Used source searches and direct reads to trace per-
+  network registration, socket ioctl dispatch, capability checking, hash
+  insertion, RCU traversal, receive fallback, and the sibling IPv6
+  tunnel initializer.
+- **Phase 6.** Verified `HEAD`, version fields, clean tracked source,
+  and exact patch application. Confirmed the resulting object is an
+  x86-64 ELF containing `ip6gre_init_net`.
+- **Phase 7.** Checked the driver’s Kconfig and Makefile entries,
+  namespace fallback policy, and the last 20 local subsystem commits.
+- **Phase 8.** Checked lock release against ioctl lock acquisition and
+  traced a successful creation through insertion to the receive lookup.
+  **Unverified:** production frequency and independent affected-user
+  reports.
+- **Phase 9.** Read the checkout’s stable rules. A userspace harness ran
+  the patched initializer with mocked kernel helpers and passed four
+  cases: fallback disabled, allocation failure, registration failure,
+  and registration success. It checked bucket initialization at
+  registration entry. Live-kernel concurrency and packet delivery were
+  not tested.
 
 **YES**
 
- arch/riscv/include/asm/pci.h | 5 +++++
- 1 file changed, 5 insertions(+)
+ net/ipv6/ip6_gre.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/arch/riscv/include/asm/pci.h b/arch/riscv/include/asm/pci.h
-index cc2a184cfc2e1..b2f91abebd612 100644
---- a/arch/riscv/include/asm/pci.h
-+++ b/arch/riscv/include/asm/pci.h
-@@ -15,6 +15,11 @@
- #define PCIBIOS_MIN_IO		4
- #define PCIBIOS_MIN_MEM		16
+diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
+index d0adc4acf686f..6747b43a2e697 100644
+--- a/net/ipv6/ip6_gre.c
++++ b/net/ipv6/ip6_gre.c
+@@ -1602,12 +1602,13 @@ static int __net_init ip6gre_init_net(struct net *net)
+ 	ip6gre_fb_tunnel_init(ign->fb_tunnel_dev);
+ 	ign->fb_tunnel_dev->rtnl_link_ops = &ip6gre_link_ops;
  
-+/*
-+ * Set to 1 if the kernel should re-assign all PCI bus numbers
-+ */
-+#define pcibios_assign_all_busses() (pci_has_flag(PCI_REASSIGN_ALL_BUS))
++	rcu_assign_pointer(ign->tunnels_wc[0],
++			   netdev_priv(ign->fb_tunnel_dev));
 +
- #if defined(CONFIG_PCI) && defined(CONFIG_NUMA)
- static inline int pcibus_to_node(struct pci_bus *bus)
- {
+ 	err = register_netdev(ign->fb_tunnel_dev);
+ 	if (err)
+ 		goto err_reg_dev;
+ 
+-	rcu_assign_pointer(ign->tunnels_wc[0],
+-			   netdev_priv(ign->fb_tunnel_dev));
+ 	return 0;
+ 
+ err_reg_dev:
 -- 
 2.53.0
 
