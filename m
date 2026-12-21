@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868626;
-	b=w07/gTtkgjU2d3fa4R1sEeTH53Wqs69SKLiyPm8r8xO16X8eznO22AZBNsq914NbUuW9
-	 oyMw+j0yjLEAgREFyei5ndYoAjOA/puVlU4WweC3zFhSn6ytvVtPOJCmX7d0Gu4TFGdVH
-	 bVOsJUUyZGSWNNro2UJ6bk1fQp3/8fkq9imbiJjs9QRC70G37JXkADsPbzVoRH0havs3L
-	 SMswQbYPji+qhsxtw2dtwm6deqxKYWA2T5nAPdFCtOy9QhK/EDAhKkCM0XzpzmcInAYIQ
-	 TPPBwiJL61+uMdYBZg0a9ofsxn3HRr28+F7o/mwSXrCFdQR0EoGuoMxXcVSSDi9nQWg==
+	t=1797868629;
+	b=MK3mcWGO4XDt+/7vKbjdwRqF6sgxCk2qzSnvDI6HKESCUQ5pU7G7PXu9+BCDz3HRzAdj
+	 StXnU9+u87VAWOIfq0M4dJ24F6bvMbAJbjNr1NzYfJy3gmTRSFq0wXd0GWYK3IJYMlaDv
+	 uBwseLPuuWbGG+ArqX/v8zGdhAEpoOMg8b00OJo4DNjx+HrRCO08LAtwHidZAC3MsjKDH
+	 Dp0PvjaV0fLW95I6n/SRj5gIo+WMoNOQkDegmYx64TXTK/rwsM5EU99ONEA11VNfk0fP6
+	 aaWkj8vgp9+ojCnRwo8StNkNEDvSDTyB1pJRb1CMQBOzs0mpRwjB+yVY1d67CedxEMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868629;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YcOwDYclSrBlL01htkdj9ZnO8FLFp5295Fshdvi5GII=;
-	b=ohq1Ku8Y35zQNRVuzjWBzKrCG3oEuONJ2E80GwEMRwzZj5+9a4ysE2aSFcEDWV8GR6zD
-	 dcYDPCRmqsXL3gEa4q9yFu/dhYGeC/AbiHF/vEbZ6Mby8reXwqAjxcRFgK8tLwmlNTlkf
-	 Ll2wASCmtRvrdnsu9ykjyJG+gTuyJrOmLGL54bUBI42Y8GCNDbowL7GUubhrZWix6vVNv
-	 vHfELkXs5mbeCVrt2M/WBNzug1uo5NRaCDDKR8vDAk0m1u9ShZ9V5hm7/VNNx/2nc+zbu
-	 pTO4ywymqbEzsCQO+k780ocqNMjXY67vRZ9VC9LfFUE9zSVZpGV7rJ3+CTPznhFmNng==
+	bh=p6elDQopUyHuEkq5EAD8CbXVrZh10PPt7wUq7DuErr8=;
+	b=vpCZQXBIK7bNB6b4cisiI/vogqPhvOinIW7EVIj5KQYWkYI16m/GEWLHxG3rM+mK9uqo
+	 gIYr4HeULh36uKU5PQUpu2364bcXl5Ifh4n0blWRzYsHMtOPAjk17ZnsAggQaCgDU0ui5
+	 Jy1s6AXT0vj7enmYVCgwRAMR25H9yE7RrGygRsyTT7fVk+TTYsNu864pc4KLdHMfTVyVn
+	 wb3P/EjgDDffa6arbxeKqH/V7u/mpyoscSoNAEAx0itNBsxmGSvYvp/GO9V+arq/9dDOY
+	 kdzCgF9WSPxGWOyZiqUrVHnZBjYlz/KKTHUXxkVf4kPSeqLVH7aH88eHaXHvcnJlNFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VcgT+xas;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="q/qsTAS9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB10606A31A;
-	Mon, 21 Dec 2026 15:57:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E07EE606A31A;
+	Mon, 21 Dec 2026 15:57:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VcgT+xas
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8941F000D9;
-	Mon, 21 Dec 2026 15:57:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q/qsTAS9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E9081F000D9;
+	Mon, 21 Dec 2026 15:57:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868626;
-	bh=YcOwDYclSrBlL01htkdj9ZnO8FLFp5295Fshdvi5GII=;
+	s=korg; t=1797868628;
+	bh=p6elDQopUyHuEkq5EAD8CbXVrZh10PPt7wUq7DuErr8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VcgT+xas93v4kqHdQKZLM8MI6fLFGMXTzfGxjqmSCXpWfWxag6tWPNAeFBm0O2zAU
-	 K5KHWYGMx5lUAEcZkKMA8GkZeLTSFZFvSPooxzDkGwh+6iemNeKsEIOXbdhE1K9Kfb
-	 7aYjvYmOMi7XkNZl5xciTaHU+ALS4pH7KAzK4K/M=
+	b=q/qsTAS9EKUGYStLIxFdaurmzQLUo7h87iE+Bdk9hc7cb4V0UTJk0Od4yuwJqkltp
+	 wLVxTPTSTIRHFztFYobyDyeZqSnZwQVtNZgV5JjXYe8xRp4t3WbS5DrSiFjExkeNvu
+	 W6QeTzuqiIfFlrAYUBw9IMihdwmkJnkp8Xv5l2LA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaeyeong Lee <lee@jaeyeong.cc>,
-	Martin Schiller <ms@dev.tdt.de>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 070/359] net: x25: serialize route updates with device teardown
-Date: Mon, 21 Dec 2026 16:49:30 +0100
-Message-ID: <20261221155107.636762201@linuxfoundation.org>
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	Fang Xieyan <fangxy@xiaopeng.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>
+Subject: [PATCH 7.3 071/359] vhost-vdpa: use vma_lookup() in vhost_vdpa_va_map()
+Date: Mon, 21 Dec 2026 16:49:31 +0100
+Message-ID: <20261221155107.659997256@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,73 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaeyeong Lee <lee@jaeyeong.cc>
+From: Fang Xieyan <fangxy@xiaopeng.com>
 
-commit 45bacdddb52a72fa32f4e46eb00b5f4219c46d97 upstream.
+commit bce99a83cb7e1165a2020bf8afcd1ea375d0ebcf upstream.
 
-X.25 routes keep a net_device pointer without holding a device
-reference.  They are removed on NETDEV_DOWN, but x25_route_ioctl() checks
-IFF_UP and inserts the route without RTNL.  Device teardown can therefore
-remove existing routes between the check and insertion, leaving the newly
-inserted route to outlive the device.  Reading /proc/net/x25/route then
-dereferences the freed net_device.
+find_vma() returns the first VMA whose vm_end is past the address and
+says nothing about vm_start.  When uaddr lies in an unmapped gap,
+vhost_vdpa_va_map() uses that VMA anyway: uaddr - vma->vm_start
+wraps in u64 arithmetic, so map_file->offset becomes a file offset
+that belongs to no VMA, and map_size counts the gap towards it.
 
-Hold RTNL across device lookup and route update so NETDEV_DOWN cannot
-pass the check before insertion.  Also remove routes on
-NETDEV_PRE_TYPE_CHANGE and NETDEV_UNREGISTER as a final teardown
-safeguard.
+Measured on v7.4-rc5: a request whose uaddr lies in a gap below a
+file-backed VMA reaches the parent as dma_map with
+offset=0xfffffffffffff000, and vhost_vdpa_map() has already added the
+range to the IOTLB at that point, so the address space ends up
+mapping bytes that no VMA backs.
 
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Use vma_lookup(), which returns a VMA only when it holds the address:
+unmapped bytes then fail the request with -EINVAL, as they do on the
+physical address path, where pin_user_pages() cannot pin what no VMA
+covers.  When the first lookup fails, map_iova is still iova, so the
+rollback calls vhost_vdpa_unmap() with size 0: that is what the
+previous patch of this series closes.
+
+Fixes: d8945ec41120 ("vdpa: Support transferring virtual addressing during DMA mapping")
 Cc: stable@vger.kernel.org
-Acked-by: Martin Schiller <ms@dev.tdt.de>
-Link: https://patch.msgid.link/179664974081.59020.2605713911817216042@jaeyeong.cc
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Link: https://lore.kernel.org/all/20261126072414.97199-1-fangxy@xiaopeng.com/
+Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261201091722.46805-3-fangxy@xiaopeng.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/x25/af_x25.c    |    1 +
- net/x25/x25_route.c |    6 +++++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ drivers/vhost/vdpa.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -228,6 +228,7 @@ static int x25_device_event(struct notif
+--- a/drivers/vhost/vdpa.c
++++ b/drivers/vhost/vdpa.c
+@@ -1156,7 +1156,7 @@ static int vhost_vdpa_va_map(struct vhos
+ 	mmap_read_lock(dev->mm);
+ 
+ 	while (size) {
+-		vma = find_vma(dev->mm, uaddr);
++		vma = vma_lookup(dev->mm, uaddr);
+ 		if (!vma) {
+ 			ret = -EINVAL;
  			break;
- 		case NETDEV_PRE_TYPE_CHANGE:
- 		case NETDEV_UNREGISTER:
-+			x25_route_device_down(dev);
- 			x25_link_device_down(dev);
- 			break;
- 		case NETDEV_CHANGE:
---- a/net/x25/x25_route.c
-+++ b/net/x25/x25_route.c
-@@ -14,6 +14,7 @@
- 
- #include <linux/if_arp.h>
- #include <linux/init.h>
-+#include <linux/rtnetlink.h>
- #include <linux/slab.h>
- #include <net/x25.h>
- 
-@@ -174,15 +175,18 @@ int x25_route_ioctl(unsigned int cmd, vo
- 	if (rt.sigdigits > 15)
- 		goto out;
- 
-+	rtnl_lock();
- 	dev = x25_dev_get(rt.device);
- 	if (!dev)
--		goto out;
-+		goto out_unlock;
- 
- 	if (cmd == SIOCADDRT)
- 		rc = x25_add_route(&rt.address, rt.sigdigits, dev);
- 	else
- 		rc = x25_del_route(&rt.address, rt.sigdigits, dev);
- 	dev_put(dev);
-+out_unlock:
-+	rtnl_unlock();
- out:
- 	return rc;
- }
 
 
