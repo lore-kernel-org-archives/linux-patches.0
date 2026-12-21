@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874439;
-	b=OmDbCLAjai/HwSdESZ24xtm9/RqCjeoAfAvubfRdXwwKDsdjvlTv1y3sGBuq/7JGiXhk
-	 WntorHqwIpUDp1mkPfeKZSzKDuciCgumWHM7ei3iHELLvLHekPYVm6Fr/iSG5/RFsaDR/
-	 WZ1dX15C0hpeJzK7svNDYkJZZ9rZPhpkBVN2ltZHFgg/i+lyMmqRHC6bDIfR3/u6/nWgD
-	 arUmkWENrewgRmUXUW47py2pD7gqZAAAecZv9dtQwtZ93AhhBdSDtA4X9CNoDS/FqSVko
-	 9tsP/CWeuJwUVkt+LBS9dDDd0xKWHKBSsrexEcbi2IvJ+YkDisQ+XRRFj2t303EwW7Q==
+	t=1797874441;
+	b=UIfmWtJ4U/7ZeBdBKJNsNl16zjFQeYVR9OThT+WAnWyKLZP2GfUH5baMPHi/QfmCHKa+
+	 s1KA9IOJfm5gyv/xOhUen3eM0YpqQs3dJBxEFUVwSUCcbKMhcGo/bQhnRnqTAuQkUBd/p
+	 KRxZUkfu7A3en4lFCvsJmFYRzja59PxRD36bUJlaE1f5DrA8/alSHnGFumUXKUxQkcIdf
+	 D1E1tfBmdTUjfCxiMAgO/L7JCsybAjVg4+T87tmIdDksrmYxUALRhY1OmNzqOgjeXujWa
+	 mkn4SCFEqEHMY0pwtc5arEAwoIrh1Bo0kWoY66djo4vJ8db57THGOiob+r9wpI/3q7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874441;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bt6rI+4hQJiKkMee/YTSadsHp0Bqxf9FHw+eHrlvovA=;
-	b=1BSJjxG/GLqzwH4eMRXyxJbbvobRKp+cNsKRUwlEJWS+bTnSp41ce/vAzYU64Bk44PgB
-	 sr18XWNTdhwDHZIuHkkNsMmWBEk6r1m5vWnwoHavtD+kJkyMJq42MYv/kI06OyQBc1bva
-	 MdnvMmmx+l4hPJHi69qN/9pFTLG8crpJIDVcmK2ZC8FW7Ab63dxNpcfu+P9D+TgbXO24p
-	 +mR9UcHY90QFYJjsg0E3qBMG+5Fvzw/MFAHRlD6Mk1zg9FgNE1kpLivbCe/UoEKlyiqAB
-	 E8t2X0mx+IBPZ70UnaMIvunpxmZdmeVXAm1Y5xD4hwLmfr/BIiaYjGxcrQiYFWMf2lA==
+	bh=oz7ftgAWiJqBfVGQHzd3witgEoBOjeEjkyn/Xaf1zA4=;
+	b=NAZ8/ToSZN9XBXtULKDo11wOS+sJu3w2Zrn889xxK4vdTdgsNiniImbrqj5+Ol3Wy8B2
+	 X/Lc5EDTFjXfV4ucI2gm97SIjAQIbl9+cdo8L/GcmsPR8B2s8ozN4FS4FKuwq2NqzT/Oz
+	 1wkhrtA+B25Z+uowcrb6HuQGr6rkDp1yl6IS23mpFKdyxMqefdlv4jW4sb/g9p42uVc4B
+	 h1GuyrZo2U5U5VIu/yD290Ap/CDRNBRbUssPX4vjmVLHK1hz9fNDIHT4QaTW3myp8J8Oq
+	 6KgIuWNuhaN1m1dsvFh9mgRH9x1uT4PWp7LoKm3gA/Q08upwmRxa5xqjYEi34ZYB6Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZYJkrTO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqQgoHoQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE03C61168BB;
-	Mon, 21 Dec 2026 17:33:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1793F60A5989;
+	Mon, 21 Dec 2026 17:34:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZYJkrTO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8C01F000DC;
-	Mon, 21 Dec 2026 17:33:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqQgoHoQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE65E1F000E8;
+	Mon, 21 Dec 2026 17:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874439;
-	bh=bt6rI+4hQJiKkMee/YTSadsHp0Bqxf9FHw+eHrlvovA=;
+	s=k20260515; t=1797874440;
+	bh=oz7ftgAWiJqBfVGQHzd3witgEoBOjeEjkyn/Xaf1zA4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aZYJkrTOw3Z5wT5zzXtSOmknG37TPXgCHiObbHL/+EmvZ27UUdR8LhhqkCzlrBp8/
-	 odtw8SR6seotcjwrrXbtq1oI9uaiMFdiJ8pRUwTSc3VYd+tPQZB5gJciXfbaK58oo7
-	 MmLXyzJunlJNARpUiH57TBmXOoQI2i2UXdML7bKFtSXKaSGfIHekvjY07eW8o9dB45
-	 e92s9vLuZNI78vf7f/qbrVH7gb7dyCq3T61ebgqcbDMQFIavn6p7rXKkCdGSX7z8h9
-	 q57Zk5zm+f68CVxADl8eRLkFXRVYtUNO1bl08Gtx/5yK3XxkmJlYmcWOHITtxuAj0N
-	 zGOVEYgsJf6mA==
+	b=FqQgoHoQRqUNgE7OkaEBP/a4fa2OM14fKCAXsU3wAaBsfDLeukuQXBbMTKNlA1tny
+	 eiEAp6y5JEBxvgSqkt+6qaBpZWx/9i4GiP6eR/G1QnCPgCunmNJ6EoA/SW/ZeYw2lp
+	 Q810939MHiMYBBhV3ukhL18mcRj/UIhFdxG/qP0w9bOg0/+iyj8ik5T3ZEGIcRZgiV
+	 8TvRBvOWWYu7phRA0BauBntyr6d9ucUQERPGew6AYhAyA8b/Mt8dtXgbmQIbn8mT3T
+	 DNCRpk3Qw0mjyIdiaFTh4k0ygCJYtjBYqR1fMbXcOXjfdim0NOWE3mjQLrHW4cRkA8
+	 6poMDAyvkTrxA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Lee Jones <lee@kernel.org>,
+Cc: Samuel Moelius <sam.moelius@trailofbits.com>,
+	Alexander Aring <aahringo@redhat.com>,
+	David Teigland <teigland@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
+	ccaulfie@redhat.com,
+	cluster-devel@redhat.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] mfd: cs42l43: Add support for new cs42l44 variant
-Date: Mon, 21 Dec 2026 11:59:38 -0500
-Message-ID: <20261221171316.1184659-663-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dlm: validate userspace lock resource name length
+Date: Mon, 21 Dec 2026 11:59:39 -0500
+Message-ID: <20261221171316.1184659-664-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,371 +71,381 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Charles Keepax <ckeepax@opensource.cirrus.com>
+From: Samuel Moelius <sam.moelius@trailofbits.com>
 
-[ Upstream commit fdb122928afb50039af49ede49d213a01271f069 ]
+[ Upstream commit 953753f8ae9b9d159d48acbf7ffec40366e7b0a1 ]
 
-The cs42l44 is a cost optimised variant of cs42l43b. Add basic support
-for this new device.
+The DLM userspace device accepts a flexible resource name after
+`struct dlm_write_request`.  `device_write()` bounded the total write
+size, but did not verify that `i.lock.namelen` was covered by the bytes
+actually supplied by the write.
 
-Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-Link: https://patch.msgid.link/20260901151417.2546618-1-ckeepax@opensource.cirrus.com
-Signed-off-by: Lee Jones <lee@kernel.org>
+A short `DLM_USER_LOCK` request can therefore claim a full
+`DLM_RESNAME_MAXLEN` resource name while providing no name bytes.  The
+request path later hashes and copies the claimed name length, reading
+past the `memdup_user_nul()` allocation.
+
+Reject non-conversion lock requests whose claimed resource name length
+exceeds the flexible name payload supplied with the write.  Valid lock
+requests with complete names are unchanged.  Track the payload length
+before compat conversion so 32-bit requests keep using their own request
+header size.
+
+Assisted-by: Codex:gpt-5.5-cyber-preview
+Acked-by: Alexander Aring <aahringo@redhat.com>
+Signed-off-by: Samuel Moelius <sam.moelius@trailofbits.com>
+Signed-off-by: Alexander Aring <aahringo@redhat.com>
+Signed-off-by: David Teigland <teigland@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fdb122928afb5` to the checked-out v7.3.6 tree.** This tree
-already documents `cirrus,cs42l44` and implements the CS42L43B driver
-path that the chip uses. Two checks prevent the CS42L44 from using it.
-The bus tables lack its IDs, and the boot worker rejects its hardware ID
-before registering the codec. The patch addresses both, applies cleanly,
-and compiled for both transports. All 25 ID-validation tests passed.
-Physical-device operation remains unverified.
+This commit should be backported to the checked-out tree. It is v7.3.6,
+the vulnerable `device_write()` path is present, and the fix is not.
 
-### Phase 1 — Commit message
+The DLM userspace lock device lets a `DLM_USER_LOCK` write claim a
+resource-name length that the write never supplied. The kernel then
+hashes and copies that many bytes past the `memdup_user_nul()`
+allocation. The patch rejects those short writes. Valid requests that
+include the full name are unchanged.
 
-- **1.1 Record:** Subsystem `mfd: cs42l43`, action `Add`. The stated
-  intent is basic support for the CS42L44 variant.
-- **1.2 Record:** The three trailers are `Signed-off-by: Charles Keepax
-  <ckeepax@opensource.cirrus.com>`, `Link:` to the submission below, and
-  `Signed-off-by: Lee Jones <lee@kernel.org>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable Cc
-  trailers. [Original submission](https://patch.msgid.link/2026090115141
-  7.2546618-1-ckeepax@opensource.cirrus.com)
-- **1.3 Record:** The author describes CS42L44 as a cost-optimised
-  CS42L43B. The message gives no failure report, trace, reproducer, or
-  affected kernel version. The initialization failure is established by
-  the local code.
-- **1.4 Record:** This is explicit hardware enablement. Its stable
-  justification is the device-ID exception.
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-### Phase 2 — Diff analysis
+**Step 1.1:** [dlm] [validate] userspace lock resource name length
+against the bytes actually written.
 
-- **2.1 Record:** Four files change, **16 insertions and 6 deletions**.
-  `drivers/mfd/cs42l43-i2c.c` adds two lines,
-  `drivers/mfd/cs42l43-sdw.c` adds one, `drivers/mfd/cs42l43.c` changes
-  +12/−6, and `include/linux/mfd/cs42l43-regs.h` adds one.
-  `cs42l43_boot_work()` is the only function body modified.
-- **2.2 Record:** The two I²C hunks add OF compatible `cirrus,cs42l44`
-  and ACPI ID `CSC4244`. The SoundWire hunk adds manufacturer/part
-  `01fa:4244`. Each supplies `CS42L43B_DEVID_VAL` as driver data. The
-  header defines the distinct silicon ID `0x00042A44`. The boot-worker
-  hunks introduce `valid_id` and check the silicon ID against its
-  expected driver variant.
-- **2.3 Record:** Both changes are necessary. The new bus entries let
-  enumeration select the driver. The worker then accepts CS42L44 silicon
-  with B-variant data. Adding the entries alone would still reach
-  `Unrecognised devid` and exit before `devm_mfd_add_devices()`. [Local
-  boot worker](/home/sasha/linux-cve/drivers/mfd/cs42l43.c:958)
-- **2.4 Record:** Every recognized switch arm assigns `valid_id`, and
-  the default exits before it is read. The original CS42L43 and CS42L43B
-  acceptance and rejection cases are preserved. The change is confined
-  to identification during initialization.
+**Step 1.2:** Tags present:
+- Assisted-by: Codex:gpt-5.5-cyber-preview
+- Acked-by: Alexander Aring <aahringo@redhat.com> (DLM maintainer)
+- Signed-off-by: Samuel Moelius <sam.moelius@trailofbits.com>
+- Signed-off-by: Alexander Aring <aahringo@redhat.com>
+- Signed-off-by: David Teigland <teigland@redhat.com> (DLM maintainer)
 
-### Phase 3 — Git history
+No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link: tag. That
+absence is expected for this review and is not a reason to reject the
+patch.
 
-- **3.1 Record:** Blame traces the original ID switch to
-  `ace6d14481386`, the core driver introduced in v6.6. `a6fe20d67dc7d`
-  added B-variant match data and the exact-equality check in v7.1. The
-  latter is an ancestor of local `HEAD`. These are the origins of the
-  relevant code; the candidate addresses a subsequently introduced chip.
-- **3.2 Record:** There is no `Fixes:` target to follow. I inspected the
-  B-support commit directly to establish the prerequisite.
-- **3.3 Record:** Local history includes SoundWire table formatting
-  (`a3027963217c5`), regmap defaults ordering (`9d0e4b1ae5b04`), and a
-  change to cancel boot work during removal (`f0f44dd03f6e5`). The
-  removal change shifts bus-table line numbers. The candidate applies
-  across it.
-- **3.4 Record:** Charles Keepax authored the original core driver and
-  multiple local fixes, including the regmap-ordering and removal
-  changes. `MAINTAINERS` lists Lee Jones for MFD and David Rhodes and
-  Richard Fitzgerald for Cirrus audio codecs. [Cirrus
-  entry](/home/sasha/linux-cve/MAINTAINERS:6245) · [MFD
-  entry](/home/sasha/linux-cve/MAINTAINERS:18658)
-- **3.5 Record:** The functional prerequisite is the existing B-variant
-  implementation. Both its MFD support (`a6fe20d67dc7d`) and ASoC
-  support (`0a208adefecb2`) are present. No prerequisite backport is
-  needed.
+**Step 1.3:** `device_write()` caps the total write at `sizeof(struct
+dlm_write_request) + DLM_RESNAME_MAXLEN`, but it never checks that
+`i.lock.namelen` is covered by the bytes after the header. A short
+`DLM_USER_LOCK` can claim a full `DLM_RESNAME_MAXLEN` (64) name and
+supply none. Later hashing and copying read past the `memdup_user_nul()`
+buffer. Non-convert lock requests with `namelen` larger than the
+supplied name, or larger than `DLM_RESNAME_MAXLEN`, are rejected with
+`-EINVAL`. Payload length is recorded before the 32-bit compat
+conversion so that path keeps its own header size.
 
-### Phase 4 — Mailing-list investigation
+**Step 1.4:** Not a hidden bug fix. The message describes an out-of-
+bounds read and the check that closes it.
 
-- **4.1 Record:** `b4 dig` matched v2 by exact patch ID. It found a July
-  8 v1 and a September 1 v2. Lee Jones questioned the grouped cases and
-  initialization of `valid_id`. Keepax explained that both labels share
-  one assignment and the default exits. Jones also requested a rebase.
-  V2 removed the dependency on Uwe Kleine-König’s device-table series,
-  and Jones accepted it upstream. No later revision, outstanding
-  objection, or reviewer stable nomination appeared in the retrieved
-  threads. [V1 discussion](https://lore.kernel.org/all/20260708140039.19
-  93489-4-ckeepax@opensource.cirrus.com/) · [V2 discussion](https://lore
-  .kernel.org/all/20260901151417.2546618-1-
-  ckeepax@opensource.cirrus.com/)
-- **4.2 Record:** `b4 dig -w` identified Keepax, Jones, `linux-sound`,
-  the Cirrus patches list, `mfd`, and `linux-kernel`. Jones participated
-  directly. The v2 thread also contains an automated review and no
-  hardware test report.
-- **4.3 Record:** The commit link leads to the patch submission. The
-  threads and CS42L44 subject search yielded no separate user failure
-  report or affected-user count.
-- **4.4 Record:** V1 comprised a DT binding, SoundWire formatting, and
-  the MFD change. The first two are already in this checkout as
-  `d4c669890ed08` and `a3027963217c5`. V2 was submitted as one patch.
-  [V1 cover letter](https://lore.kernel.org/all/20260708140039.1993489-
-  1-ckeepax@opensource.cirrus.com/)
-- **4.5 Record:** The stable-list search returned eight messages about
-  the separate Intel SoundWire wake-capable-list change. None supplied a
-  nomination, objection, or technical reason to withhold this MFD
-  change.
+## PHASE 2: DIFF ANALYSIS
 
-### Phase 5 — Code semantics
+**Step 2.1:** One file, `fs/dlm/user.c`, function `device_write()`.
+About 17 lines added. Single-file validation fix.
 
-- **5.1 Record:** `cs42l43_boot_work()` contains the changed executable
-  code. The transport changes are declarations in three device tables.
-- **5.2 Record:** I²C dispatches to `cs42l43_i2c_probe()`, which takes
-  variant data from the firmware match. SoundWire dispatches to
-  `cs42l43_sdw_probe()`, which takes `id->driver_data`. Both call
-  `cs42l43_dev_probe()`, which initializes the worker and queues it on
-  `system_long_wq`. [I²C probe](/home/sasha/linux-
-  cve/drivers/mfd/cs42l43-i2c.c:37) · [SoundWire
-  probe](/home/sasha/linux-cve/drivers/mfd/cs42l43-sdw.c:162) · [Work
-  submission](/home/sasha/linux-cve/drivers/mfd/cs42l43.c:1176)
-- **5.3 Record:** The worker waits for attachment and reads
-  `CS42L43_DEVID`. After validation, it reads revision information,
-  updates the MCU, applies the register patch, configures IRQs, and
-  registers the pinctrl, SPI, and codec children. The ID error exits
-  before those registrations. [Child definitions](/home/sasha/linux-
-  cve/drivers/mfd/cs42l43.c:537) · [Registration](/home/sasha/linux-
-  cve/drivers/mfd/cs42l43.c:1019)
-- **5.4 Record:** The verified path is hardware enumeration → bus probe
-  → common probe → queued boot work. It runs during device
-  initialization. I found no direct unprivileged syscall trigger in this
-  chain.
-- **5.5 Record:** The core already uses `variant_id` for register access
-  and MCU boot-register selection, and the codec component probe selects
-  B-specific behavior. Passing the B variant through the match tables
-  preserves those choices for CS42L44. [Register
-  selection](/home/sasha/linux-cve/drivers/mfd/cs42l43.c:409) · [MCU
-  selection](/home/sasha/linux-cve/drivers/mfd/cs42l43.c:787) · [Codec
-  probe](/home/sasha/linux-cve/sound/soc/codecs/cs42l43.c:2592)
+**Step 2.2:**
+- Before: `name_payload` is not tracked. Compat computes a local
+  `namelen` only to size the converted buffer. The claimed
+  `i.lock.namelen` is passed through unchanged.
+- After: `name_payload` is the extra bytes after the 32-bit header
+  (compat) or the native header (64-bit and non-compat builds). For
+  `DLM_USER_LOCK` without `DLM_LKF_CONVERT`, `namelen > name_payload` or
+  `namelen > DLM_RESNAME_MAXLEN` returns `-EINVAL` before
+  `device_user_lock()`.
 
-### Phase 6 — Local applicability
+**Step 2.3:** Memory safety. `namelen` is a `__u8` in `struct
+dlm_lock_params` and is independent of the write length.
+`memdup_user_nul()` allocates `count + 1` and copies only `count` bytes
+(`mm/util.c`). `dlm_user_request()` calls `trace_dlm_lock_start()` and
+then `set_lock_args()`, which rejects `namelen > 64` only after that
+trace call. `request_lock()` then calls `find_rsb()`, which does
+`jhash(name, len)`. `dlm_search_rsb_tree()` and `get_rsb_struct()`
+`memcpy` that same length into the lookup key and `res_name[]`. A claim
+of 1..64 with fewer name bytes is an unconditional heap out-of-bounds
+read. A claim above 64 is rejected later by `set_lock_args()`, but
+`trace_dlm_lock_start()` copies `namelen` bytes when that event is
+enabled, and the maintainer called that out in review. Convert requests
+skip the new check; `dlm_user_convert()` does not use the name. Orphan
+adoption does not use `set_lock_args()` and compares `namelen` bytes, so
+the same check covers it.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138e`. Its DT binding lists `cirrus,cs42l44`. Its MFD bus
-  tables omit the new identifiers, and the boot worker recognizes only
-  CS42L43 and CS42L43B. [Local binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/sound/cirrus,cs42l43.yaml:26)
-- **6.2 Record:** `git apply --verbose --check` succeeded for all four
-  files. The I²C and SoundWire table hunks landed with seven-line
-  offsets. No edits were required. An isolated patched build compiled
-  the core, I²C, and SoundWire objects with both OF and ACPI enabled.
-- **6.3 Record:** The existing binding and Intel wake-list entry
-  describe the chip to other parts of the tree. Neither supplies the
-  missing MFD bus matches or changes the boot worker. I found no
-  equivalent local fix. [Intel wake list](/home/sasha/linux-
-  cve/drivers/soundwire/intel_auxdevice.c:53)
+**Step 2.4:** The check matches how the name is appended: it starts at
+`sizeof` the request header. Well-formed writers send `namelen` name
+bytes, so they still pass. `error = -EINVAL` is set before `goto
+out_free`. No new API, no lock, no change to the success path.
+Regression risk is low.
 
-### Phase 7 — Subsystem context
+## PHASE 3: GIT HISTORY
 
-- **7.1 Record:** **PERIPHERAL** for this change. It affects the Cirrus
-  CS42L43-family MFD driver and its transports. Generic MFD, I²C, and
-  SoundWire core code is untouched.
-- **7.2 Record:** The local MFD history is active. Its 20 most recent
-  entries include November fixes for IRQ handling, teardown, and this
-  driver’s removal path. File history and the clean application check
-  establish compatibility despite that activity.
+**Step 3.1:** `device_write()` comes from `597d0cae0f99f` (David
+Teigland, 2006-07-13, "[DLM] dlm: user locks"). The total-size cap is
+`2b75bc9121e54e` (2012-09-10, "dlm: check the maximum size of a request
+from user"), which is an ancestor of HEAD. `memdup_user_nul()` arrived
+in 2015/2016. The missing `namelen`-versus-payload check has been in
+this tree the whole time. `git blame` on the current function shows no
+later bounds check.
 
-### Phase 8 — Impact and risk
+**Step 3.2:** No Fixes: tag. The gap is the original userspace write
+path plus the 2012 total-size cap, which never compared `namelen` with
+the flexible payload.
 
-- **8.1 Record:** Affected users have CS42L44 hardware and an enabled
-  `CONFIG_MFD_CS42L43_I2C` or `CONFIG_MFD_CS42L43_SDW` transport.
-  [Driver Kconfig](/home/sasha/linux-cve/drivers/mfd/Kconfig:302)
-- **8.2 Record:** The condition is deterministic at identification. A
-  device advertising only the new ID has no native match. If
-  initialization reaches the old worker with CS42L44 silicon, the worker
-  rejects it. No timing window is involved.
-- **8.3 Record:** **HIGH functional impact on the affected device.** The
-  missing identification prevents the driver from registering the codec.
-  The evidence establishes loss of device functionality; it establishes
-  no panic, corruption, or security failure.
-- **8.4 Record:** **High benefit for affected hardware, low regression
-  risk.** A compiled test of the patched validation block exercised 25
-  hardware-ID/variant combinations. Exactly three passed as intended:
-  CS42L43/CS42L43, CS42L43B/CS42L43B, and CS42L44/CS42L43B. The
-  remaining uncertainty is end-to-end operation on physical silicon.
+**Step 3.3:** `git log --oneline -20 -- fs/dlm/user.c` shows unrelated
+lock, callback, and refcount work. Nothing adds `name_payload`. `git log
+--grep='resource name' -- fs/dlm/user.c` only hits the older orphan-lock
+commit. Standalone, not "patch X/Y".
 
-### Phase 9 — Stable decision
+**Step 3.4:** Author is Samuel Moelius (Trail of Bits). The patch was
+acked and signed off by the DLM maintainers Alexander Aring and David
+Teigland. It was merged in the dlm-7.4 pull, which is after this 7.3.6
+tree.
 
-- **9.1 Record:** Evidence for backporting includes the documented
-  compatible, missing driver matches, existing B-variant support,
-  upstream review, clean application, successful object builds, and
-  passing ID tests. The limiting evidence is the lack of a physical-
-  device test or user report. The patch makes no claim to resolve a
-  system-wide stability failure.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local stable rules expressly permit adding a device ID as an
-  independent qualification. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 3.5:** No prerequisite commit. It uses `DLM_USER_LOCK`,
+`DLM_LKF_CONVERT` (`include/uapi/linux/dlmconstants.h`), and
+`DLM_RESNAME_MAXLEN` (64), all already in this tree. The compat `#ifdef`
+layout matches the patch.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | All three affected objects
-compiled. All 25 ID cases passed. Hardware operation remains unverified.
-|
-| Real user-facing problem | PASS | The tree documents a compatible for
-which its driver cannot complete identification. |
-| Crash, security, corruption, or deadlock | FAIL | The demonstrated
-failure is loss of codec availability. |
-| Small and contained | PASS | Four files, +16/−6, one function body; 87
-lines in the ordinary Git diff including context and headers. |
-| No new feature or API beyond device identification | PASS | Reuses the
-B-variant implementation and adds no userspace interface. |
-| Applies to this tree | PASS | Clean application and successful
-targeted build on v7.3.6. |
+## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
 
-- **9.3 Record:** **Device ID addition to an existing driver.**
-  Extending the silicon-ID check is necessary for the new bus IDs to
-  work.
-- **9.4 Record:** Backport the candidate as written to this checkout.
+**Step 4.1:** The commit is not in this tree, so `b4 dig -c <sha>` could
+not be used. lore.kernel.org returned an anti-bot challenge. The
+original post is on LKML and openwall:
 
-### Verification
+- https://lists.openwall.net/linux-kernel/2026/06/09/19
+- Message-ID `<20260609001538.1235326.296e93c4065a.dlm-user-short-lock-
+  name-oob@trailofbits.com>`
+- https://lkml.iu.edu/2606.1/02553.html
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
-version fields. Located the candidate by a path-limited subject search
-on `origin/master` and read its full commit message. The matching
-project-memory directory had no `memory/` index. |
-| 2 | Read `git show --numstat -p`, the changed-file inventory, and the
-parent’s full worker. Confirmed all six diff hunks, the line counts, and
-the position of child registration after validation. |
-| 3 | Ran line-limited blame on all four files, inspected prerequisite
-commits, checked release ancestry with `git merge-base --is-ancestor`,
-and searched path-limited file, function, and author history. Read both
-applicable `MAINTAINERS` entries. |
-| 4 | Ran `b4 dig -c` with the revision, recipient, and mailbox options.
-Read the v1 and v2 mailboxes and searched the public archives. Direct
-web access and Atom requests failed, but the public-inbox mailbox
-endpoint succeeded. A compound failure-report query also failed. The
-broader subject search succeeded, so the absence of a user report is
-limited to the material examined. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and direct reads
-verified bus dispatch, probe registration, work submission, error exits,
-child registration, and downstream variant use. A sibling-driver path
-lookup missed a file; the corresponding WM8994 code was found in
-`wm8994-core.c`. |
-| 6 | Checked the four target files against `HEAD`, ran the patch
-application check, inspected local binding and wake-list history, and
-compiled all three patched objects. The initial sandbox and scratch
-attempt hit an exhausted `/tmp` inode pool. Workspace scratch and an
-isolated configuration with ASoC enabled allowed the checks to complete.
-The four target files still matched `HEAD` afterward. |
-| 7 | Read the subsystem and driver history, Kconfig entries, and
-maintainer records to establish the scope and recent activity. |
-| 8 | Compiled and ran the extracted patched ID check against the three
-silicon IDs and two unknown values in both input positions. All 25
-results matched expectations. Physical-device boot, audio operation, and
-affected-user count are **unverified**. |
-| 9 | Compared the upstream diff, local applicability, test results, and
-device-ID exception against the checked-out stable rules. |
+One revision. No v2. No NAK.
+
+**Step 4.2:** Sent to Alexander Aring, David Teigland,
+gfs2@lists.linux.dev, and linux-kernel. Aring replied on 16 Jul 2026
+(https://lists.openwall.net/linux-kernel/2026/07/16/2022) with Acked-by.
+He noted that `set_lock_args()` already rejects `namelen >
+DLM_RESNAME_MAXLEN`, but `trace_dlm_lock_start()` runs first and can
+read past the buffer when that length is too large. He acked the patch
+and left a broader parameter check as later cleanup. That cleanup is not
+required for this fix.
+
+**Step 4.3:** No separate bugzilla or syzbot report. The 7.4 pull
+(https://lists.openwall.net/linux-kernel/2026/10/19/3254) describes the
+series as fixes for invalid input found by static analysis, fuzzing, and
+code review, "unlikely to be seen in normal usage." That means correct
+libdlm clients do not hit it. A short write still hits it
+deterministically.
+
+**Step 4.4:** Standalone patch. The dlm-7.4 tag bundles other
+independent DLM fixes. This hunk does not depend on them.
+`fs/dlm/user.c` in that pull is +23 lines because other patches touch
+the same file.
+
+**Step 4.5:** No stable-list discussion or explicit `Cc: stable` found.
+No follow-up reverting or correcting this hunk turned up.
+
+## PHASE 5: CODE SEMANTIC ANALYSIS
+
+**Step 5.1:** Modified function: `device_write()`.
+
+**Step 5.2:** Callers are the misc file operations in the same file:
+- lockspace device `.write = device_write` (`device_fops`)
+- control device `.write = device_write` (`ctl_device_fops`, `/dev/dlm-
+  control`)
+
+Both are `write()` on a character device. `DLM_USER_LOCK` on the control
+device has `proc == NULL` and is rejected inside the switch. The out-of-
+bounds path is a write on a per-lockspace device opened by
+`device_open()`.
+
+**Step 5.3:** After the new check, `device_user_lock()` calls
+`dlm_user_request()` or, with `DLM_LKF_ORPHAN`,
+`dlm_user_adopt_orphan()`. `dlm_user_request()` traces, checks
+arguments, then `request_lock()` → `find_rsb()` → `jhash` /
+`dlm_search_rsb_tree()` / `get_rsb_struct()`.
+
+**Step 5.4:** Reachable from userspace `write()` when `CONFIG_DLM` is
+enabled and the caller can open a lockspace misc device. Creating that
+device takes `CAP_SYS_ADMIN` (`device_create_lockspace()`). The node is
+mode 0600: `miscdevice.mode` is left 0, and `devtmpfs` defaults to 0600
+(`drivers/base/devtmpfs.c`). So the trigger is root, or anyone the admin
+grants access to the node. It is not an unprivileged syscall on a
+default install.
+
+**Step 5.5:** The same "trust the embedded length" pattern exists for
+network recovery names (`receive_rcom_lookup`), which other 7.4 patches
+address separately. This patch only covers the userspace lock write. No
+sibling change is required for it to be correct.
+
+## PHASE 6: CROSS-REFERENCING AGAINST THE LOCAL TREE
+
+**Step 6.1:** `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `fs/dlm/user.c` `device_write()`
+matches the pre-patch code. `git grep name_payload -- fs/dlm/user.c`
+finds nothing. The bug is in this tree.
+
+**Step 6.2:** The submitted diff context matches this file, including
+the compat block. The hunk line numbers are off by one (upstream starts
+the function at 511, this tree at 510). That is an offset-only apply,
+not a rework.
+
+**Step 6.3:** No other fix for this `namelen` gap is in the file
+history.
+
+## PHASE 7: SUBSYSTEM AND MAINTAINER CONTEXT
+
+**Step 7.1:** `fs/dlm/`, the Distributed Lock Manager used by GFS2 and
+clustered userspace. Config-specific (`CONFIG_DLM`, depends on INET,
+SYSFS, CONFIGFS). Criticality: IMPORTANT for clusters that enable it,
+peripheral for everyone else.
+
+**Step 7.2:** The file is still actively maintained (recent refcount,
+callback, and softirq changes in this tree's history). The bug itself is
+old, not a regression from a commit that exists only after 7.3 branched.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1:** Config-specific and device-specific. Affected systems are
+those running DLM with a userspace lockspace device. Default node mode
+is 0600, so the writer is privileged unless permissions were widened.
+
+**Step 8.2:** Trigger is a `write()` of `DLM_USER_LOCK` without
+`DLM_LKF_CONVERT` whose `namelen` exceeds the name bytes in that write.
+Normal libdlm requests include the name and are unaffected. A malformed
+or hostile write hits it every time. Not unprivileged on a default 0600
+node.
+
+**Step 8.3:** Failure mode is a kernel heap out-of-bounds read of up to
+64 bytes on the normal request path (`jhash` and `memcpy` into
+`res_name`). Those bytes are stored as the lock name and can be sent to
+other cluster nodes. If the allocation sits at the end of a slab page,
+the read can oops. When `dlm_lock_start` tracing is enabled, `namelen`
+up to 255 is copied before `set_lock_args()` rejects it. Severity: HIGH
+(memory safety, possible oops, heap contents copied into cluster lock
+state). Not a silent filesystem data corruption bug, and not an
+unprivileged privilege escalation on the default permissions.
+
+**Step 8.4:** Benefit is high for any host where that device can be
+written: it closes a deterministic out-of-bounds read. Risk is low: 17
+lines, error path only, maintainer-acked, no behavior change for
+complete names.
+
+## PHASE 9: FINAL SYNTHESIS
+
+**Step 9.1:** For: real out-of-bounds read on a syscall path; small and
+obviously correct; DLM maintainers acked and merged it; the buggy code
+is in v7.3.6 and the fix applies with a one-line offset; no
+dependencies. Against: default access is root-only, correct clients
+never send a short name, and the 7.4 pull described this class of bug as
+unlikely in normal use. That limits who hits it. It does not remove the
+bug. Unresolved: no CVE id and no stable@ nomination were found; lore
+itself could not be fetched through the bot check.
+
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. Straight length compare;
+   maintainer ack; merged for 7.4. No separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Confirmed in this tree's
+   `device_write()` → `find_rsb()` path.
+3. Important issue? PASS. Heap out-of-bounds read, possible oops, copied
+   into the resource name. Privileged trigger, still a memory-safety
+   bug.
+4. Small and contained? PASS. One function, about 17 lines.
+5. No new features or APIs? PASS. Invalid writes gain `-EINVAL`.
+6. Can apply to the local tree? PASS. Same control flow; line offset
+   only.
+
+**Step 9.3:** Not a device-id, quirk, DT, build, or documentation
+exception. It qualifies as a normal bug fix.
+
+**Step 9.4:** Backport it to this 7.3.6 tree. The missing check is
+local, the fix does not depend on the rest of the 7.4 DLM series, and it
+stops a userspace write from reading past the request allocation.
+
+Verification:
+- [Phase 1] Parsed subject and body from the given commit message; tags
+  are Assisted-by, Acked-by Aring, SOB Moelius/Aring/Teigland; no Fixes,
+  Reported-by, syzbot, or Cc: stable
+- [Phase 2] Read `fs/dlm/user.c` `device_write()`, `device_user_lock()`,
+  compat structs; `include/uapi/linux/dlm_device.h` (`namelen` is
+  `__u8`); `DLM_RESNAME_MAXLEN` is 64; `mm/util.c` `memdup_user_nul()`
+  allocates `len+1` and copies `len`
+- [Phase 2] Read `dlm_user_request()`, `set_lock_args()` (rejects
+  `namelen > 64` only after the trace), `find_rsb()` `jhash`,
+  `dlm_search_rsb_tree()` and `get_rsb_struct()` `memcpy`, and
+  `trace_dlm_lock_start` which `memcpy`s `namelen` bytes when enabled
+- [Phase 3] `git blame -L 510,575 fs/dlm/user.c`: size cap is
+  `2b75bc9121e54e` (2012-09-10); `git merge-base --is-ancestor
+  2b75bc9121e54e HEAD` succeeded; `name_payload` is absent
+- [Phase 4] Web search and openwall/LKML fetches: original patch 9 Jun
+  2026, Aring ack 16 Jul 2026 noting the late `set_lock_args()` check
+  and the tracepoint window, Teigland dlm-7.4 pull 19 Oct 2026. `b4 dig`
+  not run: commit is not in this tree and no SHA was available.
+  lore.kernel.org fetch blocked by anti-bot
+- [Phase 5] `device_write` is `.write` on the lockspace and `dlm-
+  control` misc devices; lockspace create requires `CAP_SYS_ADMIN`;
+  `devtmpfs` uses 0600 when `miscdevice.mode` is 0
+- [Phase 6] `git describe HEAD` → `v7.3.6`; Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6; pre-patch `device_write()`
+  matches this file
+- [Phase 8] Out-of-bounds read on the non-convert lock path when
+  `namelen` exceeds the supplied name; severity HIGH
+- UNVERIFIED: No CVE identifier. No confirmation from lore HTML itself
+  (mirror copies of the same thread were used). No runtime reproducer
+  was executed
 
 **YES**
 
- drivers/mfd/cs42l43-i2c.c        |  2 ++
- drivers/mfd/cs42l43-sdw.c        |  1 +
- drivers/mfd/cs42l43.c            | 18 ++++++++++++------
- include/linux/mfd/cs42l43-regs.h |  1 +
- 4 files changed, 16 insertions(+), 6 deletions(-)
+ fs/dlm/user.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/mfd/cs42l43-i2c.c b/drivers/mfd/cs42l43-i2c.c
-index 36c5b03bae693..2f1862199618d 100644
---- a/drivers/mfd/cs42l43-i2c.c
-+++ b/drivers/mfd/cs42l43-i2c.c
-@@ -65,6 +65,7 @@ static void cs42l43_i2c_remove(struct i2c_client *i2c)
- static const struct of_device_id cs42l43_of_match[] = {
- 	{ .compatible = "cirrus,cs42l43", .data = (void *)CS42L43_DEVID_VAL },
- 	{ .compatible = "cirrus,cs42l43b", .data = (void *)CS42L43B_DEVID_VAL },
-+	{ .compatible = "cirrus,cs42l44", .data = (void *)CS42L43B_DEVID_VAL },
- 	{}
- };
- MODULE_DEVICE_TABLE(of, cs42l43_of_match);
-@@ -74,6 +75,7 @@ MODULE_DEVICE_TABLE(of, cs42l43_of_match);
- static const struct acpi_device_id cs42l43_acpi_match[] = {
- 	{ "CSC4243", CS42L43_DEVID_VAL },
- 	{ "CSC2A3B", CS42L43B_DEVID_VAL },
-+	{ "CSC4244", CS42L43B_DEVID_VAL },
- 	{}
- };
- MODULE_DEVICE_TABLE(acpi, cs42l43_acpi_match);
-diff --git a/drivers/mfd/cs42l43-sdw.c b/drivers/mfd/cs42l43-sdw.c
-index afed34d23af80..22e4c1fe92984 100644
---- a/drivers/mfd/cs42l43-sdw.c
-+++ b/drivers/mfd/cs42l43-sdw.c
-@@ -190,6 +190,7 @@ static void cs42l43_sdw_remove(struct sdw_slave *sdw)
- static const struct sdw_device_id cs42l43_sdw_id[] = {
- 	SDW_SLAVE_ENTRY(0x01FA, 0x4243, (void *)CS42L43_DEVID_VAL),
- 	SDW_SLAVE_ENTRY(0x01FA, 0x2A3B, (void *)CS42L43B_DEVID_VAL),
-+	SDW_SLAVE_ENTRY(0x01FA, 0x4244, (void *)CS42L43B_DEVID_VAL),
- 	{ }
- };
- MODULE_DEVICE_TABLE(sdw, cs42l43_sdw_id);
-diff --git a/drivers/mfd/cs42l43.c b/drivers/mfd/cs42l43.c
-index 3d26c33fee1d3..a83b62064dae6 100644
---- a/drivers/mfd/cs42l43.c
-+++ b/drivers/mfd/cs42l43.c
-@@ -959,6 +959,7 @@ static void cs42l43_boot_work(struct work_struct *work)
+diff --git a/fs/dlm/user.c b/fs/dlm/user.c
+index a8ed4c8fdc5bd..205364329ce3f 100644
+--- a/fs/dlm/user.c
++++ b/fs/dlm/user.c
+@@ -511,6 +511,7 @@ static ssize_t device_write(struct file *file, const char __user *buf,
+ 			    size_t count, loff_t *ppos)
  {
- 	struct cs42l43 *cs42l43 = container_of(work, struct cs42l43, boot_work);
- 	unsigned int devid, revid, otp;
-+	bool valid_id;
- 	int ret;
+ 	struct dlm_user_proc *proc = file->private_data;
++	size_t name_payload = 0;
+ 	struct dlm_write_request *kbuf;
+ 	int error;
  
- 	ret = cs42l43_wait_for_attach(cs42l43);
-@@ -973,19 +974,24 @@ static void cs42l43_boot_work(struct work_struct *work)
+@@ -544,6 +545,7 @@ static ssize_t device_write(struct file *file, const char __user *buf,
  
- 	switch (devid) {
- 	case CS42L43_DEVID_VAL:
-+		valid_id = (cs42l43->variant_id == CS42L43_DEVID_VAL);
-+		break;
- 	case CS42L43B_DEVID_VAL:
--		if (devid != cs42l43->variant_id) {
--			dev_err(cs42l43->dev,
--				"Device ID (0x%06x) does not match variant ID (0x%06lx)\n",
--				devid, cs42l43->variant_id);
--			goto err;
--		}
-+	case CS42L44_DEVID_VAL:
-+		valid_id = (cs42l43->variant_id == CS42L43B_DEVID_VAL);
- 		break;
- 	default:
- 		dev_err(cs42l43->dev, "Unrecognised devid: 0x%06x\n", devid);
- 		goto err;
+ 		if (count > sizeof(struct dlm_write_request32))
+ 			namelen = count - sizeof(struct dlm_write_request32);
++		name_payload = namelen;
+ 
+ 		k32buf = (struct dlm_write_request32 *)kbuf;
+ 
+@@ -560,7 +562,13 @@ static ssize_t device_write(struct file *file, const char __user *buf,
+ 
+ 		compat_input(kbuf, k32buf, namelen);
+ 		kfree(k32buf);
++	} else {
++		if (count > sizeof(*kbuf))
++			name_payload = count - sizeof(*kbuf);
+ 	}
++#else
++	if (count > sizeof(*kbuf))
++		name_payload = count - sizeof(*kbuf);
+ #endif
+ 
+ 	/* do we really need this? can a write happen after a close? */
+@@ -570,6 +578,15 @@ static ssize_t device_write(struct file *file, const char __user *buf,
+ 		goto out_free;
  	}
  
-+	if (!valid_id) {
-+		dev_err(cs42l43->dev,
-+			"Device ID (0x%06x) does not match variant ID (0x%06lx)\n",
-+			devid, cs42l43->variant_id);
-+		goto err;
++	if (kbuf->cmd == DLM_USER_LOCK &&
++	    !(kbuf->i.lock.flags & DLM_LKF_CONVERT)) {
++		if (kbuf->i.lock.namelen > name_payload ||
++		    kbuf->i.lock.namelen > DLM_RESNAME_MAXLEN) {
++			error = -EINVAL;
++			goto out_free;
++		}
 +	}
 +
- 	ret = regmap_read(cs42l43->regmap, CS42L43_REVID, &revid);
- 	if (ret) {
- 		dev_err(cs42l43->dev, "Failed to read rev: %d\n", ret);
-diff --git a/include/linux/mfd/cs42l43-regs.h b/include/linux/mfd/cs42l43-regs.h
-index 68831f113589d..4c00ceae8b461 100644
---- a/include/linux/mfd/cs42l43-regs.h
-+++ b/include/linux/mfd/cs42l43-regs.h
-@@ -1183,6 +1183,7 @@
+ 	error = -EINVAL;
  
- /* CS42L43B VARIANT REGISTERS */
- #define CS42L43B_DEVID_VAL					0x0042A43B
-+#define CS42L44_DEVID_VAL					0x00042A44
- 
- #define CS42L43B_DECIM_VOL_CTRL_CH1_CH2				0x00008280
- #define CS42L43B_DECIM_VOL_CTRL_CH3_CH4				0x00008284
+ 	switch (kbuf->cmd)
 -- 
 2.53.0
 
