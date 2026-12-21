@@ -1,58 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873966;
-	b=pSnPctY4RN11Q8vAb//ThJxEBKmdGiRub9hfcHgQH3fMHkMyQms6Lql+obh0Gu9aiUao
-	 lI1Wyia7JkbN3bF7W2V3Ce/g9RIpQ0FYLvs4QdOofucbwIRbMs9AyC1ovjE0lzoTdyLlH
-	 hD26ZKnsCQO4ZFLwg/uszhpEFcOwPZ6yWlFt+Xa4wzCO8TqO5lof7wTfT1WwMzSm0fYgv
-	 zwiMNHjPagENTnibvLH64axvhwO5Ug37TEFmDhXYMYZYeuG10dlsqfdjH+WpghkWk0DY4
-	 Awu6SqE4wYCsZWc7PFHGc+SRFzVAbHh4CGwd3+SVMzOszKm/qo6VI8q8sO/YtGzar2w==
+	t=1797873969;
+	b=EgVtW4U0C0QTCXwGOg2cUJUggyy18OY5K/Pmxwo42efMtJ3qo4no87gAOfGMS4nH52XR
+	 EHA3SCIAx9f/CABsTNbrmTWwmlni/xHiLXSsyZjXtC03fISmugVrlKgZwoGU9IFWSH1t5
+	 TSlWTeuGGL2c+mRFKBlkLQ6y/SURPDD2bUT+qAGjhnZ2n0ETrcv+x5wFGNEa2KfekZsp7
+	 DYUDNZkyW3ehPVMrzCcKvZDoSnGY9d19gNrMUX2R5ahe9ptAfVgfmnr42XBYgZB81nXue
+	 bHInSZlZc7WyXFwos4t3UEwb1dAeZfB1g4cr2G0FTEzI/meNKn3pQD6giwebblBe5fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873969;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=5oVKGM9oJSrSpoDYYnxZwcjsIRkTM2hWDxDmVsGPot0=;
-	b=jsqj8XaXhvzM6VsBgJsM2tOrbcaiIEccOOtjTxYdQGWCgKUFlkrk4tEiR54BGrB8DFrV
-	 jUuQp9xumn0maz+nMGN11CEs82bKLu9OQzC6OdHRioVbUAuNzyZHiQvQgunfw8Y/vxTiD
-	 Yw+XnsY4owLUVLHH+rCHgR6pLTIrQNxw8gQfdRl8AyQ2phOgJp3A0O6nobG9GUwV+xn61
-	 AdhIFJKcy3gw9k8RPTv2MtH+BZkV8dJuGwOxl3yL8hZX19uFPZLgxrCgQodtB/xfNx0Xx
-	 qQR6ryzi1gqiL7Sm7vJEK5Vyn2PIN204rA+Gh9upYmqVR77yZ88NpLfxK5yt4jsC1lQ==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=+1UXJPlq/IsvYskZUvEY8DOJzlIPK86hB1SYCq/N22w=;
+	b=T1FOXrAql4jQecu0G+Nnzp02xd0tkFKLTaYYJRsdkbzOrdJA0M7V72raGaylM8z9UBTr
+	 ANTbBw4C8kb1uQl3uen+NQ4uAI9tsauFlLpzVFnQDBWL28VyGjwLIaDTaf+mJFxYgeEYS
+	 syleGoTkTLHfWKJMNMUhVnxq+3Dm9pQUjI5WUNwHUKHnLkd9Kl3r3x2bNwBVoniSji6HX
+	 a75iIVgySsGvIZ+9ie4bXOgwKz+CdQI+3qGhIbluJQv/qvZ8ricaCHRfM16SWPC1FbPPd
+	 +cjURAGJqf/E2Gm6SlY5SWnQtbfDDJKJuUbyytqMKuFXduyLbcu+fjBCJ8O7XM1GwrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfdAKVpw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hs9lgCYT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6725C606AB34;
-	Mon, 21 Dec 2026 17:26:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E84260D1477;
+	Mon, 21 Dec 2026 17:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfdAKVpw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FED91F008B5;
-	Mon, 21 Dec 2026 17:26:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hs9lgCYT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1925E1F000DB;
+	Mon, 21 Dec 2026 17:26:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873966;
-	bh=5oVKGM9oJSrSpoDYYnxZwcjsIRkTM2hWDxDmVsGPot0=;
+	s=k20260515; t=1797873969;
+	bh=+1UXJPlq/IsvYskZUvEY8DOJzlIPK86hB1SYCq/N22w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YfdAKVpwTsA9B0mpsSy82kqW8TgL9FgDU+aallFaQ7dY6ipGIctU//31L95Imkewe
-	 35aNQ3hJIP9jopOUR11i3dmp//fs4M/1DkNPwHTAjRfTCc2E3YkP9s3A/pTS3LojTg
-	 ttKH00LMPlJwC/ATMtNdMgPkrxrUkekoyd7GBWcVxz5XwsGTgwx15vrWKq06Wq55l2
-	 V/S4WEV6knHzIr+TebxMxONUm0j5YOp5Rx7frekb+xxu9VujhXE+XmBHw+V5ueQAFM
-	 QHolemJ2hWyowykcz74jJPbUj5KGiOf/z1Tn/nxeielKgUEbdkmxF/oB8J+j9aTo9D
-	 lDu95pUSWBPKA==
+	b=Hs9lgCYTtxJcWYZxUouxoq3hbPwsUeoqHrRvoDdfSAOFnkGEtEvZUO/mW4+7DMvwr
+	 HvqAX+VKEsCkL3kzdjm8hO8fS5RQ154RveVt+1QCpt5i98uzIXbCwMebw39C4Sgkd6
+	 Gq79P1/jDcEPiWIhZXlqV6ZS0bXu7Z8JdVG9fKF/9/tni1+9fWMmBq6FXiypLTSC9Y
+	 JKOPxzVA+7xlUmUF591aGU7JGyPN9kwTyPyeKVRSc/e9ytM4XkgAA85uub0i3jH8cR
+	 zDexVdiEmrK+39NF/90fWYhHJGXgRjCo4gFMmGsK5/so0/1SloG+OFwEpAktSmUasZ
+	 ZaEqO2yy/+FLg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Benjamin Drung <benjamin.drung@canonical.com>,
+	Matthias Brugger <mbrugger@suse.com>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	aspriel@gmail.com,
+	franky.lin@broadcom.com,
+	hante.meuleman@broadcom.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	brcm80211-dev-list.pdl@broadcom.com,
+	SHA-cyfmac-dev-list@infineon.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix internal mic on ASUS VivoBook X509JB
-Date: Mon, 21 Dec 2026 11:55:26 -0500
-Message-ID: <20261221171316.1184659-411-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: brcmfmac: Add clm_blob firmware for brcmfmac43456-sdio
+Date: Mon, 21 Dec 2026 11:55:27 -0500
+Message-ID: <20261221171316.1184659-412-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,217 +79,317 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Benjamin Drung <benjamin.drung@canonical.com>
 
-[ Upstream commit d2a1fb09414a79de340215e03fb7f85e17cf0a2b ]
+[ Upstream commit 37f9b5f2465dbcee24d86c6a53e504469b787cf1 ]
 
-On the ASUS VivoBook X509JB (SSID 1043:1ec1) with ALC256, the BIOS
-marks pin 0x13 as not connected and pin 0x1b as the internal mic, but
-the generic parser still defaults Capture Source to 0x13, which
-records only white noise. Manually selecting 0x1b works, but
-PipeWire/WirePlumber resets it on every stream open.
+On Ubuntu 26.10 these firmware file are missing inside the initrd when
+including the brcmfmac kernel module:
 
-Reuse ALC2XX_FIXUP_HEADSET_MIC for this SSID. It limits capture
-sources to 0x19 and 0x1b, removing the bogus 0x13 source so the
-internal mic records normally without manual mixer changes.
+```
+/usr/lib/firmware/brcm/brcmfmac43436-sdio.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43456-sdio.clm_blob.zst
+```
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222152
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261022025950.150390-1-zhangheng@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+So include the clm_blob firmware file for brcmfmac43456-sdio similar to
+the other firmware files.
+
+Signed-off-by: Benjamin Drung <benjamin.drung@canonical.com>
+Reviewed-by: Matthias Brugger <mbrugger@suse.com>
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+Link: https://patch.msgid.link/20260923203739.2560527-3-benjamin.drung@canonical.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ALSA: hda/realtek: Fix internal mic on ASUS VivoBook X509JB, evaluated
-for 7.3.6
+Backport `37f9b5f2465d` to the checked-out **v7.3.6** tree. Its brcmfmac
+driver already requests the 43456 SDIO Country Local Matrix (CLM) blob,
+but its module metadata omits the filename. I built the driver before
+and after the change. With the same compressed firmware files available,
+`dracut-install` copied the `.bin.zst` in both tests and copied the
+`.clm_blob.zst` only with the patch. The one-line change applies cleanly
+on its own.
 
-This is a one-line audio quirk for an existing driver, using a fixup
-that is already in this tree. It fixes the built-in mic on this laptop,
-which records only white noise without it, and the patch applies
-cleanly. I recommend it for 7.3.6.
+### Phase 1 — Commit message
 
-The bug report at bugzilla.kernel.org returned HTTP 403, so I could not
-confirm that the reporter tested this exact patch.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: brcmfmac`. Action `Add`. The claimed
+intent is to include the generic 43456 SDIO CLM firmware in the initrd.
+|
+| 1.2 Tags | `Signed-off-by: Benjamin Drung
+<benjamin.drung@canonical.com>` · `Reviewed-by: Matthias Brugger
+<mbrugger@suse.com>` · `Acked-by: Arend van Spriel
+<arend.vanspriel@broadcom.com>` · `Link:` [original patch](https://patch
+.msgid.link/20260923203739.2560527-3-benjamin.drung@canonical.com) ·
+`Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. The commit
+carries no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc` trailer.
+|
+| 1.3 Body | The author observed missing 43436 and 43456 `.clm_blob.zst`
+files in an Ubuntu 26.10 initrd containing brcmfmac. This patch
+explicitly declares only the 43456 file. The reported symptom is an
+incomplete image. The message gives no crash trace or failed boot. |
+| 1.4 Hidden fix | “Add” describes a correction to firmware dependency
+metadata. The affected hardware, filename selection, and CLM download
+path already exist in this checkout. |
 
-## Phase 1: Commit message
+### Phase 2 — Diff
 
-- **1.1 Subject.** Record: subsystem `ALSA: hda/realtek`; verb "Fix";
-  intent: the internal mic on the ASUS X509JB records only noise.
-- **1.2 Tags.** Record:
-  - `Closes:` bugzilla 222152 (a user-filed report).
-  - Author SoB: Zhang Heng (Kylin).
-  - Maintainer SoB: Takashi Iwai, the ALSA maintainer.
-  - `Link:`
-    patch.msgid.link/20261022025950.150390-1-zhangheng@kylinos.cn.
-  - No Reported-by, Tested-by, Fixes or Cc: stable tags.
-- **1.3 Body.** Record:
-  - Hardware: ALC256 codec, SSID 1043:1ec1.
-  - The BIOS marks pin 0x13 as not connected and pin 0x1b as the
-    internal mic.
-  - Even so, the generic parser defaults Capture Source to 0x13, so the
-    mic records white noise.
-  - The user can select 0x1b by hand, but PipeWire/WirePlumber resets it
-    every time a stream opens. Without the quirk the mic is in practice
-    unusable.
-- **1.4 Hidden fix?** Record: no, it is an explicit hardware quirk fix.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c`, with one
+insertion and one deletion. The sole hunk replaces a file-scope macro
+invocation. It modifies no function. |
+| 2.2 Before and after | `BRCMF_FW_DEF` declares the firmware basename
+and advertises `.bin`. `BRCMF_FW_CLM_DEF` emits the same basename and
+`.bin` entry and adds `firmware=brcm/brcmfmac43456-sdio.clm_blob`. The
+change takes effect when tools inspect the built module. |
+| 2.3 Mechanism | Firmware discovery during initramfs construction was
+incomplete. A packaging tool using the old module metadata could omit an
+installed blob that the driver requests during probe. |
+| 2.4 Quality | The existing macro expresses the exact missing
+dependency. Comparing the two SDIO objects showed one additional
+`.modinfo` entry and byte-identical executable `.text`. The intended
+behavioral change is that early probe can now receive the packaged blob.
+[Macro definitions](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.h:32) |
 
-## Phase 2: Diff
+### Phase 3 — Git history
 
-- **2.1 Inventory.** Record: one file, +1 line, a `SND_PCI_QUIRK` entry
-  in `alc269_fixup_tbl[]`. It is a surgical, data-only change.
-- **2.2 Code flow.** Record:
-  - Before: no quirk matches 1043:1ec1, so the generic parser's default
-    applies.
-  - After: `ALC2XX_FIXUP_HEADSET_MIC` applies, which runs
-    `alc2xx_fixup_headset_mic()`
-    (`sound/hda/codecs/realtek/alc269.c:3776`). At PRE_PROBE it:
-    - sets pin 0x19 to 0x03a1103c,
-    - updates COEF 0x45,
-    - sets `HDA_PINCFG_HEADSET_MIC`.
-- **2.3 Category.** Record: hardware workaround, an SSID quirk table
-  entry (category h).
-- **2.4 Quality.** Record: obviously correct. It can only affect devices
-  with subsystem ID 1043:1ec1. The same fixup is already used by dozens
-  of entries, including the similar ASUS Vivobook 15 X1504VAP (`0x1043,
-  0x1e1f`). Regression risk is negligible.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame` traces the 43456 declaration to
+`e3062e05e1cf`, which gave BCM4345 revision 9 the correct firmware
+basename. It first appeared in the v5.2 development cycle.
+`885f256f61f9` introduced CLM metadata for neighboring chips in the
+v5.14 cycle and left 43456 on the binary-only macro. Both commits are
+ancestors of local `HEAD`. |
+| 3.2 Fixes target | No `Fixes` trailer to follow. Inspection of those
+two historical diffs establishes the origin of the declaration and the
+later omission. The date when a distribution first shipped this
+particular blob is unverified. |
+| 3.3 File history | Recent local `sdio.c` changes concern control
+reads, reset, and probe cleanup. The related upstream change is
+`8a0f175488bd`, patch 1/2 of this series, which adds a board-qualified
+CLM filename pattern. |
+| 3.4 Author | The path-limited author search found Benjamin Drung’s two
+patches in this series. `MAINTAINERS` lists Arend van Spriel as the
+brcm80211 maintainer. Matthias Brugger, who reviewed this change,
+authored the earlier CLM metadata commit. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:5369) |
+| 3.5 Prerequisites | The local tree contains the CLM declaration macro,
+chip mapping, and firmware loader. Patch 1/2 is independent. Its
+`brcmfmac*-sdio.*.clm_blob` pattern requires a board component and does
+not match `brcmfmac43456-sdio.clm_blob`. |
 
-## Phase 3: Git history
+### Phase 4 — Mailing list and bug report
 
-- **3.1 Blame.** Record: no buggy commit as such; this is missing
-  hardware enablement. `ALC2XX_FIXUP_HEADSET_MIC` was added in
-  c8c0a03ec1be6, around v6.6-rc8. In this tree it lives in `alc269.c`
-  since the split in aeeb85f26c3bb.
-- **3.2 Fixes: tag.** Record: none; not applicable to a quirk.
-- **3.3 Related changes.** Record: the patch was posted as 1/2. Patch
-  2/2 (`<20261022031113.163632-1-zhangheng@kylinos.cn>`) is an unrelated
-  `HDA_CODEC_QUIRK` for the HP Pavilion AiO 24. So 1/2 stands alone.
-- **3.4 Author.** Record: Zhang Heng has several earlier realtek quirk
-  commits in this tree (for example e23a825dcd530 and 763183f76d6bc).
-- **3.5 Dependencies.** Record: none. The fixup enum and its function
-  both exist in this tree.
+| Step | Record: |
+|---|---|
+| 4.1 Submission | `b4 dig` matched the commit by patch ID to `[PATCH
+2/2]` from September 23, 2026. `b4 dig -a` found v1. The retrieved
+thread contains Brugger’s review and van Spriel’s acknowledgement.
+Neither requested changes or raised an objection. The author explicitly
+requested stable backports in the cover letter. [Patch](https://patch.ms
+gid.link/20260923203739.2560527-3-benjamin.drung@canonical.com) · [Cover
+letter](https://patch.msgid.link/20260923203739.2560527-1-
+benjamin.drung@canonical.com) |
+| 4.2 Recipients | `b4 dig -w` identified Drung, van Spriel, Brugger,
+`linux-wireless`, both brcm80211 lists, and `linux-kernel`. The
+maintainer’s acknowledgement is confirmed by his reply. [Maintainer repl
+y](https://patch.msgid.link/20261004122841.1391116-2-
+arend.vanspriel@broadcom.com) |
+| 4.3 Bug report | The posted patch links Ubuntu bug 2168109. On a Pi 5
+Ubuntu image, the reporter generated initrds with and without the
+distribution’s explicit firmware list. Removing the list caused the
+43456 blob to disappear. Launchpad recorded one affected user and zero
+duplicates. The report documents image contents. It provides no measured
+channel loss or hardware boot failure. [Ubuntu bug
+2168109](https://launchpad.net/bugs/2168109) |
+| 4.4 Series | Patch 1/2 advertises board-specific blobs. Patch 2/2
+advertises the generic 43456 fallback. I tested patch 2/2 alone.
+[Companion patch](https://patch.msgid.link/20260923203739.2560527-2-
+benjamin.drung@canonical.com) |
+| 4.5 Stable discussion | The cover letter verifies the author’s stable
+request. Separate stable-list discussion is **unverified**. Direct
+archive requests returned HTTP 403, and stable-scoped liblore queries
+returned HTTP 404. |
 
-## Phase 4: Mailing list
+### Phase 5 — Code semantics
 
-- **4.1 Thread.** Record: `b4 mbox` found 2 messages. Takashi Iwai
-  replied "Applied both patches now. Thanks." There were no objections
-  and no other revisions.
-- **4.2 Reviewers.** Record: sent to tiwai@suse.com with linux-sound on
-  Cc; the maintainer applied it.
-- **4.3 Bug report.** Record: bugzilla 222152 returned 403, so it is
-  UNVERIFIED.
-- **4.4 Series.** Record: covered in 3.3; the two patches are
-  independent.
-- **4.5 Stable discussion.** Record: none found.
+| Step | Record: |
+|---|---|
+| 5.1 Functions changed | None. The changed declaration feeds
+`brcmf_sdio_fwnames[]` through the existing 43456 mapping. [Declaration
+and mapping](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:621) |
+| 5.2 Callers | `brcmf_sdio_probe()` calls
+`brcmf_sdio_prepare_fw_request()`, which uses that table. The normal
+entry path is the registered `brcmf_ops_sdio_probe()` callback through
+`brcmf_sdiod_probe()`. [SDIO probe](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c:1098) |
+| 5.3 Callees | `brcmf_fw_alloc_request()` selects the basename by chip
+ID and revision mask. The SDIO request includes `.clm_blob` and marks it
+optional. `brcmf_fw_request_firmware()` tries board-specific names
+first, then the generic path. [SDIO request](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:4425) ·
+[Firmware fallback](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c:648) |
+| 5.4 Reachability | On device probe, firmware completion leads through
+`brcmf_attach()`, `brcmf_bus_started()`, and `brcmf_c_preinit_dcmds()`
+to `brcmf_c_process_clm_blob()`. A present blob is downloaded. For an
+absent blob, the driver logs that channels may be limited and returns
+success. The packaging omission is reachable simply by building an
+initramfs from module metadata. [CLM handling](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:177) |
+| 5.5 Similar patterns | Local SDIO declarations for 43439, 43455, 4354,
+and 4356 already use `BRCMF_FW_CLM_DEF`. The 43456 change follows the
+same convention. [Sibling declarations](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:619) |
 
-## Phase 5: Code semantics
+### Phase 6 — Local applicability
 
-- **5.1 Functions.** Record: only table data changes. The fixup reached
-  is `alc2xx_fixup_headset_mic()`.
-- **5.2 / 5.3 Callers and callees.** Record: the fixup is applied
-  through the standard `snd_hda_pick_fixup` / `snd_hda_apply_fixup` path
-  at codec probe. Its callees are `snd_hda_apply_pincfgs` and
-  `alc_update_coef_idx`.
-- **5.4 Reachability.** Record: it runs on every boot of the affected
-  laptop, during codec probe.
-- **5.5 Similar patterns.** Record: many identical one-line additions of
-  `ALC2XX_FIXUP_HEADSET_MIC` exist (Acer Nitro, Gigabyte, Huawei, ASUS
-  X1504VAP).
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The top-level Makefile agrees. Line 621 contains the
+binary-only 43456 declaration, and the baseline module confirmed the
+missing CLM entry. [Local declaration](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:621) |
+| 6.2 Applicability | `git apply --check --verbose` passed for the
+upstream commit diff. The isolated builds used this checkout’s driver
+sources with SDIO enabled. No source adjustment or companion patch was
+needed. |
+| 6.3 Equivalent fixes | Path-limited history, source inspection, and
+baseline `modinfo` found no equivalent generic declaration. The baseline
+packaging test independently confirmed the omission. |
 
-## Phase 6: This tree
+### Phase 7 — Subsystem
 
-- **6.1 Code present?** Record: the tree is v7.3.6. The file, the fixup
-  and the surrounding table entries are all present. 0x1ec1 has no
-  existing entry.
-- **6.2 Apply.** Record: the hunk context (0x1cef through 0x31f1)
-  matches `alc269.c:8047-8082` line for line, so it should apply
-  cleanly. I compared the context by eye; I did not run `git apply`.
-- **6.3 Already fixed?** Record: no 1043:1ec1 entry or X509JB mention
-  exists in this tree.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in scope. The affected code is the
+Broadcom FullMAC SDIO Wi-Fi driver. The runtime benefit concerns devices
+mapped to the 43456 basename. |
+| 7.2 Activity | The latest 20 local brcmfmac commits include recent
+firmware, SDIO, authentication, and device-removal work. Blame shows the
+particular declaration under review dates to 2019. |
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-- Record: HDA Realtek codec driver. Peripheral criticality, but it is a
-  very active subsystem where quirks like this are routinely backported
-  to stable.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Systems building an initramfs with brcmfmac SDIO
+and the 43456 blob available in their firmware package. The runtime
+benefit applies when the device probes from that image and needs the
+generic CLM fallback. |
+| 8.2 Trigger | With the module and both compressed firmware files
+installed in the test fixture, metadata-driven packaging consistently
+omitted the CLM file before the change. An explicit distribution
+firmware list can mask the omission. Device timing played no part in the
+reproduction. No unprivileged runtime trigger was established. |
+| 8.3 Severity | **MEDIUM.** The verified failure is an incomplete
+early-boot firmware set for supported Wi-Fi hardware. The driver
+identifies reduced channel availability as a possible consequence.
+Hardware-specific channel loss remains unverified. |
+| 8.4 Trade-off | **Benefit outweighs low risk.** The change fixes a
+reproduced packaging failure. Its costs are one additional file when
+available and use of that file by the existing firmware path during
+early probe. The test verified packaging only. |
 
-## Phase 8: Impact and risk
+### Phase 9 — Stable decision
 
-- **8.1 Who is affected.** Record: owners of the ASUS VivoBook X509JB
-  only.
-- **8.2 Trigger.** Record: always, on every recording with the internal
-  mic.
-- **8.3 Severity.** Record: a hardware feature (the built-in mic) does
-  not work. MEDIUM, but a real user-visible defect.
-- **8.4 Risk/benefit.** Record: the benefit is a working mic for
-  affected users. The risk is very low: one table line, scoped to one
-  subsystem ID, reusing a widely used fixup.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** independently reproduced omission and
+correction, existing chip support, one-line scope, clean application,
+maintainer acknowledgement, and author nomination. **Limits:** the blob
+is optional, firmware package contents vary, and the report documents
+one affected user. **Unverified:** physical-radio behavior, actual
+channel loss, and separate stable-list feedback. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Object, module,
+and packaging comparisons verified the change. **2. Real user bug —
+PASS.** The distribution report and local fixture reproduce it. **3.
+Important issue — PASS.** Supported hardware can lack its regulatory
+firmware during early initialization. **4. Small and contained — PASS.**
+One declaration in one driver. **5. No new feature or API — PASS.**
+Existing firmware discovery and download interfaces suffice. **6.
+Applies locally — PASS.** The upstream diff applies cleanly and works
+independently. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | No special exception is needed. This is a firmware
+dependency correction for existing hardware. |
+| 9.4 Decision | Backport `37f9b5f2465d` on its own to this checkout. |
 
-## Phase 9: Synthesis
+### Verification
 
-**For:** it is an explicit hardware quirk, an exception category stable
-accepts. There is a user bug report, the maintainer applied it, it is
-one line, it needs nothing else, and it applies cleanly to 7.3.6.
-
-**Against:** none, apart from the unverified bug report details.
-
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. The fixup is reused unchanged;
-   the bug report itself is unverified.
-2. Fixes a real bug: PASS. The internal mic is unusable without it.
-3. Important issue: PASS under the quirk exception (hardware does not
-   work).
-4. Small and contained: PASS. +1 line.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
-
-**Exception category:** a hardware quirk (an audio codec SSID quirk).
-
-## Verification
-
-- [Phase 6] `git describe HEAD` and the Makefile both show v7.3.6.
-- [Phase 2] `ALC2XX_FIXUP_HEADSET_MIC` exists in this tree: the enum at
-  line 4397, the fixup table at 6996, and the function at 3776, which
-  sets pin 0x19, COEF 0x45 and `HDA_PINCFG_HEADSET_MIC`.
-- [Phase 6] I grepped for `0x1043, 0x1ec1` and found no existing entry.
-  The diff's context lines match lines 8047-8082 of the local file
-  exactly.
-- [Phase 3] `git log -S` shows the fixup came from c8c0a03ec1be6 (around
-  v6.6-rc8).
-- [Phase 3] The author has prior realtek quirk commits in this tree.
-- [Phase 4] `b4 mbox` of the msgid returned 2 messages: the patch, and
-  Takashi Iwai's "Applied both patches now".
-- [Phase 4] `lei q` found patch 2/2: an unrelated HP Pavilion AiO 24
-  `HDA_CODEC_QUIRK`, so there is no dependency.
-- [Phase 6] The upstream commit is not in the local `master` ref, whose
-  newest commit is dated Aug 2026, so I could not compare against the
-  upstream SHA. I analysed the diff as given.
-- UNVERIFIED: the bugzilla 222152 contents (fetch returned 403),
-  including whether the reporter tested the patch.
-- UNVERIFIED: the author's statement that the fixup limits capture
-  sources to 0x19 and 0x1b. I confirmed what the fixup configures, but
-  not the resulting mixer layout on this hardware.
+- **Phase 1.** Located the candidate on `origin/master` with a path-
+  limited subject search. `git show` verified the commit identity,
+  message, trailers, and submitted link.
+- **Phase 2.** `git show --numstat --patch`, the two firmware macros,
+  and `MODULE_FIRMWARE` established the one-line scope. Compared both
+  compiled objects’ `.modinfo` and `.text` sections. The sole metadata
+  addition was the generic 43456 CLM filename.
+- **Phase 3.** Ran line-limited `git blame`, inspected `e3062e05e1cf`,
+  `885f256f61f9`, `fdd0bd88ceae`, and `8a0f175488bd`, and tested
+  ancestry against `HEAD` and historical release boundaries. File-,
+  author-, and subject-limited logs established the neighboring changes
+  and series relationship. Checked `MAINTAINERS` for reviewer roles.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Read the cover letter, both patches, and review replies from the saved
+  mailbox. Direct web fetches failed, but `b4` retrieved the thread and
+  the Launchpad API returned the bug, comments, affected-user count, and
+  duplicate count. Separate stable-list searches remained inconclusive.
+- **Phase 5.** Traced SDIO registration, probe, firmware mapping and
+  fallback, completion, attach, and CLM download in the local source.
+  Checked the optional-file branch and neighboring SDIO and PCIe
+  declarations.
+- **Phase 6.** Verified the tag, SHA, Makefile version, clean patch
+  application, and tracked working-tree state. The checkout’s `.config`
+  disables brcmfmac, so I enabled SDIO for isolated test builds. The
+  first full-module link lacked the generated module linker script.
+  Supplying it in the temporary build directory produced both modules.
+  The checkout lacks `Module.symvers`, so these were packaging-test
+  builds with modpost warnings. Neither module was loaded.
+- **Phase 7.** Read the driver Kconfig, Makefile, maintainer entry, and
+  latest 20 path-limited subsystem commits to establish configuration
+  scope and activity.
+- **Phase 8.** Compared `modinfo -F firmware`, ran `depmod` and `dracut-
+  install` against temporary roots with compressed fixture files, then
+  inspected both `cpio` archives. An initial staging run used the host
+  firmware path and missed the binary control. With the fixture path
+  supplied explicitly, both archives contained the module and
+  `.bin.zst`. Only the patched archive contained `.clm_blob.zst`.
+- **Phase 9.** Checked the six requested criteria against the local
+  stable rules, upstream ancestry, clean-apply result, and packaging
+  test. The recommendation rests on the verified missing firmware entry
+  and its correction. No hardware test or additional stable-list
+  evidence is assumed.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 03f4f0fbe54b9..847919b62d328 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8222,6 +8222,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1043, 0x1e8e, "ASUS Zephyrus G15", ALC289_FIXUP_ASUS_GA401),
- 	SND_PCI_QUIRK(0x1043, 0x1e93, "ASUS ExpertBook B9403CVAR", ALC294_FIXUP_ASUS_HPE),
- 	SND_PCI_QUIRK(0x1043, 0x1eb3, "ASUS Ally RC72LA", ALC287_FIXUP_ASUS_ALLY_X),
-+	SND_PCI_QUIRK(0x1043, 0x1ec1, "ASUS X509JB", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1ed3, "ASUS HN7306W", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x1043, 0x1ee2, "ASUS UM6702RA/RC", ALC285_FIXUP_ASUS_I2C_SPEAKER2_TO_DAC1),
- 	SND_PCI_QUIRK(0x1043, 0x1c52, "ASUS Zephyrus G15 2022", ALC289_FIXUP_ASUS_GA401),
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
+index 3cff0f1fe25fa..cea52d4088177 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
+@@ -618,7 +618,7 @@ BRCMF_FW_CLM_DEF(43430A1, "brcmfmac43430-sdio");
+ BRCMF_FW_DEF(43430B0, "brcmfmac43430b0-sdio");
+ BRCMF_FW_CLM_DEF(43439, "brcmfmac43439-sdio");
+ BRCMF_FW_CLM_DEF(43455, "brcmfmac43455-sdio");
+-BRCMF_FW_DEF(43456, "brcmfmac43456-sdio");
++BRCMF_FW_CLM_DEF(43456, "brcmfmac43456-sdio");
+ BRCMF_FW_CLM_DEF(4354, "brcmfmac4354-sdio");
+ BRCMF_FW_CLM_DEF(4356, "brcmfmac4356-sdio");
+ BRCMF_FW_DEF(4359, "brcmfmac4359-sdio");
 -- 
 2.53.0
 
