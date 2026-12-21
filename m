@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873892;
-	b=iD/0dT0YY3XcFmlrglSuwmc8oKlhuA6WdGvKMY5aMtp20VYC5FAUyU7YaH1EU9h16BFF
-	 XIpfTf320wWXMvKRokIrDiBPJQs7+fVJxZfpcvlOod5nOhp/25a8+zJ+BgrPmLbQDwCza
-	 ZCHJxEIzZPBAoCLG1TRRQgKJEzN/KPIJz6aPgjv4RHXq/OHfbVV+fL773aPHf8wP5Kbp2
-	 Y8+Wyc2PROh0ZWEvjuJPjeAgg/b9Aa9Q2jIPxWyk4Eb9kT3k6sVjwRY+DmMVsge4gefCp
-	 awCu05S8YxfI947648kNmP1BACERefGyCnUa97qQt3pqYcP1zizVMnCQQQTriZwfgBQ==
+	t=1797873894;
+	b=WmSlEZV+TXLfzaRKwh9y0O5/dVYs5AwoAon0TNDX4SLTimpZ3Z3MczddssEMi4K0noc+
+	 sI4QQcBjalpCCkCgpoTToxmtDIy+TcFuuK4B2IdzGiegdzuW8RpZFyhnAZi22S4YxT6jB
+	 wfFNs/EsEHGd5eUk5UXHyffN3HMM8RsMt56PAMyncMuJOzFCMgTZZGzhhpMug/KG8Pnka
+	 Uyqh8m27yJ2bV70DwCtwSHg/wQ9CVqzJ7LHpGi4prmCcp/zY2cqYZXE6C+VZNv/ieuPNH
+	 6G55IbShj0z1TVtqChaDFhenF6/gE+mHuHPn15TsZNoNcQ1zl929O3B47Ggnx/Lr/4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873894;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=EGPIzIUk0ihSflvd3MgGJ+asChC+z9P3VEDbkorerqw=;
-	b=V0ocyTwEoYoQSYROsil+wl1SYa6njZb6wnw9w2LAdXE+NKL3cBsmQFsIzrmjJagTfpK5
-	 Iuq66eq+FmrMq02yQv3DeljUzTWUxwa/bfyX6gVIMYa8kl2WuEYAszpOXhSsxmO4YWkit
-	 6l5cmmtwdphW3CalYo3EyIRY1ZOA8lDDVZ+emVGrVUvQS+T84af84HeX+U8Eexwgeq9DO
-	 nq/HcdxCXABuiXgJi2akoq+YLmMJPEzZGUw+bn2x59kepU10SqLrZM25vipTYsP1NoYRa
-	 8JhIVn8qlgBNX154Kc0UIibX9eiTUtuimY237PzFoS9jAXfIvCuoK2d5GzPNoka9LtA==
+	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
+	b=X9SOoaxZmJXj/e+PYUXUEzgwXVsuRi4IzPsJ0pGMLnWNxEFNxgpSBdZ5U9U2LyZ3844D
+	 bErGSH2spVmPWxa++ufBLm4tsj4lQkZQ31hUfCg+FNI8J/qK/yK1E61By3jPJNnHN0UBN
+	 7Trl65GmtVkwjyey6bY1mKfeFIruZ1aafjdZeYE0ZDoyhl5/GAotJyPC36hhX8le3m/sv
+	 LeiqyfPQnE01ljH+eUPSupJrDW/xqC7fYEFBu7PKOLBZB5d0q1JAxgf8+jjgV8uXYVgx8
+	 gkR0MDEUW21gBavsNOq5ScNDL0WEckuswfxEHP4EoEcYkK3RMaiQFfj2TXnzNxNmC2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB0Oib1j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dS6SvLxd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5597B60C8560;
-	Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8097D60C857D;
+	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB0Oib1j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1263E1F000DB;
-	Mon, 21 Dec 2026 17:24:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dS6SvLxd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10781F000DA;
+	Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873891;
-	bh=EGPIzIUk0ihSflvd3MgGJ+asChC+z9P3VEDbkorerqw=;
+	s=k20260515; t=1797873894;
+	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KB0Oib1jbzrKUi9L3DC0cNVe5yTcPA8fXtX/9sUHXSI+5fhYl/jT8ODKxpwdxec7g
-	 DDkrU4L9+5J7xqvzoX7KcOEeU7n9rOUszvDcpkpMLv4x1ZhMf2O3BDvw8x0AWaUWKw
-	 ly7f5C4yHITcSz76glvUAbA8TjYy9m60GuUSWfRAbRIxjXPvjoXxc02gOE4BeVYZEL
-	 B3QnRZldKlcnl/1HgKJYT8SF6eyfbkGprCqmtT+VION2ShoU4vbHJoWbRtatdm9WmM
-	 gHCCMY0Q2YiPVKiPhojfLUBvMvauzdcuI945MMuqlG8U+5dLbEqfyI501V71W1K2nj
-	 D42bhTS22fp+g==
+	b=dS6SvLxdZwP5YpmegqaP3XFD9N6IhjxS34WG5NCWUfxFA/NPXt4IiZqqRCaYjZ8Bn
+	 uOuRVHXat3KbV5rCmWNTwID5jmaMCXwQZSstjdkfmDOIuU5K4h1cGGSdQCqd2lMD29
+	 jykwjxT80ql9c91VWuavVSWqpGtQnH7SI678AxvhGFiimlfmHUA88R64OsGc4Z8tGA
+	 0Z5jexOC0HjBmsS26XYOOu7WOqx6mzufJziNtw2//hW6AMDvjS+UxhyRzC5Pve5iV6
+	 jNrzIL/jPrCn6u2Ud7LYtBAr6I9vQte2G91hTkf7MyuVz+o9EHyex+bILQPuWWq2HO
+	 jC4/3gqbu83bw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+Cc: Sven Eckelmann <sven@narfation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	stefanr@s5r6.in-berlin.de,
-	linux1394-devel@lists.sourceforge.net,
+	mareklindner@neomailbox.ch,
+	sw@simonwunderlich.de,
+	a@unstable.cc,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	b.a.t.m.a.n@lists.open-mesh.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] firewire: core: consolidate lock scopes for event waiting in dequeue function
-Date: Mon, 21 Dec 2026 11:54:51 -0500
-Message-ID: <20261221171316.1184659-376-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] batman-adv: tt: remove only the entry which was looked up from the hash
+Date: Mon, 21 Dec 2026 11:54:52 -0500
+Message-ID: <20261221171316.1184659-377-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,339 +76,435 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+From: Sven Eckelmann <sven@narfation.org>
 
-[ Upstream commit e64f2d4de1f344b84c0fa0bebf3102a8fac48b33 ]
+[ Upstream commit bbfb0d2cf03538d3db0580849720bc5fe773d515 ]
 
-Current implementation uses the spinlock in the card structure to
-serialize accesses to the event list. The dequeue_event() function yields
-the CPU while waiting for the condition to become true, but checks the
-list without acquiring the spinlock. It acquires the spinlock when
-operating the list, however it assumes that the list has at least one
-entry.
+batadv_hash_remove() searches a bucket with a compare callback and unlinks
+the first matching entry. batadv_compare_tt() matches any entry for the
+same MAC address and VLAN, not the object which was passed in, and the
+callers in batadv_tt_local_remove() and batadv_tt_global_free() are not
+serialized against the rest of the translation table in any way.
 
-This can cause problems when multiple threads execute read(2) system calls
-concurrently, since the list can become empty after rescheduling but before
-the list operation, depending on the scheduling order of the two threads.
+So when the looked up entry was already unlinked by another context and a
+new entry for the same client was added in the meantime, these two
+functions unlink that new entry instead.
 
-Use a wait_event variant that reacquires the lock after being
-rescheduled, before checking the condition.
+Add batadv_compare_tt_entry(), which matches the very object which is
+searched for, and use it for both removals. Nothing is unlinked when the
+entry is gone already, batadv_hash_remove() then simply returns NULL and
+only the reference of the calling context is dropped.
 
-Link: https://lore.kernel.org/r/20260920104745.212753-1-o-takashi@sakamocchi.jp
-Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+As a side effect the returned hlist_node can no longer belong to a
+different object, so both functions can operate on the entry they were
+given.
+
+Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e64f2d4de1f34` to the checked-out v7.3.6 tree with one
-adjustment.** Take `client->lock` across the wait-condition check and
-event removal. After the wait succeeds, use `if
-(list_empty(&client->event_list))` for the `-ENODEV` branch. At that
-point the lock is held, so an empty queue means shutdown satisfied the
-wait. This closes the concurrent-read race and lets applications drain
-events queued before device removal.
+The whole-tree mainline search timed out with no data. A narrower lookup
+of `net/batman-adv/translation-table.c` had already found the commit, so
+the timeout does not change the result.
 
-### Phase 1 — Commit message
+The buggy translation-table removal path is still present in this 7.3.6
+tree, and the mainline fix applies cleanly. It stops a live client entry
+from being unlinked when an older lookup races with a replacement.
 
-| Step | Record: |
-|---|---|
-| 1.1 | **`firewire: core` · `consolidate`.** The stated intent is to
-check event availability and remove the event under the same lock. |
-| 1.2 | The complete trailers are `Signed-off-by: Takashi Sakamoto
-<o-takashi@sakamocchi.jp>` and the [submission link](https://lore.kernel
-.org/r/20260920104745.212753-1-o-takashi@sakamocchi.jp). There is no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-stable `Cc` trailer. |
-| 1.3 | The author describes concurrent reads observing an available
-event before either reader has secured it. The message gives no affected
-version, observed crash, or stack trace. It calls the lock a card lock.
-The code identifies it precisely as `client->lock`, which protects the
-per-open event queue. |
-| 1.4 | This is a synchronization fix behind a refactoring-style
-subject. The old critical section protects removal but leaves a gap
-between determining that an event exists and taking it. |
+## Phase 1: Commit message forensics
 
-### Phase 2 — Diff
+**Step 1.1:** Record: [batman-adv: tt] [remove] [unlink only the
+translation-table object that was looked up, instead of any entry with
+the same MAC and VLAN]
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/firewire/core-cdev.c`, with **17 additions
-and 9 deletions**. Only `dequeue_event()` changes. |
-| 2.2 | The single hunk replaces the unlocked wait with
-`wait_event_interruptible_lock_irq()`. A reader holds the client lock
-while checking the condition, releases it to sleep, reacquires it on
-waking, and retains it through removal. Signal and shutdown exits
-unlock. The event copy and free occur after unlocking. |
-| 2.3 | The old code allows another reader to consume the last event
-before removal. `list_first_entry()` requires a nonempty list. Violating
-that precondition causes the dequeue path to treat the queue head as
-part of an event and operate on it. That is a concrete kernel-memory
-correctness bug. |
-| 2.4 | The locking change is correct. The submitted hunk also gives
-shutdown unconditional priority over queued events. On v7.3.6, those
-events remain readable, and `poll()` can report both readable and hung
-up. The one-line adjustment preserves that behavior. [Local dequeue
-implementation](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:352)
-· [Local poll implementation](/home/sasha/linux-
-cve/drivers/firewire/core-cdev.c:1966) |
+**Step 1.2:** The message as given has one tag: `Signed-off-by: Sven
+Eckelmann <sven@narfation.org>`. Sven Eckelmann is a batman-adv
+maintainer (`MAINTAINERS`). There is no `Reported-by:`, `Tested-by:`,
+`Reviewed-by:`, `Link:`, or `Cc: stable` in that text. The same change
+in mainline is `bbfb0d2cf035` ("batman-adv: tt: remove only the entry
+which was looked up from the hash", authored and committed 2026-08-30).
+The out-of-tree batman-adv.git copy (`742a0e3573e5`) adds `Fixes:
+af912d77181f ("batman-adv: protect tt_local_entry from concurrent delete
+events")`. That standalone hash is this tree's `ef72706a0543`, which is
+an ancestor of `HEAD`.
 
-### Phase 3 — Git history
+**Step 1.3:** Record: `batadv_hash_remove()` unlinks the first bucket
+entry for which the compare callback returns true. `batadv_compare_tt()`
+matches MAC plus VLAN, so a lookup that has already lost the race
+unlinks a newer entry for the same client. Symptom: that newer entry
+disappears from the local or global translation table. Root cause:
+`batadv_tt_local_remove()` and `batadv_tt_global_free()` are not
+serialized with the rest of the table between lookup and removal.
 
-| Step | Record: |
-|---|---|
-| 3.1 | `2603bf219e9be` introduced the race by replacing a counting
-semaphore with the unlocked queue predicate. It also introduced the rule
-allowing queued events to drain on shutdown. It is absent from v2.6.21,
-present by v2.6.22-rc1, and an ancestor of this checkout. The first
-final release containing it was **v2.6.22**. |
-| 3.2 | There is no `Fixes` trailer to follow. Inspection of the
-introducing diff established the origin independently. Later blame
-entries `2dbd7d7e2327b` and `4f1f91aeca50c` renamed a variable and
-converted the removal lock to a scoped guard, respectively. Both
-retained the race. |
-| 3.3 | The preceding upstream change, `ab2a823af3d4b`, tests the layout
-of the bus-reset event structure. It is independent of dequeue locking.
-The later client-mutex conversion, `930960ee371ed`, builds on the
-candidate and is unnecessary for this backport. |
-| 3.4 | Takashi Sakamoto is the listed FireWire subsystem maintainer.
-His nearby commits cover FireWire cdev locking, `GET_INFO`, and event-
-layout tests. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:10174) |
-| 3.5 | The candidate references no prerequisite commit. The client
-spinlock, wait queue, and lock-aware wait helper all exist locally. The
-fix can stand alone. |
+**Step 1.4:** Record: This is an explicit race fix. The subject is a
+removal of the wrong object, and the body describes the interleaving.
 
-### Phase 4 — Mailing list
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. It found one
-revision, **v1**, dated September 20, 2026. The archived thread contains
-the submission and the maintainer’s reply recording application to `for-
-next`. Neither message contains an objection, independent test result,
-or stable nomination. [Original submission](https://lore.kernel.org/r/20
-260920104745.212753-1-o-takashi@sakamocchi.jp) · [Maintainer’s
-reply](https://lists.openwall.net/linux-kernel/2026/09/21/160) |
-| 4.2 | `b4 dig -w` identified Sakamoto,
-`linux1394-devel@lists.sourceforge.net`, and `linux-
-kernel@vger.kernel.org`. The maintainer authored the patch. The thread
-contains no independent review. |
-| 4.3 | The `Link` leads to the patch submission. I found no separate
-incident report in the thread. The number of affected users and any
-crash observed in the field are unverified. |
-| 4.4 | `b4 dig -a` identified a standalone `[PATCH]`. The adjacent
-event-layout KUnit change came from a different submission. |
-| 4.5 | The stable archive returned “No results found” for the subject
-phrase. Broader archive queries encountered HTTP 403 or 503, so prior
-stable discussion under another subject remains unverified. |
+**Step 2.1:** Record: `net/batman-adv/translation-table.c`, +26/−12. New
+static helper `batadv_compare_tt_entry()`. Modified functions:
+`batadv_tt_global_free()`, `batadv_tt_local_remove()`. Single-file,
+surgical.
 
-### Phase 5 — Code semantics
+**Step 2.2:** Record:
+- Compare helper: `batadv_compare_tt()` stays key-based (MAC and VLAN)
+  for inserts and lookups. The new helper returns true only when `node
+  == &tt->hash_entry`.
+- `batadv_tt_global_free()`: removal uses the identity compare. On
+  success it drops the hash reference on the object it was given. If
+  that object is already gone, it returns without dropping another
+  reference.
+- `batadv_tt_local_remove()`: same identity removal for the immediate
+  purge of a `BATADV_TT_CLIENT_NEW` entry. The lookup reference is still
+  dropped on the `out` path.
 
-| Step | Record: |
-|---|---|
-| 5.1 | `dequeue_event()` is the only modified function. |
-| 5.2 | Its sole direct caller is `fw_device_op_read()`, the registered
-FireWire character-device `.read` operation. `open()` creates one client
-per open file description and stores it in `file->private_data`.
-Concurrent readers sharing that file reach the same queue. |
-| 5.3 | `queue_event()` appends under `client->lock` and wakes the wait
-queue. The new wait helper reacquires that same lock before rechecking.
-`fw_device_is_shutdown()` reads the atomic device state. The dequeue
-path removes an event under the lock, then calls `copy_to_user()` and
-`kfree()` outside it. [Queue producer](/home/sasha/linux-
-cve/drivers/firewire/core-cdev.c:334) · [Wait helper](/home/sasha/linux-
-cve/include/linux/wait.h:1098) |
-| 5.4 | The verified path is `read(2)` → `ksys_read()` → `vfs_read()` →
-`fw_device_op_read()` → `dequeue_event()`. The VFS file-position lock
-does not serialize reads on this character device. [VFS read
-dispatch](/home/sasha/linux-cve/fs/read_write.c:572) · [File-position
-locking](/home/sasha/linux-cve/fs/file.c:1227) |
-| 5.5 | `fw_device_op_poll()` also checks queue availability, but only
-to report readiness. Device removal wakes readers without draining their
-queues. Together these paths establish why queued events can coexist
-with shutdown and remain visible to `poll()`. [Removal
-wakeup](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:460) ·
-[Device shutdown](/home/sasha/linux-cve/drivers/firewire/core-
-device.c:939) |
+**Step 2.3:** Record: Race / logic fix. Key compare during a non-atomic
+lookup-then-remove unlinks a successor object. Identity compare makes
+`batadv_hash_remove()` a no-op when the looked-up object is already
+unlinked. `batadv_hash_add()` still uses `batadv_compare_tt()`, so
+duplicate MAC/VLAN inserts stay rejected.
 
-### Phase 6 — Local applicability
+**Step 2.4:** Record: The change is obviously correct for this tree.
+`hash_entry` is embedded in `struct batadv_tt_common_entry`
+(`net/batman-adv/types.h`). The caller holds a kref, so the pointer is
+stable. A successful remove still drops exactly the hash reference; the
+caller's lookup reference is dropped by `batadv_tt_global_del()`,
+`batadv_tt_local_add()`, and the `out` label of
+`batadv_tt_local_remove()`. `batadv_tt_local_entry_put(NULL)` is already
+safe. No new lock, so no new deadlock. `git apply --check` succeeds
+(hunk offsets only).
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
-This checkout has the unlocked availability check and separately locked
-removal. [Affected lines](/home/sasha/linux-cve/drivers/firewire/core-
-cdev.c:359) |
-| 6.2 | `git apply --check --verbose` passed. I compiled both the
-submitted hunk and the adjusted backport as x86-64 `core-cdev.o` objects
-against the checkout’s prepared headers. The adjustment addresses
-behavior, with no textual conflict to resolve. |
-| 6.3 | Path-limited history and direct inspection found no equivalent
-dequeue fix in `HEAD`. The local config has FireWire disabled, but the
-affected code is present and selectable for builds of this tree. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem
+**Step 3.1:** Record: `git blame` places the key-based
+`batadv_hash_remove()` calls in `f131a56880d1` (global, 2019-02-23) and
+`3d65b9accab4` / `ef72706a0543` (local, 2019 and 2015).
+`batadv_compare_tt()` has matched MAC and VLAN since 2011–2015. Both
+2019 commits are ancestors of `HEAD`.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL.** This is the FireWire character-device interface
-used by IEEE 1394 userspace drivers. [Stable ABI
-documentation](/home/sasha/linux-cve/Documentation/ABI/stable/firewire-
-cdev:6) |
-| 7.2 | The subsystem is actively maintained. Recent local history
-includes fixes for split-transaction locking, isochronous resource
-management, and big-endian source bus ID handling. The dequeue bug
-itself dates to the original release of this ABI. |
+**Step 3.2:** Record: Those 2019 commits already describe this window.
+`f131a56880d1` says `batadv_tt_global_free()` is not protected against
+another modification between search and `batadv_hash_remove()`, so the
+removed object may not be the needle, and putting the needle underflows
+the refcount (`Reported-by: Martin Weinelt <martin@linuxlounge.net>`,
+"refcount_t: underflow; use-after-free"). They fixed the underflow by
+putting whichever object was actually unlinked. They left the key
+compare in place, so the successor entry is still unlinked. This commit
+closes that remaining hole.
 
-### Phase 8 — Impact and risk
+**Step 3.3:** Record: Recent history of this file in 7.3.6 includes
+later TT fixes (`326bea8dbc9d` and neighbors, dated 2026-11-17) stacked
+on code that still has the 2019 remove path. `git log --grep` for this
+subject and for `compare_tt_entry` under `net/batman-adv/` is empty.
+Standalone fix; not a "patch X/Y" series. Mainline later refactors the
+same functions (2026-08-30 extracts and 2026-09 lock-ordering cleanups).
+Those refactors are not in this tree and are not prerequisites: the pre-
+refactor functions here match the patch.
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are applications with a readable FireWire device
-file on kernels built with `CONFIG_FIREWIRE`. Independently opened files
-have separate client queues. |
-| 8.2 | The race requires overlapping reads on the same open file
-description while the available queue can be exhausted. The read handler
-has no capability check, so a caller with device-file access can reach
-it without an additional privilege. Its frequency in deployed systems is
-unverified. |
-| 8.3 | **CRITICAL potential severity.** An empty-list dequeue can
-corrupt kernel list state and pass an invalid event pointer into
-subsequent processing. The code establishes the invalid operation. An
-actual panic or security exploit was not verified. |
-| 8.4 | **High benefit for affected users, low backport risk with the
-adjustment.** The fix prevents invalid queue operations in a userspace-
-reachable path. The remaining critical section ends before the userspace
-copy. The submitted hunk’s main regression risk is concrete: it makes
-queued events unreadable at shutdown. |
+**Step 3.4:** Record: Sven Eckelmann is a listed batman-adv maintainer
+and the author of the 2019 refcount fixes and of the TT fixes already in
+this tree.
 
-### Phase 9 — Synthesis
+**Step 3.5:** Record: Depends only on `batadv_hash_remove()`,
+`batadv_choose_tt()`, and the embedded `hash_entry`. All of those exist
+here. `git merge-base --is-ancestor bbfb0d2cf035 HEAD` fails, so the fix
+itself is absent.
 
-**9.1 · Record:** The evidence for backporting is a long-standing
-reachable race, a violated list precondition, an existing lock designed
-to protect this queue, and a small change that applies and compiles
-locally. The evidence against a verbatim cherry-pick is the verified
-shutdown behavior change. Independent runtime testing on FireWire
-hardware, field incidence, and broader stable-list discussion remain
-unverified.
+## Phase 4: Mailing list and external research
 
-**9.2 · Record:** The stable criteria apply as follows. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8)
+**Step 4.1:** Record: `b4 dig` could not be used because `bbfb0d2cf035`
+is not an object in this repository. lore.kernel.org returned an Anubis
+challenge (403). The commit text was taken from mainline cgit and from
+git.open-mesh.org. Mainline log order shows this change immediately
+before unrelated TT refactors, not as a patch that was replaced by a
+later revision.
 
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **FAIL as submitted.** The shutdown
-regression is observable in a focused test. The adjusted form compiled
-and matched v7.3.6 in all four modeled queue/shutdown states. Hardware
-concurrency testing remains unverified. |
-| 2. Fixes a real user-affecting bug | **PASS.** Concurrent reads share
-the queue and can invalidate the old availability check. |
-| 3. Important issue | **PASS.** Removing from an empty queue can
-corrupt kernel memory. |
-| 4. Small and contained | **PASS.** One function, 17 additions, 9
-deletions. |
-| 5. No new feature or API | **PASS.** The adjusted backport uses the
-existing wait API and preserves the local read behavior. |
-| 6. Applies to this tree | **PASS.** Clean application and successful
-object builds against v7.3.6. |
+**Step 4.2:** Record: Mainline committer is Sven Eckelmann.
+`MAINTAINERS` lists Marek Lindner, Simon Wunderlich, Antonio Quartulli,
+and Sven Eckelmann, with the list `b.a.t.m.a.n@lists.open-mesh.org`.
+Reviewer mail on lore was not retrieved.
 
-**9.3 · Record:** No exception category applies. This qualifies as a
-driver synchronization and memory-correctness fix.
+**Step 4.3:** Record: No new bug-report URL on this commit. The same
+window was user-reported in 2019 as a refcount underflow
+(`f131a56880d1`).
 
-**9.4 · Record:** Backport the locking change to v7.3.6 with the locked
-`list_empty()` test. That gives stable users both guarantees: each
-dequeued event belongs to one reader, and queued events remain readable
-after shutdown.
+**Step 4.4:** Record: In mainline this commit stands alone. Follow-up
+refactor commits are not required for the identity compare.
 
-### Verification
+**Step 4.5:** Record: No stable-list discussion was retrieved. The
+mainline message has no `Cc: stable` line. That absence is not treated
+as a negative signal.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject on `origin/master` and inspected the
-full commit message, author, and trailers. Checked its lock description
-against `struct client` and `queue_event()`. |
-| 2 | Read the complete diff, `--numstat`, wait macros, list helpers,
-and poll implementation. Verified the lock boundaries, empty-list
-precondition, and change in shutdown priority. |
-| 3 | Ran line-limited blame, inspected the introducing and intervening
-commits, and checked ancestry against v2.6.21, v2.6.22-rc1, v2.6.22, and
-`HEAD`. Read the v2.6.22 implementation directly. Checked path-limited
-file and author history, the neighboring KUnit change, the later mutex
-conversion, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both messages in
-the saved thread. Direct web access to lore failed, but the maintainer
-reply was also available through an archive mirror. The exact stable-
-subject query returned no results. Broader searches were inconclusive. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace character-device registration, open, VFS dispatch, read, queue
-insertion, device shutdown, wakeup, poll, and release. Checked VFS file-
-position locking and searched neighboring FireWire list operations. |
-| 6 | Verified the tag, commit, Makefile version, local source, config,
-and path history. Ran the clean-apply check. Built both patch variants
-in temporary directories and verified both ELF objects. The checkout’s
-reviewed source files had no diff afterward. |
-| 7 | Read FireWire Kconfig, Kbuild, the stable ABI documentation, and
-the latest 20 local subsystem commits to verify build scope, userspace
-exposure, and maintenance activity. |
-| 8 | Compared the extracted dequeue function from v7.3.6, the submitted
-patch, and the adjusted patch in a userspace harness with stubbed kernel
-primitives. Tested empty and queued states with the device live and shut
-down, modeling interruption for the empty/live wait. Only the submitted
-form refused the queued shutdown event. The harness did not exercise
-scheduler concurrency. No FireWire device was available for a hardware
-test. |
-| 9 | Compared the code, application check, object builds, and
-behavioral test results with the local stable rules. The recommendation
-relies on the verified race and shutdown behavior. |
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: `batadv_compare_tt_entry()` added.
+`batadv_tt_global_free()` and `batadv_tt_local_remove()` modified.
+
+**Step 5.2:** Record:
+- `batadv_tt_global_free()` is called from `batadv_tt_local_add()` (roam
+  canceled) and from `batadv_tt_global_del()` (last originator gone, or
+  client roamed to this node).
+- `batadv_tt_local_add()` is the mesh transmit path (`batadv` xmit in
+  `mesh-interface.c`), plus VLAN and MAC-address updates.
+- `batadv_tt_global_del()` runs from `_batadv_tt_update_changes()`,
+  which applies TT changes from OGMs and full-table responses.
+- `batadv_tt_local_remove()` is also called from
+  `batadv_tt_global_add()`, multicast listener retract, MAC address
+  change, and VLAN teardown.
+
+**Step 5.3:** Record: Removal takes the per-bucket `spin_lock_bh` inside
+`batadv_hash_remove()` (`net/batman-adv/hash.h`) and then
+`hlist_del_rcu()`. The lookup uses `rcu_read_lock()` plus
+`kref_get_unless_zero()`. Release is `kfree_rcu()`. Concurrent unlinkers
+that do not go through these two functions hold the same bucket lock
+only for their own `hlist_del_rcu()`: `batadv_tt_global_purge()` from
+the delayed `batadv_tt_purge` worker, `batadv_tt_global_del_orig()`, and
+the table-free paths.
+
+**Step 5.4:** Record: Reachable from ordinary mesh traffic and from the
+periodic TT worker. No single lock is held from
+`batadv_tt_global_hash_find()` / `batadv_tt_local_hash_find()` until
+`batadv_hash_remove()`. `tt.commit_lock` covers commit of the changelog,
+not these removals. After the looked-up object is unlinked,
+`batadv_hash_add()` accepts a new object for that MAC and VLAN because
+its compare no longer sees the old one. The stale
+`batadv_hash_remove(batadv_compare_tt)` then unlinks that new object.
+
+**Step 5.5:** Record: The only `batadv_hash_remove()` callers in
+`translation-table.c` are these two. Other `batadv_compare_tt()` uses
+are inserts, where key matching is the intended duplicate check. Bridge-
+loop-avoidance has its own hash and is untouched.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION 7`,
+`PATCHLEVEL 3`, `SUBLEVEL 6`). `batadv_compare_tt_entry()` is absent.
+Both remove sites still pass `batadv_compare_tt`. The bug has been in
+this lineage since the 2019 refcount fixes.
+
+**Step 6.2:** Record: Clean apply. `git apply --check` succeeded; hunk 2
+offset −3, hunk 3 offset +22. The functions still have the pre-refactor
+shape this diff was written against.
+
+**Step 6.3:** Record: No other commit in this tree's `net/batman-adv/`
+history fixes this wrong-object unlink. The 2019 commits fixed only the
+refcount side of the same race.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: `net/batman-adv/`, `CONFIG_BATMAN_ADV`. Important
+for mesh users, peripheral for everyone else.
+
+**Step 7.2:** Record: Active. This file has maintainer fixes through
+2026-11-17 in this tree, and the same subsystem continued in mainline
+after 7.3 branched.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Users of batman-adv meshes. The translation table
+is the client forwarding database.
+
+**Step 8.2:** Record: Normal mesh operation. A global entry is looked
+up, then a purge or `batadv_tt_global_del_orig()` unlinks it, then a TT
+add inserts a replacement, then `batadv_tt_global_free()` removes the
+replacement. The local immediate-purge path does the same for
+`BATADV_TT_CLIENT_NEW` entries while `batadv_tt_local_add()` runs from
+transmit. The 2019 underflow report shows this window has been hit. It
+is not an unprivileged privilege-escalation primitive; mesh peers and
+local traffic exercise it as part of the protocol.
+
+**Step 8.3:** Record: The successor entry is removed from the hash and
+its hash reference is dropped. Lookups take a kref and free uses
+`kfree_rcu()`, so this remaining bug is a lost forwarding entry rather
+than another refcount underflow. Effect is client blackholing until a
+later announcement or packet recreates the entry. Severity HIGH for that
+mesh client, not a kernel oops.
+
+**Step 8.4:** Record: Benefit is high for batman-adv users and zero
+elsewhere. Risk is very low: one file, under 40 lines, pointer equality,
+no API or lock-order change, already in mainline since 2026-08-30.
+Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real race, previously seen as a refcount underflow,
+still able to delete a live TT entry; tiny maintainer fix; present buggy
+code; clean apply; in mainline. Against: optional mesh config;
+consequence is lost connectivity rather than a panic; no `Cc: stable`
+and no new reporter on this specific follow-up; lore review thread not
+retrieved. Unresolved: the lore thread itself.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Pointer identity is locally
+   verifiable; the change has been in mainline since 2026-08-30.
+2. Fixes a real bug that affects users? PASS. Wrong TT entry removed
+   during roaming, OGM updates, and the purge worker.
+3. Important issue? PASS. Lost mesh forwarding entry ("oh, that's not
+   good"), same window as a reported refcount underflow. Severity HIGH
+   for affected clients.
+4. Small and contained? PASS. +26/−12, one file.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. `git apply --check` succeeded on
+   v7.3.6.
+
+**Step 9.3:** Record: No device-id, quirk, devicetree, build, or
+documentation exception. It qualifies as a bug fix.
+
+**Step 9.4:** Backport it to this tree. The 2019 fixes stopped the
+refcount underflow and left the key compare, so a stale removal still
+deletes the client that replaced the looked-up entry. This tree still
+has that code, and the mainline fix drops only the object the caller
+actually holds.
+
+Verification:
+- [Phase 1] Parsed the given message: subsystem `batman-adv: tt`, action
+  `remove`, only `Signed-off-by: Sven Eckelmann`. No `Reported-by`,
+  `Fixes:`, or `Cc: stable` in that text.
+- [Phase 1] Mainline cgit `bbfb0d2cf03538d3db0580849720bc5fe773d515`
+  matches this diff, including index `88aeefa97db6e..66456a2d45e26`,
+  dated 2026-08-30. Found via the file-scoped log of `translation-
+  table.c`, not the timed-out whole-tree search.
+- [Phase 1] open-mesh `742a0e3573e53034b39491bea416fec22afd4e90` is the
+  same change plus `Fixes: af912d77181f`.
+- [Phase 2] Read `batadv_compare_tt()`, `batadv_tt_global_free()`,
+  `batadv_tt_local_remove()`, and `batadv_hash_remove()` in this tree.
+  Key compare unlinks the first MAC+VLAN match under the bucket lock.
+- [Phase 2] `struct batadv_tt_common_entry` embeds `hash_entry`
+  (`types.h`). Release paths use `kfree_rcu()`.
+- [Phase 2] `git apply --check` succeeded on the current file.
+- [Phase 3] `git blame` on the remove sites: `f131a56880d1`,
+  `3d65b9accab4`, `ef72706a0543`. `git merge-base --is-ancestor`
+  confirms both 2019 commits and `ef72706a0543` are in `HEAD`.
+  `bbfb0d2cf035` is not.
+- [Phase 3] `git show -s f131a56880d1` and `3d65b9accab4`: user-reported
+  refcount underflow when the removed object is not the needle.
+  `Reported-by: Martin Weinelt`.
+- [Phase 3] `git log --oneline -30 -- net/batman-adv/translation-
+  table.c` and `git log --grep` for this subject: fix not present.
+  Author's recent commits are other TT fixes by Sven Eckelmann.
+- [Phase 4] lore fetch blocked by Anubis. `b4 dig` not run: commit
+  object is not local. Commit text verified via kernel.org and open-mesh
+  cgit. Mainline file history lists this commit before later refactors
+  that are absent here.
+- [Phase 4] Whole-repository mainline subject search timed out after 30
+  seconds with 0 bytes. The file-scoped log succeeded and is the source
+  used above.
+- [Phase 5] Callers: `batadv_tt_local_add` from mesh xmit;
+  `batadv_tt_global_del` from `_batadv_tt_update_changes`;
+  `batadv_tt_local_remove` from global add, multicast retract, MAC
+  change, VLAN destroy. Purge worker calls `batadv_tt_global_purge`,
+  which `hlist_del_rcu`s under the bucket lock.
+- [Phase 5] No `commit_lock` or bucket lock held across lookup and
+  `batadv_hash_remove()` in these two functions.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `batadv_compare_tt_entry`
+  grep: no matches. Blob `HEAD:net/batman-adv/translation-table.c` is
+  `ed8dcb8a66b1`, different from the patch's preimage, but the hunks
+  still apply.
+- [Phase 7] `MAINTAINERS` batman-adv entry lists Sven Eckelmann.
+- [Phase 8] Failure mode verified as unlink plus `batadv_tt_*_entry_put`
+  of the matched object. After 2019 that put matches the unlinked
+  object, so the leftover bug is deletion of the replacement client.
+- UNVERIFIED: lore review comments, `Tested-by`, and any stable-list
+  discussion. Those gaps do not change the code-level result.
 
 **YES**
 
- drivers/firewire/core-cdev.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ net/batman-adv/translation-table.c | 38 ++++++++++++++++++++----------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/firewire/core-cdev.c b/drivers/firewire/core-cdev.c
-index 664952a67a11a..d00bb11706249 100644
---- a/drivers/firewire/core-cdev.c
-+++ b/drivers/firewire/core-cdev.c
-@@ -356,19 +356,27 @@ static int dequeue_event(struct client *client,
- 	size_t size, total;
- 	int i, ret;
+diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
+index ed8dcb8a66b13..2fd4b7702a999 100644
+--- a/net/batman-adv/translation-table.c
++++ b/net/batman-adv/translation-table.c
+@@ -95,6 +95,26 @@ static bool batadv_compare_tt(const struct hlist_node *node, const void *data2)
+ 	return (tt1->vid == tt2->vid) && batadv_compare_eth(data1, data2);
+ }
  
--	ret = wait_event_interruptible(client->wait,
--			!list_empty(&client->event_list) ||
--			fw_device_is_shutdown(client->device));
--	if (ret < 0)
--		return ret;
-+	// After the following block, the event pointer above is guaranteed to have a correct value.
-+	{
-+		spin_lock_irq(&client->lock);
- 
--	if (list_empty(&client->event_list) &&
--		       fw_device_is_shutdown(client->device))
--		return -ENODEV;
-+		int ret = wait_event_interruptible_lock_irq(client->wait,
-+			!list_empty(&client->event_list) || fw_device_is_shutdown(client->device),
-+			client->lock);
-+		if (ret < 0) {
-+			spin_unlock_irq(&client->lock);
-+			return ret;
-+		}
++/**
++ * batadv_compare_tt_entry() - check if a hash node is a specific TT entry
++ * @node: the list element pointer of the TT entry stored in the bucket
++ * @data2: pointer to the tt_common_entry which is looked for
++ *
++ * Unlike batadv_compare_tt(), this only matches the very object which is
++ * passed as @data2 and not just any entry for the same TT client. It is meant
++ * for batadv_hash_remove() callers which must not unlink an entry they did not
++ * look up themselves.
++ *
++ * Return: true if @node belongs to @data2, false otherwise
++ */
++static bool batadv_compare_tt_entry(const struct hlist_node *node,
++				    const void *data2)
++{
++	const struct batadv_tt_common_entry *tt = data2;
 +
-+		if (fw_device_is_shutdown(client->device)) {
-+			spin_unlock_irq(&client->lock);
-+			return -ENODEV;
-+		}
- 
--	scoped_guard(spinlock_irq, &client->lock) {
- 		event = list_first_entry(&client->event_list, struct event, link);
- 		list_del(&event->link);
++	return node == &tt->hash_entry;
++}
 +
-+		spin_unlock_irq(&client->lock);
- 	}
+ /**
+  * batadv_choose_tt() - return the index of the tt entry in the hash table
+  * @data: pointer to the tt_common_entry object to map
+@@ -572,7 +592,6 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
+ 				  struct batadv_tt_global_entry *tt_global,
+ 				  const char *message)
+ {
+-	struct batadv_tt_global_entry *tt_removed_entry;
+ 	struct hlist_node *tt_removed_node;
  
- 	total = 0;
+ 	batadv_dbg(BATADV_DBG_TT, bat_priv,
+@@ -580,18 +599,16 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
+ 		   tt_global->common.addr,
+ 		   batadv_print_vid(tt_global->common.vid), message);
+ 
++	/* remove exactly this object when still present in hash */
+ 	tt_removed_node = batadv_hash_remove(bat_priv->tt.global_hash,
+-					     batadv_compare_tt,
++					     batadv_compare_tt_entry,
+ 					     batadv_choose_tt,
+ 					     &tt_global->common);
+ 	if (!tt_removed_node)
+ 		return;
+ 
+ 	/* drop reference of remove hash entry */
+-	tt_removed_entry = hlist_entry(tt_removed_node,
+-				       struct batadv_tt_global_entry,
+-				       common.hash_entry);
+-	batadv_tt_global_entry_put(tt_removed_entry);
++	batadv_tt_global_entry_put(tt_global);
+ }
+ 
+ /**
+@@ -1314,7 +1331,6 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
+ 			   unsigned short vid, const char *message,
+ 			   bool roaming)
+ {
+-	struct batadv_tt_local_entry *tt_removed_entry;
+ 	struct batadv_tt_local_entry *tt_local_entry;
+ 	struct hlist_node *tt_removed_node;
+ 	u16 curr_flags = BATADV_NO_FLAGS;
+@@ -1347,18 +1363,16 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
+ 	 */
+ 	batadv_tt_local_event(bat_priv, tt_local_entry, BATADV_TT_CLIENT_DEL);
+ 
++	/* remove exactly this object when still present in hash */
+ 	tt_removed_node = batadv_hash_remove(bat_priv->tt.local_hash,
+-					     batadv_compare_tt,
++					     batadv_compare_tt_entry,
+ 					     batadv_choose_tt,
+ 					     &tt_local_entry->common);
+ 	if (!tt_removed_node)
+ 		goto out;
+ 
+ 	/* drop reference of remove hash entry */
+-	tt_removed_entry = hlist_entry(tt_removed_node,
+-				       struct batadv_tt_local_entry,
+-				       common.hash_entry);
+-	batadv_tt_local_entry_put(tt_removed_entry);
++	batadv_tt_local_entry_put(tt_local_entry);
+ 
+ out:
+ 	batadv_tt_local_entry_put(tt_local_entry);
 -- 
 2.53.0
 
