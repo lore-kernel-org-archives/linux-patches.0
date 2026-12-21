@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874762;
-	b=M39xL+XudLkypM6PnY/ADdrHemrbvzkw0EAH0P44zO9Vnnx8dLDeWk1hfioLxaaTHTYG
-	 yQAbLA9b2x6BL+XMZwRFrzoOSe7ESEtaZ09qUWhNqHv+5ny21ekCRxT5z6JDKzGlASEJt
-	 pnVcZwu5IIWC5hfwqZcn35qwjGNnZh5NephsXOoboU+CfyvYVdQ+uz+/bckpb81do7+3V
-	 NCByNP07K5Hxz/uIMWdp+bP2eSy9hsV9TO7c0xR2caclm/XFhxmQB2u2GVywjU7oV5gXM
-	 S7/esSEJoixcteUufbMQbs5qpEl8v8X5+lLg84mik14yHJRNab105GnL9kSPqMURtGw==
+	t=1797874763;
+	b=moDjQvQz9vJNa3tL/Xhyvy9hpkvcZCM7pFu0fGTE19HxqhcpHwg1bmiVke/kOvuHtWrm
+	 dyDNRMoD4+fpKz3KtWUCn3GIPDLOIgna0cY98KgF25QyQ/ohrQmoICO4/JkJOo8QTvaD9
+	 GCqoMkrFP9WevFmuczl5OFRn3k1G8GTdsV40WOeFEv58As+8SrVtdBuao4ikwLemABcLn
+	 UvI+1NHGSvbt8Tq2VtDzpRxoe+nCHUk/KK9IXpd+Hm8YxO4a7oFCUKPNg5HQ7BCJY/Z/V
+	 GZQH3r94gKytDbpXmLLs4KrgmVScEoJ4gtwMqAQXcgok8Z0mbgkp/hAN/d7VHpy76aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874763;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=iUUQuzub2hXbDrgNEHOAaCgXMVCdvkSAHzpb9BzhhnM=;
-	b=OiHo7JvHE1fAQljExWlLv2Er2n0o5uh0ASI2AxfK34mdAZTpYjua5Kz7B6U9uFY4KbgC
-	 MMDu9JYrsqoKKS8EZZ+31jsH7882nS/2bWpqzGie2OkuffFcBgHw/zF3WEb+fU1pNudDz
-	 BGIfC2A32TmdxNJgAHSp2Cne2fVh6EoYr7vBFv73Pi1vCV+53vkWchhLGm3j7Iur07Ejp
-	 WRPH+Qtiu4p0v4sUJV4yrBJEIhD/CHfBuQyslRjyUEUtvVAhWgJC792YtErofyFCiiBgO
-	 5jLGiwbFnjeA2Xra9kaH0qqNleX2/1IHaDYImU4n2C+pL1EyIuxHEnnAeOoMc5XqMgQ==
+	bh=u8IOw+Pv9RYXzPoO53lI14nGQmocj5o+m8ClbXMJt/4=;
+	b=pmWK7Hcha7PS6yVV1kpn3ko8mM++CWcBBZiya1krcu1otKDQ+d3ZKfqvl2kIPfQXISDM
+	 06dog/O4DwGeZ/YkY8OLH5JAsrBGcJr9h5R9My6ADgWPtGLXeAsKlJW1yQHJC4P8C1A+X
+	 V33lDZxasJf7wvk4F5EKDWcVcIKpixmT84trRkuwyl1Jofw7S9H9LvXAquwwVyctvg69L
+	 oxc4aKJBMJZIbPQ9AUiOXz3hlLqvXuuQeUaF1nv9M59oHiIJFNATfhTvmdeLS/ld8C5tC
+	 TkRrGpGjRQZHwWr+nLeGWp9cM1r4aZ+ZqERwlEV1KJbPZ86bbRVGyum4AxXDJypZB1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfNTA6ai;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzJBqNnj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55BB606CB4F;
-	Mon, 21 Dec 2026 17:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682666146496;
+	Mon, 21 Dec 2026 17:39:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfNTA6ai
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DD591F000DC;
-	Mon, 21 Dec 2026 17:39:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzJBqNnj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDAC11F000DE;
+	Mon, 21 Dec 2026 17:39:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874761;
-	bh=iUUQuzub2hXbDrgNEHOAaCgXMVCdvkSAHzpb9BzhhnM=;
+	s=k20260515; t=1797874763;
+	bh=u8IOw+Pv9RYXzPoO53lI14nGQmocj5o+m8ClbXMJt/4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NfNTA6aimZdBKuukPY5i8Qr0HJkJo3J6Pvv5MlwyIuWd/95pZ3QN2t8SgIqgKnTS3
-	 Bhxbelod+icWqUSNBiiGVDE99EwQuh/vMfDMRLcQtnCdXAnIclFtvqvpK6Y9HcPsPc
-	 06IRhcSB9XjVGO5yKmWiiALWNvtUWXu3xfpvpkkvUtUDXLRsjy21OTO6roeoR+0Fh9
-	 VY227Rkrlr7mJRz4iFXcXFK6ApBcTTdA9h2ORdzbgMjZ/92bXG4vif2oM/Jwc0Inl4
-	 WA2EpgBxFOoHSp8IuleskHvgUmFAPGuF/WSl0sUxJmZLBpEjKk0TopXLfm+aM7vl7P
-	 Hbvhk+IquoUpg==
+	b=mzJBqNnj8fPy4MXvYaqD5RDwqEjo0lex8YOAbCCzu68wn6CpKsIVHV1xi4YGJyJRJ
+	 IqpgbGcU4yntzpLYCjILRSklh3r57xh1wza6ldTX+rD2uERtg+m4QHqou/5pAWDye8
+	 p7djHSnA6qa7WbMRL9haMeSsYkrunecZw3HaFjaUa4/J/R+BB3MNfsXj6+iEdTIao3
+	 GkBfB8Ks05DuJQ0P1RjacX1mE0slika5Obg2dIy74oH02pq45KiXIHkTb10oTzHRfg
+	 2RP8DymjPTezu3wF34xMMrYZTsg/pzItTg6FQY9V6G0zIRyh/TaHaZUyAr3hbWYNp2
+	 fM0caxjPTow8Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tigran Mkrtchyan <tigran.mkrtchyan@desy.de>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+Cc: Alexandre Cassen <acassen@corp.free.fr>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	trond.myklebust@hammerspace.com,
-	anna@kernel.org,
-	linux-nfs@vger.kernel.org,
+	jhs@mojatatu.com,
+	xiyou.wangcong@gmail.com,
+	jiri@resnulli.us,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] nfs/flexfile: fix doc of nfs4_ff_layout_prepare_ds function
-Date: Mon, 21 Dec 2026 12:02:41 -0500
-Message-ID: <20261221171316.1184659-846-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests: tc-testing: test offload flags of reused matchall actions
+Date: Mon, 21 Dec 2026 12:02:42 -0500
+Message-ID: <20261221171316.1184659-847-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,282 +75,270 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tigran Mkrtchyan <tigran.mkrtchyan@desy.de>
+From: Alexandre Cassen <acassen@corp.free.fr>
 
-[ Upstream commit 4fa21ed1511a9ad3c348ac9ed32dc22a803ed1b7 ]
+[ Upstream commit 4b3a32b56e5bada8e05ddaba1340ade9d0f22679 ]
 
-fix mismatch between function doc description and actual code
-introduced in commit f06bedfa62d5 ("pNFS/flexfiles: don't attempt
-pnfs on fatal DS errors")
+Check that a skip_hw filter leaves the flags of an action it reuses
+unchanged, even when the filter add fails on a later action. Also check
+that a filter without skip_hw still cannot reuse a skip_hw action. The
+dummy device has no tc offload, so skip_hw stands in for skip_sw.
 
-Signed-off-by: Tigran Mkrtchyan <tigran.mkrtchyan@desy.de>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261021193222.1318333-3-acassen@corp.free.fr
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is **Linux v7.3.6**, HEAD `1a0388846138`. Its
-documentation says `nfs4_ff_layout_prepare_ds()` returns `NULL` on
-failure. The implementation returns `ERR_PTR(status)`, and all five
-direct callers check `IS_ERR(ds)`. The original mailing-list patch
-applies cleanly and produces the exact upstream correction. This
-qualifies under the requested documentation-fix exception. [Local
-comment](/home/sasha/linux-
-cve/fs/nfs/flexfilelayout/flexfilelayoutdev.c:361) · [Local error
-return](/home/sasha/linux-
-cve/fs/nfs/flexfilelayout/flexfilelayoutdev.c:418)
+The selftest should go into this tree (YES). It tests a kernel fix that
+7.3.6 already has, and it applies cleanly.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
+- **1.1** Record: [selftests: tc-testing] [test] Adds tdc cases checking
+  that a matchall filter reusing an existing action does not change that
+  action's offload flags.
+- **1.2** Record: Signed-off-by Alexandre Cassen (author) and Jakub
+  Kicinski (net maintainer, who applied it). Reviewed-by Simon Horman.
+  Link: patch.msgid.link/20261021193222.1318333-3-acassen@corp.free.fr.
+  No Fixes:, Reported-by:, Tested-by: or Cc: stable tag.
+- **1.3** Record: There is no bug description, because this is a test.
+  It covers three things:
+  - a skip_hw filter that reuses an action leaves that action's flags
+    alone;
+  - the same holds when the filter add fails on a later action;
+  - a filter without skip_hw still cannot reuse a skip_hw action.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `nfs/flexfile`, verb `fix`. Commit
-`4fa21ed1511a` corrects the documented failure return of the flexfiles
-data-server connection helper. |
-| 1.2 Tags | `Signed-off-by: Tigran Mkrtchyan
-<tigran.mkrtchyan@desy.de>` and `Signed-off-by: Anna Schumaker
-<anna.schumaker@hammerspace.com>`. These are the only trailers. The body
-names the originating commit directly. |
-| 1.3 Body | The author attributes the mismatch to `f06bedfa62d5`, which
-changed the failure return. The candidate reports no crash, reproduction
-steps, affected version, or user incident. |
-| 1.4 Hidden fix | The subject describes the full change. The diff edits
-one sentence of kernel-doc. |
+  skip_hw stands in for skip_sw because the dummy device has no offload.
+- **1.4** Record: Not a hidden kernel fix, since it only touches JSON
+  test data. It is patch 2/2 of a `[PATCH net]` series whose patch 1/2
+  is the kernel fix.
 
-### Phase 2 — Diff analysis
+## Phase 2: Diff analysis
+- **2.1** Record: One file, `tools/testing/selftests/tc-testing/tc-
+  tests/filters/matchall.json`, +71/-0. Three new JSON test objects
+  (230c, 1f7a, 9117). No kernel code.
+- **2.2** Record: The three cases are inserted between the existing
+  police skip_sw test and test "2638". Nothing existing changes.
+- **2.3** Record: These tests check the logic changed by the companion
+  fix, `tcf_action_init()` in `net/sched/act_api.c`:
+  - The fix only lets a filter's skip flags reach an action when the
+    filter creates that action (`init_res[i-1] == ACT_P_CREATED`).
+  - The existing mismatch check still applies.
+- **2.4** Record: I traced each case against this tree's
+  `act_api.c:1528-1560`:
+  - **230c:** gact 199 is reused, so the code hits `continue` before
+    setting SKIP_HW, and the action keeps no skip_hw flag. Pass.
+  - **1f7a:** 199 is reused without flag changes. The standalone action
+    200 then fails the standalone flag-mismatch check with -EINVAL,
+    giving exit 2, and 199 still has no skip_hw. Pass.
+  - **9117:** 199 was created with skip_hw. The second filter lacks
+    skip_hw, so `tc_act_skip_hw && !skip_hw` gives a mismatch, -EINVAL
+    and exit 2. Pass.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `fs/nfs/flexfilelayout/flexfilelayoutdev.c`,
-with one insertion and one deletion. The hunk edits the comment
-immediately above `nfs4_ff_layout_prepare_ds()`. |
-| 2.2 Before and after | The success description remains a connected
-data-server pointer. The failure description changes from `NULL` to an
-`ERR_PTR` value. The hunk contains no changed C statements. |
-| 2.3 Mechanism | This is a return-contract documentation error. Local
-mirror initialization failure uses the initial `-EAGAIN`. A failed
-connection supplies its status. Both reach `ds = ERR_PTR(status)` and
-then `return ds`. |
-| 2.4 Quality | The replacement describes both failure paths accurately.
-I rendered the documentation before and after the edit with `kernel-doc
--Werror`. Both runs passed, and the corrected output describes the error
-pointer. |
+  There is no runtime regression risk because no kernel code changes.
 
-### Phase 3 — Git history
+## Phase 3: Git history
+- **3.1** Record: The tested code path comes from `34d35b4edbbe8` ("deny
+  mismatched skip_sw/skip_hw flags…"), which is in HEAD. The companion
+  fix `9463e8d8c6922` was backported here as `6f2c6a4eee6ee` in v7.3.6,
+  and `act_api.c:1547-1549` contains its `init_res != ACT_P_CREATED`
+  check.
+- **3.2** Record: This commit has no Fixes: tag. The companion's Fixes:
+  target `34d35b4edbbe8` is in this tree.
+- **3.3** Record: HEAD's `matchall.json` is byte-identical to the file
+  at upstream `4b3a32b56e5ba~1`. This is standalone apart from the
+  kernel fix, which is already present.
+- **3.4** Record: The author also wrote the companion fix and later
+  act_api work (`7744652f1063a`, `38c6ccbde38ed`, among others). Those
+  are not needed for this test.
+- **3.5** Record: The only dependency is `6f2c6a4eee6ee`, which is
+  present. Without it, 230c and 1f7a would fail.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `95e2b7e95d43` introduced the `NULL` wording in 2016.
-`f06bedfa62d5` changed the failure assignment from `NULL` to
-`ERR_PTR(status)` in 2025. The mismatch first appeared in the v6.17
-mainline cycle. Ancestry checks place the change after v6.16 and in
-v6.17-rc1. |
-| 3.2 Originating commit | There is no `Fixes:` trailer. I followed the
-SHA in the body. `f06bedfa62d5` propagated connection errors so callers
-could recognize fatal failures and avoid a retry loop. It is an ancestor
-of local HEAD. |
-| 3.3 Related history | `5a46d2339a5a`, also in local HEAD, corrected
-remaining pointer checks in read-selection helpers. Later stripe and
-device-node changes altered the surrounding source. The documentation
-correction stands alone. |
-| 3.4 Author | Tigran Mkrtchyan authored both the error-propagation
-change and the read-selection follow-up. Local `MAINTAINERS` lists Anna
-Schumaker and Trond Myklebust for the NFS client. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:19335) |
-| 3.5 Dependencies | The semantic prerequisite is the error-pointer
-return already present here. The newer `mirror_ds` and `opnum` arguments
-visible in the upstream context are unnecessary for this edit. |
+## Phase 4: Mailing list
+- **4.1** Record: `b4 dig -a` shows one revision, posted to the net tree
+  as "[PATCH net 1/2] … / 2/2". Patchwork-bot shows it applied. Simon
+  Horman replied to both patches with Reviewed-by. I found no NAKs.
+- **4.2** Record: Reviewed by Simon Horman and applied by Jakub
+  Kicinski.
+- **4.3** Record: No bug report applies to the test itself. The
+  companion fix was found by code inspection after a Sashiko AI review
+  and reproduced on netdevsim.
+- **4.4** Record: This is a 2-patch series. Patch 1/2, the fix, is
+  already in this tree.
+- **4.5** Record: I found no stable-specific discussion beyond the
+  series being sent to net, which is the fixes tree.
 
-### Phase 4 — Mailing-list research
+## Phase 5: Code semantics
+- **5.1–5.4** Record: No kernel functions change. The test runs
+  `tcf_action_init()` through `tc filter add … matchall`, a netlink path
+  that needs CAP_NET_ADMIN, inside a tdc namespace.
+- **5.5** Record: The existing neighbour test (police skip_sw, exit 2)
+  uses the same `$DUMMY` and nsPlugin setup, so the infrastructure
+  exists here.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` recovered the October 2, 2026
-submission by author and subject after its patch-ID query returned a
-server error. `-a` found only v1. The downloaded thread contained one
-message, with no reviewer reply, objection, or stable nomination.
-[Original submission](https://lore.kernel.org/linux-
-nfs/20261002083748.2615982-1-tigran.mkrtchyan@desy.de/) |
-| 4.2 Recipients | `b4 dig -w` and the message headers identify both NFS
-client maintainers as recipients and `linux-nfs` on Cc. Anna Schumaker
-committed and signed the patch. The record contains no separate
-`Reviewed-by` or `Tested-by` endorsement. |
-| 4.3 Bug report | The candidate has no `Link:` or `Reported-by:`
-trailer. The submission describes the stale sentence. An affected end-
-user count is unverified. |
-| 4.4 Series | The submission is a single, unnumbered `[PATCH]`. It
-contains the same one-line replacement as the commit, with context
-matching the local `fail_return` version of the helper. |
-| 4.5 Stable discussion | Targeted stable-archive searches found no
-discussion of this documentation patch. An earlier thread records an
-error-path concern about the original **executable** change. The related
-read-selection fix is present locally. [Earlier stable
-discussion](https://lore.kernel.org/stable/2025082830-repulsive-written-
-dc45@gregkh/) |
+## Phase 6: Local tree
+- **6.1** Record: The tree is v7.3.6. Both the code under test and its
+  fix are present.
+- **6.2** Record: `git apply --check` succeeds, so it applies cleanly.
+  Test IDs 230c, 1f7a and 9117 do not already exist under `tc-tests/`.
+- **6.3** Record: The fix `6f2c6a4eee6ee` is present. There is no
+  earlier copy of these tests.
 
-### Phase 5 — Code semantics
+## Phase 7: Subsystem
+- **7.1** Record: tc-testing selftests for net/sched, an IMPORTANT
+  subsystem. The change itself only affects the test suite.
+- **7.2** Record: Development is active, and offload-flag handling has
+  been changing in 7.x.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `nfs4_ff_layout_prepare_ds()` is the sole documented
-function. |
-| 5.2 Callers | The five direct callers are
-`ff_layout_choose_ds_for_read()`, `ff_layout_pg_init_write()`,
-`ff_layout_read_pagelist()`, `ff_layout_write_pagelist()`, and
-`ff_layout_initiate_commit()`. Each checks `IS_ERR(ds)`. The read and
-write pagelist paths also extract `PTR_ERR(ds)` to classify fatal
-errors. [Read selection](/home/sasha/linux-
-cve/fs/nfs/flexfilelayout/flexfilelayout.c:899) · [Read
-I/O](/home/sasha/linux-cve/fs/nfs/flexfilelayout/flexfilelayout.c:2258)
-· [Write I/O](/home/sasha/linux-
-cve/fs/nfs/flexfilelayout/flexfilelayout.c:2349) |
-| 5.3 Callees | The helper uses `ff_layout_init_mirror_ds()` and
-`nfs4_pnfs_ds_connect()` to prepare the connection. On failure it
-records a data-server error, sends a layout error, conditionally marks
-the layout for return, and encodes the status in the returned pointer. |
-| 5.4 Reachability | An NFS direct read can reach page I/O, pNFS read
-dispatch, `ff_layout_read_pagelist()`, and this helper. The
-documentation defect is visible separately by reading the source or its
-rendered kernel-doc. [pNFS read dispatch](/home/sasha/linux-
-cve/fs/nfs/pnfs.c:3210) |
-| 5.5 Similar patterns | The sibling file-layout helper
-`nfs4_fl_prepare_ds()` genuinely returns `NULL` on failure. Its comment
-matches its implementation. The proposed correction is specific to
-flexfiles. [Sibling helper](/home/sasha/linux-
-cve/fs/nfs/filelayout/filelayoutdev.c:247) |
+## Phase 8: Impact and risk
+- **8.1** Record: Affects only people running tdc, such as CI and
+  distribution test farms.
+- **8.2/8.3** Record: No runtime trigger and no kernel failure mode. The
+  benefit is regression coverage for a behaviour fix that 7.3.y already
+  shipped.
+- **8.4** Record: The benefit is modest: it locks in the 7.3.6 fix and
+  keeps 7.3.y tdc in sync with mainline. The risk is essentially zero
+  (JSON only, clean apply, every case passes on this tree's code by
+  inspection). Overall the ratio is favourable.
 
-### Phase 6 — Local applicability
+## Phase 9: Synthesis
+- **For:** It is the test half of a 2-patch net series whose fix is
+  already in this tree. It applies cleanly to an identical file, adds no
+  kernel code, and was reviewed by Simon Horman. On this tree's code,
+  every case should pass.
+- **Against:** It does not fix a bug on its own.
+- **Unresolved:** I did not run tdc. The pass/fail results above come
+  from reading `act_api.c`.
 
-| Step | Record: |
-|---|---|
-| 6.1 Defect present | `git describe HEAD` returned `v7.3.6`, consistent
-with the Makefile. The stale sentence is at line 361 and the error-
-pointer assignment at line 418 of the same local file. |
-| 6.2 Backport difficulty | Plain `git apply --check` on the committed
-diff fails because its surrounding `opnum` prose differs. The original
-posted patch passes `git apply --check` and applies cleanly to a copy of
-the local file. A three-way file merge of the upstream commit also
-succeeds. Both produce byte-identical output. |
-| 6.3 Related fixes | The local tree contains the return-value
-conversion and the read-selection follow-up. Inspection of HEAD and its
-rendered kernel-doc confirms the obsolete sentence persists. |
+Stable rules checklist:
+1. Correct and tested: PASS (reviewed, the author ran it against the
+   fix, and each case checks out against local code)
+2. Real bug: PASS indirectly (it covers the real flag-propagation bug
+   fixed by `6f2c6a4eee6ee`)
+3. Important: PASS for a test that goes with a fix (the fixed bug
+   silently stopped a software filter from running its action)
+4. Small: PASS (+71, one JSON file)
+5. No new features or APIs: PASS
+6. Applies: PASS (clean)
 
-### Phase 7 — Subsystem context
+- **9.3** Record: Not a classic exception category. It is a selftest
+  that goes with a fix already backported.
+- **9.4** Record: Taking the test half of a series whose fix is already
+  in the tree is normal practice. It keeps tdc coverage in line with the
+  kernel behaviour 7.3.6 already has, at no runtime risk.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to the NFS client’s pNFS
-flexfiles layout driver. Its build is controlled by
-`CONFIG_PNFS_FLEXFILE_LAYOUT`, which depends on `NFS_V4`.
-[Kconfig](/home/sasha/linux-cve/fs/nfs/Kconfig:129) |
-| 7.2 Activity | The latest 20 local `fs/nfs` commits include flexfiles
-retry, fallback, and striping fixes. The return convention is
-established in the local implementation and callers. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | The direct beneficiaries are developers
-reading or maintaining the stable flexfiles client. The documentation
-currently gives them the wrong failure test. |
-| 8.2 Trigger | Reading the source or rendering the function
-documentation exposes the defect. Ordinary file I/O can reach the
-helper. No runtime failure attributable to the stale sentence was
-identified. |
-| 8.3 Severity | **LOW**. The verified failure is inaccurate developer-
-facing documentation. All five current callers already recognize error
-pointers. |
-| 8.4 Risk and benefit | The benefit is modest and concrete: a reader
-can choose the correct failure test. Runtime regression risk is
-negligible because the verified backport changes only comment text. |
-
-### Phase 9 — Synthesis and stable rules
-
-**9.1 Record:** The case for backporting is the demonstrably false
-return contract, a one-line correction, and a tested application to this
-checkout. The limitations are low severity, no demonstrated runtime
-impact, and the context mismatch in the committed diff. Independent
-runtime testing and the number of readers affected are unverified.
-Neither drives the decision.
-
-**9.2 Record:**
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both failure paths agree with
-the edit. The corrected kernel-doc rendered successfully. |
-| Fixes a real defect affecting users | PASS | The source and rendered
-documentation give readers an incorrect failure value. |
-| Fixes an important runtime issue | FAIL | Documentation severity is
-low. The executable retry and pointer-check fixes are separate commits.
-|
-| Small and contained | PASS | One comment line in one file. |
-| No new feature or API | PASS | The diff changes neither declaration
-nor implementation. |
-| Applies to the local tree | PASS | The posted equivalent applies
-cleanly. A three-way merge independently produced the same result. |
-
-**9.3 Record:** The requested **documentation-fix exception** applies.
-The local stable rules exclude trivial changes without user benefit.
-Here the changed word determines how a caller must test the result.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:15)
-
-**9.4 Record:** Backport the one-line correction to v7.3.6. The original
-submission supplies the matching local context.
-
-### Verification
-
-- **Phase 1.** Path-limited subject lookup and `git show
-  --format=fuller` identified `4fa21ed1511a`, its body, author,
-  committer, and two trailers.
-- **Phase 2.** `git show --numstat --patch` confirmed `+1/−1`.
-  Inspection of both function bodies verified the return paths. Before-
-  and-after `tools/docs/kernel-doc -Werror` runs verified the rendered
-  text.
-- **Phase 3.** Line-limited `git blame`, `git show` on both functional
-  commits, release and HEAD ancestry checks, path-limited file and
-  author histories, and `MAINTAINERS` established provenance, release
-  timing, related fixes, and maintainer roles.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes.
-  Direct web opens failed, but the downloaded mbox supplied the message,
-  recipients, and posted diff. Lore archive queries checked revisions,
-  the candidate subject, and the earlier stable discussion.
-- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and source
-  inspection located the five callers, their error tests, pNFS dispatch,
-  connection handling, and the sibling helper.
-- **Phase 6.** Checked HEAD, the Makefile, local file history, and the
-  source itself. Tested plain patch application and a three-way file
-  merge. A byte comparison verified that the temporary backport differed
-  from HEAD by exactly the upstream sentence replacement.
-- **Phase 7.** Inspected the NFS Kconfig, Makefiles, maintainer entry,
-  and latest 20 local NFS commits.
-- **Phase 8.** Compared the complete candidate diff with the five caller
-  checks and the generated documentation. No kernel runtime test was
-  performed.
-- **Phase 9.** Compared those results with the local stable rules and
-  the documentation exception specified for this review.
+## Verification
+- [Phase 1] Read the commit tags: Reviewed-by Simon Horman, Link to the
+  -3 msgid (patch 2/2), no Fixes:.
+- [Phase 2] Diff: one JSON file, three new test objects, +71 lines, no
+  kernel code.
+- [Phase 2] Traced 230c, 1f7a and 9117 through
+  `net/sched/act_api.c:1528-1560` in HEAD: all three pass with the fix
+  present.
+- [Phase 3] `git log linus-next --author=Cassen`: companion fix
+  `9463e8d8c6922`, selftest `4b3a32b56e5ba`.
+- [Phase 3] `git log v7.3.5..HEAD --grep`: fix backported as
+  `6f2c6a4eee6ee`. I also confirmed the `init_res != ACT_P_CREATED`
+  check at `act_api.c:1548`.
+- [Phase 3] `merge-base --is-ancestor 34d35b4edbbe8 HEAD`: present.
+- [Phase 3] `git diff HEAD 4b3a32b56e5ba~1 -- matchall.json`: empty, so
+  the file is identical.
+- [Phase 4] `b4 dig -a`: single v1 "[PATCH net 1/2]" series, Horman
+  replies on both patches, patchwork-bot shows it applied.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: clean. Grep for
+  the three IDs: no collisions.
+- UNVERIFIED: I did not run the tdc tests in a namespace.
 
 **YES**
 
- fs/nfs/flexfilelayout/flexfilelayoutdev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../tc-testing/tc-tests/filters/matchall.json | 71 +++++++++++++++++++
+ 1 file changed, 71 insertions(+)
 
-diff --git a/fs/nfs/flexfilelayout/flexfilelayoutdev.c b/fs/nfs/flexfilelayout/flexfilelayoutdev.c
-index b10c6de2f6d59..f24f5873e51c2 100644
---- a/fs/nfs/flexfilelayout/flexfilelayoutdev.c
-+++ b/fs/nfs/flexfilelayout/flexfilelayoutdev.c
-@@ -391,7 +391,7 @@ ff_layout_get_mirror_ds(struct pnfs_layout_hdr *lo,
-  * device error so that the server can tell which class of I/O the client
-  * was unable to send to the mirror.
-  *
-- * Returns a pointer to a connected DS object on success or NULL on failure.
-+ * Returns a pointer to a connected DS object on success or an ERR_PTR value on failure.
-  */
- struct nfs4_pnfs_ds *
- nfs4_ff_layout_prepare_ds(struct pnfs_layout_segment *lseg,
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/filters/matchall.json b/tools/testing/selftests/tc-testing/tc-tests/filters/matchall.json
+index f8d28c415bc3f..6b3eea401fc83 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/filters/matchall.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/filters/matchall.json
+@@ -481,6 +481,77 @@
+             "$TC actions del action police index 199"
+         ]
+     },
++    {
++        "id": "230c",
++        "name": "Keep the flags of a gact action reused by a matchall filter with skip_hw",
++        "category": [
++            "filter",
++            "matchall"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DUMMY ingress",
++            "$TC filter add dev $DUMMY parent ffff: handle 0x1 prio 1 protocol ipv4 matchall action gact pass index 199"
++        ],
++        "cmdUnderTest": "$TC filter add dev $DUMMY parent ffff: handle 0x2 prio 2 protocol ipv4 matchall skip_hw action gact pass index 199",
++        "expExitCode": "0",
++        "verifyCmd": "$TC actions get action gact index 199",
++        "matchPattern": "skip_hw",
++        "matchCount": "0",
++        "teardown": [
++            "$TC qdisc del dev $DUMMY ingress"
++        ]
++    },
++    {
++        "id": "1f7a",
++        "name": "Keep the flags of a gact action reused by a rejected matchall filter with skip_hw",
++        "category": [
++            "filter",
++            "matchall"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DUMMY ingress",
++            "$TC actions add action gact pass index 200",
++            "$TC filter add dev $DUMMY parent ffff: handle 0x1 prio 1 protocol ipv4 matchall action gact pass index 199"
++        ],
++        "cmdUnderTest": "$TC filter add dev $DUMMY parent ffff: handle 0x2 prio 2 protocol ipv4 matchall skip_hw action gact pass index 199 action gact pass index 200",
++        "expExitCode": "2",
++        "verifyCmd": "$TC actions get action gact index 199",
++        "matchPattern": "skip_hw",
++        "matchCount": "0",
++        "teardown": [
++            "$TC qdisc del dev $DUMMY ingress",
++            "$TC actions del action gact index 200"
++        ]
++    },
++    {
++        "id": "9117",
++        "name": "Reject the reuse of a skip_hw gact action by a matchall filter without skip_hw",
++        "category": [
++            "filter",
++            "matchall"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DUMMY ingress",
++            "$TC filter add dev $DUMMY parent ffff: handle 0x1 prio 1 protocol ipv4 matchall skip_hw action gact pass index 199"
++        ],
++        "cmdUnderTest": "$TC filter add dev $DUMMY parent ffff: handle 0x2 prio 2 protocol ipv4 matchall action gact pass index 199",
++        "expExitCode": "2",
++        "verifyCmd": "$TC filter get dev $DUMMY parent ffff: handle 2 prio 2 protocol ipv4 matchall",
++        "matchPattern": "^filter parent ffff: protocol ip pref 2 matchall.*handle 0x2.*",
++        "matchCount": "0",
++        "teardown": [
++            "$TC qdisc del dev $DUMMY ingress"
++        ]
++    },
+     {
+         "id": "2638",
+         "name": "Add matchall and try to get it",
 -- 
 2.53.0
 
