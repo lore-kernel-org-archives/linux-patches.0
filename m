@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869041;
-	b=RGMiJHojsB85yUcmIgv09bctgXEvFaWUITl5q3ewiWkC/UCs3g245LxaA8P6xre2yjy6
-	 //g0daWhkpjBE9xJ9jH/WXovLUEI4wJjQ1zUFXf0Gd+useTf1crQQgclR3Df4b41StNBL
-	 fEc2vhXVNMrN+mW4eX/cHk1lbYNyUPsGZredzsq64ynKKTIgkhWzEHLnoFiaqT4hcKyrU
-	 4Whh2zXjr6lJzzpK1w8JAgGRtuIheHDswKsGiynkAQHSzSa3Od1XdbLrcU/AbpHMpmAtc
-	 OjAIIfGCfUlBonQBOBcVTKyXdMiiPIOUYbCa6mCbPvPGXAAyP3CVEjDS44yaT8Zcv6w==
+	t=1797869044;
+	b=RkPIWjJ4/wq5pKYcu8nqQOoA5O43CyDbOdiLnNN+mofT1iUOHyb5SbM+d5bcS+PRK7wd
+	 +URM/sBxYPN8n/fBkSm6Tw3NaMLepbmqsQ+gOCjUpSADLM955PVlz+3eXb6S6O6/tDBIT
+	 I4Guk8mzt58MeylnMN1+xkZaih+ePCKbDOfFpONXXiGLkuMfw048Bh7KraGMeJPBVSd18
+	 tqAv9Pxd7LYS0PpE7FmOk69QBsf1Jm7EchttDxkScBUy2Z2v+OMSMYbHlxWQ0qxyildp7
+	 sMLm/rq6igVojDXoEyao/rd5qoCg0jc4NbONY/gGX5Ar8awBm9rB+mefftvswH+g0dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869044;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I3nx3/Fqry0YQxBDMQ2ERsaWb9OKcxZfa69KQkTkjc4=;
-	b=4nbairmCmuQ/XWPtYJk24ONm20ejfNZFj2nP3p/1bNdPKiNtdE1jByYUWSG4sOof1yOh
-	 P79Lh6Ckg71eQrSlke3Iv6IAYzFmekWJkC+oiJik/2ZwXE1j2Wy87al4mvcLLGFf3A5G3
-	 BE+HiPDtAmjfb4lg65HRKkyk1efunl7nqni/vUbVdhdrUdWANBY0vCrk0luMH6gFNKc7V
-	 mc0p0kzT9Usal8DWK5sFVM5wveIAdrP28nrWGjOefRel1otXVvRSH5eQjag95rFaT3VLY
-	 B5YpiKCibRKVA2HX+DkreVjOPzMjex8EqTyzT1EYXaeApRk/Q43ZRoSLti6sEMeuBoA==
+	bh=HOpv5FXw/IcHwiU0XdfKbI3kDr1bQ5V4edT4R2zINX8=;
+	b=4c15tltxYeudDln1Kz25L71XmkBUv01NISrN6IkpFeE4o784B1wvYORVq6dJKW5PxwC8
+	 ytRZKKTmZJbChwekCM+bRwTKCZ4OVtWJQEG6BPa6iXh4qkAQGK5arvyIWm6yF/a9hof2+
+	 93trc75lz301+ibw1qccgxv885zUW2J7HSLYj8b2e02yyN1MzwIQ4sPKu31m7UDLravrK
+	 6TmsNh25Cm+FVWYGeoWC1mnW8AEGl698D2zk96/rmVN4NSpmo5IXTK/dgfNzyw1JAzy7V
+	 FYsW6evp9NRjWOvSOZegB8OkS4lKzcb5L3TabPen6JdQToCd1CiGimR9drCOAPnb46Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q+psUlA6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zdqgvYEY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFB8606A31A;
-	Mon, 21 Dec 2026 16:04:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246B2606A333;
+	Mon, 21 Dec 2026 16:04:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q+psUlA6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA3871F000D9;
-	Mon, 21 Dec 2026 16:04:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zdqgvYEY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 820AE1F000D9;
+	Mon, 21 Dec 2026 16:04:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869041;
-	bh=I3nx3/Fqry0YQxBDMQ2ERsaWb9OKcxZfa69KQkTkjc4=;
+	s=korg; t=1797869044;
+	bh=HOpv5FXw/IcHwiU0XdfKbI3kDr1bQ5V4edT4R2zINX8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q+psUlA6sqjY2XhyoACKNdImRYnAoIoy60b2JGQAwIRvsUQL5HrDTJSeHEVHutG3y
-	 wTICKdge8p6cXfU+qjSY1nEJ/37yzUjOUKRVH8LcliKMYg0QtYUraP4+Tiu7RwfJgS
-	 cUQ4da+nNFKkEMt+L30NxjCGzLOVI+MSth6hdPwU=
+	b=zdqgvYEYL4vixm5at3gpZYklFcyuRW08za7uLuPuJqU2jK+PfJeFl+jnZNVq+rMLi
+	 kGwvCqiWk0yrHK+iuVfwHPI1pIWLYeS5dzOIiuBY6gWPIdS7wlJHEvg45wtFzEHjQC
+	 SyBI2dfOGDkU8meJrBSuPScFw69AaZPSwiGmZDWQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Claudio Imbrenda <imbrenda@linux.ibm.com>,
 	Janosch Frank <frankja@linux.ibm.com>,
 	Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: [PATCH 7.3 238/359] KVM: s390: Fix race in gmap_clear_young_pte()
-Date: Mon, 21 Dec 2026 16:52:18 +0100
-Message-ID: <20261221155111.584890335@linuxfoundation.org>
+Subject: [PATCH 7.3 239/359] KVM: s390: Fix soft-dirty handling in _gmap_link()
+Date: Mon, 21 Dec 2026 16:52:19 +0100
+Message-ID: <20261221155111.610161225@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,65 +70,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Claudio Imbrenda <imbrenda@linux.ibm.com>
 
-commit ef02de98f5bb5336a4fa46a765ebb17fb8931d7b upstream.
+commit 1809605fc3ffbd8cbad2346562bfd9d14ea85dcf upstream.
 
-In gmap_clear_young_pte(), pte is being READ_ONCE() outside of the lock
-for an opportunistic check, and then the same value is reused inside
-the lock without checking again.
+When resolving a fault in the slow path, via _gmap_link(), the
+soft-dirty bit of the old entry is used for the new entry, overwriting
+whatever value it had.
 
-If the actual value of the pte has changed between the opportunistic
-check and the lock, a stale value for pte is used and written to the
-pte.
+If the new entry would have set the soft-dirty bit, it is overwritten
+with the old value, potentially losing the soft-dirty status.
 
-Fix by reading the value of the pte again inside the lock, and
-performing the check again.
+Fix by ORing the soft-dirty bit in the new entries with the old one. This
+way a soft-dirty entry stays soft-dirty, but a previously clean page
+can become soft-dirty.
 
-Fixes: a2c17f9270cc ("KVM: s390: New gmap code")
+Also fix improper check of the old crste. Use crste_none() instead of
+the improper open coded comparison to _CRSTE_EMPTY(oldval.h.tt).
+
+Fixes: 94fd9b16cc67 ("KVM: s390: KVM page table management functions: lifecycle management")
+Fixes: 45921d0212d4 ("KVM: s390: Fix gmap_link()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
 Reviewed-by: Janosch Frank <frankja@linux.ibm.com>
 Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/s390/kvm/gmap/gmap.c |   26 +++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ arch/s390/kvm/gmap/gmap.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 --- a/arch/s390/kvm/gmap/gmap.c
 +++ b/arch/s390/kvm/gmap/gmap.c
-@@ -298,19 +298,23 @@ static long gmap_clear_young_pte(union p
- 		return 0;
- 
- 	pgste = pgste_get_lock(ptep);
--	if (!pgste.prefix_notif || gmap_mkold_prefix(p->gmap, gfn, end)) {
--		new = pte;
--		new.h.i = 1;
--		new.s.y = 0;
--		if ((new.s.d || !new.h.p) && !new.s.s)
--			folio_set_dirty(pfn_folio(pte.h.pfra));
--		new.s.d = 0;
--		new.h.p = 1;
-+	pte = READ_ONCE(*ptep);
-+	if (pte.s.pr && (pte.s.y || !pte.h.i)) {
-+		if (!pgste.prefix_notif || gmap_mkold_prefix(p->gmap, gfn, end)) {
-+			new = pte;
-+			new.h.i = 1;
-+			new.s.y = 0;
-+			if ((new.s.d || !new.h.p) && !new.s.s)
-+				folio_set_dirty(pfn_folio(pte.h.pfra));
-+			new.s.d = 0;
-+			new.h.p = 1;
- 
--		pgste.prefix_notif = 0;
--		pgste = __dat_ptep_xchg(ptep, pgste, new, gfn, walk->asce, uses_skeys(p->gmap));
-+			pgste.prefix_notif = 0;
-+			pgste = __dat_ptep_xchg(ptep, pgste, new, gfn, walk->asce,
-+						uses_skeys(p->gmap));
-+		}
-+		p->young = 1;
- 	}
--	p->young = 1;
- 	pgste_set_unlock(ptep, pgste);
- 	return 0;
- }
+@@ -716,7 +716,7 @@ static int _gmap_link(struct kvm_s390_mm
+ 		pgste = pgste_get_lock(f->ptep);
+ 		oldpte = *f->ptep;
+ 		newpte = _pte(f->pfn, f->writable, f->write_attempt | oldpte.s.d, !f->page);
+-		newpte.s.sd = oldpte.s.sd;
++		newpte.s.sd |= oldpte.s.sd;
+ 		oldpte.s.sd = 0;
+ 		if (oldpte.val == _PTE_EMPTY.val || oldpte.h.pfra == f->pfn) {
+ 			pgste = gmap_ptep_xchg(gmap, f->ptep, newpte, pgste, f->gfn);
+@@ -732,8 +732,8 @@ static int _gmap_link(struct kvm_s390_mm
+ 			newval = _crste_fc1(f->pfn, oldval.h.tt, f->writable,
+ 					    f->write_attempt | oldval.s.fc1.d);
+ 			newval.s.fc1.s = !f->page;
+-			newval.s.fc1.sd = oldval.s.fc1.sd;
+-			if (oldval.val != _CRSTE_EMPTY(oldval.h.tt).val &&
++			newval.s.fc1.sd |= oldval.s.fc1.sd;
++			if (!crste_none(oldval) &&
+ 			    crste_origin_large(oldval) != crste_origin_large(newval))
+ 				return -EAGAIN;
+ 			f->crste_region3 = is_pud(newval);
 
 
