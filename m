@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874521;
-	b=Oz89F4WXRkbGJbrl5P7csl9q7kWN2V4ClD8rHr4e0p3LrRlJho0m3vatwsVfcq66CEhm
-	 y/s1z+dicrhL3zCUSS4j/9T9YZi38mfayWMhJOsk5be3WF/EgBi9LUNjDGuOsst1eGn1a
-	 zk1VTVJJhuqJzQLfT0KuulRv+dYoAb6XPuAniCD4dcpVw1rfSpRFZ8M6ISQ9VBMf4Qrtk
-	 E592OtV4AdHXWgZYN1WbEsC/6nbNR2nnSGZDT9Xzbl62UMo8pFnB4RyIa8ebWkj67xBUs
-	 4NcXq7uZYjrfRfVeLO6Gr5kMhX2scUcBo0EWwD4Oez4L9AVGpejHN3aWV4xzJCk+bEQ==
+	t=1797874523;
+	b=YOq9l/8EOztO5uPwE01X0FslrWuPPxZnmErAGMBz5qchnX6AimgzillCgS8i1XvEZ5l9
+	 Eds+EGgsyeRAzL7mehWAnXDVT/uSW8fLKZgmzBU/Pj1oSS3CVE+SPfJD5dbE1qSkQ1RAt
+	 PRtKHEVyR3xXZuoqGOFN61NAP9JAMwFpjLpVeB2ySSYIciwHm1tLko+b0fglRhwZfZl9/
+	 5/yfyXDJEYrv7efzEFI4VBzq4T6hIlkeeOcP2W35CpNrldhrufpidptIoPQ1v0ZiJewpg
+	 jp99EZ4DO9hDxEE/3gFVur7CzTMDFzKRfGQstY5H7dlfsAn8sUHAqHSKEDcBenKXB9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874523;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=anMbMtxs8NbwCJgSfiqGzT/FPHy6+rGdVmK+HMa9q6c=;
-	b=vYK3XFCabczZDxv6DGzLS/IrDfZhs9LKxVEqvldJ9PdkLvHkd/lWTHFyLSaW2nlvbOpq
-	 7csVdGqhf0/WGXXGHeSKPTxTeTWKQVgOCqdMrbeR2VBcfQy85UFg7vbaqFAN9K6oaUuNu
-	 +7K7UJBGHFf/OpEq4YWbJn7Qc6drcbmkCACtzQRn9Mt8jKs3vZ+KPmMct+seRUhhwZGEF
-	 P277lj11akKYLPUcRsDLeX8woX9aQQq5uonBLjLEBmJtbGo7qL/rvfU1QfTbZHA4hGZFz
-	 tmQTvr5JrO6OoQsfHsJM+QasV7vzRVKDuOrRCEABAd9Tniy+Hn96ihvf/opuLH7T+AQ==
+	bh=UJrljBjSL9pR9Z4pAGZK8UqZINEXGi3g0GRhIIdHH2c=;
+	b=rKHiOymKohJS6dCjaycOOGASYzpx6EKNazrz5hsmzSAPa2BAXrAG7V+bKqZ/9Q6ZFh/+
+	 2p+1oZxF5EllTcZsSJxV7PQHlGrdOSCrBMIx/ZuyGkLlqBbyPAm5yrvgdykuP74f325gK
+	 GrTrtraCX+I7KuqN/ZRMl6v4etFxxNBvON0XttGDjMJ5JzOXuthfnKM58Zbi1nxUlEmd0
+	 XWs1qnuKDAL7xyGbGLnsAjSaZ10ZDBoT5gh50HhfGE4oV+nVwf5D/B2IPolv0G1XLGewc
+	 mbiMbq+tTLKh+fxeUBiPQphkgUT5ucKU7RVLTMzKiWqTgYvDT1Nc5eFOaucXvktulLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu23gJc4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ntez5XKO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88D8606F3AB;
-	Mon, 21 Dec 2026 17:35:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8623C60AB5D0;
+	Mon, 21 Dec 2026 17:35:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu23gJc4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F5C11F000DA;
-	Mon, 21 Dec 2026 17:35:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ntez5XKO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BB481F000DB;
+	Mon, 21 Dec 2026 17:35:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874521;
-	bh=anMbMtxs8NbwCJgSfiqGzT/FPHy6+rGdVmK+HMa9q6c=;
+	s=k20260515; t=1797874523;
+	bh=UJrljBjSL9pR9Z4pAGZK8UqZINEXGi3g0GRhIIdHH2c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lu23gJc4XbglNR34zOOqtMn4VE3g72qn4Qp9AmSG3BPDVrNB68N/UQrkZYazW2n1C
-	 CMQC62NCZOetlIGB0DQqlz98n1AVcyRMw/MWG/Wq8fiyGOgUqCPKWQYRVhHFmRStal
-	 0Cl0hUt+eCGZdyQsS9/Py2fgwMwfZ8vtWcRq2uAsA0BeD61RmZLDoiOelEuGnfO2k5
-	 iJNQ4PzpP2Eo/yCaldgdpo0BiGhQ8RGQJxhWamD739qNqvUm6+hq8kv4aQy9ns+TN9
-	 JF4p0RYSsMaQffIcuR1jX1g83qa82DI8T5PGuNmTv2sQBfPXm83p8bTmGkyrh/tKY6
-	 8RO6StDNfeaJw==
+	b=Ntez5XKOckoOD7AoDXBZqUo4BLVVIP2PIe2mf2zeFwLtbxLpcx6IVRjALQ0ozJnKA
+	 XH9j5tzt5vkQrdgqVHl+cDlgaWRZItAE0Ti86Y0nixCx3vkocA8JSFwGI9eNXv6r2F
+	 kvvnIvblkLwmlVKIYp4hT2OD3+NQm1flstNhVyQrw49ucTXO8cHpz3cI7ithTX8z0h
+	 /JKd3XYiZ7fTb/6m+3nTEFMH3gH9qQlqTd4UX8nYIV0AQP6bJT2PA6sQ2Blavh05wC
+	 UgPDBUYjRqBJAe4hj7Kts8BaEJ2++BIbsyIYKt4M1tK/QVMfym6FLiQ2m5n0KJp2W3
+	 K0mSNsuGwafNg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cristian Deluxe <me@cristiandeluxe.dev>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Manuel Fombuena <fombuena@outlook.com>,
+	Lee Jones <lee@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	tony0620emma@gmail.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	pavel@ucw.cz,
+	linux-leds@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw88: 8703b: complete the card-disable to card-emulation transition
-Date: Mon, 21 Dec 2026 12:00:30 -0500
-Message-ID: <20261221171316.1184659-715-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] leds: st1202: Give the channel current ceiling a single helper
+Date: Mon, 21 Dec 2026 12:00:31 -0500
+Message-ID: <20261221171316.1184659-716-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,395 +70,366 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cristian Deluxe <me@cristiandeluxe.dev>
+From: Manuel Fombuena <fombuena@outlook.com>
 
-[ Upstream commit 43f6347e8bbe947d664f2ec3667c6cb6fb5e447e ]
+[ Upstream commit e264a106d8fc45fd82891cb0c4f8bd9e2c48c152 ]
 
-On an RTL8723CS the driver cannot power the MAC on after a warm reboot:
-the power-on sequence waits forever for power ready and probe fails.
+The channel current register is 8 bits wide, while max_brightness comes
+from the device tree and can be larger. The brightness, pattern and
+blink paths each apply that limit on their own, open-coding the same
+min_t() against U8_MAX, and the blink path previously drifted from the
+others by ignoring max_brightness altogether.
 
-  rtw88_8723cs mmc2:0001:1: failed to poll offset=0x6 mask=0x2 value=0x2
-  rtw88_8723cs mmc2:0001:1: mac power on failed
+Move the limit into st1202_iled_max() and use it in all three places.
+Each path programs the same value as before: the LED core already limits
+brightness to max_brightness, so capping it against st1202_iled_max() in
+st1202_led_set() gives the same result as capping it against U8_MAX.
 
-trans_carddis_to_cardemu_8703b has a single entry, clearing the hardware
-power-down bit. Its sibling trans_carddis_to_cardemu_8723d has six more,
-and 8822b and 8822c carry the same SDIO pair: withdraw the SDIO suspend
-request on local register 0x86 and wait for the interface to leave the
-suspended state, clear the WL suspend bit alongside the power-down bit,
-and take the 12H LDO out of sleep mode. The transition is the reverse of
-trans_cardemu_to_carddis_8703b, which sets 0x23[4] and asks the
-interface to suspend, so with those operations missing neither is ever
-undone.
-
-The chip then comes back with the WLAN MAC unpowered while the SDIO
-function still enumerates and CMD52 still works, and nothing in the
-sequence wakes it. rtw_mac_pre_system_cfg() does not cover it either: it
-returns early for 8051 wcpu chips, of which this is one.
-
-It survives a reboot on any board where WL_REG_ON is the only reset the
-host has and the chip's rail is not switchable. On the Denver TAQ-102
-the pwrseq reset line, the BT enable line, the 32.768 kHz clock and
-every switchable PMIC rail were each toggled against a wedged chip and
-none of them cleared it, while the vendor driver recovered it every
-time.
-
-Take the operations 8723d has and this table lacks. That table's USB-only
-and PCI-only entries are left out: this chip has no such variant.
-
-Tested on an RTL8723CS over SDIO: recovers a chip left wedged by a
-previous boot, and survives repeated warm reboots and loader-mode flash
-cycles.
-
-Signed-off-by: Cristian Deluxe <me@cristiandeluxe.dev>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/178914109042.64584.1377616159988360897@cristiandeluxe.dev
+Signed-off-by: Manuel Fombuena <fombuena@outlook.com>
+Assisted-by: LLM
+Link: https://patch.msgid.link/GV1PR08MB8497935DA426302FB808A81EC5BA2@GV1PR08MB8497.eurprd08.prod.outlook.com
+Signed-off-by: Lee Jones <lee@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `43f6347e8bbe` to the checked-out Linux `v7.3.6` tree.** Its
-RTL8723CS driver has the exact one-command power transition that left
-Wi-Fi unavailable after a warm reboot on the Denver TAQ-102. The fix
-restores the SDIO wake sequence, was tested on that hardware, and
-applies cleanly without the companion patch.
+**Backport `e264a106d8fc` to the checked-out v7.3.6 tree.** The commit
+message says the LED core always limits brightness before calling the
+driver. In this tree, a second brightness request can bypass that limit
+while an earlier update is queued. With a board ceiling of 32 and a
+request of 255, a test using the local core and driver functions
+recorded a channel-current write of **255 before the patch and 32 after
+it**. The test used a mock register. [LED core queue
+path](/home/sasha/linux-cve/drivers/leds/led-core.c:312) · [Driver
+current write](/home/sasha/linux-cve/drivers/leds/leds-st1202.c:210)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `wifi: rtw88: 8703b`. The verb is
-  “complete.” The stated intent is to bring the chip out of card-disable
-  before the driver tries to activate the MAC.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Cristian
-  Deluxe <me@cristiandeluxe.dev>`, `Acked-by: Ping-Ke Shih
-  <pkshih@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-  <pkshih@realtek.com>`, and the `Link` below. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, or `Cc` trailers. The
-  author describes the hardware test in the body. [Original submission](
-  https://patch.msgid.link/178914109042.64584.1377616159988360897@cristi
-  andeluxe.dev)
-- **1.3 Record:** The author reports that SDIO still enumerated and
-  CMD52 worked after warm reboot, but MAC register `0x06` never asserted
-  power-ready bit 1. Probe failed. The vendor driver could recover the
-  same device. The commit body gives no kernel version. The cover letter
-  identifies the test kernel as `7.3.0-rc2` and the board as a Denver
-  TAQ-102. [Hardware report and test
-  conditions](https://lore.kernel.org/linux-
-  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
-- **1.4 Record:** This is a functional fix. The failed poll, failed
-  probe, and recovery of a previously wedged device give a concrete
-  before-and-after result.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `leds: st1202:`. Action verb **Give**. The
+stated intent is to share one channel-current ceiling across brightness,
+pattern and blink operations. |
+| 1.2 Tags | `Signed-off-by: Manuel Fombuena <fombuena@outlook.com>`,
+`Assisted-by: LLM`, `Link:` to the original submission, and `Signed-off-
+by: Lee Jones <lee@kernel.org>`. There are no `Fixes`, `Reported-by`,
+`Tested-by`, `Reviewed-by`, `Acked-by` or stable Cc trailers. [Original
+submission](https://patch.msgid.link/GV1PR08MB8497935DA426302FB808A81EC5
+BA2@GV1PR08MB8497.eurprd08.prod.outlook.com) |
+| 1.3 Body | The author describes an 8-bit current register, a firmware-
+supplied maximum and a historical blink bug. The message claims
+identical register values after factoring out the limit. It gives no
+affected version, crash, or failing example for this commit. |
+| 1.4 Hidden fix | The claim holds for pattern, blink and brightness
+requests that reach the ordinary core clamp. It fails for a queued
+brightness request. The new driver-side clamp enforces the board ceiling
+on that path. |
 
-### Phase 2 — Diff and fix quality
+### Phase 2 — Diff
 
-- **2.1 Record:** One hunk changes one static command table,
-  `trans_carddis_to_cardemu_8703b[]`, in
-  `drivers/net/wireless/realtek/rtw88/rtw8703b.c`. The diff is **29
-  insertions and one deletion**. No function changes.
-- **2.2 Record:** Previously the transition only cleared MAC `0x05[7]`.
-  The replacement executes five operations in order: clear MAC
-  `0x05[3,7]`, clear the suspend request at SDIO-local `0x86[0]`, poll
-  until `0x86[1]` signals resume-ready, clear MAC `0x05[3,4]`, and clear
-  MAC `0x23[4]` to wake the 12H LDO. These run on the normal power-on
-  path before the power-ready poll. [Local transition and activation
-  sequence](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:189)
-- **2.3 Record:** The bug is an incomplete hardware power-state
-  transition. Two details qualify the commit message. The local disable
-  table explicitly sets the LDO sleep bit, but contains no explicit
-  write to SDIO `0x86`. Also, “waits forever” describes the hardware’s
-  failure to become ready. The driver’s poll is bounded and returns
-  `-EBUSY`, which explains the failed probe. [Disable
-  table](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:198) · [Poll
-  implementation](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/mac.c:140)
-- **2.4 Record:** All five operations match the local 8723D table’s
-  SDIO-applicable entries, field for field and in the same order. The
-  interpreter preserves register bits outside each write mask. The
-  concrete regression risk is the added resume-ready check on every
-  8703B power-on. A device that never asserts that bit will fail at the
-  new bounded poll. The sibling sequences and the hardware results
-  support taking that risk. [8723D table](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/rtw8723d.c:1583) · [Command
-  interpreter](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/mac.c:185)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/leds/leds-st1202.c`, **+9/−4**. One
+new private helper and three modified callbacks. |
+| 2.2 Four hunks | **Helper:** `st1202_iled_max()` returns
+`min(max_brightness, 255)`. **Brightness:** `st1202_led_set()`
+previously capped its input at 255 and now also caps it at the board
+maximum. **Pattern:** `st1202_led_pattern_set()` substitutes the helper
+for the identical expression used for PWM scaling and channel current.
+**Blink:** `st1202_blink_set()` substitutes the helper for the identical
+current-register argument. All three call sites are normal operating
+paths. |
+| 2.3 Mechanism | A range-enforcement bug. The old driver accepted a
+callback argument above a configured ceiling below 255. The new
+expression enforces both limits at the register write, regardless of how
+the core delivered the value. |
+| 2.4 Quality | The new bound is representable in `u8`. The patch
+preserves register addresses, write order, locking, channel enable logic
+and error handling. The behavior change is confined to brightness values
+that exceed a sub-255 board ceiling. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` attributes the entire one-command
-  transition to Fiona Klute’s `61a486bcd782`, “wifi: rtw88: Add
-  rtw8703b.c.” Release-tag ancestry places its first mainline release at
-  `v6.10`. The introducing commit is an ancestor of this checkout.
-- **3.2 Record:** There is no `Fixes` tag to follow. Blame independently
-  identifies the introducing commit. The RTL8723CS SDIO binding was
-  added by `64be03575f9e`.
-- **3.3 Record:** Local file history includes the power-control refactor
-  `fbb5e1b3637a` and RX/TX fix `a806a8160a0f`. The affected table still
-  has its original contents. Upstream, the candidate was patch 1 of 2.
-- **3.4 Record:** Path-limited author history identifies Cristian Deluxe
-  as the author of both 8703B changes in this series. `MAINTAINERS`
-  lists Ping-Ke Shih as the rtw88 maintainer. He acknowledged this
-  patch. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23037)
-- **3.5 Record:** The second commit, `73e3b1c94c7d`, restricts a PCIe
-  DMA register write in `trans_act_to_lps_8703b[]`. It changes a
-  different table and follows the candidate. This fix uses commands and
-  register addressing already implemented in `v7.3.6` and applies
-  independently.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Local blame attributes the brightness cap to
+`9a3c787e1773`, the pattern cap to `59f5b161bdc4` and the blink cap to
+`cf9dcbd303be`. The unchecked core queue assignment comes from
+`f92135f10066`, first present in v7.2. On this stable branch,
+`b6a6e9be5a2b` made ST1202 brightness updates use the blocking callback.
+That combination is present in v7.3.6. |
+| 3.2 Fixes target | The candidate has no `Fixes:` target. Blame and the
+introducing diffs establish the relevant history independently. |
+| 3.3 File history | The preceding fixes addressed three distinct
+issues. `9a3c787e1773` stopped brightness wrapping at the 8-bit
+boundary, `cf9dcbd303be` made blink honor the board ceiling, and
+`0bbbab24054d` programmed current for hardware patterns. None caps a
+deferred brightness request at a board limit below 255. |
+| 3.4 Author | Manuel Fombuena authored all ten entries in the path-
+limited author search, including the brightness and blink fixes. The
+local LED subsystem entry lists Lee Jones and Pavel Machek as
+maintainers. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:14779) |
+| 3.5 Prerequisites | The affected callbacks and the preceding
+functional changes are present in `HEAD`. The candidate applies on its
+own. |
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` found the September 11 submission by author
-  and subject after its patch-ID lookup returned a server error. `b4 dig
-  -a` returned v1 only. Comparing the mailed and committed hunks
-  confirmed identical register operations. Ping-Ke Shih suggested
-  describing the vendor-driver origin more directly, confirmed the
-  settings matched, and acknowledged the patch. The retrieved thread
-  contains no NAK or stable nomination.
-  [Submission](https://lore.kernel.org/linux-
-  wireless/178914109042.64584.1377616159988360897@cristiandeluxe.dev/) ·
-  [Maintainer review](https://lore.kernel.org/linux-
-  wireless/e78eb1e6ce404a04a3001b13a1f87002@realtek.com/)
-- **4.2 Record:** `b4 dig -w` listed Cristian Deluxe, Ping-Ke Shih,
-  `linux-wireless@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
-  The maintainer replied on the thread.
-- **4.3 Record:** The author reports recovery of a previously wedged
-  RTL8723CS and successful repeated warm reboots and loader-mode flash
-  cycles. One board is documented. The cover letter’s 35 hours of
-  continuous association was a test of **both patches together**. The
-  archive search found no separate reporter. [Test
-  report](https://lore.kernel.org/linux-
-  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
-- **4.4 Record:** The cover letter and patch 2 confirm that the
-  companion change addresses a PCIe-only write during entry to low
-  power. It supplies no part of the wake sequence evaluated here.
-  [Companion patch](https://lore.kernel.org/linux-
-  wireless/178914109042.64584.11316164845616306056@cristiandeluxe.dev/)
-- **4.5 Record:** Direct lore web queries were inaccessible. The b4
-  archive backend returned the six-message wireless thread for the
-  symptom and series searches. Stable-list searches by subject and by
-  `RTL8723CS` plus “warm reboot” returned no match. I found no stable-
-  specific nomination or objection in the material retrieved.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched **v2 13/13** by patch
+ID. The series grew from 11 patches in v1 to 13 in v2. The cover letter
+identifies this helper as new in v2. The automated Sashiko reply raised
+no issue on patch 13. The author addressed a saturation-versus-scaling
+concern on patch 12, and Lee Jones acknowledged applying v2 upstream. No
+later revision or objection to patch 13 surfaced in the retrieved
+thread. [Cover letter](https://lore.kernel.org/linux-leds/GV1PR08MB84976
+68D389D43F680D2CE3CC5BA2@GV1PR08MB8497.eurprd08.prod.outlook.com/) ·
+[Patch 13 review](https://lore.kernel.org/linux-
+leds/20260915130040.486FD1F0089B@smtp.kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` listed Manuel Fombuena, Lee Jones, Pavel
+Machek, device-binding maintainer Vicentiu Galanopulo, `linux-leds` and
+`linux-kernel`. The commit carries Lee’s sign-off. |
+| 4.3 Bug report and testing | The link leads to the patch submission.
+The author reports testing the series on an LED1202 connected over I²C
+to a Linksys MX4200v2 running OpenWrt, including brightness register
+values, patterns and timer blinking. The report does not identify a test
+of the queued lower-ceiling case. Field incidence is unverified. [Series
+test report](https://lore.kernel.org/linux-leds/GV1PR08MB8497668D389D43F
+680D2CE3CC5BA2@GV1PR08MB8497.eurprd08.prod.outlook.com/) |
+| 4.4 Series context | The author deliberately isolated the 8-bit
+saturation fix in patch 12 for backporting and described patch 13 as
+consolidation. The retrieved discussion does not address the core’s
+pending-work branch. |
+| 4.5 Stable discussion | The stable archive contains the separate
+brightness-width and blink fixes. I found no reviewer nomination,
+objection or stable-specific discussion of patch 13’s deferred-write
+effect. [Brightness-width fix](https://lore.kernel.org/stable/2026111815
+0311.636994800@linuxfoundation.org/) · [Blink fix](https://lore.kernel.o
+rg/stable/20261118150311.600375653@linuxfoundation.org/) |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The changed object is
-  `trans_carddis_to_cardemu_8703b[]`. Its only direct consumer is
-  `card_enable_flow_8703b[]`, which runs it immediately before
-  `trans_cardemu_to_act_8703b[]`. [Power-on flow](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:481)
-- **5.2 Record:** The RTL8723CS SDIO ID selects `rtw8703b_hw_spec`,
-  whose `pwr_on_seq` selects that flow. Both device probe and the
-  mac80211 start callback reach MAC power-on. [SDIO
-  binding](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/rtw8723cs.c:11) · [Chip
-  specification](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:1886) · [Start
-  callback](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/mac80211.c:53)
-- **5.3 Record:** `rtw_mac_power_switch()` selects `chip->pwr_on_seq`.
-  `rtw_pwr_seq_parser()` and `rtw_sub_pwr_seq_parser()` filter commands
-  by interface and chip cut, issue masked writes, and call
-  `rtw_pwr_cmd_polling()`. Both writes and polls honor
-  `SDIO_LOCAL_OFFSET`. The 8703B uses an 8051 WLAN CPU, so
-  `rtw_mac_pre_system_cfg()` returns before the generic SDIO resume
-  handshake. [Power sequencing](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/mac.c:150) · [8051 early
-  return](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/mac.c:62)
-- **5.4 Record:** The failing probe chain is `rtw_sdio_probe()` →
-  `rtw_chip_info_setup()` → `rtw_chip_efuse_info_setup()` →
-  `rtw_chip_efuse_enable()` → `rtw_mac_power_on()` →
-  `rtw_mac_power_switch()` → sequence parser. The error propagates back
-  to probe before `rtw_register_hw()`. Ordinary device enumeration
-  reaches the failure without a userspace request. [Probe and
-  registration order](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/sdio.c:1381) · [Efuse power-
-  on](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/main.c:1919)
-- **5.5 Record:** In addition to the full 8723D match, the local 8822B
-  and 8822C tables use the same two-command SDIO suspend-request/resume-
-  ready handshake. [8822B](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/rtw8822b.c:1603) ·
-  [8822C](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/rtw8822c.c:4575)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `st1202_iled_max()` is new. Its only callers are
+`st1202_led_set()`, `st1202_led_pattern_set()` and `st1202_blink_set()`.
+|
+| 5.2 Callers | `st1202_dt_init()` installs these callbacks as
+`brightness_set_blocking`, `pattern_set` and `blink_set`. Brightness can
+arrive through the LED worker or the synchronous setter. The hardware-
+pattern trigger dispatches `pattern_set`. The timer trigger reaches
+`blink_set` through `led_blink_set()` and `led_blink_setup()`. [Driver
+registration](/home/sasha/linux-cve/drivers/leds/leds-st1202.c:437) ·
+[Pattern dispatch](/home/sasha/linux-cve/drivers/leds/trigger/ledtrig-
+pattern.c:170) · [Blink dispatch](/home/sasha/linux-
+cve/drivers/leds/led-core.c:220) |
+| 5.3 Callees | The brightness callback sets the PWM slots to full
+scale, writes the current byte through `st1202_write_reg()` and enables
+the channel for a nonzero request. The register helper uses
+`i2c_smbus_write_byte_data()`. An excessive byte therefore changes the
+programmed output current. [Brightness callback](/home/sasha/linux-
+cve/drivers/leds/leds-st1202.c:189) · [Register
+writer](/home/sasha/linux-cve/drivers/leds/leds-st1202.c:78) |
+| 5.4 Reachability | `brightness_store()` passes the parsed request to
+`led_set_brightness()`. Normally `led_set_brightness_nosleep()` clamps
+it. If `LED_SET_BRIGHTNESS` is already pending, `led_set_brightness()`
+copies the new request directly into `delayed_set_value` and returns.
+The worker passes that value to the blocking callback without another
+clamp. Two successive requests can take this path without software
+blinking. [Sysfs store](/home/sasha/linux-cve/drivers/leds/led-
+class.c:47) · [Pending branch](/home/sasha/linux-cve/drivers/leds/led-
+core.c:312) · [Worker dispatch](/home/sasha/linux-cve/drivers/leds/led-
+core.c:177) · [Ordinary clamp](/home/sasha/linux-cve/drivers/leds/led-
+core.c:368) |
+| 5.5 Similar paths | Both sibling operations already use the board-and-
+register minimum. Pattern clear writes zero. The synchronous brightness
+setter also clamps before dispatch. [Pattern cap](/home/sasha/linux-
+cve/drivers/leds/leds-st1202.c:261) · [Blink cap](/home/sasha/linux-
+cve/drivers/leds/leds-st1202.c:386) · [Synchronous
+setter](/home/sasha/linux-cve/drivers/leds/led-core.c:379) |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local tree
 
-- **6.1 Record:** `HEAD` is `1a0388846138`, tagged exactly `v7.3.6`; the
-  Makefile also reports `7.3.6`. Both the committed driver file and its
-  working copy match `b5e7ae7ebd95a`, the candidate’s preimage.
-- **6.2 Record:** `git apply --check --verbose` succeeded on the
-  upstream diff with exit status 0. No context adjustment or
-  prerequisite backport is needed.
-- **6.3 Record:** The local table still contains only the `0x05[7]`
-  write. The 8051 preconfiguration path skips the generic handshake, and
-  the path-limited history search found no equivalent fix.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The Makefile agrees. Both the raw queued assignment and
+the driver’s 255-only cap are in this checkout. The switch to the
+blocking-only ST1202 brightness path first appears in v7.3.6 on this
+branch. |
+| 6.2 Applicability | The standard Git diff passed both working-tree and
+index `git apply --check`. The supplied 20-line-context rendering fails
+on older neighboring type and prescaler spellings. Applying the commit’s
+standard diff in a temporary copy succeeded without edits or
+prerequisite cleanup. |
+| 6.3 Existing fixes | The tree already handles 8-bit saturation and the
+blink ceiling. The before-patch register test confirms that it still
+exceeds a lower ceiling on the deferred brightness path. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL, hardware-specific.** This is the Realtek
-  rtw88 RTL8723CS SDIO driver. Its Kconfig option depends on MMC and
-  selects the 8703B chip support. [Kconfig](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw88/Kconfig:148)
-- **7.2 Record:** The subsystem is active. The latest 20 local rtw88
-  commits include SDIO, USB, PCI, and shared-core fixes. Blame shows
-  that the specific transition under review has retained its original
-  contents.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral.** The change is private to the
+STMicroelectronics LED1202 I²C driver. The affected hardware setting is
+per-channel output current. [Device binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/leds/st,led1202.yaml:10) |
+| 7.2 Activity | The last 20 path-limited LED subsystem commits include
+ST1202 callback and current fixes, LED-class changes, and fixes to other
+drivers. The relevant code has recent functional history. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of the RTL8723CS SDIO
-  driver on hardware that retains the disabled state across reboot. The
-  Denver TAQ-102 is the verified example.
-- **8.2 Record:** The observed trigger is a warm reboot with the chip’s
-  power state retained. The author also tested loader-mode flash cycles.
-  Probe reaches the bug automatically. The available evidence
-  establishes neither prevalence across boards nor a direct unprivileged
-  trigger.
-- **8.3 Record:** **HIGH for affected users.** Probe aborts before
-  wireless hardware registration, leaving Wi-Fi unavailable. The cover
-  letter reports that disconnecting the battery cleared the wedged
-  hardware on the test board. [Hardware
-  report](https://lore.kernel.org/linux-
-  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
-- **8.4 Record:** **High benefit on affected hardware, low backport
-  risk.** Recovering a device that otherwise stays unusable across
-  reboot outweighs the risk of an additional bounded ready check. The
-  change is confined to one chip’s table, uses an established sequence,
-  and has direct hardware test evidence.
+| Step | Record: |
+|---|---|
+| 8.1 Population | LED1202 systems using `CONFIG_LEDS_ST1202` with an
+effective board ceiling from 1 through 254. The driver defaults to 255
+and LED-class registration reads the firmware override.
+[Kconfig](/home/sasha/linux-cve/drivers/leds/Kconfig:993) · [Firmware
+limit](/home/sasha/linux-cve/drivers/leds/led-class.c:522) |
+| 8.2 Trigger | An above-ceiling, nonzero request arrives while an
+earlier brightness update is pending. The direct sysfs path requires
+write access to `brightness`, mode 0644 by default. Kernel triggers can
+also supply `LED_FULL`. Frequency in deployed systems and an
+unprivileged trigger on a particular board are unverified. |
+| 8.3 Severity | **Medium, hardware-specific.** A valid lower board
+ceiling can be exceeded up to full-scale current. The binding explicitly
+identifies protection against excessive brightness as a reason for that
+ceiling. The evidence establishes an incorrect register value. Physical
+damage on an affected board is unverified. [Binding
+rationale](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/leds/common.yaml:176) |
+| 8.4 Trade-off | **Concrete benefit, low regression risk.** The patch
+enforces a configured hardware-output limit. The comparison tests
+preserved in-range values, ordinary clamped writes and saturation at 255
+for boards declaring a larger maximum. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes a reproduced loss of
-  Wi-Fi, a matching local failure path, successful recovery on hardware,
-  the maintainer acknowledgment, matching sibling commands, and a clean
-  dry-run. The limitations are single-board test coverage and the new
-  ready check on every power-on. The exact origin of the retained SDIO
-  suspend state is unverified.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | All five commands match the
-8723D SDIO sequence. The author demonstrated recovery and repeated warm
-reboots. |
-| Fixes a real user-visible bug | PASS | The affected device fails probe
-before Wi-Fi registration. |
-| Fixes an important issue | PASS | The adapter can remain unusable
-across warm reboots. |
-| Small and contained | PASS | One file, one static table, 29 insertions
-and one deletion. |
-| No new feature or API | PASS | The patch uses existing commands to
-correct an existing power transition. |
-| Applies to this tree | PASS | Exact preimage match and successful `git
-apply --check` on `v7.3.6`. |
-
-- **9.3 Record:** The applicable exception category is a hardware-
-  specific workaround. The reproduced probe failure also meets the local
-  stable rules’ ordinary real-bug criterion. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
-- **9.4 Record:** Backport the candidate unchanged to this checkout. Its
-  technical merit stands independently of patch 2.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a reachable callback path, a demonstrated out-
+of-range register write, a board-defined limit, a small patch and clean
+application. **Against:** limited hardware population, timing-dependent
+exposure and two behavior-preserving hunks. **Unresolved:** field
+frequency, physical consequences and an on-device test of this exact
+case. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Source trace,
+before/after callback test and author-reported series hardware testing.
+**2. Real bug — PASS.** The old callback writes above the board ceiling.
+**3. Important issue — PASS.** The patch restores a hardware-output
+limit with a documented protective purpose. **4. Small and contained —
+PASS.** One driver, +9/−4. **5. No new feature or API — PASS.** One
+private helper. **6. Applies locally — PASS.** The standard diff applies
+directly. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | No exception is needed. This qualifies as a driver
+correctness fix. |
+| 9.4 Decision | Backport the candidate for the deferred brightness
+path. The prior blink and register-width fixes address different cases.
+|
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the Makefile and exact HEAD tag. A path-limited mainline
-subject search located `43f6347e8bbe`. `git show` verified the subject,
-body, author, and four trailers. Initial sandbox startup failed because
-`/tmp` had exhausted its inodes. The repository reads succeeded on
-retry. The matching project had no memory directory. |
-| 2 | Compared the preimage and postimage blobs and checked `git show
---stat`. Read the enable, disable, and activation tables and the masked-
-write and poll implementations. These verified the line count, five
-operations, LDO reversal, absence of an explicit disable-table `0x86`
-write, and bounded failure behavior. |
-| 3 | Ran line-limited `git blame`, inspected the introducing and SDIO-
-binding commits, and tested ancestry against `HEAD` and release tags.
-`61a486bcd782` is absent from `v6.9` and present in `v6.10` and `HEAD`.
-Path-limited file and author logs, the companion diff, and `MAINTAINERS`
-verified history, authorship, review role, and dependency independence.
-|
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the six-message mbox and
-compared the mailed and committed hunks. Direct web access failed and
-web search returned no results. After initializing b4’s archive client,
-the report and series searches retrieved the thread. Both stable-
-specific searches returned 404/no match. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source reads traced
-the ID binding, probe, interface start, efuse setup, 8051 branch, table
-interpreter, and error propagation. A field-by-field comparison verified
-the five-command 8723D match and the 8822B/8822C handshake matches. |
-| 6 | `git describe --exact-match HEAD`, `git rev-parse`, `git hash-
-object`, `git diff HEAD`, path-limited history, and `git apply --check
---verbose` verified the target, identical preimage, and clean
-applicability. |
-| 7 | Read the rtw88 `MAINTAINERS` and Kconfig entries and the latest 20
-local subsystem commits to verify scope and activity. |
-| 8 | Cross-checked the author’s hardware results against the local
-power-ready poll and probe’s registration order. Severity and risk are
-assessments based on those findings. |
-| 9 | Read the checked-out stable rules, verified the candidate is
-reachable from the mainline ref, and checked the final diff for
-whitespace errors. The target source file remained unchanged. |
+- **Phase 1.** Resolved the supplied subject and blob IDs to
+  `e264a106d8fc`, read the full commit and checked its trailers. An
+  initial `git describe` invocation used an unsupported option. Plain
+  `git describe HEAD` succeeded and matched the Makefile.
+- **Phase 2.** `git show --numstat`, the four-hunk diff and the parent
+  driver source established the scope, both formulas and the register
+  write order.
+- **Phase 3.** Ran bounded blame on the upstream parent and `HEAD`,
+  file- and author-limited history searches, introducing-commit
+  inspection, release-tag source comparisons and ancestry checks. These
+  identified the earlier caps, the pending-work assignment and the local
+  switch to blocking brightness. The candidate is in the local Torvalds
+  `origin/master` history.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w` and `-m`. Read the 30-message
+  recovered thread, cover letter and replies. Some direct archive
+  requests returned 403 or 503, and two mirrors refused connections. The
+  Linux LED and stable Atom searches succeeded and supplied the archive
+  results reported above.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced sysfs, trigger dispatch, both core brightness
+  branches, worker flags, callback registration and the SMBus write. The
+  input-events trigger supplies a concrete in-tree `LED_FULL` caller.
+  [Trigger call](/home/sasha/linux-cve/drivers/leds/trigger/ledtrig-
+  input-events.c:61) · [Trigger dispatch](/home/sasha/linux-
+  cve/drivers/leds/led-triggers.c:436)
+- **Phase 6.** Compared `HEAD` with the candidate parent, checked that
+  the relevant working files matched `HEAD`, tested ordinary and
+  expanded diff context, and applied the ordinary diff to a temporary
+  copy.
+- **Phase 7.** Read the driver Kconfig, device binding, `MAINTAINERS`
+  and the last 20 LED subsystem commits.
+- **Phase 8.** Compiled the local LED core and brightness callback
+  function bodies before and after the patch in a userspace harness. The
+  harness controlled worker scheduling and recorded register writes. All
+  16 assertions about register values passed. Each pair below gives
+  **before → after**.
 
-**Unverified:** I did not build the kernel or independently repeat the
-hardware test. Other boards’ behavior, an unprivileged trigger, and the
-precise cause of the retained suspend state remain unverified. The
-decision rests on the documented hardware failure and recovery, the
-matching local code, and the verified patch applicability.
+  | Board ceiling | Request | Idle queue | Earlier brightness pending |
+  |---:|---:|---:|---:|
+  | 32 | 255 | 32 → 32 | **255 → 32** |
+  | 32 | 15 | 15 → 15 | 15 → 15 |
+  | 255 | 255 | 255 → 255 | 255 → 255 |
+  | 512 | 256 | 255 → 255 | 255 → 255 |
+
+- **Phase 9.** Checked the finding against the local stable rules. The
+  recommendation rests on the verified register-value difference. I did
+  not run a full kernel build or exercise physical hardware.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw88/rtw8703b.c | 30 ++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
+ drivers/leds/leds-st1202.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8703b.c b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
-index b5e7ae7ebd95a..956b5093b9af7 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8703b.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
-@@ -187,11 +187,39 @@ static const struct rtw_pwr_seq_cmd trans_pre_enable_8703b[] = {
- };
+diff --git a/drivers/leds/leds-st1202.c b/drivers/leds/leds-st1202.c
+index 2d34f9d06f607..930fc96662613 100644
+--- a/drivers/leds/leds-st1202.c
++++ b/drivers/leds/leds-st1202.c
+@@ -92,6 +92,12 @@ static uint8_t st1202_prescalar_to_miliseconds(unsigned int value)
+ 	return value / ST1202_MILLIS_PATTERN_DUR_MIN;
+ }
  
- static const struct rtw_pwr_seq_cmd trans_carddis_to_cardemu_8703b[] = {
-+	/* clear WL suspend enable and HW power down enable */
- 	{0x0005,
- 	 RTW_PWR_CUT_ALL_MSK,
- 	 RTW_PWR_INTF_ALL_MSK,
- 	 RTW_PWR_ADDR_MAC,
--	 RTW_PWR_CMD_WRITE, BIT(7), 0},
-+	 RTW_PWR_CMD_WRITE, BIT(3) | BIT(7), 0},
-+	/* withdraw the SDIO suspend request */
-+	{0x0086,
-+	 RTW_PWR_CUT_ALL_MSK,
-+	 RTW_PWR_INTF_SDIO_MSK,
-+	 RTW_PWR_ADDR_SDIO,
-+	 RTW_PWR_CMD_WRITE, BIT(0), 0},
-+	/* and wait for the interface to leave the suspended state */
-+	{0x0086,
-+	 RTW_PWR_CUT_ALL_MSK,
-+	 RTW_PWR_INTF_SDIO_MSK,
-+	 RTW_PWR_ADDR_SDIO,
-+	 RTW_PWR_CMD_POLLING, BIT(1), BIT(1)},
-+	/* disable WL suspend */
-+	{0x0005,
-+	 RTW_PWR_CUT_ALL_MSK,
-+	 RTW_PWR_INTF_ALL_MSK,
-+	 RTW_PWR_ADDR_MAC,
-+	 RTW_PWR_CMD_WRITE, BIT(3) | BIT(4), 0},
-+	/*
-+	 * take the 12H LDO back out of sleep mode, which the card-disable
-+	 * transition put it into
-+	 */
-+	{0x0023,
-+	 RTW_PWR_CUT_ALL_MSK,
-+	 RTW_PWR_INTF_SDIO_MSK,
-+	 RTW_PWR_ADDR_MAC,
-+	 RTW_PWR_CMD_WRITE, BIT(4), 0},
- 	{TRANS_SEQ_END},
- };
++/* The channel current register is 8 bits wide, whatever max-brightness says */
++static u8 st1202_iled_max(struct led_classdev *led_cdev)
++{
++	return min_t(unsigned int, led_cdev->max_brightness, U8_MAX);
++}
++
+ static u16 st1202_brightness_to_pwm(int brightness, unsigned int max_brightness)
+ {
+ 	if (!max_brightness)
+@@ -208,7 +214,7 @@ static int st1202_led_set(struct led_classdev *ldev, enum led_brightness value)
+ 	}
+ 
+ 	ret = st1202_write_reg(chip, ST1202_ILED_REG0 + led->led_num,
+-				min_t(unsigned int, value, U8_MAX));
++				min_t(unsigned int, value, st1202_iled_max(ldev)));
+ 	if (ret)
+ 		return ret;
+ 
+@@ -258,7 +264,7 @@ static int st1202_led_pattern_set(struct led_classdev *ldev,
+ 	unsigned int max_brightness;
+ 	int ret;
+ 
+-	max_brightness = min_t(unsigned int, ldev->max_brightness, U8_MAX);
++	max_brightness = st1202_iled_max(ldev);
+ 
+ 	if (len > ST1202_MAX_PATTERNS)
+ 		return -EINVAL;
+@@ -383,8 +389,7 @@ static int st1202_blink_set(struct led_classdev *led_cdev,
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = st1202_write_reg(chip, ST1202_ILED_REG0 + led->led_num,
+-				min_t(unsigned int, led_cdev->max_brightness, U8_MAX));
++	ret = st1202_write_reg(chip, ST1202_ILED_REG0 + led->led_num, st1202_iled_max(led_cdev));
+ 	if (ret)
+ 		return ret;
  
 -- 
 2.53.0
