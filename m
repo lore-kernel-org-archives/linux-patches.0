@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874858;
-	b=f6qiOg0ZqtghCjrgq5JEZUVAt6Wkt2oRVbMGAHcPxCbz9ldGQwMrV49oIqtiAXCGNkmP
-	 u8c40oW+ZykKoLe16fVNRyJsYgEUkOZW+R4ImNQNSP3pIM9CvYu2dUZdZu1X/xa07MS5Y
-	 zIXn1s45+Fi0gTq3og+sRxJh/pmoRhxaqNSkio+bhFwVuLdm/rujUVdb2pCwtwGexxiE1
-	 Qel8bPVwEiBWTkjZSRpZZegkbtmHpeuSqaU0y7wy7rYgufGERyDy0GFkxMBEht2cqGsRz
-	 L6a7FWA4DeL3irQQEY+oVFViYbv1Bff1E4IpFLNkEP9Uckhqvy7CxlD6Tx2xocAmcPA==
+	t=1797874859;
+	b=5O1OaYPyoGhxCy07f+vePH2VZauPHFXMWwqR2wT9udNSg6XqVkjy6gExL81pkzoR34u7
+	 fVkS9C4OuC2xYBtkwHoENyekAXbI/BqfoBg7Uf80QltqdmKQ/3p4ut/XHIctVYHGxIsws
+	 xgIO2+AGNRbvVQULfr36MTpT33WIL0umf78rSJbxcGzWovHUdUTV3qDHeVEp8kmRV+QNk
+	 o6zNKJ9J/mzMjlWHpYqtst91hqit6o5LuM3Jb7sMHn64au/yED2wFdzbaFTf1QmQsqpRL
+	 ztPaaYH+EEGbVdknbU4778QU6ZjlTPdT4JqnGuL8MM6JYfD18rSfvks7+SCltg8D0/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874859;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=WYX3l8maHVP1gq+Of+jpiOjlPhvxKxkHQlvHWYtF66M=;
-	b=xsTLZ98zxmj8V208y1OByFFnL0hQjKpX0OWIvrO3HRikmTMh4Bvvt5qnZTFWvHJmXxuy
-	 OkSnD+lab+WL3HhgMMo/QI+O1ev4DgZIVdqkIUrIrC2pycJnpusrs0k1aln3PW7wUCdtE
-	 9gjeiBQ7MyA2fq2oLDgkjWokcIaaGDjYaGVxdCK53VSYRP8MxT2UTwEK+6Lqae88jAw+S
-	 1V+v4ta4b64ddIhtV1IYC0hZ27CIegaNx5r/B3AdAsjFZEuH7hqBPgo/CHZfTEtZYNnfQ
-	 uxgS4mQ5dMg5jHJ/IEIo6jMzFzeN2+6JMuEfOGkuM+wNG//Y/06GJ+dr1eFTCg+igPQ==
+	bh=2hgM7xZ6klXlr53CBBExwWBs1hYPJVEdzgSAg95fio4=;
+	b=JUeaiR18OFDZuHyxop6GLeEeAfi9ecRoivHID76CgzgMAspog1o+xUWjK2eQyrMGvCmk
+	 K0KUymNwmVacKlAwHxm3AYY2Qgk750J0D7qnAikiwoJ7xjq/XKIDrJLWoNd92AB0+U9AC
+	 DM04rC5QWiNTVzkEH7i2RCturbzM+HzvhjTkOnOfp0Z4rL290XfPxvhjJj/0se/Nqmfg3
+	 MgI9haMbJqnWLRFB4DKypBckWSUY3gqagLmibNtkCtvlwgOdf5r+0EQZ8G57IRMqyuLTo
+	 T5eVJhHHt8eCx26GSqx3lWKwAlMaF/psqSCfo0HjoXQWafUQcs18ZOzqYp7rdgHemhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVujvF9d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4uqN60S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F2A60726D2;
-	Mon, 21 Dec 2026 17:40:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FC960BE4E0;
+	Mon, 21 Dec 2026 17:40:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVujvF9d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B881F000DC;
-	Mon, 21 Dec 2026 17:40:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4uqN60S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830371F008B4;
+	Mon, 21 Dec 2026 17:40:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874857;
-	bh=WYX3l8maHVP1gq+Of+jpiOjlPhvxKxkHQlvHWYtF66M=;
+	s=k20260515; t=1797874859;
+	bh=2hgM7xZ6klXlr53CBBExwWBs1hYPJVEdzgSAg95fio4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DVujvF9dCM7QO//hZRNuGIZ9s1Z5eaSW2radW47YeJkN5HZI7leVctHfklXtZ630W
-	 wHhqTjztPC1zEScuXz5/vUkbfSayJqh9tPQ9hR110OwYmBw7LbXGsDKyESm+U+7L6v
-	 M0bPx37sVPNK4osvYTkKN35O3e2oT3sB3+7ELaaf+D4py8oXO5EoQufM9VHIUCjJgK
-	 MVOo/LzE4vKehNBPCF7qQ022zPe7OckxgBd22yjs2yQi9DOnwQ0LYMZ55PS4g8rJCo
-	 GsvovR4z02Xg3zoE+Fns7Oiq2PLReUJhM9MB2cMgWANyBij7Gb05NLpy6x1YU8u22r
-	 YVbn7JWRJj8aw==
+	b=l4uqN60SV+J0NL97Up7L5aP7re38qH4JuSXmkXKyvDAOsXi5THCkb5ivKI0FlJVtH
+	 ovFaOpIf8tzt7lF4mtEixm0Oa6EytwBp5hkN7t9i0j/q+eK3Sg+LJ1Vf+GktUOffFy
+	 r02xhCKOfhdHru5VeyNqE7qIORbIGjW0/SWVKAhzvJb61xJvz7UYTTn1CN8HJvemzh
+	 30cQMyl4DdozqbYVC1nOt1iZjcT23ZhSoPWkOLhYiHglBgbmKVY1zlw+HXkCZPOn8p
+	 FPTeMgWnQA7CgO+2+MoVchUgAibN2l+3gmIFxSTdtZCbXvzTB8aSfu/yY9JV0Pc+u7
+	 yoA+HWVSLci0w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hawking Zhang <Hawking.Zhang@amd.com>,
-	Le Ma <le.ma@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	linux-block@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Use discovered mmhub inst_mask for v4_2_0
-Date: Mon, 21 Dec 2026 12:03:36 -0500
-Message-ID: <20261221171316.1184659-901-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] null_blk: reset cache state before device setup
+Date: Mon, 21 Dec 2026 12:03:37 -0500
+Message-ID: <20261221171316.1184659-902-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,715 +70,307 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hawking Zhang <Hawking.Zhang@amd.com>
+From: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
 
-[ Upstream commit 1ad9d95665ca12cc08daff21c4dd399c7af7656a ]
+[ Upstream commit 5a4236bf22622c291a96c139bfe54117f4cf1af6 ]
 
-mmhub v4_2_0 used adev->aid_mask as the mid_mask
-when programming MMHUB instances. That assumption
-is not valid for products with more AIDs than MIDs.
+The CACHE flag belongs to nullb_device, which outlives each powered-on
+nullb instance. Power-off discards the runtime cache but leaves the flag
+set. If cache_size changes from 1 to 0 before the next power-on, the
+queue advertises write-through while new page writes still go into the
+cache tree. A completed write can then disappear at the next power-off.
 
-Track discovered MMHUB instances in mmhub.inst_mask
-and use that mask for mmhub v4_2_0 programming paths.
+Clear CACHE before creating the new instance. The existing cache_size
+setup sets it again when the new instance needs a cache.
 
-Signed-off-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Reviewed-by: Le Ma <le.ma@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Link: https://patch.msgid.link/20261025161133.59344-1-pocj8ur4in@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The mmhub v4.2.0 programming path in this 7.3.6 tree walks
-`adev->aid_mask` and treats every AID as an MMHUB instance. On parts
-where there are more AIDs than MIDs, that walks instances that IP
-discovery never recorded, and `SOC15_REG_OFFSET` then dereferences a
-NULL `reg_offset[]` entry during GMC init. This commit programs only the
-MMHUB instances discovery actually found. It applies cleanly here and is
-a self-contained fix for that probe-time failure.
+**Backport `5a4236bf2262` to the checked-out v7.3.6 tree.** A memory-
+backed `null_blk` device can acknowledge a write while advertising
+write-through, then lose that write at its next configfs power-off. The
+author demonstrated the loss before the fix and verified that all 4 KiB
+survived afterward. The local driver matches the upstream preimage byte
+for byte. The one-line patch applies cleanly and the patched source
+compiles against this checkout. [Original submission and test results](h
+ttps://lore.kernel.org/all/20261025161133.59344-1-pocj8ur4in@gmail.com/)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/amdgpu] [Use] [program mmhub v4_2_0 from the
-discovered MMHUB instance mask instead of `adev->aid_mask`].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `null_blk`. Action `reset`. Reinitialize the
+cache-active flag before setting up each powered-on device instance. |
+| 1.2 Tags | `Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>` ·
+`Reviewed-by: Christoph Hellwig <hch@lst.de>` · `Link:
+https://patch.msgid.link/20261025161133.59344-1-pocj8ur4in@gmail.com` ·
+`Signed-off-by: Jens Axboe <axboe@kernel.dk>`. These are all the
+trailers. The author’s test results appear below the separator in the
+submission. |
+| 1.3 Body | The configfs device retains its flags across power cycles.
+After `cache_size` changes from 1 to 0, queue setup advertises write-
+through, but the stale flag still directs new page writes into volatile
+cache storage. Power-off discards those pages. The body names no
+affected release. |
+| 1.4 Hidden fix | The subject describes initialization, but the body
+explicitly identifies the user-visible failure: loss of a completed
+write. |
 
-**Step 1.2:** Record: No `Fixes:`, `Reported-by:`, `Tested-by:`,
-`Link:`, or `Cc: stable`. `Reviewed-by: Le Ma <le.ma@amd.com>`. Author
-sign-off Hawking Zhang. Maintainer sign-off Alex Deucher. Absence of a
-stable tag is expected for this review and is not a negative signal.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: mmhub v4_2_0 uses `adev->aid_mask` as `mid_mask`
-when programming MMHUB instances. That is wrong when a product has more
-AIDs than MIDs. The fix records discovered MMHUB instances in
-`mmhub.inst_mask` and uses that mask on the v4_2_0 programming paths. No
-stack trace, no version range, and no user-visible symptom string in the
-message. Upstream commit is `1ad9d95665ca12cc08daff21c4dd399c7af7656a`
-(author 2026-07-03, committed 2026-08-25).
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/block/null_blk/main.c`, **+1/−0**.
+One hunk in `null_add_dev()`. |
+| 2.2 Before and after | Previously, successful configuration validation
+led straight to runtime allocation, preserving any old CACHE bit. The
+added `clear_bit()` resets it before allocation. Existing setup sets it
+again when the validated `cache_size` is positive. |
+| 2.3 Mechanism | This is a device-lifetime logic bug. Queue limits are
+constructed afresh at power-on, while `null_cache_active()` reads a flag
+on the longer-lived `nullb_device`. The fix makes both decisions reflect
+the current configuration. |
+| 2.4 Quality | The change runs during setup, before disk registration.
+Both callers hold the configuration mutex. It changes one bit, adds no
+lock or allocation, and leaves the positive-cache-size setup intact.
+Regression risk is very low. [Local setup code](/home/sasha/linux-
+cve/drivers/block/null_blk/main.c:1964) |
 
-**Step 1.4:** Record: This is an explicit hardware-correctness fix, not
-a cleanup disguised as one. The `soc_v1_0_get_aid_mask()` extraction in
-the same commit is behavior-preserving (`(1U << n) - 1` vs `GENMASK`,
-`(1 << i)` vs `BIT(i)`).
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `deb78b419dfda` introduced cache
+emulation in v4.14, including the persistent bit. At that point, the
+configured flag still blocked changes to `cache_size` after first power-
+on. `00a8cdb84fcb6`, first present in the v4.19 development cycle,
+cleared that flag at power-off and made the reported reconfiguration
+possible. Both commits are ancestors of local `HEAD`. |
+| 3.2 Fixes tag | No `Fixes:` trailer to follow. Inspection of both
+historical implementations independently established when the reported
+path became reachable. |
+| 3.3 File history | `1122c0c1cc71f` moved queue cache capabilities into
+queue limits. More recent `4e1f23f9c33c1` serialized configfs updates
+with setup. Serialization still allows the offline configuration change.
+The cache reset is standalone. |
+| 3.4 Author | The path-limited author search found this candidate as
+Baek Kyu, Kim’s only `drivers/block/` commit through the candidate
+revision. `MAINTAINERS` lists signatory Jens Axboe as the block-layer
+maintainer. |
+| 3.5 Prerequisites | The patch references no prerequisite. The local
+tree already has the flag, bit operations, validation, and conditional
+setup it uses. The identical preimage and clean application confirm that
+no preparatory change is needed. |
 
-**Step 2.1:** Record: Five files. Upstream stat: `amdgpu_discovery.c`
-+11, `amdgpu_mmhub.h` +3, `mmhub_v4_2_0.c` +40/−54, `soc_v1_0.c` +15/−7,
-`soc_v1_0.h` +1. Functions touched: `amdgpu_discovery_reg_base_init`,
-the v4_2_0 `mid_*` helpers plus `setup_vm_pt_regs`, `gart_enable`,
-`gart_disable`, `set_fault_enable_default`, `init`, and the new
-`soc_v1_0_get_aid_mask`. Scope: single-driver, surgical. Most of the
-mmhub diff is renaming the `mid_mask` parameter to `inst_mask`.
+### Phase 4 — Mailing list
 
-**Step 2.2:** Record:
-- Discovery zeros `adev->mmhub.inst_mask` and, for each `MMHUB_HWID`
-  with `instance_number < 4`, sets `BIT(inst)`. Above that it logs an
-  error and does not set the bit.
-- v4_2_0 init, GART enable/disable, fault-default, and VM page-table
-  setup pass `adev->mmhub.inst_mask` into the existing `for_each_inst()`
-  loops instead of `adev->aid_mask`.
-- `soc_v1_0_init_soc_config` still computes `adev->aid_mask` the same
-  way, via the new helper. Nothing in this commit calls that helper
-  except `soc_v1_0_init_soc_config`.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID and
+found one revision, v1. The three-message thread contains the
+submission, Hellwig’s review, and Axboe’s upstream application reply. It
+contains no requested change, objection, or stable nomination. [Patch th
+read](https://lore.kernel.org/all/20261025161133.59344-1-
+pocj8ur4in@gmail.com/T/) |
+| 4.2 Review | `b4 dig -w` identified Jens Axboe, `linux-block`, and
+`linux-kernel` among the original recipients. Christoph Hellwig supplied
+the review in a reply.
+[Review](https://lore.kernel.org/all/aumyOhGLn5uosCbL@infradead.org/) |
+| 4.3 Report and test | The author tested a 4 KiB direct write to a new
+page on ARM64 QEMU/KVM. Immediate readback succeeded on both kernels,
+and both queues advertised write-through. After a simulated power cycle,
+the baseline lost the pattern and the patched kernel retained all 4 KiB.
+This verifies one tester’s observation. Wider incidence is unknown.
+[Author’s test report](https://lore.kernel.org/all/20261025161133.59344-
+1-pocj8ur4in@gmail.com/) |
+| 4.4 Related work | The cache patch was submitted individually. A later
+patch for `NULLB_DEV_FL_THROTTLED` cites the cache reset as its
+precedent and changes a different bit. It is not a prerequisite.
+[Throttling patch](https://lore.kernel.org/all/20261105014245.436826-1-
+mc@raidlab.org/) |
+| 4.5 Stable discussion | The stable archive returned no exact-subject
+match. A broader search found a release diff. Neither search surfaced a
+nomination, objection, or technical reason to withhold this fix. |
 
-**Step 2.3:** Record: Logic/correctness fix for hardware instance
-selection. `reg_offset[MMHUB_HWIP][instance]` is filled only for
-instances present in the IP discovery table (`amdgpu_discovery.c`).
-`SOC15_REG_OFFSET` / `RREG32_SOC15` index that pointer directly. An AID
-bit with no discovered MMHUB is a NULL register base. `AMDGPU_MMHUB0(i)`
-for `i` 0..3 stays inside `vmhub[13]` (`AMDGPU_MMHUB0_START` is 8).
-`xcc_mask` is `uint16_t` with 4 XCCs per AID, so the AID loop yields at
-most instances 0..3. This is not an out-of-bounds `vmhub[]` walk. It is
-a NULL `reg_offset` dereference, or programming of hubs that are not
-there.
+### Phase 5 — Code semantics
 
-**Step 2.4:** Record: The mask swap is obviously correct and matches how
-VCN and SDMA already build `inst_mask` from `ip->instance_number`.
-Products whose AID mask already equals the discovered MMHUB mask keep
-the same loops. Regression risk on those parts is very low.
-`AMDGPU_MAX_MMHUB_INSTANCES` is 4, which matches the four MMHUB0 slots
-in `amdgpu_vm.h`.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `null_add_dev()` is the only function changed.
+|
+| 5.2 Callers | `nullb_device_power_store()` calls it during configfs
+power-on. `null_create_dev()` calls it when `null_init()` creates
+default devices. The configfs caller reuses the device object across
+power cycles. |
+| 5.3 Callees | `null_add_dev()` validates the configuration, allocates
+the runtime instance, sets up queues and tags, passes the resulting
+limits to `blk_mq_alloc_disk()`, and registers the disk with
+`add_disk()`. The fix precedes all allocation and registration. |
+| 5.4 Reachability | An ordinary non-zoned write reaches
+`null_queue_rq()` → `null_handle_cmd()` → `null_process_cmd()` →
+`null_handle_memory_backed()` → `null_handle_data_transfer()` →
+`null_transfer()` → `copy_to_nullb()`. For a new page without FUA, the
+stale bit makes `null_insert_page()` insert into `dev->cache`. The copy
+can return `BLK_STS_OK`. At power-off, `null_del_dev()` frees the cache
+tree, while the backing-data tree survives until device release. [Write
+path](/home/sasha/linux-cve/drivers/block/null_blk/main.c:1150) ·
+[Power-off teardown](/home/sasha/linux-
+cve/drivers/block/null_blk/main.c:1766) |
+| 5.5 Similar patterns | Local setup also conditionally sets THROTTLED
+from `mbps`. The separate follow-up confirms the analogous lifetime
+issue. Its failure mode is independent of the cache data loss assessed
+here. |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: `git blame` on `mmhub_v4_2_0.c` lines 159–169,
-577–583, and 815–820. The `mid_mask = adev->aid_mask` assignments come
-from `4af2e15c9bf24` ("drm/amdgpu: Add initial support for mmhub v4_2",
-Likun Gao, committed 2025-12-08). That commit is in this tree. The bug
-has been there since mmhub v4.2.0 was added.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` reports **v7.3.6** at
+`1a0388846138`. The local driver sets CACHE for positive `cache_size`,
+reads it on writes and teardown, and never clears it at setup or power-
+off. |
+| 6.2 Backport difficulty | **Clean apply.** Local `HEAD`, the working
+file, and the candidate’s parent all have driver blob `6beb1f5b71acc`.
+Both working-tree and index `git apply --check` passed. A patched
+temporary copy matched upstream blob `ec0d7ba4d9387` and compiled to an
+x86-64 object using this checkout’s prepared Kbuild configuration. |
+| 6.3 Equivalent fix | File history and inspection of the flag accesses
+found no equivalent correction. The existing mutex prevents concurrent
+reconfiguration but cannot correct a stale bit across two successive,
+serialized power cycles. |
 
-**Step 3.2:** Record: No `Fixes:` tag. Not applicable. The introducing
-commit is the one in step 3.1, and it is an ancestor of HEAD.
+### Phase 7 — Subsystem
 
-**Step 3.3:** Record: Recent history on these files is ordinary amdgpu
-GC 12.1 / mmhub 4.2 work (client IDs, VCN instance config, clockgating).
-No earlier `mmhub.inst_mask` in this tree. Standalone relative to this
-checkout. Upstream later added companions, none of which are in 7.3.6:
-`f8c035cfdb32` (use `inst_mask` when filling `vmhubs_mask` in
-`gmc_v12_0.c`), `7f196a32451a` (clear harvested MMHUBs from the mask),
-`958ac1732dfa` (global SMN addressing for v4.2 register access). This
-commit does not need those to compile or to stop walking phantom
-instances. `f8c035cfdb32` depends on this one.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this assessment.
+`CONFIG_BLK_DEV_NULL_BLK` enables a test block driver and selects
+configfs. The affected storage is the emulated device’s memory backing.
+[Driver Kconfig](/home/sasha/linux-cve/drivers/block/null_blk/Kconfig:6)
+|
+| 7.2 Activity | The latest 20 driver commits in this checkout include
+work on configfs serialization, device power-off, queue setup, and
+zoned-device handling. The driver has recent maintenance activity. |
 
-**Step 3.4:** Record: Hawking Zhang is a regular amdgpu author. Le Ma
-reviewed both this fix and the original v4.2 support. Alex Deucher
-applied it.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: No prerequisite commit. `MMHUB_HWID`,
-`for_each_inst`, `BIT`, and `GENMASK` already exist. `soc_v1_0.c`
-already uses `GENMASK` for the SDMA mask. `git apply --check` of the
-upstream patch succeeded on this tree.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of memory-backed configfs `null_blk` devices
+who disable a previously enabled cache. The driver documents zero as the
+default cache size. [Driver documentation](/home/sasha/linux-
+cve/Documentation/block/null_blk.rst:75) |
+| 8.2 Trigger | The same configured device must be powered down,
+switched from a positive cache size to zero, and powered up again. A new
+non-FUA page write can then be lost at a subsequent power-off. This
+requires no timing race. The power and cache-size attributes are owner-
+writable and root-owned by default, so ordinary block-device write
+access alone cannot initiate the configuration sequence. |
+| 8.3 Severity | **CRITICAL for data integrity on the affected emulated
+device.** A successful write and immediate readback can both conceal the
+loss until the next power cycle. The author observed this directly. |
+| 8.4 Balance | **High benefit for affected users, very low regression
+risk.** One setup-time bit reset restores the advertised write-through
+behavior and preserves the existing cache-enabled path. The trigger
+limits exposure, while the consequence justifies the backport. |
 
-## Phase 4: Mailing list and external research
+### Phase 9 — Synthesis
 
-**Step 4.1:** Record: The commit is not in this git checkout, so `b4 dig
--c` cannot hash-match it locally. `https://lore.kernel.org/amd-
-gfx/?q=Use+discovered+mmhub+inst_mask+for+v4_2_0` returned HTTP 403. The
-patch is listed in the amd-gfx pull "amdgpu, amdkfd, drm, UAPI drm-
-next-7.4" (10 Sep 2026, https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html) among Hawking Zhang's patches,
-immediately before "Use mmhub inst_mask for gmc v12_1 vmhub setup". No
-NAK turned up in the pull listing. GitHub commit message matches the
-candidate text, including the Le Ma review.
+**9.1 Record:** The evidence for backporting is the observed loss of
+acknowledged data, the matching local code path, successful before-and-
+after testing, independent review, and an exact one-line backport. The
+limiting factor is the narrow population using this test-driver
+configuration. I compiled the patched source locally. The runtime result
+is the author’s, and the number of affected users is unverified.
 
-**Step 4.2:** Record: Reviewed by Le Ma, applied by Alex Deucher (amdgpu
-maintainer). Full original To/Cc list was not available because lore
-returned 403.
+**9.2 Record:** The six requested stable criteria all pass. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-**Step 4.3:** Record: No bugzilla, syzbot, or `Reported-by` link. The
-failure mode is from the commit text plus the follow-up commit text
-("breaks when mmhub is represented by mid and mmhub inst_mask does not
-match the aid_mask"). No public crash log was found.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The bit is initialized before
+use and set again when needed. The author’s power-cycle test
+distinguished baseline from fixed behavior. |
+| Real user-visible bug | PASS | A direct write succeeded and its
+contents subsequently disappeared. |
+| Important failure | PASS | Silent loss of acknowledged data under an
+advertised write-through policy. |
+| Small and contained | PASS | One insertion in one driver setup
+function. |
+| No new feature or API | PASS | Uses an existing internal flag and
+changes no interface. |
+| Applies to this tree | PASS | Identical preimage, successful dry runs,
+matching postimage, and successful object compilation. |
 
-**Step 4.4:** Record: Not marked `patch X/Y`. It is one commit in a
-short AMD series. The gmc `vmhubs_mask` one-liner is a follow-up, not a
-prerequisite. Harvest-bit clearing and global SMN addressing are
-separate later fixes.
+**9.3 Record:** No exception is needed. The patch qualifies under the
+ordinary data-integrity criterion.
 
-**Step 4.5:** Record: No stable-list discussion found. The lore stable
-search was not useful after the 403 on the amd-gfx query. Nothing
-indicates a maintainer rejected it for stable.
+**9.4 Record:** Backport the upstream change as written to v7.3.6.
 
-## Phase 5: Code semantic analysis
+### Verification
 
-**Step 5.1:** Record: `amdgpu_discovery_reg_base_init`,
-`mmhub_v4_2_0_init`, `mmhub_v4_2_0_gart_enable`,
-`mmhub_v4_2_0_gart_disable`, `mmhub_v4_2_0_set_fault_enable_default`,
-`mmhub_v4_2_0_setup_vm_pt_regs`, and the `mid_*` callees.
-`soc_v1_0_get_aid_mask` is new.
-
-**Step 5.2:** Record:
-- `amdgpu_discovery_reg_base_init` runs from
-  `amdgpu_discovery_set_ip_blocks`, called by
-  `amdgpu_device_ip_early_init` (the `default` / `CHIP_IP_DISCOVERY`
-  path at line 3363). That is before IP `sw_init`.
-- `mmhub_v4_2_0_init` runs from `gmc_v12_0_sw_init` via
-  `adev->mmhub.funcs->init`.
-- `mmhub_v4_2_0_gart_enable` runs from `gmc_v12_0_hw_init` →
-  `gmc_v12_0_gart_enable`.
-- `gmc_v12_0_set_mmhub_funcs` installs `mmhub_v4_2_0_funcs` only for
-  MMHUB IP version 4.2.0. GMC v12 is used for GC 12.0.0, 12.0.1, and
-  12.1.0. `soc_v1_0_init_soc_config`, which is what fills `aid_mask`,
-  runs only for GC 12.1.0.
-- XCP suspend/resume already take an explicit `inst_mask` and are not
-  changed.
-
-**Step 5.3:** Record: The loops call `GET_INST(MMHUB, i)` (for MMHUB,
-logical instance equals physical instance; `amdgpu_ip.c` does not remap
-MMHUB), then `SOC15_REG_OFFSET` / `WREG32_SOC15` / `RREG32_SOC15`.
-`GET_INST` does not invent a register base.
-
-**Step 5.4:** Record: Reachable on every probe and resume of an MMHUB
-4.2.0 GPU: early discovery, then GMC `sw_init` and `hw_init`. Not a
-syscall hot path. An unprivileged user does not trigger it directly.
-Loading the driver on the affected GPU does.
-
-**Step 5.5:** Record: `gmc_v12_0_sw_init` still does `for (i = 0; i <
-hweight32(adev->aid_mask); i++) set_bit(AMDGPU_MMHUB0(i), ...)`. That
-sibling site is what `f8c035cfdb32` fixes. It is not updated here.
-`mmhub_v4_1_0.c` does not use `aid_mask`.
-
-## Phase 6: Local tree
-
-**Step 6.1:** Record: This checkout is Linux 7.3.6 (`git describe HEAD`
-→ `v7.3.6`, Makefile `VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`). The buggy
-`mid_mask = adev->aid_mask` sites are present in `mmhub_v4_2_0.c`.
-`struct amdgpu_mmhub` has no `inst_mask`. `soc_v1_0_init_soc_config`
-still derives `aid_mask` from `xcc_mask`. The bug is in this tree,
-introduced with mmhub v4.2.0 in December 2025.
-
-**Step 6.2:** Record: Clean apply. `git apply --check` on the upstream
-patch `1ad9d95665ca` succeeded for all five files (discovery hunks
-offset by 37 lines, several mmhub hunks offset by 1–9 lines, soc hunk
-offset by 4). No manual rework.
-
-**Step 6.3:** Record: No existing `mmhub.inst_mask`,
-`AMDGPU_MAX_MMHUB_INSTANCES`, or `soc_v1_0_get_aid_mask` in this tree.
-No alternate fix is already present.
-
-## Phase 7: Subsystem context
-
-**Step 7.1:** Record: DRM amdgpu, GMC/MMHUB for GC 12.1-class multi-die
-GPUs. Criticality: IMPORTANT for owners of those GPUs, peripheral for
-everyone else.
-
-**Step 7.2:** Record: The mmhub v4.2 and soc v1.0 files are actively
-changing (client IDs, VCN config, clockgating, MID1 register routing).
-The bad mask was copied in with the initial v4.2 support and left as-is.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific. Only devices whose discovery
-table selects MMHUB 4.2.0 and whose AID mask does not match the MMHUB
-instance set. `aid_mask` is filled only for GC 12.1.0.
-`devm_drm_dev_alloc` zero-fills `adev`, so other GC 12.x parts leave
-`aid_mask` at 0. A specific PCI ID or product name was not found in this
-tree. UNVERIFIED which shipping board has more AIDs than MIDs. The code
-path those boards hit is present.
-
-**Step 8.2:** Record: Trigger is driver probe and GART/VM setup, not a
-race and not a normal userspace syscall. Every boot of an affected GPU
-hits `mmhub_v4_2_0_init` and `gart_enable`.
-
-**Step 8.3:** Record: Failure mode is HIGH. `mmhub_v4_2_0_mid_init`
-calls `SOC15_REG_OFFSET(MMHUB, GET_INST(MMHUB, i), ...)` for every bit
-in `aid_mask`. That macro loads `adev->reg_offset[MMHUB_HWIP][inst]`,
-which stays NULL for an instance discovery did not describe. That is a
-NULL dereference in GMC `sw_init`, so the device does not come up. Even
-if a base happened to be non-NULL, GART, TLB, and system-aperture
-registers would be programmed on the wrong hubs. GPU virtual memory on
-that part would be wrong. No public oops log was found. The severity is
-from this call chain, not from a filed crash.
-
-**Step 8.4:** Record: Benefit is high for those GPUs (probe no longer
-walks missing hubs; real hubs still get programmed). Risk is low:
-mechanical parameter rename plus a discovery bitmask, clean apply, no
-userspace ABI, no behavior change when the two masks already match. The
-exported `soc_v1_0_get_aid_mask()` helper is unused outside
-`soc_v1_0_init_soc_config` and does not change the AID mask. Residual
-gap: `gmc_v12_0.c` still sizes `vmhubs_mask` from `hweight32(aid_mask)`.
-That is the follow-up, not a reason to keep the NULL walk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real probe-time NULL dereference / wrong MMHUB
-programming; bug is in this tree; fix is small, reviewed, and applies
-cleanly; behavior unchanged when AID and MMHUB masks already match.
-Against: narrow hardware set; no public reporter; `vmhubs_mask`,
-harvest, and global SMN addressing were fixed by later commits that are
-not in 7.3.6. Those later commits are not required for this one to be
-correct. Unresolved: exact product name, and the original lore thread
-(403).
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Same discovery bitmask pattern as
-   VCN/SDMA. Reviewed by Le Ma, applied by the amdgpu maintainer, in
-   mainline since 2026-08-25.
-2. Fixes a real bug that affects users? PASS. GC 12.1 / MMHUB 4.2.0
-   parts whose AID count is not the MID count.
-3. Important? PASS. Probe-time NULL dereference and broken GPU VM setup.
-   Severity HIGH.
-4. Small and contained? PASS. One driver, net logic is a mask source
-   change. The large hunk count is a parameter rename.
-5. No new features or APIs? PASS. Internal field and a static helper. No
-   userspace change.
-6. Can apply to this tree? PASS. `git apply --check` succeeded.
-
-**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bug fix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The wrong mask is in the
-code this release ships, the repair is limited to programming the hubs
-discovery found, and it does not depend on the later gmc, harvest, or
-SMN patches.
-
-Verification:
-- [Phase 1] Commit message tags recorded from the candidate text. GitHub
-  commit `1ad9d95665ca12cc08daff21c4dd399c7af7656a` matches that
-  message. No `Fixes:` or `Reported-by`.
-- [Phase 2] Diff compared with this tree: `mid_mask = adev->aid_mask` at
-  `mmhub_v4_2_0.c` lines 165, 581, 622, 687, 819. `struct amdgpu_mmhub`
-  has no `inst_mask`. Discovery sets
-  `reg_offset[hw_ip][ip->instance_number]` only for enumerated IPs.
-- [Phase 2] `SOC15_REG_OFFSET` in `soc15_common.h` dereferences
-  `adev->reg_offset[ip][inst]`. `GET_INST` for MMHUB returns the
-  instance unchanged (`amdgpu_logical_to_dev_inst` default).
-- [Phase 2] `AMDGPU_MAX_VMHUBS` is 13 and `AMDGPU_MMHUB0(x)` is `8+x`.
-  `xcc_mask` is `uint16_t` (`amdgpu_gfx.h`). With 4 XCCs per AID the
-  loop stays in instances 0..3.
-- [Phase 3] `git blame` pins the bug to `4af2e15c9bf24`, which is in
-  this tree. `git log -S 'adev->aid_mask' -- mmhub_v4_2_0.c` shows only
-  that commit.
-- [Phase 3] GitHub search found follow-ups `f8c035cfdb32`,
-  `7f196a32451a`, and `958ac1732dfa`. None of those symbols exist in
-  this tree.
-- [Phase 4] Freedesktop amd-gfx pull for drm-next-7.4 lists this patch
-  and the gmc follow-up. Lore search returned 403. `b4 dig` was not
-  possible because the commit object is not local.
-- [Phase 5] Call chain: `amdgpu_device_ip_early_init` → discovery
-  `reg_base_init`; `gmc_v12_0_sw_init` → `mmhub.funcs->init`;
-  `gmc_v12_0_hw_init` → `gmc_v12_0_gart_enable` →
-  `mmhub.funcs->gart_enable`. Funcs selected only for MMHUB 4.2.0.
-  `aid_mask` filled only for GC 12.1.0.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. `make kernelversion` is
-  `7.3.6`. `git apply --check` of the upstream patch exited 0.
-- [Phase 6] `adev` comes from `devm_drm_dev_alloc`, so `aid_mask` starts
-  at 0.
-- [Phase 8] NULL-deref failure mode is from the code path above. No
-  external crash report was found. Specific SKU name UNVERIFIED.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit by exact subject on `origin/master` after local
+`master` returned no match. `git show` confirmed its identity, full
+body, authorship, and four trailers. |
+| 2 | Compared the supplied blob IDs and inspected the commit diff,
+numstat, and whitespace check. Confirmed one added `clear_bit()` and no
+other edits. |
+| 3 | Ran line-limited blame on cache setup, cache lookup, teardown, and
+power-off. Inspected the historical source and the `00a8cdb84fcb6` diff.
+`merge-base --is-ancestor` checks bounded both introductions by release
+and confirmed both ancestors of `HEAD`. Path-limited file, author, and
+function-history searches established the surrounding changes. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all three messages.
+Direct browser opens failed, and one raw `linux-block` URL returned 403.
+The `b4` mbox and the working lore `/all/` raw endpoint supplied the
+original test and review. Searched the general and stable archives and
+inspected the related throttling patch and broader search hits. |
+| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
+both setup callers, ordinary write completion, page insertion, power-off
+teardown, and final device release. Checked `queue_wc_show()` and
+`blk_queue_write_cache()` to verify the write-through advertisement. |
+| 6 | Checked the Git tag, `HEAD`, Makefile version, file hashes, flag
+references, clean application to worktree and index, and the patched
+temporary object build. **Unverified locally:** runtime power-cycle
+behavior on a booted v7.3.6 kernel. |
+| 7 | Read `MAINTAINERS`, the driver Kconfig and documentation, and the
+most recent 20 driver-directory commits. An initial documentation-path
+lookup missed; the relevant documentation is
+`Documentation/block/null_blk.rst`. |
+| 8 | Checked configfs attribute permissions and default ownership,
+cache-size validation, the new-page write path, and the separate
+teardown of cache and backing data. Cross-checked the failure against
+the author’s test. Deployment frequency remains unknown. |
+| 9 | Compared the verified behavior, diff scope, test evidence, and
+local application results against `Documentation/process/stable-kernel-
+rules.rst`. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c | 11 +++
- drivers/gpu/drm/amd/amdgpu/amdgpu_mmhub.h     |  3 +
- drivers/gpu/drm/amd/amdgpu/mmhub_v4_2_0.c     | 94 ++++++++-----------
- drivers/gpu/drm/amd/amdgpu/soc_v1_0.c         | 22 +++--
- drivers/gpu/drm/amd/amdgpu/soc_v1_0.h         |  1 +
- 5 files changed, 70 insertions(+), 61 deletions(-)
+ drivers/block/null_blk/main.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-index 6d9a3e3b35468..dfbf86965b2cb 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-@@ -1797,6 +1797,7 @@ static int amdgpu_discovery_reg_base_init(struct amdgpu_device *adev)
- 	adev->sdma.sdma_mask = 0;
- 	adev->vcn.inst_mask = 0;
- 	adev->jpeg.inst_mask = 0;
-+	adev->mmhub.inst_mask = 0;
- 	r = amdgpu_discovery_get_table_info(adev, &info, IP_DISCOVERY);
- 	if (r)
- 		return r;
-@@ -1862,6 +1863,16 @@ static int amdgpu_discovery_reg_base_init(struct amdgpu_device *adev)
- 				}
- 				ip->revision &= ~0xc0;
- 			}
-+
-+			if (le16_to_cpu(ip->hw_id) == MMHUB_HWID) {
-+				if (inst < AMDGPU_MAX_MMHUB_INSTANCES)
-+					adev->mmhub.inst_mask |= BIT(inst);
-+				else
-+					dev_err(adev->dev, "Too many MMHUB instances: %d vs %d\n",
-+						inst + 1,
-+						AMDGPU_MAX_MMHUB_INSTANCES);
-+			}
-+
- 			if (le16_to_cpu(ip->hw_id) == SDMA0_HWID ||
- 			    le16_to_cpu(ip->hw_id) == SDMA1_HWID ||
- 			    le16_to_cpu(ip->hw_id) == SDMA2_HWID ||
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mmhub.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_mmhub.h
-index c5120ba51e248..bc25a13180690 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mmhub.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mmhub.h
-@@ -21,6 +21,8 @@
- #ifndef __AMDGPU_MMHUB_H__
- #define __AMDGPU_MMHUB_H__
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index 6beb1f5b71acc..ec0d7ba4d9387 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -1976,6 +1976,7 @@ static int null_add_dev(struct nullb_device *dev)
+ 	rv = null_validate_conf(dev);
+ 	if (rv)
+ 		return rv;
++	clear_bit(NULLB_DEV_FL_CACHE, &dev->flags);
  
-+#define AMDGPU_MAX_MMHUB_INSTANCES 4
-+
- struct amdgpu_mmhub_ras {
- 	struct amdgpu_ras_block_object ras_block;
- };
-@@ -53,6 +55,7 @@ struct amdgpu_mmhub {
- 	const struct amdgpu_mmhub_funcs *funcs;
- 	struct amdgpu_mmhub_ras  *ras;
- 	struct amdgpu_mmhub_client_ids client_ids;
-+	uint32_t inst_mask;
- };
- 
- static inline void
-diff --git a/drivers/gpu/drm/amd/amdgpu/mmhub_v4_2_0.c b/drivers/gpu/drm/amd/amdgpu/mmhub_v4_2_0.c
-index 5827c758b373d..cb9d78a316d97 100644
---- a/drivers/gpu/drm/amd/amdgpu/mmhub_v4_2_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mmhub_v4_2_0.c
-@@ -137,12 +137,12 @@ static u64 mmhub_v4_2_0_get_mc_fb_offset(struct amdgpu_device *adev)
- static void mmhub_v4_2_0_mid_setup_vm_pt_regs(struct amdgpu_device *adev,
- 					      uint32_t vmid,
- 					      uint64_t page_table_base,
--					      uint32_t mid_mask)
-+					      uint32_t inst_mask)
- {
- 	struct amdgpu_vmhub *hub;
- 	int i;
- 
--	for_each_inst(i, mid_mask) {
-+	for_each_inst(i, inst_mask) {
- 		hub = &adev->vmhub[AMDGPU_MMHUB0(i)];
- 		WREG32_SOC15_OFFSET(MMHUB, GET_INST(MMHUB, i),
- 				    regMMVM_CONTEXT0_PAGE_TABLE_BASE_ADDR_LO32,
-@@ -160,16 +160,13 @@ static void mmhub_v4_2_0_setup_vm_pt_regs(struct amdgpu_device *adev,
- 					  uint32_t vmid,
- 					  uint64_t page_table_base)
- {
--	uint32_t mid_mask;
--
--	mid_mask = adev->aid_mask;
- 	mmhub_v4_2_0_mid_setup_vm_pt_regs(adev, vmid,
- 					  page_table_base,
--					  mid_mask);
-+					  adev->mmhub.inst_mask);
- }
- 
- static void mmhub_v4_2_0_mid_init_gart_aperture_regs(struct amdgpu_device *adev,
--						     uint32_t mid_mask)
-+						     uint32_t inst_mask)
- {
- 	uint64_t pt_base;
- 	int i;
-@@ -179,9 +176,9 @@ static void mmhub_v4_2_0_mid_init_gart_aperture_regs(struct amdgpu_device *adev,
- 	else
- 		pt_base = amdgpu_gmc_pd_addr(adev->gart.bo);
- 
--	mmhub_v4_2_0_mid_setup_vm_pt_regs(adev, 0, pt_base, mid_mask);
-+	mmhub_v4_2_0_mid_setup_vm_pt_regs(adev, 0, pt_base, inst_mask);
- 
--	for_each_inst(i, mid_mask) {
-+	for_each_inst(i, inst_mask) {
- 		if (adev->gmc.pdb0_bo) {
- 			WREG32_SOC15(MMHUB, GET_INST(MMHUB, i),
- 				     regMMVM_CONTEXT0_PAGE_TABLE_START_ADDR_LO32,
-@@ -215,7 +212,7 @@ static void mmhub_v4_2_0_mid_init_gart_aperture_regs(struct amdgpu_device *adev,
- }
- 
- static void mmhub_v4_2_0_mid_init_system_aperture_regs(struct amdgpu_device *adev,
--						       uint32_t mid_mask)
-+						       uint32_t inst_mask)
- {
- 	uint64_t value;
- 	uint32_t tmp;
-@@ -229,7 +226,7 @@ static void mmhub_v4_2_0_mid_init_system_aperture_regs(struct amdgpu_device *ade
- 	if (amdgpu_sriov_vf(adev))
- 		return;
- 
--	for_each_inst(i, mid_mask) {
-+	for_each_inst(i, inst_mask) {
- 		if (adev->gmc.pdb0_bo) {
- 			/* Disable agp and system aperture
- 			 * when vmid0 page table is enabled */
-@@ -328,12 +325,12 @@ static void mmhub_v4_2_0_mid_init_system_aperture_regs(struct amdgpu_device *ade
- }
- 
- static void mmhub_v4_2_0_mid_init_tlb_regs(struct amdgpu_device *adev,
--					   uint32_t mid_mask)
-+					   uint32_t inst_mask)
- {
- 	uint32_t tmp;
- 	int i;
- 
--	for_each_inst(i, mid_mask) {
-+	for_each_inst(i, inst_mask) {
- 		/* Setup TLB control */
- 		tmp = RREG32_SOC15(MMHUB, GET_INST(MMHUB, i),
- 				   regMMMC_VM_MX_L1_TLB_CNTL);
-@@ -354,7 +351,7 @@ static void mmhub_v4_2_0_mid_init_tlb_regs(struct amdgpu_device *adev,
- }
- 
- static void mmhub_v4_2_0_mid_init_cache_regs(struct amdgpu_device *adev,
--					     uint32_t mid_mask)
-+					     uint32_t inst_mask)
- {
- 	uint32_t tmp;
- 	int i;
-@@ -365,7 +362,7 @@ static void mmhub_v4_2_0_mid_init_cache_regs(struct amdgpu_device *adev,
- 	if (amdgpu_sriov_vf(adev))
- 		return;
- 
--	for_each_inst(i, mid_mask) {
-+	for_each_inst(i, inst_mask) {
- 		/* Setup L2 cache */
- 		tmp = RREG32_SOC15(MMHUB, GET_INST(MMHUB, i), regMMVM_L2_CNTL);
- 		tmp = REG_SET_FIELD(tmp, MMVM_L2_CNTL, ENABLE_L2_CACHE, 1);
-@@ -425,12 +422,12 @@ static void mmhub_v4_2_0_mid_init_cache_regs(struct amdgpu_device *adev,
- }
- 
- static void mmhub_v4_2_0_mid_enable_system_domain(struct amdgpu_device *adev,
--						  uint32_t mid_mask)
-+						  uint32_t inst_mask)
- {
- 	uint32_t tmp;
- 	int i;
- 
--	for_each_inst(i, mid_mask) {
-+	for_each_inst(i, inst_mask) {
- 		tmp = RREG32_SOC15(MMHUB, GET_INST(MMHUB, i),
- 				   regMMVM_CONTEXT0_CNTL);
- 		tmp = REG_SET_FIELD(tmp, MMVM_CONTEXT0_CNTL,
-@@ -448,7 +445,7 @@ static void mmhub_v4_2_0_mid_enable_system_domain(struct amdgpu_device *adev,
- }
- 
- static void mmhub_v4_2_0_mid_disable_identity_aperture(struct amdgpu_device *adev,
--						       uint32_t mid_mask)
-+						       uint32_t inst_mask)
- {
- 	int i;
- 
-@@ -458,7 +455,7 @@ static void mmhub_v4_2_0_mid_disable_identity_aperture(struct amdgpu_device *ade
- 	if (amdgpu_sriov_vf(adev))
- 		return;
- 
--	for_each_inst(i, mid_mask) {
-+	for_each_inst(i, inst_mask) {
- 		WREG32_SOC15(MMHUB, GET_INST(MMHUB, i),
- 			     regMMVM_L2_CONTEXT1_IDENTITY_APERTURE_LOW_ADDR_LO32,
- 			     0xFFFFFFFF);
-@@ -483,13 +480,13 @@ static void mmhub_v4_2_0_mid_disable_identity_aperture(struct amdgpu_device *ade
- }
- 
- static void mmhub_v4_2_0_mid_setup_vmid_config(struct amdgpu_device *adev,
--					       uint32_t mid_mask)
-+					       uint32_t inst_mask)
- {
- 	struct amdgpu_vmhub *hub;
- 	uint32_t tmp;
- 	int i, j;
- 
--	for_each_inst(j, mid_mask) {
-+	for_each_inst(j, inst_mask) {
- 		hub = &adev->vmhub[AMDGPU_MMHUB0(j)];
- 		for (i = 0; i <= 14; i++) {
- 			tmp = RREG32_SOC15_OFFSET(MMHUB, GET_INST(MMHUB, j),
-@@ -539,12 +536,12 @@ static void mmhub_v4_2_0_mid_setup_vmid_config(struct amdgpu_device *adev,
- }
- 
- static void mmhub_v4_2_0_mid_program_invalidation(struct amdgpu_device *adev,
--						  uint32_t mid_mask)
-+						  uint32_t inst_mask)
- {
- 	struct amdgpu_vmhub *hub;
- 	unsigned int i, j;
- 
--	for_each_inst(j, mid_mask) {
-+	for_each_inst(j, inst_mask) {
- 		hub = &adev->vmhub[AMDGPU_MMHUB0(j)];
- 
- 		for (i = 0; i < 18; ++i) {
-@@ -559,37 +556,34 @@ static void mmhub_v4_2_0_mid_program_invalidation(struct amdgpu_device *adev,
- }
- 
- static int mmhub_v4_2_0_mid_gart_enable(struct amdgpu_device *adev,
--					uint32_t mid_mask)
-+					uint32_t inst_mask)
- {
- 	/* GART Enable. */
--	mmhub_v4_2_0_mid_init_gart_aperture_regs(adev, mid_mask);
--	mmhub_v4_2_0_mid_init_system_aperture_regs(adev, mid_mask);
--	mmhub_v4_2_0_mid_init_tlb_regs(adev, mid_mask);
--	mmhub_v4_2_0_mid_init_cache_regs(adev, mid_mask);
-+	mmhub_v4_2_0_mid_init_gart_aperture_regs(adev, inst_mask);
-+	mmhub_v4_2_0_mid_init_system_aperture_regs(adev, inst_mask);
-+	mmhub_v4_2_0_mid_init_tlb_regs(adev, inst_mask);
-+	mmhub_v4_2_0_mid_init_cache_regs(adev, inst_mask);
- 
--	mmhub_v4_2_0_mid_enable_system_domain(adev, mid_mask);
--	mmhub_v4_2_0_mid_disable_identity_aperture(adev, mid_mask);
--	mmhub_v4_2_0_mid_setup_vmid_config(adev, mid_mask);
--	mmhub_v4_2_0_mid_program_invalidation(adev, mid_mask);
-+	mmhub_v4_2_0_mid_enable_system_domain(adev, inst_mask);
-+	mmhub_v4_2_0_mid_disable_identity_aperture(adev, inst_mask);
-+	mmhub_v4_2_0_mid_setup_vmid_config(adev, inst_mask);
-+	mmhub_v4_2_0_mid_program_invalidation(adev, inst_mask);
- 
- 	return 0;
- }
- static int mmhub_v4_2_0_gart_enable(struct amdgpu_device *adev)
- {
--	uint32_t mid_mask;
--
--	mid_mask = adev->aid_mask;
--	return mmhub_v4_2_0_mid_gart_enable(adev, mid_mask);
-+	return mmhub_v4_2_0_mid_gart_enable(adev, adev->mmhub.inst_mask);
- }
- 
- static void mmhub_v4_2_0_mid_gart_disable(struct amdgpu_device *adev,
--					  uint32_t mid_mask)
-+					  uint32_t inst_mask)
- {
- 	struct amdgpu_vmhub *hub;
- 	u32 tmp;
- 	u32 i, j;
- 
--	for_each_inst(j, mid_mask) {
-+	for_each_inst(j, inst_mask) {
- 		hub = &adev->vmhub[AMDGPU_MMHUB0(j)];
- 		/* Disable all tables */
- 		for (i = 0; i < 16; i++)
-@@ -617,15 +611,12 @@ static void mmhub_v4_2_0_mid_gart_disable(struct amdgpu_device *adev,
- 
- static void mmhub_v4_2_0_gart_disable(struct amdgpu_device *adev)
- {
--	uint32_t mid_mask;
--
--	mid_mask = adev->aid_mask;
--	mmhub_v4_2_0_mid_gart_disable(adev, mid_mask);
-+	mmhub_v4_2_0_mid_gart_disable(adev, adev->mmhub.inst_mask);
- }
- 
- static void
- mmhub_v4_2_0_mid_set_fault_enable_default(struct amdgpu_device *adev,
--					  bool value, uint32_t mid_mask)
-+					  bool value, uint32_t inst_mask)
- {
- 	u32 tmp;
- 	int i;
-@@ -636,7 +627,7 @@ mmhub_v4_2_0_mid_set_fault_enable_default(struct amdgpu_device *adev,
- 	if (amdgpu_sriov_vf(adev))
- 		return;
- 
--	for_each_inst(i, mid_mask) {
-+	for_each_inst(i, inst_mask) {
- 		tmp = RREG32_SOC15(MMHUB, GET_INST(MMHUB, i),
- 				   regMMVM_L2_PROTECTION_FAULT_CNTL_LO32);
- 		tmp = REG_SET_FIELD(tmp, MMVM_L2_PROTECTION_FAULT_CNTL_LO32,
-@@ -682,10 +673,8 @@ static void
- mmhub_v4_2_0_set_fault_enable_default(struct amdgpu_device *adev,
- 				      bool value)
- {
--	uint32_t mid_mask;
--
--	mid_mask = adev->aid_mask;
--	mmhub_v4_2_0_mid_set_fault_enable_default(adev, value, mid_mask);
-+	mmhub_v4_2_0_mid_set_fault_enable_default(adev, value,
-+						  adev->mmhub.inst_mask);
- }
- 
- static uint32_t mmhub_v4_2_0_get_invalidate_req(unsigned int vmid,
-@@ -752,12 +741,12 @@ static const struct amdgpu_vmhub_funcs mmhub_v4_2_0_vmhub_funcs = {
- };
- 
- static void mmhub_v4_2_0_mid_init(struct amdgpu_device *adev,
--				  uint32_t mid_mask)
-+				  uint32_t inst_mask)
- {
- 	struct amdgpu_vmhub *hub;
- 	int i;
- 
--	for_each_inst(i, mid_mask) {
-+	for_each_inst(i, inst_mask) {
- 		hub = &adev->vmhub[AMDGPU_MMHUB0(i)];
- 
- 		hub->ctx0_ptb_addr_lo32 =
-@@ -814,10 +803,7 @@ static void mmhub_v4_2_0_mid_init(struct amdgpu_device *adev,
- 
- static void mmhub_v4_2_0_init(struct amdgpu_device *adev)
- {
--	uint32_t mid_mask;
--
--	mid_mask = adev->aid_mask;
--	mmhub_v4_2_0_mid_init(adev, mid_mask);
-+	mmhub_v4_2_0_mid_init(adev, adev->mmhub.inst_mask);
- 
- 	amdgpu_mmhub_init_client_info(&adev->mmhub,
- 				     mmhub_client_ids_v4_2_0,
-diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-index 7ae41592eba9c..4820171be1d2b 100644
---- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-@@ -829,19 +829,27 @@ static int soc_v1_0_xcp_mgr_init(struct amdgpu_device *adev)
- 	return ret;
- }
- 
--int soc_v1_0_init_soc_config(struct amdgpu_device *adev)
-+uint32_t soc_v1_0_get_aid_mask(uint16_t xcc_mask)
- {
--	int ret, i;
- 	int xcc_inst_per_aid = 4;
--	uint16_t xcc_mask, sdma_mask = 0;
-+	uint32_t aid_mask = 0;
-+	int i;
- 
--	xcc_mask = adev->gfx.xcc_mask;
--	adev->aid_mask = 0;
- 	for (i = 0; xcc_mask; xcc_mask >>= xcc_inst_per_aid, i++) {
--		if (xcc_mask & ((1U << xcc_inst_per_aid) - 1))
--			adev->aid_mask |= (1 << i);
-+		if (xcc_mask & GENMASK(xcc_inst_per_aid - 1, 0))
-+			aid_mask |= BIT(i);
- 	}
- 
-+	return aid_mask;
-+}
-+
-+int soc_v1_0_init_soc_config(struct amdgpu_device *adev)
-+{
-+	int ret, i;
-+	uint16_t sdma_mask = 0;
-+
-+	adev->aid_mask = soc_v1_0_get_aid_mask(adev->gfx.xcc_mask);
-+
- 	adev->sdma.num_inst_per_xcc = 2;
- 	for_each_inst(i, adev->gfx.xcc_mask)
- 		sdma_mask |=
-diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.h b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.h
-index ea05bd05d9717..ad3bec235ee36 100644
---- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.h
-+++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.h
-@@ -52,6 +52,7 @@ void soc_v1_0_grbm_select(struct amdgpu_device *adev,
- 			  u32 queue, u32 vmid,
- 			  int xcc_id);
- int soc_v1_0_init_soc_config(struct amdgpu_device *adev);
-+uint32_t soc_v1_0_get_aid_mask(uint16_t xcc_mask);
- bool soc_v1_0_normalize_xcc_reg_range(uint32_t reg);
- bool soc_v1_0_mid1_reg_range(uint32_t reg);
- uint32_t soc_v1_0_normalize_xcc_reg_offset(uint32_t reg);
+ 	nullb = kzalloc_node(sizeof(*nullb), GFP_KERNEL, dev->home_node);
+ 	if (!nullb) {
 -- 
 2.53.0
 
