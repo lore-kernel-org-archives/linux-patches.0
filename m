@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875425;
-	b=Mx37/JjK7VYxzrDRku6U5+JDV501eM4aqLefivS5sk4WHnhoxKr45nCJVJLKFrhelI/H
-	 AuIVpfsVz8Rs8Icyf7ttd3c6StWmX095/EO1mYe8fWqaFRwPnIR7kyEqPeNOPauPFUtr8
-	 lueViStBvb+UEjWhnGh4s1vJoLKMEgqn4ezThz/xOlOTZ1TMKnJYsEgAZlNIAdpPAa7KZ
-	 txim8fYTxaLZrgM3+hXeHNyKc/xKWOpNhxttgf6V3bGf/Sfw+MdQb7hUrzIkGBHN8i+Lc
-	 MRnCjisaKyg+4xidNqKJ6jumLW3VXuFhuhOERqEBSjuicrC2ReOA01luYwPTjqlHksQ==
+	t=1797875426;
+	b=44rxV7WHA165qxg1qqQBnMrN9hWEsJikeZkN8HDA5rU92EZY5rcSSY9Bdx3iKvC9lSD6
+	 /tbu/+Kb5muqAP3x6sUimWWIK1Cfqiwp/sI4YzSll9DlEbVzo3baalgutRgVfB2czj76F
+	 shHELhp3ctXLC048Z5dYkjJep//mUABsSZiULxH1OYtN5mRRyWexexomFeVkBQsPMm8oo
+	 Ea47+0uchS/gb4efGDkkYVGULpi0ik3O1g/dsvYWCTptyU9PoU8DigxHpYvwVFbbS2/Yh
+	 40vNDCD+TapPG5xQ8wqgRXOhLjEI94VbI9vfzAoY0ZzRKqDDShDOwwMK4Np95rK90Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875426;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=ojbcg7XJ2c7ZeNcMY6kefWJZsHupPU+pgC0H02VXaC8=;
-	b=yDDPEhjGZ4ud/E0N+AP5ZwDuqqfhaZygdbBQh1Ah3I50JdVPI91u9fB+AwJoizN7+BBk
-	 hGOBz7RLt8d53OcJmO4gfrQ01bGNekGTKi/txyxwNgbyvPuHaRDo0sybBJ7FNje1HsHtY
-	 Pn41jt6mkC9by3Jg8pZ/56/w6PU8dZa/c8YiE+1DMVMBg5Hk60eOmX/orFbbKwzpaWcqg
-	 MKJyTpBObciu/otAfmM4+KSKtxZFp8V0ziRUvNbaCqBDD/HmSWXnmx1gDttfxR9zgzak1
-	 MvUy/pj8O1jY0PGJRNv44TTMIdsOXFC9PTzarAcOGMJMp8cRWSIZsP/FVuuWFRQ+cqA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=UgwNTlw3GrPYc/OMC8gB5ywkEMJz4GowrTvK3cjXkLo=;
+	b=OUNWGGXq5FrpZdR59G7D2PFnZ1B7nOdkhk4xrcfEOmmydI2FwEs4bDB3jSPNDuCRGcVk
+	 tUAA1tQhDtviFhWDjnlcxOCxnxVyLp0e1puVK2ZSrUPgtk+ASjREzk3klUqYAsVT+kePK
+	 AVaOZo8xn6bbbumWmqlEJYrmsHBHWDFvA+c/3hvcRg446F+LjxQcpA59qgWx2HbYyvNAn
+	 8MxgwQGqHiaXbhlp6RS5L/YSA3GORsqP2Jw2U4EfU7uhGUc8m/c+AHmCx7cjSzkELUefU
+	 gBl1EBGA0zkQMVlqK1xJjOrsEVBRmawxVs+AxDpM5//pKT02+zSduP1rXnrb8DKgIyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqn7JKxJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYWah+wy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C1A960DAA1A;
-	Mon, 21 Dec 2026 17:50:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95BB60DAA24;
+	Mon, 21 Dec 2026 17:50:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqn7JKxJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 229D31F000DB;
-	Mon, 21 Dec 2026 17:50:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYWah+wy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 947411F000DA;
+	Mon, 21 Dec 2026 17:50:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875425;
-	bh=ojbcg7XJ2c7ZeNcMY6kefWJZsHupPU+pgC0H02VXaC8=;
+	s=k20260515; t=1797875426;
+	bh=UgwNTlw3GrPYc/OMC8gB5ywkEMJz4GowrTvK3cjXkLo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dqn7JKxJsHAKc7Wl1jyFtQi0uDrakfjSWvwRZOSfQE56Ol26mIZXouB3LkZTJbG9P
-	 9Po97J8nzFhybifyJ0DRdGoBpabppTAlaIGg3cD5oCtAxZQCVxEeMrQKaq/Y4JxJyA
-	 GoANWwTguqKvtWEoulKBNSKU4Ho4OSwswcS/FZVvoDJow5dQzw+Lat5AsKLM2WURMO
-	 c9LIlKP4L9q/ZUFuLSEX8OxSpO42t4cor7L6uH37t5Gf2iH5hWz03pXylJhcCm6GS4
-	 psk4P0PoWBL1ChBs8fdI0eBaSOdmT6lV+Wvaya0QRcAE8ztYdtXEKz8UWBekPM5MFX
-	 A2NmnO/7Y3lhw==
+	b=UYWah+wyIV3zQd/sY8kvlTbRmfFtkwO7v0Qt9U3JXmjCO7ahLuLNTAP2Tst0Zk3re
+	 JHWSWuV1BPAQOEuIL5ugp2UEtZtJnI71O+hz2sT3qRHrBjnP0fOcYrRmC9DnUWkhDP
+	 KL4d/v0Uj27FkkNFLA2mwrYYE8JuG8fszhOcubgcPJwtplAwxfKlLZ+S5k4KmMJh4U
+	 Jt/wri5wQ6rfrCCmvncFJTcorqa+M7OG+XvWA0hdJ8B+wWYeBttQI0Jx8fNyLUOAS1
+	 i4Z8GPNbjUYEO3z9CG0etgFJu6U1DSA1iqW8ozjO/sMKv5jm3cMKipM800KpSwu+I0
+	 MZES0wF3dov6A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ernst Persson <ernstp@gmail.com>,
+Cc: Kuangyi Chiang <ki.chiang65@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Extend quirk for HP Pavilion All-in-One 27-ca1xxx
-Date: Mon, 21 Dec 2026 12:08:48 -0500
-Message-ID: <20261221171316.1184659-1213-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add delay quirk for HIK camera
+Date: Mon, 21 Dec 2026 12:08:49 -0500
+Message-ID: <20261221171316.1184659-1214-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,209 +68,295 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ernst Persson <ernstp@gmail.com>
+From: Kuangyi Chiang <ki.chiang65@gmail.com>
 
-[ Upstream commit 8d61d55bedb7e1ee553ec3f43a9dc0feecb9da3c ]
+[ Upstream commit 7786d2f00871d9647c5c5fd883580a2b570ffbd1 ]
 
-A quirk was added in commit 704de5697008 ("ALSA: hda/realtek: Add quirk
-for HP Pavilion All-in-One 27-ca1xxx")
-Also enable the quirk for the actual 89e9 model named there.
+Audio control requests that set the volume sometimes time out on the
+HIK 1080P Camera (2bdf:0280).
 
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=216139
-Signed-off-by: Ernst Persson <ernstp@gmail.com>
-Link: https://patch.msgid.link/20261027-realtek-alc274-v1-1-c0eae15d0c55@gmail.com
+Adding a 1ms delay between control messages avoids the issue. Apply
+QUIRK_FLAG_CTL_MSG_DELAY_1M for this device.
+
+Signed-off-by: Kuangyi Chiang <ki.chiang65@gmail.com>
+Link: https://patch.msgid.link/20261029032856.7100-1-ki.chiang65@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: 8d61d55bedb7e "ALSA: hda/realtek: Extend quirk for HP
-Pavilion All-in-One 27-ca1xxx" for the 7.3.y tree (v7.3.6)
+**Backport `7786d2f00871` to the checked-out v7.3.6 tree.** The HIK
+1080P Camera (`2bdf:0280`) has a documented intermittent volume-control
+timeout. The patch enables an existing ALSA workaround for that exact
+USB ID. It applies cleanly, and the patched `quirks.o` builds. The main
+uncertainty is hardware verification on v7.3.6 itself. The author tested
+on 7.2.4, and no matching camera was attached locally. [Author’s
+hardware test report](https://lore.kernel.org/linux-
+usb/CAHN5xi3NY2AUQK2=M80RYkx1N-bA8=zPEE6Y5400EYyMv1=aCg@mail.gmail.com/)
 
-The patch adds one PCI subsystem ID, HP 103c:0x89e9, to two tables: the
-Realtek fixup table and the HDA controller power_save denylist. Both
-tables already hold the same quirk for the sibling board 103c:0x8a6b,
-added by 704de5697008e, which is in v7.3. This is a hardware quirk for a
-driver that already exists here, it applies cleanly, and it carries
-almost no risk.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1 Subject.** Subsystem `ALSA: hda/realtek`, verb "Extend". It
-  enables an existing quirk for one more HP All-in-One board.
-- **1.2 Tags.** Link to bugzilla.kernel.org #216139. Signed-off-by Ernst
-  Persson, the author. Link to the patch msgid. Signed-off-by Takashi
-  Iwai, the ALSA maintainer. There is no Reported-by, Tested-by, Fixes:
-  or Cc: stable.
-- **1.3 Body.** It points to 704de5697008e, which added the quirk for
-  0x8a6b, and says the quirk should also cover "the actual 89e9 model
-  named there". In mainline, the denylist entry for 0x8a6b is already
-  labelled "HP 89E9". 704de5697008e describes the symptom on this
-  machine family: no sound from the internal speakers or the headphone
-  jack, plus clicks and pops unless power_save is disabled.
-- **1.4 Hidden fix?** No. It is openly a quirk-table addition, meant to
-  make audio work on 89e9 boards.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ALSA: usb-audio:` is the subsystem. “Add” enables a
+control-message delay for one camera. |
+| 1.2 Tags | `Signed-off-by: Kuangyi Chiang <ki.chiang65@gmail.com>` ·
+`Link:
+https://patch.msgid.link/20261029032856.7100-1-ki.chiang65@gmail.com` ·
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
+trailers. |
+| 1.3 Body | Setting volume sometimes times out. The author reports that
+spacing control messages by 1 ms avoids the failure. The commit gives no
+affected kernel version, failure rate, or underlying hardware diagnosis.
+|
+| 1.4 Hidden fix | The subject describes a table addition. The body
+identifies the user-visible operation it repairs. |
 
-### Phase 2: Diff
-- **2.1 Scope.** Two files, +2/-0 lines, data tables only:
-  - `alc269_fixup_tbl[]` in `sound/hda/codecs/realtek/alc269.c`
-  - `power_save_denylist[]` in `sound/hda/controllers/intel.c`
-- **2.2 Effect.** Before the patch, a 103c:89e9 machine gets no fixup
-  and power_save stays on. After it, that machine gets
-  `ALC274_FIXUP_HP_VERBS`: COEF writes chained to
-  `ALC274_FIXUP_HP_89E9_GPIO`, which toggles GPIO to enable the amp. Its
-  controller is also forced to power_save=0.
-- **2.3 Category.** Hardware quirk (category h).
-- **2.4 Quality.** It is obviously correct: it copies the 0x8a6b entries
-  exactly. Only machines with SSID 103c:89e9 are affected, and nothing
-  else in `sound/hda/` uses 89e9.
+### Phase 2 — Diff
 
-### Phase 3: Git history
-- **3.1 Blame.** Both 0x8a6b lines come from 704de5697008e. `git
-  describe --contains` puts that commit in next-20260722, and `merge-
-  base --is-ancestor 704de5697008e v7.3` confirms it is in v7.3.
-- **3.2 Fixes: target.** There is no Fixes: tag. The commit it builds
-  on, 704de5697008e, is in this tree.
-- **3.3 Related changes.** There are no other 89e9/ALC274 follow-ups
-  between 704de5697008e and origin/master. The patch is standalone, not
-  part of a series.
-- **3.4 Author.** This is Ernst Persson's only commit under `sound/` in
-  origin/master, so the author is most likely an affected user. The
-  maintainer applied it.
-- **3.5 Dependencies.** `ALC274_FIXUP_HP_VERBS`,
-  `ALC274_FIXUP_HP_89E9_GPIO` and `alc274_fixup_hp_89e9_amp()` are all
-  present in this tree (alc269.c:4064, 7235, 7239).
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `sound/usb/quirks.c`, **+2/−0**. One initializer in
+`quirk_flags_table[]`. No function changes. |
+| 2.2 Before and after | The default lookup currently finds no HIK
+entry. With the patch, device initialization sets
+`QUIRK_FLAG_CTL_MSG_DELAY_1M` for `2bdf:0280`. Subsequent USB audio
+class control transfers through `snd_usb_ctl_msg()` request a 1–2 ms
+sleep after the transfer. |
+| 2.3 Mechanism | This is a hardware timing workaround. It spaces
+successive requests from the caller. The USB transfer timeout and retry
+logic stay as implemented. |
+| 2.4 Quality and risk | The product ID is nonzero, so this entry
+requires an exact vendor/product match. The cost is added latency on all
+qualifying audio class control requests for this camera, including
+requests other than volume writes. [Local delay
+implementation](/home/sasha/linux-cve/sound/usb/quirks.c:1993) · [Local
+matching logic](/home/sasha/linux-cve/sound/usb/quirks.c:2739) |
 
-### Phase 4: Mailing list
-- **4.1 Thread.** Fetched with `lei q` on msgid 20261027-realtek-
-  alc274-v1-1-c0eae15d0c55@gmail.com. There was a single v1, and Takashi
-  Iwai replied "Applied now. Thanks." 26 minutes after posting. There
-  were no objections and no further revisions.
-- **4.2 Reviewers.** The ALSA maintainer applied it directly.
-- **4.3 Bug report.** bugzilla #216139 returned HTTP 403, so I could not
-  read the reporter details.
-- **4.4 Series.** This is a single patch.
-- **4.5 Stable discussion.** None appears in the thread.
+### Phase 3 — Git history
 
-### Phase 5: Code semantics
-- **5.1 Functions.** The diff changes no functions, only two tables.
-- **5.2 Callers.** `alc269_fixup_tbl` is consumed by
-  `snd_hda_pick_fixup()` during codec probe. `power_save_denylist` is
-  consumed by `set_default_power_save()` through
-  `snd_pci_quirk_lookup()`.
-- **5.3 Callees.** `alc274_fixup_hp_89e9_amp()` toggles GPIO 0x03 with a
-  100 ms sleep on `HDA_FIXUP_ACT_INIT`.
-- **5.4 Reachability.** Both lookups run at boot and probe on the
-  matching HP hardware.
-- **5.5 Similar patterns.** This is the routine HP SSID-quirk pattern
-  seen throughout the table.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The missing HIK entry has no line to blame.
+`f748385471f72` introduced the flag-based delay in the v5.15 development
+cycle and is an ancestor of local `HEAD`. The adjacent VIVO entries date
+to 2024. The first kernel on which the HIK audio symptom occurred is
+unknown. |
+| 3.2 Introducing commit | There is no `Fixes:` target. The author
+describes a device timing requirement and identifies no kernel
+regression that introduced it. |
+| 3.3 File history | The last 20 local changes include other device-
+specific workarounds, including `19eadf550ba51` for SPACETOUCH control-
+message timing. The HIK change has no companion change in its diff. |
+| 3.4 Authorship | The path-limited author search found this commit on
+`origin/master` and no earlier `sound/usb` commit by Kuangyi Chiang on
+local `HEAD`. Takashi Iwai, listed as a sound maintainer, committed it
+upstream. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | `DEVICE_FLG`, the flag definition, the table
+lookup, and the post-transfer sleep all exist locally. The ALSA
+workaround can be backported on its own. |
 
-### Phase 6: This tree
-- **6.1 Code present.** The tree is v7.3.6, and both the 0x8a6b quirk
-  and the fixup chain are present.
-- **6.2 Applying.** `git apply --check` succeeds with only line offsets
-  (-167 and -1).
-- **6.3 Existing 89e9 entry.** None exists in this tree.
+### Phase 4 — Mailing lists and hardware evidence
 
-### Phase 7: Subsystem
-- **7.1 Subsystem.** HDA Realtek codec quirks, a common driver. Each
-  quirk affects only the matching hardware.
-- **7.2 Activity.** Quirk additions are frequent here and routinely go
-  to stable.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the upstream patch by
+patch ID and found one revision, v1. The audio thread contains the
+submission and Iwai’s acceptance. Neither message raised an objection or
+requested stable inclusion. [Original
+patch](https://lore.kernel.org/linux-
+sound/20261029032856.7100-1-ki.chiang65@gmail.com/) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/875wyhswk6.wl-tiwai@suse.de/)
+|
+| 4.2 Recipients | `b4 dig -w` identified Kuangyi Chiang, sound
+maintainers Jaroslav Kysela and Takashi Iwai, `linux-sound`, and `linux-
+kernel`. Iwai replied. There is no formal `Reviewed-by` or independent
+`Tested-by` trailer. |
+| 4.3 Bug evidence | The author reported failures on ASMedia ASM1142,
+Etron EJ168, Etron EJ188, and Intel xHCI. The tested EHCI host worked
+without the delay. A published log records an audio control request
+returning `-110`. These are observations from one reporting team. An
+affected-user count is unavailable. [Controller results and audio error
+log](https://lore.kernel.org/linux-
+usb/CAHN5xi1M+g3Sy8YkRKpZuU7EtTxiyi0ZD6y5TCcAZTrpxUpHNw@mail.gmail.com/)
+|
+| 4.4 Related work | A separate UVC patch addressed video controls on
+the same camera. The author tested delays in each driver and reported
+that the other driver could still time out. Delaying both paths
+prevented both symptoms in their tests. A media reviewer requested root-
+cause analysis for the UVC change. The ALSA entry has no code dependency
+on it. [Cross-driver tests](https://lore.kernel.org/linux-media/CAHN5xi1
+_T=C1v=hDqoHxLtc9uuZO5Evsv2hS2-ZSGd3_mo=qSA@mail.gmail.com/) · [Media
+review](https://lore.kernel.org/linux-
+media/20261029085610.GC2673734@killaraus.ideasonboard.com/) |
+| 4.5 Stable discussion | Stable archive searches by camera name and USB
+ID returned no match. I found no stable-specific objection or nomination
+in the reviewed material. |
 
-### Phase 8: Impact and risk
-- **8.1 Who is affected.** Owners of HP Pavilion All-in-One 27-ca1xxx
-  machines with SSID 103c:89e9.
-- **8.2 Trigger.** Every boot on that hardware.
-- **8.3 Severity.** Inferred from 704de5697008e, not checked against
-  #216139: no speaker or headphone output, and pops while power_save is
-  on. For those users this is MEDIUM-HIGH, because audio does not work
-  at all.
-- **8.4 Risk vs benefit.** Two table lines limited to one SSID, so the
-  risk is very low. The benefit is working audio on real hardware.
+### Phase 5 — Code semantics
 
-### Phase 9: Synthesis
-- **Evidence for:**
-  - A standard hardware-quirk addition to an existing driver.
-  - It reuses a fixup already in 7.3.
-  - It applies cleanly.
-  - The maintainer applied it.
-  - It has a bug report link.
-- **Evidence against:** none of substance. The 89e9 symptom is inferred
-  from the sibling 0x8a6b commit because the bugzilla page could not be
-  read.
-- **Stable rules checklist:**
-  1. Obviously correct: PASS. It copies the existing entries.
-  2. Fixes a real bug: PASS. There is a bugzilla link, though its
-     contents are unverified.
-  3. Important issue: PASS, under the hardware-quirk exception (no
-     audio).
-  4. Small and contained: PASS, +2 lines.
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS.
-- **9.3 Exception category:** hardware quirk / ID addition.
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | The sole changed object is
+`quirk_flags_table[]`. Its direct consumer is
+`snd_usb_init_quirk_flags_table()`. |
+| 5.2 Callers | At probe, `usb_audio_probe()` calls
+`snd_usb_audio_create()`, which calls `snd_usb_init_quirk_flags()`. The
+default initialization path consults the table. At transfer time,
+`snd_usb_ctl_msg()` calls `snd_usb_ctl_msg_quirk()`. [Card
+initialization](/home/sasha/linux-cve/sound/usb/card.c:710) · [Transfer
+wrapper](/home/sasha/linux-cve/sound/usb/helper.c:71) |
+| 5.3 Callees | The lookup ORs the matched flags into
+`chip->quirk_flags`. The transfer wrapper calls `usb_control_msg()` and
+then the quirk hook. With an initialized chip, a class request, and this
+flag, the hook calls `usleep_range(1000, 2000)`. |
+| 5.4 Reachability | An ALSA `SNDRV_CTL_IOCTL_ELEM_WRITE` on a writable
+volume control reaches `mixer_ctl_feature_put()`. A changed value goes
+through `snd_usb_set_cur_mix_value()` and
+`snd_usb_mixer_set_ctl_value()` to the USB class request. The setter
+returns `-ETIMEDOUT` immediately on that error. A user with the
+requisite control-device access can exercise this path. [ALSA
+ioctl](/home/sasha/linux-cve/sound/core/control.c:2057) · [Mixer
+callback](/home/sasha/linux-cve/sound/usb/mixer.c:1569) · [USB
+setter](/home/sasha/linux-cve/sound/usb/mixer.c:474) |
+| 5.5 Precedent | The two adjacent VIVO products, `2d95:8011` and
+`2d95:8021`, already select the same flag. [Existing
+entries](/home/sasha/linux-cve/sound/usb/quirks.c:2546) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Local tree and code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The driver contains the affected control path and lacks
+a HIK device or vendor match. The checkout’s `.config` disables
+`CONFIG_SND_USB_AUDIO`. The issue concerns users who enable that driver
+when building this tree. |
+| 6.2 Application | `git apply --check --index --verbose` accepted the
+upstream diff at line 2543 with a −266-line offset. No edits were
+needed. I also applied the patch to a temporary copy of the local source
+and compiled `quirks.o`. |
+| 6.3 Other fixes | Local history and source searches found no
+equivalent HIK workaround. The reporter was asked about `7c0c31c66a7f9`,
+which **is** in this tree. It changes xHCI dequeue handling after
+transfer cancellation. It adds no inter-request delay, and the thread
+provides no HIK retest establishing that it resolves the symptom.
+[Reporter’s response about the test
+kernel](https://lore.kernel.org/linux-
+usb/CAHN5xi3NY2AUQK2=M80RYkx1N-bA8=zPEE6Y5400EYyMv1=aCg@mail.gmail.com/)
+|
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — ALSA USB audio. The patch’s runtime
+impact is limited to one camera ID within that subsystem. |
+| 7.2 Activity | The last 20 local `sound/usb` commits include mixer,
+probe, and device-quirk fixes. The subsystem is actively maintained. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of camera `2bdf:0280` with `snd-usb-audio`
+enabled. The author’s tests show that the host controller also affects
+whether the symptom appears. |
+| 8.2 Trigger | Changing a writable hardware volume control can produce
+the timeout intermittently. It is reachable in ordinary userspace with
+ALSA device access. Its frequency on v7.3.6 is unverified. |
+| 8.3 Severity | **MEDIUM** — a requested volume change can fail. The
+audio evidence establishes a functional failure. It provides no evidence
+of a kernel crash, corruption, or security impact. |
+| 8.4 Trade-off | The benefit is reliable hardware volume control on
+affected setups. Regression risk is low. The observable cost is the 1–2
+ms sleep requested for each qualifying transfer, including on HIK setups
+that previously worked. |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For** — documented audio timeout, physical-
+device tests, exact-ID scope, existing mechanism, clean application,
+successful object build. **Against** — added control latency on this
+camera. **Unresolved** — underlying hardware cause, first affected
+release, and physical reproduction on v7.3.6. The video-control symptom
+has separate coverage. |
+| 9.2 Stable criteria | **1 PASS** — the implementation matches the
+workaround tested by the author. **2 PASS** — a real volume-control
+operation fails. **3 PASS** — the local rules expressly recognize
+hardware quirks. **4 PASS** — two added lines in one table. **5 PASS** —
+the existing flag and API suffice. **6 PASS** — the patch applies
+cleanly and the changed object compiles. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exception | Device-specific hardware timing workaround in an
+existing driver. |
+| 9.4 Decision basis | The demonstrated audio benefit and exact device
+match justify the small latency cost. The local tree has every
+prerequisite. |
 
 ### Verification
-- [Phase 1] Read the commit message: two Link tags and two SoBs, no
-  Reported-by, Tested-by or Fixes:.
-- [Phase 2] Diff: one `SND_PCI_QUIRK` line in each of `alc269_fixup_tbl`
-  and `power_save_denylist`.
-- [Phase 3] `git describe HEAD` gives v7.3.6. `merge-base --is-ancestor
-  704de5697008e v7.3` gives IN-v7.3. `git log -S0x8a6b` finds only
-  704de5697008e.
-- [Phase 3] Read the fixup definitions in the tree:
-  `ALC274_FIXUP_HP_VERBS` chains to `ALC274_FIXUP_HP_89E9_GPIO`, and
-  `alc274_fixup_hp_89e9_amp()` exists.
-- [Phase 3] `git log --author="Ernst Persson" origin/master -- sound/`
-  returns only this commit. No follow-ups after 704de5697008e touch 89e9
-  or ALC274.
-- [Phase 4] `lei q` returned 3 messages: v1 only, and Takashi Iwai's
-  "Applied now. Thanks."
-- [Phase 5] `grep -rni 89e9 sound/hda/` finds no existing 0x89e9 SSID
-  entry, only the fixup names and the "HP 89E9" label.
-- [Phase 6] `git show 8d61d55bedb7e | git apply --check` succeeds with
-  offsets only.
-- UNVERIFIED: the contents of bugzilla #216139 (HTTP 403), so the exact
-  89e9 symptom and reporter count are not confirmed. The symptom is
-  inferred from the sibling commit 704de5697008e for the same machine
-  family.
 
-This is a two-line hardware quirk that extends an existing fixup,
-already in this tree, to the board's other subsystem ID. It applies
-cleanly and carries negligible regression risk.
+- **Phase 1.** Matched the supplied subject and blob IDs to upstream
+  commit `7786d2f00871d9647c5c5fd883580a2b570ffbd1`. Read the complete
+  message and trailers with `git show` and verified upstream ancestry.
+- **Phase 2.** Inspected `git show --numstat` and the full diff.
+  Confirmed one table entry, +2/−0. `git diff --check` passed.
+  `checkpatch.pl` reported 0 errors and 0 warnings.
+- **Phase 3.** Blamed the neighboring entries, flag branch, and table
+  macro. Used path-limited file, function-name, flag, and author
+  history. Ancestry checks placed `f748385471f72` between v5.14 and
+  v5.15-rc1 and in local `HEAD`. Checked the sound maintainer listing.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the matched
+  two-message mailbox and the related linux-usb and linux-media threads.
+  Direct browser access failed and archive feed requests returned HTTP
+  403. Lore’s mailbox interface succeeded. Stable searches returned no
+  matches, and a known release query confirmed the stable archive was
+  responding.
+- **Phase 5.** Traced probe, table lookup, ALSA ioctl dispatch, the
+  writable mixer callback, USB transfer, timeout return, and delay hook
+  in local source. Checked both neighboring VIVO entries.
+- **Phase 6.** Checked `git describe`, `HEAD`, Makefile version,
+  `.config`, file status, patch applicability, local HIK history, and
+  relevant ALSA, USB core, xHCI, and UVC source. Read `7c0c31c66a7f9`
+  and verified its ancestry. Compiled the patched object in `/tmp`. With
+  Python ELF tooling unavailable, used `objdump` and `objcopy` to verify
+  exactly one compiled HIK entry with flag `0x200`, identical to both
+  VIVO entries.
+- **Phase 7.** Checked `MAINTAINERS`, the driver’s Kconfig and Makefile,
+  and the last 20 local subsystem commits.
+- **Phase 8.** Cross-checked the reported controllers and timeouts
+  against the author’s test reports and the local control-write path.
+  USB sysfs enumeration found no attached `2bdf:0280`. **Unverified:** a
+  hardware run on v7.3.6, the failure rate on this tree, and the
+  underlying hardware cause.
+- **Phase 9.** Compared those results with the checkout’s stable rules,
+  including their explicit hardware-quirk provision.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- sound/hda/controllers/intel.c     | 1 +
- 2 files changed, 2 insertions(+)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index ff7ca083fc4c8..1f028f628b369 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7864,6 +7864,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8a4f, "HP Victus 15-fa0xxx (MB 8A4F)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x8a50, "HP Victus 15-fa0xxx (MB 8A50)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x8a6b, "HP Pavilion All-in-One Desktop 27-ca1xxx", ALC274_FIXUP_HP_VERBS),
-+	SND_PCI_QUIRK(0x103c, 0x89e9, "HP Pavilion All-in-One Desktop 27-ca1xxx", ALC274_FIXUP_HP_VERBS),
- 	SND_PCI_QUIRK(0x103c, 0x8a6e, "HP EDNA 360", ALC287_FIXUP_CS35L41_I2C_4),
- 	SND_PCI_QUIRK(0x103c, 0x8a74, "HP ProBook 440 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a75, "HP ProBook 450 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
-diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
-index 9686684abf2e5..66b92556b5546 100644
---- a/sound/hda/controllers/intel.c
-+++ b/sound/hda/controllers/intel.c
-@@ -2330,6 +2330,7 @@ static const struct snd_pci_quirk power_save_denylist[] = {
- 	SND_PCI_QUIRK(0x17aa, 0x5079, "Lenovo Thinkpad E15", 0),
- 	/* https://bugzilla.kernel.org/show_bug.cgi?id=220694 */
- 	SND_PCI_QUIRK(0x103c, 0x8a6b, "HP 89E9", 0),
-+	SND_PCI_QUIRK(0x103c, 0x89e9, "HP 89E9", 0),
- 	{}
- };
- 
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 7ce242ba0461d..bab30b0a4b223 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2727,6 +2727,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
+ 	DEVICE_FLG(0x2b73, 0x0047, /* AlphaTheta EUPHONIA */
+ 		   QUIRK_FLAG_PLAYBACK_FIRST | QUIRK_FLAG_GENERIC_IMPLICIT_FB),
++	DEVICE_FLG(0x2bdf, 0x0280, /* HIK 1080P Camera */
++		   QUIRK_FLAG_CTL_MSG_DELAY_1M),
+ 	DEVICE_FLG(0x2d95, 0x8011, /* VIVO USB-C HEADSET */
+ 		   QUIRK_FLAG_CTL_MSG_DELAY_1M),
+ 	DEVICE_FLG(0x2d95, 0x8021, /* VIVO USB-C-XE710 HEADSET */
 -- 
 2.53.0
 
