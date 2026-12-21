@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873443;
-	b=N53KC+d1ka499pKbb1ELa80P+biU9ds5wk2p/yva4WVi7pfK7KjbhUKj1d2GOQPBtsy2
-	 xOx7wZlUosKqqiX20WVD2TjMk6DQkp5OyNuR2ZiVnOCQcA6a8kSh8csnCEwcy5KqHde5Y
-	 PLcXSHVfxBhNTsxIheJauU2yzn9QeJLoFmo9ueBKob8GJU3eeogOMpCsQOnTwsIT54Y3f
-	 18N5ZOshyMOEYL4pLwImHNdDsHNHGIpflpKRlm6xJj1Ww35gMrl2WwF/JTUV7aAPt7ADg
-	 cMGMFnxvwWLgh1t9ouCItp583FTHioo0UkV4DUcIk/1hQVsATcZK1jfH4fNSlTmPrsQ==
+	t=1797873445;
+	b=IABw2IR0euo2IpOTFKAC8H5kcyr658UF3c4pqTQQbP0sscGXWaUVQLKMK9ueQQ3pBgdJ
+	 q+6QXByhFG6NfjsbeVgbfUNkzY5S4KLoqDYrsiE80fJN6Me7XnMMlGwKtw6rnYYwKmhxy
+	 Tvayq9wpe6qakW71kNUpmtxslskiLnyPKTfVZuq/sk+J7FqioHaa2hlSbBy1U/6wxZ5zA
+	 xYeUeZHix3POGOzzGdaj/HSi1CJE5XELUOg4e3kerQoqH2GTRGn8zJcq5zWN78HwNYoeI
+	 BonlKzShOx04ArT0ljElcE0jIzcVssikTYrzhyeOEeU5mz7H7Th2vhswbs6VX7MxY3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873445;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=y0K3pjhvfSMSBqKguCYu3CWZNLTKUj1GRhYkbPjL5rU=;
-	b=ef8iGVi771d1GDsJ+KtM8WXMdKN+g6o45lFZM2NpeRjdjVeYSDnjMt7oFzJwAfuoIl2s
-	 EjrYrHD8lZNtrzKu3ukTsopOcfMDr2o3+kp782zYfZUV0/JXh1mPlRir/ZI9aI6to3bg2
-	 qSM4gcjIoWkM0bHTzBoLt9LsjF4uO4JZiEw4HI3acbb1AkCF4ivHNsmvzfeEupVSH6cQF
-	 Zgp2IrWKBLmoFMKc0I0WU5qpWGfddsU1EJRaEIZUVqpeVaIXUWBIbvp0nPn6T+F/Fpsms
-	 zaUMHLfBAe2e73i3ZOFL5jE+yFjoCtWYWtkzwdJYVKMLVELtTby7vv+haLKkbzRKK1g==
+	bh=xsvNBZmMqX2FWG8qOlhxESVGvZxdYxPRQ3qW1R2iebA=;
+	b=jzDSmyaPVo9RMwDK/ChVrcdzlD5iHhoka+7mkMhY4Uu73vbboJBlvRQN+PUaO5rukfUT
+	 oCIf958NFM4zgau1kOFAOE3y/Ki/tBVq9xdfGeAzvr26QNFxiPJgU9CDlXXtjSO6uTnAw
+	 fHwd+q5hSrJfuUYsY0N/LAVVX7igoRgn+d/5ZQUrr0Od+s5JXDdIAZ7glBKNa51ZDVLo5
+	 OASOdqJzqKyabX4XKbdXUEdGtGtq3ImweEhg7/i0kxtLv1U+2WVYLie/OIhaQF5a1V9vn
+	 +W4j87rfdGIxQr9TW6/fI4z77/Et8srzzIDPSbjvyI94Kk1IGUmjo+MMu/y5LIRy4+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyS0LJTY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4TXJPhK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0CB607FD68;
-	Mon, 21 Dec 2026 17:17:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7BA606A69B;
+	Mon, 21 Dec 2026 17:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyS0LJTY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A20181F000DB;
-	Mon, 21 Dec 2026 17:17:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4TXJPhK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16D291F000D9;
+	Mon, 21 Dec 2026 17:17:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873443;
-	bh=y0K3pjhvfSMSBqKguCYu3CWZNLTKUj1GRhYkbPjL5rU=;
+	s=k20260515; t=1797873445;
+	bh=xsvNBZmMqX2FWG8qOlhxESVGvZxdYxPRQ3qW1R2iebA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eyS0LJTY/pTevuIMf79654sgBlK0QTwsin5ik8iFiBhG/s+Uk6L1+cWitOzSHq6JT
-	 35qvjBREvvQAdEkxd3LSL79nfo6cC/kCIoSlF5HLDvk162qfq3HOY5I4fPGIvtvBkT
-	 0zq9pCoVTbhhnEFUwkNPdgxDxQNviuLOSL0KoZplk89edfqX1D7DtTPSb7JNCo9hgs
-	 f5tEqOwmzNmbkj5iOgyp5snw5K8b9BwecPkMhpAliUERc810yFoofI1pEQW6V5pB02
-	 agSbCfUlPfCCJVduemaP8hgMxy5pw4OhbpTL0e8L2PHmsGvgXYFjGqzy6acrYMY9+9
-	 nFVRBkxvH/8xQ==
+	b=C4TXJPhKcOn+oIVsg1ptOcYICSI6MjM1sjaAzb3edtwT3sAUtlzegpntvxR92+L03
+	 yrRCCaUqcxMkMYiZ+UCsYtsBtt+RU0PXfP+bqZ5RYupo/3jv2sjBqAd279GPJF+/Ye
+	 /zIwNlp5oJ8F+PvTd0cn9hjTLgkUtuBQ9Y32swOhqvrgl1FElhR6VFLWFAcQQvPsFG
+	 P2Aaen6WDmtFFDIR4I7lNj1Svm0ElwuYx8G8od+TbpdbErcUG5rkJ+bdaqoY/0ttcT
+	 RnbPZKOk2QUi92WXv0eSjiY1aYEfn6kES3Ozk+AMvykCKW/RIhkTdRgcDSjIPAwih1
+	 hgFPIpv1RCQ2w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Oleg Keri <okerixx@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	agross@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Enable mute LEDs on HP Laptop 15-fd1xxx
-Date: Mon, 21 Dec 2026 11:50:46 -0500
-Message-ID: <20261221171316.1184659-131-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] firmware: qcom: scm: Allow QSEECOM on Yoga Slim 7x Gen11
+Date: Mon, 21 Dec 2026 11:50:47 -0500
+Message-ID: <20261221171316.1184659-132-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,285 +73,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-[ Upstream commit 1777f64fe0b20b7d478a7e4ccf6ceb6ca7547f6f ]
+[ Upstream commit 068ce7396a2253a88e162393adf625d450b34080 ]
 
-The HP Laptop 15-fd1xxx (ALC236, subsystem 103c:8cac) has no working
-mute or mic-mute LED. Both are driven by the existing
-ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO quirk (COEF 0x07 bit 0 and GPIO0,
-active low), as confirmed by hda-verb tests. Add the SSID entry.
+Allow the use of QSEECOM on the Glymur-based Lenovo Yoga Slim 7x Gen11,
+as there seem to be no issues with the firmware that would mandate
+disabling it.
 
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=195827
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261118015552.201306-5-zhangheng@kylinos.cn
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Tested-by: Oleg Keri <okerixx@gmail.com>
+Link: https://lore.kernel.org/r/20260731-topic-yoga_submission-v2-3-f1887031da4f@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport commit `1777f64fe0b20` to the checked-out **Linux v7.3.6**
-tree. The reporter verified both LED circuits on the exact HP subsystem
-ID, and the local driver already implements their register settings and
-polarity. The patch applies cleanly. A compiled lookup test confirmed
-that `103c:8cac` is the only HP subsystem ID whose result changes.
+**Backport `72961dcd01a2` to the checked-out Linux v7.3.6 tree.** Its
+Qualcomm SCM driver already supports QSEECOM on Glymur, but neither
+compatible string in the Yoga Slim 7x Gen11 device tree matches the
+local allowlist. I compiled the upstream board description against this
+checkout and verified that the candidate changes the result from zero
+matches to exactly one. The patch applies cleanly and qualifies under
+the stable rule for adding a device ID. [Local
+allowlist](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2312)
+· [Stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:15)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ALSA: hda/realtek`. Action `Enable`. The
-  commit connects the HP Laptop 15-fd1xxx to an existing speaker-mute
-  and microphone-mute LED fixup.
-- **1.2 Record:** All four trailers are `Link:
-  https://bugzilla.kernel.org/show_bug.cgi?id=195827`, `Signed-off-by:
-  Zhang Heng <zhangheng@kylinos.cn>`, `Signed-off-by: Takashi Iwai
-  <tiwai@suse.de>`, and `Link: https://patch.msgid.link/20261118015552.2
-  01306-5-zhangheng@kylinos.cn`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers.
-- **1.3 Record:** Both mute indicators fail on the ALC236 with subsystem
-  ID `103c:8cac`. The author identifies a missing quirk-table entry and
-  cites `hda-verb` tests. The commit gives no affected kernel version.
-  The reporter identifies `7.3.4-1-cachyos`. [Original report, comment
-  22](https://bugzilla.kernel.org/show_bug.cgi?id=195827#c22)
-- **1.4 Record:** “Enable” describes a hardware bug fix. The laptop has
-  two working physical indicators that the driver fails to operate
-  during ordinary mute changes. [Hardware test, comment
-  24](https://bugzilla.kernel.org/show_bug.cgi?id=195827#c24)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `firmware: qcom: scm`. Action **Allow**. The
+intent is to enable the existing QSEECOM interface on the Glymur-based
+Lenovo Yoga Slim 7x Gen11. |
+| 1.2 Tags | `Reviewed-by` Abel Vesa `<abel.vesa@oss.qualcomm.com>` and
+Dmitry Baryshkov `<dmitry.baryshkov@oss.qualcomm.com>`. `Signed-off-by`
+Konrad Dybcio `<konrad.dybcio@oss.qualcomm.com>` and Bjorn Andersson
+`<andersson@kernel.org>`. `Tested-by` Oleg Keri `<okerixx@gmail.com>`.
+The `Link` points to [v2 patch
+3/3](https://lore.kernel.org/r/20260731-topic-
+yoga_submission-v2-3-f1887031da4f@oss.qualcomm.com). No `Fixes`,
+`Reported-by`, `Acked-by`, or `Cc` trailer. |
+| 1.3 Body | The author reports no known firmware issue requiring
+QSEECOM to stay disabled on this model. The message gives no affected
+kernel version, crash, or reproduction procedure. The observable symptom
+comes from the local code: SCM can discover QSEECOM and still skip
+registering it. |
+| 1.4 Hidden fix | This is explicit hardware enablement. The diff
+contains no separate memory, synchronization, or error-handling fix. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `sound/hda/codecs/realtek/alc269.c`,
-  **+1/−0**. The only modified object is the static `alc269_fixup_tbl[]`
-  table. No function changes.
-- **2.2 Record:** Before the change, the exact-ID table has no entry
-  between `103c:8ca7` and `103c:8caf` for this laptop. The reporter’s
-  probe log shows the HP vendor fallback, printed as `103c:0000`. The
-  new row selects `ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO` during normal
-  codec probe, before the fallback lookup. [Local
-  probe](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9458) ·
-  [Reporter’s probe
-  log](https://bugzilla.kernel.org/show_bug.cgi?id=195827#c24)
-- **2.3 Record:** The bug is a missing hardware quirk. The hardware test
-  established **F5 speaker LED on when COEF `0x07` bit 0 is set**, and
-  **F8 mic LED on when GPIO0 is clear**. The local fixup implements both
-  polarities. [Speaker setup](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:1614) · [Combined
-  fixup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:1826) ·
-  [Hardware
-  results](https://bugzilla.kernel.org/show_bug.cgi?id=195827#c24)
-- **2.4 Record:** The fix is surgical. `SND_PCI_QUIRK` uses a `0xffff`
-  subdevice mask. A before-and-after test over all 65,536 HP subsystem
-  device values found exactly one changed lookup. Regression risk is
-  very low. [Quirk macro](/home/sasha/linux-
-  cve/include/sound/core.h:433)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/firmware/qcom/qcom_scm.c`, **+1/−0**. One
+initializer in `qcom_scm_qseecom_allowlist[]`. No function changes. |
+| 2.2 Before and after | After a successful firmware version query,
+v7.3.6 checks the machine allowlist. With the Gen11 DT, it logs
+`qseecom: untested machine, skipping` and returns success without
+creating the child device. The added ID lets that board proceed to
+`platform_device_alloc()` and `platform_device_add()`. [Initialization
+path](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2376) |
+| 2.3 Mechanism | Missing machine ID. The Gen11 root advertises
+`lenovo,yoga-slim7x-gen11` and `qcom,glymur`. The existing entries
+`lenovo,yoga-slim7x` and `qcom,glymur-crd` name different machines. |
+| 2.4 Quality and risk | The added string exactly matches the board
+description. Risk is low and confined to this match. The driver
+documents a limitation around reentrant firmware calls, which explains
+why board-specific review and testing matter. [Driver
+comment](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2308) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the neighboring `8ca7` and `8caf`
-  rows to `aeeb85f26c3b`. An omitted ID has no line to blame. The
-  omission is verifiable at the v7.3 release and at local HEAD. The
-  first affected release is unknown.
-- **3.2 Record:** There is no `Fixes:` target. The relevant
-  implementation history is `b72a6ddf6af2`, which added the combined
-  quirk, and `70d6df5cb599`, which corrected mic-LED polarity. Both are
-  ancestors of local HEAD.
-- **3.3 Record:** Local file history includes `27a868b40e7d` for the HP
-  15-fd2xxx and `e23a825dcd53` for the HP 15-fc0xxx. The candidate was
-  submitted in a four-patch series. The other diffs address different
-  machines.
-- **3.4 Record:** The author-filtered history shows Zhang Heng is a
-  recurring Realtek contributor, including the 15-fc0xxx fix. Takashi
-  Iwai committed the candidate and is a listed sound maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610)
-- **3.5 Record:** The quirk constant, callback, and polarity handling
-  all exist in v7.3.6. None of the three companion patches supplies a
-  dependency.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `00b1248606ba` introduced the QSEECOM machine gate, first
+released in v6.7. `f83b42705782` later converted it to
+`of_machine_device_match()`. `c6fa2834afc6` added the earlier Yoga Slim
+7x. These commits explain the gate and its neighboring entry. The
+candidate identifies no regression-introducing commit. |
+| 3.2 Fixes target | No `Fixes` trailer to follow. |
+| 3.3 Related history | Local history contains the same type of addition
+for the Glymur CRD (`87a1698cb806`) and Asus Zenbook A16
+(`ca8c96d3187a`). The Gen11 change was submitted in a board-support
+series. |
+| 3.4 Author | Local `MAINTAINERS` lists Konrad Dybcio and Bjorn
+Andersson as Qualcomm maintainers. Dybcio also authored local QSEECOM
+entries for the Zenbook A16, X1P42100 CRD, Surface Laptop 7, and
+ThinkPad T14s. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:3432) |
+| 3.5 Prerequisites | No prerequisite driver change. The series supplies
+a binding and a board DTS. At runtime, the driver needs a matching DTB
+supplied at boot. The binding and DTS commits need not be in the kernel
+source used to build the driver. [Arm64 boot
+protocol](/home/sasha/linux-
+cve/Documentation/arch/arm64/booting.rst:165) |
 
-### Phase 4 — Mailing list and hardware report
+### Phase 4 — Mailing list and external evidence
 
-- **4.1 Record:** `b4 dig` matched the patch ID to **v2 4/4**. The v2
-  cover letter says the author introduced this HP patch when dropping an
-  unrelated amplifier patch after review. Takashi Iwai confirmed
-  application of all four upstream. The retrieved thread contains no
-  objection to this HP change or stable nomination. `b4 dig -a` returned
-  v2 as the only matching revision.
-  [Submission](https://lore.kernel.org/linux-
-  sound/20261118015552.201306-5-zhangheng@kylinos.cn/) · [Maintainer
-  reply](https://lore.kernel.org/linux-sound/87tslewb78.wl-
-  tiwai@suse.de/)
-- **4.2 Record:** `b4 dig -w` identified both sound maintainers, Takashi
-  Iwai and Jaroslav Kysela, plus `linux-sound` and `linux-kernel`. Iwai
-  replied. Kysela’s inclusion establishes receipt only.
-- **4.3 Record:** One identifiable reporter in Bugzilla tested this
-  exact model. Their ALSA dump confirms `103c:8cac` on both the PCI
-  audio controller and the ALC236 codec. They toggled both LEDs on and
-  off with direct verbs. They explicitly said they had not built the
-  patched kernel. [ALSA hardware dump](https://alsa-
-  project.org/db/?f=2b7bf71ea45344810cad7637780020394d73c395) · [Test
-  results](https://bugzilla.kernel.org/show_bug.cgi?id=195827#c24) ·
-  [Scope of
-  testing](https://bugzilla.kernel.org/show_bug.cgi?id=195827#c26)
-- **4.4 Record:** Patches 1–3 cover a THUNDEROBOT Gravity16G2Pro, HP
-  Pavilion 15-cw1xxx, and Lenovo Yoga Pro 7. Their code changes are
-  independent of this row. [Series cover
-  letter](https://lore.kernel.org/linux-
-  sound/20261118015552.201306-1-zhangheng@kylinos.cn/)
-- **4.5 Record:** The successful stable-list search returned 43
-  messages, none containing the model or complete SSID. Narrower archive
-  requests returned errors, so the absence of any stable discussion is
-  unverified.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` identified v1 patch 4/4 on
+June 4 and v2 patch 3/3 on July 31. V2 was the latest revision found.
+Dmitry reviewed the SCM line in v1. V2 retained it while revising the
+board description and dropping a merged panel patch. I found no
+objection to the SCM entry in the retrieved discussion. [V1
+review](https://lore.gitlab.freedesktop.org/drm-ai-reviews/review-
+patch1-20260604-topic-
+yoga_submission-v1-1-57c70c23d0d6%40oss.qualcomm.com/T/) · [V2 cover
+letter](https://lists.openwall.net/linux-kernel/2026/07/31/2071) |
+| 4.2 Recipients | `b4 dig -w` confirmed the Qualcomm maintainers, DT
+maintainers Rob Herring, Krzysztof Kozlowski and Conor Dooley, reviewers
+Abel Vesa and Dmitry Baryshkov, and the `linux-arm-msm`, `devicetree`
+and `linux-kernel` lists. [Archived submission](https://lore-
+kernel.gnuweeb.org/linux-devicetree/20260731-topic-
+yoga_submission-v2-3-f1887031da4f%40oss.qualcomm.com/t/) |
+| 4.3 Report and testing | The link is a patch thread. Oleg Keri
+reported several weeks of daily use on a real Gen11 with the series on
+`linux-next`. His report covers the features listed in the cover letter.
+It does not document a specific EFI-variable read/write test or a v7.3.6
+boot. [Tester’s reply](https://lore-kernel.gnuweeb.org/linux-
+devicetree/20260731-topic-
+yoga_submission-v2-3-f1887031da4f%40oss.qualcomm.com/t/) |
+| 4.4 Series | `966975fd7b0d` documents the board compatible,
+`a741ecde8949` adds the board DTS and build entry, and the candidate
+adds the SCM ID. A distribution kernel team also published the board
+description for downstream use. [Series
+cover](https://lists.openwall.net/linux-kernel/2026/07/31/2071) ·
+[Ubuntu kernel-team posting](https://lists.ubuntu.com/archives/kernel-
+team/2026-September/172089.html) |
+| 4.5 Stable discussion | Exact-subject and board-name searches of the
+stable-list mirror returned no results. Direct archive access was
+intermittent. I found no stable-specific nomination or objection to
+weigh. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** No function was modified or added. The row selects the
-  existing `alc236_fixup_hp_mute_led_micmute_gpio()` callback.
-- **5.2 Record:** The ALC236 is in the `alc269_driver` device table. Its
-  `alc269_probe()` calls `snd_hda_pick_fixup()` with the modified table,
-  then calls `snd_hda_apply_fixup()` at pre-probe. The dispatcher
-  invokes the selected `HDA_FIXUP_FUNC`. [Probe](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:9458) ·
-  [Dispatcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:811)
-- **5.3 Record:** The callback calls
-  `alc236_fixup_hp_mute_led_coefbit2()` for the speaker and
-  `alc_fixup_hp_gpio_led(codec, action, 0x00, 0x01)` for the microphone.
-  The latter configures GPIO0 and registers the mic LED callback.
-  [Combined callback](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:1826) · [GPIO
-  implementation](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/realtek.c:2209)
-- **5.4 Record:** Probe sets up the existing `audio-mute` and `audio-
-  micmute` LED paths. Playback and capture mixer changes then drive the
-  indicators. A user with ordinary access to those mixer controls can
-  observe the bug. [HDA LED registration](/home/sasha/linux-
-  cve/sound/hda/codecs/generic.c:3902) · [ALSA LED
-  triggers](/home/sasha/linux-cve/sound/core/control_led.c:777)
-- **5.5 Record:** The local table already assigns this same fixup to HP
-  15-fd0xxx `103c:8dd7` and 15-fd2xxx `103c:8e43`. The direct test on
-  `8cac` establishes that this model uses the same wiring. [Sibling
-  entries](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7867)
-  · [Hardware
-  test](https://bugzilla.kernel.org/show_bug.cgi?id=195827#c24)
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The sole behavioral consumer of the
+changed table is `qcom_scm_qseecom_init()`. |
+| 5.2 Callers | `qcom_scm_probe()` calls that initializer during SCM
+platform-device probe. [Call site](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_scm.c:2945) |
+| 5.3 Callees | The initializer queries the firmware version, matches
+the root DT node, allocates and adds `qcom_qseecom`, then registers
+managed cleanup. An unsuccessful version query still exits before the
+machine check. [SCM initializer](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_scm.c:2359) · [Root-node
+matching](/home/sasha/linux-cve/drivers/of/base.c:488) |
+| 5.4 Reachability | The match runs during probe. If firmware exposes
+`qcom.tz.uefisecapp`, the QSEECOM driver can create its auxiliary device
+and the client can register EFI-variable operations used through
+`efivarfs`. Unprivileged userspace does not trigger the allowlist
+decision. [Client discovery](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_qseecom.c:87) · [EFI operations
+registration](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_qseecom_uefisecapp.c:831) |
+| 5.5 Similar patterns | The older Yoga, Glymur CRD and Zenbook A16 each
+have a separate machine ID in this same table. The candidate follows
+that pattern without enabling all Glymur machines. |
 
-### Phase 6 — Applicability to the local tree
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. Its Realtek driver has the omission and the required
-  fixup. The checkout’s current `.config` disables Realtek HDA, so the
-  affected population is kernels built from this source with the driver
-  enabled.
-- **6.2 Record:** `git apply --check --index --verbose` succeeded with a
-  196-line offset. The supplied wider-context diff also passed. No
-  backport adjustment is needed.
-- **6.3 Record:** Searches of local HDA source and path-limited history
-  found no alternative `8cac` or `15-fd1xxx` fix. The compiled lookup
-  test confirmed the unpatched per-device table has no match.
+| Step | Record: |
+|---|---|
+| 6.1 Local code and board | `git describe HEAD` returned **v7.3.6**,
+commit `1a0388846138e`. The SCM driver, Glymur SCM node, QSEECOM client
+and EFI-variable client are present. This checkout ships an X1E80100
+Yoga DTS and two other Glymur board DTS files. It lacks the Gen11 board
+DTS and binding entry. [Glymur SCM node](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/glymur.dtsi:402) · [Earlier Yoga’s root
+compatible](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/x1e80100-lenovo-yoga-slim7x.dts:17) |
+| 6.2 Application | `git apply --check --index --verbose` succeeded with
+a nine-line offset and no edits. I also compiled the upstream Gen11 DTS
+using this checkout’s includes and `dtc`. Comparing the resulting DTB’s
+root strings with the local table gave zero matches before the addition
+and exactly `lenovo,yoga-slim7x-gen11` afterward. |
+| 6.3 Equivalent fix | Local source and path-limited history showed
+neither a Gen11 entry nor a generic `qcom,glymur` allowance. The QSEECOM
+and EFI client source files match the candidate’s parent. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **Peripheral**, ALSA Realtek HDA codec support. The
-  changed row covers a specific laptop subsystem ID.
-- **7.2 Record:** The subsystem is active. The latest 20 local Realtek
-  commits include November fixes for HP ENVY mute LEDs, HP OmniBook mute
-  LEDs, and other device-specific audio faults.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. The affected code is
+Qualcomm firmware integration, and the new match is specific to one
+laptop board. |
+| 7.2 Activity | The latest 20 local Qualcomm firmware commits include
+SCM probe and cleanup fixes, firmware-service work, and several model-
+specific QSEECOM additions. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users have an HP Laptop 15-fd1xxx with
-  subsystem `103c:8cac` and the ALC269-family driver enabled.
-- **8.2 Record:** The failure is visible during ordinary speaker or
-  microphone mute changes. It needs no unusual timing or error
-  condition. The reporter observed it on both keyboard indicators.
-- **8.3 Record:** **Low severity, concrete functional impact.** The user
-  loses the visible indication of speaker and microphone mute state. The
-  report establishes indicator failure only. [Bug
-  report](https://bugzilla.kernel.org/show_bug.cgi?id=195827#c22)
-- **8.4 Record:** The benefit is specific and directly verified on the
-  affected hardware. The regression risk is very low given the exact
-  match, existing implementation, and exhaustive HP table comparison.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Glymur-based Yoga Slim 7x Gen11 systems booted with
+the matching DTB and `CONFIG_QCOM_QSEECOM`. The local arm64 defconfig
+enables both QSEECOM and its EFI client. [Arm64
+defconfig](/home/sasha/linux-cve/arch/arm64/configs/defconfig:276) |
+| 8.2 Trigger | Deterministic at SCM probe when firmware answers the
+QSEECOM version query. The checkout’s own DTB build targets do not
+supply the Gen11 board identity. A separately supplied Gen11 DTB does. |
+| 8.3 Severity | **MEDIUM functional loss on the affected
+configuration.** The driver skips the QSEECOM child, which also prevents
+EFI-variable access through this provider. The evidence establishes no
+crash, corruption, hang, or security failure. |
+| 8.4 Balance | The benefit is narrow and concrete for systems supplied
+with the board DTB. Regression risk is low because the additional ID is
+board-specific and the existing firmware check still executes. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The evidence for backporting is the model-specific
-  report, measured LED behavior, matching local implementation, and
-  clean one-line application. The limitation is the absence of an end-
-  to-end boot test of the patched kernel on the reporter’s laptop.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local stable rules explicitly include hardware quirks. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
+**9.1 Record:** The case for backporting rests on the verified match
+failure, the existing local driver and clients, a clean one-line patch,
+two reviews, and board-level testing. The limiting factors are the
+absence of a bundled Gen11 DTB and the scope of the published test. A
+physical v7.3.6 boot and a Gen11 EFI-variable transaction remain
+unverified.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Reporter tested both polarities
-on the exact hardware. The compiled test verified the new lookup. |
-| Fixes a real user bug | PASS | F5 and F8 indicators failed on the
-reported machine. |
-| Important issue under stable rules | PASS | Documented hardware quirk
-with a user-visible effect, despite low severity. |
-| Small and contained | PASS | One table row, +1/−0. |
-| No new feature or API | PASS | Reuses existing codec and LED
-implementations. |
-| Applies to this tree | PASS | Both patch-context checks succeeded on
-v7.3.6. |
+**9.2 Record:**
 
-- **9.3 Record:** The applicable exception is a hardware quirk for an
-  existing driver, selected by an exact subsystem ID.
-- **9.4 Record:** The measured wiring and verified local lookup justify
-  backporting the candidate independently.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — exact match verified with a
+compiled DTB, plus upstream board testing. |
+| Real user problem or device ID | **PASS** — the existing driver skips
+the published machine identity. The local rule expressly accepts device-
+ID additions. |
+| Important crash, security or integrity issue | **FAIL** — the
+demonstrated impact is loss of firmware functionality. The device-ID
+exception applies independently. |
+| Small and contained | **PASS** — one initializer, one file. |
+| No new feature or API | **PASS** — the patch selects an existing
+interface for one additional board. |
+| Applies to this tree | **PASS** — the original hunk passed the local
+apply check. |
+
+**9.3 Record:** The applicable exception is **a new hardware ID in an
+existing driver**. The companion board description is available
+separately, and the checked-out kernel already implements the entire
+driver path.
+
+**9.4 Record:** Backport the SCM entry to v7.3.6. The missing in-tree
+DTB limits who benefits, but the local driver can consume the tested
+board identity supplied at boot.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the commit by path-limited subject search on
-`origin/master`. Read its full message, authorship, and four trailers.
-Confirmed upstream ancestry. |
-| 2 | Inspected `git show --numstat --patch`, the quirk macro, and both
-callbacks. Confirmed one added row, full ID mask, coefficient bit, GPIO
-mask, and polarity. |
-| 3 | Blamed the insertion site and fixup definition. Inspected both
-implementation commits and checked ancestry with `git merge-base --is-
-ancestor`. Read file, author, helper, and sibling-model history plus
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the six-message
-thread, Bugzilla comments 22–26, and the linked ALSA dump. Direct
-archive and browser requests encountered access errors. `b4` recovered
-the thread and broad stable search, and Bugzilla’s HTTP endpoints
-supplied the report. |
-| 5 | Traced codec registration, probe, matching, dispatch, LED setup,
-and mixer triggers in local source. Compared sibling entries and the
-reporter’s PCI and codec IDs. |
-| 6 | Checked the release, Makefile, `.config`, v7.3 baseline, local
-HEAD, and path-limited follow-up history. Ran both apply checks. Applied
-the patch to a temporary source copy and compiled the local lookup
-helper and tables with verbose quirk names both enabled and disabled.
-Both runs found exactly one changed HP lookup. The checkout file
-remained unchanged. |
-| 7–8 | Read the latest 20 Realtek commits and checked driver Kconfig,
-the reported failure, and the register test results against the proposed
-wiring. |
-| 9 | Compared the findings with the checked-out stable rules.
-**Unverified:** earliest affected release, exhaustive stable-list
-history, and end-to-end operation of a patched kernel on the physical
-laptop. |
+| 1 | Matched the supplied diff blob IDs and subject to upstream commit
+`72961dcd01a2`. `git show` verified the author, body, trailers and
+linked submission. The older local `master` search had no hit. |
+| 2 | Compared the before/after blobs, diff statistics and complete
+hunk. Read the local initializer and allowlist comment. Confirmed one
+insertion, the skip path, the registration path and the stated firmware
+limitation. |
+| 3 | Ran line-limited `git blame`, commit inspection, release ancestry
+checks, path-limited file and author history, and a `MAINTAINERS`
+lookup. These established the gate’s origin, prior board IDs, series
+commits and maintainer roles. |
+| 4 | Ran `b4 dig -c`, `-a` and `-w`. Some initial lore requests
+returned HTTP 503, but `b4` resolved the submission, revisions and
+recipients. Read the archived v1 review, v2 cover, patch and tester
+reply. Searched the stable list and downstream board-support postings.
+Direct lore requests also encountered access errors, so the negative
+stable-list finding is limited to the searches that returned results. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg` and source
+inspection to trace the platform probe, root-node matcher, firmware
+checks, child registration, application lookup and EFI-variable
+registration. |
+| 6 | Checked the exact tag, Makefile, local DTS inventory, root
+compatibles, binding, DTB targets and companion-commit ancestry.
+Compared client sources, ran the patch dry run, then compiled and
+decoded the upstream Gen11 DTS using local includes. The compiled
+identity matched only after the proposed addition. |
+| 7 | Inspected the Qualcomm maintainer entry and the 20 most recent
+path-limited firmware commits to establish ownership and activity. |
+| 8 | Checked Kconfig, arm64 defconfig, probe return values and the
+documented arm64 DTB handoff. These establish the trigger and
+conditional impact. No physical boot or EFI-variable transaction was
+performed. |
+| 9 | Read the checked-out stable rules and applied the explicit device-
+ID alternative to the verified diff and local driver behavior. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
+ drivers/firmware/qcom/qcom_scm.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 897022359d5b2..810ebb87c2159 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8009,6 +8009,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8ca2, "HP ZBook Power", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8ca4, "HP ZBook Fury", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8ca7, "HP ZBook Fury", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x8cac, "HP Laptop 15-fd1xxx", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
- 	SND_PCI_QUIRK(0x103c, 0x8caf, "HP Elite mt645 G8 Mobile Thin Client", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
- 	SND_PCI_QUIRK(0x103c, 0x8cbc, "HP Pavilion Laptop 16-ag0xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
- 	SND_PCI_QUIRK(0x103c, 0x8cbd, "HP Pavilion Aero Laptop 13-bg0xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
+diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+index db23e88155e8b..af8400e956c3d 100644
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -2329,6 +2329,7 @@ static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
+ 	{ .compatible = "lenovo,thinkpad-t14s" },
+ 	{ .compatible = "lenovo,thinkpad-x13s", },
+ 	{ .compatible = "lenovo,yoga-slim7x" },
++	{ .compatible = "lenovo,yoga-slim7x-gen11" },
+ 	{ .compatible = "medion,sprchrgd14s1" },
+ 	{ .compatible = "microsoft,arcata", },
+ 	{ .compatible = "microsoft,surface-pro-12in", },
 -- 
 2.53.0
 
