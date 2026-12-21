@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873380;
-	b=4DLu14J9vsKOqnMS1nSIGqQ/zC3PvnQCUjMgU+XoV7Z5DFrHULORo8sD45H6zmmIOe5L
-	 Sx8lDVYJD5Qa8AVl67pCRhx3tZHh4W8ILM+FMYvHuWWtrXHbSSF52PYBRDoJFWBWwhVF/
-	 G0O3ueKpNWGTmAK7UbRLqy58Uf/F68Q+62PUDP0YiGWoZSh6CDzSwm9OrQXQkLICNGQOf
-	 pR5taDWfg6UXDX9Z8EzKfz1GZofOj7eZfMUfaMNYkNflzZPgDAhsKHjVhko1esdVHkjji
-	 jlOaEenICU2Bhiw7mI1hoXUblBpX+BcKGv6OlNeFsw9yFb6VIJOHR4C6Famwov1rIJw==
+	t=1797873382;
+	b=QIecm1d9rxcAAZ07F1/sw1ZALscWEdAPHUVD1/McjIEbyF/dZH+GafXJc02mmfplBfhu
+	 UIMv6OunQFPmP98rj5Guia76T+WLDwZxZ778mupcbRUPDIsMDsGPzKQDEgyvvY7vaRmQR
+	 CRtRSx3IpYrH/PoNjOXZWMUY8s1UOfWakrh5CIWC0ZLTZ59sz+WP/T1pyiCmTyoCHdafK
+	 BLzj1oPlWvvQRiVHQ/RbebjDY/rRKevRTTHX24eopg3MbGscl31LM9xMCVs8lQJZ2qjmT
+	 kCiQ1HFYbMbsjXMMBrk3UxFW86Ccih/YJ5n0sIvS+x7UgDiATSHnZP88M65JJpD/1Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873382;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yl2vW6RVgQAM0D7/9HjS5MTGK+uaA1kF8TbBhn053ic=;
-	b=qr6bmF0l29ffj9OGB4OJE7OZtuixLl3bEdcwLGPPmfjUyTuFSEzwBMaQ5yu0JsTxYRPV
-	 pmLx+9sGu40ndbdflMAL7Bijaf0DvdrkStv+yfE7Bk0KDQsJURVdh9+M+Tb+BjgbBWWp6
-	 bWHkDY2HeKcyDh2M0v+aXBe+PGeFDhUbewDhZekSrM19/SSla5uMjU5M9OMymN3QnN8BL
-	 p3OjnVM3PUlxP+lC46Edwq/cLA1/J2cACB2qQlBHy3WEgWSJjoq6xz3f8uZBls5zah1YH
-	 EEphHuwBLv2ksRntAknLvaf9UN9wbQ9Kpp8h8Vyaz8QtKgBek77zAjt9J+ngZiaQGbg==
+	bh=b1Sn7N3JSsAUps8zsevA8YeZXifpAARP44GgBiezq0Y=;
+	b=HkOveV0vEdj76QIYDV6hHhxqvZmomplSLKZS+ArdAlNwuTNsFAulZfasBL04C37L+zz0
+	 8YLxqLTh8KRa3lCh6lIOHgFFG6jl4uSGUE6RuOcwpRAL7/qFFbRvMDca7BhCvvMeTRDea
+	 zsl/1ii1JDsHeND79D1nU9yfmc54H05wgB1vnZ30kAm3kDgvki2azjRRkhCSiKVsSp+hy
+	 cFApmjGYVR81+5WjqqG5mVYuz+qbdh+/FLYLggjKcyzwcNj80ovq0S3hhQOyVGS8kZPjv
+	 i3msg/IJvI+JLrGsJxnLWO5fRPHTJsAKLTt6YJUQvaq3M8jVJWVXHCnJ1BFy/xGF+ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+6WoRkz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1WV+uwN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC97606CBB1;
-	Mon, 21 Dec 2026 17:16:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FA0606BA5A;
+	Mon, 21 Dec 2026 17:16:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+6WoRkz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6650C1F000D9;
-	Mon, 21 Dec 2026 17:16:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1WV+uwN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2794B1F000D9;
+	Mon, 21 Dec 2026 17:16:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873380;
-	bh=yl2vW6RVgQAM0D7/9HjS5MTGK+uaA1kF8TbBhn053ic=;
+	s=k20260515; t=1797873382;
+	bh=b1Sn7N3JSsAUps8zsevA8YeZXifpAARP44GgBiezq0Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K+6WoRkz79MNKFqYhRiI693fBVwfeZMq2mMt9Q7n+JSpA71+Km0lOYU+RVsBMiCBN
-	 4QY5YG36UyNfXognnD1bcP4sQ0cRAp3TL4nbVUhHPCECrN9mIQJtoS1MA1iNKWmdzk
-	 EaLO/PrPBn0CVphPnEzCUxmdzmtfeqoH4ok9dcrSzoW64UVsuppOwi1ShPwYEIMhHu
-	 an6Qvboc0G9nOjM0w+OvWY5eb/kRkJVV+x5WFvNSovTREyOz5FGrfcSYctt4rrsT0S
-	 WKuHTCW0e0sLPpPtsBxGLo4VlTB27aYOthdQtTyQSbnKRqnoKbt9pZzWB56lWmpHMB
-	 O2C6XspwMHlog==
+	b=o1WV+uwNbZZGw/EUg42dx8P2qh6C1ZwbOBFQxLWdMSbYib1dHoSLPGCcMlXYUDL+T
+	 E/fdxiBfB+Y920ZQ36V4CYtBAtz0Z00UVJCuQoxGHz1Y/NCz8B4qwXuXlgpcDPaxoC
+	 Z0cxyWl1xTipT+NzDxSoGD9Do/LNitwG/L/UD+3n6OEN8lfYyRZNND88XgjermcfdU
+	 JbRMHNbXupAoL8qNYQS474Rox6hCM44+3Zk3Gb6bA0sdKEVjOtRrTNVjEeS8k31HzM
+	 6Abe9l8WjYgp5Kq8s/3yzEZio0x0hMCqwztC89KVeDbC9qBuLM3q5kk1CBpxIz+BEs
+	 PHgbzKvxsiSyw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vladislav Leonov <vlad@zlab.su>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+Cc: Kyle Smith <kyles@hpe.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jic23@kernel.org,
-	heiko@sntech.de,
-	linux-iio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
+	axboe@fb.com,
+	sagi@grimberg.me,
+	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] iio: adc: rockchip_saradc: Add support for RV1106
-Date: Mon, 21 Dec 2026 11:50:15 -0500
-Message-ID: <20261221171316.1184659-100-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] nvme: Fix potential gendisk leak in nvme_alloc_ns
+Date: Mon, 21 Dec 2026 11:50:16 -0500
+Message-ID: <20261221171316.1184659-101-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,423 +72,351 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vladislav Leonov <vlad@zlab.su>
+From: Kyle Smith <kyles@hpe.com>
 
-[ Upstream commit 1c03ac89d78954799438935ccc3382e83ed9d34c ]
+[ Upstream commit 1e1d36e7610fc2c2c425ea246caf8ea0380d5fd6 ]
 
-The Successive Approximation ADC (SARADC) in RV1106 uses the v2
-controller and supports:
-- 10-bit resolution
-- Up to 1MS/s sampling rate
-- 2 single-ended input channels
+Multiple BUGs were seen after the following sequence:
+1) ctrl A in subsys A allocs ns nvmeAcAn1 and ns_head nvmeAn1 and sets
+   both as live
+2) ctrl B in subsys A allocs ns nvmeAcBn1 under ns_head nvmeAn1, but is
+   interrupted or stalled between nvme_init_ns_head and healthy return
+3) the namespace is removed from subsystem, triggering rescan
+4) nvmeAcAn1 completes nvme_ns_remove
+5) nvmeAcBn1 allocation returns through an error pathway in nvme_alloc_ns
 
-"dt-bindings: iio: adc: rockchip-saradc: Add RV1106 compatible"
-documents "rockchip,rv1106-saradc" as falling back to
-"rockchip,rk3588-saradc" (see Link below). The two IP blocks are not
-equivalent, though: per the RV1106 TRM v0.3, chapter 20 (SAR-ADC),
-RV1106 only has 2 channels at 10-bit resolution, versus 8 channels
-at 12-bit on RK3588. Without a dedicated match entry, the driver
-binds via the fallback compatible and uses the RK3588 channel table,
-which reports 8 channels instead of 2, and an in_voltage_scale that
-is off by exactly 4x (4096 vs 1024 full-scale).
+In this sequence, when nvmeAcBn1 returns, it is the last path and has the
+responsibility of shutting down the live ns_head, but does not call
+nvme_mpath_shutdown_disk. Failure to call nvme_mpath_shutdown_disk leaves
+the gendisk active in sysfs/devfs while components around it are freed.
+The result is that a new nvme_ns_head with the same namespace number
+cannot be created in sysfs and freed memory can be accessed through
+remaining userspace files. Most observed panics were seen from paths
+utilizing nvme_find_path, such as nuse_show or blkdev_ioctl, though
+occasionally corruption of the dpm list was detected as well.
 
-Add a dedicated compatible/data pair for RV1106 with the correct
-2-channel, 10-bit layout.
+Fix here is to simply keep ns_head cleanup the same as nvme_ns_remove.
+This ensures we don't break delayed removal and that we clean up the
+gendisk when appropriate.
 
-Tested on a custom RV1106-based board, with:
-
-  &saradc {
-	vref-supply = <&vcc_saradc>; /* 1.8V fixed regulator */
-	status = "okay";
-  };
-
-Before this patch:
-  # ls /sys/bus/iio/devices/iio:device0/in_voltage*_raw | wc -l
-  8
-  # cat /sys/bus/iio/devices/iio:device0/in_voltage_scale
-  0.439453125
-
-After this patch:
-  # ls /sys/bus/iio/devices/iio:device0/in_voltage*_raw | wc -l
-  2
-  # cat /sys/bus/iio/devices/iio:device0/in_voltage_scale
-  1.757812500
-
-Link: https://lore.kernel.org/all/20260714131631.v2.1.0b846080833e4b836793c43fc26d1c6d817cf9b4@changeid/
-Signed-off-by: Vladislav Leonov <vlad@zlab.su>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Kyle Smith <kyles@hpe.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The 7.3.6 tree already documents `rockchip,rv1106-saradc`, but the
-SARADC driver still has no match entry for it. This patch supplies that
-entry so RV1106 boards stop inheriting the RK3588 channel table.
+**Backport `1e1d36e7610f` to the checked-out Linux `v7.3.6` tree
+(`1a0388846138`).** When a failed namespace allocation removes the last
+path to a live NVMe multipath disk, this tree drops the namespace-head
+reference without unregistering the disk. The author observed kernel
+panics and failed namespace recreation. The patch uses the same teardown
+helper as normal removal, applies without edits, and passed focused
+local checks. [Allocation error path](/home/sasha/linux-
+cve/drivers/nvme/host/core.c:4363) · [Normal removal](/home/sasha/linux-
+cve/drivers/nvme/host/core.c:4413) · [Author’s
+report](https://lists.openwall.net/linux-kernel/2026/11/05/4075)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subject: `iio: adc: rockchip_saradc`. Action verb:
-**Add**. Claimed intent: give the RV1106 SARADC its own compatible and
-channel table.
+| Step | Record |
+|---|---|
+| 1.1 Subject | Record: `nvme` · `Fix` · Correct last-path gendisk
+cleanup in `nvme_alloc_ns()`. |
+| 1.2 Tags | Record: `Signed-off-by: Kyle Smith <kyles@hpe.com>`,
+`Reviewed-by: Christoph Hellwig <hch@lst.de>`, `Signed-off-by: Keith
+Busch <kbusch@kernel.org>`. These are the complete trailers. |
+| 1.3 Body | Record: One controller had made the shared head live. A
+second controller attached a path but failed to finish allocation.
+Removing the first path left the second controller’s error handler
+responsible for teardown. Smith reported a stale disk, failure to
+recreate the same namespace number, panics in path lookup, and
+occasional device power-management list corruption. The message gives no
+affected version or stack trace. |
+| 1.4 Hidden fix | Record: The fix is explicit. “Leak” understates the
+impact because the surviving disk registration exposes callbacks after
+teardown has begun. |
 
-**Step 1.2.** Tags present:
-- `Link:` https://lore.kernel.org/all/20260714131631.v2.1.0b846080833e4b
-  836793c43fc26d1c6d817cf9b4@changeid/ (Simon Glass’s binding patch, not
-  a bug tracker)
-- `Signed-off-by: Vladislav Leonov <vlad@zlab.su>` (author)
-- `Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>`
-  (IIO maintainer, applied the patch)
-- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-
-  by:`, or `Cc: stable`. Absence of stable tags is expected for this
-  review and is not treated as a negative signal.
+### Phase 2 — Diff
 
-**Step 1.3.** The binding that this tree already merged
-(`bdba14f6122cb`) documents `rockchip,rv1106-saradc` as falling back to
-`rockchip,rk3588-saradc`. The RV1106 TRM (v0.3, chapter 20) describes 2
-single-ended channels at 10-bit, 1 MS/s. RK3588 in this driver is 8
-channels at 12-bit. With only the fallback, sysfs shows 8
-`in_voltage*_raw` files and `in_voltage_scale` of `0.439453125` (1.8 V /
-4096). After the patch the same board shows 2 channels and `1.757812500`
-(1.8 V / 1024). The author reproduced that on a custom RV1106 board with
-a 1.8 V `vref-supply`.
+| Step | Record |
+|---|---|
+| 2.1 Inventory | Record: One file, `drivers/nvme/host/core.c`, one
+function, `nvme_alloc_ns()`, **4 additions and 12 deletions**. |
+| 2.2 Before and after | Record: At `out_unlink_ns`, the old code always
+unlinked an empty head from the subsystem and marked it as the last path
+only if it had a disk. The patch honors the existing queue-if-no-path
+policy before unlinking and records every last path. After the existing
+SRCU grace period, it replaces the extra `nvme_put_ns_head()` with
+`nvme_mpath_remove_disk()`. The namespace still drops its own head
+reference. |
+| 2.3 Mechanism | Record: This is a disk-registration lifetime bug.
+`device_add_disk()` publishes the head disk. A reference drop alone
+skips its matching `del_gendisk()`. The removal helper handles immediate
+or delayed teardown and drops the disk’s head reference when removal
+completes. [Disk registration contract](/home/sasha/linux-
+cve/block/genhd.c:795) |
+| 2.4 Quality | Record: The helper runs after the subsystem mutex is
+released. It handles a missing disk, rechecks the path list under the
+mutex, and uses the live flag to decide whether to unregister the disk.
+This preserves the existing delayed-removal policy and the single
+reference drop for diskless heads. Regression risk is low. [Removal
+helper](/home/sasha/linux-cve/drivers/nvme/host/multipath.c:1383) ·
+[Final teardown](/home/sasha/linux-
+cve/drivers/nvme/host/multipath.c:694) |
 
-**Step 1.4.** The subject says “Add support,” but the body is a
-hardware-correctness fix: the existing fallback binds the wrong
-`rockchip_saradc_data`. It is a device-ID addition to a driver that
-already implements the v2 controller.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record |
+|---|---|
+| 3.1 Blame and origin | Record: `5396fdac56d8`, first present in
+`v5.14-rc3`, moved live-disk shutdown into normal last-path removal
+while allocation unwind still only put the head. Blame traces the exact
+extra put in this checkout to `ba806c900379`, first present in
+`v6.16-rc5`. That change addressed reference accounting for a head that
+might never become live. |
+| 3.2 Fixes target | Record: The candidate has no `Fixes:` trailer. The
+attribution above comes from blame, historical diffs, and release-tag
+ancestry. |
+| 3.3 Related history | Record: `62188639ec16` introduced delayed head
+removal. `ef248d5de446` added the SRCU grace period in this error path.
+Both are ancestors of the target. The grace period protects readers
+already traversing the path list, but leaves the head disk registered. |
+| 3.4 Author | Record: The path-limited author search found this
+candidate in its upstream history and no earlier NVMe-host commit under
+Kyle Smith’s name in the target history. The local `MAINTAINERS` lists
+reviewer Christoph Hellwig and signatory Keith Busch as NVMe
+maintainers. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:19580)
+|
+| 3.5 Prerequisites | Record: The target has the queue policy, removal
+helper, delayed worker, and cancellation handling. `9e221d8cf90b`
+explains the naming difference between `nvme_mpath_shutdown_disk()` in
+the commit message and `nvme_mpath_remove_disk()` in the diff. No
+prerequisite backport was identified. |
 
-**Step 2.1.** One file, `drivers/iio/adc/rockchip_saradc.c`, about +16
-lines. New symbols: `rockchip_rv1106_saradc_iio_channels[]`,
-`rv1106_saradc_data`, and one `of_device_id` row. Scope: single-file
-data-table addition.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2.** Before: a DT compatible list of `rockchip,rv1106-saradc`,
-`rockchip,rk3588-saradc` matches `rk3588_saradc_data` (8×12-bit, v2
-start/read, 1 MHz). A DT that lists only `rockchip,rv1106-saradc`
-matches nothing, and `rockchip_saradc_probe()` returns `-ENODEV` from
-`of_device_get_match_data()`. After: the rv1106 row is selected first
-and publishes 2×10-bit channels, still using `rockchip_saradc_start_v2`
-/ `rockchip_saradc_read_v2` at 1 MHz. Other compatibles are unchanged.
+| Step | Record |
+|---|---|
+| 4.1 Original discussion | Record: `b4 dig` matched the submission by
+patch ID. Its revision search found one v1. Hellwig reviewed it and
+Busch confirmed the upstream commit. The three-message thread contains
+no objection, requested change, stable nomination, or post-fix test
+result. [Original submission](https://lore.kernel.org/linux-nvme/DM4PR84
+MB1590C08CB556D28CBA707E74A0772@DM4PR84MB1590.NAMPRD84.PROD.OUTLOOK.COM/
+) · [Full review thread](https://lore.landau.one/lkml/179398160956.36510
+19.17847243207833237031.b4-ty@kernel.org/T/) |
+| 4.2 Recipients | Record: `b4 dig -w` identified LKML, linux-nvme,
+Keith Busch, Jens Axboe, Christoph Hellwig, and Sagi Grimberg. Hellwig
+supplied the review. |
+| 4.3 Bug report | Record: The original email adds an observation absent
+from the commit body. Smith’s setup had a faulty target and a namespace
+Identify command timed out in `nvme_update_ns_info_block()`. One
+reporting setup is documented. The number of affected users is unknown.
+[Original report](https://lists.openwall.net/linux-
+kernel/2026/11/05/4075) |
+| 4.4 Series | Record: The archive search found the submission and its
+two replies. Busch identified it as patch `1/1`. |
+| 4.5 Stable discussion | Record: Searches of the stable-list archive by
+exact subject and by bug terms returned no matches. I found no stable-
+specific technical objection or nomination. |
 
-**Step 2.3.** Category: hardware ID / wrong platform data (logic
-correctness). `rockchip_saradc_read_raw()` reports scale as
-`IIO_VAL_FRACTIONAL_LOG2` with `*val2 = chan->scan_type.realbits`. For a
-1.8 V reference, `uv_vref/1000 = 1800`, so 12-bit is `1800/4096 =
-0.439453125` and 10-bit is `1800/1024 = 1.7578125`. Those are the
-numbers in the commit message. No locks, refcounts, or allocations
-change.
+### Phase 5 — Code semantics
 
-**Step 2.4.** The new table follows the existing per-SoC pattern
-(`rk3528` is the closest: v2, 10-bit, 1 MHz, but 4 channels, so it
-cannot be reused). Regression risk is limited to boards that declare
-`rockchip,rv1106-saradc`. Every other match entry is untouched.
+| Step | Record |
+|---|---|
+| 5.1 Changed functions | Record: Only `nvme_alloc_ns()` changes. |
+| 5.2 Callers | Record: Its sole direct caller is `nvme_scan_ns()`,
+reached through sequential scanning or asynchronous namespace-list
+scanning. `nvme_scan_work()` takes a per-controller scan mutex, so scans
+on different controllers can overlap. [Scan caller](/home/sasha/linux-
+cve/drivers/nvme/host/core.c:4513) |
+| 5.3 Callees | Record: `nvme_init_ns_head()` links the path before
+namespace update and disk registration finish. An update error, a frozen
+controller, or failed path-disk registration can unwind through the
+changed block. On the fixed path, the removal helper rechecks whether
+the head is empty and either removes it, schedules delayed removal, or
+leaves it for a returning path. |
+| 5.4 Reachability | Record: A controller namespace-change notification
+queues scan work. On the userspace side, the head’s `nuse` attribute and
+block-device ioctl handler both reach `nvme_find_path()`. This
+corroborates the author’s reported crash locations. [Notification
+handler](/home/sasha/linux-cve/drivers/nvme/host/core.c:4926) · [Sysfs
+reader](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:187) · [NVMe
+ioctl](/home/sasha/linux-cve/drivers/nvme/host/ioctl.c:745) |
+| 5.5 Sibling pattern | Record: A search of the NVMe host driver found
+the corresponding last-path test in `nvme_ns_remove()`. It already uses
+the queue-policy check and `nvme_mpath_remove_disk()` that the patch
+brings to allocation unwind. |
 
-## Phase 3: Git history
+### Phase 6 — Applicability to this checkout
 
-**Step 3.1.** `rk3588_saradc_data` and its 8×12-bit table came from
-`757953f8ec6916` (Simon Xue, 2023-06-04). `rockchip_saradc_start_v2` /
-`read_v2` are the same commit. That code is in this tree. The wrong
-binding of RV1106 onto that table came later, from the compatible
-addition below.
+| Step | Record |
+|---|---|
+| 6.1 Local bug | Record: The final checkout was exactly `v7.3.6`,
+`1a0388846138`. Its allocation unwind still calls the bare
+`nvme_put_ns_head()` at line 4384. The shared checkout moved during
+review, so I repeated the relevant source and history checks against
+this pinned commit and reconfirmed `HEAD` before answering. [Affected
+line](/home/sasha/linux-cve/drivers/nvme/host/core.c:4384) |
+| 6.2 Application | Record: `git apply --check --verbose` succeeded at
+line 4364 with a 14-line offset. The original patch also applied to an
+isolated copy of the pinned source and compiled without adaptation. |
+| 6.3 Equivalent fixes | Record: The local SRCU fix protects list
+readers. The local cdev reference fix addresses failure of
+`cdev_device_add()`. Inspection of the allocation unwind confirms the
+head-disk unregister operation is still missing. |
 
-**Step 3.2.** This commit has no `Fixes:` tag. The related binding fix
-does: `da7c937e0abc8` fixes `bdba14f6122cb` (“dt-bindings: iio: adc:
-rockchip-saradc: Add RV1106 compatible”). Both are ancestors of HEAD.
-`bdba14f6122cb` (committed 2026-07-20) put `rockchip,rv1106-saradc` in
-the RK3588 fallback enum. `da7c937e0abc8` (committed 2026-09-01, merged
-in v7.3-rc6 via `iio-fixes-for-7.3a`) moved it to a standalone
-compatible and says that matches “the dedicated match table entry added
-by the driver patch.” That driver entry is not in this tree.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Recent driver history is other SoC tables and unrelated
-IIO cleanups (`rk3528` in `8a9aa0bbd615c`, `rk3562` in `1e30116da036b`).
-None add RV1106. The patch is not labeled `X/Y`. The binding half is
-already applied; this commit is the missing driver half and does not
-need further prerequisites.
+| Step | Record |
+|---|---|
+| 7.1 Criticality | Record: **IMPORTANT**. This is NVMe host multipath
+block-device lifetime management. The failure affects storage hosts with
+a live multipath namespace head. |
+| 7.2 Activity | Record: The last 20 local NVMe-host commits include
+namespace-list synchronization, cdev lifetime, and PCI, TCP, and RDMA
+fixes. The subsystem is active. |
 
-**Step 3.4.** Vladislav Leonov’s only commits reachable from HEAD are
-the binding fix and `df82be40ae086` (schema enum regrouping). Jonathan
-Cameron is the IIO maintainer and applied this patch. Heiko Stuebner
-acked the original (incorrect) fallback binding.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** The patch uses `SARADC_CHANNEL()`,
-`rockchip_saradc_start_v2`, `rockchip_saradc_read_v2`, and the existing
-`of_device_id` array. All of those are in this file. It applies on its
-own. `git merge-base --is-ancestor` confirms the driver change itself is
-not an ancestor of HEAD.
+| Step | Record |
+|---|---|
+| 8.1 Affected population | Record: Hosts using native NVMe multipath
+with a live head disk. The reported case involved multiple controllers
+sharing a namespace. |
+| 8.2 Trigger | Record: Timing-dependent overlap between path removal
+and a failed allocation on another controller. The author observed it
+after an Identify timeout. Local source exposes `nuse` read-only with
+mode `0444`. An ordinary reader can therefore encounter the stale head
+where sysfs permissions allow access. Unprivileged ability to create the
+underlying device condition and its field frequency are unverified. |
+| 8.3 Severity | Record: **CRITICAL** for a host that encounters it. The
+author reported kernel panics, failed namespace recreation, and
+occasional power-management list corruption. The verdict does not depend
+on assuming privilege escalation or on-disk data loss. |
+| 8.4 Trade-off | Record: **High benefit, low regression risk.** The
+patch addresses an observed host crash in a narrow error path, reuses
+exercised removal logic, and passed checks for immediate removal,
+delayed removal, a diskless head, and a surviving path. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1.** `b4` retrieved the thread for
-`20260714131631.v2.1.0b846080833e4b836793c43fc26d1c6d817cf9b4@changeid`
-(8 messages). Simon Glass’s v2 binding claimed RV1106 is compatible with
-RK3588. Krzysztof Kozlowski acked it, Heiko Stuebner reviewed it, and
-Jonathan Cameron applied it on 2026-07-20. On 2026-08-10 Vladislav
-replied on that thread with this driver patch
-(`20260810090826.146758-1-vlad@zlab.su`). Jonathan’s 2026-08-15 reply:
-the DT binding should not claim the fallback, and “looks good to me.” No
-NAK. No newer revision of the driver diff; the committed text matches
-that submission. Jonathan later asked for the binding change and the
-driver change to be resent as one series. The binding fix went out as
-`20260816113636.33635-1-vlad@zlab.su` and is what landed as
-`da7c937e0abc8`.
+**9.1 Record:** Evidence for backporting is the observed panic,
+confirmed teardown mismatch, maintainer review, clean application,
+successful builds, and focused cleanup tests. The remaining uncertainty
+is hardware validation of the patched kernel and how often the overlap
+occurs in production.
 
-**Step 4.2.** Original binding recipients included Jonathan Cameron,
-Heiko Stuebner, the Rockchip, IIO, and devicetree lists, Krzysztof
-Kozlowski, Rob Herring, and Conor Dooley. The driver patch was reviewed
-by the IIO maintainer. The binding fix was reviewed by Joshua Crofts;
-the committed binding also carries `Acked-by: Conor Dooley` and
-`Suggested-by: Jonathan Cameron`.
+**9.2 Record:** I applied the six requested criteria against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
 
-**Step 4.3.** No syzbot, bugzilla, or multi-reporter thread. The bug
-report is the author’s before/after sysfs capture on one RV1106 board,
-and it matches the scale formula in `rockchip_saradc_read_raw()`.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Matches normal removal.
+Patched objects compiled in both configurations and six isolated cleanup
+cases passed. Hardware validation remains unverified. |
+| Fixes a real user-visible bug | **PASS** | The author observed panics
+and failure to recreate a namespace. |
+| Important issue | **PASS** | Kernel panic in a storage-device lifetime
+path. |
+| Small and contained | **PASS** | One error path in one function,
+`+4/−12`. |
+| No new feature or API | **PASS** | Uses existing internal teardown and
+queue-policy helpers. |
+| Applies to the local tree | **PASS** | Clean application and
+successful object builds against pinned `v7.3.6`. |
 
-**Step 4.4.** Two related patches: this driver change, and the binding
-fix already in 7.3.6. No third patch is required for the driver change
-to work. `of_match_device()` selects the first DT compatible that
-appears in `rockchip_saradc_match[]`, so a node that still lists the
-RK3588 fallback binds to the new 2×10-bit table once this entry exists.
+**9.3 Record:** No exception category is needed. This qualifies as a
+crash fix.
 
-**Step 4.5.** A direct stable-list search returned HTTP 403. In the
-retrieved development thread nobody asked for `Cc: stable` and nobody
-objected to the driver change. The binding fix, which has an explicit
-`Fixes:` tag, was merged to v7.3-rc6 inside `iio-fixes-for-7.3a`. That
-pull does not touch `rockchip_saradc.c`. The runtime fix is what is
-missing from this tree.
+**9.4 Record:** The missing unregister operation is present in the local
+source, the failure was observed, and the established teardown
+implementation is available on this tree. Those findings support
+backporting the candidate as written.
 
-## Phase 5: Code semantics
+### Verification
 
-**Step 5.1.** No new functions. New data is consumed by existing
-`rockchip_saradc_probe()` and `rockchip_saradc_read_raw()`.
-
-**Step 5.2.** `rockchip_saradc_probe` is the platform `probe` and runs
-when `of_match_table` hits. `read_raw` is registered as
-`rockchip_saradc_iio_info.read_raw`, so it serves sysfs
-`in_voltage*_raw` / `in_voltage_scale` and in-kernel IIO consumers
-(`#io-channel-cells = <1>`). Not an interrupt handler and not a core hot
-path. `CONFIG_ROCKCHIP_SARADC` is `m` in `arch/arm64/configs/defconfig`
-and `arch/arm/configs/multi_v7_defconfig`, and depends on `ARCH_ROCKCHIP
-|| COMPILE_TEST`.
-
-**Step 5.3.** Probe calls `of_device_get_match_data()`, then programs
-`indio_dev->channels` and `num_channels` from the matched table and sets
-the converter clock to `clk_rate`. Scale uses `scan_type.realbits` from
-that same table. v2 reads `SARADC2_DATA_BASE + channel * 4` (`0x120 +
-ch*4`). Channel 7 is offset `0x13c`. RK3588 maps a 64 KiB window
-(`rk3588-base.dtsi`), so that offset is inside an RK3588 mapping. There
-is no RV1106 dts in this tree, so an out-of-window MMIO fault on a
-smaller RV1106 `reg` is not established.
-
-**Step 5.4.** Reachable when a board DT enables the SARADC node and the
-module is loaded or built in. Userspace can read the resulting IIO sysfs
-files. There is no in-tree RV1106 `.dts` / `.dtsi`; the users are out-
-of-tree boards. The author did hit the path on real hardware.
-
-**Step 5.5.** The same per-SoC table pattern is how RK3528, RK3562,
-RK3568, and RK3588 are described. No second RV1106-shaped gap showed up
-in this file. `rockchip,rk3576-saradc` remains a documented fallback to
-RK3588 and has no private driver row; that is outside this patch.
-
-## Phase 6: This tree
-
-**Step 6.1.** HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`, commit `1a0388846138e`, 2026-11-23). `v7.3` is 2026-10-18.
-The driver file has the RK3588 table and no `rv1106` string. The binding
-file lists `rockchip,rv1106-saradc` as its own enum entry (the rc6 fix).
-From v7.3-rc1 through v7.3-rc5 the binding still had the RK3588
-fallback. So both behaviors this patch corrects are relevant here:
-fallback DTs still bind to 8×12-bit data, and standalone DTs that follow
-the current binding do not bind at all.
-
-**Step 6.2.** The insertion context (`rk3588_saradc_data` and the end of
-`rockchip_saradc_match[]`) matches the patch hunks exactly. Expected
-result: clean apply.
-
-**Step 6.3.** `git log --grep=RV1106 --
-drivers/iio/adc/rockchip_saradc.c` is empty. No earlier driver fix for
-this compatible is present. The binding-only fix does not change which
-`of_device_id` the driver selects.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** IIO ADC driver under `drivers/iio/adc/`. Criticality:
-peripheral, one vendor SARADC. Wrong readings matter on boards that use
-those channels for voltage sensing (in-tree RK3588 boards already
-consume SARADC channels).
-
-**Step 7.2.** The file is actively extended (several SoC tables in 2025,
-plus buffer and clock fixes). The v2 ops this patch reuses have been in
-the tree since 2023.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Affected users: RV1106 boards with this SARADC described
-in DT, when `CONFIG_ROCKCHIP_SARADC` is built. Not a universal kernel
-path. No in-tree board DTS turns the node on.
-
-**Step 8.2.** Trigger is device probe plus any read of the IIO channel.
-The author’s board did this at boot with the node `status = "okay"`. An
-unprivileged process that can open the IIO sysfs files sees the wrong
-scale and the extra channels. It is not a timing race.
-
-**Step 8.3.** Failure mode is wrong voltage data: 4× low scale, and six
-channels the hardware does not have. `SARADC_TIMEOUT` is 100 ms, so a
-conversion that never completes returns `-ETIMEDOUT` rather than hanging
-the system; that timeout-on-a-missing-channel outcome was not reproduced
-here and is not the basis of the decision. The demonstrated failure is
-the channel count and the scale. Severity: **HIGH** for those boards
-(systematic measurement error), not a kernel oops.
-
-**Step 8.4.** Benefit: RV1106 readings match the 2×10-bit converter, and
-the compatible that v7.3.6 already documents actually probes. Risk: very
-low. Sixteen lines of constant data, same callbacks the driver already
-uses for other v2 parts, no change to other SoCs, no new userspace API,
-no locking. The maintainer accepted the patch and the author tested it
-on hardware.
-
-## Phase 9: Synthesis
-
-**For backporting**
-- Real, hardware-tested bug in this tree: fallback match uses the RK3588
-  8×12-bit table, so scale is off by 4× and six phantom channels are
-  advertised.
-- v7.3-rc6 already dropped that fallback in the binding and points at a
-  driver match entry that was never merged here. Standalone
-  `rockchip,rv1106-saradc` nodes currently fail probe with `-ENODEV`.
-- Existing driver, new OF id plus the smallest table that makes that id
-  correct. That is the device-ID exception, not a new driver.
-- Obvious, contained, and the surrounding code matches, so it applies
-  cleanly. v2 helpers it calls are already present.
-
-**Against backporting**
-- The subject is “Add support,” and there is no in-tree RV1106 board
-  DTS. Only boards that carry this compatible are affected.
-- The 7.3 fixes pull took the binding change and not this driver hunk.
-  That is a routing fact, not evidence that the measurements are correct
-  today.
-- No crash, deadlock, or security impact was shown.
-
-**Unresolved**
-- The RV1106 TRM text was not checked independently. The sysfs numbers
-  follow from `realbits` and were measured by the author; they were not
-  re-run here.
-- Stable-list search was blocked (HTTP 403). The development thread
-  contains no stable nomination and no objection.
-
-**Stable-rules checklist**
-1. Obviously correct and tested: **PASS**. Same pattern as the other v2
-   tables; maintainer applied it; author measured before/after on
-   hardware; scale arithmetic matches `read_raw`.
-2. Fixes a real bug that affects users: **PASS**. Wrong channel count
-   and 4× scale on RV1106, and no probe at all for the compatible this
-   tree’s binding now requires.
-3. Important issue: **PASS**. Persistent wrong ADC data on that SoC, and
-   a documented compatible that does not bind. Not a crash.
-4. Small and contained: **PASS**. One file, about 16 added lines, no
-   other SoC behavior changes.
-5. No new features or APIs: **PASS**. New compatible and static channel
-   data for hardware the binding already describes. No new syscall,
-   attribute, or module parameter.
-6. Applies to this tree: **PASS**. Context matches; v2 ops and the match
-   table are present.
-
-**Exception category:** OF device-ID addition to an existing driver,
-required because the fallback id selects the wrong converter geometry.
-
-This should be backported to the checked-out 7.3.6 tree. The binding
-half of the fix is already in v7.3-rc6; without this driver entry,
-RV1106 SARADC nodes either report RK3588’s 8×12-bit results or do not
-bind.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the given message. Tags: Link
-  to the Glass binding msgid, SOB Leonov, SOB Jonathan Cameron. No
-  Fixes/Reported-by/Cc stable.
-- [Phase 1] Scale numbers checked against `rockchip_saradc_read_raw()`:
-  1800/4096 = 0.439453125, 1800/1024 = 1.7578125.
-- [Phase 2] Diff is +16 lines in `drivers/iio/adc/rockchip_saradc.c`:
-  2×10-bit `SARADC_CHANNEL` table, `rv1106_saradc_data` using v2 ops at
-  1 MHz, one `of_device_id`.
-- [Phase 2] Current `rk3588` table is 8 channels at 12-bit (lines
-  332–349). No existing 2×10-bit v2 table (`rk3528` is 4×10-bit).
-- [Phase 3] `git blame`: RK3588 data from `757953f8ec6916`. Binding add
-  `bdba14f6122cb` and binding fix `da7c937e0abc8` are ancestors of HEAD.
-  Driver file has no rv1106 commit.
-- [Phase 3] `git merge-base --is-ancestor da7c937e0abc8 v7.3-rc6` is
-  true; it is not an ancestor of v7.3-rc5. Entered via merge
-  `049094c887806` (`iio-fixes-for-7.3a`). That pull’s saradc paths are
-  only the two binding commits.
-- [Phase 3] `git log --author='Vladislav Leonov'` shows only the two
-  binding commits. `git log --grep=RV1106 --
-  drivers/iio/adc/rockchip_saradc.c` is empty.
-- [Phase 4] `b4 mbox` on `20260714131631.v2.1.0b846080833e4b836793c43fc2
-  6d1c6d817cf9b4@changeid`: 8-message thread; driver patch is the
-  2026-08-10 reply; Jonathan wrote “looks good to me” and asked for a
-  binding fix. No NAK.
-- [Phase 4] `b4 mbox` on `20260816113636.33635-1-vlad@zlab.su`: binding-
-  fix thread, Joshua Crofts reviewed it. Direct lore stable search
-  returned HTTP 403.
-- [Phase 5] `of_match_table = rockchip_saradc_match` and `probe =
-  rockchip_saradc_probe`. Probe returns `-ENODEV` when match data is
-  NULL (lines 474–476). `read_raw` uses `realbits` for scale (lines
-  187–190).
-- [Phase 5] `CONFIG_ROCKCHIP_SARADC` present in arm64 and multi_v7
-  defconfigs as `=m`. No `rv1106` string under `arch/**/*.dts*`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Python check: patch context is
-  present and `rv1106` is absent from the driver.
-- [Phase 6] RK3588 `reg` size in `rk3588-base.dtsi` is `0x10000`.
-  Channel-7 data offset `0x13c` sits inside that window. No RV1106 reg
-  size is in-tree.
-- [Phase 8] `SARADC_TIMEOUT` is `msecs_to_jiffies(100)` at line 38.
-  Timeout-on-missing-channel behavior was not executed.
-- UNVERIFIED: RV1106 TRM chapter 20 was not opened. Stable mailing-list
-  archive search failed with HTTP 403. No claim that a missing channel
-  oopses or times out is used in the verdict.
+- **Phase 1.** Located the exact upstream commit with a file-scoped
+  history search. `git show` and `git interpret-trailers --parse`
+  confirmed the subject, body, authorship, and three trailers.
+- **Phase 2.** `git show --numstat -p` and `git show --check` confirmed
+  the diff and scope. Compared the allocation unwind, normal removal,
+  disk registration, final reference release, and block-layer unregister
+  contract.
+- **Phase 3.** Ran line-range blame, path-limited file and author
+  histories, historical `git show`, and `git merge-base --is-ancestor`
+  checks against the target and release tags. These established the
+  shutdown split, the later extra put, the helper rename, and the
+  prerequisites.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  all three archived messages. Direct browser access to the canonical
+  Lore message failed and direct archive-feed requests returned HTTP
+  403. The `b4` mailbox, archive-query interface, and web mirrors
+  supplied the thread and search results. [Archived discussion](https://
+  lore.landau.one/lkml/179398160956.3651019.17847243207833237031.b4-
+  ty@kernel.org/T/)
+- **Phase 5.** Semcode was unavailable. Used `git grep` and pinned
+  source reads to trace both scan paths, the per-controller lock, head
+  publication and removal, sysfs access, and ioctl dispatch.
+- **Phase 6.** Verified the exact tag, Makefile version, and source
+  match. Checked patch application in the checkout and applied it in an
+  isolated snapshot. Built x86-64 `core.o` with `CONFIG_NVME_MULTIPATH`
+  enabled and disabled, plus `multipath.o` when enabled. The initial
+  isolated build lacked an objtool makefile. Restoring the build support
+  files from the same commit resolved it, and both builds completed.
+- **Phase 7.** Checked the pinned `MAINTAINERS`, Kconfig, driver
+  Makefile, and the last 20 path-limited NVMe-host commits.
+- **Phase 8.** Checked attribute permissions and the controller-rescan
+  privilege check. Ran six isolated tests using the patched cleanup
+  block and actual removal-helper bodies with mocked kernel primitives.
+  All passed, covering diskless, never-live, immediate, delayed, and
+  surviving-path cases.
+- **Phase 9.** Checked the local stable rules and confirmed upstream
+  ancestry. **Unverified:** post-fix hardware behavior, production
+  incidence, and independent crash traces. The focused tests establish
+  cleanup decisions and reference handling under their mocks.
 
 **YES**
 
- drivers/iio/adc/rockchip_saradc.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/nvme/host/core.c | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/iio/adc/rockchip_saradc.c b/drivers/iio/adc/rockchip_saradc.c
-index 0f0bf2906af03..5c45fae118901 100644
---- a/drivers/iio/adc/rockchip_saradc.c
-+++ b/drivers/iio/adc/rockchip_saradc.c
-@@ -348,6 +348,19 @@ static const struct rockchip_saradc_data rk3588_saradc_data = {
- 	.read = rockchip_saradc_read_v2,
- };
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index 0c4423d98f32e..8b15ec0604c12 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -4396,24 +4396,16 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
+ 	mutex_lock(&ctrl->subsys->lock);
+ 	list_del_rcu(&ns->siblings);
+ 	if (list_empty(&ns->head->list)) {
+-		list_del_init(&ns->head->entry);
+-		/*
+-		 * If multipath is not configured, we still create a namespace
+-		 * head (nshead), but head->disk is not initialized in that
+-		 * case.  As a result, only a single reference to nshead is held
+-		 * (via kref_init()) when it is created. Therefore, ensure that
+-		 * we do not release the reference to nshead twice if head->disk
+-		 * is not present.
+-		 */
+-		if (ns->head->disk)
+-			last_path = true;
++		if (!nvme_mpath_queue_if_no_path(ns->head))
++			list_del_init(&ns->head->entry);
++		last_path = true;
+ 	}
+ 	mutex_unlock(&ctrl->subsys->lock);
  
-+static const struct iio_chan_spec rockchip_rv1106_saradc_iio_channels[] = {
-+	SARADC_CHANNEL(0, "adc0", 10),
-+	SARADC_CHANNEL(1, "adc1", 10),
-+};
-+
-+static const struct rockchip_saradc_data rv1106_saradc_data = {
-+	.channels = rockchip_rv1106_saradc_iio_channels,
-+	.num_channels = ARRAY_SIZE(rockchip_rv1106_saradc_iio_channels),
-+	.clk_rate = 1000000,
-+	.start = rockchip_saradc_start_v2,
-+	.read = rockchip_saradc_read_v2,
-+};
-+
- static const struct of_device_id rockchip_saradc_match[] = {
- 	{
- 		.compatible = "rockchip,saradc",
-@@ -370,6 +383,9 @@ static const struct of_device_id rockchip_saradc_match[] = {
- 	}, {
- 		.compatible = "rockchip,rk3588-saradc",
- 		.data = &rk3588_saradc_data,
-+	}, {
-+		.compatible = "rockchip,rv1106-saradc",
-+		.data = &rv1106_saradc_data,
- 	},
- 	{ }
- };
+ 	/* guarantee not available in head->list */
+ 	synchronize_srcu(&ns->head->srcu);
+ 	if (last_path)
+-		nvme_put_ns_head(ns->head);
++		nvme_mpath_remove_disk(ns->head);
+ 	nvme_put_ns_head(ns->head);
+  out_cleanup_disk:
+ 	put_disk(disk);
 -- 
 2.53.0
 
