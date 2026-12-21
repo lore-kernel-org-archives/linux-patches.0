@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875333;
-	b=Ks3ly49lNPGE2f1l1MIYBKLSXjU0/X9TFYbq4y4gXhfhl4ZvhUtRivptn6+qBPBsmFFo
-	 kTiaq88mgV6dXq/TyUHpMjh3Igks6v/wrkh4aZDYotjDDmI46VJB9JrQBeriF8fseDk/1
-	 sBEompFlOWNInsOkkcjhPP9hla5LXmdW5JdbJdlnttePYgHlmqDml5tZOCReEf0k5bVEg
-	 5mTZyccvqAofhClcE6WQ5q8CaLYuaTmHxy3wEkNh+jRlRPglPHP2iyNYRdGqRxBGguayB
-	 9lYexEC3OT0QKDaK3ALzigkvDrF5gki3vcJ3uuyux3NHmAt285vTmtpPe6bsN9zpHpQ==
+	t=1797875335;
+	b=von2w+NuX1NyOfYx7s/UgV5/bGKCmignUobpxIE9GCXUDgGMuLtTI63hTEwTcKw2FdJg
+	 MBc6Q8OM2OtiYkFxRKZPcrJIfJrxpglAur3TyZvrU9tVLiJmdJY+poafPXV2s+xL7WE4i
+	 poeSHlPxFhQXvBvYyzzXRKP3MV83mQQPyufUNSLZz1cJYIB6O+1tw+i8hnjUfmKZEx7iJ
+	 GECYMqINqgyJWHqjrYAdaT3Q0nuhuStR75+iPlXckRP0EuigBwUvsV0rJuIR3EXoRjTsB
+	 bFL9rqZ+z6HaKnZREQcDPgupgFJtTsAgAbDvVxkSPFgq6hYo8UcU8IBa+rrZCXpFE3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=rNpoGXrlVtRwDQv67NY6lQGWdtzs86Mh55NLu/F1zQ8=;
-	b=bQUICSoXFYUxKm6C/zyT8Dojx/0vioioNCT9zfdwS9u1faWucKO4fIV083b+dHGl4ESX
-	 X5oDGIvrBkXOLgtecugr2GNZ7L+z9Erf5wlnyuBJoBsXj4S3tykG4UxnmOSJCAiZjWYyb
-	 WFsqOrRj7veVdywKSNJ1PpmiPt9r00Hi8snlPpg7M417RNFXcMBzgi6CKIRSD4kPfDbpX
-	 dvIuXQcf0T/ZLXcL3XmiRu6Zh331tTs7gmv9SBkiEGaxN0YdxXE8QMF+6M8SzHAD6wqLL
-	 IDa2e8cOddYJIA68TmjU7mgkCxzWbGE+LeazfY5soRz8HI/5TsRw09vTyufUq5ePZIw==
+	bh=KY8863SR0RU+sI399adBibO+uuevLXXTHoPjaAS0Al0=;
+	b=DuSKb3vQRZfv3c3rN2qIKsFuZLDa/PNQU7rDrX9zPlwBzcDYk0CHfw9DIoD2920NFEG0
+	 I3CMlw8WxwEU+M3kvw9BraYIRj6mNlMhsseqhf6yMmt9HcxAChOGF8PmXqqWFg60Sz2BB
+	 7JJxE77FIyjCWu+jJwHuTRjigh3IwKmYz5TdSp3AIImfWimmoN1KWfQpreKzFeszrs79f
+	 +Ds+9nvl+IMmCQQ9gD+RJwtSn0NAOM0CR+k+GtrKZtHVmLEoC0cG74G37b3GwbfLwPdOS
+	 CVbf0cqCMhMaX2ITFc19OTZX60pohPRS0tKg5w51YiwR0PJB6eS6BCdVctSa/sEfchg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZTV2joI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncUl7Hh7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D2E606BA63;
-	Mon, 21 Dec 2026 17:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AD760D70C5;
+	Mon, 21 Dec 2026 17:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZTV2joI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B8DD1F000D9;
-	Mon, 21 Dec 2026 17:48:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncUl7Hh7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 287A71F000DE;
+	Mon, 21 Dec 2026 17:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875333;
-	bh=rNpoGXrlVtRwDQv67NY6lQGWdtzs86Mh55NLu/F1zQ8=;
+	s=k20260515; t=1797875335;
+	bh=KY8863SR0RU+sI399adBibO+uuevLXXTHoPjaAS0Al0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KZTV2joIeesIE12f4QR55CnYRs/4kQq09IG92WZHb/l3d/Cu5+VFJv0lAKjUgdZx7
-	 ohcgiaJ+WhdM0DQTRkLqoBs1vjes6urAbeFRzwxLXDMecZZaAsOja7rX+q01tuUHuD
-	 BUS/i6WFPVYrM6VQg55s/dqnMQwu0t3/dlCYe0LxdnfisDhSpzCOBaoNOiB1ByPFjN
-	 cmFSuXkAyWCTrrE5Z7b0OmdzroMjoB2uizaOPcPZGSwmmk/dzpF/pzUZyjDDaaKgoD
-	 pMA3tlzMTBVWSWKQwr4kMOLEtGs0wUhi1fGY/CWp5bU6d+5UhptQC3XnSrD6WvoIqa
-	 0kNFnREaTEeYw==
+	b=ncUl7Hh7FEhXxzo2tKBqaAMHSOXBA6pIiiTjFrU3Z0QmkuD1988edeYyTr2LQANl3
+	 MNGGnprewy9lyvnmQuZ+CM4rxWIfWaOBOcxOy87wZPSttV4GDxLzP9QfEEV7wady9f
+	 36C7OOehxpAc1Wme1VHMYn6DBPoKHVVvz0UOFq/Pi0Nsd1ykMe6UWiYfIsFc9W9yZK
+	 DxYox4uWtNwFdVsdmM51HXSv4Prpo/3LbTS4BnyoFU1e5j2j5Y9bS/gsu/EQKvvGdf
+	 a7NbxAqIMGFZzpej0MKfEI1JlCdUtBkrpPxL+KSow77VRbIErpwGjLNSOlY7vDy60G
+	 xBheBIGhwPSMQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Gianluca Boiano <morf3089@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: use the right switch-type enum on RTL8922D
-Date: Mon, 21 Dec 2026 12:07:57 -0500
-Message-ID: <20261221171316.1184659-1162-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Enable native DSD for Fosi Audio DS2
+Date: Mon, 21 Dec 2026 12:07:58 -0500
+Message-ID: <20261221171316.1184659-1163-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,309 +71,289 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Gianluca Boiano <morf3089@gmail.com>
 
-[ Upstream commit 236478d51ffceba4ad0f580fc97ffc3308cbe02d ]
+[ Upstream commit e3abb03776197a9a4e2a92ac659b18bb10afa899 ]
 
-Two unrelated enumerations describe a BT antenna switch type. The one
-the RTL8922D antenna configuration uses numbers the absent switch as
-zero and the internal switch as one, while the older one numbers the
-internal switch as zero. The shared 2-antenna case picked the internal
-value from the older enumeration, so it stored zero and claimed no
-switch at all.
+The Fosi Audio DS2 (USB ID 262a:0001, Savitech controller with a
+Cirrus Logic CS43131 DAC) exposes a UAC2 RAW_DATA playback altsetting
+(altset 4, bmFormats 0x80000000, 32-bit subslot), but ALSA reports it
+as SPECIAL without the DSD_RAW quirk, preventing native DSD playback.
 
-A BT whose switch type says there is no switch is treated as not sharing
-an antenna with the WL RF-path that the other RF-path shares with it,
-which drops the cross-talk entry for that path. Store the value from the
-enumeration this field is read with. The 1-antenna and 3-antenna cases
-in the same function already do.
+Add the device to the quirk flags table with QUIRK_FLAG_DSD_RAW, as
+already done for the ddHiFi TC44C (262a:9302) using the same vendor's
+controller. With the quirk enabled, altset 4 is exposed as DSD_U32_BE
+and stereo DSD64, DSD128 and DSD256 streams (88200, 176400 and 352800
+frames/s) play through it.
 
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20261004034520.33695-13-pkshih@realtek.com
+Tested using snd-usb-audio quirk_flags=262a:0001:DSD_RAW on
+Linux 7.3.5.
+
+Signed-off-by: Gianluca Boiano <morf3089@gmail.com>
+Link: https://patch.msgid.link/20261123011401.1545242-1-morf3089@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `236478d51ffce` to the checked-out v7.3.6 tree.** On shared
-two-antenna RTL8922D hardware, this tree tells firmware that BT0 has no
-antenna switch. I verified that the one-line fix changes exactly one
-byte, from `0` to `1`, in both firmware initialization formats used by
-this driver. The host-side cross-talk calculation cited in the commit is
-absent from v7.3.6. The incorrect firmware command is an independent,
-reproducible reason to take the fix.
+**Backport `e3abb03776197` to the checked-out v7.3.6 tree.** Its USB-
+audio driver already knows how to play native DSD, but it lacks the
+entry that identifies `262a:0001` as capable of it. The author verified
+three native DSD rates on the DS2 using the same flag. The two-line
+patch applies cleanly. A second DAC reported under the same USB ID is
+the main scope consideration, and its owner independently reported that
+it needs the same quirk. [DS2 submission](https://patch.msgid.link/20261
+123011401.1545242-1-morf3089@gmail.com) · [Same-ID JM45 report](https://
+lore.kernel.org/all/CACRap3VsCceAkuudzkMFY=DKUBt2fajzkUkjwx-
+xUGJ1GQk8aw@mail.gmail.com/)
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `wifi: rtw89: coex`. The action is “use the right
-switch-type enum” for RTL8922D. |
-| 1.2 Tags | `Signed-off-by: Ching-Te Ku <ku920601@realtek.com>`;
-`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`; `Link:
-https://patch.msgid.link/20261004034520.33695-13-pkshih@realtek.com`.
-These are all the trailers. |
-| 1.3 Body | The author describes two enums that give “internal switch”
-different values. The claimed consequence is a missing cross-talk entry
-for the other Wi-Fi RF path. The message gives no affected kernel
-version, field report, crash trace, or measured radio symptom. |
-| 1.4 Hidden fix | This is a correctness fix. The replacement changes
-the numeric value stored and transmitted by the driver. |
+- **1.1 Record:** Subsystem `ALSA: usb-audio`. Action `Enable`. The
+  stated intent is to make native DSD playback available on the Fosi
+  Audio DS2.
+- **1.2 Record:** The three trailers are `Signed-off-by: Gianluca Boiano
+  <morf3089@gmail.com>`, `Link:
+  https://patch.msgid.link/20261123011401.1545242-1-morf3089@gmail.com`,
+  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. The test is
+  described in the body. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
+- **1.3 Record:** The author reports that playback altsetting 4
+  advertises UAC2 `RAW_DATA` (`bmFormats=0x80000000`) with a 32-bit
+  subslot. ALSA exposes it as `SPECIAL`, so applications cannot select
+  native DSD. On Linux 7.3.5, setting `quirk_flags=262a:0001:DSD_RAW`
+  exposed `DSD_U32_BE` and played stereo DSD64, DSD128, and DSD256 at
+  88,200, 176,400, and 352,800 frames/s. [Author’s test report](https://
+  patch.msgid.link/20261123011401.1545242-1-morf3089@gmail.com)
+- **1.4 Record:** “Enable” describes a hardware recognition fix. The
+  device already supplies the playback mode, and the driver already
+  implements its ALSA format. The missing piece is the association
+  between them.
 
-## Phase 2 — Diff
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`drivers/net/wireless/realtek/rtw89/rtw8922d.c`, one function,
-`rtw8922d_btc_set_rfe()`, one insertion and one deletion. |
-| 2.2 Before and after | In the shared arm of `case 2`/`default`,
-`bt0_sw_type` changes from `BTC_SWITCH_INTERNAL` (`0`) to
-`BTC_SWITCH_V1_INTERNAL` (`1`). The neighboring assignment still marks
-Wi-Fi S1 as sharing with BT0. This is normal initialization. |
-| 2.3 Mechanism | `bt0_sw_type` is a `u8`. The legacy enum gives
-internal the value `0`. The enum used for this topology gives `0` to no
-switch and `1` to internal. The original value therefore contradicts the
-sharing information in the same configuration. |
-| 2.4 Quality | The replacement agrees with the shared one- and three-
-antenna branches. It changes no control flow, locking, structure layout,
-or API. The `default` label also reaches the changed assignment when
-sharing is set. |
+- **2.1 Record:** One hunk in `sound/usb/quirks.c`, **+2/−0**. It adds
+  one initializer to `quirk_flags_table[]`. No function changes.
+- **2.2 Record:** During normal device initialization, `262a:0001`
+  currently has no matching table entry. The new row sets
+  `QUIRK_FLAG_DSD_RAW`. When the driver parses the reported raw
+  altsetting, the existing helper returns `SNDRV_PCM_FMTBIT_DSD_U32_BE`,
+  and the format parser replaces `SPECIAL` with that format. [Table
+  lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739) · [Format
+  selection](/home/sasha/linux-cve/sound/usb/format.c:158)
+- **2.3 Record:** This is a hardware quirk for format identification.
+  The driver requires both the device flag and `fp->dsd_raw`. An
+  ordinary PCM altsetting without the raw descriptor bit does not
+  satisfy that condition. [Raw-bit parsing](/home/sasha/linux-
+  cve/sound/usb/format.c:60) · [DSD quirk condition](/home/sasha/linux-
+  cve/sound/usb/quirks.c:2113)
+- **2.4 Record:** The change uses the same macro and flag as the
+  adjacent ddHiFi TC44C entry. Its scope is the exact VID:PID, which can
+  cover multiple product names. The JM45 report below directly bears on
+  that risk. [Existing entry](/home/sasha/linux-
+  cve/sound/usb/quirks.c:2530)
 
-Sources: [local assignment](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3258), [enum
-definitions](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.h:146), [field
-definition](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.h:2485).
+### Phase 3 — Git history
 
-## Phase 3 — Git history
+- **3.1 Record:** Blame identifies `68e851ee4cfd2` as the change that
+  moved generic raw-DSD detection into `quirk_flags` for v5.15.
+  `c84bd6c810d18` added the neighboring ddHiFi entry for v6.13. Neither
+  establishes when the DS2 first needed recognition. The omission is
+  directly verifiable at the local series base, v7.3.
+- **3.2 Record:** There is no `Fixes:` target to investigate. This is a
+  missing hardware ID, with no identified regression-introducing commit.
+- **3.3 Record:** Local file history contains equivalent DSD entries for
+  Cambridge Audio streamers (`4e1462e7cd6a9`) and HiBy FC4
+  (`d24b03248ac6f`). The upstream submission is a standalone patch.
+- **3.4 Record:** A path-limited author search through the candidate
+  found this as Gianluca Boiano’s only commit under `sound/usb`. The
+  local `MAINTAINERS` file lists Takashi Iwai and Jaroslav Kysela for
+  sound. Iwai committed the change. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:25610)
+- **3.5 Record:** All prerequisites are present at `HEAD`, including
+  `DEVICE_FLG`, `QUIRK_FLAG_DSD_RAW`, exact-ID matching, and raw-DSD
+  format selection. The ddHiFi entry provides precedent rather than a
+  functional dependency.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Blame identifies `49989a3fef378`, which renamed
-the destination from `module` to `md` and preserved the value. The
-earlier `f59f0767348ac` introduced both the shared-two-antenna
-assignment and the new enum. It first appeared in the v7.3 development
-cycle and is an ancestor of this checkout. |
-| 3.2 `Fixes` target | The commit has no `Fixes` trailer. The
-introducing change was identified from the diffs. |
-| 3.3 Related history | `6f24d22a31af9` corrected the one- and three-
-antenna BT0 assignments and the internal BT1 assignment. Its diff leaves
-the shared-two-antenna BT0 assignment at zero. |
-| 3.4 Author | The path-limited author history shows repeated rtw89
-coexistence work by Ching-Te Ku, including the original antenna setup.
-`MAINTAINERS` lists the second signer, Ping-Ke Shih, as the rtw89
-maintainer. |
-| 3.5 Dependencies | Series commit `235a6ff568c36` introduced
-`_update_sdm_map()`, the host-side consumer behind the cross-talk
-explanation. That commit is absent here. The enum, assignment, and
-firmware consumers needed for the one-byte correction are all present. |
+### Phase 4 — Mailing lists
 
-## Phase 4 — Mailing list
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. `-a`
+  found one revision, v1. The retrieved thread contains the patch and
+  Iwai’s reply accepting it upstream. It contains no objection,
+  requested revision, or stable nomination. [Submission](https://patch.m
+  sgid.link/20261123011401.1545242-1-morf3089@gmail.com) · [Maintainer
+  reply](https://lore.kernel.org/all/87wlq3diqb.wl-tiwai@suse.de/)
+- **4.2 Record:** The original went to Iwai, with Kysela, `linux-sound`,
+  and `linux-kernel` copied. Iwai replied. The thread provides no
+  independent review or test from the other recipients.
+- **4.3 Record:** The linked submission documents the DS2 owner’s test.
+  A separate May report from Alejandro Barros Argibay identifies a
+  **Savitech JM45 with the same `262a:0001` ID**. He supplied
+  `/proc/asound` output showing altsetting 4 as `SPECIAL` and reported
+  native DSD64/128/256 playback with the quirk, checked against the DAC
+  indicator and ALSA `hw_params`. These are two hardware reports under
+  one ID. [JM45 report](https://lore.kernel.org/all/CACRap3VsCceAkuudzkM
+  FY=DKUBt2fajzkUkjwx-xUGJ1GQk8aw@mail.gmail.com/)
+- **4.4 Record:** The submission is an unnumbered `[PATCH]`. Searches by
+  subject and author found no companion patch or later revision.
+- **4.5 Record:** Stable-list searches by DS2 subject, USB ID, and JM45
+  returned no matching discussion. The verdict rests on the hardware
+  evidence and local code.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch by patch ID as
-**12/15**. `b4 dig -a` returned v1. The retrieved thread includes the
-maintainer’s reply accepting the series into `rtw-next`. I found no
-patch-specific objection, test report, or stable nomination in that
-thread. |
-| 4.2 Recipients | `b4 dig -w` identified Ping-Ke Shih, `linux-
-wireless@vger.kernel.org`, and Ching-Te Ku. The maintainer sent the
-series. There is no separate `Reviewed-by` trailer. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-archive search found the series and its reply. I found no independent
-hardware report or affected-user count. |
-| 4.4 Series | Patch 5 adds the cross-talk calculation. Patch 12 fixes
-the switch encoding. The local firmware command test exercised patch 12
-on its own. |
-| 4.5 Stable discussion | I found no stable-specific discussion. The
-direct archive returned HTTP 403 and the two stable-list-filtered
-searches returned HTTP 404. A definitive archive-wide negative remains
-unverified. |
+### Phase 5 — Code semantics
 
-Sources: [original patch](https://patch.msgid.link/20261004034520.33695-
-13-pkshih@realtek.com), [series cover
-letter](https://lore.kernel.org/linux-
-wireless/20261004034520.33695-1-pkshih@realtek.com/), [cross-talk patch]
-(https://patch.msgid.link/20261004034520.33695-6-pkshih@realtek.com).
+- **5.1 Record:** The only modified object is `quirk_flags_table[]`. Its
+  direct consumer is `snd_usb_init_quirk_flags_table()`.
+- **5.2 Record:** The initialization chain is `usb_audio_probe()` →
+  `snd_usb_audio_create()` → `snd_usb_init_quirk_flags()` →
+  `snd_usb_init_quirk_flags_table()`. The table is consulted when
+  creating the card. [Probe](/home/sasha/linux-
+  cve/sound/usb/card.c:1011) · [Flag initialization](/home/sasha/linux-
+  cve/sound/usb/card.c:710)
+- **5.3 Record:** The table lookup ORs the matching flag into
+  `chip->quirk_flags`. Later, `parse_audio_format_i_type()` marks a UAC2
+  raw altsetting and calls `snd_usb_interface_dsd_format_quirks()`. The
+  author’s named module option sets the same flag through the existing
+  option parser. [Option handling](/home/sasha/linux-
+  cve/sound/usb/quirks.c:2764) · [Format parser](/home/sasha/linux-
+  cve/sound/usb/format.c:60)
+- **5.4 Record:** Probe creates the USB streams and parses their
+  alternate settings. ALSA publishes the resulting format mask on PCM
+  open. Playback hardware-parameter selection checks the requested
+  format against that mask, so the missing DSD bit prevents an
+  application from choosing that mode. [Stream
+  parsing](/home/sasha/linux-cve/sound/usb/stream.c:1204) · [Published
+  mask](/home/sasha/linux-cve/sound/usb/pcm.c:1119) · [Format
+  matching](/home/sasha/linux-cve/sound/usb/pcm.c:101)
+- **5.5 Record:** The ddHiFi, Cambridge Audio, and HiBy entries all use
+  the same `DEVICE_FLG(..., QUIRK_FLAG_DSD_RAW)` pattern. The ddHiFi has
+  the same vendor ID and a different product ID.
 
-## Phase 5 — Code semantics and reachability
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `rtw8922d_btc_set_rfe()` is the only modified function.
-|
-| 5.2 Caller | RTL8922D registers it as `.btc_set_rfe`. The local call
-site is `rtw89_btc_ntfy_init()`, which invokes the chip operation after
-checking Wi-Fi initialization status. |
-| 5.3 Callees and data flow | The function reads the eFuse antenna
-configuration, sets BT0’s position and switch type, and populates the
-sharing map. `_set_init_info()` then copies `btc->mdinfo` into the
-initialization command state. The v10 and v11 encoders each copy
-`bt0_sw_type` directly into the outgoing command. |
-| 5.4 Reachability | The mac80211 `.start` callback calls
-`rtw89_core_start()`, which calls `rtw89_btc_ntfy_init()`. Leaving
-inactive power save can also call `rtw89_core_start()`. Ordinary device
-startup reaches the assignment on matching hardware. |
-| 5.5 Similar patterns | Shared one- and three-antenna RTL8922D
-configurations and shared RTL8922A configurations use
-`BTC_SWITCH_V1_INTERNAL`. I also checked the two legacy-enum comparisons
-in `_get_reg_status()`. Its local callers request other status
-selectors. |
+- **6.1 Record:** `HEAD` is exactly **v7.3.6**, `1a0388846138e`. Both
+  v7.3 and this checkout contain the raw-DSD handler. Their only
+  `0x262a` entry under `sound/usb` is `0x9302`; neither matches
+  `0x0001`.
+- **6.2 Record:** `git apply --check --index --verbose` succeeded on the
+  upstream diff. The hunk has a 279-line offset and needs no edits.
+  Comparing the relevant driver files between the author-tested v7.3.5
+  and local `HEAD` showed only an unrelated Behringer boot-quirk change.
+- **6.3 Record:** Exact device-name and ID searches of local source and
+  path-limited history found no equivalent fix. The existing module
+  option provides a manual workaround.
 
-Sources: [mac80211 start](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/mac80211.c:57), [coexistence
-initialization](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8761), [module-state
-copy](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8713), [v10
-encoder](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:5976), [v11
-encoder](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:6048).
+### Phase 7 — Subsystem
 
-## Phase 6 — Local applicability
+- **7.1 Record:** ALSA USB audio is an **IMPORTANT**, hardware-specific
+  driver. `CONFIG_SND_USB_AUDIO` builds it into the kernel or as `snd-
+  usb-audio`. [Kconfig](/home/sasha/linux-cve/sound/usb/Kconfig:13)
+- **7.2 Record:** The latest 20 local `sound/usb` commits show active
+  maintenance, including device quirks, descriptor validation, and mixer
+  fixes.
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and bug | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The Makefile independently reports `7.3.6`. The
-checked-out source matches `HEAD` and contains the incorrect assignment
-at line 3261. |
-| 6.2 Application | `git apply --check --verbose` succeeded with a
-47-line offset. The exact patch applied to a temporary copy and the
-patched `rtw8922d.o` compiled. No backport adjustment was needed. |
-| 6.3 Other fixes | The sibling correction `6f24d22a31af9` is present.
-The local source and before-patch test both confirm that the two-antenna
-case still emits zero. |
+### Phase 8 — Impact and risk
 
-## Phase 7 — Subsystem context
+- **8.1 Record:** The affected population is users of matching USB audio
+  hardware who want native DSD playback. The DS2 and JM45 are documented
+  examples.
+- **8.2 Record:** With the default driver settings, the classification
+  occurs when the card is probed. The failure is visible whenever an
+  application with access to the PCM playback device requests native
+  DSD. It requires no timing window or privileged playback operation.
+- **8.3 Record:** **MEDIUM severity.** An advertised playback mode is
+  unusable through native ALSA format selection. The DS2 test
+  demonstrates the practical impact at three rates. The JM45 owner also
+  reported that userspace fell back to DoP or PCM conversion.
+- **8.4 Record:** **High benefit for affected users, low backport
+  risk.** The ID is shared, but both documented products need the same
+  interpretation, and the descriptor check limits which altsettings
+  change. The patch introduces no new transfer, timing, or locking
+  logic.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** This is Wi-
-Fi/Bluetooth coexistence on Realtek RTL8922D. The checkout has PCI
-device bindings and a `CONFIG_RTW89_8922DE` option for 8922DE/8922DE-VS
-adapters. |
-| 7.2 Activity | The last 20 rtw89 commits in this checkout include
-coexistence, PCI, USB, and firmware fixes. The last change to the
-affected source file was the sibling antenna correction. |
+### Phase 9 — Synthesis
 
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of the supported RTL8922D driver with a shared
-BT0 switch on the two-antenna topology are affected. |
-| 8.2 Trigger | Successful coexistence initialization reads the antenna
-count and sharing flag from eFuse. On matching input, the wrong value is
-deterministic. No timing window is involved. A direct unprivileged
-trigger was not established. |
-| 8.3 Failure and severity | **MEDIUM.** Both supported command formats
-describe a physically shared BT0 switch as absent. I verified the
-malformed payload. Packet loss, throughput degradation, and firmware
-radio behavior on this kernel remain unmeasured. |
-| 8.4 Trade-off | **Moderate benefit, very low regression risk.** Both
-command formats gained exactly the intended byte change. Dedicated two-
-antenna payloads were byte-identical before and after. All 32 tested
-combinations of antenna-count encoding, sharing flag, and command format
-matched expectations. |
-
-## Phase 9 — Synthesis
-
-**9.1 Record:** The case for backporting is the reproducible firmware
-configuration error, the existing sibling fixes, the clean application,
-and the passing byte-level tests. The limitations are the missing host-
-side cross-talk consumer and the absence of a physical adapter test or
-measured radio symptom. The firmware payload correction stands on its
-own.
-
-**9.2 Record:** Applying the stable criteria to this checkout gives the
-following results. [Local stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9).
+- **9.1 Record:** Evidence for backporting includes the DS2 hardware
+  test, the independent same-ID report, existing local driver support,
+  and a clean application. The principal limitation is test coverage
+  across other products or firmware revisions using this ID. I did not
+  build the kernel or repeat physical playback on v7.3.6.
+- **9.2 Record:** The six criteria evaluate as follows. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Enum definitions, sibling
-branches, successful compilation, and before/after payload tests agree.
+| Obviously correct and tested | PASS | The author tested the same flag
+on the DS2 at three rates. The relevant code matches the tested version.
 |
-| Fixes a real bug | PASS | Both local firmware encoders transmit `0`
-for hardware described as internally switched. |
-| Important issue | PASS | Incorrect antenna topology reaches firmware
-during normal initialization of a supported adapter. Severity is
-moderate. |
-| Small and contained | PASS | One assignment in one driver function. |
-| No new feature or API | PASS | Uses an existing enum value in an
-existing command field. |
-| Applies to this tree | PASS | Upstream diff applies without edits and
-the patched object builds. |
+| Real user-visible bug | PASS | Native DSD cannot be selected with the
+default `SPECIAL` classification. |
+| Important issue | PASS | Loss of a hardware playback mode. The local
+rules expressly include hardware quirks. |
+| Small and contained | PASS | One table entry, two lines, one file. |
+| No new feature or API | PASS | Reuses the existing driver flag and
+ALSA `DSD_U32_BE` format. |
+| Applies to this tree | PASS | The upstream hunk passed the index and
+working-tree applicability check. |
 
-**9.3 Record:** This is an ordinary hardware-configuration bug fix. It
-requires no device-ID, quirk, build, or documentation exception.
+- **9.3 Record:** The applicable exception is an exact device ID added
+  to an existing driver’s hardware-quirk table.
+- **9.4 Record:** Backport the upstream change as written to v7.3.6.
 
-**9.4 Record:** The firmware command is sufficient technical grounds to
-backport this commit independently to v7.3.6.
+### Verification
 
-## Verification
-
-- **Phase 1.** Read the upstream commit with `git show` and compared its
-  author, subject, body, full trailers, and link with the supplied
-  candidate.
-- **Phase 2.** Compared the supplied before/after blob IDs, inspected
-  the one-line diff and its statistics, and read the local enums, field
-  type, and complete antenna-count switch.
-- **Phase 3.** Located the commit by blob identity in path-limited
-  upstream history after the local subject searches returned no match.
-  Ran line-limited blame, inspected the introducing and sibling diffs,
-  checked release and `HEAD` ancestry, and read the file history, author
-  history, and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
-  cover letter, 15 patches, and maintainer reply. Some archive requests
-  returned 503, but the matched thread was recovered. Direct web fetches
-  and stable-list queries had the limitations recorded in 4.5.
-- **Phase 5.** Used `git grep`, `rg`, and source inspection to trace the
-  PCI binding, mac80211 start, power-save restart, chip callback, eFuse
-  read, state copy, version dispatch, and both command encoders.
-  Compared the upstream cross-talk condition with local code and checked
-  the callers of the legacy comparisons.
-- **Phase 6.** Checked `HEAD`, the Makefile, generated release string,
-  target-file status, and path-limited history. Ran the clean-
-  application check and built the patched translation unit with Kbuild
-  in a temporary directory. The checkout source still matches `HEAD`.
-- **Phase 7.** Read Kconfig, Makefile, PCI IDs, maintainer entry, and
-  the last 20 subsystem commits.
-- **Phase 8.** Ran the actual antenna-setup function before and after
-  the patch, first on the ten defined antenna-count/sharing
-  combinations. Then exercised both actual firmware payload encoders
-  with mocked transport across all 32 encoded combinations and compared
-  the full payloads. An initial harness-only macro redefinition was
-  corrected before the passing run. None of the driver's three PCI IDs
-  was present on the host, so hardware behavior remains unverified.
-- **Phase 9.** Checked the local stable rules against the verified
-  firmware defect, patch scope, application result, test coverage, and
-  hardware-test limitation.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate in path-limited `origin/master` history.
+`git show` verified the subject, author, committer, trailers, and
+reported test. |
+| 2 | `git show --numstat` and the unified diff verified +2/−0 and one
+table hunk. Read the matching macro, lookup, raw-bit check, and format
+replacement. `git diff --check` and `checkpatch.pl` passed. |
+| 3 | Ran line-limited blame on the table, DSD helper, and UAC2 parser.
+Inspected the flag and ddHiFi commits, checked their ancestry against
+release tags and `HEAD`, and searched file and author history. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both messages in
+the mbox. Direct web access failed and a raw `curl` request returned
+HTTP 403. `b4` and `lei` retrieved the primary messages. Separate `lei`
+searches covered the author, subject, USB ID, and stable list. |
+| 5 | With no semcode tool available, used `git grep` and source
+inspection to trace probe, format parsing, PCM open, and
+`SNDRV_PCM_IOCTL_HW_PARAMS` through the USB playback callback. Checked
+the existing ALSA format definition and sibling quirks. |
+| 6 | Verified the exact tag, Makefile version, and `HEAD`. Searched
+v7.3 and `HEAD` for the ID, compared v7.3.5 with `HEAD`, checked local
+history for an equivalent fix, and dry-ran the upstream diff against the
+index and working tree. |
+| 7 | Read the sound maintainer entry, USB-audio Kconfig and Makefile,
+and the latest 20 path-limited subsystem commits. |
+| 8 | Cross-checked trigger and scope against the two hardware reports,
+exact-ID lookup, per-altsetting raw flag, and PCM format selection.
+Severity and risk are assessments from that evidence. |
+| 9 | Checked upstream ancestry and the local stable rules.
+**Unverified:** physical playback on v7.3.6, the first affected DS2
+release, and behavior on additional same-ID hardware. |
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/rtw8922d.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922d.c b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-index 8fbea0d2ceb6a..bf481f1d81ef7 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-@@ -3319,7 +3319,7 @@ static void rtw8922d_btc_set_rfe(struct rtw89_dev *rtwdev)
- 		if (is_bt_share) { /* WL-S0 + (WL-S1 & BT0-S1) */
- 			md->ant.type = BTC_ANT_SHARED;
- 			md->bt0_pos = BTC_BT_BTG;
--			md->bt0_sw_type = BTC_SWITCH_INTERNAL;
-+			md->bt0_sw_type = BTC_SWITCH_V1_INTERNAL;
- 			dm->ant_xmap[BTC_RF_S1][BTC_BT_1ST] = 1;
- 		} else { /* WL-S0 + BT0-S1 */
- 			md->ant.type = BTC_ANT_DEDICATED;
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 6dfa262ab853d..55842484c706e 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2718,6 +2718,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_SET_IFACE_FIRST),
+ 	DEVICE_FLG(0x25aa, 0x600b, /* TAE1159 */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
++	DEVICE_FLG(0x262a, 0x0001, /* Fosi Audio DS2 */
++		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x262a, 0x9302, /* ddHiFi TC44C */
+ 		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x2772, 0x0502, /* Musical Fidelity M6s DAC */
 -- 
 2.53.0
 
