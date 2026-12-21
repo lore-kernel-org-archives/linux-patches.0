@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873720;
-	b=Hxq7sL/qGedFhQXEvVmcl7y1TIpRyNco90pjO8THRG/tiXiV4fDNZ+z7WHuECQgJ8CtL
-	 oq8u7ozIJWHDw+faeX/reuGHsQe2ztvHImuH3mHmuYUQQrsSidfq+K/AuElAz6DdeFX+e
-	 dhIHTM1Kp64idSFgI6zZNo1MwC4V3PZ1pGRL1DDpoGVI5pbJlTNmyX2S8FzFbGCA3pw4i
-	 VNgres9NcmJK0Ct8+7BqC2o7O+NClAa9DPgd2ywvUK9MM3/NIj9noWduZC+zVO3XQZv/r
-	 FAjSa4uW6ExffcO9uQOl7IKoZjoOVOcO72hIaGVoVPjU9YVmDu8ietseRZTxSFb5jNQ==
+	t=1797873721;
+	b=2RgR3J/POi8rf6UwBx9mk2dgtQqpAk9vuk0PBFYQ7VSOisltLO69klCRJ4fv+OSfHvJF
+	 JdKegpTJn2WuqnMjJNalIeufQqWsp8DuxMxo7wiv70vJFjjt9psuBNWeMlSdoPPz/zx+z
+	 qWsO5eLhPiLL6AoXjo0tz0IUKWPwCwheu9o9/eCfV6AwIpcKkaQ7P4Afwjb3Eh5CVdQEx
+	 NSbayxCkQhAJIH/VIrE9UDTyLWhxyUTu8g8wtc5XPbfmI3VWXHzzEHuO0MnmC+ipNht1f
+	 AqT358MbNgMo/yOMkchENj+X6UBc7LkZTO5jXbDYWF415mZuk8Qaco7VaENQyV5hzKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873721;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=l4OeVFsUWV7wT0rJyCS1ZYEfHLACbg1dns2IzsEku2w=;
-	b=J0XEO0h0Ocn3PhftH0rw1FjzHAS+DL70FBzofOFzXX6rqrMvpwfVZickgT6Cm54Tk7X9
-	 /z8JYFL8qbWuuhnJWpcKWNyVb68fpGylW9szYlcO2HJD+E4Itww7azq58j1ZLquM8KbGW
-	 IW1zQkjUFvt9voWoMy/fuymdrFNfmlHLNA3DchYuLTtExjVsyPFbGwsALEzrPQJrTadiU
-	 qUUk5ftAAdecQ+ra7vI8nMcMPzD1F7y3hm6VRMxbjUIefKzKuRahPOQevE73XgbPyzHhp
-	 VgGMl3YtNWy56EDCK5rPUyF+4t2PX7FvgpY+RmyeTbjanKvgQ0HSCEecKpbEVt8vjEw==
+	bh=h31gKrcxoTkr1rP7WMQCOEZjJm6PLviSZan7a583+iA=;
+	b=e98aZVgiwcrCh9SKxquThwTDD+U35bsfsjT4IMmaLgXIAiITg0WL3HQLH4VuquXkQnCI
+	 mDT8hcuGun43aRCoji1yljO+7opxCKtvPU5W7pLIbGEiDqb/kujITEDb7NqO1ai4qi14x
+	 y9JLfKZ+NbBAO7tQdFO2bjsuU2If9CEGZ8dGKkMFmrDFtlYcfQRyzS1d+D97EYU1kjUsH
+	 cIFra45ULVz/atDAOlK/gUUlLFM3G24OCAJe8FMqT0QcSsRVvyJm/FhN33SgX4zPs4B2h
+	 n5j7UBxpTAC5Xgqw746RjVWnZwgL6dJYfdxp+7QmJrFuCU7kQdw2RvABXt82NC4Jvfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emgSs0n+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk5QJNux;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D33C60AC56A;
-	Mon, 21 Dec 2026 17:22:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A256060AC570;
+	Mon, 21 Dec 2026 17:22:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emgSs0n+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FC831F000E7;
-	Mon, 21 Dec 2026 17:21:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk5QJNux
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C2951F000DA;
+	Mon, 21 Dec 2026 17:22:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873720;
-	bh=l4OeVFsUWV7wT0rJyCS1ZYEfHLACbg1dns2IzsEku2w=;
+	s=k20260515; t=1797873721;
+	bh=h31gKrcxoTkr1rP7WMQCOEZjJm6PLviSZan7a583+iA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=emgSs0n+/TFniRnv5xBtiYL35WcPtFDApa8HWRQkZVMwzKpl75Fm27OLAeIb1SXjB
-	 9vRbdvsb0d/c53VDDhPwlPwP9hV6sBBGz4DKOfIGchsuvS+eZcsRXI9IhIajbb4j0X
-	 Rw7wpOEdi7xDfbcvHXa0gMKbSN1vGQMA5pyFzjk20t3fIovwHtIM1xTP+xxXcCXdPT
-	 JNT+Gxe0+RCkVrj+fo0724qZUIKxEu52MNnmwQzg2GosmBP10w2+JD34XvuMWDVBRT
-	 OE980iAnhNLjHEVM2PvEhVOSgOUBWfJW4P6swMXmVXFFOsrRxkHvjjhWcxb737JzWh
-	 Hxu/BrRmcKCmw==
+	b=Bk5QJNuxgfPsZ8BHNH7ri89nAU8l4LCBBmntnMZCJluQN6uiErBCMfZ88trueem8m
+	 2YdDwscE4uOUpW4rqiBokbnWDypqn4O+dLGHSdTOckeJzMsTdLwgpUJFJ/o+op20iD
+	 X9sxpMdjQlrT5287KmOYbMUaH2AtS/C2meDLrLH4W6GIemq/dBuzU89EdE3Rr2dlZs
+	 1uosJbeBGh83PNe+2e3+89K32fg1oBGQ4eFeyIhBUoNNH+OJGKmSZxOGzxir+c23Pe
+	 43l33dPK1d/086bNMgtCNzY14U5/5sWQ611XlMIjBI1+hcAzHNqbBWH4ZJBxmZSuoy
+	 C2yA4p0QOYWTQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ryan Brue <ryanbrue.dev@gmail.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	p.zabel@pengutronix.de,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	matthias.bgg@gmail.com,
-	dri-devel@lists.freedesktop.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/mediatek: ovl: Report coverage blending on older SoCs
-Date: Mon, 21 Dec 2026 11:53:19 -0500
-Message-ID: <20261221171316.1184659-284-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] netlink: specs: devlink: drop the stale port dump reply value
+Date: Mon, 21 Dec 2026 11:53:20 -0500
+Message-ID: <20261221171316.1184659-285-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,451 +69,303 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ryan Brue <ryanbrue.dev@gmail.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 7f98ed92a6938cc40e20fae551ab8c2fa7db40cc ]
+[ Upstream commit b8ffb7e5b9a1b1ff27b2529b41573d0960df2968 ]
 
-Since commit 860e748bddcc ("drm: ensure blend mode supported if pixel
-format with alpha exposed"), every OVL plane on MT2701, MT8167, MT8173
-and MT8183 warns at boot:
+The bug the comment describes was fixed by
+commit 61c43780e944 ("devlink: fix port dump cmd type") two years ago.
+devlink_nl_port_get_dump_one() fills DEVLINK_CMD_PORT_NEW (7), not
+DEVLINK_CMD_NEW (3) now.
 
-  [drm] [PLANE:37:plane-0] pixel format with alpha exposed but blend
-  mode not setup. Please fix.
+Note that this change is likely a noop. _dictify_ops_directional()
+picks the "do" section's value when an op has both "do" and "dump".
 
-These OVLs expose ARGB formats but don't have blend_modes in their driver
-data, so no "pixel blend mode" property is created. They can't blend
-premultiplied pixels: mtk_ovl_fmt_convert() always selects the
-non-premultiplied color formats for them, which is the DRM "Coverage"
-equation. Since commit 9813e158d13d ("drm/drm_blend: allow blend mode
-property without PREMULTI") a coverage-only property is allowed, so
-advertise it and drop the comment saying it couldn't be created.
-
-The plane state then defaults to Coverage (1) instead of Pre-multiplied
-(0), and mtk_ovl_layer_config() enables alpha blending for any non-zero
-blend mode. On these SoCs that would set OVL_CON_AEN for XRGB formats
-too, which they can't ignore the pixel alpha of, the breakage fixed by
-commit 995d4d558eea ("drm/mediatek: ovl: Fix XRGB format breakage for
-blend_modes unsupported SoCs"). Only look at the blend mode on SoCs that
-support premultiplied blending, as mtk_ovl_fmt_convert() does, so these
-SoCs keep enabling alpha blending for formats with alpha only.
-
-Tested on MT8173 (Amazon Fire HD 10 2017). The warning is gone, every
-plane reports a "pixel blend mode" of Coverage, and the OVL0 layer
-registers are unchanged.
-
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261123-rbrue-suez-mtk-ovl-coverage-v2-1-4149e2ed5fee@gmail.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Link: https://patch.msgid.link/20260915161341.1053476-3-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This checkout is 7.3.6 (`v7.3.6-9106-gd1461b6bd0c5b`, Makefile `7.3.6`).
-The OVL warning is already in that release, and the fix applies to the
-driver as it exists here.
+Backport `b8ffb7e5b9a1` to the checked-out **v7.3.6** tree. Its
+installable devlink specification explicitly says a port dump returns
+command `3`. The local kernel sends `DEVLINK_CMD_PORT_NEW` (`7`), and
+the specification already gives `7` as the shared reply ID. The
+candidate deletes the contradictory line. Both versions passed schema
+validation and produced byte-identical kernel and userspace C sources
+and headers. The benefit is accuracy for readers of the published YAML,
+with very low regression risk.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: `[drm/mediatek: ovl]` `[Report]` `coverage
-blending on older SoCs`. The verb is “report”; the body is a driver-
-contract fix for a boot warning.
+- **1.1 Record:** Subsystem `netlink: specs: devlink`, action `drop`.
+  The stated intent is to remove an obsolete reply value from the `port-
+  get` dump specification.
+- **1.2 Record:** The complete trailer list is `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>` and `Link:
+  https://patch.msgid.link/20260915161341.1053476-3-kuba@kernel.org`.
+  There are no other trailers. [Original submission](https://patch.msgid
+  .link/20260915161341.1053476-3-kuba@kernel.org)
+- **1.3 Record:** The body identifies `61c43780e944` as the earlier
+  kernel fix and explains that YNL takes the reply ID from `do` when an
+  operation supports both `do` and `dump`. It gives an elapsed time of
+  two years, but names no affected release and reports no crash,
+  reproducer, or failed port dump.
+- **1.4 Record:** This is an explicit specification fix. The kernel
+  behavior that made the old comment accurate had already changed. I
+  found no hidden runtime fix in the candidate.
 
-**Step 1.2.** Record:
-- No `Fixes:` tag (expected for this review).
-- No `Reported-by:` and no syzbot.
-- `Reviewed-by: CK Hu <ck.hu@mediatek.com>`
-- `Link:` patchwork / msgid `20261123-rbrue-suez-mtk-ovl-
-  coverage-v2-1-4149e2ed5fee@gmail.com`
-- `Signed-off-by: Ryan Brue`, `Signed-off-by: Chun-Kuang Hu
-  <chunkuang.hu@kernel.org>` (MediaTek DRM maintainer)
-- Upstream commit `7f98ed92a693` (2026-12-03). Pipeline `Signed-off-by`
-  ignored.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: Since `860e748bddcc`, every OVL plane on MT2701,
-MT8167, MT8173, and MT8183 logs at boot:
+- **2.1 Record:** One file, one hunk, zero additions, one deletion. The
+  only file is `Documentation/netlink/specs/devlink.yaml`. No function
+  changes.
+- **2.2 Record:** Before the edit, `port-get.do.reply.value` is `7` and
+  `port-get.dump.reply.value` explicitly says `3`. After the edit,
+  `do.reply.value` supplies the shared ID. The dump reply retains its
+  full attribute list. [Local
+  YAML](./Documentation/netlink/specs/devlink.yaml)
+- **2.3 Record:** The defect is a contradiction in a machine-readable
+  protocol specification. The local directional-ID documentation says
+  that `do` and `dump` share IDs and directs authors to put the value in
+  `do`. Deleting the override follows that rule. [Directional ID
+  rules](/home/sasha/linux-cve/Documentation/userspace-
+  api/netlink/genetlink-legacy.rst:138)
+- **2.4 Record:** The fix is minimal. I tested the exact deletion
+  against the local schema, parser, and generators. All 57 parsed
+  message-ID pairs matched before and after, including `port-get`
+  request `5`, reply `7`. Both generated C sources and both headers
+  matched byte for byte.
 
-`[drm] [PLANE:37:plane-0] pixel format with alpha exposed but blend mode
-not setup. Please fix.`
+### Phase 3 — Git history
 
-Those OVLs expose ARGB but leave `blend_modes` unset, so no “pixel blend
-mode” property is created. `mtk_ovl_fmt_convert()` always picks non-
-premultiplied formats, which is DRM Coverage. `9813e158d13d` allows a
-coverage-only property. Advertising it changes the plane default from
-Pre-multiplied (0) to Coverage (1). `mtk_ovl_layer_config()` treats any
-non-zero blend mode as “enable alpha”, which would set `OVL_CON_AEN` on
-XRGB and reintroduce the breakage fixed by `995d4d558eea`. The patch
-advertises Coverage and only consults the blend mode on SoCs that
-support premultiplied blending. Tested on MT8173 (Amazon Fire HD 10
-2017): warning gone, property is Coverage, OVL0 registers unchanged.
+- **3.1 Record:** `git blame` attributes the `3` and its comment to
+  `7199c86247e9`, which first appeared in v6.6. The line originally
+  described the implementation correctly. It became stale when
+  `61c43780e944` changed the dump handler from `DEVLINK_CMD_NEW` to
+  `DEVLINK_CMD_PORT_NEW`, first present in v6.8-rc6.
+- **3.2 Record:** The candidate has no `Fixes:` trailer. I followed the
+  body reference instead. `git show` confirmed the one-line runtime
+  correction, and `git merge-base --is-ancestor 61c43780e944 HEAD`
+  succeeded. The local handler still uses the corrected command. [Dump
+  handler](/home/sasha/linux-cve/net/devlink/port.c:628)
+- **3.3 Record:** File history shows later changes to nested devlink
+  attributes and network namespace IDs. `78a2f5e6c15d` fixed the
+  separate port-*creation* reply. None removed the stale port-*dump*
+  value.
+- **3.4 Record:** `MAINTAINERS` lists Jakub Kicinski for both general
+  networking and YAML Netlink. His nearby commits include the devlink
+  reload-limit enum correction and other devlink specification work.
+  [YNL maintainers](/home/sasha/linux-cve/MAINTAINERS:30079)
+- **3.5 Record:** The immediately preceding series patch,
+  `6c53effab88d`, changes reload-limit metadata. The candidate applies
+  and passes the local checks independently. Its relevant prerequisite
+  is the corrected port-dump behavior, which is present in `HEAD`.
 
-**Step 1.4.** Record: This is a bug fix written as “report”. It
-satisfies a DRM core requirement already in this tree and guards the
-XRGB path so the new default does not change hardware programming.
+### Phase 4 — Mailing lists
 
-## Phase 2: Diff analysis
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. The first
+  submission was patch 2/8 on September 10, 2026. The matching revision
+  was patch 2/9 on September 15. Its revision note says the patch was
+  unchanged. The recovered threads contain no objection, review tag, or
+  stable nomination directed at this patch. [v1](https://patch.msgid.lin
+  k/20260910200312.2665792-3-kuba@kernel.org) · [v2](https://patch.msgid
+  .link/20260915161341.1053476-3-kuba@kernel.org)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that
+  `netdev`, devlink maintainer Jiri Pirko, and YNL maintainer Donald
+  Hunter were among the recipients. The commit records Jakub’s sign-off.
+  Recipient status alone does not establish independent review.
+- **4.3 Record:** The `Link:` identifies the patch submission. Neither
+  submission contains a separate bug report, a reporter count, or an
+  example of a client failing on this YAML entry.
+- **4.4 Record:** The v2 cover letter groups nine devlink changes. The
+  neighboring patches address reload limits, nested attributes, policy
+  generation, and validation. The isolated application and generator
+  tests establish that this deletion can stand alone. [Series cover lett
+  er](https://patch.msgid.link/20260915161341.1053476-1-kuba@kernel.org)
+- **4.5 Record:** The locally indexed stable mail had zero exact-subject
+  matches for this candidate and two February 2024 postings for the
+  earlier runtime fix. Direct stable-archive searches returned HTTP 403,
+  so wider stable discussion remains unverified. [Earlier runtime-fix po
+  sting](https://lore.kernel.org/stable/20240227131634.663948444@linuxfo
+  undation.org/)
 
-**Step 2.1.** Record: `drivers/gpu/drm/mediatek/mtk_disp_ovl.c`, +11/−9.
-Functions: comment in `mtk_ovl_fmt_convert()`, condition in
-`mtk_ovl_layer_config()`, and `blend_modes` on `mt2701`, `mt8167`,
-`mt8173`, `mt8183`, and `mt8183_ovl_2l` driver data. Single-file
-surgical change.
+### Phase 5 — Code semantics
 
-**Step 2.2.** Record:
-- Comment hunk: documents that non-premultiplied SoCs advertise Coverage
-  only. No behavior change.
-- `mtk_ovl_layer_config()`: `OVL_CON_AEN` is set when `(blend_mode &&
-  premultiplied support) || format has alpha`. On coverage-only SoCs
-  this is `has_alpha` only.
-- Driver data: those five structs gain `.blend_modes =
-  BIT(DRM_MODE_BLEND_COVERAGE)`. MT8192/MT8195 already advertise
-  Premulti + Coverage + None and are left alone.
+- **5.1 Record:** No function is added or modified. The relevant
+  existing functions are `SpecFamily._dictify_ops_directional()` for
+  interpreting the YAML and `devlink_nl_port_get_dump_one()` for
+  constructing the reply.
+- **5.2 Record:** `SpecFamily.resolve()` selects the directional parser
+  for this specification. On the kernel side, the `DEVLINK_CMD_PORT_GET`
+  dump entry selects `devlink_nl_port_get_dumpit()`, which passes
+  `devlink_nl_port_get_dump_one()` to `devlink_nl_dumpit()`. [Parser
+  dispatch](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/nlspec.py:630)
+  · [Kernel operation table](/home/sasha/linux-
+  cve/net/devlink/netlink_gen.c:730)
+- **5.3 Record:** The parser reads `do.reply.value` and passes the
+  resulting ID to `new_operation()`. The dump handler passes
+  `DEVLINK_CMD_PORT_NEW` to `devlink_nl_port_fill()`, which passes that
+  command to `genlmsg_put()` for the message header. The UAPI enum gives
+  `DEVLINK_CMD_NEW` value `3` and `DEVLINK_CMD_PORT_NEW` value `7`.
+  [Parser](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/nlspec.py:570)
+  · [Header construction](/home/sasha/linux-cve/net/devlink/port.c:497)
+  · [UAPI enum](/home/sasha/linux-cve/include/uapi/linux/devlink.h:26)
+- **5.4 Record:** A userspace Generic Netlink port-dump request can
+  reach this handler. The dump operation carries `GENL_CMD_CAP_DUMP`
+  with no administrative-permission flag. For each returned port, the
+  existing handler supplies command `7`. [Permission checks and
+  dispatch](/home/sasha/linux-cve/net/netlink/genetlink.c:1177)
+- **5.5 Record:** The single-port `doit` handler also supplies
+  `DEVLINK_CMD_PORT_NEW`. The neighboring `rate-get` and `linecard-get`
+  YAML operations share reply definitions across `do` and `dump`. The
+  obsolete “port dump returns” comment occurs once in the devlink
+  specification. [Single-port reply](/home/sasha/linux-
+  cve/net/devlink/port.c:607) · [Sibling
+  specification](/home/sasha/linux-
+  cve/Documentation/netlink/specs/devlink.yaml:2347)
 
-**Step 2.3.** Record: Logic/correctness fix plus hardware capability
-advertisement. `DRM_MODE_BLEND_PREMULTI` is 0, `COVERAGE` is 1,
-`PIXEL_NONE` is 2. With no property, atomic state stays 0, so the old
-`if (blend_mode || has_alpha)` enabled alpha only for alpha formats.
-Creating a coverage-only property makes the default 1
-(`drm_plane_create_blend_mode_property()` /
-`__drm_atomic_helper_plane_state_init()`). Without the extra `PREMULTI`
-check, XRGB would get `OVL_CON_AEN`. These SoCs cannot ignore pixel
-alpha (`995d4d558eea`). `mtk_ovl_fmt_convert()` already ignores
-`pixel_blend_mode` unless `PREMULTI` is in `blend_modes`, so color-
-format selection stays on the coverage encodings. The unchanged
-`ignore_pixel_alpha` test (`blend_mode == PIXEL_NONE || !has_alpha`)
-still keys off `!has_alpha` when the mode is Coverage.
+### Phase 6 — Local applicability
 
-**Step 2.4.** Record: Obviously correct for both classes of SoC. On
-MT8192/MT8195, `blend_modes` includes `PREMULTI`, so the new condition
-is the old `blend_mode || has_alpha`. On the older SoCs, `AEN` follows
-`has_alpha`, which is what the zero default already did. Regression risk
-is low: one file, no locking, no new API, and the author checked that
-OVL0 registers do not change. v1 omitted this guard; v2 added it before
-merge.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`, consistent with the Makefile. This checkout contains
+  both the stale YAML line and the runtime correction that makes it
+  wrong. [Local stale entry](/home/sasha/linux-
+  cve/Documentation/netlink/specs/devlink.yaml:1441)
+- **6.2 Record:** `git apply --check --verbose` succeeded. The hunk
+  located its context with a 37-line offset and required no edits. I
+  applied the patch to a temporary copy of the `HEAD` specification for
+  testing.
+- **6.3 Record:** The local history contains the runtime fix and the
+  separate port-creation fix. Inspection of `HEAD` confirms that the
+  specification still explicitly advertises dump reply `3`.
 
-## Phase 3: Git history
+### Phase 7 — Subsystem
 
-**Step 3.1.** Record: `git blame v7.3.6 --
-drivers/gpu/drm/mediatek/mtk_disp_ovl.c` puts the `AEN` condition in
-`995d4d558eea` (Jason-JH.Lin, 2024-10-09). Older driver-data structs
-date from 2017–2021 (MT2701/MT8173/MT8183) and `e1c3bc324407e` (MT8167,
-2026-02-23). `blend_modes` for MT8192/MT8195 came from `333ab43616ff4`
-(2024-10-09). The missing entries are long-standing; the warning is new
-in 7.3.
+- **7.1 Record:** **IMPORTANT** under the requested classification. This
+  is the devlink networking management interface. The affected artifact
+  is also distributed separately from the kernel binary: YNL’s `install-
+  specs` target installs the raw YAML files. [Installation
+  rule](/home/sasha/linux-cve/tools/net/ynl/generated/Makefile:77)
+- **7.2 Record:** The local 20-commit `net/devlink/` history shows
+  active development, including port attributes, rate management, and
+  reference-leak fixes. Blame and release ancestry establish the age of
+  this specific discrepancy.
 
-**Step 3.2.** Record: No `Fixes:` tag. The commits named in the body are
-all in `v7.3` and in `v7.3.6`:
-- `860e748bddcc` warns when an alpha format is exposed without a blend-
-  mode property. Message: drivers that hit it must be fixed. In `v7.3`,
-  not in the fix’s release.
-- `9813e158d13d` allows a blend-mode property without `PREMULTI`. In
-  `v7.3`.
-- `995d4d558eea` stops forcing `OVL_CON_AEN` on XRGB for SoCs that
-  cannot ignore pixel alpha. In `v7.3`. It has its own `Fixes:` tag.
+### Phase 8 — Impact and risk
 
-Upstream fix `7f98ed92a693` is `v7.4-rc6~18^2^2` (`v7.4-rc1-15`). It is
-not an ancestor of `v7.3` or `v7.4-rc1`.
+- **8.1 Record:** The directly affected audience is people reading the
+  source or installed devlink YAML to determine the reply command.
+  Kernel port enumeration itself is specific to `CONFIG_NET_DEVLINK` and
+  visible devlink ports. [Build selection](/home/sasha/linux-
+  cve/net/Makefile:26)
+- **8.2 Record:** The discrepancy is visible whenever someone consults
+  the raw `port-get.dump.reply` declaration. It requires no race,
+  unusual state, or privilege to read. Although the dump operation is
+  available without an administrative flag, the local kernel and tested
+  YNL code already agree on `7`.
+- **8.3 Record:** **LOW severity.** The verified failure is incorrect
+  protocol information in the distributed YAML. I found no concrete
+  third-party client failure. Generated reference text also matched
+  before and after once source-line annotations were excluded.
+- **8.4 Record:** **Modest benefit, very low risk.** The patch removes a
+  specific, demonstrably false command ID from a published interface
+  description. The exact backport passed validation without changing the
+  command map or generated C code.
 
-**Step 3.3.** Record: Recent history on this file is the blend-mode
-series (`1f66fe62cc092`, `a3f7f7ef4bfef`, `995d4d558eea`,
-`333ab43616ff4`, `e6411bf2aea87`) plus the MT8167 entry. `git diff
-v7.3.6 3f3583e18b34c^ -- drivers/gpu/drm/mediatek/mtk_disp_ovl.c` is
-empty, so this tree’s pre-fix file matches 7.3.6. Standalone patch, not
-“patch X/Y”.
+### Phase 9 — Synthesis
 
-**Step 3.4.** Record: Ryan Brue has this one Mediatek commit in the
-tree. CK Hu reviewed it. Chun-Kuang Hu, listed in `MAINTAINERS` for
-`drivers/gpu/drm/mediatek/`, applied it to `mediatek-drm-fixes`.
+- **9.1 Record:** Evidence for backporting is the local spec/kernel
+  contradiction, the documented shared-ID rule, clean application, and
+  identical generated code. The limiting consideration is impact: the
+  bundled parser already handles the operation correctly. Third-party
+  failures, the number of affected readers, and exhaustive stable-list
+  history remain unverified and do not drive the decision.
+- **9.2 Record:** Stable criteria applied to this checkout:
 
-**Step 3.5.** Record: Depends on `blend_modes` in driver data,
-`mtk_plane_init()` creating the property, and coverage-only properties
-being legal. All three are in `v7.3.6` (`333ab43616ff4`,
-`e6411bf2aea87`, `9813e158d13d`). No later helper is required. Applies
-on its own.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | 1. Obviously correct and tested | PASS | Matches the kernel and
+  directional-ID rule. Both schema and generation tests passed. |
+  | 2. Fixes a real user-facing bug | PASS | The installable raw
+  specification explicitly gives the wrong wire command. |
+  | 3. Fixes an important runtime issue | FAIL | Low-severity
+  documentation defect. No runtime failure established. |
+  | 4. Small and contained | PASS | One deleted line in one YAML file. |
+  | 5. No new feature or API | PASS | The wire command, attributes, and
+  generated interfaces are preserved. |
+  | 6. Applies to this tree | PASS | Exact patch applied to the v7.3.6
+  specification without adjustment. |
 
-## Phase 4: Mailing list
+- **9.3 Record:** The requested **documentation correction** exception
+  applies. The checkout’s stable rules also distinguish changes with a
+  user benefit from trivial edits. Correcting an explicit protocol
+  number gives readers a concrete benefit. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
+- **9.4 Record:** Include the one-line correction in this tree. The
+  stale declaration is present, the kernel behavior supporting its
+  removal is present, and the patch works independently.
 
-**Step 4.1.** Record: `b4 dig` found a single patch, two revisions.
-- v1 (2026-11-20): https://patch.msgid.link/20261120-rbrue-suez-mtk-ovl-
-  coverage-v1-1-35040085fc37@gmail.com
-- v2 (2026-11-23): https://patch.msgid.link/20261123-rbrue-suez-mtk-ovl-
-  coverage-v2-1-4149e2ed5fee@gmail.com
+### Verification
 
-v1 only added `blend_modes`. Review flagged that Coverage (1) would make
-`mtk_ovl_layer_config()` set `OVL_CON_AEN` on XRGB. v2 added the
-`PREMULTI` guard. That is the version that was applied. CK Hu replied
-`Reviewed-by`. Chun-Kuang Hu: “Applied to mediatek-drm-fixes”. No NAK.
-The v2 changelog notes the warning has existed since 7.3. No reviewer
-added `Cc: stable`.
-
-**Step 4.2.** Record: To/Cc included Chun-Kuang Hu, Philipp Zabel, David
-Airlie, Simona Vetter, Matthias Brugger, AngeloGioacchino Del Regno,
-dri-devel, linux-mediatek, linux-arm-kernel. The subsystem maintainers
-were on the patch.
-
-**Step 4.3.** Record: No separate bugzilla or syzbot report. The failure
-is the DRM core warning, reproduced by the author on MT8173 at boot.
-
-**Step 4.4.** Record: Not a multi-patch series. v2 is self-contained.
-
-**Step 4.5.** Record: lore.kernel.org stable search returned HTTP 403
-via both WebFetch and curl. No stable discussion was retrieved.
-UNVERIFIED whether anyone later asked stable to drop it.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** Record: `mtk_ovl_fmt_convert()`, `mtk_ovl_layer_config()`,
-and the five `mtk_disp_ovl_data` tables.
-
-**Step 5.2.** Record:
-- `mtk_ovl_layer_config` is `mtk_ddp_comp_funcs.layer_config` for OVL
-  (`mtk_ddp_comp.c`). Callers: `mtk_crtc_ddp_hw_init()` during CRTC
-  hardware init, and `mtk_crtc_ddp_config()` from
-  `mtk_crtc_update_config()`, which runs from plane disable, async
-  update, atomic disable, and atomic flush. Also from the DDP IRQ path.
-- The warning is `validate_blend_mode_for_alpha_formats()` in
-  `drm_mode_config_validate()`, called from `drm_dev_register()` when
-  the driver has no legacy `.load`. One `drm_warn` per plane that
-  exposes an alpha format and has no blend-mode property.
-- `mtk_ovl_get_blend_modes()` feeds `mtk_plane_init()` from
-  `mtk_crtc_init_comp_planes()`.
-
-**Step 5.3.** Record: `mtk_ovl_fmt_convert()` chooses
-`OVL_CON_CLRFMT_*`. `mtk_ovl_layer_config()` writes overlay control,
-including `OVL_CON_AEN` and `OVL_CONST_BLEND`. Property creation is
-`drm_plane_create_blend_mode_property()`.
-
-**Step 5.4.** Record: Reachable on every boot that registers a Mediatek
-DRM device with these OVLs, and on every plane update after that.
-Userspace DRM clients see the new property. The warning itself is not a
-syscall trigger; it fires at device registration. `mt8173_formats[]`
-includes `DRM_FORMAT_ARGB8888`, `BGRA8888`, and `ABGR8888`.
-`DRM_FORMAT_ARGB8888` has `has_alpha = true` in `drm_fourcc.c`, so the
-warning matches those tables.
-
-**Step 5.5.** Record: MT8192 and MT8195 already publish a full blend-
-mode mask. The same gap was only on the five older tables. No sibling
-driver in this patch.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: The buggy code is in this tree. `v7.3` and
-`v7.3.6` contain `860e748bddcc` and the OVL driver with alpha formats
-and empty `blend_modes` on MT2701, MT8167, MT8173, and both MT8183
-entries. The warning has been present since v7.3, not introduced after
-this series branched. Upstream fix is not in v7.3.
-
-**Step 6.2.** Record: Clean apply. The file at the parent of the
-candidate matches `v7.3.6` byte for byte on this path. Context (structs,
-`blend_modes` field, `AEN` condition) is the same code the patch was
-written against.
-
-**Step 6.3.** Record: No earlier fix for this warning in `v7.3.6`.
-`995d4d558eea` is a different bug (XRGB `AEN` on SoCs with no blend-mode
-mask) and is already present. This patch keeps that behavior while
-adding the property.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: DRM Mediatek display overlay. Criticality:
-IMPORTANT for those SoCs, peripheral for everyone else. MT8173 and
-MT8183 are shipping tablet and Chromebook parts; the author reproduced
-it on a Fire HD 10.
-
-**Step 7.2.** Record: The OVL file is actively maintained (blend modes,
-AFBC, rotation, MT8167 through 2026). The bug is a 7.3 core change
-hitting older, stable driver data.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Platform-specific. Every device using these OVL
-blocks with `CONFIG_DRM_MEDIATEK`: MT2701, MT8167, MT8173, MT8183.
-MT8192/MT8195 already advertise blend modes and are unchanged.
-
-**Step 8.2.** Record: The warning happens on every DRM device register,
-once per affected plane. Not a race and not limited to an error path.
-Any DRM client can read the property afterward. Unprivileged users do
-not have a special trigger; the log line is unconditional at startup.
-
-**Step 8.3.** Record: Failure mode is a `drm_warn` at every boot, plus
-planes that expose alpha formats without telling userspace the equation.
-Core commit `860e748bddcc` says that missing property is what made
-userspace assume Pre-multiplied, and that assumption is now wrong. These
-SoCs blend Coverage. Severity: MEDIUM for the log line, and real for
-compositing clients that still assume premultiplied alpha. Not an oops,
-hang, or memory-safety bug. Leaving it unfixed keeps the registers as
-they are; the user-visible defects are the warning and the missing
-property.
-
-**Step 8.4.** Record: Benefit is high for affected boards (guaranteed
-boot warning removed, blend mode reported as the hardware actually
-behaves) and low globally. Risk is low: 20 lines, maintainer-applied,
-hardware-tested, and the v2 condition preserves `OVL_CON_AEN` and format
-selection. Benefit outweighs risk on this tree because the warning
-commit is already in 7.3 and explicitly requires this driver fix.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: regression from `860e748bddcc`, which is in v7.3;
-coverage-only properties are legal here; fix is small, tested on MT8173,
-reviewed by CK Hu, and applied by the maintainer to the fixes tree; v2
-blocks the XRGB `AEN` regression; premultiplied SoCs keep the old
-condition; file matches 7.3.6 so it applies cleanly.
-
-Against: not a crash, leak, or security bug; kernel register programming
-is intentionally unchanged; it exposes one existing DRM enum value that
-userspace can see.
-
-Unresolved: stable-list discussion (lore returned 403).
-
-**Step 9.2.**
-1. Obviously correct and tested? PASS. v2 logic matches `fmt_convert`
-   and the XRGB fix; tested on MT8173 with unchanged OVL registers;
-   maintainer applied it.
-2. Fixes a real bug that affects users? PASS. Every boot warns on these
-   planes, and userspace cannot see that the blend equation is Coverage.
-3. Important? PASS as an “oh, that’s not good” driver regression in this
-   release, with a wrong userspace blend contract. Severity is below a
-   panic.
-4. Small and contained? PASS. +11/−9, one file.
-5. No new features or APIs? PASS. Fills in driver data so an existing
-   property is created. No new ioctl or format.
-6. Applies to this tree? PASS. Prerequisites are in v7.3.6 and the pre-
-   fix file matches.
-
-**Step 9.3.** Record: Not a device-ID, quirk-table, DT, build, or docs
-exception. It qualifies as a normal bug fix.
-
-**Step 9.4.** Backport it to this 7.3.6 tree. The core warning that
-demands the fix is already here, the older OVL blocks still omit
-`blend_modes`, and the patch reports Coverage without bringing back the
-XRGB alpha breakage.
-
-Verification:
-- [Phase 1] Parsed the commit body: boot `drm_warn` on
-  MT2701/MT8167/MT8173/MT8183; Coverage vs Pre-multiplied default; XRGB
-  `OVL_CON_AEN` interaction with `995d4d558eea`; tested on MT8173.
-- [Phase 1] Tags: `Reviewed-by: CK Hu`, maintainer `Signed-off-by: Chun-
-  Kuang Hu`, Link to the v2 msgid. No `Fixes:` / `Reported-by`.
-- [Phase 2] Diff is `mtk_disp_ovl.c` +11/−9: comment, `AEN` predicate,
-  five `.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE)` lines.
-- [Phase 2] `include/drm/drm_blend.h`: `PREMULTI` 0, `COVERAGE` 1,
-  `PIXEL_NONE` 2. `drm_blend.c` defaults to Coverage when Premulti is
-  absent. `drm_atomic_state_helper.c` copies that default into
-  `pixel_blend_mode`.
-- [Phase 2] `mt8173_formats[]` includes ARGB/BGRA/ABGR. `drm_fourcc.c`:
-  `DRM_FORMAT_ARGB8888` has `has_alpha = true`.
-- [Phase 3] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `7.3.6`.
-- [Phase 3] `860e748bddcc`, `9813e158d13d`, and `995d4d558eea` are
-  ancestors of `v7.3` and `v7.3.6`. `7f98ed92a693` is not
-  (`v7.4-rc6~18^2^2`).
-- [Phase 3] `git blame v7.3.6` on the `AEN` condition is `995d4d558eea`.
-  Older SoC tables have no `blend_modes` in v7.3.6.
-- [Phase 3] `git diff v7.3.6 3f3583e18b34c^ --
-  drivers/gpu/drm/mediatek/mtk_disp_ovl.c` is empty.
-- [Phase 3] `git log --author='Ryan Brue' -- drivers/gpu/drm/mediatek/`:
-  only this commit.
-- [Phase 4] `b4 dig -c 7f98ed92a693 -a`: v1 then v2; applied version is
-  v2.
-- [Phase 4] `b4 dig -w`: maintainers and dri-devel/linux-mediatek were
-  addressed.
-- [Phase 4] v2 mbox: CK Hu `Reviewed-by`; Chun-Kuang Hu applied it to
-  `mediatek-drm-fixes`. v1 mbox: review that v1 would set `OVL_CON_AEN`
-  on XRGB; v2 adds the guard.
-- [Phase 5] `drm_dev_register()` calls `drm_mode_config_validate()` →
-  `validate_blend_mode_for_alpha_formats()` (`drm_warn`, then `break`).
-- [Phase 5] `mtk_ovl_layer_config` is the OVL `layer_config` op, used
-  from `mtk_crtc_ddp_hw_init` and `mtk_crtc_ddp_config` (atomic flush,
-  disable, async update, IRQ).
-- [Phase 6] Bug present in v7.3.6; fix not in v7.3; clean context match.
-- [Phase 7] `MAINTAINERS`: Chun-Kuang Hu and Philipp Zabel for
-  `drivers/gpu/drm/mediatek/`.
-- [Phase 8] Failure mode: boot `drm_warn` on every affected plane, and
-  no blend-mode property for Coverage hardware. Not an oops.
-- UNVERIFIED: stable-list archive (lore HTTP 403). No evidence in the
-  patch thread of a NAK or a stable objection.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited history and read the
+full commit with `git show`. Confirmed author, body, reference, and both
+trailers. |
+| 2 | Inspected the complete hunk and `--numstat`. Confirmed `+0/−1`,
+retained reply attributes, and the shared-ID rule in the local
+documentation. |
+| 3 | Blamed the affected lines in `HEAD` and the candidate parent.
+Inspected both historical commits, checked release-tag and `HEAD`
+ancestry, and ran path-limited file, subject, and author histories.
+Checked maintainer roles against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and retrieved v1 with `b4
+mbox`. The installed `b4` requires separate `-a` and `-w` invocations.
+Read the 15-message v1 and 21-message v2 mailboxes, including headers,
+revision notes, cover letter, and replies. Some `b4` lookups returned
+503, but both mailboxes were recovered. Direct archive requests returned
+403, including a retry outside the sandbox. A web search returned no
+results. A separate subject search of the local stable-mail index found
+the two earlier runtime-fix postings. |
+| 5 | Semcode was unavailable. Traced parser dispatch, operation
+registration, permission checks, dump callbacks, message-header
+construction, and enum values directly in source. Compared sibling
+handlers and specifications. |
+| 6 | Checked `git describe HEAD`, the Makefile version, target-file
+history, and the actual YAML in `HEAD`. Ran `git apply --check`, applied
+the exact diff to a temporary copy, and verified the checkout’s target
+file remained untouched. |
+| 7 | Read the devlink build selection, YNL installation rule,
+maintainer entries, and the 20 most recent local subsystem commits. |
+| 8 | Validated both specifications with the local `SpecFamily`.
+Compared all 57 message-ID pairs, kernel and userspace generated `.c`
+and `.h` files, and generated RST. The only RST differences were 126
+source-line annotations shifting by one. No live hardware dump or third-
+party client test was performed. |
+| 9 | Checked the local stable rules against the verified scope,
+applicability, and user benefit, and applied the documentation exception
+specified in the request. |
 
 **YES**
 
- drivers/gpu/drm/mediatek/mtk_disp_ovl.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ Documentation/netlink/specs/devlink.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index 97a899e4bd99c..cc5e2367bb8e1 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-@@ -412,12 +412,8 @@ static unsigned int mtk_ovl_fmt_convert(struct mtk_disp_ovl *ovl,
- 	 * and supports premultiplied color formats, such as OVL_CON_CLRFMT_PARGB8888.
- 	 *
- 	 * Check blend_modes in the driver data to see if premultiplied mode is supported.
--	 * If not, use coverage mode instead to set it to the supported color formats.
--	 *
--	 * Current DRM assumption is that alpha is default premultiplied, so the bitmask of
--	 * blend_modes must include BIT(DRM_MODE_BLEND_PREMULTI). Otherwise, mtk_plane_init()
--	 * will get an error return from drm_plane_create_blend_mode_property() and
--	 * state->base.pixel_blend_mode should not be used.
-+	 * If not, the hardware only blends in coverage mode, which is the only mode
-+	 * those platforms advertise.
- 	 */
- 	if (ovl->data->blend_modes & BIT(DRM_MODE_BLEND_PREMULTI))
- 		blend_mode = state->base.pixel_blend_mode;
-@@ -516,10 +512,11 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
- 		con |= state->base.alpha & OVL_CON_ALPHA;
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 7a7b6208c78ff..d61b6bf14a9c5 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -1459,7 +1459,6 @@ operations:
+         request:
+           attributes: *dev-id-attrs
+         reply:
+-          value: 3  # due to a bug, port dump returns DEVLINK_CMD_NEW
+           attributes: *port-id-attrs
  
- 		/*
--		 * For blend_modes supported SoCs, always enable alpha blending.
--		 * For blend_modes unsupported SoCs, enable alpha blending when has_alpha is set.
-+		 * For SoCs supporting premultiplied blending, always enable alpha blending.
-+		 * For coverage-only SoCs, enable alpha blending when has_alpha is set.
- 		 */
--		if (blend_mode || state->base.fb->format->has_alpha)
-+		if ((blend_mode && (ovl->data->blend_modes & BIT(DRM_MODE_BLEND_PREMULTI))) ||
-+		    state->base.fb->format->has_alpha)
- 			con |= OVL_CON_AEN;
- 
- 		/*
-@@ -667,6 +664,7 @@ static const struct mtk_disp_ovl_data mt2701_ovl_driver_data = {
- 	.gmc_bits = 8,
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = false,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -677,6 +675,7 @@ static const struct mtk_disp_ovl_data mt8167_ovl_driver_data = {
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = true,
- 	.smi_id_en = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -686,6 +685,7 @@ static const struct mtk_disp_ovl_data mt8173_ovl_driver_data = {
- 	.gmc_bits = 8,
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -695,6 +695,7 @@ static const struct mtk_disp_ovl_data mt8183_ovl_driver_data = {
- 	.gmc_bits = 10,
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -704,6 +705,7 @@ static const struct mtk_disp_ovl_data mt8183_ovl_2l_driver_data = {
- 	.gmc_bits = 10,
- 	.layer_nr = 2,
- 	.fmt_rgb565_is_0 = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
+     -
 -- 
 2.53.0
 
