@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873565;
-	b=qwOJ7anC/l5zlIlnOxI+dE4cbJ5DfkWnk3LDmuqc/v3BJknU9BoiQQfKI/d4IjTXW2Q6
-	 SBal25qs71hpiqVSGiXU7PNWNyFoZgiNSQsqHUkFU2eYRckfYYboBYA++ZKw28XiJDT8K
-	 wpzEUjhcB6oPHJ0xhjqzngvdNcSXSi51kuf4xktGqGZm0yGvrFXGXf7+fQDZAZB5yJIJu
-	 TzjNkb+rjrb2Yo/WDgNneVKz2mykGywieoJdjKQKBlNrVc2sg7Gp1yGdjUlUf9JgxWXkP
-	 f+8j4KraF7kjxdbkQ/0Vclfzd5lbYE3Not0ECkSz1E1dhQmAci6VBWtxpY8gLo02tXQ==
+	t=1797873567;
+	b=EoLKM6OaeQqJYRoWlflYnchzT7pyg7gfJvUHOGMZazc3WotzC28aKhk2GyVDc5S0K6nt
+	 DHwD14Xnt5eDf+eOIeSXvUwF1TRItrgHGfD0VfAM0Hr9tbC3hrBtfv1V6EAKbVjAy2poj
+	 1wZbL8L6inz//4BUOS1I9fFDYGAqDM6QknO3+VUqN6s4B9Co0yN5RVmyJ+8VNV7C7psE3
+	 Vsx5Gz6/Bv64/IlnEJ/LTlRZVRmbsI0Oio7XTB6p6aXSUdV7dVM7NeDECJUcoignGXaiR
+	 9gsbRoYN+jaUR6okWCLjaT6T8+NJHSpusu7Onuznq1iwyl7yOpfb23R/Xw93cTMJcQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873567;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XjcdM6YOf1xNJD6kxNyp1u5B7/JwEeXGZA0z7CgbxGw=;
-	b=HRqKFgi/WMalxbdAWbX24/a/0X9/4gOH9WGTu6VMQP6kNOANoAqzZmn7lwBVcWWsDqeE
-	 KadKewnTSmSIbm/4yRS1WsDQ6qczmWDH1JnZ0raNlDUUPHrxTDGDDqgiibrd7PhZ+55kP
-	 HnIZ4Ijg8zGe77YbLNmAKwSU+kPW+DjUAYofOK9kaL70udB/IFRSwIBLPO3kISyg/3wEy
-	 Y01O8URLJ0XI96O2jSTf1O4WhhDB1OUW78O6ywYmCG9X+NBNEre/BvXJ14A5KGbeHrwSN
-	 iMxhGgvYi44OuVPFVYTvtaFP28vzQOQLmxO0+LDsHyhTBzo1ap5WyIoz7k6J8OBXOlA==
+	bh=MM0cG6aRRyHb/QiepqXLzLUHsa9o4x8qbTfwr6E9vio=;
+	b=xWpTHSzWiR2hO2QH/b+XyxcVAq14dFEvh9JZjyWtgTx3552NDKuUOa5zSbExPtgXbKSn
+	 zCrFySfGAEa+ouRM/78cgPpIrNtfOHZgqZlV143mUPQ5mYKMufG3nmJNZn3cvhCzchmCL
+	 zo6WMH2NXDkLsEREsPMahMpseLVKEsJImTcWXYOPBmUDwBdgDHL/tW2psGKIzUiDaC0Ch
+	 EL3GU8FnC/A+/Hk6/hoHajAI6mABd2Ck0Qe2hVzbrTVlUyxQK2OIXqhU8F589ELMZNBzU
+	 LzgIneYaDGOsJ5B6Y5LD+Sn5NGfTXppFWkiuNyhSfZB4IkrNXlukpfvO3phWumAnyuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdP+8zRv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBHMmGcq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B91A606CB93;
-	Mon, 21 Dec 2026 17:19:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF6A606CB9E;
+	Mon, 21 Dec 2026 17:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdP+8zRv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A35C1F000D9;
-	Mon, 21 Dec 2026 17:19:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBHMmGcq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23FB1F000E8;
+	Mon, 21 Dec 2026 17:19:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873565;
-	bh=XjcdM6YOf1xNJD6kxNyp1u5B7/JwEeXGZA0z7CgbxGw=;
+	s=k20260515; t=1797873566;
+	bh=MM0cG6aRRyHb/QiepqXLzLUHsa9o4x8qbTfwr6E9vio=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KdP+8zRvwPUszhkENku7Br26hTjw+mH2fZ6H8yCarIDPoBH45ewlfG/k+1lYS5pgP
-	 aFMizK7qgwyROB8jg8P7U8fIYblevsmqkgktmXNRM++nbCohDyWTFDjhnfSN0YAN4+
-	 c4j5CUYOT4E7jvmyLfmtUGJt+s6QQOaF5RJHy2E0OPsMhVCDVYwnxGkQJ+f1Dd07MN
-	 9Mg+GLIm9uhZFJ25AhbmtQKZlGIWnfTzHR1hYO0ZIrQ2FIUvN4j0l6K87RiklKE4LC
-	 pWcjRiB6ky3qkgi7nDE+ZmkxXqh5+BxZEDmYxUxK8tMNBnLIHfGpeHfeGKlcaw5ERi
-	 4k6jT6dt3wIvA==
+	b=lBHMmGcqdjtG5z40mTSaAxMgaivSJMtUDiegUdLcmETPc+BoB+GSbjKImGCkwdNDD
+	 AWonPFGaQLmwbqcVHzCax8qbSD6KrDz31FlsK6ZH5efxWOgRMZhv0ZRaX/YgCpp1Vs
+	 4KWW5tpvgm2SraqYoDLuYovH8muM/22a1hQgkh6CBedEvbWbwpt4eFCCWb1QSUHB+f
+	 WPrGBOLObWa7165p31Z3CB+2FOWoLegoRIKXyHPCXr5J6AmpEUvG7v6Fw4kbJCL//g
+	 jPwjIq13UmUe7PepE92uxbzj8Geehqu4bNJjHhsk93bJxCfJDubgrmZOUjbFzYMpIl
+	 +DTVT9O6ebf7Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Douglas Anderson <dianders@chromium.org>,
+Cc: Christian Brauner <brauner@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	thierry.reding@gmail.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add support for BOE panel used in KD116N36-30NB-A001
-Date: Mon, 21 Dec 2026 11:51:52 -0500
-Message-ID: <20261221171316.1184659-197-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] memcg: make MEMCG select BLK_CGROUP
+Date: Mon, 21 Dec 2026 11:51:53 -0500
+Message-ID: <20261221171316.1184659-198-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,337 +69,346 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit e7dee5c0ff819034092befc1cdba2e008a5c5ee3 ]
+[ Upstream commit 7693e1350b06191143724da742559fb47211348e ]
 
-Add the BOE 0x0b21 panel entry used in the K&D Technology
-KD116N36-30NB-A001 eDP LCM, place the EDID here for subsequent
-reference. Timing values come from the KD116N36-30NB-A001 spec.
+Memcg reclaim only relies on writeback throttling if
+writeback_throttling_sane() does. Since commit 97c9341f7271 ("mm:
+vmscan: disable memcg direct reclaim stalling if cgroup writeback
+support is in use") that's the case if the memory controller is on the
+default hierarchy and CONFIG_CGROUP_WRITEBACK is set. Otherwise
+shrink_folio_list() sleeps in folio_wait_writeback() for a folio that
+is under writeback and already marked for reclaim if the allocation may
+enter the filesystem.
 
-00 ff ff ff ff ff ff 00 09 e5 21 0b 00 00 00 00
-01 1e 01 04 a5 1a 0e 78 0a 24 10 97 59 54 8e 27
-1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-01 01 01 01 01 01 b2 39 80 d4 70 38 4b 40 30 20
-36 00 04 8c 10 00 00 1a 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 1a 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fe
-00 51 56 31 31 36 46 48 42 2d 4e 38 31 0a 00 b3
+CONFIG_CGROUP_WRITEBACK is enabled whenever CONFIG_MEMCG and
+CONFIG_BLK_CGROUP are. So with CONFIG_MEMCG=y and CONFIG_BLK_CGROUP=n
+memcg reclaim on cgroup v2 waits for writeback just like it does on
+cgroup v1.
 
-Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Link: https://patch.msgid.link/20260901-edp-id-boe-v1-1-f5e2c44255f7@oss.qualcomm.com
+That wait can deadlock against freezing a filesystem. Loop takes freeze
+protection on the backing filesystem for its writes. A task in the
+middle of a write() to the backing filesystem holds freeze protection
+as well.
+
+If that task enters memcg reclaim it can end up waiting for writeback of
+a folio that belongs to a filesystem on the loop device. If a freeze of
+the backing filesystem is pending the loop worker blocks when it tries
+to write that folio out. And the freeze waits for the task in reclaim to
+drop its freeze protection. The same applies to other drivers that serve
+block I/O by writing to a file on a local filesystem and take freeze
+protection for it, e.g., the scsi target's fileio backend.
+
+Make CONFIG_MEMCG select CONFIG_BLK_CGROUP if CONFIG_BLOCK is set. Then
+CONFIG_CGROUP_WRITEBACK is always enabled together with memcg and memcg
+reclaim on cgroup v2 doesn't sleep in folio_wait_writeback() anymore.
+a
+Without CONFIG_BLOCK there are no block devices that could deadlock
+like this.
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a one-line panel ID for hardware that this tree already drives.
-It should be backported to Linux 7.3.6.
+**Backport `7693e1350b06` to the checked-out v7.3.6 tree.** This tree
+permits a configuration in which cgroup v2 memory reclaim can wait
+indefinitely for writeback while holding a filesystem freeze lock. The
+patch removes that wait by enabling the existing cgroup-writeback path.
+It applies cleanly, and local Kconfig tests confirmed the intended
+change. [Local Kconfig](/home/sasha/linux-cve/init/Kconfig:1090) ·
+[Reclaim decision](/home/sasha/linux-cve/mm/vmscan.c:1197)
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/panel-edp] [Add] [BOE 0x0b21 panel entry used
-in the K&D KD116N36-30NB-A001 eDP module]
+- **1.1 Record:** Subsystem `memcg`, action “make … select.” The stated
+  intent is to make the memory controller select the block I/O
+  controller when block support is enabled.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Christian
+  Brauner (Amutable) <brauner@kernel.org>`, `Acked-by: Shakeel Butt
+  <shakeel.butt@linux.dev>`, and `Signed-off-by: Tejun Heo
+  <tj@kernel.org>`. There is no `Fixes:`, `Reported-by:`, `Tested-by:`,
+  `Reviewed-by:`, `Link:`, or stable `Cc:` trailer. [Upstream commit](ht
+  tps://linux.googlesource.com/linux/kernel/git/torvalds/linux.git/%2B/7
+  693e1350b06191143724da742559fb47211348e)
+- **1.3 Record:** The author describes a circular wait. A writer holds
+  freeze protection while reclaim waits for a folio. Completing that
+  folio’s writeback needs a loop worker to acquire freeze protection on
+  the same backing filesystem. The pending freeze waits for the original
+  writer. The message identifies `97c9341f7271` as the historical
+  reclaim change and supplies no affected release number or crash trace.
+- **1.4 Record:** The subject describes a configuration dependency. The
+  body explicitly identifies the user-visible bug as a filesystem freeze
+  and writes that can hang indefinitely.
 
-**Step 1.2:** Record:
-- Reviewed-by: Douglas Anderson <dianders@chromium.org> (reviewer for
-  `drivers/gpu/drm/panel/panel-edp.c` in `MAINTAINERS`)
-- Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-- Signed-off-by: Douglas Anderson <dianders@chromium.org> (he also
-  pushed it)
-- Link: https://patch.msgid.link/20260901-edp-id-
-  boe-v1-1-f5e2c44255f7@oss.qualcomm.com
-- No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. Absence
-  of Cc: stable is expected for this review.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: The body adds the BOE panel ID 0x0b21 used in the
-K&D Technology KD116N36-30NB-A001 LCM and pastes the EDID for reference.
-Timing is taken from that module’s spec. The EDID decodes to vendor BOE,
-product 0x0b21, monitor name `QV116FHB-N81`, which matches the string in
-the new table row. No crash, version range, or stack trace is described.
+- **2.1 Record:** `init/Kconfig`, **+1/−0**, one hunk in `config MEMCG`.
+  No C function changes.
+- **2.2 Record:** Before the patch, `MEMCG=y` and `BLOCK=y` permit
+  `BLK_CGROUP=n`, which disables `CGROUP_WRITEBACK`. The added `select
+  BLK_CGROUP if BLOCK` makes both symbols resolve to `y` in that
+  configuration. [Local symbol definitions](/home/sasha/linux-
+  cve/init/Kconfig:1130)
+- **2.3 Record:** This fixes a deadlock caused by configuration-
+  dependent reclaim behavior. With cgroup writeback compiled in and
+  memory on the default hierarchy, `writeback_throttling_sane()` returns
+  true. `shrink_folio_list()` then takes the branch that continues
+  scanning before it can reach `folio_wait_writeback()`.
+  [Predicate](/home/sasha/linux-cve/mm/vmscan.c:240) · [Wait
+  site](/home/sasha/linux-cve/mm/vmscan.c:1223)
+- **2.4 Record:** The `if BLOCK` condition satisfies `BLK_CGROUP`’s own
+  dependency. The main regression consideration is that builds which
+  previously omitted the I/O controller now compile `blk-cgroup.o`,
+  register the existing `io` controller, and enable cgroup writeback.
+  That is a real change for deliberately minimal builds. [Block build
+  rule](/home/sasha/linux-cve/block/Makefile:19) · [Controller
+  registration](/home/sasha/linux-cve/include/linux/cgroup_subsys.h:24)
 
-**Step 1.4:** Record: This is a device-ID addition, which stable rules
-accept on its own. It is also the fix the driver asks for: an
-unrecognized panel ID hits `WARN_ON` and falls back to conservative
-power delays.
+### Phase 3 — Git history
 
-## PHASE 2: DIFF ANALYSIS
+- **3.1 Record:** `e62e384e9da8` introduced the memcg writeback wait in
+  v3.6. `97c9341f7271` introduced the cgroup-writeback exception in
+  v4.2. Local blame traces the compile-time guard to that commit. For
+  loop, `39d86db34e41` restored write freeze protection in v6.16 and
+  explains that an earlier buffered path already took it. These dates
+  establish the history of the components; the first release with the
+  complete deadlock remains unverified.
+- **3.2 Record:** There is no `Fixes:` target. I followed the body’s
+  reference to `97c9341f7271` and verified it is an ancestor of local
+  `HEAD`. Its diff deliberately preserves direct reclaim stalls when
+  cgroup-aware writeback is unavailable.
+- **3.3 Record:** The local and candidate-side `init/Kconfig` histories
+  show no companion change needed for this hunk. The candidate’s
+  immediate parent changes cpuset, and the preceding Kconfig history
+  contains unrelated changes.
+- **3.4 Record:** Christian Brauner is a listed VFS maintainer and has
+  prior cgroup work, including `b66c7af4d86d`. Shakeel Butt is a listed
+  memcg maintainer. Tejun Heo is a listed cgroup and block-I/O
+  controller maintainer. [VFS maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:10061) · [Cgroup maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:6646) · [Memcg maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:6700)
+- **3.5 Record:** All three Kconfig symbols and the runtime predicate
+  exist locally. The predicate rename in `b5ead35e7e1d` and the mapping-
+  specific protection in `0c4f8ed498ce` are present. The candidate works
+  standalone.
 
-**Step 2.1:** Record: `drivers/gpu/drm/panel/panel-edp.c`, +1/−0.
-Function context is the `edp_panels[]` initializer. Single-file, one-
-line table addition.
+### Phase 4 — Mailing lists
 
-**Step 2.2:** Record: Before, `edp_panels[]` jumps from BOE 0x0b1e
-(`NE140QDM-N6A`) to BOE 0x0b34 (`NV122WUM-N41`). After, BOE 0x0b21
-(`QV116FHB-N81`) sits between them and points at the existing
-`delay_200_500_e80` profile (`hpd_absent` 200, `unprepare` 500, `enable`
-80). Only probe of that panel ID changes.
+- **4.1 Record:** `b4 dig` could not recover the original submission.
+  Direct lore queries returned server errors, and mirror searches by
+  patch ID and subject found no original posting. Tejun Heo’s public
+  pull request independently identifies the filesystem-freeze deadlock
+  as the reason for this change. Original revisions, objections, and
+  reviewer nominations remain unverified. [Maintainer pull
+  request](https://lkml.iu.edu/2611.1/24136.html)
+- **4.2 Record:** `b4 dig -w` did not recover the original recipient
+  list. The commit itself establishes Butt’s acknowledgment and Heo’s
+  sign-off.
+- **4.3 Record:** The candidate links no bug report. In a later
+  discussion, Heo reported reproducing the same writeback/freeze cycle
+  under **legacy memcg**, and Chris Down independently confirmed it.
+  Their runtime tests covered a separate legacy fix. The number of
+  affected users and a runtime test of this exact v2 candidate remain
+  unverified. [Heo’s report](https://lore-kernel.gnuweeb.org/linux-
+  mm/17d0d1395c0237d201a1abb2473d51f5%40kernel.org/) · [Down’s confirmat
+  ion](https://yhbt.net/lore/cgroups/awom5tLa6tNWPZYK@chrisdown.name/)
+- **4.4 Record:** The later patch addresses the wait that remains on the
+  legacy hierarchy. The v2 Kconfig change works independently of that
+  proposal. `b4 dig -a` did not establish the candidate’s submission
+  history.
+- **4.5 Record:** Searches of the stable-list mirror found no matching
+  discussion of the candidate. I could verify neither a stable
+  nomination nor a technical objection there.
 
-**Step 2.3:** Record: Hardware device-ID / quirk. `find_edp_panel()` is
-a linear scan on `panel_id` (and EDID identity). A miss in
-`generic_edp_panel_probe()` does `WARN_ON(!panel->detected_panel)`, logs
-“Unknown panel … using conservative timings”, and sets `unprepare =
-2000` and `enable = 200`. The new row supplies the spec delays and the
-panel name. The EDID block in the message is documentation only; modes
-still come from the panel EDID.
+### Phase 5 — Code semantics
 
-**Step 2.4:** Record: Obviously correct and minimal. `delay_200_500_e80`
-and `EDP_PANEL_ENTRY` already exist. 0x0b21 is sorted between 0x0b1e and
-0x0b34 and does not collide with another ID. Only this panel ID is
-affected. Regression risk is confined to machines with this panel, and
-the chosen profile is the same one already used by many BOE entries.
-Douglas Anderson reviewed it and pushed it.
+- **5.1 Record:** The diff modifies no function. The two decisive
+  functions are `writeback_throttling_sane()` and `shrink_folio_list()`.
+- **5.2 Record:** The predicate is called by `shrink_folio_list()`,
+  `too_many_isolated()`, `handle_reclaim_writeback()`, and
+  `shrink_node()`. Both conventional LRU reclaim through
+  `shrink_inactive_list()` and multigenerational LRU eviction through
+  `evict_folios()` reach the folio scanner. Its other direct callers are
+  `reclaim_clean_pages_from_list()` and `reclaim_folio_list()`. [Local
+  reclaim code](/home/sasha/linux-cve/mm/vmscan.c:1057)
+- **5.3 Record:** The predicate checks whether reclaim targets a memory
+  cgroup and whether the memory controller uses the default hierarchy.
+  The scanner also checks writeback, the reclaim mark, permission to
+  enter the filesystem, and a mapping-specific deadlock flag. On the
+  affected branch it unlocks the folio before waiting, but the writer
+  still holds its filesystem freeze protection.
+  [Scanner](/home/sasha/linux-cve/mm/vmscan.c:1186) · [VFS write
+  protection](/home/sasha/linux-cve/fs/read_write.c:683)
+- **5.4 Record:** An ordinary buffered write can charge a new page-cache
+  folio. A charge under pressure can enter
+  `try_to_free_mem_cgroup_pages()` and reach the scanner. On the I/O
+  side, loop takes `kiocb_start_write()` on the backing file. On the
+  freeze side, `freeze_super()` waits for existing writers at
+  `SB_FREEZE_WRITE`. These local paths establish all three wait
+  dependencies. [Page-cache charge](/home/sasha/linux-
+  cve/mm/filemap.c:954) · [Memcg reclaim](/home/sasha/linux-
+  cve/mm/memcontrol.c:2734) · [Loop write](/home/sasha/linux-
+  cve/drivers/block/loop.c:398) · [Freeze wait](/home/sasha/linux-
+  cve/fs/super.c:2238)
+- **5.5 Record:** FUSE sets the mapping-specific deadlock flag. The
+  local loop path has no corresponding general protection for folios on
+  a filesystem mounted on loop. The SCSI fileio example also holds for
+  its synchronous write path, where `fd_do_rw()` calls
+  `vfs_iter_write()` and the VFS takes freeze protection. [FUSE
+  mapping](/home/sasha/linux-cve/fs/fuse/file.c:3148) · [SCSI
+  fileio](/home/sasha/linux-cve/drivers/target/target_core_file.c:312) ·
+  [VFS iterator write](/home/sasha/linux-cve/fs/read_write.c:981)
 
-## PHASE 3: GIT HISTORY
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: There is no buggy line to blame. The neighboring
-rows are long-standing: 0x0b1e is `1a304a2f8f7dbe` (Val Packett,
-2025-07-06) and 0x0b34 is `1511d3c4d2bb30` (Langyan Ye, 2025-07-23).
-Both are ancestors of HEAD. The generic unknown-panel `WARN_ON` path has
-been in `generic_edp_panel_probe()` since the generic eDP panel support
-landed. The missing ID is the gap.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138e`. The source permits the affected configuration and
+  contains the wait. The workspace’s current `.config` has `MEMCG`
+  disabled. The recommendation covers supported builds of this source
+  tree.
+- **6.2 Record:** `git apply --check --verbose` succeeded with a five-
+  line offset and no edits. I also applied the exact diff to a temporary
+  copy of the local Kconfig sources and ran `make olddefconfig` before
+  and after. The four input cases produced these results.
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable.
+  | Requested `MEMCG / BLOCK / BLK_CGROUP` | Before `BLK_CGROUP /
+  CGROUP_WRITEBACK` | After `BLK_CGROUP / CGROUP_WRITEBACK` |
+  |---|---|---|
+  | `y / y / n` | `n / n` | `y / y` |
+  | `y / y / y` | `y / y` | `y / y` |
+  | `y / n / n` | `n / n` | `n / n` |
+  | `n / y / n` | `n / n` | `n / n` |
 
-**Step 3.3:** Record: Recent history of `panel-edp.c` is the same class
-of one-line ID additions (`NE140QDM-NX2`, `NE160QDM-NY1`, Sharp
-LQ120P1JX51, and others). This commit is standalone. Upstream shortlog
-lists four other Yongxing Mou commits in the 7.4 drm pull; they are
-`drm/msm/dp` changes and do not touch this file.
+- **6.3 Record:** The local FUSE safeguard does not cover the
+  demonstrated loop dependency. Inspection of the local predicate,
+  Kconfig, and path-limited history found no equivalent general fix.
 
-**Step 3.4:** Record: Yongxing Mou has no commits under
-`drivers/gpu/drm/panel/` in this tree. Douglas Anderson is the listed
-reviewer of the generic eDP panel driver and is the person who reviewed
-and applied the patch.
+### Phase 7 — Subsystem
 
-**Step 3.5:** Record: No prerequisite commit. `delay_200_500_e80` is
-defined at line 1801 of this tree. The patch applies at the existing
-0x0b1e / 0x0b34 boundary (lines 2062–2063). `git log --grep=0x0b21 --
-drivers/gpu/drm/panel/panel-edp.c` is empty.
+- **7.1 Record:** **CORE** — memory reclaim, cgroup writeback, and their
+  interaction with filesystem freeze protection. Exposure depends on
+  configuration and workload.
+- **7.2 Record:** The subsystem is active on this branch. Recent local
+  history includes `b558ac673e65` in memcontrol and `700b16f5150c` in
+  vmscan. Neither changes the configuration dependency or removes this
+  wait.
 
-## PHASE 4: MAILING LIST
+### Phase 8 — Impact and risk
 
-**Step 4.1:** Record: Submitted 2026-09-01 as a single v1 patch,
-Message-Id `20260901-edp-id-boe-v1-1-f5e2c44255f7@oss.qualcomm.com`.
-Douglas Anderson replied 2026-09-02 with Reviewed-by and “Pushed to drm-
-misc-next” as commit `e7dee5c0ff819034092befc1cdba2e008a5c5ee3`. No NAK,
-no requested changes, no later revision. No reviewer added Cc: stable.
+- **8.1 Record:** The beneficiaries are block-enabled kernels built with
+  memcg and without the block I/O controller, running the memory
+  controller on cgroup v2. Builds that already enable both controllers
+  already take the protected path.
+- **8.2 Record:** The hang requires reclaim under memory pressure and an
+  overlapping freeze involving dependent file-backed I/O. A writer can
+  participate with ordinary write access. The userspace freeze ioctl
+  separately requires `CAP_SYS_ADMIN` in the superblock’s user
+  namespace. Field frequency is unknown. [Freeze permission
+  check](/home/sasha/linux-cve/fs/ioctl.c:385)
+- **8.3 Record:** **CRITICAL for affected filesystem operations.** The
+  writes and freeze can remain blocked indefinitely. The local wait
+  loops while writeback is outstanding. The evidence establishes a hang;
+  a panic or data loss was not demonstrated. [Writeback wait
+  implementation](/home/sasha/linux-cve/mm/page-writeback.c:3060)
+- **8.4 Record:** **High benefit for exposed builds, low backport
+  risk.** The change removes one edge of a verified circular wait using
+  an existing reclaim path. The cost is enabling block-cgroup and
+  writeback infrastructure in configurations that previously omitted it.
+  Runtime and footprint costs were not measured.
 
-**Step 4.2:** Record: Original To/Cc included Douglas Anderson, Neil
-Armstrong, Jessica Zhang, the drm-misc maintainers, dri-devel, and
-linux-kernel. That is the generic eDP panel reviewer plus the DRM panel
-maintainers.
+### Phase 9 — Synthesis
 
-**Step 4.3:** Record: No Reported-by and no bugzilla/syzbot link. The
-report is the patch itself: this panel is in shipping K&D modules and is
-unknown to the driver.
+- **9.1 Record:** Evidence for backporting includes the local wait
+  cycle, the memcg maintainer’s acknowledgment, clean application, and
+  configuration tests. The evidence against is the wider build and
+  runtime footprint for minimal configurations. Remaining uncertainties
+  are field prevalence, exact-candidate runtime testing, and the
+  original submission history.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
-**Step 4.4:** Record: Not a multi-patch series. The other Yongxing Mou
-commits in the 7.4 pull are unrelated MSM DP work.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | **PASS** | Eight local Kconfig runs
+  verified the actual change. The resulting reclaim branch was verified
+  in source. |
+  | Fixes a real user-visible bug | **PASS** | The local writer,
+  writeback, and freezer have a circular dependency. Maintainers
+  reproduced the shared wait cycle. |
+  | Important issue | **PASS** | Filesystem freeze and writes can hang
+  indefinitely. |
+  | Small and contained | **PASS** | One added line in one Kconfig
+  stanza. |
+  | No new feature or API | **PASS** | Selects an existing controller
+  and existing writeback behavior. |
+  | Applies to this tree | **PASS** | Exact upstream diff applies and
+  passes Kconfig resolution on v7.3.6. |
 
-**Step 4.5:** Record: No stable-list discussion found. The commit is in
-mainline: Dave Airlie’s “drm for 7.4-rc1” pull (2026-10-22) lists
-“panel-edp: Support … KD116N36-30NB-A001” and the shortlog line
-“Yongxing Mou: drm/panel-edp: Add support for BOE panel used in
-KD116N36-30NB-A001”. pr-tracker-bot recorded the merge into
-torvalds/linux.git on 2026-10-24 as `5b0764a53235`.
+- **9.3 Record:** No exception is needed. This qualifies under the
+  ordinary stable rule for a hang.
+- **9.4 Record:** Backport the upstream hunk unchanged to this checkout.
 
-`b4 dig -c` was not run: `e7dee5c0ff819` is not an object in this
-checkout. The thread was recovered from lore search and the openwall
-copy of Anderson’s reply.
+### Verification
 
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1:** Record: No function body changes. The data change is one
-`edp_panels[]` entry consumed by `find_edp_panel()`.
-
-**Step 5.2:** Record: `find_edp_panel()` is called from
-`generic_edp_panel_probe()`. That runs from `panel_edp_probe()` when the
-node is compatible with `"edp-panel"`. `panel_edp_probe()` is the
-platform and DP-AUX probe path. Trigger is panel probe during display
-init, not a general syscall.
-
-**Step 5.3:** Record: On a hit, probe copies `detected_panel->delay`
-into the runtime descriptor and logs “Detected BOE QV116FHB-N81”. Modes
-still come from EDID. On a miss, `panel_edp_set_conservative_timings()`
-forces a 2000 ms unprepare and a 200 ms enable and stores
-`ERR_PTR(-EINVAL)`, which debugfs reports as `UNKNOWN`.
-
-**Step 5.4:** Record: Reachable on any board that probes this eDP panel
-through the generic `edp-panel` compatible (typical AUX-bus
-laptop/Chromebook path). An unprivileged user does not invoke it
-directly; it runs at device probe and on later power cycles.
-
-**Step 5.5:** Record: The file is a large table of the same
-`EDP_PANEL_ENTRY` pattern, including many BOE rows that already use
-`delay_200_500_e80`. No second copy of this ID exists.
-
-## PHASE 6: LOCAL TREE
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `panel-edp.c`, `edp_panels[]`,
-`delay_200_500_e80`, and the unknown-panel `WARN_ON` path are all
-present. Grep finds no `0x0b21`, `QV116FHB-N81`, or `KD116N36`. The bug
-(unknown panel → warning + conservative delays) exists in this tree.
-
-**Step 6.2:** Record: Clean apply. Local context is identical to the
-patch:
-
-```2062:2063:drivers/gpu/drm/panel/panel-edp.c
-        EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b1e, &delay_200_500_e80,
-"NE140QDM-N6A"),
-        EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b34, &delay_200_500_e80_d50,
-"NV122WUM-N41"),
-```
-
-**Step 6.3:** Record: No earlier or alternate fix for 0x0b21 in this
-file’s history.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1:** Record: DRM generic eDP panel driver
-(`drivers/gpu/drm/panel/panel-edp.c`). Criticality: IMPORTANT for users
-of that panel, peripheral for everyone else. `MAINTAINERS` lists Douglas
-Anderson as reviewer of “DRM DRIVER FOR GENERIC EDP PANELS”.
-
-**Step 7.2:** Record: Actively maintained. The last 15 commits on this
-file in 7.3.6 are panel-ID and timing fixes, several from 2026, so this
-tree already carries the same class of change.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1:** Record: Driver-specific. Users of the BOE QV116FHB-N81
-cell in the K&D KD116N36-30NB-A001 11.6" FHD eDP module. Every other
-panel ID keeps its current row.
-
-**Step 8.2:** Record: Triggers on every probe of this panel, and again
-whenever power sequencing runs (blank, suspend, resume). Common for
-owners of the hardware. Not an unprivileged-user attack surface.
-
-**Step 8.3:** Record: Without the row the driver emits a `WARN_ON` and a
-dev_warn on probe (kernel warning taint) and waits 2000 ms to unprepare
-and 200 ms to enable instead of the spec’s 500 ms and 80 ms. The panel
-still lights up from EDID. Severity is MEDIUM for the warning and the
-multi-second power delay, and the change is in the explicit “add a
-device ID” stable category. Failure mode is not a panic or data
-corruption.
-
-**Step 8.4:** Record: Benefit is real for that hardware: the warning
-goes away and power sequencing matches the spec the maintainer accepted.
-Risk is very low (one line, existing delay struct, no API or behavior
-change for any other ID). Benefit outweighs risk.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1:** For: one-line ID in an existing driver; stable rules allow
-device IDs; it removes a deliberate `WARN_ON` and replaces overly long
-fallback delays with spec delays; reviewed and applied by the subsystem
-reviewer; in mainline since the 7.4-rc1 drm merge (2026-10-24);
-dependencies and insertion context are already in 7.3.6; no effect on
-other panels. Against: no Cc: stable (not a negative signal); no
-separate user bug report; the display still works via the conservative
-fallback, so this is hardware enablement rather than a crash fix.
-Unresolved: no follow-up correction showed up in the 7.4 pull shortlog
-or in searches for `QV116FHB-N81` / `0x0b21`; a later timing tweak after
-7.4-rc1 was not found.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. One sorted table row, existing
-   delay object, maintainer Reviewed-by and push, in mainline since
-   2026-10-24.
-2. Fixes a real bug that affects users? PASS. Unknown ID warns on every
-   probe and uses 2000/200 ms delays instead of the spec’s 500/80 ms.
-   Stable rules also accept a device ID by itself.
-3. Important issue? PASS as a device ID and a hardware quirk. The
-   concrete symptom is a `WARN_ON` plus slow panel power cycles,
-   severity MEDIUM, limited to this panel.
-4. Small and contained? PASS. +1 line, one file.
-5. No new features or APIs? PASS. No new function, sysfs, parameter, or
-   uAPI. The name string is only the existing debugfs/log label.
-6. Can apply to this tree? PASS. Neighboring rows and
-   `delay_200_500_e80` match.
-
-**Step 9.3:** Record: Device-ID addition to an existing driver, which
-`Documentation/process/stable-kernel-rules.rst` allows (“fix a real bug
-that bothers people or just add a device ID”). It is also the hardware-
-quirk entry the driver’s unknown-panel path exists to collect.
-
-**Step 9.4:** Backport to this 7.3.6 tree. The generic eDP driver is
-already here, the delay profile is already here, and machines with this
-panel currently warn and wait on the conservative fallback. The change
-cannot affect any other panel.
-
-## Verification
-
-- [Phase 1] Parsed subject and tags from the supplied message: Reviewed-
-  by and Signed-off-by Douglas Anderson, Link to msgid `20260901-edp-id-
-  boe-v1-1-f5e2c44255f7@oss.qualcomm.com`. No Fixes, Reported-by, or Cc:
-  stable.
-- [Phase 1] Decoded the pasted EDID: product bytes `21 0b` → 0x0b21;
-  descriptor `51 56 31 31 36 46 48 42 2d 4e 38 31` → `QV116FHB-N81`.
-- [Phase 2] Diff is a single `EDP_PANEL_ENTRY('B','O','E', 0x0b21,
-  &delay_200_500_e80, "QV116FHB-N81")` between 0x0b1e and 0x0b34.
-- [Phase 2] Read `delay_200_500_e80` at lines 1801–1805: hpd_absent 200,
-  unprepare 500, enable 80.
-- [Phase 2] Read `generic_edp_panel_probe()` lines 820–839 and
-  `panel_edp_set_conservative_timings()` lines 755–771: miss path is
-  `WARN_ON`, dev_warn, unprepare 2000, enable 200.
-- [Phase 3] `git blame -L 2030,2080` on `panel-edp.c`: 0x0b1e is
-  `1a304a2f8f7dbe`, 0x0b34 is `1511d3c4d2bb30`. `git merge-base --is-
-  ancestor 1a304a2f8f7dbe HEAD` succeeded.
-- [Phase 3] `git log --oneline -15 -- drivers/gpu/drm/panel/panel-
-  edp.c`: recent commits are the same style of panel-ID additions.
-- [Phase 3] `git log --author="Yongxing Mou" -- drivers/gpu/drm/panel/`:
-  empty in this tree.
-- [Phase 3] `git log --grep=0x0b21 -- drivers/gpu/drm/panel/panel-
-  edp.c`: empty.
-- [Phase 4] Lore search found the v1 posting (2026-09-01) and Anderson’s
-  reply (2026-09-02). Openwall copy confirms Reviewed-by and push of
-  `e7dee5c0ff819034092befc1cdba2e008a5c5ee3`. No v2 and no NAK.
-- [Phase 4] Direct lore URL fetch returned 403; content was taken from
-  the lore search hit and https://lists.openwall.net/linux-
-  kernel/2026/09/02/2555.
-- [Phase 4] `b4 dig -c` not run: that SHA is not in this checkout.
-- [Phase 4] drm 7.4-rc1 pull shortlog (https://lists.openwall.net/linux-
-  kernel/2026/10/22/45) line 4208 names this commit; pr-tracker-bot
-  (2026-10-24) says the pull merged as `5b0764a53235`. Other Yongxing
-  Mou commits in that pull are `drm/msm/dp`, not this driver.
-- [Phase 5] `find_edp_panel()` at lines 2211–2232 is a linear `panel_id`
-  compare. Callers: `generic_edp_panel_probe()` ← `panel_edp_probe()`
-  when compatible is `edp-panel` (line 931), from platform and DP-AUX
-  probe.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Grep for `0x0b21` /
-  `QV116FHB-N81` / `KD116N36` in `panel-edp.c`: no matches. Insertion
-  context verified at lines 2062–2063.
-- [Phase 7] `MAINTAINERS` “DRM DRIVER FOR GENERIC EDP PANELS”: reviewer
-  Douglas Anderson, file `drivers/gpu/drm/panel/panel-edp.c`.
-- [Phase 8] Failure mode taken from the probe code above, not from an
-  external crash report. No follow-up timing fix for this ID was found
-  in the 7.4 pull shortlog or in a search for `QV116FHB-N81`.
-- UNVERIFIED: Whether a timing correction landed in mainline after the
-  7.4-rc1 merge. Nothing in the searches indicated one, and that did not
-  change the verdict.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact non-merge commit by subject and `init/Kconfig`
+path. Read the complete commit body and trailers and cross-checked the
+upstream record. |
+| 2 | Ran `git show --numstat --patch`. Inspected the three local
+Kconfig definitions, the reclaim branch, block object selection, and
+`io` controller registration. |
+| 3 | Ran line-limited blame, inspected the historical diffs, and used
+`git merge-base --is-ancestor` against `HEAD` and the release boundaries
+cited above. Checked path-limited file and author history and the
+relevant `MAINTAINERS` entries. |
+| 4 | Ran `b4 dig` by hash, revision, and recipients. Retried the
+primary lookup and searched public-inbox mirrors by patch ID, subject,
+author, and stable-list terms. Read the maintainer pull request, the
+separate legacy report, and its test confirmation. Original thread and
+recipient list remain unverified. |
+| 5 | Semcode was unavailable. Used scoped source searches and function-
+body reads across MM, VFS, loop, SCSI fileio, and FUSE to verify
+callers, wait conditions, freeze protection, and the existing mapping
+safeguard. |
+| 6 | Verified `HEAD`, Makefile version, local `.config`, clean patch
+application, and relevant local history. All eight final `make
+olddefconfig` runs finished without diagnostics. Comparing generated
+configs showed only `BLK_CGROUP` and `CGROUP_WRITEBACK` changed in the
+affected case. |
+| 7 | Read subsystem ownership and the recent path-limited MM and cgroup
+histories. |
+| 8 | Inspected the freeze capability check, writer semaphore, and folio
+wait loop. Severity and risk are assessments from those paths. Field
+frequency, overhead, and a runtime test of the exact candidate remain
+unverified. |
+| 9 | Compared the verified scope, behavior, tests, and applicability
+with the checkout’s stable rules. |
 
 **YES**
 
- drivers/gpu/drm/panel/panel-edp.c | 1 +
+ init/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index 96783d5e27fc7..bfb49b647b961 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -2060,6 +2060,7 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0af2, &delay_200_500_e50_p2e80, "NE140QDM-NX2"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b09, &delay_200_500_e50_po2e200, "NV140FHM-NZ"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b1e, &delay_200_500_e80, "NE140QDM-N6A"),
-+	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b21, &delay_200_500_e80, "QV116FHB-N81"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b34, &delay_200_500_e80_d50, "NV122WUM-N41"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b43, &delay_200_500_e200, "NV140FHM-T09"),
- 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0b56, &delay_200_500_e80, "NT140FHM-N47"),
+diff --git a/init/Kconfig b/init/Kconfig
+index ad592fdf29af4..d600af1683c64 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -1093,6 +1093,7 @@ config MEMCG
+ 	select EVENTFD
+ 	select SLAB_OBJ_EXT
+ 	select VM_EVENT_COUNTERS
++	select BLK_CGROUP if BLOCK
+ 	help
+ 	  Provides control over the memory footprint of tasks in a cgroup.
+ 
 -- 
 2.53.0
 
