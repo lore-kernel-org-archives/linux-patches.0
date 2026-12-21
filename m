@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869357;
-	b=GGIwRx+a9z9o6fwLZIZ97V2JuzlD1esK88dARbS4tixgGvcf/hKrOTG7ZhvHohuQ/ifz
-	 lFq4Cs0ywUAin35lyOepROc5ad1EavoyVu9SPJPR7zxPYwRaDls7GVY7Fjb4dcgLukN4j
-	 5sMnLclXtYbs2fKTAXgvADUj4Tdy6/ivVG/FqrhmxZvgMM64BT2pWBLKehsIS5BVGNHQN
-	 JJbf54NqkyQMoH0Jy/Qjqhoeo/skDdpuWo2ZVhbiAxpReKD0cc8dch7U3v/kyq0GOnu/a
-	 YX4SoX5E+xbML6cr7bYc6GJCNS/l98X/8ahecirLwXpoDmeh7bzGeEZGq98rFVUf1/g==
+	t=1797869360;
+	b=gPgRh7knDekmaUcKxsePXC3Rrj0vmz/ROLaCQYE4UbAh4sv6jKGVMqcOvRFl7zXEH96e
+	 dafrSs3YnIKbCkrB0k6A4IgnLZAighIu/18M3gyHvIrClTL9rwjc4SsFxguOt89eQuQdX
+	 gezY5XCcEiHnPJkgkPRTcGZPJ5HfAYAvuP6gA6R8s8liF2IVBrK7DcBShe1pXdpL4rHPT
+	 pODyotvUAs53u6NiyKOxJuwhOaSskDzSJp0HoO41Zj7VsDhiXUdY9W47EI/gpe00xPTyO
+	 AXrUQIxU+gUzQrtV2m9wBqyUrcdOLhIRJfdoS9tFiwAy+eC46hEw+VPHo/DsX3hH+FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869360;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4vhipecb6TfwEx5AC5k7xE0C/Tme0hIu9HHvtxkeSqk=;
-	b=FbyOX7StqMuymQWUEV19wf2demdkjGF6k8O0Q76XWUSnAS6ZiWxhtLP3JN6RC/q38XcY
-	 CScKhruMIBr5rPzyfMMSELivd4V6bOhaHDSvD94uMjD0/oEy+izpGBgZuYht9jwuHmA/y
-	 ZeLPEUCDCWM+8AZvQCK00lB8maeElcPRgFSWGdtn6HSLz3gG4Cj+/O9A+kZQVTMzkdjW1
-	 8LQI+MSDDYrs7AbIROyZyy9h8EGGN2sp6YN5stESiu/04KnXvkGK88OysASQuPWGyhSCw
-	 hU/7S59fSYXkaBFCD6Zpea+kLhHTDljJ9hp3V8/JYvMMC7HKNB5At4KZEFeLCL/9esA==
+	bh=dHas6EEQaiuFrSq6y5YERNWvzKiRmzk+RT58GWF4xfQ=;
+	b=H1E7sqmFVZMVtckMXeXHeN/L5obpQbo7Q2icPaHsNzj8ydceqq98bh45kxcm0DrI0kWP
+	 SK49SrbvymzR0MkvkYWlignUyJn8sOXIqImVpEJLXZy98fJT+2G/uSRTREKcll92PnhZO
+	 qu6fZ9T6KfZPNmc0Ny0dGApHtO3CSCn1A2gbKlSwEFEdnDzICYOaR9Do8eXTBYsx69SMa
+	 EFYxL/IiG9REGMNI4zG+SZnxucvAaxy/VRm6LozCxGZpn/fpOT3V8HJMWbfg000L4hati
+	 EFfJid1JiYpDdfEPzad+I8BsfLG/XSzu3NIosHGAWF92sXcXLGXEIaOSiZVDj2bPS6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mTMUkrGg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BAJd81rR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B55606A333;
-	Mon, 21 Dec 2026 16:09:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BF9606A31A;
+	Mon, 21 Dec 2026 16:09:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mTMUkrGg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31BF71F000D9;
-	Mon, 21 Dec 2026 16:09:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BAJd81rR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0911F000D9;
+	Mon, 21 Dec 2026 16:09:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869357;
-	bh=4vhipecb6TfwEx5AC5k7xE0C/Tme0hIu9HHvtxkeSqk=;
+	s=korg; t=1797869360;
+	bh=dHas6EEQaiuFrSq6y5YERNWvzKiRmzk+RT58GWF4xfQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mTMUkrGgiFosqMnlAVZe65X+MnzK7Ipc8y34wqKOxroFzllvAwJA8fOJvreVJ3wxi
-	 Wd6MX7d5oTKa7hoPLhZLVRqO5ARczf4w3O67vY5tnSFQJl+1s3SW1CTEX4nTLlmsCU
-	 Fd/z691jTENgM7mcevXI7TfnydOB6zSv0HkTUquo=
+	b=BAJd81rRjZkO2j4CFpoFNcJ7wR13+995ALrkIituGP+Veun9d6Cn5NEv49128r0FZ
+	 O4qZ14TlYjesRmJBjCijMgTmfFzMy3tCZ9IvZyrvrSls72Zfszh4yyN8cyhAC71n1D
+	 ijlHC+5L589sgia9ExAKTUnld6ohGOoQ+fCLioMc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	ShanShanZhang <shanshanzhang711@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Gwanhyun Lee <gwanhyunlee@gmail.com>,
+	Junyoung Jang <graypanda.inzag@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 321/359] gpio: uniphier: Use raw spinlock for register updates
-Date: Mon, 21 Dec 2026 16:53:41 +0100
-Message-ID: <20261221155113.487298083@linuxfoundation.org>
+Subject: [PATCH 7.3 322/359] net: tun_vnet: validate hdr_len after skipping header padding
+Date: Mon, 21 Dec 2026 16:53:42 +0100
+Message-ID: <20261221155113.510171726@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -69,79 +71,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ShanShanZhang <shanshanzhang711@gmail.com>
+From: Junyoung Jang <graypanda.inzag@gmail.com>
 
-[ Upstream commit 27791b886049fc664dc2cb1cd517807f0895450b ]
+[ Upstream commit 7ab556c66734f2f6c5cc0b67f214d4729990bb70 ]
 
-The UniPhier GPIO IRQ chip implements .irq_mask(), .irq_unmask(), and
-.irq_set_type(). These callbacks run with the IRQ descriptor raw spin
-lock held. uniphier_gpio_reg_update() then takes priv->lock with
-spin_lock_irqsave(), which is a sleeping lock on PREEMPT_RT and causes
-an invalid wait context.
+__tun_vnet_hdr_get() checks hdr_len against iov_iter_count(from) before
+advancing past the configured virtio header padding. With a 512-byte
+header and a 14-byte Ethernet frame, hdr_len=256 passes because the
+iterator still includes header padding. After the advance, only
+14 bytes remain. tun_get_user() and tap_get_user() can then reserve a
+linear skb area larger than the frame and transmit uncopied bytes.
 
-Protect register updates with a raw spinlock. The lock only protects
-short MMIO read-modify-write operations, so it is safe in atomic
-context. Use the scoped guard helper to keep the lock and unlock paired.
+Advance past the padding before comparing hdr_len with the remaining
+payload. Both callers return immediately on error and discard their
+iterator, so the cursor position on -EINVAL is not observable by them.
 
-This was found by static analysis; no runtime trace is available.
+The problem was identified during review of the tap zero-copy fix and
+reproduced with vhost-net in an x86-64 QEMU guest: a 14-byte input
+produced a 256-byte frame on both tun and tap. After the change, both
+drivers reject that input with -EINVAL. The new tun and tap selftests
+pass on the patched kernel.
 
-Fixes: dbe776c2ca54 ("gpio: uniphier: add UniPhier GPIO controller driver")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261216064457.101474-1-shanshanzhang711@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Suggested-by: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
+Fixes: 2506251e81d1 ("tun: Decouple vnet handling")
+Fixes: 6a53fc5a8770 ("tap: Use tun's vnet-related code")
+Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261119144241.360238-2-graypanda.inzag@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-uniphier.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ drivers/net/tun_vnet.h | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/gpio/gpio-uniphier.c b/drivers/gpio/gpio-uniphier.c
-index 0574dde5b5bb7..471d4888f89a8 100644
---- a/drivers/gpio/gpio-uniphier.c
-+++ b/drivers/gpio/gpio-uniphier.c
-@@ -4,6 +4,7 @@
- //   Author: Masahiro Yamada <yamada.masahiro@socionext.com>
+diff --git a/drivers/net/tun_vnet.h b/drivers/net/tun_vnet.h
+index 3364e08dd6e08..129be07b47f0c 100644
+--- a/drivers/net/tun_vnet.h
++++ b/drivers/net/tun_vnet.h
+@@ -138,11 +138,10 @@ static inline int __tun_vnet_hdr_get(int sz, unsigned int flags,
+ 		hdr->hdr_len = cpu_to_tun_vnet16(flags, hdr_len);
+ 	}
  
- #include <linux/bits.h>
-+#include <linux/cleanup.h>
- #include <linux/gpio/driver.h>
- #include <linux/irq.h>
- #include <linux/irqdomain.h>
-@@ -29,7 +30,7 @@ struct uniphier_gpio_priv {
- 	struct irq_chip irq_chip;
- 	struct irq_domain *domain;
- 	void __iomem *regs;
--	spinlock_t lock;
-+	raw_spinlock_t lock;
- 	u32 saved_vals[];
- };
++	iov_iter_advance(from, sz - parsed_size);
+ 	if (hdr_len > iov_iter_count(from))
+ 		return -EINVAL;
  
-@@ -59,15 +60,13 @@ static void uniphier_gpio_get_bank_and_mask(unsigned int offset,
- static void uniphier_gpio_reg_update(struct uniphier_gpio_priv *priv,
- 				     unsigned int reg, u32 mask, u32 val)
- {
--	unsigned long flags;
- 	u32 tmp;
- 
--	spin_lock_irqsave(&priv->lock, flags);
-+	guard(raw_spinlock_irqsave)(&priv->lock);
- 	tmp = readl(priv->regs + reg);
- 	tmp &= ~mask;
- 	tmp |= mask & val;
- 	writel(tmp, priv->regs + reg);
--	spin_unlock_irqrestore(&priv->lock, flags);
+-	iov_iter_advance(from, sz - parsed_size);
+-
+ 	return hdr_len;
  }
  
- static void uniphier_gpio_bank_write(struct gpio_chip *chip, unsigned int bank,
-@@ -375,7 +374,7 @@ static int uniphier_gpio_probe(struct platform_device *pdev)
- 	if (IS_ERR(priv->regs))
- 		return PTR_ERR(priv->regs);
- 
--	spin_lock_init(&priv->lock);
-+	raw_spin_lock_init(&priv->lock);
- 
- 	chip = &priv->chip;
- 	chip->label = dev_name(dev);
 -- 
 2.53.0
 
