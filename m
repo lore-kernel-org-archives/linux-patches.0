@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868856;
-	b=nG1+046u9s859uFZEzvgENtIoB+QpG9eszexoUg4tsuHeAxNph+qEp5IGVgQmBudiIMU
-	 s6NLQ1nQ0OjFc7c4xwsBjpboKauM1hZeHnN+lnOwCJ/Lj+AoQdQgFr408TRyVu+udoL4V
-	 bYYX86Yv+Y7fHkPvgPy0NFP3AAfz/p4w6Zs6afTSBpjwM9EMjLzzF4cokFtdIe6tX5jlo
-	 GBiWWx2Wd7g6wsc2VVzySfdTXYPPpzdF6K1SxNwlCUno6qaiVN0SAMQqqo93tNZ1vqpwd
-	 Re8HcKEnsq5xW8VGD3v27F/kk70K953nuRezo89S2Ipj/oDDi/WsIWp/G1s67TyBT0w==
+	t=1797868859;
+	b=FMHDHNi110jXGIlONn7Y46millF6F7QdUv7uUDewlmMlxyHftcNZ36eRDRUi+m7bNQ8u
+	 pPYueiBm2mewSzAq63FD5bLcrEHbLqjPaSywQ56p4KYZJBewf2slHMmDl3hap/GKpVNhg
+	 HH3tQDl+n1mmqxSBRZ0dIEt5JfqORnqERusseHy2rxiJ5OvXMy2p3DecyprE4TV7IpO27
+	 N/SnEo4L1+9kkr9vVGP2WP6SIxRGTKui8uVK5stOJd+hnGuSJC5z4K3MfaZ7mBtP1U34o
+	 f4rlrxNTA4gKAp3l0Qb83tBAP7PJmqYC8oMzgOiFjcXAhwpyD37nXRe7VqG8/dLPnOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868859;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bco3EXUvyROW75AAZDUCYsLmYb2wbU/m2wXZiaJ/zUU=;
-	b=w5Nyy6CBCjJ/D82MZA48k/WSklG90GjeDSFLLxFc5DtxaHj97DrvqQR8AeE6D0/ebhtg
-	 rOxI28ChI1eb3jm4O2fWLND/yi8eRCq1UzP+Iv2L3cOOfANj4wIWC+S+haqecsmXBIn4Q
-	 vZPtOP089J1kcGU6sX8qp90xuLPEtUdnDYorvqsvJC7TUCN6gCQP6RH2Ud7P4/jR3kZ/X
-	 JqZKePnP3HwSdiQvhbLh/9SQBmn9/FsLAGVksE0+qXbOgkHW0tPlm4aTl7ISb2kUJFQaG
-	 iHRdPo4cmFEnMAOjB0yaY+p9yrfzOGfGhlb7EnTO3yf+2vjogPtqHyGC5OtPyX3qW1w==
+	bh=FD/mzGaZ4rYLMA0lZh4nAX3ojrrklVQr8UDFvLzeQF4=;
+	b=hZn3UweNVypoIGWPyxEIKCMb5+Z45wAgl7zNGwvI5wXY29XargnTEo0Xd/TEuwwytrOM
+	 28aVcZ25SdRUspr5tFydv6roLRS8TAOcVo81IknUvW5ZBjukFbxObp1t8R9yCn+L5+4jS
+	 6seRROJrSxAkDO78fA/rLkbu1Kq52DcBQsrHIM9rtQ6TNnHsA7i1rka36mQpx7N9Iw5RN
+	 bG6OiivfMO895gld+gh5QvxIuZIXdSwnMJH+6g9pdrroWBFPQsWAq/L85pDYXKRCH+5x3
+	 h0jcIE0CPyHJPESPPOFOW0NCxMN9K7+Ldjweh5PyUC3aRsK9LeuTlgvHYAb2C6nL+aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FUIS2eEq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QKKEzgSO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81909606A31A;
-	Mon, 21 Dec 2026 16:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01124606A333;
+	Mon, 21 Dec 2026 16:00:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FUIS2eEq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E576D1F000D9;
-	Mon, 21 Dec 2026 16:00:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QKKEzgSO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639A11F000DA;
+	Mon, 21 Dec 2026 16:00:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868856;
-	bh=Bco3EXUvyROW75AAZDUCYsLmYb2wbU/m2wXZiaJ/zUU=;
+	s=korg; t=1797868858;
+	bh=FD/mzGaZ4rYLMA0lZh4nAX3ojrrklVQr8UDFvLzeQF4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FUIS2eEqoij43jDQSm8jLrCTGLlUDBVX65gKzRoZR6WXhNkfEw2tQYb3S30EDzOjf
-	 3R4eB/rUK2eBeq3ASCXPKP3vAW8OVpdtOTYHJu8b2olrLzVAKw+kOGqU8LMGbzNsmO
-	 s+xl8K62K7L7ocuyMgC85Lc7trU6Im6HirFkR1TE=
+	b=QKKEzgSOWjBfA8J7NSU5W3+19RGZyTT9rR2bOtZGovOzJzzZT6PQ4/2gGy/988q2V
+	 mvuDSoaz2oan5a+r2Kz6T3EijJzbmscc7o1jdMuoLrb0NI8uNoZQdYg14n65JVwh/l
+	 g1Qtc88Pk2NUYBpbeBWXr+YMKfWI2plJRJc/lJbM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haoyu Sun <shyliuli@aosc.io>,
-	Hanlu Li <lihanlu@loongson.cn>,
+	Shirong Qu <qc_n3ep@outlook.com>,
 	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 7.3 162/359] LoongArch: Handle faults when saving and restoring FTOP
-Date: Mon, 21 Dec 2026 16:51:02 +0100
-Message-ID: <20261221155109.839552547@linuxfoundation.org>
+Subject: [PATCH 7.3 163/359] LoongArch: Mask FCSR Cause bits against Enable bits in do_fpe()
+Date: Mon, 21 Dec 2026 16:51:03 +0100
+Message-ID: <20261221155109.863231919@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,52 +67,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hanlu Li <lihanlu@loongson.cn>
+From: Shirong Qu <qc_n3ep@outlook.com>
 
-commit acd053391ad1e6bd87d83c61b86b390ef9deb113 upstream.
+commit 9de382b4e8886aa91254757fc507a7ca35cc388b upstream.
 
-Haoyu Sun reported a kernel oops in _save_ftop_context() during signal
-delivery on a Loongson-3B6000. The FTOP store to the user signal frame
-runs with page faults disabled and has no exception table entry. The
-corresponding load on sigreturn has the same problem.
+force_fcsr_sig() expects its fcsr argument to contain only Cause bits
+that are enabled in FCSR0, as documented in the comment right above it.
+However, do_fpe() clears FCSR0 using mask_fcsr_x(fcsr) and then passes
+the raw unmasked fcsr to process_fpemu_return() and force_fcsr_sig().
 
-Use the existing EX macro for both accesses so the helpers can return
--EFAULT to the signal code when the user access faults.
+Per the LoongArch Reference Manual (Volume 1, Section 3.1.3.3,
+"Floating-point Control and Status Register", and Section 3.1.4,
+"Floating-Point Exceptions"), FPU instructions update the Cause field in
+FCSR0 for all exceptions raised by the last operation regardless of the
+Enables field, and trigger an FPE trap when any Cause bit and its
+corresponding Enable bit are both 1.
 
-In a LoongArch KVM guest, a boot-time test observed -EFAULT from both
-helpers. On the kernel with just this fix, all eight FTOP values were
-saved and restored correctly across 64 signal deliveries.
+Because force_fcsr_sig() checks Cause bits in fixed priority order, an
+unmasked higher-priority Cause bit can shadow the enabled exception that
+actually triggered the trap. For example, enabling only the Inexact
+exception (FPU_CSR_INE_E) and executing DBL_MAX * 2.0 sets both Cause.O
+and Cause.I, causing force_fcsr_sig() to report FPE_FLTOVF instead of
+FPE_FLTRES.
+
+So save mask_fcsr_x(fcsr) in a local variable "cause" and pass it to
+process_fpemu_return() so SIGFPE si_code is selected only from enabled
+Cause bits.
 
 Cc: stable@vger.kernel.org
-Link: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
-Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
-Reported-by: Haoyu Sun <shyliuli@aosc.io>
-Signed-off-by: Hanlu Li <lihanlu@loongson.cn>
+Fixes: 0603839b18f4 ("LoongArch: Add exception/interrupt handling")
+Signed-off-by: Shirong Qu <qc_n3ep@outlook.com>
 Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/loongarch/kernel/lbt.S |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/loongarch/kernel/traps.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/arch/loongarch/kernel/lbt.S
-+++ b/arch/loongarch/kernel/lbt.S
-@@ -118,7 +118,7 @@ EXPORT_SYMBOL_GPL(_restore_lbt_context)
-  */
- SYM_FUNC_START(_save_ftop_context)
- 	x86mftop	t1
--	st.w		t1, a0, 0
-+	EX	st.w	t1, a0, 0
- 	li.w		a0, 0			# success
- 	jr		ra
- SYM_FUNC_END(_save_ftop_context)
-@@ -128,7 +128,7 @@ EXPORT_SYMBOL_GPL(_save_ftop_context)
-  * a0: ftop
-  */
- SYM_FUNC_START(_restore_ftop_context)
--	ld.w		t1, a0, 0
-+	EX	ld.w	t1, a0, 0
- 	andi		t1, t1, 0x7
- 	la.pcrel	a0, 1f
- 	alsl.d		a0, t1, a0, 3
+--- a/arch/loongarch/kernel/traps.c
++++ b/arch/loongarch/kernel/traps.c
+@@ -516,6 +516,7 @@ static int process_fpemu_return(int sig,
+ asmlinkage void noinstr do_fpe(struct pt_regs *regs, unsigned long fcsr)
+ {
+ 	int sig;
++	unsigned long cause;
+ 	void __user *fault_addr;
+ 	irqentry_state_t state = irqentry_enter(regs);
+ 
+@@ -524,7 +525,8 @@ asmlinkage void noinstr do_fpe(struct pt
+ 		goto out;
+ 
+ 	/* Clear FCSR.Cause before enabling interrupts */
+-	write_fcsr(LOONGARCH_FCSR0, fcsr & ~mask_fcsr_x(fcsr));
++	cause = mask_fcsr_x(fcsr);
++	write_fcsr(LOONGARCH_FCSR0, fcsr & ~cause);
+ 	local_irq_enable();
+ 
+ 	die_if_kernel("FP exception in kernel code", regs);
+@@ -533,7 +535,7 @@ asmlinkage void noinstr do_fpe(struct pt
+ 	fault_addr = (void __user *) regs->csr_era;
+ 
+ 	/* Send a signal if required.  */
+-	process_fpemu_return(sig, fault_addr, fcsr);
++	process_fpemu_return(sig, fault_addr, cause);
+ 
+ out:
+ 	local_irq_disable();
 
 
