@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873857;
-	b=aYnOknato2aV9BmnmycpT4GflK/GAyij3kUkiYDQi0HzSHddDfuL4rI1n/dFRLuOYMs6
-	 vtqmnNfh7U4obd+cfGufF0w2vrV7h9Ig9aCZsBEZvexxJvozxD5qKc/0d21zEpA6FvNif
-	 iv9LpXVbk0JHDdH+R9340WlIN6atngc+s9M8Jixh5SlPVtTgA3dsWWng06sDVDELR3UlT
-	 JNlZwqOl1ik2p1+yxaCL0bnJlTv7SlzfDqfc/rF8VM8uSqZxBVFsit6taATQ+/hD7aX0X
-	 u94SXOS1W8SX2YGwG6Od22vg6LwbW6MVtLb0afnhM/rSPXSqMnwXjzNJdmmxxTuo/yA==
+	t=1797873859;
+	b=pRj7wC+UDwfK76rHDC8h2rQ4i91FsVjbrE8C59zUl0gut8g3QRHTymg9rDcG0dU+riuV
+	 OvppVHzkVhjUAK+LUGprMHINNbGs3AR3+84zRc7DTrHh20dayGONzq0g3Gqcy6naClWvm
+	 A9Dp7A9pQpX6GnC5dgq/dTGkz7Nmb7CZ4DddGg0hyhRQ7KC1COWvDXV9CDN60pa7hpTeS
+	 nL2GjDP7qvsEsRmg16UiM57GuYvjfnhQBGqPD72Toixpd2Ixpobo0WMHkdPPzQEexp31U
+	 aY3qL3aKDrEVUUBkW8eaUvpBxT8ohXtgN4yDXPEprKrRiUG/daYq8RM9KXqVACWi+TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873859;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4MkYYsebS6fSwQCLSnEVdM4vRzNTrQO07AaaL0hYTqs=;
-	b=KVcwRPgXNrvbR11fmyFSHj4gqte5fCrCVZfOJyyf1fxyxxxMUc78IJgEjAxNHA1bMNqX
-	 Cod1wJAfvlgnXhGWq2/a00Ub4r0ECHOZWQ3M5QXAYu+4YqeC01xn0PosjXIJawfaMWyeW
-	 mxKK+MVQ+iOufzlCJtciTSs0GUDaAuwo7DVuRcyh8iUqbN/Uipcpla08bEyvmNvpqzYle
-	 xynU0HppjyKstidUJ+JkkB8tqMtKWstCNE03SEpw7mzz4nexLm+d7QZMc0zLNn6eEkdR6
-	 7C6xEq0PAQkVm8THzWcyhMOudq5O5jGefF/JEHYpLJ1JAuVNWSOmSmn9Cma04Q7i+0A==
+	bh=6o+3hfh7XgFKn/39lVs7HP2vYuodBKaaSMAodzzjJac=;
+	b=P7saMo77G8YRRbA7BK+DddAib6SOgA1mdCBH60ye88sh6ho3AdJMB+kCLrYKrCKfp3ct
+	 Hta/gErzYXBYfZq2i/iKwQQl9gzSl+pR9DxhwwuspBQCHWZG54jGcTkn29U60K54HbUdm
+	 flyzsMDoloHa2hRXBAQfUIqG45vhMk6Q5Pzc0mLkmmZsxyAVHz7In/tQN60ZaNntBWgD5
+	 iZV0RpQ14f1qMR8qGjgBdZGBlLsuzSOapUi6PbhDF7iIHSBGaQ6w/zdvleN6RDB24CUgp
+	 +P+SGwNl5SQndi/U3L+rbOiVwZ5jMVmUtZ2UhBjFuFPfLUSc1W3YCSTXkC4AuS5H5jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/Gevs0G";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fh8EXWu4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E181C6085E0A;
-	Mon, 21 Dec 2026 17:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B2606085E14;
+	Mon, 21 Dec 2026 17:24:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/Gevs0G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EDCB1F000E4;
-	Mon, 21 Dec 2026 17:24:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fh8EXWu4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EED1F000E8;
+	Mon, 21 Dec 2026 17:24:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873856;
-	bh=4MkYYsebS6fSwQCLSnEVdM4vRzNTrQO07AaaL0hYTqs=;
+	s=k20260515; t=1797873859;
+	bh=6o+3hfh7XgFKn/39lVs7HP2vYuodBKaaSMAodzzjJac=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J/Gevs0Gxe0euP3JVur8oxWCMeprz4NzPJjjLT9Z9wOARn/Yfv/kXHB77l/Zdgyij
-	 R7E4fiZLR5n4SN9B3lpt9y7JtUmmzhHPWjgelLzosIj7i5PPUogcT8z5XpbwtLGGe1
-	 EFnlWxUXdRG5k7XohNIQ4J6HCl5e6nuu8AiOXwWWI92QATLBtC/AhaMrbPqdHlX0uT
-	 F3ZxN8raqPtHRj3tjWEHeZdrFIGyb2R7FZyYOGwIiyd128HkzJy0rjt2kV1vIJOEYG
-	 t5pIt2x2l0wOHGHcqbBuvMQcw1bYHDLWTaeTH6ooju6XVYBvtQ7FN3RTJbxXVPPtbf
-	 rqTGOK33YfXNg==
+	b=fh8EXWu4ddbigYi/8F8mOIFpiWktSGKuAfYozO6C05l64/mHHE/lmv/HCHCQpZJO0
+	 oxFmH5kA0b8VjTS3waseCkvhAa6sambiePGS5ugynYJhxzljhMuSUVAFFGoDlpO/nX
+	 x/HcSzzAn+mKp32pyrZqFvuOFuVK/LxK+MNQ/JX8eAl61YRpwMLRj84RbEboEKDF6U
+	 qeefYVUJYEBYV5QT4TtloIba+tYrIBvbDZLcM5Ims77loladZ9FPhcmWfWJi013EUf
+	 3jxyyF12hCltQUNTkDDcRtfHRC/QKdyA7ostkV6fXyrkmr/9nqVmkNYmh3T1HZUjoR
+	 nENF9ilxlUaXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Jeff Johnson <jjohnson@kernel.org>,
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	"Sashiko (nipa)" <sashiko-bot@kernel.org>,
+	Xin Long <lucien.xin@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	xiyou.wangcong@gmail.com,
+	jiri@resnulli.us,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	ath10k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ath10: set 'hw_restart_disconnect' for qca6174 hw3.2
-Date: Mon, 21 Dec 2026 11:54:35 -0500
-Message-ID: <20261221171316.1184659-360-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net/sched: cls_flower: exact-match ERSPAN key when no mask supplied
+Date: Mon, 21 Dec 2026 11:54:36 -0500
+Message-ID: <20261221171316.1184659-361-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,307 +77,435 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-[ Upstream commit 13781efe819fdb9a5f5b786f7711214566dde6f0 ]
+[ Upstream commit e0edf25f141a7acc03748902bcb43974bd885353 ]
 
-I suspect all the ath10 cases should set this flag (or the test for it
-in ath10k_reconfig_complete() should just be deleted), but this is the
-only hardware I can actually test.
+Commit 292207809486 ("net: sched: fix erspan_opt settings in cls_flower")
+removed the unconditional memset of the erspan_metadata mask in
+fl_set_erspan_opt(). On the mask-parse pass, when userspace supplies the
+encap option key but no mask (TCA_FLOWER_KEY_ENC_OPTS without
+TCA_FLOWER_KEY_ENC_OPTS_MASK), the !depth early return leaves the mask
+zeroed -- a wildcard. A filter keyed on an ERSPAN index (v1), or dir/hwid
+(v2), then matches every ERSPAN packet's values instead of exact-matching.
 
-I've been running this on my old Dell XPS 13 for most of a month now,
-and for the first time in the years I've had this laptop, the wireless
-no longer needs a manual restart every once in a while when the firmware
-goes tits up.
+Default the match fields on the no-mask path the same way the with-mask
+branches default them: v1 index to 0xff, v2 dir and hwid to their
+exact-match masks. The union cannot just be memset to 0xff -- that would
+re-mask the overlapping timestamp/sgt bytes of the v2 header that the
+commit deliberately left to 0.
 
-What apparently happens is that the firmware restart resets a wifi mac
-sequence number, and as a result the AP will no longer talk to the
-machine because the sequence number has jumped to the past.  End result:
-everything _looks_ fine after the firmware restart, but no actual
-traffic goes through.
+A mask and a key that declare different ERSPAN versions describe different
+union layouts, so the mask would silently wildcard the key's matched
+fields. Reject that combination. Have fl_set_erspan_opt() report the
+parsed key's version back through a u8 pointer so the mask pass uses it
+without re-reading the union.
 
-[ See also commits 2c3fc50591ff ("ath10k: Trigger sta disconnect on
-  hardware restart") and 75bd32f5ce94 ("wifi: ath10k: Trigger STA
-  disconnect after reconfig complete on hardware restart").
+This is a follow-up to commit fee10655709c ("net/sched: cls_flower:
+validate mask pointer after nla_next()").
 
-  I'm just parroting that first commit message, I don't actually know
-  anything about how the ath10 hardware restart works or how the AP
-  sequence numbers affect the time of day.
+Conditions to recreate the bug: add an ERSPAN encap-opts flower filter
+with a key but no mask (raw netlink, TCA_FLOWER_KEY_ENC_OPTS present,
+TCA_FLOWER_KEY_ENC_OPTS_MASK absent); dump the filter and observe the
+match mask is zero (wildcard) instead of exact for the supplied fields.
+For the mismatch case, pair a v1 key with a v2 mask (or vice versa) and
+observe the request is accepted with a mask of the other version.
 
-  Somebody who knows the driver better should decide if this whole
-  restart should be made unconditional for all ath10 versions or whether
-  the list of entries that set the restart flag should be extended, or
-  whether it really is just a couple of special cases ... ]
-
-Cc: Jeff Johnson <jjohnson@kernel.org>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260826025123.62758-1-ljp1205831794@gmail.com
+Link: https://lore.kernel.org/netdev/20260826025123.62758-1-ljp1205831794@gmail.com/
+Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/netdev/179003833955.2160803.1077681716391858800@kernel.org/
+Suggested-by: Xin Long <lucien.xin@gmail.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Reviewed-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/QDISC-4CSL.v2.20260924114800@mojatatu.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit belongs in the 7.3.6 tree. It turns on an existing firmware-
-restart recovery for QCA6174 hw3.2 PCI, the chip in Linus's Dell XPS 13,
-so a firmware crash reconnects the station instead of leaving the link
-up with no traffic.
+Backport `e0edf25f141a` to the checked-out **v7.3.6** tree
+(`1a0388846138`). A flower rule can silently ignore the ERSPAN fields
+that distinguish the traffic it is supposed to match. All five patch
+hunks apply without edits. The patched classifier compiled against this
+checkout, and isolated tests passed for both ERSPAN versions.
 
-The checkout is 7.3.6 (`Makefile` `VERSION`/`PATCHLEVEL`/`SUBLEVEL`,
-`git describe` `v7.3.6-9106-gd1461b6bd0c5b`). At tag `v7.3.6` the
-QCA6174 hw3.2 PCI entry still has `hw_restart_disconnect = false`. The
-recovery code that consumes the flag is already present and unchanged
-relative to that tag.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message forensics
+- **1.1 Record:** `net/sched: cls_flower` is the subsystem and
+  classifier. The action is “exact-match.” The intent is to honor a
+  supplied ERSPAN key when userspace omits the mask.
+- **1.2 Record:** The committed trailers are listed below. The commit
+  has no `Fixes`, `Tested-by`, `Acked-by`, or stable `Cc` trailer. The
+  posted patch carries additional trailers, recorded in Phase 4.
 
-**Step 1.1.** Record: [ath10k] [set] enable `hw_restart_disconnect` for
-the qca6174 hw3.2 hardware-parameter entry.
+  | Trailer | Value |
+  |---|---|
+  | `Closes` | [Sashiko report on the August patch](https://netdev-ai.bo
+  ts.linux.dev/sashiko/#/patchset/20260826025123.62758-1-
+  ljp1205831794@gmail.com) |
+  | `Link` | [August netdev submission](https://lore.kernel.org/netdev/2
+  0260826025123.62758-1-ljp1205831794@gmail.com/) |
+  | `Reported-by` | Sashiko (nipa) `<sashiko-bot@kernel.org>` |
+  | `Link` | [Sashiko review of v1](https://lore.kernel.org/netdev/17900
+  3833955.2160803.1077681716391858800@kernel.org/) |
+  | `Suggested-by` | Xin Long `<lucien.xin@gmail.com>` |
+  | `Signed-off-by` | Jamal Hadi Salim `<jhs@mojatatu.com>` |
+  | `Reviewed-by` | Simon Horman `<horms@kernel.org>` |
+  | `Reviewed-by` | Xin Long `<lucien.xin@gmail.com>` |
+  | `Link` | [v2 submission](https://patch.msgid.link/QDISC-
+  4CSL.v2.20260924114800@mojatatu.com) |
+  | `Signed-off-by` | Jakub Kicinski `<kuba@kernel.org>` |
 
-**Step 1.2.** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
-by:` or `Reviewed-by:` on the commit itself. `Cc: Jeff Johnson
-<jjohnson@kernel.org>`. `Signed-off-by: Linus Torvalds`. Upstream commit
-is `13781efe819f` ("ath10: set 'hw_restart_disconnect' for qca6174
-hw3.2"), committed directly (one parent) and present in `origin/master`
-as `v7.4-rc7~49` / Linux 7.4. It is not an ancestor of `v7.3.6`. Body
-points at `2c3fc50591ff` and `75bd32f5ce94`.
+- **1.3 Record:** The body traces the regression to `292207809486`. With
+  no mask attribute, the parser returns before setting the mask for the
+  v1 index or the v2 direction and hardware ID. A filter dump exposes
+  the incorrect mask. The body also identifies acceptance of conflicting
+  key and mask versions. It gives no affected release number or crash
+  trace.
+- **1.4 Record:** This is an explicit packet-classification fix. The
+  observable failure is that a configured rule can select traffic with
+  different ERSPAN field values.
 
-**Step 1.3.** Record: After a firmware restart the MAC sequence number
-(and, per later review, the CCMP packet number) starts over. The AP
-still expects the old values, so it drops frames. The interface stays
-associated and passes no traffic until the user reconnects manually.
-Linus ran the change on a Dell XPS 13 for about a month and the stuck
-link stopped happening. He only claims this for the hardware he tested.
+### Phase 2 — Diff
 
-**Step 1.4.** Record: This is a bug fix, not a hidden cleanup. The verb
-is "set", and the body describes a real connectivity failure and the
-existing flag that avoids it.
+- **2.1 Record:** One file, `net/sched/cls_flower.c`, changes by **34
+  insertions and 5 deletions**. The only modified functions are
+  `fl_set_erspan_opt()` and `fl_set_enc_opt()`.
+- **2.2 Record:** Hunk 1 sets the missing mask according to the key
+  version before the early return. Hunk 2 records the parsed key version
+  and rejects an explicit mask whose effective version differs. Hunk 3
+  adds a local `u8 key_ver`. Hunks 4 and 5 pass its address through the
+  key and mask calls, respectively. These changes run during rule or
+  template configuration.
+- **2.3 Record:** This is a mask-initialization and validation bug. The
+  fix sets all 32 v1 index bits, or the one direction bit and six
+  hardware-ID bits for v2. It leaves the v2 timestamp, security-group
+  tag and unrelated bits wildcarded. The local UAPI layout and
+  `set_hwid()` confirm those widths. [ERSPAN layout](/home/sasha/linux-
+  cve/include/uapi/linux/erspan.h:20) · [Hardware-ID
+  helper](/home/sasha/linux-cve/include/net/erspan.h:144)
+- **2.4 Record:** The main compatibility change is precise. An explicit
+  mask with no version still defaults to v1. A v1 key accepts it, while
+  a v2 key now receives `-EINVAL`. Omitting the *entire mask* remains
+  valid for both versions. Explicit same-version partial masks retain
+  their supplied values. The isolated tests covered each case.
 
-## Phase 2: Diff analysis
+### Phase 3 — Git history
 
-**Step 2.1.** Record: `drivers/net/wireless/ath/ath10k/core.c`, one line
-in `ath10k_hw_params_list[]` for `"qca6174 hw3.2"`
-(`QCA6174_HW_3_2_VERSION`, `QCA6174_2_1_DEVICE_ID`, `ATH10K_BUS_PCI`).
-Scope is a single-field hardware-parameter change. The SDIO hw3.2 entry
-and the other PCI revisions stay false.
+- **3.1 Record:** Blame attributes the early return to `79b1011cb33d`,
+  which introduced flower ERSPAN matching in v5.5. The early return
+  originally followed whole-structure initialization. `292207809486`
+  removed that initialization and placed the relevant field defaults
+  below the return. Tag ancestry puts the regression first in mainline
+  **v6.13-rc2**.
+- **3.2 Record:** The commit body names `292207809486`, and the posted
+  v2 explicitly identifies it in `Fixes`. I inspected its diff and
+  confirmed it is an ancestor of local `HEAD`. It corrected excessive
+  matching of unrelated metadata, which explains why restoring the old
+  whole-structure `memset` would be wrong. [Posted
+  v2](https://lists.openwall.net/netdev/2026/09/24/338)
+- **3.3 Record:** The recent file history includes `fee10655709c`, which
+  validates the advanced mask cursor, and `0cc691a899a4`, which fixes
+  mask lifetime after deletion. Neither initializes the missing ERSPAN
+  field masks. The candidate is a standalone follow-up.
+- **3.4 Record:** Jamal Hadi Salim is a listed TC maintainer. His local
+  subsystem history includes classifier error-path and action-validation
+  fixes. Xin Long authored both the original ERSPAN support and
+  `292207809486`. [TC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:26672)
+- **3.5 Record:** Both referenced commits are ancestors of local `HEAD`.
+  The metadata layout, setters and both parser calls are present. The
+  clean application and object build confirm that no prerequisite change
+  is needed here.
 
-**Step 2.2.** Record: Before, `ath10k_init_hw_params()` copies
-`hw_restart_disconnect = false` for this PCI id/version/bus match. After
-a successful restart, `ath10k_reconfig_complete()` skips
-`ieee80211_hw_restart_disconnect()`. After, that call runs for every up
-station vdev.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.3.** Record: Hardware workaround / logic fix. The flag already
-gates station disconnect after `IEEE80211_RECONFIG_TYPE_RESTART` when
-`ar->state == ATH10K_STATE_RESTARTED`. WCN3990 has had it set since
-`2c3fc50591ff`. This commit opts QCA6174 hw3.2 PCI into the same path.
-`ieee80211_hw_restart_disconnect()` only sets
-`IEEE80211_SDATA_DISCONNECT_HW_RESTART` and taints keys so mac80211
-drops the association after reconfig.
+- **4.1 Record:** `b4 dig` matched the patch ID. It found Jamal’s v1
+  dated September 19 and v2 dated September 24, 2026. Xin suggested
+  returning the parsed version through a pointer. Sashiko flagged the
+  handling of explicit versionless masks and conflicting layouts. V2
+  addressed both points. The recovered v2 thread contains reviews from
+  Simon and Xin and no NAK. V2 was the latest revision found. [Xin’s
+  suggestion](https://lists.openwall.net/netdev/2026/09/21/3) · [Sashiko
+  review](https://lists.openwall.net/netdev/2026/09/22/40) · [v2 submiss
+  ion](https://patch.msgid.link/QDISC-
+  4CSL.v2.20260924114800@mojatatu.com)
+- **4.2 Record:** `b4 dig -w` confirmed that netdev, TC maintainer Jiri
+  Pirko, networking maintainers, Simon Horman, Xin Long and the stable
+  list were included. The posted v2 also carries `Tested-by: hybris
+  <hybris@mojatatu.ai>`. The thread does not specify the test
+  environment. [Posted
+  patch](https://lists.openwall.net/netdev/2026/09/24/338) · [Simon’s
+  review](https://lists.openwall.net/netdev/2026/09/25/303) · [Xin’s
+  review](https://lists.openwall.net/netdev/2026/09/25/312)
+- **4.3 Record:** The linked August thread concerns cursor validation.
+  The September bot report rates its two v1 review findings medium. The
+  posted patch credits two Sashiko reports from the same bot address. I
+  found no verified affected-user count or production incident. [August
+  submission](https://lore.kernel.org/netdev/20260826025123.62758-1-
+  ljp1205831794@gmail.com/) · [September
+  report](https://lists.openwall.net/netdev/2026/09/22/40)
+- **4.4 Record:** The August patch is separate. V1 and v2 are revisions
+  of the same single patch. The review history identifies no companion
+  patch required for the correction.
+- **4.5 Record:** The stable-list subject search returned the copied
+  netdev discussion. I found no separate reviewer request for a stable
+  backport or stable-specific technical objection in those messages.
 
-**Step 2.4.** Record: The change is one boolean in a table that already
-has the field. It does not change locking, AP/mesh vdevs, or the
-recovery state machine. The user-visible effect is a reconnect after a
-firmware crash instead of a silent black hole. That is the same behavior
-WCN3990 has shipped since 2022, corrected in 2023 by `75bd32f5ce94` to
-run from `ath10k_reconfig_complete()`.
+### Phase 5 — Code semantics
 
-## Phase 3: Git history
+- **5.1 Record:** `fl_set_erspan_opt()` parses one ERSPAN key or mask.
+  `fl_set_enc_opt()` dispatches the tunnel-option parser and checks the
+  resulting lengths.
+- **5.2 Record:** `fl_set_enc_opt()` is the only direct caller of
+  `fl_set_erspan_opt()` and calls it twice, key first. `fl_set_key()`
+  calls `fl_set_enc_opt()` for encapsulation options. Both `fl_change()`
+  and `fl_tmplt_create()` call `fl_set_key()`. [ERSPAN
+  calls](/home/sasha/linux-cve/net/sched/cls_flower.c:1608) · [Filter
+  setup](/home/sasha/linux-cve/net/sched/cls_flower.c:2475) · [Template
+  setup](/home/sasha/linux-cve/net/sched/cls_flower.c:2839)
+- **5.3 Record:** The helper uses `nla_parse_nested()`, attribute
+  accessors and `set_hwid()`. `fl_change()` supplies a zero-allocated
+  mask. The existing early return therefore leaves the ERSPAN union mask
+  zero even though the separate version member is set to 1.
+  [Allocation](/home/sasha/linux-cve/net/sched/cls_flower.c:2386) ·
+  [Early return](/home/sasha/linux-cve/net/sched/cls_flower.c:1373)
+- **5.4 Record:** `RTM_NEWTFILTER` reaches `tc_new_tfilter()`, then
+  flower’s `.change` callback. During software classification,
+  `fl_classify()` obtains tunnel metadata, looks up the masked packet
+  key and executes the matching filter’s actions. `fl_set_masked_key()`
+  computes a bitwise AND for both rule and packet lookup. A zero mask
+  therefore removes the field from the decision even when all other
+  selectors match. [TC dispatch](/home/sasha/linux-
+  cve/net/sched/cls_api.c:2453) · [Mask operation](/home/sasha/linux-
+  cve/net/sched/cls_flower.c:185) · [Packet lookup and
+  action](/home/sasha/linux-cve/net/sched/cls_flower.c:349)
+- **5.5 Record:** The adjacent Geneve parser explicitly documents exact
+  matching when the mask is absent. VXLAN, GTP and PFCP also initialize
+  mask data before their early returns. ERSPAN needs field-specific
+  initialization because the two versions use different union layouts.
+  [Sibling parsers](/home/sasha/linux-cve/net/sched/cls_flower.c:1240)
 
-**Step 3.1.** Record: `git blame` on the current line is the candidate
-commit itself. At `v7.3.6` the same entry, same surrounding fields
-(`hw_clk = qca6174_clk`, `fw_diag_ce_download = true`,
-`mcast_frame_registration = true`), is `false`. The flag was introduced
-by `2c3fc50591ff` (2022-03-21), which set it true only for WCN3990 and
-false for every other entry, including both QCA6174 hw3.2 rows.
-`75bd32f5ce94` (2023-06-01) moved the disconnect from early recovery
-into `ath10k_reconfig_complete()` and did not change which chips set the
-flag.
+### Phase 6 — Local applicability
 
-**Step 3.2.** Record: No `Fixes:` tag. Both cited commits are ancestors
-of `HEAD` and of `v7.3.6`. `2c3fc50591ff` lists `Tested-on: QCA6174
-hw3.2 PCI` while leaving the flag false, so that tag is a no-behavior-
-change test, not evidence the chip was immune. The 2026 report shows the
-same failure on that PCI part.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
+  Makefile agrees. The checked-out parser contains both the early return
+  and the independent key and mask version parsing.
+- **6.2 Record:** `git apply --check --verbose` accepted all five hunks,
+  each with a six-line offset. The patch also applied to a temporary
+  copy with fuzz disabled. The patched `cls_flower.o` compiled against
+  this checkout.
+- **6.3 Record:** The path-limited history and direct inspection found
+  no equivalent correction. The recent local mask-lifetime fix accounts
+  for unrelated context differences. The reviewed source in the checkout
+  matches `HEAD`.
 
-**Step 3.3.** Record: Recent `core.c` history is unrelated
-initialization and recovery work. This commit is standalone. A later
-ath-next patch ("wifi: ath10k: disconnect stations on every firmware
-restart") deletes the flag entirely. It is not in Linux 7.4
-(`origin/master` still has the flag and the `if` in `mac.c`). It is not
-a prerequisite. On this chip it would do the same thing this one-line
-change already does.
+### Phase 7 — Subsystem
 
-**Step 3.4.** Record: Author is Linus Torvalds, who committed it
-directly after weeks on his own laptop and asked Jeff Johnson to judge
-whether every ath10k chip should do this. Jeff is the wireless
-maintainer who was Cc'd. Not an ath10k-only series.
+- **7.1 Record:** **IMPORTANT.** This is the networking traffic-control
+  flower classifier. The affected population is deployments that use
+  flower with ERSPAN metadata. The driver is selectable through
+  `CONFIG_NET_CLS_FLOWER`. [Kconfig](/home/sasha/linux-
+  cve/net/sched/Kconfig:572)
+- **7.2 Record:** The latest 20 commits under `net/sched/` show active
+  maintenance across classifiers, qdiscs and actions, including flower’s
+  separate mask-lifetime fix.
 
-**Step 3.5.** Record: Depends only on `hw_restart_disconnect`,
-`ath10k_reconfig_complete()`, and `ieee80211_hw_restart_disconnect()`.
-All three are in `v7.3.6`. `git diff v7.3.6` vs the parent of the
-candidate shows no change to `mac.c` or `hw.h`. Applies as a one-line
-context match.
+### Phase 8 — Impact and risk
 
-## Phase 4: Mailing list
+- **8.1 Record:** Configurations with flower built in or loaded can
+  encounter this defect. The workspace’s current `.config` disables
+  flower. The source tree supports it, and the isolated object build
+  explicitly enabled the module code path.
+- **8.2 Record:** The omitted-mask bug is deterministic for clients that
+  send an ERSPAN key without the outer mask. The inspected iproute2 `tc`
+  implementation synthesizes and sends a same-version mask when its user
+  omits one on the command line. This narrows exposure. Creating the
+  filter requires `CAP_NET_ADMIN` in the relevant network namespace.
+  Deployment frequency is unverified. [iproute2 flower parser](https://g
+  ithub.com/iproute2/iproute2/blob/main/tc/f_flower.c#L1296-L1334) ·
+  [Rtnetlink permission check](/home/sasha/linux-
+  cve/net/core/rtnetlink.c:7068)
+- **8.3 Record:** **MEDIUM severity** for silent traffic
+  misclassification. An overbroad rule can apply its configured action
+  to otherwise matching traffic with the wrong ERSPAN metadata. The in-
+  tree forwarding selftest uses ERSPAN-specific drop rules, illustrating
+  why the distinction matters. The evidence establishes a classifier
+  correctness defect. [ERSPAN forwarding test](/home/sasha/linux-
+  cve/tools/testing/selftests/net/forwarding/tc_flower.sh:679)
+- **8.4 Record:** **High benefit for affected configurations, low
+  regression risk.** The patch restores the requested match during
+  configuration and leaves the per-packet lookup implementation alone.
+  The compatibility cost is rejection of previously accepted,
+  inconsistent key/mask layouts.
 
-`b4 dig` got a lore server error for both the local and upstream hashes.
-A direct lore search found the thread.
+### Phase 9 — Synthesis
 
-**Step 4.1.** Record: https://lore.kernel.org/all/gmail-patch-
-mxdgikns.j83zarqvktvr@linux-foundation.org/ — Linus posted the patch on
-2026-12-07, noted he had already committed it, and asked for comment. No
-NAK. Revisions: one submitted version, which matches `13781efe819f`.
+- **9.1 Record:** The case for backporting rests on the locally verified
+  wrong mask, its direct effect on packet actions, a clean apply, a
+  successful build and passing helper tests. The counterweights are
+  limited reach through ordinary `tc` usage and stricter validation of
+  inconsistent masks. Production prevalence and end-to-end behavior on a
+  booted patched kernel remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
-**Step 4.2.** Record: To Jeff Johnson; Cc `linux-wireless` and `ath10k`.
-Jeff replied on 2026-12-08: "The PN reset is indeed the issue here. I'm
-not sure why the nerd knob wasn't set for that hardware version."
-Qualcomm agreed a follow-up that drops the flag for every chip is
-appropriate. Loic Poulain replied `Reviewed-by` on that follow-up, and
-wrote that behavior on WCN3990 and QCA6174 hw3.2 is unchanged by making
-the disconnect unconditional. Chaitanya Tata reproduced the AP-side drop
-(reorder window and CCMP replay) on hwsim.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Field masks agree with the
+  UAPI layout. Both versions passed isolated tests. Posted v2 carries a
+  testing credit. |
+  | Fixes a real user-visible bug | PASS | A zero field mask
+  demonstrably discards a configured selector during lookup. |
+  | Important issue | PASS | A valid traffic-control rule can silently
+  apply its action too broadly. |
+  | Small and contained | PASS | One file, two private functions, 34
+  insertions and 5 deletions. |
+  | No new feature or API | PASS | Existing ERSPAN attributes gain
+  correct defaults and consistent validation. |
+  | Applies to this tree | PASS | Five clean hunks and a successful
+  local object build. |
 
-**Step 4.3.** Record: No bugzilla or syzbot link. The report is the
-author's laptop: firmware crash every so often, link looks up, no
-traffic, manual reconnect required, gone after a month on this patch.
-Severity is loss of connectivity, not an oops.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  functional correction to an existing classifier.
+- **9.4 Record:** The local defect and the verified correction justify
+  backporting the candidate unchanged.
 
-**Step 4.4.** Record: The follow-up that removes the flag is not in v7.4
-and is not required here. This commit is the mainline fix for the tested
-chip.
+### Verification
 
-**Step 4.5.** Record: A stable-list search for the same words did not
-show a discussion of this commit. No recorded reason to keep it out.
-
-## Phase 5: Call chain
-
-**Step 5.1.** Record: No function body changes. The modified object is
-the `ath10k_hw_params_list[]` initializer. The consumer is
-`ath10k_reconfig_complete()`.
-
-**Step 5.2.** Record: `ath10k_init_hw_params()` selects the row by bus,
-target version, and device id, then copies it into `ar->hw_params`.
-`ath10k_reconfig_complete` is `ieee80211_ops.reconfig_complete`.
-mac80211 calls it after a hardware restart. `ath10k_start()` moves
-`ATH10K_STATE_RESTARTING` to `ATH10K_STATE_RESTARTED` before that
-callback.
-
-**Step 5.3.** Record: On the flagged path the callee is
-`ieee80211_hw_restart_disconnect()` →
-`ieee80211_reconfig_disconnect(...,
-IEEE80211_SDATA_DISCONNECT_HW_RESTART)`. It warns if called outside
-reconfig; this callback runs during reconfig. WCN3990 has used that
-sequence since 2023.
-
-**Step 5.4.** Record: Reachable from normal station operation whenever
-ath10k firmware restarts, and from debugfs `simulate_fw_crash`
-(`drivers/net/wireless/ath/ath10k/debug.c`). No special privilege is
-required for a real firmware crash.
-
-**Step 5.5.** Record: The same flag is already true for WCN3990 and
-false for the other ath10k rows. ath11k and ath12k disconnect stations
-on restart by their own logic. No second QCA6174 hw3.2 PCI row exists.
-The SDIO hw3.2 row is a different entry and is untouched.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: The buggy setting exists at
-`v7.3.6:drivers/net/wireless/ath/ath10k/core.c` line 391,
-`.hw_restart_disconnect = false` on `"qca6174 hw3.2"`. The bug dates to
-the flag's introduction in 2022, which left this chip opted out. Both
-prerequisite commits are in `v7.3.6`.
-
-**Step 6.2.** Record: Clean apply. The `v7.3.6` struct fields around the
-line match the patch context. `mac.c` and `hw.h` match between `v7.3.6`
-and the parent of this change.
-
-**Step 6.3.** Record: `git log -S`/`--grep` on
-`drivers/net/wireless/ath/ath10k/` shows no other change that sets this
-flag for qca6174 hw3.2. `v7.3.6` still has it false.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: `drivers/net/wireless/ath/ath10k/`. Important, not
-core: users of QCA6174 PCI (a common laptop chip, including the XPS 13
-named in the commit).
-
-**Step 7.2.** Record: The driver is mature. The recovery hook has been
-stable since 2023. Recent `core.c` commits are small fixes, not a
-redesign of this table.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific and chip-specific. Only PCI
-devices that match QCA6174 hw3.2's bus, target version, and device id.
-Other ath10k chips keep the old flag.
-
-**Step 8.2.** Record: Trigger is a firmware restart while a station
-interface is up. That happens in ordinary use on this hardware; it can
-also be provoked through `simulate_fw_crash`. Not a privileged-userspace
-memory-safety bug.
-
-**Step 8.3.** Record: Failure mode is a dead association: the AP drops
-data frames because the sequence number and the CCMP PN went backwards.
-Severity HIGH for anyone on this chip (network unusable until a manual
-reconnect). Not a panic or filesystem corruption.
-
-**Step 8.4.** Record: Benefit is high for a widely deployed laptop chip,
-and the maintainer confirmed the PN reset is why the flag should have
-been set. Risk is low: one tested boolean, same helper WCN3990 already
-uses, station vdevs only. After a crash the client reconnects instead of
-sitting associated with no traffic.
-
-## Phase 9: Synthesis
-
-Evidence for backporting: real, repeatedly observed loss of
-connectivity; a month of testing on the affected laptop; maintainer
-confirmation that the packet-number reset is the bug and that this
-hardware should have had the flag; one line; prerequisites already in
-7.3.6; identical context so it applies cleanly; no new API.
-
-Evidence against: the author was unsure whether every ath10k chip should
-disconnect, and the follow-up that does that is not in mainline yet.
-That argues against backporting a broader change. It does not argue
-against this chip-specific line. There was no NAK.
-
-Unresolved: lore's `b4` endpoint failed, so the thread was read via the
-raw mailing-list messages instead. No stable-list nomination for this
-exact commit was found.
-
-Stable-rules checklist:
-
-1. Obviously correct and tested? PASS. One existing flag, exercised for
-   weeks on the hardware, and the maintainer identified the PN reset as
-   the reason.
-2. Fixes a real bug that affects users? PASS. Associated station passes
-   no traffic after firmware restart.
-3. Important? PASS. Silent loss of the network link until a manual
-   reconnect. Same class as the existing WCN3990 hardware-restart quirk.
-4. Small and contained? PASS. One line, one table entry.
-5. No new features or APIs? PASS. Enables an existing mac80211
-   disconnect helper for one chip.
-6. Applies to this tree? PASS. `v7.3.6` has the false flag and the same
-   consumer.
-
-Exception category: hardware quirk for an existing driver.
+| Phase | Verification action and result |
+|---|---|
+| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
+HEAD` and the Makefile. Located the candidate by a path-limited subject
+search and checked its full message and trailers. The matching project
+directory had no memory index. |
+| 2 | Compared both Git blobs, inspected the five hunks, checked
+`--numstat` and read the ERSPAN layout and bitfield setters. `git diff
+--check` passed. |
+| 3 | Used line-limited blame, inspected `79b1011cb33d`, `8e1b3ac47866`,
+`292207809486` and `fee10655709c`, tested ancestry against `HEAD` and
+release tags, and checked path-limited file and author history plus
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, then `-a`, `-w` and `-m` separately. Initial
+archive requests returned HTTP errors, and the combined options were
+rejected. Separate retries recovered the revisions, recipients and v2
+mbox. Read the reviews and linked report, checked archive mirrors, and
+searched the stable-list subject. The Sashiko dashboard fetch exposed
+only its landing page. |
+| 5 | Semcode was unavailable. Source searches and direct reads traced
+both setup callers, zero allocation, tunnel metadata extraction, masked-
+key lookup, action execution, filter dumping and sibling parser
+behavior. |
+| 6 | Compared the working source to `HEAD`, searched local history for
+equivalent fixes, dry-ran the patch, applied it to a temporary copy with
+zero fuzz, and built the patched x86-64 classifier object. |
+| 7 | Checked TC ownership, the `net/sched/` history, Kconfig, Makefile
+wiring and the workspace configuration. |
+| 8 | Read the namespace capability check, iproute2 encoder and
+forwarding selftest. Compiled and ran the actual patched helper with
+stubbed attribute decoding. Both versions passed absent-mask, explicit-
+default, partial-mask, conflicting-version and versionless-mask checks.
+The first harness compile used an overly broad header search path. The
+corrected build passed with warnings treated as errors. |
+| 9 | Compared the findings with the checkout’s stable rules and
+verified upstream ancestry. No live-kernel packet test, hardware-offload
+test or production impact count was verified. |
 
 **YES**
 
- drivers/net/wireless/ath/ath10k/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/sched/cls_flower.c | 39 ++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 34 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
-index 7c2939cbde5f0..286eeaa0854c4 100644
---- a/drivers/net/wireless/ath/ath10k/core.c
-+++ b/drivers/net/wireless/ath/ath10k/core.c
-@@ -388,7 +388,7 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
- 		.tx_stats_over_pktlog = false,
- 		.supports_peer_stats_info = true,
- 		.dynamic_sar_support = true,
--		.hw_restart_disconnect = false,
-+		.hw_restart_disconnect = true,
- 		.use_fw_tx_credits = true,
- 		.delay_unmap_buffer = false,
- 		.mcast_frame_registration = true,
+diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+index 92a7f2d6efc02..32c2e0f60a63e 100644
+--- a/net/sched/cls_flower.c
++++ b/net/sched/cls_flower.c
+@@ -1364,17 +1364,29 @@ static int fl_set_vxlan_opt(const struct nlattr *nla, struct fl_flow_key *key,
+ 
+ static int fl_set_erspan_opt(const struct nlattr *nla, struct fl_flow_key *key,
+ 			     int depth, int option_len,
+-			     struct netlink_ext_ack *extack)
++			     struct netlink_ext_ack *extack, u8 *key_ver)
+ {
+ 	struct nlattr *tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_MAX + 1];
+ 	struct erspan_metadata *md;
+ 	int err;
+ 
+ 	md = (struct erspan_metadata *)&key->enc_opts.data[key->enc_opts.len];
+-	md->version = 1;
+ 
+-	if (!depth)
++	if (!depth) {
++		/* No mask attribute supplied: exact-match every field the
++		 * key set, keyed off the key's own version so the v2 dir/hwid
++		 * bytes are masked without touching the overlapping
++		 * timestamp/sgt bytes of the union (see 292207809486).
++		 */
++		md->version = *key_ver;
++		if (md->version == 1) {
++			memset(&md->u.index, 0xff, sizeof(md->u.index));
++		} else if (md->version == 2) {
++			md->u.md2.dir = 1;
++			set_hwid(&md->u.md2, 0xff);
++		}
+ 		return sizeof(*md);
++	}
+ 
+ 	if (nla_type(nla) != TCA_FLOWER_KEY_ENC_OPTS_ERSPAN) {
+ 		NL_SET_ERR_MSG(extack, "Non-erspan option type for mask");
+@@ -1393,6 +1405,22 @@ static int fl_set_erspan_opt(const struct nlattr *nla, struct fl_flow_key *key,
+ 
+ 	if (tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_VER])
+ 		md->version = nla_get_u8(tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_VER]);
++	else
++		md->version = 1;
++
++	/* The key and mask must describe the same union layout: the
++	 * per-version default below only exact-matches the fields of its own
++	 * version, so a mask version that differs from the key's would
++	 * silently wildcard the key's matched fields.  A mask without a
++	 * version keeps the historical v1 default.
++	 */
++	if (option_len && md->version != *key_ver) {
++		NL_SET_ERR_MSG(extack, "Tunnel key erspan option ver mismatch");
++		return -EINVAL;
++	}
++
++	if (!option_len)
++		*key_ver = md->version;
+ 
+ 	if (md->version == 1) {
+ 		if (!option_len && !tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_INDEX]) {
+@@ -1515,6 +1543,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
+ {
+ 	const struct nlattr *nla_enc_key, *nla_opt_key, *nla_opt_msk = NULL;
+ 	int err, option_len, key_depth, msk_depth = 0;
++	u8 key_ver = 1;
+ 
+ 	err = nla_validate_nested_deprecated(tb[TCA_FLOWER_KEY_ENC_OPTS],
+ 					     TCA_FLOWER_KEY_ENC_OPTS_MAX,
+@@ -1613,7 +1642,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
+ 			key->enc_opts.dst_opt_type = IP_TUNNEL_ERSPAN_OPT_BIT;
+ 			option_len = fl_set_erspan_opt(nla_opt_key, key,
+ 						       key_depth, option_len,
+-						       extack);
++						       extack, &key_ver);
+ 			if (option_len < 0)
+ 				return option_len;
+ 
+@@ -1624,7 +1653,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
+ 			mask->enc_opts.dst_opt_type = IP_TUNNEL_ERSPAN_OPT_BIT;
+ 			option_len = fl_set_erspan_opt(nla_opt_msk, mask,
+ 						       msk_depth, option_len,
+-						       extack);
++						       extack, &key_ver);
+ 			if (option_len < 0)
+ 				return option_len;
+ 
 -- 
 2.53.0
 
