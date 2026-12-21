@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869865;
-	b=kaTehR7+aPVxNg4Z5FL5/DuXWpULHzuFmIJaKY9DCUxbLxdB4GIoT/19oaBMTmgoH0GG
-	 Ls1VRKoB91m7e/FiJUFqoaw+HXhEDdelU5/WVGoA2+XFea/IAi9gULqevNzJTzhIfnDbE
-	 j+J81zK3Q6aBPEYh8+tV5+WU2d/BPEdoWwu+rXxGKTl8S/B2f4NzuWBOF6DNYxaHo+5Mh
-	 FaGKxQlPI5oSmciFQYkOk4b4xWnuE2MptlrG0cx458knYdRUGidSKD1SQ+99pUSUeulA+
-	 i0XLKh1TUCatvSX6HxF2xjKWbFjVSnR6bPRnYTlgaTn2GAurTb3lGOQefGTgSqp9/lA==
+	t=1797869867;
+	b=TRt+2TtLMPLoNoIa3+SG7kMCkv2LtvLCF3QIJ/5cSb4I29isj9MwIh2gSPO9ByxbpbHJ
+	 O9s4t2unUjpPlIDj9JXNqURjokUgPK/E2+TFUSj0mSLrP9CJDl0iUMYybMd0r2nmE3Tmw
+	 4JuUMKXco/7aa1mhniTrLRNnNl0LNnqGbOnycSdm1FRx6O1zCMwl4wIs7eSRCMLX5vWQN
+	 FP4MYXN/ytZWe95qMDpWoU16WBtvuHJVGGsMbLpckxC2FVuDlvEFIit2HgS8uxRNhdrsA
+	 YvPZDjvBVcc2VKvVFjyTibtXDNjqDGvOHtRVUe2hZ74nAZlpP1MhKDc9psE9DptkW/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869867;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zUiWzNNI8e4G9hwlYcL20vl+ZWRT1HLFQJiumkYxzO4=;
-	b=DU+V1puoUoK+Rm8OpVl/eLWfaUIVYmgYyn9oU1UO3CojWzQ0UDtxYaUgPL7cKcJR53/9
-	 xKo+/1zkC8VQSPpgMEuV5vx1Y45p7HPaFzL+CYMwBqSmN7qDe/kKPOgOnj9sDkhvTLp74
-	 FF+7zWw4Y8n4zoRgUXVMFhvPGtYQfpQnnm5GSF+8vja0fCG6f6XfhZNi58Y98z5DvoOE0
-	 VZHCM9F4Vp9dIsRG8idEgR9uJdImM1A7EVIXn4dHmuvVnQudh6DT5JP1+j4RtqXdKyfhh
-	 8PpKYdLkWRWty0kif5KCqmo15F0C4XAdbdVg8hk5Hh0wBocFeSYVjZjhbCUNAdp+oJA==
+	bh=KmsfOq5LgZu7+mdiOXpi69FFhE9vHcRxL7IeBCZIFuQ=;
+	b=WO0thLWps+NMMHM+OqLHeJLu4hnhMExh8q011Tgxn4I34d/0gre5QLP8UR0P++x5z7n4
+	 YIG/pAr6CLLZKStZo1wjfACsz8Mdj/CYpglC3UQ69IpuY9Vemmnk1e/1VVSUGHjwgtSUo
+	 gz8cLgdxTEBBRF23IPA9Znz69q0FA5jJrA0vp1qT329hz1jKWAj8o9vWJwzybcqUjAfs+
+	 6zTJ29h2CnSTTjjDqco6UOTBjqLbAnS86uzy0md6JRZVOu85PnBBdLwP1Jqhc+QcwWJwH
+	 LV4ZO3LtXgtjUO4Q9+2IQWp+tqL2bPGLNTpXvpBju2M1bL5OjrhomEeqWC4FL704xnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="mH/ehytt";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cjGa0oMY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE15606A31A;
-	Mon, 21 Dec 2026 16:17:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F180606A31A;
+	Mon, 21 Dec 2026 16:17:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mH/ehytt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E8FD1F000D9;
-	Mon, 21 Dec 2026 16:17:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cjGa0oMY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24541F000D9;
+	Mon, 21 Dec 2026 16:17:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869864;
-	bh=zUiWzNNI8e4G9hwlYcL20vl+ZWRT1HLFQJiumkYxzO4=;
+	s=korg; t=1797869867;
+	bh=KmsfOq5LgZu7+mdiOXpi69FFhE9vHcRxL7IeBCZIFuQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mH/ehyttmTFP/qLc2MKzggdChdBRKPZ3c3G/5jzp/2hr100FWJxid8E3m8yyxMehy
-	 PCL0I2FnJEPTMrg9tvV7QgMRzO/q2y7CjFYApmoNgOc14MWVx6McK9QC05eTm+Hh8P
-	 mIndOz6T974y40Y32nqeWcrGnt1pgBn2vfZusUC8=
+	b=cjGa0oMYXCckGUEzGIHlLr+Yf0mL5iWuZ+7hs0fVlFkaFe8m3YbRGWVVw8YWSciWm
+	 6wwxAmsdkk5JSxJ6y0dIFqKq4IIua9J94n4PegmRYE2l7cXYF6bMzQAjW3BaHrdJa5
+	 gSi4fLqYi5Pa8HLtzpPDyucnUh4LQBIeoDF/rRSc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jim Mattson <jmattson@google.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH 6.18 206/336] KVM: x86: Cancel the HV timer when updating the divide count
-Date: Mon, 21 Dec 2026 16:52:27 +0100
-Message-ID: <20261221155108.161687495@linuxfoundation.org>
+	Ben Avison <bavison@riscosopen.org>,
+	Marc Zyngier <maz@kernel.org>
+Subject: [PATCH 6.18 207/336] KVM: arm64: Give AArch32 guests CLIDR reads the vCPUs CLIDR_EL1
+Date: Mon, 21 Dec 2026 16:52:28 +0100
+Message-ID: <20261221155108.185435650@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,73 +67,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Ben Avison <bavison@riscosopen.org>
 
-commit ea0a7cfb015be119b1ba9cf47ce30ca2509bbeb6 upstream.
+commit 1eca9d70e9e04e5cbd3a9efc927013b4e94ad889 upstream.
 
-When updating the divide count in response to a TDCR write, cancel the
-backing host timer regardless of whether the APIC timer is using the HV
-timer or an hrtimer.  KVM needs to ensure the hrtimer is canceled before
-"restarting" the timer, otherwise KVM could clobber hrtimer's rbtree if
-the hrtimer expires while it's being (re)programmed on a different pCPU.
+Since commit 7af0c2534f4c ("KVM: arm64: Normalize cache configuration"),
+access_clidr() returns __vcpu_sys_reg(vcpu, r->reg), but the cp15_regs[]
+entry for the AArch32 CLIDR (MRC p15, 1, <Rt>, c0, c0, 1) names no
+register, so r->reg is 0 (__INVALID_SYSREG__) and a 32-bit EL1 guest
+reads 0: no caches, LoC 0. The register is trapped (HCR_EL2.TID2, or
+TID4 with FEAT_EVT), so the hardware's value never shows either. The
+AArch32 CLIDR is architecturally mapped to CLIDR_EL1[31:0], so it should
+read what the vCPU's CLIDR_EL1 holds, as 64-bit guests already do. Name
+CLIDR_EL1 in the entry, as its neighbour CSSELR does with CSSELR_EL1.
 
-If the new target expiration would cause start_hv_timer() to fail, e.g. due
-to a too-large deadline, and the vCPU is preempted and migrated multiple
-times between updating the expiration and reprogramming the timer, it's
-possible for KVM to modify the hrtimer after its been already been armed,
-resulting in KVM corrupting the rbtree.
+Seen on a Raspberry Pi 4 (Cortex-A72) with QEMU -cpu host,aarch64=off:
+my guest kernel stops in its CPU set-up because CLIDR doesn't report
+separate L1 instruction and data caches. With this patch the guest reads
+0x09200003 (separate L1 I and D; LoUIS, LoC and LoUU 1), the value KVM
+fabricates for CLIDR_EL1 on that machine.
 
-  pCPU0                                | pCPU1
-  -------------------------------------+-------------------------------------
-  hv_timer_in_use = true
-  kvm_lapic_reg_write(APIC_TDCR)       |
-    hrtimer_cancel() # no-op           |
-    update_target_expiration()         |
-    <preempted, migrated to pCPU1>     |
-                                       | kvm_arch_vcpu_load()
-                                       |   kvm_lapic_restart_hv_timer()
-                                       |     start_hv_timer() # returns -ERANGE
-                                       |     start_sw_timer()
-                                       |       cancel_hv_timer()
-                                       |       hrtimer_start()
-                                       | <preempted, migrated to pCPU0>
-                                       |
-                                       | __run_hrtimer()
-                                       |   <unlocks hrtimer base>
-                                       |   apic_timer_fn()
-  restart_apic_timer()                 |
-    start_hv_timer() # -ERANGE, again  |
-    start_sw_timer()                   |
-      start_sw_period()                |
-        hrtimer_start()                |
-          <enqueues in pCPU1's rbtree> |
-                                       |     hrtimer_set_expires()
-                                       |     <corrupts pCPU1's rbtree>
+The bug was found, and this patch written, with the help of an AI coding
+assistant (Claude, in Claude Code); I have reviewed and tested it.
 
-For obvious reasons, use cancel_apic_timer() to ensure the hrtimer isn't
-rearmed due to falling back from the HV timer.
-
-Fixes: c301b909e4b9 ("KVM: LAPIC: Apply change to TDCR right away to the timer")
+Fixes: 7af0c2534f4c ("KVM: arm64: Normalize cache configuration")
 Cc: stable@vger.kernel.org
-Reported-by: Jim Mattson <jmattson@google.com>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261216154456.93771-9-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Ben Avison <bavison@riscosopen.org>
+Link: https://patch.msgid.link/20261201225016.62335-1-bavison@riscosopen.org
+Signed-off-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/kvm/lapic.c |    2 +-
+ arch/arm64/kvm/sys_regs.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/arch/x86/kvm/lapic.c
-+++ b/arch/x86/kvm/lapic.c
-@@ -2627,7 +2627,7 @@ static int kvm_lapic_reg_write(struct kv
- 		update_divide_count(apic);
- 		if (apic->divide_count != old_divisor &&
- 				apic->lapic_timer.period) {
--			hrtimer_cancel(&apic->lapic_timer.timer);
-+			cancel_apic_timer(apic);
- 			update_target_expiration(apic, old_divisor);
- 			restart_apic_timer(apic);
- 		}
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -4593,7 +4593,7 @@ static const struct sys_reg_desc cp15_re
+ 	{ CP15_PMU_SYS_REG(DIRECT, 0, 14, 15, 7), .access = access_pmu_evtyper },
+ 
+ 	{ Op1(1), CRn( 0), CRm( 0), Op2(0), access_ccsidr },
+-	{ Op1(1), CRn( 0), CRm( 0), Op2(1), access_clidr },
++	{ Op1(1), CRn( 0), CRm( 0), Op2(1), access_clidr, NULL, CLIDR_EL1 },
+ 
+ 	/* CCSIDR2 */
+ 	{ Op1(1), CRn( 0), CRm( 0),  Op2(2), undef_access },
 
 
