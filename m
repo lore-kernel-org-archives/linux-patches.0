@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873500;
-	b=33fZfV+2lN9l5sGzGrcluiGgvBqWqVrvMhZfKIozhcJVD5nwdWtL0P6YPUEpyw8KXn1n
-	 Q1JoQQ6CbdrAE8iz3InwCk5FQA4rHiOK+06DyBdnrzcobqL/YYcC/Btu8crk66f5C5VZS
-	 jQnk8C/Ikk8ZpAre76KAf+H+OnEAyT/PaNNDVvvTbaE6tZaw3ZtwYYa0jGy1LJN25hr5F
-	 9aMHH6/vO8uFbVzZwTWw3IwHSkYCTV02PParnFJiMLt2MG1ww02Am6cCYNlkxwOEBMq/o
-	 kuMpkLAPrtAnUGu/Zv95l8jwPeBBU1rG0mdFe6kzYDJn6j60hzoivkFcwn6cx248Ikg==
+	t=1797873502;
+	b=mH+CsRrZeHVCEDVHuODCmVlRCm2dq4XLA9oo33hPpf5r7ailHm8AtF+X3lt9qm+EYO7A
+	 FGPUtozJeM8RZQwELt47fcvK7U5nXtDOE2OM+rlqGss4L+EM0b8NAwpPSfKinjLe2tGja
+	 +bXupeAWMi122N70rBXoRkK4oYf9q3DO3vXVlVHGSfFlWHwr42abfQwWQubSFW4x8bcjm
+	 Lymny11dzpuOSiEZLJZs/4nsnuACJaBnlKT/tECYz5RM2QcjtRlugUcmLCaJ2OoGRSi0y
+	 DMTDG/kgJ6FA3+OTCK7LuubbI7DBVH5nBp/ilDva2syJQxwv33s+6In5+llQCWs3V0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bsI+kKm0WOKoiHNir4QZKaM5q9KOxyfdOXmCxD8cru4=;
-	b=CUDIKNwB/a/C3oU7xQZ6iibFQuOxEV1XYbGa+Vsq4LoSBONgylPnpdg/28VyMerTeP2m
-	 1ostnPhoYrxbbK2bZyKZbRmKWBGHnpHRQ9T4eRq/XMwBO0yHXmysyrxsqvWTYFQDqfXDD
-	 QXf/X8paWCT3M5BmmdNQdLKccMYFmaxCuHbW30Iw6mvna4k3Qxy+PRHr36NiCYGkTGEsa
-	 FDZZvXJuQZ5hy6/yo3ooTIqMimly8zSHAZ+34HyJOf+Nz2U7/gVor3T7ZHm8L/Fhz7bBe
-	 f5KrH1P+iDH5v+QC3OZhammyoIKvyd3q7YtTCCDfu0Wrs2NoJ7mP//l4rcs+A9M05Bg==
+	bh=gRp58gpJaxeYynJ+CYuT0SdJfFKE058U3ZLBzbKoiOg=;
+	b=Q4ZxndDrI5JYZixKM7NEDIpu5JIhOPwvlEXCnv9vlTJ4v4UAzJPEtlG6ivGfMmwI6Tji
+	 pHp2q9zMWtG+ExRiAKw/l+RHZBQg+VAhhaw1Kj4S5GaUAESDg7DTVMhACNCugDWW05Fj9
+	 vND0YiuDeRsKVxe/mU96ovOhedfeHnYQ2Yw3uUfMJyLNyyVZGwfFoTAk2nG51X8kKZcoi
+	 FYpsKYjWmTpleH8lKqx6khGQb0N+afpuldxmEzYJqFqS3xJ6O1DC3fSvRXy0HNBjFz6cI
+	 7k4Pi15AdG4JoHuvO5hHnvCxoYQ7Z4MEU4chDuwczYmIC1urVTYvPWw4OAwH6aURoGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UET2W4em;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2djAsxj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA7F6073B6F;
-	Mon, 21 Dec 2026 17:18:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 155D76073B78;
+	Mon, 21 Dec 2026 17:18:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UET2W4em
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42C0C1F000DC;
-	Mon, 21 Dec 2026 17:18:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2djAsxj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B150D1F000DA;
+	Mon, 21 Dec 2026 17:18:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873500;
-	bh=bsI+kKm0WOKoiHNir4QZKaM5q9KOxyfdOXmCxD8cru4=;
+	s=k20260515; t=1797873501;
+	bh=gRp58gpJaxeYynJ+CYuT0SdJfFKE058U3ZLBzbKoiOg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UET2W4emtS1mTij4FRYsGZL3tt4Dq8766mhf1yc/ocpnUgRs3WUUtf4she/K5XXYe
-	 9glYPhd7yGE7lpVab61HPNmYK8tDXl+WT+SWcxSIHoAGQHXH7KevwPL+EGf55+p/qE
-	 1gYj6XElhE95p5TI6wIuJAIPUfhN8CJHIOL7vgBNJeO9eTFW3rQhUOjjbx1wY61M5O
-	 W0LY1hade7DysIfcSEvxILv0lWx7nnk7ubCtz8SMKpBB16ZZjOpjrTKm6338SDOvFm
-	 cL6k3sRFtWxNoY1ALEmPyyoQTxIXVW+8Kf0XiUoq2pazBXnYRO39K8n2i6EXQZbFFU
-	 bDjgn0T9qL2Tg==
+	b=m2djAsxjxwzZtblQiGKkHJCqWazggQurzyEQx89kYNVlKBK4GC99yzr4oQk5Z42/L
+	 FLX9Es8kwUqEwoPeX/H0IC1ryJrW0HmKrzvLE04UYZSgp0XeSJ7sYClSRAEbKiMBk6
+	 js6w6tLfY8sQEQsmNoPyR4V7vF0GFWxsOXuavVa0g6JkH6YOnWlkj9lDj9Lwh5LvNB
+	 rPxP1+DiK8wEkXh+XPmhfm2waa01fki4pcm+BVp5u5d+7HoBVdK1IZwQFB2ST/oNJq
+	 dpwjg6aj71eoIkmJogyv6/goL26gTEpRtLzEXL04oJ9CouBIBMTScviDXlDzwMG1K6
+	 lTFV44c552Oag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Jan Kara <jack@suse.cz>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	mark@fasheh.com,
+	jlbec@evilplan.org,
+	ocfs2-devel@oss.oracle.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: emux: Guard the OSS argument during port initialization
-Date: Mon, 21 Dec 2026 11:51:18 -0500
-Message-ID: <20261221171316.1184659-163-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ocfs2: Refuse to enable ocfs2 format for another filesystem
+Date: Mon, 21 Dec 2026 11:51:19 -0500
+Message-ID: <20261221171316.1184659-164-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,401 +71,356 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Jan Kara <jack@suse.cz>
 
-[ Upstream commit d6e4158d92936987d963040c8ae2657a328459b8 ]
+[ Upstream commit 6a35b82f8ef70e0129344ece5bbe5bca76acd886 ]
 
-The OSS argument must be non-NULL before reset_port_mode() writes its
-event_passing field. snd_emux_open_seq_oss() assigns p->oss_arg only
-after snd_emux_create_port() attaches the writable sequencer port, so
-this field is still NULL when the callback first becomes reachable.
+It is possible to issue Q_QUOTAON quotactl(2) e.g. for ext4 filesystem
+requesting to enable quota using ocfs2 quota format. With suitable
+passed arguments this can get upto ocfs2_local_check_quota_file() where
+the passed superblock is from the ext4 filesystem and that can cause all
+sorts of interesting things, most likely crashes. As ocfs2 quotas are
+specific to ocfs2 filesystem, verify we are indeed enabling quotas
+there.
 
-With sequencer OSS and an EMUX provider enabled, another sequencer
-client can learn the new address from a PORT_START announcement and
-send a direct SNDRV_SEQ_EVENT_OSS channel-mode command, with marker
-0xfe and command byte 0x8a. The following ordering is possible:
-
-  OSS opener                        Sequencer writer
-  snd_emux_create_port()
-    snd_seq_event_port_attach()
-      publish port, announce
-                                    receive PORT_START
-                                    snd_seq_write()
-                                      snd_emux_event_oss_input()
-                                        reset_port_mode()
-                                          write via NULL oss_arg
-  p->oss_arg = arg
-
-The callback's write precedes the opener's assignment. The core's port
-reference keeps the private data allocated but does not wait for its
-initialization. The write therefore dereferences NULL and can panic the
-kernel, as shown by the report below.
-
-Take a single READ_ONCE() snapshot of oss_arg and update event_passing
-only when that snapshot is non-NULL. Pair it with WRITE_ONCE() in the
-open path, so the check and write use the same pointer despite
-concurrent initialization. The open path still sets the initial mode
-after assigning the argument, and subsequent channel-mode events retain
-their existing handling.
-
-KASAN report as below:
-
-    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000003: 0000 [#1] SMP KASAN NOPTI
-    KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
-    CPU: 2 UID: 0 PID: 495 Comm: fixture Tainted: G           O        7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
-    Tainted: [O]=OOT_MODULE
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    RIP: 0010:snd_emux_event_oss_input+0xa76/0xdd0
-    Code: fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 e1 02 00 00 48 b8 00 00 00 00 00 fc ff df 48 8b 5d 78 48 8d 7b 18 48 89 fa 48 c1 ea 03 <0f> b6 04 02 84 c0 74 08 3c 03 0f 8e 40 03 00 00 c7 43 18 00 00 00
-    RSP: 0018:ffff88810a937888 EFLAGS: 00010216
-    RAX: dffffc0000000000 RBX: 0000000000000000 RCX: ffffffff84f391b2
-    RDX: 0000000000000003 RSI: 0000000000000000 RDI: 0000000000000018
-    RBP: ffff8881179fc000 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff89444257 R11: ffff888107dd3a00 R12: 1ffff11021526f17
-    R13: 0000000000000000 R14: 0000000000000001 R15: ffff888112cda000
-    FS:  00007fdd13c9f780(0000) GS:ffff8881fd826000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: 00007fdd13e2f943 CR3: 00000001057ba005 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Call Trace:
-     <TASK>
-     ? __pfx_snd_emux_event_oss_input+0x10/0x10
-     ? snd_seq_port_use_ptr+0x40/0x170
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? find_held_lock+0x2b/0x80
-     ? snd_seq_port_use_ptr+0x10c/0x170
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x280
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_snd_emux_event_oss_input+0x10/0x10
-     __snd_seq_deliver_single_event+0x105/0x1a0
-     ? snd_seq_port_use_ptr+0x111/0x170
-     snd_seq_deliver_single_event+0x2fc/0x770
-     ? __pfx_snd_seq_deliver_single_event+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? add_lock_to_list+0x9d/0x1e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? check_prev_add+0x34c/0xe80
-     snd_seq_deliver_event+0x45a/0x760
-     ? __pfx_snd_seq_deliver_event+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_acquire+0x17b/0x2f0
-     snd_seq_client_enqueue_event.constprop.0+0x278/0x430
-     ? __pfx_snd_seq_client_enqueue_event.constprop.0+0x10/0x10
-     ? __might_fault+0xdd/0x190
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __might_fault+0x14e/0x190
-     ? _raw_spin_unlock_irq+0x28/0x50
-     snd_seq_write+0x30a/0x5e0
-     ? __pfx_snd_seq_write+0x10/0x10
-     ? selinux_file_permission+0x122/0x570
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? security_file_permission+0x26/0x80
-     vfs_write+0x25a/0x1010
-     ? __pfx_snd_seq_write+0x10/0x10
-     ? __pfx_vfs_write+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? trace_hardirqs_on+0x18/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __call_rcu_common.constprop.0+0x5c1/0xbd0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __fput+0x5ba/0xa60
-     ksys_write+0x1b7/0x200
-     ? __pfx_ksys_write+0x10/0x10
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-    RIP: 0033:0x7fdd13d31687
-    Code: 48 89 fa 4c 89 df e8 58 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-    RSP: 002b:00007fff073e9f20 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-    RAX: ffffffffffffffda RBX: 00007fdd13c9f780 RCX: 00007fdd13d31687
-    RDX: 000000000000001c RSI: 00007fff073e9fc0 RDI: 0000000000000003
-    RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
-    R10: 0000000000000000 R11: 0000000000000202 R12: 0000561260c48082
-    R13: 0000561260c48011 R14: 0000561260c4809d R15: 0000000000000002
-     </TASK>
-    Modules linked in: snd_emux_validation(O)
-    ---[ end trace 0000000000000000 ]---
-    RIP: 0010:snd_emux_event_oss_input+0xa76/0xdd0
-    Code: fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 e1 02 00 00 48 b8 00 00 00 00 00 fc ff df 48 8b 5d 78 48 8d 7b 18 48 89 fa 48 c1 ea 03 <0f> b6 04 02 84 c0 74 08 3c 03 0f 8e 40 03 00 00 c7 43 18 00 00 00
-    RSP: 0018:ffff88810a937888 EFLAGS: 00010216
-    RAX: dffffc0000000000 RBX: 0000000000000000 RCX: ffffffff84f391b2
-    RDX: 0000000000000003 RSI: 0000000000000000 RDI: 0000000000000018
-    RBP: ffff8881179fc000 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff89444257 R11: ffff888107dd3a00 R12: 1ffff11021526f17
-    R13: 0000000000000000 R14: 0000000000000001 R15: ffff888112cda000
-    FS:  00007fdd13c9f780(0000) GS:ffff8881fd826000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: 00007fdd13e2f943 CR3: 00000001057ba005 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Kernel panic - not syncing: Fatal exception
-    Kernel Offset: disabled
-    Rebooting in 1 seconds..
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Link: https://patch.msgid.link/pm-pmb-f8d6ccb28f196910444f-v2-c253bf022b6e954a7bdc@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Link: https://patch.msgid.link/20260903090508.1360863-3-jack@suse.cz
+Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: **YES** for 7.3.6. This is upstream commit d6e4158d9293
-("ALSA: emux: Guard the OSS argument during port initialization"). It is
-in mainline from v7.4-rc1, and `git apply --check` shows it applies
-cleanly to this tree.
+The checked-out tree is Linux 7.3.6. `Q_QUOTAON` can run the ocfs2 quota
+checker against another filesystem’s superblock, and this 4-line guard
+is not in the tree.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Subject.** Record: subsystem "ALSA: emux"; verb "Guard", which
-  is a hidden-fix verb; claimed intent is to stop a NULL `oss_arg`
-  dereference while the port is being set up.
-- **1.2 Tags.** Record: no Fixes:, no Reported-by:, no Cc: stable. The
-  tags are `Assisted-by: LLM`, the author's SoB (Cen Zhang), a Link: to
-  `pm-pmb-f8d6ccb28f196910444f-v2-c253bf022b6e954a7bdc@gmail.com`, and
-  the maintainer's SoB (Takashi Iwai). No Tested-by: or Reviewed-by:.
-- **1.3 Body.** Record:
-  - `snd_emux_open_seq_oss()` attaches a writable sequencer port before
-    it sets `p->oss_arg`.
-  - Another sequencer client can send an `SNDRV_SEQ_EVENT_OSS` channel-
-    mode command to that port during the gap. That command calls
-    `reset_port_mode()`, which writes `port->oss_arg->event_passing`
-    through a NULL pointer.
-  - A full KASAN null-ptr-deref oops with "Kernel panic - not syncing"
-    is included. It was hit through `snd_seq_write()` → `vfs_write()`,
-    so it starts from a write syscall.
-  - The reproducer used an out-of-tree fake EMUX provider module
-    (`snd_emux_validation(O)`) on 7.2-rc6.
-- **1.4 Hidden fix?** Record: not hidden. It is an explicit crash fix
-  for a race-driven NULL dereference.
+**Step 1.1**
+Record: [ocfs2] [Refuse] [reject the ocfs2 quota format unless the
+superblock is actually ocfs2]
+
+**Step 1.2**
+Record: Tags present:
+- Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com> (OCFS2
+  maintainer)
+- Link: https://patch.msgid.link/20260903090508.1360863-3-jack@suse.cz
+- Signed-off-by: Jan Kara <jack@suse.cz> (DISKQUOTA maintainer)
+- No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable on this
+  patch. That absence is expected for this review.
+
+The lore thread shows this is `[PATCH v2 1/2]`. The sibling, `[PATCH v2
+2/2] shmem: Refuse to enable tmpfs format for another filesystem`,
+carries `Reported-by: Farhad Alemi` and a panic reproducer. This ocfs2
+patch does not.
+
+**Step 1.3**
+Record: `quotactl(Q_QUOTAON)` can ask for format `QFMT_OCFS2` on a non-
+ocfs2 filesystem such as ext4. Control reaches
+`ocfs2_local_check_quota_file()` with that foreign superblock. The
+author states that this causes “all sorts of interesting things, most
+likely crashes,” because ocfs2 quota ops then treat the foreign
+superblock and inode as ocfs2 objects. No kernel version range is named.
+Root cause given by the author: the format is registered globally and
+the checker never verifies `sb` is ocfs2.
+
+**Step 1.4**
+Record: This is an explicit bug fix, not a hidden one. The subject verb
+“Refuse” adds a missing safety check.
 
 ## Phase 2: Diff analysis
 
-- **2.1 Inventory.** Record: one file, `sound/synth/emux/emux_oss.c`,
-  about +10/−3 lines. Functions touched: `snd_emux_open_seq_oss()` and
-  `reset_port_mode()`. A single-file surgical fix.
-- **2.2 Flow.** Record:
-  - Open path: `p->oss_arg = arg` becomes `WRITE_ONCE(p->oss_arg, arg)`.
-  - `reset_port_mode()`: before, both branches dereferenced
-    `port->oss_arg` with no check. After, it reads one `READ_ONCE()`
-    snapshot and writes `event_passing` only if that snapshot is non-
-    NULL.
-  - Everything else is unchanged: port_mode, drum_flags and volume_atten
-    are still set as before.
-- **2.3 Mechanism.** Record: a NULL pointer dereference caused by a
-  publish-before-init race. The port becomes reachable through
-  `snd_seq_event_port_attach()` before `oss_arg` is assigned.
-- **2.4 Quality.** Record:
-  - The fix is obviously correct and minimal.
-  - If an early event slips through, its `event_passing` update is
-    skipped. The open path then calls `reset_port_mode(p,
-    arg->seq_mode)` after assigning `oss_arg`, which sets the correct
-    final state anyway.
-  - No locking is added and no API changes. Regression risk is close to
-    zero.
+**Step 2.1**
+Record: `fs/ocfs2/quota_local.c`, +4/0. Function modified:
+`ocfs2_local_check_quota_file()`. Single-file surgical fix.
+
+**Step 2.2**
+Record: Before, the function immediately calls
+`ocfs2_read_quota_block()` on `sb_dqopt(sb)->files[type]`, then
+`ocfs2_get_system_file_inode(OCFS2_SB(sb), ...)`. After, if `sb->s_magic
+!= OCFS2_SUPER_MAGIC` it `goto out_err` while `ret` is still 0, `bh` is
+NULL, and `ginode` is NULL. That is the failure path already used for a
+bad quota-file header. `dquot_load_quota_sb()` treats a 0 return from
+`check_quota_file()` as `-EINVAL`. `brelse(NULL)` and `iput(NULL)` are
+both no-ops. Legitimate ocfs2 mounts set `sb->s_magic =
+OCFS2_SUPER_MAGIC` in `ocfs2_fill_super()` and are unchanged.
+
+**Step 2.3**
+Record: [memory safety / type confusion] The checker casts
+`sb->s_fs_info` through `OCFS2_SB()` and the quota inode through
+`OCFS2_I()` (`container_of` to `struct ocfs2_inode_info`). On a foreign
+filesystem those casts are wrong. A short quota file hits
+`ocfs2_error()` → `ocfs2_handle_error()`, which `spin_lock()`s
+`osb->osb_lock` inside the foreign `s_fs_info` and, on the default path,
+sets `SB_RDONLY` on that superblock. A large enough file instead
+`down_read_trylock()`s `OCFS2_I(inode)->ip_alloc_sem` and continues into
+`ocfs2_read_virt_blocks()` / `ocfs2_extent_map_get_blocks()`.
+
+**Step 2.4**
+Record: Obviously correct and minimal. `OCFS2_SUPER_MAGIC` is already
+visible: `quota_local.c` includes `ocfs2_fs.h`, which includes
+`linux/magic.h`. No API, locking, or data-structure change. Regression
+risk is limited to refusing a cross-filesystem format that cannot work.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** Record: lines 124–154 come from `^1da177e4c3f41`
-  (2.6.12-rc2, 2005), except the `reset_port_mode` signature, which is
-  03da312ac080b4 (2005). The bug has existed since the start of git
-  history.
-- **3.2 Fixes: tag.** Record: none present. The buggy code is original,
-  so every stable tree has it.
-- **3.3 File history.** Record: recent changes to this file are cosmetic
-  (strscpy, print API, constify). There are no prerequisites and no
-  series. The fix is standalone.
-- **3.4 Author.** Record: Cen Zhang is a regular contributor of ALSA
-  race fixes, for example "ALSA: seq: oss: Serialize readq reset state
-  with q->lock" and "ALSA: seq: avoid stale FIFO cells during resize".
-  Not the maintainer. The maintainer applied the patch.
-- **3.5 Dependencies.** Record: none. `READ_ONCE`/`WRITE_ONCE` exist in
-  this tree, and the patch applies cleanly.
+**Step 3.1**
+Record: The unguarded function body comes from `9e33d69f553aaf` (“ocfs2:
+Implementation of local and global quota file handling”, 2009-01-05).
+`git merge-base --is-ancestor` confirms that commit is in this tree.
+`git blame` shows no later magic check.
+
+**Step 3.2**
+Record: No Fixes: tag. The missing check dates from the original quota
+implementation, not from a recent regression.
+
+**Step 3.3**
+Record: Recent history of `fs/ocfs2/quota_local.c` is unrelated quota-
+recovery and validation work (`285d5188187af`, `5778be09eab71`,
+`cd3119eb1ebf8`, and others). None adds a superblock-type check. `git
+log -S 's_magic != OCFS2_SUPER_MAGIC' -- fs/ocfs2/quota_local.c` is
+empty. Standalone patch; the shmem sibling touches `mm/shmem_quota.c`
+only.
+
+**Step 3.4**
+Record: Jan Kara is the DISKQUOTA maintainer (`MAINTAINERS` DISKQUOTA,
+`fs/quota/`) and the original author of this function. Joseph Qi is an
+OCFS2 maintainer and reviewed v2.
+
+**Step 3.5**
+Record: No prerequisite commit. The hunk does not depend on the shmem
+patch. `QFMT_OCFS2` is already `3` in `include/uapi/linux/quota.h`, and
+`ocfs2_quota_format` is registered from `ocfs2_init()`.
 
 ## Phase 4: Mailing list
 
-- **4.1 Thread.** Record:
-  - `b4 dig` finds a single revision, posted 2026-10-14 to linux-sound
-    and LKML.
-  - The only reply is Takashi Iwai: "Applied to for-next branch.
-    Thanks."
-  - No NAKs, no concerns raised.
-- **4.2 Reviewers.** Record: sent to perex, tiwai, linux-sound and LKML.
-  The subsystem maintainer applied it.
-- **4.3 Bug report.** Record: no external report. The KASAN trace in the
-  commit message is the author's own reproduction.
-- **4.4 Related patches.** Record: standalone; not part of a series.
-- **4.5 Stable discussion.** Record: a lei search found no stable thread
-  with this subject and no objection to backporting.
+**Step 4.1**
+Record: `b4 dig` cannot match a hash because this commit is not in the
+tree. The Link message is on lore as `[PATCH v2 1/2]` (Message-ID
+`20260903090508.1360863-3-jack@suse.cz`). Thread:
+https://lore.kernel.org/all/20260903090508.1360863-3-jack@suse.cz/
 
-## Phase 5: Code semantics
+Cover letter (`20260903090053.13120-1-jack@suse.cz`): ocfs2 and tmpfs
+quota formats crash when enabled on the wrong filesystem; found by fuzz
+testing. v1 used `s_type`; v2 switched to `s_magic` after Hugh Dickins’s
+comment. Joseph Qi replied `Reviewed-by` on v2. No NAK. No Cc: stable in
+the thread. The committed text matches v2, which is the latest revision.
 
-- **5.1 Functions.** Record: `snd_emux_open_seq_oss()` and
-  `reset_port_mode()`.
-- **5.2 Callers.** Record: `reset_port_mode()` is called from the open
-  path (line 129) and from `emuspec_control()` (line 384).
-  `emuspec_control()` is called from `snd_emux_event_oss_input()`, which
-  is the event_input callback of the OSS port.
-- **5.3 Callees.** Record: nothing beyond simple field writes on the
-  port and on `oss_arg`.
-- **5.4 Reachability.** Record:
-  - The OSS port is created with `SNDRV_SEQ_PORT_CAP_WRITE`
-    (`emux_seq.c:152`). `check_port_perm()` only checks capability bits,
-    so a direct write to the port works without a subscription.
-  - `SNDRV_SEQ_EVENT_OSS` is 51, and `snd_seq_ev_is_reserved()` only
-    rejects types ≥150, so userspace may send it.
-  - Path: `write(/dev/snd/seq)` → `snd_seq_write` → deliver →
-    `snd_emux_event_oss_input` → `emuspec_control` → `reset_port_mode`.
-  - Any user with sequencer access can trigger it, which normally means
-    the audio group or console user, not root. That user opens
-    `/dev/sequencer` in one thread and writes in another.
-- **5.5 Similar patterns.** Record: `oss_arg` is used only in
-  `reset_port_mode()`, so this patch covers every NULL-able access.
+**Step 4.2**
+Record: To: linux-fsdevel. Cc: linux-mm, ocfs2-devel, Joseph Qi, Hugh
+Dickins, Baolin Wang, Farhad Alemi. The OCFS2 maintainer reviewed this
+patch.
 
-## Phase 6: This tree (7.3.6)
+**Step 4.3**
+Record: The attached reproducer and `Reported-by: Farhad Alemi` belong
+to the shmem patch (format id `QFMT_SHMEM`). It mounts ext4 with
+`usrquota` and calls `quotactl(Q_QUOTAON, ..., QFMT_SHMEM, ...)`, and
+the reporter confirmed that patch stops the panic. The cover letter
+applies the same crash class to ocfs2. There is no separate ocfs2 stack
+trace in the thread.
 
-- **6.1 Buggy code present?** Record: yes. `git describe` gives v7.3.6,
-  and lines 127 and 142–154 are identical to the pre-image of the patch.
-- **6.2 Backport difficulty.** Record: clean apply.
-- **6.3 Related fixes already here?** Record: none.
+**Step 4.4**
+Record: Series is two independent checks. Patch 2/2 is not required to
+build or apply patch 1/2. In this tree `shmem_check_quota_file()` still
+returns 1 unconditionally, so the sibling bug is also unfixed, but that
+does not gate this patch.
+
+**Step 4.5**
+Record: UNVERIFIED whether stable@ discussed this patch. The fsdevel
+thread contains no stable nomination and no reason to exclude it.
+
+## Phase 5: Call chain
+
+**Step 5.1**
+Record: Only `ocfs2_local_check_quota_file()` is modified. It is the
+`.check_quota_file` method of `ocfs2_format_ops` (`qf_fmt_id =
+QFMT_OCFS2`).
+
+**Step 5.2**
+Record: Caller is `dquot_load_quota_sb()` →
+`fmt->qf_ops->check_quota_file(sb, type)`. That is reached from
+`dquot_load_quota_inode()` → `dquot_quota_on()` → `ext4_quota_on()` →
+`quota_quotaon()` → `do_quotactl()` → `SYSCALL_DEFINE4(quotactl)`.
+ext4’s `quotactl_ops` has `quota_on` and no `quota_enable`, so
+`Q_QUOTAON` passes the user format id through. The same `quota_on`
+pattern exists for ext2, jfs, and f2fs. `quotactl_fd(Q_QUOTAON)` passes
+`ERR_PTR(-EINVAL)` and returns before `quota_on` on ext4.
+
+**Step 5.3**
+Record: On the bad path the new code calls nothing. The path it skips
+calls `ocfs2_read_quota_block()` (which uses `OCFS2_I()` and
+`ocfs2_read_virt_blocks()`), `ocfs2_error()` / `ocfs2_handle_error()`
+(`spin_lock` on `osb->osb_lock`, may set `SB_RDONLY` or panic if the
+misread mount flags include `OCFS2_MOUNT_ERRORS_PANIC`), and
+`ocfs2_get_system_file_inode(OCFS2_SB(sb), ...)`.
+
+**Step 5.4**
+Record: Reachable from `quotactl(2)` by a caller with `CAP_SYS_ADMIN`
+(`check_quotactl_permission()`). Preconditions verified in this tree:
+the target filesystem must implement `quota_on` and be mounted with
+quotas (ext4’s `ext4_quota_on()` returns `-EINVAL` without `QUOTA`);
+`CONFIG_OCFS2_FS` must be built in or the ocfs2 module already loaded.
+`INIT_QUOTA_MODULE_NAMES` lists only `quota_v1` and `quota_v2`, so
+format id 3 does not autoload ocfs2. Once the module is loaded,
+`register_quota_format(&ocfs2_quota_format)` makes the ops global.
+
+**Step 5.5**
+Record: The same missing check is in `shmem_check_quota_file()` in this
+tree. v1 and v2 quota formats are generic and are not part of this fix.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`, released 2026-11-23). `ocfs2_local_check_quota_file()` is
+present and has no magic check. The bug has been in this lineage since
+the 2009 quota implementation.
+
+**Step 6.2**
+Record: Clean context apply. The lines around the insertion point match
+the v2 hunk. No rework needed.
+
+**Step 6.3**
+Record: No earlier fix for this check in `fs/ocfs2/quota_local.c`.
 
 ## Phase 7: Subsystem
 
-- **7.1 Subsystem.** Record: ALSA synth, EMUX (emu10k1 SB Live/Audigy,
-  SB AWE). PERIPHERAL. Requires `CONFIG_SND_SEQUENCER_OSS` plus an EMUX
-  driver.
-- **7.2 Activity.** Record: mature, low churn.
+**Step 7.1**
+Record: [filesystems / ocfs2 quota, entered from the VFS quota syscall]
+[IMPORTANT]. The crash lands on whatever filesystem `quotactl` targeted
+(ext4 and the other `quota_on` filesystems), not only on ocfs2 mounts.
+It only exists when ocfs2 quota format is registered.
+
+**Step 7.2**
+Record: `fs/ocfs2/quota_local.c` still receives fixes in this tree
+(quota recovery, chunk validation). The subsystem is maintained.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Affected users.** Record: driver- and config-specific, meaning
-  emu10k1 or sbawe hardware with OSS sequencer emulation enabled.
-- **8.2 Trigger.** Record: a timing race, but a local unprivileged user
-  with audio access controls both sides and can loop until it hits. The
-  port number is also predictable, and the PORT_START announcement gives
-  it away.
-- **8.3 Severity.** Record: NULL dereference, then an oops or panic.
-  CRITICAL for a box that has this hardware.
-- **8.4 Risk vs benefit.** Record: benefit is medium-high (a user-
-  triggerable crash, even if the hardware is niche). Risk is very low (a
-  10-line NULL guard). The ratio is favorable.
+**Step 8.1**
+Record: Config-specific and capability-specific. Affected systems are
+those with ocfs2 built-in or loaded, plus a quota-capable filesystem
+mounted with quotas. The victim is that other filesystem.
+
+**Step 8.2**
+Record: Trigger is one `quotactl(Q_QUOTAON)` with format id `QFMT_OCFS2`
+and a regular file on the target filesystem. `CAP_SYS_ADMIN` is
+required. It is not a timing race. Unprivileged callers get `-EPERM`.
+
+**Step 8.3**
+Record: [type confusion in a syscall: `spin_lock` / `down_read_trylock`
+on another filesystem’s private data, possible `SB_RDONLY` on the
+victim, possible panic if the misinterpreted flags include
+`OCFS2_MOUNT_ERRORS_PANIC`] [CRITICAL]. The ocfs2-specific panic was not
+reproduced in the thread; the shmem sibling was. The ocfs2 failure mode
+follows from the code in this tree.
+
+**Step 8.4**
+Record: Benefit is high for any kernel that ships ocfs2 and quotas: it
+turns a crash/corruption path into `-EINVAL`. Risk is very low (4 lines,
+existing error return, reviewed by the OCFS2 maintainer, written by the
+quota maintainer).
 
 ## Phase 9: Synthesis
 
-**9.1 Evidence.**
-- For: a real NULL-deref crash reachable from a write syscall by an
-  unprivileged local user; a KASAN oops in the changelog; the bug exists
-  in every tree; a tiny, obviously correct fix; applied by the
-  maintainer; clean apply here.
-- Against: niche hardware and config; no external user report; the
-  reproducer used a fake provider module.
-- Unresolved: not reproduced on real hardware.
+**Step 9.1**
+For: real type confusion on a syscall path; crash or forced read-only on
+the target filesystem; 4-line fix; correct return convention; applies
+as-is to 7.3.6; bug present since 2009; maintainer review; same class as
+a fuzzer-confirmed panic.
 
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS (author's KASAN reproducer;
-   correct by inspection)
-2. Real bug: PASS
-3. Important: PASS (kernel oops or panic)
-4. Small: PASS (about 13 lines, one file)
-5. No new features: PASS
-6. Applies: PASS (`git apply --check` succeeds on v7.3.6)
+Against: needs `CAP_SYS_ADMIN` and ocfs2 already registered; the
+published reproducer is for the shmem sibling, not this function. Those
+narrow the trigger. They do not remove the bug.
 
-**9.3 Exception category.** Record: not needed; this is a plain crash
-fix.
+Unresolved: no stable@ discussion was retrieved.
 
-**9.4 Decision.** Record: YES.
+**Step 9.2**
+1. Obviously correct and tested? PASS. The check matches every other
+   failure return in this function. Joseph Qi reviewed it. The shmem
+   sibling was tested against its reproducer; this patch was not given
+   its own Tested-by.
+2. Fixes a real bug that affects users? PASS. `quotactl` on ext4 (and
+   ext2/jfs/f2fs) with format id 3 enters this function whenever ocfs2
+   is registered.
+3. Important issue? PASS. Type confusion can take a spinlock on foreign
+   superblock memory, mark that filesystem read-only, or panic.
+4. Small and contained? PASS. Four lines, one function.
+5. No new features or APIs? PASS.
+6. Can apply to the local tree? PASS. Context matches
+   `fs/ocfs2/quota_local.c` at `v7.3.6`.
 
-## Summary
+**Step 9.3**
+Record: No device-id, quirk, DT, build, or documentation exception. It
+qualifies as a normal crash fix.
 
-- **What it fixes:** a NULL pointer dereference in EMUX OSS port setup.
-  Another sequencer client can reach the port before `oss_arg` is set
-  and crash the kernel. The code has been like this since 2005, so 7.3.6
-  has the bug.
-- **Stable rules:** obviously correct, fixes a real crash, about 13
-  lines in one file, no new features, applies cleanly. All six criteria
-  pass.
-- **Risk vs benefit:** the hardware is niche, but any local user with
-  sequencer access can trigger it, and the fix is a simple NULL guard
-  with almost no regression risk.
-- **Concerns:** none. There are no dependencies and no adjustments are
-  needed.
+**Step 9.4**
+This should be backported to 7.3.6. The ocfs2 quota format is global,
+the checker assumes an ocfs2 superblock, and a privileged `Q_QUOTAON` on
+another filesystem violates that assumption. The fix rejects that case
+before any ocfs2 cast and leaves real ocfs2 quota on unchanged.
 
-## Verification
-
-- [Phase 1] Read the full commit message (`git show d6e4158d9293`):
-  KASAN null-ptr-deref plus panic, reached through `snd_seq_write`; no
-  Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Diff: about +10/−3 in `emux_oss.c`; the only dereference of
-  `oss_arg` (in `reset_port_mode`) is now guarded.
-- [Phase 3] `git blame` on lines 124–154: `^1da177e4c3f41` (2005),
-  present in this tree.
-- [Phase 3] `git log` on the file: no prerequisites; recent changes are
-  cosmetic.
-- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1
-  through rc5.
-- [Phase 4] `b4 dig -a`: a single revision. `b4 dig -m`: Takashi Iwai
-  replied "Applied to for-next branch"; no objections.
-- [Phase 4] lei search: no stable thread with this subject.
-- [Phase 5] `emux_seq.c:152`: the OSS port has `CAP_WRITE`.
-  `check_port_perm()` only checks capability bits. `SNDRV_SEQ_EVENT_OSS`
-  = 51, and `snd_seq_ev_is_reserved` rejects ≥150, so userspace can send
-  it.
-- [Phase 5] `snd_seq_event_port_attach()` creates the port through the
-  `CREATE_PORT` kernel ioctl, which makes it visible before the open
-  path assigns `oss_arg`.
-- [Phase 5] grep: `oss_arg` is dereferenced only in `reset_port_mode()`.
-- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` on the
-  upstream diff succeeds.
-- UNVERIFIED: not reproduced on real EMUX hardware; no local build of
-  the patched file (it only uses `READ_ONCE`/`WRITE_ONCE`, which exist
-  in this tree).
+Verification:
+- [Phase 1] Parsed subject and tags from the provided commit message;
+  Reviewed-by Joseph Qi, Link to
+  `20260903090508.1360863-3-jack@suse.cz`, author Jan Kara
+- [Phase 2] Diff is +4 in `ocfs2_local_check_quota_file()`: `s_magic !=
+  OCFS2_SUPER_MAGIC` then `goto out_err` with `ret == 0`
+- [Phase 2] `dquot_load_quota_sb()` treats a 0 `check_quota_file()`
+  return as `-EINVAL` (`fs/quota/dquot.c`)
+- [Phase 2] `brelse(NULL)` returns immediately
+  (`include/linux/buffer_head.h`); `iput(NULL)` returns immediately
+  (`fs/inode.c`)
+- [Phase 2] `OCFS2_SB()` casts `s_fs_info`; `OCFS2_I()` is
+  `container_of` to `ocfs2_inode_info`; `ocfs2_handle_error()` takes
+  `osb->osb_lock` and can set `SB_RDONLY` or panic
+- [Phase 2] `OCFS2_SUPER_MAGIC` comes from `linux/magic.h` via
+  `fs/ocfs2/ocfs2_fs.h`, which `quota_local.c` includes; ocfs2 sets it
+  in `fs/ocfs2/super.c`
+- [Phase 3] `git blame`: function body from `9e33d69f553aaf`
+  (2009-01-05); `git merge-base --is-ancestor` exit 0
+- [Phase 3] `git log -S 's_magic != OCFS2_SUPER_MAGIC' --
+  fs/ocfs2/quota_local.c`: no match
+- [Phase 3] `MAINTAINERS`: Jan Kara is DISKQUOTA maintainer; Joseph Qi
+  is an OCFS2 maintainer
+- [Phase 4] Lore mbox for the Link id: v2 1/2, cover letter cites fuzz-
+  testing crashes, v1→v2 changed `s_type` to `s_magic`, Joseph Qi
+  Reviewed-by, no NAK
+- [Phase 4] Sibling 2/2 is `mm/shmem_quota.c` only; Farhad Alemi’s
+  reproducer uses `QFMT_SHMEM` and confirmed that patch stops the panic
+- [Phase 4] UNVERIFIED: stable@ discussion was not retrieved
+- [Phase 5] Call chain: `quotactl` → `quota_quotaon` → `ext4_quota_on` →
+  `dquot_quota_on` → `dquot_load_quota_sb` →
+  `ocfs2_local_check_quota_file`
+- [Phase 5] `Q_QUOTAON` requires `CAP_SYS_ADMIN`; ext4 requires the
+  `QUOTA` mount option; `INIT_QUOTA_MODULE_NAMES` does not autoload
+  ocfs2
+- [Phase 6] `git describe HEAD` = `v7.3.6`; magic check absent; hunk
+  context matches this file
+- [Phase 8] Failure mode: type confusion on `quotactl`, severity
+  CRITICAL for kernels with ocfs2 registered
 
 **YES**
 
- sound/synth/emux/emux_oss.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ fs/ocfs2/quota_local.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/sound/synth/emux/emux_oss.c b/sound/synth/emux/emux_oss.c
-index 1145c7956afde..30e353e7323d1 100644
---- a/sound/synth/emux/emux_oss.c
-+++ b/sound/synth/emux/emux_oss.c
-@@ -124,7 +124,7 @@ snd_emux_open_seq_oss(struct snd_seq_oss_arg *arg, void *closure)
- 	arg->private_data = p;
- 	arg->addr.client = p->chset.client;
- 	arg->addr.port = p->chset.port;
--	p->oss_arg = arg;
-+	WRITE_ONCE(p->oss_arg, arg);
+diff --git a/fs/ocfs2/quota_local.c b/fs/ocfs2/quota_local.c
+index 0c24e39cd2ece..5a241d465f463 100644
+--- a/fs/ocfs2/quota_local.c
++++ b/fs/ocfs2/quota_local.c
+@@ -171,6 +171,10 @@ static int ocfs2_local_check_quota_file(struct super_block *sb, int type)
+ 	struct ocfs2_disk_dqheader *dqhead;
+ 	int status, ret = 0;
  
- 	reset_port_mode(p, arg->seq_mode);
- 
-@@ -141,16 +141,24 @@ snd_emux_open_seq_oss(struct snd_seq_oss_arg *arg, void *closure)
- static void
- reset_port_mode(struct snd_emux_port *port, int midi_mode)
- {
-+	struct snd_seq_oss_arg *arg;
++	/* OCFS2 quota format is supported only for OCFS2 filesystems */
++	if (sb->s_magic != OCFS2_SUPER_MAGIC)
++		goto out_err;
 +
-+	/* OSS events can arrive before the open path has set oss_arg. */
-+	arg = READ_ONCE(port->oss_arg);
-+
- 	if (midi_mode) {
- 		port->port_mode = SNDRV_EMUX_PORT_MODE_OSS_MIDI;
- 		port->drum_flags = DEFAULT_DRUM_FLAGS;
- 		port->volume_atten = 0;
--		port->oss_arg->event_passing = SNDRV_SEQ_OSS_PROCESS_KEYPRESS;
-+		if (arg)
-+			arg->event_passing =
-+				SNDRV_SEQ_OSS_PROCESS_KEYPRESS;
- 	} else {
- 		port->port_mode = SNDRV_EMUX_PORT_MODE_OSS_SYNTH;
- 		port->drum_flags = 0;
- 		port->volume_atten = 32;
--		port->oss_arg->event_passing = SNDRV_SEQ_OSS_PROCESS_EVENTS;
-+		if (arg)
-+			arg->event_passing = SNDRV_SEQ_OSS_PROCESS_EVENTS;
- 	}
- }
- 
+ 	/* First check whether we understand local quota file */
+ 	status = ocfs2_read_quota_block(linode, 0, &bh);
+ 	if (status) {
 -- 
 2.53.0
 
