@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873294;
-	b=Y4lw3SMPxluInMJyJMjO4+/miSqfPcPyYuhM1LK+rMoDUj5gBZFfMXt2EBHRYcBx/l1I
-	 0116nZcPvVT/bsxHJ6kks0PZKXirxW6x1NBvmo9NFgf0bzxElaljCL8mEtebgmXX6V09u
-	 3Xur6MLCF2Di5Qz5XV3Zw+CcXwZB7jGUdMb6FByFBC+3ZCB/IUiTu1yPnaJPD4GJiyt0v
-	 +rm5hGIdaTrcRr4N9IGQxFUO5eXUSJ/fob0THnsAac92N+fdRgMgrQvfA27+BlImLzror
-	 p9YXtTmcwmbMfVIF9M03v7xrk7cwx/YZt0dn4eGg94OHdknxWP1f01oCUmOXNQwhOIQ==
+	t=1797873296;
+	b=g5mJbJMHP+Xmg6wLl9AuLWIL4Vx8oW6jzf21Q0mQ6IWVour15S76UtT8B9zctLUCwRLm
+	 a5zsh6a3by1pb5ZEX13fWJDblpM0dV/eVK6/Sfi6tHzg71nqilUhoaMrTFc+nzWYsZnvH
+	 He5VmwzC69ngHLBLjg8L84GaOqC6bNDciV9SxZGincRHJ1qugXzdy0cjFaOSH/wYTSYfq
+	 Wa/3VoVkRyNFSsy0Z7eSz02a8vrFRVEPXKgx1NkOo1xNsU8JmtneshHGfr6SGyVibexmB
+	 /Zvl/7UUQpeg+avEHe5wnUeIBp1GSKL0Aiuwa/c2ycvbMkoRzJNZZHuJVAYNqkhqqmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873296;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gi4qzn0EbQCjz+uCD8v093AGB5o2DmLa6UTFH3Q0UKw=;
-	b=2ORs0NK7YeM19RtRPzLKj3VP8pWSstYCmLQ9iMgXRVx2mvYo3X1KOvwwO0gnFtjdio/X
-	 5angAR86VxJRtfsy6RM4zBTYeRXOpLiHUUtP3aHEmjARyS9UrUmyfKEVz8laIovkQAVWE
-	 3pp3BqDyn5CKneXQGvrRx7eotZXy5P8zV/yj0puSJMFSd1kC3D4fpAZiFGtVsh8NiYtdv
-	 YgH3CgXp1K7BkXYl0NTXLNIEE8aDLOHAiORlobNo6U+91oxQhmg5qWjcluHTQLD2JF2ry
-	 8aQWStDumcq8XL/yT2m2xyEc5isPCe4fwQ9lgmIz/8wCwvILwvaiwDL553nxzmnvIAg==
+	bh=K62CwJib3MsaT2+WcgbDWWjoCIkHYbFrxtRT2siPlT8=;
+	b=1wpO8QtVTOoewm4RpTovI2DR7I5SWR2Srz2HboUhRfb+4LS7dYuXjulscHOqlDMuKZWN
+	 CuleqpROzSSz+Fzkr5KeVzGXxHTMOC0+oJRnHIEwtQMlIJAUOVpwvqGUVqeUakdFRPXAt
+	 38unFW+Vc/+nhwPT+ouAh2xDxYP8U7EDKP7EoryVjAQ4EBc+moc6lVM52jXtPtz1Vhtnu
+	 Q9I4HOfL2erxoDSo/vsUauVWhMgE3kKU7RYSc2msbpph/ggpxD30uPhPxNDWGEugpH0GO
+	 0d8kMVIWVKOu8ZV+YtOSMrM4DZqN/ybmz91LDVIbl37Rc1D/yd55ajzNq+M6OUe3Law==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyvLSIDz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfK8m0re;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BD5606BA43;
-	Mon, 21 Dec 2026 17:14:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE05606BA5A;
+	Mon, 21 Dec 2026 17:14:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyvLSIDz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA961F000DB;
-	Mon, 21 Dec 2026 17:14:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfK8m0re
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58A61F000DB;
+	Mon, 21 Dec 2026 17:14:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873294;
-	bh=gi4qzn0EbQCjz+uCD8v093AGB5o2DmLa6UTFH3Q0UKw=;
+	s=k20260515; t=1797873295;
+	bh=K62CwJib3MsaT2+WcgbDWWjoCIkHYbFrxtRT2siPlT8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kyvLSIDzf7GhaWeJevaunJbgXjmgmKz3w2ftmnH5OuHJML42TOPH5KYJm4bgbi7hu
-	 uhkAcQ+BG0FGXzmZCnSRUNcP0NUtTkvOP4265LI78iLJ3Kbr032MoufPI5HZvY+gNM
-	 3dRT8l+zS3Tt+2Ebseh3ZgdC0mZphXFXz01ETffGo++vSLsT2AypVfPtMLyvwu3gjZ
-	 Qf2i/bvs6aWr7ALDYhwzV6fCtrArNroJCzhktcQvVFzN5NyPsdsiuOt2InXNMC2w2Z
-	 CkLywY/PvzO+ET/vSISuR5i1CvxE6USxK39Xs5gRUXpo619PMUFGygM7DXzDAoohgn
-	 1KbVsJPEc7y9A==
+	b=IfK8m0reKyD4g6UTlK3PgrsKXgjXFKWtvMEOSRiVt/h7A3PMgCGAPob/3Vin4aHzp
+	 AmjFE8m4tajnLiz7zXBc2z2iWNRedmMVftDRFiP2JKu6cVVEthPTRreE0EzkLfUS1M
+	 J0MWLbzqZAgU6TZiLM/enQSIuOk9s1nomIc5QOpqMXeuK+3sgdT6HZ9bQDbeD4IXQd
+	 7oaTazXT9503qSACr0ySv/5N93k83amvCcNFlp9TJIvS0e8Zfr+WChIiTTQq4Wr2u5
+	 fVvMWZj9ABlWEfGNRG2SY7Y5cuKOaxD8fTEWacB6t+C/XuAKjYEMa9DhnI7qvo4hwb
+	 wQxjHA4y6jXdQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sergey Gordeychik <scadastrangelove@gmail.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Guo Zihao <guozh23@xiaopeng.com>,
+	Liu Chao <liuc63@xiaopeng.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	arve@android.com,
-	tkjos@android.com,
-	maco@android.com,
-	joel@joelfernandes.org,
-	cmllamas@google.com,
-	surenb@google.com,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] rust_binder: use KVVec for files_to_translate
-Date: Mon, 21 Dec 2026 11:49:27 -0500
-Message-ID: <20261221171316.1184659-52-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] media: saa7146: bound the page table build against its size
+Date: Mon, 21 Dec 2026 11:49:28 -0500
+Message-ID: <20261221171316.1184659-53-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,372 +71,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sergey Gordeychik <scadastrangelove@gmail.com>
+From: Guo Zihao <guozh23@xiaopeng.com>
 
-[ Upstream commit cad5591bc098ab367682e483ea7b34166cefdf12 ]
+[ Upstream commit 07a721fe202f904f7b391c0675788a02ee8f1f1a ]
 
-The num_fds value in a binder_fd_array_object is bounded by the
-transaction buffer. However, its in-kernel metadata is larger than the
-u32 array on the wire.
+saa7146_pgtable_build_single() writes one entry per page of the DMA
+buffer into the page table, without checking that the table has room for
+them:
 
-On 64-bit systems, FileEntry occupies 24 bytes. About 900,000 entries
-therefore make files_to_translate request roughly 20.6 MiB of
-physically contiguous memory, triggering a warning in
-__alloc_frozen_pages_noprof.
+        ptr = pt->cpu;
+        for_each_sg_dma_page(list, &dma_iter, sglen, 0) {
+                *ptr++ = cpu_to_le32(sg_page_iter_dma_address(&dma_iter));
+                nr_pages++;
+        }
 
-translate_fds() later allocates Reservation entries from the same
-count. At 16 bytes per entry, this requires another 13.7 MiB contiguous
-allocation.
+        /* safety; fill the page table up with the last valid page */
+        fill = *(ptr-1);
+        for (i = nr_pages; i < 1024; i++)
+                *ptr++ = fill;
 
-Neither vector requires physical contiguity. Use KVVec for both so
-large allocations can fall back to vmalloc.
+The table is allocated by saa7146_pgtable_alloc(), which asks
+dma_alloc_coherent() for exactly PAGE_SIZE bytes and records the same
+size in pt->size:
 
-Tested under QEMU/KVM. The 900,000-entry reproducer no longer triggers
-a page allocator warning, and a 300,000-entry transaction that repeats
-one valid fd reaches translate_fds() without WARN or BUG.
+        pt->size = PAGE_SIZE;
 
-Found with the rust-in-peace agentic pipeline
-(https://github.com/scadastrangelove/rust-in-peace).
+That is 1024 __le32 entries, the number the fill loop already uses as a
+literal. Buffers larger than 1024 pages therefore write past the end of
+the coherent allocation, and the fill loop cannot compensate: by the
+time it runs, ptr has already moved past the end.
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Signed-off-by: Sergey Gordeychik <scadastrangelove@gmail.com>
-Link: https://patch.msgid.link/20260828090757.96282-1-scadastrangelove@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+The buffer size is reachable from userspace. vidioc_try_fmt_vid_cap()
+accepts any bytesperline below (2 * PAGE_SIZE * depth) / 8 and any height
+below the PAL/NTSC maximum, and derives sizeimage from them:
+
+        if (f->fmt.pix.bytesperline > (2 * PAGE_SIZE * fmt->depth) / 8)
+                f->fmt.pix.bytesperline = calc_bpl;
+
+        f->fmt.pix.sizeimage = f->fmt.pix.bytesperline * f->fmt.pix.height;
+
+With BGR32 (depth 32), bytesperline 32768 and height 576, sizeimage is
+18874368 bytes, or 4608 pages. queue_setup() hands that size to vb2, so
+a 4608 page buffer is allocated and the page table build writes 3584
+entries past its end.
+
+Reject a page table build that would not fit, and reject formats whose
+sizeimage cannot fit in the tables, so the format is refused at
+VIDIOC_S_FMT time rather than during buffer setup.
+
+No Fixes tag. The page table layout and the 1024 entry literal come from
+the original saa7146 driver.
+
+Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `cad5591bc098a` to the checked-out **Linux v7.3.6** tree. A
-Binder file-descriptor array can fit within the transaction buffer while
-its kernel bookkeeping exceeds the size the page allocator can supply
-contiguously. The resulting warning was reproduced. The patch changes
-four lines, the local file exactly matches the upstream preimage, and
-`git apply --check` passes. [Local allocation code](/home/sasha/linux-
-cve/drivers/android/binder/allocation.rs:169) · [Author’s test
-report](https://lists.openwall.net/linux-kernel/2026/08/28/727)
+**Backport `07a721fe202f` to the checked-out Linux v7.3.6 tree with one
+arithmetic adjustment.** The tree contains a userspace-reachable kernel
+memory overwrite, and the candidate’s write-side check stops it. The
+format-side check needs a `u64` byte limit. As submitted, its
+multiplication wraps to zero on a supported 32-bit PowerPC configuration
+and rejects every nonempty capture format. I verified that the adjusted
+patch applies cleanly. [Checked backport
+diff](/tmp/saa7146-review.5CdQgXAy/wide.patch)
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `rust_binder`. The verb is “use.” The
-  subject names `files_to_translate`, and the body explains why the
-  receive-side reservations vector needs the same allocator.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Alice Ryhl
-  <aliceryhl@google.com>`, `Signed-off-by: Sergey Gordeychik
-  <scadastrangelove@gmail.com>`, `Link: https://patch.msgid.link/2026082
-  8090757.96282-1-scadastrangelove@gmail.com`, and `Signed-off-by: Greg
-  Kroah-Hartman <gregkh@linuxfoundation.org>`. Testing is documented in
-  the body. There is no separate `Tested-by`, `Reported-by`, `Fixes`,
-  `Acked-by`, or stable `Cc` trailer.
-- **1.3 Record:** Each on-wire descriptor occupies four bytes. The
-  author reports 24 bytes per `FileEntry` and 16 per `Reservation` on
-  the tested 64-bit system. At 900,000 entries those vectors require
-  about 20.6 MiB and 13.7 MiB respectively. The reported symptom was a
-  warning in `__alloc_frozen_pages_noprof`. The message names no
-  affected kernel release. [Original submission](https://lore.kernel.org
-  /r/20260825161712.41471-1-scadastrangelove@gmail.com)
-- **1.4 Record:** The allocator substitution fixes a reproducible error
-  on the transaction path. The author reports that the larger test
-  stopped warning under QEMU/KVM and a separate 300,000-entry test
-  reached `translate_fds()` without a warning or BUG. That second result
-  establishes how far the transaction progressed. Successful end-to-end
-  delivery was not reported. [Test
-  report](https://lists.openwall.net/linux-kernel/2026/08/28/727)
+- **1.1 Record:** `media: saa7146`, verb `bound`. The stated intent is
+  to keep DMA page-table writes within the allocated table and reject
+  oversized capture formats early.
+- **1.2 Record:** `Reviewed-by: Liu Chao <liuc63@xiaopeng.com>`.
+  `Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>`. `Signed-off-by:
+  Hans Verkuil <hverkuil+cisco@kernel.org>`. These are the complete
+  trailers. There is no reporter, test, or bug-report trailer.
+- **1.3 Record:** The author describes one 32-bit write per DMA page
+  into a one-page allocation. On a 4 KiB-page kernel the table holds
+  1,024 entries. Capture format negotiation can accept a buffer
+  requiring more. The fill loop runs after those writes and cannot
+  repair an overrun. The message gives a size calculation but no
+  affected release, crash trace, or hardware test result.
+- **1.4 Record:** This is an explicit memory-safety fix. The allocation,
+  unchecked write, and subsequent fill are all visible in the local
+  source. [Allocator and builder](/home/sasha/linux-
+  cve/drivers/media/common/saa7146/saa7146_core.c:221)
 
-## Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/android/binder/allocation.rs`,
-  changes by **+4/−4**. The affected functions are
-  `Allocation::translate_fds()` and `TranslatedFds::new()`. Two struct
-  fields also change. [Allocation source](/home/sasha/linux-
-  cve/drivers/android/binder/allocation.rs:200)
-- **2.2 Record:** The four edits switch the reservation allocation in
-  `translate_fds()` to `KVVec::with_capacity`, the
-  `FileList.files_to_translate` field to `KVVec<FileEntry>`, the
-  `TranslatedFds.reservations` field to `KVVec<Reservation>`, and the
-  empty reservation constructor to `KVVec::new()`. The first field
-  controls sender-side vector growth. The reservation edits cover
-  recipient-side translation, including its empty-result path.
-- **2.3 Record:** This is an allocation failure caused by requiring
-  physical contiguity for ordinary vector storage. Both vectors are
-  accessed through Rust collection operations. The local `KVmalloc`
-  implementation permits a virtually contiguous fallback when the
-  physical allocation fails. [Rust allocator](/home/sasha/linux-
-  cve/rust/kernel/alloc/allocator.rs:53) · [Kernel
-  fallback](/home/sasha/linux-cve/mm/slub.c:7102)
-- **2.4 Record:** Regression risk is low. The patch preserves
-  `GFP_KERNEL`, descriptor reservation and installation order, and error
-  propagation. It introduces no lock or UAPI change. The review concern
-  about the separate `close_on_free` vector is addressed in Phase 4.
-  [Translation and installation](/home/sasha/linux-
-  cve/drivers/android/binder/allocation.rs:200)
+- **2.1 Record:** `saa7146_core.c` adds 9 lines in
+  `saa7146_pgtable_build_single()`. `saa7146_video.c` adds 11 in
+  `vidioc_try_fmt_vid_cap()`. There are no deletions. Both hunks are
+  confined to this driver.
+- **2.2 Record:** The builder previously wrote every iterated entry. It
+  now returns `-EIO` before the first write beyond capacity. Format
+  negotiation previously accepted the computed `sizeimage`. It now
+  returns `-EINVAL` above the byte limit. `S_FMT` propagates that error
+  before storing the new format. [Format validation and
+  setter](/home/sasha/linux-
+  cve/drivers/media/common/saa7146/saa7146_video.c:404)
+- **2.3 Record:** The defect is an out-of-bounds CPU write into coherent
+  kernel memory. Counting entries at the write site protects the actual
+  allocation even when the mapped buffer size differs from the
+  negotiated image size.
+- **2.4 Record:** The write guard passed exact-fit and over-capacity
+  tests. The format guard has an independently verified regression. With
+  256 KiB pages its mathematical limit is 16 GiB, and the submitted
+  32-bit unsigned product evaluates to zero. The checked adjustment
+  computes `const u64 max_sizeimage = (u64)(PAGE_SIZE / sizeof(__le32))
+  * PAGE_SIZE` before comparing `sizeimage`. [Kernel page-size
+  definition](/home/sasha/linux-cve/include/vdso/page.h:15)
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes all four original lines to
-  `eafedbc7c050c`, “rust_binder: add Rust Binder driver.” Ancestry
-  checks place that change after v6.17 and in v6.18-rc1, making v6.18
-  its first final release. It is an ancestor of this checkout.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspecting the
-  introducing commit and blaming the exact lines independently
-  established the origin.
-- **3.3 Record:** Local file history includes `25917c05ab477`, which
-  added FD translation tracepoints, and `fc74559e2dd44`, which changed
-  FD closing. Neither replaced the affected allocations. The candidate
-  is a standalone patch.
-- **3.4 Record:** Sergey Gordeychik is the author. The path-limited
-  author search found this candidate in mainline and no earlier commit
-  by him under `drivers/android` in local `HEAD`. Alice Ryhl, who
-  introduced the driver and reviewed this change, is listed as an
-  Android driver maintainer. [Maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:1989)
-- **3.5 Record:** No prerequisite backport is needed. The existing
-  `kernel::prelude::*` import supplies `KVVec`, and this tree already
-  implements its construction, reservation, and iteration operations.
-  [Rust prelude](/home/sasha/linux-cve/rust/kernel/prelude.rs:82) ·
-  [Vector implementation](/home/sasha/linux-
-  cve/rust/kernel/alloc/kvec.rs:181)
+- **3.1 Record:** The initial Git import, `1da177e4c3f4`
+  (`v2.6.12-rc2`), already contains the one-page allocation, unchecked
+  builder, 1,024-entry fill, and stride-derived image size. This is the
+  earliest verified version. `b3b2dd372902` introduced the current DMA
+  iterator, first released in v6.4.
+- **3.2 Record:** There is no `Fixes:` target. Direct inspection of the
+  original source and ancestry checks establish that the defect predates
+  this checkout.
+- **3.3 Record:** Relevant local changes include `0b6e30bd37ae` for
+  videobuf2 conversion and `ff6dad2f95fb` for minimum format dimensions.
+  Neither enforces table capacity.
+- **3.4 Record:** Guo Zihao authored the patch. The scoped author search
+  found no earlier local SAA7146 commit by Guo. Hans Verkuil, the final
+  signatory, is the listed SAA7146 maintainer.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24253)
+- **3.5 Record:** No prerequisite commit is needed. Both affected files
+  at local `HEAD` are byte-for-byte identical to the candidate’s pre-
+  patch files.
 
-## Phase 4 — Mailing-list review
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` found the August 25 submission. Its `-a`
-  output listed only v1, but the commit link and archived mail establish
-  an August 28 v2. Both revisions have the same code patch ID as the
-  commit. V2 corrected the subject prefix and moved the discovery-tool
-  credit into the body. The retrieved discussion contained no NAK or
-  stable nomination. [V1 discussion](https://lore.kernel.org/r/202608251
-  61712.41471-1-scadastrangelove@gmail.com) · [V2
-  submission](https://lists.openwall.net/linux-kernel/2026/08/28/727)
-- **4.2 Record:** `b4 dig -w` identified LKML and all six locally listed
-  Android maintainers as recipients: Greg Kroah-Hartman, Arve Hjønnevåg,
-  Todd Kjos, Christian Brauner, Carlos Llamas, and Alice Ryhl. Ryhl
-  supplied the `Reviewed-by`.
-  [Review](https://lore.kernel.org/r/ao_iJG-f8707OjL9@google.com)
-- **4.3 Record:** The linked submission contains the author’s test
-  results and credits the `rust-in-peace` pipeline. I found no
-  independent reporter or affected-user count. [V2
-  report](https://lists.openwall.net/linux-kernel/2026/08/28/727)
-- **4.4 Record:** The substantive review question concerned
-  `close_on_free`, which still uses `KVec<u32>`. The author explained
-  that each entry matches the four-byte wire size. Ryhl observed that
-  relying on the relationship between the Binder buffer cap and the
-  platform’s kmalloc limit is fragile. This leaves a separate allocation
-  concern. The two larger metadata vectors independently justify the
-  submitted fix. [Maintainer follow-up](https://lkml.rescloud.iu.edu/hyp
-  ermail/linux/kernel/2608.3/11065.html)
-- **4.5 Record:** Stable-list searches by subject and allocator-warning
-  terms returned no matches. The direct archive page denied access, so
-  this is a search result rather than proof that no discussion exists.
-  It carries no weight in the verdict.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to the September
+  18, 2026 submission. `-a` found only v1. The retrieved thread
+  contained one message, with no reply raising an objection or
+  requesting stable inclusion. [Original
+  submission](https://lore.kernel.org/linux-
+  media/20260918071743.2421975-1-guozh23@xiaopeng.com/)
+- **4.2 Record:** `b4 dig -w` identified Guo Zihao, Mauro Carvalho
+  Chehab, Hans Verkuil, Liu Chao, `linux-media`, and `linux-kernel`.
+  Liu’s review trailer appears in the original submission.
+- **4.3 Record:** The submission supplies the author’s code analysis. It
+  identifies no separate bug report, affected-user count, or observed
+  crash.
+- **4.4 Record:** The archive identifies a standalone `[PATCH]`. The
+  revision and author searches found no companion patch.
+- **4.5 Record:** Exact-subject archive search returned the media
+  submission. I could not verify a separate stable-list discussion.
+  Direct stable-archive access returned HTTP 403, and stable-specific
+  exact queries produced no matching message.
 
-## Phase 5 — Code semantics
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The modified functions are
-  `Allocation::translate_fds()` and `TranslatedFds::new()`.
-  `Allocation::info_add_fd_reserve()` and `info_add_fd()` also acquire
-  the new allocator through the `files_to_translate` field.
-- **5.2 Record:** `Transaction::prepare_file_list()` calls
-  `translate_fds()` during recipient read work. `translate_fds()` calls
-  `TranslatedFds::new()` when the allocation has no metadata. On the
-  sending side, `Thread::translate_object()` invokes the reserve and
-  append paths while copying transaction data. [Recipient
-  path](/home/sasha/linux-cve/drivers/android/binder/transaction.rs:443)
-  · [Sender path](/home/sasha/linux-
-  cve/drivers/android/binder/thread.rs:846)
-- **5.3 Record:** `translate_fds()` takes the queued files, allocates
-  reservations, reserves recipient descriptors, and writes their numbers
-  into the transaction buffer. `TranslatedFds::commit()` subsequently
-  installs the files. Dropping an uncommitted
-  `FileDescriptorReservation` releases the reserved descriptor. [Commit
-  path](/home/sasha/linux-cve/drivers/android/binder/allocation.rs:603)
-  · [Reservation cleanup](/home/sasha/linux-
-  cve/rust/kernel/fs/file.rs:446)
-- **5.4 Record:** The path is reachable from userspace through
-  `BINDER_WRITE_READ`. A Binder thread processes writes on submission
-  and dispatches transaction work on read. FD acceptance and Binder
-  security checks constrain access. Both affected allocations run in
-  task context. [Ioctl dispatch](/home/sasha/linux-
-  cve/drivers/android/binder/process.rs:1688) · [Read/write
-  dispatch](/home/sasha/linux-cve/drivers/android/binder/thread.rs:1635)
-- **5.5 Record:** The driver already uses `KVVec` for size-dependent
-  storage, including its page metadata. The nearby `close_on_free`
-  allocation is the smaller-vector case identified in review. [Page
-  metadata](/home/sasha/linux-
-  cve/drivers/android/binder/page_range.rs:311) · [Close-on-free
-  allocation](/home/sasha/linux-
-  cve/drivers/android/binder/allocation.rs:208)
+- **5.1 Record:** The two modified functions are the single-table
+  builder and capture-format validator identified in Phase 2.
+- **5.2 Record:** The builder has three direct in-tree callers: packed-
+  video table construction, VBI buffer initialization, and
+  `saa7146_vmalloc_build_pgtable()`. The format validator serves the
+  `TRY_FMT` callback and is called by `S_FMT`.
+- **5.3 Record:** The builder iterates mapped DMA pages and stores
+  little-endian addresses. Video and VBI initialization free their page
+  tables on builder failure. The vmalloc caller unmaps and unwinds its
+  allocations. [Video cleanup](/home/sasha/linux-
+  cve/drivers/media/common/saa7146/saa7146_video.c:606) · [VBI
+  cleanup](/home/sasha/linux-
+  cve/drivers/media/common/saa7146/saa7146_vbi.c:263) · [Vmalloc
+  cleanup](/home/sasha/linux-
+  cve/drivers/media/common/saa7146/saa7146_core.c:186)
+- **5.4 Record:** V4L2 format dispatch reaches the setter. The capture
+  queue passes the saved `sizeimage` to videobuf2, whose buffer
+  initialization invokes the driver’s table builder. This establishes
+  reachability through ordinary capture-device operations. [Driver queue
+  setup](/home/sasha/linux-
+  cve/drivers/media/common/saa7146/saa7146_video.c:556) · [Videobuf2
+  initialization](/home/sasha/linux-
+  cve/drivers/media/common/videobuf2/videobuf2-core.c:537)
+- **5.5 Record:** Planar video has a separate table-writing loop. The
+  format check covers negotiated planar `sizeimage`, but that loop does
+  not gain the per-write guard. The candidate therefore provides a
+  stronger guarantee for the shared single-table builder. [Planar
+  builder](/home/sasha/linux-
+  cve/drivers/media/common/saa7146/saa7146_video.c:137)
 
-## Phase 6 — Local applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile reports `7.3.6`. Both affected vectors
-  use `KVec` here. [Kernel version](/home/sasha/linux-cve/Makefile:2) ·
-  [Vector fields](/home/sasha/linux-
-  cve/drivers/android/binder/allocation.rs:569)
-- **6.2 Record:** Local `HEAD` and the candidate’s parent contain the
-  identical `allocation.rs` blob,
-  `165cb797eb1e9da016593912db31062a839e5352`. `git apply --check
-  --verbose` passed against the working tree. No backport adjustment is
-  needed.
-- **6.3 Record:** The local source retains both contiguous allocations.
-  Path-limited history searches found no equivalent fix, and the
-  introducing commit is present.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. Both the unchecked write and the permissive format
+  calculation are present.
+- **6.2 Record:** `git apply --check` passed for both the submitted
+  patch and the width-corrected backport. No context adaptation was
+  required.
+- **6.3 Record:** Path-limited history and inspection of the current
+  function bodies found no equivalent capacity check.
 
-## Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT.** Binder provides Android interprocess
-  communication. This change is confined to the Rust implementation,
-  selected by `CONFIG_ANDROID_BINDER_IPC_RUST`. [Driver
-  configuration](/home/sasha/linux-cve/drivers/android/Kconfig:17)
-- **7.2 Record:** The latest 20 local `drivers/android` commits show
-  active maintenance, including Rust Binder poll wakeups, thread-exit
-  work, and transaction handling. Blame shows the allocator choice
-  predates those changes.
+- **7.1 Record:** **PERIPHERAL**, the SAA7146 PCI media driver. Capture
+  exposure requires the corresponding hardware and driver configuration.
+  [Driver Kconfig](/home/sasha/linux-
+  cve/drivers/media/common/saa7146/Kconfig:2)
+- **7.2 Record:** The last 20 driver-directory changes show continuing
+  maintenance, including IRQ initialization, allocation cleanup, and
+  V4L2 fixes. The table-capacity defect spans those changes.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems using Rust Binder
-  and workloads transferring file descriptors. The reproduced sizes are
-  for 64-bit systems. [Driver configuration](/home/sasha/linux-
-  cve/drivers/android/Kconfig:17) · [Test
-  report](https://lists.openwall.net/linux-kernel/2026/08/28/727)
-- **8.2 Record:** The trigger is a sufficiently large FD transfer.
-  Binder checks the array’s byte length against its parent buffer, but
-  that bound accounts for four bytes per descriptor. An ordinary process
-  with the necessary Binder access can reach the transaction path.
-  Production frequency is unknown. [Bounds check](/home/sasha/linux-
-  cve/drivers/android/binder/thread.rs:145) · [FD-array
-  handling](/home/sasha/linux-cve/drivers/android/binder/thread.rs:846)
-- **8.3 Record:** **MEDIUM** for the demonstrated failure: a page
-  allocator warning and an allocation error that can prevent transaction
-  delivery. The allocator rejects an unsupported order, and Binder
-  handles translation failure by abandoning delivery. The report
-  establishes neither data corruption nor an observed crash. [Page
-  allocator](/home/sasha/linux-cve/mm/page_alloc.c:5383) · [Delivery
-  error handling](/home/sasha/linux-
-  cve/drivers/android/binder/transaction.rs:474)
-- **8.4 Record:** **Meaningful benefit, low regression risk.** The patch
-  removes two demonstrated or code-confirmed obstacles to large
-  transfers. Small allocations retain the kmalloc path, and the driver
-  already uses the fallback allocator elsewhere. The separate four-byte
-  vector limits the scope of the improvement. [Allocator
-  implementation](/home/sasha/linux-cve/mm/slub.c:7000)
+- **8.1 Record:** Users of enabled SAA7146 capture devices are affected.
+  The checkout’s existing x86 `.config` disables media support. I
+  separately verified a valid configuration enabling the driver, PCI,
+  and 256 KiB pages together.
+- **8.2 Record:** The overwrite requires a mapped capture buffer with
+  more pages than its table can hold. It is independent of timing. The
+  inspected capture path has no driver-specific privilege check beyond
+  access to the device. Real-world frequency is unverified.
+- **8.3 Record:** **CRITICAL** for kernel memory corruption. The
+  unchecked store establishes the failure mode directly. A hardware
+  crash or privilege escalation was not observed or used to reach the
+  verdict.
+- **8.4 Record:** Benefit is high for affected users. The unchanged
+  candidate carries a demonstrated format-negotiation regression on
+  PPC32. With the byte limit widened, the remaining backport risk is
+  low: the write-site change is bounded, existing callers handle its
+  error, and the format check preserves ordinary formats in the
+  configurations tested.
 
-## Phase 9 — Synthesis
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The evidence for backporting is the reproduced
-  warning, the matching local code, the author’s post-fix tests,
-  maintainer review, and a clean apply. The limits are the separate
-  `close_on_free` allocation, unknown production incidence, and lack of
-  an independent local runtime test.
-- **9.2 Record:** Applying the six requested criteria gives the
-  following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.1 Record:** The case for backporting rests on the verified
+  overwrite, userspace reachability, existing cleanup paths, and exact
+  source match. The case against taking the patch unchanged is the PPC32
+  arithmetic regression. Remaining uncertainties are hardware behavior,
+  incident frequency, and the extent of protection on the separate
+  planar path.
+- **9.2 Record:** The checklist below applies to this checkout. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The vectors require only
-  virtual contiguity. The author exercised both affected stages under
-  QEMU/KVM. |
-  | Fixes a real user-affecting bug | PASS | Userspace Binder traffic
-  reproduced the allocator warning. |
-  | Important issue | PASS | An avoidable allocation failure can prevent
-  IPC delivery. Demonstrated severity is medium. |
-  | Small and contained | PASS | Four substitutions in one driver file.
-  |
-  | No new feature or API | PASS | Only private vector allocator choices
-  change. |
-  | Applies to this tree | PASS | Identical preimage and successful `git
-  apply --check`. |
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **FAIL as submitted. PASS with the
+verified arithmetic adjustment** for the targeted bounds. Testing
+covered compilation and isolated boundary behavior. |
+| Fixes a real user-reachable bug | **PASS** — capture buffer
+initialization reaches the unchecked write. |
+| Fixes an important issue | **PASS** — kernel memory corruption. |
+| Small and contained | **PASS** — 20 added lines in two driver files
+upstream, plus one local declaration for the adjusted limit. |
+| No new feature or API | **PASS** — existing operations reject sizes
+that exceed capacity. |
+| Applies to this checkout | **PASS** — both apply checks succeeded. |
 
-- **9.3 Record:** No exception category is needed. The patch qualifies
-  as a runtime correctness fix.
-- **9.4 Record:** Backport the upstream change as written to this
-  checkout. The remaining review concern does not diminish the benefit
-  of correcting the two larger allocations.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  memory-corruption fix.
+- **9.4 Record:** Take the width-corrected backport for v7.3.6. The
+  adjusted comparison preserves ordinary capture on the verified PPC32
+  configuration while retaining the entry bound.
 
-## Verification
+### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located `cad5591bc098a` with a path-limited subject search on
-`origin/master`. Read the author, complete body, trailers, and test
-claims from the Git object. |
-| 2 | Compared the supplied blob IDs and inspected the commit diff and
-numstat. Confirmed four substitutions in one file. Read both allocator
-implementations and the vector operations used by Binder. |
-| 3 | Blamed both changed regions, inspected `eafedbc7c050c`, and ran
-release and `HEAD` ancestry checks. Examined path-limited file, author,
-and function history, the Rust prelude, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Its
-patch-ID lookup returned a server error, and `-a` missed v2. Retrieved
-both submissions by message ID, read the four-message v1 thread, and
-confirmed that normalized v1, v2, and committed diffs share patch ID
-`b056093b75787634468bca5f8dc913825607c7ee`. Direct lore HTTP requests
-returned 403. The successful archive subject search found five LKML
-messages, and stable-specific queries found no matches. |
-| 5 | Semcode was unavailable. Used scoped source searches and function
-reads to trace the ioctl, sender-side reserve, recipient read work,
-reservation cleanup, and installation. Checked sibling `KVVec` uses. |
-| 6 | Verified `git describe HEAD`, the Makefile version, both preimage
-blob IDs, the working file against `HEAD`, and the dry-run apply.
-Searched local file history for equivalent fixes. |
-| 7 | Checked Android Kconfig, the driver Makefiles, `MAINTAINERS`, and
-the latest 20 path-limited subsystem commits. |
-| 8 | Checked the transaction-buffer cap, parent bounds, FD acceptance,
-security checks, allocator order rejection, and Binder delivery error
-handling. Recalculated the reported allocation sizes from the author’s
-entry sizes. |
-| 9 | Compared the evidence with the local stable rules and verified
-upstream ancestry. **Unverified:** local build and QEMU results, full
-delivery of the author’s larger transactions, and production incidence.
-The verdict relies on the documented tests and verified local code. |
+| 1 | Matched the supplied subject on `origin/master`, read the commit
+body and trailers with Git, and verified upstream ancestry. |
+| 2 | Inspected both blob diffs, line counts, allocation, iterator,
+setter, and error returns. Both patched translation units compiled as
+x86-64 kernel objects. |
+| 3 | Ran line-limited blame, inspected the initial import and later
+commits, checked release ancestry with `merge-base --is-ancestor`, and
+searched path-limited file and author history. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes.
+Independently fetched the thread with `b4 mbox -c` and searched the
+archive by subject, author, and stable-list context. The direct web
+fetch failed; the `b4` thread retrieval succeeded. |
+| 5 | Traced V4L2 dispatch, driver queue registration, videobuf2
+allocation and initialization, all three shared-builder callers, their
+error handling, and the separate planar loop in local source. |
+| 6 | Verified the tag and Makefile version, compared the two pre-patch
+blob IDs, and ran both apply checks. The reviewed driver files remained
+unchanged in the checkout. |
+| 7 | Read `MAINTAINERS`, driver Kconfig, board configuration, and the
+last 20 driver-directory commits. |
+| 8 | Ran the patched builder with a mock DMA iterator at 1, 1,023,
+1,024, and 1,025 entries on 4 KiB pages. Return values, padding, and the
+end sentinel all passed. Resolved a PPC32/256 KiB/Hexium configuration
+with Kconfig. Compiler checks on the actual format function showed an
+ordinary 640×480 format returning `-EINVAL` with the submitted
+expression and success with the named `u64` limit. |
+| 9 | Checked the adjusted arithmetic on PPC32 with 64 KiB and 256 KiB
+pages and on x86-64 with 4 KiB pages. Compiled the adjusted video object
+and checked it against the local stable rules. Full hardware capture and
+independent runtime-test reports remain unverified. |
 
 **YES**
 
- drivers/android/binder/allocation.rs | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/media/common/saa7146/saa7146_core.c  |  9 +++++++++
+ drivers/media/common/saa7146/saa7146_video.c | 11 +++++++++++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/drivers/android/binder/allocation.rs b/drivers/android/binder/allocation.rs
-index 165cb797eb1e9..ea9e8da810ade 100644
---- a/drivers/android/binder/allocation.rs
-+++ b/drivers/android/binder/allocation.rs
-@@ -208,7 +208,7 @@ impl Allocation {
-         let num_close_on_free = files.iter().filter(|entry| entry.close_on_free).count();
-         let mut close_on_free = KVec::with_capacity(num_close_on_free, GFP_KERNEL)?;
+diff --git a/drivers/media/common/saa7146/saa7146_core.c b/drivers/media/common/saa7146/saa7146_core.c
+index 70d6ca00513f8..b705c4bcaffa9 100644
+--- a/drivers/media/common/saa7146/saa7146_core.c
++++ b/drivers/media/common/saa7146/saa7146_core.c
+@@ -252,6 +252,15 @@ int saa7146_pgtable_build_single(struct pci_dev *pci, struct saa7146_pgtable *pt
  
--        let mut reservations = KVec::with_capacity(files.len(), GFP_KERNEL)?;
-+        let mut reservations = KVVec::with_capacity(files.len(), GFP_KERNEL)?;
-         for file_info in files {
-             let res = FileDescriptorReservation::get_unused_fd_flags(bindings::O_CLOEXEC)?;
-             let fd = res.reserved_fd();
-@@ -567,7 +567,7 @@ impl BinderObject {
+ 	ptr = pt->cpu;
+ 	for_each_sg_dma_page(list, &dma_iter, sglen, 0) {
++		/*
++		 * The page table is exactly PAGE_SIZE large, i.e. it holds
++		 * PAGE_SIZE / sizeof(__le32) entries. Buffers needing more
++		 * pages would overflow it.
++		 */
++		if (nr_pages >= PAGE_SIZE / sizeof(__le32)) {
++			pr_err("page table too small\n");
++			return -EIO;
++		}
+ 		*ptr++ = cpu_to_le32(sg_page_iter_dma_address(&dma_iter));
+ 		nr_pages++;
+ 	}
+diff --git a/drivers/media/common/saa7146/saa7146_video.c b/drivers/media/common/saa7146/saa7146_video.c
+index 733e18001d0d4..c895c90b13785 100644
+--- a/drivers/media/common/saa7146/saa7146_video.c
++++ b/drivers/media/common/saa7146/saa7146_video.c
+@@ -410,6 +410,17 @@ static int vidioc_try_fmt_vid_cap(struct file *file, void *fh, struct v4l2_forma
+ 		f->fmt.pix.bytesperline = calc_bpl;
  
- #[derive(Default)]
- struct FileList {
--    files_to_translate: KVec<FileEntry>,
-+    files_to_translate: KVVec<FileEntry>,
-     close_on_free: KVec<u32>,
- }
- 
-@@ -581,7 +581,7 @@ struct FileEntry {
- }
- 
- pub(crate) struct TranslatedFds {
--    reservations: KVec<Reservation>,
-+    reservations: KVVec<Reservation>,
-     /// If commit is called, then these fds should be closed. (If commit is not called, then they
-     /// shouldn't be closed.)
-     close_on_free: FdsCloseOnFree,
-@@ -595,7 +595,7 @@ struct Reservation {
- impl TranslatedFds {
-     pub(crate) fn new() -> Self {
-         Self {
--            reservations: KVec::new(),
-+            reservations: KVVec::new(),
-             close_on_free: FdsCloseOnFree(KVec::new()),
-         }
-     }
+ 	f->fmt.pix.sizeimage = f->fmt.pix.bytesperline * f->fmt.pix.height;
++
++	/*
++	 * The DMA page tables hold one entry per page and are exactly
++	 * PAGE_SIZE large. Reject formats whose buffer would need more
++	 * entries than the tables can hold.
++	 */
++	if (f->fmt.pix.sizeimage > PAGE_SIZE / sizeof(__le32) * PAGE_SIZE) {
++		DEB_D("sizeimage %d too large\n", f->fmt.pix.sizeimage);
++		return -EINVAL;
++	}
++
+ 	DEB_D("w:%d, h:%d, bytesperline:%d, sizeimage:%d\n",
+ 	      f->fmt.pix.width, f->fmt.pix.height,
+ 	      f->fmt.pix.bytesperline, f->fmt.pix.sizeimage);
 -- 
 2.53.0
 
