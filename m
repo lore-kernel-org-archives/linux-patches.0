@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874925;
-	b=Uga+amZcUwR6SsEvM/6Bit3KZWBKATa9AkvbB2hgLF6yY+iUdWBOczH3fQMVNkXW5p4D
-	 +59OV1RWfpP3kEckhBpIlAAPif+gt9jL7OJAIQG2Ad5y/+33sQk+JvQC5cVDtYfWVD38w
-	 5e2qZk2XMGOBfPGpaKOENmAayb7wop6QG5F7aEBJZPgeg3WqjMddn8/WxF5LMjvl2gOT2
-	 HIC86GFUAEHn6m9yB18VlKCaOh46p4/M9383ZbNjPCi0PfvkQRZnxOn1OuEDJgA8n9K40
-	 SZVoFGpEuO55tw7SBI/Z3W0kRfZo6u9Gg0SuR612GE6D4K97FoOA/GyVzXfaQebanJA==
+	t=1797874927;
+	b=iSI71P4Kal1XKQep7uN6TrpccNG7l66dpezRCEEyc8KRtiHd3Z08iBNN+PwLJ/N6A/u0
+	 paRNW0nTmL9bMoMISvdtO2Uit+6kOu3R7g0rjYH1VJpNHjGGGBNCAMnxtagihGIxDjezw
+	 yZvT3Um0ZNOdd5sbM9FShf91lAUdxUuR/pDXhepCXvSpjbGuEIfFzxWCSt97UqG2o6FVk
+	 n/+YmogxTp58lH4CFrKKWj2bmV51g4f8OAyU8u6apB1NuFn187qO0aUrKY+GXnjom1fYm
+	 JyX81H8xqa3bzrFke/3I/atUv1SoC2KsIZlDzqXRxxHoW4P2iJaii2bfgE2nKL/giAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=roTjj2zP7dqt1y95CivHyxk2qufgZ6FqXcrApxhw1m0=;
-	b=ZWgajc6B1hvFE9kvPghbvZFlc/E+83+AIoyMCEnDzMD0yMSYTd8VaV+6LG5ZqrrprIKQ
-	 85nKYRS+N4ph02FgDVsbh/+D+yTPLINhfkZIWmtNVnqO2ulKAz0G+H+ATJPMIJhG2kOGp
-	 vQyHU8YXLCU3QtalW7RRe8JetQvPBJfp9O8e+zre9HnJ4TkGPDhEpgnYhYEp74H+UiYu/
-	 E+5zwZaoIOuTmP+iXScKRZWugzmotjnfU9wmGTadAwLZpG8fMoN6DkKshWWd/zvQVcDRa
-	 s080c+1Y1lEaxieZUvZnpV2P4rt9meJBFNVT8vBRCvYJpMK6MxfMMIjuxg8w5hK3CXA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=dJ9ztAVEVW/tid221FOodGxcaM9n6Zr06nCbSqz4rdM=;
+	b=393laJgvBDrLTmt9K3Y9w2EAPoa6bJv/WO+O1WI4titGkkFmSQPoqRPnWQHiQn7InndE
+	 0DL3G899caWhchnfSVig7D3cQFxpnt26Ltd7BaH2Q0V1e4+cRnVywomyVXhHoI3TMfbFi
+	 ELmFtGc4nQJdGM2YboEWLtkCjrZVrjfpJ1fWDOvXJfNb4D8HTtmbczfY2GLDA+mt5xuOV
+	 Dn7gv+fMiW4K17prvp5A1UyASxPlvId1SHLEmGRmdCJjikPzZ6gMq7/Ps9hMvJ8lhB7Nv
+	 W/Aga4Bv/juQPIdab0iwiu+hFIdNJROmf+bbNp1/oVrnNp7nP6l6kxnKUPrWzH5u6rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF5VLC8l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpbgDHcx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EF460C2181;
-	Mon, 21 Dec 2026 17:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211CC60C21A8;
+	Mon, 21 Dec 2026 17:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF5VLC8l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58EC1F000DA;
-	Mon, 21 Dec 2026 17:42:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpbgDHcx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2E191F000E7;
+	Mon, 21 Dec 2026 17:42:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874925;
-	bh=roTjj2zP7dqt1y95CivHyxk2qufgZ6FqXcrApxhw1m0=;
+	s=k20260515; t=1797874926;
+	bh=dJ9ztAVEVW/tid221FOodGxcaM9n6Zr06nCbSqz4rdM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dF5VLC8lfz6blUPYwk52gSrumb7FImjLWzlH5SuCdOpLCVFcJJWW3Y7dy8jfk3TSZ
-	 ZUuPS+Q/TUCdP44ki6uTPju3tjae/X/Ywb4SLP/Fx1u2z5WCfq1U7lHumtVRhtzUbf
-	 85DwurO6HYydHYWcOnR3o1/Us7kHrkFnNdQIv6c2bbhnCcSoAI7LXP0O6exi7YLY7y
-	 HKys5qn1blvwjD/ZGxGO9xtr0KuIncif6UhjN4HmV23xngnlGj8qfk3wFTyAyUUY31
-	 uL4KKrb+4+lP3M2RWHfjWKNbexSUIs7T3bsDpJnCfmpCdmVvtyoHTG5u/r3hSqGrsw
-	 gUGf9aiez0Pig==
+	b=HpbgDHcxOove8SQ4lP3c4rUGMBybTYWJLE0xDeaZ0rDJWkUmQ9UmrJNXmzqYX9piH
+	 vqdYgBKnM/YmtBYmo46ywqH4NJhxNqLO+jCum4jFJsvK9nULtoUAusf+YH7L3ba3jd
+	 agGrjoef9DJOJpvdbDJ3nNsSxRciVBNu4mE3DBUJdSvOuwA3sPQ8pIpzGDVDk23f8K
+	 M5BmkGgYLJH0wUMfL9vvsLZuIsgPgAJPozGDSgMe15/y7b9tJmzkHKGjU0g4U+TudA
+	 jioqkUJw68R45SyZSWr5GiqPL3HJZXwa7pAD4bWMuRJO4p7WPBuTyX6oEEPkNElSuA
+	 1YSgxwaaKL4Fw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Joel Granados <joel.granados@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: support for another device ID
-Date: Mon, 21 Dec 2026 12:04:16 -0500
-Message-ID: <20261221171316.1184659-941-sashal@kernel.org>
+	mcgrof@kernel.org,
+	keescook@chromium.org,
+	yzaikin@google.com,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] sysctl: quiet unused variable warning in fs/proc/proc_sysctl.c:init_header()
+Date: Mon, 21 Dec 2026 12:04:17 -0500
+Message-ID: <20261221171316.1184659-942-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,186 +69,281 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 
-[ Upstream commit 80b4900412e06a7b28a196c850f522915aad5836 ]
+[ Upstream commit 6d8dc12317c2df7e09e7e3d02413490401a3ea31 ]
 
-Add support of another flavor of AX231.
+The init_header() function uses list_for_each_table_entry() without
+using the entry argument. This causes a warning when building with W=1.
+Since the code is correct, mark the associated variable as
+__maybe_unused.
 
-Link: https://patch.msgid.link/20260923160318.af9e8f9c1548.I1fd3aa97da28065966952c36edcdb99acd5313cb@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Signed-off-by: Joel Granados <joel.granados@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It's a one-line entry that only
-affects AX231 cards with PCI subsystem ID 0x4294. Without it, the driver
-treats those cards as AX211 and turns on 6 GHz and 160 MHz, which AX231
-hardware doesn't support.
+Backport `6d8dc12317c2d` to the checked-out **v7.3.6** tree. With GCC
+16.2, `W=1`, and the checkout’s `CONFIG_WERROR=y`, I reproduced a build
+failure at `init_header()`. Applying the one-line patch made the same
+compilation succeed. The patched object was byte-for-byte identical to
+the unpatched object built with that diagnostic demoted to a warning.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Subsystem `wifi: iwlwifi:`; action "support for
-  another device ID"; it adds a second AX231 subsystem ID.
-- **1.2 Tags.** There is only a Link: tag
-  (`20260923160318.af9e8f9c1548...@changeid`) and the Signed-off-by of
-  Miri Korenblit, the iwlwifi maintainer. There is no Fixes:, Reported-
-  by:, Tested-by:, Reviewed-by: or Cc: stable.
-- **1.3 Body.** "Add support of another flavor of AX231." It names no
-  symptom. The AX231 commit it builds on (1821c068aa5ea) explains why it
-  matters: AX231 is an AX211 variant without 6E and limited to 80 MHz.
-  The subsystem ID is the only way the driver can tell the two apart.
-- **1.4 Hidden fix?** Yes. Without the entry, 0x4294 cards get the wrong
-  configuration (details in Phase 2).
-- Record: hardware identification fix; it adds a device ID to an
-  existing driver.
+- **1.1 Record:** The subsystem is `sysctl`, the verb is “quiet,” and
+  the stated intent is to silence an unused-variable warning in
+  `init_header()`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ethan
+  Nelson-Moore <enelsonmoore@gmail.com>` and `Signed-off-by: Joel
+  Granados <joel.granados@kernel.org>`. The commit has no other
+  trailers.
+- **1.3 Record:** The author reports that `list_for_each_table_entry()`
+  sets `entry` while the loop body uses only `node`. The symptom is a
+  `W=1` compiler warning. The message gives no affected kernel version,
+  crash trace, or runtime symptom.
+- **1.4 Record:** The build consequence goes beyond the subject line. In
+  the local configuration, the warning prevents GCC from producing
+  `proc_sysctl.o`.
 
-## Phase 2: Diff
+### Phase 2 — Diff
 
-- **2.1 Scope.** One file,
-  `drivers/net/wireless/intel/iwlwifi/pcie/drv.c`, +1/-0, a new row in
-  `iwl_dev_info_table[]`.
-- **2.2 Before and after.** `iwl_pci_find_dev_info()` searches the table
-  from the last entry to the first. The match must be exact on all 16
-  bits of the subdevice, because `SUBDEV()` sets `subdevice_m_h = 15`
-  and `m_l = 0`.
-  - Before: a GF radio with subdevice 0x4294 skips the AX231 0x0294
-    entry, the AX411 (CDB) entry and the AX210 entry (device 0x2725). It
-    then matches the generic `IWL_DEV_INFO(iwl_rf_gf, iwl_ax211_name,
-    RF_TYPE(GF))` entry.
-  - After: it matches `iwl_rf_ot` / `iwl_ax231_name`.
-- **2.3 Mechanism.** `iwl_rf_ot` is defined as `iwl_rf_hr_80mhz`, which
-  sets `.bw_limit = 80` and leaves 6 GHz support off. `iwl_rf_gf` sets
-  `.uhb_supported = true` and has no bandwidth limit. So today a 0x4294
-  AX231 is driven with 6 GHz and 160 MHz turned on and shows up as
-  "AX211 160MHz". Both configurations use firmware API 100, so firmware
-  loading is not affected.
-- **2.4 Quality.** It is obviously correct and copies the 0x0294 line
-  one row above. The same two-ID pattern already exists for AX221
-  (0x0514 and 0x4514). Only subdevice 0x4294 is affected, so regression
-  risk is close to zero.
+- **2.1 Record:** One file, one hunk, `+1/−1`. The only modified
+  function is `init_header()`. [Changed declaration]( /home/sasha/linux-
+  cve/fs/proc/proc_sysctl.c:209)
+- **2.2 Record:** Before and after the patch, the iterator runs for
+  `head->ctl_table_size` entries, assigns `node->header = head`, and
+  advances `node`. The sole edit adds `__maybe_unused` to the local
+  `entry` declaration in the `if (node)` initialization path. [Iterator
+  definition](/home/sasha/linux-cve/fs/proc/proc_sysctl.c:23)
+- **2.3 Record:** This is a compiler-diagnostic fix. The macro
+  initializes and increments `entry`, but the loop condition uses an
+  independent index and the body never consumes `entry`. GCC 16.2
+  diagnoses that exact variable as set but unused.
+- **2.4 Record:** The annotation expands to
+  `__attribute__((__unused__))` and applies to one variable. The
+  identical object files provide a direct check on runtime regression
+  risk for the tested build. [Attribute definition](/home/sasha/linux-
+  cve/include/linux/compiler_attributes.h:352)
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** The 0x0294 line comes from 1821c068aa5ea ("wifi:
-  iwlwifi: add support for AX231"). That commit is in v7.2 and v7.3 and
-  not in v7.1.
-- **3.2 Fixes: tag.** None to follow.
-- **3.3 File history.** Upstream this is 80b4900412e06, first in
-  v7.4-rc1. Later commits touching these files do not change this area.
-- **3.4 Author.** Miri Korenblit, iwlwifi maintainer.
-- **3.5 Dependencies.** It uses `iwl_rf_ot` and `iwl_ax231_name`, both
-  present in v7.3.6 (`iwl-config.h:674`, `cfg/rf-gf.c:63`). `git apply
-  --check` on v7.3.6 succeeds.
+- **3.1 Record:** Blame identifies `18d4b42e9de6` as introducing the
+  iterator at this call site. The change that explains the warning is
+  `d7a76ec87195`, which removed `entry->procname` from the loop
+  condition. That change first reached a mainline release in v6.11 and
+  is an ancestor of local `HEAD`. The later `29e1095bb1ad` made the
+  pointer `const`.
+- **3.2 Record:** There is no `Fixes:` trailer to follow. The
+  attribution above comes from inspecting the historical diff and
+  checking ancestry.
+- **3.3 Record:** The last 20 commits touching the file include const
+  conversions, procfs lookup changes, and sysctl fixes. The local
+  function retains the size-controlled loop. The submitted patch is
+  standalone.
+- **3.4 Record:** The path-limited author search found this candidate in
+  upstream history and no earlier commit by Ethan Nelson-Moore in the
+  searched local sysctl/proc paths. `MAINTAINERS` lists Kees Cook and
+  committer Joel Granados for PROC SYSCTL. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:21874)
+- **3.5 Record:** The iterator and compiler attribute both exist
+  locally. The exact upstream diff passed `git apply --check` and
+  compiled in isolation without a prerequisite patch.
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing list
 
-- **4.1 and 4.4.** b4 dig finds it as `[PATCH iwlwifi-next 13/15]` in
-  the "iwlwifi: updates - 2026-09-23" series. The mbox has 16 messages:
-  the cover letter plus 15 patches, with no replies. The other patches
-  are unrelated (debugfs, UEFI, UHR), so this one stands alone.
-- **4.2 Reviewers.** Posted by the maintainer, through the iwlwifi-next
-  tree.
-- **4.3 Bug report.** None.
-- **4.5 Stable discussion.** Nothing in the thread mentions stable.
+- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. `b4
+  dig -a` found one revision, v1. Joel Granados initially could not
+  reproduce the warning and asked for the compiler version. Ethan
+  identified GCC 16.2, after which Joel said he would take the patch
+  into `sysctl-next`. The four-message thread contains no NAK or stable
+  nomination. [Original discussion](https://lore.kernel.org/all/20260918
+  062338.1039303-1-enelsonmoore@gmail.com/)
+- **4.2 Record:** `b4 dig -w` listed Ethan Nelson-Moore, `linux-
+  fsdevel`, Kees Cook, and Joel Granados. Both listed sysctl maintainers
+  were included. Joel participated in the discussion. [Maintainer reply]
+  (https://lore.kernel.org/all/lxanrovazjrvpykivwtqmq2cgj657zfafp5msnk32
+  qa5adxbt4@gotthttxuza4/)
+- **4.3 Record:** The commit has no `Link:` or `Reported-by:` trailer.
+  The thread documents the author’s observation. The number of other
+  affected builders is unverified. [Author’s compiler
+  details](https://lore.kernel.org/all/CADkSEUhL1bH7BRS-
+  cTxA7UHfqdGB=y4RQnoH6aV+d1L2iDQ+qQ@mail.gmail.com/)
+- **4.4 Record:** The archive identifies a single `[PATCH]` submission.
+  The thread contains no companion patch or dependency.
+- **4.5 Record:** Stable-list mailbox searches for the subject and for
+  `unused-but-set-variable` with `init_header` returned “No results
+  found.” No stable-specific rationale surfaced in those searches.
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics
 
-- `iwl_pci_find_dev_info()` is called from `iwl_pci_probe()`, so every
-  iwlwifi PCIe probe goes through it.
-- The selected `rf_cfg` decides which bands and channel widths are
-  advertised.
-- The KUnit `devinfo_table_order` test requires every row to be
-  reachable. The new row is reachable for the same reason the existing
-  AX221 0x4514 row is.
+- **5.1 Record:** `init_header()` is the only function changed.
+- **5.2 Record:** It has four direct callers. `new_dir()` initializes a
+  directory header, `new_links()` initializes a link-table header, and
+  `__register_sysctl_table()` initializes a registered table header.
+  `setup_sysctl_set()` passes `node = NULL` and skips the annotated
+  block. [Directory caller](/home/sasha/linux-
+  cve/fs/proc/proc_sysctl.c:977) · [Link caller](/home/sasha/linux-
+  cve/fs/proc/proc_sysctl.c:1216) · [Registration
+  caller](/home/sasha/linux-cve/fs/proc/proc_sysctl.c:1384) · [Set
+  caller](/home/sasha/linux-cve/fs/proc/proc_sysctl.c:1552)
+- **5.3 Record:** The function initializes header fields and the inode
+  list, associates nodes with their header, and marks the special mount-
+  point header when applicable. The changed block performs no
+  allocation, locking, or I/O. [Function body](/home/sasha/linux-
+  cve/fs/proc/proc_sysctl.c:192)
+- **5.4 Record:** One verified runtime path runs from `proc_sys_init()`
+  through `sysctl_init_bases()`, the `register_sysctl_init()` wrapper,
+  `register_sysctl_sz()`, and `__register_sysctl_table()` to
+  `init_header()`. The reported failure occurs when compiling the file,
+  before any userspace sysctl operation. [Proc
+  initialization](/home/sasha/linux-cve/fs/proc/proc_sysctl.c:1559) ·
+  [Base table registration](/home/sasha/linux-cve/kernel/sysctl.c:1446)
+- **5.5 Record:** Sibling loops consume `entry`. For example,
+  `erase_header()` passes it to `erase_entry()`, `insert_header()`
+  passes it to `insert_entry()`, and `new_links()` reads
+  `entry->procname`. This supports placing the annotation at this
+  declaration. [Sibling iterator](/home/sasha/linux-
+  cve/fs/proc/proc_sysctl.c:224)
 
-## Phase 6: This tree (v7.3.6)
+### Phase 6 — Local applicability
 
-- **6.1** The AX231 support and its 0x0294 entry are present
-  (`drv.c:1020`), so the gap exists in this tree.
-- **6.2** The patch applies cleanly, and the context is identical to
-  upstream.
-- **6.3** No 0x4294 entry or equivalent fix is in the tree.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The working file matched `HEAD` and contained the
+  unannotated declaration at line 209.
+- **6.2 Record:** The exact upstream hunk applies cleanly. I applied it
+  to a temporary copy of the local source and compiled that file with
+  the checkout’s Kbuild compiler flags. No adjustment was required.
+- **6.3 Record:** The local source and compiler result rule out an
+  equivalent fix here. A path-limited history search also surfaced an
+  older unused-variable cleanup, `47981787092a`, which removed a
+  different variable from `__register_sysctl_table()`.
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem
 
-Intel WiFi (iwlwifi) is a widely used laptop wireless driver and is
-actively developed.
+- **7.1 Record:** **IMPORTANT** — procfs sysctl registration.
+  `fs/proc/Makefile` builds this object under `CONFIG_SYSCTL`, which
+  depends on `CONFIG_PROC_FS`. Both are enabled locally. [Build
+  rule](/home/sasha/linux-cve/fs/proc/Makefile) ·
+  [Kconfig](/home/sasha/linux-cve/fs/proc/Kconfig:83)
+- **7.2 Record:** The last 20 `fs/proc/` commits show active
+  maintenance, including fixes to `kcore`, `task_mmu`, and proc timers.
+  The affected iterator predates those changes.
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Who is affected.** Laptops with an AX231 whose subsystem ID is
-  0x4294.
-- **8.2 Trigger.** Every boot or probe on that hardware.
-- **8.3 Severity.** Wrong capabilities are advertised (6 GHz and 160 MHz
-  on hardware without them), and the name is wrong. I could not confirm
-  whether this causes connection failures or firmware errors; firmware
-  or NVM may mask part of it. Rated MEDIUM.
-- **8.4 Benefit and risk.** The benefit is correct support for real
-  hardware. The risk is near zero: one table row that only that
-  subsystem ID can match.
+- **8.1 Record:** The affected population is kernel builders compiling
+  proc sysctl support with a compiler and warning settings that diagnose
+  this variable.
+- **8.2 Record:** On this checkout, GCC 16.2 compiled the unpatched file
+  cleanly with ordinary warning settings. With `W=1`, it emitted the
+  warning. With `W=1` and the configured `CONFIG_WERROR=y`, it stopped
+  at line 209. This is a deterministic build trigger. Runtime privileges
+  and timing do not enter into it. [Warning
+  selection](/home/sasha/linux-cve/scripts/Makefile.warn:111) ·
+  [Warnings-as-errors setting](/home/sasha/linux-
+  cve/scripts/Makefile.warn:201)
+- **8.3 Record:** **MEDIUM** overall severity. The affected
+  configuration cannot produce a required object. The ordinary
+  configuration compiled successfully, and the report identifies no
+  runtime failure.
+- **8.4 Record:** The benefit is restoring a verified strict build. The
+  regression risk is very low given the declaration-only scope, clean
+  application, successful recompilation, and identical generated object.
 
-## Phase 9: Synthesis
+### Phase 9 — Stable decision
 
-- **For backporting:** this is a device ID addition to a driver already
-  in the tree. It is one line, applies cleanly, has no dependencies,
-  follows a pattern already in the table, and comes from the maintainer.
-- **Against:** no reported failure, and how badly the wrong
-  configuration behaves on real hardware is unverified.
-- **Stable rules checklist:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (the hardware gets the wrong configuration).
-  3. Important issue: PASS through the device ID exception.
-  4. Small and contained: PASS (one line).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (clean apply verified).
-- **Exception category:** device ID or subsystem-ID addition to an
-  existing driver.
+- **9.1 Record:** Evidence for backporting includes the reproducible
+  local build failure, successful patched compilation, identical code
+  generation, maintainer acceptance, and clean application. The limiting
+  factor is the optional `W=1` trigger. Builder prevalence and whole-
+  kernel build status remain unverified.
+- **9.2 Record:** The local stable rules explicitly include build
+  errors. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-## Verification
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | GCC 16.2 failed before the
+annotation and succeeded afterward. |
+| Fixes a real issue affecting users | PASS | Reproduced the author’s
+report on the target checkout. |
+| Important issue | PASS | Warnings-as-errors prevented compilation of
+`proc_sysctl.o`. |
+| Small and contained | PASS | One declaration, one file, `+1/−1`. |
+| No new feature or API | PASS | Only a local compiler attribute
+changes. |
+| Applies to this tree | PASS | Exact diff passed the applicability
+check and the patched file compiled. |
 
-- [Phase 1] Read the commit message of 80b4900412e06: only a Link: tag
-  and the maintainer's Signed-off-by.
-- [Phase 2] `iwl_pci_find_dev_info()` at `drv.c:1104` searches backwards
-  with a 16-bit subdevice mask (`drv.c:564` and `:571`). Without the new
-  row, 0x4294 with a GF radio falls to the AX211 `iwl_rf_gf` entry.
-- [Phase 2] `iwl_rf_ot` is `iwl_rf_hr_80mhz` (from 1821c068aa5ea). `rf-
-  hr.c:49` sets `.bw_limit = 80`, and `rf-gf.c:31` sets `.uhb_supported
-  = true`. Both use firmware API 100.
-- [Phase 3] `git log -L` blames the 0x0294 line on 1821c068aa5ea;
-  `merge-base` shows it is in v7.2 and v7.3, not v7.1.
-- [Phase 3] The upstream commit 80b4900412e06 was found in origin/master
-  and is in v7.4-rc1.
-- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeds.
-- [Phase 4] `b4 dig` places it as patch 13/15 of iwlwifi-next
-  2026-09-23; the thread mbox has no replies and no stable mention.
-- [Phase 5] The KUnit `devinfo_table_order` test exists. The AX221
-  0x0514/0x4514 pair, which is in v7.3, uses the same pattern.
-- [Phase 6] `git describe` gives v7.3.6; no iwlwifi change since v7.3
-  touches this table.
-- UNVERIFIED: whether 0x4294 AX231 hardware actually fails, or only
-  shows the wrong name and capabilities, with the AX211 configuration.
+- **9.3 Record:** The build-fix exception applies.
+- **9.4 Record:** The verified build benefit and very low regression
+  risk justify backporting this commit to v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the repository root, `HEAD`, release tag, and Makefile
+version. Checked for project memory and applicable on-disk `AGENTS.md`
+files. Located the candidate by path-limited history and read its full
+message and trailers with `git show`. Initial sandbox startup failed
+because `/tmp` had exhausted its inodes. The checks succeeded on retry
+using authorized commands and checkout-local scratch space. |
+| 2 | Inspected `git show --numstat`, the full hunk, the iterator, the
+local function, and the `__maybe_unused` definition. Confirmed one
+declaration changed. |
+| 3 | Ran line-limited `git blame`, inspected the historical iterator
+diff, and checked ancestry against v6.10, v6.11-rc1, v6.11, and local
+`HEAD`. Checked file history, function-related subjects, author history,
+`MAINTAINERS`, and the candidate’s upstream ancestry. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four messages from
+the saved mailbox. The web viewer could not open the thread and the HTML
+stable search returned HTTP 403. The b4 mailbox retrieval succeeded, and
+three public-inbox mailbox queries returned explicit no-match responses
+for stable discussion. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to verify all four direct callers, the initialization chain,
+helper macros, and sibling iterator uses. |
+| 6 | Compared the working source with `HEAD`, searched for prior
+warning fixes, inspected the older cleanup, ran `git apply --check`, and
+applied the exact patch to a scratch copy. |
+| 7 | Checked the procfs Makefile, Kconfig dependency, generated
+configuration, maintainer entries, and the last 20 subsystem commits. |
+| 8 | Extracted the object’s actual GCC command from Kbuild dry runs.
+Unpatched ordinary build exited `0`. Unpatched `W=1` strict build exited
+`1`. Demoting only the diagnostic produced the warning and exited `0`.
+Patched strict build exited `0` without diagnostics. The two resulting
+`W=1` objects had identical SHA-256 hashes. |
+| 9 | Compared the evidence with the checkout’s stable rules. Removed
+the review scratch directory and verified the target source still
+matched `HEAD`. Testing covered the affected translation unit. A full
+kernel build, boot test, and count of affected users were outside the
+verified results. |
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/pcie/drv.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/proc/proc_sysctl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-index a3e6c9e09a3be..a117c378b1f1e 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-@@ -1018,6 +1018,7 @@ VISIBLE_IF_IWLWIFI_KUNIT const struct iwl_dev_info iwl_dev_info_table[] = {
- /* GF RF */
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax211_name, RF_TYPE(GF)),
- 	IWL_DEV_INFO(iwl_rf_ot, iwl_ax231_name, RF_TYPE(GF), SUBDEV(0x0294)),
-+	IWL_DEV_INFO(iwl_rf_ot, iwl_ax231_name, RF_TYPE(GF), SUBDEV(0x4294)),
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax411_name, RF_TYPE(GF), CDB),
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax210_name, DEVICE(0x2725)),
+diff --git a/fs/proc/proc_sysctl.c b/fs/proc/proc_sysctl.c
+index eb10dbec16c59..c312aaa48c6ed 100644
+--- a/fs/proc/proc_sysctl.c
++++ b/fs/proc/proc_sysctl.c
+@@ -206,7 +206,7 @@ static void init_header(struct ctl_table_header *head,
+ 	head->node = node;
+ 	INIT_HLIST_HEAD(&head->inodes);
+ 	if (node) {
+-		const struct ctl_table *entry;
++		const struct ctl_table *entry __maybe_unused;
  
+ 		list_for_each_table_entry(entry, head) {
+ 			node->header = head;
 -- 
 2.53.0
 
