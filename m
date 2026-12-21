@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869480;
-	b=JVbeSxJiJwq0cHtE54x7KArRGvbAr5qWP00728to+K/CU/HtQTZFwS+tHs/3TMtnyJU2
-	 OKnXAi+QiCNQ76VXh6AVliaYIzOU0p+xxLyzEddupf1boDe8QJI8TPRP0sUBywwSgpEmt
-	 YCK/rvGB8t86AyU8OBOhWbz+fiav1/m4g7d/05TD8WnOnHoKc4gFmBAjex7zCd0irspz+
-	 ee17cuVgATx80wyx8cPIvI1PMEhJxYzDKc5eLsPk+hUY6n0GRYa8R9NH5FyCF1VgZX1Ts
-	 ZAOll9P9dDwuojIk2pa/lwLSck+OigzI8KFY+eJs/Efl0XzFuOpFTOtuWSI7qo/DTuQ==
+	t=1797869483;
+	b=K+icQmHdohtZji7bSrbVO2H8hJRzWC4nl9pbdWNfQwxALbM11FXRZNv2qKq7MikHL2bW
+	 XonWzo7DHYiXokrO7DexVO8EKU6J6FR30hERfmQEc1WTc7o7q+xNJavHt0Mpn308MfLjs
+	 1LQp9FXMGrqwPjS5+uXmNwa5wDO0FHdlG8HAC5HBgP+Mzin7TDO8v/7mNNcvQc0ZUdDoR
+	 WlVSKvFOGwx/lujx3QGVkPVUKrtQYKG7duS872gKTyzkII8Pl/aSquDy8TzHohoobxCCo
+	 xQsMQ1XkOmimS+WzoJUqu1NCBrEl76nfamCM3Bbyzb+q4fn5CjYHMZP7wJ/iu82x+Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869483;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TQ80ZzNlJtqmqFqLa0I0cuErp8qNHgGlC8H1Jdm0a44=;
-	b=4lTe8wn7mcCJsJ8McloKjOoY02ooKrTaNouVCGPXLlFzvtl1/Xi2Rf62PCCEZ29lhkmU
-	 XU6jvEKf397QcdoVpwUunZl0EvmUrk8Bgf3BIZesALnk/aLSL+QEw7M68NC1NwBgQqFDR
-	 EAT7gH3K1O/WM+qVK7lqMBRUggUyXWL5V5ZzmrjnHJ5XqPLvs1HuWiT8fH2Fq5Lc6UNw1
-	 zBa5Ltt2yjBufdppl0FXBbq5hcegxXZF0xABv3iRZpnb3ZzXg8JBIg9w4cgHmBCyqFg3V
-	 xF5RBsFh1G7zaYDn8UlZtyniSUd2sOr6cZ5OqCWKjCZzFasMD4m36QHJnc4IsAgxAnQ==
+	bh=W4pUlIuHAbI5G7YJKT46qghV0+lZpRCVD/e5XquANsU=;
+	b=di2Ld4Yb0d/RtZhzuSRp3D5SYN+pyYv0g9dmeNRh8QsxSdlAwpHIeHDQDBfPNcOAmvUg
+	 AheemGxFSXq5KlDA4Rs0NBQKk86sIljrK2ACkVzgMuVEeRNcJPDdigmZ0YYvnYtHQvB2p
+	 5kLITVr+Ac1l39LJxT4wmP4L9Jk4GTVOYfFA7F438wRotJDLaesosc6YGMuB90bBIPdTH
+	 158OIf4xHYePHNHbJfPMbbEm+rQieqC9N/rk7GsZyt2l7aZrR8T7HThAFkUBw1ptvu/IJ
+	 tARG9WWqK5WiEG59Q1qbL1jlton79q2MJuXIUlE9L0IZYZiRJzx1jNrPB6gA8SRot4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Nia7dn/R";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FOjHKCa+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C35DA606A31A;
-	Mon, 21 Dec 2026 16:11:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46378606A31A;
+	Mon, 21 Dec 2026 16:11:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nia7dn/R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32BA01F000D9;
-	Mon, 21 Dec 2026 16:11:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FOjHKCa+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A83D51F000D9;
+	Mon, 21 Dec 2026 16:11:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869480;
-	bh=TQ80ZzNlJtqmqFqLa0I0cuErp8qNHgGlC8H1Jdm0a44=;
+	s=korg; t=1797869483;
+	bh=W4pUlIuHAbI5G7YJKT46qghV0+lZpRCVD/e5XquANsU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nia7dn/Rwu+uRsfij8VELE6SoSIVOkF7XGCDdH8aOf3xTEwHugir3+hQ9VaopA80m
-	 iXN9G/WPnBgGnyteWXhI7zR19BdCqH4Fo0DwHutYqBp1jMq0f1cOeCbTgmwhgGcLn9
-	 c+IviOhw0kmD5rfiattf+KToZvC3f957LUxmQ0Uk=
+	b=FOjHKCa+QnBEVob1q83Lt2MtJCb34Pw2EdzB/HaRjPCSUE+8bxAqaEbQEGHCYgY28
+	 3RcoiKVT+/e5YpRXilsCghnAMEpdWJmbiRMwp9bT1BQtVHjFryUxf67pmkLGPg5m+n
+	 d8HX7cawGZxgjnwTCgSAjfHFUHslBH5/xgyWIrPI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	Fang Xieyan <fangxy@xiaopeng.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>
-Subject: [PATCH 6.18 053/336] vhost-vdpa: use vma_lookup() in vhost_vdpa_va_map()
-Date: Mon, 21 Dec 2026 16:49:54 +0100
-Message-ID: <20261221155104.558559319@linuxfoundation.org>
+	"H. Nikolaus Schaller" <hns@goldelico.com>,
+	Paul Cercueil <paul@crapouillou.net>,
+	Linus Walleij <linusw@kernel.org>
+Subject: [PATCH 6.18 054/336] pinctrl: ingenic: Fix X2000 MSC0 4-bit pin group
+Date: Mon, 21 Dec 2026 16:49:55 +0100
+Message-ID: <20261221155104.581995276@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,51 +68,33 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fang Xieyan <fangxy@xiaopeng.com>
+From: H. Nikolaus Schaller <hns@goldelico.com>
 
-commit bce99a83cb7e1165a2020bf8afcd1ea375d0ebcf upstream.
+commit e2e6bdaa6ae6e78b30c8bbce186cffeb6a6e4d3f upstream.
 
-find_vma() returns the first VMA whose vm_end is past the address and
-says nothing about vm_start.  When uaddr lies in an unmapped gap,
-vhost_vdpa_va_map() uses that VMA anyway: uaddr - vma->vm_start
-wraps in u64 arithmetic, so map_file->offset becomes a file offset
-that belongs to no VMA, and map_size counts the gap towards it.
+PD21 is listed twice, leaving PD22 (MSC0 DAT3) unconfigured.
+Correct the pin assignment according to the X2000 programming manual.
 
-Measured on v7.4-rc5: a request whose uaddr lies in a gap below a
-file-backed VMA reaches the parent as dma_map with
-offset=0xfffffffffffff000, and vhost_vdpa_map() has already added the
-range to the IOTLB at that point, so the address space ends up
-mapping bytes that no VMA backs.
-
-Use vma_lookup(), which returns a VMA only when it holds the address:
-unmapped bytes then fail the request with -EINVAL, as they do on the
-physical address path, where pin_user_pages() cannot pin what no VMA
-covers.  When the first lookup fails, map_iova is still iova, so the
-rollback calls vhost_vdpa_unmap() with size 0: that is what the
-previous patch of this series closes.
-
-Fixes: d8945ec41120 ("vdpa: Support transferring virtual addressing during DMA mapping")
+Fixes: 943e0da153703 ("pinctrl: Ingenic: Add pinctrl driver for X2000.")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20261126072414.97199-1-fangxy@xiaopeng.com/
-Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261201091722.46805-3-fangxy@xiaopeng.com>
+Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/vhost/vdpa.c |    2 +-
+ drivers/pinctrl/pinctrl-ingenic.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -1154,7 +1154,7 @@ static int vhost_vdpa_va_map(struct vhos
- 	mmap_read_lock(dev->mm);
- 
- 	while (size) {
--		vma = find_vma(dev->mm, uaddr);
-+		vma = vma_lookup(dev->mm, uaddr);
- 		if (!vma) {
- 			ret = -EINVAL;
- 			break;
+--- a/drivers/pinctrl/pinctrl-ingenic.c
++++ b/drivers/pinctrl/pinctrl-ingenic.c
+@@ -2887,7 +2887,7 @@ static int x2000_ssi1_ce_c_pins[] = { 0x
+ static int x2000_ssi1_ce_d_pins[] = { 0x76, };
+ static int x2000_ssi1_ce_e_pins[] = { 0x95, };
+ static int x2000_mmc0_1bit_pins[] = { 0x71, 0x72, 0x73, };
+-static int x2000_mmc0_4bit_pins[] = { 0x74, 0x75, 0x75, };
++static int x2000_mmc0_4bit_pins[] = { 0x74, 0x75, 0x76, };
+ static int x2000_mmc0_8bit_pins[] = { 0x77, 0x78, 0x79, 0x7a, };
+ static int x2000_mmc1_1bit_pins[] = { 0x68, 0x69, 0x6a, };
+ static int x2000_mmc1_4bit_pins[] = { 0x6b, 0x6c, 0x6d, };
 
 
