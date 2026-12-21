@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868874;
-	b=SARJAilzk++rXLdvpz5NgO3B8eO7JtoBOMCb3TJRmGRQh5VyJ6Lr4aUdCD5c8UrNnVMO
-	 vhhmbHloRnPM3BFjF4g/m9slXx8MoEkpFpbdsnXPaceow1PI/E+vSIxQPS5dRsLWDeYG/
-	 aGNL0M6dNTzsM3AAnOcX0NmAM1Psl/2jUEKsQ8wVAZ17EJcPWEBefT+uN8wc5485TvE9E
-	 GWTmM25hWrbWJpYhm5K0aCEU7UsboUEHRaBFdWhZqMrMnrwLsm5Fbf04Ve7YUUJoDdzNt
-	 ZeinPEBf787O1Tiysxj5gcsV4dpcaMEhGHWistnlFdxOH9G0lPDoYnEPEsa5gIjpp5w==
+	t=1797868876;
+	b=43LJvvalXm9udWe30G6OfSrd7OGy6xDdZzWColKljuqb5qO1g7naytvbShPKPEsnOFhO
+	 aW4XOWWKE+VCYjztQO1ddkd3JY4RPbcGIYEJjNWJOzvpvI3teLd9zk/o/9zDEUoD/oQWD
+	 1DrvP9S/ujE7NRYRqkFATT2I63RP2RK/n1K6xuWlj5Y5U0vrK0F0AqT0t9eEk8uSrgLnp
+	 5QuYSssVJpPNZO0NUfw/VzgqExxDrtATHHxx2zYHqkRd9Xdcpm6P4915jXH8uvXmrar6j
+	 xpNWbPypkOtmxDfPtx+Q7VVdT4vUaMxQ+p0nuUq+oxakxWb3GxukkogLF72Mu0w9mVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868876;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GUX38jC6PMZ/wJorcMrzd7knr9F/UX3fTdO94w8hBjY=;
-	b=umkLzqqoF3CufesvKS5Li1Mcxf0nXx7o4qf16euCHVZF/kgOq8pFKVGrO80R+xiHBz6Y
-	 T7bDoUX4fvui+4PGz/MQ2hl24Y21Fnmu7j7hNlE6Tlztd4EhvIrA8HY/yhVIGjQPyHBpc
-	 T4HJDND/JVyABYW+i3YOocgEMBZC2+gFFEp26nqzZjgq/Nukd6OfkMLxy1G5J5QWfkU6m
-	 Z0i77RUYPzsHIIxGQ9CIynHhPJqcQOpur1TKwRpOo9JAwzVY9dGsEsBbiCA8w8AtHUqPj
-	 JMsmb3SjPuXfsWSylkvGOcVAQwVHX5ctoidqQ3yvuMgpxydCkpHpYDtUxu8eFAofOgg==
+	bh=GfKS4pT3IFFZjeJBehZFMWjXOSA50qNC/epneSccsgg=;
+	b=Ff7vrfxMSjqRpedmpD0N3aALw5CyGkkuTp9OMmJBfZDIzaj3+N9blNOOJ5cbtwmRh5Mf
+	 TwvMsSXj9dRd0G8j/A3TGeTHK2o+L1R7D/0Q1W7grsz6NH24HqxR7tIyoCQ8bbka/Zj9z
+	 lAxbv1vfEi38mfB/r+14Fi2FuhR3fC9qPrRJwK8OVFx2KBqoViRykcwK5EgmPjxKZ5u8s
+	 QeitzPslPw1aRZk2JLYIJOGWFlBgBrvMtVbnZJ/NYiSj9109JL1+ltTFNMrlkh86DVhON
+	 o3qXbbE3VsZ0mZW4rARq8MUbL5jbW30JZK7I5ttwUhEZhB5NsQEiz+zBciqdO5Yp5Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RTGqKm5Q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZyiHIzEz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33D5606A31A;
-	Mon, 21 Dec 2026 16:01:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2D8606A31A;
+	Mon, 21 Dec 2026 16:01:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RTGqKm5Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F3B21F000D9;
-	Mon, 21 Dec 2026 16:01:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZyiHIzEz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D710E1F000D9;
+	Mon, 21 Dec 2026 16:01:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868873;
-	bh=GUX38jC6PMZ/wJorcMrzd7knr9F/UX3fTdO94w8hBjY=;
+	s=korg; t=1797868876;
+	bh=GfKS4pT3IFFZjeJBehZFMWjXOSA50qNC/epneSccsgg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RTGqKm5QL883y7t7y5HLpZl6DMZnkjaW9i9HX4XCDkPb+5EhfGXqH9pw1+psvVgQV
-	 ggcsRU/4uSPEg7wDma7rI0ZLI1xKkN3rxfrm2NZQQHIATkVH4bVlPDinUcFla26bdJ
-	 kMAGmILZEO92/eV78ggTA9DEAXM4T7KtTIGSKGGw=
+	b=ZyiHIzEzm9owlD/XkKr5kfzX1wrXto9XGPCt0o4tsW12ShX/nItqhyb5Ipp7MDbhO
+	 uakGr1RpXmlTAVDMYg1vBkt9y6AnlZ1VnWKYvVTFWoSfWGZ0NaHs4/T8vCpKYmVPFv
+	 Mp6bxNAyV198I/7nfCmv3/mk/VRr2NgETKVpa9Xs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hamza Mahfooz <hamza@kernel.org>
-Subject: [PATCH 7.3 169/359] drm/hyperv: wait for flip_done instead of vblanks in commit tail
-Date: Mon, 21 Dec 2026 16:51:09 +0100
-Message-ID: <20261221155109.999654017@linuxfoundation.org>
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 7.3 127/359] watchdog: imx2_wdt: Request the pretimeout IRQ after setting driver data
+Date: Mon, 21 Dec 2026 16:50:27 +0100
+Message-ID: <20261221155109.025325132@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -66,87 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hamza Mahfooz <hamza@kernel.org>
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-commit 35c5d5ba4410fcd61abc05df2103451822a79800 upstream.
+commit f20a44ba54b56cdf0434d95a66eae51f9d33ffc1 upstream.
 
-Since commit 52e6b1988334 ("drm/hypervdrm: Use vblank timer"), the
-driver's vblanks are generated by an hrtimer, and the default commit
-tail waits in drm_atomic_helper_wait_for_vblanks() for that timer to
-fire. In a VM, a timer can fire arbitrarily late, for instance when the
-host does not run the vCPU that the timer is queued on while the
-committing task keeps running on another vCPU. If the delay exceeds the
-helper's timeout, it warns, even though the display works fine:
+The pretimeout interrupt is requested before the watchdog clock is
+enabled and before watchdog_set_drvdata() is called. If the interrupt
+is already pending when it is requested, for example because the
+bootloader enabled the pretimeout interrupt, imx2_wdt_isr() runs with
+a NULL driver data pointer and dereferences it.
 
-  [CRTC:35:crtc-0] vblank wait timed out
-  WARNING: drivers/gpu/drm/drm_atomic_helper.c:1921 at drm_atomic_helper_wait_for_vblanks.part.0+0x212/0x230, CPU#30: setfont/559
-  Call Trace:
-   drm_atomic_helper_commit_tail
-   commit_tail
-   drm_atomic_helper_commit
-   drm_atomic_commit
-   drm_client_modeset_commit_atomic
-   drm_client_modeset_commit_locked
-   drm_fb_helper_pan_display
-   fb_pan_display
-   bit_update_start
-   fbcon_switch
-   redraw_screen
-   fbcon_do_set_font
-   fbcon_set_font
-   con_font_op
-   vt_ioctl
+Request the interrupt at the end of probe, once the clock is enabled
+and the driver data is set. This also means the interrupt is freed
+before the clock is disabled when the devres actions are released.
 
-This was seen intermittently on Azure VMs during boot, when setfont
-redraws the console right after hyperv_drm has taken it over.
-
-Cc: stable@vger.kernel.org
-Fixes: 52e6b1988334 ("drm/hypervdrm: Use vblank timer")
-Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
+Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
+Cc: stable@vger.kernel.org # 142eabff7909: watchdog: imx2_wdt: Use dev_err_probe() for the clock lookup
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20261215125024.2253228-3-stefan.ghetu@nxp.com
+[groeck: Resolved conflict against commit 0161945c64b0]
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/hyperv/hyperv_drm_modeset.c |   24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ drivers/watchdog/imx2_wdt.c |   17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
---- a/drivers/gpu/drm/hyperv/hyperv_drm_modeset.c
-+++ b/drivers/gpu/drm/hyperv/hyperv_drm_modeset.c
-@@ -303,6 +303,29 @@ static const struct drm_mode_config_func
- 	.atomic_commit = drm_atomic_helper_commit,
- };
+--- a/drivers/watchdog/imx2_wdt.c
++++ b/drivers/watchdog/imx2_wdt.c
+@@ -335,13 +335,6 @@ static int __init imx2_wdt_probe(struct
+ 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
+ 	platform_set_drvdata(pdev, wdog);
+ 	watchdog_set_drvdata(wdog, wdev);
+-
+-	ret = platform_get_irq(pdev, 0);
+-	if (ret > 0)
+-		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
+-				      dev_name(dev), wdog))
+-			wdog->info = &imx2_wdt_pretimeout_info;
+-
+ 	watchdog_set_nowayout(wdog, nowayout);
+ 	watchdog_set_restart_priority(wdog, 128);
+ 	watchdog_init_timeout(wdog, timeout, dev);
+@@ -360,6 +353,16 @@ static int __init imx2_wdt_probe(struct
+ 	 */
+ 	regmap_write(wdev->regmap, IMX2_WDT_WMCR, 0);
  
-+/*
-+ * Like drm_atomic_helper_commit_tail(), but wait for the commit's vblank
-+ * events rather than for the vblank counter to advance. The host can delay
-+ * the vblank timer for longer than drm_atomic_helper_wait_for_vblanks()
-+ * waits before warning.
-+ */
-+static void hv_drm_atomic_commit_tail(struct drm_atomic_commit *state)
-+{
-+	struct drm_device *dev = state->dev;
++	/*
++	 * Request the pretimeout interrupt only after the clock is enabled and
++	 * the driver data is set, as the interrupt may already be pending.
++	 */
++	ret = platform_get_irq(pdev, 0);
++	if (ret > 0)
++		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
++				      dev_name(dev), wdog))
++			wdog->info = &imx2_wdt_pretimeout_info;
 +
-+	drm_atomic_helper_commit_modeset_disables(dev, state);
-+	drm_atomic_helper_commit_planes(dev, state, 0);
-+	drm_atomic_helper_commit_modeset_enables(dev, state);
-+	drm_atomic_helper_fake_vblank(state);
-+	drm_atomic_helper_commit_hw_done(state);
-+	drm_atomic_helper_wait_for_flip_done(dev, state);
-+	drm_atomic_helper_cleanup_planes(dev, state);
-+}
-+
-+static const struct drm_mode_config_helper_funcs hv_drm_mode_config_helper_funcs = {
-+	.atomic_commit_tail = hv_drm_atomic_commit_tail,
-+};
-+
- int hv_drm_mode_config_init(struct hv_drm_device *hv)
- {
- 	struct drm_device *dev = &hv->dev;
-@@ -323,6 +346,7 @@ int hv_drm_mode_config_init(struct hv_dr
- 	dev->mode_config.prefer_shadow = 0;
+ 	return devm_watchdog_register_device(dev, wdog);
+ }
  
- 	dev->mode_config.funcs = &hv_drm_mode_config_funcs;
-+	dev->mode_config.helper_private = &hv_drm_mode_config_helper_funcs;
- 
- 	ret = hv_drm_pipe_init(hv);
- 	if (ret) {
 
 
