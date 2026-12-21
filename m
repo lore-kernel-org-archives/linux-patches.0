@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869580;
-	b=dC0/DeEfZDQxB5pJtHvkbs04apqpNh88U5sRaF2aUUfl2Dez7RUSKt3QMwaJhA7yeXWL
-	 KuQCu/UK02m1kQSjfv4JtcMw7QnIhy5qC54JvhbF4kvM45n+HYgviqXuGFJA7RRhYcqEV
-	 WDqJTi6GSDDXaqTeLag3rwBq1UFpHBnWlKBoaIwaDP1v+DeULtabmJHTKTUWUsZzQkAZb
-	 70n3YfOhogHDyN+URJAGMAN9MYT44OO1CrID1qF0waC6DR+J6VGmkifyRrbGdsZGklvNl
-	 DPp6l5tOMeyk20f0EzqbvpPe8KFK2WFm9BdyuUHNxWHgIUv4iIsIbY0/CX3l5Rn5AGw==
+	t=1797869583;
+	b=0Ds5gKMDK9MWYhwBKQb61x4f/RaJxAehuDsBRLVgs9/K9+cETtbcYmXgqItYt5O0pIhk
+	 79La/LKQOcK4Jel/fEMQOMKXjHuPu9ByDchm0ggXthW4uEbHjZ4p9MF8zM8V+bDKlOQjL
+	 4CqWdLOWf8NISMsWuDMXIbq9PnL+qNz5irlHcaVmpkaIfCq0OZwmIvONnOXaRiXoAQF+H
+	 x1XPcyX+7P9xtINETklpwGC95zq3U9aRWPac7R+Po3Uwl4xCnrbAMj8Tj2SRRfQuDWre8
+	 FLetK5kj35k1pDue1FC+RtRZtDK1Y4WBPkBw09QJpVbrR5aGu1BH9wi/YgYPOeVEx3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869583;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fDgRWGqIZJ/NhgLclHk8iSgYVQevjLKdAr3xAsRMUa0=;
-	b=sg7x9ZBgDRjvUK1LXit9Bq44yXjPgDwx4y5sxUF9Rc1Q1zuXfjDjzcdlKMDzCLoRBdXT
-	 nHXTAt4f0aTxKhNYrg+xUN0gjUBejDDrbtPYgRdi5A+kVqZFT1o2ZBeO64b3zWNtGEYmE
-	 7VVswQKJD5q/K59voEUAN7Q8JTQPy7J+qyXWD6EYWOKir7Eh5rw/LeaM+B5HoR0i2XbuS
-	 XJ7DY1xXk3llQlaubeD+8RQdjOinH3is8Ybl7UW00DgwAyiZSGBosUi95be6q0YAi5TEe
-	 JKpwktE82tMhI/ldixY7Q/iyqTPZ6GLhIn6v7N0oXekWIUNxftw+uJay5f+nSuoqfIQ==
+	bh=ZzpdtQn3CfDwAEQqw/0OJlBliDhFfcfB+X6947kbhlA=;
+	b=WRHOMkBu1tBDE0chSCmddC/mW0f9qOMH0ULcAwLjU8jlSWEW1UalN2VUDPWzw5STgvO7
+	 B53XI8Ugqu1BWvm6EndjKtOtqYGZhusqdEbSxFQvMswKm4quXkUDCV44frFq4BD6Ne2aU
+	 k1G+H4X9vVvnzZ3VDb+UyKpIRkYbpQlJjmizy7jDNKl7ZPFwisdN+SIzJZM924reUxnmo
+	 eEcOdIrcZLIdWIWp4kzXwnhmiVWTEnRxoyTfu1GKjB+RMVNS/mu++DfyZennf/mfO796t
+	 Y9mrLltw0AqilbAodA3EH1/AfKR4DXs13LLA/qGv2LlRrfOWuEZxG/wIH24GCHJHR/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tKT1pL49;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dFmeSPCl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2FB1606A31A;
-	Mon, 21 Dec 2026 16:13:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5881A606A333;
+	Mon, 21 Dec 2026 16:13:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tKT1pL49
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41BCF1F000D9;
-	Mon, 21 Dec 2026 16:13:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dFmeSPCl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA1991F000D9;
+	Mon, 21 Dec 2026 16:13:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869580;
-	bh=fDgRWGqIZJ/NhgLclHk8iSgYVQevjLKdAr3xAsRMUa0=;
+	s=korg; t=1797869583;
+	bh=ZzpdtQn3CfDwAEQqw/0OJlBliDhFfcfB+X6947kbhlA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tKT1pL49fUqqor0OpHauOYBU2akO5koDU/HuFsQDfmTsjlBuI6ogBU2x2xMIsxGtg
-	 AEN6R8WDpCy0JpqL2N7q1VQ+8Xw2/P6K9ZAtifzf4pYO+48XSry+jlmqcMT+jSibW2
-	 dSifDWWYWbqOmIH8ev7rR4PBZVbd+PQh4MZuI+u0=
+	b=dFmeSPClthPnv9yIfBU/gT/O5X9rGdUkAt8umwH3tfwbOvePYcU7eu9IFC2Bvlozp
+	 qhingZfd7K89vPGSjhVvPGMDlhNYo10pQpDnC/zQe0TZSBxj1US/pVEqUos0Glhkkx
+	 xEjKxa58JNpJkab/F3NhNC/xgAIX3iS52lP28CLY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hui Peng <benquike@gmail.com>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 094/336] io_uring: check for room before posting the dummy skip CQE
-Date: Mon, 21 Dec 2026 16:50:35 +0100
-Message-ID: <20261221155105.517884390@linuxfoundation.org>
+Subject: [PATCH 6.18 095/336] io_uring/waitid: return -EAGAIN for a non-blocking pidfd
+Date: Mon, 21 Dec 2026 16:50:36 +0100
+Message-ID: <20261221155105.541984553@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,42 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hui Peng <benquike@gmail.com>
+From: Nickolai Zeldovich <nickolai@csail.mit.edu>
 
-Commit 4f3c7512553344c8bc35f9e4f4d307c28ab82645 upstream.
+Commit c82621eb2c9a00b514a459951609e04843d467bb upstream.
 
-Posting the dummy skip CQE at the end of a CQE_MIXED ring needs 3 free
-slots, one for the dummy and two for the 32b CQE it makes room for. With
-fewer than that, the dummy gets posted and the 32b allocation then fails
-right after and goes to overflow, having wasted a slot for nothing.
+IORING_OP_WAITID on a pidfd opened with PIDFD_NONBLOCK completes at
+once with res 0 and an all-zero siginfo when the child has not changed
+state, although WNOHANG was not requested. waitid(2) with the same
+arguments fails with -EAGAIN. An application that submits the same
+request it would pass to waitid(2) and treats res 0 as "the child
+changed state" sees si_signo 0 and si_pid 0 instead.
 
-Check up front that there's room for both.
+kernel_waitid_prepare() turns an O_NONBLOCK pidfd into WNOHANG in
+wo->wo_flags. kernel_waitid() then maps the resulting 0 return to
+-EAGAIN when the caller did not ask for WNOHANG itself, as added in
+commit ba7d25f3dff6 ("exit: support non-blocking pidfds").
+io_waitid() uses kernel_waitid_prepare() and __do_wait() directly and
+does not do that mapping.
 
-Fixes: e26dca67fde1 ("io_uring: add support for IORING_SETUP_CQE_MIXED")
+Do the same check in io_waitid() before completing the request. Only
+the inline path needs it: with WNOHANG set, __do_wait() never returns
+-ERESTARTSYS, so such a request is never armed on the wait queue.
+
+Reproduced on x86_64 under QEMU: with a PIDFD_NONBLOCK pidfd of a
+running child and options = WEXITED, waitid(2) fails with -EAGAIN and
+IORING_OP_WAITID completed with res 0 before the change; it completes
+with res -EAGAIN after it.
+
+Fixes: f31ecf671ddc ("io_uring: add IORING_OP_WAITID support")
 Assisted-by: LLM
-Signed-off-by: Hui Peng <benquike@gmail.com>
-Link: https://patch.msgid.link/20260919203516.2581409-1-benquike@gmail.com
-[axboe: split from Hui's original patch, edited commit message]
+Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Link: https://patch.msgid.link/20261018025824.799245-1-nickolai@csail.mit.edu
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/io_uring.c | 3 +++
- 1 file changed, 3 insertions(+)
+ io_uring/waitid.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 56b376cf75d5d..b7877d43d027f 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -873,6 +873,9 @@ bool io_cqe_cache_refill(struct io_ring_ctx *ctx, bool overflow, bool cqe32)
- 	 */
- 	if (cqe32 && (ctx->flags & IORING_SETUP_CQE_MIXED) &&
- 	    off + 1 == ctx->cq_entries) {
-+		/* one for the dummy CQE, two for the 32b CQE itself */
-+		if (ctx->cq_entries - io_cqring_queued(ctx) < 3)
-+			return false;
- 		if (!io_fill_nop_cqe(ctx, off))
- 			return false;
- 		off = 0;
+diff --git a/io_uring/waitid.c b/io_uring/waitid.c
+index 172cf770b29b2..986fb46639e8e 100644
+--- a/io_uring/waitid.c
++++ b/io_uring/waitid.c
+@@ -10,6 +10,7 @@
+ #include <linux/io_uring.h>
+ 
+ #include <uapi/linux/io_uring.h>
++#include <uapi/linux/wait.h>
+ 
+ #include "io_uring.h"
+ #include "cancel.h"
+@@ -368,6 +369,9 @@ int io_waitid(struct io_kiocb *req, unsigned int issue_flags)
+ 
+ 	hlist_del_init(&req->hash_node);
+ 	io_waitid_remove_wq(req);
++	/* a non-blocking pidfd implies WNOHANG, report it as waitid(2) does */
++	if (!ret && !(iw->options & WNOHANG) && (iwa->wo.wo_flags & WNOHANG))
++		ret = -EAGAIN;
+ 	ret = io_waitid_finish(req, ret);
+ 
+ 	io_ring_submit_unlock(ctx, issue_flags);
 -- 
 2.53.0
 
