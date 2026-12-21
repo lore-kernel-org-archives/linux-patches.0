@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870072;
-	b=OCievqDHpg9hNcVy7s2rlQoA1VT486XyhuoxUqGdkGaGPapyLQHeRcL0PHLNWsBeFepj
-	 DnXvzJK8L8pxrFtH2tGMasDjZE4JSeKHOFIc58DUJwXtcCdSDEP3yy5WLXTWw/ajOObV/
-	 YLH/LSuBcMQy3kxIIwF8PUEyxPtAWwE4Ru86lMA3+3HZijVYJJxsE4V/cfZURDVtMm7oG
-	 xbxree0Cph7uU0zZWhkwT4KY3vzW6g0jaAc8WtL0vG5w+wbPdDHigGIxPrtzPc6w6CSt5
-	 OBMmhZU/6P7kydC7DiDB1139gO7rKgMI/snZgBB20aetXEo+WEWa0cFIxpH6/n172cQ==
+	t=1797870075;
+	b=l/viKrD/UVV4TPY75/XyYQD8PqchfLM6OjrB/1tKod9IcF5sZbRjJe5Aa1l9j2wI/ZVx
+	 J66lmL8vYYq83DDzMTG51/3+3mBPLcR+QLyGRUnP9RV4OS9wnYA3gfJnRc5/a7iev3vrj
+	 Acp+ZfEMnS6Xv7aBKkF8GTKtdjCByWqOrmrZu2V6Lz5q8Q7VioaSgVUPXljJVYzb0O1ul
+	 ziMbg6jSB6w6qiotoMmh8C0pCfQw3Nw+SEC/9lNn6wh62UtSOaupmkHpE9gY9cTskClcB
+	 WRkeL0H+uNZwDb57RntK816TnLS6p/XB5o9kjXoVCnT1k4Muy6DHw4rXwN1239MC4PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870075;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PSnBLcJ1gkwHokWdGuV77m9B4CUcnZKvfAbP5J8SM1k=;
-	b=wEdX/Ogx+nZL97R7FqGUkchCZRgbOs/GwekAC1yM4DS7MXoCaGeJVcV16ui64p1WZLeH
-	 n7qz6FjBzc/ZJ+xfWbX41F4JCduVZx7Gnvdp4NMwAmScfSVYQ/BYwDHgGdAnQCrwCQ3pU
-	 zwB4HxwRhFkp9dC8l88O3PJyjL5Ter2YFyEFmnnkRLTRBsUqWiDl0Ws4xHlEp1oCbkMPr
-	 C8pcqoB52kQgftTmMS7YrSJtj6pbMhdh4Bau7qiSzN/6eiXKSysvT2xKNsbhM5QFbfvhX
-	 uLNT3y3nsUypwxo3DRZltEpUPqCI9ETJekzTk2C2bQKViaaxPIm+zq9vvtFiBH4oWTQ==
+	bh=V1LThgHC6JNt43O6c5IOlEU6JSfgneuN//irtdzh5HE=;
+	b=0vZ6JDTTYTiw5Ztu9wwBwR2BSyF4mMPd8L1sPxZURnVtQUfpuJJp172mU+fSLfbQTTiR
+	 4EVENK9lY+JQBcZeHLR4KJgYLmi55APREp6BdbrMpXig4/EBmzeXvjcwnvXVFLBsV5VEb
+	 acuC4b9mu7amX9hsfwtN5UnsT9p50/sj5LpJqFsec4GJkj3XwkgvfhR/b+cY1M+CNttfA
+	 SK9khwgshVQQDrzgFQEs64KCK3idcBllar8Bko1+dEcueB21KEnhmUHoRq+bBAYZ7eb2z
+	 8NMYF4tzP6/8fk8mKKyN31MhIBvhryalf93S3JfIvi9KzK0IVinocX3RkUHPFRMJjOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wcSzXK0f;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XuJU6yXX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8BF606A31A;
-	Mon, 21 Dec 2026 16:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 055E0606A31A;
+	Mon, 21 Dec 2026 16:21:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wcSzXK0f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCB6A1F000DB;
-	Mon, 21 Dec 2026 16:21:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XuJU6yXX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634D71F000D9;
+	Mon, 21 Dec 2026 16:21:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870072;
-	bh=PSnBLcJ1gkwHokWdGuV77m9B4CUcnZKvfAbP5J8SM1k=;
+	s=korg; t=1797870074;
+	bh=V1LThgHC6JNt43O6c5IOlEU6JSfgneuN//irtdzh5HE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wcSzXK0fvSt+ZWXobTPAhRR/AS83DzH6IckzbY1u0km7LbEZNG10Dwftedea2eAaP
-	 Z+rAsvn9f3GYyhFoVoCNj8VBaVG2TRTrKKrrMtDrAq0OHbs4bhgzGwl4ahpwLRjwm1
-	 4jihhQHY9LxbqUNPNJIukArzM0s0EW6L1ejShAbQ=
+	b=XuJU6yXXGiC7mvY/V7zkVJArX11nv2Kf4I8wEAN44rlkPnpk4KW+quDWd+bnfPu/F
+	 Olt77P64sbD/CLEdV6afy8zHsw/ctPoyLhQhVz7wOYTuK5+FZCtylBB0HOyw6/XeQY
+	 neW0DJ12Invygm5Ijs4dQZESyvcMlpqbUaBU6+6o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Willem de Bruijn <willemb@google.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 290/336] tcp: fall back to a copy at the folio refcount limit
-Date: Mon, 21 Dec 2026 16:53:51 +0100
-Message-ID: <20261221155110.118296575@linuxfoundation.org>
+Subject: [PATCH 6.18 291/336] tipc: fix memory leak in tipc_node_xmit()
+Date: Mon, 21 Dec 2026 16:53:52 +0100
+Message-ID: <20261221155110.141283989@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,60 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Tung Nguyen <tung.quang.nguyen@est.tech>
 
-[ Upstream commit 165445225ae26ecacad0f43845006d4ac35f57ab ]
+[ Upstream commit f1dc90163e7e78033f1b37a8a331f4c98a42c829 ]
 
-nvme-tcp corrupts data on disk when writing a page that has reached the
-folio refcount limit.
+The following memory leak can occur, as identified during code inspection:
 
-TCP can't take a reference on such a page, so sendmsg(MSG_SPLICE_PAGES)
-fails with -EFAULT, even though a copy would work. nvme-tcp then gives
-up in the middle of a PDU, and the target takes the next PDUs for the
-rest of the data. Other senders, such as iscsi_tcp and libceph, drop the
-connection.
+tipc_node_xmit()
+ tipc_link_xmit(le->link, list, &xmitq)
+  ...
+  _skb = skb_clone(skb, GFP_ATOMIC);
+  if (!_skb) {
+   ...
+   __skb_queue_purge(list);
+   return -ENOBUFS;
+  }
 
-skb_splice_from_iter() has no socket to allocate from or wait on, so the
-fix used here is to switch to TCP's existing copy path. Zerocopy TLS
-offload still gets the error, which it needs to limit its own page
-references.
+tipc_link_xmit() purges list but does not purge xmitq. tipc_node_xmit() does not
+purge xmitq either, resulting in a memory leak.
 
-nvme-tcp mishandles other send errors the same way, and that needs a
-separate fix.
+Fix this issue by purging xmitq in tipc_node_xmit() when tipc_link_xmit()
+returns -ENOBUFS.
 
-Found by LLM code inspection, and confirmed with LLM generated
-reproducers on an unmodified kernel. Fixed by LLM, and tested with
-the reproducers and existing kernel selftests.
-
-Fixes: 7cdb6670b716 ("net: skbuff: limit folio refcount when splicing pages into skbs")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Acked-by: Christoph Hellwig <hch@lst.de>
-Link: https://patch.msgid.link/20261211172730.32051-1-mason@kernel.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: af9b028e270f ("tipc: make media xmit call outside node spinlock context")
+Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/20261215072335.137323-1-tung.quang.nguyen@est.tech
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/tipc/node.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 149d91572618f..612aef8b69298 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -1335,6 +1335,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
- 					tcp_mark_push(tp, skb);
- 					goto new_segment;
- 				}
-+				/* TLS offload needs the error to limit its own
-+				 * page references.
-+				 */
-+				if (err == -EFAULT &&
-+				    !(flags & MSG_SENDPAGE_DECRYPTED)) {
-+					zc = 0;
-+					continue;
-+				}
- 				goto do_error;
- 			}
- 			copy = err;
+diff --git a/net/tipc/node.c b/net/tipc/node.c
+index 3e7f5a4512489..4377a02e81c01 100644
+--- a/net/tipc/node.c
++++ b/net/tipc/node.c
+@@ -1747,10 +1747,13 @@ int tipc_node_xmit(struct net *net, struct sk_buff_head *list,
+ 	spin_unlock_bh(&le->lock);
+ 	tipc_node_read_unlock(n);
+ 
+-	if (unlikely(rc == -ENOBUFS))
++	if (unlikely(rc == -ENOBUFS)) {
++		if (!skb_queue_empty(&xmitq))
++			__skb_queue_purge(&xmitq);
+ 		tipc_node_link_down(n, bearer_id, false);
+-	else
++	} else {
+ 		tipc_bearer_xmit(net, bearer_id, &xmitq, &le->maddr, n);
++	}
+ 
+ 	tipc_node_put(n);
+ 
 -- 
 2.53.0
 
