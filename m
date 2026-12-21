@@ -1,67 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874904;
-	b=r60v84700IONBKDmZuPAsXbldJ7p00HZQJLzB/SODQkCN2FjR8BpUrjGcBmmSWmjVNE6
-	 T2OxZ71ahGqGhuUezYKZtpvFn7EAvLjdzn8u6DY/Vd8UXSUpMiQlzhdjNKDwsTpD8Z0BZ
-	 WsYjXmY/GS9FSXJQPIuzdyPKBBe3FJ2qcLESje4rmmaWhq22vjCEqPfaThqUYh3HM+Htm
-	 xVz1Bygu/zY8P7rNiGkuPo6J8X3Z84scMsxuzLqe1OMRgQAhY6Xxb5Hp0vQrI10Pk9Jcv
-	 IpOFPB8Dz3oKXmcSlvGqq7hg2UUF4O1+SbWs2kS8TfS9QqoRQqS82GyRVcV5VUXAkuA==
+	t=1797874905;
+	b=5OXFXk7hRDhidHpuNxxpLvuYc7BNN7oMINd4O1sRHglyG9HNp37RE/counRyr8HZizPO
+	 b2SDNrjhen8LyYlse2kaFekK4cRX2jVFHo04A8T/jt1aqL+nYEphZC7iRxYtV50aiPljb
+	 OUNnpbellhZuInv7nYFe4qv+U3kLf+a7jTOdM028hsf+PXtJMFMC/05glEHEavrki/3nE
+	 aaY/UQFaroY+e9ITBwaIp3tSceSqFsGZiIb0zSXP/fTuBfEsNo49blSFD8UXGgYqIPjVb
+	 mKCjg8lAYgHt+J7D0w13/K3USDraaKaanTRc2vfhtO+ZIb5Hjb9CDycJyKxVC4NBOtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874905;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ydN4XXtn+SYdI1xbJILcW7Dzj0RnTokVTwL63YgmEsU=;
-	b=v6t93JmU1zuYdwsqZ23dXoG7UYljjeNPDtpb0QD/AxkZ4Ges7ei/CAdKPgQnsKjBBbDO
-	 WGMODaWDeTkYA4rAwgzPtLRNKXfb0xzPl9u8gGVjPa/MeE+gfkALs5l9K72mB71LuixAI
-	 MNALaoQyEqbAylNIZyjRCD36VYUwo1Ab6RBUe/5yis5HO1EN6puomU4bH8IiSiHY7g9zo
-	 rL/xz4QIRmMZZXReOXNnJQ66qdgjfPVtA/Hx1qHxQJTBmXscevGObucQDUsDZ2Yh+Wd4f
-	 G82o0VKMh/1InU7M21TkANVZ86fTXffJUlkmFxIXwPR3BPraQ4NHbk6lw8aA+5HhlWw==
+	bh=31FP25+yL2u8yDWBbadEAM7vVSniNaGJCd0HLAOdCIY=;
+	b=S9wf+bJa4pAoOqbGV9fxMRIYV7p0mJJT+rMDRmQn+GX0hEva3ji5AfcPZePkWcruff/w
+	 XUmA7QrreecJE9l4wtqLBY6kpm68nBcGUTREyZzTzbRB5a9pYXEvEitradirzBCUz/Cu5
+	 xSt6Gbs4FNArlhZZ0fdLwaV9H0SV6q5JJ+C7yenkxHjJkLayP5w04kFPG3uJDBkORcv/W
+	 Z+L5zHmiculMDNWC0vaXr8DmzTk85vC2yEZrVvSlyzDlVDF8CRlVGh7X0asZjKoWdMxxC
+	 1aN1h8wz5//zcepHjhvjjxE38pbzH9tRlNTylaFaxFUpEy8PEDtGtpcTTAVZ8hm5z8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmCxBCrg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiMiYBQy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E6C615E560;
-	Mon, 21 Dec 2026 17:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A069615E56A;
+	Mon, 21 Dec 2026 17:41:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmCxBCrg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA38C1F000D9;
-	Mon, 21 Dec 2026 17:41:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiMiYBQy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07B8D1F000DA;
+	Mon, 21 Dec 2026 17:41:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874903;
-	bh=ydN4XXtn+SYdI1xbJILcW7Dzj0RnTokVTwL63YgmEsU=;
+	s=k20260515; t=1797874905;
+	bh=31FP25+yL2u8yDWBbadEAM7vVSniNaGJCd0HLAOdCIY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bmCxBCrgA1xw6aOzEVOmwN94+1GKd0tjI/lehOWwDeRt+QecpwJ4d1v611B9Ygs1j
-	 eLYTIC4K+5glaat4fBn/BTwn63zrinHK5Eb62Y9C1fxi3F513s7uF1zuqhcn5otaXf
-	 zEFrjAR+od/faLHdDNsT7dveDep+o/L05XAiTuDJcu1q15n1EzZnW1+Se6vngrJUIO
-	 HpncAKNqgRiBZ8A19ulwIa1/XoigzhK8c3/tjmo1J7l9I6pdjPLvidQ8US/UFMBKwS
-	 Qm3iKY5IPgg5iIRCxyi9iclW8VuuMAEAXfe9DT3ErFBsQAXHsKD0sdyZPg4r1tmFvW
-	 GLWZGfzZjG4Dg==
+	b=UiMiYBQy+K/eklBubkDXQzYoYVDlCwVO9fEQgkKKJXIQRGgAtrv96ZIKR8sYMowNr
+	 xdA2oWRM0xxTKv/2B79R1998wdn4U7mAJJka7EMybaw/NcDkp8DSEnErdzyMUNdkJ1
+	 LKsz9jUu4WthOw+15hn6YTkML4YJGpeb5ZKSCXdk/rkKZVfLUft6mztC8V903VHSZd
+	 0akgOpVZsDO4pGW8xC8Fm6Hdms8vKKdHr7KbZjoMJp+0PWKmxzoKEm44QJ0wTqQzT8
+	 hxfkTjSwlh2ezx1i0Wu+vBQh6UDGmK4KlZfK6twYAU+ynMDWJOY/WdoaPBNmXDNeQP
+	 IxtQ2eDhAcNOA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ovidiu Bunea <ovidiu.bunea@amd.com>,
-	Dillon Varone <dillon.varone@amd.com>,
-	Chenyu Chen <chen-yu.chen@amd.com>,
-	Daniel Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Kuba Pawlak <kuba.pawlak@canonical.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amd/display: Add condition to skip MALL calculations if there is no MALL
-Date: Mon, 21 Dec 2026 12:04:03 -0500
-Message-ID: <20261221171316.1184659-928-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] selftests: net: Skip so_incoming_cpu on single-CPU systems
+Date: Mon, 21 Dec 2026 12:04:04 -0500
+Message-ID: <20261221171316.1184659-929-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,339 +74,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ovidiu Bunea <ovidiu.bunea@amd.com>
+From: Kuba Pawlak <kuba.pawlak@canonical.com>
 
-[ Upstream commit fd81d335f067cd8055710d08798c36557b5a6b91 ]
+[ Upstream commit 5bb36cd12006500fe6b96c17c2fbe870ae89eb96 ]
 
-[Why & How]
-DCN42 has 0 bytes allocated for MALL, but this results in a 0 <= 0 comparison in
-CalculateMALLUseForStaticScreen(), which blindly returns true.
+The test requires at least two CPUs to exercise the distribution of
+connections between per-CPU listeners.  It currently enforces this
+prerequisite with an assertion, causing all test cases to fail on
+single-vCPU systems even though no kernel functionality was tested.
 
-This causes DML to calculate with is_using_mall_for_ss[n] = true.
-Example:
-0 + 0 <= 0  ->  true
-        |
-        v
-   is_using_mall_for_ss[1] = true
-        |
-        v
-   use_one_row_for_frame[1] = true
-   PTE_BUFFER_MODE[1]       = true
-        |
-        v
-   dpte_row_height    :     128  ->       808
-   dpte_row_width_ub  : 196,608  -> 1,204,224
-        |
-        +--> DST_Y_PER_PTE_ROW_NOM_L = 808
-        |
-        +--> N_groups = ceil(1,204,224 / 65,536 / 2) = 10
-                 |
-                 v
-        REFCYC_PER_PTE_GROUP_NOM_L = 8416 (0x20E0)
+Report the unsupported environment as a skip instead.  Check the
+prerequisite before setting up the network namespace so skipped tests do
+not make unnecessary system changes.
 
-Currently, DML does not plumb out the programming for PTE_BUFFER_MODE and FORCE_ONE_ROW_FOR_FRAME,
-but even adding that programming does not enable the mode to work with these values.
+Link: https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546
 
-The simplest fix is to just block any opportunistic MALL calculations.
-
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Kuba Pawlak <kuba.pawlak@canonical.com>
+Link: https://patch.msgid.link/20260904140334.562593-1-kuba.pawlak@canonical.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `fd81d335f067c` to the checked-out **Linux v7.3.6** tree. Its
-DCN42 display code sets every plane’s calculated MALL size to zero when
-the hardware has no MALL allocation. The selector then treats an
-eligible plane as fitting because `0 + 0 <= 0`. I reproduced that
-incorrect selection with the local function and verified that the four-
-line patch corrects it. The patch applies cleanly. [Local
-selector](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dm
-l21/src/dml2_core/dml2_core_dcn4_calcs.c:1976)
+**Backport `5bb36cd12006` to the checked-out v7.3.6 tree.** On one vCPU,
+I reproduced all 12 false failures with the local selftest. With the
+patch, all 12 reported `SKIP` and the binary exited successfully. On two
+vCPUs, all 12 tests exercised the socket behavior and passed both before
+and after the change. The patch applies cleanly.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `drm/amd/display`. Action `Add`. The stated
-  intent is to skip automatic static-screen cache selection when the
-  display engine has no MALL allocation.
-- **1.2 Record:** `Reviewed-by: Dillon Varone <dillon.varone@amd.com>`,
-  `Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>`, `Signed-off-by:
-  Chenyu Chen <chen-yu.chen@amd.com>`, `Tested-by: Daniel Wheeler
-  <daniel.wheeler@amd.com>`, `Signed-off-by: Alex Deucher
-  <alexander.deucher@amd.com>`. These are all the trailers. There is no
-  `Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
-- **1.3 Record:** The author reports a DCN42 display mode that fails
-  with the calculated values. In the example, the false cache selection
-  changes the PTE row height from 128 to 808 and produces
-  `REFCYC_PER_PTE_GROUP_NOM_L = 8416`. The author reports that adding
-  programming for the two mode-control fields still did not make the
-  mode work. The report identifies the hardware generation but gives no
-  kernel version, crash trace, or complete display configuration.
-  [Original submission](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150923.html)
-- **1.4 Record:** Despite the subject verb `Add`, this is a correctness
-  fix. The condition prevents the model from using a hardware resource
-  whose capacity is zero.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `selftests: net` is the subsystem. `Skip` is the action.
+The intent is to report that a single-CPU system cannot exercise
+distribution between per-CPU listeners. |
+| 1.2 Tags | The commit has two `Link:` entries and two `Signed-off-by:`
+entries. The signers are Kuba Pawlak `<kuba.pawlak@canonical.com>` and
+Jakub Kicinski `<kuba@kernel.org>`. There are no `Fixes:`, `Reported-
+by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:`
+trailers. The links point to the [Ubuntu bug
+report](https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546) and
+the [original submission](https://patch.msgid.link/20260904140334.562593
+-1-kuba.pawlak@canonical.com). |
+| 1.3 Body | The author describes a fixture assertion that fails every
+case when only one CPU is online. Execution stops before any listener
+distribution is tested. The proposed fix checks the prerequisite before
+network namespace setup. The message names no affected release. |
+| 1.4 Hidden fix | The reporting bug is explicit. The additional
+practical benefit is that a skipped case avoids creating a namespace,
+bringing up loopback, and writing two sysctls. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `dml2_core_dcn4_calcs.c`, one hunk, four
-  insertions, zero deletions. The only modified function is
-  `CalculateMALLUseForStaticScreen()`.
-- **2.2 Record:** Previously, the function initialized every active
-  plane’s output from its explicit override, then always entered the
-  automatic selection loop. The patch returns between those operations
-  when `MALLAllocatedForDCN == 0`. This is the normal calculation path.
-- **2.3 Record:** The bug is a capacity-check logic error. With a zero
-  budget and zero calculated surface sizes, an automatic plane whose PTE
-  row fits the buffer can pass every eligibility check. The function
-  then writes `true` to `is_using_mall_for_ss[k]`. The function itself
-  returns `void`.
-- **2.4 Record:** The guard is in the correct place. Every active output
-  is initialized before returning, including explicitly force-enabled
-  planes. A positive budget still permits exact fits. Changing `<=` to
-  `<` would have broken that valid case. The patch adds no allocation,
-  lock, register write, or interface. [Selection
-  loop](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml2
-  1/src/dml2_core/dml2_core_dcn4_calcs.c:1991)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one hunk, four lines added and three
+removed. Only `FIXTURE_SETUP(so_incoming_cpu)` changes. [Local fixture
+source](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:82) |
+| 2.2 Before and after | The old setup creates the network namespace,
+calls `get_nprocs()`, then asserts `2 <= nr_server`. The patch reads the
+same count first and returns through `SKIP` if it is below two. Counts
+of two or more proceed to namespace setup, listener allocation, and the
+original tests. |
+| 2.3 Mechanism | This is a selftest result-classification bug. A valid
+machine configuration produces a failing TAP result before the test
+reaches its socket checks. The patch records `KSFT_SKIP` with a reason.
+|
+| 2.4 Quality and risk | The early return is safe even though
+`self->servers` has not been allocated. The local harness checks the
+setup exit code before it enables teardown or enters the test body. The
+fixture’s close loop therefore cannot run on the skipped path. [Skip
+macro](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:133) · [Fixture
+wrapper](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:435) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both the comparison and the upstream
-  zeroing of surface sizes to `70839da63605`, “Add new DCN401 sources,”
-  first present in v6.11. DCN42 resource support came later in
-  `bd096a56da7c`, with resource-pool dispatch enabled by `6b2dd7d37bad`
-  in the v7.1 development cycle. Both the calculation and the DCN42 path
-  exist in this checkout.
-- **3.2 Record:** There is no `Fixes:` target. The introduction above
-  was established from blame and release ancestry.
-- **3.3 Record:** Local file history includes `29c0f7c655f4`, a zero-
-  viewport divide-by-zero fix, and `761f2c927c36`, a TD-LUT input fix.
-  The MALL selector still contains the original comparison. The
-  candidate was submitted in a display patch series.
-- **3.4 Record:** Ovidiu Bunea is a recurring AMD display contributor.
-  His local history includes `23dee18f6503` on DML2.1 mode programming
-  and `c2572d535be4` on DCN4x display programming. `MAINTAINERS` lists
-  Austin Zheng and Jun Lei for DML and identifies final signatory Alex
-  Deucher as an AMDGPU maintainer. [Maintainer
-  entries](/home/sasha/linux-cve/MAINTAINERS:1112)
-- **3.5 Record:** The fix uses an existing function argument and
-  introduces no dependency. The nearby DCN42B capability patches modify
-  that variant’s resource data. The DCN42 path already supplies zero in
-  this tree, independently of those patches.
+| Step | Record: |
+|---|---|
+| 3.1 Origin | Blame attributes the current assertion to
+`97de5a15edf2d`, which changed the variable to `nr_server` and placed
+namespace setup first. Inspecting the original test shows that
+`6df96146b2025` already had `ASSERT_LE(2, self->nproc)`. The behavior
+first shipped in v6.2. |
+| 3.2 `Fixes:` target | No target was supplied. I checked both history-
+derived commits with `git merge-base --is-ancestor`. Both are ancestors
+of this checkout. |
+| 3.3 Related changes | The local file history contains the original
+test, `3ff1617450ece` correcting the affinity return-value assertion,
+`97de5a15edf2d` addressing port reuse, and `e6fbd1759c9ec` centralizing
+the harness include. None corrects the single-CPU result. |
+| 3.4 Author | The author-filtered networking-selftest history returned
+only this patch at the candidate revision and no entries at local
+`HEAD`. The listed networking maintainer who signed and committed the
+patch is Jakub Kicinski. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:19014) |
+| 3.5 Dependencies | The CPU-count call, namespace helper, and harness
+skip support are all present locally. The candidate introduces no helper
+or prerequisite commit. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and bug report
 
-- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned server errors. I
-  recovered the original September 8, 2026 submission from the archive
-  and verified that its patch ID matches the commit. The subject search
-  found one revision. The 68-message thread contained no direct reply to
-  patch 60, NAK, or request to change it. [Archived patch and
-  thread](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260908113338.2433445-61-chen-yu.chen@amd.com/)
-- **4.2 Record:** Chenyu Chen sent the patch to `amd-gfx`, copying AMD
-  Display Core maintainers Harry Wentland and Leo Li, reviewer Dillon
-  Varone, and tester Daniel Wheeler. Wheeler reported testing the series
-  on two APU and two discrete-GPU systems across multiple display
-  configurations. His report does not identify a DCN42-specific retest.
-  [Test report](https://lore-kernel.gnuweeb.org/amd-gfx/DS0PR12MB6534A15
-  D702EE87054A12A6B9CBB2@DS0PR12MB6534.namprd12.prod.outlook.com/)
-- **4.3 Record:** The original patch is the bug report I could verify. A
-  search for the function and DCN42 returned that submission. The number
-  of affected users and the exact visible symptom beyond the nonworking
-  mode are unknown.
-- **4.4 Record:** This was patch **60/66**. Patches 56 and 57 removed
-  incorrectly advertised MALL capabilities from **DCN42B**. Their
-  respective diffs touch the DCN42B resource file and bounding box.
-  Neither supplies code required by patch 60 on DCN42. [Series cover
-  letter](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150888.html)
-- **4.5 Record:** The stable archive mirror returned no matches for the
-  patch phrase. Direct lore access returned HTTP 403, and a broader
-  stable search encountered an anti-bot page. I found no verified
-  stable-specific nomination or objection. [Stable archive
-  search](https://lore-
-  kernel.gnuweeb.org/stable/?q=%22skip+MALL+calculations%22)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, v1, posted September 4, 2026. The retrieved thread
+contains the submission, an automated Sashiko review, and a Patchwork
+notification. The review raised a CPU-affinity limitation and two
+trailer questions. I found no NAK or explicit stable nomination in the
+thread. [Submission](https://patch.msgid.link/20260904140334.562593-1-
+kuba.pawlak@canonical.com) · [Review](https://lore.kernel.org/netdev/178
+897343132.219967.15956418454562518941@kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
+netdev, linux-kselftest, linux-kernel, the networking maintainers,
+kselftest maintainer Shuah Khan, and original test author Kuniyuki
+Iwashima. The thread contains no human review or testing trailer. |
+| 4.3 Bug report | Andrei Gherzan supplied a 12-failure log from
+Ubuntu’s AWS `a1.medium` and reported a pass on `c3.xlarge`. Po-Hsu Lin
+subsequently reported the issue on Azure `Standard_B1ms`, including the
+current `nr_server (1)` assertion. Launchpad lists one affected-person
+vote, zero duplicates, and undecided importance. The total affected
+population is unknown. [Ubuntu bug
+2023546](https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546) |
+| 4.4 Series | `b4 dig -a` identified a standalone `[PATCH net-next]`.
+The author-and-file archive search returned the same thread. |
+| 4.5 Stable discussion | Direct lore web searches returned HTTP 403.
+The indexed `b4` searches worked. I found older stable discussions of
+the affinity return-value and port-reuse fixes, and no stable-specific
+request or objection for this candidate. That finding is limited to the
+retrieved results. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `CalculateMALLUseForStaticScreen()` is the sole
-  modified function.
-- **5.2 Record:** Its sole direct caller in this translation unit is
-  `CalculateVMRowAndSwath()`. Both `dml_core_mode_support()` and
-  `dml_core_mode_programming()` call it. Both explicitly zero each
-  active plane’s MALL size when the allocation is zero. That establishes
-  the two zero operands on the actual path. [Mode
-  support](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/d
-  ml21/src/dml2_core/dml2_core_dcn4_calcs.c:8993) · [Mode
-  programming](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2
-  _0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c:10818)
-- **5.3 Record:** The helper reads per-plane inputs, writes the
-  selection array, and calls only logging macros. Its caller uses that
-  array to select one-row geometry and, with GPU virtual memory enabled,
-  PTE buffer mode. The DCN42 hub later writes the derived row and PTE-
-  group timing registers. [Caller](/home/sasha/linux-cve/drivers/gpu/drm
-  /amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c:3140
-  ) · [Register writes](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hubp/dcn42/dcn42_hubp.c:190)
-- **5.4 Record:** A DRM atomic modeset requiring global validation
-  reaches `amdgpu_dm_atomic_check()`, `dc_validate_global_state()`,
-  `dcn42_validate_bandwidth()`, and DML2.1. The DCN42 factory selects
-  the DCN4 mode-support and programming functions traced above. This is
-  reachable through ordinary display management. The atomic ioctl
-  requires DRM master access. [Atomic check](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6548) · [DCN42
-  dispatch](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/
-  dml21/src/dml2_core/dml2_core_factory.c:37) · [Ioctl
-  permission](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
-- **5.5 Record:** The older `display_mode_core.c` has a similar capacity
-  comparison. Its presence is not needed to establish the DCN42 bug. The
-  DCN42 configuration examined here selects DML2.1. [Sibling
-  implementation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_core.c:5824)
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | The fixture setup is the sole modified
+function. |
+| 5.2 Callers | The harness-generated wrappers call setup once for each
+test and variant. Three `TEST_F` bodies and four fixture variants give
+12 executions. This runs in a userspace test process.
+[Variants](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:31) · [Test
+bodies](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:235) |
+| 5.3 Callees | Setup reads `get_nprocs()`. On the supported path,
+`setup_netns()` calls `unshare(CLONE_NEWNET)`, brings up loopback, and
+writes `ip_local_port_range` and `tcp_tw_reuse`. Setup then allocates
+the server array. [Namespace helper](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:69) |
+| 5.4 Reachability | The net selftest Makefile registers the binary. Its
+harness runs fixture setup before `create_servers()`,
+`create_clients()`, and `verify_incoming_cpu()`. Those functions create
+per-CPU listeners, pin clients, and verify accepted sockets with
+`getsockopt(SO_INCOMING_CPU)`. The old one-CPU assertion precedes all
+three. [Build entry](/home/sasha/linux-
+cve/tools/testing/selftests/net/Makefile:198) · [Socket
+verification](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:209) |
+| 5.5 Similar patterns | Other local networking fixtures already use
+`SKIP(return, ...)` for unmet prerequisites. One example checks
+privileges at the beginning of fixture setup. [Sibling
+selftest](/home/sasha/linux-
+cve/tools/testing/selftests/net/af_unix/scm_rights_denial_lsm.c:62) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The local DCN42 resource setup enables DML2.1. Its
-  display-core object is zero-initialized, DCN42 leaves
-  `mall_size_total` at zero, and the SoC translator passes that capacity
-  to DML in MiB. The unguarded selector is present. [DCN42 resource
-  settings](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resourc
-  e/dcn42/dcn42_resource.c:787) · [Capacity
-  translation](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/soc_
-  and_ip_translator/dcn42/dcn42_soc_and_ip_translator.c:145)
-- **6.2 Record:** `git apply --check --verbose` succeeded with a two-
-  line offset and no edits required. Applying the patch to a temporary
-  copy of the local source produced a helper identical to the upstream
-  fixed function.
-- **6.3 Record:** The path-limited history search found no equivalent
-  fix. Testing the local helper confirmed that it still selects both
-  eligible automatic planes in a two-plane, zero-budget case.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile confirms 7.3.6. The working file contains
+the failing assertion at line 87. [Local assertion](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:87) |
+| 6.2 Backport difficulty | **Clean apply.** The working file, `HEAD`
+blob, and candidate parent blob all hash to
+`4740701f1a9ac840001c9044d7011bf25be7497d`. `git apply --check
+--verbose` succeeded with the upstream diff. |
+| 6.3 Equivalent fix | Direct source inspection, path-limited history,
+and the reproduced 12 failures establish that the checkout still has the
+bug. No adjustment is needed. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, AMD Display Core’s Display Mode
-  Library. The demonstrated impact is specific to display hardware and
-  configuration.
-- **7.2 Record:** The subsystem is active. The latest 20 local display
-  commits include DCN42 power-state work, display-register programming
-  fixes, and trace fixes. Blame shows the faulty comparison predates
-  that recent activity.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | Networking kselftests. **Peripheral to kernel
+runtime**, with direct impact on distribution test results. The entire
+diff is under `tools/testing/selftests/net/`. |
+| 7.2 Activity | The directory is actively maintained. Its latest 20
+local history entries include November 2026 fixes to checksum handling,
+test return values, and other selftests. This individual file has only
+four commits in local history. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The demonstrated population is users of DCN42 displays
-  with AMD Display Core enabled. The checked-out `.config` disables
-  AMDGPU, so local execution testing covered the extracted helper.
-- **8.2 Record:** The trigger is deterministic: zero MALL allocation, an
-  active plane eligible for automatic selection, and a PTE row that fits
-  the buffer. A display manager with modesetting access can enter this
-  path. Field frequency is unknown.
-- **8.3 Record:** **MEDIUM severity.** The author reports a nonworking
-  display mode and provides the erroneous values. Local code and testing
-  confirm the false selection and its effect on the calculation. A
-  system crash, data loss, or security impact was not reported.
-  [Original report](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150923.html)
-- **8.4 Record:** **High benefit for the affected mode, low regression
-  risk.** An isolated C test of the original and patched functions
-  passed **2,700 comparisons** across budgets, plane sizes, fit flags,
-  and overrides. The zero-budget case reproduced before the patch and
-  passed afterward. All tested positive-budget outputs agreed.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | People and CI systems running this selftest on
+single-CPU machines or VMs. Ubuntu documented the failure in both AWS
+and Azure validation. |
+| 8.2 Trigger | A run with `get_nprocs() == 1` deterministically hits
+the old assertion once namespace setup succeeds. That setup requires
+`CAP_SYS_ADMIN` in the relevant user namespace. The patched one-CPU skip
+happens before that privilege check. [Namespace permission
+check](/home/sasha/linux-cve/kernel/nsproxy.c:211) |
+| 8.3 Severity | **Medium for validation.** A single invocation reports
+12 failures and exits 1, even though it exercised none of the socket
+behavior. The observed failure is confined to test reporting. |
+| 8.4 Benefit and risk | **High benefit for affected test runners, very
+low regression risk.** One-vCPU runs gain an accurate result, and two-
+vCPU runs retained all 12 passing checks. The review correctly
+identifies a scope limit. The test still counts online CPUs and iterates
+numeric CPU IDs, so the patch does not address sparse CPU IDs or cpuset
+restrictions. Those configurations were not runtime-tested here. [CPU
+iteration](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:184) |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The evidence for backporting is the reported mode
-  failure, verified local call path, reproduced calculation error,
-  upstream review and testing, and clean application. The limits are the
-  unknown incidence and absence of a local hardware retest. Neither
-  changes the demonstrated zero-budget error.
-- **9.2 Record:** The six requested criteria, assessed against the
-  [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7), are:
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The guard follows output
-  initialization. The focused test passed, and upstream recorded
-  testing. |
-  | Fixes a real user-affecting bug | PASS | The author reported a
-  nonworking mode. Local execution reproduced the underlying false cache
-  selection. |
-  | Important issue | PASS | Incorrect display timing calculations
-  prevent the reported hardware mode from working. |
-  | Small and contained | PASS | Four inserted lines, one function, one
-  file. |
-  | No new feature or API | PASS | Uses the existing capacity argument
-  and output array. |
-  | Applies to this tree | PASS | The exact patch passed `git apply
-  --check` on v7.3.6. |
-
-- **9.3 Record:** No exception is needed. This is a display-programming
-  correctness fix.
-- **9.4 Record:** Backport the candidate as written to the checked-out
-  tree.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For backporting:** a distribution-reported bug
+reproduced with the local source, a verified safe skip, passing two-CPU
+coverage, and an exact preimage match. **Against:** the impact is
+limited to selftest users. **Unresolved:** prevalence beyond the reports
+and behavior under restricted CPU masks. Neither is needed to establish
+the single-vCPU failure. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** Both sides of
+the CPU-count check were exercised. **2. Real user bug — PASS.** Ubuntu
+supplied failing logs. **3. Important issue — PASS for validation
+impact.** Every case falsely fails on an affected runner. The local
+rules include real problems that bother users. **4. Small and contained
+— PASS.** One hunk, +4/−3. **5. No new feature or API — PASS.** The
+fixture uses existing skip semantics. **6. Local applicability — PASS.**
+Exact preimage and successful apply check. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exceptions | None of the listed device-ID, quirk, DT, build, or
+documentation exceptions applies. This qualifies as a directly verified
+selftest correctness fix. |
+| 9.4 Decision | Backport the upstream commit as written to the local
+v7.3.6 tree. |
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the Makefile, `git describe HEAD`, and the HEAD commit.
-Located the candidate by path-limited subject search and read its
-author, body, and complete trailers with `git show`. |
-| 2 | Inspected `git show --numstat --patch`, ran `git show --check`,
-and read the entire selector and its output consumers. Confirmed one
-four-line insertion and the position of the return. |
-| 3 | Blamed the selector, both surface-zeroing branches, and DCN42
-setup. Checked introducing commits against release tags and HEAD with
-`git merge-base --is-ancestor`. Read path-limited file and author
-histories and the relevant `MAINTAINERS` entries. |
-| 4 | Tried all three `b4 dig` forms and direct lore access. Recovered
-the raw mail and 68-message thread from the mirror. The mail and commit
-both produced patch ID `9f47a48df3ecb8a7b3d6f5e726d2b3980a274559`.
-Checked recipients, revisions, replies, the test report, companion
-patches, and stable archive search results. |
-| 5 | With no semcode tool available, used scoped source searches and
-direct reads to trace the atomic ioctl, DCN42 dispatch, both DML
-callers, output consumers, register writes, and sibling selector. |
-| 6 | Checked capacity initialization, translation, local file history,
-and the exact patch against the checkout. Applied it to a temporary
-source copy and compared the resulting function with upstream. |
-| 7 | Read AMD display Kconfig, build rules, maintainer entries, and the
-latest 20 path-limited subsystem commits. |
-| 8 | Compiled the original and patched helper with the local display
-configuration type. Ran 2,700 two-plane comparisons. **Unverified on
-hardware:** the precise failing display configuration, the example
-register values on a live device, and field incidence. |
-| 9 | Read the checked-out stable rules and evaluated each requested
-criterion against the local source, test results, and archived
-submission. |
+| 1 | Matched the supplied subject to
+`5bb36cd12006500fe6b96c17c2fbe870ae89eb96` with a path-limited upstream
+search. Read the full commit message and checked the tags against the
+supplied text. |
+| 2 | Inspected `git show --numstat --patch`, the entire fixture, and
+the local `SKIP`, wrapper, and teardown implementations. Confirmed one
+changed setup hunk and a safe early exit. |
+| 3 | Blamed the changed lines at `HEAD` and the candidate parent. Read
+the originating and intervening commits. Ancestry checks placed the
+original test after v6.1 and in v6.2-rc1, v6.2, and local `HEAD`. Ran
+file-, function-, and author-limited history searches and checked
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read all three
+archived messages. Retrieved the Launchpad page, bug record, comments,
+and task importance. Direct web access to lore failed, so I used the
+indexed archive. A broad stable search returned 904 messages, which I
+filtered for the candidate subject, hash, and bug number. No candidate-
+specific discussion was found. |
+| 5 | Semcode was unavailable. Used source reads and `git grep` to trace
+registration, wrappers, setup, test bodies, teardown, and sibling skip
+usage. |
+| 6 | Checked `git describe`, Makefile version fields, blob hashes,
+path-limited local history, working-file status, and `git apply
+--check`. The source matches the upstream preimage and the check passed.
+|
+| 7 | Read the networking and kselftest maintainer entries and the 20
+most recent commits under `tools/testing/selftests/net/`. |
+| 8 | Built the before-and-after binaries with the **v7.3.6 checkout’s
+harness** and ran them in one- and two-vCPU QEMU guests. The guest
+kernel was Debian `7.3.4+deb14-amd64`. On one vCPU, the baseline
+recorded 12 CPU-count assertions and exit 1. The patched binary recorded
+12 TAP skips with the stated reason and exit 0. On two vCPUs, both
+binaries recorded 12 socket verifications, 12 passes, and exit 0. [One-
+vCPU log](/tmp/so-incoming-cpu-review.MpN5FMUk/guest-1.log) · [Two-vCPU
+log](/tmp/so-incoming-cpu-review.MpN5FMUk/guest-2.log) |
+| 9 | Checked the verdict against the local stable rules, the observed
+test results, and upstream ancestry. The recommendation relies on the
+verified single-vCPU behavior and clean local applicability. |
 
 **YES**
 
- .../dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c      | 4 ++++
- 1 file changed, 4 insertions(+)
+ tools/testing/selftests/net/so_incoming_cpu.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
-index 25aeb2de9bf1e..52d54674fff26 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
-@@ -1999,6 +1999,10 @@ static void CalculateMALLUseForStaticScreen(
- #endif
- 	}
+diff --git a/tools/testing/selftests/net/so_incoming_cpu.c b/tools/testing/selftests/net/so_incoming_cpu.c
+index 4740701f1a9ac..1b73442386aef 100644
+--- a/tools/testing/selftests/net/so_incoming_cpu.c
++++ b/tools/testing/selftests/net/so_incoming_cpu.c
+@@ -81,10 +81,11 @@ static int nr_client_per_server, nr_server, nr_client;
  
-+	/*  If no MALL is allocated for DCN, there is no need to calculate usage for static screen. */
-+	if (MALLAllocatedForDCN == 0)
-+		return;
+ FIXTURE_SETUP(so_incoming_cpu)
+ {
+-	setup_netns(_metadata);
+-
+ 	nr_server = get_nprocs();
+-	ASSERT_LE(2, nr_server);
++	if (nr_server < 2)
++		SKIP(return, "requires at least two CPUs");
 +
- 	SurfaceToAddToMALL = 0;
- 	CanAddAnotherSurfaceToMALL = true;
- 	while (CanAddAnotherSurfaceToMALL) {
++	setup_netns(_metadata);
+ 
+ 	if (NR_CLIENT_PER_SERVER_DEFAULT * nr_server < NR_PORT)
+ 		nr_client_per_server = NR_CLIENT_PER_SERVER_DEFAULT;
 -- 
 2.53.0
 
