@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874609;
-	b=FQCwLT3NoXh/hqN8IeIQ5NhzRQQfENIZVNz+HMUbHMMotgaC8USK15Cz+4axvoVFPFJi
-	 MP8UB1f4wkBfkkZolS/h3RNPtaL7YeEX5+kkIS9u/bim/NsF6PKeKNf3gn43sZX8nyz+4
-	 cfWC1XUkt8QF18rpLlGu4+A+ccuJRvPtORU4n2XCj7gGjP/uTCY5MIpj205UyBO6gJNWP
-	 Tu16HaxbSL/VwijmyufaMM191XqubxigKeK7CRYq+Sh8Kglp+IxjFP1muAknSS0zDMeRH
-	 PBgHA0ecbwdE/rtL896UQpti24B3OI5yLYL+TOgkVXr348bRi1KUOXQUou3EzyXqOLw==
+	t=1797874611;
+	b=haV8mj5UfWdBw2siny8TKzKnyS9AnnFSHS6G6JW/DqQIf2CVdC/MNlMhkyEp0+/nKwDF
+	 pWPabH28JjY8e9In5ju4KVyRS1gyGJTK2uvHtezJe1gg+0i9nlbAXT0mlu/+q6ST3NxQn
+	 y6JSc30umaUbLOf58jnq7CnXxY0BuAX/NR+J8RfAxxib4A/qZalgygmLjKzDGCwwBvNgD
+	 Y/Wy6eRITWciES+aT6LGJDxzMN3UYcPQ9tuQA9N+K6UdNtwz+1CK7QcBdbUkCU2HEM+jP
+	 7L6+XRTLqr6y2Y5v36mOVcKqreUSXcnasi8rl9Z+3iW2mddRWF4pl9Y6hMnJq0S6xwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874611;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dsu3xtkEqWrpNoz0o6aXVG/de8bIQbf3BzLNY5OFzH4=;
-	b=g5SeUGbgvhXmwDKZvcsV0gOAHBiu2owfKCVrux1E5Vhu+U3sv07X74waflCaWrwknUET
-	 jjnyZ0m1Z4d2iKYR+3PwaPBDQFPeM/kkbPgmAkD0h5iFJLexDGszk8W4N3gJD28CSkRH5
-	 e//RFU9vyFWXW3N8qRWBALryPbTcUUNDTgxxXbh//kKWyhMWibO0QA9gS9fbSCd1cciV/
-	 SK79s/u0v8GyGija5qV84roawJl/L1AlGIIT8D9DC+fyixqvaMdF2cgL5hrqCNEmE9+zN
-	 ZrY3iUgUY6PMRIIMqMbGubrOlX2LeFWXc72bYEuail1Te/7yzC74bkB78YtTJwVh21A==
+	bh=iQ4e/kEntM4tlhWp+ugMRoXB7J8rs/GnQKop/oiO2hc=;
+	b=Rec9/zH0qBAnFKEujM1MEqz9D2sIEnHlG14ZZGpkEAwtpBk9NzyU5x3FI2HEygzgR/pz
+	 EYKzsxEcoX7DGenzuCzqoQM2XGp+D8V0hbmyPiPaXMaoJ4YHwSTGirW5j4SvP2O9ieKvx
+	 nnL1PUzhtkWhRlJ00Uv3Km2EPo6mtW4thkH+dj+EAOxX2OQsbEZyCpAX7ZiKQeixyfxyF
+	 9AKjCyCy0vpuBXumLU64b6fdMe6aEgoGERWwU9DTIXb22R1ZrW32o+oqpWnshzbYbr8f7
+	 oTd8NdMNWdgH7ENkQ/ZBLcNoyxyNlNUIMOlpLrSY5KYLdEkmEnlTH8hehiAJOkNFg0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/8zPW6+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBOmrtHP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C343607FD73;
-	Mon, 21 Dec 2026 17:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F121613214D;
+	Mon, 21 Dec 2026 17:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/8zPW6+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4691F000DB;
-	Mon, 21 Dec 2026 17:36:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBOmrtHP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C474C1F000DC;
+	Mon, 21 Dec 2026 17:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874609;
-	bh=dsu3xtkEqWrpNoz0o6aXVG/de8bIQbf3BzLNY5OFzH4=;
+	s=k20260515; t=1797874610;
+	bh=iQ4e/kEntM4tlhWp+ugMRoXB7J8rs/GnQKop/oiO2hc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f/8zPW6+uVW2eCbJZOMz6cRGZGevfojp1cDJpGaicAUwxwGYmHDKlHQd+B+NCBVQl
-	 934yRdKg/Ah/wS77k7LymOIZ9L8Y5I3t/1oSlGAYeoJj2Lx+vVdCJtBWLZcZdi3x5M
-	 XJ/Pxw6f16Z0jDFmFe4vldPwZyUBfkuk06RIlcE3tnd8Qn6feSRmvTgB9jI9OiDwvJ
-	 V+t8lv+GLEYDqGtxclJlOSwPIwyQlU6gcxKSmrwImFSu643XhYVeeEVoxZdSkL0G6r
-	 7UY4D+/jUXVG29jE3+0YzKFt19brES1gOHPYL0hkjgzntVt63JAz1/tMto7piBrh9+
-	 A6Kz7BmqmKPuA==
+	b=MBOmrtHPalMPRJWITpMUD0fn/F4LMMgj0uTupsjiacgwk+W8+XqRcLhwRAJYUWF7W
+	 ABBvXUucVTSGPhk2roC829MjA5qGtsyr5O8HBGxYgx/npFV4xeRHw0iRkQV4voiBx4
+	 5z6mEHRB2kX9bvhoxlgTfh9rs/7Z/KcGAzt6KwCYQALkwloNMOllLUOHEtxC68FpR5
+	 ifiQNhNIPPgBxueo5Kwy7O1HPEymx2uRCqcp7lxXPDG/+b9EuGGUamuftsUtas4j3P
+	 RDcy422yTIOfu+FpxR/3gIzhRdkPwjfUo7ADwwVsX1z05PkpS1c2KFDXvYu4RuBXtI
+	 7wExgdqsD5Jdg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Philip Yang <Philip.Yang@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Maninder Singh <maninder1.s@samsung.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Fix GMC v12.1.0 MID1 page fault vmhub selection
-Date: Mon, 21 Dec 2026 12:01:17 -0500
-Message-ID: <20261221171316.1184659-762-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: take reference of stack before using it in get_wchan
+Date: Mon, 21 Dec 2026 12:01:18 -0500
+Message-ID: <20261221171316.1184659-763-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,413 +72,340 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Philip Yang <Philip.Yang@amd.com>
+From: Maninder Singh <maninder1.s@samsung.com>
 
-[ Upstream commit 71ad3f6d66e9d0ce85aa969788f4f8ac1e1d13ab ]
+[ Upstream commit 5b5df6678080e4852f9e56e13fe0988c82ac8a1b ]
 
-For GMC v12.1.0, the IH cookie NodeID spacing is 8 (MID0=0x0, MID1=0x8),
-not 4. The wrong divisor caused NPA page faults (node_id=8) to select
-mmhub2 instead of the correct mmhub1.
+Stack of task can be freed earlier than task in case of
+THREAD_INFO_IN_TASK. So separate reference of stack should be there.
 
-Fix the divisor from 4 to 8, and add a comment documenting the NodeID
-to DIE mapping for reference.
+Help of THREAD_INFO_IN_TASK config also suggests to take this
+reference before calling get_wchan.
 
-Warn once if page fault from the vmhub but vmhub print fault status
-function not initialized because not all hubs are initialized.
+KASAN also reports it in case of manual race reproduction:
+[   18.400000] BUG: KASAN: vmalloc-out-of-bounds in __get_wchan+0x91/0xd9
+[   18.400000] Read of size 8 at addr 00000000648bfad0 by task cat/25
+..
 
-Signed-off-by: Philip Yang <Philip.Yang@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Adding try_get_task_stack() to make sure stack's sanity.
+
+Signed-off-by: Maninder Singh <maninder1.s@samsung.com>
+Link: https://patch.msgid.link/20260429060755.1541742-1-maninder1.s@samsung.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The GMC v12.1.0 page-fault handler in this 7.3.6 tree still divides the
-interrupt NodeID by 4. On a second memory die that selects an
-uninitialized VM hub and can oops in the fault IRQ. The fix belongs in
-this tree.
+**Backport `5b5df6678080` to the checked-out Linux v7.3.6 tree.** Its
+UML wait-channel walker can read a task’s kernel stack after the stack
+has been released. The author reported an eight-byte invalid read under
+KASAN. The patch applies cleanly, builds for 64-bit UML, and passed a
+focused test of reference handling on all four return paths.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/amdgpu] [Fix] GMC v12.1.0 MID1 page-fault VM-
-hub selection. The subject is an explicit bug fix in the AMD GPU memory
-controller.
+- **1.1 Record:** The subsystem is `um`, the action is “take reference,”
+  and the intent is to keep another task’s kernel stack alive while
+  reading its wait channel.
+- **1.2 Record:** The committed message has three trailers, in order:
+  `Signed-off-by: Maninder Singh <maninder1.s@samsung.com>`, `Link: http
+  s://patch.msgid.link/20260429060755.1541742-1-
+  maninder1.s@samsung.com`, and `Signed-off-by: Johannes Berg
+  <johannes.berg@intel.com>`. The original submission also carried
+  `Fixes: 2f681ba4b352 ("um: move thread info into task")`. [Original
+  submission](https://lore-kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **1.3 Record:** The author manually reproduced a race and reported
+  `KASAN: vmalloc-out-of-bounds` in `__get_wchan`, an eight-byte read by
+  `cat/25`. The stated cause is the separate lifetime of the kernel
+  stack under `THREAD_INFO_IN_TASK`. The report gives no affected
+  release number. [Author’s report](https://lore-
+  kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **1.4 Record:** This is an explicit memory-safety fix. The message
+  identifies both the missing lifetime guarantee and an observed invalid
+  read.
 
-**Step 1.2:** Record: Tags present:
-- Signed-off-by: Philip Yang \<Philip.Yang@amd.com\> (author)
-- Reviewed-by: Felix Kuehling \<felix.kuehling@amd.com\> (KFD
-  maintainer)
-- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
-  Fixes/Cc stable is expected for this review and is not a negative
-  signal.
-- No syzbot report.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: For GMC v12.1.0 the IH cookie NodeID spacing is 8
-(MID0 = 0x0, MID1 = 0x8), not 4. Dividing by 4 makes a node_id 8 fault
-select mmhub2 instead of mmhub1. The patch changes the divisor to 8,
-documents the NodeID-to-die map, and warns once instead of calling a
-missing per-hub fault-status printer, because not every hub slot is
-initialized. No stack trace, version range, or reproducer steps are in
-the message. The author states the root cause as the wrong divisor.
+- **2.1 Record:** `arch/um/kernel/process.c` is the only changed file,
+  with 18 insertions and 5 deletions. The existing `__get_wchan()`
+  becomes a wrapper around a new file-local `___get_wchan()`.
+- **2.2 Record:** The first hunk moves the existing walk into the
+  private helper and removes its raw stack-pointer NULL check. The
+  second hunk acquires a stack reference before calling the helper,
+  returns zero if acquisition fails, and releases the reference after
+  the helper returns. This covers a successful lookup, an exhausted
+  scan, and an out-of-range saved stack pointer.
+- **2.3 Record:** The bug is a stack-lifetime race. `task_stack_page()`
+  reads `task->stack`. A nonzero value establishes no ownership.
+  `try_get_task_stack()` increments the reference count only while it is
+  nonzero, and `put_task_stack()` releases the stack on the final
+  decrement. [Stack-reference helpers](/home/sasha/linux-
+  cve/include/linux/sched/task_stack.h:69) · [Release
+  implementation](/home/sasha/linux-cve/kernel/fork.c:517)
+- **2.4 Record:** Every successful acquisition reaches exactly one
+  release, including when the private helper returns early. The stack
+  bounds, symbol-selection logic, public function signature, and zero-
+  result convention are preserved. The main runtime cost is one
+  reference acquisition and release per successful pin.
 
-**Step 1.4:** Record: This is not a hidden bug fix. The subject and body
-describe a wrong hardware index and a missing function pointer.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame traces the walker and raw pointer check to
+  `c11274655558` (“uml: implement get_wchan”), first released in
+  v2.6.25. The relevant lifetime change came later: `2f681ba4b352` made
+  UML select `THREAD_INFO_IN_TASK`, first appearing in v6.13-rc1. It is
+  an ancestor of local `HEAD`. [UML configuration](/home/sasha/linux-
+  cve/arch/um/Kconfig:45)
+- **3.2 Record:** Although the committed message omits `Fixes:`, I
+  checked the target named in the submission. Its diff adds the UML
+  Kconfig selection. Eight subsequent local commits touched `process.c`,
+  including initial SMP support. The local walker still has the original
+  unpinned read. [Local walker](/home/sasha/linux-
+  cve/arch/um/kernel/process.c:279)
+- **3.3 Record:** File history identifies `42a20f86dc19` as the earlier
+  scheduler wrapper that keeps a task blocked while inspecting it. That
+  wrapper checks scheduler state under `p->pi_lock`. Stack ownership is
+  handled separately. The candidate was posted as `[PATCH 1/1]`.
+  [Scheduler wrapper](/home/sasha/linux-cve/kernel/sched/core.c:2166)
+- **3.4 Record:** The scoped author search found no earlier Maninder
+  Singh commit under `arch/um` in local `HEAD`. Johannes Berg, who
+  committed and signed off the fix, is a listed UML maintainer. [UML
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:28498)
+- **3.5 Record:** Both reference helpers and the required header are
+  present locally. The Kconfig help explicitly calls for using this pair
+  in `get_wchan()`. The build confirmed that the candidate needs no
+  prerequisite patch. [Kconfig contract](/home/sasha/linux-
+  cve/init/Kconfig:214)
 
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c`. About +23/−1. Functions
-touched: `gmc_v12_1_process_interrupt` only. Scope: single-file surgical
-fix. Most of the added lines are a comment.
+### Phase 4 — Mailing lists
 
-**Step 2.2:** Record:
-- Hunk 1: VMC (MMHUB) faults used `AMDGPU_MMHUB0(node_id / 4)`. After
-  the change they use `node_id / 8`. This is the normal page-fault IRQ
-  path, not an error path. GFX-hub faults are unchanged.
-- Hunk 2: After the fault-status register is read, cleared, and cached,
-  the code called `hub->vmhub_funcs->print_l2_protection_fault_status()`
-  unconditionally. It now returns after `dev_warn_once()` if
-  `vmhub_funcs` or the print callback is NULL.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
+  revision search found one version, dated April 29, 2026. The retrieved
+  thread contained the submission alone, with no reviewer objection,
+  requested revision, or stable nomination. [Patch thread](https://lore-
+  kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that all three listed UML
+  maintainers—Richard Weinberger, Anton Ivanov, and Johannes Berg—were
+  recipients, along with `linux-um` and `linux-kernel`. Berg’s sign-off
+  is verified. The commit has no `Reviewed-by:` or `Tested-by:` trailer.
+- **4.3 Record:** The author’s submission is the bug report found by the
+  UML archive search. It documents one manual KASAN reproduction. The
+  number of affected users and frequency in production are unknown.
+  [Archived report](https://lore-kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **4.4 Record:** The `[PATCH 1/1]` submission, revision search, and
+  author/subject search identified a standalone change.
+- **4.5 Record:** The stable archive mirror returned no exact-subject
+  match. A broader symptom search found older release-summary messages.
+  I found no stable-specific technical objection or nomination for this
+  change.
 
-**Step 2.3:** Record: Logic bug plus NULL-pointer dereference.
-`AMDGPU_MMHUB0(x)` is `8 + x` (`amdgpu_vm.h`). node_id 8 therefore
-becomes hub index 10 (`AMDGPU_MMHUB0(2)`, the third MMHUB0 instance)
-instead of index 9 (`AMDGPU_MMHUB0(1)`). GMC 12.1 only initializes
-`AMDGPU_MMHUB0(i)` for `i < hweight32(adev->aid_mask)`
-(`gmc_v12_0_sw_init`). `mmhub_v4_2_0_mid_init` sets `vmhub_funcs` only
-for those instances. `adev` comes from `devm_drm_dev_alloc`, so an
-unused slot stays zeroed: register offsets are 0 and `vmhub_funcs` is
-NULL. The handler then does `RREG32`/`WREG32_P` through those zero
-offsets and, if the read is non-zero, calls a NULL function pointer.
+### Phase 5 — Code semantics
 
-The existing IH v7.1 decoder in this tree already documents the real
-encoding: `node_id >> 3` is the MID index
-(`ih_v7_0_node_id_to_die_name`). That is a divide by 8. MID0 stays on
-hub 0 either way (`0/4 == 0/8`).
+- **5.1 Record:** The affected functions are the architecture entry
+  point `__get_wchan()` and its new private stack walker
+  `___get_wchan()`.
+- **5.2 Record:** Generic `get_wchan()` calls the architecture entry
+  point. It excludes the current task and checks that the target is
+  neither running nor waking and is off the run queue. Its local procfs
+  caller is `proc_pid_wchan()`. The new private helper has one caller.
+  [Scheduler](/home/sasha/linux-cve/kernel/sched/core.c:2166) ·
+  [Procfs](/home/sasha/linux-cve/fs/proc/base.c:413)
+- **5.3 Record:** The walker reads the saved stack pointer and scans
+  stack words using `in_sched_functions()` and `kernel_text_address()`.
+  On the release side, `finish_task_switch()` calls
+  `put_task_stack(prev)` for a dead task. The generic wait-channel state
+  test permits an off-runqueue `TASK_DEAD` task, so holding the task
+  reference and scheduler lock leaves a genuine gap in stack ownership.
+  [Walker](/home/sasha/linux-cve/arch/um/kernel/process.c:284) ·
+  [Scheduler release](/home/sasha/linux-cve/kernel/sched/core.c:5422)
+- **5.4 Record:** A permitted `/proc/<pid>/wchan` read reaches
+  `proc_single_show()`, `proc_pid_wchan()`, generic `get_wchan()`, and
+  the UML walker. `proc_single_show()` holds a `task_struct` reference
+  across the callback. `proc_pid_wchan()` checks
+  `PTRACE_MODE_READ_FSCREDS`. This is reachable from ordinary process
+  context. [Procfs task reference](/home/sasha/linux-
+  cve/fs/proc/base.c:781) · [Access check](/home/sasha/linux-
+  cve/fs/proc/base.c:423)
+- **5.5 Record:** The local x86, arm64, and RISC-V wait-channel
+  implementations already use the same acquire/walk/release pattern.
+  [x86](/home/sasha/linux-cve/arch/x86/kernel/process.c:1041) ·
+  [arm64](/home/sasha/linux-cve/arch/arm64/kernel/process.c:813) ·
+  [RISC-V](/home/sasha/linux-cve/arch/riscv/kernel/stacktrace.c:168)
 
-**Step 2.4:** Record: The divisor change matches the NodeID map already
-implemented for this IH version. The NULL check only skips the printer;
-it does not change hub programming on an initialized hub. GFX-hub
-selection is untouched. Regression risk is low. Residual limitation: the
-new check is after the status-register read and the `WREG32_P` clear, so
-a still-uninitialized hub can still touch MMIO offset 0 before the warn.
-The node_id 8 case no longer selects that hub.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile confirms 7.3.6. Both the UML Kconfig
+  selection and the unpinned walker are present.
+  [Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
+  code](/home/sasha/linux-cve/arch/um/kernel/process.c:279)
+- **6.2 Record:** The entire local `process.c` blob matches the patch
+  preimage, `63b38a3f73f78`. `git apply --check --verbose` succeeded.
+  The patched object compiled with the local tree’s 64-bit UML
+  `defconfig`. No adaptation is needed.
+- **6.3 Record:** The local source, scheduler wrapper, and path-limited
+  history show no equivalent fix. The procfs reader still reaches the
+  unpinned walk.
 
-**Step 3.1:** Record: `git blame` shows `vmhub = AMDGPU_MMHUB0(node_id /
-4)` and the unchecked print call introduced by `4c5f7d73883355`
-(“drm/amdgpu: Add interrupt handler for GFX 12.1.0”, Mukul Joshi,
-committed 2025-12-10). `git merge-base --is-ancestor 4c5f7d73883355
-HEAD` is true. The `/4` was copied from older GMC code
-(`gmc_v9_0_process_interrupt` still uses `node_id / 4`, which matches
-that generation’s spacing). GMC v12.1’s spacing is 8.
+### Phase 7 — Subsystem
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable. The introducing
-commit is in this tree, as checked above.
+- **7.1 Record:** **PERIPHERAL** in the requested classification. The
+  change is confined to User-Mode Linux architecture code.
+- **7.2 Record:** The last 20 `arch/um` commits show active maintenance,
+  including time-travel scheduling and vector-driver fixes. The scoped
+  file history and blame establish the age of this particular walker
+  independently of that activity.
 
-**Step 3.3:** Record: Recent history of `gmc_v12_1.c` in this tree is
-TLB-flush and fault-address work (`e3e7fdece7069`, `5227c2c77c386`,
-`cda6ab11c1a25`, `8efa1a11e160d`). None of them change the divisor. `git
-log --grep="vmhub selection"` and `--grep="MID1"` on
-`drivers/gpu/drm/amd/amdgpu/` do not contain this fix. Standalone
-relative to this tree. A public cgit log of a newer tree dates this fix
-to 2026-08-25 and shows later GMC 12.1 commits (including
-`amdgpu_gmc_handle_retry_fault`) that are not in this checkout. The
-patch context matches the pre-refactor handler that is still here.
+### Phase 8 — Impact and risk
 
-**Step 3.4:** Record: Philip Yang already changed this function in-tree
-(`8efa1a11e160d`, 57-bit fault addresses). Felix Kuehling reviewed. Alex
-Deucher applied it. That is the normal amdgpu maintainer path.
+- **8.1 Record:** The affected population is UML guest users. The
+  verified userspace path uses procfs and `CONFIG_KALLSYMS`. Both were
+  enabled in the UML configuration used for the build.
+- **8.2 Record:** The timing condition is a permitted wait-channel read
+  overlapping release of the target’s stack. An unprivileged reader can
+  reach the lookup when the procfs and ptrace checks permit access. The
+  author demonstrated the race manually. Its natural frequency is
+  unverified. [Ptrace permissions](/home/sasha/linux-
+  cve/kernel/ptrace.c:305) · [Author’s report](https://lore-
+  kernel.gnuweeb.org/linux-
+  um/20260429060755.1541742-1-maninder1.s@samsung.com/)
+- **8.3 Record:** **HIGH** severity for the affected guest. KASAN
+  observed an invalid kernel-memory read. The published report does not
+  establish a panic, disclosure, or privilege escalation.
+- **8.4 Record:** **High benefit for affected UML users, low regression
+  risk.** The patch closes the observed lifetime gap with an existing
+  API. A focused test of the compiled function verified that failed
+  acquisition skips the walk and that all three acquired paths restore
+  the reference count.
 
-**Step 3.5:** Record: The patch uses only symbols that exist here:
-`AMDGPU_MMHUB0`, `SOC_V1_0_IH_CLIENTID_VMC` (`soc_v1_0_ih_clientid.h`),
-`vmhub_funcs->print_l2_protection_fault_status` (set by `mmhub_v4_2_0`
-and `gfxhub_v12_1`), and `dev_warn_once`. No prerequisite commit. It can
-apply on its own.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list and external research
+- **9.1 Record:** Evidence for backporting includes the KASAN report,
+  confirmed local lifetime mismatch, documented helper contract,
+  matching architecture precedents, exact preimage, clean build, and
+  passing control-flow test. The limiting evidence is the UML-specific
+  reach and the absence of a post-fix KASAN run in a booted guest. No
+  missing dependency or conflicting local change was found.
+- **9.2 Record:** The six requested criteria give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6)
 
-**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` could not be run. `https://lore.kernel.org/amd-
-gfx/?q=Fix+GMC+v12.1.0+MID1+page+fault+vmhub` returned HTTP 403. The
-same patch text (blob index `5fe43f7eab29d..ecd17ee160194`, +23/−1)
-appears in an Alex Deucher amd-gfx batch dated 2026-08-21, with
-Reviewed-by Felix Kuehling and Signed-off-by Alex Deucher. It is listed
-in the amd-drm-next-7.4-2026-09-10 pull
-(https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html). A yocto cgit log of `gmc_v12_1.c` dates
-the commit 2026-08-25. No v2/v3 and no NAK were found in the copies that
-were readable. A scoop index labeled the message “[PATCH 02/13]”; the
-other messages in that digest are unrelated (the first is a KFD CU-mask
-check). That label is not a functional dependency.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Balanced ownership by
+  inspection, successful UML build, four return paths exercised |
+  | Real user-reachable bug | PASS | Procfs call chain and author-
+  reported KASAN read |
+  | Important issue | PASS | Kernel stack memory-safety violation |
+  | Small and contained | PASS | One architecture file, 18 additions and
+  5 deletions |
+  | No new feature or API | PASS | Existing entry point and return
+  convention preserved |
+  | Applies to this tree | PASS | Identical preimage, clean apply check,
+  successful object build |
 
-**Step 4.2:** Record: Recipients from `b4 dig -w` are unverified (no
-local SHA, lore 403). The tags that are in the patch show review by
-Felix Kuehling and acceptance by Alex Deucher.
+- **9.3 Record:** No exception category is needed. The patch qualifies
+  as a runtime memory-safety fix.
+- **9.4 Record:** The technical evidence supports applying the candidate
+  unchanged to this checkout.
 
-**Step 4.3:** Record: No Reported-by, bugzilla, or syzbot link. The
-failure mode is described by the author: node_id 8 selects the wrong
-hub.
+### Verification
 
-**Step 4.4:** Record: The change does not depend on the UALink/NPA
-series that sits next to it in the 7.4 pull. Those NPA commits show up
-later (2026-09-02 on the cgit log) and are not required for this
-divisor. node_id 8 is MID1 in the IH map that this tree already has.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited upstream history, read
+the commit with `git show`, and parsed its trailers. Compared the
+committed text with the original email to verify the submission-only
+`Fixes:` line. |
+| 2 | Checked the full diff and `--numstat`, read both hunks, and
+inspected the helper definitions and final-release implementation.
+Confirmed one changed file and balanced ownership. |
+| 3 | Blamed the walker and Kconfig selection, inspected the introducing
+commits, and checked release boundaries and local ancestry with `git
+merge-base --is-ancestor`. Reviewed file history, intervening changes,
+author history, function-name history, and `MAINTAINERS`. The initial
+subject search on `master` and `HEAD` had no match. The path-limited
+`origin/master` search found the candidate. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the matched
+message and checked original, related, bug-report, and stable-list
+searches. Direct lore HTTP requests returned 403 and web fetches failed.
+The public archive mirror supplied the original message and search
+results. |
+| 5 | Semcode was unavailable. Used source searches and direct reads of
+procfs, ptrace, scheduler, stack helpers, and UML code to trace access
+and release. Compared three sibling architectures. |
+| 6 | Checked the HEAD tag, Makefile, file identity, working-tree diff,
+related history, and `git apply --check`. The sandbox initially
+exhausted `/tmp` inodes. An initial disposable build attempt hit the
+same limit in `patch`. Retrying with temporary files inside the
+disposable workspace directory succeeded. |
+| 7 | Read the UML `MAINTAINERS` entry and the last 20 subsystem commits
+to verify ownership, scope, and activity. |
+| 8 | Built the patched `arch/um/kernel/process.o` with `ARCH=um`,
+`SUBARCH=x86_64`, and `defconfig`. Linked the compiled function to a
+controlled fixture with stand-ins for symbol classification and stack
+release. It passed unavailable-stack, symbol-found, exhausted-scan, and
+below-base cases, checking return values and reference balance. A
+booted-guest post-fix KASAN run, production frequency, and wider impact
+remain unverified. |
+| 9 | Compared the verified findings with the checkout’s stable rules.
+The decision rests on the observed invalid read, the local ownership
+gap, and the tested patch. |
 
-**Step 4.5:** Record: No stable-list discussion was retrieved (lore
-403). Unverified whether anyone asked for or rejected a stable backport.
-Lack of a Cc: stable tag is not evidence against the fix.
+**YES**
 
-## Phase 5: Code semantic analysis
+ arch/um/kernel/process.c | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-**Step 5.1:** Record: Only `gmc_v12_1_process_interrupt` is modified. It
-is wired as `.process` of `gmc_v12_1_irq_funcs` and installed for GC
-12.1.0 by `gmc_v12_1_set_irq_funcs()` from `gmc_v12_0_early_init()`.
-
-**Step 5.2:** Record: Callers are the AMDGPU IRQ core via
-`adev->gmc.vm_fault.funcs->process`. GC 12.1 registers VMC fault, UTCL2
-fault, UTCL2 retry, and VMC retry on that source (`gmc_v12_0_sw_init`).
-Context: GPU interrupt handler, including the primary IH ring. Not
-module init.
-
-**Step 5.3:** Record: On the VMC path the function picks `hub =
-&adev->vmhub[vmhub]`, may call `amdgpu_vm_handle_fault` for retry faults
-(that path uses `node_id`, not `vmhub`), then
-`RREG32(hub->vm_l2_pro_fault_status)`,
-`WREG32_P(hub->vm_l2_pro_fault_cntl, ...)`,
-`amdgpu_vm_update_fault_cache(..., vmhub)`, and the print callback.
-`amdgpu_vm_handle_fault` returns true only when SVM restore succeeds;
-otherwise the handler falls through to the status-register path.
-`kgd2kfd_vmfault_fast_path` returns false on the primary IH ring, so the
-first fault continues into that path.
-
-**Step 5.4:** Record: Reachable from userspace. A GPU VM fault (unmapped
-address, SVM miss, no-retry fault) on the VMC client with node_id 8
-enters this function. IH decode stores `entry->node_id = (dw[3] >> 16) &
-0xff` (`amdgpu_ih_decode_iv_helper`). No-retry faults skip the retry
-block and, after the ratelimit check and the non-SR-IOV check, read the
-selected hub’s fault status and call the printer. That is a normal,
-user-triggerable GPU fault, not an init-only path.
-
-**Step 5.5:** Record: `gmc_v9_0` still uses `node_id / 4`, which matches
-that ASIC’s spacing and should not be changed by this patch. No other
-GMC v12.1 copy of this divisor exists. The IH v7.1 helper is the sibling
-that already uses `node_id >> 3`.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy line is present at
-`drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c:131` (`node_id / 4`) and the
-unchecked call is at line 240. The bug was introduced with the GFX 12.1
-interrupt handler (2025-12-10) and is still unfixed here. IH v7.1, which
-is what GC 12.1 uses (`amdgpu_discovery_set_ih_ip_blocks` for OSSSYS
-7.1.0), already documents MID index as `node_id >> 3` (commit
-`ba82f2b9c12a4`, 2026-04-24, in this tree).
-
-**Step 6.2:** Record: Clean apply. The pre-change lines match this file,
-including the surrounding `SOC_V1_0_IH_CLIENTID_VMC` branch and the
-`amdgpu_vm_update_fault_cache` call immediately above the missing NULL
-check. No conflicting edit of those lines in this tree.
-
-**Step 6.3:** Record: No other fix for this divisor is in this tree
-(`git log --grep` on the amdgpu directory, and the current source still
-divides by 4).
-
-## Phase 7: Subsystem context
-
-**Step 7.1:** Record: DRM amdgpu, GMC/VM fault handling for GC/GMC
-12.1.0. Criticality: IMPORTANT for that GPU, not core kernel. Multi-die
-parts (more than one AID/MID) are the ones that hit node_id 8.
-`soc_v1_0_init_soc_config` builds `aid_mask` from the XCC mask, 4 XCCs
-per AID, and GMC init creates one MMHUB0 instance per set AID bit.
-
-**Step 7.2:** Record: The file is actively maintained in this tree
-through 2026-10-01 (`e3e7fdece7069`). The buggy handler itself has been
-stable since it was added.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Device-specific. Affected users are systems with a
-GMC v12.1.0 / GC 12.1.0 GPU that has a second MID (node_id 8). Single-
-MID parts keep the same hub index for node_id 0.
-
-**Step 8.2:** Record: Trigger is an MMHUB/VMC page fault whose IH cookie
-node_id is 8 (MID1). GPU page faults are ordinary (bad GPU address, SVM
-migration miss, no-retry fault) and can be caused by an unprivileged
-process that can submit GPU work. The logging path is ratelimited, but
-the first fault in the window still takes it. SR-IOV VFs return before
-the register read.
-
-**Step 8.3:** Record: Failure mode is a NULL dereference of
-`hub->vmhub_funcs` in the fault interrupt handler when the selected hub
-was never initialized, after a possible RMW of MMIO offset 0. That is a
-kernel oops. Even when the status read is zero and the oops is avoided,
-the real hub’s fault status is not read or cleared, and
-`amdgpu_vm_update_fault_cache` records the wrong vmhub for userspace.
-Severity: HIGH (oops on a user-triggerable GPU fault). Exact damage from
-an MMIO offset-0 RMW was not verified beyond “the offsets are zero on an
-uninitialized hub.”
-
-**Step 8.4:** Record: Benefit is high for these GPUs: stops a wrong-hub
-selection that oopses the fault handler and mis-reports the fault. Risk
-is very low: one arithmetic change that does not affect MID0, plus a
-NULL guard and a comment, confined to one interrupt callback. Benefit
-outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** Record:
-
-For backporting:
-- Real wrong-hub bug, confirmed against the IH v7.1 NodeID layout
-  already in this tree.
-- Uninitialized hub slot leads to a NULL function-pointer call on a
-  userspace-reachable GPU fault path.
-- Small, obviously correct, no new API or feature.
-- Reviewed by Felix Kuehling and applied by Alex Deucher; in drm-next
-  for 7.4 (2026-08-25) and absent from this 7.3.6 tree.
-- Introducing commit is an ancestor of HEAD. Patch context matches this
-  file.
-
-Against:
-- Only multi-MID GMC 12.1 parts hit it.
-- The NULL check does not cover the earlier MMIO access on a still-wrong
-  hub.
-- No public user report or syzbot crash was found; the author’s
-  description is the evidence of the trigger.
-
-Unresolved:
-- Full lore thread and any stable-list discussion (lore returned 403;
-  commit SHA is not in this repo, so `b4 dig` was not run).
-- Whether an MMIO read of offset 0 is typically non-zero on this
-  hardware. The NULL call itself does not depend on that if status is
-  non-zero; if status is zero the oops is skipped and the remaining bug
-  is wrong fault reporting.
-
-**Step 9.2:** Stable rules:
-1. Obviously correct and tested? PASS. Divisor matches the in-tree IH
-   map; maintainer review and sign-off. No separate Tested-by tag.
-2. Fixes a real bug that affects users? PASS. MID1 faults select MMHUB0
-   instance 2, which this driver does not initialize on a 2-AID part.
-3. Important issue? PASS. NULL dereference in the VM-fault IRQ path
-   (HIGH). Also wrong fault-status hub and wrong userspace fault cache.
-4. Small and contained? PASS. One function, roughly 23 lines, mostly a
-   comment.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. Buggy code and all callees are present;
-   context matches.
-
-**Step 9.3:** Record: No exception category. This is a normal bug fix,
-not a device ID, quirk, DT update, build fix, or documentation-only
-change.
-
-**Step 9.4:** This 7.3.6 tree contains the GFX 12.1 fault handler and
-the IH v7.1 NodeID encoding, and it still divides by 4. The fix is
-small, matches hardware this tree already describes, and prevents an
-oops on MID1 page faults. It should be backported here.
-
-## Verification
-
-- [Phase 1] Parsed the supplied message: Fix subject; SOB Philip Yang;
-  Reviewed-by Felix Kuehling; SOB Alex Deucher; no Fixes, Reported-by,
-  Link, or Cc: stable.
-- [Phase 2] Diff is one file. `node_id / 4` becomes `node_id / 8`. NULL
-  check added before `print_l2_protection_fault_status`.
-- [Phase 2] `AMDGPU_MMHUB0(x)` is `8 + x`; `AMDGPU_MAX_VMHUBS` is 13
-  (`amdgpu_vm.h`). node_id 8 with `/4` is hub 10, in range but the third
-  MMHUB0 instance.
-- [Phase 2] `gmc_v12_0_sw_init` sets `AMDGPU_MMHUB0(i)` only for `i <
-  hweight32(aid_mask)`. `mmhub_v4_2_0_mid_init` assigns `vmhub_funcs`
-  only inside that mask. `devm_drm_dev_alloc` zeroes `adev`.
-- [Phase 2] `ih_v7_0_node_id_to_die_name` uses `mid_id = node_id >> 3`
-  for IH 7.1.0, with MID0 = 0 and MID1 = 8.
-- [Phase 3] `git blame`: divisor and print call from `4c5f7d73883355`
-  (2025-12-10). `git merge-base --is-ancestor` exit 0.
-- [Phase 3] `git log --grep="vmhub selection"` and `--grep="MID1"` on
-  `drivers/gpu/drm/amd/amdgpu/` did not find this fix. File tip in this
-  tree is `e3e7fdece7069` (2026-10-01).
-- [Phase 3] Philip Yang’s prior commit on this file: `8efa1a11e160d`.
-- [Phase 4] lore.kernel.org query returned 403. `b4 dig` not run: commit
-  is not in this repo. Patch body matched the 2026-08-21 amd-gfx copy
-  and the 2026-09-10 drm-next-7.4 pull. Yocto cgit lists the commit on
-  2026-08-25. No NAK seen. `ecd17ee160194` in the diff index line is a
-  blob id, not a commit SHA.
-- [Phase 5] `.process = gmc_v12_1_process_interrupt`; installed from
-  `gmc_v12_0_early_init` for `IP_VERSION(12, 1, 0)`. VMC/UTCL2 fault and
-  retry IRQs registered in `gmc_v12_0_sw_init`.
-- [Phase 5] `amdgpu_ih_decode_iv_helper` sets `node_id` from IH dword 3.
-  `amdgpu_vm_handle_fault` returns false except on successful SVM
-  restore, so the status path still runs. `kgd2kfd_vmfault_fast_path`
-  returns false on the primary ring.
-- [Phase 5] `SOC_V1_0_IH_CLIENTID_VMC` is 0x12. Discovery attaches
-  `ih_v7_0_ip_block` for OSSSYS 7.0.0 and 7.1.0.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Line 131 is still `node_id /
-  4`. Line 240 is still the unchecked call. Context matches the patch.
-- [Phase 8] Unprivileged GPU work can raise a VM fault. Oops severity is
-  from the NULL `vmhub_funcs` call on an uninitialized hub, verified in
-  source. Harm of an MMIO offset-0 RMW is UNVERIFIED beyond the zeroed
-  offsets.
-- UNVERIFIED: lore thread URL, full reviewer list from `b4 dig -w`,
-  stable-list discussion, and whether register 0 reads back non-zero on
-  this GPU.
-
- drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-index 5d0d316fa94e0..d1c279104d7eb 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-@@ -100,6 +100,23 @@ static int gmc_v12_1_vm_fault_interrupt_state(struct amdgpu_device *adev,
- 	return 0;
+diff --git a/arch/um/kernel/process.c b/arch/um/kernel/process.c
+index 63b38a3f73f78..dfca9e0aeec9c 100644
+--- a/arch/um/kernel/process.c
++++ b/arch/um/kernel/process.c
+@@ -276,16 +276,12 @@ unsigned long arch_align_stack(unsigned long sp)
  }
+ #endif
  
-+/*
-+ * NodeID definition in interrupt cookie for gmc v12.1.0
-+ *
-+ * DIE		IH Cookie NodeID
-+ * MID0		0x0
-+ * AID0		0x1
-+ * AID0.XCD0	0x2
-+ * AID0.XCD1	0x3
-+ * AID0.XCD2	0x4
-+ * AID0.XCD3	0x5
-+ * MID1		0x8
-+ * AID1		0x9
-+ * AID1.XCD0	0xA
-+ * AID1.XCD1	0xB
-+ * AID1.XCD2	0xC
-+ * AID1.XCD3	0xD
-+ */
- static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
- 				       struct amdgpu_irq_src *source,
- 				       struct amdgpu_iv_entry *entry)
-@@ -128,7 +145,7 @@ static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
+-unsigned long __get_wchan(struct task_struct *p)
++static unsigned long ___get_wchan(struct task_struct *p)
+ {
+ 	unsigned long stack_page, sp, ip;
+ 	bool seen_sched = 0;
  
- 	if (entry->client_id == SOC_V1_0_IH_CLIENTID_VMC) {
- 		hub_name = "mmhub0";
--		vmhub = AMDGPU_MMHUB0(node_id / 4);
-+		vmhub = AMDGPU_MMHUB0(node_id / 8);
- 	} else {
- 		hub_name = "gfxhub0";
- 		if (adev->gfx.funcs->ih_node_to_logical_xcc) {
-@@ -237,6 +254,11 @@ static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
- 
- 	amdgpu_vm_update_fault_cache(adev, entry->pasid, addr, status, vmhub);
- 
-+	if (!hub->vmhub_funcs || !hub->vmhub_funcs->print_l2_protection_fault_status) {
-+		dev_warn_once(adev->dev, "vmhub %d print fault status func not defined\n", vmhub);
-+		return 0;
-+	}
-+
- 	hub->vmhub_funcs->print_l2_protection_fault_status(adev, status);
+ 	stack_page = (unsigned long) task_stack_page(p);
+-	/* Bail if the process has no kernel stack for some reason */
+-	if (stack_page == 0)
+-		return 0;
+-
+ 	sp = p->thread.switch_buf->JB_SP;
+ 	/*
+ 	 * Bail if the stack pointer is below the bottom of the kernel
+@@ -306,4 +302,21 @@ unsigned long __get_wchan(struct task_struct *p)
+ 	}
  
  	return 0;
++
++}
++
++unsigned long __get_wchan(struct task_struct *p)
++{
++	unsigned long ret;
++
++	/* Bail if the process has no kernel stack for some reason */
++	if (!try_get_task_stack(p))
++		return 0;
++
++	ret = ___get_wchan(p);
++
++	put_task_stack(p);
++
++	return ret;
++
+ }
 -- 
 2.53.0
 
