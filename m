@@ -1,95 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797924295;
-	b=4xXWA41imqj58TC746SttgTzI1pzoTLxE4tLFtY+cwofjrsZnBEZ2R9uI/bz2m0awqTX
-	 BR+wy0lb2WgtL7PRxEY0ok4NfjAcAm9LHXvkJUugciFDzLLWwpIFbaLCBk1dgn65G1e7Z
-	 u9/Ctj3rjCobXXwjt8BdIvpH4hrVaOYvBML+uXUIWjKGeKwZMWXY0smaZA/dpMji2S+pa
-	 lgCeV7OAsAen01O5Jk0xzcmva67OPN5/5Frpb9tTZiPH/wUQ2QS9i8TUzxP4zh/+K10tG
-	 ZhWLN75UD5aqCiaO1NaVWk3SJOLzi1l5GYAq7olJYNPKIoc9KWMfn80XWNAdJMIi1gg==
+	t=1797930451;
+	b=wpY/wnjVxcaKumu4Dp+fA74104gZ5MNW18naOToaDn/idC43lxYaBgKB2L7GRfekhE+r
+	 FrRfKQ/3VDZ71SkHm30ugfOrHtgSEcioXsJnHfpqUge34PJRYY8+Jlsnm28W6vIu615+y
+	 4pr6mIhU0s/6B1WmdbBwEckO+4xYky1kYX24QKnA9wHvryPYibLUfIRCFCUAmHeZclvZu
+	 Ok+ISsobMtFucLYn97K1rwB/JeCSgGIuukfMitSlBwoDw7a/E7j0x16ojgyr5y/x5IfnK
+	 yeyv0q5xpTPT9lIv7Oee0tP+A537C+y+4+Xm9tCFxd5UeoKXHcn5PPecAVQ2FV2RotA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797924295;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VSicwC4YQs4G9XaHCbMNz6ae2aUHpJra6Hh69Lla7Pg=;
-	b=eHzP/JyEUZ1EVdUVdKf1PK6JW4lJv8YmU200MdGVmK2cLPqZx/Ts4wCy/1hkuoTO36DA
-	 FOPQ+c4IEab9Bx/dZMu2mEVXcEC7U7F2vtEeLGMaiQlPa8BtTUeJEi82wMBbr1raIjIfQ
-	 Tf1g6Vb0jcit3+5Lqc+KCsSt3+245UrRw/MX9USqVMp4M/nAj4XXF/QJKus/zms8rpQoz
-	 JzADUE1kdNPG/5LL1XkdjjB667j64XCVBftTroj4k9+hwjL3AS0JVYsNZ6xo3GQs67V/u
-	 iU/GpyaKwWmV9x+2wqzyEuZWdB3Npk6ec18x1i4OLOzsGaBmA4W6FVAsS1OOEqjf9yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930451;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=VnL0/tBtAWEc+BMuLOFWFBv21a02fIjST3MKbiIKt4w=;
+	b=IUppZ24kU/FskVuHQONuqgpmrs/OC2LbaCYFBjxY6TtF28f9aJ2BEM6S4eJPr24Yno2H
+	 vgZKCIle6et9NgN7QMHTlfDzT9L6CI7WqFyY3hvENarI2sdnX8YkjawjDCDt/zaLSpqhA
+	 A6OQ+5QTdyX2YRdrwhjkREUiymmVBTvveX4/hElH1wFM8JgUf5kMRnuQzvqoGr9p2xOOO
+	 NM9RdYe3HVypZPMSLyEvK1tVvSNVyhP2fJOYcCK6HTp8/Ut69Gw92cWoAeIDPmXfcKv90
+	 /83JbscjxrX2/tQEHw6dPvu87gL8ULTPZjysRF2BEYPfMh0R9aJOyrmDef2akOOyYow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tV3/Ry3n";
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=w6rz.net;
+	spf=pass smtp.mailfrom=w6rz.net;
+	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=l98gaw1O;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2AF606A31A
-	for <patches@lists.linux.dev>; Tue, 22 Dec 2026 07:24:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D2AF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BC4606A338
+	for <patches@lists.linux.dev>; Tue, 22 Dec 2026 09:07:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53BC4606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tV3/Ry3n
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef23c94113so553870f8f.1
-        for <patches@lists.linux.dev>; Mon, 21 Dec 2026 23:24:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797924293; x=1798529093; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VSicwC4YQs4G9XaHCbMNz6ae2aUHpJra6Hh69Lla7Pg=;
-        b=tV3/Ry3nV+kzGYuHY/MzmoXj83OEeHg8spoEyTgiZA085LcTT60YvPX2robaQXFNE0
-         I4wVFlsh82IXFZ9pjoUg5hIFyi+Ganfiq7PvILbsXxgMm7soGAUTQUee+civaKSrjoHB
-         HxZvXrrMupQtqCZaZUt747H7vALZHOEXs7NRFUBhSEy0FrBLqKPKe3JYeZllNlPifPz8
-         WPfc4djaMFTj3/UjGwvPF2ARZ7+l41EiwzvdYs3JXCMqskj1FD9womnr+hf267oXAcGx
-         eIcIZkOyp9bTJDJpKirIUthc5pHCQ7MbG64617FnblFXb40ijfDqtB+hjxRuMaFaydel
-         3r+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797924293; x=1798529093;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VSicwC4YQs4G9XaHCbMNz6ae2aUHpJra6Hh69Lla7Pg=;
-        b=Oixf554llR1kWGZP6arSsi4B0xc7Hys+SLyUpLeo/s5ImlGIZyJMiEG3NwkPmC7NiZ
-         bzqo5PSDPkQiw3Pjfku4zo0mjs75kXVwVFxSykNNnqFtVsE/lwG7hnrUfyXmlN3mIM1B
-         bA0uXTBdpklorGYu80QN48gDLsMTVaNFayFUiWlgbc5ErvivvW/tWt/piHhr0fnC3v5F
-         7GQB7jUvgDWBg+PK95WvgdwcgWoasAwezusxcQGysP96lPoYvtpf2TUFEjUYUHfaXWHt
-         L9P8SXvJQDFKZaJghxe0DmKbpJISWPzWLiHEQuo7jhsgE03XAduOEDkFg80aOx2vVHdJ
-         4hKA==
-X-Gm-Message-State: AB4q+uHCoKi7tfuTOvHp4uPlvZiXRBOYS3JXb2dxfzvOtlsJVFC9AZ+l
-	T+/FRoUGSXdIOpBzcemlO607oxU92R5IbQDNexZdfjK586vApSpy7yZz
-X-Gm-Gg: AZFdTZcxKze54YKKmt8h1QW+5AEd5XG7Joz7LQNAs61P8reTSY4jiNlwtonu7FTug+n
-	QgfKbAoB7h17ORLnrlK+qtVLfECyY9mMMYIn5dda1R8rgKtWbIXC9iXAli4BbNz8Hy5f1Mi4gb0
-	wEEMWwyGrprO9bEdsBoglxdBl15wl0R+Ejt2tgHl3QALkZkHvML9rYDIw5WTWAPjFICRChhdsG+
-	g4UN7xTh6BGmFGOOXZ5vploTjoOnd42L3Sm1VArb/hsvpOhsvtweuod/Kv5Yo4kZ7wIoDTldIMx
-	pBn9q+jgc8wngLrkEfrnZy5mtu+GvpAIwhlRZzrH67sbXhQ7IMEgePrGmIhZL+DSRIMWTy6gpIw
-	F2Ay/rWDMm02Y1flIj0w6ZmhoOULJk2wT38DKB0VEZTtBptfe/LuHM2mv7xlKqIrTM5MdFQbRoY
-	DyjKrmQZUTJMiOAzhdddiSGfxkrewnCLSM4l2T3dYO5LLBU5nrv/hI0Aebis+X+LMjD03hLZgix
-	AGucbUIrhsNHS3HNF8eg9RcVzgxcWnAYVS3bupClLRQxm9nEya+27oX2zcKOruiVDMcc+LsWhs3
-	GpJzqqpaQl0Q8SIYrNkbHKjwB2jnpQK0YAZUq6P+sABA2J33hrYN2jVcIUOx+HqaAkuiL/tPjKp
-	b
-X-Received: by 2002:a05:600c:1489:b0:4bd:99c8:ffbe with SMTP id 5b1f17b1804b1-4bdccf54b92mr33018665e9.7.1797924293128;
-        Mon, 21 Dec 2026 23:24:53 -0800 (PST)
-Received: from pumpkin ([213.122.47.161])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm2654281f8f.13.2026.12.21.23.24.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:24:52 -0800 (PST)
-Date: Tue, 22 Dec 2026 07:24:51 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: patches@lists.linux.dev, stable@vger.kernel.org, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH AUTOSEL 7.3-6.12] soc: fsl: qe: drop
- GPIOD_FLAGS_BIT_NONEXCLUSIVE
-Message-ID: <20261222072219.4a8c48f4@pumpkin>
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=l98gaw1O
+Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	by cmsmtp with ESMTPS
+	id foz5xZgFcAR1ifvq9xSVDJ; Tue, 22 Dec 2026 09:07:25 +0000
+Received: from box5620.bluehost.com ([162.241.219.59])
+	by cmsmtp with ESMTPS
+	id fvq8x8FbGuGcDfvq8xPGY8; Tue, 22 Dec 2026 09:07:24 +0000
+X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b2a3dcc
+ a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
+ a=HaFmDPmJAAAA:8 a=1-P8G7zBh95cs-mikBAA:9 a=QEXdDO2ut3YA:10
+ a=nmWuMzfKamIsx3l42hEX:22 a=L5EjiQpGQaFGZdqT14z7:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
+	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=VnL0/tBtAWEc+BMuLOFWFBv21a02fIjST3MKbiIKt4w=; b=l98gaw1Oh2ahdI3075iZqBhpMJ
+	4xbKEK5kcK9pyvs0i2ghrKWf0rwN73zy6upOO74F+FmTHfzjPzd6tvlz/eLpwjxQLNyDW2h4F5yNx
+	kT1NbZyKA1oq/olPH3+gIQYRHurIRGGc83EWf5Un7FANnO+KWrLwBS+8sA+GSQ77VVQGGjNYxXO6O
+	R0vXCxJOTYOgHdY++zPPmso36UXoJe1eg0vO08cOv7IUgskcG26K7I8arNALvvmE0GpNe7mIkvzVn
+	htM/Tdk/O6drDanQDDwpGnhaAi0vVrFrL6dtJRSz3lfOPMz8cu4ySRLtkz4tx5B/e/UglEuZFKyRr
+	bF/mGVFw==;
+Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:34706 helo=[10.0.1.180])
+	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3)
+	(envelope-from <re@w6rz.net>)
+	id 1xfvq7-00000004JD7-2L60;
+	Tue, 22 Dec 2026 02:07:23 -0700
+Message-ID: <7d2bd5f5-4381-4e92-bcc0-56604e9214bd@w6rz.net>
+Date: Tue, 22 Dec 2026 01:07:21 -0800
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -99,13 +76,63 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261221155105.993400613@linuxfoundation.org>
+Content-Language: en-US
+From: Ron Economos <re@w6rz.net>
+In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - box5620.bluehost.com
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - w6rz.net
+X-BWhitelist: no
+X-Source-IP: 73.162.206.103
+X-Source-L: No
+X-Exim-ID: 1xfvq7-00000004JD7-2L60
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:34706
+X-Source-Auth: re@w6rz.net
+X-Email-Count: 18
+X-Org: HG=bhshared;ORG=bluehost;
+X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfNFCgCXYzOomGGeONA+XAKUfgDZELhDbCNLRAIlU9XUnOe5dfInOZ0KG5zfyH3Z17Qg5oi1PUxZRa9YjDk2CHEbthkhqMRs/7LeSVI3peUFdmKS2jgmo
+ VUE2Ds+LJ9MoWNlQcIxuhoHP7HRF5aJbDbkaLwiQO1G+/bxpAR3wR9fnxGxnWeBazF/ptJBk8iNjWA==
 
-On Mon, 21 Dec 2026 11:48:36 -0500
-Sasha Levin <sashal@kernel.org> wrote:
+On 12/21/26 07:48, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.11 release.
+> There are 359 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+>
+> Responses should be made by Wed, 23 Dec 2026 15:50:31 +0000.
+> Anything received after that time might be too late.
+>
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.11-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
+> and the diffstat can be found below.
+>
+> thanks,
+>
+> greg k-h
 
-This set of nearly 1500 patches got copied to lkml.
-That doesn't really help anyone.
+Built and booted successfully on RISC-V RV64 (HiFive Unmatched).
 
-David
+Tested-by: Ron Economos <re@w6rz.net>
+
