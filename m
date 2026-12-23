@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029557;
-	b=Srqor1BYZ0oXWovklqWUH60iTcbp4ycxmu8xLZkyNDw4MmoM/ba5KvuU5WCZ5S7nj68b
-	 EW6fpP3jIWFmNRypKuYAHcms5pC6ELGQrIhixdcDQPDAv2+XKSnN31kJ7tZzuDT786TpQ
-	 h7VHjrOTePnsbTjPEjla14LbjxOgYbcwk+81t/uyBFxNZiroX/AonXgrJiV+mzMyvW3ax
-	 DPJQENDtcNNlSsp41Fq6ccj8tGtXDFhlZBKOod25Zfchoa0FKUHtmV6hSvpfc9Cvbq1de
-	 0YAvVGWWK2qj/s7G9HW1qYpQ8bVgyAv2p+KNeTT3U8u3JfMXgIBym2e74g/A7m8hqyg==
+	t=1798029561;
+	b=OZyuLR+613R77OD5zM1r6Uhh1Sl1TA27CWWZ/+U1uVvX7sungj8zC1XNOiNnKTlB2s9M
+	 cAYXN2dLobMendkLW31jzzSQ4iy3CODyKW4C7Aeyv3TNqzUqIL1cGXipQu9w4hlqBUNZZ
+	 2stDkj5hjR2q9jX6+QI7IibMuHvs9Iw9q+eDlt8iUKCj2EMAG0fAy+jQIE5DHJgFQPwbh
+	 kwNpcSmTAUmPXd/WDAvbvymEG98yrdOpKwZe51Wm4pKP+Tkmq7NPOtvpM441PfzKdfb+u
+	 0TKaN4qiavwWx9/m1NvwHdnS+LxguVs7EtdBu4rRzDuAcAW4gt3lD+zASSpkTz5ddvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029561;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=69GaY2/PEU+ihE1ZPsdla8FcsEiNmvLreLxPZCYxyx0=;
-	b=wzJZxgMxylMonKm+fSepWouVnaC5rOl93+9klbSQ6e4xplF9OOLuUlauYobfTJfJ2zuc
-	 npVbbIFFRF9GKAJCibpX/EXYRhVvWKef49BQ87vNrB+MAXp75nN0IdH/8viuDaplMMwe2
-	 ZB8HNkXCdtUaONOS9QNIvW0KJjqE0ZMIYFxAHBdkE7mvTs8DOwe5LofPBI09rBNz7vZLj
-	 +KNe8Uo/zTEau7X3DKPLdhp5tp+UvDdTLNUwQl7hUcOkFfegtebfsOI0u+0M4Wx/E95gJ
-	 sFsllyMfSI+ClfoM705OZCe4VkxKcwF9bt4PY4JroG9SxsIYqivH9wzF7FGkv9txJdg==
+	bh=lu+i3t6+Z5M77zVNlHNsSPAvGC0kKUoqbfqyQbe/Lo4=;
+	b=pyD6EK2CIsbdmZFoDtcgmzTQUkCHGQLwySlnCmkN+7QXbNDEOD9gFfC2y+Lsegm5n6P5
+	 PwEKpWeJsqJS10506Se7DdmBfyumnw3GkQ0DH/VEyXB8hVznXe2VuUJU+njBMuzTvevQe
+	 VJGM3UlOT3iu9CHfgiY/JdPAWoQBuHxq8hyu8nEXj4i0pfefnYqX4E2cX7ZbwMGV5EHgb
+	 a5jVttoCtbLws3yIX8f4rqLkznSNe7NKF9NydP3DKUOzoEGm1LeVyOO8fpBFxo/sGX4UE
+	 3zx8MTur527Fs+tr53mzlcy1cmLu3Q09N0l4nOXriAUpSOTheRDo5LqUyTjYOKbNVzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amsUuT1h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZccqXeZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7CB60A2612;
-	Wed, 23 Dec 2026 12:39:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E725606A685;
+	Wed, 23 Dec 2026 12:39:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amsUuT1h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19EBD1F008B4;
-	Wed, 23 Dec 2026 12:39:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZccqXeZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6991A1F000D9;
+	Wed, 23 Dec 2026 12:39:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798029557;
-	bh=69GaY2/PEU+ihE1ZPsdla8FcsEiNmvLreLxPZCYxyx0=;
+	s=k20260515; t=1798029561;
+	bh=lu+i3t6+Z5M77zVNlHNsSPAvGC0kKUoqbfqyQbe/Lo4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=amsUuT1hayBvAIQtcU84oeUFuzPyTxTeAckzqlU0WFA/T8+JxmdA84P5ebf1eFg0U
-	 89h3zWo14fNPi/qXFuBUUZoRuCntjeoVD+npcUsyrMf5TTbtFWbS2D1ci+ToOoklED
-	 0sH5LCispJ+XCTNttqDcF9Twspou0q012CPmG9+rL4aXOFHoppgjPCQKJxzlWJMmek
-	 gqdk5FDa4OlKRwCvprgP+bSo4ECvHgBXY/wYCEkqSSJk/wbNxUzi/9gekQhXoB3WDD
-	 iGMT2/Ml5eeK3QKaxLZW35bvkEA+d86vRM86QOVcLEEhfozzZjvKi1ig93AioXsKh8
-	 ZpCXHTt9yxMkw==
+	b=dZccqXeZx/Qh5nSriMst31ptS5S4C7Y9pBkkRFC2CXsWj9QEGazkEmwBqnbBBjkOf
+	 I65fQzIoA5VLODEFb+que0o8pz0y+AhDHTykn3Bi8LtsnpXVJCOsQhXKewS7ayVOEh
+	 +TEn/2Upu8e1XBh1hJiTrIYyX3xsCv4crSHd9Axgs96xCfzHyQ8Ve7rz/zBNPxgP29
+	 Xk4wihpyMs1lFVNuObtZYYc0nYol7shE8tPi/IwernqlU9JcTKaY3ybPMQAE+AbV6q
+	 s60Xi7Fk2b6105LeznuUtS/pqiJtSO49ymDhhb+qZgXTf1heOb0fYVEvSIew9H/Sjc
+	 4VdNumJ3A2Kjw==
 From: Sasha Levin <sashal@kernel.org>
-To: Weijie Yuan <wy@wyuan.org>
+To: Guenter Roeck <linux@roeck-us.net>
 Cc: patches@lists.linux.dev,
 	stable@vger.kernel.org,
-	Chen-Yu Yeh <chenyou910331@gmail.com>,
-	Alex Shi <alexs@kernel.org>,
-	src.res@email.cn,
+	Qian Xiao <heyheyco@gmail.com>,
+	jdelvare@suse.com,
 	corbet@lwn.net,
-	linux-doc-tw-discuss@lists.sourceforge.net,
+	linux-hwmon@vger.kernel.org,
 	linux-doc@vger.kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.12] docs/zh_TW: process: localize terminology in code-of-conduct-interpretation.rst
-Date: Wed, 23 Dec 2026 07:39:15 -0500
-Message-ID: <20261223123915.1591800-1-sashal@kernel.org>
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] hwmon: (asus_wmi_sensors) Reword BIOS upgrade advice
+Date: Wed, 23 Dec 2026 07:39:19 -0500
+Message-ID: <20261223123919.1592137-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ayoK56kBr1u2Fcaz@wyuan.org>
-References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-152-sashal@kernel.org> <ayoK56kBr1u2Fcaz@wyuan.org>
+In-Reply-To: <a2571f4f-bdf8-4b08-b3a5-32084837f01a@roeck-us.net>
+References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-680-sashal@kernel.org> <a2571f4f-bdf8-4b08-b3a5-32084837f01a@roeck-us.net>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -66,12 +65,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 01:30:15PM +0800, Weijie Yuan wrote:
->I'm not sure about whether it is useful to backport, as zh_TW docs
->was not maintained from 6.12 - 6.18. So many docs were not synced
->with English docs at that time.
+On Tue, Dec 22, 2026 at 01:58:33PM -0800, Guenter Roeck wrote:
+>I had previously asked for hwmon and watchdog subsystem patches to _not_
+>be auto-selected for backports. Is there some formal way to request that ?
+>
+>Besides, I really don't see to point of backporting documentation changes.
 
-Dropped, along with the other zh_TW ones. Thanks.
+Dropped. The way to request it is the ignore_list file in stable-queue.git.
+hwmon and watchdog are already in there, but only as drivers/hwmon/ and
+drivers/watchdog/, so this Documentation/hwmon patch still got through. I've
+dropped the other docs patches from this batch too.
 
 -- 
 Thanks,
