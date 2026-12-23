@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029548;
-	b=mfBFHXyz6QULpOvLbpxPXRUXf69bf8fjqkCVnT7uUBl/KDorjl4Ea2/zW+V08QS1m+oM
-	 +SpI83aMsO+ujhdMFf5v4AzPm0Iy9Z0iI/qqYCR9KoXrQ8PV+6Wq27haN4/EHwQjPQ6Uz
-	 ldXjzDvTTuWB2LuCFp6XMv1kOd1uamXyKeEDnJo55psUOXuYF2f5oexMnVga63QBBa6jk
-	 p8PXfUOSU0FDxEVRErtKV9holcQ78EbLTVYjxJa8ZH7gepPXakps5QfAGxbixzEZS4rhS
-	 FboRD6tbtNHS/aA08MAPc+nVEUIKtFKAkkO1QserNI9+SDWB0COcWVyD+8WFjY4VNsA==
+	t=1798029550;
+	b=v/FKvCqcbv+WZ4NiRnZ41dQq7W+6Atb7ZTpqeReh2MUCt8qwUXFQCh4Jbruv4zQuPFiC
+	 Fdw4URE09sBZhVYid/ULJLdympqW/PpDlzdcmKpq6yGfl1puxTuoC4eq6wprbf5nswizA
+	 FcytwzQMjTMQOWQiHmiFwIUYJlJitBycAxrU+9F3TxFnR8fufIiI+xmDEyEKgPSlJx7MS
+	 kWDIsTIbhxLnpR29C17zJDrHa5ULMtA0gM/HHhJhqD0s+6VzJYIGM+EjFvsoLC6uZZsiK
+	 b4CtGiUGqTz1mMzH/XKadn36EDvFDUmM2zYJC6xzt3fnNhA2nVpxhWozDmvYcq7DCEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029550;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0G34sAtdZdEYhYhC8JAmegHF7cBtKP1NYgvanv2l2Nw=;
-	b=TYggENDOFuLqZMH/nCm0QNTqmvOf9UFU+frUQn7AYLkt9jM0kYAUlStfjNZ/s0ZVLD1N
-	 9G+hmFG0vucycjKYBZaYotERnohlNWt8IusAlA0ZnJnx1F+4hwreG8/yGsHJ6stkxQBAo
-	 wxL9JUl2GNRWHWiW5btUdKyv2eAzpzFL691oP6N0pyOgl4GBr3BWDl5VN19TDe4XkxDZ0
-	 sQVBc6iImNaTnTk7qbEH8JmdFz14FO3i0sO7vaVd42CENTkXm9DoGd7EV1HPCZbI51xX0
-	 D40GTaNp/DQuYupyTKDpXtZQv8ajxHv+nhHTon3i6UZUrVztTHD31Nx2uRfLNQwM2+Q==
+	bh=tYIdG4FcCxBAS3yRBNQnP1u4ytQ5uJ0xSSYaNujaafs=;
+	b=289dj++0K2WKSglmM7YQ6zqt9Ns12LpE3BcxsDPjhPoqLXX3LiXhRIc3DgBirA2x85Fs
+	 zNIA/Rt3HSccOpdrFpMq0gfi4quVgFNze9TRrhnU0W/jSfhU4IaIfIvHR+m/wPtTSo5G6
+	 WjXf+cpSlq8JFn0lygIL7fnPD7eWpRWd2vfzeY6TiuXjKiHSFgCQYBw4Gc9vY53XpWrgg
+	 XYgWxB7XaerX+NCNGHBfOe0uZ0IybFS2LYZozYPySxJV76F/kM9Q2a+rnfygj6TuKyyIa
+	 4sQOnWBrl/u3j3uMVk4xoTfhqSuMjy9ogZyyz5ZWlSN/Dp+p5jyoRsbDv+cl63NYKqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIM0k8Vo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikGMA87L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36FD7606A69C;
-	Wed, 23 Dec 2026 12:39:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23BEC60A2633;
+	Wed, 23 Dec 2026 12:39:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIM0k8Vo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1C791F000D9;
-	Wed, 23 Dec 2026 12:39:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikGMA87L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 297CE1F000E8;
+	Wed, 23 Dec 2026 12:39:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798029547;
-	bh=0G34sAtdZdEYhYhC8JAmegHF7cBtKP1NYgvanv2l2Nw=;
+	s=k20260515; t=1798029550;
+	bh=tYIdG4FcCxBAS3yRBNQnP1u4ytQ5uJ0xSSYaNujaafs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VIM0k8VoFtVCKrnyTNWuANvEuE5r21AYb+sxyvEx2AmUg73uyL5cg7g6Ge2WXcPeT
-	 Zig5kTGoJbLWTpdWplHSqKa+mcAWlUlNBH8pDk+D9kYylWuIR9EOO+VYa3k+791MPN
-	 kT6QdZF5zs6oHgg1P7vfcSelv7CFN3buVJ5HRxKdZmTMkLb8o5XC7gAQjUU2yMueJm
-	 Lq50fqBSU4aKwS0+LdxgbdwHgEtToGIBJIFBuqqOMMDmpXYhNtDmPCvKQoZpzWT6/w
-	 GP1u5ej4LDqIExPfz6BClMi0FwFRLWczLVgUu7RH7d4yfBgRzzebYd4r7lJeGuxrje
-	 UlMSObbxXGjlQ==
+	b=ikGMA87L9J93TIXiIe0yCUd0qBkaV+WwFREWVU+c1techuGz/GUF7n+0hSYPBhMBv
+	 kPRcfSSaIPfcVYnL+vmWKba1JZaMHBruoYTB7GyQ85NuIm7MmDJJ8Pn6qTguN2PmT9
+	 FR392abZC/4TtTNhDytVgbQkbGgff5LONl1AkJV0yqJDUNEgDbcZlwBSxFClqFNAny
+	 a24rvPnL5dUEaRBQ2EpQs9uLLtVLhNu0RUk5myGcAaboTeQjL5b8i9ZmIHOM6xAX8v
+	 nVBXCs6ezXXo4eK18XlJaV8YVGDpNhdhzNW8k0m4Mc/q3JruGwwcwxVsvpmgANmEaZ
+	 x8ZreFZENC0Dg==
 From: Sasha Levin <sashal@kernel.org>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: patches@lists.linux.dev,
+To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Cc: Huacai Chen <chenhuacai@loongson.cn>,
+	chenhuacai@kernel.org,
+	loongarch@lists.linux.dev,
 	stable@vger.kernel.org,
-	Manuel Ebner <manuelebnerli@mailbox.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	usbb2k-api-dev@nongnu.org,
-	linux-input@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] Input: yealink.rst: Fix wording, quotation and typo
-Date: Wed, 23 Dec 2026 07:39:05 -0500
-Message-ID: <20261223123905.1590714-1-sashal@kernel.org>
+	patches@lists.linux.dev,
+	Ard Biesheuvel <ardb@kernel.org>
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] LoongArch: Set NX compat flag in PE/COFF efi header
+Date: Wed, 23 Dec 2026 07:39:08 -0500
+Message-ID: <20261223123908.1590972-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <aylspqP1QxkJMR3d@google.com>
-References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-359-sashal@kernel.org> <aylspqP1QxkJMR3d@google.com>
+In-Reply-To: <14d4ca04-3ecc-41f9-bbf3-93a6331f343f@canonical.com>
+References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-77-sashal@kernel.org> <14d4ca04-3ecc-41f9-bbf3-93a6331f343f@canonical.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -66,13 +64,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 10:18:17AM -0800, Dmitry Torokhov wrote:
->Sasha, you may pull whatever you want into stable trees you run, but can
->I be please left out and not CC-ed on this crap? It is not good for my
->blood pressure.
+On Mon, Dec 21, 2026 at 08:16:25PM +0100, Heinrich Schuchardt wrote:
+>Until then we should not backport this patch.
 
-Dropped, and sorry about that. drivers/input is already on our ignore list,
-but this one came in through Documentation/input.
+Dropped, thanks.
 
 -- 
 Thanks,
