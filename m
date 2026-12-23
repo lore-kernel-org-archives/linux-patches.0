@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798008017;
-	b=T87VD0mhVx2g8WLjDW7RLrSTxuoVln46NUbW+Gf4R4a5JBCBXLVAQGPmyTA18XjqHRUU
-	 /mTA4z4OulGKP93PfTrC4bKnvKri3/hOLLSjkX9dx3xCwCmDZnYqLhgo6PbqSkqbr/MUE
-	 p9CrE51D19BL8UAxUN3ha7gRdfJmDrP8iqmxmqbXkn/cpdvjnBgGhtyVRd0NkxuCtsFUb
-	 qKY+bgN/tnW6ou9iXfhbSKX6RVvgaVhty20KBrEEzdWrVX29pbDhjqJmUB8CY8BYD6i0a
-	 nOX12SQpKuF3KxTYIf/loYtI6Nrx95tVezqUhAflGBVTTbyB+AKtoKZrHU8dGCJs4iw==
+	t=1798029545;
+	b=tGYSXXDjWpQwAG2sYmsDglvGPd9O4NM4f0FB0mGsokeeV+7eQpzaWZCwsarl6aG7I5WM
+	 KsNEcn0fjbJb49EkKQYGUlxORa/VY4raM2kkdFpL1scW7LbVZFrMUzYl0McYEOPXMfCJM
+	 +G7K6l6NsKYazJirhxrl7CZ6f/d+tQUdibfHQw73CZfd+Pxe/mT10KbcmCKQ3m42LNR1M
+	 eTlDPiqKwx3hKdc9GRgKITQzC2Q9DQ3LhoxTIvtvH+fJRWmuSeMyw2ozXW1Q+td8p1BfN
+	 Mh7c6zgNq832WYrqdI7tsQOc/KoKATYCoBq0m9lHPpCvAi1WlWeeJp0FuiTsFqYRnng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798008017;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=KaxpJT7u7wsGnFqopK7Pz9fClaCMAubzNC1dKzO8Pj4=;
-	b=3CPAlr8qXUBnlOTMNPVA6za0MNRwg7w3WHelxiOeZopKlFn2Dk8p/+CHmmbVN5O1PNGt
-	 suYeKbAObu3IFBDFa4n8+sYgp4dlVmsl4HkJhy9Xx2F5ivMR45peGXuB7DLpubr7oJx6p
-	 QaDpWb511/e8M02uFVse7TT6Qpj+7t5S/Fm5GjHFOIpW20aBKRtW9UXmsa3CGxOcAclYH
-	 ZqOJwdomHrH5bU+se2kuSTAovyL02Ah5wI9PRB0Cvcn+ueVqQP6ZkvF2jzcKE9+zyqIh+
-	 x/gLaV6eykDeg88J1FF4IWiBj7aFJhd/TivpL847KgdQQVXZBZR+VSix6QlpfEIoQxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029545;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=U1E+NDMQJTMJ2bDL6QZeB69NrHeFQd5GAopwUREQKbs=;
+	b=2a/CgypQFp7xgYZYpVEG6J+uiytmzhD/BYJr0ePpLV4yrYC/gdTwUZ2lj4VcY1nszsRX
+	 zw8erS7Z5B+jN6YKgDhvk66kDg14nXNWrGWayYkcnozqay06Q3y3LEZHhLFddeUWBoy6L
+	 UcoFVNMg/AZFvgC9R/12GUKETRWbDBEHFcKAxMFZ//sKElY8Dms2mv3mPu+2oBz92HDE2
+	 H0q/K6UQ4u6+3pBGaTOQ5sc7oIImoe7bra+kIjXs6LkfQmoVn+fS1l21soMgYvaP+ydcS
+	 QlGMrwD4RGAkJvN+gL2cXP2hhPN89FIlG6oGtH/z5geHGhMX4WYEVP9rDZCq4oMQuMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="ua/okh7Q";
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXLsEbSK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D802606A333
-	for <patches@lists.linux.dev>; Wed, 23 Dec 2026 06:40:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D802606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C70606D8B7;
+	Wed, 23 Dec 2026 12:39:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ua/okh7Q
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jvMn84C62z8vjL;
-	Wed, 23 Dec 2026 07:40:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798008012;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KaxpJT7u7wsGnFqopK7Pz9fClaCMAubzNC1dKzO8Pj4=;
-	b=ua/okh7Q2rJfDSzo4jbwjofK5/QLmk/iVAWCh8rYeZWOC7M3sQpQ41QhTIMUZYsMW1QPga
-	+midxOmsrswZuB43OYhU0H9LvuICwGWzrZ9RcSghBr/FReo4k4t/aoPWHYNtHXBgGFKKal
-	SofQozUIBXWPuPOaxxqTNlE5a5VOMyNtcimFFPLFuQRA2L04WOShMK40bPNvlgtgVS5C2V
-	KYw36yreGO7EHCgf/iA4Tyqkuxi5PQyZ3Vdxl9afAx17Bep3PT7QX+QX51KcKXKWooSRX1
-	mxQJK6qyurtJf25SkX9dguvUssVm2VZ5gQdbGLKblKWFlh1hIfx8s6doWK8m7g==
-Date: Wed, 23 Dec 2026 07:40:07 +0100
-From: Benjamin Boortz <bennib@mailbox.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, akpm@linux-foundation.org, 
-	linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org, 
-	lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com, 
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, 
-	broonie@kernel.org, achill@achill.org, sr@sladewatkins.com
-Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
-Message-ID: <aytstZdJM7AttUQG@bb-82jq>
-References: <20261221155105.993400613@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXLsEbSK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2CE61F01551;
+	Wed, 23 Dec 2026 12:39:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798029545;
+	bh=U1E+NDMQJTMJ2bDL6QZeB69NrHeFQd5GAopwUREQKbs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aXLsEbSKf4G1O8RuSkR8mz9YFhhG2ZUJlyV04/Ze5OWUSOobK9U9Xy4G50G1M/vaI
+	 VQXSHaLO+PT7Ev46i5IdFkp1NZ9g3kmTaFHZ1JzSJAlGPa75pjPRCeOdoNEnoObDid
+	 z3j9Vod8Hk2EiXqn4GEb28SqKKv+bMvitwX2GDlAze09TvPcFTOZR1NXoKwWYml+b+
+	 UW3kxhzPcokbWfcs9QDar0mZih+KqmZrYYB3QXrELrjc5toCYHkcH2j7Hk+jHUbVr8
+	 e2Tscrx/+Ojw5DriM4fNlnvwJNlbs6QKC/UIJEzU+TQ8uzJCGmWuOOmIwE5SNYUEGV
+	 UF/kvTb5ldNLw==
+From: Sasha Levin <sashal@kernel.org>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: patches@lists.linux.dev,
+	stable@vger.kernel.org,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	sre@kernel.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3] power: supply: bq27xxx: add support for BQ28Z620
+Date: Wed, 23 Dec 2026 07:39:03 -0500
+Message-ID: <20261223123903.1590575-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAKTNdwFvm8yJ5aP3e5Vek5ZSNFS1JQLCmWmGZNVrrvFrNJ-FvQ@mail.gmail.com>
+References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-1042-sashal@kernel.org> <CAKTNdwFvm8yJ5aP3e5Vek5ZSNFS1JQLCmWmGZNVrrvFrNJ-FvQ@mail.gmail.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -71,21 +61,15 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
-X-MBO-RS-META: dhjsw9yfpfqthuwusacxnp9bp58wz9gk
-X-MBO-RS-ID: f2d3909db01234490f2
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 04:48:20PM +0100, Greg Kroah-Hartman wrote:
+On Mon, Dec 21, 2026 at 09:58:50PM +0400, Alexey Charkov wrote:
+>This patch is purely new device support, and nothing in 7.3 should
+>rely on this support being present, as far as I can tell. Doesn't
+>deserve backporting IMO, even though it's trivial.
 
->This is the start of the stable review cycle for the 7.3.11 release.
->There are 359 patches in this series, all will be posted as a response
->to this one.  If anyone has any issues with these being applied, please
->let me know.
+Dropped, thanks.
 
-Build and boot tested with QEMU for x86_64, i386, arm64, and riscv
-across multiple configurations, and boots on AMD Ryzen 7 5800H.
-No regressions observed.
-
-Tested-by: Benjamin Boortz <bennib@mailbox.org>
+-- 
+Thanks,
+Sasha
