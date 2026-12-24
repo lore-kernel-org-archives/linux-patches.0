@@ -1,52 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105906;
-	b=psTdPM2WY12w3Rk410Hcab3p1YIAjg6XQVLgrBAHXoVfLRwtue6ojWU31sC6IEXDf5vE
-	 yXEtEpBYquqUxiOwRBYo+REpHjnzi36FSiYf4c8GSns3YQDvUNYQRCbFdl8h75mqJ/a60
-	 PN71FLDVUSytxhPISfvEV2OZmzyX0ryNAUpiyzLj+d10L54dVyUj5/noiU8G4f0+x6HbD
-	 sdqPbp0ybfdiXmB3IKpyyO6r3GG8hUctE4csVIIlpQIhIsVjrUJCUXT3omKQrH8dD0E+9
-	 P+225xotpilR8fGeFzwf69DsG3iMe8nEu2u0R4xGXIVB9l4bSK8PE9Badl9OGUWsFPw==
+	t=1798106436;
+	b=3bSzQiqsYRC3wHBYFfrP0kGU+i51IbIC2LNDQRulTCIqCy76hlb6WWFO7I1ZHjQwo3ew
+	 MGb3yL8/VjQo5st4j6v1k4xI7svRI+U1QZ7XwFwBr6Al9zAaugGtyWmSQjGxxcnGgLqKJ
+	 y8l0Oc2eAWVDArcKHTK9QNobkLLRvfrGcKyHtpgMaggsWQtQR6Av6cMzghm6SWMhO+gSU
+	 7YAxNTyYNxjfIWyVFGAluyG0Mg7adSFV0dRBFC7vMPgCdLa2rs3JPX72NNlsO4fOAXHm2
+	 aoRTzyio+oEt38WMvorzvUnOYL7V7K79CIOAy4U0my0WLrci4TQNLDDmr6U0QJLYbxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106436;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=18BSPo/jH7HIQoLYZuh69v6k9niabA9+r5/eYgQ7nyQ=;
-	b=Q2/Yy9JAKWSlkH8lg6rKR56epSCXDzu+zHqCeVi9bnAyDZd2DAQwzIJYxNPegmhkWDJK
-	 yHnVPJbULp9iwlV0dIda9b4EPR+rqO/qj8eqqETH6p8UkjzigfTPR3PSGgRUBqe1HSZ8M
-	 acBwIrr7YpB+WYGbR00Ui2nhCQI8DWTaET1dso79CJeX/QDwIu9FGoMKa+0C3RJQ/72jB
-	 WUqSQKU+U8UPs/F7Dnx2dAKg+gwwqtPv+IOWbHveGQ8nDdvOzLnfCb2ISS6tQEcEZPY/Q
-	 e2cei4/UofSI3gTI5TY6bdUXOsJL1HBDcrpNn2zNKbM3GUZ2zZqUty7iTsWxTd7vmPQ==
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=8fyOEZ9teaDOqxGKgNrqLadvyE5gE7741Jht0aTiCXU=;
+	b=doI76l6MdDgaUTSUZCs1hcNOj4nQ6facv+z4N9XQOdFwYzkjgxy4S9Wah6PCfcSzLQlr
+	 W+LhC170Axk4SwmYTzKHOC2tYbKx1jRtOZzvh4T8q6+YwIGPgngwEcG0npBTaP0erjulD
+	 W8gn+USqUGTlIjMeQv8/VA2n3AEBFGFS2WeuUJDN/f7Ec+uT0+Jl14RCdPU9QsnFufNKK
+	 dnB2uOR58xb8KYqin83LHvqFdHvHFH1YSksguNOd4YEu7MjgAqfZLE5tOkNRYxLxzcZ+7
+	 5ESTRyhXeWhkhsr/GhHvNHznXlBtQM3M78T3yh3bI+O3/xETsgUbqdWSMcEFByS2TPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIYrnkXW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvGzpg+V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F328F606A31A;
-	Thu, 24 Dec 2026 09:51:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE07606A31A;
+	Thu, 24 Dec 2026 10:00:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIYrnkXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACAAA1F000D9;
-	Thu, 24 Dec 2026 09:51:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvGzpg+V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45DF1F000D9;
+	Thu, 24 Dec 2026 10:00:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798105905;
-	bh=18BSPo/jH7HIQoLYZuh69v6k9niabA9+r5/eYgQ7nyQ=;
+	s=k20260515; t=1798106435;
+	bh=8fyOEZ9teaDOqxGKgNrqLadvyE5gE7741Jht0aTiCXU=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=FIYrnkXWw2vM7S+ULOz/uEj1VsIlTYmGZp3rE3DpNlXY4hEx8TLlgjJnHPIdMFvyj
-	 JEFUfHC0seqAWTJrRyCrfD9Tm34Z7jcUnRgR11jxPCO9b4mO2dYDdQTKqJRuFq9Txk
-	 lyQmGYTrqYyCyHlJwYMzIE5ergfOCsmlon5lt9nX2G0Mrnvs/J8qX8IPK412nVlMNX
-	 YJWueLuSBuj9kkYpmOSiLt80HWtOAPFtEhRf9g2xEy3kQabjAcmbLxNgrPCy0TA/m/
-	 GfcHyn+RKkQP85HqggbniwoD3oTwBo/oEqmBeQ6l553UiZb9vWs2OZyrNSs3Qv6BEC
-	 e+cupANBKk+pQ==
+	b=YvGzpg+VH4WTRRoOtCNlsQY0inpzGeBnPDahYifvtAGEDhD/pNU4vu1YO5syuyYOX
+	 Sg3Rda2iEpO3VvzDgZNS7PRq+F8wqv7/9s2PJRCnNunMtWum0iM4XEfT5yVam8Z6KN
+	 CkduP+KJcvenZ/CsKbQf1TmSEl/nJw4n6BIPNL52jxpwsOfBjf5aqiwgx3nqcK6SkK
+	 00UdcrFlB8g3iisVaYvAeZlFiZ/zq50fJlRgFeN1YR02WcveN/ItjrozEtE3ZJxvHo
+	 +u45WViZQAzfj3ccD7KTYN0K1ADtNkvg8wsr+wytko7cMQIB4YlcY10+vEqhdXmvbS
+	 SWvJiaaAR5rqg==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>,
-	Borislav Petkov <bp@alien8.de>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
+To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>,
 	Joerg Roedel <joro@8bytes.org>,
@@ -68,6 +65,7 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	Thomas Gleixner <tglx@kernel.org>,
 	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
 	Haiyang Zhang <haiyangz@microsoft.com>,
 	Wei Liu <wei.liu@kernel.org>,
 	Dexuan Cui <decui@microsoft.com>,
@@ -81,20 +79,20 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-media@vger.kernel.org, linux-mm@kvack.org,
 	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-In-Reply-To: <db20ac7d-a1f1-4031-b5b2-ff592128d274@amd.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <yq5a4iccjt8z.fsf@kernel.org>
- <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
- <yq5asdztiytb.fsf@kernel.org>
- <db20ac7d-a1f1-4031-b5b2-ff592128d274@amd.com>
-Date: Thu, 24 Dec 2026 15:21:30 +0530
-Message-ID: <yq5aecb73t25.fsf@kernel.org>
+Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
+ CoCo sharing granule
+In-Reply-To: <b02e82b2-24aa-42a4-8491-a35e7975b115@amd.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-17-aneesh.kumar@kernel.org>
+ <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
+ <yq5ao6alkazv.fsf@kernel.org> <yq5ald5pk82x.fsf@kernel.org>
+ <95fc9bb4-bafc-4ef8-934e-5239eb5c0912@amd.com>
+ <yq5a1p7gjsga.fsf@kernel.org>
+ <2929e574-d04b-4cc4-b618-40f5f0aee83d@amd.com>
+ <yq5ajykz3wzg.fsf@kernel.org>
+ <b02e82b2-24aa-42a4-8491-a35e7975b115@amd.com>
+Date: Thu, 24 Dec 2026 15:30:21 +0530
+Message-ID: <yq5abj6b3sne.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -104,96 +102,74 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
 Alexey Kardashevskiy <aik@amd.com> writes:
 
-> On 19/12/26 17:12, Aneesh Kumar K.V wrote:
->> Borislav Petkov <bp@alien8.de> writes:
->>=20
->>> On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
->>>> By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assi=
-sts with the
->>>> private-to-shared conversion.
+> On 24/12/26 19:26, Aneesh Kumar K.V wrote:
+>> Alexey Kardashevskiy <aik@amd.com> writes:
+>> 
+>>> On 17/12/26 18:07, Aneesh Kumar K.V wrote:
+>>>> Alexey Kardashevskiy <aik@amd.com> writes:
+>>>>
+>>>>> On 16/12/26 18:17, Aneesh Kumar K.V wrote:
+>>>>>> Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
+>>>>>>
+>>>>>>> Alexey Kardashevskiy <aik@amd.com> writes:
+>>>>>>>
+>>>>>>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+>>>>
+>>>>    [ ... 141 lines skipped ... ]
+>>>>
+>>>>>
+>>>>> Back to my patch, I thought since we say "SWIOTLB is always shared",
+>>>>> enforcing it right away would be easier to follow.
+>>>>>
+>>>>
+>>>> We currently use shared SWIOTLB memory in CoCo guests, but we track that
+>>>> explicitly through io_tlb_mem::cc_shared. I think DMA addressing should
+>>>> follow that field rather than assume that every SWIOTLB allocation is
+>>>> shared.
 >>>
->>> No entity like that on SEV. Only for some special handling.
+>>> sure but returning modified attrs from an allocator is just weird imho
+>>> - the caller asked one thing and got something else. thanks,
 >>>
->>>> The connection to zeroing is that the contents seen through the shared
->>>> mapping need not match what the guest wrote through the private mappin=
-g.
->>>
->>> I get the feeling you're making assumptions without looking at everyone=
- else
->>> and imposing some of your rules on them. Stop it already.
->>>
->>=20
->> It is not clear to me whether you are questioning the description of a
->> =E2=80=9Cfirmware entity=E2=80=9D, or saying that a zero-filled private =
-page remains
->> zero-filled after conversion to shared on SEV.
->>=20
->> If your feedback is about the comment being too abstract, I agree it can
->> be more precise. I didn't want to capture all the architecture-specific
->> conversion details in that code comment. As Dave suggested, I can
->> capture my understanding of those details in the cover letter.
->>=20
->> For SME, IIUC, setting the C-bit selects encrypted access, and clearing
->> it selects unencrypted access. Reads through the encrypted mapping
->> decrypt the stored data. Reads through the unencrypted mapping bypass
->> that decryption.
->>=20
->> set_memory_decrypted() clears the C-bit through
->> __set_memory_enc_pgtable():
->>=20
->> cpa.mask_set =3D enc ? pgprot_encrypted(empty) : pgprot_decrypted(empty);
->> cpa.mask_clr =3D enc ? pgprot_decrypted(empty) : pgprot_encrypted(empty);
->>=20
->> I agree changing that attribute does not itself decrypt the existing
->> contents in place. So if we write zeros through the encrypted mapping, I
->> don't see how we can expect to read zeros through the unencrypted
->> mapping afterwards. A caller requiring zero-filled memory needs to
->> initialize the resulting mapping.
->>=20
->> For SEV, my understanding is that the guest C-bit similarly selects
->> private or shared access(similarly vTOM also select shared or private).
->> set_memory_decrypted() here first calls amd_enc_status_change_prepare().
->> That calls snp_set_memory_shared(), which issues the GHCB Page State
->> Change request. After that completes, __change_page_attr_set_clr()
->> clears the C-bit in the guest mapping.
->>=20
->> I don't see anything in that sequence that guarantees zeros written
->> through the private mapping remain zeros through the shared mapping.
->> That is the reason for clearing the memory after conversion when the
->> allocator is asked to return zero-filled memory.
->>=20
->> I am sure you already know all the above details. Hence it is not clear
->> to me how to interpret your feedback. Are you objecting to the wording
->> of the comment, or saying that SEV guarantees that zeros written before
->> conversion remain zeros afterwards?
+>> 
+>> Another option is to reject allocations from a decrypted swiotlb pool
+>> when the device's allocation request requires private memory, instead of
+>> changing the requested attributes to match the pool.
+>> 
+>> The pool's cc_shared state would then have to match the allocation
+>> request; otherwise, the allocation would fail. We do this already.
+>> 
+>> struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
+>> ...
+>> 	if (mem->cc_shared != !!(attrs & __DMA_ATTR_ALLOC_CC_SHARED))
+>> 		return NULL;
 >
-> Nah, SEV guarantees that the content before and after flipping the
-> Cbit (or switching ASID) will differ (because of a different
-> encryption key or no key at all).
+> That's worse. I am doing only semi-legit thing:
 >
-> It is as simple as: if there is no GFP_ZERO anywhere in the memory
-> allocation path, then, on AMD, there should be no memset(0).
+> ===
+> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+> index 53119065ab630..fb1898cdd9c12 100644
+> --- a/kernel/dma/swiotlb.c
+> +++ b/kernel/dma/swiotlb.c
+> @@ -506,6 +506,7 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+>                  return;
 >
-> But your set_memory_decrypted() enforces memset(0) on AMD, always.
+>          io_tlb_default_mem.force_bounce = swiotlb_force_bounce;
+> +       io_tlb_default_mem.for_alloc = true;
+> ===
 >
-> I noticed that so far when the guest needs shared memory - it most
-> likely wants it zeroed (hence GFP_ZERO) but not always.
->
-> For example, when the guest allocates shared memory for SPDM/TDISP
-> evidence which comes from the host - the guest does not need to zero
-> that shared memory as the guest should be ready for any garbage the
-> (malicious) host puts in there.
->
-> Makes sense? Thanks,
->
+> it is not so unimaginable config...
 
-I guess this agrees with what I described in:
+I don't follow you here. If we want to allow an allocation request
+without __DMA_ATTR_ALLOC_CC_SHARED to use a shared SWIOTLB pool, we need
+to account for the returned memory being shared when constructing the
+DMA address and CPU mappings.
 
-https://patch.msgid.link/yq5a4iccjt8z.fsf@kernel.org
+My patch updates the local allocation attributes to reflect that.
+Otherwise, we need to reject the allocation. I am not sure what other
+option you are suggesting.
 
 -aneesh
