@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798100818;
-	b=Td3/QMEdiXv2mdguer6Q77Yp1aPsx0KOTCcyD6dA3LaLidI+YD1d0ukyX+1nNQsogxN1
-	 CqhZiWEW0gBKbtdW/zQIQV/L4UwpXT48KV/phceX3g9cAzD3Wome1zcEuV+42g3yedjL5
-	 Ra9B5JoUSGiCUQOiMRnQxLUs9o+9VWyUOzPu8vJKmRFUSmlPDx6UH48/LwUUq8Zm8QeV3
-	 WgepjB6gbx9WR59SDmq42b5tpCN/4B6cXZu4PLieNS2vqRX3wsy0h+pVYgQVoND+q2u0O
-	 TlmeaBvDA/ogAHJhnDAov2IVHJ0bp7cRogU1Im0jjhKMkQuwv4Ubhm2dgJFWQc2HPDA==
+	t=1798101547;
+	b=3pDLgzzlTipnyZfu9NgzN6m4Lbk4s3IJm2n9XKn1C9dnXqpztitZCriksPt8Ya51UHdV
+	 hYznwYioSKghfyQaOcLItOwvD3scZiyzAxejWGE1aaum/i/WiuwQW/ZkSSbUPdbcveUcj
+	 98BPul0qQccfFcm/tSl7rii5v1DiqfvjFlizH4zJnlbPFZYLoWDRfEhNXOTJ9NNUVKGjY
+	 Ehzytvl62EXN12qNQJPDakjzO/Zik469ce6V8TF1iZ0wGEzjjJkY8qOGPt692SBFa5hff
+	 iC3467vC7Y4aC6q/dMyqRun9/hUNjOFk7HYSgQAKOp0bHrovQ48MfZOHSWpWCxPQJiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101547;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=REZidI2LU9Epm3ytDC3IWSZJEfopR6bRB4rDar2Hrk0=;
-	b=HNpdJg8LQ1NeE5WLXxQxEWg5Q1dQc8RliWaAMTCwzJCuEwzf6+uiG0qc0w133cdBqi+W
-	 ucAu7yAVSPxyaSXAK/GavuhfgFrnT836nYtX40vbKKR+j3W5YLMT7f2Rin2odhBSF5Dk5
-	 XhTtTpOxOT6fLOJipRFYD4+qwbZHj1rzNHeneAWpb+HFsJds7kUTM8B75rfiwExtjPDH1
-	 cTNVNKvRMqCFcQ7N4F2pyDPV7RlsKoenSs7RyEYi40m4NCUVB8fup7t2wAY/wzKantEYq
-	 mn2HCEJ67s18B0ZqbIjzo7hR0m+vMB9mpxaEGtu5noB/um0m2ylekWpHbRcwUd7a3hA==
+	bh=kgkf5YMfM1as9R1fRiS+3a4JtuuBI00TDJbI8jjmE0s=;
+	b=Owg3JvQzYJtLnSFPGkV5fWacSQZp7/pDJZ3m1pA0stnWXPIF/76GT4daHj/3AlStIL+1
+	 oVaIz9vQO3uT/sno5Oto6PoDDcYom/mGIDwlLheHsaWsYOlWwsaA+9LYrNov2C4pUrtXy
+	 hlueA94IYSHgHYNx5LK3YIYTEQu5jA3L72VDKK6k40luDEA3XXgGuM1vANzrvHU7NhphO
+	 06rFQhDk+aBKMDzMrYIiDDO+xQDFECsoRyJDYGt/jivQanZ5sVtjnIhcDLvNjYLxfVCx0
+	 Zd9YjAkWicyDxDNutkzHo9gnJXmFUjQYASXMu2gomr2YTsEgJA5Tui+DbEyjtCXJGjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abVmyLdL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsaWfFcg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B77F606A31A;
-	Thu, 24 Dec 2026 08:26:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621A7606A31A;
+	Thu, 24 Dec 2026 08:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abVmyLdL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96261F000D9;
-	Thu, 24 Dec 2026 08:26:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsaWfFcg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A4881F000D9;
+	Thu, 24 Dec 2026 08:38:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798100818;
-	bh=REZidI2LU9Epm3ytDC3IWSZJEfopR6bRB4rDar2Hrk0=;
+	s=k20260515; t=1798101547;
+	bh=kgkf5YMfM1as9R1fRiS+3a4JtuuBI00TDJbI8jjmE0s=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=abVmyLdLwBKJHnNfRLuN7KemETvUf99WsPUFjke5EWD2f1pSHXPy7fg+ZYi+oOIaR
-	 vUl6z5khUu/zcHnHts9rtIGAgS5sALKhmpxAG+2tC0OUIm3sLDiecquBgbdXhZ+nM1
-	 b5Ak8IKYlRykN43kEEsXCfS6E0yPixv1+thqtv6RiG7UYH5Om0vciWRZUouPX5sKr5
-	 GXpnyvpV+rWgk0buRnjNYDwFaU7M+ScD24qcf9sbHirN+oOLSz8IEkNDEVp79BjbQD
-	 0qvXZTxvuUSLXS82Z2LDBBd8Jam4DGmOuSqhZc5tgBsI/H5WEGgiCAWfLGUNrMDhhY
-	 xCfnt4xF+tVsw==
+	b=QsaWfFcgYcl5y8187nZUkiVg3t0YM8nen6yPQ5vK9L3LLCeee20Gj5IAXbNCZdtmH
+	 dSWAb898vAKa1+2oWKpb0aUZjt4PKNH3uf5cUqjvO1dlT/rPlbUtxKZC2tG39aQ29c
+	 +PjowSNePfILCIR8GYO7+I+Evf8pJv4pDXo5c20jQ2R+BH1grL1G7ZZiIPn6G67nkD
+	 /SupwUr0k+8QdV9YTrzjoQQ+BsDYXDCueYjTQ31unFSAxGFPLPq7lpjgOxQhsyqOIb
+	 i8rNgqfvlypMbScaUS1Ysc7RgIn4EUZk2HAc15/+1YO1Umc1b8bc7Yig0UAsa71t5+
+	 vUHbMT0NJv0wA==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
@@ -79,18 +79,16 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-media@vger.kernel.org, linux-mm@kvack.org,
 	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
- CoCo sharing granule
-In-Reply-To: <2929e574-d04b-4cc4-b618-40f5f0aee83d@amd.com>
+Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
+ allocatable
+In-Reply-To: <69043123-0cfb-422f-9452-54e1ab3545b7@amd.com>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-17-aneesh.kumar@kernel.org>
- <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
- <yq5ao6alkazv.fsf@kernel.org> <yq5ald5pk82x.fsf@kernel.org>
- <95fc9bb4-bafc-4ef8-934e-5239eb5c0912@amd.com>
- <yq5a1p7gjsga.fsf@kernel.org>
- <2929e574-d04b-4cc4-b618-40f5f0aee83d@amd.com>
-Date: Thu, 24 Dec 2026 13:56:43 +0530
-Message-ID: <yq5ajykz3wzg.fsf@kernel.org>
+ <20261202095446.2029567-24-aneesh.kumar@kernel.org>
+ <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
+ <yq5ah5gdk794.fsf@kernel.org>
+ <69043123-0cfb-422f-9452-54e1ab3545b7@amd.com>
+Date: Thu, 24 Dec 2026 14:08:52 +0530
+Message-ID: <yq5ah5g33wf7.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -104,42 +102,69 @@ Content-Type: text/plain
 
 Alexey Kardashevskiy <aik@amd.com> writes:
 
-> On 17/12/26 18:07, Aneesh Kumar K.V wrote:
+> On 16/12/26 18:35, Aneesh Kumar K.V wrote:
 >> Alexey Kardashevskiy <aik@amd.com> writes:
 >> 
->>> On 16/12/26 18:17, Aneesh Kumar K.V wrote:
->>>> Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
->>>>
->>>>> Alexey Kardashevskiy <aik@amd.com> writes:
->>>>>
->>>>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
 >> 
->>   [ ... 141 lines skipped ... ]
+>>   [ ... 117 lines skipped ... ]
 >> 
+>>>> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+>>>>    		swiotlb_adjust_nareas(num_possible_cpus());
+>>>>    
+>>>>    	nslabs = default_nslabs;
+>>>> -	nareas = limit_nareas(default_nareas, nslabs);
+>>>> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
+>>>> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
+>>>> +					     remap)) == NULL) {
+>>>>    		if (nslabs <= IO_TLB_MIN_SLABS)
+>>>>    			return;
+>>>>    		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
 >>>
->>> Back to my patch, I thought since we say "SWIOTLB is always shared",
->>> enforcing it right away would be easier to follow.
+>>>
+>>> The loop is trying to allocate 2 times fewer memory on every iteration
+>>> but swiotlb_memblock_alloc() bumps the nslabs to the granule size if
+>>> the requested memory for nslabs is smaller than
+>>> cc_shared_granule_size()). Hardly possible in the real life I suppose
+>>> (although I am considering making cc_shared_granule_size() return 2MB
+>>> on AMD) but confusing, do I miss something?
 >>>
 >> 
->> We currently use shared SWIOTLB memory in CoCo guests, but we track that
->> explicitly through io_tlb_mem::cc_shared. I think DMA addressing should
->> follow that field rather than assume that every SWIOTLB allocation is
->> shared.
+>> 
+>> No, you are correct. Once the request becomes smaller than the sharing
+>> granule, reducing it further does not necessarily reduce the backing
+>> allocation.
+>> 
+>> In the series, rounding to cc_shared_granule_size() is internal to the
+>> allocation APIs. Callers retain their requested sizes and existing
+>> fallback policies. After a successful allocation, callers that can use
+>> the additional capacity obtain the actual size with
+>> cc_shared_alloc_size().
+>> 
+>> The dma-buf system heap is the other example. alloc_largest_available()
+>> tries the existing candidate orders even when rounding produces the same
+>> backing size. Those attempts are still useful because the final fallback
+>> allows reclaim and does not set __GFP_NORETRY.
+>> 
+>> Other examples are atomic_pool_expand(), which reduces the requested
+>> order, and the SWIOTLB allocation loops, which retain their
+>> IO_TLB_MIN_SLABS limits. swiotlb_init_late() also bases remap retries on
+>> the requested order rather than the rounded allocation size.
 >
-> sure but returning modified attrs from an allocator is just weird imho
-> - the caller asked one thing and got something else. thanks,
+>
+> May be make IO_TLB_MIN_SLABS = max(IO_TLB_MIN_SLABS, cc_shared_granule_size()) ? thanks,
 >
 
-Another option is to reject allocations from a decrypted swiotlb pool
-when the device's allocation request requires private memory, instead of
-changing the requested attributes to match the pool.
+The intent, as mentioned in my earlier reply, is to keep rounding to
+cc_shared_granule_size() inside the allocation APIs. Callers retain
+their requested sizes and existing fallback policies. After a successful
+allocation, callers that can use the additional capacity obtain the
+actual size through cc_shared_alloc_size(). Allocating more than the
+requested size is an implementation detail;
 
-The pool's cc_shared state would then have to match the allocation
-request; otherwise, the allocation would fail. We do this already.
-
-struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
-...
-	if (mem->cc_shared != !!(attrs & __DMA_ATTR_ALLOC_CC_SHARED))
-		return NULL;
+Using a granule-aware minimum would avoid some repeated attempts, as you
+suggest. I would prefer to keep that as a separate optimization rather
+than make callers depend on the rounding policy as part of this series.
 
 -aneesh
+
