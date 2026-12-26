@@ -1,62 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.189.189.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798149074;
-	b=B0Ic6IF5mj0YO+7PJW0bg1vdIydQrt+guCsssuzQXuBylvZ4hMs+mn+PBM/LEVY4CUgA
-	 KBBsDyB0rG9lBtvJIdvrNqCAOj4rj5UEaB3eo2c1Q0/cjthvErroxfCWTN+xhl7mu0QrU
-	 BXspu4+02dPkwyN79HP+dIoljNbsZdp5BfojW0zY1dAu8tyoIca1Uik6CWEnxTpIgydXg
-	 DhHjL1Efmj1KQcb/SoBrdlBvpi15a5h2ISl3jgcqOBAqD36rRNVa0NPALtCV4Y3uf+jZp
-	 SSjxCALVnghum3ywJOg3+tEjfMe4Vb/dALVB3Ua+VLKrhXuLeotlFCKzaPEB1KIu6Tw==
+	t=1798323395;
+	b=lq25isl5Ll7qZWzMTQpAPj+4iTwXYGDJWP4135uKhFBC/3f8bdmdQwJ2GHXxEFBauCnB
+	 YTOlmPTZ6mWKtc3qX+mYTvt1GfJS+BrRcBmNxyNBwebvGO+nSMdFjZ/+XfRqXjq7ri2cZ
+	 uQL6ZzJKBDpP66rQAwM+QqZnSoEP1twifAX5iwWh2+njoMYgDWhtertKHMnZcTw98V6Ru
+	 mT97yvnELcdqGJdQq7Mc+Cw0F3j/BvzjrqPp9yAPuzkRKxlsadvYgaNUI0pATDQ+Q/AMc
+	 UDMUJM5C/gohuLqfRRpXivDM/LxEZxCBtwzK/Ai0u6GE6eNqSVyXDnud7y51+1cmYIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798149074;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798323395;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NyRXY3A0vbuLuqIinyD9LAogbEq70e5dlj9SbsJJ5pA=;
-	b=LLwNbUjFFaCINGTDHruRL3enuQc2r4ASy9nD7E8ckUSJPusmnfZZt/QscUN7peoJHiwV
-	 aQxrH5zDgDf2e2zp9otLTTrd7il1xcniAYvPjQkT9HKGuoLsWfay5CjNTUiFUZCm/K5iz
-	 76TA5doc0b3+LaMDFrK83qXr4bFxaDcqX3eyafCeq0XxNJvizHDXdvnLSJ69ukzsWbG9W
-	 PSwS6qhZZ2BxD3evyD1VkX7Pl2NI+T1eKcZEeBRtaExGeKVaOQFPW63or2vPW0QHxOvtY
-	 NASNbbMqpaJKbQ3HAjleFk3/ldORUtKBHh/LgNIQc7lCQ6qZaT9OraPBvJqTJM9eVPQ==
+	bh=mOXeu9p/zfli33tVIR6XoOOTPTZiJ1DVAzIffUaQ/M4=;
+	b=fziV+hG2ISA1USEpTh5QZcZ0iMRrRU6/uhW0uDOaYqk1TyobUFrRqrwLL6VYY3DscFnm
+	 JV8CydkXcRj+GjwO5rj/Gvvj41nKhJ/Z7lFwyNaV4faWkqF9j/oiO08Z8/c01Xdwk3QTm
+	 o4ovuy7TkF3K8o1IW/oIc4wbvYZM+GqtGv9vUeWCJV3GTJgo66iiq+cFdSVY6CEubFK2c
+	 m0cR4jv0DgU9tN6svikjvgQqVkTWzOmRrQFx0em4bvWu68S6tcm7A2yf07N46u7iHJo6u
+	 V63xTEfXuhyhGboTW0PV9IYh4DN8YJ0P3xKMsnCt3bGdS9/kUrPQjf1Rc2e98wdgGIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGiU0E5B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=ten.jp;
+	spf=pass smtp.mailfrom=ten.jp;
+	dkim=pass header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=ZQ7Vqgni;
+	arc=none smtp.remote-ip=103.189.189.57
+Received: from b.same.jp (b.same.jp [103.189.189.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AB3606A320;
-	Thu, 24 Dec 2026 21:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03375606A31F;
+	Sat, 26 Dec 2026 22:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03375606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ten.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ten.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGiU0E5B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949B91F000D9;
-	Thu, 24 Dec 2026 21:51:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798149073;
-	bh=NyRXY3A0vbuLuqIinyD9LAogbEq70e5dlj9SbsJJ5pA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lGiU0E5Bfr3eIQFOXhWyOyODlUuEzELibY4s3lPUj4kIZMPBpeaY3Nx2R4PrWzQZm
-	 KNpK6Q6O2YPruCherDBqeeoFmyZnAHSVdZfn83HNaPhbHtPAdWY6MOx+dHRyqDOmoE
-	 REcT/BKHoZCE9hANOCdcQEETt+XI+CvDNGeTCZ6NLzL9YxXg01javrg9vZXLzZs1cj
-	 vFZu7ieF5xyR1g/yd/Z68TwTWTqfBvEyNc5B5oJwBXlFUTgidQ/j2Gp39P780brQVu
-	 yst+lDH0EUFSzUYEKJ7qWrXWMHtlwg6r9xpO7u8QGOV1ZgjEIZuTd/CNyKkPehsQlB
-	 WOXHHKb/eCAuQ==
-From: Sasha Levin <sashal@kernel.org>
-To: =?UTF-8?q?=D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B5=D0=B9=20=D0=92=D0=BE=D1=80=D0=BE=D0=BD=D0=BE=D0=B2?= <alex0plays007@gmail.com>
-Cc: Sasha Levin <sashal@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=ZQ7Vqgni
+Received: from b.same.jp (localhost [127.0.0.1])
+	by b.same.jp (HAKO) with ESMTP id 43DD5164C20;
+	Sun, 27 Dec 2026 07:16:26 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ten.jp; h=cc:cc
+	:content-transfer-encoding:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=hina;
+	 bh=mOXeu9p/zfli33tVIR6XoOOTPTZiJ1DVAzIffUaQ/M4=; b=ZQ7VqgniUlZe
+	vPCIKilCD9A+uP8n03pu97gMKjIKjuNVmw0OjgUzYWw2Ih5tIn1d8TqBvSPZRkPn
+	AS6dow/k6Ai/S2y81426jpdK0nTrcOgnLImMShfV3nKevzfdATuIdBQXLonUUbsH
+	UgDWKG4gjjTCKd0nssq30z+3Ljg65dmL3ZBHU92aSe7PwAc5yVNoO1VT7vpzxQlc
+	YFTii++VMOznmKBapLvNyVqAciT89Y10JHv1xOesr9y9/KXsjkjKNMuoelZhWMCm
+	hEJyzXLdwteF8q04OVz+0onU2h4VwICApf7Qx6xjmY0dTp1dEkPEEOaMQo6e71zD
+	8PrQr2ntPg==
+From: haru@ten.jp
+To: Sasha Levin <sashal@kernel.org>
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	patches@lists.linux.dev,
 	stable@vger.kernel.org,
-	Zhang Heng <zhangheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Fix quiet speakers on HP 250 G6
-Date: Thu, 24 Dec 2026 16:51:03 -0500
-Message-ID: <2026-12-24-1-daily-reply-0007@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CADv=UDdSxi0YCUSkA0dnF_xQeE3K21GQ_HKPM39t+HygqS6SEg@mail.gmail.com>
-References: <CADv=UDdSxi0YCUSkA0dnF_xQeE3K21GQ_HKPM39t+HygqS6SEg@mail.gmail.com>
+Subject: Re: [PATCH AUTOSEL 7.3] fs/ntfs3: zero newly allocated clusters when the request is smaller than the frame
+Date: Sun, 27 Dec 2026 07:16:06 +0900
+Message-ID: <20261226221609.24269-1-haru@ten.jp>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261221171316.1184659-831-sashal@kernel.org>
+References: <20261221171316.1184659-831-sashal@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -66,22 +68,35 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 10:15:20PM +0200, Алексей Воронов wrote:
-> 2) With .chained = true, .chain_id = ALC269_FIXUP_HP_MUTE_LED_MIC1:
->    - speakers: fixed, same coefficients;
->    - mute LED: works again, follows Master mute and zero volume.
->
-> So please take the chained version for stable:
+Hi Sasha,
 
-Thanks for testing this.
+please don't take this one for 7.3. With it, an O_DIRECT write can
+overwrite clusters that belong to another file.
 
-We can't carry something in stable that isn't upstream, so I'll drop
-this one for now. Please send the chained fix to Takashi with a Fixes:
-tag and Cc: stable, and we'll pick up both once it lands.
+I tested it on 7.3.11 in QEMU, with only this change to ntfs3. The volume
+has 4 KiB clusters, its free space is all in runs of 3 clusters, and
+ntfs-3g made the sparse file. An O_DIRECT write of 5 clusters at offset 0
+returns the full length. After a remount, clusters 3 and 4 of the file
+read as zeros, and the first two clusters of an unrelated file hold the
+data. Without the change the other files stay intact.
 
--- 
-Thanks,
-Sasha
+The reason is in attr_data_get_block_locked(). When zero is set,
+attr_allocate_clusters() gets ALLOCATE_ZERO, so it allocates more than one
+fragment. It then returns the LCN of the first fragment, but the length of
+all of them. The run_lookup_entry() that corrects this is only called when
+vcn != vcn0. With this change zero is also set when vcn == vcn0, and then
+the direct write runs past the end of the first fragment.
+
+v7.4 and mainline already have the commit (4ef75fe99826), and the code
+there reads the same to me. I haven't tested those.
+
+"fs/ntfs3: zero new clusters that a write only partly covers" from Zhan
+Xusheng [1] sets zero in more cases. With that series on 7.3.11, a direct
+write that ended in the middle of a cluster damaged three other files.
+
+I found this with Claude.
+
+[1] https://lore.kernel.org/ntfs3/20261120133604.427285-2-zhanxusheng1024@gmail.com/
+
